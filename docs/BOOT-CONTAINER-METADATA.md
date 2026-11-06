@@ -21,13 +21,19 @@ This opaque compatibility input is not an Android/Linux security claim. The
 private userdata/VRR exporter explicitly selects this mode. Its header policy
 must agree with the full kernel producer; do not publish an independently
 rebuilt boot image over another release's modules.
+The retained value was previously booted on the development tablet; the
+reporter's different firmware cohort still needs its own physical acceptance.
 
 COPR 11267985 qualified the earlier zero-header implementation and all 24
 original/mutation controls. Its text receipt is recorded in
 `manifests/issue14-boot-header-20261105.json`; the temporary package is retired.
 That historical qualification does not qualify the later compatibility mode.
-The follow-up source check is recorded separately after its signed receipt is
-admitted. Native compilation takes place in COPR, never on the tablet.
+COPR 11269027 qualified the final kernel and builder codecs, explicit
+compatibility profiles, independent AOSP/Qualcomm checks and production-updater
+integration in all four compiler/sanitizer modes. Both intended refusal mutants
+failed for the expected reasons. The trusted signed text receipt matches 25
+current source/test/factory files. Exact hashes and scope are in
+`manifests/issue14-boot-metadata-20261106.json`. Native compilation takes place in COPR, never on the tablet.
 
 The reporter's working linuxgamer R1 uses builder
 `6acd2db2a4c1677c45e7046e228bf416d46bf35e`,

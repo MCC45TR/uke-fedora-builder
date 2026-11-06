@@ -48,7 +48,9 @@
     "source_archive_sha256": "ad39c30cfa7c653a5f4a67132bf4b904492ec668e3881447bc8bbb7419e265db",
     "scope": "Complete baseline matrix before the final supersede-preflight call; see final_follow_up",
     "runtime_overlay_sha256": "1e310a55423da6f29ca308ec4e8df502d8eeb3b44a27b850c6dfa59e90d415e5",
-    "result": "All four native modes, inherited policy/prewrite/firmware/color assertions passed; unused template packaging check refused expanded /usr/bin spelling. No signed receipt produced."
+    "result": "All four native modes, inherited policy/prewrite/firmware/color assertions passed; unused template packaging check refused expanded /usr/bin spelling. No signed receipt produced.",
+    "srpm_sha256": "0d9292399cb0d40a41395ec53ca295ac28ecb18fbcc328bd0f1f51c2350ddcb2",
+    "log_sha256": "2ad460fb0af87083dbe38da6ae11f84085d43dd0d6886845d1ba8177f3a4fa37"
   },
   "previous_failures": [
     {
@@ -75,7 +77,8 @@
     "vbmeta_or_firmware_written": false,
     "boot_selected": false,
     "reboot_requested": false,
-    "issue14_hardware_accepted": false
+    "issue14_hardware_accepted": false,
+    "scope": "This AVB follow-up workstream; excludes the coordinator footer-free kernel candidate"
   },
   "final_follow_up": {
     "copr_build": 11269024,
@@ -97,10 +100,45 @@
   "complete_qualification": {
     "copr_build": 11269027,
     "release": "0.1-6",
-    "state": "pending",
+    "state": "succeeded",
     "factory_git_blob": "4f45e2961175748ac6641d8c84c00c4aab3a8bec",
     "factory_sha256": "5cf32b6ec9a514cfb5fa327e48dc003ef7d531e7b087b41845cfc89f6e8d419c",
     "source_archive_sha256": "d82e6a76d695e759e140fa7805b87a93b939f9ccd3d991c625869e80b672a867",
-    "scope": "Final complete matrix plus checked source factory; only packaging fixture re-spells the already-expanded executable path, production scripts unchanged"
+    "scope": "Final complete matrix plus checked source factory; only packaging fixture re-spells the already-expanded executable path, production scripts unchanged",
+    "duration_seconds": 600,
+    "rpm_sha256": "a9968afc7554173b5245c0a4cda9bbffcc2ed6c1bfd6f87677fe44d51f186b2f",
+    "srpm_sha256": "6b4f22c7def363387f3d6729101964c7759731c3c7cf3244140c96a29212264c",
+    "log_sha256": "ff5d1c2614577e99b098712d9c83b925f162aa04e46a8a218ae59ca64ebc59a2",
+    "signing_fingerprint": "2204a661ea630a5303500085538797e72a3e4eca",
+    "text_only": true,
+    "scripts": false,
+    "dependencies": "rpmlib only",
+    "signed_current_files_admitted": 25,
+    "mutant_failure_reasons_admitted": true,
+    "compiler_sanitizer_modes": 4,
+    "qualcomm_getter_cases_per_mode": 144
+  },
+  "source_preview": {
+    "scope": "Unreserved source-only preview, not a runtime build or delivery",
+    "version": "1.8.100.1",
+    "archive_sha256": "dfb0b138b8b9812d0f93020181460a3aebb025b406e9cb557bcfa1e8cf5a6cc7",
+    "spec_sha256": "75f96d4fdc6bc5fc38bf0cc450fb944753ac8d19a1ec573a770bf37423775df9",
+    "identical_independent_copr_jobs": [
+      11269024,
+      11269027
+    ]
+  },
+  "retirement": {
+    "retired_copr_builds": [
+      11268910,
+      11268993,
+      11269010,
+      11269016,
+      11269024
+    ],
+    "api_after": "404",
+    "preserved": "Exact SRPMs, signed text receipts where produced, native logs and public Git source factories",
+    "reason": "Completed temporary or superseded fixtures; no runtime, source build or recovery dependency",
+    "retained_essential_qualification": 11269027
   }
 }
