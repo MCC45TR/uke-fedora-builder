@@ -101,5 +101,26 @@
     "state": "failed",
     "reason": "RPM install phase preceded test evidence generation",
     "retired": true
+  },
+  "production_delivery": {
+    "date": "2026-11-06",
+    "kernel_release": "7.3.1-12207-unstable",
+    "kernel_source": "5fbe231e12679776e5bb069ff6af5b5e9a9db570",
+    "copr_build": 11268117,
+    "full_build_state": "succeeded",
+    "dnf_installed": true,
+    "header_os_version": 0,
+    "userdata_image_sha256": "c609dd7acc4c2617240935c17ab0a97a38bfa67f9eeddeaf36e6e89013ac0f26",
+    "avb_footer_present": false,
+    "expected_kernel_observed_running": false,
+    "returned_kernel": "7.3.1-12206-unstable",
+    "candidate_slot_unbootable": true,
+    "raw_running_image_unchanged": true,
+    "raw_candidate_matches_package": true,
+    "persistent_preferences_unchanged": true,
+    "pstore_records_captured": 0,
+    "physical_acceptance": false,
+    "cause": "unknown; cumulative candidate also contains audio/CAMCC changes",
+    "delivery_hold_preserved": true
   }
 }
