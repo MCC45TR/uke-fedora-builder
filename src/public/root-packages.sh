@@ -63,6 +63,7 @@ public_root_exclusions() {
     local profile=$1 component
     case $profile in normal|unstable|el2-require) ;; *) return 1;; esac
     local excluded='kernel,kernel-core,kernel-modules*,*-debuginfo,*-debugsource,uke-local-touch-data,uke-video-firmware-local'
+    excluded+=',uke-libaccounts-glib,uke-libaccounts-glib-*'
     [[ $profile == unstable ]] || excluded+=',senemos-uke-linux-kernel-mainline-unstable*'
     if [[ $profile != el2-require ]]; then
         excluded+=',senemos-uke-linux-kernel-mainline-kvm*'
