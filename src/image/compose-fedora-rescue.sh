@@ -65,6 +65,10 @@ if [[ $expected_release != 7.4.5-senemos ]]; then
         fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
 fi
 bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz"     "$info" /job/artifacts/super-boots
+# shellcheck source=fastboot-singleboot-layout.sh
+# shellcheck disable=SC1091
+source "$repo/src/image/fastboot-singleboot-layout.sh"
+seed_format=$(fastboot_signed_super_format /job/artifacts/super-boots/super-profiles.json)
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
 mkdir "$work/repos" "$work/keydb-fedora"
@@ -161,7 +165,9 @@ maximum=$(jq -er .maximum_image_mib "$policy")
 ((image_mib <= maximum)) || fail 'populated rescue exceeds its bounded image policy'
 # This immutable public record survives filesystem growth and interrupted
 # metadata transitions. It grants no repair, key or resume authority.
-bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+minimum_super=6442450944
+if [[ $seed_format == esp ]]; then minimum_super=$(fastboot_esp_seed_bytes); fi
+bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" "$minimum_super" "$seed_format"
 image=$out/rescue.ext4
 chmod 0755 "$root"
 truncate -s "${image_mib}M" "$image"
@@ -185,9 +191,11 @@ sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescu
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
+    --arg seed_format "$seed_format" \
     --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
+      seed_layout_format:$seed_format,
       installed_rpm_bytes:$installed,original_fedora_userspace:true,signatures_verified:true,
       python_payload_audited:true,matching_kernel_payload_verified:true,ext4_readback_verified:true,
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,

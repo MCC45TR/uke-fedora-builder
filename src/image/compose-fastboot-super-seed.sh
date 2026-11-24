@@ -44,7 +44,8 @@ cmp "$expected" "$input/source-sha256.txt"
 # shellcheck disable=SC1091
 source "$repo/src/image/fastboot-singleboot-layout.sh"
 fastboot_rescue_kernel "$input/kernel-info.json"
-layout=$(fastboot_seed_layout "$bytes" "$minimum")
+format=$(jq -er '.seed_layout_format // "legacy"' "$composition")
+layout=$(fastboot_seed_layout "$bytes" "$minimum" "$format")
 layout_file=$(mktemp)
 trap 'unlink "$expected"; unlink "$layout_file"' EXIT
 jq -M . <<< "$layout" > "$layout_file"

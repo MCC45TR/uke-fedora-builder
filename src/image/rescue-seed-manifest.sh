@@ -1,7 +1,7 @@
 #!/usr/bin/bash
 # Host assembly only: record the original seed geometry inside the rescue root.
 set -Eeuo pipefail
-[[ $# == 4 && -d $1 && ! -L $1 && -f $3 && ! -L $3 ]]
+[[ ( $# == 4 || $# == 5 ) && -d $1 && ! -L $1 && -f $3 && ! -L $3 ]]
 root=$(realpath "$1");bytes=$2;info=$(realpath "$3");minimum=$4
 [[ $root != / && $bytes =~ ^[1-9][0-9]{0,10}$ ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
@@ -9,7 +9,7 @@ here=$(cd -- "$(dirname -- "$0")" && pwd)
 # shellcheck disable=SC1091
 source "$here/fastboot-singleboot-layout.sh"
 fastboot_rescue_kernel "$info"
-layout=$(fastboot_seed_layout "$bytes" "$minimum")
+layout=$(fastboot_seed_layout "$bytes" "$minimum" "${5:-legacy}")
 for path in usr usr/share usr/share/uke-rescue;do
  [[ ! -L $root/$path && ( ! -e $root/$path || -d $root/$path ) ]]
 done

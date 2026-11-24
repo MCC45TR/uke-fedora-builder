@@ -3,12 +3,17 @@
 set -Eeuo pipefail
 export LC_ALL=C
 metadata=
+super_bytes=4294967296
+minimum_super=' 0x100000000'
 vendor_boot=false
 if [[ ${1:-} == --vendor-boot ]]; then vendor_boot=true; shift; fi
 (( $# <= 1 ))
 if (( $# )); then
     [[ $# == 1 && -f $1 && $(stat -c %s "$1") -le 69632 ]]
     metadata=$(realpath "$1")
+    super_bytes=$(lpdump --json "$metadata" | jq -er '.block_devices[0].size|tonumber')
+    [[ $super_bytes == 4294967296 || $super_bytes == 6710886400 ]]
+    if [[ $super_bytes == 6710886400 ]]; then minimum_super=' 0x190000000'; fi
 fi
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d)
@@ -45,7 +50,11 @@ RULES
         printf '\xc2\xca\x00\x00\x01\x00\x00\x00\x10\x00\x00\x00\x78\x56\x34\x12'
         printf '\xc3\xca\x00\x00%b\x0c\x00\x00\x00' "$2"
     }
-    sparse_fixture '\x00\x00\x10\x00' '\xff\xff\x0f\x00' > super.img
+    if [[ $super_bytes == 6710886400 ]]; then
+        sparse_fixture '\x00\x00\x19\x00' '\xff\xff\x18\x00' > super.img
+    else
+        sparse_fixture '\x00\x00\x10\x00' '\xff\xff\x0f\x00' > super.img
+    fi
     sparse_fixture '\x00\x00\x20\x00' '\xff\xff\x1f\x00' > userdata.img
     if [[ -n $metadata ]]; then cp "$metadata" super_empty.img; fi
     zip -q "$work/fedora-fixture.zip" ./*
@@ -90,7 +99,7 @@ run_case() {
         accept)
             [[ $status == 0 ]]
             {
-                printf 'super 4294967296\nuserdata 8589934592\n'
+                printf 'super %s\nuserdata 8589934592\n' "$super_bytes"
                 if [[ $vendor_boot == true ]]; then printf 'vendor_boot_%s 4096\n' "$slot"; fi
                 printf '%s 4096\nboot_%s 4096\n' "$dtbo" "$slot"
             } | cmp - "$case_dir/accepted.txt"
@@ -118,7 +127,7 @@ run_case poco-512 a accept < "$work/vars.json"
 run_case pad-256 b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x220000000" |
     ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
 # Pad 7 128 GB reported userdata size, with a simulated minimum-size super.
-run_case pad-128-minimum b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x100000000" |
+run_case pad-128-minimum b accept < <(jq --arg bytes "$minimum_super" '."current-slot"="b" | ."partition-size:super"=$bytes |
     ."partition-size:userdata"=" 0x1A767FB000"' "$work/vars.json")
 # The observed bootloader on slot B reports DTBO through its unqualified alias.
 run_case slot-b-dtbo-alias b accept < <(jq '."current-slot"="b" | ."has-slot:dtbo"="no" |

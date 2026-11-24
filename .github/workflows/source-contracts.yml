@@ -195,7 +195,7 @@ jobs:
           job="$RUNNER_TEMP/uke-rescue-job"
           cache="$RUNNER_TEMP/uke-rescue-cache"
           mkdir -m700 "$job" "$cache"
-          (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 24*1024*1024 ))
+          (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 32*1024*1024 ))
           jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" '
             {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
           ' > "$job/request.json"
@@ -205,10 +205,14 @@ jobs:
             --mount "type=bind,source=$job,target=/job" \
             --mount "type=bind,source=$cache,target=/cache" \
             "$image" bash -Eeuo pipefail -c '
-              dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod android-tools dnf5-plugins
+              dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs dosfstools util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod android-tools dnf5-plugins
               : > /.uke-rescue-worker
               bash /builder/src/image/compose-fedora-rescue.sh
-              bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue 4294967296 /job/artifacts/super-seed
+              source /builder/src/image/fastboot-singleboot-layout.sh
+              format=$(fastboot_signed_super_format /job/artifacts/super-boots/super-profiles.json)
+              minimum=4294967296
+              if [[ $format == esp ]]; then minimum=$(fastboot_esp_seed_bytes); fi
+              bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue "$minimum" /job/artifacts/super-seed
               (cd /job/artifacts/super-seed; sha256sum -c --strict SHA256SUMS)
               (cd /job/artifacts/super-boots; sha256sum boot.img rescue-boot.img super-profiles.json > SHA256SUMS)
             '
