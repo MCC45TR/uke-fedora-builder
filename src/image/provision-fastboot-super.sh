@@ -6,7 +6,8 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 fail() { printf 'UKE_PROVISION_REJECTED: %s\n' "$*" >&2; exit 1; }
-[[ $# == 3 && $1 == --fresh-install && $(id -u) == 0 && -f $3 && ! -L $3 ]] || fail 'expected --fresh-install BLOCK_DEVICE SEED_LAYOUT_JSON as root'
+[[ ( $# == 3 || $# == 4 ) && $1 == --fresh-install && $(id -u) == 0 && -f $3 && ! -L $3 ]] ||
+    fail 'expected --fresh-install BLOCK_DEVICE SEED_LAYOUT_JSON [ALTERNATE_SEED_JSON] as root'
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 # shellcheck source=fastboot-singleboot-layout.sh
 # shellcheck disable=SC1091
@@ -58,19 +59,20 @@ snapshot() {
     truncate -s "$capacity" "$work/snapshot.raw"
 }
 snapshot
-TMPDIR="$work" bash "$here/plan-super-provision.sh" "$seed_file" "$work/snapshot.raw" > "$work/plan.json"
+TMPDIR="$work" bash "$here/plan-super-provision.sh" "$seed_file" "$work/snapshot.raw" ${4:+"$4"} > "$work/plan.json"
 action=$(jq -er .action "$work/plan.json")
 target=$(jq -c .target_layout "$work/plan.json")
+format=$(fastboot_super_format "$(jq -er .schema_version <<< "$target")")
 write_metadata() {
-    local phase=$1 plan group usable swap rescue
-    plan=$(fastboot_super_layout "$capacity" "$phase")
+    local phase=$1 plan group usable
+    local -a partitions
+    plan=$(fastboot_super_layout "$capacity" "$phase" "$format")
     group=$(jq -er .group.name <<< "$plan")
     usable=$(jq -er .usable_payload_bytes <<< "$plan")
-    swap=$(jq -er '.partitions[0].bytes' <<< "$plan")
-    rescue=$(jq -er '.partitions[1].bytes' <<< "$plan")
+    mapfile -t partitions < <(fastboot_super_partition_args <<< "$plan")
     lpmake --device-size "$capacity" --super-name super --alignment 1048576 \
         --metadata-size 65536 --metadata-slots 3 --group "$group:$usable" \
-        --partition "system_b:none:$rescue:$group" --partition "system_a:none:$swap:$group" \
+        "${partitions[@]}" \
         --output "$work/metadata-$phase.img" > "$work/lpmake.log" 2>&1
     [[ $(stat -c %s "$work/metadata-$phase.img") -le 1048576 ]]
     [[ $(blockdev --getro /proc/self/fd/4) == 0 ]] || fail 'super became read-only before the metadata commit'
@@ -117,6 +119,15 @@ if [[ $action != verify-ready ]]; then
         [[ $(lsblk -dnro MAJ:MIN "$path") != "$devno" ]] || fail 'super is active swap'
     done < /proc/swaps
     if [[ $action == grow-fresh-seed ]]; then
+        if [[ $format == esp ]]; then
+            IFS=$'\t' read -r esp_start esp_size < <(
+                jq -er '.partitions[] | select(.name=="esp") | [.start_byte,.bytes] | @tsv' <<< "$target"
+            )
+            blkid -p -O "$esp_start" -S "$esp_size" -o export /proc/self/fd/3 > "$work/esp.txt"
+            grep -Fxq 'LABEL=FEDORA_ESP' "$work/esp.txt" &&
+                grep -Fxq 'TYPE=vfat' "$work/esp.txt" &&
+                grep -Fxq 'VERSION=FAT32' "$work/esp.txt" || fail 'ESP payload identity differs'
+        fi
         create_map rescue 1 ro
         rescue=/dev/mapper/uke-super-grow-rescue
         [[ $(blkid -p -s TYPE -o value "$rescue") == ext4 && $(blkid -p -s LABEL -o value "$rescue") == FEDORA_RESCUE ]] || fail 'fresh rescue identity differs'

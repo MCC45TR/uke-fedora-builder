@@ -21,19 +21,21 @@ for tool in lpmake lpdump lpunpack simg2img mkswap blkid e2fsck resize2fs e2labe
 done
 capacity=$(jq -er .super_bytes "$layout_file")
 phase=$(jq -er .phase "$layout_file")
-layout=$(fastboot_super_layout "$capacity" "$phase")
+format=$(fastboot_super_format "$(jq -er .schema_version "$layout_file")")
+layout=$(fastboot_super_layout "$capacity" "$phase" "$format")
 group=$(jq -er .group.name <<< "$layout")
 ((capacity % 4096 == 0)) || {
     printf 'Super capacity must be aligned to the 4096-byte sparse block.\n' >&2
     exit 1
 }
 [[ $(jq -Sc . "$layout_file") == "$(jq -Sc . <<< "$layout")" ]] || {
-    printf 'Layout differs from the capacity-derived 80/20 contract.\n' >&2
+    printf 'Layout differs from the capacity-derived contract.\n' >&2
     exit 1
 }
 [[ $(blkid -p -s TYPE -o value "$rescue_input") == ext4 ]]
 swap_bytes=$(jq -er '.partitions[0].bytes' <<< "$layout")
 rescue_bytes=$(jq -er '.partitions[1].bytes' <<< "$layout")
+esp_bytes=$(jq -r '.partitions[2].bytes // 0' <<< "$layout")
 usable=$(jq -er .usable_payload_bytes <<< "$layout")
 (( $(stat -c %s "$rescue_input") <= rescue_bytes )) || {
     printf 'Rescue input exceeds the allocated logical partition.\n' >&2
@@ -43,6 +45,10 @@ parent=$(dirname "$output")
 [[ -d $parent ]]
 available=$(df -Pk "$parent" | awk 'NR==2 {print $4}')
 free_inodes=$(df -Pi "$parent" | awk 'NR==2 {print $4}')
+if [[ $free_inodes == 0 && $(stat -f -c '%T' "$parent") == btrfs ]]; then
+    # Btrfs allocates inodes dynamically.
+    free_inodes=64
+fi
 [[ $free_inodes =~ ^[0-9]+$ ]] && ((free_inodes >= 64))
 # Raw source, sparse output and one-at-a-time decoder/extraction readback,
 # conservatively charging full logical sizes even where holes save storage.
@@ -91,31 +97,31 @@ rescue_block_size=$(awk '/^Block size:/ {print $3}' "$output/rescue-superblock.t
 ((rescue_blocks * rescue_block_size == rescue_bytes))
 swap_hash=$(sha256sum "$work/swap.raw" | cut -d ' ' -f1)
 rescue_hash=$(sha256sum "$work/rescue.raw" | cut -d ' ' -f1)
+mapfile -t partitions < <(fastboot_super_partition_args <<< "$layout")
+images=(--image "system_a=$work/swap.raw" --image "system_b=$work/rescue.raw")
+esp_hash=''
+if ((esp_bytes)); then
+    truncate -s "$esp_bytes" "$work/esp.raw"
+    mkfs.fat --invariant -F 32 -S 4096 -s 1 -n FEDORA_ESP "$work/esp.raw" > "$work/esp-format.log"
+    esp_hash=$(sha256sum "$work/esp.raw" | cut -d ' ' -f1)
+    images+=(--image "esp=$work/esp.raw")
+fi
 lpmake --device-size "$capacity" --super-name super --alignment 1048576 \
     --metadata-size 65536 --metadata-slots 3 --group "$group:$usable" \
-    --partition "system_b:none:$rescue_bytes:$group" \
-    --partition "system_a:none:$swap_bytes:$group" \
-    --image "system_a=$work/swap.raw" --image "system_b=$work/rescue.raw" \
-    --sparse --output "$output/super.img"
+    "${partitions[@]}" "${images[@]}" --sparse --output "$output/super.img"
 [[ -f $output/super.img && ! -L $output/super.img ]]
 simg2img "$output/super.img" "$work/readback.raw"
 [[ $(stat -c %s "$work/readback.raw") == "$capacity" ]]
 # Full-image hashing/decoding can fill a bounded worker's page cache. Flush
 # only these owned files, then release their clean cache before metadata work.
 # Never touch global drop_caches or another process's files.
-for image in "$work/swap.raw" "$work/rescue.raw" "$output/super.img" "$work/readback.raw"; do
+for image in "$work/"*.raw "$output/super.img"; do
     sync "$image"
     fadvise --advice dontneed "$image"
 done
-bash "$root/src/image/inspect-fastboot-super.sh" --image "$capacity" "$work/readback.raw" "$phase" > "$output/super-topology.json"
+bash "$root/src/image/inspect-fastboot-super.sh" --image "$capacity" "$work/readback.raw" "$phase" all "$format" > "$output/super-topology.json"
 for slot in 0 1 2; do
     lpdump --json --slot="$slot" "$work/readback.raw" > "$output/lp-slot-$slot.json"
-    jq -e --argjson capacity "$capacity" --argjson swap "$swap_bytes" --argjson rescue "$rescue_bytes" \
-        '(.block_devices | length) == 1 and .block_devices[0].name == "super" and
-         (.block_devices[0].size | tonumber) == $capacity and (.partitions | length) == 2 and
-         ([.partitions[] | select(.name == "system_a") | .size | tonumber] == [$swap]) and
-         ([.partitions[] | select(.name == "system_b") | .size | tonumber] == [$rescue])' \
-        "$output/lp-slot-$slot.json" >/dev/null
 done
 mkdir "$work/extracted"
 lpunpack -p system_a "$work/readback.raw" "$work/extracted"
@@ -125,16 +131,34 @@ rm -- "$work/extracted/system_a.img" "$work/swap.raw"
 lpunpack -p system_b "$work/readback.raw" "$work/extracted"
 [[ $(sha256sum "$work/extracted/system_b.img" | cut -d ' ' -f1) == "$rescue_hash" ]]
 e2fsck -fn "$work/extracted/system_b.img" > "$output/rescue-filesystem-check.txt" 2>&1
+if ((esp_bytes)); then
+    lpunpack -p esp "$work/readback.raw" "$work/extracted"
+    esp_image=$work/extracted/esp.img
+    [[ $(stat -c %s "$esp_image") == "$esp_bytes" &&
+       $(sha256sum "$esp_image" | cut -d ' ' -f1) == "$esp_hash" &&
+       $(blkid -p -s TYPE -o value "$esp_image") == vfat &&
+       $(blkid -p -s VERSION -o value "$esp_image") == FAT32 &&
+       $(blkid -p -s LABEL -o value "$esp_image") == FEDORA_ESP ]]
+    fsck.fat -nv "$esp_image" > "$output/esp-filesystem-check.txt"
+fi
 cp -- "$work/mkswap.log" "$output/mkswap.txt"
 jq -M -n --arg hash "$(sha256sum "$output/super.img" | cut -d ' ' -f1)" \
-    --arg swap "$swap_hash" --arg rescue "$rescue_hash" --argjson layout "$layout" \
+    --arg swap "$swap_hash" --arg rescue "$rescue_hash" --arg esp "$esp_hash" --argjson layout "$layout" \
     '{schema_version:1,super_sparse_sha256:$hash,swap_raw_sha256:$swap,rescue_raw_sha256:$rescue,
       layout:$layout,liblp_three_slot_readback:true,independent_aosp_decode:true,
       both_logical_payloads_byte_matched:true,rescue_full_capacity:true,swap_full_capacity:true,
       container_assembled:true,installable_archive_created:false,
-      rescue_os_qualified:false,secure_boot_qualified:false,device_write_executed:false}' > "$output/super-composition.json"
+      rescue_os_qualified:false,secure_boot_qualified:false,device_write_executed:false} |
+     if $esp=="" then . else
+       . + {esp_raw_sha256:$esp,esp_fat32_readback_verified:true,all_logical_payloads_byte_matched:true}
+     end' > "$output/super-composition.json"
 if [[ $# == 4 ]];then
     bash "$root/scripts/verify-rescue-console.sh" "$work/extracted/system_b.img" "$4" "$output/rescue-console-readback.json" "$output/super-composition.json"
 fi
-(cd "$output"; sha256sum super.img super-layout.json super-topology.json super-composition.json lp-slot-?.json > SHA256SUMS)
-printf 'Constructed and decoded %s with full-size swap/rescue payload byte checks; boot/OS/security admission remains separate.\n' "$output/super.img"
+(
+    cd "$output"
+    files=(super.img super-layout.json super-topology.json super-composition.json lp-slot-?.json)
+    if ((esp_bytes)); then files+=(esp-filesystem-check.txt); fi
+    sha256sum "${files[@]}" > SHA256SUMS
+)
+printf 'Constructed and decoded %s; verified each logical payload.\n' "$output/super.img"

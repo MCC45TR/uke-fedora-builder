@@ -31,12 +31,13 @@ work=$(mktemp -d "$runtime/check.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 # A public immutable geometry, never a key-release or metadata-authenticity proof.
 fastboot_super_layout 4294967296 seed > "$work/seed.json"
-bash "$here/provision-fastboot-super.sh" --fresh-install /proc/self/fd/3 "$work/seed.json" > "$work/provision.json"
+fastboot_super_layout "$(fastboot_esp_seed_bytes)" seed esp > "$work/esp-seed.json"
+bash "$here/provision-fastboot-super.sh" --fresh-install /proc/self/fd/3 "$work/seed.json" "$work/esp-seed.json" > "$work/provision.json"
 jq -e '.all_metadata_views_ready and (.userdata_modified|not) and (.gpt_modified|not)' "$work/provision.json" >/dev/null
 if [[ $mode == rescue ]];then
     bash "$here/map-fastboot-rescue.sh" /proc/self/fd/3 > "$work/rescue.json"
     jq -e '.readonly_linear_mapping and .three_slot_topology_verified and .ext4_label_and_full_capacity_verified' "$work/rescue.json" >/dev/null
     echo 'UKE_EARLY_RESCUE_READY: unique physical super; read-only EXT4 mapper; resume disabled'
 else
-    echo 'UKE_EARLY_SUPER_READY: 80 percent swap and 20 percent rescue; userdata unchanged; swap activation is separate'
+echo 'UKE_EARLY_SUPER_READY: logical layout verified; swap activation is separate'
 fi

@@ -12,15 +12,15 @@ work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
 fastboot_super_layout 4294967296 seed > "$work/seed.json"
 make_phase() {
-    local capacity=$1 phase=$2 output=$3 plan group swap rescue usable
-    plan=$(fastboot_super_layout "$capacity" "$phase")
+    local capacity=$1 phase=$2 output=$3 format=${4:-legacy} plan group usable
+    local -a partitions
+    plan=$(fastboot_super_layout "$capacity" "$phase" "$format")
     group=$(jq -er .group.name <<< "$plan")
-    swap=$(jq -er '.partitions[0].bytes' <<< "$plan")
-    rescue=$(jq -er '.partitions[1].bytes' <<< "$plan")
     usable=$(jq -er .usable_payload_bytes <<< "$plan")
+    mapfile -t partitions < <(fastboot_super_partition_args <<< "$plan")
     lpmake --device-size "$capacity" --super-name super --alignment 1048576 \
         --metadata-size 65536 --metadata-slots 3 --group "$group:$usable" \
-        --partition "system_b:none:$rescue:$group" --partition "system_a:none:$swap:$group" \
+        "${partitions[@]}" \
         --output "$work/metadata.img" > /dev/null 2> "$work/tool.log"
     truncate -s 8589934592 "$output"
     lpflash "$output" "$work/metadata.img" > /dev/null 2> "$work/tool.log"
@@ -74,4 +74,31 @@ lpflash "$work/foreign.raw" "$work/metadata.img" >/dev/null 2> "$work/tool.log"
 copy_slot "$work/foreign.raw" "$work/damaged.raw" 2
 reject "$work/damaged.raw"
 grep -q 'foreign valid layout' "$work/refused.log"
+esp_seed=$(fastboot_esp_seed_bytes)
+fastboot_seed_layout 536870912 "$esp_seed" esp > "$work/esp-seed.json"
+if fastboot_seed_layout 536870913 "$esp_seed" esp >/dev/null; then exit 1; fi
+if fastboot_super_layout 4294967296 seed esp >/dev/null; then exit 1; fi
+make_phase "$esp_seed" seed "$work/esp-initial.raw" esp
+make_phase 8589934592 growing "$work/esp-growing.raw" esp
+make_phase 8589934592 ready "$work/esp-ready.raw" esp
+check_esp() {
+    TMPDIR="$work" bash "$planner" "$work/seed.json" "$1" "$work/esp-seed.json" > "$work/esp-result.json"
+    jq -e --arg action "$2" --argjson legacy "$(fastboot_super_layout 8589934592)" '
+      .action==$action and .target_layout.schema_version==4 and
+      .target_layout.partitions[0]==$legacy.partitions[0] and
+      .seed_layout.partitions[1].start_byte==.target_layout.partitions[1].start_byte and
+      .target_layout.partitions[1].bytes+805306368==$legacy.partitions[1].bytes and
+      .seed_layout.partitions[2]==.target_layout.partitions[2] and
+      .target_layout.partitions[2].bytes==805306368 and (.device_write_executed|not)' "$work/esp-result.json" >/dev/null
+}
+check_esp "$work/esp-initial.raw" grow-fresh-seed
+copy_slot "$work/esp-growing.raw" "$work/esp-initial.raw" 2
+check_esp "$work/esp-initial.raw" grow-fresh-seed
+copy_slot "$work/esp-ready.raw" "$work/esp-growing.raw" 0
+check_esp "$work/esp-growing.raw" finish-ready-metadata
+check_esp "$work/esp-ready.raw" verify-ready
+reject "$work/esp-ready.raw"
+copy_slot "$work/ready.raw" "$work/esp-ready.raw" 2
+if check_esp "$work/esp-ready.raw" verify-ready 2> "$work/refused.log"; then exit 1; fi
+grep -q 'conflicting layout formats' "$work/refused.log"
 printf 'Original-tool seed growth, mixed-phase restart, ready-only metadata completion, corrupt-copy and previous/foreign-installation refusals passed.\n'
