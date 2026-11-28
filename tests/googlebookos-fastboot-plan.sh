@@ -43,15 +43,15 @@ while IFS=$'\t' read -r target bytes; do
     mv "$work/next.json" "$work/vars.json"
 done < <(jq -r '.partitions|to_entries[]|[.key,.value]|@tsv' "$work/geometry.json")
 
-run_case() {
-    local result=$1 port status=0
+start_peer() {
+    local options=${1:-}
     case_dir=$(mktemp -d "$work/case.XXXXXXXX")
     cp "$work/allowed.json" "$case_dir/allowed.json"
     cat > "$case_dir/vars.json"
     : > "$case_dir/commands.txt"
     for _ in {1..10}; do
         port=$((30000 + RANDOM % 20000))
-        socat -T8 "TCP4-LISTEN:$port,bind=127.0.0.1,nodelay" \
+        socat -T8 "TCP4-LISTEN:$port,bind=127.0.0.1,nodelay$options" \
             "EXEC:bash $root/tests/fastboot-tcp-peer.sh $case_dir" > "$case_dir/server.log" 2>&1 &
         server=$!
         sleep 0.1
@@ -60,11 +60,20 @@ run_case() {
         server=''
     done
     [[ -n $server ]]
-    timeout --kill-after=2s 15s fastboot -s "tcp:127.0.0.1:$port" update "$archive" \
-        > "$case_dir/client.log" 2>&1 || status=$?
+}
+
+stop_peer() {
     kill "$server" 2>/dev/null || :
     wait "$server" 2>/dev/null || :
     server=''
+}
+
+run_case() {
+    local result=$1 port status=0
+    start_peer
+    timeout --kill-after=2s 15s fastboot -s "tcp:127.0.0.1:$port" update "$archive" \
+        > "$case_dir/client.log" 2>&1 || status=$?
+    stop_peer
     if [[ $result == success ]]; then
         [[ $status == 0 ]]
         sed -n 's/^flash://p' "$case_dir/commands.txt" | cmp - "$work/expected.txt"
@@ -112,4 +121,31 @@ run_case success < <(jq '."current-slot"="b"' "$work/replacement-vars.json")
 run_case refused < <(jq 'del(."partition-size:metadata")' "$work/replacement-vars.json")
 run_case refused < <(jq '."partition-size:userdata"="0x4000000000"' "$work/replacement-vars.json")
 run_case refused < <(jq '."snapshot-update-status"="merging"' "$work/replacement-vars.json")
+
+measure_case() {
+    local expected=$1 port status=0
+    start_peer ',reuseaddr,fork'
+    bash "$root/src/device/measure-googlebookos-fastboot.sh" "tcp:127.0.0.1:$port" \
+        > "$case_dir/geometry.json" 2> "$case_dir/client.log" || status=$?
+    stop_peer
+    ! grep -qv '^getvar:' "$case_dir/commands.txt"
+    if [[ $expected == success ]]; then
+        [[ $status == 0 ]]
+        jq -e --slurpfile expected "$work/replacement-geometry.json" '
+            .source=="bootloader-fastboot" and .product=="uke" and .current_slot=="b" and
+            .partitions==$expected[0].partitions and (has("serial")|not)' "$case_dir/geometry.json" >/dev/null
+        [[ $(grep -c '^getvar:partition-size:' "$case_dir/commands.txt") == 13 ]]
+        bash "$root/src/image/googlebookos-fastboot-plan.sh" --replace-fedora "$case_dir/geometry.json" "$case_dir/plan"
+        cmp "$work/replacement/android-info.txt" "$case_dir/plan/android-info.txt"
+    else
+        [[ $status == 1 && ! -s $case_dir/geometry.json ]]
+    fi
+}
+jq '. + {unlocked:"yes","current-slot":"b","partition-size:userdata":"0x00000073D7700000"}' \
+    "$work/replacement-vars.json" > "$work/measurement-vars.json"
+measure_case success < "$work/measurement-vars.json"
+measure_case refused < <(jq 'del(."partition-size:metadata")' "$work/measurement-vars.json")
+measure_case refused < <(jq '."partition-size:metadata"="0x1000001"' "$work/measurement-vars.json")
+measure_case refused < <(jq '."unlocked"="no"' "$work/measurement-vars.json")
+measure_case refused < <(jq '."snapshot-update-status"="merging"' "$work/measurement-vars.json")
 printf 'GooglebookOS physical plan accepted by fastboot for both mock slots. Capacity and snapshot refusals precede writes.\n'

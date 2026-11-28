@@ -17,16 +17,11 @@ geometry=$(realpath -e -- "$1")
 output=$(realpath -m -- "$2")
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 source "$root/fastboot-requirements.sh"
+source "$root/../device/googlebookos-fastboot-partitions.sh"
 
-# The GooglebookOS boot cohort has an independent init_boot image.
-# Generate physical destinations explicitly so the current slot is immaterial.
-slots=(vendor_boot init_boot dtbo boot vbmeta)
-destinations=(super)
-for part in "${slots[@]}"; do
-    destinations+=("${part}_a" "${part}_b")
-done
+destinations=("${googlebookos_boot_destinations[@]}")
 if [[ $replace_fedora == true ]]; then
-    destinations+=(metadata userdata)
+    destinations+=("${googlebookos_data_destinations[@]}")
 fi
 partition_names=$(printf '%s\n' "${destinations[@]}" | jq -R . | jq -s .)
 work=$(mktemp -d -- "${output%/*}/.gbos-fastboot-plan.XXXXXXXX")

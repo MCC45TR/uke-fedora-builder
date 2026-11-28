@@ -64,8 +64,14 @@ the installation and encryption policy for the target device.
 
 ## Build the Fedora replacement archive
 
-Record the fitted `metadata` and `userdata` sizes in the same geometry
-JSON. The replacement archive admits the measured sizes at Fastboot
+Measure the fitted partitions in bootloader Fastboot mode. The report
+includes `metadata` and `userdata` and omits the device serial.
+
+```sh
+bash src/device/measure-googlebookos-fastboot.sh "$serial" > "$geometry"
+```
+
+The replacement archive admits the measured sizes at Fastboot
 preflight and writes both boot cohorts, `super`, `metadata` and
 `userdata`. The last two writes install a new ext4 metadata image and a
 blank userdata header. The Android fstab keeps metadata encryption and
