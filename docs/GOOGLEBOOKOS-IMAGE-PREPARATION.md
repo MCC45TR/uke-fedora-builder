@@ -61,3 +61,32 @@ cohort and super payload. Userdata and metadata provisioning depend on
 the installation and encryption policy for the target device.
 
 [Android dynamic partition layout](https://source.android.com/docs/core/ota/dynamic_partitions/implement)
+
+## Build the Fedora replacement archive
+
+Record the fitted `metadata` and `userdata` sizes in the same geometry
+JSON. The replacement archive admits the measured sizes at Fastboot
+preflight and writes both boot cohorts, `super`, `metadata` and
+`userdata`. The last two writes install a new ext4 metadata image and a
+blank userdata header. The Android fstab keeps metadata encryption and
+file-based encryption enabled so vold can create `/data` on first boot.
+
+Build the Uke vendor filesystem with the filtered mount table. The
+generator keeps Android's logical, boot, metadata and data entries.
+Qualify fitted firmware providers before introducing their mount rules.
+
+```sh
+bash src/device/googlebookos-uke-vendor-fstab.sh "$reference_fstab" > "$uke_fstab"
+bash src/image/package-googlebookos-replacement.sh "$geometry" "$boot" "$logical" \
+  "$signing_key" "$rollback_index" "$reserve" "$archive"
+```
+
+The packager reads the actual EROFS `/etc/fstab.android-desktop` with
+`dump.erofs`, requires the Uke mount contract, verifies the signed AVB
+cohort and writes one ZIP64-compatible Fastboot archive. It also uses
+`mke2fs`, `e2fsck`, `zip` and `unzip` on the host.
+
+The replacement destroys the installed Fedora root and its rescue in
+`super`. Retain a verified Fedora restoration archive and any files to
+keep before the installation. Use the tablet's unlocked bootloader mode
+with `fastboot update` after qualifying the boot and data path on Uke.

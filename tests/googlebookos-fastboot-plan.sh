@@ -31,7 +31,8 @@ for part in super boot init_boot vendor_boot dtbo vbmeta; do
     printf '%s synthetic fixture\n' "$part" > "$work/plan/$part.img"
     truncate -s4096 "$work/plan/$part.img"
 done
-(cd "$work/plan"; zip -q "$work/synthetic.zip" android-info.txt fastboot-info.txt ./*.img)
+archive=$work/synthetic.zip
+(cd "$work/plan"; zip -q "$archive" android-info.txt fastboot-info.txt ./*.img)
 jq -n '{product:"uke","is-userspace":"no","slot-count":"2","current-slot":"a",
     "version-bootloader":"synthetic","version-baseband":"synthetic",serialno:"SYNTHETIC",
     "snapshot-update-status":"none","max-download-size":"0x00100000"}' > "$work/vars.json"
@@ -59,7 +60,7 @@ run_case() {
         server=''
     done
     [[ -n $server ]]
-    timeout --kill-after=2s 15s fastboot -s "tcp:127.0.0.1:$port" update "$work/synthetic.zip" \
+    timeout --kill-after=2s 15s fastboot -s "tcp:127.0.0.1:$port" update "$archive" \
         > "$case_dir/client.log" 2>&1 || status=$?
     kill "$server" 2>/dev/null || :
     wait "$server" 2>/dev/null || :
@@ -79,4 +80,36 @@ run_case success < "$work/vars.json"
 run_case success < <(jq '."current-slot"="b"' "$work/vars.json")
 run_case refused < <(jq '."partition-size:init_boot_b"="0x00100000"' "$work/vars.json")
 run_case refused < <(jq '."snapshot-update-status"="merging"' "$work/vars.json")
+
+jq '.partitions += {metadata:16777216,userdata:497535680512}' "$work/geometry.json" > "$work/replacement-geometry.json"
+if bash "$root/src/image/googlebookos-fastboot-plan.sh" --replace-fedora "$work/geometry.json" "$work/invalid-plan"; then
+    exit 1
+fi
+[[ ! -e $work/invalid-plan ]]
+bash "$root/src/image/googlebookos-fastboot-plan.sh" --replace-fedora "$work/replacement-geometry.json" "$work/replacement"
+jq -e '.install_mode == "replace_fedora" and .userdata_policy == "fresh_encrypted_format" and
+    .metadata_policy == "fresh_ext4"' "$work/replacement/fastboot-plan.json" >/dev/null
+jq '.ordered_flash_destinations' "$work/replacement/fastboot-plan.json" > "$work/allowed.json"
+printf '%s\n' metadata userdata >> "$work/expected.txt"
+jq -r '.[]' "$work/allowed.json" | cmp - "$work/expected.txt"
+bash "$root/src/image/build-googlebookos-replacement-data.sh" "$work/replacement-geometry.json" "$work/data"
+(cd -- "$work/data"; sha256sum -c --strict SHA256SUMS)
+[[ $(stat -c %s "$work/data/metadata.img") == 16777216 ]]
+[[ $(stat -c %s "$work/data/userdata.img") == 1048576 ]]
+cmp -n 1048576 -- "$work/data/userdata.img" /dev/zero
+
+# The loopback peer admits one MiB per download. Check the large metadata
+# filesystem above and use a small protocol fixture for that command here.
+cp -- "$work/plan/"*.img "$work/data/userdata.img" "$work/replacement/"
+truncate -s 4096 "$work/replacement/metadata.img"
+archive=$work/replacement.zip
+(cd "$work/replacement"; zip -q "$archive" android-info.txt fastboot-info.txt ./*.img)
+jq '. + {"partition-size:metadata":"0x1000000","partition-size:userdata":"0x73d7700000",
+    "has-slot:metadata":"no","has-slot:userdata":"no","is-logical:metadata":"no","is-logical:userdata":"no"}' \
+    "$work/vars.json" > "$work/replacement-vars.json"
+run_case success < "$work/replacement-vars.json"
+run_case success < <(jq '."current-slot"="b"' "$work/replacement-vars.json")
+run_case refused < <(jq 'del(."partition-size:metadata")' "$work/replacement-vars.json")
+run_case refused < <(jq '."partition-size:userdata"="0x4000000000"' "$work/replacement-vars.json")
+run_case refused < <(jq '."snapshot-update-status"="merging"' "$work/replacement-vars.json")
 printf 'GooglebookOS physical plan accepted by fastboot for both mock slots. Capacity and snapshot refusals precede writes.\n'
