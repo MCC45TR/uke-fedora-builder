@@ -5,7 +5,7 @@
 // The stock client takes ownership of the returned object. The native Mink
 // client holds its own reference to the QTEE context after registration.
 extern "C" __attribute__((visibility("default")))
-int TZCom_getClientEnvObject(Object *output)
+int UkeTz_getClientEnvObject(Object *output)
 {
     if (!output)
         return Object_ERROR_INVALID;

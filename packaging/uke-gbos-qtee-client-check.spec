@@ -1,5 +1,5 @@
 Name:           uke-gbos-qtee-client-check
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        AArch64 checks for the GooglebookOS QTEE client entry point
 License:        MIT AND BSD-3-Clause
@@ -20,20 +20,20 @@ root reference handling under a deterministic transport fixture.
 
 %build
 %{__cxx} %{build_cxxflags} -std=c++20 -isystem include -Wall -Wextra -Werror \
-    -fPIC -fvisibility=hidden -shared -o libuke-qtee-client.so qtee-client.cpp
+    -fPIC -fvisibility=hidden -shared -o libukeqtee-client.so qtee-client.cpp
 %{__cxx} %{build_cxxflags} -std=c++20 -isystem include -Wall -Wextra -Werror \
     -UNDEBUG -Wl,--export-dynamic -L. -o qtee-client-test googlebookos-qtee-client.cpp \
-    -luke-qtee-client
+    -lukeqtee-client
 
 %check
-readelf -h libuke-qtee-client.so | grep -Eq 'Machine:[[:space:]]+AArch64'
-test "$(nm -D --defined-only libuke-qtee-client.so | awk '$2 == "T" {print $3}')" = TZCom_getClientEnvObject
+readelf -h libukeqtee-client.so | grep -Eq 'Machine:[[:space:]]+AArch64'
+test "$(nm -D --defined-only libukeqtee-client.so | awk '$2 == "T" {print $3}')" = UkeTz_getClientEnvObject
 LD_LIBRARY_PATH=. ./qtee-client-test
 
 %install
 install -d %{buildroot}%{_datadir}/%{name}
 install -pm644 minkipc-source.sha256 %{buildroot}%{_datadir}/%{name}/
-printf 'AArch64 Mink Object ABI and six TZCom client ownership cases passed.\n' \
+printf 'AArch64 Mink Object ABI and six QTEE client ownership cases passed.\n' \
     > %{buildroot}%{_datadir}/%{name}/validation.txt
 
 %files

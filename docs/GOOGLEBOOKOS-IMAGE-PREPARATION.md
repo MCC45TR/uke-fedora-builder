@@ -28,6 +28,33 @@ test with SurfaceFlinger and an actual display.
 [AOSP DRM Composer3](https://android.googlesource.com/platform/external/drm_hwcomposer/+/refs/tags/android-vts-17.0_r1/Android.bp)
 [AOSP MSM minigbm](https://android.googlesource.com/platform/external/minigbm/+/refs/tags/android-vts-17.0_r1/Android.bp)
 
+## Stage the native QTEE client for KeyMint
+
+Build `src/device/googlebookos/keymint/qtee-client.cpp` for AArch64 Android
+as `libukeqtee-client.so`. Give it that SONAME and link it against
+Qualcomm's native `libminkadaptor.so`. Keep the stock `libminkdescriptor.so`
+as a dependency with `--no-as-needed` for the original retry provider.
+Include their dependencies in the Uke vendor link namespace. Use the
+security libraries extracted from the same verified Uke vendor cohort.
+The client uses the Android service's credentials when registering with
+the fitted QTEE.
+
+```sh
+bash src/device/googlebookos/keymint/stage-qtee-client.sh \
+  "$stock_deviceutils" "$verified_deviceutils_sha256" "$android_qtee_client" "$keymint_output"
+```
+
+The staging command needs host binutils. It prepares the two libraries
+for `vendor/lib64`. The staged stock consumer uses the native client
+symbol for registration and keeps its original Mink retry provider. The
+command verifies two equal-length strings in the ELF dynamic string table,
+the stock hash, the symbol slots, the code, and the segment and note
+layout. Qualify the Android linker namespace, SELinux device access,
+KeyMint registration and encrypted data before selecting the staged pair
+in a device image. QSEECom DMA-BUF transport has its own qualification.
+
+[Qualcomm MinkIPC](https://github.com/qualcomm/minkipc/tree/5d4e5e4186505a3228c2c0ea20cbef11bbba8171)
+
 ## Assemble the boot cohort
 
 The geometry JSON contains `product: "uke"` and a `partitions` object.

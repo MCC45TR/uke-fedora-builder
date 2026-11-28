@@ -4,7 +4,7 @@
 
 #include <cassert>
 
-extern "C" int TZCom_getClientEnvObject(Object *output);
+extern "C" int UkeTz_getClientEnvObject(Object *output);
 
 static_assert(sizeof(Object) == 16);
 static_assert(offsetof(Object, context) == 8);
@@ -68,11 +68,11 @@ int main()
 {
     Object output = Object_NULL;
     reset();
-    assert(TZCom_getClientEnvObject(nullptr) == Object_ERROR_INVALID);
+    assert(UkeTz_getClientEnvObject(nullptr) == Object_ERROR_INVALID);
     assert(root_calls == 0);
 
     reset();
-    assert(TZCom_getClientEnvObject(&output) == Object_OK);
+    assert(UkeTz_getClientEnvObject(&output) == Object_OK);
     assert(output.context == &client_endpoint);
     assert(root_calls == 1 && root_endpoint.releases == 1);
     assert(client_calls == 1 && client_endpoint.releases == 0);
@@ -81,23 +81,23 @@ int main()
 
     reset();
     root_status = Object_ERROR;
-    assert(TZCom_getClientEnvObject(&output) == -1);
+    assert(UkeTz_getClientEnvObject(&output) == -1);
     assert(Object_isNull(output) && client_calls == 0);
     assert(root_endpoint.releases == 1);
 
     reset();
     provide_root = false;
-    assert(TZCom_getClientEnvObject(&output) == -1);
+    assert(UkeTz_getClientEnvObject(&output) == -1);
     assert(Object_isNull(output) && client_calls == 0);
 
     reset();
     client_status = Object_ERROR_INVALID;
-    assert(TZCom_getClientEnvObject(&output) == Object_ERROR_INVALID);
+    assert(UkeTz_getClientEnvObject(&output) == Object_ERROR_INVALID);
     assert(Object_isNull(output) && root_endpoint.releases == 1);
     assert(client_endpoint.releases == 1);
 
     reset();
     provide_client = false;
-    assert(TZCom_getClientEnvObject(&output) == Object_ERROR_BADOBJ);
+    assert(UkeTz_getClientEnvObject(&output) == Object_ERROR_BADOBJ);
     assert(Object_isNull(output) && root_endpoint.releases == 1);
 }
