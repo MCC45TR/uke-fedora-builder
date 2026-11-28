@@ -29,3 +29,6 @@ symbols/CRCs and missing tables while allowing module-only export changes.
 
 See [Core image construction](IMAGES.md) for the locked runtime closure,
 ESP32 debug profile, local filesystem checks and unresolved device release gates.
+
+The [GooglebookOS image guide](GOOGLEBOOKOS-IMAGE-PREPARATION.md) covers
+the host assembly of an A/B cohort from the optional Senemos profile.

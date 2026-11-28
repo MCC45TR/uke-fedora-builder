@@ -12,6 +12,10 @@ Record bytes for `super` and both slots of `boot`, `init_boot`,
 `vendor_boot`, `dtbo` and `vbmeta` from the target geometry. Supply the
 required snapshot reserve in bytes as a 4 KiB multiple.
 
+Use the host's AOSP partition and AVB tools `lpmake`, `lpdump`,
+`lpunpack`, `simg2img` and `avbtool`, along with Bash and jq. The
+Fastboot parser test uses the host Fastboot client and a loopback peer.
+
 ```sh
 bash src/image/build-googlebookos-super.sh "$geometry" "$logical" "$reserve" "$super_output"
 bash src/image/build-googlebookos-vbmeta.sh "$geometry" "$boot" "$logical" \
