@@ -382,12 +382,12 @@ done <<< "$components"
 if [[ $partition == userdata ]]; then
     local_rpms+=("/job/artifacts/kernel/$base-singleboot-$rpm_release$dist.aarch64.rpm")
 fi
+# shellcheck source=root-kernel-signatures.sh
+# shellcheck disable=SC1091
+source /builder/src/public/root-kernel-signatures.sh
 if jq -e '.kernel_rpm_signature == "verified COPR signature"' /job/artifacts/kernel/kernel-info.json >/dev/null; then
     # Do not depend on the producer's temporary key database crossing jobs.
     # The key fingerprint was checked above against the selected channel policy.
-    # shellcheck source=root-kernel-signatures.sh
-    # shellcheck disable=SC1091
-    source /builder/src/public/root-kernel-signatures.sh
     public_root_kernel_signatures "$key" /job/root-kernel-keydb "${local_rpms[@]}" || die 'Root kernel RPM signature verification failed'
 fi
 # Source-built local RPMs are unsigned. Remote RPM signature checks stay enabled.
@@ -411,6 +411,23 @@ fi
 # shellcheck source=root-transaction.sh
 # shellcheck disable=SC1091
 source /builder/src/public/root-transaction.sh
+# Rawhide published the libcbor 0.15 rebuild of quic-teec before its dependency.
+# Use the Fedora-signed 0.14 build for the pinned 7.3.6-34 Fastboot test.
+if [[ $fedora_release == rawhide && $dist == .fc46 && $channel == unstable &&
+      $release == 7.3.6-34-unstable && ${UKE_OFFLINE:-0} != 1 ]]; then
+    quic_nevra=quic-teec-1.0.2-3.fc46.aarch64
+    quic_dir=/cache/dnf-$channel/fastboot-fedora
+    mkdir -p "$quic_dir"
+    quic_rpm=$quic_dir/$quic_nevra.rpm
+    curl --proto '=https' --tlsv1.2 -fsSL --retry 3 --max-filesize 524288 \
+        "https://kojipkgs.fedoraproject.org/packages/quic-teec/1.0.2/3.fc46/data/signed/91211fce/aarch64/$quic_nevra.rpm" \
+        -o "$quic_rpm.part"
+    printf '%s  %s\n' 5bced7aae02e6369cd8ca34de8f2c580ac92cd602df8d8c36f501745180711be "$quic_rpm.part" |
+        sha256sum -c --strict
+    public_root_kernel_signatures "$fedora_key" /job/keydb "$quic_rpm.part" || die 'Fedora quic-teec signature verification failed'
+    mv -- "$quic_rpm.part" "$quic_rpm"
+    local_rpms+=("$quic_rpm")
+fi
 public_root_transaction "$root" /job/root-install.log dnf local_rpms packages
 # The loop variable expands in the target's Bash, after chroot.
 # shellcheck disable=SC2016
