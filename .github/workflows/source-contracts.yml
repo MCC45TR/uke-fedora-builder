@@ -43,6 +43,10 @@ on:
         description: Verify separate Fedora EFI and boot volumes without producing a Fastboot installer
         type: boolean
         default: false
+      fastboot_control_build:
+        description: Optional unstable COPR Uke Control build to await before assembling the desktop
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -181,6 +185,7 @@ jobs:
           IMAGE_CHANNEL: ${{ inputs.fastboot_channel }}
           IMAGE_DESKTOP: ${{ inputs.fastboot_desktop }}
           IMAGE_SHELL: ${{ inputs.fastboot_shell }}
+          IMAGE_CONTROL_BUILD: ${{ inputs.fastboot_control_build }}
           UKE_CONTAINER_ENGINE: docker
         shell: bash
         run: |
@@ -195,6 +200,28 @@ jobs:
           [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends jq zstd
+          if [[ -n $IMAGE_CONTROL_BUILD ]]; then
+            [[ $profile == unstable && $IMAGE_CONTROL_BUILD =~ ^[1-9][0-9]{0,12}$ ]]
+            for attempt in {1..7}; do
+              build=$(curl --proto '=https' -fsSL --retry 2 --max-time 30 \
+                "https://copr.fedorainfracloud.org/api_3/build/$IMAGE_CONTROL_BUILD")
+              state=$(jq -er 'select(.ownername=="mcc45tr" and .projectname=="uke-linux-unstable" and
+                .source_package.name=="uke-control") | .state' <<< "$build")
+              case $state in
+                succeeded)
+                  version=$(jq -er '.source_package.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+$"))' <<< "$build")
+                  if curl --proto '=https' -fsSLI --retry 2 --max-time 30 -o /dev/null \
+                    "https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/Packages/u/uke-control-$version.fc46.aarch64.rpm"; then
+                    break
+                  fi
+                  ;;
+                pending|starting|running|importing|waiting|unknown) ;;
+                *) printf 'Uke Control build %s ended with state %s.\n' "$IMAGE_CONTROL_BUILD" "$state" >&2; exit 1;;
+              esac
+              [[ $attempt != 7 ]]
+              sleep 300
+            done
+          fi
           output="$RUNNER_TEMP/rawhide-fastboot-desktop-build"
           bash scripts/build-image.sh --release rawhide --mode singleboot --filesystem ext4 \
             --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile "$profile" --kernel-rpm "$IMAGE_EVR" \
