@@ -30,14 +30,15 @@ test with SurfaceFlinger and an actual display.
 
 ## Stage the native QTEE client for KeyMint
 
-Build `src/device/googlebookos/keymint/qtee-client.cpp` for AArch64 Android
-as `libukeqtee-client.so`. Give it that SONAME and link it against
-Qualcomm's native `libminkadaptor.so`. Keep the stock `libminkdescriptor.so`
-as a dependency with `--no-as-needed` for the original retry provider.
-Include their dependencies in the Uke vendor link namespace. Use the
-security libraries extracted from the same verified Uke vendor cohort.
-The client uses the Android service's credentials when registering with
-the fitted QTEE.
+Build `packaging/uke-gbos-qtee-android.spec` in AArch64 COPR. The build
+uses AOSP Bionic headers, pinned Qualcomm MinkIPC and quic-teec source,
+QCBOR, and exported symbol lists from the selected Android runtime. The
+signed result carries `libukeqtee-client.so`, `libminkadaptor.so` and
+`libqcomtee.so` under `/usr/share/uke-gbos-qtee-android` with their hashes.
+Include those three libraries and the stock `libminkdescriptor.so` in
+the Uke vendor link namespace. Use the security libraries extracted
+from the same verified Uke vendor cohort. The client uses the Android
+service's credentials when registering with the fitted QTEE.
 
 ```sh
 bash src/device/googlebookos/keymint/stage-qtee-client.sh \
