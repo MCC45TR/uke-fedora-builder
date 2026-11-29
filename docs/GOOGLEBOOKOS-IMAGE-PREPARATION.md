@@ -408,3 +408,26 @@ the device and digest. Once the whole transfer succeeds, set the slot
 recorded in the plan and reboot. The Fastboot client checks all 13
 reported partition capacities before flashing. A physical restore is complete
 when the original Fedora root and rescue can boot on the captured device.
+
+## ChromeOS recovery root verification
+
+Use `inspect-chromeos-recovery-root.sh` on three regular partition files
+from a ChromeOS recovery disk. Pin the SHA-256 of the full `KERN-A`
+partition from a trusted copy of the recovery image. The tool checks both
+vboot kernel bodies with `futility`, the `KERN-B` hash bound into
+`KERN-A`, and the complete `ROOT-A` data and tree with `veritysetup`.
+The supplied SHA-256 is the trust anchor for this host check.
+[ChromeOS recovery init](https://chromium.googlesource.com/chromiumos/platform/initramfs/+/refs/heads/main/recovery/recovery_init.sh)
+
+```sh
+bash src/image/inspect-chromeos-recovery-root.sh "$kern_a_sha256" "$kern_a" "$kern_b" "$root_a" > verity-plan.json
+```
+
+The JSON supplies the values for a mainline Linux dm-verity table. It
+covers a single read-only SHA-256 target with 4 KiB blocks and a hash
+tree on the same partition. The host check converts the ChromeOS
+`hashstart` sector offset to mainline hash-block units. The boot
+environment supplies the fitted block device. Test the unmodified root
+first on a disposable Arm guest. Full boot on Uke also needs the
+fitted boot chain, ChromeOS stateful storage and board services.
+[Mainline dm-verity table format](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
