@@ -40,7 +40,7 @@ on:
         type: boolean
         default: false
       fedora_boot_volumes:
-        description: Verify separate Fedora EFI and boot volumes without producing a Fastboot installer
+        description: Build the U-Boot boot image and verify separate Fedora EFI and boot volumes
         type: boolean
         default: false
       fastboot_control_build:
@@ -132,7 +132,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify signed Fedora boot files and the three logical volumes
+      - name: Compose the signed U-Boot partition image and verify the Fedora volumes
         run: |
           set -Eeuo pipefail
           work="$RUNNER_TEMP/fedora-boot-volumes"
@@ -143,22 +143,26 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$work,target=/work" \
             "$image" bash -Eeuo pipefail -c '
-              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils dosfstools e2fsprogs edk2-aarch64 findutils gawk gnupg2 grep jq mtools qemu-system-aarch64-core util-linux
+              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils dosfstools e2fsprogs edk2-aarch64 findutils gawk gnupg2 grep jq mtools perl-interpreter qemu-system-aarch64-core util-linux
               cd /work
               copr=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64
+              uboot_repo=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable:custom:uboot-bringup/fedora-rawhide-aarch64
               fedora=https://download.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/Packages
               curl --proto "=https" -fsSL --retry 3 --max-filesize 201326592 "$copr/11404621-senemos-uke-linux-kernel-mainline-unstable/senemos-uke-linux-kernel-mainline-unstable-core-7.3.6-35.fc46.aarch64.rpm" -o kernel.rpm
+              curl --proto "=https" -fsSL --retry 3 --max-filesize 1048576 "$uboot_repo/11375440-uke-u-boot-ramboot/uke-u-boot-ramboot-2026.10-8.fc46.aarch64.rpm" -o uboot.rpm
               curl --proto "=https" -fsSL --retry 3 --max-filesize 8388608 "$fedora/g/grub2-efi-aa64-2.12-88.fc46.aarch64.rpm" -o grub.rpm
               curl --proto "=https" -fsSL --retry 3 --max-filesize 8388608 "$fedora/s/shim-aa64-16.1-7.aarch64.rpm" -o shim.rpm
               sha256sum --check --strict <<CHECKSUMS
           fe5269e2992d4926fc8abc2f2812d3ced06e0c0f88b168ff5f41af8b0420b3d5  kernel.rpm
+          68edaeb7b2b04e5dff79c83a97df5e6ea6bcba5bbad94179455385466be25cf0  uboot.rpm
           5166ea5586b9569d2384794260274a4f96047b778d70fb147b99991927869d61  grub.rpm
           6ac37b68dece64e783dfff797e6f5d97e01db9a2a45438615e3e34bc3f9c83ab  shim.rpm
           CHECKSUMS
-              UKE_QEMU_EFI=/usr/share/edk2/aarch64/QEMU_EFI.fd bash /builder/tests/fedora-boot-volumes.sh kernel.rpm grub.rpm shim.rpm /work/result
+              UKE_QEMU_EFI=/usr/share/edk2/aarch64/QEMU_EFI.fd bash /builder/tests/fedora-boot-volumes.sh kernel.rpm grub.rpm shim.rpm /work/result uboot.rpm
               chown -R "$1" /work/result
             ' bash "$(id -u):$(id -g)"
           printf 'Verified 8 GiB swap, 512 MiB EFI and 2047 MiB ext4 boot volumes. The kernel loaded from ext4 and reached systemd in QEMU.\n' >> "$GITHUB_STEP_SUMMARY"
+          printf 'The boot partition payload contains the previously exercised U-Boot and hands off to the embedded Fedora kernel.\n' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fedora-boot-volume-test-receipts
@@ -167,6 +171,13 @@ jobs:
             ${{ runner.temp }}/fedora-boot-volumes/result/qemu.log
             ${{ runner.temp }}/fedora-boot-volumes/result/SHA256SUMS
           if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: uke-uboot-and-fedora-boot-volumes
+          path: ${{ runner.temp }}/fedora-boot-volumes/result/
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 7
   fastboot-desktop:
     if: github.event_name == 'workflow_dispatch' && !inputs.fedora_boot_volumes && inputs.fastboot_kernel_rpm != '' && inputs.fastboot_components_run == ''

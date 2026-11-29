@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ $# == 4 && -f $1 && -f $2 && -f $3 && ! -e $4 ]]
+[[ ( $# == 4 || $# == 5 ) && -f $1 && -f $2 && -f $3 && ! -e $4 ]]
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 kernel=$(realpath "$1")
 grub=$(realpath "$2")
@@ -48,6 +48,34 @@ fi
 CFG
 cp "$work/uefi/EFI/fedora/grub.cfg" "$work/uefi/EFI/BOOT/grub.cfg"
 bash "$repo/src/image/compose-fedora-boot-volumes.sh" "$work/uefi" "$work/boot" "$output"
+if [[ $# == 5 ]]; then
+    uboot=$(realpath "$5")
+    public_root_kernel_signatures "$work/unstable.asc" "$work/uke-trust" "$uboot"
+    [[ $(rpm --dbpath "$work/uke-trust" -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$uboot") == \
+       uke-u-boot-ramboot-2026.10-8.fc46.aarch64 ]]
+    extract "$uboot" usr/share/uke-u-boot-ramboot/uke-u-boot-ramboot.img > "$work/uboot.img"
+    extract "$kernel" "usr/lib/senemos/kernel-updates/$release/userdata.img" > "$work/userdata-boot.img"
+    extract "$kernel" "usr/share/senemos/uke/$release/source-commit" > "$work/source-commit"
+    source_commit=$(<"$work/source-commit")
+    [[ $source_commit == 717f7d6c8fd26d3c066f936101b8c2011391cbf2 ]]
+    cmp -n "$(stat -c %s "$work/boot/vmlinuz-$release")" -i 0:4096 \
+        "$work/boot/vmlinuz-$release" "$work/userdata-boot.img"
+    bash "$repo/src/image/pack-uke-fedora-handoff.sh" "$work/uboot.img" \
+        0f1d854508c6ab6f9d4a78bf50527e4da6c5709b80eaed3726756bf0096a9071 \
+        "$work/userdata-boot.img" a3f877a20c9ac30e57442b68d3d94a464487886bd46402ea754b127d329366ec \
+        "$output/boot.img"
+    boot_sha=$(sha256sum < "$output/boot.img")
+    [[ ${boot_sha%% *} == 90acedcc2de62ae3063734347e5c77de83a9e730fc630e2e9b377da61a9f8a0b ]]
+    jq -nc --arg release "$release" --arg source "$source_commit" --arg sha "${boot_sha%% *}" \
+        --argjson bytes "$(stat -c %s "$output/boot.img")" '{
+            target_partition:"boot",file:"boot.img",sha256:$sha,bytes:$bytes,
+            uboot_version:"2026.10-8",uboot_copr_build:11375440,kernel_copr_build:11404621,
+            kernel_release:$release,kernel_source_commit:$source,
+            handoff:"embedded kernel",reads_efi_storage:false,
+            physical_combined_image_tested:false
+        }' > "$output/uboot-boot.json"
+    (cd "$output"; sha256sum boot.img uboot-boot.json >> SHA256SUMS)
+fi
 if [[ ${UKE_QEMU_EFI:-} ]]; then
     simg2img "$output/super.img" "$work/super.raw"
     lpunpack -p fedora_esp "$work/super.raw" "$work"
