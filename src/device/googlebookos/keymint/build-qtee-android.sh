@@ -93,7 +93,10 @@ for library in libqcomtee.so libminkadaptor.so libukeqtee-client.so; do
     grep -Eq '^  Android[[:space:]]' "$work/notes"
     grep -Eq 'GLOBAL[[:space:]]+DEFAULT[[:space:]]+[0-9]+[[:space:]]+__cfi_check$' "$work/symbols"
     grep -Fq '(SONAME)' "$work/dynamic"
-    ! grep -Eq 'GLIBC_|libc\.so\.6|\(RPATH\)|\(RUNPATH\)' "$work/symbols" "$work/dynamic"
+    if grep -Eq 'GLIBC_|libc\.so\.6|\(RPATH\)|\(RUNPATH\)' "$work/symbols" "$work/dynamic"; then
+        printf '%s has a glibc reference or an embedded search path\n' "$library" >&2
+        exit 1
+    fi
 done
 (cd "$work/result"; sha256sum libqcomtee.so libminkadaptor.so libukeqtee-client.so loader-smoke > SHA256SUMS)
 mv -nT -- "$work/result" "$output"

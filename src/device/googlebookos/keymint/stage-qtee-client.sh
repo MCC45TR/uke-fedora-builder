@@ -72,7 +72,10 @@ verify_android_dso "$native" "$carrier"
 write_contract "$native" "$work/native"
 grep -Fxq libminkadaptor.so "$work/native.needed"
 grep -Fxq "$legacy" "$work/native.needed"
-! grep -Eq 'GLIBC_' "$work/native.symbols"
+if grep -Eq 'GLIBC_' "$work/native.symbols" || grep -Fxq libc.so.6 "$work/native.needed"; then
+    printf '%s has a glibc reference\n' "$carrier" >&2
+    exit 1
+fi
 grep -Eq " FUNC GLOBAL DEFAULT [0-9]+ $new$" "$work/native.symbols"
 for symbol in MinkCom_getRootEnvObject MinkCom_getClientEnvObject; do
     grep -Eq " UND $symbol$" "$work/native.symbols"
@@ -80,7 +83,10 @@ done
 
 write_contract "$stock" "$work/before"
 [[ $(grep -Fxc "$legacy" "$work/before.needed") == 1 ]]
-! grep -Fxq "$carrier" "$work/before.needed"
+if grep -Fxq "$carrier" "$work/before.needed"; then
+    printf '%s already depends on %s\n' "$consumer" "$carrier" >&2
+    exit 1
+fi
 [[ $(grep -Ec " R_AARCH64_JUMP_SLOT [0-9a-f]+ $old \+ 0$" "$work/before.relocations") == 1 ]]
 
 mkdir "$work/result"
