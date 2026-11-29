@@ -33,8 +33,9 @@ test with SurfaceFlinger and an actual display.
 Build `packaging/uke-gbos-qtee-android.spec` in AArch64 COPR. The build
 uses AOSP Bionic headers, pinned Qualcomm MinkIPC and quic-teec source,
 QCBOR, and exported symbol lists from the selected Android runtime. The
-signed result carries `libukeqtee-client.so`, `libminkadaptor.so` and
-`libqcomtee.so` under `/usr/share/uke-gbos-qtee-android` with their hashes.
+signed result carries `libukeqtee-client.so`, `libminkadaptor.so`,
+`libqcomtee.so` and `uke-qtee-listenerd` under
+`/usr/share/uke-gbos-qtee-android` with their hashes.
 Include those three libraries and the stock `libminkdescriptor.so` in
 the Uke vendor link namespace. Use the security libraries extracted
 from the same verified Uke vendor cohort. The client uses the Android
@@ -46,19 +47,23 @@ directory. Use the following layout for the pinned sources.
 | Directory or file | Source |
 | --- | --- |
 | `bionic/include`, `bionic/private`, `bionic/crtbrand.S` | Bionic `libc/include`, `libc/private`, `libc/arch-common/bionic/crtbrand.S` |
+| `bionic/crt/libc/arch-common/bionic` | Bionic `crtbegin.c`, `crtend.S`, `asm_multiarch.h`, `__dso_handle.h`, `atexit.h` and `pthread_atfork.h` with original paths below `libc` |
+| `bionic/crt/libc/bionic/libc_init_common.h` | Bionic `libc/bionic/libc_init_common.h` |
 | `bionic/android-uapi` | Bionic `libc/kernel/android/uapi` |
 | `bionic/uapi` | Bionic `libc/kernel/uapi/linux` and `asm-generic`, with `asm-arm64/asm` at `uapi/asm` |
 | `minkadaptor`, `qcomtee`, `qcbor` | Qualcomm MinkIPC `libminkadaptor`, Qualcomm quic-teec `libqcomtee`, QCBOR `inc` and `src` |
 | `qtee-client.cpp` | This project's `src/device/googlebookos/keymint/qtee-client.cpp` |
 | `qtee-endpoint.cpp`, `qtee-endpoint.patch`, `qtee-endpoint-test.cpp` | Project KeyMint endpoint source and patch, plus `tests/googlebookos-qtee-endpoint.cpp` |
+| `qtee-listenerd.cpp`, `qtee-listenerd-test.cpp` | Project listener daemon and `tests/googlebookos-qtee-listenerd.cpp` |
 
 Write the upstream revisions to `inputs/sources.tsv` and include the
-upstream license notices. Generate the three text export lists from
-`libc.so`, `libm.so` and `libdl.so` in the verified runtime APEX.
+upstream license notices. Generate text export lists from `libc.so`,
+`libm.so` and `libdl.so` in the verified runtime APEX and the vendor log
+library from the selected Android image.
 
 ```sh
 bash src/device/googlebookos/keymint/export-bionic-symbols.sh \
-  "$bionic_lib64" inputs/bionic-exports
+  "$bionic_lib64" inputs/bionic-exports "$vendor_lib64/liblog.so"
 ```
 
 The exporter includes defined global or weak symbols with default
@@ -138,10 +143,17 @@ file services. `NEEDED.tsv` lists the direct ELF dependencies for checking the
 target Bionic namespace. The output-protection provider obtains
 `libbinder_ndk.so` through the platform's LL-NDK link. Qualify the providers'
 initialization, callback behavior and listener acknowledgements against Uke's
-QTEE. The daemon should
-publish the readiness property consumed by KeyMint after all ten services
-register. Keep the provider set and the native listener daemon in the same
-verified vendor cohort.
+QTEE.
+
+Place the signed `uke-qtee-listenerd` at `/vendor/bin/qseecomd` in the
+GooglebookOS test image with the existing `tee_exec` context and the Android
+`vendor.qseecomd` init definition. Stage the matched listener providers and
+QTEE libraries in `vendor/lib64`. The daemon runs the OEM initializers, moves
+to Android's system user and group with the OEM capability set, and registers
+the callbacks using memory allocated by the same native QTEE context.
+It publishes readiness after all ten registrations return success. Exercise
+the endpoint, property updates, OEM callbacks and restart under the fitted
+Android SELinux policy before selecting this service for a device release.
 
 ## Assemble the boot cohort
 

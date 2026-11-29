@@ -4,8 +4,8 @@ set -euo pipefail
 export LC_ALL=C
 umask 022
 
-[[ $# == 2 && -d $1 && ! -e $2 && ! -L $2 ]] || {
-    printf 'Usage: %s VERIFIED_BIONIC_LIB64 NEW_EXPORT_LIST_DIR\n' "${0##*/}" >&2
+[[ ( $# == 2 || $# == 3 ) && -d $1 && ! -e $2 && ! -L $2 ]] || {
+    printf 'Usage: %s VERIFIED_BIONIC_LIB64 NEW_EXPORT_LIST_DIR [VERIFIED_VENDOR_LIBLOG]\n' "${0##*/}" >&2
     exit 64
 }
 runtime=$(realpath -e -- "$1")
@@ -14,8 +14,16 @@ work=$(mktemp -d -- "${output%/*}/bionic-exports.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 mkdir "$work/result"
 
-for soname in libc.so libm.so libdl.so; do
+libraries=(libc.so libm.so libdl.so)
+if [[ $# == 3 ]]; then
+    vendor_log=$(realpath -e -- "$3")
+    libraries+=(liblog.so)
+fi
+for soname in "${libraries[@]}"; do
     source=$runtime/$soname
+    if [[ $soname == liblog.so ]]; then
+        source=$vendor_log
+    fi
     readelf -h "$source" > "$work/header"
     grep -Eq '^  Machine: +AArch64$' "$work/header"
     grep -Eq '^  Type: +DYN' "$work/header"

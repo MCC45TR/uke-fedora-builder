@@ -25,7 +25,7 @@ common=("${target[@]}" -O2 -fPIC -fstack-protector-strong -mbranch-protection=st
 cfi=(-flto -fsanitize=cfi-icall -fsanitize-cfi-cross-dso -fno-sanitize-ignorelist)
 shared=(-fuse-ld=lld -nostdlib -shared -Wl,-z,relro,-z,now,-z,defs)
 
-for soname in libc.so libm.so libdl.so libminkdescriptor.so; do
+for soname in libc.so libm.so libdl.so liblog.so libminkdescriptor.so; do
     names=$inputs/bionic-exports/$soname
     {
         printf '.text\n'
@@ -74,6 +74,16 @@ clang++ "${common[@]}" "${cfi[@]}" "${shared[@]}" -std=c++20 -fno-exceptions -fn
     "$inputs/qtee-client.cpp" -L"$work/result" -lminkadaptor \
     "${os_libs[@]}" -lminkdescriptor -o "$work/result/libukeqtee-client.so"
 
+crt=$inputs/bionic/crt/libc/arch-common/bionic
+clang "${common[@]}" -I"$inputs/bionic" -fno-stack-protector -c "$crt/crtbegin.c" -o "$work/crtbegin.o"
+clang "${common[@]}" -I"$inputs/bionic" -c "$crt/crtend.S" -o "$work/crtend.o"
+clang++ "${common[@]}" "${cfi[@]}" -std=c++20 -fno-exceptions -fno-rtti \
+    -Wall -Wextra -Werror -fPIE -fuse-ld=lld -nostdlib -pie \
+    -Wl,-z,relro,-z,now,-z,defs,--dynamic-linker,/apex/com.android.runtime/bin/linker64 \
+    "$work/crtbegin.o" "$work/crtbrand.o" -I"$mink/include" "$inputs/qtee-listenerd.cpp" \
+    -L"$work/result" -lminkadaptor "${os_libs[@]}" -llog "$work/crtend.o" \
+    -o "$work/result/uke-qtee-listenerd"
+
 cat > "$work/loader-smoke.S" <<'EOF'
 .text
 .global _start
@@ -102,6 +112,16 @@ for library in libqcomtee.so libminkadaptor.so libukeqtee-client.so; do
         exit 1
     fi
 done
-(cd "$work/result"; sha256sum libqcomtee.so libminkadaptor.so libukeqtee-client.so loader-smoke > SHA256SUMS)
+readelf --program-headers --wide "$work/result/uke-qtee-listenerd" > "$work/listener.segments"
+readelf --dynamic --wide "$work/result/uke-qtee-listenerd" > "$work/listener.dynamic"
+grep -Fq '/apex/com.android.runtime/bin/linker64' "$work/listener.segments"
+grep -Eq '\(FLAGS_1\)[[:space:]]+Flags:.*\bNOW\b.*\bPIE\b' "$work/listener.dynamic"
+grep -Fq '[libminkadaptor.so]' "$work/listener.dynamic"
+grep -Fq '[liblog.so]' "$work/listener.dynamic"
+if grep -Eq 'libc\.so\.6|libstdc\+\+\.so|\(RPATH\)|\(RUNPATH\)' "$work/listener.dynamic"; then
+    printf 'Listener daemon has a host dependency or an embedded search path\n' >&2
+    exit 1
+fi
+(cd "$work/result"; sha256sum libqcomtee.so libminkadaptor.so libukeqtee-client.so loader-smoke uke-qtee-listenerd > SHA256SUMS)
 mv -nT -- "$work/result" "$output"
 [[ ! -e $work/result ]]
