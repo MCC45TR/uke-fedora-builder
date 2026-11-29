@@ -41,6 +41,16 @@ interface hash, and the exact dynamic dependencies. Qualify those
 dependencies against the fitted system and vendor linker namespaces.
 The allocator service, Mapper and Composer come from the Soong product.
 
+The MSM buffer library and legacy gralloc module can also be built on
+the Rawhide x86_64 COPR worker. Prepare the public sources using
+`prepare-minigbm-srpm-source.sh`, then build
+`packaging/uke-gbos-minigbm-android.spec` with this archive, the allocator
+platform source archive and `build-minigbm-android.sh`. The worker builds
+the native MSM configuration of `lib64/libminigbm_gralloc.so` and
+`lib64/hw/gralloc.minigbm.so`. It records their checksums and Android
+dependencies for vendor linker qualification. The target uses Mica's
+actual libdrm, DMA-BUF heap provider and sync library.
+
 Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
 host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
 archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
