@@ -5,18 +5,23 @@ export LC_ALL=C
 umask 077
 
 external=false
+native_gatekeeper=false
 if [[ ${1:-} == --external-boot ]]; then
     external=true
     shift
 fi
+if [[ ${1:-} == --native-gatekeeper ]]; then
+    native_gatekeeper=true
+    shift
+fi
 if [[ $# != 3 || ! -d $1 || ! -d $2 || -e $3 || -L $3 ]]; then
-    printf 'Usage: %s [--external-boot] VERIFIED_MICA_SPLIT_CIL VERIFIED_VENDOR_ETC NEW_OUTPUT_DIR\n' "${0##*/}" >&2
+    printf 'Usage: %s [--external-boot] [--native-gatekeeper] VERIFIED_MICA_SPLIT_CIL VERIFIED_VENDOR_ETC NEW_OUTPUT_DIR\n' "${0##*/}" >&2
     exit 64
 fi
 cil=$(realpath -e -- "$1")
 etc=$(realpath -e -- "$2")
 output=$(realpath -m -- "$3")
-patch=$(dirname -- "$(realpath -e -- "${BASH_SOURCE[0]}")")/mica-202604/qtee.cil
+policy_dir=$(dirname -- "$(realpath -e -- "${BASH_SOURCE[0]}")")/mica-202604
 contexts=$etc/selinux/vendor_file_contexts
 policy=$etc/selinux/vendor_sepolicy.cil
 ueventd=$etc/ueventd.rc
@@ -43,7 +48,10 @@ result=$work/result
 {
     cat -- "$policy"
     printf '\n'
-    cat -- "$patch"
+    cat -- "$policy_dir/qtee.cil"
+    if [[ $native_gatekeeper == true ]]; then
+        cat -- "$policy_dir/qtee-gatekeeper.cil"
+    fi
 } > "$result/selinux/vendor_sepolicy.cil"
 {
     cat -- "$contexts"

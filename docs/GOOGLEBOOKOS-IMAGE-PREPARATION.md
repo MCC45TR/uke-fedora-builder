@@ -283,6 +283,35 @@ image the existing Qualcomm alias points at `/dev/block`. Its `by-name`
 entries come from Android's boot-device selection. The staged contexts
 assign the SSD label to that selected device's `by-name/ssd` entry.
 
+## Stage Uke's native Gatekeeper HAL
+
+Extract the Qualcomm Gatekeeper service and its init file, the
+`lib64/hw/libqtigatekeeper.so` library, the Cliffs VINTF manifest and
+`build.prop` from the verified Uke vendor payload. Supply a SHA-256
+manifest with the five input basenames. The Mica vendor input must
+already contain the staged native Keymaster client, the existing
+Gatekeeper RC and manifest, and the adapted vendor `build.prop`.
+
+```sh
+bash src/device/googlebookos/keymint/stage-qtee-gatekeeper.sh \
+  "$uke_gatekeeper_inputs" "$uke_gatekeeper_sha256" "$mica_vendor" "$gatekeeper_overlay"
+bash src/device/googlebookos/keymint/stage-qtee-mica-policy.sh --native-gatekeeper \
+  "$mica_split_cil" "$mica_vendor_etc" "$gatekeeper_policy_output"
+```
+
+Merge the Gatekeeper overlay with the vendor composition. On an
+already-staged native QTEE image, compare the unchanged policy fields
+against the base and apply the updated `vendor_sepolicy.cil` and
+`precompiled_sepolicy` under `vendor/etc/selinux`.
+
+The stock Uke provider inherits Mica's AIDL v1
+`android.hardware.gatekeeper.IGatekeeper/default` declaration and starts
+after the native QTEE listener registrations succeed. Init stops the
+provider on loss of listener readiness and when the listener daemon
+stops or restarts. Qualify KeyMint, Keystore2, Gatekeeper PIN enrollment
+and unlock after a reboot on fitted Uke. Verify device-encrypted and
+credential-encrypted storage on disposable media.
+
 ## Build the vendor EROFS image
 
 Place the staged files in one overlay directory with paths relative to
