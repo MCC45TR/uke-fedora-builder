@@ -7,6 +7,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 source "$root/src/device/googlebookos-fastboot-partitions.sh"
 source "$root/src/image/fastboot-singleboot-layout.sh"
 restore=$root/src/image/package-googlebookos-fedora-restore.sh
+verify=$root/src/image/verify-googlebookos-fedora-restore.sh
 work=$(mktemp -d)
 server=
 cleanup() {
@@ -60,6 +61,25 @@ if bash "$restore" "$work/geometry.json" "$work/raw" "$work/dirty.zip"; then exi
 mv -- "$work/save.raw" "$work/raw/userdata.raw"
 
 bash "$restore" "$work/geometry.json" "$work/raw" "$work/restore.zip"
+archive_digest() { sha256sum -- "$1" | cut -d ' ' -f1; }
+digest=$(archive_digest "$work/restore.zip")
+jq '.current_slot="b"' "$work/geometry.json" > "$work/current-geometry.json"
+bash "$verify" "$work/restore.zip" "$digest" "$work/current-geometry.json" | grep -F 'Restore slot a.'
+jq '.partitions.init_boot_b=8192' "$work/current-geometry.json" > "$work/wrong-geometry.json"
+if bash "$verify" "$work/restore.zip" "$digest" "$work/wrong-geometry.json"; then exit 1; fi
+if bash "$verify" "$work/restore.zip" "$(printf '%064d' 0)" "$work/current-geometry.json"; then exit 1; fi
+mkdir "$work/changed"
+cp --reflink=auto "$work/restore.zip" "$work/changed.zip"
+printf 'version 1\nerase userdata\n' > "$work/changed/fastboot-info.txt"
+zip -dq "$work/changed.zip" fastboot-info.txt
+(cd "$work/changed"; zip -q -0 "$work/changed.zip" fastboot-info.txt)
+if bash "$verify" "$work/changed.zip" "$(archive_digest "$work/changed.zip")" "$work/current-geometry.json"; then exit 1; fi
+cp --reflink=auto "$work/restore.zip" "$work/changed.zip"
+cp "$work/raw/boot_b.raw" "$work/changed/boot_b.img"
+printf Z | dd of="$work/changed/boot_b.img" bs=1 seek=7 conv=notrunc status=none
+zip -dq "$work/changed.zip" boot_b.img
+(cd "$work/changed"; zip -q -0 "$work/changed.zip" boot_b.img)
+if bash "$verify" "$work/changed.zip" "$(archive_digest "$work/changed.zip")" "$work/current-geometry.json"; then exit 1; fi
 unzip -q "$work/restore.zip" -d "$work/readback"
 (cd -- "$work/readback"; sha256sum --check --strict SHA256SUMS)
 sed -n 's/^flash //p' "$work/readback/fastboot-info.txt" | awk '$2!=$1".img"{exit 1}{print $1}' |

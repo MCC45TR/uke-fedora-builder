@@ -403,8 +403,19 @@ hashes to `SHA256SUMS`. The ZIP contains the installed Fedora files and
 accounts. Store it privately and retain the archive digest with the
 original device and snapshot record.
 
-Use `fastboot --skip-reboot update` with the restore ZIP after verifying
-the device and digest. Once the whole transfer succeeds, set the slot
+Measure the same tablet again after entering bootloader Fastboot. Use the
+saved archive digest to verify the ZIP against its current partition
+geometry. The verifier reads the ZIP directly and reports the slot saved
+in the restoration plan.
+
+```sh
+bash src/device/measure-googlebookos-fastboot.sh "$serial" > "$current_geometry"
+bash src/image/verify-googlebookos-fedora-restore.sh \
+  "$restore_zip" "$restore_sha256" "$current_geometry"
+```
+
+Use `fastboot --skip-reboot update` with the verified restore ZIP. Once
+the whole transfer succeeds, set the slot
 recorded in the plan and reboot. The Fastboot client checks all 13
 reported partition capacities before flashing. A physical restore is complete
 when the original Fedora root and rescue can boot on the captured device.

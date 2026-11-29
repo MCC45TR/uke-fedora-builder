@@ -53,8 +53,9 @@ read -r blocks free blocksize < <(awk '
 # ext4 blocks and the maximum sparse header overhead for the data image.
 staged_upper=$((raw_bundle_bytes + (blocks - free) * blocksize + (blocks + capacities[super] / 4096) * 12 + 65536))
 available=$(df -B1 --output=avail -- "$parent" | tail -n1)
-free_inodes=$(df --output=iavail -- "$parent" | tail -n1 | tr -d ' ')
-[[ $free_inodes == - || $free_inodes =~ ^[0-9]+$ && $free_inodes -ge 64 ]] || fail 'insufficient output inodes'
+read -r total_inodes free_inodes < <(df --output=itotal,iavail -- "$parent" | tail -n1)
+[[ $total_inodes == 0 || $free_inodes == - || $free_inodes =~ ^[0-9]+$ && $free_inodes -ge 64 ]] ||
+    fail 'insufficient output inodes'
 (( available >= 2 * staged_upper + 1073741824 )) || fail 'insufficient space for staging, the archive and a 1 GiB reserve'
 
 work=$(mktemp -d -- "$parent/.fedora-restore.XXXXXXXX")
