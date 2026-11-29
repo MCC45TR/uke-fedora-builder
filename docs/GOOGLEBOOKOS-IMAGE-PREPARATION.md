@@ -13,9 +13,35 @@ Inherit `src/device/googlebookos-msm-graphics.mk` from the Uke Android
 vendor product after shared graphics defaults. Use `external/drm_hwcomposer`
 and `external/minigbm` from the AOSP `android-vts-17.0_r1` source baseline.
 The fragment selects DRM Composer3 AIDL 5, MSM minigbm allocator AIDL 3
-and its stable mapper 5. The Uke vendor product must replace the Mica
-allocator service and its manifest fragment when it uses this selection.
-Keep one provider for each `default` Binder instance.
+and its stable mapper 5. It also selects the legacy `gralloc.minigbm`
+module. The Mesa Android NDK path uses this module to get format,
+DMA-BUF plane, stride, offset and modifier metadata from the same MSM
+minigbm buffer implementation. Build Turnip with the MSM DRM kernel backend.
+
+Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
+host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
+archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
+worker uses the verified NDK r30 archive from the Android download server.
+The linked driver uses static libdrm, zlib and C++ runtime libraries for
+the Android Vulkan namespace. The RPM carries the AArch64 Vulkan HAL,
+its digest and its dynamic dependencies for the image builder. The Mesa
+Python generators run on the build host.
+
+Pass the fitted vendor tree, AOSP `$ANDROID_PRODUCT_OUT/vendor` and the
+Android Turnip HAL from the matching source build to the overlay stager.
+
+```sh
+bash src/device/googlebookos/graphics/stage-msm-graphics.sh \
+  "$fitted_mica_vendor" "$android_product_out/vendor" \
+  "$turnip_android_hal" "$graphics_overlay"
+```
+
+The stager checks the AArch64 Bionic files and required Binder and mapper
+interfaces. It updates the existing allocator and mapper declarations and
+preserves the allocator restart signal used by Mica's media service. The
+Vulkan driver is installed at the path selected by Mica's Vulkan property.
+Verify the full APEX and vendor linker namespaces and Binder registrations
+on the target image. The graphics overlay must precede `vendor.img` sealing.
 
 Pair this selection with a Turnip build for Uke's Adreno GPU. Stage the
 verified Uke `gen71100_gmu.bin`, `gen71100_sqe.fw` and `gen71100_zap.mbn`
@@ -40,6 +66,7 @@ test with SurfaceFlinger and an actual display.
 
 [AOSP DRM Composer3](https://android.googlesource.com/platform/external/drm_hwcomposer/+/refs/tags/android-vts-17.0_r1/Android.bp)
 [AOSP MSM minigbm](https://android.googlesource.com/platform/external/minigbm/+/refs/tags/android-vts-17.0_r1/Android.bp)
+[Mesa Android build](https://docs.mesa3d.org/android.html)
 
 ## Stage the native QTEE client for KeyMint
 
