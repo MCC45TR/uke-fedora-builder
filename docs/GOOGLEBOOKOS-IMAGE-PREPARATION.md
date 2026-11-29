@@ -117,6 +117,29 @@ registered HAL and an encrypted data reboot.
 [QCBOR](https://github.com/laurencelundblade/QCBOR/tree/4ace4620d549f22c1163c5b00d3ae0c0dae1d207)
 [Linux TEE userspace API](https://docs.kernel.org/userspace-api/tee.html)
 
+## Prepare Uke QTEE listener providers
+
+Extract the nine listener libraries and `libGPreqcancel_svc.so` from the
+verified Uke vendor cohort. Use their basenames in a SHA-256 manifest derived
+from that verified extraction. Stage the libraries for Android vendor
+namespace qualification with host binutils.
+
+```sh
+bash src/device/googlebookos/keymint/stage-qtee-listeners.sh \
+  "$stock_vendor_lib64" "$verified_listener_hashes" "$listener_output"
+```
+
+The stager verifies each digest, the AArch64 Android ELF identity and the
+provider's required entry points. `libdrmfs.so` supplies both the file and GP
+file services. `NEEDED.tsv` lists the direct ELF dependencies for checking the
+target Bionic namespace. The output-protection provider obtains
+`libbinder_ndk.so` through the platform's LL-NDK link. Qualify the providers'
+initialization, callback behavior and listener acknowledgements against Uke's
+QTEE. The daemon should
+publish the readiness property consumed by KeyMint after all ten services
+register. Keep the provider set and the native listener daemon in the same
+verified vendor cohort.
+
 ## Assemble the boot cohort
 
 The geometry JSON contains `product: "uke"` and a `partitions` object.
