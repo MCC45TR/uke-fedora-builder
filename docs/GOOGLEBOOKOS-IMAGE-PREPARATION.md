@@ -432,6 +432,26 @@ first on a disposable Arm guest. Full boot on Uke also needs the
 fitted boot chain, ChromeOS stateful storage and board services.
 [Mainline dm-verity table format](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
 
+### Test VirGL on the verified ChromeOS R158 root
+
+`packaging/uke-chromeos-virtio-mesa.spec` builds the matching Mesa
+revision with VirGL and Softpipe in the AArch64 COPR chroot. Verify the
+signed artifact and its `SHA256SUMS` before staging its Gallium library.
+
+```sh
+bash src/image/stage-chromeos-virtio-gallium.sh \
+  "$verified_root_a" "$signed_gallium_library" "$capsule_output"
+```
+
+The stager checks the AArch64 ELF SONAME and the Gallium imports used
+by the original EGL library. It copies the reference SELinux file label
+and verifies the capsule contents by reading them back. In the VM,
+verify `SHA256SUMS`, mount the capsule with a read-only loop device, and
+bind its library read-only at `/usr/lib64/libgallium_dri.so` before
+executing the original `/sbin/init`. Record the browser's EGL result and
+the `login-prompt-visible` event independently. The test runs from the
+original dm-verity root with the virtual GPU selected in QEMU.
+
 The ChromeOS TPM userspace expects the firmware to close the TPM2
 platform hierarchy before handoff. Verify `phEnable=0` at this boundary.
 In the Arm VM, the verified root startup then reused its TPM-backed
