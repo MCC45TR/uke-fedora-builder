@@ -74,6 +74,7 @@ install -m644 output/libvulkan_freedreno.so output/SHA256SUMS output/NEEDED.txt 
 
 %changelog
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 26.3.1-2
+- Isolate the Android target flags from the Fedora host RPM flags.
 - Stage the Meson-installed HAL for linker namespace validation.
 
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 26.3.1-1

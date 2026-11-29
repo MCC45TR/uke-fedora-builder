@@ -51,7 +51,8 @@ c_link_args = ['-static-libstdc++']
 cpp_link_args = ['-static-libstdc++']
 EOF
 mkdir "$work/empty-pkgconfig"
-PKG_CONFIG_PATH= meson setup "$work/build" "$source_tree" --cross-file "$work/aarch64-android.cross" \
+env -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS PKG_CONFIG_PATH= \
+    meson setup "$work/build" "$source_tree" --cross-file "$work/aarch64-android.cross" \
     --prefix=/usr --libdir=lib64 --buildtype=release --wrap-mode=nodownload --force-fallback-for=libdrm,zlib \
     -Dplatforms=android -Dplatform-sdk-version=34 -Dandroid-stub=true \
     -Dandroid-libbacktrace=disabled -Dandroid-libperfetto=disabled \
