@@ -43,6 +43,7 @@ result=$work/result
 {
     cat -- "$contexts"
     printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
+    printf '%s\n' '/dev/block/platform/soc/1d84000\.ufshc/by-name/ssd    u:object_r:vendor_ssd_block_device:s0'
 } > "$result/selinux/vendor_file_contexts"
 {
     cat -- "$ueventd"

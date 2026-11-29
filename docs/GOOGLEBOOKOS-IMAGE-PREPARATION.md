@@ -183,6 +183,9 @@ the TEE sysfs class. It applies the existing `tee_device` context and
 system group access to the normal Linux TEE clients. Rebuild and seal
 vendor with those files and the matching listener daemon. Verify the
 node context, QTEE version ioctl and client identity on fitted Uke.
+The fitted bootconfig also supplies `ro.boot.bootdevice` for the existing
+Qualcomm init alias. The staged contexts assign the stock SSD type to
+the `ssd` partition path under Uke's UFS controller.
 
 ## Assemble the boot cohort
 
