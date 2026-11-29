@@ -60,6 +60,15 @@ two builds. The allocator service links to the separately installed
 utility library. Mapper 5 includes the same utility source in its own
 library for loading into the graphics client's process.
 
+For Composer, prepare the public release inputs with
+`prepare-drm-composer-srpm-source.sh` and build
+`packaging/uke-gbos-drm-composer-android.spec` in Rawhide x86_64 COPR.
+Supply the pinned allocator AIDL, minigbm and minigbm HAL source
+archives. This produces the native Composer 3 service and the default
+atom reporter. The worker uses the upstream host-only libdisplay-info
+generator for its PNP ID table. The fitted Android image supplies
+Composer 5 AIDL, libui and libdrm at runtime.
+
 Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
 host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
 archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
