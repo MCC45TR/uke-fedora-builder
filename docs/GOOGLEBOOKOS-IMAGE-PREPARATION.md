@@ -18,6 +18,19 @@ module. The Mesa Android NDK path uses this module to get format,
 DMA-BUF plane, stride, offset and modifier metadata from the same MSM
 minigbm buffer implementation. Build Turnip with the MSM DRM kernel backend.
 
+To produce the Android graphics inputs, use a host build workspace
+synced to the AOSP manifest tag `android-vts-17.0_r1`. Keep a separate
+workspace with storage for the Android source and build output. The host
+command registers the `uke_gbos_graphics-aosp_current-userdebug` product,
+compiles the named vendor modules using Soong and exports the eight
+graphics files with their checksums. It uses the generic ARM64 product
+for the build and keeps its output under `out/uke_gbos_graphics`.
+
+```sh
+bash src/device/googlebookos/graphics/build-aosp-graphics.sh \
+  "$aosp_checkout" "$aosp_graphics_vendor"
+```
+
 Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
 host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
 archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
@@ -27,12 +40,12 @@ the Android Vulkan namespace. The RPM carries the AArch64 Vulkan HAL,
 its digest and its dynamic dependencies for the image builder. The Mesa
 Python generators run on the build host.
 
-Pass the fitted vendor tree, AOSP `$ANDROID_PRODUCT_OUT/vendor` and the
+Pass the fitted vendor tree, the exported AOSP vendor files and the
 Android Turnip HAL from the matching source build to the overlay stager.
 
 ```sh
 bash src/device/googlebookos/graphics/stage-msm-graphics.sh \
-  "$fitted_mica_vendor" "$android_product_out/vendor" \
+  "$fitted_mica_vendor" "$aosp_graphics_vendor" \
   "$turnip_android_hal" "$graphics_overlay"
 ```
 
