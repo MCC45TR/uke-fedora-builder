@@ -431,3 +431,18 @@ environment supplies the fitted block device. Test the unmodified root
 first on a disposable Arm guest. Full boot on Uke also needs the
 fitted boot chain, ChromeOS stateful storage and board services.
 [Mainline dm-verity table format](https://docs.kernel.org/admin-guide/device-mapper/verity.html)
+
+The ChromeOS TPM userspace expects the firmware to close the TPM2
+platform hierarchy before handoff. Verify `phEnable=0` at this boundary.
+In the Arm VM, the verified root startup then reused its TPM-backed
+stateful key. Test reuse by recording the `encstateful` filesystem UUID,
+writing a file on that filesystem and confirming both survive another
+boot. The fitted Uke also needs an authenticated TPM transport and a
+firmware path that can perform this handoff. [ChromiumOS vboot TLCL](https://chromium.googlesource.com/chromiumos/platform/vboot_reference/+/72043688a9842a31a92e4829fe71ee94c4939fc8/firmware/lib/tpm2_lite/tlcl.c)
+
+ChromeOS also keeps a separate fscrypt vault across warm reboots. Supply
+`/dev/pmsg0` through `ramoops` in reserved RAM and keep ext4 encryption
+enabled on `STATE`. Validate by writing and reading a test file inside
+the encrypted vault across a warm reboot. Run a cold-start control to
+check that the RAM-only key was lost and TPM-backed `encstateful` data
+still survive. [Linux ramoops](https://docs.kernel.org/admin-guide/ramoops.html)
