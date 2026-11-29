@@ -36,6 +36,7 @@ find "$overlay" -mindepth 1 ! -type f ! -type d -print -quit > "$work/special"
 [[ ! -s $work/special ]] || fail 'the overlay can contain only regular files and directories'
 find "$overlay" -type f -print0 | sort -z > "$work/members"
 [[ -s $work/members ]] || fail 'the overlay has no files'
+find "$overlay" -mindepth 1 -type d -print0 | sort -z > "$work/directories"
 
 fakeroot -- bash -Eeuo pipefail -s -- "$base" "$platform" "$overlay" "$work" <<'BUILD'
 fail() { printf 'GooglebookOS vendor image: %s\n' "$*" >&2; exit 1; }
@@ -51,6 +52,33 @@ fi
 attributes() {
     getfattr --absolute-names -d -m - -- "$1" | sed '/^# file:/d; /^$/d' | sort
 }
+label_new_path() {
+    local path=$1 member=$2 label hex
+    label=$(matchpathcon -n -f "$contexts" "/vendor/$member")
+    if [[ $label == '<<none>>' ]]; then
+        label=$(matchpathcon -n -f "$platform" "/vendor/$member")
+    fi
+    [[ $label == u:object_r:*:s0 ]] || fail "no SELinux label for $member"
+    hex=$(printf '%s\0' "$label" | od -An -v -tx1 | tr -d ' \n')
+    setfattr -n security.selinux -v "0x$hex" "$path"
+}
+
+: > "$work/new-directories"
+while IFS= read -r -d '' source; do
+    member=${source#"$overlay"/}
+    [[ $member =~ ^[A-Za-z0-9_.@+-]+(/[A-Za-z0-9_.@+-]+)*$ ]] || fail "unsupported path $member"
+    target=$tree/$member
+    destination=$(realpath -e -- "${target%/*}")
+    [[ $destination == "${target%/*}" && ! -L $target ]] || fail "unsafe destination $member"
+    if [[ -e $target ]]; then
+        [[ -d $target ]] || fail "expected a directory at $member"
+        continue
+    fi
+    install -d -m 755 -o 0 -g 0 -- "$target"
+    label_new_path "$target" "$member"
+    printf '%s\0' "$member" >> "$work/new-directories"
+done < "$work/directories"
+
 while IFS= read -r -d '' source; do
     member=${source#"$overlay"/}
     [[ $member =~ ^[A-Za-z0-9_.@+-]+(/[A-Za-z0-9_.@+-]+)*$ ]] || fail "unsupported path $member"
@@ -75,13 +103,7 @@ while IFS= read -r -d '' source; do
         mode=644 gid=0
         if [[ $member == bin/* ]]; then mode=755; gid=2000; fi
         install -m "$mode" -o 0 -g "$gid" -- "$source" "$edit"
-        label=$(matchpathcon -n -f "$contexts" "/vendor/$member")
-        if [[ $label == '<<none>>' ]]; then
-            label=$(matchpathcon -n -f "$platform" "/vendor/$member")
-        fi
-        [[ $label == u:object_r:*:s0 ]] || fail "no SELinux label for $member"
-        hex=$(printf '%s\0' "$label" | od -An -v -tx1 | tr -d ' \n')
-        setfattr -n security.selinux -v "0x$hex" "$edit"
+        label_new_path "$edit" "$member"
     fi
     mv -T -- "$edit" "$target"
 done < "$work/members"
@@ -98,6 +120,14 @@ while IFS= read -r -d '' source; do
         cmp -s <(attributes "$target") <(attributes "$readback") || fail "EROFS readback differs for $member"
     rm -- "$readback"
 done < "$work/members"
+while IFS= read -r -d '' member; do
+    target=$tree/$member
+    readback=$work/readback-directory
+    fsck.erofs --xattrs --preserve --path="/$member" --extract="$readback" "$work/vendor.img"
+    [[ $(stat -c '%a %u %g' -- "$target") == "$(stat -c '%a %u %g' -- "$readback")" ]] &&
+        cmp -s <(attributes "$target") <(attributes "$readback") || fail "EROFS readback differs for $member"
+    find "$readback" -depth -delete
+done < "$work/new-directories"
 BUILD
 
 if [[ $fec == 0 ]]; then

@@ -17,9 +17,21 @@ and its stable mapper 5. The Uke vendor product must replace the Mica
 allocator service and its manifest fragment when it uses this selection.
 Keep one provider for each `default` Binder instance.
 
-Pair this selection with a Turnip build for Uke's Adreno GPU. Verify the
-vendor file contexts, effective VINTF manifest, shared-library dependencies,
-Binder service registration and access to the fitted MSM DRM devices.
+Pair this selection with a Turnip build for Uke's Adreno GPU. Stage the
+verified Uke `gen71100_gmu.bin`, `gen71100_sqe.fw` and `gen71100_zap.mbn`
+using their basenames in the firmware manifest. The Senemos GooglebookOS
+bootconfig sets `/vendor/firmware` as the kernel firmware search path.
+
+```sh
+bash src/device/googlebookos/graphics/stage-adreno732-firmware.sh \
+  "$verified_uke_firmware" "$firmware_sha256" "$adreno_vendor_overlay"
+```
+
+Merge this overlay into the vendor image inputs. The fitted device tree
+must bind the active O82 panel and the Adreno 732 to the native Senemos
+providers. Verify the vendor file contexts, effective VINTF manifest,
+shared-library dependencies, Binder service registration and access to
+the fitted MSM DRM devices.
 Exercise frame presentation with linear DMA-BUF allocations and fences
 before adding format modifiers. The package selection is a source input
 for building `vendor.img`. Its runtime acceptance requires a Uke graphics
@@ -207,8 +219,8 @@ bash src/image/build-googlebookos-vendor.sh "$mica_vendor_img" \
 Use erofs-utils with per-path metadata extraction, `fakeroot`, the
 extended-attribute tools, `matchpathcon` and `avbtool` on the host.
 The builder preserves the original ownership, modes and attributes
-of replaced files. It obtains new file labels from the effective
-vendor or platform contexts. It reads back the staged contents and
+of replaced files. It obtains labels for new files and directories from
+the effective vendor or platform contexts. It reads back the staged contents and
 metadata from EROFS, retains the source partition capacity and FEC
 mode, then verifies the new AVB hashtree.
 
