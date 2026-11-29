@@ -52,7 +52,7 @@ cpp_link_args = ['-static-libstdc++']
 EOF
 mkdir "$work/empty-pkgconfig"
 PKG_CONFIG_PATH= meson setup "$work/build" "$source_tree" --cross-file "$work/aarch64-android.cross" \
-    --buildtype=release --wrap-mode=nodownload --force-fallback-for=libdrm,zlib \
+    --prefix=/usr --libdir=lib64 --buildtype=release --wrap-mode=nodownload --force-fallback-for=libdrm,zlib \
     -Dplatforms=android -Dplatform-sdk-version=34 -Dandroid-stub=true \
     -Dandroid-libbacktrace=disabled -Dandroid-libperfetto=disabled \
     -Dvulkan-drivers=freedreno -Dfreedreno-kmds=msm \
@@ -60,10 +60,11 @@ PKG_CONFIG_PATH= meson setup "$work/build" "$source_tree" --cross-file "$work/aa
     -Degl=disabled -Dglx=disabled -Dgbm=disabled -Dllvm=disabled \
     -Dexpat=disabled -Dzlib=enabled -Dzstd=disabled -Dshader-cache=enabled \
     -Dallow-fallback-for=libdrm -Dlibdrm:default_library=static -Dzlib:default_library=static
-ninja -C "$work/build" "-j${TURNIP_BUILD_JOBS:-4}" src/freedreno/vulkan/libvulkan_freedreno.so
+ninja -C "$work/build" "-j${TURNIP_BUILD_JOBS:-4}"
+meson install -C "$work/build" --no-rebuild --destdir "$work/install"
 
 driver=$work/result/libvulkan_freedreno.so
-"$tools/llvm-strip" --strip-unneeded -o "$driver" "$work/build/src/freedreno/vulkan/libvulkan_freedreno.so"
+"$tools/llvm-strip" --strip-unneeded -o "$driver" "$work/install/usr/lib64/libvulkan_freedreno.so"
 readelf -h "$driver" > "$work/header"
 readelf -n "$driver" > "$work/notes"
 readelf --wide -d "$driver" > "$work/dynamic"

@@ -1,6 +1,6 @@
 Name:           uke-gbos-turnip-android
 Version:        26.3.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Mesa Turnip Vulkan HAL for Android AArch64 with MSM DRM
 License:        MIT AND Zlib AND BSD-3-Clause AND Apache-2.0 WITH LLVM-exception
 URL:            https://mesa3d.org/
@@ -73,5 +73,8 @@ install -m644 output/libvulkan_freedreno.so output/SHA256SUMS output/NEEDED.txt 
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 26.3.1-2
+- Stage the Meson-installed HAL for linker namespace validation.
+
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 26.3.1-1
 - Add the Android AArch64 MSM DRM Vulkan artifact build.
