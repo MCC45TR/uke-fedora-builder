@@ -1,6 +1,6 @@
 Name:           uke-chromeos-virtio-mesa
 Version:        24.3.0
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        AArch64 Gallium VirGL for the ChromeOS R158 virtual display test
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://chromium.googlesource.com/chromiumos/third_party/mesa/
@@ -18,6 +18,7 @@ BuildRequires:  flex
 BuildRequires:  lld
 BuildRequires:  meson
 BuildRequires:  ninja-build
+BuildRequires:  patchelf
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  python3-mako
 BuildRequires:  python3-packaging
@@ -97,18 +98,20 @@ ninja -C build %{?_smp_mflags} src/gallium/targets/dri/libgallium_dri.so
 %install
 dest=%{buildroot}%{_datadir}/%{name}
 install -Dm644 build/src/gallium/targets/dri/libgallium_dri.so "$dest/libgallium_dri.so"
+patchelf --remove-rpath "$dest/libgallium_dri.so"
+%{__strip} --strip-unneeded "$dest/libgallium_dri.so"
 printf '%%s\n' %{mesa_commit} > "$dest/mesa.commit"
 install -m644 f42-rpms/SHA256SUMS "$dest/fedora-42-sysroot.sha256"
 (cd "$dest" && sha256sum libgallium_dri.so mesa.commit fedora-42-sysroot.sha256 > SHA256SUMS)
 
 %check
-lib=build/src/gallium/targets/dri/libgallium_dri.so
+lib=%{buildroot}%{_datadir}/%{name}/libgallium_dri.so
 readelf -h "$lib" | grep -E 'Machine:[[:space:]]+AArch64$'
 readelf --dyn-syms --wide "$lib" > exports
 for symbol in driCreateNewScreen3 driGetAPIMask driDestroyScreen; do
     grep -E "[[:space:]]${symbol}(@@[^[:space:]]+)?$" exports
 done
-readelf --symbols --wide "$lib" > symbols
+readelf --symbols --wide build/src/gallium/targets/dri/libgallium_dri.so > symbols
 grep -E '[[:space:]]virgl_create_screen$' symbols
 readelf --version-info --wide "$lib" > versions
 newest=$(sed -nE 's/.*Name: GLIBC_([0-9]+\.[0-9]+(\.[0-9]+)?).*/\1/p' versions | sort -V | tail -1)
@@ -125,6 +128,8 @@ fi
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-4
+- Remove the build search path and check the packaged library.
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-3
 - Link the target unwinder from the same sysroot.
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-2
