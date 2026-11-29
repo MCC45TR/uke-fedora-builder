@@ -139,7 +139,7 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$work,target=/work" \
             "$image" bash -Eeuo pipefail -c '
-              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio dosfstools e2fsprogs edk2-aarch64 gnupg2 jq mtools qemu-system-aarch64-core util-linux
+              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils dosfstools e2fsprogs edk2-aarch64 findutils gawk gnupg2 grep jq mtools qemu-system-aarch64-core util-linux
               cd /work
               copr=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64
               fedora=https://download.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/Packages
@@ -154,7 +154,7 @@ jobs:
               UKE_QEMU_EFI=/usr/share/edk2/aarch64/QEMU_EFI.fd bash /builder/tests/fedora-boot-volumes.sh kernel.rpm grub.rpm shim.rpm /work/result
               chown -R "$1" /work/result
             ' bash "$(id -u):$(id -g)"
-          printf 'Verified 8 GiB swap, 512 MiB EFI and 2047 MiB ext4 boot volumes. QEMU exposed the two boot volumes as disks.\n' >> "$GITHUB_STEP_SUMMARY"
+          printf 'Verified 8 GiB swap, 512 MiB EFI and 2047 MiB ext4 boot volumes. The kernel loaded from ext4 and reached systemd in QEMU.\n' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fedora-boot-volume-test-receipts

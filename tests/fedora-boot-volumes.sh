@@ -39,7 +39,12 @@ printf 'title Fedora Uke\nversion %s\nlinux /vmlinuz-%s\noptions root=PARTLABEL=
 cat > "$work/uefi/EFI/fedora/grub.cfg" <<'CFG'
 search --no-floppy --label --set=root FEDORA_BOOT
 cat /uefi-readback.txt
-halt
+if linux /vmlinuz-7.3.6-35-unstable console=ttyAMA0 earlycon; then
+    echo FEDORA_EXT4_KERNEL_LOADED
+    boot
+else
+    halt
+fi
 CFG
 cp "$work/uefi/EFI/fedora/grub.cfg" "$work/uefi/EFI/BOOT/grub.cfg"
 bash "$repo/src/image/compose-fedora-boot-volumes.sh" "$work/uefi" "$work/boot" "$output"
@@ -47,15 +52,22 @@ if [[ ${UKE_QEMU_EFI:-} ]]; then
     simg2img "$output/super.img" "$work/super.raw"
     lpunpack -p fedora_esp "$work/super.raw" "$work"
     lpunpack -p fedora_boot "$work/super.raw" "$work"
-    timeout --kill-after=2s 90s qemu-system-aarch64 -M virt -cpu cortex-a72 -m 768 \
+    status=0
+    timeout --kill-after=2s 60s qemu-system-aarch64 -M virt -cpu cortex-a72 -m 1536 \
         -bios "$UKE_QEMU_EFI" -display none -monitor none -serial stdio \
         -drive "file=$work/fedora_esp.img,format=raw,if=none,id=esp,readonly=on" \
         -device virtio-blk-pci,drive=esp,bootindex=1 \
         -drive "file=$work/fedora_boot.img,format=raw,if=none,id=boot,readonly=on" \
-        -device virtio-blk-pci,drive=boot,bootindex=2 > "$output/qemu.log" 2>&1 || status=$?
-    if ! grep -aFq 'Fedora GRUB read the separate EXT4 boot volume' "$output/qemu.log"; then
-        tail -c 16000 "$output/qemu.log"
-        exit "${status:-1}"
+        -device virtio-blk-pci,drive=boot,bootindex=2 > "$work/qemu.log" 2>&1 || status=$?
+    if [[ $status != 0 && $status != 124 ]] ||
+       ! grep -aFq 'Fedora GRUB read the separate EXT4 boot volume' "$work/qemu.log" ||
+       ! grep -aFq 'FEDORA_EXT4_KERNEL_LOADED' "$work/qemu.log" ||
+       ! grep -aFq 'comm=systemd;type=boot' "$work/qemu.log"; then
+        tail -c 16000 "$work/qemu.log"
+        exit 1
     fi
-    printf 'Passed Fedora shim and GRUB FAT-to-EXT4 readback with the liblp volumes exposed as VM disks.\n'
+    printf '%s\n' 'Fedora shim and GRUB loaded from the FAT volume.' \
+        'GRUB loaded the signed Uke kernel payload from the ext4 volume.' \
+        'The kernel reached systemd PID 1 in its initramfs.' > "$output/qemu.log"
+    cat "$output/qemu.log"
 fi
