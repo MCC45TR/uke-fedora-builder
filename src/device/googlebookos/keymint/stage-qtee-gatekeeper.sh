@@ -42,11 +42,12 @@ grep -Eq '\(NEEDED\).*\[android\.hardware\.gatekeeper-V1-ndk\.so\]$' "$work/libr
 readelf -dW "$keymaster" > "$work/keymaster.dynamic"
 grep -Eq '\(NEEDED\).*\[libukeqtee-client\.so\]$' "$work/keymaster.dynamic" ||
     fail 'the native Keymaster transport is missing'
+keymaster_symbols='^_ZN(14keymasterutils14KeymasterUtils|15keymasterdevice15KeymasterBuffer)'
 readelf --dyn-syms --wide "$stock/$library" |
-    awk '$7=="UND" && $8 ~ /^_ZN14keymasterutils/ {print $8}' | sort -u > "$work/keymaster.imports"
+    awk -v names="$keymaster_symbols" '$7=="UND" && $8 ~ names {print $8}' | sort -u > "$work/keymaster.imports"
 grep -Fxq _ZN14keymasterutils14KeymasterUtils16qseecom_dev_initEv "$work/keymaster.imports"
 readelf --dyn-syms --wide "$keymaster" |
-    awk '$7!="UND" && $5=="GLOBAL" && $6=="DEFAULT" && $8 ~ /^_ZN14keymasterutils/ {print $8}' |
+    awk -v names="$keymaster_symbols" '$7!="UND" && $5=="GLOBAL" && $6=="DEFAULT" && $8 ~ names {print $8}' |
     sort -u > "$work/keymaster.exports"
 comm -23 "$work/keymaster.imports" "$work/keymaster.exports" > "$work/missing"
 [[ ! -s $work/missing ]] || fail 'the native Keymaster client lacks required Gatekeeper imports'
