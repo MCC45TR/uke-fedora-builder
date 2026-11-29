@@ -192,6 +192,26 @@ image the existing Qualcomm alias points at `/dev/block`. Its `by-name`
 entries come from Android's boot-device selection. The staged contexts
 assign the SSD label to that selected device's `by-name/ssd` entry.
 
+## Build the vendor EROFS image
+
+Place the staged files in one overlay directory with paths relative to
+`vendor`. The builder takes the SHA-256 of the verified raw AVB vendor
+image, the platform file contexts and the image signing key.
+
+```sh
+bash src/image/build-googlebookos-vendor.sh "$mica_vendor_img" \
+  "$verified_vendor_sha256" "$platform_file_contexts" "$vendor_overlay" \
+  "$signing_key" "$logical/vendor.img"
+```
+
+Use erofs-utils with per-path metadata extraction, `fakeroot`, the
+extended-attribute tools, `matchpathcon` and `avbtool` on the host.
+The builder preserves the original ownership, modes and attributes
+of replaced files. It obtains new file labels from the effective
+vendor or platform contexts. It reads back the staged contents and
+metadata from EROFS, retains the source partition capacity and FEC
+mode, then verifies the new AVB hashtree.
+
 ## Assemble the boot cohort
 
 The geometry JSON contains `product: "uke"` and a `partitions` object.
