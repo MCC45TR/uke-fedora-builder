@@ -26,16 +26,50 @@ bash "$root/../device/googlebookos-uke-vendor-fstab.sh" "$work/vendor.fstab" > "
 awk 'NF && $1 !~ /^#/' "$work/vendor.fstab" | cmp -s - "$work/allowlisted.fstab" ||
     fail 'vendor.img contains mounts outside the Uke contract'
 bash "$root/googlebookos-fastboot-plan.sh" --replace-fedora "$geometry" "$work/payload"
-bash "$root/build-googlebookos-replacement-data.sh" "$geometry" "$work/data"
-bash "$root/build-googlebookos-vbmeta.sh" "$geometry" "$boot" "$logical" "$key" "$rollback" "$work/avb"
-bash "$root/build-googlebookos-super.sh" "$geometry" "$logical" "$reserve" "$work/super"
-
 payload=$work/payload
 cp --reflink=auto -- "$boot/"{boot,init_boot,vendor_boot,dtbo}.img "$payload/"
+
+unpack_bootimg --boot_img "$payload/vendor_boot.img" --out "$work/vendor-boot" > "$work/vendor-boot.info"
+grep -Fxq 'vendor boot image header version: 4' "$work/vendor-boot.info" ||
+    fail 'expected a header version 4 Uke vendor_boot image'
+bash "$root/inspect-dtbo-reference.sh" "$payload/dtbo.img" "$work/vendor-boot/dtb" > "$work/dt-cohort.json"
+jq -e '
+    .dtbo.entries as $overlays | .vendor_dtb_section.bases as $bases |
+    ($overlays | length) == 1 and
+    ($overlays[0] | .id == 0 and .revision == 0 and .custom == [0,0,0,0] and
+        .root.model == "Qualcomm Technologies, Inc. Uke based on SM8635" and
+        .root.compatible == ["qcom,cliffs-mtp","qcom,cliffs","qcom,mtp"] and
+        .root.board_id_cells == [8,0]) and
+    ($bases | map(.root.msm_id_cells)) == [[614,65536],[632,65536],[643,65536],[642,65536]] and
+    ($bases | map(.root.compatible)) == [["qcom,cliffs"],["qcom,cliffs"],["qcom,cliffsp"],["qcom,cliffsp"]] and
+    ($bases | all(.root.board_id_cells == [0,0])) and
+    ($overlays[0].root.msm_id_cells | [range(0;length;2) as $i | .[$i:$i+2]] | sort) ==
+        ($bases | map(.root.msm_id_cells) | sort)
+' "$work/dt-cohort.json" >/dev/null || fail 'the DTBO and vendor boot bundle do not match the Uke ABL selectors'
+
+read -r start bytes < <(jq -r '.dtbo.entries[0] | [.offset,.bytes] | @tsv' "$work/dt-cohort.json")
+dd if="$payload/dtbo.img" of="$work/uke.dtbo" bs=65536 iflag=skip_bytes,count_bytes,fullblock \
+    skip="$start" count="$bytes" status=none
+read -r start bytes < <(jq -r '.vendor_dtb_section.bases[2] | [.offset,.bytes] | @tsv' "$work/dt-cohort.json")
+dd if="$work/vendor-boot/dtb" of="$work/cliffs7p.dtb" bs=65536 iflag=skip_bytes,count_bytes,fullblock \
+    skip="$start" count="$bytes" status=none
+fdtoverlay -i "$work/cliffs7p.dtb" -o "$work/uke-applied.dtb" "$work/uke.dtbo" ||
+    fail 'the Uke DTBO does not resolve against the fitted Cliffs7P base'
+
+bash "$root/build-googlebookos-replacement-data.sh" "$geometry" "$work/data"
+bash "$root/build-googlebookos-vbmeta.sh" "$geometry" "$payload" "$logical" "$key" "$rollback" "$work/avb"
+bash "$root/build-googlebookos-super.sh" "$geometry" "$logical" "$reserve" "$work/super"
+
 mv -- "$work/avb/"{vbmeta.img,vbmeta.digest,root.avbpubkey} "$payload/"
 mv -- "$work/super/"{super.img,super-layout.json} "$payload/"
 mv -- "$work/data/"{metadata,userdata}.img "$payload/"
-jq '.archive_created = true' "$payload/fastboot-plan.json" > "$work/manifest.json"
+jq --slurpfile dt "$work/dt-cohort.json" '
+    .archive_created = true | .boot_device_tree = {
+        dtbo_sha256: $dt[0].dtbo.sha256,
+        vendor_dtb_section_sha256: $dt[0].vendor_dtb_section.sha256,
+        fitted_base_msm_id: $dt[0].vendor_dtb_section.bases[2].root.msm_id_cells[0]
+    }
+' "$payload/fastboot-plan.json" > "$work/manifest.json"
 mv -- "$work/manifest.json" "$payload/fastboot-plan.json"
 cat > "$payload/README.txt" <<'EOF'
 Uke GooglebookOS Fedora replacement

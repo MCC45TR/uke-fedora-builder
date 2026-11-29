@@ -28,10 +28,11 @@ bash src/device/googlebookos/graphics/stage-adreno732-firmware.sh \
 ```
 
 Merge this overlay into the vendor image inputs. The fitted device tree
-must bind the active O82 panel and the Adreno 732 to the native Senemos
-providers. Verify the vendor file contexts, effective VINTF manifest,
-shared-library dependencies, Binder service registration and access to
-the fitted MSM DRM devices.
+comes from the Uke ABL-selected vendor DTB and DTBO. The cumulative
+Senemos kernel uses the ABL panel selector to prepare the native O82
+and Adreno 732 providers. Verify the vendor file contexts, effective VINTF
+manifest, shared-library dependencies, Binder service registration and
+access to the fitted MSM DRM devices.
 Exercise frame presentation with linear DMA-BUF allocations and fences
 before adding format modifiers. The package selection is a source input
 for building `vendor.img`. Its runtime acceptance requires a Uke graphics
@@ -249,6 +250,12 @@ logical hashtree descriptors with the supplied RSA-4096 key. Keep the
 private key outside the output. The plan records the exact destination
 sizes, the snapshot-state requirement and the physical write order used
 by `fastboot update`.
+
+The Fedora replacement packager also needs `unpack_bootimg`, `dtc`,
+`fdtget` and `fdtoverlay`. It checks the Uke DTBO and the four original
+vendor base selectors, resolves the overlay against the fitted Cliffs7P
+base and records both input digests in `fastboot-plan.json`. Verify the
+live ABL-selected panel and the kernel's resulting device tree on Uke.
 
 The resulting super image occupies the shared `super` partition. A device
 currently using it for Fedora swap and recovery needs an independently
