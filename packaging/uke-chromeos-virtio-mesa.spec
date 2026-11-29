@@ -22,6 +22,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconf-pkg-config
 BuildRequires:  python3-mako
+BuildRequires:  python3-packaging
 BuildRequires:  python3-pyyaml
 BuildRequires:  zlib-ng-compat-devel
 
@@ -39,6 +40,7 @@ printf '%%s  %%s\n' 7226c51c599b5777e7fa46037f4edbbb8bb9d97c2d9ac105abaea37f68fb
 %setup -c
 
 %build
+python3 -c 'from packaging.version import Version; import mako, yaml; assert Version(mako.__version__) >= Version("0.8.0")'
 CC=clang CXX=clang++ meson setup build \
     --buildtype=release --wrap-mode=nodownload --prefix=%{_prefix} --libdir=%{_lib} \
     -Dcpp_args=-stdlib=libc++ -Dcpp_link_args=-stdlib=libc++ \
