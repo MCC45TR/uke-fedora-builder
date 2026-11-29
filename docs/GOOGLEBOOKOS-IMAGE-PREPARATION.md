@@ -377,3 +377,34 @@ The replacement destroys the installed Fedora root and its rescue in
 `super`. Retain a verified Fedora restoration archive and any files to
 keep before the installation. Use the tablet's unlocked bootloader mode
 with `fastboot update` after qualifying the boot and data path on Uke.
+
+### Restore the installed Fedora system
+
+Measure the unlocked Uke bootloader with `measure-googlebookos-fastboot.sh`
+before the trial. Keep the measurement with the offline snapshot from the
+same device. Capture a clean, unmounted Fedora root and quiesce swap and
+rescue before reading `super`. Save both copies of `boot`, `vendor_boot`,
+`init_boot`, `dtbo` and `vbmeta` in addition to the shared `super`,
+`metadata` and `userdata`. Name each file for the physical destination,
+for example `boot_a.raw`. Every raw file must have its measured partition
+length. For an unencrypted ext4 block device, `e2image -ra` copies the
+filesystem's allocated blocks into a sparse raw file. If the filesystem
+ends before the partition boundary, extend that file with holes to the
+measured partition length. [e2image documentation](https://github.com/tytso/e2fsprogs/blob/master/misc/e2image.8.in)
+
+```sh
+bash src/image/package-googlebookos-fedora-restore.sh "$geometry" "$offline_snapshot" "$restore_zip"
+```
+
+The packager checks the offline ext4 filesystem and the installed Fedora
+rescue and swap layout. It preserves distinct boot payloads for the two
+slots. It writes the original slot to `restore-plan.json` and the image
+hashes to `SHA256SUMS`. The ZIP contains the installed Fedora files and
+accounts. Store it privately and retain the archive digest with the
+original device and snapshot record.
+
+Use `fastboot --skip-reboot update` with the restore ZIP after verifying
+the device and digest. Once the whole transfer succeeds, set the slot
+recorded in the plan and reboot. The Fastboot client checks all 13
+reported partition capacities before flashing. A physical restore is complete
+when the original Fedora root and rescue can boot on the captured device.
