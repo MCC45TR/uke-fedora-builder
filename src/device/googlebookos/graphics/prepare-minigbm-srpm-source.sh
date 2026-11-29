@@ -33,6 +33,8 @@ fetch_graphics_source inputs/headers/libbase.tar.gz dc4db848fbaa047ec01ffa4ce13f
     "$gitiles/system/libbase/+archive/fef4173e19d97cd4b4fc09a06bccbf800d0d3937/include.tar.gz"
 fetch_graphics_source inputs/headers/libdmabufheap.tar.gz 9ba25811bf2cfa94d498b46146c07099cf53e95a4e52fef1b22ed694a73c08a5 gitiles-tar \
     "$gitiles/system/memory/libdmabufheap/+archive/09fe72b6ce0feead1b97c2859979b125f815d9b0/include.tar.gz"
+fetch_graphics_source inputs/BufferAllocator.cpp 942c17832ea9c10851de7d163675cdddf801aa179860c9cf6e4f90790b27cbfb base64 \
+    "$gitiles/system/memory/libdmabufheap/+/09fe72b6ce0feead1b97c2859979b125f815d9b0/BufferAllocator.cpp?format=TEXT"
 fetch_graphics_source inputs/headers/libcutils.tar.gz 09387b9edd8fb77135da2f59e7c4816de996c0f3bcd145379a529cf7c955c331 gitiles-tar \
     "$core/libcutils/include.tar.gz"
 fetch_graphics_source inputs/headers/libsystem.tar.gz 76c18f05fc5ed3d6005a9a54ec88e4dd2c81f5a28b1dc0f484ba0615d678df66 gitiles-tar \
@@ -45,8 +47,8 @@ fetch_graphics_source inputs/headers/nativebase.tar.gz 62a79745da181301513a21509
     "$framework/nativebase/include.tar.gz"
 fetch_graphics_source inputs/target/libcutils.so f976440c5b82c7b30194b70b53d2c75a6bf37183929ead1b6bb4512d89b7fe8c base64 \
     "$vndk/vndk-sp/libcutils.so?format=TEXT"
-fetch_graphics_source inputs/target/libdmabufheap.so d54b562d43075c3d0e4622b17151ad51343525e97d086ee01ed0265a7449dca0 base64 \
-    "$vndk/vndk-sp/libdmabufheap.so?format=TEXT"
+fetch_graphics_source inputs/target/libbase.so 1726ee324728b50e7a672681dc08c82aa6a1608dd282eddcc0595ab3a68a8e40 base64 \
+    "$vndk/vndk-sp/libbase.so?format=TEXT"
 fetch_graphics_source inputs/target/libgralloctypes.so 6d4abaaf1bfdec0ff4b2c2d4382d7584b9de21c9b84fdad84774e131aa6520f7 base64 \
     "$vndk/vndk-sp/libgralloctypes.so?format=TEXT"
 fetch_graphics_source inputs/target/libnativewindow.so 424fc043740aa9113649b89893b28f0a99bb3673ec1a421e3f990af6207e0e5d base64 \

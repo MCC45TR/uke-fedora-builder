@@ -88,13 +88,18 @@ clang++ "${cpp_flags[@]}" -c "$src/cros_gralloc/gralloc0/gralloc0.cc" -o "$work/
 link=("${target[@]}" -fuse-ld=lld -nostdlib -shared
     -Wl,--no-undefined,--as-needed,--build-id=sha1,--strip-debug,-z,relro,-z,now,-z,max-page-size=16384)
 runtime=("$platform/target/libc++.so" "$api_libs/libc.so" "$api_libs/libm.so" "$api_libs/libdl.so" "$builtins")
+# Match the DMA-BUF heap provider's Android 17 C++ ABI. The fitted
+# vendor library is used at runtime.
+clang++ "${cpp_flags[@]}" -c "$inputs/BufferAllocator.cpp" -o "$work/objects/BufferAllocator.o"
+clang++ "${link[@]}" -Wl,-soname,libdmabufheap.so "$api_libs/crtbegin_so.o" "$work/objects/BufferAllocator.o" \
+    "$inputs/target/"lib{base,log}.so "${runtime[@]}" "$api_libs/crtend_so.o" -o "$work/libdmabufheap.so"
 core=$vendor/lib64/libminigbm_gralloc.so
 gralloc=$vendor/lib64/hw/gralloc.minigbm.so
 clang++ "${link[@]}" -Wl,-soname,libminigbm_gralloc.so "$api_libs/crtbegin_so.o" "${objects[@]}" \
-    "$work/libdrm.so" "$inputs/target/"lib{cutils,dmabufheap,gralloctypes,nativewindow,log,sync}.so \
+    "$work/libdrm.so" "$work/libdmabufheap.so" "$inputs/target/"lib{cutils,gralloctypes,nativewindow,log,sync}.so \
     "${runtime[@]}" "$api_libs/crtend_so.o" -o "$core"
 clang++ "${link[@]}" -Wl,-soname,gralloc.minigbm.so "$api_libs/crtbegin_so.o" "$work/objects/gralloc0.o" \
-    "$core" "$inputs/target/"lib{cutils,dmabufheap,gralloctypes,nativewindow,log,sync}.so \
+    "$core" "$work/libdmabufheap.so" "$inputs/target/"lib{cutils,gralloctypes,nativewindow,log,sync}.so \
     "${runtime[@]}" "$api_libs/crtend_so.o" -o "$gralloc"
 
 for library in "$core" "$gralloc"; do

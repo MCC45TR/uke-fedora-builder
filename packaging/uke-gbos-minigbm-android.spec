@@ -1,6 +1,6 @@
 Name:           uke-gbos-minigbm-android
 Version:        17.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        AArch64 Android MSM minigbm and legacy gralloc HAL
 License:        BSD-3-Clause AND MIT AND Apache-2.0 WITH LLVM-exception
 URL:            https://android.googlesource.com/platform/external/minigbm/
@@ -59,5 +59,8 @@ install -m644 output/SHA256SUMS output/*.needed "%{buildroot}%{_datadir}/%{name}
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-2
+- Link to the Android 17 DMA-BUF heap C++ ABI.
+
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-1
 - Build the MSM minigbm library and Android legacy gralloc HAL.
