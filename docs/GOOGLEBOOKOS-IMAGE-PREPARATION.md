@@ -50,6 +50,7 @@ directory. Use the following layout for the pinned sources.
 | `bionic/uapi` | Bionic `libc/kernel/uapi/linux` and `asm-generic`, with `asm-arm64/asm` at `uapi/asm` |
 | `minkadaptor`, `qcomtee`, `qcbor` | Qualcomm MinkIPC `libminkadaptor`, Qualcomm quic-teec `libqcomtee`, QCBOR `inc` and `src` |
 | `qtee-client.cpp` | This project's `src/device/googlebookos/keymint/qtee-client.cpp` |
+| `qtee-endpoint.cpp`, `qtee-endpoint.patch`, `qtee-endpoint-test.cpp` | Project KeyMint endpoint source and patch, plus `tests/googlebookos-qtee-endpoint.cpp` |
 
 Write the upstream revisions to `inputs/sources.tsv` and include the
 upstream license notices. Generate the three text export lists from
@@ -97,9 +98,13 @@ permissions, file contents and EROFS structure before adding the AVB
 hashtree. Bind the resulting descriptor to the vbmeta for that image.
 
 The mainline TEE ABI identifies QTEE through the TEE implementation ID
-and object-reference capability. Confirm these on the device selected
-for KeyMint. For the boot qualification, capture the generated Android
-linker configuration, init's service launch, the SELinux domain, the
+and object-reference capability. The native client in
+`uke-gbos-qtee-android` 0.2.0 discovers the normal client node through
+`/sys/class/tee` and verifies `TEE_IOC_VERSION` on the descriptor it
+hands to the QTEE object adapter. The HAL requires read access to the
+class identity and read/write access to that verified client node.
+For the boot qualification, capture the generated Android linker
+configuration, init's service launch, the SELinux domain, the
 registered HAL and an encrypted data reboot.
 
 [Qualcomm MinkIPC](https://github.com/qualcomm/minkipc/tree/5d4e5e4186505a3228c2c0ea20cbef11bbba8171)

@@ -1,5 +1,5 @@
 Name:           uke-gbos-qtee-android
-Version:        0.1.0
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Android AArch64 QTEE client and native transport artifacts
 License:        MIT AND BSD-2-Clause AND BSD-3-Clause
@@ -8,7 +8,9 @@ ExclusiveArch:  aarch64
 BuildRequires:  bash
 BuildRequires:  binutils
 BuildRequires:  clang
+BuildRequires:  gcc-c++
 BuildRequires:  lld
+BuildRequires:  patch
 AutoReqProv:    no
 
 %global debug_package %{nil}
@@ -35,6 +37,10 @@ install -m755 output/loader-smoke %{buildroot}%{_datadir}/%{name}/
 readelf --dyn-syms --wide output/libukeqtee-client.so | grep -Eq ' UkeTz_getClientEnvObject$'
 readelf -d output/libukeqtee-client.so | grep -Fq '[libminkdescriptor.so]'
 readelf -l output/loader-smoke | grep -Fq '/apex/com.android.runtime/bin/linker64'
+g++ -std=c++20 -Wall -Wextra -Werror -Iinputs/qcomtee/src \
+    inputs/qtee-endpoint.cpp inputs/qtee-endpoint-test.cpp \
+    -Wl,--wrap=opendir,--wrap=open,--wrap=fstat,--wrap=ioctl,--wrap=close -o qtee-endpoint-test
+./qtee-endpoint-test
 
 %files
 %license LICENSE inputs/notices/*

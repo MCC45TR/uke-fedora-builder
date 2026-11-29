@@ -13,7 +13,9 @@ output=$(realpath -m -- "$2")
 work=$(mktemp -d -- "${output%/*}/qtee-android.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 (cd "$inputs"; sha256sum --check --strict inputs.sha256)
-mkdir "$work/stubs" "$work/result"
+mkdir "$work/stubs" "$work/result" "$work/src"
+cp -a -- "$inputs/qcomtee" "$inputs/minkadaptor" "$work/src/"
+patch --batch --forward --fuzz=0 -d "$work/src" -p1 -i "$inputs/qtee-endpoint.patch"
 
 target=(--target=aarch64-linux-android35 --sysroot="$inputs/bionic")
 common=("${target[@]}" -O2 -fPIC -fstack-protector-strong -mbranch-protection=standard -mno-outline-atomics
@@ -50,15 +52,17 @@ for source in UsefulBuf ieee754 qcbor_encode; do
         -c "$qcb/src/$source.c" -o "$work/$source.o"
 done
 
-qcom=$inputs/qcomtee
+qcom=$work/src/qcomtee
+clang++ "${common[@]}" "${cfi[@]}" -std=c++20 -fno-exceptions -fno-rtti \
+    -I"$qcom/src" -c "$inputs/qtee-endpoint.cpp" -o "$work/qtee-endpoint.o"
 clang "${common[@]}" "${cfi[@]}" "${shared[@]}" -DUSE_QCBOR \
     -I"$qcom/include" -I"$qcom/src" -I"$qcb/inc" \
     -Wl,-soname,libqcomtee.so "$work/crtbrand.o" \
     "$qcom/src/qcomtee_object.c" "$qcom/src/objects/credentials_obj.c" "$qcom/src/objects/mem_obj.c" \
-    "$work/UsefulBuf.o" "$work/ieee754.o" "$work/qcbor_encode.o" "${os_libs[@]}" \
+    "$work/qtee-endpoint.o" "$work/UsefulBuf.o" "$work/ieee754.o" "$work/qcbor_encode.o" "${os_libs[@]}" \
     -o "$work/result/libqcomtee.so"
 
-mink=$inputs/minkadaptor
+mink=$work/src/minkadaptor
 clang "${common[@]}" "${cfi[@]}" "${shared[@]}" \
     -I"$qcom/include" -I"$mink/include" -I"$mink/src" \
     -Wl,-soname,libminkadaptor.so "$work/crtbrand.o" \

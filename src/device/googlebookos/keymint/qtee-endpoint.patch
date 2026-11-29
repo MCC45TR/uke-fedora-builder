@@ -1,0 +1,130 @@
+--- a/qcomtee/src/qcomtee_object.c
++++ b/qcomtee/src/qcomtee_object.c
+@@ -7,6 +7,8 @@
+ #include <linux/tee.h>
+ #include <qcomtee_object_private.h>
+ 
++int uke_open_qtee_endpoint(const char *path);
++
+ /**
+  * @def DISP_BUFFER
+  * @brief The size of the buffer allocated for TEE_IOC_SUPPL_RECV
+@@ -204,7 +206,7 @@
+ 	root_object->object.root = &root_object->object;
+ 	root_object->tee_call = tee_call;
+ 	/* Open the driver. */
+-	root_object->fd = open(dev, O_RDWR);
++	root_object->fd = uke_open_qtee_endpoint(dev);
+ 	if (root_object->fd < 0) {
+ 		MSGE("%s: %s\n", __func__, strerror(errno));
+ 
+@@ -222,6 +224,7 @@
+ 	return root_object->object.root;
+ 
+ failed_out:
++	free(root_object);
+ 	return QCOMTEE_OBJECT_NULL;
+ }
+ 
+--- a/qcomtee/include/qcomtee_object.h
++++ b/qcomtee/include/qcomtee_object.h
+@@ -302,6 +302,7 @@
+  * @return On success, returns the object;
+  *         Otherwise, returns @ref QCOMTEE_OBJECT_NULL.
+  */
++/* A NULL dev selects the native QTEE client by implementation ID. */
+ struct qcomtee_object *qcomtee_object_root_init(const char *dev,
+ 						tee_call_t tee_call,
+ 						void (*release)(void *),
+--- a/minkadaptor/src/supplicant.h
++++ b/minkadaptor/src/supplicant.h
+@@ -8,9 +8,6 @@
+ 
+ #define set_errno(e) (errno = (-e))
+ 
+-/* Driver's file.*/
+-#define DEV_TEE "/dev/tee0"
+-
+ /* Maximum number of threads which can be associated with the Supplicant */
+ #define SUPPLICANT_THREADS 4
+ 
+--- a/minkadaptor/src/supplicant.c
++++ b/minkadaptor/src/supplicant.c
+@@ -200,39 +200,38 @@
+ {
+ 	int i, success = 0;
+ 	struct supplicant *sup;
+-
+ 	struct sigaction action;
++	sigset_t mask, previous_mask;
+ 
+-	/* Register the USR1 signal to enable graceful and
+-	 * synchronous termination of the supplicant threads
+-	 */
+-	memset(&action, 0, sizeof(action));
+-	sigemptyset(&action.sa_mask);
+-	action.sa_flags = SA_SIGINFO;
+-	action.sa_sigaction = supplicant_kill_handler;
+-	sigaction(SIGUSR1, &action, NULL);
+-
+-	sigset_t mask;
+-	sigemptyset(&mask);
+-	sigaddset(&mask, SIGUSR1);
+-	/* BLOCK the signal until it's safe to kill the
+-	 * thread
+-	 */
+-	sigprocmask(SIG_BLOCK, &mask, NULL);
+-
+-	if (pthreads_num > SUPPLICANT_THREADS)
++	if (pthreads_num <= 0 || pthreads_num > SUPPLICANT_THREADS)
+ 		return NULL;
+ 
+-	/* INIT all threads as SUPPLICANT_DEAD. */
+ 	sup = calloc(1, sizeof(*sup));
+ 	if (!sup)
+ 		return NULL;
+ 
+-	/* Start a fresh namespace. */
+-	sup->root = qcomtee_object_root_init(DEV_TEE, tee_call, supplicant_release,
++	/* Open the native provider before changing the process signal handler. */
++	sup->root = qcomtee_object_root_init(NULL, tee_call, supplicant_release,
+ 					     sup);
+-	if (sup->root == QCOMTEE_OBJECT_NULL)
+-		goto failed_out;
++	if (sup->root == QCOMTEE_OBJECT_NULL) {
++		free(sup);
++		return NULL;
++	}
++
++	memset(&action, 0, sizeof(action));
++	sigemptyset(&action.sa_mask);
++	action.sa_flags = SA_SIGINFO;
++	action.sa_sigaction = supplicant_kill_handler;
++
++	sigemptyset(&mask);
++	sigaddset(&mask, SIGUSR1);
++	/* Worker threads inherit the blocked signal until entering receive. */
++	if (pthread_sigmask(SIG_BLOCK, &mask, &previous_mask))
++		goto release_root;
++	if (sigaction(SIGUSR1, &action, NULL)) {
++		pthread_sigmask(SIG_SETMASK, &previous_mask, NULL);
++		goto release_root;
++	}
+ 
+ 	sup->pthreads_num = pthreads_num;
+ 	/* Start supplicant threads. */
+@@ -244,11 +243,11 @@
+ 		}
+ 	}
+ 
+-	/* Success, if at least one thread has been started. */
++	pthread_sigmask(SIG_SETMASK, &previous_mask, NULL);
+ 	if (success)
+ 		return sup;
+-failed_out:
+-	free(sup);
+ 
++release_root:
++	qcomtee_object_refs_dec(sup->root);
+ 	return NULL;
+ }
