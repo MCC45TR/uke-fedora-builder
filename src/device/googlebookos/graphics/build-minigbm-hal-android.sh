@@ -73,7 +73,7 @@ generate_aidl_headers allocator2 2 9499fec09c544e9de5be3c87125721600f8ade66 "$ha
 generate_aidl_headers allocator3 3 b061131f0ee5260aa8f779bf3569dfc861a1b89c "$platform/allocator3.tar.gz"
 
 flags=("${target[@]}" "${includes[@]}" -I"$src" -I"$work/generated/common2" -I"$work/generated/graphics7"
-    -std=c++20 -nostdinc++ -isystem "$work/cpp" -O2 -DNDEBUG -fPIC -fstack-protector-strong
+    -std=c++20 -fno-rtti -nostdinc++ -isystem "$work/cpp" -O2 -DNDEBUG -fPIC -fstack-protector-strong
     -ffunction-sections -fdata-sections "-ffile-prefix-map=$work=."
     -DANDROID_API_LEVEL=37 -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE=1
     -DDRV_MSM -DHAS_DMABUF_SYSTEM_HEAP -DQCOM_DISABLE_COMPRESSED_NV12)
@@ -92,7 +92,7 @@ allocator_v3=$link_inputs/usr/share/uke-gbos-allocator-aidl-android/android.hard
 [[ -s $core && -s $allocator_v3 ]] || fail 'missing signed minigbm or allocator interface import'
 common=("${target[@]}" -fuse-ld=lld -nostdlib
     -Wl,--no-undefined,--allow-shlib-undefined,--as-needed,--build-id=sha1,--strip-debug,-z,relro,-z,now,-z,max-page-size=16384)
-libs=("$core" "$hal/target/android.hardware.graphics.mapper@4.0.so" "$hal/target/libhidlbase.so"
+libs=("$core" "$hal/target/android.hardware.graphics.mapper@4.0.so" "$hal/target/"lib{hidlbase,utils}.so
     "$minigbm/target/"lib{base,gralloctypes,log,cutils,sync}.so
     "$platform/target/libbinder_ndk.so" "$platform/target/libc++.so"
     "$api_libs/libc.so" "$api_libs/libm.so" "$api_libs/libdl.so" "$builtins")

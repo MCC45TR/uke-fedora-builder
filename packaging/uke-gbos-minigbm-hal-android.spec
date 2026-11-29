@@ -1,6 +1,6 @@
 Name:           uke-gbos-minigbm-hal-android
 Version:        17.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Android AArch64 MSM minigbm allocator and Mapper 5
 License:        Apache-2.0 AND BSD-3-Clause AND MIT AND Apache-2.0 WITH LLVM-exception
 URL:            https://android.googlesource.com/platform/external/minigbm/
@@ -75,5 +75,8 @@ install -m644 output/SHA256SUMS output/*.needed "$target/"
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-2
+- Match Soong's HIDL RTTI and libutils settings.
+
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-1
 - Build the Android MSM allocator service, Mapper 5 and Gralloc4 utilities.

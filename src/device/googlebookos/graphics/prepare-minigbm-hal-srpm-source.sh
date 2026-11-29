@@ -52,5 +52,7 @@ fetch_graphics_source inputs/target/android.hardware.graphics.mapper@4.0.so e66d
     "$vndk_sp/android.hardware.graphics.mapper@4.0.so?format=TEXT"
 fetch_graphics_source inputs/target/libhidlbase.so 121d93d90c71223c868ee2a7e5bafedece2300b3b8b1f16eef9777ea9fe6dc66 base64 \
     "$vndk_sp/libhidlbase.so?format=TEXT"
+fetch_graphics_source inputs/target/libutils.so 97b25aba19e069dac1b3840db47a142e274b6b69d7d4c75f21c52ac75c2b3ac6 base64 \
+    "$vndk_sp/libutils.so?format=TEXT"
 
 write_graphics_source_bundle
