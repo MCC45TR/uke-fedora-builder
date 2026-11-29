@@ -446,8 +446,17 @@ fitted boot chain, ChromeOS stateful storage and board services.
 ### Test VirGL on the verified ChromeOS R158 root
 
 `packaging/uke-chromeos-virtio-mesa.spec` builds the matching Mesa
-revision with VirGL and Softpipe in the AArch64 COPR chroot. Verify the
-signed artifact and its `SHA256SUMS` before staging its Gallium library.
+revision with VirGL and Softpipe in the AArch64 COPR chroot. Prepare the
+Fedora 42 build sysroot archive as its second source. The helper checks
+the Fedora signatures and the spec pins the resulting archive hash.
+Meson uses those headers and libraries for the target. The build checks
+the resulting glibc symbol versions and absence of embedded library
+search paths. Verify the signed artifact and its `SHA256SUMS` before
+staging its Gallium library.
+
+```sh
+bash packaging/prepare-chromeos-virtio-mesa-sysroot.sh "$rpm_sources"
+```
 
 ```sh
 bash src/image/stage-chromeos-virtio-gallium.sh \
