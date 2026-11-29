@@ -378,6 +378,27 @@ The replacement destroys the installed Fedora root and its rescue in
 keep before the installation. Use the tablet's unlocked bootloader mode
 with `fastboot update` after qualifying the boot and data path on Uke.
 
+### Capture the first boot over USB
+
+For a diagnostic archive, use the kernel composer's `--first-boot-usb`
+option for the vendor ramdisk and boot image, then pass the same option
+to `package-googlebookos-replacement.sh`. The packager verifies the
+diagnostic entrypoint and requires an unlocked Uke bootloader.
+
+After the update with `--skip-reboot`, extract `capture-first-boot.sh`
+from the archive and start it on a Linux host with access to the ACM
+device. Reboot the tablet while the collector is waiting.
+
+```sh
+unzip test.zip capture-first-boot.sh
+bash capture-first-boot.sh googlebookos-first-boot.log
+```
+
+The collector matches the `Uke GBOS first boot log` device. It saves the
+retained kernel messages and new records until capture ends. The test
+image enables the USB log on each boot for up to 180 seconds after the
+endpoint starts. A failure before USB setup produces no USB stream.
+
 ### Restore the installed Fedora system
 
 Measure the unlocked Uke bootloader with `measure-googlebookos-fastboot.sh`
