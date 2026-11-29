@@ -4,8 +4,13 @@ set -euo pipefail
 export LC_ALL=C
 umask 077
 
+external=false
+if [[ ${1:-} == --external-boot ]]; then
+    external=true
+    shift
+fi
 if [[ $# != 3 || ! -d $1 || ! -d $2 || -e $3 || -L $3 ]]; then
-    printf 'Usage: %s VERIFIED_MICA_SPLIT_CIL VERIFIED_VENDOR_ETC NEW_OUTPUT_DIR\n' "${0##*/}" >&2
+    printf 'Usage: %s [--external-boot] VERIFIED_MICA_SPLIT_CIL VERIFIED_VENDOR_ETC NEW_OUTPUT_DIR\n' "${0##*/}" >&2
     exit 64
 fi
 cil=$(realpath -e -- "$1")
@@ -44,6 +49,9 @@ result=$work/result
     cat -- "$contexts"
     printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
     printf '%s\n' '/dev/block/platform/soc/1d84000\.ufshc/by-name/ssd    u:object_r:vendor_ssd_block_device:s0'
+    if [[ $external == true ]]; then
+        printf '%s\n' '/dev/block/by-name/ssd    u:object_r:vendor_ssd_block_device:s0'
+    fi
 } > "$result/selinux/vendor_file_contexts"
 {
     cat -- "$ueventd"
@@ -52,6 +60,28 @@ result=$work/result
         printf '/dev/tee%d 0660 root system\n' "$index"
     done
 } > "$result/ueventd.rc"
+
+if [[ $external == true ]]; then
+    mkdir -p "$result/init/hw"
+    awk '
+        $0 == "    wait /dev/block/platform/soc/${ro.boot.bootdevice}" {
+            print "    wait /dev/block/by-name"
+            ++waits
+            next
+        }
+        $0 == "    symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice" {
+            print "    symlink /dev/block /dev/block/bootdevice"
+            ++links
+            next
+        }
+        {print}
+        END {exit waits != 1 || links != 1}
+    ' "$etc/init/hw/init.target.rc" > "$result/init/hw/init.target.rc" || {
+        printf 'The Mica init file must contain one stock boot-device alias action\n' >&2
+        exit 1
+    }
+    chmod 0644 "$result/init/hw/init.target.rc"
+fi
 
 input=()
 for name in plat.cil plat-mapping.cil plat-compat.cil system_ext.cil system_ext-mapping.cil \

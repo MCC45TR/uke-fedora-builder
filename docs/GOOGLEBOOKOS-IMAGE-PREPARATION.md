@@ -187,6 +187,11 @@ The fitted bootconfig also supplies `ro.boot.bootdevice` for the existing
 Qualcomm init alias. The staged contexts assign the stock SSD type to
 the `ssd` partition path under Uke's UFS controller.
 
+Use `--external-boot` with the external GPT UUID bootconfig. In that
+image the existing Qualcomm alias points at `/dev/block`. Its `by-name`
+entries come from Android's boot-device selection. The staged contexts
+assign the SSD label to that selected device's `by-name/ssd` entry.
+
 ## Assemble the boot cohort
 
 The geometry JSON contains `product: "uke"` and a `partitions` object.
