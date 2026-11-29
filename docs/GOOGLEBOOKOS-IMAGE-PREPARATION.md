@@ -73,11 +73,15 @@ the same Bionic APEX and the stock vendor cohort.
 
 ```sh
 bash src/device/googlebookos/keymint/stage-qtee-client.sh \
+  --with-keymaster-hidl "$stock_keymaster_hidl_4_1" "$verified_hidl_sha256" \
   "$stock_deviceutils" "$verified_deviceutils_sha256" "$android_qtee_client" "$keymint_output"
 ```
 
-The staging command needs host binutils. It prepares the two libraries
-for `vendor/lib64`. The staged stock consumer uses the native client
+The staging command needs host binutils. It prepares the libraries
+for `vendor/lib64`. Mica needs the verified Uke vendor copy of
+`android.hardware.keymaster@4.1.so` in that directory for
+`libqtikeymint.so`. The stager verifies its digest and ELF identity.
+The staged stock consumer uses the native client
 symbol for registration and keeps its original Mink retry provider. The
 command verifies two equal-length strings in the ELF dynamic string table,
 the stock hash, the symbol slots, the code, and the segment and note

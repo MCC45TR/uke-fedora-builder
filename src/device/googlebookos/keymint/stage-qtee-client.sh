@@ -4,10 +4,18 @@ set -euo pipefail
 export LC_ALL=C
 umask 077
 
-[[ $# == 4 && $2 =~ ^[0-9a-f]{64}$ && ! -e $4 && ! -L $4 ]] || {
-    printf 'Usage: %s STOCK_DEVICEUTILS VERIFIED_SHA256 ANDROID_QTEE_CLIENT NEW_OUTPUT_DIR\n' "${0##*/}" >&2
+usage() {
+    printf 'Usage: %s [--with-keymaster-hidl STOCK_HIDL_4_1 VERIFIED_HIDL_SHA256] STOCK_DEVICEUTILS VERIFIED_SHA256 ANDROID_QTEE_CLIENT NEW_OUTPUT_DIR\n' "${0##*/}" >&2
     exit 64
 }
+hidl=
+if [[ ${1:-} == --with-keymaster-hidl ]]; then
+    [[ $# == 7 && $3 =~ ^[0-9a-f]{64}$ ]] || usage
+    hidl=$(realpath -e -- "$2")
+    hidl_hash=$3
+    shift 3
+fi
+[[ $# == 4 && $2 =~ ^[0-9a-f]{64}$ && ! -e $4 && ! -L $4 ]] || usage
 stock=$(realpath -e -- "$1")
 native=$(realpath -e -- "$3")
 output=$(realpath -m -- "$4")
@@ -18,11 +26,12 @@ new=UkeTz_getClientEnvObject
 carrier=libukeqtee-client.so
 legacy=libminkdescriptor.so
 consumer=libkeymasterdeviceutils.so
+hidl_name=android.hardware.keymaster@4.1.so
 
-verify_stock() {
+verify_digest() {
     local digest
-    digest=$(sha256sum -- "$stock")
-    [[ ${digest%% *} == "$1" ]]
+    digest=$(sha256sum -- "$1")
+    [[ ${digest%% *} == "$2" ]]
 }
 verify_android_dso() {
     local file=$1 soname=$2
@@ -66,9 +75,13 @@ replace_dynstr() {
         oflag=seek_bytes conv=notrunc status=none
 }
 
-verify_stock "$2"
+verify_digest "$stock" "$2"
 verify_android_dso "$stock" "$consumer"
 verify_android_dso "$native" "$carrier"
+if [[ -n $hidl ]]; then
+    verify_digest "$hidl" "$hidl_hash"
+    verify_android_dso "$hidl" "$hidl_name"
+fi
 write_contract "$native" "$work/native"
 grep -Fxq libminkadaptor.so "$work/native.needed"
 grep -Fxq "$legacy" "$work/native.needed"
@@ -108,10 +121,16 @@ done
 cmp "$work/before.notes" "$work/after.notes"
 cmp "$work/before.segments" "$work/after.segments"
 cmp "$work/before.text" "$work/after.text"
-verify_stock "$2"
+verify_digest "$stock" "$2"
 verify_android_dso "$work/result/$consumer" "$consumer"
 install -m644 "$native" "$work/result/$carrier"
 chmod 0644 "$work/result/$consumer"
-(cd "$work/result"; sha256sum "$consumer" "$carrier" > SHA256SUMS)
+members=("$consumer" "$carrier")
+if [[ -n $hidl ]]; then
+    install -m644 "$hidl" "$work/result/$hidl_name"
+    verify_digest "$work/result/$hidl_name" "$hidl_hash"
+    members+=("$hidl_name")
+fi
+(cd "$work/result"; sha256sum "${members[@]}" > SHA256SUMS)
 mv -nT -- "$work/result" "$output"
 [[ ! -e $work/result ]]
