@@ -84,10 +84,29 @@ layout. Qualify the Android linker namespace, SELinux device access,
 KeyMint registration and encrypted data before selecting the staged pair
 in a device image. QSEECom DMA-BUF transport has its own qualification.
 
+When assembling `vendor.img`, preserve the base Android file metadata,
+including numeric ownership, mode and extended attributes on parent
+directories. Extract and rebuild EROFS in the same metadata-preserving
+environment, for example using `fsck.erofs --xattrs --preserve` and
+`mkfs.erofs` within a single `fakeroot` session. Label the new files
+using the target platform and vendor file contexts. The stock
+`keymint-service-qti` executable uses `vendor_hal_keymint_qti_exec`
+in Mica's vendor policy. Retain the device VINTF fragment and service
+definition from the verified Uke cohort. Check the resulting labels,
+permissions, file contents and EROFS structure before adding the AVB
+hashtree. Bind the resulting descriptor to the vbmeta for that image.
+
+The mainline TEE ABI identifies QTEE through the TEE implementation ID
+and object-reference capability. Confirm these on the device selected
+for KeyMint. For the boot qualification, capture the generated Android
+linker configuration, init's service launch, the SELinux domain, the
+registered HAL and an encrypted data reboot.
+
 [Qualcomm MinkIPC](https://github.com/qualcomm/minkipc/tree/5d4e5e4186505a3228c2c0ea20cbef11bbba8171)
 [Qualcomm quic-teec](https://github.com/qualcomm/quic-teec/tree/736419e25a2036aac3292a10a93e394a90750ca3)
 [AOSP Bionic](https://android.googlesource.com/platform/bionic/+/06356e41c5ed7b12220b24c05ba4fdb873b126a7/)
 [QCBOR](https://github.com/laurencelundblade/QCBOR/tree/4ace4620d549f22c1163c5b00d3ae0c0dae1d207)
+[Linux TEE userspace API](https://docs.kernel.org/userspace-api/tee.html)
 
 ## Assemble the boot cohort
 
