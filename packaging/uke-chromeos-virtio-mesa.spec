@@ -1,6 +1,6 @@
 Name:           uke-chromeos-virtio-mesa
 Version:        24.3.0
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        AArch64 Gallium VirGL for the ChromeOS R158 virtual display test
 License:        MIT AND BSD-3-Clause AND SGI-B-2.0
 URL:            https://chromium.googlesource.com/chromiumos/third_party/mesa/
@@ -47,6 +47,7 @@ for input in f42-rpms/*.rpm; do
 done
 rm sysroot.cpio
 mv sysroot/lib64/libgcc_s*.so.1 sysroot/usr/lib64/
+ln -s libgcc_s.so.1 sysroot/usr/lib64/libgcc_s.so
 rmdir sysroot/lib64
 ln -s usr/lib64 sysroot/lib64
 ln -s usr/lib sysroot/lib
@@ -58,7 +59,7 @@ cat > target.ini <<EOF
 [constants]
 root = '$sysroot'
 target_args = ['--target=aarch64-redhat-linux-gnu', '--sysroot=' + root, '--gcc-toolchain=' + root + '/usr']
-target_links = ['-fuse-ld=lld', '--rtlib=compiler-rt', '--unwindlib=none', '-Wl,-rpath-link,' + root + '/usr/lib64']
+target_links = ['-fuse-ld=lld', '--rtlib=compiler-rt', '--unwindlib=libgcc', '-Wl,-rpath-link,' + root + '/usr/lib64']
 
 [binaries]
 c = 'clang'
@@ -124,6 +125,8 @@ fi
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-3
+- Link the target unwinder from the same sysroot.
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-2
 - Use a checked AArch64 build sysroot for the ChromeOS R158 glibc ABI.
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 24.3.0-1
