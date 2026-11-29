@@ -31,6 +31,16 @@ bash src/device/googlebookos/graphics/build-aosp-graphics.sh \
   "$aosp_checkout" "$aosp_graphics_vendor"
 ```
 
+The allocator AIDL v3 shared library also has a standalone build for
+vendor linker qualification. Prepare its pinned public source archive
+with `prepare-allocator-aidl-srpm-source.sh` from the graphics directory.
+Build `packaging/uke-gbos-allocator-aidl-android.spec` with that archive
+and `build-allocator-aidl-android.sh` in Rawhide x86_64 COPR. The resulting
+RPM carries `android.hardware.graphics.allocator-V3-ndk.so`, the frozen
+interface hash, and the exact dynamic dependencies. Qualify those
+dependencies against the fitted system and vendor linker namespaces.
+The allocator service, Mapper and Composer come from the Soong product.
+
 Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
 host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
 archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
