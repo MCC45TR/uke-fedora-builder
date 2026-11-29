@@ -51,6 +51,15 @@ the native MSM configuration of `lib64/libminigbm_gralloc.so` and
 dependencies for vendor linker qualification. The target uses Mica's
 actual libdrm, DMA-BUF heap provider and sync library.
 
+For the matching allocator service, Mapper 5 and Gralloc4 utility
+library, prepare the source archive with
+`prepare-minigbm-hal-srpm-source.sh` and build
+`packaging/uke-gbos-minigbm-hal-android.spec`. Supply the allocator and
+minigbm source archives plus the pinned signed host RPMs from those
+two builds. The allocator service links to the separately installed
+utility library. Mapper 5 includes the same utility source in its own
+library for loading into the graphics client's process.
+
 Build `packaging/uke-gbos-turnip-android.spec` in the Rawhide x86_64
 host-tools chroot. The source RPM takes the pinned Mesa, libdrm and zlib
 archives, the pinned zlib Meson wrap and `build-turnip-android.sh`. The
