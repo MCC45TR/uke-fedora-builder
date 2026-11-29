@@ -17,7 +17,8 @@ mkdir "$work/stubs" "$work/result"
 
 target=(--target=aarch64-linux-android35 --sysroot="$inputs/bionic")
 common=("${target[@]}" -O2 -fPIC -fstack-protector-strong -mbranch-protection=standard -mno-outline-atomics
-        -isystem "$inputs/bionic/include" -isystem "$inputs/bionic/uapi")
+        -isystem "$inputs/bionic/include" -isystem "$inputs/bionic/android-uapi"
+        -isystem "$inputs/bionic/uapi")
 # Apply CFI to all sources without a toolchain-specific default exemption list.
 cfi=(-flto -fsanitize=cfi-icall -fsanitize-cfi-cross-dso -fno-sanitize-ignorelist)
 shared=(-fuse-ld=lld -nostdlib -shared -Wl,-z,relro,-z,now,-z,defs)
