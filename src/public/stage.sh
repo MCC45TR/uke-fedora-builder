@@ -412,9 +412,9 @@ fi
 # shellcheck disable=SC1091
 source /builder/src/public/root-transaction.sh
 # Rawhide published the libcbor 0.15 rebuild of quic-teec before its dependency.
-# Use the Fedora-signed 0.14 build for the pinned 7.3.6-34 Fastboot test.
+# Use the Fedora-signed 0.14 build for the pinned unstable Fastboot tests.
 if [[ $fedora_release == rawhide && $dist == .fc46 && $channel == unstable &&
-      $release == 7.3.6-34-unstable && ${UKE_OFFLINE:-0} != 1 ]]; then
+      $release =~ ^7\.3\.6-(34|35)-unstable$ && ${UKE_OFFLINE:-0} != 1 ]]; then
     quic_nevra=quic-teec-1.0.2-3.fc46.aarch64
     quic_dir=/cache/dnf-$channel/fastboot-fedora
     mkdir -p "$quic_dir"

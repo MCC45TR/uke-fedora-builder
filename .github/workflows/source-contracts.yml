@@ -233,7 +233,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
   fastboot-rescue:
-    if: github.event_name == 'workflow_dispatch' && !inputs.fedora_boot_volumes && inputs.fastboot_kernel_rpm != '' && inputs.fastboot_components_run == ''
+    if: >-
+      github.event_name == 'workflow_dispatch' && !inputs.fedora_boot_volumes &&
+      inputs.fastboot_kernel_rpm != '' && inputs.fastboot_components_run == '' &&
+      !endsWith(inputs.fastboot_kernel_release, '-unstable')
     needs: source
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 35
