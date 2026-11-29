@@ -52,12 +52,18 @@ directory. Use the following layout for the pinned sources.
 | `qtee-client.cpp` | This project's `src/device/googlebookos/keymint/qtee-client.cpp` |
 
 Write the upstream revisions to `inputs/sources.tsv` and include the
-upstream license notices. For each of `libc.so`, `libm.so` and `libdl.so`
-from the verified runtime APEX, use `readelf --dyn-syms --wide` to collect
-defined global or weak symbols with default visibility. Keep unversioned
-names and the base names of default `@@` versions. Sort and deduplicate
-the plain symbol names into `inputs/bionic-exports/<soname>`. The SRPM
-uses the three text lists. Keep the runtime binaries for local testing.
+upstream license notices. Generate the three text export lists from
+`libc.so`, `libm.so` and `libdl.so` in the verified runtime APEX.
+
+```sh
+bash src/device/googlebookos/keymint/export-bionic-symbols.sh \
+  "$bionic_lib64" inputs/bionic-exports
+```
+
+The exporter includes defined global or weak symbols with default
+visibility, including the runtime's IFUNC exports. It retains the base
+of unversioned and default-version names. The SRPM uses the text lists.
+Keep the runtime binaries for local testing.
 
 Generate `inputs/inputs.sha256` from every other regular file inside
 `inputs` with relative paths. The COPR script verifies the manifest
