@@ -88,7 +88,39 @@ on property:init.svc.vendor.qseecomd=stopped
     stop vendor.gatekeeper_default
 INIT
 [[ -s $mica/build.prop ]] || fail 'the Mica build properties are missing'
-cat "$mica/build.prop" > "$result/build.prop"
+
+# The native QTEE image uses the fitted secure world. Mica supplies
+# desktop hypervisor defaults from system and vendor build properties.
+awk '
+    /^[[:blank:]]*(trusty\.security_vm\.enabled|ro\.boot\.hypervisor\.(vm\.supported|protected_vm\.supported|version))[[:blank:]]*=/ { next }
+    { print }
+    END {
+        print "trusty.security_vm.enabled=0"
+        print "ro.boot.hypervisor.vm.supported=0"
+        print "ro.boot.hypervisor.protected_vm.supported=0"
+        print "ro.boot.hypervisor.version=0"
+    }
+' "$mica/build.prop" > "$result/build.prop"
+
+# Weaver and Secretkeeper in this Mica vendor image require its Trusty VM.
+# Keep the AIDL Gatekeeper declaration for credential enrollment on Uke.
+mkdir -p "$result/etc/vintf/manifest"
+for declaration in \
+    'android.hardware.weaver-service.android-desktop android.hardware.weaver IWeaver/default 3' \
+    'android.hardware.security.secretkeeper.trusty android.hardware.security.secretkeeper ISecretkeeper/default 2'; do
+    read -r fragment hal instance version <<< "$declaration"
+    path=$mica/etc/vintf/manifest/$fragment.xml
+    expected="/manifest[@version='9.0'][@type='device'][count(*)=1]/hal[@format='aidl'][count(*)=3][name='$hal'][version='$version'][fqname='$instance']"
+    [[ $(xmllint --nonet --xpath "count($expected)" "$path") == 1 ]] ||
+        fail "unexpected Mica Trusty manifest $fragment"
+    printf '<manifest version="9.0" type="device"/>\n' > "$result/etc/vintf/manifest/$fragment.xml"
+done
+
+secretkeeper=android.hardware.security.secretkeeper.trusty.desktop.rc
+[[ $(grep -Ec '^service vendor\.secretkeeper\.trusty /vendor/bin/hw/android\.hardware\.security\.secretkeeper\.trusty ' \
+    "$mica/etc/init/$secretkeeper") == 1 ]] || fail 'unexpected Mica Secretkeeper init contract'
+printf '# The native Uke QTEE profile has no Trusty Secretkeeper provider.\n' > "$result/etc/init/$secretkeeper"
+
 for setting in vendor.gatekeeper.disable_spu=true vendor.gatekeeper.is_security_level_spu=0; do
     [[ $(grep -Fxc "$setting" "$stock/build.prop") == 1 ]] || fail "unexpected OEM setting $setting"
     key=${setting%%=*}

@@ -290,7 +290,8 @@ Extract the Qualcomm Gatekeeper service and its init file, the
 `build.prop` from the verified Uke vendor payload. Supply a SHA-256
 manifest with the five input basenames. The Mica vendor input must
 already contain the staged native Keymaster client, the existing
-Gatekeeper RC and manifest, and the adapted vendor `build.prop`.
+Gatekeeper and Secretkeeper init files, the Gatekeeper, Weaver and
+Secretkeeper VINTF fragments, and the adapted vendor `build.prop`.
 
 ```sh
 bash src/device/googlebookos/keymint/stage-qtee-gatekeeper.sh \
@@ -308,9 +309,12 @@ The stock Uke provider inherits Mica's AIDL v1
 `android.hardware.gatekeeper.IGatekeeper/default` declaration and starts
 after the native QTEE listener registrations succeed. Init stops the
 provider on loss of listener readiness and when the listener daemon
-stops or restarts. Qualify KeyMint, Keystore2, Gatekeeper PIN enrollment
-and unlock after a reboot on fitted Uke. Verify device-encrypted and
-credential-encrypted storage on disposable media.
+stops or restarts. The native overlay disables Mica's Trusty VM settings
+and omits the VM's Weaver and Secretkeeper instances from the device
+manifest. Use a clean installation for this provider choice. Qualify
+KeyMint, Keystore2, Gatekeeper PIN enrollment and unlock after a reboot
+on fitted Uke. Verify device-encrypted and credential-encrypted storage
+on disposable media.
 
 ## Build the vendor EROFS image
 
@@ -401,6 +405,15 @@ The packager reads the actual EROFS `/etc/fstab.android-desktop` with
 `dump.erofs`, requires the Uke mount contract, verifies the signed AVB
 cohort and writes one ZIP64-compatible Fastboot archive. It also uses
 `mke2fs`, `e2fsck`, `zip` and `unzip` on the host.
+
+For the hardware-wrapped key trial, pass `--hardware-wrapped-keys` to the
+fstab generator before rebuilding the vendor image. Pass the same option
+to the packager. It checks the resulting fstab and records the choice in
+`fastboot-plan.json`. This variant uses Android 17's `wrappedkey` format
+for fscrypt v2 and metadata encryption. It requires a clean userdata
+volume and a UFS queue that supports the Linux block crypto key
+generation and preparation ioctls. Check wrapped-key I/O and persistence
+on fitted Uke before release.
 
 The replacement destroys the installed Fedora root and its rescue in
 `super`. Retain a verified Fedora restoration archive and any files to

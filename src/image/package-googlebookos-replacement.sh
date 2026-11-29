@@ -11,7 +11,12 @@ if [[ ${1:-} == --first-boot-usb ]]; then
     usb_log=true
     shift
 fi
-[[ $# == 7 ]] || fail "usage: ${0##*/} [--first-boot-usb] GEOMETRY_JSON BOOT_PAYLOADS LOGICAL_IMAGES SIGNING_KEY ROLLBACK_INDEX SNAPSHOT_RESERVE_BYTES NEW_ZIP"
+key_flags=()
+if [[ ${1:-} == --hardware-wrapped-keys ]]; then
+    key_flags=(--hardware-wrapped-keys)
+    shift
+fi
+[[ $# == 7 ]] || fail "usage: ${0##*/} [--first-boot-usb] [--hardware-wrapped-keys] GEOMETRY_JSON BOOT_PAYLOADS LOGICAL_IMAGES SIGNING_KEY ROLLBACK_INDEX SNAPSHOT_RESERVE_BYTES NEW_ZIP"
 [[ ! -e $7 && ! -L $7 && $7 == *.zip ]] || fail 'expected a new .zip output'
 geometry=$(realpath -e -- "$1")
 boot=$(realpath -e -- "$2")
@@ -27,7 +32,7 @@ root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 work=$(mktemp -d -- "$parent/.gbos-replacement-zip.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 dump.erofs --cat --path=/etc/fstab.android-desktop "$logical/vendor.img" > "$work/vendor.fstab"
-bash "$root/../device/googlebookos-uke-vendor-fstab.sh" "$work/vendor.fstab" > "$work/allowlisted.fstab"
+bash "$root/../device/googlebookos-uke-vendor-fstab.sh" --check "${key_flags[@]}" "$work/vendor.fstab" > "$work/allowlisted.fstab"
 awk 'NF && $1 !~ /^#/' "$work/vendor.fstab" | cmp -s - "$work/allowlisted.fstab" ||
     fail 'vendor.img contains mounts outside the Uke contract'
 bash "$root/googlebookos-fastboot-plan.sh" --replace-fedora "$geometry" "$work/payload"
@@ -79,11 +84,13 @@ bash "$root/build-googlebookos-super.sh" "$geometry" "$logical" "$reserve" "$wor
 mv -- "$work/avb/"{vbmeta.img,vbmeta.digest,root.avbpubkey} "$payload/"
 mv -- "$work/super/"{super.img,super-layout.json} "$payload/"
 mv -- "$work/data/"{metadata,userdata}.img "$payload/"
-jq --slurpfile dt "$work/dt-cohort.json" --argjson usb_log "$usb_log" '
+jq --slurpfile dt "$work/dt-cohort.json" --argjson usb_log "$usb_log" --argjson wrapped "${#key_flags[@]}" '
     .archive_created = true | .boot_device_tree = {
         dtbo_sha256: $dt[0].dtbo.sha256,
         vendor_dtb_section_sha256: $dt[0].vendor_dtb_section.sha256,
         fitted_base_msm_id: $dt[0].vendor_dtb_section.bases[2].root.msm_id_cells[0]
+    } | .storage_encryption = {
+        fbe: true, metadata_encryption: true, hardware_wrapped_keys: ($wrapped == 1)
     } | if $usb_log then .first_boot_usb_log = {
         transport: "cdc-acm", product: "Uke GBOS first boot log", seconds: 180,
         host_collector: "capture-first-boot.sh", physical_verified: false
