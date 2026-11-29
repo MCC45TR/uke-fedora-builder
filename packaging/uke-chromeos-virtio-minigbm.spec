@@ -1,6 +1,6 @@
 Name:           uke-chromeos-virtio-minigbm
 Version:        0.0.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        R158 minigbm library for the AArch64 ChromeOS VirGL test
 License:        BSD-3-Clause
 URL:            https://chromium.googlesource.com/chromiumos/platform/minigbm/
@@ -60,11 +60,12 @@ export PKG_CONFIG_LIBDIR="$sysroot/usr/lib64/pkgconfig"
 unset PKG_CONFIG_PATH
 target="--target=aarch64-redhat-linux-gnu --sysroot=$sysroot --gcc-toolchain=$sysroot/usr"
 export CC=clang CXX=clang++
-export CPPFLAGS="-DDRV_MSM -DDRV_VIRGL -DDRI_DRIVER_DIR=\"/usr/lib64/dri\""
+export CPPFLAGS='-DDRV_MSM -DDRV_VIRGL -DDRI_DRIVER_DIR=\"/usr/lib64/dri\"'
 export CFLAGS="$target"
 export LDFLAGS="$target -fuse-ld=lld --rtlib=compiler-rt --unwindlib=none -Wl,-z,defs -Wl,-rpath-link,$sysroot/usr/lib64"
+export LDLIBS=-ldl
 mkdir build
-make %{?_smp_mflags} OUT="$PWD/build" NOSTRIP=1 DRV_MSM=1 DRV_VIRGL=1 all
+make %{?_smp_mflags} OUT="$PWD/build" NOSTRIP=1 DRV_VIRGL=1 all
 
 %install
 dest=%{buildroot}%{_datadir}/%{name}
@@ -105,5 +106,7 @@ test "$(printf '%%s\n' 2.41 "$newest" | sort -V | tail -1)" = 2.41
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 0.0.1-2
+- Pass the MSM dl dependency to the linker and preserve the DRI path literal.
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 0.0.1-1
 - Keep packed RGB VirGL transfers at the base mip level.
