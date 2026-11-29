@@ -156,6 +156,34 @@ It publishes readiness after all ten registrations return success. Exercise
 the endpoint, property updates, OEM callbacks and restart under the fitted
 Android SELinux policy before selecting this service for a device release.
 
+## Stage native TEE policy for Mica 202604
+
+Use the split SELinux inputs from the verified Mica system, system_ext,
+product and vendor images. Prepare these paths in the input directory.
+
+| Input | Origin |
+| --- | --- |
+| `plat.cil`, `plat-mapping.cil`, `plat-genfs.cil` | Platform policy, mapping for 202604 and genfs policy for 202604 |
+| `system_ext.cil`, `system_ext-mapping.cil` | System extension policy and mapping for 202604 |
+| `product.cil`, `product-mapping.cil` | Product policy and mapping for 202604 |
+| `vendor.cil`, `vendor-pub.cil` | Vendor policy and its versioned public policy |
+| `plat-compat.cil`, `system_ext-compat.cil`, `odm.cil` | Corresponding compatibility or ODM policies when present |
+
+Provide the extracted vendor `etc` directory and a host `secilc`
+with neverallow checking.
+
+```sh
+bash src/device/googlebookos/keymint/stage-qtee-mica-policy.sh \
+  "$mica_split_cil" "$mica_vendor_etc" "$qtee_policy_output"
+```
+
+The output contains the changed paths under `vendor/etc`. It keeps the
+original Android policy and adds read access for the KeyMint domain to
+the TEE sysfs class. It applies the existing `tee_device` context and
+system group access to the normal Linux TEE clients. Rebuild and seal
+vendor with those files and the matching listener daemon. Verify the
+node context, QTEE version ioctl and client identity on fitted Uke.
+
 ## Assemble the boot cohort
 
 The geometry JSON contains `product: "uke"` and a `partitions` object.
