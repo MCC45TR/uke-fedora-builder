@@ -17,6 +17,7 @@ BuildRequires:  gcc-c++
 BuildRequires:  libcxx-devel
 BuildRequires:  libcxxabi-devel
 BuildRequires:  libdrm-devel
+BuildRequires:  lld
 BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  pkgconf-pkg-config
@@ -24,6 +25,8 @@ BuildRequires:  python3-mako
 BuildRequires:  python3-pyyaml
 BuildRequires:  zlib-ng-compat-devel
 
+%global toolchain clang
+%global _lto_cflags %{nil}
 %global debug_package %{nil}
 
 %description
@@ -44,7 +47,7 @@ CC=clang CXX=clang++ meson setup build \
     -Dglvnd=disabled -Dshared-glapi=enabled -Dunversion-libgallium=true \
     -Dgallium-drivers=virgl,softpipe -Dllvm=disabled \
     -Dvideo-codecs=[] -Dvalgrind=disabled -Dlibunwind=disabled \
-    -Dperfetto=disabled -Dzstd=disabled
+    -Dperfetto=false -Dzstd=disabled
 ninja -C build %{?_smp_mflags} src/gallium/targets/dri/libgallium_dri.so
 
 %install
