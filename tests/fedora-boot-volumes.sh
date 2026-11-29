@@ -37,8 +37,6 @@ printf 'Fedora GRUB read the separate EXT4 boot volume\n' > "$work/boot/uefi-rea
 printf 'title Fedora Uke\nversion %s\nlinux /vmlinuz-%s\noptions root=PARTLABEL=userdata rw\n' \
     "$release" "$release" > "$work/boot/loader/entries/fedora-uke.conf"
 cat > "$work/uefi/EFI/fedora/grub.cfg" <<'CFG'
-serial --speed=115200
-terminal_output serial
 search --no-floppy --label --set=root FEDORA_BOOT
 cat /uefi-readback.txt
 halt
@@ -54,7 +52,7 @@ if [[ ${UKE_QEMU_EFI:-} ]]; then
         -drive "file=$work/fedora_esp.img,format=raw,if=none,id=esp,readonly=on" \
         -device virtio-blk-pci,drive=esp,bootindex=1 \
         -drive "file=$work/fedora_boot.img,format=raw,if=none,id=boot,readonly=on" \
-        -device virtio-blk-pci,drive=boot > "$output/qemu.log" 2>&1 || status=$?
+        -device virtio-blk-pci,drive=boot,bootindex=2 > "$output/qemu.log" 2>&1 || status=$?
     if ! grep -aFq 'Fedora GRUB read the separate EXT4 boot volume' "$output/qemu.log"; then
         tail -c 16000 "$output/qemu.log"
         exit "${status:-1}"
