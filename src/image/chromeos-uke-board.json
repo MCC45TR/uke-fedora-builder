@@ -1,0 +1,20 @@
+{
+  "chromeos": {
+    "configs": [
+      {
+        "name": "uke",
+        "identity": {
+          "frid": "Senemos_Uke"
+        },
+        "hardware-properties": {
+          "form-factor": "CHROMESLATE",
+          "has-backlight": true,
+          "has-side-volume-button": true,
+          "has-touchscreen": true,
+          "psu-type": "battery",
+          "storage-type": "UFS"
+        }
+      }
+    ]
+  }
+}

@@ -472,6 +472,33 @@ executing the original `/sbin/init`. Record the browser's EGL result and
 the `login-prompt-visible` event independently. The test runs from the
 original dm-verity root with the virtual GPU selected in QEMU.
 
+### Stage the ChromeOS Uke model configuration
+
+Use the verified `ROOT-A` and the pinned ChromiumOS host config
+generators. Obtain `configfs.py` and `identity_table.py` from
+`chromeos-config/cros_config_host` at platform2
+`1b3e1790af4b464d08c97ef2d388c0698389fac2`. The staging tool checks
+their digests and runs the generators with host Python. It emits model
+data in a small ext4 capsule. [ChromiumOS host generators](https://chromium.googlesource.com/chromiumos/platform2/+/1b3e1790af4b464d08c97ef2d388c0698389fac2/chromeos-config/cros_config_host/)
+
+```sh
+bash src/image/stage-chromeos-uke-board.sh \
+  "$verified_root_a" "$chromiumos_config_host_sources" "$board_capsule"
+```
+
+Verify `SHA256SUMS` and include the capsule in the test initramfs.
+After mounting the verified root, check `root-inputs.sha256` against
+the original model files. Loop-mount the capsule read-only and verify
+`board-files.sha256`. Bind its two files read-only over
+`/usr/share/chromeos-config/identity.bin` and `configfs.img` before
+handing off to the original init. The boot environment provides
+`Senemos_Uke` as the FRID prefix at
+`/firmware/chromeos/readonly-firmware-version` for this model.
+Check `crosid -f CONFIG_INDEX` and `cros_config / name`.
+The model contains the fitted device's basic hardware descriptions.
+Native board identity handoff and per-device services need physical
+qualification.
+
 The ChromeOS TPM userspace expects the firmware to close the TPM2
 platform hierarchy before handoff. Verify `phEnable=0` at this boundary.
 In the Arm VM, the verified root startup then reused its TPM-backed
