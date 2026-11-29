@@ -6,6 +6,10 @@ export LC_ALL=C
 work=$1
 max_download=1048576
 [[ ! -f $work/boot-only ]] || max_download=100663296
+if [[ -f $work/max-download ]]; then
+    max_download=$(<"$work/max-download")
+    [[ $max_download =~ ^[1-9][0-9]{0,8}$ ]] && ((max_download <= 268435456))
+fi
 receive_length() {
     local b n=0 bytes
     bytes=$(dd bs=8 count=1 iflag=fullblock status=none | od -An -v -tu1)
@@ -26,6 +30,7 @@ send_packet() {
 [[ $(dd bs=4 count=1 iflag=fullblock status=none) == FB01 ]]
 printf FB01
 while receive_length; do
+    ((length <= 4096))
     command=$(dd bs="$length" count=1 iflag=fullblock status=none)
     printf '%s\n' "$command" >> "$work/commands.txt"
     case $command in

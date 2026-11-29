@@ -32,7 +32,7 @@ on:
         options: [zsh, bash, fish]
         default: zsh
       fastboot_components_run:
-        description: Optional completed run with matching desktop and rescue artifacts
+        description: Component run with a matching desktop, plus rescue when using the normal profile
         type: string
         default: ''
       fastboot_boot_avb:
@@ -459,3 +459,135 @@ jobs:
           expected=$(awk -v archive="$ARCHIVE" '$2 == archive {print $1}' SHA256SUMS)
           [[ $expected =~ ^[0-9a-f]{64}$ && $ARTIFACT_DIGEST == "$expected" ]]
           printf 'Fastboot ZIP SHA-256 `%s`.\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+  fastboot-uboot:
+    if: >-
+      github.event_name == 'workflow_dispatch' && !inputs.fedora_boot_volumes &&
+      inputs.fastboot_components_run != '' && inputs.fastboot_kernel_release == '7.3.6-35-unstable' &&
+      inputs.fastboot_kernel_rpm == '7.3.6-35.fc46' && inputs.fastboot_channel == 'unstable' &&
+      inputs.fastboot_desktop == 'kde-plasma' && inputs.fastboot_shell == 'zsh' && !inputs.fastboot_boot_avb
+    needs: source
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Admit the desktop and U-Boot component producers
+        id: sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESKTOP_RUN: ${{ inputs.fastboot_components_run }}
+        run: |
+          set -Eeuo pipefail
+          [[ $DESKTOP_RUN =~ ^[1-9][0-9]{0,13}$ ]]
+          volumes_run=46239475545
+          run_identity() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1" | jq -e --arg repo "$GITHUB_REPOSITORY" '
+              select(.event=="workflow_dispatch" and .head_repository.full_name==$repo and
+                .path==".github/workflows/source-contracts.yml" and (.head_sha|test("^[a-f0-9]{40}$")))'
+          }
+          verify_job() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$1/jobs" |
+              jq -e --arg name "$2" '[.jobs[] | select(.name==$name) | .conclusion]==["success"]'
+          }
+          volumes_sha=$(run_identity "$volumes_run" | jq -er 'select(.conclusion=="success") | .head_sha')
+          git merge-base --is-ancestor "$volumes_sha" "$GITHUB_SHA"
+          verify_job "$volumes_run" fedora-boot-volumes
+          for attempt in {1..16}; do
+            desktop=$(run_identity "$DESKTOP_RUN")
+            if [[ $(jq -er .status <<< "$desktop") == completed ]]; then break; fi
+            [[ $attempt != 16 ]]
+            printf 'Waiting for desktop component run %s.\n' "$DESKTOP_RUN"
+            sleep 300
+          done
+          builder=$(jq -er 'select(.conclusion=="success") | .head_sha' <<< "$desktop")
+          git merge-base --is-ancestor "$builder" "$GITHUB_SHA"
+          verify_job "$DESKTOP_RUN" fastboot-desktop
+          printf 'desktop=%s\nvolumes_run=%s\n' "$builder" "$volumes_run" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rawhide-fastboot-desktop
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.fastboot_components_run }}
+          path: ${{ runner.temp }}/uboot-desktop
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: uke-uboot-and-fedora-boot-volumes
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.sources.outputs.volumes_run }}
+          path: ${{ runner.temp }}/uboot-volumes
+      - name: Assemble and exercise the complete Fastboot ZIP
+        id: package
+        env:
+          DESKTOP_BUILDER: ${{ steps.sources.outputs.desktop }}
+        run: |
+          set -Eeuo pipefail
+          image=$(jq -er '.fedora_targets.rawhide.images.x86_64' configs/build-rules.json)
+          [[ $image =~ ^registry[.]fedoraproject[.]org/fedora@sha256:[a-f0-9]{64}$ ]]
+          export_dir="$RUNNER_TEMP/uboot-fastboot"
+          mkdir "$export_dir"
+          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/uboot-desktop,target=/desktop,readonly" \
+            --mount "type=bind,source=$RUNNER_TEMP/uboot-volumes,target=/volumes,readonly" \
+            --mount "type=bind,source=$export_dir,target=/export" \
+            "$image" bash -Eeuo pipefail -c '
+              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils e2fsprogs fmt gnupg2 jq socat unzip zip
+              host=/export/host
+              mkdir "$host" "$host/keydb" "$host/bin"
+              rpm=$host/uke-fastboot-host-37.0.0p1-3.fc46.x86_64.rpm
+              base=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-host-tools
+              curl --proto "=https" -fsSL --retry 3 --max-filesize 4194304 "$base/fedora-rawhide-x86_64/11331168-uke-fastboot-host/${rpm##*/}" -o "$rpm"
+              curl --proto "=https" -fsSL --retry 3 --max-filesize 32768 "$base/pubkey.gpg" -o "$host/key.asc"
+              [[ $(gpg --show-keys --with-colons "$host/key.asc" | awk -F: "\$1==\"fpr\"{print \$10;exit}") == B55F43731BED8DF0550F0C5D91D58C536B12758F ]]
+              printf "%s  %s\n" 7e6e81605f2a547558d9c463fc3496a3ebef4af9aafcd22d6676bab004b398cb "$rpm" | sha256sum -c --strict
+              rpmkeys --dbpath "$host/keydb" --import "$host/key.asc"
+              rpmkeys --dbpath "$host/keydb" --checksig "$rpm" | grep -F "signatures OK"
+              rpm2cpio "$rpm" | cpio --quiet -i --to-stdout ./usr/libexec/uke-fastboot-host/fastboot > "$host/bin/fastboot"
+              chmod 755 "$host/bin/fastboot"
+              export PATH="$host/bin:$PATH"
+              fastboot --version
+              bash /builder/tests/rawhide-fastboot-update.sh --uboot /volumes/super_empty.img
+              bash /builder/src/image/package-uboot-fastboot.sh /desktop /volumes /export/final "$DESKTOP_BUILDER"
+              cd /export/final
+              sha256sum -c --strict SHA256SUMS
+              archives=(fedora-rawhide-uke-*.zip)
+              [[ ${#archives[@]} == 1 && -f ${archives[0]} ]]
+              bash /builder/tests/uboot-fastboot-archive.sh "${archives[0]}" loopback.txt
+              (cd "$host"; sha256sum "${rpm##*/}" > SHA256SUMS)
+            '
+          sudo chown -R "$(id -u):$(id -g)" "$export_dir"
+          archives=("$export_dir/final"/fedora-rawhide-uke-*.zip)
+          [[ ${#archives[@]} == 1 && -f ${archives[0]} ]]
+          printf 'file=%s\n' "${archives[0]##*/}" >> "$GITHUB_OUTPUT"
+          cat "$export_dir/final/loopback.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        id: download
+        with:
+          path: ${{ runner.temp }}/uboot-fastboot/final/${{ steps.package.outputs.file }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
+      - name: Verify the downloadable ZIP digest
+        env:
+          ARTIFACT_DIGEST: ${{ steps.download.outputs.artifact-digest }}
+          ARCHIVE: ${{ steps.package.outputs.file }}
+        run: |
+          cd "$RUNNER_TEMP/uboot-fastboot/final"
+          expected=$(awk -v archive="$ARCHIVE" '$2 == archive {print $1}' SHA256SUMS)
+          [[ $expected =~ ^[0-9a-f]{64}$ && $ARTIFACT_DIGEST == "$expected" ]]
+          printf 'Fastboot ZIP SHA-256 `%s`.\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fastboot-host-and-verification
+          path: |
+            ${{ runner.temp }}/uboot-fastboot/host/*.rpm
+            ${{ runner.temp }}/uboot-fastboot/host/SHA256SUMS
+            ${{ runner.temp }}/uboot-fastboot/final/SHA256SUMS
+            ${{ runner.temp }}/uboot-fastboot/final/loopback.txt
+          if-no-files-found: error
+          retention-days: 14

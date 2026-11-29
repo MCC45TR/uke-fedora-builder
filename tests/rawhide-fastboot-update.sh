@@ -4,7 +4,10 @@ set -Eeuo pipefail
 export LC_ALL=C
 metadata=
 vendor_boot=false
+uboot=false
 if [[ ${1:-} == --vendor-boot ]]; then vendor_boot=true; shift; fi
+if [[ ${1:-} == --uboot ]]; then uboot=true; shift; fi
+[[ $vendor_boot == false || $uboot == false ]]
 (( $# <= 1 ))
 if (( $# )); then
     [[ $# == 1 && -f $1 && $(stat -c %s "$1") -le 69632 ]]
@@ -25,8 +28,15 @@ trap cleanup EXIT
 mkdir "$work/images"
 (
     cd "$work/images"
-    cp "$repo/configs/images/rawhide-fastboot/"*.txt .
-    truncate -s 4096 boot.img dtbo.img rescue-boot.img
+    profile=$repo/configs/images/rawhide-fastboot
+    cp "$profile/fastboot-info.txt" .
+    truncate -s 4096 boot.img dtbo.img
+    if [[ $uboot == true ]]; then
+        cp "$profile/uboot-android-info.conf" android-info.txt
+    else
+        cp "$profile/android-info.txt" .
+        truncate -s 4096 rescue-boot.img
+    fi
     if [[ $vendor_boot == true ]]; then
         truncate -s 4096 vendor_boot.img
         sed -i '/^flash dtbo/i flash vendor_boot vendor_boot.img' fastboot-info.txt
@@ -45,13 +55,17 @@ RULES
         printf '\xc2\xca\x00\x00\x01\x00\x00\x00\x10\x00\x00\x00\x78\x56\x34\x12'
         printf '\xc3\xca\x00\x00%b\x0c\x00\x00\x00' "$2"
     }
-    sparse_fixture '\x00\x00\x10\x00' '\xff\xff\x0f\x00' > super.img
+    if [[ $uboot == true ]]; then
+        sparse_fixture '\x00\x00\x2a\x00' '\xff\xff\x29\x00' > super.img
+    else
+        sparse_fixture '\x00\x00\x10\x00' '\xff\xff\x0f\x00' > super.img
+    fi
     sparse_fixture '\x00\x00\x20\x00' '\xff\xff\x1f\x00' > userdata.img
     if [[ -n $metadata ]]; then cp "$metadata" super_empty.img; fi
     zip -q "$work/fedora-fixture.zip" ./*
 )
 jq -n '{
-    product:"uke", "is-userspace":"no", "current-slot":"a", "slot-count":"2",
+    product:"uke", unlocked:"yes", "is-userspace":"no", "current-slot":"a", "slot-count":"2",
     "snapshot-update-status":"none", "version-bootloader":"fixture", "version-baseband":"fixture",
     serialno:"FIXTURE", "max-download-size":"0x00100000",
     "has-slot:vendor_boot":"yes", "partition-size:vendor_boot_a":"0x06000000", "partition-size:vendor_boot_b":"0x06000000",
@@ -90,7 +104,8 @@ run_case() {
         accept)
             [[ $status == 0 ]]
             {
-                printf 'super 4294967296\nuserdata 8589934592\n'
+                if [[ $uboot == true ]]; then printf 'super 11274289152\n'; else printf 'super 4294967296\n'; fi
+                printf 'userdata 8589934592\n'
                 if [[ $vendor_boot == true ]]; then printf 'vendor_boot_%s 4096\n' "$slot"; fi
                 printf '%s 4096\nboot_%s 4096\n' "$dtbo" "$slot"
             } | cmp - "$case_dir/accepted.txt"
@@ -115,11 +130,19 @@ run_case() {
     esac
 }
 run_case poco-512 a accept < "$work/vars.json"
-run_case pad-256 b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x220000000" |
-    ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
-# Pad 7 128 GB reported userdata size, with a simulated minimum-size super.
-run_case pad-128-minimum b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x100000000" |
-    ."partition-size:userdata"=" 0x1A767FB000"' "$work/vars.json")
+if [[ $uboot == true ]]; then
+    run_case poco-512-b b accept < <(jq '."current-slot"="b"' "$work/vars.json")
+    run_case locked a reject < <(jq '.unlocked="no"' "$work/vars.json")
+    run_case wrong-capacity a reject < <(jq '."partition-size:super"=" 0x220000000"' "$work/vars.json")
+    run_case wrong-userdata a reject < <(jq '."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
+else
+    run_case pad-256 b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x220000000" |
+        ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
+    # Pad 7 128 GB reported userdata size, with a simulated minimum-size super.
+    run_case pad-128-minimum b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x100000000" |
+        ."partition-size:userdata"=" 0x1A767FB000"' "$work/vars.json")
+    run_case too-small a undersized < <(jq '."partition-size:super"=" 0x20000000"' "$work/vars.json")
+fi
 # The observed bootloader on slot B reports DTBO through its unqualified alias.
 run_case slot-b-dtbo-alias b accept < <(jq '."current-slot"="b" | ."has-slot:dtbo"="no" |
     ."partition-size:dtbo"=."partition-size:dtbo_b"' "$work/vars.json")
@@ -127,9 +150,8 @@ run_case foreign a reject < <(jq '.product="foreign"' "$work/vars.json")
 run_case fastbootd a reject < <(jq '."is-userspace"="yes"' "$work/vars.json")
 run_case snapshot a reject < <(jq '."snapshot-update-status"="merging"' "$work/vars.json")
 run_case single-slot a reject < <(jq '."slot-count"="1"' "$work/vars.json")
-run_case too-small a undersized < <(jq '."partition-size:super"=" 0x20000000"' "$work/vars.json")
 if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")
     run_case vendor-boot-too-small b reject < <(jq '."partition-size:vendor_boot_b"="0x05000000"' "$work/vars.json")
 fi
-printf 'Stock fastboot update passed active-slot, 128/256/512 GB geometry, and refusal fixtures.\n'
+printf 'Fastboot update passed the selected profile geometry, active-slot, and refusal fixtures.\n'
