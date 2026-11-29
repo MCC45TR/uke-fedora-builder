@@ -32,6 +32,30 @@ for header_set in binder-cpp binder-ndk binder-platform; do
     tar -xzf "$inputs/$header_set.tar.gz" -C "$work/headers/$header_set"
 done
 
+# Use the vendor-only VINTF exports and the current public Binder exports.
+# Both source stubs have the same SONAME, so generate one link-only symbol
+# table with their union. The vendor image supplies the actual Binder DSO.
+readelf --dyn-syms --wide "$inputs/target/libbinder_ndk.so" "$api_libs/libbinder_ndk.so" |
+    awk '$4 == "FUNC" && $5 == "GLOBAL" && $7 ~ /^[0-9]+$/ &&
+         $8 ~ /^[A-Za-z_][A-Za-z0-9_]*@@LIBBINDER_NDK[0-9]*$/ {
+             split($8, symbol, "@@"); print symbol[2], symbol[1]
+         }' | sort -u > "$work/binder-exports"
+awk 'seen[$2]++ { exit 1 } END { if (NR == 0) exit 1 }' "$work/binder-exports" ||
+    fail 'conflicting Binder ABI export versions'
+awk 'BEGIN { print ".text" }
+     { printf ".global %s\n.type %s, %%function\n%s: ret\n", $2, $2, $2 }' \
+    "$work/binder-exports" > "$work/binder-link.S"
+awk '$1 != version {
+         if (version != "") print "};"
+         version = $1
+         print version " { global:"
+     }
+     { print $2 ";" }
+     END { print "};" }' "$work/binder-exports" > "$work/binder-link.map"
+clang --target=aarch64-linux-android37 -fuse-ld=lld -shared -nostdlib \
+    -Wl,-soname,libbinder_ndk.so \
+    "-Wl,--version-script,$work/binder-link.map" "$work/binder-link.S" -o "$work/libbinder_ndk.so"
+
 interfaces=(common2 graphics7 allocator3)
 sonames=(android.hardware.common-V2-ndk.so android.hardware.graphics.common-V7-ndk.so
     android.hardware.graphics.allocator-V3-ndk.so)
@@ -68,7 +92,7 @@ for index in "${!interfaces[@]}"; do
         -nostdlib -shared "-Wl,-soname,$name" \
         -Wl,--no-undefined,--build-id=sha1,--strip-debug,-z,relro,-z,now,-z,max-page-size=16384 \
         "$api_libs/crtbegin_so.o" "${cpp_files[@]}" "${shared_imports[@]}" \
-        "$inputs/target/libbinder_ndk.so" "$inputs/target/libc++.so" \
+        "$work/libbinder_ndk.so" "$inputs/target/libc++.so" \
         "$api_libs/libc.so" "$api_libs/libm.so" "$api_libs/libdl.so" "$builtins" \
         "$api_libs/crtend_so.o" -o "$work/$name"
     shared_imports+=("$work/$name")
@@ -81,6 +105,7 @@ readelf --dyn-syms --wide -- "$library" > "$work/symbols"
 grep -Eq '^  Machine: +AArch64$' "$work/elf" &&
     grep -Eq '^  Android[[:space:]]' "$work/elf" &&
     grep -Eq ' UND AIBinder_markVintfStability@LIBBINDER_NDK30' "$work/symbols" &&
+    grep -Eq ' UND AIBinder_Class_setTransactionCodeToFunctionNameMap@LIBBINDER_NDK36' "$work/symbols" &&
     ! grep -Eq 'GLIBC_|__ndk1|\(RPATH\)|\(RUNPATH\)' "$work/elf" "$work/symbols" ||
     fail 'unexpected Android ELF identity or stability ABI'
 awk -F'[][]' '/\(NEEDED\)/ { print $2 }' "$work/elf" > "$work/installed/NEEDED.txt"

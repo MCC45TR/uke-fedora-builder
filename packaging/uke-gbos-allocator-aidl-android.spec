@@ -1,6 +1,6 @@
 Name:           uke-gbos-allocator-aidl-android
 Version:        17.0.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Android AArch64 frozen Graphics Allocator AIDL v3 library
 License:        Apache-2.0 AND Apache-2.0 WITH LLVM-exception
 URL:            https://android.googlesource.com/platform/hardware/interfaces/
@@ -54,5 +54,8 @@ grep -Fxq 'android.hardware.graphics.allocator 3 b061131f0ee5260aa8f779bf3569dfc
 %{_datadir}/%{name}
 
 %changelog
+* Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-2
+- Link the Android 37 public and vendor-stable Binder exports together.
+
 * Sun Nov 29 2026 MCC45TR <75160848+MCC45TR@users.noreply.github.com> - 17.0.0-1
 - Build the frozen Android vendor graphics allocator interface for AArch64.
