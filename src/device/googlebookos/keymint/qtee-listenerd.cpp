@@ -15,6 +15,7 @@
 extern "C" int capset(struct __user_cap_header_struct*, const struct __user_cap_data_struct*);
 extern "C" int __system_property_set(const char*, const char*);
 extern "C" int __android_log_print(int, const char*, const char*, ...);
+extern "C" int uke_qtee_call_legacy_initializer(void*);
 
 namespace {
 constexpr char ready_property[] = "vendor.sys.listeners.registered";
@@ -22,22 +23,25 @@ constexpr int android_system_id = 1000;
 constexpr int android_log_error = 6;
 constexpr uint32_t register_listener_uid = 87;
 
+enum class InitializerAbi { prototype, legacy_c };
+
 struct Service {
     uint32_t id;
     size_t length;
     const char* library;
     const char* dispatch;
     const char* initialize = nullptr;
+    InitializerAbi initializer_abi = InitializerAbi::prototype;
 };
 
 // Listener order and unrounded callback lengths match the Uke vendor cohort.
 constexpr Service services[] = {
-    {0x2000, 0x6400, "librpmb.so", "smci_dispatch", "rpmb_init_service"},
-    {0x3000, 0x5000, "libssd.so", "smci_dispatch", "ssd_init_service"},
-    {0x2001, 0x5000, "libgpt.so", "smci_dispatch", "gpt_init_service"},
+    {0x2000, 0x6400, "librpmb.so", "smci_dispatch", "rpmb_init_service", InitializerAbi::legacy_c},
+    {0x3000, 0x5000, "libssd.so", "smci_dispatch", "ssd_init_service", InitializerAbi::legacy_c},
+    {0x2001, 0x5000, "libgpt.so", "smci_dispatch", "gpt_init_service", InitializerAbi::legacy_c},
     {0x000b, 0x5000, "libdrmtime.so", "smci_dispatch"},
     {0x000a, 0x5000, "libdrmfs.so", "smci_dispatch"},
-    {0x7000, 0x7e000, "libdrmfs.so", "smci_gpdispatch", "config_path_init"},
+    {0x7000, 0x7e000, "libdrmfs.so", "smci_gpdispatch", "config_path_init", InitializerAbi::legacy_c},
     {0x1100, 0x5000, "libGPreqcancel.so", "smci_dispatch", "smci_listener_init"},
     {0xc000, 0x6400, "libops.so", "smci_dispatch", "smci_listener_init"},
     {0xb000, 0x0400, "libspl.so", "smci_dispatch", "smci_listener_init"},
@@ -205,10 +209,13 @@ int main()
         if (!library)
             return fail("load initializer library", -1, &service);
         listeners[i].library = library;
-        auto initialize = reinterpret_cast<int (*)()>(dlsym(library, service.initialize));
+        void* initialize = dlsym(library, service.initialize);
         if (!initialize)
             return fail("resolve initializer", -1, &service);
-        if (const int result = initialize(); result < 0)
+        const int result = service.initializer_abi == InitializerAbi::legacy_c
+            ? uke_qtee_call_legacy_initializer(initialize)
+            : reinterpret_cast<int (*)()>(initialize)();
+        if (result < 0)
             return fail("initialize provider", result, &service);
     }
 

@@ -77,10 +77,11 @@ clang++ "${common[@]}" "${cfi[@]}" "${shared[@]}" -std=c++20 -fno-exceptions -fn
 crt=$inputs/bionic/crt/libc/arch-common/bionic
 clang "${common[@]}" -I"$inputs/bionic" -fno-stack-protector -c "$crt/crtbegin.c" -o "$work/crtbegin.o"
 clang "${common[@]}" -I"$inputs/bionic" -c "$crt/crtend.S" -o "$work/crtend.o"
+clang "${common[@]}" "${cfi[@]}" -std=c17 -c "$inputs/qtee-listener-oem.c" -o "$work/listener-oem.o"
 clang++ "${common[@]}" "${cfi[@]}" -std=c++20 -fno-exceptions -fno-rtti \
     -Wall -Wextra -Werror -fPIE -fuse-ld=lld -nostdlib -pie \
     -Wl,-z,relro,-z,now,-z,defs,--dynamic-linker,/apex/com.android.runtime/bin/linker64 \
-    "$work/crtbegin.o" "$work/crtbrand.o" -I"$mink/include" "$inputs/qtee-listenerd.cpp" \
+    "$work/crtbegin.o" "$work/crtbrand.o" "$work/listener-oem.o" -I"$mink/include" "$inputs/qtee-listenerd.cpp" \
     -L"$work/result" -lminkadaptor "${os_libs[@]}" -llog "$work/crtend.o" \
     -o "$work/result/uke-qtee-listenerd"
 

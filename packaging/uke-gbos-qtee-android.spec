@@ -1,5 +1,5 @@
 Name:           uke-gbos-qtee-android
-Version:        0.3.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        Android AArch64 QTEE client, listener service and transport artifacts
 License:        MIT AND BSD-2-Clause AND BSD-3-Clause
@@ -43,8 +43,9 @@ g++ -std=c++20 -Wall -Wextra -Werror -Iinputs/qcomtee/src \
 ./qtee-endpoint-test
 g++ -std=c++20 -Wall -Wextra -Werror -Iinputs/minkadaptor/include \
     -Dmain=uke_qtee_listener_main -c inputs/qtee-listenerd.cpp -o qtee-listenerd-test.o
+gcc -std=c17 -Wall -Wextra -Werror -c inputs/qtee-listener-oem.c -o qtee-listener-oem-test.o
 g++ -std=c++20 -Wall -Wextra -Werror -Iinputs/minkadaptor/include \
-    qtee-listenerd-test.o inputs/qtee-listenerd-test.cpp -pthread \
+    qtee-listenerd-test.o qtee-listener-oem-test.o inputs/qtee-listenerd-test.cpp -pthread \
     -Wl,--wrap=dlopen,--wrap=dlsym,--wrap=prctl,--wrap=setgid,--wrap=setuid,--wrap=capset,--wrap=pause \
     -o qtee-listenerd-test
 ./qtee-listenerd-test

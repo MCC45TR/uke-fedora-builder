@@ -55,6 +55,7 @@ directory. Use the following layout for the pinned sources.
 | `qtee-client.cpp` | This project's `src/device/googlebookos/keymint/qtee-client.cpp` |
 | `qtee-endpoint.cpp`, `qtee-endpoint.patch`, `qtee-endpoint-test.cpp` | Project KeyMint endpoint source and patch, plus `tests/googlebookos-qtee-endpoint.cpp` |
 | `qtee-listenerd.cpp`, `qtee-listenerd-test.cpp` | Project listener daemon and `tests/googlebookos-qtee-listenerd.cpp` |
+| `qtee-listener-oem.c` | Project listener adapter for C providers without a prototype |
 
 Write the upstream revisions to `inputs/sources.tsv` and include the
 upstream license notices. Generate text export lists from `libc.so`,
