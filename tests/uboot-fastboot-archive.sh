@@ -30,7 +30,7 @@ jq -n '{
 }' > "$work/vars.json"
 for _ in {1..10}; do
     port=$((30000 + RANDOM % 20000))
-    socat -T60 "TCP4-LISTEN:$port,bind=127.0.0.1,nodelay" \
+    socat -T120 "TCP4-LISTEN:$port,bind=127.0.0.1,nodelay" \
         "EXEC:bash $repo/tests/fastboot-tcp-peer.sh $work" > "$work/server.log" 2>&1 &
     server=$!
     sleep 0.1
@@ -47,7 +47,8 @@ printf 'set_active:a\nflash:super\nflash:userdata\nflash:dtbo_a\nflash:boot_a\nr
 grep -Fxq 'super 11274289152' "$work/accepted.txt"
 grep -Fxq 'userdata 8589934592' "$work/accepted.txt"
 grep -Fxq 'boot_a 96079872' "$work/accepted.txt"
-expected=$(unzip -p "$archive" manifest.json | jq -er '.images["boot.img"].sha256')
+expected=$(unzip -p "$archive" manifest.json |
+    jq -er 'select(.boot_sha256==.images["boot.img"].sha256) | .boot_sha256')
 actual=$(sha256sum < "$work/download.bin")
 [[ ${actual%% *} == "$expected" ]]
 printf '%s\n' 'Complete ZIP passed Fastboot update on the POCO Pad X1 512 GB loopback peer.' \

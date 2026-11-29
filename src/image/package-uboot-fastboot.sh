@@ -90,11 +90,13 @@ jq --slurpfile boot "$volumes/uboot-boot.json" --slurpfile layout "$volumes/mani
         targets:["super","userdata","dtbo_active","boot_active"],
         device_profile:"POCO Pad X1 512 GB with compatible installed vendor_boot and vbmeta",
         replaces_existing_userdata:true,replaces_existing_super:true,
+        desktop_boot_sha256:.boot_sha256,boot_sha256:$boot[0].sha256,boot_bytes:$boot[0].bytes,
         images:($images|from_entries),boot_partition:$boot[0],
         logical_volumes:$layout[0].logical_volumes,dtbo_source:$dtbo[0],
         firmware_boot_tested:false,physical_installation_tested:false}
 ' "$desktop/manifest.json" > "$work/manifest.json"
 
+[[ -r /usr/share/zoneinfo/Europe/Istanbul ]]
 archive="fedora-rawhide-uke-kde-plasma-$(TZ=Europe/Istanbul date +%d%m%y-%H%M).zip"
 cat > "$work/README.txt" <<TEXT
 Fedora Rawhide KDE Plasma, Zsh, ext4 and $release

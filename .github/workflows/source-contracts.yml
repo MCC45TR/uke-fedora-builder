@@ -536,7 +536,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/uboot-volumes,target=/volumes,readonly" \
             --mount "type=bind,source=$export_dir,target=/export" \
             "$image" bash -Eeuo pipefail -c '
-              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils e2fsprogs fmt gnupg2 jq socat unzip zip
+              dnf5 -y --setopt=install_weak_deps=False install android-tools cpio diffutils e2fsprogs fmt gnupg2 jq socat tzdata unzip zip
               host=/export/host
               mkdir "$host" "$host/keydb" "$host/bin"
               rpm=$host/uke-fastboot-host-37.0.0p1-3.fc46.x86_64.rpm
