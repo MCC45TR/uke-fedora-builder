@@ -94,7 +94,10 @@ including numeric ownership, mode and extended attributes on parent
 directories. Extract and rebuild EROFS in the same metadata-preserving
 environment, for example using `fsck.erofs --xattrs --preserve` and
 `mkfs.erofs` within a single `fakeroot` session. Label the new files
-using the target platform and vendor file contexts. The stock
+using the target platform and vendor file contexts. The platform's
+`vendor_file` rule supplies the label for library paths without a
+specific vendor rule. Treat an unresolved `<<none>>` lookup as an
+image assembly failure. The stock
 `keymint-service-qti` executable uses `vendor_hal_keymint_qti_exec`
 in Mica's vendor policy. Retain the device VINTF fragment and service
 definition from the verified Uke cohort. Check the resulting labels,
