@@ -40,6 +40,30 @@ the Uke vendor link namespace. Use the security libraries extracted
 from the same verified Uke vendor cohort. The client uses the Android
 service's credentials when registering with the fitted QTEE.
 
+The source RPM archive contains the build script and an `inputs`
+directory. Use the following layout for the pinned sources.
+
+| Directory or file | Source |
+| --- | --- |
+| `bionic/include`, `bionic/private`, `bionic/crtbrand.S` | Bionic `libc/include`, `libc/private`, `libc/arch-common/bionic/crtbrand.S` |
+| `bionic/android-uapi` | Bionic `libc/kernel/android/uapi` |
+| `bionic/uapi` | Bionic `libc/kernel/uapi/linux` and `asm-generic`, with `asm-arm64/asm` at `uapi/asm` |
+| `minkadaptor`, `qcomtee`, `qcbor` | Qualcomm MinkIPC `libminkadaptor`, Qualcomm quic-teec `libqcomtee`, QCBOR `inc` and `src` |
+| `qtee-client.cpp` | This project's `src/device/googlebookos/keymint/qtee-client.cpp` |
+
+Write the upstream revisions to `inputs/sources.tsv` and include the
+upstream license notices. For each of `libc.so`, `libm.so` and `libdl.so`
+from the verified runtime APEX, use `readelf --dyn-syms --wide` to collect
+defined global or weak symbols with default visibility. Keep unversioned
+names and the base names of default `@@` versions. Sort and deduplicate
+the plain symbol names into `inputs/bionic-exports/<soname>`. The SRPM
+uses the three text lists. Keep the runtime binaries for local testing.
+
+Generate `inputs/inputs.sha256` from every other regular file inside
+`inputs` with relative paths. The COPR script verifies the manifest
+before building. The comparison with the actual target runtime uses
+the same Bionic APEX and the stock vendor cohort.
+
 ```sh
 bash src/device/googlebookos/keymint/stage-qtee-client.sh \
   "$stock_deviceutils" "$verified_deviceutils_sha256" "$android_qtee_client" "$keymint_output"
@@ -55,6 +79,9 @@ KeyMint registration and encrypted data before selecting the staged pair
 in a device image. QSEECom DMA-BUF transport has its own qualification.
 
 [Qualcomm MinkIPC](https://github.com/qualcomm/minkipc/tree/5d4e5e4186505a3228c2c0ea20cbef11bbba8171)
+[Qualcomm quic-teec](https://github.com/qualcomm/quic-teec/tree/736419e25a2036aac3292a10a93e394a90750ca3)
+[AOSP Bionic](https://android.googlesource.com/platform/bionic/+/06356e41c5ed7b12220b24c05ba4fdb873b126a7/)
+[QCBOR](https://github.com/laurencelundblade/QCBOR/tree/4ace4620d549f22c1163c5b00d3ae0c0dae1d207)
 
 ## Assemble the boot cohort
 
