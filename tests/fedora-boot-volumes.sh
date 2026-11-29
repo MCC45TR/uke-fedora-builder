@@ -22,10 +22,13 @@ public_root_kernel_signatures "$work/unstable.asc" "$work/uke-trust" "$kernel"
 release=7.3.6-35-unstable
 [[ $(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$kernel") == \
    senemos-uke-linux-kernel-mainline-unstable-core-7.3.6-35.fc46.aarch64 ]]
-mkdir -p "$work/uefi/EFI/"{BOOT,fedora} "$work/boot/loader/entries"
+mkdir -p "$work/uefi/EFI/"{BOOT,fedora} "$work/boot/loader/entries" "$work/rpm-files"
 extract() { rpm2cpio "$1" | cpio -i --quiet --to-stdout "./$2"; }
-extract "$grub" usr/lib/efi/grub2/1:2.12-88.fc46/EFI/fedora/grubaa64.efi > "$work/uefi/EFI/fedora/grubaa64.efi"
-extract "$shim" usr/lib/efi/shim/16.1-7/EFI/BOOT/BOOTAA64.EFI > "$work/uefi/EFI/BOOT/BOOTAA64.EFI"
+for package in "$grub" "$shim"; do
+    (cd "$work/rpm-files"; rpm2cpio "$package" | cpio -idm --quiet --no-absolute-filenames './usr/lib/efi/*')
+done
+cp "$work/rpm-files/usr/lib/efi/grub2/1:2.12-88.fc46/EFI/fedora/grubaa64.efi" "$work/uefi/EFI/fedora/"
+cp "$work/rpm-files/usr/lib/efi/shim/16.1-7/EFI/BOOT/BOOTAA64.EFI" "$work/uefi/EFI/BOOT/"
 [[ -s $work/uefi/EFI/fedora/grubaa64.efi && -s $work/uefi/EFI/BOOT/BOOTAA64.EFI ]]
 ln "$work/uefi/EFI/fedora/grubaa64.efi" "$work/uefi/EFI/BOOT/grubaa64.efi"
 extract "$kernel" "usr/lib/modules/$release/vmlinuz" > "$work/boot/vmlinuz-$release"
