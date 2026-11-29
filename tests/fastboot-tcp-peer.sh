@@ -65,6 +65,10 @@ while receive_length; do
                 send_packet 'FAILexpanded image too large'
             else
                 printf '%s %s\n' "$partition" "$bytes" >> "$work/accepted.txt"
+                if [[ -d $work/captured ]]; then
+                    printf -v sequence '%06d' "$(wc -l < "$work/accepted.txt")"
+                    cp -- "$work/download.bin" "$work/captured/$partition-$sequence.img"
+                fi
                 send_packet OKAY
             fi;;
         reboot)

@@ -34,6 +34,9 @@ lpmake --device-size "$super" --super-name super --alignment 1048576 --metadata-
     --group "uke_linux:$usable" --partition "system_b:none:$rescue:uke_linux" --partition "system_a:none:$swap:uke_linux" \
     --force-full-image --sparse --output "$work/super.sparse"
 simg2img "$work/super.sparse" "$work/raw/super.raw"
+# Force real Fastboot resparse traffic inside a logical partition while
+# keeping the other extents sparse and the liblp geometry unchanged.
+dd if=/dev/urandom of="$work/raw/super.raw" bs=1048576 seek=4 count=2 conv=notrunc status=none
 truncate -s 1048576 "$work/fedora.raw"
 mke2fs -q -F -b 4096 -t ext4 -O '^has_journal' "$work/fedora.raw"
 printf 'Fedora user file\n' > "$work/sample"
@@ -109,6 +112,7 @@ while IFS=$'\t' read -r partition bytes; do
     mv -- "$work/next.json" "$work/vars.json"
 done < <(jq -r '.partitions | to_entries[] | [.key,.value] | @tsv' "$work/geometry.json")
 : > "$work/commands.txt"
+mkdir "$work/captured"
 for _ in {1..10}; do
     port=$((30000 + RANDOM % 20000))
     socat -T8 "TCP4-LISTEN:$port,bind=127.0.0.1,nodelay,reuseaddr,fork" \
@@ -122,7 +126,19 @@ done
 [[ -n $server ]]
 device=tcp:127.0.0.1:$port
 timeout --kill-after=2s 20s fastboot -s "$device" --skip-reboot update "$work/restore.zip" > "$work/client.log" 2>&1
-sed -n 's/^flash://p' "$work/commands.txt" | cmp - "$work/destinations.txt"
+sed -n 's/^flash://p' "$work/commands.txt" | uniq | cmp - "$work/destinations.txt"
+super_chunks=("$work/captured/"super-*.img)
+(( ${#super_chunks[@]} > 1 ))
+simg2img "${super_chunks[@]}" "$work/wire-super.raw"
+cmp "$work/raw/super.raw" "$work/wire-super.raw"
+simg2img "$work/captured/"userdata-*.img "$work/wire-userdata.raw"
+cmp "$work/userdata.roundtrip" "$work/wire-userdata.raw"
+for partition in "${destinations[@]}"; do
+    case $partition in
+        super|userdata) ;;
+        *) cmp "$work/raw/$partition.raw" "$work/captured/$partition-"*.img ;;
+    esac
+done
 ! grep -qE '^reboot$|^set_active:a$' "$work/commands.txt"
 timeout 5s fastboot -s "$device" set_active a >> "$work/client.log" 2>&1
 [[ $(tail -n1 "$work/commands.txt") == set_active:a ]]
@@ -132,4 +148,4 @@ mv -- "$work/next.json" "$work/vars.json"
 if timeout --kill-after=2s 20s fastboot -s "$device" --skip-reboot update "$work/restore.zip" > "$work/client.log" 2>&1; then exit 1; fi
 grep -q 'requirements not met' "$work/client.log"
 ! grep -qv '^getvar:' "$work/commands.txt"
-printf 'Fedora restore bytes, ext4 data and the 13-destination Fastboot path passed.\n'
+printf 'Fedora restore bytes, ext4 data and all 13 Fastboot wire destinations passed.\n'
