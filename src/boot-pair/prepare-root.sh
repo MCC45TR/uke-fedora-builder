@@ -70,12 +70,32 @@ if [[ -s /job/inputs/early-firmware.tar ]]; then
     early_drivers=(qrtr_smd qcom_pd_mapper)
     manifest=/job/early-firmware.sha256
     [[ $(sha256sum /job/inputs/early-firmware.tar | cut -d ' ' -f1) == $(awk '$1=="#archive-sha256" {print $2}' "$manifest") ]]
-    mkdir -p "$root/usr/lib/firmware"
-    tar --no-same-owner -xf /job/inputs/early-firmware.tar -C "$root/usr/lib/firmware"
-    bash /builder/src/boot-pair/check-early-firmware.sh "$root" "$manifest"
+    firmware_root=$root
+    if jq -e '.os4_firmware==true' /job/inputs/profile.json >/dev/null; then
+        firmware_root=/job/early-os4
+        runtime_dir=$root/usr/lib/firmware/updates/$release
+        [[ ! -e $runtime_dir && ! -L $runtime_dir ]]
+        mkdir -p "$runtime_dir"
+        catalog=/builder/configs/firmware/uke-adsp-early-os4.json
+        printf '%s  %s\n' "$(jq -er .runtime_archive_sha256 "$catalog")" /job/inputs/os4-root-firmware.tar |
+            sha256sum --check --strict
+        tar --no-same-owner -xf /job/inputs/os4-root-firmware.tar -C "$runtime_dir"
+        (cd "$runtime_dir"; jq -er '.runtime_files[]|.sha256+"  "+.path' "$catalog" | sha256sum --check --strict)
+        if [[ -f $root/usr/lib/systemd/system/uke-ssc-cache.service ]]; then
+            config=$root/usr/lib/systemd/system/uke-ssc-cache.service.d/60-uke-os4-profile.conf
+            mkdir -p "$(dirname "$config")"
+            cat > "$config" <<'UNIT'
+[Service]
+BindReadOnlyPaths=/usr/lib/firmware/updates/%v/qcom/uke/sensors/sns_tppe.so:/usr/lib/firmware/qcom/uke/sensors/sns_tppe.so
+UNIT
+        fi
+    fi
+    mkdir -p "$firmware_root/usr/lib/firmware"
+    tar --no-same-owner -xf /job/inputs/early-firmware.tar -C "$firmware_root/usr/lib/firmware"
+    bash /builder/src/boot-pair/check-early-firmware.sh "$firmware_root" "$manifest"
     while read -r expected path; do
         [[ $expected != \#* ]] || continue
-        early_firmware+=(--include "$root/$path" "/$path")
+        early_firmware+=(--include "$firmware_root/$path" "/$path")
     done < "$manifest"
 fi
 chroot "$root" /usr/bin/depmod "$release"

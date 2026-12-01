@@ -9,6 +9,7 @@ Usage: ./ukelinux.sh --build boot-pair --distro=fedora --device-dt FILE [options
   --kernel-cache DIR Verified earlier local boot cache (workspace default)
   --core-candidate DIR Qualified prepared Fedora root (workspace default)
   --stock-boot FILE  Reviewed Android v4 boot template (EvolutionX default)
+  --os4-firmware DIR Staged OS4 profile from uke-firmware-profile for early ADSP
   --jobs N          Maximum two CPUs, default one; queued behind other builds
   --release rawhide Only reviewed Fedora release
   --offline         Require cached tools, sources and RPMs
@@ -33,7 +34,7 @@ pair_recipe_hash() {
         "$dir"/tests/boot-pair*.sh "$dir"/tests/kernel-config-contract.sh "$dir"/tests/kernel-export-contract.sh \
         "$dir"/src/image/host-lib.sh "$dir"/src/image/ext4-labels.cpp "$dir"/src/audit/*.sh \
         "$dir"/configs/images/selinux-namespace-policy.json \
-        "$dir"/configs/firmware/uke-adsp-early.json \
+        "$dir"/configs/firmware/uke-adsp-early*.json \
         "$dir"/configs/images/uke-persist.fstab \
         "$kernel"/src/boot/{uke-abl.c,prepare-abl-source.sh,sm7675-uke-ufs.dtso,sm7675-uke-usb2.dtso} \
         "$kernel"/src/boot/vendor/* \
@@ -106,20 +107,20 @@ pair_job() {
     ((status == 0)) || die "Pair stage $stage failed ($status); inspect $WORK/$stage.log"
 }
 pair_main() {
-    local target=boot-pair distro=fedora release=rawhide key='' value='' device_dt='' kernel_cache='' core='' stock=''
+    local target=boot-pair distro=fedora release=rawhide key='' value='' device_dt='' kernel_cache='' core='' stock='' os4_firmware=''
     local kernel=$BUILDER/../senemos-uke-kernel profile=$BUILDER/configs/boot/uke-boot-pair.json
     JOBS=1 OFFLINE=0 DRY_RUN=0 ENGINE='' CID='' PAUSED=0
     while (($#)); do
         case $1 in
             --help|-h) pair_help; return;;
             --yes) UKE_ASSUME_YES=1;; --offline) OFFLINE=1;; --dry-run) DRY_RUN=1;; --test) :;;
-            --build=*|--distro=*|--release=*|--jobs=*|--device-dt=*|--kernel-cache=*|--core-candidate=*|--stock-boot=*) key=${1%%=*}; value=${1#*=};;
-            --build|--distro|--release|--jobs|--device-dt|--kernel-cache|--core-candidate|--stock-boot) key=$1; shift; (($#)) || die "Missing value for $key"; value=$1;;
+            --build=*|--distro=*|--release=*|--jobs=*|--device-dt=*|--kernel-cache=*|--core-candidate=*|--stock-boot=*|--os4-firmware=*) key=${1%%=*}; value=${1#*=};;
+            --build|--distro|--release|--jobs|--device-dt|--kernel-cache|--core-candidate|--stock-boot|--os4-firmware) key=$1; shift; (($#)) || die "Missing value for $key"; value=$1;;
             *) die "Unknown pair option: $1";;
         esac
         case $key in
             --build) target=$value;; --distro) distro=$value;; --release) release=$value;; --jobs) JOBS=$value;;
-            --device-dt) device_dt=$value;; --kernel-cache) kernel_cache=$value;; --core-candidate) core=$value;; --stock-boot) stock=$value;;
+            --device-dt) device_dt=$value;; --kernel-cache) kernel_cache=$value;; --core-candidate) core=$value;; --stock-boot) stock=$value;; --os4-firmware) os4_firmware=$value;;
         esac
         key=''; shift
     done
@@ -142,6 +143,13 @@ pair_main() {
     fi
     kernel_cache=$(realpath -e "$kernel_cache"); core=$(realpath -e "$core"); kernel=$(realpath -e "$kernel")
     local artifact=$kernel/artifacts/fedora-rawhide/7.2.9 recipe effective uuid hash name file tool
+    local os4=false firmware_profile=uke-adsp-early.json
+    if [[ -n $os4_firmware ]]; then
+        os4_firmware=$(realpath -e -- "$os4_firmware")
+        [[ -d $os4_firmware ]] || die 'Expected an OS4 staged firmware directory'
+        os4=true
+        firmware_profile=uke-adsp-early-os4.json
+    fi
     verify_cache "$artifact/build-manifest.json" "$(jq -r .kernel_manifest_sha256 "$profile")"
     verify_cache "$core/prepared-root.tar" "$(jq -r .core_prepared_root_sha256 "$profile")"
     (cd "$kernel_cache"; sha256sum -c SHA256SUMS) || die 'Kernel cache checksum failure'
@@ -160,11 +168,12 @@ pair_main() {
     if ! flock -n 9; then say 'Queued behind another image invocation'; flock 9; fi
     [[ $(df -Pk "$BUILDER/build" | awk 'NR==2 {print $4}') -ge $((14*1024*1024)) ]] || die 'At least 14 GiB free disk space is required'
     recipe=$(pair_recipe_hash "$BUILDER" "$kernel")
-    hash=$(printf '%s\n%s\n' "$recipe" "$(sha256sum "$stock" "$device_dt" | cut -d ' ' -f1)" | sha256sum | cut -d ' ' -f1)
+    hash=$(printf '%s\n' "$recipe" "$firmware_profile" "$(sha256sum "$stock" "$device_dt" | cut -d ' ' -f1)" | sha256sum | cut -d ' ' -f1)
     uuid=${hash:0:8}-${hash:8:4}-${hash:12:4}-${hash:16:4}-${hash:20:12}
-    effective=$(jq -S --arg uuid "$uuid" \
+    effective=$(jq -S --arg uuid "$uuid" --argjson os4 "$os4" \
         --arg stock "$(sha256sum "$stock" | cut -d ' ' -f1)" \
         '.root_uuid=$uuid | .stock_boot_sha256=$stock |
+         if $os4 then .early_adsp_firmware=true | .os4_firmware=true else . end |
          .kernel_command_line="rdinit=/usr/lib/systemd/systemd root=PARTLABEL=linux rw rootfstype=ext4 rootwait rd.retry=60 rd.timeout=65 rd.fstab=no rd.gpt-auto=no systemd.gpt_auto=no systemd.unit=multi-user.target senemos.debug=cdc-acm console=tty0 console=ttyAMA0 fbcon=map:0 fbcon=font:TER16x32 consoleblank=0 loglevel=7 panic=0 regulator_ignore_unused clk_ignore_unused pd_ignore_unused"' "$profile")
     WORK=$BUILDER/build/boot-pair/pair-${hash:0:16}
     if [[ -f $WORK/manifest.json ]]; then
@@ -203,7 +212,15 @@ pair_main() {
     cp "$kernel_cache/base-vmlinux.symvers" "$WORK/inputs/base-vmlinux.symvers"
     cp "$kernel_cache/inputs/kernel.spec" "$WORK/inputs/kernel.spec"
     cp -a "$kernel_cache/inputs/SOURCES" "$WORK/inputs/"
-    if jq -e '.early_adsp_firmware==true' "$WORK/inputs/profile.json" >/dev/null; then
+    if [[ $os4 == true ]]; then
+        if [[ -f $WORK/inputs/early-firmware.tar && -f $WORK/inputs/os4-root-firmware.tar ]]; then
+            verify_cache "$WORK/inputs/early-firmware.tar" "$(jq -er .archive_sha256 "$BUILDER/configs/firmware/$firmware_profile")"
+            verify_cache "$WORK/inputs/os4-root-firmware.tar" "$(jq -er .runtime_archive_sha256 "$BUILDER/configs/firmware/$firmware_profile")"
+        else
+            bash "$BUILDER/src/boot-pair/prepare-os4-firmware.sh" "$os4_firmware" \
+                "$BUILDER/configs/firmware/$firmware_profile" "$WORK/inputs"
+        fi
+    elif jq -e '.early_adsp_firmware==true' "$WORK/inputs/profile.json" >/dev/null; then
         local firmware=$kernel/referances/firmware/uke-os3.0.304.0-adsp-20261012.tar
         verify_cache "$firmware" "$(jq -er .archive_sha256 "$BUILDER/configs/firmware/uke-adsp-early.json")"
         cp --reflink=auto "$firmware" "$WORK/inputs/early-firmware.tar"
