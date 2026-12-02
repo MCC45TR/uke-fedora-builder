@@ -4,8 +4,8 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
-[[ $# == 6 || $# == 7 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM]\n' "${0##*/}" >&2
+[[ $# == 6 || $# == 7 || $# == 9 ]] || {
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY]]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -15,7 +15,13 @@ trust=$(realpath -e -- "$4")
 verity=$(realpath -e -- "$5")
 output=$(realpath -m -- "$6")
 core=
-if [[ $# == 7 ]]; then core=$(realpath -e -- "$7"); fi
+if [[ $# -ge 7 ]]; then core=$(realpath -e -- "$7"); fi
+parts=(vendor odm)
+if [[ $# == 9 ]]; then
+    stock_system=$(realpath -e -- "$8")
+    init_build=$(realpath -e -- "$9")
+    parts+=(system)
+fi
 [[ -d $stock && -d $platform && -f $rpm && -d $trust && -x $verity && ! -e $output && ! -L $output ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 profile=$here/uke-2.9-20261123
@@ -75,6 +81,11 @@ boot_modules=null
 if [[ -n $core ]]; then
     bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
+fi
+if [[ -v init_build ]]; then
+    cp --reflink=auto --sparse=always -- "$stock_system" result/system.img
+    chmod 0600 result/system.img
+    bash "$here/stage-uke-system-init.sh" result/system.img "$init_build" system-init
 fi
 stock_udc=$(jq -er '.stock_usb_udc' "$lock")
 udc=$(jq -er '.usb_udc' "$lock")
@@ -161,12 +172,12 @@ refresh_verity() {
     printf '%s\n' "$digest" > "$part.digest"
 }
 
-for part in vendor odm; do
+for part in "${parts[@]}"; do
     image=$work/result/$part.img
     printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
     : > expected.tsv
     mkdir "$part"
-    for stage in transport policy usb storage boot-modules; do
+    for stage in transport policy usb storage boot-modules system-init; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -222,9 +233,19 @@ done
 vendor=$(sha256sum < result/vendor.img)
 odm=$(sha256sum < result/odm.img)
 vendor_fstab=$(sha256sum < storage/vendor/etc/fstab.qcom)
+system_companion=null
+system_root=
+if [[ -v init_build ]]; then
+    system_hash=$(sha256sum < result/system.img)
+    system_root=$(<system.digest)
+    system_companion=$(jq -c --arg system_sha256 "${system_hash%% *}" \
+        --slurpfile init system-init/init-build.json '
+        {release_id, boot_sha256, $system_sha256, init_sha256:$init[0].init_sha256}
+    ' boot-modules/boot-modules.json)
+fi
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
-    --argjson boot_modules "$boot_modules" \
+    --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
@@ -233,8 +254,10 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
                        fsck:false, fstab_sha256:$vendor_fstab_sha256},
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}} |
-    if $boot_modules != null then . + {$boot_modules} else . end
+    if $boot_modules != null then . + {$boot_modules} else . end |
+    if $system_companion != null then . + {$system_companion} |
+        .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end
 ' > result/logical-images.json
-(cd result && sha256sum vendor.img odm.img logical-images.json > SHA256SUMS)
+(cd result && sha256sum "${parts[@]/%/.img}" logical-images.json > SHA256SUMS)
 mv -T --no-clobber -- result "$output"
 [[ ! -e result ]]

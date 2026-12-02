@@ -12,7 +12,7 @@ their encryption and mount configuration.
 ```sh
 src/device/axionos/prepare-uke-logical-images.sh \
     STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
-    [SHARED_BOOT_CORE_RPM]
+    [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY]]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -37,7 +37,7 @@ copies on the output filesystem, so reserve space for both raw images and
 temporary Merkle trees and FEC data. Copy-on-write filesystems can share
 the stock image blocks.
 
-The output contains both logical images, their SHA-256 and verity root
+The output contains the prepared logical images, their SHA-256 and verity root
 digests, and the recorded input identities. Each image retains its stock
 capacity and two-root FEC geometry. Use the output directory as the
 logical-images input to `boot/image/prepare-axion-unified-vbmeta.sh` in the
@@ -51,3 +51,15 @@ Use the system/core revision in `uke-2.9-20261123/init-source.json`. The
 output disables AxionOS's compile-time `SPOOF_SAFETYNET` defaults so init can
 retain the bootloader-reported verified boot and lock state. The patched
 file is a build input for the normal Android init targets.
+
+Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
+to prepare the system companion. `INIT_BUILD_DIRECTORY` contains the binary
+as `init` and `init-build.json` with `schema_version` 1, `target`
+`init_second_stage`, the exact source receipt under `source`,
+`spoof_safetynet` false, and `init_sha256`. The tool verifies the image,
+binary, boot interpreter and required libraries. It preserves the original
+init inode ownership, mode and SELinux label and rebuilds the system
+hashtree and FEC. The logical images receipt binds the companion to the
+signed shared boot image and identifies the installed init. Boot the pair
+and compare Android's trust properties with the bootloader inputs during
+qualification.

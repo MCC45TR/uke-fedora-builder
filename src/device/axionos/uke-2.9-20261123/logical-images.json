@@ -5,6 +5,10 @@
   "stock_usb_udc": "a600000.dwc3",
   "usb_udc": "a600000.ssusb",
   "stock_vendor_fstab_sha256": "2714faf42e1ab680144ed8518fdd96d8a74f1a131baba42f2a42fd294d9daa06",
+  "stock_system": {
+    "image_sha256": "088b85cb852c860943d01c85a10869e8905711191ea6bad6af75831b58436d3e",
+    "init_sha256": "106dff9344597928276e6ac88e01be15c1ee3a0c586d8a091e7283f8a00f8e42"
+  },
   "platform_file_contexts_sha256": "24b3d7e47bb1d7ae083f529e6e6812d4f6d42390505fb13db54e90c7da71dc05",
   "stock_module_gate_files": {
     "etc/init/hw/init.qti.kernel.rc": "bf871dd2aa13ad6fbc4637e09f351288c9d7bf6deb65260c84e5a0d8bff7981b",
