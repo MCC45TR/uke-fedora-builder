@@ -222,6 +222,9 @@ ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& veri
     return result;
 }
 
+ValidatedAxionRescue::ValidatedAxionRescue(ObservedAxionRescueExtent extent, RescueVerityParameters verity)
+    : extent_(extent), verity_(std::move(verity)) {}
+
 ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
                                                    const ImmutableKernelContext& expected,
                                                    const ObservedAxionRescueExtent& observed) {
@@ -272,11 +275,11 @@ int main(int argc, char** argv) {
                                                           MetadataDomain::axion_rescue);
             const auto result = validate_axion_rescue_manifest(verified, expected, observed);
             const nlohmann::json report{
-                {"signature_verified", true}, {"extent_matched", true}, {"start_sector", result.extent.start_sector},
-                {"sectors", result.extent.sectors}, {"data_blocks", result.verity.data_blocks},
-                {"hash_start_blocks", result.verity.hash_start_blocks}, {"hash_blocks", result.verity.hash_blocks},
-                {"root_sha256", result.verity.root_sha256}, {"salt", result.verity.salt},
-                {"container_sha256", result.verity.container_sha256}, {"mapping_created", false}};
+                {"signature_verified", true}, {"extent_matched", true}, {"start_sector", result.extent().start_sector},
+                {"sectors", result.extent().sectors}, {"data_blocks", result.verity().data_blocks},
+                {"hash_start_blocks", result.verity().hash_start_blocks}, {"hash_blocks", result.verity().hash_blocks},
+                {"root_sha256", result.verity().root_sha256}, {"salt", result.verity().salt},
+                {"container_sha256", result.verity().container_sha256}, {"mapping_created", false}};
             std::cout << report.dump() << '\n';
             return 0;
         }

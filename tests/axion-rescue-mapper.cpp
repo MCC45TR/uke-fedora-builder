@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: MIT
+// Init for a disposable QEMU guest with one read-only virtio Super fixture.
+// Include the backend to exercise its real device-mapper calls without
+// exposing a synthetic physical-device admission path in the API.
+#include "../src/image/axion-rescue-mapper.cpp"
+#include <fstream>
+#include <linux/reboot.h>
+#include <sys/reboot.h>
+#include <type_traits>
+
+using namespace uke::protected_boot;
+using namespace uke::protected_boot::detail;
+namespace {
+ValidatedAxionRescue proof(const std::string& label, const std::string& pin,
+                           const ObservedAxionRescueExtent& extent) {
+    const ImmutableKernelContext context{"11111111111111111111111111111111", "7.3.7-8-unstable",
+        "6a0174c48bfc0d1e772f5b8dde7d207133b573be"};
+    const auto bytes = verify_cohort_signature("/fixture/key.pub", pin,
+        "/fixture/" + label + ".bytes", "/fixture/" + label + ".sig", MetadataDomain::axion_rescue);
+    return validate_axion_rescue_manifest(bytes, context, extent);
+}
+
+bool exists(const std::string& id) {
+    auto task = new_task(DM_DEVICE_INFO, id);
+    dm_info info{};
+    require(dm_task_run(task.get()) && dm_task_get_info(task.get(), &info), "cannot query map UUID");
+    return info.exists;
+}
+
+void exercise() {
+    constexpr ObservedAxionRescueExtent extent{11274289152, 4096, 14897152, 2097152};
+    std::ifstream pins("/fixture/pin");
+    std::string pin;
+    require(static_cast<bool>(pins >> pin), "cannot read fixture pin");
+    const auto valid = proof("valid", pin, extent);
+    const auto invalid = proof("invalid", pin, extent);
+    struct stat source{};
+    uint64_t capacity = 0;
+    int block_size = 0, read_only = 0;
+    const auto fixture = open("/dev/vda", O_RDONLY | O_NOFOLLOW | O_CLOEXEC);
+    require(fixture >= 0 && !fstat(fixture, &source) && S_ISBLK(source.st_mode) &&
+            !ioctl(fixture, BLKGETSIZE64, &capacity) && capacity == extent.super_bytes &&
+            !ioctl(fixture, BLKSSZGET, &block_size) && block_size == static_cast<int>(extent.logical_block_bytes) &&
+            !ioctl(fixture, BLKROGET, &read_only) && read_only == 1, "missing read-only virtual Super fixture");
+    close(fixture);
+
+    const auto valid_id = make_id();
+    {
+        RescueMaps maps(valid_id);
+        maps.load(source.st_rdev, valid);
+        alignas(4096) std::array<unsigned char, 4096> buffer{};
+        require(pread(maps.fd, buffer.data(), buffer.size(), 0) == 4096 &&
+                buffer[1080] == 0x53 && buffer[1081] == 0xef, "verified ext4 superblock absent");
+        require(pread(maps.fd, buffer.data(), buffer.size(), valid.verity().data_blocks * 4096) == 0,
+                "verity hash tree exposed past root boundary");
+    }
+    require(!exists(valid_id + "-root") && !exists(valid_id + "-container"), "maps leaked after success");
+
+    const auto invalid_id = make_id();
+    try {
+        RescueMaps maps(invalid_id);
+        maps.load(source.st_rdev, invalid);
+        throw std::runtime_error("wrong root was accepted");
+    } catch (const std::runtime_error& error) {
+        require(std::string_view(error.what()) == "first rescue block failed verity read", error.what());
+    }
+    require(!exists(invalid_id + "-root") && !exists(invalid_id + "-container"), "maps leaked after read failure");
+
+    const auto foreign_id = make_id();
+    const auto occupied_id = make_id();
+    {
+        KernelMap existing("uke-axion-rescue", foreign_id);
+        existing.load(linear_target(source.st_rdev, extent));
+        try {
+            RescueMaps maps(occupied_id);
+            maps.load(source.st_rdev, valid);
+            throw std::runtime_error("occupied map name was accepted");
+        } catch (const std::runtime_error& error) {
+            require(std::string_view(error.what()) == "cannot create rescue map", error.what());
+        }
+        require(exists(foreign_id) && !exists(occupied_id + "-root") && !exists(occupied_id + "-container"),
+                "name collision interfered with existing map or leaked a map");
+    }
+    require(!exists(foreign_id), "foreign fixture map survived teardown");
+}
+}
+
+int main() {
+    static_assert(!std::is_default_constructible_v<ValidatedAxionRescue>);
+    static_assert(!std::is_copy_assignable_v<ValidatedAxionRescue>);
+    static_assert(!std::is_copy_constructible_v<MappedAxionRescue>);
+    if (getpid() != 1) return 2;
+    try {
+        exercise();
+        std::puts("UKE_AXION_RESCUE_VM_PASSED verified_ext4 read_boundary wrong_root_rollback foreign_uuid_preserved");
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "UKE_AXION_RESCUE_VM_FAILED %s\n", error.what());
+    }
+    std::fflush(nullptr);
+    reboot(LINUX_REBOOT_CMD_POWER_OFF);
+    return 1;
+}

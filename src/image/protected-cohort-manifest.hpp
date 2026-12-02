@@ -55,10 +55,18 @@ ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& veri
 // Sectors here are dm-linear 512-byte sectors, regardless of logical block size.
 struct ObservedAxionRescueExtent {
     uint64_t super_bytes, logical_block_bytes, start_sector, sectors;
+    bool operator==(const ObservedAxionRescueExtent&) const = default;
 };
-struct ValidatedAxionRescue {
-    ObservedAxionRescueExtent extent;
-    RescueVerityParameters verity;
+class ValidatedAxionRescue {
+public:
+    const ObservedAxionRescueExtent& extent() const noexcept { return extent_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedAxionRescue(ObservedAxionRescueExtent, RescueVerityParameters);
+    const ObservedAxionRescueExtent extent_;
+    const RescueVerityParameters verity_;
+    friend ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&, const ObservedAxionRescueExtent&);
 };
 // Only the dedicated AxionOS metadata domain is accepted. Neither this call
 // nor the detached signature primitive creates a block mapping.
