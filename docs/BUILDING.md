@@ -32,6 +32,33 @@ ESP32 debug profile, local filesystem checks and unresolved device release gates
 
 ## Standalone Fedora rescue entry
 
+Prepare the literal enrollment bytes from the sealed carrier and the
+verified Linux-profile rescue composition. Run the native
+`UKE_FEDORA_RESCUE_LAYOUT_CLI` reader built from
+`src/image/axion-rescue-layout.cpp` in the native producing job.
+Use the reader, verity report, composition and signed kernel input
+digests from their producer receipts.
+
+```sh
+g++ -std=c++20 -Wall -Wextra -Werror -DUKE_FEDORA_RESCUE_LAYOUT_CLI \
+    src/image/axion-rescue-layout.cpp -o read-fedora-rescue-layout
+```
+
+```sh
+bash src/image/prepare-fedora-rescue-signing-input.sh \
+    LAYOUT_READER READER_SHA256 CARRIER_RAW RESCUE_VERITY \
+    VERITY_REPORT VERITY_SHA256 RESCUE_COMPOSITION COMPOSITION_SHA256 \
+    KERNEL_INPUTS KERNEL_SHA256 COHORT_ID NEW_REQUEST [SIGNER_SPKI_SHA256]
+```
+
+The request contains `manifest.bytes`, the verified layout and pinned
+input reports. Provide the independently registered signer SPKI digest
+to bind the request to that signer. An unsigned request with no signer
+pin records that field as null. The custodian signs the literal
+`manifest.bytes` using RSA-4096 PSS with SHA-256, MGF1 SHA-256 and a
+32-byte salt. Supply the unchanged manifest, public key and detached
+signature to the entry producer.
+
 The ARM64 rescue producer builds and enrolls a dedicated PID 1 for a Fedora
 carrier. It uses the original Fedora `lpdump` to inspect every readable LP
 copy and verifies the carrier's rescue data against the enrolled digest.
