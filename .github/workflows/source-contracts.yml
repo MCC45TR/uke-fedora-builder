@@ -346,6 +346,10 @@ jobs:
             ' bash "$IMAGE_RELEASE" "$IMAGE_EVR" "$IMAGE_SOURCE" "$IMAGE_CHANNEL" "$IMAGE_DESKTOP" "${avb_args[@]}"
           sudo chown -R "$(id -u):$(id -g)" "$export_dir/final"
           mv "$export_dir/final" "$RUNNER_TEMP/rawhide-fastboot"
+          jq -e --arg shell "$IMAGE_SHELL" --argjson avb "$IMAGE_BOOT_AVB" '
+            .default_shell==$shell and .filesystem=="ext4" and has("boot_avb")==$avb and
+            (if $avb then .boot_avb.algorithm=="SHA256_RSA4096" and .boot_avb.requires_unlocked_bootloader else true end)
+          ' "$RUNNER_TEMP/rawhide-fastboot/manifest.json" >/dev/null
           archives=("$RUNNER_TEMP/rawhide-fastboot"/fedora-rawhide-uke-*.zip)
           [[ ${#archives[@]} == 1 && -f ${archives[0]} ]]
           archive=${archives[0]##*/}
@@ -371,3 +375,12 @@ jobs:
           expected=$(awk -v archive="$ARCHIVE" '$2 == archive {print $1}' SHA256SUMS)
           [[ $expected =~ ^[0-9a-f]{64}$ && $ARTIFACT_DIGEST == "$expected" ]]
           printf 'Fastboot ZIP SHA-256 `%s`.\n' "$expected" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain the verified Fastboot manifest and checksums
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: rawhide-fastboot-receipts
+          path: |
+            ${{ runner.temp }}/rawhide-fastboot/manifest.json
+            ${{ runner.temp }}/rawhide-fastboot/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 14
