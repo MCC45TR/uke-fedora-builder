@@ -5,6 +5,9 @@ dated 2026-11-23. It installs the signed Senemos QTEE transport, retains
 AxionOS's KeyMint and Gatekeeper services, and stages the matching vendor and
 ODM SELinux policy. The vendor USB controller property points to the Senemos
 UDC. Android continues to authorize USB debugging through its ADB key store.
+The vendor fstab mounts the fitted persist partition read-only and omits
+journal recovery and fsck. The Android userdata and metadata entries retain
+their encryption and mount configuration.
 
 ```sh
 src/device/axionos/prepare-uke-logical-images.sh \

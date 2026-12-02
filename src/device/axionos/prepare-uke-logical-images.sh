@@ -43,7 +43,7 @@ hash=$(jq -er '.platform_file_contexts_sha256' "$lock")
 printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --status
 
 {
-    printf '%s\n' vendor/build.prop
+    printf '%s\n' vendor/build.prop vendor/etc/fstab.qcom
     jq -er '.vendor_files | keys[] | "vendor/" + .' "$profile/qtee-lock.json"
     jq -er '.listener_files | keys[] | "vendor/lib64/" + .' "$profile/qtee-lock.json"
     jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
@@ -78,6 +78,21 @@ awk -v stock="$stock_udc" -v native="$udc" '
     { print }
     END { if (matches != 1) exit 1 }
 ' mount-tree/vendor/build.prop > usb/vendor/build.prop
+fstab=mount-tree/vendor/etc/fstab.qcom
+hash=$(jq -er '.stock_vendor_fstab_sha256' "$lock")
+printf '%s  %s\n' "$hash" "$fstab" | sha256sum --check --strict --status
+mkdir -p storage/vendor/etc
+awk '
+    $1 == "/dev/block/bootdevice/by-name/persist" || $2 == "/mnt/vendor/persist" {
+        if ($1 != "/dev/block/bootdevice/by-name/persist" || $2 != "/mnt/vendor/persist" ||
+            $3 != "ext4" || $4 != "noatime,nosuid,nodev,barrier=1" || $5 != "wait,check" ||
+            NF != 5 || ++matches != 1) exit 1
+        print $1 "\t" $2 "\t" $3 "\tro,noload," $4 "\twait"
+        next
+    }
+    { print }
+    END { if (matches != 1) exit 1 }
+' "$fstab" > storage/vendor/etc/fstab.qcom
 cat platform-file-contexts policy/vendor/etc/selinux/vendor_file_contexts > file-contexts
 
 refresh_verity() {
@@ -141,7 +156,7 @@ for part in vendor odm; do
     printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
     : > expected.tsv
     mkdir "$part"
-    for stage in transport policy usb; do
+    for stage in transport policy usb storage; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -196,11 +211,15 @@ done
 
 vendor=$(sha256sum < result/vendor.img)
 odm=$(sha256sum < result/odm.img)
+vendor_fstab=$(sha256sum < storage/vendor/etc/fstab.qcom)
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
+    --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
         transport_rpm_sha256:$transport[0].transport_rpm_sha256,
+        persist_mount:{path:"/mnt/vendor/persist", readonly:true, journal_replay:false,
+                       fsck:false, fstab_sha256:$vendor_fstab_sha256},
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}}
 ' > result/logical-images.json
