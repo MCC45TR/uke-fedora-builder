@@ -23,12 +23,6 @@ private:
 // filesystem operation. On failure it removes only its own map UUIDs.
 MappedAxionRescue map_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
 
-struct AxionRescueEnrollment {
-    ImmutableKernelContext kernel;
-    std::string trusted_spki_sha256;
-    std::span<const unsigned char> public_key, manifest, signature;
-};
-
 class MountedAxionRescue {
 public:
     ~MountedAxionRescue();
@@ -42,12 +36,10 @@ private:
     struct State;
     explicit MountedAxionRescue(std::unique_ptr<State>);
     std::unique_ptr<State> state_;
-    friend MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment&);
+    friend MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
 };
 
-// PID 1 calls this only after explicit recovery selection, with /dev, /proc,
-// /sys, /run and dm-verity ready. The verified initramfs supplies the kernel
-// context, key pin and switch_root executable. The owner releases the mount
-// and both mappings if the caller cannot execute the handoff.
-[[nodiscard]] MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment&);
+// PID 1 supplies the admitted physical devices and an authenticated rescue
+// manifest. The owner unwinds its mount and maps if the handoff fails.
+[[nodiscard]] MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
 }

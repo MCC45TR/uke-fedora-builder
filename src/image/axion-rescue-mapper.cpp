@@ -21,7 +21,6 @@
 #include <sys/statvfs.h>
 #include <sys/syscall.h>
 #include <sys/sysmacros.h>
-#include <sys/utsname.h>
 #include <unistd.h>
 #include <utility>
 
@@ -362,14 +361,8 @@ void MountedAxionRescue::enter() {
     state_->root.enter();
 }
 
-MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment& enrollment) {
-    struct utsname running{};
-    detail::require(getpid() == 1 && !uname(&running) && enrollment.kernel.kernel_release == running.release,
-                    "AxionOS rescue requires matching PID 1 kernel context");
-    const auto signed_bytes = verify_cohort_signature_bytes(enrollment.public_key, enrollment.trusted_spki_sha256,
-        enrollment.manifest, enrollment.signature, MetadataDomain::axion_rescue);
-    const auto proof = validate_axion_rescue_manifest(signed_bytes, enrollment.kernel);
-    const auto physical = open_physical_boot_devices();
+MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof) {
+    detail::require(getpid() == 1, "AxionOS rescue mount requires PID 1");
     return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_axion_rescue(physical, proof)));
 }
 }
