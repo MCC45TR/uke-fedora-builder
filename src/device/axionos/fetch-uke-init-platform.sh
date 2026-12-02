@@ -25,9 +25,19 @@ available() {
     read -r filesystem block blocks inode_capacity inodes < <(stat -f -c '%T %S %a %c %d' -- "$1") || return 1
     [[ $block =~ ^[1-9][0-9]*$ && $blocks =~ ^[0-9]+$ && $inode_capacity =~ ^[0-9]+$ &&
        $inodes =~ ^[0-9]+$ ]] || return 1
-    ((blocks >= (reserve_bytes + block - 1) / block)) || return 1
-    # Btrfs allocates inodes dynamically and reports no fixed inode count.
-    [[ $filesystem == btrfs && $inode_capacity == 0 && $inodes == 0 ]] || ((inodes >= reserve_inodes))
+    if ((blocks < (reserve_bytes + block - 1) / block)); then
+        printf 'Free bytes on %s: %s. Required reserve: %s.\n' "$filesystem" "$((block * blocks))" "$reserve_bytes" >&2
+        return 1
+    fi
+    # Btrfs allocates inodes dynamically. Tmpfs reports zero totals when
+    # mounted with nr_inodes=0, as on Fedora Copr build workers.
+    if [[ ( $filesystem == btrfs || $filesystem == tmpfs ) && $inode_capacity == 0 && $inodes == 0 ]]; then
+        return 0
+    fi
+    if ((inodes < reserve_inodes)); then
+        printf 'Free inodes on %s: %s. Required reserve: %s.\n' "$filesystem" "$inodes" "$reserve_inodes" >&2
+        return 1
+    fi
 }
 available "$parent" || fail 'insufficient free space or inodes for the requested build reserve'
 

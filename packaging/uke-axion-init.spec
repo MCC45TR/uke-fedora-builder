@@ -56,7 +56,8 @@ jq -e --arg init "$(sha256sum < output/init | cut -d' ' -f1)" \
 ' output/init-build.json > /dev/null
 
 %files
-%license %{_licensedir}/%{name}/LICENSE %{_licensedir}/%{name}/NOTICE
+%license %{_licensedir}/%{name}/LICENSE
+%license %{_licensedir}/%{name}/NOTICE
 %{_datadir}/%{name}
 
 %changelog
