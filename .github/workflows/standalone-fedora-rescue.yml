@@ -1,0 +1,89 @@
+name: Standalone Fedora rescue
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_rpm:
+        description: Exact signed unstable kernel RPM version-release
+        type: string
+        required: true
+      kernel_source:
+        description: Kernel source commit from the signed cohort
+        type: string
+        required: true
+      super_bytes:
+        description: Measured Super capacity in bytes
+        type: string
+        required: true
+      rescue_bytes:
+        description: Standalone rescue tail capacity in bytes
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: standalone-fedora-rescue-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  compose:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compose and verify an unsigned rescue container
+        shell: bash
+        env:
+          KERNEL_RPM: ${{ inputs.kernel_rpm }}
+          KERNEL_SOURCE: ${{ inputs.kernel_source }}
+          SUPER_BYTES: ${{ inputs.super_bytes }}
+          RESCUE_BYTES: ${{ inputs.rescue_bytes }}
+        run: |
+          set -Eeuo pipefail
+          [[ $(uname -m) == aarch64 && $KERNEL_RPM =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ &&
+             $KERNEL_SOURCE =~ ^[a-f0-9]{40}$ && $KERNEL_SOURCE =~ [1-9a-f] ]]
+          source packaging/rpm/protected-cohort-source-check/src/image/rescue-verity-layout.sh
+          standalone_rescue_extent "$SUPER_BYTES" "$RESCUE_BYTES" >/dev/null
+          ((RESCUE_BYTES <= $(jq -er '.maximum_image_mib * 1048576' configs/images/rescue-rawhide.json)))
+          fedora=$(jq -er '.fedora_targets.rawhide.images.aarch64' configs/build-rules.json)
+          [[ $fedora =~ ^registry[.]fedoraproject[.]org/fedora@sha256:[a-f0-9]{64}$ ]]
+          job="$RUNNER_TEMP/uke-standalone-rescue-job"
+          cache="$RUNNER_TEMP/uke-standalone-rescue-cache"
+          result="$RUNNER_TEMP/uke-standalone-rescue-result"
+          mkdir -m700 "$job" "$cache"
+          trap 'sudo find "$job" "$cache" -depth -delete' EXIT
+          (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 12*1024*1024 ))
+          release=${KERNEL_RPM%.fc*}-unstable
+          jq -n --arg evr "$KERNEL_RPM" --arg source "$KERNEL_SOURCE" \
+            --arg release "$release" --arg version "${release%%-*}" '
+            {channel:"unstable",fedora_release:"rawhide",kernel_profile:"unstable",installed_root_profile:"linux",
+             kernel_rpm_request:$evr,expected_kernel_source:$source,expected_kernel_release:$release,
+             kernel_commit:$source,kernel_version:$version}
+          ' > "$job/request.json"
+          docker run --rm --cpus=2 --memory=3g --pids-limit=512 \
+            --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
+            --mount "type=bind,source=$job,target=/job" \
+            --mount "type=bind,source=$cache,target=/cache" \
+            "$fedora" bash -Eeuo pipefail -c '
+              dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod dnf5-plugins veritysetup
+              : > /.uke-rescue-worker
+              bash /builder/src/image/compose-fedora-rescue.sh
+              bash /builder/src/image/qualify-fedora-rescue-verity.sh /job/artifacts/rescue "$1" --standalone-rescue-bytes "$2"
+              cd /job/artifacts/rescue/verity
+              sha256sum -c --strict SHA256SUMS
+            ' bash "$SUPER_BYTES" "$RESCUE_BYTES"
+          mkdir -m700 "$result"
+          sudo find "$job/artifacts/rescue" -mindepth 1 -maxdepth 1 ! -name rescue.ext4 -exec mv -t "$result" -- {} +
+          sudo chown -R "$(id -u):$(id -g)" "$result"
+          (
+            cd "$result"
+            find . -type f ! -path ./SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
+          )
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unqualified-fedora-standalone-rescue-verity
+          path: ${{ runner.temp }}/uke-standalone-rescue-result
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6

@@ -288,6 +288,10 @@ ObservedBootGeometry PhysicalBootDevices::geometry() const {
         {p[0].capacity_bytes, p[1].capacity_bytes}, {p[2].capacity_bytes, p[3].capacity_bytes},
         {p[4].capacity_bytes, p[5].capacity_bytes}};
 }
+int PhysicalBootDevices::super_fd() const {
+    if (!state_) refuse();
+    return state_->blocks[static_cast<size_t>(PhysicalRole::Super)].value;
+}
 void PhysicalBootDevices::revalidate() const {
     if (!state_) refuse();
     const auto until = Clock::now() + std::chrono::seconds(30);

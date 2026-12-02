@@ -23,7 +23,7 @@ using Json = nlohmann::json;
 static_assert(!std::is_default_constructible_v<VerifiedCohortBytes>);
 static_assert(!std::is_aggregate_v<VerifiedCohortBytes>);
 constexpr uint64_t alignment = 1048576, block = 4096, max_storage = 2199023255552;
-constexpr std::string_view domain = "UKE-PROTECTED-COHORT-v1\n";
+constexpr uint64_t sector = 512;
 [[noreturn]] void refuse() { throw std::runtime_error("Cohort manifest rejected"); }
 void keys(const Json& value, std::initializer_list<const char*> names) {
     if (!value.is_object() || value.size() != names.size()) refuse();
@@ -96,6 +96,21 @@ CohortPayload payload(const Json& input, uint64_t maximum) {
     if (!result.bytes || result.bytes > maximum) refuse();
     return result;
 }
+RescueVerityParameters verity_parameters(const Json& input, uint64_t capacity) {
+    keys(input, {"data_blocks", "hash_start_blocks", "hash_blocks", "root_sha256", "salt", "container_sha256"});
+    RescueVerityParameters out{};
+    out.data_blocks = number(input.at("data_blocks"));
+    out.hash_start_blocks = number(input.at("hash_start_blocks"));
+    out.hash_blocks = number(input.at("hash_blocks"));
+    const uint64_t data = largest_data(capacity);
+    if (out.data_blocks != data || out.hash_start_blocks != data || out.hash_blocks != tree_blocks(data)) refuse();
+    out.root_sha256 = digest(input.at("root_sha256"));
+    out.container_sha256 = digest(input.at("container_sha256"));
+    out.salt = text(input.at("salt"), 64);
+    // A public salt may legitimately consist entirely of zeroes.
+    if (out.salt.size() != 64 || out.salt.find_first_not_of("0123456789abcdef") != std::string::npos) refuse();
+    return out;
+}
 RescueVerityGeometry geometry(const Json& input) {
     keys(input, {"super_bytes", "userdata_bytes", "logical_block_bytes", "rescue_start_bytes",
                  "rescue_bytes", "swap_start_bytes", "swap_bytes", "verity"});
@@ -114,21 +129,11 @@ RescueVerityGeometry geometry(const Json& input) {
     out.swap_bytes = number(input.at("swap_bytes"));
     if (out.rescue_start_bytes != alignment || out.rescue_bytes != rescue ||
         out.swap_start_bytes != alignment + rescue || out.swap_bytes != swap) refuse();
-    const auto& verity = input.at("verity");
-    keys(verity, {"data_blocks", "hash_start_blocks", "hash_blocks", "root_sha256", "salt", "container_sha256"});
-    out.data_blocks = number(verity.at("data_blocks"));
-    out.hash_start_blocks = number(verity.at("hash_start_blocks"));
-    out.hash_blocks = number(verity.at("hash_blocks"));
-    const uint64_t data = largest_data(rescue);
-    if (out.data_blocks != data || out.hash_start_blocks != data || out.hash_blocks != tree_blocks(data)) refuse();
-    out.root_sha256 = digest(verity.at("root_sha256"));
-    out.container_sha256 = digest(verity.at("container_sha256"));
-    out.salt = text(verity.at("salt"), 64);
-    // A public salt may legitimately consist entirely of zeroes.
-    if (out.salt.size() != 64 || out.salt.find_first_not_of("0123456789abcdef") != std::string::npos) refuse();
+    static_cast<RescueVerityParameters&>(out) = verity_parameters(input.at("verity"), rescue);
     return out;
 }
-Json parse(const VerifiedCohortBytes& verified) {
+Json parse(const VerifiedCohortBytes& verified, MetadataDomain selected_domain) {
+    const auto domain = metadata_domain_prefix(selected_domain);
     const auto& bytes = verified.bytes();
     if (bytes.size() <= domain.size() || bytes.size() > 65536 ||
         !std::equal(domain.begin(), domain.end(), bytes.begin()) ||
@@ -162,25 +167,40 @@ Json parse(const VerifiedCohortBytes& verified) {
     if (!object_keys.empty()) refuse();
     return result;
 }
+void match_kernel_context(const Json& root, const ImmutableKernelContext& expected) {
+    if (!hex(expected.cohort_id, 32) || !hex(expected.kernel_source_commit, 40) ||
+        !release(expected.kernel_release) || number(root.at("schema_version")) != 1 ||
+        text(root.at("platform"), 32) != "xiaomi,uke" ||
+        text(root.at("cohort_id"), 32) != expected.cohort_id ||
+        text(root.at("kernel_release"), 64) != expected.kernel_release ||
+        text(root.at("kernel_source_commit"), 40) != expected.kernel_source_commit) refuse();
+}
+template<typename Extent>
+Extent rescue_extent(const Json& root) {
+    const Extent enrolled{number(root.at("super_bytes")), number(root.at("logical_block_bytes")),
+                          number(root.at("rescue_start_sector")), number(root.at("rescue_sectors"))};
+    storage(enrolled.super_bytes);
+    const uint64_t super_sectors = enrolled.super_bytes / sector;
+    if (enrolled.logical_block_bytes != block ||
+        enrolled.start_sector < alignment / sector || enrolled.start_sector >= super_sectors ||
+        enrolled.start_sector % (alignment / sector) || enrolled.sectors % (block / sector) ||
+        enrolled.sectors < 805306368 / sector || enrolled.sectors > super_sectors - enrolled.start_sector) refuse();
+    return enrolled;
+}
 }
 
 ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& verified,
                                                 const ImmutableKernelContext& expected,
                                                 const ObservedBootGeometry& observed) {
-    if (!hex(expected.cohort_id, 32) || !hex(expected.kernel_source_commit, 40) ||
-        !release(expected.kernel_release)) refuse();
     storage(observed.super_bytes); storage(observed.userdata_bytes);
     if (observed.logical_block_bytes != block) refuse();
     for (const auto* capacities : {&observed.boot_bytes, &observed.vendor_boot_bytes, &observed.dtbo_bytes})
         for (const auto bytes : *capacities)
             if (bytes < block || bytes > 536870912 || bytes % block) refuse();
-    const auto root = parse(verified);
+    const auto root = parse(verified, MetadataDomain::protected_cohort);
     keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
                 "payloads", "geometries"});
-    if (number(root.at("schema_version")) != 1 || text(root.at("platform"), 32) != "xiaomi,uke" ||
-        text(root.at("cohort_id"), 32) != expected.cohort_id ||
-        text(root.at("kernel_release"), 64) != expected.kernel_release ||
-        text(root.at("kernel_source_commit"), 40) != expected.kernel_source_commit) refuse();
+    match_kernel_context(root, expected);
     const auto& images = root.at("payloads");
     keys(images, {"kernel_image", "boot", "vendor_boot", "dtbo", "super_seed", "userdata_seed"});
     const auto boot_max = std::min(observed.boot_bytes[0], observed.boot_bytes[1]);
@@ -214,12 +234,65 @@ ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& veri
     if (!found) refuse();
     return result;
 }
+
+ValidatedAxionRescue::ValidatedAxionRescue(ObservedAxionRescueExtent extent, RescueVerityParameters verity)
+    : extent_(extent), verity_(std::move(verity)) {}
+
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected) {
+    const auto root = parse(verified, MetadataDomain::axion_rescue);
+    keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
+                "layout", "logical_partition", "logical_group", "super_bytes", "logical_block_bytes",
+                "rescue_start_sector", "rescue_sectors", "verity"});
+    match_kernel_context(root, expected);
+    if (text(root.at("layout"), 32) != "axion-uke-rescue-v1" ||
+        text(root.at("logical_partition"), 32) != "fedora_rescue" ||
+        text(root.at("logical_group"), 32) != "senemos_recovery") refuse();
+    const auto enrolled = rescue_extent<ObservedAxionRescueExtent>(root);
+    return {enrolled, verity_parameters(root.at("verity"), enrolled.sectors * sector)};
+}
+
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected,
+                                                   const ObservedAxionRescueExtent& observed) {
+    auto result = validate_axion_rescue_manifest(verified, expected);
+    if (result.extent() != observed) refuse();
+    return result;
+}
+
+ValidatedFedoraRescue::ValidatedFedoraRescue(ObservedFedoraRescueExtent extent, RescueVerityParameters verity)
+    : extent_(extent), verity_(std::move(verity)) {}
+
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected) {
+    const auto root = parse(verified, MetadataDomain::fedora_rescue);
+    keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
+                "layout", "logical_partition", "logical_group", "super_bytes", "logical_block_bytes",
+                "rescue_start_sector", "rescue_sectors", "verity"});
+    match_kernel_context(root, expected);
+    if (text(root.at("layout"), 32) != "fedora-standalone-rescue-v1" ||
+        text(root.at("logical_partition"), 32) != "fedora_rescue" ||
+        text(root.at("logical_group"), 32) != "fedora_volumes") refuse();
+    const auto enrolled = rescue_extent<ObservedFedoraRescueExtent>(root);
+    if (enrolled.sectors != enrolled.super_bytes / sector - enrolled.start_sector) refuse();
+    return {enrolled, verity_parameters(root.at("verity"), enrolled.sectors * sector)};
+}
+
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected,
+                                                     const ObservedFedoraRescueExtent& observed) {
+    auto result = validate_fedora_rescue_manifest(verified, expected);
+    if (result.extent() != observed) refuse();
+    return result;
+}
 }
 
 #ifdef UKE_COHORT_MANIFEST_CLI
 // Inspection fixture only: its CLI context/geometry are not trusted authority.
 int main(int argc, char** argv) {
-    if (argc != 17) return 2;
+    const bool axion_rescue = argc == 13 && std::string_view(argv[1]) == "--axion-rescue";
+    const bool fedora_rescue = argc == 13 && std::string_view(argv[1]) == "--fedora-rescue";
+    if (!axion_rescue && !fedora_rescue && argc != 17) return 2;
     try {
         auto number = [](const char* input) {
             std::string_view value(input);
@@ -230,6 +303,31 @@ int main(int argc, char** argv) {
             if (conversion.ec != std::errc{} || conversion.ptr != value.data() + value.size()) throw std::runtime_error("number");
             return result;
         };
+        if (axion_rescue || fedora_rescue) {
+            using namespace uke::protected_boot;
+            const ImmutableKernelContext expected{argv[6], argv[7], argv[8]};
+            const auto super = number(argv[9]), logical_block = number(argv[10]);
+            const auto start = number(argv[11]), sectors = number(argv[12]);
+            const auto report = [](const auto& result) {
+                const nlohmann::json output{
+                    {"signature_verified", true}, {"extent_matched", true}, {"start_sector", result.extent().start_sector},
+                    {"sectors", result.extent().sectors}, {"data_blocks", result.verity().data_blocks},
+                    {"hash_start_blocks", result.verity().hash_start_blocks}, {"hash_blocks", result.verity().hash_blocks},
+                    {"root_sha256", result.verity().root_sha256}, {"salt", result.verity().salt},
+                    {"container_sha256", result.verity().container_sha256}, {"mapping_created", false}};
+                std::cout << output.dump() << '\n';
+            };
+            if (axion_rescue) {
+                const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
+                                                              MetadataDomain::axion_rescue);
+                report(validate_axion_rescue_manifest(verified, expected, {super, logical_block, start, sectors}));
+            } else {
+                const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
+                                                              MetadataDomain::fedora_rescue);
+                report(validate_fedora_rescue_manifest(verified, expected, {super, logical_block, start, sectors}));
+            }
+            return 0;
+        }
         const uke::protected_boot::ImmutableKernelContext expected{argv[5], argv[6], argv[7]};
         const uke::protected_boot::ObservedBootGeometry observed{
             number(argv[8]), number(argv[9]), number(argv[10]),

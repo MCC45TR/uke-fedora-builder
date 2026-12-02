@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
 # Pure inner-container geometry; physical GPT/liblp allocations are unchanged.
+standalone_rescue_extent() {
+    [[ $# == 2 && $1 =~ ^[1-9][0-9]{0,12}$ && $2 =~ ^[1-9][0-9]{0,12}$ ]] || return 2
+    local super=$1 bytes=$2 start
+    ((super <= 2199023255552 && super % 4096 == 0 &&
+        bytes >= 805306368 && bytes % 4096 == 0 && bytes < super)) || return 2
+    start=$((super - bytes))
+    ((start > 1048576 + 8589934592 + 536870912 && start % 1048576 == 0)) || return 2
+    jq -n --argjson super "$super" --argjson bytes "$bytes" --argjson start "$((start / 512))" '
+        {super_bytes:$super,rescue_bytes:$bytes,start_sector:$start,sectors:($bytes/512)}'
+}
+
 rescue_verity_hash_blocks() {
     local blocks=$1 total=0
     [[ $blocks =~ ^[1-9][0-9]{0,9}$ ]] && ((blocks <= 536870912)) || return 2

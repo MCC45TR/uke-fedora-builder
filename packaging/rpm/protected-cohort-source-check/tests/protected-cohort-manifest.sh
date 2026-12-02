@@ -49,7 +49,7 @@ pin=$(sha256sum key.der | cut -d ' ' -f1)
 context=("$cohort_id" "$kernel_release" "$kernel_source" 11274289152 497535680512 4096
     100663296 100663296 100663296 100663296 25165824 25165824)
 sign() {
-    { printf 'UKE-PROTECTED-COHORT-v1\n'; cat "$1"; } > candidate
+    { printf '%s\n' "${2:-UKE-PROTECTED-COHORT-v1}"; cat "$1"; } > candidate
     openssl dgst -sha256 -sign key.pem -sigopt rsa_padding_mode:pss \
       -sigopt rsa_pss_saltlen:32 -sigopt rsa_mgf1_md:sha256 -out candidate.sig candidate
 }
@@ -173,8 +173,107 @@ for index in 0 1 2 3 4 5 6 7 8 9 10 11; do
 done
 head -n2 original.sha256 | sha256sum -c - > original-template-unchanged.log
 [[ $refused == 64 ]]
+bash "$repo/tests/axion-rescue-manifest.sh" "$tool"
+
+# Standalone Fedora uses a different signing domain and requires an exact
+# tail extent. All storage geometry here is supplied by the test fixture.
+fedora_start=19922944
+fedora_sectors=2097152
+fedora_context=("$cohort_id" "$kernel_release" "$kernel_source" 11274289152 4096 "$fedora_start" "$fedora_sectors")
+fedora_verity=$(rescue_verity_layout "$((fedora_sectors * 512))")
+jq -n --arg id "$cohort_id" --arg release "$kernel_release" --arg source "$kernel_source" --arg hash "$hash" \
+    --argjson start "$fedora_start" --argjson sectors "$fedora_sectors" --argjson geometry "$fedora_verity" '
+    {schema_version:1,platform:"xiaomi,uke",cohort_id:$id,kernel_release:$release,kernel_source_commit:$source,
+     layout:"fedora-standalone-rescue-v1",logical_partition:"fedora_rescue",logical_group:"fedora_volumes",
+     super_bytes:11274289152,logical_block_bytes:4096,rescue_start_sector:$start,rescue_sectors:$sectors,
+     verity:{data_blocks:$geometry.data_blocks,hash_start_blocks:$geometry.data_blocks,hash_blocks:$geometry.hash_blocks,
+             root_sha256:$hash,salt:$hash,container_sha256:$hash}}' > fedora.json
+run_rescue() { timeout 5s "$tool" "$1" key.pub "$pin" candidate candidate.sig "${@:2}"; }
+reject_rescue() {
+    local status=0
+    run_rescue "$@" > refused.json 2> refused.log || status=$?
+    [[ $status == 1 && ! -s refused.json && $(cat refused.log) == UKE_COHORT_MANIFEST_REJECTED ]]
+}
+sign fedora.json UKE-FEDORA-RESCUE-v1
+run_rescue --fedora-rescue "${fedora_context[@]}" |
+    jq -e --arg hash "$hash" --argjson start "$fedora_start" --argjson sectors "$fedora_sectors" '
+    .signature_verified and .extent_matched and (.mapping_created|not) and
+    .start_sector==$start and .sectors==$sectors and .data_blocks==260095 and .hash_start_blocks==260095 and
+    .hash_blocks==2049 and .root_sha256==$hash and .container_sha256==$hash' >/dev/null
+reject_rescue --axion-rescue "${fedora_context[@]}"
+reject_rescue --fedora-rescue "$cohort_id" "$kernel_release" "$kernel_source" 11274289152 4096 "$((fedora_start - 2048))" "$fedora_sectors"
+sign fedora.json UKE-AXION-RESCUE-v1
+reject_rescue --fedora-rescue "${fedora_context[@]}"
+while IFS= read -r mutation; do
+    jq "$mutation" fedora.json > changed.json
+    sign changed.json UKE-FEDORA-RESCUE-v1
+    reject_rescue --fedora-rescue "${fedora_context[@]}"
+done <<'MUTATIONS'
+.layout="axion-uke-rescue-v1"
+.logical_partition="system_b"
+.logical_group="senemos_recovery"
+.kernel_release="7.3.3-27-unstable"
+.kernel_source_commit="1111111111111111111111111111111111111111"
+.logical_block_bytes=512
+.rescue_start_sector+=1
+.rescue_sectors+=8
+.verity.hash_blocks-=1
+.verity.ignore_corruption=true
+MUTATIONS
+jq '.rescue_start_sector-=2048' fedora.json > changed.json
+sign changed.json UKE-FEDORA-RESCUE-v1
+# Agree with the signed start so the tail constraint is the reason for refusal.
+reject_rescue --fedora-rescue "$cohort_id" "$kernel_release" "$kernel_source" 11274289152 4096 "$((fedora_start - 2048))" "$fedora_sectors"
+
+# Run the enrollment producer with the same native verifier and signed fixture.
+jq '{schema_version,layout,logical_partition,logical_group,super_bytes,
+     verified_metadata_slots:[0,1,2],mapping:{start_sector:.rescue_start_sector,sectors:.rescue_sectors}}' \
+    fedora.json > fedora-layout.json
+mkdir fedora-input cross-profile-input
+sign fedora.json UKE-FEDORA-RESCUE-v1
+cp key.pub fedora-input/key.pub
+cp candidate fedora-input/manifest.bytes
+cp candidate.sig fedora-input/manifest.sig
+jq '.layout="axion-uke-rescue-v1" | .logical_group="senemos_recovery"' fedora.json > axion-layout-envelope.json
+sign axion-layout-envelope.json UKE-AXION-RESCUE-v1
+run_rescue --axion-rescue "${fedora_context[@]}" | jq -e '.signature_verified and .extent_matched' >/dev/null
+cp key.pub cross-profile-input/key.pub
+cp candidate cross-profile-input/manifest.bytes
+cp candidate.sig cross-profile-input/manifest.sig
+jq '.layout="axion-uke-rescue-v1"' fedora-layout.json > wrong-layout.json
+sha256sum fedora-layout.json wrong-layout.json fedora-input/* cross-profile-input/* > staging-inputs.sha256
+
+stage_fedora_rescue() {
+    timeout 5s bash "$repo/src/image/stage-axion-rescue-enrollment.sh" --fedora-rescue \
+        "$tool" "$1" "$2" "$cohort_id" "$kernel_release" "$kernel_source" "$pin" "$3"
+}
+stage_fedora_rescue fedora-input fedora-layout.json staged-fedora
+enrollment=staged-fedora/usr/lib/uke-fedora-rescue
+[[ ! -e staged-fedora/usr/lib/uke-axion-rescue && ! -L staged-fedora/usr/lib/uke-axion-rescue ]]
+for name in key.pub manifest.bytes manifest.sig; do
+    cmp "fedora-input/$name" "$enrollment/$name"
+    [[ $(stat -c %a "$enrollment/$name") == 444 ]]
+done
+printf 'schema_version=1\ncohort_id=%s\nkernel_release=%s\nkernel_source_commit=%s\nsigner_spki_sha256=%s\n' \
+    "$cohort_id" "$kernel_release" "$kernel_source" "$pin" | cmp - "$enrollment/policy"
+[[ $(stat -c %a "$enrollment/policy") == 444 ]]
+
+reject_fedora_staging() {
+    local status=0
+    stage_fedora_rescue "$@" > staging-refusal.out 2> staging-refusal.log || status=$?
+    [[ ( $status == 1 || $status == 4 ) && ! -s staging-refusal.out && ! -e $3 && ! -L $3 ]]
+    ! compgen -G "$3.work.*" >/dev/null
+}
+reject_fedora_staging fedora-input wrong-layout.json staged-wrong-layout
+reject_fedora_staging cross-profile-input fedora-layout.json staged-cross-profile
+grep -Fxq UKE_COHORT_MANIFEST_REJECTED staging-refusal.log
+sha256sum --check --strict staging-inputs.sha256 > staging-inputs-unchanged.log
+
 jq -n --argjson cases "$refused" \
   '{schema_version:1,native_architecture:"aarch64",real_signature_then_semantic_validation:true,
+    axion_rescue_signature_and_extent_checked:true,
+    fedora_rescue_signature_and_extent_checked:true,
+    fedora_rescue_enrollment_staging_checked:true,
     measured_512_capacity_tuple_selected:true,synthetic_capacity_selected:true,maximum_eight_geometries_passed:true,
     measured_256gb_geometry:false,
     signed_invalid_cases_refused:$cases,decoded_duplicate_keys_refused:true,context_and_both_slot_limits_checked:true,

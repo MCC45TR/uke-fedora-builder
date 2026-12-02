@@ -1,6 +1,14 @@
 #!/usr/bin/env bash
 # Retrieve one signed, matched kernel family; never execute its scriptlets here.
 set -Eeuo pipefail
+standalone_rescue=false
+if (( $# )); then
+    [[ $# == 1 && $1 == --standalone-rescue ]] || {
+        echo 'Usage: repository-kernel.sh [--standalone-rescue]' >&2
+        exit 1
+    }
+    standalone_rescue=true
+fi
 # shellcheck source=cohort.sh
 # shellcheck disable=SC1091
 source /builder/src/public/cohort.sh
@@ -12,6 +20,12 @@ dist=$(rpm --eval '%{?dist}')
 profile=$(jq -er .kernel_profile /job/request.json)
 case $profile in normal|unstable) ;; *) exit 1;; esac
 [[ $profile != unstable || $channel == unstable ]]
+if [[ $standalone_rescue == true ]]; then
+    jq -e '.channel=="unstable" and .kernel_profile=="unstable" and .installed_root_profile=="linux" and
+      (.kernel_rpm_request | test("^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$")) and
+      (.expected_kernel_source | test("^[a-f0-9]{40}$") and test("[1-9a-f]")) and
+      .expected_kernel_release == (.kernel_rpm_request | sub("[.]fc46$";"-unstable"))' /job/request.json >/dev/null
+fi
 base=$(jq -er --arg profile "$profile" '.kernel.profiles[$profile].family' /builder/configs/public-build.json)
 project=$(jq -er --arg channel "$channel" '.channels[$channel].project' /builder/configs/public-build.json)
 # shellcheck source=channel.sh
@@ -59,17 +73,29 @@ while IFS= read -r component; do
     packages+=("$base$component-$release.aarch64")
 done <<< "$components"
 packages+=("$base-singleboot-$release.aarch64")
+if [[ $standalone_rescue == true && ${#packages[@]} != 3 ]]; then
+    echo 'Standalone rescue requires the compact meta, core and singleboot RPM cohort' >&2
+    exit 1
+fi
 "${dnf[@]}" download --destdir=/job/artifacts/kernel "${packages[@]}"
 archives=(/job/artifacts/kernel/*.aarch64.rpm)
 [[ ${#archives[@]} == "${#packages[@]}" ]]
 for archive in "${archives[@]}"; do
     rpmkeys --dbpath /job/kernel-keydb --checksig "$archive" | grep -F 'signatures OK'
     [[ $(rpm -qp --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$archive") == "$(basename -- "$archive" .rpm)" ]]
+    if [[ $standalone_rescue == true ]]; then
+        [[ -f $archive && ! -L $archive &&
+           $(rpm -qp --qf '%{EPOCHNUM} %{SOURCERPM}' "$archive") == "0 $base-$release.src.rpm" ]]
+        [[ $archive == "/job/artifacts/kernel/$base-core-$release.aarch64.rpm" ]] || continue
+    fi
     rpm2cpio "$archive" > /job/payload.cpio
     (cd /job/kernel-payload; cpio -idmu --quiet --no-absolute-filenames --io-size=1048576 < /job/payload.cpio)
 done
 if [[ ${#archives[@]} == 3 ]]; then
     rpm -qp --provides "/job/artifacts/kernel/$base-core-$release.aarch64.rpm" > /job/kernel-core.provides
+    if [[ $standalone_rescue == true ]]; then
+        grep -Fxq 'uke-kernel(merged-layout-v1) = 1' /job/kernel-core.provides
+    fi
     for component in -modules -dtbs -boot; do
         grep -Fx "$base$component = $release" /job/kernel-core.provides
     done
@@ -80,6 +106,13 @@ release=$(cohort_repository_release /job/kernel-payload "$rpm_release" "$profile
 version=${rpm_release%%-*}
 source_commit=$(cat "/job/kernel-payload/usr/share/senemos/uke/$release/source-commit")
 [[ $source_commit =~ ^[0-9a-f]{40}$ ]]
+if [[ $standalone_rescue == true ]]; then
+    [[ $(jq -er .expected_kernel_source /job/request.json) == "$source_commit" &&
+       $(jq -er .expected_kernel_release /job/request.json) == "$release" ]] || {
+        echo 'Signed standalone kernel differs from the pinned source or release' >&2
+        exit 1
+    }
+fi
 if [[ -n ${UKE_COPR_ROOT_INPUTS:-} ]]; then
     [[ $(jq -er .kernel_commit /job/request.json) == "$source_commit" &&
        $(jq -er .kernel_version /job/request.json) == "$version" ]] || {
@@ -108,10 +141,11 @@ for root_profile in linux userdata; do
 done
 rpm -qp --qf '%{NEVRA}\t%{SOURCERPM}\n' "${archives[@]}" | LC_ALL=C sort > /job/artifacts/kernel/packages.tsv
 (cd /job/artifacts/kernel; sha256sum -- *.rpm) > /job/artifacts/kernel/RPM-SHA256SUMS
-jq -n --arg release "$release" --arg version "$version" --arg project "$project" --arg dist "$dist" --arg family "$base" --arg source "$source_commit" --arg fingerprint "$expected" --arg rpm "$rpm_release" --arg payload "$payload_sha256" --arg profile "$profile" \
+jq -n --arg release "$release" --arg version "$version" --arg project "$project" --arg dist "$dist" --arg family "$base" --arg source "$source_commit" --arg fingerprint "$expected" --arg rpm "$rpm_release" --arg payload "$payload_sha256" --arg profile "$profile" --argjson standalone "$standalone_rescue" \
     '{payload_sha256:$payload,rpm_dist:$dist,kernel_profile:$profile,kernel_family:$family,rpm_version_release:$rpm,kernel_commit:$source,kernel_source_commit:$source,kernel_version:$version,kernel_release:$release,kernel_rpms_locally_built:false,kernel_repository:("mcc45tr/"+$project),
       kernel_rpm_signature:"verified COPR signature",kernel_key_fingerprint:$fingerprint,
-      physical_boot_tested:false,hardware_tested:false,automatic_kernel_activation:false}' > /job/artifacts/kernel/kernel-info.json
+      physical_boot_tested:false,hardware_tested:false,automatic_kernel_activation:false} |
+      if $standalone then . + {kernel_package_layout:"compact"} else . end' > /job/artifacts/kernel/kernel-info.json
 jq --slurpfile info /job/artifacts/kernel/kernel-info.json '. + $info[0]' /job/request.json > /job/request.tmp
 mv /job/request.tmp /job/request.json
 cp /job/request.json /job/artifacts/manifest.json

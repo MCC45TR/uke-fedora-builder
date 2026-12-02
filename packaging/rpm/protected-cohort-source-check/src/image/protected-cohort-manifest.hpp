@@ -28,11 +28,13 @@ struct CohortPayload {
     uint64_t bytes;
     std::string sha256;
 };
-struct RescueVerityGeometry {
-    uint64_t super_bytes, userdata_bytes;
-    uint64_t rescue_start_bytes, rescue_bytes, swap_start_bytes, swap_bytes;
+struct RescueVerityParameters {
     uint64_t data_blocks, hash_start_blocks, hash_blocks;
     std::string root_sha256, salt, container_sha256;
+};
+struct RescueVerityGeometry : RescueVerityParameters {
+    uint64_t super_bytes, userdata_bytes;
+    uint64_t rescue_start_bytes, rescue_bytes, swap_start_bytes, swap_bytes;
 };
 struct ValidatedCohortManifest {
     ImmutableKernelContext kernel;
@@ -47,4 +49,53 @@ struct ValidatedCohortManifest {
 ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& verified,
                                                 const ImmutableKernelContext& expected,
                                                 const ObservedBootGeometry& observed);
+
+// The caller must pin the physical Super device and independently inspect
+// the dedicated, non-overlapping read-only logical partition in its LP views.
+// Sectors here are dm-linear 512-byte sectors, regardless of logical block size.
+struct ObservedAxionRescueExtent {
+    uint64_t super_bytes, logical_block_bytes, start_sector, sectors;
+    bool operator==(const ObservedAxionRescueExtent&) const = default;
+};
+class ValidatedAxionRescue {
+public:
+    const ObservedAxionRescueExtent& extent() const noexcept { return extent_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedAxionRescue(ObservedAxionRescueExtent, RescueVerityParameters);
+    const ObservedAxionRescueExtent extent_;
+    const RescueVerityParameters verity_;
+    friend ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&);
+};
+// Decode the enrolled geometry after signature verification. The physical
+// mapper independently checks the same extent on both sides of map creation.
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected);
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected,
+                                                   const ObservedAxionRescueExtent& observed);
+
+// Standalone Fedora LP views have a separate role contract. Sectors use the
+// same dm-linear 512-byte units as the AxionOS extent.
+struct ObservedFedoraRescueExtent {
+    uint64_t super_bytes, logical_block_bytes, start_sector, sectors;
+    bool operator==(const ObservedFedoraRescueExtent&) const = default;
+};
+class ValidatedFedoraRescue {
+public:
+    const ObservedFedoraRescueExtent& extent() const noexcept { return extent_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedFedoraRescue(ObservedFedoraRescueExtent, RescueVerityParameters);
+    const ObservedFedoraRescueExtent extent_;
+    const RescueVerityParameters verity_;
+    friend ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&);
+};
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected);
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected,
+                                                     const ObservedFedoraRescueExtent& observed);
 }
