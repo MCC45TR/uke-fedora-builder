@@ -65,6 +65,16 @@ and build `init_second_stage`. Retain the resolved manifest and build receipt.
 the prepared source. It emits the files consumed by the system companion
 producer.
 
+`prepare-uke-init-host-arm64.sh AXION_PLATFORM NEW_OUTPUT` stages the
+Make and Soong files for a native Linux ARM64 build worker. The input is the
+pinned AxionOS checkout with its independently resolved `build/make` and
+`build/soong` projects. The output keeps paths relative to the platform
+root and includes a checksum inventory. Apply those staged files to the
+dedicated ARM64 build tree before `lunch`. The native executable selections
+include Kati and Soong's shared host output layout, a distinct Clang
+compiler version override, and Android r4's ARM64 `nsjail`. Preserve the
+pinned Android runtime libraries when supplying native host tools.
+
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. Use the output of `collect-uke-init-build.sh`
 as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
