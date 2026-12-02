@@ -35,7 +35,7 @@ if grep -aFq 'oplusboot.verifiedbootstate' "$build/init"; then
     printf 'The AxionOS replacement init still contains the stock boot-state override\n' >&2
     exit 1
 fi
-debugfs -R "dump /bin/init $work/stock-init" "$stock" 2> "$work/debugfs.log"
+debugfs -R "dump /system/bin/init $work/stock-init" "$stock" 2> "$work/debugfs.log"
 printf '%s  %s\n' "$stock_init_sha" "$work/stock-init" | sha256sum --check --strict --quiet
 
 # Match the runtime ABI of the init loaded from this exact system image.
@@ -54,9 +54,9 @@ done
 cmp "$work/stock.interpreter" "$work/replacement.interpreter"
 cmp "$work/stock.libraries" "$work/replacement.libraries"
 result=$work/result
-mkdir -p "$result/system/bin"
-install -m755 "$build/init" "$result/system/bin/init"
-printf '%s  %s\n' "$built_init_sha" "$result/system/bin/init" | sha256sum --check --strict --quiet
+mkdir -p "$result/system/system/bin"
+install -m755 "$build/init" "$result/system/system/bin/init"
+printf '%s  %s\n' "$built_init_sha" "$result/system/system/bin/init" | sha256sum --check --strict --quiet
 install -m644 "$build/init-build.json" "$result/"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]
