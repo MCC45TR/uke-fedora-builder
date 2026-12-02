@@ -1,6 +1,7 @@
 [Unit]
 Description=Offer the signed kernel CDC serial function for explicit Uke rescue
-ConditionKernelCommandLine=senemos.role=rescue
+ConditionKernelCommandLine=|senemos.role=rescue
+ConditionPathExists=|/usr/libexec/uke-rescue/credential-source
 ConditionFirmware=device-tree-compatible(xiaomi,uke)
 After=systemd-udevd.service
 Before=uke-rescue-console.service

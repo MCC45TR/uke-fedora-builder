@@ -31,6 +31,12 @@ mkdir -m0555 "$root/proc"
 read -r channel profile expected_release expected_source < <(
     jq -r '[.channel, .kernel_profile, .expected_kernel_release, .expected_kernel_source] | @tsv' /job/request.json
 )
+installed_root_profile=$(jq -er 'if has("installed_root_profile") then .installed_root_profile else "userdata" end |
+    select(. == "userdata" or . == "linux")' /job/request.json) ||
+    fail 'invalid installed Fedora root profile'
+if [[ $installed_root_profile == linux && ( $channel != unstable || $profile != unstable ) ]]; then
+    fail 'dedicated Fedora rescue requires a matched unstable kernel'
+fi
 kernel_repo=mcc45tr/$(jq -er --arg channel "$channel" '.channels[$channel].project' "$repo/configs/public-build.json")
 mounted=false
 cleanup() {
@@ -50,6 +56,9 @@ trap cleanup EXIT
 # shellcheck source=../public/repository-tools.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/repository-tools.sh"
+# shellcheck source=src/public/cohort.sh
+# shellcheck disable=SC1091
+source "$repo/src/public/cohort.sh"
 bash "$repo/src/public/repository-kernel.sh"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile "$profile" '
@@ -59,18 +68,27 @@ jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile 
 release=$(jq -er .kernel_release "$info")
 evr=$(jq -er '.rpm_version_release+.rpm_dist' "$info")
 family=$(jq -er .kernel_family "$info")
-core=/job/artifacts/kernel/$family-core-$evr.aarch64.rpm
 bundle=usr/lib/senemos/kernel-updates/$release
 modules=usr/lib/modules/$release
-mkdir "$work/kernel" /job/artifacts/super-boots
-rpm2cpio "$core" > "$work/core.cpio"
-(cd "$work/kernel"; cpio -idm --quiet --no-absolute-filenames     "./$modules/*" "./$bundle/boot-image" "./$bundle/super-profiles.json" < "$work/core.cpio")
-unlink "$work/core.cpio"
-if [[ $expected_release != 7.4.5-senemos ]]; then
-    grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||
-        fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
+mkdir "$work/kernel"
+packages_tsv=/job/artifacts/kernel/packages.tsv
+components=$(cohort_kernel_components "$packages_tsv" "$family" "$evr")
+while IFS= read -r component; do
+    [[ -n $component ]] || continue
+    archive=/job/artifacts/kernel/$family$component-$evr.aarch64.rpm
+    [[ -f $archive && ! -L $archive ]]
+    (cd "$work/kernel"; rpm2cpio "$archive" |
+        cpio -idmu --quiet --no-absolute-filenames "./$modules/*" +            "./$bundle/boot-image" "./$bundle/super-profiles.json")
+done <<< "$components"
+cohort_payload_inventory "$work/kernel/$modules" | cmp - /job/artifacts/kernel/payload.sha256
+if [[ $installed_root_profile == userdata ]]; then
+    mkdir /job/artifacts/super-boots
+    if [[ $expected_release != 7.4.5-senemos ]]; then
+        grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||
+            fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
+    fi
+    bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz" +        "$info" /job/artifacts/super-boots
 fi
-bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz"     "$info" /job/artifacts/super-boots
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
 mkdir "$work/repos" "$work/keydb-fedora"
@@ -143,7 +161,7 @@ printf "%s\n" "$expected_source" > "$root/usr/share/senemos/uke/$release/source-
 chmod 644 "$root/usr/share/senemos/uke/$release/source-commit"
 modprobe --show-depends -d "$root" -S "$release" g_serial > "$out/rescue-usb-module-closure.txt"
 grep -Eq '/g_serial[.]ko([.]zst)?[[:space:]]*$' "$out/rescue-usb-module-closure.txt"
-bash "$repo/src/image/configure-fedora-rescue.sh" "$root"
+bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "$installed_root_profile"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
@@ -167,7 +185,9 @@ maximum=$(jq -er .maximum_image_mib "$policy")
 ((image_mib <= maximum)) || fail 'populated rescue exceeds its bounded image policy'
 # This immutable public record survives filesystem growth and interrupted
 # metadata transitions. It grants no repair, key or resume authority.
-bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+if [[ $installed_root_profile == userdata ]]; then
+    bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+fi
 image=$out/rescue.ext4
 chmod 0755 "$root"
 truncate -s "${image_mib}M" "$image"
@@ -179,8 +199,10 @@ contexts=$root/etc/selinux/targeted/contexts/files/file_contexts
 e2fsck -fn "$image" > "$out/filesystem-audit.txt" 2>&1
 debugfs -R "dump /etc/fstab $work/readback-fstab" "$image" >/dev/null 2>&1
 cmp "$root/etc/fstab" "$work/readback-fstab"
-debugfs -R "dump /usr/share/uke-rescue/seed-layout.json $work/readback-seed-layout.json" "$image" >/dev/null 2>&1
-cmp "$root/usr/share/uke-rescue/seed-layout.json" "$work/readback-seed-layout.json"
+if [[ $installed_root_profile == userdata ]]; then
+    debugfs -R "dump /usr/share/uke-rescue/seed-layout.json $work/readback-seed-layout.json" "$image" >/dev/null 2>&1
+    cmp "$root/usr/share/uke-rescue/seed-layout.json" "$work/readback-seed-layout.json"
+fi
 debugfs -R "dump /usr/lib/systemd/systemd $work/readback-systemd" "$image" >/dev/null 2>&1
 cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 cp "$info" "$out/kernel-info.json"
@@ -191,10 +213,10 @@ sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescu
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
-    --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" \
+    --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
-      installed_rpm_bytes:$installed,original_fedora_userspace:true,signatures_verified:true,
+      installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
       python_payload_audited:true,matching_kernel_payload_verified:true,ext4_readback_verified:true,
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,
       root_password_locked:true,automatic_repair:false,source_compiled_here:false,
