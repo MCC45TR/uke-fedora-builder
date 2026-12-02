@@ -120,6 +120,11 @@ output receipt includes the notice digest. The build root retains the
 logs and the checkout contains the staged changes when the command
 exits. Use the complete pinned Git inputs and the regular worker sandbox.
 
+`packaging/uke-axion-init.spec` calls these producers on an ARM64 worker.
+The COPR job needs network access during source acquisition. The RPM
+stages the init and source receipt under `/usr/share/uke-axion-init` for
+the image builder.
+
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. Use the output of `collect-uke-init-build.sh`
 as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
