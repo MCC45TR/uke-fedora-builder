@@ -12,7 +12,7 @@ their encryption and mount configuration.
 ```sh
 src/device/axionos/prepare-uke-logical-images.sh \
     STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
-    [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY]]
+    [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -126,9 +126,11 @@ stages the init and source receipt under `/usr/share/uke-axion-init` for
 the image builder.
 
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
-to prepare the system companion. Use the output of `collect-uke-init-build.sh`
-as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
-binary and boot interpreter. It checks strong dynamic imports against
+to prepare the system companion. Supply the verified build directory or
+the signed ARM64 init RPM. For the RPM, the optional `INIT_RPM_SHA256`
+binds the input to the independently recorded digest. The tool verifies
+the resolved manifest, image, binary and boot interpreter. It checks strong
+dynamic imports against
 the libraries in the stock bootstrap namespace. The producer preserves
 the original init inode ownership, mode and SELinux label and rebuilds the system
 hashtree and FEC. The logical images receipt binds the companion to the
