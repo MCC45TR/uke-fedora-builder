@@ -100,6 +100,9 @@ verifies the local bare or checked-out Git repositories named `go-arm64`,
 `clang-arm64` and `rust-arm64`. Supply the pinned JDK archive, its detached
 signature and `adoptium-signing-key.asc` in `JAVA_INPUTS`. The staged
 inventory covers file contents, permissions and symbolic links.
+`fetch-uke-init-host-inputs.sh NEW_INPUT_DIRECTORY` acquires those inputs
+in the `repos` and `java` subdirectories. It fetches the locked Clang
+and Rust subtrees without fetching the other versions in those repositories.
 
 `build-uke-init-second-stage.sh AXION_CHECKOUT SUPPLEMENTAL_GIT_REPOS JAVA_INPUTS NEW_BUILD_ROOT NEW_OUTPUT`
 runs on a Linux ARM64 worker with a fresh dedicated AxionOS checkout. It
