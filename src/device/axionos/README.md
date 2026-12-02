@@ -42,3 +42,12 @@ digests, and the recorded input identities. Each image retains its stock
 capacity and two-root FEC geometry. Use the output directory as the
 logical-images input to `boot/image/prepare-axion-unified-vbmeta.sh` in the
 Senemos kernel repository.
+
+## Android init source
+
+`prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched
+`init/Android.bp` and its source receipt for the Senemos AxionOS build tree.
+Use the system/core revision in `uke-2.9-20261123/init-source.json`. The
+output disables AxionOS's compile-time `SPOOF_SAFETYNET` defaults so init can
+retain the bootloader-reported verified boot and lock state. The patched
+file is a build input for the normal Android init targets.
