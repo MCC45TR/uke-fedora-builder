@@ -62,6 +62,12 @@ Android 16 r4 release revisions, explicit source pins and historical
 branch revisions selected by the OTA build date. The stock build's
 original checkout receipt is still needed to confirm its project revisions.
 
+Use the AxionOS manifest repository as the Repo origin so its relative
+remote URLs resolve correctly. In a fresh Repo checkout, place
+`init-platform-lock.xml` in `.repo/manifests` and select it with
+`repo init -m init-platform-lock.xml` before syncing projects. The lock
+already includes the five product overrides.
+
 Run `verify-uke-init-platform.sh CHECKOUT LOCK_XML LOCK_SHA256 NEW_MANIFEST`
 before applying source or toolchain changes. Use the manifest hash in
 `uke-2.9-20261123/init-source.json` and the pinned upstream Repo v2.67
@@ -82,14 +88,19 @@ pinned AxionOS checkout with its independently resolved `build/make` and
 root and includes a checksum inventory. Apply those staged files to the
 dedicated ARM64 build tree before `lunch`. The native executable selections
 include Kati and Soong's shared host output layout, a distinct Clang
-compiler version override, and Android r4's ARM64 `nsjail`. Preserve the
-pinned Android runtime libraries when supplying native host tools.
+compiler version override, and Android r4's ARM64 `nsjail`.
+`uke-2.9-20261123/init-native-host-lock.json` identifies the original
+platform toolchains and the supplemental ARM64 Go, Clang, Rust and JDK
+inputs. The compiler on the ARM64 worker uses Clang r584948b. The product
+keeps the Android 16 r4 runtime data from Clang r563880c. The JDK entry
+identifies the Temurin ARM64 archive and its release signature.
 
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. Use the output of `collect-uke-init-build.sh`
 as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
-binary, boot interpreter and required libraries. It preserves the original
-init inode ownership, mode and SELinux label and rebuilds the system
+binary and boot interpreter. It checks strong dynamic imports against
+the libraries in the stock bootstrap namespace. The producer preserves
+the original init inode ownership, mode and SELinux label and rebuilds the system
 hashtree and FEC. The logical images receipt binds the companion to the
 signed shared boot image and identifies the installed init. Boot the pair
 and compare Android's trust properties with the bootloader inputs during

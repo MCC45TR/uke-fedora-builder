@@ -56,6 +56,56 @@ for input in "$work/stock-init" "$build/init"; do
 done
 cmp "$work/stock.interpreter" "$work/replacement.interpreter"
 cmp "$work/stock.libraries" "$work/replacement.libraries"
+
+# The replacement must resolve its strong dynamic imports against the
+# libraries installed in the stock system's bootstrap namespace.
+mkdir -- "$work/libraries"
+while IFS= read -r library; do
+    [[ $library =~ ^lib[A-Za-z0-9_+.-]+\.so$ ]]
+    case $library in
+        libc.so|libdl.so|libm.so) libdir=/system/lib64/bootstrap ;;
+        *) libdir=/system/lib64 ;;
+    esac
+    debugfs -R "dump $libdir/$library $work/libraries/$library" "$stock" 2>> "$work/debugfs.log"
+    [[ -s $work/libraries/$library ]]
+done < "$work/stock.libraries"
+dynamic_symbols() {
+    local selection=$1
+    shift
+    readelf --wide --dyn-syms "$@" | awk -v selection="$selection" '
+        $1 ~ /^[0-9]+:$/ {
+            # AArch64 IFUNC may show as the multi-field type <OS specific>: 10.
+            for (column = 5; column + 3 <= NF; column++) {
+                bind = $column
+                if (bind !~ /^(GLOBAL|WEAK|UNIQUE)$/) continue
+                visibility = $(column + 1)
+                section = $(column + 2)
+                symbol = $(column + 3)
+                if (selection == "imports" && bind == "GLOBAL" && section == "UND") print symbol
+                if (selection == "exports" && section != "UND" && visibility ~ /^(DEFAULT|PROTECTED)$/) {
+                    if (symbol ~ /@@/) {
+                        name = symbol
+                        sub(/@@.*/, "", name)
+                        print name
+                        sub(/@@/, "@", symbol)
+                    }
+                    print symbol
+                }
+                break
+            }
+        }
+    ' | sort -u
+}
+dynamic_symbols exports "$work/libraries/"*.so > "$work/exports"
+dynamic_symbols imports "$build/init" > "$work/imports"
+[[ -s $work/exports && -s $work/imports ]]
+comm -23 "$work/imports" "$work/exports" > "$work/missing-imports"
+if [[ -s $work/missing-imports ]]; then
+    printf 'AxionOS bootstrap libraries do not export these required symbols\n' >&2
+    cat "$work/missing-imports" >&2
+    exit 1
+fi
+
 result=$work/result
 mkdir -p "$result/system/system/bin"
 install -m755 "$build/init" "$result/system/system/bin/init"
