@@ -35,6 +35,9 @@ public:
     MountedAxionRescue(MountedAxionRescue&&) noexcept;
     MountedAxionRescue& operator=(MountedAxionRescue&&) noexcept;
     static constexpr const char* path = "/sysroot";
+    // Exec the original util-linux switch_root while this owner still holds
+    // the verified mount. A failed exec leaves cleanup to this owner.
+    [[noreturn]] void enter();
 private:
     struct State;
     explicit MountedAxionRescue(std::unique_ptr<State>);
@@ -43,9 +46,8 @@ private:
 };
 
 // PID 1 calls this only after explicit recovery selection, with /dev, /proc,
-// /sys and dm-verity ready. The verified initramfs supplies the kernel context
-// and key pin; no on-disk or command-line input may set either. Keep the
-// returned owner alive until exec of the selected root's handoff, or let it
-// unmount and release both mappings if the handoff fails.
+// /sys, /run and dm-verity ready. The verified initramfs supplies the kernel
+// context, key pin and switch_root executable. The owner releases the mount
+// and both mappings if the caller cannot execute the handoff.
 [[nodiscard]] MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment&);
 }

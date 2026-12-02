@@ -218,13 +218,8 @@ public:
         require(!mount(source.c_str(), MountedAxionRescue::path, "ext4", MS_RDONLY | MS_NOSUID | MS_NODEV, "noload"),
                 "cannot mount verified Fedora rescue");
         mounted_ = true;
-        const auto root = open_root();
-        struct stat mounted{};
-        struct statvfs fs{};
-        constexpr auto flags = ST_RDONLY | ST_NOSUID | ST_NODEV;
-        require(!fstat(dirfd(root.get()), &mounted) && mounted.st_dev == block.st_rdev &&
-                !fstatvfs(dirfd(root.get()), &fs) && (fs.f_flag & flags) == flags,
-                "rescue root lost its verified read-only mount");
+        verified_dev_ = block.st_rdev;
+        const auto root = verified_root();
         const auto how = open_how{.flags = O_PATH | O_CLOEXEC, .mode = 0,
             .resolve = RESOLVE_IN_ROOT | RESOLVE_NO_MAGICLINKS | RESOLVE_NO_XDEV};
         const auto init = static_cast<int>(syscall(SYS_openat2, dirfd(root.get()), "usr/lib/systemd/systemd", &how, sizeof(how)));
@@ -236,8 +231,7 @@ public:
     }
 
     void verify_linux_profile() {
-        require(mounted_, "rescue root is not mounted");
-        const auto root = open_root();
+        const auto root = verified_root();
         const auto how = open_how{.flags = O_RDONLY | O_CLOEXEC | O_NONBLOCK, .mode = 0,
             .resolve = RESOLVE_IN_ROOT | RESOLVE_NO_SYMLINKS | RESOLVE_NO_XDEV};
         const auto file = static_cast<int>(syscall(SYS_openat2, dirfd(root.get()),
@@ -253,6 +247,46 @@ public:
         require(valid, "verified root has an invalid dedicated Fedora profile");
     }
 
+    [[noreturn]] void enter() {
+        struct statfs initramfs{};
+        require(getpid() == 1 && !statfs("/", &initramfs) &&
+                (initramfs.f_type == RAMFS_MAGIC || initramfs.f_type == TMPFS_MAGIC),
+                "AxionOS rescue handoff requires PID 1 in the initial ramdisk");
+        const auto root = verified_root();
+        struct statx initial{};
+        require(!statx(AT_FDCWD, "/", AT_NO_AUTOMOUNT, STATX_MNT_ID, &initial) && (initial.stx_mask & STATX_MNT_ID),
+                "cannot identify the initial mount");
+        for (const char* path : {"/dev", "/proc", "/sys", "/run"}) {
+            struct statx source{};
+            require(!statx(AT_FDCWD, path, AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT, STATX_MNT_ID | STATX_TYPE, &source) &&
+                    (source.stx_mask & (STATX_MNT_ID | STATX_TYPE)) == (STATX_MNT_ID | STATX_TYPE) &&
+                    S_ISDIR(source.stx_mode) && source.stx_mnt_id != initial.stx_mnt_id,
+                    "required initramfs mount is absent");
+            const int target = openat(dirfd(root.get()), path + 1, O_PATH | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+            require(target >= 0, "verified Fedora root lacks a mount directory");
+            close(target);
+        }
+
+        constexpr char program[] = "/usr/bin/switch_root";
+        const auto how = open_how{.flags = O_PATH | O_CLOEXEC, .mode = 0,
+            .resolve = RESOLVE_NO_SYMLINKS | RESOLVE_NO_MAGICLINKS};
+        const auto handoff_fd = static_cast<int>(syscall(SYS_openat2, AT_FDCWD, program, &how, sizeof(how)));
+        require(handoff_fd >= 0, "initramfs lacks util-linux switch_root");
+        struct stat binary{};
+        if (fstat(handoff_fd, &binary) || !S_ISREG(binary.st_mode) || !(binary.st_mode & 0111) ||
+            binary.st_uid || (binary.st_mode & 0022)) {
+            close(handoff_fd);
+            throw std::runtime_error("initramfs switch_root has unexpected permissions");
+        }
+        char arg0[] = "switch_root", arg1[] = "/sysroot", arg2[] = "/usr/lib/systemd/systemd";
+        char target[] = "--unit=rescue.target", path[] = "PATH=/usr/sbin:/usr/bin:/sbin:/bin";
+        char* const args[]{arg0, arg1, arg2, target, nullptr};
+        char* const env[]{path, nullptr};
+        syscall(SYS_execveat, handoff_fd, "", args, env, AT_EMPTY_PATH);
+        close(handoff_fd);
+        throw std::runtime_error("cannot exec Fedora recovery handoff");
+    }
+
 private:
     static constexpr auto close_directory = [](DIR* dir) { closedir(dir); };
     using Dir = std::unique_ptr<DIR, decltype(close_directory)>;
@@ -265,7 +299,20 @@ private:
         return dir;
     }
 
+    Dir verified_root() {
+        require(mounted_, "rescue root is not mounted");
+        auto root = open_root();
+        struct stat mounted{};
+        struct statvfs fs{};
+        constexpr auto flags = ST_RDONLY | ST_NOSUID | ST_NODEV;
+        require(!fstat(dirfd(root.get()), &mounted) && mounted.st_dev == verified_dev_ &&
+                !fstatvfs(dirfd(root.get()), &fs) && (fs.f_flag & flags) == flags,
+                "rescue root lost its verified read-only mount");
+        return root;
+    }
+
     bool mounted_ = false;
+    dev_t verified_dev_ = 0;
 };
 }
 
@@ -309,6 +356,11 @@ MountedAxionRescue::MountedAxionRescue(std::unique_ptr<State> state) : state_(st
 MountedAxionRescue::~MountedAxionRescue() = default;
 MountedAxionRescue::MountedAxionRescue(MountedAxionRescue&&) noexcept = default;
 MountedAxionRescue& MountedAxionRescue::operator=(MountedAxionRescue&&) noexcept = default;
+
+void MountedAxionRescue::enter() {
+    detail::require(static_cast<bool>(state_), "AxionOS rescue has no mount owner");
+    state_->root.enter();
+}
 
 MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment& enrollment) {
     struct utsname running{};

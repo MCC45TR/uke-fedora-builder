@@ -117,6 +117,35 @@ void exercise() {
                 "name collision interfered with existing map or leaked a map");
     }
     require(!exists(foreign_id), "foreign fixture map survived teardown");
+
+    if (!access("/fixture/expect-handoff", F_OK)) {
+        const auto failed_id = make_id();
+        constexpr auto program = "/usr/bin/switch_root";
+        constexpr auto saved = "/usr/bin/switch_root.fixture";
+        require(!rename(program, saved), "cannot prepare the missing switch_root control");
+        try {
+            RescueMaps maps(failed_id);
+            maps.load(source.st_rdev, valid);
+            MountedRoot root;
+            root.attach(maps.fd);
+            root.verify_linux_profile();
+            root.enter();
+        } catch (const std::runtime_error& error) {
+            require(std::string_view(error.what()) == "initramfs lacks util-linux switch_root", error.what());
+        }
+        require(!rename(saved, program) && !exists(failed_id + "-root") && !exists(failed_id + "-container"),
+                "missing switch_root control leaked an owned mapping");
+        std::puts("UKE_AXION_RESCUE_VM_FAILED_HANDOFF_CLEANUP_PASSED");
+
+        RescueMaps maps(make_id());
+        maps.load(source.st_rdev, valid);
+        MountedRoot root;
+        root.attach(maps.fd);
+        root.verify_linux_profile();
+        std::puts("UKE_AXION_RESCUE_VM_ENTERING_VERIFIED_ROOT");
+        std::fflush(nullptr);
+        root.enter();
+    }
 }
 }
 
