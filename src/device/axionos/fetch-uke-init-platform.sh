@@ -58,12 +58,15 @@ control=$(mktemp -d -- "$checkout/.uke-acquisition.XXXXXXXX")
 install -m700 -- "$launcher" "$control/repo"
 install -m600 -- "$lock" "$control/lock.xml"
 printf '%s  %s\n' "$launcher_sha256" "$control/repo" "$lock_sha256" "$control/lock.xml" | sha256sum -c --strict --quiet
-mkdir -- "$control/repo-config" "$control/tmp"
+mkdir -- "$control/tmp"
+# Mock may have no per-user runtime socket directory. Keep Repo's
+# private GnuPG home short enough for its agent's Unix socket then.
+repo_config=$(mktemp -d /tmp/uke-axion-repo.XXXXXXXX)
 
 unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES \
     GIT_NAMESPACE GIT_CONFIG GIT_CONFIG_COUNT GIT_CONFIG_PARAMETERS GIT_REPLACE_REF_BASE PYTHONPATH PYTHONHOME
 export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_NO_REPLACE_OBJECTS=1 GIT_TERMINAL_PROMPT=0 \
-    GIT_ALLOW_PROTOCOL=https REPO_TRACE=0 REPO_CONFIG_DIR="$control/repo-config" TMPDIR="$control/tmp"
+    GIT_ALLOW_PROTOCOL=https REPO_TRACE=0 REPO_CONFIG_DIR="$repo_config" TMPDIR="$control/tmp"
 
 repo_pid=
 stop_repo() {
@@ -77,6 +80,10 @@ stop_repo() {
 }
 cleanup() {
     stop_repo
+    if [[ -d $repo_config/.repoconfig/gnupg ]]; then
+        gpgconf --homedir "$repo_config/.repoconfig/gnupg" --kill gpg-agent 2>/dev/null || :
+    fi
+    find "$repo_config" -depth -delete
     find "$control" -depth -delete
 }
 trap cleanup EXIT
