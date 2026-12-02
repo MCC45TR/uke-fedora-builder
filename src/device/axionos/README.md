@@ -11,7 +11,8 @@ their encryption and mount configuration.
 
 ```sh
 src/device/axionos/prepare-uke-logical-images.sh \
-    STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT
+    STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
+    [SHARED_BOOT_CORE_RPM]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -21,6 +22,13 @@ the pinned OTA. `PLATFORM_POLICY_TREE` uses Android mount paths for the
 `system/etc/selinux/plat_file_contexts`. The tool checks these files against
 the release hashes. It verifies the QTEE RPM against the supplied COPR
 trust database.
+
+Pass the matching signed `SHARED_BOOT_CORE_RPM` when the shared boot manifest
+contains the AxionOS boot module verifier. The tool checks its signed release,
+AxionOS profile and verifier digest. It replaces the stock module service
+entrypoint and makes normal boot and charger mode wait for the verified
+Senemos first-stage module set. The output records the shared boot image
+and verifier digests for AVB pairing.
 
 Run this on the development host with Android's `avbtool`, `secilc`,
 `matchpathcon`, e2fsprogs, RPM utilities, `readelf`, `jq` and `xxd`

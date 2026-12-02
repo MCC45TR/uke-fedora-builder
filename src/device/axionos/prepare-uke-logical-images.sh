@@ -4,8 +4,8 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
-[[ $# == 6 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT\n' "${0##*/}" >&2
+[[ $# == 6 || $# == 7 ]] || {
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -14,6 +14,8 @@ rpm=$(realpath -e -- "$3")
 trust=$(realpath -e -- "$4")
 verity=$(realpath -e -- "$5")
 output=$(realpath -m -- "$6")
+core=
+if [[ $# == 7 ]]; then core=$(realpath -e -- "$7"); fi
 [[ -d $stock && -d $platform && -f $rpm && -d $trust && -x $verity && ! -e $output && ! -L $output ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 profile=$here/uke-2.9-20261123
@@ -47,6 +49,9 @@ printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --sta
     jq -er '.vendor_files | keys[] | "vendor/" + .' "$profile/qtee-lock.json"
     jq -er '.listener_files | keys[] | "vendor/lib64/" + .' "$profile/qtee-lock.json"
     jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
+    if [[ -n $core ]]; then
+        jq -er '.stock_module_gate_files | keys[] | "vendor/" + .' "$lock"
+    fi
 } | sort -u > inputs
 while IFS= read -r path; do
     mkdir -p "mount-tree/${path%/*}"
@@ -66,6 +71,11 @@ done < inputs
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
+boot_modules=null
+if [[ -n $core ]]; then
+    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules
+    boot_modules=$(jq -ec . boot-modules/boot-modules.json)
+fi
 stock_udc=$(jq -er '.stock_usb_udc' "$lock")
 udc=$(jq -er '.usb_udc' "$lock")
 mkdir -p usb/vendor
@@ -156,7 +166,7 @@ for part in vendor odm; do
     printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
     : > expected.tsv
     mkdir "$part"
-    for stage in transport policy usb storage; do
+    for stage in transport policy usb storage boot-modules; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -214,6 +224,7 @@ odm=$(sha256sum < result/odm.img)
 vendor_fstab=$(sha256sum < storage/vendor/etc/fstab.qcom)
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
+    --argjson boot_modules "$boot_modules" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
@@ -221,7 +232,8 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
         persist_mount:{path:"/mnt/vendor/persist", readonly:true, journal_replay:false,
                        fsck:false, fstab_sha256:$vendor_fstab_sha256},
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
-                "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}}
+                "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}} |
+    if $boot_modules != null then . + {$boot_modules} else . end
 ' > result/logical-images.json
 (cd result && sha256sum vendor.img odm.img logical-images.json > SHA256SUMS)
 mv -T --no-clobber -- result "$output"
