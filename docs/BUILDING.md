@@ -48,6 +48,25 @@ contains `verity/rescue.verity`, `verity/geometry-and-root.json`,
 report records the planned tail extent. The native reader verifies the
 actual carrier extent during signing preparation.
 
+Assemble a fresh offline carrier from full, digest-pinned ESP and Fedora
+boot images and the retained verity container. Use Fedora android-tools,
+e2fsprogs, dosfstools, util-linux and veritysetup on the host. Pass an
+existing output parent owned by the caller and an unused swap UUID.
+
+```sh
+bash src/image/build-fedora-rescue-carrier.sh \
+    SUPER_BYTES ESP_RAW ESP_SHA256 BOOT_RAW BOOT_SHA256 RESCUE_VERITY \
+    VERITY_REPORT VERITY_SHA256 FRESH_SWAP_UUID NEW_CARRIER
+```
+
+The output contains `super.raw`, LP and filesystem receipts, and SHA-256
+checksums. The producer preserves ESP bytes, checks the boot filesystem
+before and after resizing its copy, initializes empty `linux_swap`, and
+reads back all four logical payloads and all six LP metadata copies.
+This step creates an offline artifact. Existing swap migration, enrollment
+signing and device installation are separate operations. Use the sealed
+`super.raw` as `CARRIER_RAW` below.
+
 ```sh
 g++ -std=c++20 -Wall -Wextra -Werror -DUKE_FEDORA_RESCUE_LAYOUT_CLI \
     src/image/axion-rescue-layout.cpp -o read-fedora-rescue-layout
