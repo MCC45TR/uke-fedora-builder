@@ -173,8 +173,10 @@ for index in 0 1 2 3 4 5 6 7 8 9 10 11; do
 done
 head -n2 original.sha256 | sha256sum -c - > original-template-unchanged.log
 [[ $refused == 64 ]]
+bash "$repo/tests/axion-rescue-manifest.sh" "$tool"
 jq -n --argjson cases "$refused" \
   '{schema_version:1,native_architecture:"aarch64",real_signature_then_semantic_validation:true,
+    axion_rescue_signature_and_extent_checked:true,
     measured_512_capacity_tuple_selected:true,synthetic_capacity_selected:true,maximum_eight_geometries_passed:true,
     measured_256gb_geometry:false,
     signed_invalid_cases_refused:$cases,decoded_duplicate_keys_refused:true,context_and_both_slot_limits_checked:true,

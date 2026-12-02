@@ -28,11 +28,13 @@ struct CohortPayload {
     uint64_t bytes;
     std::string sha256;
 };
-struct RescueVerityGeometry {
-    uint64_t super_bytes, userdata_bytes;
-    uint64_t rescue_start_bytes, rescue_bytes, swap_start_bytes, swap_bytes;
+struct RescueVerityParameters {
     uint64_t data_blocks, hash_start_blocks, hash_blocks;
     std::string root_sha256, salt, container_sha256;
+};
+struct RescueVerityGeometry : RescueVerityParameters {
+    uint64_t super_bytes, userdata_bytes;
+    uint64_t rescue_start_bytes, rescue_bytes, swap_start_bytes, swap_bytes;
 };
 struct ValidatedCohortManifest {
     ImmutableKernelContext kernel;
@@ -47,4 +49,20 @@ struct ValidatedCohortManifest {
 ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& verified,
                                                 const ImmutableKernelContext& expected,
                                                 const ObservedBootGeometry& observed);
+
+// The caller must pin the physical Super device and independently inspect
+// the dedicated, non-overlapping read-only logical partition in its LP views.
+// Sectors here are dm-linear 512-byte sectors, regardless of logical block size.
+struct ObservedAxionRescueExtent {
+    uint64_t super_bytes, logical_block_bytes, start_sector, sectors;
+};
+struct ValidatedAxionRescue {
+    ObservedAxionRescueExtent extent;
+    RescueVerityParameters verity;
+};
+// Only the dedicated AxionOS metadata domain is accepted. Neither this call
+// nor the detached signature primitive creates a block mapping.
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected,
+                                                   const ObservedAxionRescueExtent& observed);
 }
