@@ -1,0 +1,32 @@
+# AxionOS logical images for Uke shared boot
+
+The preparation tool uses Delano's AxionOS 2.9 NOESIS Vanilla release for Uke
+dated 2026-11-23. It installs the signed Senemos QTEE transport, retains
+AxionOS's KeyMint and Gatekeeper services, and stages the matching vendor and
+ODM SELinux policy.
+
+```sh
+src/device/axionos/prepare-uke-logical-images.sh \
+    STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT
+```
+
+`STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
+the pinned OTA. `PLATFORM_POLICY_TREE` uses Android mount paths for the
+`system`, `system_ext` and `product` SELinux inputs listed in
+`uke-2.9-20261123/qtee-policy-lock.json`. It also contains
+`system/etc/selinux/plat_file_contexts`. The tool checks these files against
+the release hashes. It verifies the QTEE RPM against the supplied COPR
+trust database.
+
+Run this on the development host with Android's `avbtool`, `secilc`,
+`matchpathcon`, e2fsprogs, RPM utilities, `readelf`, `jq` and `xxd`
+available. `VERITYSETUP` names the host executable. The host stages image
+copies on the output filesystem, so reserve space for both raw images and
+temporary Merkle trees and FEC data. Copy-on-write filesystems can share
+the stock image blocks.
+
+The output contains both logical images, their SHA-256 and verity root
+digests, and the recorded input identities. Each image retains its stock
+capacity and two-root FEC geometry. Use the output directory as the
+logical-images input to `boot/image/prepare-axion-unified-vbmeta.sh` in the
+Senemos kernel repository.

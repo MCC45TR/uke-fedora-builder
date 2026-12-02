@@ -1,0 +1,196 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Prepare the pinned AxionOS vendor and ODM images for shared boot AVB.
+set -Eeuo pipefail
+export LC_ALL=C TZ=UTC
+umask 077
+[[ $# == 6 ]] || {
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT\n' "${0##*/}" >&2
+    exit 64
+}
+stock=$(realpath -e -- "$1")
+platform=$(realpath -e -- "$2")
+rpm=$(realpath -e -- "$3")
+trust=$(realpath -e -- "$4")
+verity=$(realpath -e -- "$5")
+output=$(realpath -m -- "$6")
+[[ -d $stock && -d $platform && -f $rpm && -d $trust && -x $verity && ! -e $output && ! -L $output ]]
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+profile=$here/uke-2.9-20261123
+lock=$profile/logical-images.json
+ota=$(jq -er '.ota_sha256' "$lock")
+epoch=$(jq -er '.filesystem_epoch' "$lock")
+[[ $epoch =~ ^[0-9]{1,10}$ && $ota == "$(jq -er '.ota_sha256' "$profile/qtee-lock.json")" &&
+   $ota == "$(jq -er '.ota_sha256' "$profile/qtee-policy-lock.json")" ]]
+
+work=$(mktemp -d -- "${output%/*}/.axion-logical.XXXXXXXX")
+trap 'find "$work" -depth -delete' EXIT
+cd "$work"
+mkdir result mount-tree
+for part in vendor odm; do
+    file=$stock/$part.img
+    [[ -f $file && ! -L $file ]]
+    cp --reflink=auto --sparse=always -- "$file" "result/$part.img"
+    chmod 0600 "result/$part.img"
+    hash=$(jq -er --arg name "$part.img" '.stock_images[$name]' "$lock")
+    printf '%s  result/%s.img\n' "$hash" "$part" | sha256sum --check --strict --status || {
+        printf 'AxionOS stock image digest mismatch for %s\n' "$part" >&2
+        exit 1
+    }
+done
+cp -- "$platform/system/etc/selinux/plat_file_contexts" platform-file-contexts
+hash=$(jq -er '.platform_file_contexts_sha256' "$lock")
+printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --status
+
+{
+    jq -er '.vendor_files | keys[] | "vendor/" + .' "$profile/qtee-lock.json"
+    jq -er '.listener_files | keys[] | "vendor/lib64/" + .' "$profile/qtee-lock.json"
+    jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
+} | sort -u > inputs
+while IFS= read -r path; do
+    mkdir -p "mount-tree/${path%/*}"
+    part=${path%%/*}
+    case "$part" in
+        vendor|odm)
+            debugfs -R "dump /${path#*/} mount-tree/$path" "result/$part.img" 2>> extract.log
+            ;;
+        system|system_ext|product)
+            [[ -f $platform/$path && $(realpath -e -- "$platform/$path") == "$platform/$path" ]]
+            cp -- "$platform/$path" "mount-tree/$path"
+            ;;
+        *) exit 1 ;;
+    esac
+    [[ -s mount-tree/$path ]]
+done < inputs
+bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
+bash "$here/stage-uke-qtee-policy.sh" mount-tree policy
+for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
+cat platform-file-contexts policy/vendor/etc/selinux/vendor_file_contexts > file-contexts
+
+refresh_verity() {
+    local image=$1 part=$2
+    local tree_offset tree_bytes fec_offset fec_bytes salt old_digest vbmeta_offset descriptor_offset
+    local auth_bytes partition_bytes salt_bytes digest_bytes digest_offset digest image_bytes number
+    image_bytes=$(stat -c %s "$image")
+    avbtool info_image --image "$image" > descriptor
+    grep -Eq '^Algorithm: +NONE$' descriptor
+    grep -Eq "^ +Partition Name: +$part$" descriptor
+    grep -Eq '^ +FEC num roots: +2$' descriptor
+    grep -Eq '^ +Hash Algorithm: +sha256$' descriptor
+    grep -Eq '^ +Data Block Size: +4096 bytes$' descriptor
+    grep -Eq '^ +Hash Block Size: +4096 bytes$' descriptor
+    tree_offset=$(sed -nE 's/^ +Tree Offset: +([0-9]+)$/\1/p' descriptor)
+    tree_bytes=$(sed -nE 's/^ +Tree Size: +([0-9]+) bytes$/\1/p' descriptor)
+    fec_offset=$(sed -nE 's/^ +FEC offset: +([0-9]+)$/\1/p' descriptor)
+    fec_bytes=$(sed -nE 's/^ +FEC size: +([0-9]+) bytes$/\1/p' descriptor)
+    salt=$(sed -nE 's/^ +Salt: +([a-f0-9]{64})$/\1/p' descriptor)
+    old_digest=$(sed -nE 's/^ +Root Digest: +([a-f0-9]{64})$/\1/p' descriptor)
+    vbmeta_offset=$(sed -nE 's/^VBMeta offset: +([0-9]+)$/\1/p' descriptor)
+    for number in "$tree_offset" "$tree_bytes" "$fec_offset" "$fec_bytes" "$vbmeta_offset"; do
+        [[ $number =~ ^[0-9]{1,10}$ ]]
+    done
+    [[ $salt =~ ^[0-9a-f]{64}$ && $old_digest =~ ^[0-9a-f]{64}$ ]]
+    ((tree_offset % 4096 == 0 && fec_offset == tree_offset + tree_bytes &&
+      fec_offset + fec_bytes <= vbmeta_offset))
+    # An unsigned footer embeds the AVB0 header and a leading hashtree descriptor.
+    [[ $(dd if="$image" iflag=skip_bytes,count_bytes skip="$vbmeta_offset" count=4 status=none) == AVB0 ]]
+    read -r auth_bytes < <(od -An -t u8 -j "$((vbmeta_offset + 12))" -N8 --endian=big "$image")
+    read -r descriptor_offset < <(od -An -t u8 -j "$((vbmeta_offset + 96))" -N8 --endian=big "$image")
+    [[ $auth_bytes == 0 && $descriptor_offset == 0 ]]
+    descriptor_offset=$((vbmeta_offset + 256))
+    [[ $(od -An -t u8 -j "$descriptor_offset" -N8 --endian=big "$image" | tr -d ' ') == 1 ]]
+    # The variable fields follow the 180-byte AvbHashtreeDescriptor record.
+    read -r partition_bytes salt_bytes digest_bytes < <(
+        od -An -t u4 -j "$((descriptor_offset + 104))" -N12 --endian=big "$image")
+    [[ $partition_bytes == "${#part}" && $salt_bytes == 32 && $digest_bytes == 32 ]]
+    digest_offset=$((descriptor_offset + 180 + partition_bytes + salt_bytes))
+    [[ $(dd if="$image" iflag=skip_bytes,count_bytes skip="$digest_offset" count=32 status=none |
+        xxd -p -c32) == "$old_digest" ]]
+    rm -f verity-tree verity-fec
+    truncate -s "$tree_bytes" verity-tree
+    truncate -s "$fec_bytes" verity-fec
+    "$verity" --no-superblock --format=1 --data-blocks="$((tree_offset / 4096))" \
+        --data-block-size=4096 --hash-block-size=4096 --hash=sha256 --salt="$salt" \
+        --fec-roots=2 --fec-device="$PWD/verity-fec" format "$image" "$PWD/verity-tree" > verity.log
+    [[ $(stat -c %s verity-tree) == "$tree_bytes" && $(stat -c %s verity-fec) == "$fec_bytes" ]]
+    digest=$(sed -nE 's/^Root hash:[[:space:]]+([0-9a-f]{64})$/\1/p' verity.log)
+    [[ $digest =~ ^[0-9a-f]{64}$ ]]
+    dd if=verity-tree of="$image" oflag=seek_bytes seek="$tree_offset" conv=notrunc status=none
+    dd if=verity-fec of="$image" oflag=seek_bytes seek="$fec_offset" conv=notrunc status=none
+    printf '%s' "$digest" | xxd -r -p | dd of="$image" oflag=seek_bytes seek="$digest_offset" conv=notrunc status=none
+    [[ $(stat -c %s "$image") == "$image_bytes" ]]
+    avbtool verify_image --image "$image"
+    printf '%s\n' "$digest" > "$part.digest"
+}
+
+for part in vendor odm; do
+    image=$work/result/$part.img
+    printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
+    : > expected.tsv
+    mkdir "$part"
+    for stage in transport policy; do
+        [[ -d $stage/$part ]] || continue
+        find "$stage/$part" -type f -printf '%P\n' | sort > entries
+        while IFS= read -r path; do
+            reference=$path
+            case "$part/$path" in
+                vendor/lib64/libminkadaptor.so|vendor/lib64/libqcomtee.so|vendor/lib64/libukeqtee-client.so)
+                    reference=lib64/libminkdescriptor.so ;;
+            esac
+            context=$part/${path//\//_}.context
+            debugfs -R "stat /$reference" "$image" > inode 2>&1
+            grep -q 'Links: 1 ' inode
+            debugfs -R "ea_list /$reference" "$image" > attributes 2>&1
+            [[ $(grep -c '^  ' attributes) == 1 ]]
+            debugfs -R "ea_get -f $context /$reference security.selinux" "$image" 2>> debugfs.log
+            [[ -s $context ]]
+            mode=$(sed -nE 's/.* Type: regular +Mode: +([0-7]{4}) +Flags:.*/\1/p' inode)
+            uid_gid=$(sed -nE 's/^User: +([0-9]+) +Group: +([0-9]+) +Project:.*/\1 \2/p' inode)
+            read -r uid gid <<< "$uid_gid"
+            [[ $mode =~ ^[0-7]{4}$ && $uid =~ ^[0-9]+$ && $gid =~ ^[0-9]+$ ]]
+            if [[ $path == "$reference" ]]; then
+                printf 'rm /%s\n' "$path" >> edit.debugfs
+            else
+                label=$(matchpathcon -n -f file-contexts "/$part/$path")
+                printf '%s\0' "$label" | cmp "$context" -
+            fi
+            source=$stage/$part/$path
+            {
+                printf 'write %s /%s\n' "$source" "$path"
+                printf 'ea_set -f %s /%s security.selinux\n' "$context" "$path"
+                printf 'set_inode_field /%s uid %s\n' "$path" "$uid"
+                printf 'set_inode_field /%s gid %s\n' "$path" "$gid"
+                printf 'set_inode_field /%s mode 010%s\n' "$path" "$mode"
+            } >> edit.debugfs
+            printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$source" "$path" "$context" "$mode" "$uid" "$gid" >> expected.tsv
+        done < entries
+    done
+    [[ -s expected.tsv ]]
+    debugfs -w -f edit.debugfs "$image" >> debugfs.log 2>&1
+    while IFS=$'\t' read -r source path context mode uid gid; do
+        rm -f readback readback.context
+        debugfs -R "dump /$path readback" "$image" 2>> debugfs.log
+        debugfs -R "ea_get -f readback.context /$path security.selinux" "$image" 2>> debugfs.log
+        debugfs -R "stat /$path" "$image" > inode 2>&1
+        cmp readback "$source"
+        cmp readback.context "$context"
+        grep -Eq "Type: regular +Mode: +$mode " inode
+        grep -Eq "User: +$uid +Group: +$gid " inode
+    done < expected.tsv
+    e2fsck -fn "$image"
+    refresh_verity "$image" "$part"
+done
+
+vendor=$(sha256sum < result/vendor.img)
+odm=$(sha256sum < result/odm.img)
+jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
+    --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
+    --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
+    $stock[0] | {schema_version, ota_sha256, stock_images,
+        transport_rpm_sha256:$transport[0].transport_rpm_sha256,
+        images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
+                "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}}
+' > result/logical-images.json
+(cd result && sha256sum vendor.img odm.img logical-images.json > SHA256SUMS)
+mv -T --no-clobber -- result "$output"
+[[ ! -e result ]]
