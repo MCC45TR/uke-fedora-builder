@@ -147,3 +147,17 @@
 @@ -366 +366 @@
 -	c.Path = nsjailPath
 +	c.Path = c.nsjailPath()
+--- a/build/soong/rust/bindgen.go
++++ b/build/soong/rust/bindgen.go
+@@ -41,0 +42,5 @@
++		if ctx.Config().PrebuiltOS() == "linux-arm64" {
++			if native := ctx.Config().Getenv("LLVM_ARM64_HOST_PREBUILTS_VERSION"); native != "" {
++				return native
++			}
++		}
+@@ -48 +53 @@
+-		if ctx.Config().UseHostMusl() {
++		if ctx.Config().UseHostMusl() && ctx.Config().PrebuiltOS() != "linux-arm64" {
+@@ -56 +61 @@
+-		if ctx.Config().UseHostMusl() {
++		if ctx.Config().UseHostMusl() && ctx.Config().PrebuiltOS() != "linux-arm64" {

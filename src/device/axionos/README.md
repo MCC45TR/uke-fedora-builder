@@ -86,9 +86,10 @@ Make and Soong files for a native Linux ARM64 build worker. The input is the
 pinned AxionOS checkout with its independently resolved `build/make` and
 `build/soong` projects. The output keeps paths relative to the platform
 root and includes a checksum inventory. Apply those staged files to the
-dedicated ARM64 build tree before `lunch`. The native executable selections
+dedicated ARM64 build tree before running Soong. The native executable selections
 include Kati and Soong's shared host output layout, a distinct Clang
-compiler version override, and Android r4's ARM64 `nsjail`.
+compiler version override, bindgen's native libclang and Android r4's ARM64
+`nsjail`.
 `uke-2.9-20261123/init-native-host-lock.json` identifies the original
 platform toolchains and the supplemental ARM64 Go, Clang, Rust and JDK
 inputs. The compiler on the ARM64 worker uses Clang r584948b. The product
