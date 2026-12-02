@@ -1,6 +1,7 @@
 [Unit]
 Description=Authenticate the installed primary administrator for Uke USB rescue
-ConditionKernelCommandLine=senemos.role=rescue
+ConditionKernelCommandLine=|senemos.role=rescue
+ConditionPathExists=|/usr/libexec/uke-rescue/credential-source
 ConditionFirmware=device-tree-compatible(xiaomi,uke)
 Wants=uke-rescue-usb.service
 After=uke-rescue-usb.service dev-ttyGS0.device

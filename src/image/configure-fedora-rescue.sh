@@ -2,8 +2,10 @@
 # Configure an owned offline root; never mount or repair userdata.
 set -Eeuo pipefail
 trap 'printf "UKE_RESCUE_CONFIG_FAILED: line=%s status=%s\n" "$LINENO" "$?" >&2' ERR
-[[ $# == 1 && $(id -u) == 0 && -d $1 && ! -L $1 ]]
+[[ ( $# == 1 || $# == 2 ) && $(id -u) == 0 && -d $1 && ! -L $1 ]]
 root=$(realpath "$1")
+profile=${2:-userdata}
+[[ $profile == userdata || $profile == linux ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 [[ $root != / && -f $root/usr/lib/os-release && -x $root/usr/bin/systemctl && -f $root/etc/shadow ]]
 [[ -z $(find "$root/proc" -mindepth 1 -maxdepth 1 -print -quit) ]]
@@ -45,6 +47,12 @@ chroot "$root" /usr/sbin/usermod --lock root
 # rescue disk's root account stays locked and network services stay disabled.
 install -Dm755 "$here/rescue-console-login.sh" "$root/usr/libexec/uke-rescue/console-login"
 install -m644 "$here/rescue-admin-policy.sh" "$here/select-uke-userdata.sh" "$root/usr/libexec/uke-rescue/"
+credential_source=$root/usr/libexec/uke-rescue/credential-source
+[[ ! -e $credential_source && ! -L $credential_source ]]
+if [[ $profile == linux ]]; then
+    printf 'linux\n' > "$credential_source"
+    chmod 0444 "$credential_source"
+fi
 mkdir -p "$root/etc/modprobe.d" "$root/etc/systemd/system/rescue.target.wants"
 install -m644 "$here/40-uke-rescue-serial.conf" "$root/etc/modprobe.d/"
 install -m644 "$here/"uke-rescue-{usb,console}.service "$root/etc/systemd/system/"

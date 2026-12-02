@@ -235,6 +235,24 @@ public:
         require(executable, "verified Fedora init is not executable");
     }
 
+    void verify_linux_profile() {
+        require(mounted_, "rescue root is not mounted");
+        const auto root = open_root();
+        const auto how = open_how{.flags = O_RDONLY | O_CLOEXEC | O_NONBLOCK, .mode = 0,
+            .resolve = RESOLVE_IN_ROOT | RESOLVE_NO_SYMLINKS | RESOLVE_NO_XDEV};
+        const auto file = static_cast<int>(syscall(SYS_openat2, dirfd(root.get()),
+            "usr/libexec/uke-rescue/credential-source", &how, sizeof(how)));
+        require(file >= 0, "verified root has no dedicated Fedora profile");
+        struct stat state{};
+        std::array<char, 6> value{};
+        const bool valid = !fstat(file, &state) && state.st_mode == (S_IFREG | 0444) && !state.st_uid &&
+            !state.st_gid && state.st_nlink == 1 && state.st_size == static_cast<off_t>(value.size()) &&
+            pread(file, value.data(), value.size(), 0) == static_cast<ssize_t>(value.size()) &&
+            std::string_view(value.data(), value.size()) == "linux\n";
+        close(file);
+        require(valid, "verified root has an invalid dedicated Fedora profile");
+    }
+
 private:
     static constexpr auto close_directory = [](DIR* dir) { closedir(dir); };
     using Dir = std::unique_ptr<DIR, decltype(close_directory)>;
@@ -279,7 +297,10 @@ MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const Va
 }
 
 struct MountedAxionRescue::State {
-    explicit State(MappedAxionRescue mapped) : mapping(std::move(mapped)) { root.attach(mapping.fd()); }
+    explicit State(MappedAxionRescue mapped) : mapping(std::move(mapped)) {
+        root.attach(mapping.fd());
+        root.verify_linux_profile();
+    }
     MappedAxionRescue mapping;
     detail::MountedRoot root;
 };

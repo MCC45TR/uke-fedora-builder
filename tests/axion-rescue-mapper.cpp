@@ -60,6 +60,17 @@ void exercise() {
         {
             MountedRoot root;
             root.attach(maps.fd);
+            if (!access("/fixture/expect-dedicated", F_OK)) {
+                root.verify_linux_profile();
+                std::puts("UKE_AXION_RESCUE_VM_DEDICATED_PROFILE_PASSED");
+            } else {
+                try {
+                    root.verify_linux_profile();
+                    throw std::runtime_error("legacy rescue profile was accepted for AxionOS");
+                } catch (const std::runtime_error& error) {
+                    require(std::string_view(error.what()) == "verified root has no dedicated Fedora profile", error.what());
+                }
+            }
             const int probe = open("/sysroot/.uke-rescue-write-probe", O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
             const bool readonly = probe < 0 && errno == EROFS;
             if (probe >= 0) close(probe);

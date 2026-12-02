@@ -52,6 +52,11 @@ on:
         description: Exact qualified kernel source commit for the selected RPM cohort
         type: string
         default: c7adc996350e3692b4492ab007cad63070dde6c2
+      rescue_installed_root_profile:
+        description: Physical partition containing the installed Fedora root for rescue login
+        type: choice
+        options: [userdata, linux]
+        default: userdata
 permissions:
   contents: read
   actions: read
@@ -289,6 +294,7 @@ jobs:
           MINIMUM_SUPER: ${{ inputs.minimum_super_bytes }}
           RESCUE_VERITY: ${{ inputs.build_rescue_verity }}
           VERITY_SUPER: ${{ inputs.verity_super_bytes }}
+          RESCUE_INSTALLED_ROOT: ${{ inputs.rescue_installed_root_profile }}
         shell: bash
         run: |
           set -Eeuo pipefail
@@ -296,6 +302,8 @@ jobs:
           [[ $SUPER_SEED == true || $SUPER_SEED == false ]]
           [[ $RESCUE_VERITY == true || $RESCUE_VERITY == false ]]
           [[ $SUPER_SEED != true || $RESCUE_VERITY != true ]]
+          [[ $RESCUE_INSTALLED_ROOT == userdata || $RESCUE_INSTALLED_ROOT == linux ]]
+          [[ $SUPER_SEED != true || $RESCUE_INSTALLED_ROOT == userdata ]]
           [[ $VERITY_SUPER =~ ^[1-9][0-9]{0,12}$ ]]
           [[ $MINIMUM_SUPER =~ ^[1-9][0-9]{0,12}$ ]]
           image=$(jq -er '.fedora_targets.rawhide.images.aarch64' configs/build-rules.json)
@@ -328,8 +336,8 @@ jobs:
           if [[ $RESCUE_VERITY == true ]]; then
             (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 12*1024*1024 ))
           fi
-          jq -n --arg evr "$RESCUE_EVR" --arg source "$RESCUE_SOURCE" \
-            '{channel:"unstable",fedora_release:"rawhide",kernel_profile:"unstable",kernel_rpm_request:$evr,kernel_commit:$source}' > "$job/request.json"
+          jq -n --arg evr "$RESCUE_EVR" --arg source "$RESCUE_SOURCE" --arg installed_root_profile "$RESCUE_INSTALLED_ROOT" \
+            '{channel:"unstable",fedora_release:"rawhide",kernel_profile:"unstable",kernel_rpm_request:$evr,kernel_commit:$source,$installed_root_profile}' > "$job/request.json"
           docker run --rm --cpus=2 --memory=2g --pids-limit=512 \
             --env "UKE_BUILD_SUPER_SEED=$SUPER_SEED" --env "UKE_MINIMUM_SUPER=$MINIMUM_SUPER" \
             --env "UKE_BUILD_RESCUE_VERITY=$RESCUE_VERITY" --env "UKE_VERITY_SUPER=$VERITY_SUPER" \

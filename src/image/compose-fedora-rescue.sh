@@ -22,6 +22,8 @@ mkdir -p /job/artifacts
 mkdir -m700 "$out" "$root" "$work"
 mkdir -m0555 "$root/proc"
 expected_source=$(jq -er .kernel_commit /job/request.json)
+installed_root_profile=$(jq -er 'if has("installed_root_profile") then .installed_root_profile else "userdata" end |
+    select(. == "userdata" or . == "linux")' /job/request.json)
 mounted=false
 cleanup() {
     local status=$?
@@ -126,7 +128,7 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
-bash "$repo/src/image/configure-fedora-rescue.sh" "$root"
+bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "$installed_root_profile"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
@@ -150,7 +152,9 @@ maximum=$(jq -er .maximum_image_mib "$policy")
 ((image_mib <= maximum)) || fail 'populated rescue exceeds its bounded image policy'
 # This immutable public record survives filesystem growth and interrupted
 # metadata transitions. It grants no repair, key or resume authority.
-bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+if [[ $installed_root_profile == userdata ]]; then
+    bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+fi
 image=$out/rescue.ext4
 chmod 0755 "$root"
 truncate -s "${image_mib}M" "$image"
@@ -162,8 +166,10 @@ contexts=$root/etc/selinux/targeted/contexts/files/file_contexts
 e2fsck -fn "$image" > "$out/filesystem-audit.txt" 2>&1
 debugfs -R "dump /etc/fstab $work/readback-fstab" "$image" >/dev/null 2>&1
 cmp "$root/etc/fstab" "$work/readback-fstab"
-debugfs -R "dump /usr/share/uke-rescue/seed-layout.json $work/readback-seed-layout.json" "$image" >/dev/null 2>&1
-cmp "$root/usr/share/uke-rescue/seed-layout.json" "$work/readback-seed-layout.json"
+if [[ $installed_root_profile == userdata ]]; then
+    debugfs -R "dump /usr/share/uke-rescue/seed-layout.json $work/readback-seed-layout.json" "$image" >/dev/null 2>&1
+    cmp "$root/usr/share/uke-rescue/seed-layout.json" "$work/readback-seed-layout.json"
+fi
 debugfs -R "dump /usr/lib/systemd/systemd $work/readback-systemd" "$image" >/dev/null 2>&1
 cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 cp "$info" "$out/kernel-info.json"
@@ -174,10 +180,10 @@ sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescu
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
-    --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" \
+    --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
-      installed_rpm_bytes:$installed,original_fedora_userspace:true,signatures_verified:true,
+      installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
       python_payload_audited:true,matching_kernel_payload_verified:true,ext4_readback_verified:true,
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,
       root_password_locked:true,automatic_repair:false,source_compiled_here:false,

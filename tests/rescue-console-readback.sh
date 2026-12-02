@@ -25,20 +25,35 @@ while IFS= read -r path;do
 done < <(find "$root" -mindepth 1 -printf '%P\n') > "$work/owners"
 debugfs -w -f "$work/owners" "$work/rescue.ext4" > "$work/edit.log" 2>&1
 composition(){
- jq -n --arg hash "$(sha256sum "$work/rescue.ext4" | cut -d' ' -f1)" '
+ jq -n --arg hash "$(sha256sum "$work/rescue.ext4" | cut -d' ' -f1)" --arg profile "${1:-}" '
  {artifact_kind:"unqualified-fedora-rescue-root",filesystem:"ext4",root_password_locked:true,
  signatures_verified:true,python_payload_audited:true,ext4_readback_verified:true,
- selinux_labels_verified:true,raw_bytes:536870912,sha256:$hash,synthetic_fixture:true}' > "$work/composition.json"
+ selinux_labels_verified:true,raw_bytes:536870912,sha256:$hash,synthetic_fixture:true} +
+ (if $profile=="" then {} else {installed_root_profile:$profile} end)' > "$work/composition.json"
 }
 verify(){ bash "$repo/scripts/verify-rescue-console.sh" "$work/rescue.ext4" "$work/composition.json" "$1"; }
 reject(){
- composition
+ composition "${1:-}"
  if verify "$work/refused.json" > "$work/refused.log" 2>&1;then cat "$work/refused.log";exit 1;fi
  [[ ! -e $work/refused.json ]]
 }
 composition
 verify "$work/valid.json"
 jq -e '.source_scripts_verified and .unit_files_verified and .locked_root_verified and (.operating_system_boot_tested|not)' "$work/valid.json" >/dev/null
+reject linux
+marker=/usr/libexec/uke-rescue/credential-source
+printf 'linux\n' > "$work/credential-source"
+printf 'write %s %s\nset_inode_field %s uid 0\nset_inode_field %s gid 0\nset_inode_field %s mode 0100444\n' \
+ "$work/credential-source" "$marker" "$marker" "$marker" "$marker" > "$work/edit"
+debugfs -w -f "$work/edit" "$work/rescue.ext4" > "$work/edit.log" 2>&1
+composition linux
+verify "$work/dedicated.json"
+jq -e --arg path "$marker" '.installed_root_profile=="linux" and ([.files[].path]|index($path)!=null)' "$work/dedicated.json" >/dev/null
+reject
+debugfs -w -R "set_inode_field $marker mode 0100644" "$work/rescue.ext4" > "$work/edit.log" 2>&1
+reject linux
+debugfs -w -R "rm $marker" "$work/rescue.ext4" > "$work/edit.log" 2>&1
+composition
 # Seed assembly grows EXT4 before embedding it. Verify that distinct payload
 # against its independently decoded native hash while retaining source identity.
 # shellcheck source=../src/image/fastboot-singleboot-layout.sh
