@@ -49,3 +49,10 @@ The signed input uses `UKE-FEDORA-RESCUE-v1` and the
 the matching signed kernel modules, Fedora runtime libraries, `lpdump`
 and util-linux `switch_root`. The normal Fedora and AxionOS boot
 assemblies retain their own entry points.
+
+For coexistence with AxionOS, pass `--axion-rescue` before `CARRIER_RAW`.
+The producer reads the `senemos_recovery` extent in the AxionOS carrier
+and enrolls it with the `UKE-AXION-RESCUE-v1` signature domain and
+`axion-uke-rescue-v1` layout. The entry uses `/usr/lib/uke-axion-rescue`
+and the AxionOS-aware mapper. Use that entry in the independent rescue
+image for this installation profile.
