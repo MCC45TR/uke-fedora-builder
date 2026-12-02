@@ -21,11 +21,13 @@ for file in init/Android.bp init/property_service.cpp; do
     [[ -f $source_root/$file && $(realpath -e -- "$source_root/$file") == "$source_root/$file" ]]
     hash=$(jq -er --arg file "$file" 'select(.schema_version == 1) | .source_sha256[$file]' "$lock")
     printf '%s  %s\n' "$hash" "$source_root/$file" | sha256sum --check --strict --quiet
+    install -m644 -- "$source_root/$file" "$work/result/$file"
 done
-install -m644 -- "$source_root/init/Android.bp" "$work/result/init/Android.bp"
 patch --batch --forward --fuzz=0 -d "$work/result" -p1 -i "$profile/init-preserve-boot-state.patch"
-hash=$(jq -er '.patched_sha256["init/Android.bp"]' "$lock")
-printf '%s  %s\n' "$hash" "$work/result/init/Android.bp" | sha256sum --check --strict --quiet
+for file in init/Android.bp init/property_service.cpp; do
+    hash=$(jq -er --arg file "$file" '.patched_sha256[$file]' "$lock")
+    printf '%s  %s\n' "$hash" "$work/result/$file" | sha256sum --check --strict --quiet
+done
 install -m644 -- "$lock" "$work/result/init-source.json"
 mv -T --no-clobber -- "$work/result" "$output"
 [[ ! -e $work/result ]]

@@ -46,11 +46,13 @@ Senemos kernel repository.
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched
-`init/Android.bp` and its source receipt for the Senemos AxionOS build tree.
+`init/Android.bp`, `init/property_service.cpp` and their source receipt for the
+Senemos AxionOS build tree.
 Use the system/core revision in `uke-2.9-20261123/init-source.json`. The
-output disables AxionOS's compile-time `SPOOF_SAFETYNET` defaults so init can
-retain the bootloader-reported verified boot and lock state. The patched
-file is a build input for the normal Android init targets.
+output disables AxionOS's compile-time `SPOOF_SAFETYNET` defaults. This keeps
+the bootloader-reported verified boot and lock state. The same setting guards
+the late vbmeta size rewrite and the system-UID vbmeta digest exception. The
+patched files are build inputs for the normal Android init targets.
 
 The ARM64 module build uses the AxionOS platform manifest commit
 `6c9511920c8ca6202f4354c6eb9af1ee73ad9184` and the five pinned project overrides

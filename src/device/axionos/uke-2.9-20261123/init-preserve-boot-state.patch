@@ -14,3 +14,13 @@
 -        "-DSPOOF_SAFETYNET=1",
 +        "-DSPOOF_SAFETYNET=0",
      ] + GLOBAL_HWASAN_OPTIONS,
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -405 +405 @@
+-            bool can_override_vbmeta = name == "ro.boot.vbmeta.digest" &&
++            bool can_override_vbmeta = SPOOF_SAFETYNET && name == "ro.boot.vbmeta.digest" &&
+@@ -1656 +1656,3 @@
+-            LoadVbMetaOverrides();
++            if (SPOOF_SAFETYNET) {
++                LoadVbMetaOverrides();
++            }
