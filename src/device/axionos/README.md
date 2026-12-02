@@ -52,6 +52,14 @@ output disables AxionOS's compile-time `SPOOF_SAFETYNET` defaults so init can
 retain the bootloader-reported verified boot and lock state. The patched
 file is a build input for the normal Android init targets.
 
+The ARM64 module build uses the AxionOS platform manifest commit
+`6c9511920c8ca6202f4354c6eb9af1ee73ad9184` and the five pinned project overrides
+in `uke-2.9-20261123/init-build-projects.xml`. Resolve the remaining project
+revisions with `repo manifest -r` before building. The stock Uke binary's
+two vendor init hooks are empty and the OTA uses the `user` variant. For ABI
+qualification with the pinned AxionOS platform, select `aosp_arm64-bp4a-user`
+and build `init_second_stage`. Retain the resolved manifest and build receipt.
+
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. `INIT_BUILD_DIRECTORY` contains the binary
 as `init` and `init-build.json` with `schema_version` 1, `target`
