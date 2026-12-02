@@ -43,6 +43,7 @@ hash=$(jq -er '.platform_file_contexts_sha256' "$lock")
 printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --status
 
 {
+    printf '%s\n' vendor/build.prop
     jq -er '.vendor_files | keys[] | "vendor/" + .' "$profile/qtee-lock.json"
     jq -er '.listener_files | keys[] | "vendor/lib64/" + .' "$profile/qtee-lock.json"
     jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
@@ -65,6 +66,18 @@ done < inputs
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
+stock_udc=$(jq -er '.stock_usb_udc' "$lock")
+udc=$(jq -er '.usb_udc' "$lock")
+mkdir -p usb/vendor
+awk -v stock="$stock_udc" -v native="$udc" '
+    /^vendor\.usb\.controller=/ {
+        if ($0 != "vendor.usb.controller=" stock || ++matches != 1) exit 1
+        print "vendor.usb.controller=" native
+        next
+    }
+    { print }
+    END { if (matches != 1) exit 1 }
+' mount-tree/vendor/build.prop > usb/vendor/build.prop
 cat platform-file-contexts policy/vendor/etc/selinux/vendor_file_contexts > file-contexts
 
 refresh_verity() {
@@ -128,7 +141,7 @@ for part in vendor odm; do
     printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
     : > expected.tsv
     mkdir "$part"
-    for stage in transport policy; do
+    for stage in transport policy usb; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -186,7 +199,7 @@ odm=$(sha256sum < result/odm.img)
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
-    $stock[0] | {schema_version, ota_sha256, stock_images,
+    $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
         transport_rpm_sha256:$transport[0].transport_rpm_sha256,
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}}
