@@ -26,19 +26,23 @@ while IFS=$'\t' read -r path digest; do
     [[ -f $stock/$path && $(realpath -e -- "$stock/$path") == "$stock/$path" ]]
     printf '%s  %s\n' "$digest" "$stock/$path" | sha256sum --check --strict --status
 done < "$work/vendor-inputs"
+jq -er '.listener_files | to_entries[] | [.value,.key] | join("  ")' "$lock" > "$work/listener-inputs"
+bash "$here/../googlebookos/keymint/stage-qtee-listeners.sh" \
+    "$stock/lib64" "$work/listener-inputs" "$work/listeners"
 
 artifact=usr/share/uke-gbos-qtee-android
 libraries=(libukeqtee-client.so libminkadaptor.so libqcomtee.so)
+artifacts=("${libraries[@]}" uke-qtee-listenerd)
 mkdir "$work/native"
 (
     cd "$work/native"
     items=()
-    for library in "${libraries[@]}"; do items+=("./$artifact/$library"); done
+    for file in "${artifacts[@]}"; do items+=("./$artifact/$file"); done
     rpm2cpio "$rpm" | cpio -id --quiet "${items[@]}"
 )
 native=$work/native/$artifact
-for library in "${libraries[@]}"; do
-    [[ -f $native/$library && ! -L $native/$library ]]
+for file in "${artifacts[@]}"; do
+    [[ -f $native/$file && ! -L $native/$file ]]
 done
 
 consumer=libkeymasterdeviceutils.so
@@ -67,10 +71,27 @@ for dependency in lib64/libqtikeymint.so lib64/hw/libqtigatekeeper.so; do
 done
 
 result=$work/result
-mkdir -p "$result/vendor/lib64"
+mkdir -p "$result/vendor/"{bin,etc/init,lib64}
 install -m644 "$work/client/$consumer" "$result/vendor/lib64/"
 for library in "${libraries[@]}"; do install -m644 "$native/$library" "$result/vendor/lib64/"; done
-(cd "$result"; sha256sum vendor/lib64/*.so > SHA256SUMS)
-jq -e '{schema_version, ota_sha256, transport_rpm_sha256, vendor_files}' "$lock" > "$result/qtee-provenance.json"
+# Retain the qseecomd service, its file label, and its early-init ordering.
+install -m755 "$native/uke-qtee-listenerd" "$result/vendor/bin/qseecomd"
+for service in 'vendor.keymint-qti android.hardware.security.keymint-service-qti' \
+               'vendor.gatekeeper_default android.hardware.gatekeeper-service-qti'; do
+    read -r name program <<< "$service"
+    path=etc/init/$program.rc
+    awk -v service="service $name /vendor/bin/hw/$program" '
+        { print }
+        $0 == service { print "    setenv UKE_QTEE_REQUIRE_LISTENERS 1"; ++matched }
+        END { exit matched != 1 }
+    ' "$stock/$path" > "$result/vendor/$path"
+    chmod 0644 "$result/vendor/$path"
+done
+(
+    cd "$result"
+    find vendor -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+)
+jq -e '{schema_version, ota_sha256, transport_version, transport_rpm_sha256, vendor_files, listener_files}' \
+    "$lock" > "$result/qtee-provenance.json"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]
