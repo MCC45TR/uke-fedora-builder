@@ -32,8 +32,6 @@ void exercise() {
     std::ifstream pins("/fixture/pin");
     std::string pin;
     require(static_cast<bool>(pins >> pin), "cannot read fixture pin");
-    const auto valid = proof("valid", pin, extent);
-    const auto invalid = proof("invalid", pin, extent);
     struct stat source{};
     uint64_t capacity = 0;
     int block_size = 0, read_only = 0;
@@ -42,7 +40,11 @@ void exercise() {
             !ioctl(fixture, BLKGETSIZE64, &capacity) && capacity == extent.super_bytes &&
             !ioctl(fixture, BLKSSZGET, &block_size) && block_size == static_cast<int>(extent.logical_block_bytes) &&
             !ioctl(fixture, BLKROGET, &read_only) && read_only == 1, "missing read-only virtual Super fixture");
+    const auto observed = inspect_axion_rescue_extent(fixture, extent.sectors * 512);
+    require(observed == extent, "LP extent differs from the enrolled test geometry");
     close(fixture);
+    const auto valid = proof("valid", pin, observed);
+    const auto invalid = proof("invalid", pin, observed);
 
     const auto valid_id = make_id();
     {
@@ -92,7 +94,7 @@ int main() {
     if (getpid() != 1) return 2;
     try {
         exercise();
-        std::puts("UKE_AXION_RESCUE_VM_PASSED verified_ext4 read_boundary wrong_root_rollback foreign_uuid_preserved");
+        std::puts("UKE_AXION_RESCUE_VM_PASSED observed_lp verified_ext4 read_boundary wrong_root_rollback foreign_uuid_preserved");
     } catch (const std::exception& error) {
         std::fprintf(stderr, "UKE_AXION_RESCUE_VM_FAILED %s\n", error.what());
     }

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "axion-rescue-mapper.hpp"
+#include "axion-rescue-layout.hpp"
 #include <array>
 #include <cstdio>
 #include <fcntl.h>
@@ -173,14 +174,13 @@ MappedAxionRescue::MappedAxionRescue(MappedAxionRescue&&) noexcept = default;
 MappedAxionRescue& MappedAxionRescue::operator=(MappedAxionRescue&&) noexcept = default;
 int MappedAxionRescue::fd() const noexcept { return state_ ? state_->fd : -1; }
 
-MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof,
-                                  InspectAxionRescueExtent inspect) {
+MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof) {
     const auto& extent = proof.extent();
     const auto recheck = [&] {
         physical.revalidate();
         const auto& super = physical.partitions()[static_cast<size_t>(PhysicalRole::Super)];
         detail::require(super.capacity_bytes == extent.super_bytes && super.logical_bytes == extent.logical_block_bytes &&
-                        inspect && inspect(physical.super_fd(), extent.sectors * detail::sector_bytes) == extent,
+                        inspect_axion_rescue_extent(physical.super_fd(), extent.sectors * detail::sector_bytes) == extent,
                         "physical rescue extent changed");
         return static_cast<dev_t>(super.device_number);
     };

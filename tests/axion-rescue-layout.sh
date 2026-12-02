@@ -4,6 +4,9 @@ set -Eeuo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 inspect=$repo/src/image/inspect-axion-rescue-layout.sh
+[[ $# == 0 || ( $# == 1 && -x $1 ) ]]
+native=
+if [[ $# == 1 ]]; then native=$(realpath -e "$1"); fi
 work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
 cd -- "$work"
@@ -31,10 +34,24 @@ reject() {
         exit 1
     fi
     [[ ! -s rejected.json ]]
+    if [[ -n $native ]]; then
+        local status=0
+        "$native" "$1" "${2:-$rescue}" > native-rejected.json 2> native-rejected.log || status=$?
+        [[ $status == 1 && ! -s native-rejected.json ]]
+        grep -Fxq UKE_AXION_RESCUE_LAYOUT_REJECTED native-rejected.log
+    fi
+}
+accept() {
+    local result
+    result=$(bash "$inspect" --image "$1" "$rescue")
+    if [[ -n $native ]]; then
+        diff -u <(jq -S .mapping <<< "$result") <("$native" "$1" "$rescue" | jq -S .)
+    fi
+    printf '%s\n' "$result"
 }
 
 make_image base --partition "$rescue_partition" --partition "$system_a" --partition "$system_b"
-bash "$inspect" --image base "$rescue" > accepted.json
+accept base > accepted.json
 jq -e '.mapping=={start_sector:2048,sectors:32768} and
        (.verified_metadata_copies|length)==6 and (.rescue_payload_authenticated|not)' accepted.json >/dev/null
 reject base "$((rescue + 4096))"
@@ -51,7 +68,7 @@ slot_one_primary=$((3 + 16))
 slot_one_backup=$((3 + 3 * 16 + 16))
 copy_prefix base torn_primary
 dd if=/dev/zero of=torn_primary bs=4096 seek="$slot_one_primary" count=16 conv=notrunc status=none
-bash "$inspect" --image torn_primary "$rescue" > fallback.json
+accept torn_primary > fallback.json
 jq -e '.mapping=={start_sector:2048,sectors:32768} and
        (.verified_metadata_copies|index("primary:1")|not) and
        (.verified_metadata_copies|index("backup:1")!=null)' fallback.json >/dev/null
@@ -63,7 +80,7 @@ make_image android_changed --partition "$rescue_partition" \
 copy_prefix base slot_changed
 dd if=android_changed of=slot_changed bs=4096 skip="$slot_one_primary" seek="$slot_one_primary" \
     count=16 conv=notrunc status=none
-bash "$inspect" --image slot_changed "$rescue" | jq -e '(.verified_metadata_copies|length)==6' >/dev/null
+accept slot_changed | jq -e '(.verified_metadata_copies|length)==6' >/dev/null
 
 make_image rescue_moved --partition "$system_a" --partition "$system_b" --partition "$rescue_partition"
 copy_prefix base backup_moved
