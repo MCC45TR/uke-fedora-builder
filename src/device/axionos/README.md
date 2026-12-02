@@ -68,6 +68,12 @@ remote URLs resolve correctly. In a fresh Repo checkout, place
 `repo init -m init-platform-lock.xml` before syncing projects. The lock
 already includes the five product overrides.
 
+`fetch-uke-init-platform.sh REPO_LAUNCHER NEW_CHECKOUT RESERVE_BYTES RESERVE_INODES MAX_SECONDS`
+performs that setup and syncs the pinned projects. It checks the free
+space and inode budget and stops its own Repo command at the reserve or
+deadline. Use `--metadata-only` to initialize the manifest without
+syncing projects.
+
 Run `verify-uke-init-platform.sh CHECKOUT LOCK_XML LOCK_SHA256 NEW_MANIFEST`
 before applying source or toolchain changes. Use the manifest hash in
 `uke-2.9-20261123/init-source.json` and the pinned upstream Repo v2.67
@@ -110,9 +116,9 @@ runs on a Linux ARM64 worker with a fresh dedicated AxionOS checkout. It
 verifies the platform before installing the native tools and source patches.
 It runs Soong's `nothing` target, then builds only `init_second_stage` and
 generates the notice for that module with Soong's license metadata. The
-output receipt includes the notice digest. The checkout contains the staged changes when the
-command exits. Use the complete pinned Git inputs and the regular worker
-sandbox.
+output receipt includes the notice digest. The build root retains the
+logs and the checkout contains the staged changes when the command
+exits. Use the complete pinned Git inputs and the regular worker sandbox.
 
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. Use the output of `collect-uke-init-build.sh`

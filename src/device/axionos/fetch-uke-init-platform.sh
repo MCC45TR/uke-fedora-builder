@@ -33,7 +33,8 @@ available "$parent" || fail 'insufficient free space or inodes for the requested
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 lock=$here/uke-2.9-20261123/init-platform-lock.xml
-lock_sha256=c1173c3eff4034baedc01929fddb1fb79217fb650386ff7a470b4869e29b8339
+lock_sha256=$(jq -er '.platform_manifest_sha256 | select(test("^[a-f0-9]{64}$"))' \
+    "$here/uke-2.9-20261123/init-source.json")
 launcher_sha256=1211b57b57e4122a9c546295a59b37d24068f1164d0e87bef096d5323c413e4f
 repo_url=https://gerrit.googlesource.com/git-repo
 repo_commit=d27d6829a84f488b7253ea693dcc429076c33914
