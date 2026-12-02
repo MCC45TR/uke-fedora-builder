@@ -4,8 +4,8 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
-[[ $# == 6 || $# == 7 || $# == 9 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY]]\n' "${0##*/}" >&2
+[[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -17,9 +17,16 @@ output=$(realpath -m -- "$6")
 core=
 if [[ $# -ge 7 ]]; then core=$(realpath -e -- "$7"); fi
 parts=(vendor odm)
-if [[ $# == 9 ]]; then
+init_rpm_digest=()
+if [[ $# -ge 9 ]]; then
     stock_system=$(realpath -e -- "$8")
     init_build=$(realpath -e -- "$9")
+    if [[ -d $init_build ]]; then
+        [[ $# == 9 ]]
+    else
+        [[ -f $9 && ! -L $9 ]]
+        if [[ $# == 10 ]]; then init_rpm_digest=("${10}"); fi
+    fi
     parts+=(system)
 fi
 [[ -d $stock && -d $platform && -f $rpm && -d $trust && -x $verity && ! -e $output && ! -L $output ]]
@@ -35,6 +42,12 @@ work=$(mktemp -d -- "${output%/*}/.axion-logical.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 cd "$work"
 mkdir result mount-tree
+init_rpm=null
+if [[ -v init_build && -f $init_build ]]; then
+    bash "$here/admit-uke-init-rpm.sh" "$init_build" "$trust" init-rpm "${init_rpm_digest[@]}"
+    init_build=$work/init-rpm
+    init_rpm=$(jq -ec . init-rpm/rpm-provenance.json)
+fi
 for part in vendor odm; do
     file=$stock/$part.img
     [[ -f $file && ! -L $file ]]
@@ -246,6 +259,7 @@ fi
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
+    --argjson init_rpm "$init_rpm" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
@@ -256,7 +270,8 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}} |
     if $boot_modules != null then . + {$boot_modules} else . end |
     if $system_companion != null then . + {$system_companion} |
-        .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end
+        .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end |
+    if $init_rpm != null then . + {$init_rpm} else . end
 ' > result/logical-images.json
 (cd result && sha256sum "${parts[@]/%/.img}" logical-images.json > SHA256SUMS)
 mv -T --no-clobber -- result "$output"
