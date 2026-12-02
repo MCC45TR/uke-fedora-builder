@@ -1,0 +1,92 @@
+--- a/verified-rescue.sh
++++ b/verified-rescue.sh
+@@ -7,0 +8,84 @@
++
++# A production caller pins the context digest separately from the recipe.
++# This host-only path verifies a dedicated carrier without opening a mapper.
++verify_axion_carrier() (
++    [[ $# == 6 ]] || fail 'verify-axion requires CONTAINER RECIPE CONTEXT CONTEXT_SHA256 ENROLLMENT VERIFIER'
++    image=$1 recipe=$2 context=$3 context_sha=$4 enrollment=$5 verifier=$6
++    [[ $context_sha =~ ^[a-f0-9]{64}$ ]] || fail 'invalid AxionOS context pin'
++    for file in "$image" "$recipe" "$context" "$verifier"; do
++        [[ -f $file && ! -L $file ]] || fail 'missing regular AxionOS input'
++    done
++    [[ -d $enrollment && ! -L $enrollment && -x $verifier ]] || fail 'missing AxionOS enrollment or verifier'
++    exec 3<"$image" 4<"$recipe" 5<"$context" 6<"$verifier"
++    [[ -f /proc/self/fd/3 && -f /proc/self/fd/6 ]] || fail 'invalid AxionOS carrier or verifier'
++    inputs=$(mktemp -d)
++    trap 'find "$inputs" -depth -delete' EXIT
++    for fd in 4 5; do
++        file=/proc/self/fd/$fd
++        [[ -f $file && $(stat -Lc %s "$file") -le 16384 ]] || fail 'invalid AxionOS JSON input'
++        head -c 16385 "$file" > "$inputs/json-$fd"
++        [[ $(stat -c %s "$inputs/json-$fd") -le 16384 ]] || fail 'invalid AxionOS JSON input'
++        jq -cS . "$inputs/json-$fd" | cmp -s - "$inputs/json-$fd" || fail 'AxionOS JSON must be canonical'
++    done
++    exec 4<"$inputs/json-4" 5<"$inputs/json-5"
++    digest=$(sha256sum < /proc/self/fd/5)
++    [[ ${digest%% *} == "$context_sha" ]] || fail 'AxionOS context digest differs'
++    context_fields=$(jq -er '
++        def exact($names): (type=="object") and (keys==($names|sort));
++        def hex($size): (type=="string") and (length==$size) and test("^[a-f0-9]+$") and test("[1-9a-f]");
++        def uint($max): (type=="number") and (.==floor) and (.>0) and (.<=$max);
++        select(exact(["schema_version","profile","kernel","extent","cohort_id","signer_spki_sha256",
++            "enrollment_sha256","verifier_sha256","lp_readback_sha256"]) and
++            .schema_version==1 and .profile=="axion-uke-dedicated-b-v1" and (.cohort_id|hex(32)) and
++            ([.signer_spki_sha256,.enrollment_sha256,.verifier_sha256,.lp_readback_sha256]|all(hex(64))) and
++            (.kernel|exact(["release","rpm_evr","native_source_commit","proof_source_commit",
++                "boot_sha256","rescue_entry_sha256"])) and
++            (.kernel.rpm_evr|type=="string" and test("^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$")) and
++            .kernel.release==((.kernel.rpm_evr|rtrimstr(".fc46"))+"-unstable") and
++            ([.kernel.native_source_commit,.kernel.proof_source_commit]|all(hex(40))) and
++            ([.kernel.boot_sha256,.kernel.rescue_entry_sha256]|all(hex(64))) and
++            (.extent|exact(["super_bytes","logical_block_bytes","start_sector","sectors"]) and
++                (.super_bytes|uint(2199023255552)) and .logical_block_bytes==4096 and
++                (.start_sector|uint(4294967296)) and (.sectors|uint(4294967296))))
++        | [.signer_spki_sha256,.enrollment_sha256,.verifier_sha256,.cohort_id,.kernel.release,
++            .kernel.proof_source_commit,.extent.super_bytes,.extent.logical_block_bytes,
++            .extent.start_sector,.extent.sectors] | @tsv
++    ' /proc/self/fd/5) || fail 'invalid AxionOS production context'
++    IFS=$'\t' read -r signer manifest_sha verifier_sha cohort release source super block start sectors <<< "$context_fields"
++    digest=$(sha256sum < /proc/self/fd/6)
++    [[ ${digest%% *} == "$verifier_sha" ]] || fail 'AxionOS verifier digest differs'
++
++    for member in key.pub manifest.bytes manifest.sig; do
++        file=$enrollment/$member
++        [[ -f $file && ! -L $file && $(stat -c %s "$file") -le 65536 ]] ||
++            fail 'invalid AxionOS enrollment member'
++        cp --no-dereference -- "$file" "$inputs/$member"
++        [[ -f $inputs/$member && ! -L $inputs/$member ]] || fail 'invalid AxionOS enrollment copy'
++    done
++    digest=$(sha256sum < "$inputs/manifest.bytes")
++    [[ ${digest%% *} == "$manifest_sha" ]] || fail 'AxionOS enrollment digest differs'
++    report=$(/proc/self/fd/6 --axion-rescue "$inputs/key.pub" "$signer" "$inputs/manifest.bytes" "$inputs/manifest.sig" \
++        "$cohort" "$release" "$source" "$super" "$block" "$start" "$sectors") ||
++        fail 'AxionOS signed cohort or extent rejected'
++    values=$(jq -er --slurpfile context /proc/self/fd/5 --arg pin "$context_sha" --argjson witness "$report" '
++        $context[0] as $trusted |
++        select($witness.signature_verified==true and $witness.extent_matched==true and
++            $witness.mapping_created==false and $witness.start_sector==$trusted.extent.start_sector and
++            $witness.sectors==$trusted.extent.sectors and
++            (keys==(["schema_version","artifact_kind","profile","context_sha256","kernel","extent","verity"]|sort)) and
++            .schema_version==2 and .artifact_kind=="uke-verified-rescue" and .profile==$trusted.profile and
++            .context_sha256==$pin and .kernel==$trusted.kernel and .extent==$trusted.extent and
++            .verity=={data_blocks:$witness.data_blocks,hash_start_blocks:$witness.hash_start_blocks,
++                hash_blocks:$witness.hash_blocks,root_sha256:$witness.root_sha256,salt:$witness.salt,
++                container_sha256:$witness.container_sha256})
++        | [$witness.data_blocks,($witness.hash_start_blocks*4096),$witness.root_sha256,$witness.salt,
++            $witness.container_sha256] | @tsv
++    ' /proc/self/fd/4) || fail 'AxionOS recipe differs from signed geometry or release'
++    IFS=$'\t' read -r blocks offset root salt carrier_sha <<< "$values"
++    [[ $(stat -Lc %s /proc/self/fd/3) == "$((sectors * 512))" ]] || fail 'AxionOS carrier size differs'
++    veritysetup verify --no-superblock --format=1 --hash=sha256 --data-block-size=4096 --hash-block-size=4096 \
++        --data-blocks="$blocks" --hash-offset="$offset" --salt="$salt" /proc/self/fd/3 /proc/self/fd/3 "$root"
++    digest=$(sha256sum < /proc/self/fd/3)
++    [[ ${digest%% *} == "$carrier_sha" ]] || fail 'AxionOS carrier differs from the signed hash'
++)
++
+@@ -15,0 +100,4 @@
++    verify-axion)
++        shift
++        verify_axion_carrier "$@"
++        exit ;;
