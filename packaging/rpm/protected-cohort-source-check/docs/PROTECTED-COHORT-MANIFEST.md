@@ -65,6 +65,23 @@ Exactly one must match the caller's pinned physical observations. A synthetic
 geometry in tests does not qualify a real 256-GB tablet; that measurement is
 still required before the common ZIP can be admitted.
 
+## Rescue enrollment
+
+The native verifier accepts Axion and standalone Fedora rescue manifests in
+separate signature domains. The signature covers the domain line, its newline,
+and the exact schema-1 JSON bytes. The trusted caller supplies the signer SPKI
+pin, cohort ID, kernel release and kernel source commit.
+
+| Domain line | Layout | Logical partition group |
+| --- | --- | --- |
+| `UKE-AXION-RESCUE-v1` | `axion-uke-rescue-v1` | `senemos_recovery` |
+| `UKE-FEDORA-RESCUE-v1` | `fedora-standalone-rescue-v1` | `fedora_volumes` |
+
+Both layouts bind the signed `fedora_rescue` extent and verity parameters to
+read-only logical partition metadata. The Fedora extent ends at the physical
+super boundary and every readable metadata copy must agree on the Fedora
+layout. [Manifest schema](../src/image/protected-cohort-manifest.cpp)
+
 ## Qualification boundary
 
 The source fixture runs the actual signature primitive before the manifest

@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 #pragma once
 #include <string>
+#include <string_view>
 #include <span>
 #include <vector>
 #include <utility>
 
 namespace uke::protected_boot {
+enum class MetadataDomain { protected_cohort, axion_rescue, fedora_rescue };
+std::string_view metadata_domain_prefix(MetadataDomain domain);
+
 // Untrusted regular-file snapshot for inspection frontends only. Same strict
 // openat2/identity checks as signature inputs; this does not authenticate it.
 std::vector<unsigned char> read_cohort_metadata_file(const std::string& path, size_t maximum_bytes);
@@ -28,7 +32,8 @@ private:
     friend VerifiedCohortBytes verify_cohort_signature_bytes(std::span<const unsigned char>,
                                                             const std::string&,
                                                             std::span<const unsigned char>,
-                                                            std::span<const unsigned char>);
+                                                            std::span<const unsigned char>,
+                                                            MetadataDomain);
 };
 
 // The descriptor-owning physical selector can pass its bounded byte snapshots
@@ -36,12 +41,14 @@ private:
 VerifiedCohortBytes verify_cohort_signature_bytes(std::span<const unsigned char> public_key,
                                                 const std::string& trusted_spki_sha256,
                                                 std::span<const unsigned char> payload,
-                                                std::span<const unsigned char> signature);
+                                                std::span<const unsigned char> signature,
+                                                MetadataDomain domain = MetadataDomain::protected_cohort);
 
 // Verifies bounded, detached RSA-4096/PSS/SHA-256 bytes in the cohort domain.
 // Does not parse a manifest, admit a role, unlock a key or authorize resume.
 VerifiedCohortBytes verify_cohort_signature(const std::string& public_key_path,
                                           const std::string& trusted_spki_sha256,
                                           const std::string& payload_path,
-                                          const std::string& signature_path);
+                                          const std::string& signature_path,
+                                          MetadataDomain domain = MetadataDomain::protected_cohort);
 }

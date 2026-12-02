@@ -2,8 +2,11 @@
 # Configure an owned offline root; never mount or repair userdata.
 set -Eeuo pipefail
 trap 'printf "UKE_RESCUE_CONFIG_FAILED: line=%s status=%s\n" "$LINENO" "$?" >&2' ERR
-[[ $# == 1 && $(id -u) == 0 && -d $1 && ! -L $1 ]]
+[[ ( $# == 1 || $# == 2 || $# == 3 ) && $(id -u) == 0 && -d $1 && ! -L $1 ]]
 root=$(realpath "$1")
+profile=${2:-userdata}
+[[ $profile == userdata || $profile == linux ]]
+[[ $# != 3 || ( $profile == linux && $3 == compact ) ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 [[ $root != / && -f $root/usr/lib/os-release && -x $root/usr/bin/systemctl && -f $root/etc/shadow ]]
 [[ -z $(find "$root/proc" -mindepth 1 -maxdepth 1 -print -quit) ]]
@@ -36,6 +39,34 @@ done
 for generator in systemd-gpt-auto-generator systemd-cryptsetup-generator systemd-hibernate-resume-generator; do
     ln -sfn /dev/null "$root/etc/systemd/system-generators/$generator"
 done
+if [[ $# == 3 ]]; then
+    # Control services from the installed package can start swap, initialize
+    # the installed root or stage a slot.
+    for unit in uke-control.service ukectl.service uke-swap-ready.service \
+        uke-install-profile.service uke-root-grow.service \
+        uke-userdata-accept.service uke-userdata-stage.service uke-userdata-fallback.service \
+        uke-control-cdc.service uke-control-setup-cdc.service uke-control-setup-cdc-finish.path \
+        uke-control-setup-cdc-finish.service uke-control-setup-console.service \
+        uke-cdc-acm.service uke-usb-recovery.service uke-usb-network.service \
+        uke-usb-network-shell.service serial-getty@ttyGS0.service \
+        systemd-boot-update.service systemd-bless-boot.service \
+        dnf5-offline-transaction.service dnf-system-upgrade.service \
+        packagekit.service packagekit-offline-update.service \
+        systemd-sysupdate-update.timer systemd-sysupdate-update.service \
+        systemd-sysupdate-reboot.timer systemd-sysupdate-reboot.service systemd-sysupdate.socket \
+        systemd-sysupdated.service dbus-org.freedesktop.sysupdate1.service; do
+        ln -sfnT /dev/null "$root/etc/systemd/system/$unit"
+    done
+    for generator in uke-offline-target-generator systemd-system-update-generator systemd-bless-boot-generator; do
+        ln -sfnT /dev/null "$root/etc/systemd/system-generators/$generator"
+    done
+    # Control's USB udev hooks restart the normal gadgets directly. The rescue
+    # console owns its own ttyGS0 and keeps the vendor firmware and IIO rules.
+    mkdir -p "$root/etc/udev/rules.d"
+    for rule in 90-uke-control-cdc.rules 91-uke-control-setup-cdc.rules 92-uke-usb-recovery.rules; do
+        ln -sfnT /dev/null "$root/etc/udev/rules.d/$rule"
+    done
+fi
 ln -sfn /usr/lib/systemd/system/rescue.target "$root/etc/systemd/system/default.target"
 # Original systemd/sulogin remains the console boundary. No unauthenticated
 # force shell, persistent credential, automatic repair or plaintext unlock key.
@@ -45,6 +76,12 @@ chroot "$root" /usr/sbin/usermod --lock root
 # rescue disk's root account stays locked and network services stay disabled.
 install -Dm755 "$here/rescue-console-login.sh" "$root/usr/libexec/uke-rescue/console-login"
 install -m644 "$here/rescue-admin-policy.sh" "$here/select-uke-userdata.sh" "$root/usr/libexec/uke-rescue/"
+credential_source=$root/usr/libexec/uke-rescue/credential-source
+[[ ! -e $credential_source && ! -L $credential_source ]]
+if [[ $profile == linux ]]; then
+    printf 'linux\n' > "$credential_source"
+    chmod 0444 "$credential_source"
+fi
 mkdir -p "$root/etc/modprobe.d" "$root/etc/systemd/system/rescue.target.wants"
 install -m644 "$here/40-uke-rescue-serial.conf" "$root/etc/modprobe.d/"
 install -m644 "$here/"uke-rescue-{usb,console}.service "$root/etc/systemd/system/"

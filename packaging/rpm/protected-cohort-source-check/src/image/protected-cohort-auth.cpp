@@ -27,7 +27,6 @@
 
 namespace uke::protected_boot {
 namespace {
-constexpr std::string_view domain = "UKE-PROTECTED-COHORT-v1\n";
 constexpr size_t key_limit = 8192, payload_limit = 65536, signature_size = 512;
 [[noreturn]] void refuse() { throw std::runtime_error("Cohort signature input rejected"); }
 struct Fd {
@@ -84,6 +83,15 @@ bool whitespace(unsigned char value) {
 int no_password(char*, int, int, void*) { return 0; }
 }
 
+std::string_view metadata_domain_prefix(MetadataDomain domain) {
+    switch (domain) {
+    case MetadataDomain::protected_cohort: return "UKE-PROTECTED-COHORT-v1\n";
+    case MetadataDomain::axion_rescue: return "UKE-AXION-RESCUE-v1\n";
+    case MetadataDomain::fedora_rescue: return "UKE-FEDORA-RESCUE-v1\n";
+    }
+    refuse();
+}
+
 std::vector<unsigned char> read_cohort_metadata_file(const std::string& path, size_t maximum_bytes) {
     if (!maximum_bytes || maximum_bytes > payload_limit) refuse();
     return read_regular(path, maximum_bytes);
@@ -92,7 +100,9 @@ std::vector<unsigned char> read_cohort_metadata_file(const std::string& path, si
 VerifiedCohortBytes verify_cohort_signature_bytes(std::span<const unsigned char> pem,
                                                 const std::string& trusted_spki_sha256,
                                                 std::span<const unsigned char> payload,
-                                                std::span<const unsigned char> signature) {
+                                                std::span<const unsigned char> signature,
+                                                MetadataDomain selected_domain) {
+    const auto domain = metadata_domain_prefix(selected_domain);
     if (trusted_spki_sha256.size() != 64 ||
         trusted_spki_sha256.find_first_not_of("0123456789abcdef") != std::string::npos) refuse();
     if (pem.empty() || pem.size() > key_limit || payload.size() <= domain.size() ||
@@ -139,11 +149,12 @@ VerifiedCohortBytes verify_cohort_signature_bytes(std::span<const unsigned char>
 VerifiedCohortBytes verify_cohort_signature(const std::string& public_key_path,
                                           const std::string& trusted_spki_sha256,
                                           const std::string& payload_path,
-                                          const std::string& signature_path) {
+                                          const std::string& signature_path,
+                                          MetadataDomain domain) {
     const auto key = read_regular(public_key_path, key_limit);
     const auto payload = read_regular(payload_path, payload_limit);
     const auto signature = read_regular(signature_path, signature_size);
-    return verify_cohort_signature_bytes(key, trusted_spki_sha256, payload, signature);
+    return verify_cohort_signature_bytes(key, trusted_spki_sha256, payload, signature, domain);
 }
 }
 

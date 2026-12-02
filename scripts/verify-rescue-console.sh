@@ -16,10 +16,13 @@ jq -e '.artifact_kind=="unqualified-fedora-rescue-root" and .filesystem=="ext4" 
  (.raw_bytes|type=="number" and .>=536870912 and .<=1073741824) and
  (.sha256|test("^[a-f0-9]{64}$"))' "$composition" >/dev/null || fail 'unqualified rescue composition input differs'
 source_hash=$(jq -er .sha256 "$composition")
+profile=$(jq -er '(if has("installed_root_profile") then .installed_root_profile else "userdata" end) |
+ select(. == "userdata" or . == "linux")' "$composition") || fail 'invalid installed Fedora root profile'
 expected_hash=$source_hash
 expected_bytes=$(jq -er .raw_bytes "$composition")
 super_hash=''
 if [[ $# == 4 ]];then
+ [[ $profile == userdata ]] || fail 'legacy seed expansion requires the userdata profile'
  [[ -f $4 && ! -L $4 && $(stat -c %s "$4") -le 65536 ]] || fail 'regular bounded super composition required'
  jq -e '.liblp_three_slot_readback and .independent_aosp_decode and .both_logical_payloads_byte_matched and
   .rescue_full_capacity and .layout.phase=="seed" and
@@ -50,6 +53,17 @@ dump(){
  [[ -f $destination && ! -L $destination && $(stat -c %s "$destination") -le 1048576 ]] || fail "missing or oversized rescue file: $path"
 }
 : > "$work/files.jsonl"
+marker=/usr/libexec/uke-rescue/credential-source
+if [[ $profile == linux ]]; then
+ dump "$marker" "$work/profile"
+ grep -Eq 'Type: regular[[:space:]]+Mode:[[:space:]]+0?444([[:space:]]|$)' "$work/stat.txt" || fail 'credential source mode differs'
+ grep -Eq 'Links:[[:space:]]+1[[:space:]]' "$work/stat.txt" || fail 'credential source link count differs'
+ cmp -s "$work/profile" <(printf 'linux\n') || fail 'credential source differs'
+ jq -n --arg path "$marker" --arg sha "$(sha256sum "$work/profile" | cut -d' ' -f1)" '{path:$path,sha256:$sha}' >> "$work/files.jsonl"
+else
+ debugfs -R "stat $marker" "$image" > "$work/stat.txt" 2>&1
+ grep -Fq "$marker: File not found by ext2_lookup" "$work/stat.txt" || fail 'legacy rescue contains a credential source'
+fi
 for name in rescue-console-login.sh rescue-admin-policy.sh select-uke-userdata.sh uke-rescue-usb.service uke-rescue-console.service 40-uke-rescue-serial.conf;do
  case $name in
   rescue-console-login.sh) path=/usr/libexec/uke-rescue/console-login;;
@@ -81,11 +95,12 @@ done
 # A full pass remains read-only; checking it again also catches accidental writes
 # by inspection tools. No debugfs write mode is used anywhere above.
 [[ $(sha256sum "$image" | cut -d' ' -f1) == "$hash" ]] || fail 'inspection changed the rescue image'
-jq -n --arg hash "$hash" --arg source_hash "$source_hash" --arg super_hash "$super_hash" --slurpfile files "$work/files.jsonl" '
+jq -n --arg hash "$hash" --arg source_hash "$source_hash" --arg super_hash "$super_hash" --arg profile "$profile" --slurpfile files "$work/files.jsonl" '
  {schema_version:1,artifact_kind:"uke-rescue-console-source-readback",rescue_raw_sha256:$hash,
  source_rescue_raw_sha256:$source_hash,seed_super_sparse_sha256:$super_hash,
  source_scripts_verified:true,unit_files_verified:true,locked_root_verified:true,
  human_account_absent:true,activation_links_verified:true,inspection_read_only:true,
  files:$files,password_authentication_tested:false,usb_carrier_tested:false,
- operating_system_boot_tested:false,chroot_repair_tested:false}' > "$receipt"
+ operating_system_boot_tested:false,chroot_repair_tested:false} |
+ if $profile=="linux" then . + {installed_root_profile:$profile} else . end' > "$receipt"
 printf 'Rescue source files, locked root, activation and unchanged image verified; USB boot/authentication remain separate.\n'
