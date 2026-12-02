@@ -45,7 +45,7 @@ bash src/image/build-fedora-rescue-entry.sh \
 The signed input uses `UKE-FEDORA-RESCUE-v1` and the
 `fedora-standalone-rescue-v1` layout. The output tree contains the dedicated
 `/init` link, native executable and immutable enrollment under
-`/usr/lib/uke-fedora-rescue`. Dedicated rescue initramfs assembly supplies
-the matching signed kernel modules, Fedora runtime libraries, `lpdump`
-and util-linux `switch_root`. The normal Fedora and AxionOS boot
-assemblies retain their own entry points.
+`/usr/lib/uke-fedora-rescue`. Pin the digest of its `SHA256SUMS` file when
+passing the tree to kernel initramfs assembly. The dedicated rescue
+initramfs supplies the matching signed kernel modules, Fedora runtime
+libraries, `lpdump` and util-linux `switch_root`.
