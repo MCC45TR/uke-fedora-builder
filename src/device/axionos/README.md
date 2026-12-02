@@ -61,12 +61,13 @@ revisions with `repo manifest -r` before building. The stock Uke binary's
 two vendor init hooks are empty and the OTA uses the `user` variant. For ABI
 qualification with the pinned AxionOS platform, select `aosp_arm64-bp4a-user`
 and build `init_second_stage`. Retain the resolved manifest and build receipt.
+`collect-uke-init-build.sh` binds the ARM64 binary and resolved manifest to
+the prepared source. It emits the files consumed by the system companion
+producer.
 
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
-to prepare the system companion. `INIT_BUILD_DIRECTORY` contains the binary
-as `init` and `init-build.json` with `schema_version` 1, `target`
-`init_second_stage`, the exact source receipt under `source`,
-`spoof_safetynet` false, and `init_sha256`. The tool verifies the image,
+to prepare the system companion. Use the output of `collect-uke-init-build.sh`
+as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
 binary, boot interpreter and required libraries. It preserves the original
 init inode ownership, mode and SELinux label and rebuilds the system
 hashtree and FEC. The logical images receipt binds the companion to the

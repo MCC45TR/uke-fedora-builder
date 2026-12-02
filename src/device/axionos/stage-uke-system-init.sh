@@ -18,7 +18,7 @@ lock=$profile/logical-images.json
 work=$(mktemp -d -- "${output%/*}/.axion-system-init.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 
-for path in init init-build.json; do [[ -f $build/$path && ! -L $build/$path ]]; done
+for path in init init-build.json resolved-manifest.xml; do [[ -f $build/$path && ! -L $build/$path ]]; done
 stock_image_sha=$(jq -er '.stock_system.image_sha256' "$lock")
 stock_init_sha=$(jq -er '.stock_system.init_sha256' "$lock")
 built_init_sha=$(jq -er --slurpfile source "$profile/init-source.json" '
@@ -26,6 +26,8 @@ built_init_sha=$(jq -er --slurpfile source "$profile/init-source.json" '
            .spoof_safetynet == false) |
     .init_sha256 | select(test("^[a-f0-9]{64}$"))
 ' "$build/init-build.json")
+manifest_sha=$(jq -er '.resolved_manifest_sha256 | select(test("^[a-f0-9]{64}$"))' "$build/init-build.json")
+printf '%s  %s\n' "$manifest_sha" "$build/resolved-manifest.xml" | sha256sum --check --strict --quiet
 if [[ $built_init_sha == "$stock_init_sha" ]]; then
     printf 'AxionOS needs the rebuilt second-stage init before it can preserve bootloader state\n' >&2
     exit 1
