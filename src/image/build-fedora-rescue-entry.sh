@@ -64,5 +64,10 @@ actual=$(dd if="$carrier" bs=1M iflag=skip_bytes,count_bytes,fullblock \
 install -Dm0755 -- "$work/$entry-init" "$work/result/usr/libexec/$entry-init"
 chmod 0755 "$work/result/usr/libexec"
 ln -s "usr/libexec/$entry-init" "$work/result/init"
+(
+    cd -- "$work/result"
+    sha256sum -- "usr/libexec/$entry-init" "usr/lib/$entry/"{policy,key.pub,manifest.bytes,manifest.sig}
+) > "$work/result/SHA256SUMS"
+chmod 0444 "$work/result/SHA256SUMS"
 mv -T --no-clobber "$work/result" "$output"
 test ! -e "$work/result"
