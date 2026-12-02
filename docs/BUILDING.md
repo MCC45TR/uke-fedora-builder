@@ -29,3 +29,23 @@ symbols/CRCs and missing tables while allowing module-only export changes.
 
 See [Core image construction](IMAGES.md) for the locked runtime closure,
 ESP32 debug profile, local filesystem checks and unresolved device release gates.
+
+## Standalone Fedora rescue entry
+
+The ARM64 rescue producer builds and enrolls a dedicated PID 1 for a Fedora
+carrier. It uses the original Fedora `lpdump` to inspect every readable LP
+copy and verifies the carrier's rescue data against the enrolled digest.
+
+```sh
+bash src/image/build-fedora-rescue-entry.sh \
+    CARRIER_RAW RESCUE_BYTES SIGNED_INPUT COHORT_ID KERNEL_RELEASE \
+    KERNEL_SOURCE_COMMIT SIGNER_SPKI_SHA256 NEW_ENTRY_TREE
+```
+
+The signed input uses `UKE-FEDORA-RESCUE-v1` and the
+`fedora-standalone-rescue-v1` layout. The output tree contains the dedicated
+`/init` link, native executable and immutable enrollment under
+`/usr/lib/uke-fedora-rescue`. Dedicated rescue initramfs assembly supplies
+the matching signed kernel modules, Fedora runtime libraries, `lpdump`
+and util-linux `switch_root`. The normal Fedora and AxionOS boot
+assemblies retain their own entry points.

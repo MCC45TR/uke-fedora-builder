@@ -66,7 +66,8 @@ struct Target {
     std::string parameters;
 };
 
-Target linear_target(dev_t super, const ObservedAxionRescueExtent& extent) {
+template <class Extent>
+Target linear_target(dev_t super, const Extent& extent) {
     return {extent.sectors, "linear", device_number(super) + ' ' + std::to_string(extent.start_sector)};
 }
 
@@ -158,7 +159,8 @@ struct RescueMaps {
         : linear("uke-axion-rescue-container", id + "-container"), root("uke-axion-rescue", id + "-root") {}
     ~RescueMaps() { if (fd >= 0) close(fd); }
 
-    void load(dev_t super, const ValidatedAxionRescue& proof) {
+    template <class Proof>
+    void load(dev_t super, const Proof& proof) {
         const auto backing = linear.load(linear_target(super, proof.extent()));
         const auto device = root.load(verity_target(backing, proof.verity()));
         // The devtmpfs node is checked against the verified kernel major:minor;
@@ -325,21 +327,32 @@ MappedAxionRescue::MappedAxionRescue(MappedAxionRescue&&) noexcept = default;
 MappedAxionRescue& MappedAxionRescue::operator=(MappedAxionRescue&&) noexcept = default;
 int MappedAxionRescue::fd() const noexcept { return state_ ? state_->fd : -1; }
 
-MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof) {
+namespace detail {
+template <class State, class Proof, class Inspect>
+std::unique_ptr<State> map_rescue(const PhysicalBootDevices& physical, const Proof& proof, Inspect inspect) {
     const auto& extent = proof.extent();
     const auto recheck = [&] {
         physical.revalidate();
         const auto& super = physical.partitions()[static_cast<size_t>(PhysicalRole::Super)];
         detail::require(super.capacity_bytes == extent.super_bytes && super.logical_bytes == extent.logical_block_bytes &&
-                        inspect_axion_rescue_extent(physical.super_fd(), extent.sectors * detail::sector_bytes) == extent,
+                        inspect(physical.super_fd(), extent.sectors * detail::sector_bytes) == extent,
                         "physical rescue extent changed");
         return static_cast<dev_t>(super.device_number);
     };
     const auto super = recheck();
-    auto state = std::make_unique<MappedAxionRescue::State>(detail::make_id());
+    auto state = std::make_unique<State>(detail::make_id());
     state->load(super, proof);
     detail::require(recheck() == super, "physical Super device changed");
-    return MappedAxionRescue(std::move(state));
+    return state;
+}
+}
+
+MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof) {
+    return MappedAxionRescue(detail::map_rescue<MappedAxionRescue::State>(physical, proof, inspect_axion_rescue_extent));
+}
+
+MappedAxionRescue map_fedora_rescue(const PhysicalBootDevices& physical, const ValidatedFedoraRescue& proof) {
+    return MappedAxionRescue(detail::map_rescue<MappedAxionRescue::State>(physical, proof, inspect_fedora_rescue_extent));
 }
 
 struct MountedAxionRescue::State {
@@ -364,5 +377,10 @@ void MountedAxionRescue::enter() {
 MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices& physical, const ValidatedAxionRescue& proof) {
     detail::require(getpid() == 1, "AxionOS rescue mount requires PID 1");
     return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_axion_rescue(physical, proof)));
+}
+
+MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices& physical, const ValidatedFedoraRescue& proof) {
+    detail::require(getpid() == 1, "Fedora rescue mount requires PID 1");
+    return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue(physical, proof)));
 }
 }

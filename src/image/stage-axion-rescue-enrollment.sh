@@ -5,8 +5,19 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 
+profile=--axion-rescue
+layout_profile=axion-uke-rescue-v1
+logical_group=senemos_recovery
+enrollment_name=uke-axion-rescue
+if [[ ${1:-} == --fedora-rescue ]]; then
+    shift
+    profile=--fedora-rescue
+    layout_profile=fedora-standalone-rescue-v1
+    logical_group=fedora_volumes
+    enrollment_name=uke-fedora-rescue
+fi
 [[ $# == 8 ]] || {
-    echo "Usage: ${0##*/} VERIFIER SIGNED_INPUT LP_READBACK COHORT_ID RELEASE KERNEL_SOURCE SPKI_PIN NEW_OUTPUT" >&2
+    echo "Usage: ${0##*/} [--fedora-rescue] VERIFIER SIGNED_INPUT LP_READBACK COHORT_ID RELEASE KERNEL_SOURCE SPKI_PIN NEW_OUTPUT" >&2
     exit 2
 }
 verifier=$(realpath -e -- "$1")
@@ -21,9 +32,9 @@ output=$(realpath -m -- "$8")
     $cohort =~ ^[a-f0-9]{32}$ && $release =~ ^[1-9][0-9]*\.[0-9]+\.[0-9]+-[1-9][0-9]*-unstable$ &&
     $source =~ ^[a-f0-9]{40}$ && $pin =~ ^[a-f0-9]{64}$ && ! -e $output && ! -L $8 ]]
 
-observed=$(jq -er '
-    select(.schema_version == 1 and .layout == "axion-uke-rescue-v1" and
-        .logical_partition == "fedora_rescue" and .logical_group == "senemos_recovery" and
+observed=$(jq -er --arg profile "$layout_profile" --arg group "$logical_group" '
+    select(.schema_version == 1 and .layout == $profile and
+        .logical_partition == "fedora_rescue" and .logical_group == $group and
         .verified_metadata_slots == [0,1,2]) |
     [.super_bytes, 4096, .mapping.start_sector, .mapping.sectors] |
     select(all(.[]; type == "number" and . == floor and . > 0 and . <= 2199023255552)) | @tsv
@@ -33,13 +44,13 @@ read -r super block start sectors <<< "$observed"
 work=$(mktemp -d "${output}.work.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 result=$work/result
-enrollment=$result/usr/lib/uke-axion-rescue
+enrollment=$result/usr/lib/$enrollment_name
 mkdir -p -- "$enrollment"
 for name in key.pub manifest.bytes manifest.sig; do
     [[ -f $input/$name && ! -L $input/$name && $(stat -c %s "$input/$name") -le 65536 ]]
     install -m0444 -- "$input/$name" "$enrollment/$name"
 done
-"$verifier" --axion-rescue "$enrollment/key.pub" "$pin" "$enrollment/manifest.bytes" "$enrollment/manifest.sig" \
+"$verifier" "$profile" "$enrollment/key.pub" "$pin" "$enrollment/manifest.bytes" "$enrollment/manifest.sig" \
     "$cohort" "$release" "$source" "$super" "$block" "$start" "$sectors" > "$work/admission.json"
 jq -e --argjson start "$start" --argjson sectors "$sectors" '
     .signature_verified == true and .extent_matched == true and .start_sector == $start and .sectors == $sectors

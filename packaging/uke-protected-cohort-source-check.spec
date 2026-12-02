@@ -174,7 +174,7 @@ done
 bash tests/protected-cohort-content.sh build/cohort-content build/boot-image "$PWD/build/content-result.json" "$PWD/build/content-fixture" build/cohort-physical
 rpm -q openssl openssl-libs json-devel gcc-c++ android-tools python3 systemd-devel systemd-libs kernel-headers quic-teec quic-teec-devel libcbor-devel > build/original-tools.txt
 sha256sum src/image/protected-cohort-{auth,manifest,vbmeta,content}.* tests/protected-cohort-{auth,manifest,vbmeta,content}.sh \
-    tests/axion-rescue-manifest.sh \
+    tests/axion-rescue-manifest.sh src/image/stage-axion-rescue-enrollment.sh \
     src/image/{fastboot-singleboot-layout,rescue-verity-layout}.sh src/boot/boot-image.cpp \
     tests/protected-cohort-blocks.sh src/image/protected-physical-cohort.{cpp,hpp} \
     src/image/inspect-physical-cohort.cpp tests/protected-cohort-physical.cpp \
@@ -190,6 +190,7 @@ jq -e '.openssl_interoperability and .refused_cases==27 and .exact_limit_passed 
     .original_inputs_unchanged and (.role_admitted|not) and (.snapshot_authenticated|not)' build/native-result.json
 jq -e '.real_signature_then_semantic_validation and .signed_invalid_cases_refused==64 and
     .decoded_duplicate_keys_refused and .all_listed_geometries_validated and .axion_rescue_signature_and_extent_checked and
+    .fedora_rescue_signature_and_extent_checked and .fedora_rescue_enrollment_staging_checked and
     (.boot_payloads_verified|not) and (.role_admitted|not)' build/manifest-result.json
 jq -e '.original_fedora_avbtool_interoperability and .outer_avb_and_inner_pss_verified and
     .refused_cases==35 and .typed_manifest_and_hash_descriptor_sizes_bound and

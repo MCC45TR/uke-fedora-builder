@@ -20,7 +20,25 @@
 
 namespace {
 using namespace uke::protected_boot;
+#ifdef UKE_FEDORA_RESCUE_INIT
+constexpr std::string_view enrollment_dir = "/usr/lib/uke-fedora-rescue/";
+constexpr auto metadata_domain = MetadataDomain::fedora_rescue;
+constexpr auto mount_rescue = mount_fedora_rescue;
+constexpr auto rejection = "UKE_FEDORA_RESCUE_REJECTED";
+constexpr auto context_mismatch = "Fedora rescue requires matching PID 1 kernel context";
+auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
+    return validate_fedora_rescue_manifest(bytes, kernel);
+}
+#else
 constexpr std::string_view enrollment_dir = "/usr/lib/uke-axion-rescue/";
+constexpr auto metadata_domain = MetadataDomain::axion_rescue;
+constexpr auto mount_rescue = mount_axion_rescue;
+constexpr auto rejection = "UKE_AXION_RESCUE_REJECTED";
+constexpr auto context_mismatch = "AxionOS rescue requires matching PID 1 kernel context";
+auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
+    return validate_axion_rescue_manifest(bytes, kernel);
+}
+#endif
 
 void require_dir(const char* path) {
     if (mkdir(path, 0755) && errno != EEXIST)
@@ -133,21 +151,21 @@ int main(int argc, char**) {
         if (!policy.empty()) throw std::runtime_error("extra embedded recovery policy fields");
         struct utsname running{};
         if (uname(&running) || kernel.kernel_release != running.release)
-            throw std::runtime_error("AxionOS rescue requires matching PID 1 kernel context");
+            throw std::runtime_error(context_mismatch);
         const auto pubkey = input("key.pub", 8192);
         const auto manifest = input("manifest.bytes", 65536);
         const auto signature = input("manifest.sig", 512);
         const auto signed_bytes = verify_cohort_signature_bytes(pubkey, pin, manifest, signature,
-                                                                MetadataDomain::axion_rescue);
-        const auto proof = validate_axion_rescue_manifest(signed_bytes, kernel);
+                                                                metadata_domain);
+        const auto proof = validate_manifest(signed_bytes, kernel);
         EarlyMounts mounts;
         mounts.prepare();
         load_modules();
         const auto physical = wait_for_storage();
-        auto rescue = mount_axion_rescue(physical, proof);
+        auto rescue = mount_rescue(physical, proof);
         rescue.enter();
     } catch (const std::exception& error) {
-        std::fprintf(stderr, "UKE_AXION_RESCUE_REJECTED: %s\n", error.what());
+        std::fprintf(stderr, "%s: %s\n", rejection, error.what());
         return 1;
     }
 }
