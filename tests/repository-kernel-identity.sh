@@ -97,4 +97,18 @@ done
 jq '.channel="testing"' "$work/request" > "$work/wrong-channel"
 jq -s '.[0]+.[1]' "$work/wrong-channel" "$work/info" > "$work/manifest"
 if cohort_identity "$work/wrong-channel" "$work/info" "$work/manifest"; then exit 1; fi
-echo 'Normal and cumulative unstable RPM/ABI identities, source proofs, family and channel refusal passed'
+
+family=senemos-uke-linux-kernel-mainline-unstable
+evr=7.3.7-10.fc46
+inventory=$work/available
+printf '%s\n' "$family-$evr.aarch64" "$family-core-$evr.aarch64" "$family-singleboot-$evr.aarch64" > "$inventory"
+# Other releases and arches never participate in this exact projection.
+printf '%s\n' "$family-modules-7.3.7-9.fc46.aarch64" "$family-dtbs-$evr.x86_64" >> "$inventory"
+[[ $(cohort_kernel_package_layout "$inventory" "$family" "$evr") == compact ]]
+printf '%s\n' "$family-modules-$evr.aarch64" >> "$inventory"
+if cohort_kernel_package_layout "$inventory" "$family" "$evr" > "$work/refused" 2>&1; then exit 1; fi
+printf '%s\n' "$family-dtbs-$evr.aarch64" "$family-boot-$evr.aarch64" >> "$inventory"
+[[ $(cohort_kernel_package_layout "$inventory" "$family" "$evr") == split ]]
+grep -Fxv -- "$family-singleboot-$evr.aarch64" "$inventory" > "$work/no-singleboot"
+if cohort_kernel_package_layout "$work/no-singleboot" "$family" "$evr" > "$work/refused" 2>&1; then exit 1; fi
+echo 'Normal and cumulative unstable RPM/ABI identities, source proofs, package layouts and refusal cases passed'

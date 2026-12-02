@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Retrieve one signed, matched kernel family; never execute its scriptlets here.
 set -Eeuo pipefail
+[[ $# == 0 || ( $# == 1 && $1 == --allow-compact ) ]] || {
+    printf 'Usage: %s [--allow-compact]\n' "${0##*/}" >&2
+    exit 2
+}
 # shellcheck source=cohort.sh
 # shellcheck disable=SC1091
 source /builder/src/public/cohort.sh
@@ -51,16 +55,44 @@ if [[ $release == latest ]]; then
     release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}' "$base-core")
 fi
 [[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
+layout=split
+if [[ $# == 1 ]]; then
+    inventory=/job/repository-kernel.available
+    "${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
+    layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
+fi
+components=('' -core)
+split_components=(-modules -dtbs -boot)
+if [[ $layout == split ]]; then components+=("${split_components[@]}"); fi
+components+=(-singleboot)
 packages=()
-for component in '' -core -modules -dtbs -boot -singleboot; do
+for component in "${components[@]}"; do
     packages+=("$base$component-$release.aarch64")
 done
 "${dnf[@]}" download --destdir=/job/artifacts/kernel "${packages[@]}"
-archives=(/job/artifacts/kernel/*.aarch64.rpm)
-[[ ${#archives[@]} == 6 ]]
-for archive in "${archives[@]}"; do
+downloaded=(/job/artifacts/kernel/*.rpm)
+[[ ${#downloaded[@]} == "${#packages[@]}" ]]
+archives=()
+for package in "${packages[@]}"; do
+    archive=/job/artifacts/kernel/$package.rpm
+    [[ -f $archive && ! -L $archive ]]
     rpmkeys --dbpath /job/kernel-keydb --checksig "$archive" | grep -F 'signatures OK'
-    [[ $(rpm -qp --qf '%{VERSION}-%{RELEASE}.%{ARCH}' "$archive") == "$release.aarch64" ]]
+    header=$(rpm -qp --dbpath /job/kernel-keydb \
+        --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\t%{EPOCHNUM}\t%{SOURCERPM}' "$archive")
+    [[ $header == "$package"$'\t0\t'"$base-$release.src.rpm" ]]
+    archives+=("$archive")
+done
+payload_archives=("${archives[@]}")
+if [[ $layout == compact ]]; then
+    core=/job/artifacts/kernel/$base-core-$release.aarch64.rpm
+    provides=$(rpm -qp --dbpath /job/kernel-keydb --provides "$core")
+    grep -Fxq 'uke-kernel(merged-layout-v1) = 1' <<< "$provides"
+    for component in "${split_components[@]}"; do
+        grep -Fxq -- "$base$component = $release" <<< "$provides"
+    done
+    payload_archives=("$core")
+fi
+for archive in "${payload_archives[@]}"; do
     rpm2cpio "$archive" > /job/payload.cpio
     (cd /job/kernel-payload; cpio -idmu --quiet --no-absolute-filenames --io-size=1048576 < /job/payload.cpio)
 done
@@ -98,13 +130,13 @@ for root_profile in linux userdata; do
 done
 rpm -qp --qf '%{NEVRA}\t%{SOURCERPM}\n' "${archives[@]}" | LC_ALL=C sort > /job/artifacts/kernel/packages.tsv
 (cd /job/artifacts/kernel; sha256sum -- *.rpm) > /job/artifacts/kernel/RPM-SHA256SUMS
-jq -n --arg release "$release" --arg version "$version" --arg project "$project" --arg dist "$dist" --arg family "$base" --arg source "$source_commit" --arg fingerprint "$expected" --arg rpm "$rpm_release" --arg payload "$payload_sha256" --arg profile "$profile" \
+jq -n --arg release "$release" --arg version "$version" --arg project "$project" --arg dist "$dist" --arg family "$base" --arg source "$source_commit" --arg fingerprint "$expected" --arg rpm "$rpm_release" --arg payload "$payload_sha256" --arg profile "$profile" --arg layout "$layout" \
     '{payload_sha256:$payload,rpm_dist:$dist,kernel_profile:$profile,kernel_family:$family,rpm_version_release:$rpm,kernel_commit:$source,kernel_source_commit:$source,kernel_version:$version,kernel_release:$release,kernel_rpms_locally_built:false,kernel_repository:("mcc45tr/"+$project),
-      kernel_rpm_signature:"verified COPR signature",kernel_key_fingerprint:$fingerprint,
+      kernel_rpm_signature:"verified COPR signature",kernel_key_fingerprint:$fingerprint,kernel_package_layout:$layout,
       physical_boot_tested:false,hardware_tested:false,automatic_kernel_activation:false}' > /job/artifacts/kernel/kernel-info.json
 jq --slurpfile info /job/artifacts/kernel/kernel-info.json '. + $info[0]' /job/request.json > /job/request.tmp
 mv /job/request.tmp /job/request.json
 cp /job/request.json /job/artifacts/manifest.json
-jq -n --arg project "$project" --arg route repository --arg evr "$rpm_evr" --arg fingerprint "$expected" '{route:$route,rpm_evr:$evr,repository:("mcc45tr/"+$project),signer_fingerprint:$fingerprint}' > /job/artifacts/kernel/producer.json
+jq -n --arg project "$project" --arg route repository --arg evr "$rpm_evr" --arg fingerprint "$expected" --arg layout "$layout" '{route:$route,rpm_evr:$evr,repository:("mcc45tr/"+$project),signer_fingerprint:$fingerprint,kernel_package_layout:$layout}' > /job/artifacts/kernel/producer.json
 # Consumers only need the retained RPMs and receipts; discard the temporary extraction.
 rm -rf /job/kernel-payload /job/payload.cpio /job/linux.Image /job/userdata.Image

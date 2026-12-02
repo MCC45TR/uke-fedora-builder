@@ -22,14 +22,15 @@ for tool in blkid cp dd df dumpe2fs e2fsck jq od resize2fs sha256sum stat timeou
     command -v "$tool" >/dev/null
 done
 exec 3< "$input"
-[[ -f /proc/self/fd/3 && $(stat -Lc %s /proc/self/fd/3) -le $data ]]
+input_bytes=$(stat -Lc %s /proc/self/fd/3)
+[[ -f /proc/self/fd/3 && $input_bytes -le $capacity ]]
 [[ $(sha256sum /proc/self/fd/3 | cut -d ' ' -f1) == "$expected" ]]
 [[ $(blkid -p -s TYPE -o value /proc/self/fd/3) == ext4 &&
    $(blkid -p -s LABEL -o value /proc/self/fd/3) == FEDORA_RESCUE ]]
 header=$(dumpe2fs -h /proc/self/fd/3 2>/dev/null)
 input_blocks=$(awk '/^Block count:/ {print $3}' <<< "$header")
 [[ $input_blocks =~ ^[1-9][0-9]*$ && $(awk '/^Block size:/ {print $3}' <<< "$header") == 4096 ]]
-((input_blocks * 4096 == $(stat -Lc %s /proc/self/fd/3)))
+((input_blocks * 4096 == input_bytes))
 available=$(df -PB1 "$(dirname "$output")" | awk 'NR==2{print $4}')
 ((available >= capacity + 536870912))
 mkdir -m700 "$output"
@@ -37,7 +38,9 @@ work=$(mktemp -d "$output/work.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 cp --sparse=always /proc/self/fd/3 "$work/container"
 [[ $(sha256sum "$work/container" | cut -d ' ' -f1) == "$expected" ]]
-truncate -s "$data" "$work/container"
+if ((input_bytes < data)); then
+    truncate -s "$data" "$work/container"
+fi
 # E2FSCK_TIME and SOURCE_DATE_EPOCH serve different clocks in e2fsprogs.
 # Limit them to these filesystem subprocesses; never change the host clock.
 status=0

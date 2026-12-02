@@ -38,11 +38,18 @@ cleanup() {
     exit "$status"
 }
 trap cleanup EXIT
-# Signature-verified COPR assembly tools and the existing six-RPM cohort gate.
+# Signature-verified COPR assembly tools and kernel cohort.
 # shellcheck source=../public/repository-tools.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/repository-tools.sh"
-bash "$repo/src/public/repository-kernel.sh"
+# shellcheck source=rescue-debugger-files.sh
+# shellcheck disable=SC1091
+source "$repo/src/image/rescue-debugger-files.sh"
+kernel_options=()
+if [[ $installed_root_profile == linux ]]; then
+    kernel_options+=(--allow-compact)
+fi
+bash "$repo/src/public/repository-kernel.sh" "${kernel_options[@]}"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e '.kernel_profile=="unstable" and .kernel_rpm_signature=="verified COPR signature" and
   (.kernel_release|endswith("-unstable"))' "$info" >/dev/null
@@ -50,6 +57,20 @@ jq -e '.kernel_profile=="unstable" and .kernel_rpm_signature=="verified COPR sig
 release=$(jq -er .kernel_release "$info")
 evr=$(jq -er '.rpm_version_release+.rpm_dist' "$info")
 family=$(jq -er .kernel_family "$info")
+kernel_layout=$(jq -er '.kernel_package_layout | select(. == "split" or . == "compact")' "$info")
+rescue_config=("$root" "$installed_root_profile")
+uke_dependencies=(uke-firmware)
+if [[ $kernel_layout == compact ]]; then
+    [[ $installed_root_profile == linux ]] || fail 'compact kernel requires the standalone Fedora rescue profile'
+    kernel_packages=("$family-core")
+    # Control supplies the updater, installation, boot integration, NFC/IR
+    # and O82 capabilities. Its sensor proxy owns the matching libssc.
+    uke_dependencies+=(uke-control uke-iio-sensor-proxy)
+    rescue_config+=(compact)
+else
+    kernel_packages=("$family-core" "$family-modules" "$family-dtbs")
+fi
+uke_includes=$(IFS=,; printf '%s' "${uke_dependencies[*]}")
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
 mkdir "$work/repos" "$work/keydb-fedora" "$work/keydb-uke"
@@ -64,18 +85,20 @@ gpgcheck=1
 gpgkey=file://$fedora_key
 skip_if_unavailable=False
 [rescue-uke]
-name=Signed Uke firmware dependency
+name=Signed Uke rescue dependencies
 baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/
 enabled=1
 gpgcheck=1
 gpgkey=file:///cache/uke-linux-unstable.asc
-includepkgs=uke-firmware
+includepkgs=$uke_includes
 skip_if_unavailable=False
 REPO
 packages=()
 mapfile -t packages < <(jq -er '.packages[]' "$policy")
 kernel_rpms=()
-for component in core modules dtbs; do kernel_rpms+=("/job/artifacts/kernel/$family-$component-$evr.aarch64.rpm"); done
+for package in "${kernel_packages[@]}"; do
+    kernel_rpms+=("/job/artifacts/kernel/$package-$evr.aarch64.rpm")
+done
 dnf=(dnf5 --use-host-config --installroot="$root" --releasever=rawhide
     --setopt="reposdir=$work/repos" --setopt="cachedir=$work/cache" --setopt=keepcache=True
     --setopt=install_weak_deps=False --setopt=tsflags=nodocs --setopt=installonly_limit=0
@@ -91,20 +114,36 @@ while IFS= read -r -d '' rpm_file; do rpms+=("$rpm_file"); done < "$work/rpms.li
 (( ${#rpms[@]} >= ${#packages[@]} && ${#rpms[@]} <= 256 )) || fail 'unexpected closure size'
 installed_bytes=0
 : > "$out/packages.tsv"
+: > "$out/debugger-omissions.tsv"
 for archive in "${rpms[@]}"; do
     [[ -f $archive && ! -L $archive ]]
     IFS=$'\t' read -r name arch vendor size nevra < <(rpm -qp --qf $'%{NAME}\t%{ARCH}\t%{VENDOR}\t%{SIZE}\t%{NEVRA}\n' "$archive")
     [[ $arch == aarch64 || $arch == noarch ]]
     [[ $size =~ ^[0-9]+$ ]]
     installed_bytes=$((installed_bytes + size))
-    case $name in
-        "$family-core"|"$family-modules"|"$family-dtbs"|uke-firmware) keydb=$work/keydb-uke;;
-        python*|pypy*|kernel*) fail 'forbidden rescue provider';;
-        *) [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'; keydb=$work/keydb-fedora;;
-    esac
+    if [[ " ${kernel_packages[*]} " == *" $name "* ]]; then
+        [[ $nevra == "$name-$evr.aarch64" && $archive == "/job/artifacts/kernel/$nevra.rpm" ]] ||
+            fail 'kernel package outside the verified cohort'
+        keydb=$work/keydb-uke
+    elif [[ " ${uke_dependencies[*]} " == *" $name "* ]]; then
+        keydb=$work/keydb-uke
+    else
+        case $name in
+            python*|pypy*|kernel*|uke-*|senemos-uke-*) fail 'forbidden rescue provider';;
+        esac
+        [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'
+        keydb=$work/keydb-fedora
+    fi
     rpmkeys --dbpath "$keydb" --checksig "$archive" | grep -F 'signatures OK' >/dev/null
     rpm -qpl "$archive" > "$work/files.list"
-    if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list"; then fail 'Python file in rescue closure'; fi
+    if grep -Eq "$rescue_python_path" "$work/files.list"; then
+        [[ $kernel_layout == compact && $name == libstdc++ &&
+            $(rpm -qp --qf '%{FILEDIGESTALGO}' "$archive") == 8 ]] ||
+            fail 'Python file in rescue closure'
+        rpm -qp --qf '[%{FILENAMES}\t%{FILEMODES:perms}\t%{FILEDIGESTS}\n]' "$archive" > "$work/libstdcxx-files.tsv"
+        rescue_debugger_inventory "$work/libstdcxx-files.tsv" >> "$out/debugger-omissions.tsv" ||
+            fail 'Python file outside the Fedora C++ debugger helpers'
+    fi
     printf '%s\t%s\t%s\n' "$nevra" "$(sha256sum "$archive" | cut -d ' ' -f1)" "$size" >> "$out/packages.tsv"
 done
 ((installed_bytes <= 1024*1024*1024)) || fail 'rescue RPM closure exceeds1GiB'
@@ -128,7 +167,9 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
-bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "$installed_root_profile"
+rescue_omit_debugger_files "$root" "$out/debugger-omissions.tsv" ||
+    fail 'C++ debugger helper differs from its signed RPM file digest'
+bash "$repo/src/image/configure-fedora-rescue.sh" "${rescue_config[@]}"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
@@ -173,7 +214,7 @@ fi
 debugfs -R "dump /usr/lib/systemd/systemd $work/readback-systemd" "$image" >/dev/null 2>&1
 cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 cp "$info" "$out/kernel-info.json"
-sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout}.sh \
+sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-debugger-files,rescue-seed-manifest,fastboot-singleboot-layout}.sh \
     "$repo/src/image/"{rescue-console-login,rescue-admin-policy,select-uke-userdata}.sh \
     "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/40-uke-rescue-serial.conf" \
     "$repo/scripts/verify-rescue-console.sh" \

@@ -5,11 +5,15 @@ not the final fastboot ZIP or a qualified tablet boot.
 
 The manual source-contract workflow can assemble the AArch64 rescue root from
 original Fedora packages and an exact signed cumulative unstable kernel cohort.
-All six kernel RPMs pass the existing signature, source/ABI and boot-kernel
-identity gates. Only core, modules and DT packages enter rescue through DNF;
-the boot updater and desktop stack are unnecessary there. Required generic
-Uke firmware is resolved through the existing signed channel. Fitted private
-calibration is neither acquired nor copied by this producer.
+The split cohort uses six signed kernel RPMs and installs its core, modules
+and DT packages through DNF. The standalone Linux profile also accepts the
+compact cohort with meta, core and singleboot. The signed compact core owns
+the normal boot inputs, modules and DTBs and supplies the versioned split
+capabilities. DNF selects that core and its required providers. In this
+profile the Uke dependency repository exposes the signed Control, firmware
+and sensor proxy packages. The rescue root isolates normal startup
+activation from its own console and USB units. Fitted private calibration
+stays outside the producer.
 
 The requested RPM EVR and source commit are pinned independently. The producer
 refuses a different source even if its RPMs have valid signatures. The kernel
@@ -20,10 +24,13 @@ the previous shared loop variable incorrectly replaced it with userdata.
 device-mapper, cryptsetup/keyutils, module and basic diagnostic tools. Weak
 dependencies, desktop packages and Python providers are excluded. Before RPM
 scriptlets execute, every resolved RPM is independently signature checked,
-inventoried and budgeted. Its file list must contain no recognized Python
-payload. The subsequent transaction uses only those exact local RPMs with
-repositories disabled. The final extracted root passes the existing strict
-Python payload audit, including shebangs and ELF dependencies.
+inventoried and budgeted. The compact profile recognizes the GDB helpers
+shipped by Fedora's libstdc++ and records their signed file digests. The
+transaction uses the exact local RPMs with repositories disabled. The
+producer removes those verified debugger files from the compact root
+before composition and keeps Fedora's original runtime library. The
+final root passes the strict Python audit of files, shebangs and ELF
+dependencies.
 
 The root is independent of userdata. Its fstab mounts only FEDORA_RESCUE read
 only, with bounded volatile var/tmp and an 8-MiB journal. Final-root GPT auto,

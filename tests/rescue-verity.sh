@@ -70,12 +70,24 @@ if bash "$repo/src/image/build-rescue-verity.sh" "$work/seed.ext4" \
     0000000000000000000000000000000000000000000000000000000000000000 \
     268435456 1794700800 "$salt" "$work/rejected-output" > "$work/wrong-input.log" 2>&1; then exit 1; fi
 [[ ! -e $work/rejected-output ]]
+# A full-capacity ext4 image must shrink cleanly before adding the verity tree.
+truncate -s 32M "$work/full.ext4"
+SOURCE_DATE_EPOCH=1794700800 mke2fs -q -F -t ext4 -b4096 -L FEDORA_RESCUE \
+    -E lazy_itable_init=0,lazy_journal_init=0 -d "$work/source" "$work/full.ext4"
+full_hash=$(sha256sum "$work/full.ext4" | cut -d ' ' -f1)
+bash "$repo/src/image/build-rescue-verity.sh" "$work/full.ext4" "$full_hash" \
+    33554432 1794700800 "$salt" "$work/shrink"
+[[ $(sha256sum "$work/full.ext4" | cut -d ' ' -f1) == "$full_hash" ]]
+[[ $(stat -c %s -- "$work/shrink/rescue.verity") == 33554432 ]]
+debugfs -R "dump /proof $work/shrunk-proof" "$work/shrink/rescue.verity" >/dev/null 2>&1
+cmp "$work/source/proof" "$work/shrunk-proof"
 jq -n --arg hash "$(sha256sum "$work/a/rescue.verity" | cut -d ' ' -f1)" --arg root "$root" \
     --argjson bytes 268435456 --argjson first "$first_wall" --argjson second "$second_wall" \
     '{schema_version:1,owned_regular_files_only:true,container_bytes:$bytes,
       repeated_container_sha256:$hash,root_hash:$root,first_wall_time:$first,second_wall_time:$second,
       repeat_growth_byte_identical:true,crosses_ext4_block_group_boundary:true,
       original_file_readback:true,seed_unchanged:true,original_veritysetup_verify:true,
+      full_capacity_ext4_shrunk:true,
       data_and_hash_block_tampering_refused:true,wrong_input_digest_refused_before_output:true,
       wrong_root_hash_refused:true,
       measured_super_rescue_geometry_calculated:true,measured_256gb_geometry:false,
