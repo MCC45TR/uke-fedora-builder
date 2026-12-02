@@ -95,6 +95,20 @@ inputs. The compiler on the ARM64 worker uses Clang r584948b. The product
 keeps the Android 16 r4 runtime data from Clang r563880c. The JDK entry
 identifies the Temurin ARM64 archive and its release signature.
 
+`stage-uke-init-host-tools.sh NATIVE_HOST_LOCK SUPPLEMENTAL_GIT_REPOS JAVA_INPUTS NEW_OUTPUT`
+verifies the local bare or checked-out Git repositories named `go-arm64`,
+`clang-arm64` and `rust-arm64`. Supply the pinned JDK archive, its detached
+signature and `adoptium-signing-key.asc` in `JAVA_INPUTS`. The staged
+inventory covers file contents, permissions and symbolic links.
+
+`build-uke-init-second-stage.sh AXION_CHECKOUT SUPPLEMENTAL_GIT_REPOS JAVA_INPUTS NEW_BUILD_ROOT NEW_OUTPUT`
+runs on a Linux ARM64 worker with a fresh dedicated AxionOS checkout. It
+verifies the platform before installing the native tools and source patches.
+It runs Soong's `nothing` target, then builds only `init_second_stage` and
+retains the build logs. The checkout contains the staged changes when the
+command exits. Use the complete pinned Git inputs and the regular worker
+sandbox.
+
 Pass the pinned raw `system.img` and the rebuilt ARM64 `init_second_stage`
 to prepare the system companion. Use the output of `collect-uke-init-build.sh`
 as `INIT_BUILD_DIRECTORY`. The tool verifies the resolved manifest, image,
