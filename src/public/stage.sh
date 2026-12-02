@@ -439,13 +439,16 @@ bundle=$root/usr/lib/senemos/kernel-updates/$release
 (cd "$root/usr/lib/modules/$release"; sha256sum -c "$bundle/modules.sha256")
 cp "$bundle/$partition.img" /job/artifacts/boot.img
 cmp /job/artifacts/boot.img "/job/artifacts/boot-$partition.img"
-if [[ $partition == userdata && $KERNEL_PROFILE == normal &&
-      ( $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ||
-        $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ]]; then
+if [[ $partition == userdata &&
+      ( ( $KERNEL_PROFILE == normal &&
+          ( $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ||
+            $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ) ||
+        ( $KERNEL_PROFILE == unstable && $release =~ ^7[.]3[.]7-[1-9][0-9]*-unstable$ ) ) ]]; then
     dtbo_owner=$base-singleboot
     [[ $release != 7.4.5-senemos ]] || dtbo_owner=uke-senemos-dtbo
     dtbo=/usr/lib/senemos/dtbo/dtbo.img
     [[ $(rpm --root "$root" -qf --qf '%{NAME}' "$dtbo") == "$dtbo_owner" ]]
+    [[ $(rpm --root "$root" -qf --qf '%{NAME}' "${dtbo%/*}/source-cohort.json") == "$dtbo_owner" ]]
     install -m644 "$root$dtbo" /job/artifacts/dtbo.img
     install -m644 "$root/usr/lib/senemos/dtbo/source-cohort.json" /job/artifacts/dtbo-source-cohort.json
 fi

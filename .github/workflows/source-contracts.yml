@@ -50,7 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install source inspection tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck jq ripgrep make zstd zip unzip e2fsprogs socat
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends shellcheck jq ripgrep make zstd zip unzip e2fsprogs socat selinux-utils
       - name: Validate source without compilation or RPM generation
         shell: bash
         run: |
@@ -69,6 +69,8 @@ jobs:
           shellcheck --exclude=SC2015 src/public/*.sh packaging/rpm/image-tools/*.sh tests/public-build-contract.sh tests/public-channel-contract.sh
           bash tests/public-build-contract.sh
           bash tests/public-root-packages.sh
+          bash tests/root-fish-selinux.sh
+          bash tests/rescue-seed-kernel.sh
           shellcheck src/image/add-fastboot-vendor-boot.sh tests/fastboot-vendor-boot-packaging.sh
           bash tests/fastboot-vendor-boot-packaging.sh
           shellcheck src/image/sign-fastboot-boot.sh tests/fastboot-boot-avb.sh
@@ -136,20 +138,27 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          [[ $(uname -m) == aarch64 && $IMAGE_EVR =~ ^7[.]3[.][56]-[1-9][0-9]*[.]fc46$ &&
+          [[ $(uname -m) == aarch64 && $IMAGE_EVR =~ ^7[.]3[.][567]-[1-9][0-9]*[.]fc46$ &&
              $IMAGE_SOURCE =~ ^[0-9a-f]{40}$ && -n $IMAGE_RELEASE ]]
+          profile=normal
+          if [[ $IMAGE_EVR == 7.3.7-* ]]; then
+            [[ $IMAGE_CHANNEL == unstable && $IMAGE_RELEASE == "${IMAGE_EVR%.fc46}-unstable" ]]
+            profile=unstable
+          fi
           [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends jq zstd
           output="$RUNNER_TEMP/rawhide-fastboot-desktop-build"
           bash scripts/build-image.sh --release rawhide --mode singleboot --filesystem ext4 \
-            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile normal --kernel-rpm "$IMAGE_EVR" \
+            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile "$profile" --kernel-rpm "$IMAGE_EVR" \
             --linux-size 8192 --jobs 2 --out "$output" --yes
           mapfile -t manifests < <(find "$output" -mindepth 3 -maxdepth 3 -path '*/artifacts/manifest.json')
           [[ ${#manifests[@]} == 1 ]]
           artifacts=${manifests[0]%/manifest.json}
-          jq -e --arg release "$IMAGE_RELEASE" --arg source "$IMAGE_SOURCE" --arg evr "$IMAGE_EVR" --arg desktop "$IMAGE_DESKTOP" '
-            .desktop==$desktop and .kernel_release==$release and
+          jq -e --arg release "$IMAGE_RELEASE" --arg source "$IMAGE_SOURCE" --arg evr "$IMAGE_EVR" \
+            --arg desktop "$IMAGE_DESKTOP" --arg shell "$IMAGE_SHELL" --arg channel "$IMAGE_CHANNEL" --arg profile "$profile" '
+            .desktop==$desktop and .default_shell==$shell and .filesystem=="ext4" and
+            .channel==$channel and .kernel_profile==$profile and .kernel_release==$release and
             .kernel_source_commit==$source and (.rpm_version_release+.rpm_dist)==$evr
           ' "$artifacts/manifest.json" >/dev/null
           awk -F '\t' '
@@ -201,8 +210,14 @@ jobs:
           cache="$RUNNER_TEMP/uke-rescue-cache"
           mkdir -m700 "$job" "$cache"
           (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 24*1024*1024 ))
-          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" '
-            {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
+          profile=normal
+          if [[ $IMAGE_EVR == 7.3.7-* ]]; then
+            [[ $IMAGE_CHANNEL == unstable && $IMAGE_RELEASE == "${IMAGE_EVR%.fc46}-unstable" ]]
+            profile=unstable
+          fi
+          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" \
+            --arg channel "$IMAGE_CHANNEL" --arg profile "$profile" '
+            {channel:$channel,fedora_release:"rawhide",kernel_profile:$profile,kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
           ' > "$job/request.json"
           docker run --rm --cpus=2 --memory=3g --pids-limit=512 \
             --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \

@@ -1,17 +1,39 @@
 #!/usr/bin/env bash
 # Shared archive/readback policy for the real image stage and COPR guest checks.
+public_root_split_fish_labels() {
+    local root=$1 contexts=$2 bin=$1/usr/bin fish_context helper helper_context copy
+    [[ -f $bin/fish && ! -L $bin/fish ]] || return 0
+    [[ $(realpath -e -- "$bin") == "$bin" ]] || return 1
+    for helper in "$bin/fish_indent" "$bin/fish_key_reader"; do
+        [[ -f $helper && ! -L $helper && $helper -ef $bin/fish ]] || continue
+        fish_context=$(matchpathcon -N -n -m file -f "$contexts" /usr/bin/fish) || return
+        helper_context=$(matchpathcon -N -n -m file -f "$contexts" "/usr/bin/${helper##*/}") || return
+        [[ $fish_context != "$helper_context" ]] || continue
+        copy=$(mktemp -- "$bin/.fish-label.XXXXXX") || return
+        if ! cp --reflink=auto --preserve=mode,ownership,timestamps,xattr -- "$helper" "$copy" ||
+           ! mv -Tf -- "$copy" "$helper"; then
+            rm -f -- "$copy"
+            return 1
+        fi
+    done
+}
+
 public_root_archive() {
-    local root=$1 output=$2 verifier=$3 tree
+    local root=$1 output=$2 verifier=$3 tree contexts
     [[ $(id -u) == 0 && -d $root && ! -L $root && ! -e $output && ! -L $output &&
        -x $verifier && ! -L $verifier && $(realpath "$root") != / ]] || return 1
-    [[ -s $root/etc/selinux/targeted/contexts/files/file_contexts ]] || return 1
+    contexts=$root/etc/selinux/targeted/contexts/files/file_contexts
+    [[ -s $contexts ]] || return 1
     for tree in dev proc sys run; do
         if findmnt --mountpoint "$root/$tree" --noheadings >/dev/null; then return 1; fi
     done
+    # Fedora can hard-link the fish executable and helpers. Each inode can
+    # store only one context, so split aliases with different policy labels.
+    public_root_split_fish_labels "$root" "$contexts" || return
     # Label the owned staging tree, including empty virtual-filesystem roots.
     # libguestfs's relabel wrapper unconditionally excludes four such paths.
-    setfiles -F -m -r "$root" "$root/etc/selinux/targeted/contexts/files/file_contexts" "$root" || return
-    "$verifier" verify-tree "$root" "$root/etc/selinux/targeted/contexts/files/file_contexts" || return
+    setfiles -F -m -r "$root" "$contexts" "$root" || return
+    "$verifier" verify-tree "$root" "$contexts" || return
     tar --create --format=posix --numeric-owner --one-file-system --sort=name --acls --xattrs --selinux \
         --xattrs-include=security.capability --xattrs-include=security.selinux -f "$output" -C "$root" .
 }

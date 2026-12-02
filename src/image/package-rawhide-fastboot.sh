@@ -37,6 +37,10 @@ jq --arg hash "$dtbo_sha" --slurpfile dtbo "$desktop/dtbo-source-cohort.json" \
 desktop_manifest=$work/desktop.json
 boots=$components/super-boots
 seed=$components/super-seed
+# shellcheck source=fastboot-singleboot-layout.sh
+# shellcheck disable=SC1091
+source "$repo/src/image/fastboot-singleboot-layout.sh"
+fastboot_rescue_kernel "$seed/rescue-source/kernel-info.json"
 jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$channel" \
     --arg release "$release" --arg evr "$evr" --arg source "$source" --arg builder "${DESKTOP_BUILDER:-}" --arg desktop "$desktop_profile" '
     .channel==$channel and .fedora_release=="rawhide" and .architecture=="aarch64" and
@@ -50,9 +54,11 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
       .autologin_enabled==false else true end) and
     (if $desktop=="gnome" then .account_setup=="gnome-initial-setup" else true end) and
     .kernel_release==$release and (.rpm_version_release+.rpm_dist)==$evr and .kernel_source_commit==$source and
-    .kernel_profile=="normal" and .kernel_rpm_signature=="verified COPR signature" and
+    .kernel_rpm_signature=="verified COPR signature" and
+    (if .kernel_profile=="unstable" then $channel=="unstable" else .kernel_profile=="normal" end) and
     ($rescue[0] as $k | .kernel_release==$k.kernel_release and .kernel_source_commit==$k.kernel_source_commit and
         .payload_sha256==$k.payload_sha256 and .rpm_version_release==$k.rpm_version_release and .rpm_dist==$k.rpm_dist and
+        .kernel_profile==$k.kernel_profile and .kernel_family==$k.kernel_family and
         .kernel_repository==$k.kernel_repository and .kernel_key_fingerprint==$k.kernel_key_fingerprint and .kernel_rpm_signature==$k.kernel_rpm_signature)
 ' "$desktop_manifest" >/dev/null
 jq -e '
