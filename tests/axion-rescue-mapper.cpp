@@ -17,7 +17,9 @@ ValidatedAxionRescue proof(const std::string& label, const std::string& pin,
         "6a0174c48bfc0d1e772f5b8dde7d207133b573be"};
     const auto bytes = verify_cohort_signature("/fixture/key.pub", pin,
         "/fixture/" + label + ".bytes", "/fixture/" + label + ".sig", MetadataDomain::axion_rescue);
-    return validate_axion_rescue_manifest(bytes, context, extent);
+    const auto enrolled = validate_axion_rescue_manifest(bytes, context);
+    require(enrolled.extent() == extent, "signed rescue manifest differs from the LP observation");
+    return enrolled;
 }
 
 bool exists(const std::string& id) {
@@ -55,6 +57,26 @@ void exercise() {
                 buffer[1080] == 0x53 && buffer[1081] == 0xef, "verified ext4 superblock absent");
         require(pread(maps.fd, buffer.data(), buffer.size(), valid.verity().data_blocks * 4096) == 0,
                 "verity hash tree exposed past root boundary");
+        {
+            MountedRoot root;
+            root.attach(maps.fd);
+            const int probe = open("/sysroot/.uke-rescue-write-probe", O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
+            const bool readonly = probe < 0 && errno == EROFS;
+            if (probe >= 0) close(probe);
+            require(readonly, "rescue mount allowed a write");
+        }
+        require(!mount("tmpfs", MountedAxionRescue::path, "tmpfs", MS_NOSUID | MS_NODEV, "size=64k"),
+                "cannot prepare a foreign mount");
+        try {
+            MountedRoot root;
+            root.attach(maps.fd);
+            throw std::runtime_error("occupied rescue root was accepted");
+        } catch (const std::runtime_error& error) {
+            require(std::string_view(error.what()) == "rescue target is already mounted", error.what());
+        }
+        struct statfs foreign{};
+        require(!statfs(MountedAxionRescue::path, &foreign) && foreign.f_type == TMPFS_MAGIC &&
+                !umount(MountedAxionRescue::path), "foreign mount was not preserved");
     }
     require(!exists(valid_id + "-root") && !exists(valid_id + "-container"), "maps leaked after success");
 
@@ -94,7 +116,7 @@ int main() {
     if (getpid() != 1) return 2;
     try {
         exercise();
-        std::puts("UKE_AXION_RESCUE_VM_PASSED observed_lp verified_ext4 read_boundary wrong_root_rollback foreign_uuid_preserved");
+        std::puts("UKE_AXION_RESCUE_VM_PASSED observed_lp verified_ext4 readonly_mount foreign_mount_preserved read_boundary wrong_root_rollback foreign_uuid_preserved");
     } catch (const std::exception& error) {
         std::fprintf(stderr, "UKE_AXION_RESCUE_VM_FAILED %s\n", error.what());
     }

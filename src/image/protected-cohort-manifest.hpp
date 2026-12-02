@@ -66,10 +66,12 @@ private:
     const ObservedAxionRescueExtent extent_;
     const RescueVerityParameters verity_;
     friend ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes&,
-        const ImmutableKernelContext&, const ObservedAxionRescueExtent&);
+        const ImmutableKernelContext&);
 };
-// Only the dedicated AxionOS metadata domain is accepted. Neither this call
-// nor the detached signature primitive creates a block mapping.
+// Decode the enrolled geometry after signature verification. The physical
+// mapper independently checks the same extent on both sides of map creation.
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected);
 ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
                                                    const ImmutableKernelContext& expected,
                                                    const ObservedAxionRescueExtent& observed);

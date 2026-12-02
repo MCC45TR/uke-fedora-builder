@@ -226,15 +226,8 @@ ValidatedAxionRescue::ValidatedAxionRescue(ObservedAxionRescueExtent extent, Res
     : extent_(extent), verity_(std::move(verity)) {}
 
 ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
-                                                   const ImmutableKernelContext& expected,
-                                                   const ObservedAxionRescueExtent& observed) {
+                                                   const ImmutableKernelContext& expected) {
     constexpr uint64_t sector = 512;
-    storage(observed.super_bytes);
-    const uint64_t super_sectors = observed.super_bytes / sector;
-    if (observed.logical_block_bytes != block ||
-        observed.start_sector < alignment / sector || observed.start_sector >= super_sectors ||
-        observed.start_sector % (alignment / sector) || observed.sectors % (block / sector) ||
-        observed.sectors < 805306368 / sector || observed.sectors > super_sectors - observed.start_sector) refuse();
     const auto root = parse(verified, MetadataDomain::axion_rescue);
     keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
                 "layout", "logical_partition", "logical_group", "super_bytes", "logical_block_bytes",
@@ -242,12 +235,24 @@ ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& v
     match_kernel_context(root, expected);
     if (text(root.at("layout"), 32) != "axion-uke-rescue-v1" ||
         text(root.at("logical_partition"), 32) != "fedora_rescue" ||
-        text(root.at("logical_group"), 32) != "senemos_recovery" ||
-        number(root.at("super_bytes")) != observed.super_bytes ||
-        number(root.at("logical_block_bytes")) != observed.logical_block_bytes ||
-        number(root.at("rescue_start_sector")) != observed.start_sector ||
-        number(root.at("rescue_sectors")) != observed.sectors) refuse();
-    return {observed, verity_parameters(root.at("verity"), observed.sectors * sector)};
+        text(root.at("logical_group"), 32) != "senemos_recovery") refuse();
+    const ObservedAxionRescueExtent enrolled{number(root.at("super_bytes")), number(root.at("logical_block_bytes")),
+                                            number(root.at("rescue_start_sector")), number(root.at("rescue_sectors"))};
+    storage(enrolled.super_bytes);
+    const uint64_t super_sectors = enrolled.super_bytes / sector;
+    if (enrolled.logical_block_bytes != block ||
+        enrolled.start_sector < alignment / sector || enrolled.start_sector >= super_sectors ||
+        enrolled.start_sector % (alignment / sector) || enrolled.sectors % (block / sector) ||
+        enrolled.sectors < 805306368 / sector || enrolled.sectors > super_sectors - enrolled.start_sector) refuse();
+    return {enrolled, verity_parameters(root.at("verity"), enrolled.sectors * sector)};
+}
+
+ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                   const ImmutableKernelContext& expected,
+                                                   const ObservedAxionRescueExtent& observed) {
+    auto result = validate_axion_rescue_manifest(verified, expected);
+    if (result.extent() != observed) refuse();
+    return result;
 }
 }
 

@@ -2,16 +2,26 @@
 #include "axion-rescue-mapper.hpp"
 #include "axion-rescue-layout.hpp"
 #include <array>
+#include <cerrno>
 #include <cstdio>
+#include <cstring>
+#include <dirent.h>
 #include <fcntl.h>
 #include <libdevmapper.h>
 #include <linux/fs.h>
+#include <linux/magic.h>
+#include <linux/openat2.h>
 #include <openssl/rand.h>
 #include <stdexcept>
 #include <string_view>
 #include <sys/ioctl.h>
+#include <sys/mount.h>
 #include <sys/stat.h>
+#include <sys/statfs.h>
+#include <sys/statvfs.h>
+#include <sys/syscall.h>
 #include <sys/sysmacros.h>
+#include <sys/utsname.h>
 #include <unistd.h>
 #include <utility>
 
@@ -162,6 +172,83 @@ struct RescueMaps {
     KernelMap linear, root;
     int fd = -1;
 };
+
+class MountedRoot {
+public:
+    MountedRoot() = default;
+    MountedRoot(const MountedRoot&) = delete;
+    MountedRoot& operator=(const MountedRoot&) = delete;
+    ~MountedRoot() {
+        if (mounted_ && umount(MountedAxionRescue::path))
+            std::fputs("UKE_AXION_RESCUE_CLEANUP_FAILED root unmount\n", stderr);
+    }
+
+    void attach(int device) {
+        constexpr char label[16] = "FEDORA_RESCUE";
+        alignas(block_bytes) std::array<unsigned char, block_bytes> header{};
+        struct stat block{};
+        require(!mounted_ && !fstat(device, &block) && S_ISBLK(block.st_mode) &&
+                pread(device, header.data(), header.size(), 0) == static_cast<ssize_t>(header.size()) &&
+                header[1080] == 0x53 && header[1081] == 0xef && !std::memcmp(header.data() + 1144, label, sizeof(label)),
+                "verified device has no Fedora rescue ext4 superblock");
+        struct statfs initramfs{};
+        require(!statfs("/", &initramfs) && (initramfs.f_type == RAMFS_MAGIC || initramfs.f_type == TMPFS_MAGIC),
+                "AxionOS rescue requires the initial ramdisk root");
+
+        // Both directories must belong to the initial root mount. An existing
+        // mount at /sysroot belongs to the caller and is never replaced.
+        struct statx initial{}, target{};
+        constexpr int direction = AT_SYMLINK_NOFOLLOW | AT_NO_AUTOMOUNT;
+        require(!statx(AT_FDCWD, "/", direction, STATX_MNT_ID, &initial) && (initial.stx_mask & STATX_MNT_ID),
+                "cannot identify the initial mount");
+        auto dir = open_root();
+        require(!statx(dirfd(dir.get()), "", AT_EMPTY_PATH, STATX_MNT_ID, &target) &&
+                (target.stx_mask & STATX_MNT_ID) && target.stx_mnt_id == initial.stx_mnt_id,
+                "rescue target is already mounted");
+        for (;;) {
+            errno = 0;
+            const auto* entry = readdir(dir.get());
+            if (!entry) { require(!errno, "cannot read rescue target"); break; }
+            const std::string_view name(entry->d_name);
+            require(name == "." || name == "..", "rescue target is not empty");
+        }
+        dir.reset();
+
+        const auto source = "/proc/self/fd/" + std::to_string(device);
+        require(!mount(source.c_str(), MountedAxionRescue::path, "ext4", MS_RDONLY | MS_NOSUID | MS_NODEV, "noload"),
+                "cannot mount verified Fedora rescue");
+        mounted_ = true;
+        const auto root = open_root();
+        struct stat mounted{};
+        struct statvfs fs{};
+        constexpr auto flags = ST_RDONLY | ST_NOSUID | ST_NODEV;
+        require(!fstat(dirfd(root.get()), &mounted) && mounted.st_dev == block.st_rdev &&
+                !fstatvfs(dirfd(root.get()), &fs) && (fs.f_flag & flags) == flags,
+                "rescue root lost its verified read-only mount");
+        const auto how = open_how{.flags = O_PATH | O_CLOEXEC, .mode = 0,
+            .resolve = RESOLVE_IN_ROOT | RESOLVE_NO_MAGICLINKS | RESOLVE_NO_XDEV};
+        const auto init = static_cast<int>(syscall(SYS_openat2, dirfd(root.get()), "usr/lib/systemd/systemd", &how, sizeof(how)));
+        require(init >= 0, "verified root has no Fedora init");
+        struct stat program{};
+        const bool executable = !fstat(init, &program) && S_ISREG(program.st_mode) && (program.st_mode & 0111);
+        close(init);
+        require(executable, "verified Fedora init is not executable");
+    }
+
+private:
+    static constexpr auto close_directory = [](DIR* dir) { closedir(dir); };
+    using Dir = std::unique_ptr<DIR, decltype(close_directory)>;
+    Dir open_root() {
+        const int fd = open(MountedAxionRescue::path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
+        require(fd >= 0, "cannot open rescue target");
+        Dir dir(fdopendir(fd));
+        if (!dir) close(fd);
+        require(static_cast<bool>(dir), "cannot read rescue target directory");
+        return dir;
+    }
+
+    bool mounted_ = false;
+};
 }
 
 struct MappedAxionRescue::State : detail::RescueMaps {
@@ -189,5 +276,27 @@ MappedAxionRescue map_axion_rescue(const PhysicalBootDevices& physical, const Va
     state->load(super, proof);
     detail::require(recheck() == super, "physical Super device changed");
     return MappedAxionRescue(std::move(state));
+}
+
+struct MountedAxionRescue::State {
+    explicit State(MappedAxionRescue mapped) : mapping(std::move(mapped)) { root.attach(mapping.fd()); }
+    MappedAxionRescue mapping;
+    detail::MountedRoot root;
+};
+
+MountedAxionRescue::MountedAxionRescue(std::unique_ptr<State> state) : state_(std::move(state)) {}
+MountedAxionRescue::~MountedAxionRescue() = default;
+MountedAxionRescue::MountedAxionRescue(MountedAxionRescue&&) noexcept = default;
+MountedAxionRescue& MountedAxionRescue::operator=(MountedAxionRescue&&) noexcept = default;
+
+MountedAxionRescue mount_enrolled_axion_rescue(const AxionRescueEnrollment& enrollment) {
+    struct utsname running{};
+    detail::require(getpid() == 1 && !uname(&running) && enrollment.kernel.kernel_release == running.release,
+                    "AxionOS rescue requires matching PID 1 kernel context");
+    const auto signed_bytes = verify_cohort_signature_bytes(enrollment.public_key, enrollment.trusted_spki_sha256,
+        enrollment.manifest, enrollment.signature, MetadataDomain::axion_rescue);
+    const auto proof = validate_axion_rescue_manifest(signed_bytes, enrollment.kernel);
+    const auto physical = open_physical_boot_devices();
+    return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_axion_rescue(physical, proof)));
 }
 }
