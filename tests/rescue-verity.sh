@@ -12,6 +12,14 @@ repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 source "$repo/src/image/rescue-verity-layout.sh"
 work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
+standalone_rescue_extent 11274289152 1073741824 | jq -e '
+    . == {super_bytes:11274289152,rescue_bytes:1073741824,start_sector:19922944,sectors:2097152}' >/dev/null
+for geometry in '11274289152 0' '11274289152 1073741825' '11274289152 1073745920' \
+    '10201595904 1073741824' '2199023259648 1073741824' '011274289152 1073741824'; do
+    read -r super capacity <<< "$geometry"
+    if standalone_rescue_extent "$super" "$capacity" > "$work/rejected.json"; then exit 1; fi
+    [[ ! -s $work/rejected.json ]]
+done
 for bytes in 33554432 268435456 858783744 2255486976 2199023255552; do
     layout=$(rescue_verity_layout "$bytes")
     data=$(jq -er .data_blocks <<< "$layout")

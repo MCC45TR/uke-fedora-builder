@@ -40,6 +40,10 @@ on:
         description: Actual geometry for the candidate; default is measured 512-GB Uke only
         type: string
         default: '11274289152'
+      standalone_rescue_bytes:
+        description: Tail extent capacity in bytes for a Linux-profile verity rescue
+        type: string
+        default: ''
       minimum_super_bytes:
         description: Supplied minimum super capacity; default is measured 512-GB Uke only, not 256-GB evidence
         type: string
@@ -294,6 +298,7 @@ jobs:
           MINIMUM_SUPER: ${{ inputs.minimum_super_bytes }}
           RESCUE_VERITY: ${{ inputs.build_rescue_verity }}
           VERITY_SUPER: ${{ inputs.verity_super_bytes }}
+          STANDALONE_RESCUE_BYTES: ${{ inputs.standalone_rescue_bytes }}
           RESCUE_INSTALLED_ROOT: ${{ inputs.rescue_installed_root_profile }}
         shell: bash
         run: |
@@ -306,6 +311,13 @@ jobs:
           [[ $SUPER_SEED != true || $RESCUE_INSTALLED_ROOT == userdata ]]
           [[ $VERITY_SUPER =~ ^[1-9][0-9]{0,12}$ ]]
           [[ $MINIMUM_SUPER =~ ^[1-9][0-9]{0,12}$ ]]
+          if [[ $RESCUE_VERITY == true && $RESCUE_INSTALLED_ROOT == linux ]]; then
+            source src/image/rescue-verity-layout.sh
+            standalone_rescue_extent "$VERITY_SUPER" "$STANDALONE_RESCUE_BYTES" >/dev/null
+            ((STANDALONE_RESCUE_BYTES <= $(jq -er '.maximum_image_mib * 1048576' configs/images/rescue-rawhide.json)))
+          else
+            [[ -z $STANDALONE_RESCUE_BYTES ]]
+          fi
           image=$(jq -er '.fedora_targets.rawhide.images.aarch64' configs/build-rules.json)
           [[ $image =~ ^registry\.fedoraproject\.org/fedora@sha256:[a-f0-9]{64}$ ]]
           job="$RUNNER_TEMP/uke-rescue-job"
@@ -341,6 +353,7 @@ jobs:
           docker run --rm --cpus=2 --memory=2g --pids-limit=512 \
             --env "UKE_BUILD_SUPER_SEED=$SUPER_SEED" --env "UKE_MINIMUM_SUPER=$MINIMUM_SUPER" \
             --env "UKE_BUILD_RESCUE_VERITY=$RESCUE_VERITY" --env "UKE_VERITY_SUPER=$VERITY_SUPER" \
+            --env "UKE_STANDALONE_RESCUE_BYTES=$STANDALONE_RESCUE_BYTES" \
             --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$job,target=/job" \
@@ -356,7 +369,12 @@ jobs:
               bash /builder/src/image/compose-fedora-rescue.sh
               if [[ $UKE_BUILD_RESCUE_VERITY == true ]]; then
                 dnf5 -y --setopt=install_weak_deps=False install veritysetup
-                bash /builder/src/image/qualify-fedora-rescue-verity.sh /job/artifacts/rescue "$UKE_VERITY_SUPER"
+                verity_options=()
+                if [[ -n $UKE_STANDALONE_RESCUE_BYTES ]]; then
+                  verity_options=(--standalone-rescue-bytes "$UKE_STANDALONE_RESCUE_BYTES")
+                fi
+                bash /builder/src/image/qualify-fedora-rescue-verity.sh /job/artifacts/rescue \
+                  "$UKE_VERITY_SUPER" "${verity_options[@]}"
               fi
               if [[ $UKE_BUILD_SUPER_SEED == true ]]; then
                 dnf5 -y --setopt=install_weak_deps=False install android-tools
@@ -389,6 +407,12 @@ jobs:
             loop=''
             sudo cp -a "$job/artifacts/super-seed" "$RUNNER_TEMP/uke-super-seed-result"
             sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/uke-super-seed-result"
+          elif [[ -n $STANDALONE_RESCUE_BYTES ]]; then
+            result="$RUNNER_TEMP/uke-standalone-rescue-verity-result"
+            mkdir -m700 "$result"
+            sudo find "$job/artifacts/rescue" -mindepth 1 -maxdepth 1 ! -name rescue.ext4 \
+              -exec mv -t "$result" -- {} +
+            sudo chown -R "$(id -u):$(id -g)" "$result"
           else
             sudo cp -a "$job/artifacts/rescue" "$RUNNER_TEMP/uke-rescue-result"
             sudo chown -R "$(id -u):$(id -g)" "$RUNNER_TEMP/uke-rescue-result"
@@ -404,11 +428,20 @@ jobs:
           retention-days: 7
           compression-level: 6
       - name: Retain original rescue input and verity qualification receipts
-        if: inputs.build_rescue_verity
+        if: inputs.build_rescue_verity && inputs.rescue_installed_root_profile == 'userdata'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: unqualified-fedora-rescue-verity
           path: ${{ runner.temp }}/uke-rescue-result
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 6
+      - name: Retain standalone rescue container and composition receipts
+        if: inputs.build_rescue_verity && inputs.rescue_installed_root_profile == 'linux'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unqualified-fedora-standalone-rescue-verity
+          path: ${{ runner.temp }}/uke-standalone-rescue-verity-result
           if-no-files-found: error
           retention-days: 7
           compression-level: 6

@@ -39,6 +39,15 @@ verified Linux-profile rescue composition. Run the native
 Use the reader, verity report, composition and signed kernel input
 digests from their producer receipts.
 
+Dispatch the native source-contract workflow with `build_rescue_verity`,
+`rescue_installed_root_profile=linux`, the measured `verity_super_bytes`
+and the chosen `standalone_rescue_bytes`. Pin both the signed kernel EVR
+and its source. The `unqualified-fedora-standalone-rescue-verity` artifact
+contains `verity/rescue.verity`, `verity/geometry-and-root.json`,
+`rescue-composition.json` and their producer receipts. The qualification
+report records the planned tail extent. The native reader verifies the
+actual carrier extent during signing preparation.
+
 ```sh
 g++ -std=c++20 -Wall -Wextra -Werror -DUKE_FEDORA_RESCUE_LAYOUT_CLI \
     src/image/axion-rescue-layout.cpp -o read-fedora-rescue-layout
