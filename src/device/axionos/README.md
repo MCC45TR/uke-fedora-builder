@@ -62,6 +62,13 @@ Android 16 r4 release revisions, explicit source pins and historical
 branch revisions selected by the OTA build date. The stock build's
 original checkout receipt is still needed to confirm its project revisions.
 
+Run `verify-uke-init-platform.sh CHECKOUT LOCK_XML LOCK_SHA256 NEW_MANIFEST`
+before applying source or toolchain changes. Use the manifest hash in
+`uke-2.9-20261123/init-source.json` and the pinned upstream Repo v2.67
+checkout. The verifier checks the complete active project set, working
+trees and generated paths, then emits the resolved manifest consumed by
+the collector.
+
 The stock Uke binary's two vendor init hooks are empty and the OTA uses the
 `user` variant. For ABI qualification with the pinned AxionOS platform,
 select `aosp_arm64-bp4a-user` and build `init_second_stage`.
