@@ -55,15 +55,18 @@ the late vbmeta size rewrite and the system-UID vbmeta digest exception. The
 patched files are build inputs for the normal Android init targets.
 
 The ARM64 module build uses the AxionOS platform manifest commit
-`6c9511920c8ca6202f4354c6eb9af1ee73ad9184` and the five pinned project overrides
-in `uke-2.9-20261123/init-build-projects.xml`. Resolve the remaining project
-revisions with `repo manifest -r` before building. The stock Uke binary's
-two vendor init hooks are empty and the OTA uses the `user` variant. For ABI
-qualification with the pinned AxionOS platform, select `aosp_arm64-bp4a-user`
-and build `init_second_stage`. Retain the resolved manifest and build receipt.
-`collect-uke-init-build.sh` binds the ARM64 binary and resolved manifest to
-the prepared source. It emits the files consumed by the system companion
-producer.
+`6c9511920c8ca6202f4354c6eb9af1ee73ad9184` as the manifest origin and
+`uke-2.9-20261123/init-platform-lock.xml` as the source lock. The lock pins
+all 1,187 candidate project revisions. It combines the official AOSP
+Android 16 r4 release revisions, explicit source pins and historical
+branch revisions selected by the OTA build date. The stock build's
+original checkout receipt is still needed to confirm its project revisions.
+
+The stock Uke binary's two vendor init hooks are empty and the OTA uses the
+`user` variant. For ABI qualification with the pinned AxionOS platform,
+select `aosp_arm64-bp4a-user` and build `init_second_stage`.
+`collect-uke-init-build.sh` binds the ARM64 binary, exact resolved manifest
+and prepared source to the receipt consumed by the system companion.
 
 `prepare-uke-init-host-arm64.sh AXION_PLATFORM NEW_OUTPUT` stages the
 Make and Soong files for a native Linux ARM64 build worker. The input is the

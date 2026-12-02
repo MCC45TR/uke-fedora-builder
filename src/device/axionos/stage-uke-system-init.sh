@@ -26,7 +26,8 @@ built_init_sha=$(jq -er --slurpfile source "$profile/init-source.json" '
            .spoof_safetynet == false) |
     .init_sha256 | select(test("^[a-f0-9]{64}$"))
 ' "$build/init-build.json")
-manifest_sha=$(jq -er '.resolved_manifest_sha256 | select(test("^[a-f0-9]{64}$"))' "$build/init-build.json")
+manifest_sha=$(jq -er '.platform_manifest_sha256 | select(test("^[a-f0-9]{64}$"))' "$profile/init-source.json")
+jq -e --arg sha "$manifest_sha" '.resolved_manifest_sha256 == $sha' "$build/init-build.json" > /dev/null
 printf '%s  %s\n' "$manifest_sha" "$build/resolved-manifest.xml" | sha256sum --check --strict --quiet
 if [[ $built_init_sha == "$stock_init_sha" ]]; then
     printf 'AxionOS needs the rebuilt second-stage init before it can preserve bootloader state\n' >&2
