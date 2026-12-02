@@ -105,19 +105,26 @@ run_soong() {
     fi
 }
 run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing
-run_soong "$build_root/init.log" --make-mode -j"$jobs" "$module"
+notice_module=uke_axion_init_notice
+run_soong "$build_root/init.log" --make-mode -j"$jobs" "$module" "$notice_module"
 "${build_environment[@]}" bash build/soong/soong_ui.bash --dumpvar-mode --abs PRODUCT_OUT \
     > "$build_root/product-out" 2> "$build_root/product-out.log"
 product_out=$(<"$build_root/product-out")
 [[ $product_out == "$build_root/out/"* && -d $product_out &&
    $(realpath -e -- "$product_out/$install_path") == "$product_out/$install_path" ]]
+notice_dir=$build_root/out/soong/.intermediates/system/core/init/$notice_module
+find "$notice_dir" -type f -name NOTICE.axion-init -print0 > "$build_root/notice-outputs"
+mapfile -d '' -t notices < "$build_root/notice-outputs"
+[[ ${#notices[@]} == 1 && -s ${notices[0]} ]]
 work=$(mktemp -d -- "${output%/*}/.axion-init-output.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 bash "$here/collect-uke-init-build.sh" "$checkout/system/core" "$build_root/resolved-manifest.xml" \
     "$product_out/$install_path" "$work/result"
+install -m644 -- "${notices[0]}" "$work/result/NOTICE"
+notice_hash=$(sha256sum < "$work/result/NOTICE")
 jq --slurpfile native_host "$tools/init-native-host-inputs.json" --arg product "$product" \
-    --arg release "$release" --arg variant "$variant" '
-    . + {native_host:$native_host[0], build_product:{$product,$release,$variant}}
+    --arg release "$release" --arg variant "$variant" --arg notice_sha256 "${notice_hash%% *}" '
+    . + {native_host:$native_host[0], build_product:{$product,$release,$variant}, $notice_sha256}
 ' "$work/result/init-build.json" > "$work/with-host.json"
 mv -T -- "$work/with-host.json" "$work/result/init-build.json"
 mv -T --no-clobber -- "$work/result" "$output"

@@ -109,7 +109,8 @@ and Rust subtrees without fetching the other versions in those repositories.
 runs on a Linux ARM64 worker with a fresh dedicated AxionOS checkout. It
 verifies the platform before installing the native tools and source patches.
 It runs Soong's `nothing` target, then builds only `init_second_stage` and
-retains the build logs. The checkout contains the staged changes when the
+generates the notice for that module with Soong's license metadata. The
+output receipt includes the notice digest. The checkout contains the staged changes when the
 command exits. Use the complete pinned Git inputs and the regular worker
 sandbox.
 
