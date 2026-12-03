@@ -1,0 +1,234 @@
+{
+  "environment": {
+    "GOTOOLCHAIN": "local",
+    "LLVM_ARM64_HOST_PREBUILTS_VERSION": "clang-r584948b",
+    "RUST_PREBUILTS_BASE": "prebuilts/uke-init-rust",
+    "RUST_PREBUILTS_VERSION": "1.95.0"
+  },
+  "host_architecture": "aarch64",
+  "locked_platform_toolchains": [
+    {
+      "commit": "412724a805835d89234d67c363f7ada7f5f8a67f",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/build-tools",
+      "id": "build-tools-r4-arm64",
+      "objects": [
+        {
+          "git_mode": 33261,
+          "git_oid": "0fe906495940ba59e5ea82a202545385284c5202",
+          "path": "bin/ckati",
+          "sha256": "f7becc4faf992aa09b4fc3b641566579408003fb85f888bee8bd93aa06b35fb8"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "5c46e6b4e127e8a53aaf2400007670c08a611990",
+          "path": "bin/ninja",
+          "sha256": "b5d70608d6825537b3cbff1667a566083b32dac3feb2b10b102fce6a65952104"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "09c308e77383e80a1085dd11af570136373b4b69",
+          "path": "bin/nsjail",
+          "sha256": "eb2fe618e69d4e3a4df1b38b114f10047c32e70fe9d12d3679057dd308b55de9"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "852cc1451cd4e89314da0ea50cdc4ec712a5686d",
+          "path": "bin/one-true-awk",
+          "sha256": "1a0ccfb069f0bd33abc57287ac63a117018424a9af02449249069fcb600643fb"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "325eae49d97bf6b0cdd8a63cadf4237cb5c59ef1",
+          "path": "lib64/libc++.so",
+          "sha256": "906d073e143674ed7d5e00288af2cadf21b09448492dce9ce903a97f85c50832"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "829e132f4676a4986a2c8c9fd0e832cae124b8cb",
+          "path": "lib64/libc_musl.so",
+          "sha256": "6d78c8fdc717a30d4f590f9569bebbbe9fe3dd9600f5779f40718f7ef553420e"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "1fc88d3760b4bb4cf3efc52421ecd8c5708b03ca",
+          "path": "lib64/libz-host.so",
+          "sha256": "41ae19cac19543999cf455d3590f306f616b4d3d382993421520ee26ef843d05"
+        }
+      ],
+      "project_path": "prebuilts/build-tools",
+      "source_path": "linux-arm64",
+      "tree_oid": "d8a500fd1280c75bf1a7e5594e4ecaa63bdc8a3f"
+    },
+    {
+      "commit": "9916fb51ccb914d62d35ad9a7b9b21d2ef046928",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86",
+      "id": "clang-r4-platform-runtime",
+      "objects": [],
+      "project_path": "prebuilts/clang/host/linux-x86",
+      "source_path": "clang-r563880c",
+      "tree_oid": "571ed3e20b5708cea1177d5072853fc5b85b6877"
+    },
+    {
+      "commit": "06a4f29f8512c6b77bdce81dd036a3e39954803b",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/rust",
+      "id": "rust-r4-platform-modules",
+      "objects": [
+        {
+          "git_mode": 33188,
+          "git_oid": "60e16960258371c9fe3423d9b1c369f877539de8",
+          "path": "Android.bp"
+        }
+      ],
+      "project_path": "prebuilts/rust",
+      "source_path": ".",
+      "tree_oid": "b35251143babdcbe0b863457db0a6bd0cf311d02"
+    }
+  ],
+  "platform_llvm_release": "clang-r563880c",
+  "schema_version": 1,
+  "supplemental_toolchains": [
+    {
+      "commit": "9be32ea4e5beb3f7e1afbe306030b8646c72856c",
+      "destination": "prebuilts/go/linux-arm64",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/go/linux-arm64",
+      "id": "go-arm64",
+      "objects": [
+        {
+          "git_mode": 33188,
+          "git_oid": "955b287309743f6c01b083e0bc0cc081d9bfdf72",
+          "path": "VERSION",
+          "sha256": "5848d5919ef9292b07979e7d501257196613d10145b55d7d9b4f33e08cfd3974"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "f7a95657f0ec29d11e1bd81cddae3e4e38fbe6d3",
+          "path": "bin/go"
+        }
+      ],
+      "source_path": ".",
+      "tree_oid": "61092c646d1f8d24f27398bac09c8643b0b1b9ad",
+      "version": "go1.25.9"
+    },
+    {
+      "commit": "0a2944b6c80d72d755563ad2b150b615db9857dd",
+      "destination": "prebuilts/clang/host/linux-arm64/clang-r584948b",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/clang/host/linux-arm64",
+      "id": "clang-arm64",
+      "objects": [
+        {
+          "git_mode": 33188,
+          "git_oid": "a57d0ee7e0180bbea61377925fcd483f89496c82",
+          "path": "AndroidVersion.txt"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "7aceabcb552da4bbd6664ddfdf74f49d69f98e59",
+          "path": "bin/clang"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "43ebffbf5d2fe07c7fe4ff21ed0a8e1c117cf503",
+          "path": "bin/clang-22"
+        },
+        {
+          "git_mode": 40960,
+          "git_oid": "02416ace5e341379e1693f750b6bee574be7f22a",
+          "path": "bin/ld.lld"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "e9877d671d78d5a940feda4155372c9b4d96bf2c",
+          "path": "bin/llvm-objcopy",
+          "sha256": "5b2b262b442c4e73a5607316cd994469247e46b72732cb72f66d1db156b39221"
+        },
+        {
+          "git_mode": 40960,
+          "git_oid": "caea5a718f0a6764657322db061ba7f1d9914bd8",
+          "path": "bin/llvm-strip",
+          "sha256": "be26604cd7208b10a47908f09c1d8b533686cbe619573052f2e132bd552b2155"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "ea852baf61b8c3458fcc22ed70b549ab73b85870",
+          "path": "lib/libc_musl.so",
+          "sha256": "1ba06f5f34b8eb9435d17dc1937b4eb8d99013cecefd8fd226dcfbb8f5cba389"
+        },
+        {
+          "git_mode": 33188,
+          "git_oid": "7f6f164cd4e519bf04e41c7a731abb40319dfadc",
+          "path": "lib/libclang.so"
+        },
+        {
+          "git_mode": 33188,
+          "git_oid": "eb263c5be80d4d28b421e9f3d0fd0d33d8bbbbc8",
+          "path": "lib/libclang-cpp.so"
+        }
+      ],
+      "source_path": "clang-r584948b",
+      "tree_oid": "faab91164afc201128fa57b276570787a6c68346",
+      "version": "22.0.1 (r584948b)"
+    },
+    {
+      "commit": "18a059d3ab0fd39ccb2587e0dc64d9b09dd4abe2",
+      "destination": "prebuilts/uke-init-rust/linux-arm64/1.95.0",
+      "git_url": "https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-arm64",
+      "id": "rust-arm64",
+      "objects": [
+        {
+          "git_mode": 33261,
+          "git_oid": "eb40a4e5d854199122921da84a4900d07efeb755",
+          "path": "bin/rustc"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "27f37a6749354ba5b148ef5d5ec9d222dc173908",
+          "path": "bin/rustfmt"
+        },
+        {
+          "git_mode": 16384,
+          "git_oid": "5d159b8c7eed70bed88593ebf924389c9b98ebcc",
+          "path": "lib/rustlib/aarch64-linux-android"
+        },
+        {
+          "git_mode": 16384,
+          "git_oid": "7d9de233f74e7a3cf57c4be678e243200a0d9cf4",
+          "path": "lib/rustlib/aarch64-unknown-linux-musl"
+        },
+        {
+          "git_mode": 16384,
+          "git_oid": "e2d3af0995473055dcbd9109283ff486ba8981fc",
+          "path": "lib/rustlib/src"
+        }
+      ],
+      "source_path": "1.95.0",
+      "tree_oid": "eca5348c1db641b6a3248d4f32e51270567bf36a",
+      "version": "1.95.0"
+    }
+  ],
+  "target": {
+    "installed_path": "system/bin/init",
+    "module": "init_second_stage",
+    "product": "aosp_arm64",
+    "release": "bp4a",
+    "variant": "user"
+  },
+  "worker_java": {
+    "architecture": "aarch64",
+    "asset_name": "OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "compressed_bytes": 206031041,
+    "destination": "prebuilts/uke-init-jdk",
+    "detached_signature_sha256": "1de1b60c95934c3c89722c6db9ad2eafa9562351bfcba0fbcede043cf7a884b5",
+    "detached_signature_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz.sig",
+    "distribution": "Eclipse Temurin",
+    "download_url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz",
+    "libc": "glibc",
+    "os": "linux",
+    "release_url": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2",
+    "selector": "OVERRIDE_ANDROID_JAVA_HOME",
+    "sha256": "8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1",
+    "signing_key_sha256": "a46d5d3ab75c3c86dddf1bfd2957a067a24b1c6b2d2ed2bc69294bf970c5160b",
+    "signing_key_url": "https://packages.adoptium.net/artifactory/api/gpg/key/public",
+    "signing_primary_fingerprint": "3B04D753C9050D9A5D343F39843C48A565F8F04B",
+    "version": "jdk-21.0.13.1+2"
+  }
+}

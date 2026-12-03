@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ota_sha256": "b7653e7ae9782ddf0c4d9c57782e0820fdbc60102d82d1e4c900e25924e8971b",
+  "filesystem_epoch": 1230768000,
+  "stock_usb_udc": "a600000.dwc3",
+  "usb_udc": "a600000.ssusb",
+  "stock_vendor_fstab_sha256": "2714faf42e1ab680144ed8518fdd96d8a74f1a131baba42f2a42fd294d9daa06",
+  "stock_system": {
+    "image_sha256": "088b85cb852c860943d01c85a10869e8905711191ea6bad6af75831b58436d3e",
+    "init_sha256": "106dff9344597928276e6ac88e01be15c1ee3a0c586d8a091e7283f8a00f8e42"
+  },
+  "platform_file_contexts_sha256": "24b3d7e47bb1d7ae083f529e6e6812d4f6d42390505fb13db54e90c7da71dc05",
+  "stock_module_gate_files": {
+    "etc/init/hw/init.qti.kernel.rc": "bf871dd2aa13ad6fbc4637e09f351288c9d7bf6deb65260c84e5a0d8bff7981b",
+    "etc/init/hw/init.target.rc": "48c7952177def75f205c3e93c62d591bf595e8b52b02b1fb547315a1cb430385",
+    "etc/selinux/vendor_property_contexts": "e86fcd20a1a88522baa094303105ad7652b04b7a6b46223a3acfc7bc6beca08d"
+  },
+  "stock_images": {
+    "vendor.img": "a7639f28e79ca2b670c00855200795c33a1180827aa1bffeeaa44c31ca267a07",
+    "odm.img": "c1e9197e68b68406b6a7be351bd22be79ad211250fdae3207b827203f6a78d33"
+  },
+  "stock_vendor_dlkm": {
+    "sha256": "acf0f89546d40e48d9c3428e2c39b4dfcc69d1b91536bc6f289039131ec68d00",
+    "partition_bytes": 87916544,
+    "filesystem_bytes": 86446080,
+    "modules_entries": 421
+  }
+}

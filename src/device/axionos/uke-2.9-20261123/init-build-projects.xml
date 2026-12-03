@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <extend-project name="android_bionic" path="bionic" revision="ef6055cd68cd8644edc1a5bba0bf0b10cf2e4988" />
+  <extend-project name="android_build" path="build/make" revision="d13e16f376c4220624830d9e4411bb36057efb27" />
+  <extend-project name="android_build_release" path="build/release" revision="b4208dee6b438ae0db2765d42650996da0f01a35" />
+  <extend-project name="android_build_soong" path="build/soong" revision="d86476f4c374963a4e581c84fef73a52af0a8440" />
+  <extend-project name="android_system_core" path="system/core" revision="5011c38db17224a916fbf668916c032ded3435b9" />
+</manifest>

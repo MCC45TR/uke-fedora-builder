@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ota_sha256": "b7653e7ae9782ddf0c4d9c57782e0820fdbc60102d82d1e4c900e25924e8971b",
+  "stock_system_ext_sha256": "6059b9aa748a899ee7edbefdaa58f0ad7459618fce76f2b3e75d0179778afe00",
+  "stock_system_ext_bytes": 1095929856,
+  "updater_apk_sha256": "c2bb4134ffce9058f816d8ab5d7c6dbdb17c6fda4afa19077d49ed64a7427f4d"
+}

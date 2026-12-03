@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/AxionAOSP/android_system_core",
+  "commit": "5011c38db17224a916fbf668916c032ded3435b9",
+  "platform_manifest_sha256": "c1173c3eff4034baedc01929fddb1fb79217fb650386ff7a470b4869e29b8339",
+  "source_sha256": {
+    "init/Android.bp": "5f4a67cd8c162c72291f7b7d3a4ce5788199061e9d3251f339a493b1379e5ada",
+    "init/property_service.cpp": "c390642471a2968033c1fc3fc145fbbf71ddcbd6c8accf1142b8d05880bc5da9"
+  },
+  "patched_sha256": {
+    "init/Android.bp": "845e0c74bd232ff2afa55ac1c45f1442d398da722253a5ced36094058666f4f4",
+    "init/property_service.cpp": "f422aec0f74c6d260ee2a96b6775f27e7ba469d6230346214d56f4321f512be2"
+  }
+}

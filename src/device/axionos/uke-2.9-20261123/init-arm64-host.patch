@@ -1,0 +1,163 @@
+--- /dev/null
++++ b/build/make/core/clang/HOST_arm64.mk
+@@ -0,0 +1,3 @@
++# Linux ARM64 host modules use the release-pinned musl runtime.
++HOST_LIBPROFILE_RT := $(LLVM_RTLIB_ROOT)/aarch64-unknown-linux-musl/libclang_rt.profile.a
++HOST_LIBCRT_BUILTINS := $(LLVM_RTLIB_ROOT)/aarch64-unknown-linux-musl/libclang_rt.builtins.a
+--- a/build/make/core/clang/config.mk
++++ b/build/make/core/clang/config.mk
+@@ -2,0 +3,3 @@
++ifeq ($(HOST_OS)-$(HOST_ARCH),linux-arm64)
++LLVM_READOBJ := $(LLVM_PREBUILTS_PATH)/llvm-readobj
++else
+@@ -3,0 +7 @@
++endif
+@@ -5 +9,2 @@
+-LLVM_RTLIB_PATH := $(LLVM_PREBUILTS_BASE)/linux-x86/$(LLVM_PREBUILTS_VERSION)/lib/clang/$(LLVM_RELEASE_VERSION)/lib/linux/
++LLVM_RTLIB_ROOT := $(LLVM_PREBUILTS_BASE)/linux-x86/$(LLVM_PREBUILTS_VERSION)/lib/clang/$(LLVM_RELEASE_VERSION)/lib
++LLVM_RTLIB_PATH := $(LLVM_RTLIB_ROOT)/linux/
+--- a/build/make/core/envsetup.mk
++++ b/build/make/core/envsetup.mk
+@@ -146,0 +147,2 @@
++  ifneq (,$(findstring Linux aarch64,$(UNAME)))
++    # This host has no Windows cross-build by default.
+@@ -148 +150 @@
+-  ifeq (,$(filter-out windows,$(HOST_CROSS_OS)))
++  else ifeq (,$(filter-out windows,$(HOST_CROSS_OS)))
+@@ -178,0 +181,6 @@
++else ifneq (,$(findstring Linux aarch64,$(UNAME)))
++  HOST_ARCH := arm64
++  HOST_2ND_ARCH :=
++  HOST_IS_64_BIT := true
++  # The native Linux ARM64 host toolchain uses musl.
++  override USE_HOST_MUSL := true
+@@ -248 +256,5 @@
+-HOST_PREBUILT_ARCH := x86
++ifeq ($(HOST_ARCH),x86_64)
++  HOST_PREBUILT_ARCH := x86
++else
++  HOST_PREBUILT_ARCH := $(HOST_ARCH)
++endif
+--- a/build/make/envsetup.sh
++++ b/build/make/envsetup.sh
+@@ -135,0 +136 @@
++  local machine=$(uname -m)
+@@ -137 +138,5 @@
+-    echo linux-x86
++    if [[ $machine == "aarch64" ]] ; then
++      echo linux-arm64
++    else
++      echo linux-x86
++    fi
+--- a/build/soong/android/arch.go
++++ b/build/soong/android/arch.go
+@@ -1554 +1554 @@
+-			if Bool(config.productVariables.HostMusl) || runtime.GOARCH == "arm64" {
++			if config.UseHostMusl() {
+--- a/build/soong/android/config.go
++++ b/build/soong/android/config.go
+@@ -2407 +2407,2 @@
+-	return Bool(c.productVariables.HostMusl)
++	const forceHostMusl = (runtime.GOOS == "linux" && runtime.GOARCH == "arm64")
++	return forceHostMusl || Bool(c.productVariables.HostMusl)
+--- a/build/soong/android/paths.go
++++ b/build/soong/android/paths.go
+@@ -2049,8 +2049,6 @@
+-		// SOONG_HOST_OUT is set to out/host/$(HOST_OS)-$(HOST_PREBUILT_ARCH)
+-		// and HOST_PREBUILT_ARCH is forcibly set to x86 even on x86_64 hosts. We don't seem
+-		// to have a plan to fix it (see the comment in build/make/core/envsetup.mk).
+-		// Let's keep using x86 for the existing cases until we have a need to support
+-		// other architectures.
+-		archName := arch.String()
+-		if os.Class == Host && (arch == X86_64 || arch == Common) {
+-			archName = "x86"
++		// Match Kati's SOONG_HOST_OUT for modules with a common host architecture.
++		if os == LinuxMusl && ctx.Config().BuildOS == LinuxMusl && ctx.Config().BuildArch == Arm64 && arch == Common {
++			arch = Arm64
++		} else if os.Class == Host && (arch == X86_64 || arch == Common) {
++			// Keep the historical x86 directory for legacy host outputs.
++			arch = X86
+@@ -2058 +2056 @@
+-		partitionPaths = []string{"host", osName + "-" + archName, partition}
++		partitionPaths = []string{"host", osName + "-" + arch.String(), partition}
+--- a/build/soong/android_sdk/sdk_repo_host.go
++++ b/build/soong/android_sdk/sdk_repo_host.go
+@@ -112,0 +113,7 @@
++func sdkClangHostLibrary(hostTag string) string {
++	if hostTag == "linux-arm64" {
++		return "lib/libc_musl.so"
++	}
++	return "lib/x86_64-unknown-linux-gnu/libc++.so"
++}
++
+@@ -175,3 +182,3 @@
+-		llvmObjCopy := config.ClangPath(ctx, "bin/llvm-objcopy")
+-		llvmStrip := config.ClangPath(ctx, "bin/llvm-strip")
+-		llvmLib := config.ClangPath(ctx, "lib/x86_64-unknown-linux-gnu/libc++.so")
++		llvmObjCopy := config.ClangHostToolPath(ctx, "bin/llvm-objcopy")
++		llvmStrip := config.ClangHostToolPath(ctx, "bin/llvm-strip")
++		llvmLib := config.ClangHostToolPath(ctx, sdkClangHostLibrary(ctx.Config().PrebuiltOS()))
+--- a/build/soong/cc/config/global.go
++++ b/build/soong/cc/config/global.go
+@@ -551 +551,4 @@
+-	pctx.StaticVariable("ClangBin", "${ClangPath}/bin")
++	pctx.VariableFunc("ClangExecutableVersion", func(ctx android.PackageVarContext) string {
++		return clangExecutableVersion(ctx.Config().PrebuiltOS(), ctx.Config().Getenv("LLVM_ARM64_HOST_PREBUILTS_VERSION"), "${ClangVersion}")
++	})
++	pctx.StaticVariable("ClangBin", "${ClangBase}/${HostPrebuiltTag}/${ClangExecutableVersion}/bin")
+@@ -611,0 +615,21 @@
++}
++
++// The ARM64 host may run a different compiler while the Android runtime keeps
++// its release-pinned LLVM data and library paths.
++func clangExecutableVersion(hostTag, arm64Override, fallback string) string {
++	if hostTag == "linux-arm64" && arm64Override != "" {
++		return arm64Override
++	}
++	return fallback
++}
++
++// ClangHostToolPath resolves files used to execute LLVM tools on the build host.
++func ClangHostToolPath(ctx android.PathContext, file string) android.SourcePath {
++	config := ctx.Config()
++	hostTag := config.PrebuiltOS()
++	version := clangExecutableVersion(hostTag, config.Getenv("LLVM_ARM64_HOST_PREBUILTS_VERSION"), "")
++	if version == "" {
++		return ClangPath(ctx, file)
++	}
++	base := config.GetenvWithDefault("LLVM_PREBUILTS_BASE", ClangDefaultBase)
++	return android.PathForSource(ctx, base, hostTag, version, file)
+--- a/build/soong/rust/config/global.go
++++ b/build/soong/rust/config/global.go
+@@ -179 +179 @@
+-	if config.UseHostMusl() {
++	if config.UseHostMusl() && config.PrebuiltOS() == "linux-x86" {
+--- a/build/soong/ui/build/sandbox_linux.go
++++ b/build/soong/ui/build/sandbox_linux.go
+@@ -50,3 +50,3 @@
+-const (
+-	nsjailPath = "prebuilts/build-tools/linux-x86/bin/nsjail"
+-)
++func (c *Cmd) nsjailPath() string {
++	return filepath.Join("prebuilts/build-tools", c.config.HostPrebuiltTag(), "bin", "nsjail")
++}
+@@ -120 +120 @@
+-		cmd := exec.CommandContext(c.ctx.Context, nsjailPath, sandboxArgs...)
++		cmd := exec.CommandContext(c.ctx.Context, c.nsjailPath(), sandboxArgs...)
+@@ -366 +366 @@
+-	c.Path = nsjailPath
++	c.Path = c.nsjailPath()
+--- a/build/soong/rust/bindgen.go
++++ b/build/soong/rust/bindgen.go
+@@ -41,0 +42,5 @@
++		if ctx.Config().PrebuiltOS() == "linux-arm64" {
++			if native := ctx.Config().Getenv("LLVM_ARM64_HOST_PREBUILTS_VERSION"); native != "" {
++				return native
++			}
++		}
+@@ -48 +53 @@
+-		if ctx.Config().UseHostMusl() {
++		if ctx.Config().UseHostMusl() && ctx.Config().PrebuiltOS() != "linux-arm64" {
+@@ -56 +61 @@
+-		if ctx.Config().UseHostMusl() {
++		if ctx.Config().UseHostMusl() && ctx.Config().PrebuiltOS() != "linux-arm64" {

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ota_sha256": "b7653e7ae9782ddf0c4d9c57782e0820fdbc60102d82d1e4c900e25924e8971b",
+  "policy_version": 30,
+  "mapping_version": "202504",
+  "stock_files": {
+    "odm/etc/selinux/odm_sepolicy.cil": "7c2d5d6ff7ae22942db8d345e93909875c1cb2bf6f732d64265cfcabc341e1e9",
+    "odm/etc/selinux/precompiled_sepolicy": "4bad37b4d4b0dfb4666c111d765b2bb636d10baae1c8d81a1b4dcf3af3add13f",
+    "odm/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256": "c1ef026650ba23a3c7087dc71e46bfecffed47ed68f11ea1e40c2a138a972891",
+    "odm/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256": "de15b89e6f410ce0e509a895270d6c806663d807066cd60665d19fbb044b1d71",
+    "odm/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256": "94a04ef252d1d6a3c1f76dbf67e276da7167070f32259e474cedf97f484e3fcb",
+    "product/etc/selinux/mapping/202504.cil": "934bb77bba43f8dfe26c7eabb1498adb5a5656992d1c35fba815b62128a0b263",
+    "product/etc/selinux/product_sepolicy.cil": "1a5f580077ca059194b81eecaae1952fc994683f903a399db182c0d78fee632e",
+    "product/etc/selinux/product_sepolicy_and_mapping.sha256": "de15b89e6f410ce0e509a895270d6c806663d807066cd60665d19fbb044b1d71",
+    "system/etc/selinux/mapping/202504.cil": "96ec897daf26ebdc5ca118f7196acda9b7d9176e3b8887c4ab08995a9337396f",
+    "system/etc/selinux/plat_sepolicy.cil": "446f09369f6e337fde733b9e4b6bac66d5737b4236380e8d0afbef7671f14501",
+    "system/etc/selinux/plat_sepolicy_and_mapping.sha256": "c1ef026650ba23a3c7087dc71e46bfecffed47ed68f11ea1e40c2a138a972891",
+    "system/etc/selinux/plat_sepolicy_genfs_202504.cil": "480d503e7730236b659230d16b3946b628394d529dabfef67c679281fd98357b",
+    "system_ext/etc/selinux/mapping/202504.cil": "29eb013a741e2a57128faf69a746497937aee644e63ab32f3fcf602c352d5b26",
+    "system_ext/etc/selinux/system_ext_sepolicy.cil": "5c9969b1ef8ef8179e20f6c67d586db9e4089e89a8e20cb91fd3d11feeb07842",
+    "system_ext/etc/selinux/system_ext_sepolicy_and_mapping.sha256": "94a04ef252d1d6a3c1f76dbf67e276da7167070f32259e474cedf97f484e3fcb",
+    "vendor/etc/selinux/genfs_labels_version.txt": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+    "vendor/etc/selinux/plat_pub_versioned.cil": "4bc2b3e29dd05fdfb2441b5078b7ea51b095a71ea71e42a9393442bfcab61da2",
+    "vendor/etc/selinux/plat_sepolicy_vers.txt": "ce5b095f33cfad2ece2557566ec55c87dcb81fb1a275fdc6f032369f1ea4fb9d",
+    "vendor/etc/selinux/vendor_file_contexts": "7b240475346312ccf2f092b4c573b2d6a20b982dd07ab5c79d86a8ee8c42e15a",
+    "vendor/etc/selinux/vendor_sepolicy.cil": "f474bccbf5bb650addb914826ae19612d28b02fbe1f07f28e45b32e3f0806a9a",
+    "vendor/etc/ueventd.rc": "8a74ab2170735cdfa0db9a023baa5bd333e036123ac0a74edc02a67ff6b4140e"
+  }
+}
