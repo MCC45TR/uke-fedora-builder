@@ -67,6 +67,13 @@ fedora_key=$repo/configs/keys/fedora-46.asc
 mkdir "$work/repos" "$work/keydb-fedora" "$work/keydb-uke"
 rpmkeys --dbpath "$work/keydb-fedora" --import "$fedora_key"
 rpmkeys --dbpath "$work/keydb-uke" --import /cache/uke-linux-unstable.asc
+fedora_repository=https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/
+uke_repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/
+if [[ ${UKE_OFFLINE:-0} == 1 ]]; then
+    [[ ${UKE_COPR_ROOT_INPUTS:-} == /inputs/target && -f /.uke-copr-sdk && $(< /.uke-copr-sdk) == 1 ]]
+    fedora_repository=file:///inputs/target/rpms/fedora
+    uke_repository=file:///inputs/target/rpms/uke
+fi
 recoveryctl_rpms=()
 recoveryctl_record=null
 if jq -e 'has("recoveryctl_rpm")' /job/request.json >/dev/null; then
@@ -89,14 +96,14 @@ fi
 cat > "$work/repos/rescue.repo" <<REPO
 [rescue-fedora]
 name=Original Fedora Rawhide rescue inputs
-baseurl=https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/
+baseurl=$fedora_repository
 enabled=1
 gpgcheck=1
 gpgkey=file://$fedora_key
 skip_if_unavailable=False
 [rescue-uke]
 name=Signed Uke firmware dependency
-baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/
+baseurl=$uke_repository
 enabled=1
 gpgcheck=1
 gpgkey=file:///cache/uke-linux-unstable.asc
@@ -146,7 +153,15 @@ for archive in "${rpms[@]}"; do
     esac
     rpmkeys --dbpath "$keydb" --checksig "$archive" | grep -F 'signatures OK' >/dev/null
     rpm -qpl "$archive" > "$work/files.list"
-    if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list"; then fail 'Python file in rescue closure'; fi
+    if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list" > "$work/python-files"; then
+        [[ $recoveryctl_record != null && $name == libstdc++ && ! -e $work/omit-gcc-debugger-files ]] ||
+            fail 'Python file in rescue closure'
+        debugger_paths='^(/usr/share/gcc-[0-9]+/python(/libstdcxx(/[A-Za-z0-9_.-]+)*)?|/usr/share/gdb/auto-load/usr/lib64/(libstdc[+][+][.]so[.][0-9.]+-gdb[.]py|__pycache__/libstdc[+][+][.]so[.][0-9.]+-gdb[.]cpython-[0-9]+([.]opt-[0-9]+)?[.]pyc))$'
+        if grep -Ev "$debugger_paths" "$work/python-files" || grep -E '(^|/)[.]{1,2}(/|$)' "$work/python-files"; then
+            fail 'unexpected Python file outside the Fedora C++ debugger helpers'
+        fi
+        sort -ru "$work/python-files" > "$work/omit-gcc-debugger-files"
+    fi
     printf '%s\t%s\t%s\n' "$nevra" "$(sha256sum "$archive" | cut -d ' ' -f1)" "$size" >> "$out/packages.tsv"
 done
 ((installed_bytes <= 1024*1024*1024)) || fail 'rescue RPM closure exceeds1GiB'
@@ -170,6 +185,18 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
+if [[ -f $work/omit-gcc-debugger-files ]]; then
+    while IFS= read -r path; do
+        installed=$root$path
+        [[ $(realpath -m -- "$installed") == "$installed" ]]
+        if [[ -d $installed ]]; then
+            rmdir -- "$installed"
+        elif [[ -e $installed ]]; then
+            unlink -- "$installed"
+        fi
+    done < "$work/omit-gcc-debugger-files"
+    cp -- "$work/omit-gcc-debugger-files" "$out/omitted-debugger-files.txt"
+fi
 bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "${console_args[@]}"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
