@@ -960,6 +960,7 @@
   <project name="platform/packages/apps/AvatarPicker" path="packages/apps/AvatarPicker" remote="aosp" revision="05bc0cf3eb79cb1fda7a3b9c436a47001252b970" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs"/>
   <project name="platform/packages/apps/BasicSmsReceiver" path="packages/apps/BasicSmsReceiver" remote="aosp" revision="e11b9797125a81cb77f16c401dd5071f6bd42585" upstream="refs/tags/android-16.0.0_r4" groups="pdk-cw-fs,pdk-fs"/>
   <project name="platform/packages/apps/Browser2" path="packages/apps/Browser2" remote="aosp" revision="049d290945c252a4816ba88d41c97be0d843d79d" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs"/>
+  <project name="platform/packages/apps/Calendar" path="packages/apps/Calendar" remote="aosp" revision="03e057090a3a1e99c1e1e6c495f7a79aa0719b3a" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs"/>
   <project name="platform/packages/apps/Camera2" path="packages/apps/Camera2" remote="aosp" revision="e0f3c0a88fdb67a41a52d4705b8604c338e57194" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs"/>
   <project name="platform/packages/apps/Car/CalendarPrebuilt" path="packages/apps/Car/CalendarPrebuilt" remote="aosp" revision="190ec8ba9667441b5029fb08ccf1368d7d9bc046" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs" clone-depth="1"/>
   <project name="platform/packages/apps/Car/Cluster" path="packages/apps/Car/Cluster" remote="aosp" revision="7244742c0268e1a1f6e88f5b2e1df0c0ec2c825a" upstream="refs/tags/android-16.0.0_r4" groups="pdk-fs"/>
