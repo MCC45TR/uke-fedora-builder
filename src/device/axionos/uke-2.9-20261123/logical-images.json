@@ -18,5 +18,11 @@
   "stock_images": {
     "vendor.img": "a7639f28e79ca2b670c00855200795c33a1180827aa1bffeeaa44c31ca267a07",
     "odm.img": "c1e9197e68b68406b6a7be351bd22be79ad211250fdae3207b827203f6a78d33"
+  },
+  "stock_vendor_dlkm": {
+    "sha256": "acf0f89546d40e48d9c3428e2c39b4dfcc69d1b91536bc6f289039131ec68d00",
+    "partition_bytes": 87916544,
+    "filesystem_bytes": 86446080,
+    "modules_entries": 421
   }
 }

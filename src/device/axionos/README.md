@@ -137,3 +137,23 @@ hashtree and FEC. The logical images receipt binds the companion to the
 signed shared boot image and identifies the installed init. Boot the pair
 and compare Android's trust properties with the bootloader inputs during
 qualification.
+
+`prepare-uke-vendor-dlkm.sh STOCK_VENDOR_DLKM VERIFIED_BOOT_PROOF VERIFIED_MODULE_STAGE STAGE_INVENTORY_SHA256 VERITYSETUP NEW_OUTPUT`
+assembles the optional AxionOS late module image on the build host. Use the
+stock raw `vendor_dlkm.img` from the locked AxionOS build. Supply the admitted
+shared-boot proof and the output of the kernel's signed module staging tool.
+Select the late module closure there and record its verified
+`ramdisk.sha256` digest independently before calling this tool.
+
+The producer snapshots that stage, verifies the inventory, and checks the
+module release and dependency order. The new image uses the original
+partition size and filesystem geometry. It replaces the contents of
+`/lib/modules` using the original ownership and SELinux labels. Module names,
+the load list and dependencies use flat `.ko` basenames. The original
+`/vendor/lib/modules` symlink supplies that path at runtime.
+
+The producer emits `vendor_dlkm.img` and `logical-overlay.json`. Add the
+image to the paired logical image directory and deep-merge the overlay into
+its receipt. The top-level AVB producer verifies the new extent and replaces
+the `vendor_dlkm` descriptor. Use the existing vendor and ODM producer for
+the other logical images.
