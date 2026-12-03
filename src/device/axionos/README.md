@@ -216,3 +216,26 @@ image to the paired logical image directory and deep-merge the overlay into
 its receipt. The top-level AVB producer verifies the new extent and replaces
 the `vendor_dlkm` descriptor. Use the existing vendor and ODM producer for
 the other logical images.
+
+## Native graphics producer
+
+Use the same verified AxionOS checkout and ARM64 worker inputs for
+`build-uke-init-second-stage.sh AXION_CHECKOUT SUPPLEMENTAL_GIT_REPOS
+JAVA_INPUTS NEW_BUILD_ROOT NEW_OUTPUT --graphics-only`. This mode prepares
+the existing `aosp_arm64` product with the MSM minigbm backend and uses
+the `bp4a` release and `user` variant. It checks Soong's resolved minigbm
+setting before building the native graphics modules.
+
+The export contains the DRM Composer3 V4 service and reporter, minigbm
+Allocator V2 and its shared core and utilities, stable Mapper 5, and the
+matching legacy gralloc module. The build verifies the observed versioned
+AIDL dependencies and Mapper ELF version. The platform supplies its AIDL,
+Binder, Bionic, DRM and UI libraries. Source-exact service configuration
+and VINTF fragments are stored beside the binaries. The resolved manifest,
+product source and export hashes identify the build input and payload.
+
+Before activating a native graphics profile, verify the installed ARM64
+library closure and Android linker namespaces, reconcile registration of
+the default Composer and Allocator against the stock providers, and check
+the merged VINTF declarations. Profile selection, SELinux path labels and
+display and buffer-import qualification belong to the image integration.

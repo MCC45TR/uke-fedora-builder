@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Build the AxionOS second-stage init in a dedicated native ARM64 checkout.
+# Build AxionOS platform artifacts in a dedicated native ARM64 checkout.
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 
-[[ $# == 5 && -d $1 && -d $2 && -d $3 && ! -e $4 && ! -L $4 && ! -e $5 && ! -L $5 ]] || {
-    printf 'Usage: %s AXION_CHECKOUT SUPPLEMENTAL_GIT_REPOS JAVA_INPUTS NEW_BUILD_ROOT NEW_OUTPUT\n' "${0##*/}" >&2
+[[ ( $# == 5 || ( $# == 6 && $6 == --graphics-only ) ) && -d $1 && -d $2 && -d $3 &&
+   ! -e $4 && ! -L $4 && ! -e $5 && ! -L $5 ]] || {
+    printf 'Usage: %s AXION_CHECKOUT SUPPLEMENTAL_GIT_REPOS JAVA_INPUTS NEW_BUILD_ROOT NEW_OUTPUT [--graphics-only]\n' "${0##*/}" >&2
     exit 64
 }
 [[ $(uname -s) == Linux && $(uname -m) == aarch64 ]] || {
@@ -51,7 +52,11 @@ done < "$build_root/platform-toolchains.jsonl"
 tools=$build_root/native-tools
 bash "$here/stage-uke-init-host-tools.sh" "$host_lock" "$repositories" "$java_inputs" "$tools"
 bash "$here/prepare-uke-init-host-arm64.sh" "$checkout" "$build_root/host-patch"
-bash "$here/prepare-uke-init-source.sh" "$checkout/system/core" "$build_root/init-patch"
+if [[ ${6:-} == --graphics-only ]]; then
+    bash "$here/prepare-uke-graphics-source.sh" "$checkout/build/make" "$build_root/graphics-product"
+else
+    bash "$here/prepare-uke-init-source.sh" "$checkout/system/core" "$build_root/init-patch"
+fi
 
 jq -er '.supplemental_toolchains[].destination, .worker_java.destination' "$host_lock" > "$build_root/tool-destinations"
 while IFS= read -r destination; do
@@ -69,9 +74,13 @@ done < "$build_root/tool-destinations"
 while IFS=$'\t' read -r before after file; do
     cp --preserve=mode -- "$build_root/host-patch/$file" "$checkout/$file"
 done < "$profile/init-arm64-host.tsv"
-for file in Android.bp property_service.cpp; do
-    cp --preserve=mode -- "$build_root/init-patch/init/$file" "$checkout/system/core/init/$file"
-done
+if [[ ${6:-} == --graphics-only ]]; then
+    cp --preserve=mode -- "$build_root/graphics-product/aosp_arm64.mk" "$checkout/build/make/target/product/aosp_arm64.mk"
+else
+    for file in Android.bp property_service.cpp; do
+        cp --preserve=mode -- "$build_root/init-patch/init/$file" "$checkout/system/core/init/$file"
+    done
+fi
 
 product=$(jq -er '.target.product' "$host_lock")
 release=$(jq -er '.target.release' "$host_lock")
@@ -105,13 +114,25 @@ run_soong() {
     fi
 }
 run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing
-notice_module=uke_axion_init_notice
-run_soong "$build_root/init.log" --make-mode -j"$jobs" "$module" "$notice_module"
+if [[ ${6:-} == --graphics-only ]]; then
+    jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null
+    modules=(android.hardware.composer.hwc3-service.drm android.hardware.graphics.allocator-service.minigbm
+             drm_hwcomposer_atom_reporter libminigbm_gralloc libminigbm_gralloc4_utils mapper.minigbm gralloc.minigbm)
+    run_soong "$build_root/graphics.log" --make-mode -j"$jobs" "${modules[@]}"
+else
+    notice_module=uke_axion_init_notice
+    run_soong "$build_root/init.log" --make-mode -j"$jobs" "$module" "$notice_module"
+fi
 "${build_environment[@]}" bash build/soong/soong_ui.bash --dumpvar-mode --abs PRODUCT_OUT \
     > "$build_root/product-out" 2> "$build_root/product-out.log"
 product_out=$(<"$build_root/product-out")
-[[ $product_out == "$build_root/out/"* && -d $product_out &&
-   $(realpath -e -- "$product_out/$install_path") == "$product_out/$install_path" ]]
+[[ $product_out == "$build_root/out/"* && -d $product_out && $(realpath -e -- "$product_out") == "$product_out" ]]
+if [[ ${6:-} == --graphics-only ]]; then
+    bash "$here/collect-uke-graphics-build.sh" "$checkout" "$product_out" "$build_root/resolved-manifest.xml" \
+        "$build_root/graphics-product" "$output"
+    exit 0
+fi
+[[ $(realpath -e -- "$product_out/$install_path") == "$product_out/$install_path" ]]
 notice_dir=$build_root/out/soong/.intermediates/system/core/init/$notice_module
 find "$notice_dir" -type f -name NOTICE.axion-init -print0 > "$build_root/notice-outputs"
 mapfile -d '' -t notices < "$build_root/notice-outputs"
