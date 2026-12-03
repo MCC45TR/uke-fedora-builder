@@ -112,6 +112,9 @@ skip_if_unavailable=False
 REPO
 packages=()
 mapfile -t packages < <(jq -er '.packages[]' "$policy")
+if [[ $recoveryctl_record != null ]]; then
+    packages+=(f2fs-tools)
+fi
 kernel_rpms=()
 components=$(cohort_kernel_components /job/artifacts/kernel/packages.tsv "$family" "$evr")
 while IFS= read -r component; do
@@ -220,6 +223,15 @@ if [[ $recoveryctl_record != null ]]; then
         awk -F '\t' -v path="$recoveryctl_path" '$1==path {print $2; ++matches} END {exit matches!=1}')
     [[ $recoveryctl_payload_sha =~ ^[a-f0-9]{64}$ ]]
     printf '%s  %s\n' "$recoveryctl_payload_sha" "$root$recoveryctl_path" | sha256sum -c --strict --quiet
+    f2fs_tools=(/usr/bin/mkfs.f2fs /usr/bin/fsck.f2fs)
+    rpm --root "$root" -q --qf '[%{FILENAMES}\t%{FILEDIGESTS}\n]' f2fs-tools > "$work/f2fs-tool-digests"
+    for path in "${f2fs_tools[@]}"; do
+        [[ -f $root$path && -x $root$path && ! -L $root$path ]]
+        readelf -hW "$root$path" | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64$'
+        digest=$(awk -F '\t' -v path="$path" '$1==path {print $2; ++matches} END {exit matches!=1}' "$work/f2fs-tool-digests")
+        [[ $digest =~ ^[a-f0-9]{64}$ ]]
+        printf '%s  %s\n' "$digest" "$root$path" | sha256sum -c --strict --quiet
+    done
 fi
 # Remove only this fresh root's assembly cache/logs; keep normal RPM ownership.
 for path in "$root/var/cache" "$root/var/log"; do find "$path" -mindepth 1 -depth -delete; done
@@ -254,6 +266,10 @@ cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 if [[ $recoveryctl_record != null ]]; then
     debugfs -R "dump $recoveryctl_path $work/readback-recoveryctl" "$image" >/dev/null 2>&1
     cmp "$root$recoveryctl_path" "$work/readback-recoveryctl"
+    for path in "${f2fs_tools[@]}"; do
+        debugfs -R "dump $path $work/readback-${path##*/}" "$image" >/dev/null 2>&1
+        cmp "$root$path" "$work/readback-${path##*/}"
+    done
     debugfs -R "dump /etc/modules-load.d/40-uke-usb-observation.conf $work/readback-usb-observation" "$image" >/dev/null 2>&1
     printf 'libcomposite\n' | cmp - "$work/readback-usb-observation"
 fi
