@@ -127,6 +127,12 @@ space and inode budget and stops its own Repo command at the reserve or
 deadline. Use `--metadata-only` to initialize the manifest without
 syncing projects.
 
+The RPM uses `--batch-storage` to retrieve the same complete pinned
+checkout in batches. This option removes duplicate cached large Git blobs
+from eligible private object stores after checking their retained files
+against the pinned Git tree. The source files, project identities and
+worker reserve are kept for the offline build.
+
 Run `verify-uke-init-platform.sh CHECKOUT LOCK_XML LOCK_SHA256 NEW_MANIFEST`
 before applying source or toolchain changes. Use the manifest hash in
 `uke-2.9-20261123/init-source.json` and the pinned upstream Repo v2.67
