@@ -16,7 +16,7 @@ profile=$here/uke-2.9-20261123
 pins=$profile/init-platform-lock.xml
 sources=$profile/init-arm64-host.tsv
 
-for project in build/make build/soong prebuilts/misc prebuilts/rust; do
+for project in build/make build/soong prebuilts/misc prebuilts/rust packages/apps/Etar; do
     commit=$(xmllint --nonet --xpath "string(/manifest/project[@path='$project']/@revision)" "$pins")
     [[ $commit =~ ^[a-f0-9]{40}$ && -d $source_root/$project ]]
     [[ $(git -C "$source_root/$project" rev-parse --show-toplevel) == "$source_root/$project" ]]
@@ -31,7 +31,7 @@ trap 'find "$work" -depth -delete' EXIT
 result=$work/result
 mkdir -- "$result"
 while IFS=$'\t' read -r before after file; do
-    [[ $file =~ ^(build/(make|soong)|prebuilts/(misc|rust))/([A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+$ &&
+    [[ $file =~ ^(build/(make|soong)|prebuilts/(misc|rust)|packages/apps/Etar)/([A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+$ &&
        $after =~ ^[a-f0-9]{64}$ && ( $before =~ ^[a-f0-9]{64}$ || $before == - ) ]]
     mkdir -p -- "$result/${file%/*}"
     if [[ $before == - ]]; then
@@ -47,7 +47,7 @@ patch --batch --forward --fuzz=0 -d "$result" -p1 -i "$profile/init-arm64-host.p
 (
     cd -- "$result"
     sha256sum --check --strict --quiet "$work/expected"
-    find build prebuilts -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+    find build prebuilts packages -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
     cmp -- "$work/expected" SHA256SUMS
 )
 mv -T --no-clobber -- "$result" "$output"

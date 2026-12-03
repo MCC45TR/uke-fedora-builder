@@ -180,3 +180,8 @@
 @@ -170,0 +174,2 @@
 +		} else if ctx.Config().BuildOS == android.LinuxMusl && ctx.Config().BuildArch == android.Arm64 {
 +			archTriple = "aarch64-unknown-linux-musl"
+--- a/packages/apps/Etar/app/src/test/Android.bp
++++ b/packages/apps/Etar/app/src/test/Android.bp
+@@ -2 +2 @@
+-    name: "CalendarTests",
++    name: "EtarTests",
