@@ -7,7 +7,7 @@
 #include <utility>
 
 namespace uke::protected_boot {
-enum class MetadataDomain { protected_cohort, axion_rescue, fedora_rescue };
+enum class MetadataDomain { protected_cohort, axion_rescue, fedora_rescue, fedora_usb_rescue };
 std::string_view metadata_domain_prefix(MetadataDomain domain);
 
 // Untrusted regular-file snapshot for inspection frontends only. Same strict

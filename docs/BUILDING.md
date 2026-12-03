@@ -56,3 +56,13 @@ and enrolls it with the `UKE-AXION-RESCUE-v1` signature domain and
 `axion-uke-rescue-v1` layout. The entry uses `/usr/lib/uke-axion-rescue`
 and the AxionOS-aware mapper. Use that entry in the independent rescue
 image for this installation profile.
+
+For removable recovery, pass `--fedora-usb-rescue` and provide the
+raw dm-verity container as `CARRIER_RAW`. The signed manifest uses
+the `UKE-FEDORA-USB-RESCUE-v1` signature domain and the
+`fedora-standalone-usb-rescue-v1` layout. It identifies the
+container length, verity parameters, and complete container digest.
+The producer measures the regular container directly and seals
+the boot entry to those values. The running entry maps the
+authenticated container from sector zero on a unique USB disk.
+Use the removable console profile inside the Fedora filesystem.

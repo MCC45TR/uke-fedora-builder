@@ -23,15 +23,19 @@ namespace {
 using namespace uke::protected_boot;
 #ifdef UKE_FEDORA_RESCUE_INIT
 constexpr std::string_view enrollment_dir = "/usr/lib/uke-fedora-rescue/";
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+constexpr auto metadata_domain = MetadataDomain::fedora_usb_rescue;
+constexpr auto validate_manifest = validate_fedora_usb_rescue_manifest;
+constexpr auto mount_rescue = mount_fedora_rescue_usb;
+#else
 constexpr auto metadata_domain = MetadataDomain::fedora_rescue;
-#ifndef UKE_FEDORA_USB_RESCUE_INIT
 constexpr auto mount_rescue = mount_fedora_rescue;
-#endif
-constexpr auto rejection = "UKE_FEDORA_RESCUE_REJECTED";
-constexpr auto context_mismatch = "Fedora rescue requires matching PID 1 kernel context";
 auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
     return validate_fedora_rescue_manifest(bytes, kernel);
 }
+#endif
+constexpr auto rejection = "UKE_FEDORA_RESCUE_REJECTED";
+constexpr auto context_mismatch = "Fedora rescue requires matching PID 1 kernel context";
 #else
 constexpr std::string_view enrollment_dir = "/usr/lib/uke-axion-rescue/";
 constexpr auto metadata_domain = MetadataDomain::axion_rescue;
@@ -187,7 +191,7 @@ int main(int argc, char**) {
         mounts.prepare();
         load_modules();
 #ifdef UKE_FEDORA_USB_RESCUE_INIT
-        auto rescue = mount_fedora_rescue_usb(proof);
+        auto rescue = mount_rescue(proof);
 #else
         const auto physical = wait_for_storage();
         auto rescue = mount_rescue(physical, proof);

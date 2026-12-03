@@ -285,6 +285,21 @@ ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&
     if (result.extent() != observed) refuse();
     return result;
 }
+
+ValidatedFedoraUsbRescue::ValidatedFedoraUsbRescue(uint64_t container_bytes, RescueVerityParameters verity)
+    : container_bytes_(container_bytes), verity_(std::move(verity)) {}
+
+ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                            const ImmutableKernelContext& expected) {
+    const auto root = parse(verified, MetadataDomain::fedora_usb_rescue);
+    keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
+                "layout", "container_bytes", "verity"});
+    match_kernel_context(root, expected);
+    const uint64_t bytes = number(root.at("container_bytes"));
+    if (text(root.at("layout"), 32) != "fedora-standalone-usb-rescue-v1" ||
+        !bytes || bytes > max_storage || bytes % block) refuse();
+    return {bytes, verity_parameters(root.at("verity"), bytes)};
+}
 }
 
 #ifdef UKE_COHORT_MANIFEST_CLI
@@ -292,7 +307,8 @@ ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&
 int main(int argc, char** argv) {
     const bool axion_rescue = argc == 13 && std::string_view(argv[1]) == "--axion-rescue";
     const bool fedora_rescue = argc == 13 && std::string_view(argv[1]) == "--fedora-rescue";
-    if (!axion_rescue && !fedora_rescue && argc != 17) return 2;
+    const bool fedora_usb_rescue = argc == 10 && std::string_view(argv[1]) == "--fedora-usb-rescue";
+    if (!axion_rescue && !fedora_rescue && !fedora_usb_rescue && argc != 17) return 2;
     try {
         auto number = [](const char* input) {
             std::string_view value(input);
@@ -303,6 +319,19 @@ int main(int argc, char** argv) {
             if (conversion.ec != std::errc{} || conversion.ptr != value.data() + value.size()) throw std::runtime_error("number");
             return result;
         };
+        if (fedora_usb_rescue) {
+            using namespace uke::protected_boot;
+            const ImmutableKernelContext expected{argv[6], argv[7], argv[8]};
+            const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
+                                                          MetadataDomain::fedora_usb_rescue);
+            const auto result = validate_fedora_usb_rescue_manifest(verified, expected);
+            if (result.container_bytes() != number(argv[9])) throw std::runtime_error("container size");
+            const nlohmann::json output{
+                {"signature_verified", true}, {"container_bytes", result.container_bytes()},
+                {"container_sha256", result.verity().container_sha256}, {"mapping_created", false}};
+            std::cout << output.dump() << '\n';
+            return 0;
+        }
         if (axion_rescue || fedora_rescue) {
             using namespace uke::protected_boot;
             const ImmutableKernelContext expected{argv[6], argv[7], argv[8]};

@@ -412,8 +412,8 @@ MappedAxionRescue map_fedora_rescue(const PhysicalBootDevices& physical, const V
     return MappedAxionRescue(detail::map_rescue<MappedAxionRescue::State>(physical, proof, inspect_fedora_rescue_extent));
 }
 
-MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
-    const auto sectors = proof.extent().sectors;
+MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraUsbRescue& proof) {
+    const auto sectors = proof.container_bytes() / detail::sector_bytes;
     using Clock = std::chrono::steady_clock;
     const auto deadline = Clock::now() + std::chrono::seconds(20);
     auto disk = detail::read_usb_disk(sectors);
@@ -457,7 +457,7 @@ MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices& physical, cons
     return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue(physical, proof)));
 }
 
-MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
+MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraUsbRescue& proof) {
     detail::require(getpid() == 1, "Fedora USB rescue mount requires PID 1");
     return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue_usb(proof), "usb-console\n"));
 }

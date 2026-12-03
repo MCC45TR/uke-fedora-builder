@@ -98,4 +98,18 @@ ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&
 ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
                                                      const ImmutableKernelContext& expected,
                                                      const ObservedFedoraRescueExtent& observed);
+
+class ValidatedFedoraUsbRescue {
+public:
+    uint64_t container_bytes() const noexcept { return container_bytes_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedFedoraUsbRescue(uint64_t container_bytes, RescueVerityParameters verity);
+    const uint64_t container_bytes_;
+    const RescueVerityParameters verity_;
+    friend ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&);
+};
+ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                            const ImmutableKernelContext& expected);
 }

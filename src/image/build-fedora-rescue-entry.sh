@@ -9,9 +9,12 @@ entry=uke-fedora-rescue
 init_name=uke-fedora-rescue-init
 enrollment_mode=(--fedora-rescue)
 init_profile=(-DUKE_FEDORA_RESCUE_INIT)
+usb_media=false
 if [[ ${1:-} == --fedora-usb-rescue ]]; then
     shift
+    usb_media=true
     init_name=uke-fedora-usb-rescue-init
+    enrollment_mode=(--fedora-usb-rescue)
     init_profile+=(-DUKE_FEDORA_USB_RESCUE_INIT)
 elif [[ ${1:-} == --axion-rescue ]]; then
     shift
@@ -42,6 +45,13 @@ cxx=${CXX:-g++}
 
 if [[ $entry == uke-axion-rescue ]]; then
     bash "$source_dir/inspect-axion-rescue-layout.sh" --image "$carrier" "$rescue_bytes" > "$work/layout.json"
+elif [[ $usb_media == true ]]; then
+    [[ $rescue_bytes =~ ^[1-9][0-9]{0,12}$ && $(stat -c '%s' -- "$carrier") == "$rescue_bytes" ]]
+    ((rescue_bytes <= 2199023255552 && rescue_bytes % 4096 == 0))
+    actual=$(sha256sum < "$carrier")
+    jq -n --argjson bytes "$rescue_bytes" --arg sha256 "${actual%% *}" '
+        {schema_version:1,layout:"fedora-standalone-usb-rescue-v1",container_bytes:$bytes,container_sha256:$sha256}
+    ' > "$work/layout.json"
 else
     "$cxx" "${compile_flags[@]}" -DUKE_FEDORA_RESCUE_LAYOUT_CLI \
         "$source_dir/axion-rescue-layout.cpp" -o "$work/read-layout" "${link_flags[@]}"
@@ -61,12 +71,15 @@ readelf -hW "$work/$init_name" | awk '
 '
 bash "$source_dir/stage-axion-rescue-enrollment.sh" "${enrollment_mode[@]}" \
     "$work/check-enrollment" "$signed_input" "$work/layout.json" "$4" "$5" "$6" "$7" "$work/result"
-read -r start sectors < <(jq -er '.mapping | [.start_sector, .sectors] | @tsv' "$work/layout.json")
 enrolled=$work/result/usr/lib/$entry
-expected=$(tail -n +2 -- "$enrolled/manifest.bytes" | jq -er '.verity.container_sha256')
-actual=$(dd if="$carrier" bs=1M iflag=skip_bytes,count_bytes,fullblock \
-    skip="$((start * 512))" count="$((sectors * 512))" status=none | sha256sum)
-[[ ${actual%% *} == "$expected" && $(stat -c '%d %i %s %y %z' -- "$carrier") == "$carrier_state" ]]
+if [[ $usb_media == false ]]; then
+    read -r start sectors < <(jq -er '.mapping | [.start_sector, .sectors] | @tsv' "$work/layout.json")
+    expected=$(tail -n +2 -- "$enrolled/manifest.bytes" | jq -er '.verity.container_sha256')
+    actual=$(dd if="$carrier" bs=1M iflag=skip_bytes,count_bytes,fullblock \
+        skip="$((start * 512))" count="$((sectors * 512))" status=none | sha256sum)
+    [[ ${actual%% *} == "$expected" ]]
+fi
+[[ $(stat -c '%d %i %s %y %z' -- "$carrier") == "$carrier_state" ]]
 install -Dm0755 -- "$work/$init_name" "$work/result/usr/libexec/$init_name"
 chmod 0755 "$work/result/usr/libexec"
 ln -s "usr/libexec/$init_name" "$work/result/init"
