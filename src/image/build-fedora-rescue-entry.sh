@@ -6,14 +6,17 @@ export LC_ALL=C
 umask 077
 
 entry=uke-fedora-rescue
+init_name=uke-fedora-rescue-init
 enrollment_mode=(--fedora-rescue)
 init_profile=(-DUKE_FEDORA_RESCUE_INIT)
 if [[ ${1:-} == --fedora-usb-rescue ]]; then
     shift
+    init_name=uke-fedora-usb-rescue-init
     init_profile+=(-DUKE_FEDORA_USB_RESCUE_INIT)
 elif [[ ${1:-} == --axion-rescue ]]; then
     shift
     entry=uke-axion-rescue
+    init_name=uke-axion-rescue-init
     enrollment_mode=()
     init_profile=()
 fi
@@ -48,9 +51,9 @@ fi
     "$source_dir/"protected-cohort-{auth,manifest}.cpp -o "$work/check-enrollment" "${link_flags[@]}" -lcrypto
 "$cxx" "${compile_flags[@]}" "${init_profile[@]}" -ffunction-sections -fdata-sections \
     "$source_dir/"axion-rescue-{init,layout,mapper}.cpp "$source_dir/"protected-{cohort-auth,cohort-manifest,physical-cohort}.cpp \
-    -o "$work/$entry-init" "${link_flags[@]}" -Wl,--gc-sections -ldevmapper -lcrypto -lsystemd
+    -o "$work/$init_name" "${link_flags[@]}" -Wl,--gc-sections -ldevmapper -lcrypto -lsystemd
 
-readelf -hW "$work/$entry-init" | awk '
+readelf -hW "$work/$init_name" | awk '
     $1 == "Class:" && $2 == "ELF64" { class_ok = 1 }
     $1 == "Data:" && /little endian$/ { data_ok = 1 }
     $1 == "Machine:" && $2 == "AArch64" { machine_ok = 1 }
@@ -64,12 +67,12 @@ expected=$(tail -n +2 -- "$enrolled/manifest.bytes" | jq -er '.verity.container_
 actual=$(dd if="$carrier" bs=1M iflag=skip_bytes,count_bytes,fullblock \
     skip="$((start * 512))" count="$((sectors * 512))" status=none | sha256sum)
 [[ ${actual%% *} == "$expected" && $(stat -c '%d %i %s %y %z' -- "$carrier") == "$carrier_state" ]]
-install -Dm0755 -- "$work/$entry-init" "$work/result/usr/libexec/$entry-init"
+install -Dm0755 -- "$work/$init_name" "$work/result/usr/libexec/$init_name"
 chmod 0755 "$work/result/usr/libexec"
-ln -s "usr/libexec/$entry-init" "$work/result/init"
+ln -s "usr/libexec/$init_name" "$work/result/init"
 (
     cd -- "$work/result"
-    sha256sum -- "usr/libexec/$entry-init" "usr/lib/$entry/"{policy,key.pub,manifest.bytes,manifest.sig}
+    sha256sum -- "usr/libexec/$init_name" "usr/lib/$entry/"{policy,key.pub,manifest.bytes,manifest.sig}
 ) > "$work/result/SHA256SUMS"
 chmod 0444 "$work/result/SHA256SUMS"
 mv -T --no-clobber "$work/result" "$output"
