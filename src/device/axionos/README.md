@@ -43,6 +43,16 @@ capacity and two-root FEC geometry. Use the output directory as the
 logical-images input to `boot/image/prepare-axion-unified-vbmeta.sh` in the
 Senemos kernel repository.
 
+## Optional native firmware staging
+
+For a detached host overlay, use `stage-uke-qtee-policy.sh AXION_MOUNT_TREE
+NEW_OUTPUT --native-firmware ADMITTED_ZAP`. The mount tree includes the four
+firmware files from the pinned OTA listed in `native-firmware-lock.json`.
+Supply the locally admitted ZAP named in that lock as a regular file.
+The overlay contains five verified aliases under `vendor/firmware/uke-native`
+and matching per-file SELinux labels. Runtime firmware lookup and late module
+activation are separate integration steps.
+
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched

@@ -4,10 +4,18 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ $# == 2 ]] || {
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT\n' "${0##*/}" >&2
+if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP]\n' "${0##*/}" >&2
     exit 64
-}
+fi
+native_zap=
+if (( $# == 4 )); then
+    [[ -f $4 && ! -L $4 ]] || {
+        printf 'The admitted ZAP must be a regular file\n' >&2
+        exit 1
+    }
+    native_zap=$(realpath -e -- "$4")
+fi
 stock=$(realpath -e -- "$1")
 output=$(realpath -m -- "$2")
 [[ -d $stock && ! -e $output && ! -L $output ]]
@@ -19,7 +27,8 @@ trap 'find "$work" -depth -delete' EXIT
 
 version=$(jq -er '.policy_version' "$lock")
 mapping=$(jq -er '.mapping_version' "$lock")
-[[ $(jq -er '.ota_sha256' "$lock") == "$(jq -er '.ota_sha256' "$profile/qtee-lock.json")" ]]
+ota=$(jq -er '.ota_sha256' "$lock")
+[[ $ota == "$(jq -er '.ota_sha256' "$profile/qtee-lock.json")" ]]
 jq -er '.stock_files | to_entries[] | [.key,.value] | @tsv' "$lock" > "$work/inputs"
 while IFS=$'\t' read -r path digest; do
     [[ -f $stock/$path && $(realpath -e -- "$stock/$path") == "$stock/$path" ]]
@@ -46,15 +55,53 @@ done
 
 result=$work/result
 mkdir -p "$result/$vendor/selinux" "$result/$odm"
+firmware_files=()
+if [[ -n $native_zap ]]; then
+    firmware_lock=$profile/native-firmware-lock.json
+    jq -er --arg ota "$ota" '
+        select(.schema_version == 1 and .ota_sha256 == $ota and (.files | length == 5)) |
+        .files[] | [.source, .target, .bytes, .sha256] | @tsv
+    ' "$firmware_lock" > "$work/firmware-inputs"
+    while IFS=$'\t' read -r source target bytes digest; do
+        [[ $target =~ ^qcom/(gen71100_(gmu\.bin|sqe\.fw|zap\.mbn)|uke/touch/(csot|tm)/normal\.bin)$ &&
+            $bytes =~ ^[1-9][0-9]*$ && $digest =~ ^[a-f0-9]{64}$ ]]
+        if [[ $target == qcom/gen71100_zap.mbn ]]; then
+            [[ $source == admitted-zap ]]
+            input=$native_zap
+        else
+            [[ $source =~ ^(vendor|odm)/firmware/[a-z0-9_]+\.[a-z0-9]+$ ]]
+            input=$stock/$source
+            [[ -f $input && $(realpath -e -- "$input") == "$input" ]]
+        fi
+        destination=vendor/firmware/uke-native/$target
+        [[ ! -e $result/$destination ]]
+        mkdir -p -- "$result/${destination%/*}"
+        install -m 0644 -- "$input" "$result/$destination"
+        if [[ $(stat -c %s -- "$result/$destination") != "$bytes" ]] ||
+            ! printf '%s  %s\n' "$digest" "$result/$destination" | sha256sum --check --strict --status; then
+            printf 'AxionOS native firmware input mismatch for %s\n' "$target" >&2
+            exit 1
+        fi
+        firmware_files+=("$destination")
+    done < "$work/firmware-inputs"
+    [[ ${#firmware_files[@]} == 5 ]]
+fi
 {
     cat "$stock/$vendor/selinux/vendor_sepolicy.cil"
     printf '\n'
     cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$profile/qtee-gatekeeper.cil"
+    if [[ -n $native_zap ]]; then
+        printf '\n'
+        cat "$profile/native-firmware.cil"
+    fi
 } > "$result/$vendor/selinux/vendor_sepolicy.cil"
 {
     cat "$stock/$vendor/selinux/vendor_file_contexts"
     # The pinned policy already grants the QTI services access to tee_device.
     printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
+    for file in "${firmware_files[@]}"; do
+        printf '^/%s$ -- u:object_r:vendor_uke_native_firmware_file:s0\n' "${file//./[.]}"
+    done
 } > "$result/$vendor/selinux/vendor_file_contexts"
 {
     cat "$stock/$vendor/ueventd.rc"
@@ -77,7 +124,7 @@ secilc -m -M true -G -c "$version" -o "$result/$odm/precompiled_sepolicy" -f /de
 chmod 0644 "$result/$vendor/ueventd.rc" "$result/$vendor/selinux/"* "$result/$odm/precompiled_sepolicy"
 (
     cd "$result"
-    sha256sum "$odm/precompiled_sepolicy" "$vendor/selinux/"* "$vendor/ueventd.rc" > SHA256SUMS
+    sha256sum "$odm/precompiled_sepolicy" "$vendor/selinux/"* "$vendor/ueventd.rc" "${firmware_files[@]}" > SHA256SUMS
 )
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]
