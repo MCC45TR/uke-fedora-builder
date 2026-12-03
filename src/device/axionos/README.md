@@ -84,6 +84,12 @@ The product image retains its partition size and verity geometry. The
 unsigned footer and `lab-adb-product.json` identify the exact image for
 subsequent private AVB pairing.
 
+Pass `--lab-adb-product PRODUCT_DIR RECEIPT_SHA256` before the regular
+arguments to the kernel repository's `prepare-axion-unified-vbmeta.sh`.
+The system companion must match the common boot input. The receipt digest
+is the SHA-256 of `lab-adb-product.json`. Keep this exact `product.img`
+with the new `vbmeta_system.img` and their AVB receipt.
+
 The companion adds the key only. USB debugging still uses the device's
 developer setting and stock USB gadget path. Use this companion with
 disposable test data and confirm that the approved host is accepted and a
