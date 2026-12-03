@@ -44,6 +44,30 @@ public_plasma_setup_cdc() {
     return 0
 }
 
+public_plasma_setup_keyboard() {
+    local root=$1 directory rule file
+    [[ -d $root && ! -L $root ]] || return 1
+    root=$(realpath -e "$root") || return
+    [[ $root != / && ! -e $root/etc/plasma-setup-done && ! -L $root/etc/plasma-setup-done ]] || return 1
+    [[ -f $root/usr/lib/tmpfiles.d/plasma-setup-tmpfiles.conf &&
+       -f $root/usr/share/applications/org.kde.plasma.keyboard.desktop &&
+       -x $root/usr/bin/plasma-keyboard ]] || { echo 'First-setup keyboard: Fedora Plasma Setup or Plasma Keyboard is missing.' >&2; return 1; }
+
+    for directory in etc etc/tmpfiles.d; do
+        [[ ! -L $root/$directory && ( ! -e $root/$directory || -d $root/$directory ) ]] || return 1
+    done
+    file=$root/etc/tmpfiles.d/uke-plasma-setup-keyboard.conf
+    # Fedora's earlier plasma-setup-tmpfiles.conf prepares this volatile home.
+    # KWin's AnyInput (2) shows the keyboard on text focus, including pointer input.
+    rule='f /run/plasma-setup/.config/kwinrc 0600 plasma-setup plasma-setup - [Wayland]\nInputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop\nVirtualKeyboardMode=2\n'
+    if [[ -e $file || -L $file ]]; then
+        [[ -f $file && ! -L $file ]] && printf '%s\n' "$rule" | cmp -s - "$file"
+        return
+    fi
+    mkdir -p "$root/etc/tmpfiles.d" || return
+    (umask 022; set -o noclobber; printf '%s\n' "$rule" > "$file")
+}
+
 public_desktop_setup() {
     local root=$1 desktop=$2 receipt=$3 unit
     [[ $(id -u) == 0 && -d $root && ! -L $root && $root != / ]] || return 1
@@ -53,7 +77,7 @@ public_desktop_setup() {
             printf '{"account_setup":"deferred-to-desktop","credentials_included":false}\n' > "$receipt"
             return;;
         kde|plasma-mobile|nextkde)
-            rpm --root "$root" -q plasma-setup plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
+            rpm --root "$root" -q plasma-setup plasma-keyboard plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
             rpm --root "$root" -ql kio-admin > /job/artifacts/kio-admin-files.txt
             grep -E '/kio/.*admin.*\.so$' /job/artifacts/kio-admin-files.txt
             grep -E '/polkit-1/actions/.*kio.*admin.*\.policy$' /job/artifacts/kio-admin-files.txt
@@ -63,6 +87,7 @@ public_desktop_setup() {
             public_plasma_setup_cdc "$root" || return
             chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
             chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
+            public_plasma_setup_keyboard "$root" || return
             systemctl --root="$root" enable plasma-setup.service plasmalogin.service
             if [[ $desktop == nextkde ]]; then
                 rpm --root "$root" -q nextkde quickshell >/dev/null
@@ -80,7 +105,7 @@ OnlyShowIn=KDE;
 X-KDE-autostart-phase=2
 AUTOSTART
             fi
-            printf '{"account_setup":"plasma-setup","credentials_included":false,"temporary_setup_cdc":true,"setup_cdc_commands":["help","status","logs","reboot bootloader"],"setup_cdc_saved_policy_changed":false,"setup_cdc_physical_boot_tested":false}\n' > "$receipt";;
+            printf '{"account_setup":"plasma-setup","credentials_included":false,"first_setup_virtual_keyboard":"plasma-keyboard-on-text-focus","temporary_setup_cdc":true,"setup_cdc_commands":["help","status","logs","reboot bootloader"],"setup_cdc_saved_policy_changed":false,"setup_cdc_physical_boot_tested":false}\n' > "$receipt";;
         gnome)
             rpm --root "$root" -q gdm gnome-initial-setup gnome-shell >/dev/null
             mkdir -p "$root/etc/gdm"
