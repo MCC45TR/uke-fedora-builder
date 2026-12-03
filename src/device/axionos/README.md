@@ -53,6 +53,12 @@ The overlay contains five verified aliases under `vendor/firmware/uke-native`
 and matching per-file SELinux labels. Runtime firmware lookup and late module
 activation are separate integration steps.
 
+`stage-uke-touch-input.sh STOCK_ODM_IMAGE NEW_OUTPUT` verifies the pinned
+ODM image and stages its stock IDC and key layout under the Senemos
+`Xiaomi_Pad_7_Touchscreen` name. The output includes the donor paths for
+preserving the file labels during image assembly. The driver's device tree
+supplies the touchscreen position transform.
+
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched
