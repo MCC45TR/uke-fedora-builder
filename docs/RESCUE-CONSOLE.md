@@ -84,3 +84,8 @@ enrollment flow. The image binding covers the full rescue filesystem and
 the enrollment verifier. The composer verifies the locked immutable root
 account, the local console profile and the absence of gadget activation
 when reading the filesystem back.
+
+Start with the enrolled rescue drive as the sole USB storage device.
+Keep it connected while the rescue system runs. Attach the separate
+backup drive after the Fedora maintenance prompt appears. The native
+entry refuses multiple sufficiently large USB disks during selection.
