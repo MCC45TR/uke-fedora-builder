@@ -71,6 +71,10 @@ if [[ $profile == usb-console ]]; then
     (umask 0377; set -o noclobber; printf '%s\n' "$operator_hash" > "$hash_file")
     unset operator_hash
     install -m0644 "$here/40-uke-usb-console.conf" "$root/etc/systemd/system/rescue.service.d/"
+    if [[ -x $root/usr/bin/uke-recoveryctl ]]; then
+        mkdir -p -- "$root/etc/modules-load.d"
+        printf 'libcomposite\n' > "$root/etc/modules-load.d/40-uke-usb-observation.conf"
+    fi
 else
     mkdir -p "$root/etc/modprobe.d" "$root/etc/systemd/system/rescue.target.wants"
     install -m644 "$here/40-uke-rescue-serial.conf" "$root/etc/modprobe.d/"

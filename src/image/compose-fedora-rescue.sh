@@ -188,6 +188,7 @@ if [[ $recoveryctl_record != null ]]; then
     recoveryctl_path=/usr/bin/uke-recoveryctl
     [[ -f $root$recoveryctl_path && -x $root$recoveryctl_path && ! -L $root$recoveryctl_path ]]
     readelf -hW "$root$recoveryctl_path" | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64$'
+    modprobe --dirname "$root" --set-version "$release" --show-depends libcomposite > "$out/recoveryctl-usb-observation.txt"
     recoveryctl_payload_sha=$(rpm -qp --qf '[%{FILENAMES}\t%{FILEDIGESTS}\n]' "$recoveryctl_rpm" |
         awk -F '\t' -v path="$recoveryctl_path" '$1==path {print $2; ++matches} END {exit matches!=1}')
     [[ $recoveryctl_payload_sha =~ ^[a-f0-9]{64}$ ]]
@@ -226,6 +227,8 @@ cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 if [[ $recoveryctl_record != null ]]; then
     debugfs -R "dump $recoveryctl_path $work/readback-recoveryctl" "$image" >/dev/null 2>&1
     cmp "$root$recoveryctl_path" "$work/readback-recoveryctl"
+    debugfs -R "dump /etc/modules-load.d/40-uke-usb-observation.conf $work/readback-usb-observation" "$image" >/dev/null 2>&1
+    printf 'libcomposite\n' | cmp - "$work/readback-usb-observation"
 fi
 cp "$info" "$out/kernel-info.json"
 sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout}.sh \

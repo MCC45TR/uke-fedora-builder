@@ -75,3 +75,6 @@ exact package version and release and `sha256` to the published digest.
 The producer verifies the COPR signature and the executable's RPM
 digest, then reads the executable back through the ext4 image. The
 composition record identifies the installed package.
+This profile loads the kernel configfs USB observer before the
+maintenance console. The storage tool can then enumerate gadget
+exports while the removable disk remains on the USB host path.
