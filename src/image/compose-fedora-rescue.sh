@@ -51,6 +51,9 @@ trap cleanup EXIT
 # shellcheck source=../public/repository-tools.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/repository-tools.sh"
+# shellcheck source=../public/cohort.sh
+# shellcheck disable=SC1091
+source "$repo/src/public/cohort.sh"
 bash "$repo/src/public/repository-kernel.sh"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e '.kernel_profile=="unstable" and .kernel_rpm_signature=="verified COPR signature" and
@@ -64,6 +67,25 @@ fedora_key=$repo/configs/keys/fedora-46.asc
 mkdir "$work/repos" "$work/keydb-fedora" "$work/keydb-uke"
 rpmkeys --dbpath "$work/keydb-fedora" --import "$fedora_key"
 rpmkeys --dbpath "$work/keydb-uke" --import /cache/uke-linux-unstable.asc
+recoveryctl_rpms=()
+recoveryctl_record=null
+if jq -e 'has("recoveryctl_rpm")' /job/request.json >/dev/null; then
+    [[ $installed_root_profile == usb-console ]] || fail 'the recovery CLI is only used in the standalone USB profile'
+    recoveryctl_record=$(jq -cer '
+        .recoveryctl_rpm | select(keys == ["evr","sha256"]) |
+        select(.evr | test("^[1-9][0-9]*[.][0-9]+[.][0-9]+-1[.]fc46$")) |
+        select(.sha256 | test("^[0-9a-f]{64}$"))
+    ' /job/request.json)
+    recoveryctl_evr=$(jq -er .evr <<< "$recoveryctl_record")
+    recoveryctl_sha=$(jq -er .sha256 <<< "$recoveryctl_record")
+    recoveryctl_rpm=/job/uke-recoveryctl.rpm
+    [[ -f $recoveryctl_rpm && ! -L $recoveryctl_rpm ]]
+    printf '%s  %s\n' "$recoveryctl_sha" "$recoveryctl_rpm" | sha256sum -c --strict --quiet
+    recoveryctl_metadata=$(rpm -qp --qf '%{EPOCHNUM} %{NAME} %{VERSION}-%{RELEASE} %{ARCH}' "$recoveryctl_rpm")
+    [[ $recoveryctl_metadata == "0 uke-recoveryctl $recoveryctl_evr aarch64" ]]
+    rpmkeys --dbpath "$work/keydb-uke" --checksig "$recoveryctl_rpm" | grep -F 'signatures OK' >/dev/null
+    recoveryctl_rpms+=("$recoveryctl_rpm")
+fi
 cat > "$work/repos/rescue.repo" <<REPO
 [rescue-fedora]
 name=Original Fedora Rawhide rescue inputs
@@ -84,18 +106,24 @@ REPO
 packages=()
 mapfile -t packages < <(jq -er '.packages[]' "$policy")
 kernel_rpms=()
-for component in core modules dtbs; do kernel_rpms+=("/job/artifacts/kernel/$family-$component-$evr.aarch64.rpm"); done
+components=$(cohort_kernel_components /job/artifacts/kernel/packages.tsv "$family" "$evr")
+while IFS= read -r component; do
+    case $component in
+        -core|-modules|-dtbs) kernel_rpms+=("/job/artifacts/kernel/$family$component-$evr.aarch64.rpm");;
+    esac
+done <<< "$components"
+((${#kernel_rpms[@]} == 1 || ${#kernel_rpms[@]} == 3))
 dnf=(dnf5 --use-host-config --installroot="$root" --releasever=rawhide
     --setopt="reposdir=$work/repos" --setopt="cachedir=$work/cache" --setopt=keepcache=True
     --setopt=install_weak_deps=False --setopt=tsflags=nodocs --setopt=installonly_limit=0
     --setopt=optional_metadata_types=filelists --setopt=max_parallel_downloads=3
     --setopt=gpgcheck=True --setopt=localpkg_gpgcheck=True
     --setopt='excludepkgs=python*,pypy*,*-debuginfo,*-debugsource,kernel,kernel-core,kernel-modules*')
-"${dnf[@]}" -y install --downloadonly "${kernel_rpms[@]}" "${packages[@]}" > "$work/download.log" 2>&1
+"${dnf[@]}" -y install --downloadonly "${kernel_rpms[@]}" "${recoveryctl_rpms[@]}" "${packages[@]}" > "$work/download.log" 2>&1
 # Freeze, independently verify and budget the entire solved closure before any
 # RPM scriptlet executes in the new root. No repository drift during replay.
 find "$work/cache" -type f -name '*.rpm' -print0 > "$work/rpms.list"
-rpms=("${kernel_rpms[@]}")
+rpms=("${kernel_rpms[@]}" "${recoveryctl_rpms[@]}")
 while IFS= read -r -d '' rpm_file; do rpms+=("$rpm_file"); done < "$work/rpms.list"
 (( ${#rpms[@]} >= ${#packages[@]} && ${#rpms[@]} <= 256 )) || fail 'unexpected closure size'
 installed_bytes=0
@@ -108,6 +136,11 @@ for archive in "${rpms[@]}"; do
     installed_bytes=$((installed_bytes + size))
     case $name in
         "$family-core"|"$family-modules"|"$family-dtbs"|uke-firmware) keydb=$work/keydb-uke;;
+        uke-recoveryctl)
+            [[ $recoveryctl_record != null && $archive == "$recoveryctl_rpm" ]]
+            printf '%s  %s\n' "$recoveryctl_sha" "$archive" | sha256sum -c --strict --quiet
+            keydb=$work/keydb-uke
+            ;;
         python*|pypy*|kernel*) fail 'forbidden rescue provider';;
         *) [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'; keydb=$work/keydb-fedora;;
     esac
@@ -151,6 +184,15 @@ rpm --root "$root" -qa --qf $'%{NEVRA}\n' | LC_ALL=C sort > "$out/installed-nevr
 cut -f1 "$out/packages.tsv" | LC_ALL=C sort -u > "$work/expected-nevras"
 grep -v '^gpg-pubkey-' "$out/installed-nevras.txt" > "$work/actual-nevras"
 cmp "$work/expected-nevras" "$work/actual-nevras"
+if [[ $recoveryctl_record != null ]]; then
+    recoveryctl_path=/usr/bin/uke-recoveryctl
+    [[ -f $root$recoveryctl_path && -x $root$recoveryctl_path && ! -L $root$recoveryctl_path ]]
+    readelf -hW "$root$recoveryctl_path" | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64$'
+    recoveryctl_payload_sha=$(rpm -qp --qf '[%{FILENAMES}\t%{FILEDIGESTS}\n]' "$recoveryctl_rpm" |
+        awk -F '\t' -v path="$recoveryctl_path" '$1==path {print $2; ++matches} END {exit matches!=1}')
+    [[ $recoveryctl_payload_sha =~ ^[a-f0-9]{64}$ ]]
+    printf '%s  %s\n' "$recoveryctl_payload_sha" "$root$recoveryctl_path" | sha256sum -c --strict --quiet
+fi
 # Remove only this fresh root's assembly cache/logs; keep normal RPM ownership.
 for path in "$root/var/cache" "$root/var/log"; do find "$path" -mindepth 1 -depth -delete; done
 used=$(du -sb "$root" | awk '{print $1}')
@@ -181,6 +223,10 @@ if [[ $installed_root_profile == userdata ]]; then
 fi
 debugfs -R "dump /usr/lib/systemd/systemd $work/readback-systemd" "$image" >/dev/null 2>&1
 cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
+if [[ $recoveryctl_record != null ]]; then
+    debugfs -R "dump $recoveryctl_path $work/readback-recoveryctl" "$image" >/dev/null 2>&1
+    cmp "$root$recoveryctl_path" "$work/readback-recoveryctl"
+fi
 cp "$info" "$out/kernel-info.json"
 sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout}.sh \
     "$repo/src/image/"{rescue-console-login,rescue-admin-policy,select-uke-userdata}.sh \
@@ -190,6 +236,7 @@ sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescu
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
     --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
+    --argjson recoveryctl_rpm "$recoveryctl_record" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
       installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
@@ -197,6 +244,7 @@ jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg 
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,
       root_password_locked:true,automatic_repair:false,source_compiled_here:false,
       firmware_or_gpt_written:false,operating_system_boot_tested:false,physical_ufs_tested:false,
-      secure_boot_qualified:false,encryption_qualified:false}' > "$out/rescue-composition.json"
+      secure_boot_qualified:false,encryption_qualified:false} |
+      if $recoveryctl_rpm == null then . else . + {$recoveryctl_rpm} end' > "$out/rescue-composition.json"
 bash "$repo/scripts/verify-rescue-console.sh" "$image" "$out/rescue-composition.json" "$out/rescue-console-readback.json"
 printf 'Original Fedora rescue filesystem composed; protected boot, authenticated repair and physical acceptance remain open.\n'

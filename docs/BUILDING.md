@@ -66,3 +66,12 @@ The producer measures the regular container directly and seals
 the boot entry to those values. The running entry maps the
 authenticated container from sector zero on a unique USB disk.
 Use the removable console profile inside the Fedora filesystem.
+
+For a removable recovery filesystem with the native backup utility,
+place the repository-verified ARM64 RPM at `/job/uke-recoveryctl.rpm`.
+Use `installed_root_profile` set to `usb-console` and include a
+`recoveryctl_rpm` object in the assembly request. Set `evr` to the
+exact package version and release and `sha256` to the published digest.
+The producer verifies the COPR signature and the executable's RPM
+digest, then reads the executable back through the ext4 image. The
+composition record identifies the installed package.
