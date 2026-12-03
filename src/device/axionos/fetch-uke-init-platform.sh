@@ -6,8 +6,8 @@ export LC_ALL=C
 umask 077
 
 fail() { printf 'AxionOS platform acquisition: %s\n' "$*" >&2; exit 1; }
-[[ $# == 5 || ( $# == 6 && $6 == --metadata-only ) ]] || {
-    printf 'Usage: %s REPO_LAUNCHER NEW_CHECKOUT RESERVE_BYTES RESERVE_INODES MAX_SECONDS [--metadata-only]\n' "${0##*/}" >&2
+[[ $# == 5 || ( $# == 6 && ( $6 == --metadata-only || $6 == --batch-storage ) ) ]] || {
+    printf 'Usage: %s REPO_LAUNCHER NEW_CHECKOUT RESERVE_BYTES RESERVE_INODES MAX_SECONDS [--metadata-only|--batch-storage]\n' "${0##*/}" >&2
     exit 64
 }
 [[ -f $1 && ! -L $1 && ! -e $2 && ! -L $2 && $3 =~ ^[1-9][0-9]{0,14}$ &&
@@ -90,13 +90,15 @@ trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-run_repo() {
+run_bounded() {
+    local action=$1
+    shift
     local remaining=$((deadline - SECONDS)) status=0
     ((remaining > 0)) || fail 'acquisition time budget expired'
-    available "$checkout" || fail 'build reserve reached before starting Repo'
+    available "$checkout" || fail "build reserve reached before starting $action"
     (
         cd -- "$checkout"
-        exec timeout --signal=TERM --kill-after=30s "${remaining}s" "$control/repo" "$@"
+        exec timeout --signal=TERM --kill-after=30s "${remaining}s" "$@"
     ) </dev/null &
     repo_pid=$!
     while kill -0 "$repo_pid" 2>/dev/null; do
@@ -108,9 +110,11 @@ run_repo() {
     done
     wait "$repo_pid" || status=$?
     repo_pid=
-    ((status == 0)) || fail "Repo $1 exited with status $status. The partial checkout was retained"
+    ((status == 0)) || fail "$action exited with status $status. The partial checkout was retained"
     available "$checkout" || fail 'build reserve reached. The checkout was retained'
 }
+
+run_repo() { run_bounded "Repo $1" "$control/repo" "$@"; }
 
 check_origins() {
     local dir=$checkout/.repo
@@ -139,6 +143,52 @@ if [[ ${6:-} == --metadata-only ]]; then
     printf 'Verified the Repo metadata and selected the locked platform in %s\n' "$checkout"
     exit 0
 fi
-run_repo sync --current-branch --no-tags --no-clone-bundle --fail-fast --jobs=2 --no-use-superproject --no-manifest-update
+sync_args=(sync --current-branch --no-tags --no-clone-bundle --fail-fast --jobs=2
+           --no-use-superproject --no-manifest-update)
+if [[ ${6:-} == --batch-storage ]]; then
+    cat > "$control/projects.xsl" <<'XSL'
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <xsl:output method="text"/>
+  <xsl:param name="mode"/>
+  <xsl:template match="/">
+    <xsl:choose><xsl:when test="$mode = 'exports'">
+      <xsl:for-each select="/manifest/project/copyfile | /manifest/project/linkfile">
+        <xsl:value-of select="@dest"/><xsl:text>&#10;</xsl:text>
+      </xsl:for-each>
+    </xsl:when><xsl:otherwise>
+    <xsl:for-each select="/manifest/project">
+      <xsl:choose><xsl:when test="@path"><xsl:value-of select="@path"/></xsl:when>
+        <xsl:otherwise><xsl:value-of select="@name"/></xsl:otherwise></xsl:choose>
+      <xsl:text>&#9;</xsl:text><xsl:value-of select="@name"/>
+      <xsl:text>&#9;</xsl:text><xsl:value-of select="@revision"/><xsl:text>&#10;</xsl:text>
+    </xsl:for-each>
+    </xsl:otherwise></xsl:choose>
+  </xsl:template>
+</xsl:stylesheet>
+XSL
+    inventory=$control/projects.tsv
+    export_destinations=$control/export-destinations
+    xsltproc --nonet --novalid "$control/projects.xsl" "$control/lock.xml" > "$inventory"
+    xsltproc --nonet --novalid --stringparam mode exports \
+        "$control/projects.xsl" "$control/lock.xml" > "$export_destinations"
+    awk -F'\t' 'NF != 3 || $1 !~ /^[A-Za-z0-9_.+-]+(\/[A-Za-z0-9_.+-]+)*$/ ||
+        $2 !~ /^[A-Za-z0-9_.+-]+(\/[A-Za-z0-9_.+-]+)*$/ || $3 !~ /^[0-9a-f]{40}$/ ||
+        seen[$1]++ {exit 1}' "$inventory" || fail 'invalid batch project inventory'
+    mapfile -t projects < <(cut -f1 "$inventory")
+    (("${#projects[@]}" > 0)) || fail 'empty batch project inventory'
+    for ((offset=0; offset<${#projects[@]}; offset+=8)); do
+        batch=("${projects[@]:offset:8}")
+        run_repo "${sync_args[@]}" -- "${batch[@]}"
+        run_bounded 'Git object storage compaction' bash -c '
+            set -e
+            helper=$1; checkout=$2; inventory=$3; exports=$4; reserve=$5
+            shift 5
+            for path; do bash "$helper" "$checkout" "$inventory" "$exports" "$path" "$reserve"; done
+        ' compact "$here/compact-uke-init-project.sh" "$checkout" "$inventory" "$export_destinations" \
+            "$reserve_bytes" "${batch[@]}"
+    done
+else
+    run_repo "${sync_args[@]}"
+fi
 check_origins
 printf 'Synchronized the locked AxionOS platform in %s\n' "$checkout"
