@@ -18,43 +18,20 @@ if [[ $# == 1 && $1 == --cleanup ]];then
     rm -f -- "$runtime/lock"
     exit 0
 fi
-[[ $# == 0 && $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" &&
+[[ ( $# == 0 || ( $# == 1 && $1 == --usb-console ) ) &&
+   $(readlink /proc/self/ns/mnt) != "$(readlink /proc/1/ns/mnt)" &&
    $(findmnt -rn -o PROPAGATION /) == private ]] || fail 'private mount namespace required'
 [[ $(findmnt -rn -o FSTYPE --target /run) == tmpfs && -f /etc/shadow && ! -L /etc/shadow ]] || fail 'volatile runtime and a regular rescue shadow file are required'
 [[ ! -e $runtime/etc && ! -L $runtime/etc ]] || fail 'fresh systemd runtime directory required'
 [[ ! -L $runtime/lock ]] || fail 'runtime lock is linked'
 exec 9>> "$runtime/lock"
 flock -n 9 || fail 'another rescue credential preparation is active'
-[[ -c /dev/ttyGS0 ]] || fail 'USB console device unavailable'
-# CDC ACM is not a UART baud generator. g_serial may retain its default line
-# coding until the host opens it; forcing 115200 makes GNU stty reject that
-# otherwise usable TTY. Keep carrier handling and sane terminal flags explicit.
-stty -F /dev/ttyGS0 sane -clocal
 here=$(cd -- "$(dirname -- "$0")" && pwd)
-# shellcheck source=select-uke-userdata.sh
-# shellcheck disable=SC1091
-source "$here/select-uke-userdata.sh"
 # shellcheck source=rescue-admin-policy.sh
 # shellcheck disable=SC1091
 source "$here/rescue-admin-policy.sh"
-uke_userdata_devno=''
-role=userdata
 profile=$here/credential-source
-if [[ -e $profile || -L $profile ]]; then
-    if ! [[ -f $profile && ! -L $profile && $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:6 ]] ||
-       ! cmp -s "$profile" <(printf 'linux\n'); then
-        fail 'invalid Fedora rescue credential source'
-    fi
-    role=linux
-fi
-uke_open_physical_fedora_partition "$role"
-[[ $uke_userdata_devno =~ ^[0-9]+:[0-9]+$ ]] || fail 'physical Fedora selection did not provide a device identity'
-[[ $(blkid -p -s TYPE -o value /proc/self/fd/3) == ext4 ]] || fail 'a mountable installed EXT4 root is required; no automatic unlock or filesystem repair is performed'
-if [[ $role == linux ]]; then
-    [[ $(blkid -p -s LABEL -o value /proc/self/fd/3) == UKE_LINUX ]] || fail 'Linux root label differs'
-fi
 work=$(mktemp -d "$runtime/check.XXXXXXXX")
-mkdir -m700 "$work/installed"
 mounted=false
 credential=''
 cleanup(){
@@ -62,21 +39,55 @@ cleanup(){
     trap - EXIT
     if $mounted;then umount "$work/installed" || status=1;fi
     [[ -z $credential ]] || rm -f -- "$credential"
-    if ! mountpoint -q "$work/installed";then
-        rmdir "$work/installed" "$work" || status=1
+    if [[ -d $work/installed ]] && ! mountpoint -q "$work/installed";then
+        rmdir "$work/installed" || status=1
     fi
+    rmdir "$work" || status=1
     exit "$status"
 }
 trap cleanup EXIT
-mount -t ext4 -o ro,noload /proc/self/fd/3 "$work/installed"
-mounted=true
-[[ $(findmnt -rn -o MAJ:MIN --mountpoint "$work/installed") == "$uke_userdata_devno" ]] || fail 'mounted Fedora identity differs'
-case ,$(findmnt -rn -o OPTIONS --mountpoint "$work/installed"), in
-    *,ro,*) :;;
-    *) fail 'installed Fedora root is not read-only';;
-esac
-account=$(awk -F: '$3==1000{n++;who=$1} END{if(n!=1)exit 1;print who}' "$work/installed/etc/passwd") || fail 'one primary installed account with UID1000 is required'
-hash=$(uke_rescue_admin_hash "$work/installed" "$account") || fail 'an enabled installed administrator in wheel is required'
+
+if [[ ${1:-} == --usb-console ]]; then
+    [[ -c /dev/tty1 && -f $profile && ! -L $profile &&
+       $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:12 ]] &&
+        cmp -s "$profile" <(printf 'usb-console\n') || fail 'invalid removable Fedora console profile'
+    input=/usr/lib/uke-rescue/operator-password-hash
+    [[ -f $input && ! -L $input && $(stat -c '%u:%g:%a:%h' "$input") == 0:0:400:1 ]] ||
+        fail 'private removable rescue verifier is required'
+    hash=$(uke_rescue_usb_operator_hash "$input") || fail 'invalid removable rescue verifier'
+    prompt='Authenticate with the password enrolled for this removable rescue image.'
+else
+    [[ -c /dev/ttyGS0 ]] || fail 'USB console device unavailable'
+    # CDC ACM may retain its default line coding until the host opens it.
+    stty -F /dev/ttyGS0 sane -clocal
+    # shellcheck source=select-uke-userdata.sh
+    # shellcheck disable=SC1091
+    source "$here/select-uke-userdata.sh"
+    uke_userdata_devno=''
+    role=userdata
+    if [[ -e $profile || -L $profile ]]; then
+        [[ -f $profile && ! -L $profile && $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:6 ]] &&
+            cmp -s "$profile" <(printf 'linux\n') || fail 'invalid Fedora rescue credential source'
+        role=linux
+    fi
+    uke_open_physical_fedora_partition "$role"
+    [[ $uke_userdata_devno =~ ^[0-9]+:[0-9]+$ ]] || fail 'physical Fedora selection did not provide a device identity'
+    [[ $(blkid -p -s TYPE -o value /proc/self/fd/3) == ext4 ]] || fail 'a mountable installed EXT4 root is required; no automatic unlock or filesystem repair is performed'
+    if [[ $role == linux ]]; then
+        [[ $(blkid -p -s LABEL -o value /proc/self/fd/3) == UKE_LINUX ]] || fail 'Linux root label differs'
+    fi
+    mkdir -m700 "$work/installed"
+    mount -t ext4 -o ro,noload /proc/self/fd/3 "$work/installed"
+    mounted=true
+    [[ $(findmnt -rn -o MAJ:MIN --mountpoint "$work/installed") == "$uke_userdata_devno" ]] || fail 'mounted Fedora identity differs'
+    case ,$(findmnt -rn -o OPTIONS --mountpoint "$work/installed"), in
+        *,ro,*) :;;
+        *) fail 'installed Fedora root is not read-only';;
+    esac
+    account=$(awk -F: '$3==1000{n++;who=$1} END{if(n!=1)exit 1;print who}' "$work/installed/etc/passwd") || fail 'one primary installed account with UID1000 is required'
+    hash=$(uke_rescue_admin_hash "$work/installed" "$account") || fail 'an enabled installed administrator in wheel is required'
+    prompt="Authenticate with the installed primary administrator password ($account)."
+fi
 # Copy the immutable rescue configuration into bounded RAM, retaining original
 # labels and relative links. PID1 can bind the directory using Fedora's existing
 # etc_t rules; mounting directly onto shadow_t would require an extra MAC rule.
@@ -98,5 +109,4 @@ rm -- "$runtime/etc/shadow"
 ln -- "$credential" "$runtime/etc/shadow"
 rm -- "$credential"
 credential=''
-printf 'Authenticate with the installed primary administrator password (%s).\n' "$account"
-printf 'Installed Fedora is released after this identity check. Mount and chroot repair require explicit commands.\n'
+printf '%s\n' "$prompt"

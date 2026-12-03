@@ -287,7 +287,7 @@ public:
         require(executable, "verified Fedora init is not executable");
     }
 
-    void verify_linux_profile() {
+    void verify_linux_profile(std::string_view profile = "linux\n") {
         const auto root = verified_root();
         const auto how = open_how{.flags = O_RDONLY | O_CLOEXEC | O_NONBLOCK, .mode = 0,
             .resolve = RESOLVE_IN_ROOT | RESOLVE_NO_SYMLINKS | RESOLVE_NO_XDEV};
@@ -295,11 +295,12 @@ public:
             "usr/libexec/uke-rescue/credential-source", &how, sizeof(how)));
         require(file >= 0, "verified root has no dedicated Fedora profile");
         struct stat state{};
-        std::array<char, 6> value{};
+        std::array<char, sizeof("usb-console\n") - 1> value{};
         const bool valid = !fstat(file, &state) && state.st_mode == (S_IFREG | 0444) && !state.st_uid &&
-            !state.st_gid && state.st_nlink == 1 && state.st_size == static_cast<off_t>(value.size()) &&
-            pread(file, value.data(), value.size(), 0) == static_cast<ssize_t>(value.size()) &&
-            std::string_view(value.data(), value.size()) == "linux\n";
+            !state.st_gid && state.st_nlink == 1 && profile.size() <= value.size() &&
+            state.st_size == static_cast<off_t>(profile.size()) &&
+            pread(file, value.data(), profile.size(), 0) == static_cast<ssize_t>(profile.size()) &&
+            std::string_view(value.data(), profile.size()) == profile;
         close(file);
         require(valid, "verified root has an invalid dedicated Fedora profile");
     }
@@ -428,9 +429,9 @@ MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
 }
 
 struct MountedAxionRescue::State {
-    explicit State(MappedAxionRescue mapped) : mapping(std::move(mapped)) {
+    explicit State(MappedAxionRescue mapped, std::string_view profile = "linux\n") : mapping(std::move(mapped)) {
         root.attach(mapping.fd());
-        root.verify_linux_profile();
+        root.verify_linux_profile(profile);
     }
     MappedAxionRescue mapping;
     detail::MountedRoot root;
@@ -458,6 +459,6 @@ MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices& physical, cons
 
 MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
     detail::require(getpid() == 1, "Fedora USB rescue mount requires PID 1");
-    return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue_usb(proof)));
+    return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue_usb(proof), "usb-console\n"));
 }
 }

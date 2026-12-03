@@ -91,4 +91,29 @@ printf '[Unit]\nDescription=Wrong fixture unit\n' > "$work/changed"
 printf 'rm /etc/systemd/system/uke-rescue-usb.service\nwrite %s /etc/systemd/system/uke-rescue-usb.service\nset_inode_field /etc/systemd/system/uke-rescue-usb.service uid 0\nset_inode_field /etc/systemd/system/uke-rescue-usb.service gid 0\n' "$work/changed" > "$work/edit"
 debugfs -w -f "$work/edit" "$work/rescue.ext4" > "$work/edit.log" 2>&1
 reject
-echo 'Rescue filesystem readback: exact sources, locked account and native-hash-bound EXT4 growth accepted; wrong expanded hash, executable mode, unlocked root and changed unit refused. Synthetic files only; no USB/authentication/OS boot claim.'
+usb_root=$work/usb-root
+cp -a -- "$root" "$usb_root"
+rm -- "$usb_root"/etc/systemd/system/uke-rescue-{console,usb}.service \
+ "$usb_root"/etc/systemd/system/rescue.target.wants/uke-rescue-{console,usb}.service
+install -Dm0644 "$repo/src/image/40-uke-usb-console.conf" \
+ "$usb_root/etc/systemd/system/rescue.service.d/40-uke-usb-console.conf"
+install -d "$usb_root/usr/lib/uke-rescue"
+operator_hash=/usr/lib/uke-rescue/operator-password-hash
+printf '$y$j9T$%022d$%043d\n' 0 0 > "$usb_root$operator_hash"
+chmod 0400 "$usb_root$operator_hash"
+printf 'usb-console\n' > "$usb_root$marker"
+chmod 0444 "$usb_root$marker"
+mke2fs -q -F -t ext4 -b4096 -L FEDORA_RESCUE -E root_owner=0:0,lazy_itable_init=1 -d "$usb_root" "$work/rescue.ext4"
+while IFS= read -r path;do
+ printf 'set_inode_field /%s uid 0\nset_inode_field /%s gid 0\n' "$path" "$path"
+done < <(find "$usb_root" -mindepth 1 -printf '%P\n') > "$work/owners"
+debugfs -w -f "$work/owners" "$work/rescue.ext4" > "$work/edit.log" 2>&1
+composition usb-console
+verify "$work/usb-console.json"
+jq -e --arg secret "$operator_hash" '
+ .installed_root_profile=="usb-console" and .locked_root_verified and
+ ([.files[].path]|index($secret)==null)' "$work/usb-console.json" >/dev/null
+reject linux
+debugfs -w -R "set_inode_field $operator_hash mode 0100444" "$work/rescue.ext4" > "$work/edit.log" 2>&1
+reject usb-console
+echo 'Rescue filesystem readback passed for installed-account and USB profiles. Wrong image hashes, executable modes, unlocked roots, changed units and a readable operator verifier were refused.'

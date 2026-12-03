@@ -23,7 +23,16 @@ mkdir -m700 "$out" "$root" "$work"
 mkdir -m0555 "$root/proc"
 expected_source=$(jq -er .kernel_commit /job/request.json)
 installed_root_profile=$(jq -er 'if has("installed_root_profile") then .installed_root_profile else "userdata" end |
-    select(. == "userdata" or . == "linux")' /job/request.json)
+    select(. == "userdata" or . == "linux" or . == "usb-console")' /job/request.json)
+console_args=("$installed_root_profile")
+console_units=(rescue.target)
+if [[ $installed_root_profile == usb-console ]]; then
+    operator_hash=/job/usb-console.password-hash
+    [[ -f $operator_hash && ! -L $operator_hash ]] || fail 'private USB console enrollment is required'
+    console_args+=("$operator_hash")
+else
+    console_units+=(uke-rescue-usb.service uke-rescue-console.service)
+fi
 mounted=false
 cleanup() {
     local status=$?
@@ -128,13 +137,13 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
-bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "$installed_root_profile"
+bash "$repo/src/image/configure-fedora-rescue.sh" "$root" "${console_args[@]}"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
 # Documentation is deliberately omitted; required units and executable paths
 # remain a strict recursive admission check.
-systemd-analyze --root="$root" --man=no --recursive-errors=yes verify rescue.target uke-rescue-usb.service uke-rescue-console.service > "$out/units-audit.txt" 2>&1
+systemd-analyze --root="$root" --man=no --recursive-errors=yes verify "${console_units[@]}" > "$out/units-audit.txt" 2>&1
 bash "$repo/src/audit/check-target-payload.sh" "$root" > "$out/python-audit.txt"
 [[ $(find "$root/usr/lib/modules" -mindepth 1 -maxdepth 1 -printf '%f\n') == "$release" ]]
 (cd "$root/usr/lib/modules/$release"; sha256sum -c "/job/artifacts/kernel/payload.sha256") > "$out/kernel-payload-audit.txt"
@@ -175,7 +184,7 @@ cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
 cp "$info" "$out/kernel-info.json"
 sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout}.sh \
     "$repo/src/image/"{rescue-console-login,rescue-admin-policy,select-uke-userdata}.sh \
-    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/40-uke-rescue-serial.conf" \
+    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/"40-uke-{rescue-serial,usb-console}.conf \
     "$repo/scripts/verify-rescue-console.sh" \
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"

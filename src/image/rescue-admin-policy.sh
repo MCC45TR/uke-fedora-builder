@@ -37,3 +37,15 @@ uke_rescue_admin_hash() (
         print hash
       }' "$root/etc/passwd" "$root/etc/group" "$root/etc/shadow"
 )
+
+uke_rescue_usb_operator_hash() (
+    set +x
+    export LC_ALL=C
+    local path=$1 hash
+    local format='^\$y\$j9T\$[./A-Za-z0-9]{22}\$[./A-Za-z0-9]{43}$'
+    [[ -f $path && ! -L $path && $(stat -c %s -- "$path") == 74 ]] || exit 1
+    IFS= read -r hash < "$path" || exit 1
+    [[ $hash =~ $format ]] || exit 1
+    cmp -s -- "$path" <(printf '%s\n' "$hash") || exit 1
+    printf '%s\n' "$hash"
+)

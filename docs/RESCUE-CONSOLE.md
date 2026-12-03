@@ -64,3 +64,23 @@ its native super composition: canonical seed geometry, independent decode,
 byte-match proof and actual expanded payload hash must pass. The full composer
 binds both source and expanded hashes to the actual sparse super payload.
 Source/file readback does not establish USB, password, boot or chroot acceptance.
+
+## Removable Fedora rescue console
+
+An enrolled USB rescue uses the separate `usb-console` root profile.
+The USB rescue entry requires that profile inside the verified root.
+The original Fedora `rescue.service` uses `/dev/tty1` with its normal
+`sulogin` binary. Connect a keyboard through the USB host connection.
+The startup service takes its credential from the approved rescue root
+and prepares the same private, volatile shadow copy before invoking
+`sulogin`.
+
+Set `installed_root_profile` to `usb-console` in the isolated composer
+request and provide `/job/usb-console.password-hash` as a root-owned 0400
+or 0600 file. It holds one newline-terminated yescrypt verifier produced
+at the Fedora default cost of five. Use a unique high-entropy recovery
+password. Keep the verifier and the resulting image in the private
+enrollment flow. The image binding covers the full rescue filesystem and
+the enrollment verifier. The composer verifies the locked immutable root
+account, the local console profile and the absence of gadget activation
+when reading the filesystem back.
