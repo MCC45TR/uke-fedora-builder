@@ -96,6 +96,17 @@ disposable test data and confirm that the approved host is accepted and a
 different host is refused. Normal logical image preparation has no lab key
 input.
 
+## First-boot OTA isolation
+
+`prepare-uke-p3-ota-isolation.sh STOCK_SYSTEM_EXT_IMAGE VERITYSETUP
+NEW_OUTPUT` prepares a separate private `system_ext.img` with the stock
+`org.lineageos.updater` APK omitted. The standalone image retains the stock
+partition size and verity geometry and needs authorized AVB pairing.
+This removes the ROM's scheduled update checks and app install entry point.
+Use disposable test userdata and independently confirm that the trial slot
+has no pending update or snapshot merge. Android's stock update engine and
+verifier still handle boot health and any previously staged update state.
+
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched
