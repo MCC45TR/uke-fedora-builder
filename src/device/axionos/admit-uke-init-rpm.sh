@@ -82,6 +82,8 @@ jq -se --slurpfile source "$profile/init-source.json" --arg init "${init_sha256%
 ' "$result/init-build.json" > /dev/null
 chmod 0755 "$result/init"
 jq -n --arg nevra "$nevra" --arg rpm_sha256 "$rpm_sha256" --arg signing_key_fingerprint "$key" \
-    '{schema_version:1, $nevra, $rpm_sha256, $signing_key_fingerprint}' > "$result/rpm-provenance.json"
+    --arg init_sha256 "${init_sha256%% *}" --arg platform_manifest_sha256 "${manifest_sha256%% *}" \
+    '{schema_version:1, $nevra, $rpm_sha256, $signing_key_fingerprint,
+      $init_sha256, $platform_manifest_sha256}' > "$result/rpm-provenance.json"
 mv -T --no-clobber -- "$result" "$output"
 [[ ! -e $result ]]
