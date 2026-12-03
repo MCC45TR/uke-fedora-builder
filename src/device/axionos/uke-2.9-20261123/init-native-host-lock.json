@@ -2,7 +2,6 @@
   "environment": {
     "GOTOOLCHAIN": "local",
     "LLVM_ARM64_HOST_PREBUILTS_VERSION": "clang-r584948b",
-    "RUST_PREBUILTS_BASE": "prebuilts/uke-init-rust",
     "RUST_PREBUILTS_VERSION": "1.95.0"
   },
   "host_architecture": "aarch64",
@@ -170,7 +169,7 @@
     },
     {
       "commit": "18a059d3ab0fd39ccb2587e0dc64d9b09dd4abe2",
-      "destination": "prebuilts/uke-init-rust/linux-arm64/1.95.0",
+      "destination": "prebuilts/rust/linux-arm64/1.95.0",
       "git_url": "https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-arm64",
       "id": "rust-arm64",
       "objects": [

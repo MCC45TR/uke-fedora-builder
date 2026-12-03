@@ -165,13 +165,15 @@ and prepared source to the receipt consumed by the system companion.
 
 `prepare-uke-init-host-arm64.sh AXION_PLATFORM NEW_OUTPUT` stages the
 Make and Soong files for a native Linux ARM64 build worker. The input is the
-pinned AxionOS checkout with its independently resolved `build/make` and
-`build/soong` projects. The output keeps paths relative to the platform
+pinned AxionOS checkout with its resolved `build/make`, `build/soong`,
+`prebuilts/misc` and `prebuilts/rust` projects. The output keeps paths relative to the platform
 root and includes a checksum inventory. Apply those staged files to the
 dedicated ARM64 build tree before running Soong. The native executable selections
 include Kati and Soong's shared host output layout, a distinct Clang
 compiler version override, bindgen's native libclang and Android r4's ARM64
-`nsjail`.
+`nsjail`. The ARM64 musl Rust host resolves its stdlib and source files
+from the same pinned toolchain. The AOSP vendorcompat Protobuf definitions
+live in a local Soong namespace so the AxionOS definitions resolve globally.
 `uke-2.9-20261123/init-native-host-lock.json` identifies the original
 platform toolchains and the supplemental ARM64 Go, Clang, Rust and JDK
 inputs. The compiler on the ARM64 worker uses Clang r584948b. The product

@@ -52,7 +52,7 @@ jq -e --arg init "$(sha256sum < output/init | cut -d' ' -f1)" \
     .build_product == {product:"aosp_arm64",release:"bp4a",variant:"user"} and
     .init_sha256 == $init and .source.platform_manifest_sha256 == $manifest and
     .resolved_manifest_sha256 == $manifest and .notice_sha256 == $notice and
-    .native_host.lock_sha256 == "67b6244e4cb3cbec7e70d42338fdd3214c7089d5f315bef63d60032002773ac3"
+    .native_host.lock_sha256 == "f4548c41e39e628133b52edf6b2ca52883220ee8d4447e857ffd1878ec49874d"
 ' output/init-build.json > /dev/null
 
 %files
