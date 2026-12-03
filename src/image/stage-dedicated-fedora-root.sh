@@ -5,8 +5,14 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 
+bundle_mode=0
+if [[ ${1:-} == --bundle ]]; then
+    bundle_mode=1
+    shift
+fi
 [[ $# == 3 ]] || {
     printf 'Usage: %s OFFLINE_FEDORA_IMAGE LINUX_PARTITION_BYTES NEW_IMAGE\n' "${0##*/}" >&2
+    printf '       %s --bundle OFFLINE_FEDORA_IMAGE LINUX_PARTITION_BYTES NEW_DIRECTORY\n' "${0##*/}" >&2
     exit 2
 }
 input=$1
@@ -86,4 +92,26 @@ e2fsck -fn "$image"
 debugfs -R 'cat /etc/fstab' "$image" | cmp - "$work/fstab"
 [[ $(identity) == "$original" ]]
 sync -- "$image"
-ln -T -- "$image" "$output"
+if ((bundle_mode == 0)); then
+    ln -T -- "$image" "$output"
+    exit
+fi
+
+# The regular-image recovery transaction uses the complete backup digest,
+# including any bytes beyond the ext4 geometry, to match the original range.
+source_sum=$(sha256sum < "$source")
+image_sum=$(sha256sum < "$image")
+fstab_sum=$(sha256sum < "$work/fstab")
+[[ $(identity) == "$original" ]]
+bundle=$work/bundle
+mkdir -m 0700 -- "$bundle"
+mv -T -- "$image" "$bundle/linux.ext4"
+jq -n --argjson source_bytes "$(stat -Lc %s -- "$source")" --argjson image_bytes "$capacity" \
+    --arg source_sha256 "${source_sum%% *}" --arg image_sha256 "${image_sum%% *}" --arg fstab_sha256 "${fstab_sum%% *}" \
+    --arg source_uuid "$uuid" --arg image_uuid "$new_uuid" \
+    '{schema:1,format:"uke-dedicated-fedora-root",$source_bytes,$source_sha256,$source_uuid,
+      $image_bytes,$image_sha256,$image_uuid,$fstab_sha256}' > "$bundle/receipt.json"
+sync -- "$bundle/receipt.json" "$bundle"
+mv -T --no-copy --no-clobber -- "$bundle" "$output"
+[[ ! -e $bundle ]]
+sync -- "$parent"
