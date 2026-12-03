@@ -1,8 +1,10 @@
+%global nlohmann_json_version 3.12.0
+
 Name:           uke-image-tools
-Version:        1.0.0
-Release:        26%{?dist}
+Version:        1.1.0
+Release:        1%{?dist}
 Summary:        Native tools for isolated Uke image assembly and verification
-License:        MIT
+License:        MIT AND CC0-1.0
 URL:            https://github.com/MCC45TR/uke-fedora-builder
 Source0:        %{name}-%{version}.tar.xz
 Source1:        source-identity.json
@@ -16,14 +18,20 @@ BuildRequires:  libguestfs-tools-c kernel-core kernel-modules qemu-kvm-core
 BuildRequires:  bsdtar gnupg2 createrepo_c
 BuildRequires:  android-tools
 BuildRequires:  libarchive-devel
+BuildRequires:  binutils json-devel = %{nlohmann_json_version}
+Requires:       /usr/bin/lpdump
+Provides:       bundled(nlohmann-json) = %{nlohmann_json_version}
 
 %description
-Image codecs, payload validation, language auditing and offline EXT4 labels.
+Image codecs, payload validation, language auditing, offline EXT4 labels and
+standalone Fedora rescue layout inspection.
 These host tools operate on supplied image files. They do not activate kernels,
 flash partitions or qualify tablet hardware. Build and native tests run in COPR.
 
 %prep
 %autosetup
+cp /usr/share/licenses/json-devel/LICENSE.MIT nlohmann-json-LICENSE.MIT
+echo '46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603  nlohmann-json-LICENSE.MIT' | sha256sum -c -
 
 %build
 %set_build_flags
@@ -34,6 +42,12 @@ g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror src/image/ext4-labels.cpp -o buil
 g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror src/image/check-userdata-payload.cpp -o build-tools/check-userdata-payload $LDFLAGS -lcrypto -lzstd
 g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror src/image/audit-languages.cpp -o build-tools/audit-languages $LDFLAGS
 g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror src/image/compare-root-metadata.cpp -o build-tools/compare-root-metadata $LDFLAGS
+g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror -DUKE_FEDORA_RESCUE_LAYOUT_CLI \
+    packaging/rpm/protected-cohort-source-check/src/image/axion-rescue-layout.cpp \
+    -o build-tools/read-fedora-rescue-layout $LDFLAGS
+test -z "$(find /usr/include/nlohmann -type l -print -quit)"
+tar --sort=name --mtime=@1794700800 --owner=0 --group=0 --numeric-owner \
+    -cJf json-header-notices.tar.xz -C /usr/include nlohmann
 mkdir -p build-fixtures
 g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror src/build/cpio-sdk-tar.cpp -o build-fixtures/cpio-sdk-tar $LDFLAGS -larchive
 
@@ -43,6 +57,10 @@ install -pm755 build-tools/* %{buildroot}%{_libexecdir}/%{name}/
 install -Dm644 %{SOURCE1} %{buildroot}%{_datadir}/%{name}/source-identity.json
 
 %check
+reader=%{buildroot}%{_libexecdir}/%{name}/read-fedora-rescue-layout
+test -x /usr/bin/lpdump
+readelf -hW "$reader" | grep -E 'Machine:[[:space:]]*AArch64'
+bash packaging/rpm/protected-cohort-source-check/tests/axion-rescue-layout.sh --fedora-reader "$reader"
 echo "$(jq -er .guest_inputs_sha256 %{SOURCE1})  %{SOURCE2}" | sha256sum -c -
 mkdir guest-inputs
 tar -xJf %{SOURCE2} -C guest-inputs
@@ -69,12 +87,15 @@ bash tests/userdata-filesystem-payload.sh build-tools/check-userdata-payload bui
 bash tests/android-sparse-contract.sh build-tools/android-sparse "$PWD/build-tools/sparse-fixtures"
 
 %files
-%license LICENSE
+%license LICENSE nlohmann-json-LICENSE.MIT json-header-notices.tar.xz
 %doc docs/PUBLIC-BUILD.md
 %{_libexecdir}/%{name}/
 %{_datadir}/%{name}/source-identity.json
 
 %changelog
+* Thu Dec 03 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.1.0-1
+- Add native standalone Fedora rescue layout inspection.
+
 * Sat Oct 31 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0.0-26
 - Use the Btrfs rescue=nologreplay readback option.
 - Probe every production read-only mount option before target installation.

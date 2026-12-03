@@ -4,9 +4,14 @@ set -Eeuo pipefail
 export LC_ALL=C
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 inspect=$repo/src/image/inspect-axion-rescue-layout.sh
-[[ $# == 0 || ( $# == 1 && -x $1 ) ]]
 native=
-if [[ $# == 1 ]]; then native=$(realpath -e "$1"); fi
+fedora_reader=
+case $# in
+    0) ;;
+    1) [[ -x $1 ]]; native=$(realpath -e "$1");;
+    2) [[ $1 == --fedora-reader && -x $2 ]]; fedora_reader=$(realpath -e "$2");;
+    *) exit 2;;
+esac
 work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
 cd -- "$work"
@@ -89,12 +94,13 @@ dd if=rescue_moved of=backup_moved bs=4096 skip="$slot_one_backup" seek="$slot_o
 reject backup_moved
 grep -Fq 'rescue extent changes between metadata copies' rejected.log
 
-if [[ -n $native ]]; then
+if [[ -n $native || -n $fedora_reader ]]; then
     axion_image=base
     rescue=$((1024 * 1024 * 1024))
     swap=$((8 * 1024 * 1024 * 1024))
     esp=$((512 * 1024 * 1024))
     boot=$((64 * 1024 * 1024))
+    if [[ -n $fedora_reader ]]; then boot=1072693248; fi
     capacity=$((1024 * 1024 + swap + esp + boot + rescue))
     fedora_swap=system_a:none:$swap:fedora_volumes
     fedora_esp=fedora_esp:none:$esp:fedora_volumes
@@ -104,20 +110,41 @@ if [[ -n $native ]]; then
     make_fedora() {
         local output=$1; shift
         lpmake --metadata-size 65536 --metadata-slots 3 --device-size "$capacity" \
+            --super-name super --alignment 1048576 \
             --group "fedora_volumes:$((capacity - 1024 * 1024))" --sparse --force-full-image \
             --output "$output.sparse" "$@" > "$output.log" 2>&1
         simg2img "$output.sparse" "$output"
     }
 
+    run_fedora() {
+        if [[ -n $fedora_reader ]]; then
+            "$fedora_reader" "$@"
+        else
+            "$native" --fedora "$@"
+        fi
+    }
+
     accept_fedora() {
-        "$native" --fedora "$1" "$rescue" |
-            jq -e --argjson start "$(((capacity - rescue) / 512))" --argjson sectors "$((rescue / 512))" \
-                '. == {start_sector:$start,sectors:$sectors}' >/dev/null
+        local result start sectors
+        result=$(run_fedora "$1" "$rescue")
+        start=$(((capacity - rescue) / 512))
+        sectors=$((rescue / 512))
+        if [[ -n $fedora_reader ]]; then
+            jq -e --argjson capacity "$capacity" --argjson start "$start" --argjson sectors "$sectors" '
+                . == {schema_version:1,layout:"fedora-standalone-rescue-v1",
+                      logical_partition:"fedora_rescue",logical_group:"fedora_volumes",
+                      verified_metadata_slots:[0,1,2],super_bytes:$capacity,
+                      mapping:{start_sector:$start,sectors:$sectors}}
+            ' <<< "$result" >/dev/null
+        else
+            jq -e --argjson start "$start" --argjson sectors "$sectors" \
+                '. == {start_sector:$start,sectors:$sectors}' <<< "$result" >/dev/null
+        fi
     }
 
     reject_fedora() {
         local status=0
-        "$native" --fedora "$1" "${2:-$rescue}" > rejected-fedora.json 2> rejected-fedora.log || status=$?
+        run_fedora "$1" "${2:-$rescue}" > rejected-fedora.json 2> rejected-fedora.log || status=$?
         [[ $status == 1 && ! -s rejected-fedora.json ]]
         grep -Fxq UKE_FEDORA_RESCUE_LAYOUT_REJECTED rejected-fedora.log
     }
@@ -131,11 +158,21 @@ if [[ -n $native ]]; then
     accept_fedora fedora
     reject_fedora fedora "$((rescue + 1024 * 1024))"
     reject_fedora "$axion_image"
-    status=0
-    "$native" fedora "$rescue" > rejected-axion.json 2> rejected-axion.log || status=$?
-    [[ $status == 1 && ! -s rejected-axion.json ]]
-    grep -Fxq UKE_AXION_RESCUE_LAYOUT_REJECTED rejected-axion.log
+    if [[ -n $native ]]; then
+        status=0
+        "$native" fedora "$rescue" > rejected-axion.json 2> rejected-axion.log || status=$?
+        [[ $status == 1 && ! -s rejected-axion.json ]]
+        grep -Fxq UKE_AXION_RESCUE_LAYOUT_REJECTED rejected-axion.log
+    fi
+    if [[ -n $fedora_reader ]]; then
+        reject_fedora fedora.sparse
+        ln -s fedora fedora-link
+        reject_fedora fedora-link
+    fi
 
+    copy_prefix fedora fedora_torn
+    dd if=/dev/zero of=fedora_torn bs=4096 seek="$slot_one_backup" count=16 conv=notrunc status=none
+    accept_fedora fedora_torn
     copy_prefix fedora fedora_torn
     dd if=/dev/zero of=fedora_torn bs=4096 seek="$slot_one_primary" count=16 conv=notrunc status=none
     accept_fedora fedora_torn
