@@ -44,6 +44,15 @@ bash src/image/prepare-fedora-rescue-signing-input.sh \
 ```
 
 The signer uses the exact `manifest.bytes` and its registered key.
+Use the installed `uke-image-tools` verifier with the independently
+approved signer SPKI digest and the geometry observed by the layout reader.
+
+```sh
+/usr/libexec/uke-image-tools/verify-protected-cohort-manifest --fedora-rescue \
+    KEY_PUB SIGNER_SPKI_SHA256 MANIFEST_BYTES MANIFEST_SIG COHORT_ID \
+    KERNEL_RELEASE KERNEL_SOURCE SUPER_BYTES LOGICAL_BLOCK_BYTES START_SECTOR SECTORS
+```
+
 Retain the detached signature and verification receipts with the
 carrier. Fitted deployment requires an accepted recovery path and
 separate entry, console and return qualification.

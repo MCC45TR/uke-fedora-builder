@@ -51,7 +51,7 @@ context=("$cohort_id" "$kernel_release" "$kernel_source" 11274289152 49753568051
 sign() {
     { printf '%s\n' "${2:-UKE-PROTECTED-COHORT-v1}"; cat "$1"; } > candidate
     openssl dgst -sha256 -sign key.pem -sigopt rsa_padding_mode:pss \
-      -sigopt rsa_pss_saltlen:32 -sigopt rsa_mgf1_md:sha256 -out candidate.sig candidate
+      -sigopt "rsa_pss_saltlen:${3:-32}" -sigopt rsa_mgf1_md:sha256 -out candidate.sig candidate
 }
 run() { timeout 5s "$tool" key.pub "$pin" candidate candidate.sig "$@"; }
 sign valid.json
@@ -200,6 +200,12 @@ run_rescue --fedora-rescue "${fedora_context[@]}" |
     .signature_verified and .extent_matched and (.mapping_created|not) and
     .start_sector==$start and .sectors==$sectors and .data_blocks==260095 and .hash_start_blocks==260095 and
     .hash_blocks==2049 and .root_sha256==$hash and .container_sha256==$hash' >/dev/null
+pin=$hash reject_rescue --fedora-rescue "${fedora_context[@]}"
+printf '\n' >> candidate
+reject_rescue --fedora-rescue "${fedora_context[@]}"
+sign fedora.json UKE-FEDORA-RESCUE-v1 20
+reject_rescue --fedora-rescue "${fedora_context[@]}"
+sign fedora.json UKE-FEDORA-RESCUE-v1
 reject_rescue --axion-rescue "${fedora_context[@]}"
 reject_rescue --fedora-rescue "$cohort_id" "$kernel_release" "$kernel_source" 11274289152 4096 "$((fedora_start - 2048))" "$fedora_sectors"
 sign fedora.json UKE-AXION-RESCUE-v1
@@ -273,6 +279,7 @@ jq -n --argjson cases "$refused" \
   '{schema_version:1,native_architecture:"aarch64",real_signature_then_semantic_validation:true,
     axion_rescue_signature_and_extent_checked:true,
     fedora_rescue_signature_and_extent_checked:true,
+    fedora_rescue_crypto_refusals_checked:true,
     fedora_rescue_enrollment_staging_checked:true,
     measured_512_capacity_tuple_selected:true,synthetic_capacity_selected:true,maximum_eight_geometries_passed:true,
     measured_256gb_geometry:false,

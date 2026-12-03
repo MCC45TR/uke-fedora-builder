@@ -288,8 +288,14 @@ ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&
 }
 
 #ifdef UKE_COHORT_MANIFEST_CLI
-// Inspection fixture only: its CLI context/geometry are not trusted authority.
+// Offline inspection with caller-pinned context and independently observed geometry.
 int main(int argc, char** argv) {
+#ifdef UKE_IMAGE_TOOLS_VERSION
+    if (argc == 2 && std::string_view(argv[1]) == "--version") {
+        std::cout << "uke-image-tools " UKE_IMAGE_TOOLS_VERSION "\n";
+        return 0;
+    }
+#endif
     const bool axion_rescue = argc == 13 && std::string_view(argv[1]) == "--axion-rescue";
     const bool fedora_rescue = argc == 13 && std::string_view(argv[1]) == "--fedora-rescue";
     if (!axion_rescue && !fedora_rescue && argc != 17) return 2;
