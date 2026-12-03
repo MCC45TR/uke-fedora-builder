@@ -17,6 +17,7 @@ private:
     std::unique_ptr<State> state_;
     friend MappedAxionRescue map_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
     friend MappedAxionRescue map_fedora_rescue(const PhysicalBootDevices&, const ValidatedFedoraRescue&);
+    friend MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraRescue&);
 };
 
 // The boot policy must exclude concurrent writers to Super for the period of
@@ -24,6 +25,7 @@ private:
 // filesystem operation. On failure it removes only its own map UUIDs.
 MappedAxionRescue map_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
 MappedAxionRescue map_fedora_rescue(const PhysicalBootDevices&, const ValidatedFedoraRescue&);
+MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraRescue&);
 
 class MountedAxionRescue {
 public:
@@ -40,10 +42,12 @@ private:
     std::unique_ptr<State> state_;
     friend MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
     friend MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices&, const ValidatedFedoraRescue&);
+    friend MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraRescue&);
 };
 
 // PID 1 supplies the admitted physical devices and an authenticated rescue
 // manifest. The owner unwinds its mount and maps if the handoff fails.
 [[nodiscard]] MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices&, const ValidatedAxionRescue&);
 [[nodiscard]] MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices&, const ValidatedFedoraRescue&);
+[[nodiscard]] MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraRescue&);
 }

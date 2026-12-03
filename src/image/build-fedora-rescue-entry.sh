@@ -8,14 +8,17 @@ umask 077
 entry=uke-fedora-rescue
 enrollment_mode=(--fedora-rescue)
 init_profile=(-DUKE_FEDORA_RESCUE_INIT)
-if [[ ${1:-} == --axion-rescue ]]; then
+if [[ ${1:-} == --fedora-usb-rescue ]]; then
+    shift
+    init_profile+=(-DUKE_FEDORA_USB_RESCUE_INIT)
+elif [[ ${1:-} == --axion-rescue ]]; then
     shift
     entry=uke-axion-rescue
     enrollment_mode=()
     init_profile=()
 fi
 [[ $# == 8 ]] || {
-    echo "Usage: ${0##*/} [--axion-rescue] CARRIER RESCUE_BYTES SIGNED_INPUT COHORT_ID RELEASE KERNEL_SOURCE SPKI_PIN NEW_OUTPUT" >&2
+    echo "Usage: ${0##*/} [--axion-rescue|--fedora-usb-rescue] CARRIER RESCUE_BYTES SIGNED_INPUT COHORT_ID RELEASE KERNEL_SOURCE SPKI_PIN NEW_OUTPUT" >&2
     exit 2
 }
 [[ $(uname -m) == aarch64 && -f $1 && ! -L $1 && -d $3 && ! -L $3 &&
@@ -43,9 +46,9 @@ else
 fi
 "$cxx" "${compile_flags[@]}" -DUKE_COHORT_MANIFEST_CLI \
     "$source_dir/"protected-cohort-{auth,manifest}.cpp -o "$work/check-enrollment" "${link_flags[@]}" -lcrypto
-"$cxx" "${compile_flags[@]}" "${init_profile[@]}" \
+"$cxx" "${compile_flags[@]}" "${init_profile[@]}" -ffunction-sections -fdata-sections \
     "$source_dir/"axion-rescue-{init,layout,mapper}.cpp "$source_dir/"protected-{cohort-auth,cohort-manifest,physical-cohort}.cpp \
-    -o "$work/$entry-init" "${link_flags[@]}" -ldevmapper -lcrypto -lsystemd
+    -o "$work/$entry-init" "${link_flags[@]}" -Wl,--gc-sections -ldevmapper -lcrypto -lsystemd
 
 readelf -hW "$work/$entry-init" | awk '
     $1 == "Class:" && $2 == "ELF64" { class_ok = 1 }

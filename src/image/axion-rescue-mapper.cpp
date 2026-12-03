@@ -3,15 +3,18 @@
 #include "axion-rescue-layout.hpp"
 #include <array>
 #include <cerrno>
+#include <chrono>
 #include <cstdio>
 #include <cstring>
 #include <dirent.h>
 #include <fcntl.h>
+#include <filesystem>
 #include <libdevmapper.h>
 #include <linux/fs.h>
 #include <linux/magic.h>
 #include <linux/openat2.h>
 #include <openssl/rand.h>
+#include <optional>
 #include <stdexcept>
 #include <string_view>
 #include <sys/ioctl.h>
@@ -161,18 +164,71 @@ struct RescueMaps {
 
     template <class Proof>
     void load(dev_t super, const Proof& proof) {
-        const auto backing = linear.load(linear_target(super, proof.extent()));
-        const auto device = root.load(verity_target(backing, proof.verity()));
+        load(linear_target(super, proof.extent()), proof.verity());
+    }
+
+    void load(const Target& container, const RescueVerityParameters& verity) {
+        const auto backing = linear.load(container);
+        const auto device = root.load(verity_target(backing, verity));
         // The devtmpfs node is checked against the verified kernel major:minor;
         // it does not depend on udev populating the /dev/mapper aliases first.
         const auto dev = "/dev/dm-" + std::to_string(minor(device));
         fd = open(dev.c_str(), O_RDONLY | O_DIRECT | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
-        verify_root_fd(fd, device, proof.verity().data_blocks * block_bytes);
+        verify_root_fd(fd, device, verity.data_blocks * block_bytes);
     }
 
     KernelMap linear, root;
     int fd = -1;
 };
+
+struct UsbDisk {
+    dev_t device;
+    uint64_t sequence;
+    bool operator==(const UsbDisk&) const = default;
+};
+
+bool usb_storage(const std::filesystem::path& device) {
+    namespace fs = std::filesystem;
+    for (auto path = device; path.string().starts_with("/sys/devices/"); path = path.parent_path()) {
+        std::error_code error;
+        if (fs::canonical(path / "subsystem", error) == "/sys/bus/usb") return true;
+    }
+    return false;
+}
+
+std::optional<UsbDisk> read_usb_disk(uint64_t sectors) {
+    namespace fs = std::filesystem;
+    std::optional<UsbDisk> selected;
+    for (const auto& entry : fs::directory_iterator("/sys/block")) {
+        std::error_code error;
+        const auto sysfs = fs::canonical(entry.path(), error);
+        if (error || !usb_storage(sysfs)) continue;
+
+        const auto block = fs::path("/dev") / entry.path().filename();
+        const int fd = open(block.c_str(), O_RDONLY | O_NONBLOCK | O_NOFOLLOW | O_CLOEXEC);
+        if (fd < 0 && errno == ENOENT) continue;
+        require(fd >= 0, "cannot open USB rescue device");
+        struct stat state{};
+        UsbDisk disk{};
+        uint64_t capacity = 0;
+        int logical = 0;
+        const bool observed = !fstat(fd, &state) && S_ISBLK(state.st_mode) &&
+                              !ioctl(fd, BLKGETSIZE64, &capacity) &&
+                              !ioctl(fd, BLKSSZGET, &logical) &&
+                              !ioctl(fd, BLKGETDISKSEQ, &disk.sequence);
+        close(fd);
+        require(observed, "cannot measure USB rescue device");
+
+        disk.device = state.st_rdev;
+        const auto binding = fs::canonical(fs::path("/sys/dev/block") / device_number(disk.device), error);
+        require(!error && binding == sysfs, "USB rescue device binding changed");
+        if (sectors > capacity / sector_bytes) continue;
+        require(disk.sequence != 0 && (logical == 512 || logical == 4096), "unsupported USB rescue geometry");
+        require(!selected, "ambiguous USB rescue device");
+        selected = disk;
+    }
+    return selected;
+}
 
 class MountedRoot {
 public:
@@ -355,6 +411,22 @@ MappedAxionRescue map_fedora_rescue(const PhysicalBootDevices& physical, const V
     return MappedAxionRescue(detail::map_rescue<MappedAxionRescue::State>(physical, proof, inspect_fedora_rescue_extent));
 }
 
+MappedAxionRescue map_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
+    const auto sectors = proof.extent().sectors;
+    using Clock = std::chrono::steady_clock;
+    const auto deadline = Clock::now() + std::chrono::seconds(20);
+    auto disk = detail::read_usb_disk(sectors);
+    while (!disk && Clock::now() < deadline) {
+        sleep(1);
+        disk = detail::read_usb_disk(sectors);
+    }
+    detail::require(disk.has_value(), "no USB rescue device");
+    auto state = std::make_unique<MappedAxionRescue::State>(detail::make_id());
+    state->load(detail::Target{sectors, "linear", detail::device_number(disk->device) + " 0"}, proof.verity());
+    detail::require(detail::read_usb_disk(sectors) == disk, "USB rescue device changed");
+    return MappedAxionRescue(std::move(state));
+}
+
 struct MountedAxionRescue::State {
     explicit State(MappedAxionRescue mapped) : mapping(std::move(mapped)) {
         root.attach(mapping.fd());
@@ -382,5 +454,10 @@ MountedAxionRescue mount_axion_rescue(const PhysicalBootDevices& physical, const
 MountedAxionRescue mount_fedora_rescue(const PhysicalBootDevices& physical, const ValidatedFedoraRescue& proof) {
     detail::require(getpid() == 1, "Fedora rescue mount requires PID 1");
     return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue(physical, proof)));
+}
+
+MountedAxionRescue mount_fedora_rescue_usb(const ValidatedFedoraRescue& proof) {
+    detail::require(getpid() == 1, "Fedora USB rescue mount requires PID 1");
+    return MountedAxionRescue(std::make_unique<MountedAxionRescue::State>(map_fedora_rescue_usb(proof)));
 }
 }

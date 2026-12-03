@@ -23,7 +23,9 @@ using namespace uke::protected_boot;
 #ifdef UKE_FEDORA_RESCUE_INIT
 constexpr std::string_view enrollment_dir = "/usr/lib/uke-fedora-rescue/";
 constexpr auto metadata_domain = MetadataDomain::fedora_rescue;
+#ifndef UKE_FEDORA_USB_RESCUE_INIT
 constexpr auto mount_rescue = mount_fedora_rescue;
+#endif
 constexpr auto rejection = "UKE_FEDORA_RESCUE_REJECTED";
 constexpr auto context_mismatch = "Fedora rescue requires matching PID 1 kernel context";
 auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
@@ -91,25 +93,21 @@ private:
     size_t count_{};
 };
 
-void load_modules() {
-    // The matching kernel builder installs these raw signed modules in
-    // dependency order. finit_module applies its mandatory signature policy.
-    for (const auto* name : {"phy-qcom-qmp-ufs.ko", "qcom_ice.ko", "ufs-qcom.ko",
-                             "dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) {
-        const auto path = std::string(enrollment_dir) + "modules/" + name;
-        const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-        if (fd < 0) throw std::system_error(errno, std::generic_category(), name);
-        struct stat state{};
-        const bool trusted = !fstat(fd, &state) && S_ISREG(state.st_mode) &&
-                             state.st_uid == 0 && !(state.st_mode & 0022);
-        const auto result = trusted ? syscall(SYS_finit_module, fd, "", 0) : -1;
-        const int failure = errno;
-        close(fd);
-        if (!trusted) throw std::runtime_error(std::string("untrusted recovery module: ") + name);
-        if (result && failure != EEXIST) throw std::system_error(failure, std::generic_category(), name);
-    }
+void load_module(const std::string& name) {
+    const auto path = std::string(enrollment_dir) + "modules/" + name;
+    const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) throw std::system_error(errno, std::generic_category(), name);
+    struct stat state{};
+    const bool trusted = !fstat(fd, &state) && S_ISREG(state.st_mode) &&
+                         state.st_uid == 0 && !(state.st_mode & 0022);
+    const auto result = trusted ? syscall(SYS_finit_module, fd, "", 0) : -1;
+    const int failure = errno;
+    close(fd);
+    if (!trusted) throw std::runtime_error("untrusted recovery module: " + name);
+    if (result && failure != EEXIST) throw std::system_error(failure, std::generic_category(), name);
 }
 
+#ifndef UKE_FEDORA_USB_RESCUE_INIT
 PhysicalBootDevices wait_for_storage() {
     using Clock = std::chrono::steady_clock;
     const auto deadline = Clock::now() + std::chrono::seconds(20);
@@ -122,9 +120,33 @@ PhysicalBootDevices wait_for_storage() {
         }
     }
 }
+#endif
 
 std::vector<unsigned char> input(std::string_view name, size_t limit) {
     return read_cohort_metadata_file(std::string(enrollment_dir) + std::string(name), limit);
+}
+
+void load_modules() {
+    // The builder stages raw modules in kernel dependency order. The
+    // kernel verifies every module signature during finit_module.
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+    for (const auto* name : {"dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) load_module(name);
+    const auto list = input("modules.usb", 4096);
+    std::string_view names(reinterpret_cast<const char*>(list.data()), list.size());
+    if (names.empty()) throw std::runtime_error("USB rescue modules are missing");
+    while (!names.empty()) {
+        const auto end = names.find('\n');
+        const auto name = names.substr(0, end);
+        if (end == names.npos || name.size() > 128 || !name.ends_with(".ko") ||
+            name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.") != name.npos)
+            throw std::runtime_error("invalid USB rescue module list");
+        load_module(std::string(name));
+        names.remove_prefix(end + 1);
+    }
+#else
+    for (const auto* name : {"phy-qcom-qmp-ufs.ko", "qcom_ice.ko", "ufs-qcom.ko",
+                             "dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) load_module(name);
+#endif
 }
 
 std::string field(std::string_view& policy, std::string_view prefix) {
@@ -161,8 +183,12 @@ int main(int argc, char**) {
         EarlyMounts mounts;
         mounts.prepare();
         load_modules();
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+        auto rescue = mount_fedora_rescue_usb(proof);
+#else
         const auto physical = wait_for_storage();
         auto rescue = mount_rescue(physical, proof);
+#endif
         rescue.enter();
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s: %s\n", rejection, error.what());
