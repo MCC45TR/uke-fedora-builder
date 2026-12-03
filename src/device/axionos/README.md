@@ -73,6 +73,23 @@ ODM image and stages its stock IDC and key layout under the Senemos
 preserving the file labels during image assembly. The driver's device tree
 supplies the touchscreen position transform.
 
+## Private laboratory ADB key
+
+`prepare-uke-lab-adb-product.sh STOCK_PRODUCT_IMAGE OWNER_ADB_PUBKEY
+OWNER_ADB_PUBKEY_SHA256 VERITYSETUP NEW_OUTPUT` prepares a separate
+`product.img` for an explicitly authorized test installation. Provide one
+Android ADB public key. The tool strips its optional host comment and stages
+it at `/product/etc/security/adb_keys`, the existing `/adb_keys` target.
+The product image retains its partition size and verity geometry. The
+unsigned footer and `lab-adb-product.json` identify the exact image for
+subsequent private AVB pairing.
+
+The companion adds the key only. USB debugging still uses the device's
+developer setting and stock USB gadget path. Use this companion with
+disposable test data and confirm that the approved host is accepted and a
+different host is refused. Normal logical image preparation has no lab key
+input.
+
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched
