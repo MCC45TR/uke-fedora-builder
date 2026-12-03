@@ -4,8 +4,13 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+native=()
+if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
+    native=("${@: -3}")
+    set -- "${@:1:$(( $# - 4 ))}"
+fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -16,6 +21,17 @@ verity=$(realpath -e -- "$5")
 output=$(realpath -m -- "$6")
 core=
 if [[ $# -ge 7 ]]; then core=$(realpath -e -- "$7"); fi
+firmware=()
+if (( ${#native[@]} )); then
+    [[ -n $core ]] || {
+        printf 'The native graphics cohort requires the matching signed core RPM\n' >&2
+        exit 1
+    }
+    [[ -f ${native[0]} && ! -L ${native[0]} ]]
+    firmware=(--native-firmware "$(realpath -e -- "${native[0]}")")
+    late_bundle=$(realpath -e -- "${native[1]}")
+    late_bundle_sha=${native[2]}
+fi
 parts=(vendor odm)
 init_rpm_digest=()
 if [[ $# -ge 9 ]]; then
@@ -71,6 +87,9 @@ printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --sta
     if [[ -n $core ]]; then
         jq -er '.stock_module_gate_files | keys[] | "vendor/" + .' "$lock"
     fi
+    if (( ${#native[@]} )); then
+        jq -er '.files[] | .source | select(. != "admitted-zap")' "$profile/native-firmware-lock.json"
+    fi
 } | sort -u > inputs
 while IFS= read -r path; do
     mkdir -p "mount-tree/${path%/*}"
@@ -88,12 +107,27 @@ while IFS= read -r path; do
     [[ -s mount-tree/$path ]]
 done < inputs
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
-bash "$here/stage-uke-qtee-policy.sh" mount-tree policy
+bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 boot_modules=null
+native_graphics=null
 if [[ -n $core ]]; then
+    if (( ${#native[@]} )); then
+        # Use the same private input for signature admission and module extraction.
+        cp --reflink=auto -- "$core" core.rpm
+        core=$work/core.rpm
+    fi
     bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
+fi
+if (( ${#native[@]} )); then
+    bash "$here/verify-uke-native-graphics-dlkm.sh" "$core" boot-modules/boot-modules.json \
+        "$late_bundle" "$late_bundle_sha" late-verified
+    mv -- late-verified/vendor_dlkm.img result/vendor_dlkm.img
+    firmware_manifest=$(sha256sum < policy/SHA256SUMS)
+    native_graphics=$(jq -ec --arg firmware_manifest_sha256 "${firmware_manifest%% *}" '
+        .late_modules += {$firmware_manifest_sha256}
+    ' late-verified/logical-overlay.json)
 fi
 if [[ -v init_build ]]; then
     cp --reflink=auto --sparse=always -- "$stock_system" result/system.img
@@ -136,6 +170,20 @@ for part in "${parts[@]}"; do
     printf 'set_current_time @%s\n' "$epoch" > edit.debugfs
     : > expected.tsv
     mkdir "$part"
+    firmware_dirs=()
+    if [[ $part == vendor ]] && (( ${#native[@]} )); then
+        printf 'u:object_r:vendor_firmware_file:s0\0' > firmware-directory.context
+        debugfs -R 'ea_get -f stock-firmware.context /firmware security.selinux' "$image" 2>> debugfs.log
+        cmp -- stock-firmware.context firmware-directory.context
+        mapfile -t firmware_dirs < <(cd policy/vendor; find firmware/uke-native -type d -print | sort)
+        [[ ${#firmware_dirs[@]} == 6 ]]
+        for directory in "${firmware_dirs[@]}"; do
+            printf 'mkdir /%s\nea_set -f firmware-directory.context /%s security.selinux\n' \
+                "$directory" "$directory"
+            printf 'set_inode_field /%s uid 0\nset_inode_field /%s gid 0\nset_inode_field /%s mode 040755\n' \
+                "$directory" "$directory" "$directory"
+        done >> edit.debugfs
+    fi
     for stage in transport policy usb storage boot-modules system-init; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
@@ -146,21 +194,30 @@ for part in "${parts[@]}"; do
                     reference=lib64/libminkdescriptor.so ;;
             esac
             context=$part/${path//\//_}.context
-            debugfs -R "stat /$reference" "$image" > inode 2>&1
-            grep -q 'Links: 1 ' inode
-            debugfs -R "ea_list /$reference" "$image" > attributes 2>&1
-            [[ $(grep -c '^  ' attributes) == 1 ]]
-            debugfs -R "ea_get -f $context /$reference security.selinux" "$image" 2>> debugfs.log
-            [[ -s $context ]]
-            mode=$(sed -nE 's/.* Type: regular +Mode: +([0-7]{4}) +Flags:.*/\1/p' inode)
-            uid_gid=$(sed -nE 's/^User: +([0-9]+) +Group: +([0-9]+) +Project:.*/\1 \2/p' inode)
-            read -r uid gid <<< "$uid_gid"
-            [[ $mode =~ ^[0-7]{4}$ && $uid =~ ^[0-9]+$ && $gid =~ ^[0-9]+$ ]]
-            if [[ $path == "$reference" ]]; then
-                printf 'rm /%s\n' "$path" >> edit.debugfs
+            if [[ $stage/$part/$path == policy/vendor/firmware/uke-native/* ]]; then
+                label=$(matchpathcon -n -f file-contexts -m file "/$part/$path")
+                [[ $label == u:object_r:vendor_uke_native_firmware_file:s0 ]]
+                printf '%s\0' "$label" > "$context"
+                mode=0644
+                uid=0
+                gid=0
             else
-                label=$(matchpathcon -n -f file-contexts "/$part/$path")
-                printf '%s\0' "$label" | cmp "$context" -
+                debugfs -R "stat /$reference" "$image" > inode 2>&1
+                grep -q 'Links: 1 ' inode
+                debugfs -R "ea_list /$reference" "$image" > attributes 2>&1
+                [[ $(grep -c '^  ' attributes) == 1 ]]
+                debugfs -R "ea_get -f $context /$reference security.selinux" "$image" 2>> debugfs.log
+                [[ -s $context ]]
+                mode=$(sed -nE 's/.* Type: regular +Mode: +([0-7]{4}) +Flags:.*/\1/p' inode)
+                uid_gid=$(sed -nE 's/^User: +([0-9]+) +Group: +([0-9]+) +Project:.*/\1 \2/p' inode)
+                read -r uid gid <<< "$uid_gid"
+                [[ $mode =~ ^[0-7]{4}$ && $uid =~ ^[0-9]+$ && $gid =~ ^[0-9]+$ ]]
+                if [[ $path == "$reference" ]]; then
+                    printf 'rm /%s\n' "$path" >> edit.debugfs
+                else
+                    label=$(matchpathcon -n -f file-contexts "/$part/$path")
+                    printf '%s\0' "$label" | cmp "$context" -
+                fi
             fi
             source=$stage/$part/$path
             {
@@ -185,6 +242,14 @@ for part in "${parts[@]}"; do
         grep -Eq "Type: regular +Mode: +$mode " inode
         grep -Eq "User: +$uid +Group: +$gid " inode
     done < expected.tsv
+    for directory in "${firmware_dirs[@]}"; do
+        debugfs -R "stat /$directory" "$image" > inode 2>> debugfs.log
+        grep -Eq 'Type: directory +Mode: +0755 ' inode
+        grep -Eq 'User: +0 +Group: +0 ' inode
+        debugfs -R "ea_get -f readback-directory.context /$directory security.selinux" "$image" 2>> debugfs.log
+        cmp -- readback-directory.context firmware-directory.context
+        rm -f readback-directory.context
+    done
     e2fsck -fn "$image"
     refresh_verity "$image" "$part"
 done
@@ -205,7 +270,7 @@ fi
 jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.json \
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
-    --argjson init_rpm "$init_rpm" \
+    --argjson init_rpm "$init_rpm" --argjson native_graphics "$native_graphics" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
@@ -217,8 +282,11 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     if $boot_modules != null then . + {$boot_modules} else . end |
     if $system_companion != null then . + {$system_companion} |
         .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end |
-    if $init_rpm != null then . + {$init_rpm} else . end
+    if $init_rpm != null then . + {$init_rpm} else . end |
+    if $native_graphics != null then .images += $native_graphics.images |
+        .late_modules = $native_graphics.late_modules else . end
 ' > result/logical-images.json
+if (( ${#native[@]} )); then parts+=(vendor_dlkm); fi
 (cd result && sha256sum "${parts[@]/%/.img}" logical-images.json > SHA256SUMS)
 mv -T --no-clobber -- result "$output"
 [[ ! -e result ]]
