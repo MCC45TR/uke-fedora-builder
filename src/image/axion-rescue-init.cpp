@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cstdio>
 #include <fcntl.h>
+#include <libdevmapper.h>
 #include <linux/magic.h>
 #include <stdexcept>
 #include <string>
@@ -56,6 +57,8 @@ public:
     EarlyMounts(const EarlyMounts&) = delete;
     EarlyMounts& operator=(const EarlyMounts&) = delete;
     ~EarlyMounts() {
+        // Device-mapper caches its control descriptor under the private /dev.
+        dm_lib_release();
         while (count_) {
             const auto* path = owned_[--count_];
             if (umount(path)) std::fprintf(stderr, "UKE_AXION_RESCUE_CLEANUP_FAILED %s\n", path);
@@ -189,6 +192,7 @@ int main(int argc, char**) {
         const auto physical = wait_for_storage();
         auto rescue = mount_rescue(physical, proof);
 #endif
+        dm_lib_release();
         rescue.enter();
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s: %s\n", rejection, error.what());
