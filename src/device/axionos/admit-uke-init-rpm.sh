@@ -34,7 +34,11 @@ rpmkeys --dbpath "$trust" -Kv "$rpm" > "$work/signatures"
 grep -Eq "^[[:space:]]+Header OpenPGP .+ signature, key fingerprint: $key: OK$" "$work/signatures"
 grep -Eq "^[[:space:]]+Legacy OpenPGP .+ signature, key fingerprint: $key: OK$" "$work/signatures"
 if grep -Eq 'NOKEY|BAD|NOT OK' "$work/signatures"; then exit 1; fi
-[[ $(rpm --dbpath "$trust" -qp --qf '%{EPOCHNUM} %{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$rpm") == "0 $nevra" ]]
+package_identity=$(rpm --dbpath "$trust" -qp --qf '%{EPOCHNUM} %{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}' "$rpm")
+if [[ $package_identity != "0 $nevra" ]]; then
+    printf 'AxionOS init RPM identity mismatch. Expected %s, found %s\n' "0 $nevra" "$package_identity" >&2
+    exit 1
+fi
 
 package_dir=/usr/share/uke-axion-init
 license_dir=/usr/share/licenses/uke-axion-init
