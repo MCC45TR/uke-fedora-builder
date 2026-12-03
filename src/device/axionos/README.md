@@ -102,6 +102,12 @@ input.
 NEW_OUTPUT` prepares a separate private `system_ext.img` with the stock
 `org.lineageos.updater` APK omitted. The standalone image retains the stock
 partition size and verity geometry and needs authorized AVB pairing.
+Pass `--p3-ota-isolation SYSTEM_EXT_DIR RECEIPT_SHA256` before the regular
+arguments to the kernel repository's `prepare-axion-unified-vbmeta.sh`.
+If using the ADB key companion, put its option first. The isolation receipt
+digest is the SHA-256 of `p3-ota-isolation.json`. Keep the exact
+`system_ext.img` with the emitted `vbmeta_system.img` and AVB receipt.
+
 This removes the ROM's scheduled update checks and app install entry point.
 Use disposable test userdata and independently confirm that the trial slot
 has no pending update or snapshot merge. Android's stock update engine and
