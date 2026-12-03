@@ -44,6 +44,17 @@ bash src/image/prepare-fedora-rescue-signing-input.sh \
 ```
 
 The signer uses the exact `manifest.bytes` and its registered key.
-Retain the detached signature and verification receipts with the
-carrier. Fitted deployment requires an accepted recovery path and
-separate entry, console and return qualification.
+Supply the approved `signing-request.json` and its independently pinned
+digest to the native ARM64 entry producer. Its signer pin must match the
+independently approved SPKI pin. The producer verifies the detached
+signature and reads the approved metadata and rescue extent back.
+
+```sh
+bash src/image/build-fedora-rescue-entry.sh \
+    CARRIER_RAW RESCUE_BYTES SIGNED_INPUT COHORT_ID RELEASE KERNEL_SOURCE \
+    SIGNER_SPKI_SHA256 APPROVED_REQUEST REQUEST_SHA256 NEW_ENTRY_TREE
+```
+
+Retain the detached signature and verification receipts with the carrier.
+Fitted deployment requires an accepted recovery path and separate entry,
+console and return qualification.
