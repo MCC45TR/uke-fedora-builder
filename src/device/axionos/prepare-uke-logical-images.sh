@@ -4,15 +4,24 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+activation=()
+if (( $# )) && [[ ${!#} == --activate-native-graphics ]]; then
+    activation=(--activate-native-graphics)
+    set -- "${@:1:$(( $# - 1 ))}"
+fi
 native=()
 if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
     native=("${@: -3}")
     set -- "${@:1:$(( $# - 4 ))}"
 fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]\n' "${0##*/}" >&2
     exit 64
 }
+if (( ${#activation[@]} && ! ${#native[@]} )); then
+    printf 'Native graphics activation requires the native graphics cohort.\n' >&2
+    exit 64
+fi
 stock=$(realpath -e -- "$1")
 platform=$(realpath -e -- "$2")
 rpm=$(realpath -e -- "$3")
@@ -106,27 +115,34 @@ while IFS= read -r path; do
     esac
     [[ -s mount-tree/$path ]]
 done < inputs
-bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
-bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
-for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 boot_modules=null
-native_graphics=null
 if [[ -n $core ]]; then
     if (( ${#native[@]} )); then
         # Use the same private input for signature admission and module extraction.
         cp --reflink=auto -- "$core" core.rpm
         core=$work/core.rpm
     fi
-    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules
+    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules "${activation[@]}"
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
 fi
+if (( ${#activation[@]} )); then
+    firmware+=(--firmware-readback)
+fi
+bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
+bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
+for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
+native_graphics=null
 if (( ${#native[@]} )); then
     bash "$here/verify-uke-native-graphics-dlkm.sh" "$core" boot-modules/boot-modules.json \
         "$late_bundle" "$late_bundle_sha" late-verified
     mv -- late-verified/vendor_dlkm.img result/vendor_dlkm.img
     firmware_manifest=$(sha256sum < policy/SHA256SUMS)
-    native_graphics=$(jq -ec --arg firmware_manifest_sha256 "${firmware_manifest%% *}" '
-        .late_modules += {$firmware_manifest_sha256}
+    native_graphics=$(jq -ec --arg firmware_manifest_sha256 "${firmware_manifest%% *}" \
+        --argjson boot_modules "$boot_modules" '
+        .late_modules += {$firmware_manifest_sha256} |
+        if $boot_modules.activation != null then
+            .late_modules += ($boot_modules | {activation, loader_init_sha256})
+        else . end
     ' late-verified/logical-overlay.json)
 fi
 if [[ -v init_build ]]; then

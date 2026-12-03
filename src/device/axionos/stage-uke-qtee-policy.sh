@@ -4,8 +4,13 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+firmware_readback=false
+if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
+    firmware_readback=true
+    set -- "${@:1:4}"
+fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP]\n' "${0##*/}" >&2
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback]]\n' "${0##*/}" >&2
     exit 64
 fi
 native_zap=
@@ -93,6 +98,9 @@ fi
     if [[ -n $native_zap ]]; then
         printf '\n'
         cat "$profile/native-firmware.cil"
+        if "$firmware_readback"; then
+            cat "$profile/firmware-path-reader.cil"
+        fi
     fi
 } > "$result/$vendor/selinux/vendor_sepolicy.cil"
 {

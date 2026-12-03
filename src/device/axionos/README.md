@@ -13,7 +13,7 @@ their encryption and mount configuration.
 src/device/axionos/prepare-uke-logical-images.sh \
     STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
     [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] \
-    [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256]
+    [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -51,16 +51,21 @@ NEW_OUTPUT --native-firmware ADMITTED_ZAP`. The mount tree includes the four
 firmware files from the pinned OTA listed in `native-firmware-lock.json`.
 Supply the locally admitted ZAP named in that lock as a regular file.
 The overlay contains five verified aliases under `vendor/firmware/uke-native`
-and matching per-file SELinux labels. Runtime firmware lookup and late module
-activation are separate integration steps.
+and matching per-file SELinux labels.
 
 Pass `--native-graphics` to `prepare-uke-logical-images.sh` to include this
 firmware and a `prepare-uke-vendor-dlkm.sh` output directory in one logical
 cohort. `BUNDLE_SHA256` pins that directory's `SHA256SUMS` file. The producer
 requires the signed shared-boot core RPM and compares all 19 modules in the
 image with their complete bytes in that RPM. The logical images manifest marks
-late activation as `staged`. A runtime loader needs a verified firmware path
-readback before loading through Android's `vendor_modprobe` domain.
+the staged cohort as `staged`.
+
+Add `--activate-native-graphics` to enable the normal Android post-fs loader.
+The signed core must declare `firmware-readback-v1` and contain its matching
+helper mode. Vendor init sets the firmware path after the first-stage module
+gate, and the helper checks that path in the `vendor_modprobe` domain before
+loading the verified cohort. The manifest records `firmware-readback-v1` and
+the SHA-256 of the updated `/vendor/etc/init/hw/init.qti.kernel.rc`.
 
 `stage-uke-touch-input.sh STOCK_ODM_IMAGE NEW_OUTPUT` verifies the pinned
 ODM image and stages its stock IDC and key layout under the Senemos

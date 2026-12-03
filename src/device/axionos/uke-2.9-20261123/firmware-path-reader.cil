@@ -1,0 +1,6 @@
+(type vendor_uke_sysfs_firmware_path)
+(roletype object_r vendor_uke_sysfs_firmware_path)
+(typeattributeset fs_type (vendor_uke_sysfs_firmware_path))
+(typeattributeset sysfs_type (vendor_uke_sysfs_firmware_path))
+(genfscon sysfs "/module/firmware_class/parameters/path" file (u object_r vendor_uke_sysfs_firmware_path ((s0) (s0))))
+(allow vendor_modprobe vendor_uke_sysfs_firmware_path (file (getattr open read)))

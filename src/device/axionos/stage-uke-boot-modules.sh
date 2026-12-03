@@ -4,8 +4,8 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ $# == 4 ]] || {
-    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT\n' "${0##*/}" >&2
+[[ $# == 4 || ( $# == 5 && $5 == --activate-native-graphics ) ]] || {
+    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT [--activate-native-graphics]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -63,6 +63,20 @@ if grep -Eq '^[[:space:]]+INTERP([[:space:]]|$)' "$work/segments"; then
     printf 'The AxionOS boot module verifier requires an ELF interpreter.\n' >&2
     exit 1
 fi
+activation=
+if (( $# == 5 )); then
+    activation=firmware-readback-v1
+    if ! jq -e --arg activation "$activation" '
+        .android_bootstrap.native_hardware_loader == $activation
+    ' "$manifest" >/dev/null; then
+        printf 'The signed AxionOS boot manifest lacks the %s loader capability.\n' "$activation" >&2
+        exit 1
+    fi
+    if ! strings -- "$helper" | grep -Fx -- '--load-native-hardware' >/dev/null; then
+        printf 'The signed boot module verifier lacks --load-native-hardware.\n' >&2
+        exit 1
+    fi
+fi
 
 result=$work/result
 mkdir -p "$result/vendor/"{bin,etc/init/hw,etc/selinux}
@@ -88,6 +102,13 @@ awk -v ready="$ready" '
     { print }
     END { if (native != 1 || stock != 1 || wait != 1) exit 1 }
 ' "$stock/etc/init/hw/init.qti.kernel.rc" > "$result/vendor/etc/init/hw/init.qti.kernel.rc"
+loader_init_sha256=
+if [[ -n $activation ]]; then
+    loader_init=$result/vendor/etc/init/hw/init.qti.kernel.rc
+    awk -f "$here/render-uke-native-graphics-init.awk" "$loader_init" > "$work/loader.rc"
+    mv -- "$work/loader.rc" "$loader_init"
+    loader_init_sha256=$(sha256sum < "$loader_init")
+fi
 awk -v ready="$ready" '
     $0 == "    wait_for_prop vendor.all.modules.ready 1" {
         print "    wait_for_prop " ready " 1"
@@ -107,8 +128,10 @@ awk -v ready="$ready" '
     }
 ' "$stock/etc/selinux/vendor_property_contexts" > "$result/vendor/etc/selinux/vendor_property_contexts"
 jq -n --arg release_id "$release" --arg boot_sha256 "$boot_digest" \
-    --arg helper_sha256 "$helper_digest" --arg ready_property "$ready" '
-    {$release_id, $boot_sha256, $helper_sha256, $ready_property}
+    --arg helper_sha256 "$helper_digest" --arg ready_property "$ready" \
+    --arg activation "$activation" --arg loader_init_sha256 "${loader_init_sha256%% *}" '
+    {$release_id, $boot_sha256, $helper_sha256, $ready_property} |
+    if $activation != "" then . + {$activation, $loader_init_sha256} else . end
 ' > "$result/boot-modules.json"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]
