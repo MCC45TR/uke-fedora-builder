@@ -54,6 +54,15 @@ cp -a --reflink=auto --no-preserve=ownership -- "$stage/ramdisk/lib" staged/
 mods=$work/staged/lib/modules/$release
 [[ -d $mods && $(realpath -e -- "$mods") == "$mods" ]]
 [[ -f $mods/modules.load && ! -L $mods/modules.load && -f $mods/modules.dep && ! -L $mods/modules.dep ]]
+preloaded='[]'
+if [[ -e $mods/modules.preloaded || -L $mods/modules.preloaded ]]; then
+    [[ -f $mods/modules.preloaded && ! -L $mods/modules.preloaded ]]
+    preloaded=$(jq -ec --rawfile names "$mods/modules.preloaded" '
+        .android_bootstrap.first_stage_module_names as $early |
+        ($names | rtrimstr("\n") | if length > 0 then split("\n") else [] end) |
+        select(. == unique and all(.[]; test("^[A-Za-z0-9_]+$")) and (. - $early | length == 0))
+    ' "$manifest")
+fi
 
 [[ $(stat -c '%s' "$stock") == "$partition_bytes" ]]
 avbtool verify_image --image "$stock" > stock-avb.log 2>&1
@@ -168,9 +177,10 @@ module_manifest=$(sha256sum < readback/modules.sha256)
 module_load=$(sha256sum < readback/modules.load)
 jq -n --arg sha256 "${new_sha%% *}" --arg verity_root_digest "$(<vendor_dlkm.digest)" --arg release_id "$release" \
     --arg boot_sha256 "$boot" --arg module_inventory_sha256 "$inventory" --arg modules_sha256 "${module_manifest%% *}" \
-    --arg modules_load_sha256 "${module_load%% *}" --argjson module_count "${#modules[@]}" '
+    --arg modules_load_sha256 "${module_load%% *}" --argjson module_count "${#modules[@]}" --argjson preloaded_modules "$preloaded" '
     {images:{"vendor_dlkm.img":{$sha256,$verity_root_digest}},
-     late_modules:{schema_version:1,$release_id,$boot_sha256,$module_inventory_sha256,$modules_sha256,$modules_load_sha256,$module_count}}
+     late_modules:{schema_version:1,$release_id,$boot_sha256,$module_inventory_sha256,$modules_sha256,$modules_load_sha256,$module_count}} |
+    if $preloaded_modules != [] then .late_modules += {$preloaded_modules} else . end
 ' > result/logical-overlay.json
 cp -- readback/modules.{sha256,load,dep} result/
 (cd result; sha256sum vendor_dlkm.img logical-overlay.json modules.sha256 modules.load modules.dep > SHA256SUMS)

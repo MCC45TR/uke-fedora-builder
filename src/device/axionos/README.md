@@ -231,6 +231,14 @@ shared-boot proof and the output of the kernel's signed module staging tool.
 Select the late module closure there and record its verified
 `ramdisk.sha256` digest independently before calling this tool.
 
+For a dependency already loaded by the signed Android first stage,
+use the kernel's `prepare-late-stage-modules.sh` entry with the complete
+ordered closure. It verifies every module before removing the
+first-stage copies from the late module paths and dependency files.
+The image producer checks the resulting `modules.preloaded` record
+against the same boot manifest and binds those names in the logical
+image receipt.
+
 The producer snapshots that stage, verifies the inventory, and checks the
 module release and dependency order. The new image uses the original
 partition size and filesystem geometry. It replaces the contents of
