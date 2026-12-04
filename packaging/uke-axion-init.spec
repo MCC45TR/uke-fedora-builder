@@ -47,14 +47,18 @@ install -Dm644 LICENSE "%{buildroot}%{_licensedir}/%{name}/LICENSE"
 
 %check
 (cd output; sha256sum --check --strict SHA256SUMS)
+profile=src/device/axionos/uke-2.9-20261123
+cmp -- "$profile/init-platform-lock.xml" output/resolved-manifest.xml
 jq -e --arg init "$(sha256sum < output/init | cut -d' ' -f1)" \
     --arg manifest "$(sha256sum < output/resolved-manifest.xml | cut -d' ' -f1)" \
-    --arg notice "$(sha256sum < output/NOTICE | cut -d' ' -f1)" '
+    --arg notice "$(sha256sum < output/NOTICE | cut -d' ' -f1)" \
+    --arg native "$(sha256sum < "$profile/init-native-host-lock.json" | cut -d' ' -f1)" \
+    --slurpfile source "$profile/init-source.json" '
     .schema_version == 1 and .target == "init_second_stage" and .spoof_safetynet == false and
     .build_product == {product:"aosp_arm64",release:"bp4a",variant:"user"} and
-    .init_sha256 == $init and .source.platform_manifest_sha256 == $manifest and
+    .init_sha256 == $init and .source == $source[0] and .source.platform_manifest_sha256 == $manifest and
     .resolved_manifest_sha256 == $manifest and .notice_sha256 == $notice and
-    .native_host.lock_sha256 == "f4548c41e39e628133b52edf6b2ca52883220ee8d4447e857ffd1878ec49874d"
+    .native_host.lock_sha256 == $native
 ' output/init-build.json > /dev/null
 
 %files
