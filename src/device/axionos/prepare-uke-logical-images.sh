@@ -207,7 +207,8 @@ if (( ${#graphics_export[@]} )); then
 fi
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}" "${wireless_policy[@]}"
-for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
+bash "$here/stage-uke-touch-input.sh" result/odm.img touch-input
+for stage in transport policy touch-input; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 native_graphics=null
 turnip_storage=null
 if (( ${#native[@]} )); then
@@ -307,7 +308,7 @@ for part in "${parts[@]}"; do
                 "$directory" "$directory" "$directory"
         done >> edit.debugfs
     fi
-    for stage in transport policy usb storage boot-modules system-init; do
+    for stage in transport policy touch-input usb storage boot-modules system-init; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -316,6 +317,13 @@ for part in "${parts[@]}"; do
                 vendor/lib64/libminkadaptor.so|vendor/lib64/libqcomtee.so|vendor/lib64/libukeqtee-client.so)
                     reference=lib64/libminkdescriptor.so ;;
             esac
+            if [[ $stage == touch-input ]]; then
+                reference=$(awk -F '\t' -v target="$part/$path" '
+                    $1 == target { print $2; matches++ }
+                    END { if (matches != 1) exit 1 }
+                ' touch-input/references.tsv)
+                reference=${reference#odm/}
+            fi
             context=$part/${path//\//_}.context
             if [[ $stage/$part/$path == policy/vendor/firmware/uke-native/* ]]; then
                 label=$(matchpathcon -n -f file-contexts -m file "/$part/$path")

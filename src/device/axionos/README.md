@@ -75,11 +75,11 @@ Activation also labels the `/dev/dri/renderD128` character device as
 `gpu_device` so the allocator can open the Adreno render node through
 the policy's existing GPU permissions.
 
-`stage-uke-touch-input.sh STOCK_ODM_IMAGE NEW_OUTPUT` verifies the pinned
-ODM image and stages its stock IDC and key layout under the Senemos
-`Xiaomi_Pad_7_Touchscreen` name. The output includes the donor paths for
-preserving the file labels during image assembly. The driver's device tree
-supplies the touchscreen position transform.
+The logical-image producer uses `stage-uke-touch-input.sh` to install the
+pinned ODM touchscreen configuration and wake key under
+`Xiaomi_Pad_7_Touchscreen` and `POCO_Pad_X1_Touchscreen`. It verifies the
+donor files, labels and installed copies. The driver's device tree supplies
+the touchscreen position transform.
 
 ## Private laboratory ADB key
 
