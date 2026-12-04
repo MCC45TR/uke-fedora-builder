@@ -4,6 +4,11 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+graphics_export=()
+if (( $# >= 3 )) && [[ ${@: -3:1} == --graphics-userspace-export ]]; then
+    graphics_export=("$(realpath -e -- "${@: -2:1}")" "${!#}")
+    set -- "${@:1:$(( $# - 3 ))}"
+fi
 activation=()
 if (( $# )) && [[ ${!#} == --activate-native-graphics ]]; then
     activation=(--activate-native-graphics)
@@ -15,11 +20,15 @@ if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
     set -- "${@:1:$(( $# - 4 ))}"
 fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256]]]\n' "${0##*/}" >&2
     exit 64
 }
 if (( ${#activation[@]} && ! ${#native[@]} )); then
     printf 'Native graphics activation requires the native graphics cohort.\n' >&2
+    exit 64
+fi
+if (( ${#graphics_export[@]} && ! ${#activation[@]} )); then
+    printf 'The native graphics userspace requires the activated module and firmware cohort.\n' >&2
     exit 64
 fi
 stock=$(realpath -e -- "$1")
@@ -84,6 +93,34 @@ for part in vendor odm; do
         exit 1
     }
 done
+read_graphics_configuration() {
+    local destination=$1 partition directory path
+    local -a manifests
+    for partition in vendor odm; do
+        mkdir -p "$destination/$partition/etc"
+        for directory in init vintf; do
+            debugfs -R "rdump /etc/$directory $destination/$partition/etc" "result/$partition.img" 2>> extract.log
+            [[ -d $destination/$partition/etc/$directory ]]
+        done
+        mapfile -t manifests < <(debugfs -R 'ls -p /etc' "result/$partition.img" 2>> extract.log |
+            awk -F/ '$6 ~ /^manifest[_a-zA-Z0-9-]*\.xml$/ {print "etc/" $6}')
+        if debugfs -R 'stat /manifest.xml' "result/$partition.img" 2>> extract.log | grep -q '^Inode:'; then
+            manifests+=(manifest.xml)
+        fi
+        for path in "${manifests[@]}"; do
+            debugfs -R "dump /$path $destination/$partition/$path" "result/$partition.img" 2>> extract.log
+            [[ -s $destination/$partition/$path ]]
+        done
+    done
+}
+graphics_userspace=null
+if (( ${#graphics_export[@]} )); then
+    read_graphics_configuration stock-graphics
+    bash "$here/stage-uke-native-graphics-config.sh" stock-graphics "${graphics_export[@]}" graphics-userspace
+    read -r stage_digest _ < <(sha256sum graphics-userspace/SHA256SUMS)
+    graphics_userspace=$(jq -nc --arg inventory_sha256 "${graphics_export[1]}" --arg stage_sha256 "$stage_digest" \
+        '{$inventory_sha256,$stage_sha256}')
+fi
 cp -- "$platform/system/etc/selinux/plat_file_contexts" platform-file-contexts
 hash=$(jq -er '.platform_file_contexts_sha256' "$lock")
 printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --status
@@ -127,6 +164,9 @@ if [[ -n $core ]]; then
 fi
 if (( ${#activation[@]} )); then
     firmware+=(--firmware-readback --native-render-node)
+fi
+if (( ${#graphics_export[@]} )); then
+    firmware+=(--native-graphics-userspace)
 fi
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
@@ -271,9 +311,16 @@ for part in "${parts[@]}"; do
         cmp -- readback-directory.context firmware-directory.context
         rm -f readback-directory.context
     done
+    if [[ $part == vendor && $graphics_userspace != null ]]; then
+        bash "$here/apply-uke-native-graphics-config.sh" "$image" graphics-userspace file-contexts "$epoch"
+    fi
     e2fsck -fn "$image"
     refresh_verity "$image" "$part"
 done
+if [[ $graphics_userspace != null ]]; then
+    read_graphics_configuration final-graphics
+    bash "$here/verify-uke-native-graphics-config.sh" final-graphics graphics-userspace
+fi
 
 vendor=$(sha256sum < result/vendor.img)
 odm=$(sha256sum < result/odm.img)
@@ -293,6 +340,7 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
     --argjson init_rpm "$init_rpm" --argjson native_graphics "$native_graphics" \
+    --argjson graphics_userspace "$graphics_userspace" \
     --arg vendor_build_prop_sha256 "${vendor_props%% *}" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
@@ -308,7 +356,8 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
         .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end |
     if $init_rpm != null then . + {$init_rpm} else . end |
     if $native_graphics != null then .images += $native_graphics.images |
-        .late_modules = $native_graphics.late_modules else . end
+        .late_modules = $native_graphics.late_modules else . end |
+    if $graphics_userspace != null then . + {$graphics_userspace} else . end
 ' > result/logical-images.json
 if (( ${#native[@]} )); then parts+=(vendor_dlkm); fi
 (cd result && sha256sum "${parts[@]/%/.img}" logical-images.json > SHA256SUMS)

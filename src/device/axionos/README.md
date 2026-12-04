@@ -16,7 +16,8 @@ image receipt binds this setting to the prepared vendor property file.
 src/device/axionos/prepare-uke-logical-images.sh \
     STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
     [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] \
-    [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]
+    [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 \
+        [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256]]]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -265,7 +266,19 @@ Run `verify-uke-native-graphics-config.sh DEVICE_TREE GRAPHICS_EXPORT` with
 `xmllint` on the host after populating vendor and ODM. This checks the actual
 init files and VINTF manifests from both partitions for one Composer3 V4,
 Allocator V2 and minigbm Mapper 5. The graphics export must come from the
-verified platform build. Preserve the separate Qualcomm color and
-post-processing service when reconciling the stock registrations.
-Verify Android linker namespaces, the DSO dependency closure, merged
-framework compatibility and runtime buffer import before activation.
+verified platform build.
+
+Pass `--graphics-userspace-export` with the export path and the independently
+recorded SHA-256 of its `SHA256SUMS` when building the activated module and
+firmware cohort. This path requires `xmllint` and `xsltproc` on the host.
+The producer replaces the stock Composer and Allocator registrations and
+the Android Mapper declaration. It retains the separate Qualcomm Color and
+Postproc service and the vendor mapper declaration. The downstream composer's
+DisplayConfig service is absent from this profile's manifest.
+
+The producer verifies the installed bytes, SELinux labels and file modes,
+rebuilds the vendor hashtree within the original partition size and checks
+the merged vendor and ODM declarations. The receipt binds the graphics
+export and the staged file inventory to the resulting logical images.
+EGL and Vulkan provider integration, framework compatibility and physical
+rendering remain subject to their own tests.

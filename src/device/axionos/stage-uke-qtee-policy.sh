@@ -4,6 +4,11 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+native_graphics=false
+if (( $# == 7 )) && [[ $7 == --native-graphics-userspace ]]; then
+    native_graphics=true
+    set -- "${@:1:6}"
+fi
 native_render_node=false
 if (( $# == 6 )) && [[ $5 == --firmware-readback && $6 == --native-render-node ]]; then
     native_render_node=true
@@ -15,9 +20,10 @@ if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
     set -- "${@:1:4}"
 fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node [--native-graphics-userspace]]]]\n' "${0##*/}" >&2
     exit 64
 fi
+[[ $native_graphics == false || $native_render_node == true ]]
 native_zap=
 if (( $# == 4 )); then
     [[ -f $4 && ! -L $4 ]] || {
@@ -132,6 +138,9 @@ fi
     for file in "${firmware_files[@]}"; do
         printf '^/%s$ -- u:object_r:vendor_uke_native_firmware_file:s0\n' "${file//./[.]}"
     done
+    if "$native_graphics"; then
+        cat "$profile/native-graphics.file_contexts"
+    fi
 } > "$result/$vendor/selinux/vendor_file_contexts"
 {
     cat "$stock/$vendor/ueventd.rc"
