@@ -4,15 +4,21 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+wireless=false
+if (( $# >= 6 )) && [[ ${!#} == --activate-native-wireless ]]; then
+    wireless=true
+    set -- "${@:1:$(( $# - 1 ))}"
+fi
 turnip=false
 if (( $# == 6 )) && [[ $5 == --activate-native-graphics && $6 == --activate-turnip ]]; then
     turnip=true
     set -- "${@:1:5}"
 fi
 [[ $# == 4 || ( $# == 5 && $5 == --activate-native-graphics ) ]] || {
-    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT [--activate-native-graphics [--activate-turnip]]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT [--activate-native-graphics [--activate-turnip] [--activate-native-wireless]]\n' "${0##*/}" >&2
     exit 64
 }
+[[ $wireless == false || $# == 5 ]]
 stock=$(realpath -e -- "$1")
 rpm=$(realpath -e -- "$2")
 trust=$(realpath -e -- "$3")
@@ -69,6 +75,15 @@ if grep -Eq '^[[:space:]]+INTERP([[:space:]]|$)' "$work/segments"; then
     exit 1
 fi
 activation=
+wireless_loader=
+if "$wireless"; then
+    wireless_loader=wpss-registration-v1
+    if ! jq -e --arg loader "$wireless_loader" '.android_bootstrap.wireless_loader == $loader' "$manifest" >/dev/null ||
+        ! strings -- "$helper" | grep -Fx -- '--load-native-wireless' >/dev/null; then
+        printf 'The signed AxionOS boot helper lacks the %s wireless loader.\n' "$wireless_loader" >&2
+        exit 1
+    fi
+fi
 if (( $# == 5 )); then
     activation=firmware-readback-v1
     if ! jq -e --arg activation "$activation" '
@@ -119,7 +134,8 @@ awk -v ready="$ready" '
 loader_init_sha256=
 if [[ -n $activation ]]; then
     loader_init=$result/vendor/etc/init/hw/init.qti.kernel.rc
-    awk -f "$here/render-uke-native-graphics-init.awk" "$loader_init" > "$work/loader.rc"
+    awk -v wireless="$("$wireless" && printf 1 || printf 0)" \
+        -f "$here/render-uke-native-graphics-init.awk" "$loader_init" > "$work/loader.rc"
     mv -- "$work/loader.rc" "$loader_init"
     loader_init_sha256=$(sha256sum < "$loader_init")
 fi
@@ -154,10 +170,12 @@ fi
 jq -n --arg release_id "$release" --arg boot_sha256 "$boot_digest" \
     --arg helper_sha256 "$helper_digest" --arg ready_property "$ready" \
     --arg activation "$activation" --arg loader_init_sha256 "${loader_init_sha256%% *}" \
-    --arg turnip_bind_probe "$turnip_probe" --arg turnip_init_sha256 "${turnip_init_sha256%% *}" '
+    --arg turnip_bind_probe "$turnip_probe" --arg turnip_init_sha256 "${turnip_init_sha256%% *}" \
+    --arg wireless_loader "$wireless_loader" '
     {$release_id, $boot_sha256, $helper_sha256, $ready_property} |
     if $activation != "" then . + {$activation, $loader_init_sha256} else . end |
-    if $turnip_bind_probe != "" then . + {$turnip_bind_probe,$turnip_init_sha256} else . end
+    if $turnip_bind_probe != "" then . + {$turnip_bind_probe,$turnip_init_sha256} else . end |
+    if $wireless_loader != "" then . + {$wireless_loader} else . end
 ' > "$result/boot-modules.json"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]

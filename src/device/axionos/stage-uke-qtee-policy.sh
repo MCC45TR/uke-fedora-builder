@@ -4,6 +4,11 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+native_wireless=false
+if (( $# >= 6 )) && [[ ${!#} == --native-wireless ]]; then
+    native_wireless=true
+    set -- "${@:1:$(( $# - 1 ))}"
+fi
 turnip=false
 if (( $# == 8 )) && [[ $8 == --activate-turnip ]]; then
     turnip=true
@@ -25,11 +30,12 @@ if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
     set -- "${@:1:4}"
 fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node [--native-graphics-userspace [--activate-turnip]]]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node [--native-graphics-userspace [--activate-turnip]]]]] [--native-wireless]\n' "${0##*/}" >&2
     exit 64
 fi
 [[ $native_graphics == false || $native_render_node == true ]]
 [[ $turnip == false || $native_graphics == true ]]
+[[ $native_wireless == false || $firmware_readback == true ]]
 native_zap=
 if (( $# == 4 )); then
     [[ -f $4 && ! -L $4 ]] || {
@@ -118,6 +124,9 @@ fi
         if "$firmware_readback"; then
             cat "$profile/firmware-path-reader.cil"
         fi
+        if "$native_wireless"; then
+            cat "$profile/native-wireless-loader.cil"
+        fi
     fi
 } > "$result/$vendor/selinux/vendor_sepolicy.cil"
 {
@@ -150,6 +159,9 @@ fi
     if "$turnip"; then
         cat "$profile/turnip.file_contexts"
     fi
+    if "$native_wireless"; then
+        cat "$profile/native-wireless.file_contexts"
+    fi
 } > "$result/$vendor/selinux/vendor_file_contexts"
 {
     cat "$stock/$vendor/ueventd.rc"
@@ -173,9 +185,19 @@ secilc -m -M true -G -c "$version" -o "$result/$odm/precompiled_sepolicy" -f /de
     "$stock/$vendor/selinux/plat_pub_versioned.cil" "$result/$vendor/selinux/vendor_sepolicy.cil" \
     "$stock/$odm/odm_sepolicy.cil" "$stock/$platform/plat_sepolicy_genfs_$mapping.cil"
 chmod 0644 "$result/$vendor/ueventd.rc" "$result/$vendor/selinux/"* "$result/$odm/precompiled_sepolicy"
+wireless_targets=()
+if "$native_wireless"; then
+    path=vendor/firmware/uke-native
+    mkdir -- "$result/$path/ath11k" "$result/$path/qca6750"
+    wireless_targets=("$path/regulatory.db" "$path/regulatory.db.p7s")
+    for target in "${wireless_targets[@]}"; do
+        install -m 0644 -- /dev/null "$result/$target"
+    done
+fi
 (
     cd "$result"
-    sha256sum "$odm/precompiled_sepolicy" "$vendor/selinux/"* "$vendor/ueventd.rc" "${firmware_files[@]}" > SHA256SUMS
+    sha256sum "$odm/precompiled_sepolicy" "$vendor/selinux/"* "$vendor/ueventd.rc" \
+        "${firmware_files[@]}" "${wireless_targets[@]}" > SHA256SUMS
 )
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]

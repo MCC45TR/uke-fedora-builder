@@ -4,6 +4,15 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+wireless_activation=()
+wireless_bundle=()
+wireless_policy=()
+if (( $# )) && [[ ${!#} == --activate-native-wireless ]]; then
+    wireless_activation=(--activate-native-wireless)
+    wireless_bundle=(--wireless)
+    wireless_policy=(--native-wireless)
+    set -- "${@:1:$(( $# - 1 ))}"
+fi
 turnip_inputs=()
 turnip_activation=()
 if (( $# >= 3 )) && [[ ${@: -3:1} == --activate-turnip ]]; then
@@ -27,11 +36,15 @@ if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
     set -- "${@:1:$(( $# - 4 ))}"
 fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256 [--activate-turnip TURNIP_RPM TURNIP_TRUST_DB]]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256 [--activate-turnip TURNIP_RPM TURNIP_TRUST_DB]]]] [--activate-native-wireless]\n' "${0##*/}" >&2
     exit 64
 }
 if (( ${#activation[@]} && ! ${#native[@]} )); then
     printf 'Native graphics activation requires the native graphics cohort.\n' >&2
+    exit 64
+fi
+if (( ${#wireless_activation[@]} )) && (( ! ${#activation[@]} || $# < 9 )); then
+    printf 'Native wireless activation requires the activated graphics cohort and paired AxionOS system and init inputs.\n' >&2
     exit 64
 fi
 if (( ${#graphics_export[@]} && ! ${#activation[@]} )); then
@@ -178,7 +191,7 @@ if [[ -n $core ]]; then
         core=$work/core.rpm
     fi
     bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules \
-        "${activation[@]}" "${turnip_activation[@]}"
+        "${activation[@]}" "${turnip_activation[@]}" "${wireless_activation[@]}"
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
 fi
 if (( ${#activation[@]} )); then
@@ -188,12 +201,12 @@ if (( ${#graphics_export[@]} )); then
     firmware+=(--native-graphics-userspace "${turnip_activation[@]}")
 fi
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
-bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
+bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}" "${wireless_policy[@]}"
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 native_graphics=null
 turnip_storage=null
 if (( ${#native[@]} )); then
-    bash "$here/verify-uke-native-graphics-dlkm.sh" "$core" boot-modules/boot-modules.json \
+    bash "$here/verify-uke-native-graphics-dlkm.sh" "${wireless_bundle[@]}" "$core" boot-modules/boot-modules.json \
         "$late_bundle" "$late_bundle_sha" late-verified
     firmware_manifest=$(sha256sum < policy/SHA256SUMS)
     native_graphics=$(jq -ec --arg firmware_manifest_sha256 "${firmware_manifest%% *}" \
@@ -272,10 +285,19 @@ for part in "${parts[@]}"; do
         debugfs -R 'ea_get -f stock-firmware.context /firmware security.selinux' "$image" 2>> debugfs.log
         cmp -- stock-firmware.context firmware-directory.context
         mapfile -t firmware_dirs < <(cd policy/vendor; find firmware/uke-native -type d -print | sort)
-        [[ ${#firmware_dirs[@]} == 6 ]]
+        [[ ${#firmware_dirs[@]} == $((6 + 2 * ${#wireless_activation[@]})) ]]
+        if (( ${#wireless_activation[@]} )); then
+            printf 'u:object_r:vendor_uke_wireless_mountpoint:s0\0' > firmware-mountpoint.context
+        fi
         for directory in "${firmware_dirs[@]}"; do
-            printf 'mkdir /%s\nea_set -f firmware-directory.context /%s security.selinux\n' \
-                "$directory" "$directory"
+            context=firmware-directory.context
+            case "$directory" in
+                firmware/uke-native/ath11k|firmware/uke-native/qca6750)
+                    label=$(matchpathcon -n -f file-contexts -m dir "/vendor/$directory")
+                    printf '%s\0' "$label" | cmp -- firmware-mountpoint.context -
+                    context=firmware-mountpoint.context ;;
+            esac
+            printf 'mkdir /%s\nea_set -f %s /%s security.selinux\n' "$directory" "$context" "$directory"
             printf 'set_inode_field /%s uid 0\nset_inode_field /%s gid 0\nset_inode_field /%s mode 040755\n' \
                 "$directory" "$directory" "$directory"
         done >> edit.debugfs
@@ -292,7 +314,13 @@ for part in "${parts[@]}"; do
             context=$part/${path//\//_}.context
             if [[ $stage/$part/$path == policy/vendor/firmware/uke-native/* ]]; then
                 label=$(matchpathcon -n -f file-contexts -m file "/$part/$path")
-                [[ $label == u:object_r:vendor_uke_native_firmware_file:s0 ]]
+                expected_label=u:object_r:vendor_uke_native_firmware_file:s0
+                case "$path" in
+                    firmware/uke-native/regulatory.db|firmware/uke-native/regulatory.db.p7s)
+                        (( ${#wireless_activation[@]} ))
+                        expected_label=u:object_r:vendor_uke_wireless_mountpoint:s0 ;;
+                esac
+                [[ $label == "$expected_label" ]]
                 printf '%s\0' "$label" > "$context"
                 mode=0644
                 uid=0
@@ -343,7 +371,11 @@ for part in "${parts[@]}"; do
         grep -Eq 'Type: directory +Mode: +0755 ' inode
         grep -Eq 'User: +0 +Group: +0 ' inode
         debugfs -R "ea_get -f readback-directory.context /$directory security.selinux" "$image" 2>> debugfs.log
-        cmp -- readback-directory.context firmware-directory.context
+        case "$directory" in
+            firmware/uke-native/ath11k|firmware/uke-native/qca6750)
+                cmp -- readback-directory.context firmware-mountpoint.context ;;
+            *) cmp -- readback-directory.context firmware-directory.context ;;
+        esac
         rm -f readback-directory.context
     done
     if [[ $part == vendor && $graphics_userspace != null ]]; then
@@ -392,7 +424,10 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
         .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end |
     if $init_rpm != null then . + {$init_rpm} else . end |
     if $native_graphics != null then .images += $native_graphics.images |
-        .late_modules = $native_graphics.late_modules else . end |
+        .late_modules = $native_graphics.late_modules |
+        if $native_graphics.wireless_firmware != null then
+            .wireless_firmware = $native_graphics.wireless_firmware else . end
+        else . end |
     if $graphics_userspace != null then . + {$graphics_userspace} else . end |
     if $turnip_storage != null then . + {$turnip_storage} else . end
 ' > result/logical-images.json

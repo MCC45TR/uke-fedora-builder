@@ -1,0 +1,16 @@
+(type vendor_uke_wireless_mountpoint)
+(roletype object_r vendor_uke_wireless_mountpoint)
+(typeattributeset file_type (vendor_uke_wireless_mountpoint))
+(typeattributeset vendor_file_type (vendor_uke_wireless_mountpoint))
+(allow init vendor_uke_wireless_mountpoint (dir (mounton)))
+(allow init vendor_uke_wireless_mountpoint (file (mounton)))
+
+(allow vendor_modprobe vendor_uke_native_firmware_file (file (getattr open read)))
+
+(type vendor_uke_sysfs_wpss)
+(roletype object_r vendor_uke_sysfs_wpss)
+(typeattributeset fs_type (vendor_uke_sysfs_wpss))
+(typeattributeset sysfs_type (vendor_uke_sysfs_wpss))
+(genfscon sysfs "/devices/platform/soc/9bb00000.remoteproc-wpss/remoteproc" (u object_r vendor_uke_sysfs_wpss ((s0) (s0))))
+(allow vendor_modprobe vendor_uke_sysfs_wpss (dir (getattr open read search)))
+(allow vendor_modprobe vendor_uke_sysfs_wpss (file (getattr open read)))

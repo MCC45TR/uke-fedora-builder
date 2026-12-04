@@ -251,6 +251,17 @@ Pass `--wireless-firmware STAGE SHA256` before the other
 The output binds the exact firmware inventory in the AVB image receipt.
 The loader must make the files available before starting WPSS or ath11k.
 
+For the combined module and firmware image, pass
+`--activate-native-wireless` as the last argument to
+`prepare-uke-logical-images.sh`. Supply the paired AxionOS system
+and init, an activated native graphics cohort and a signed core
+that declares `wpss-registration-v1`. The post-fs action binds
+four firmware targets and launches the wireless loader. The ODM
+policy grants mount access to those targets and read access to
+the fitted WPSS subtree. This option prepares the native driver
+path. Android Wi-Fi service integration and device validation
+remain separate qualification steps.
+
 The producer snapshots that stage, verifies the inventory, and checks the
 module release and dependency order. The new image uses the original
 partition size and filesystem geometry. It replaces the contents of
