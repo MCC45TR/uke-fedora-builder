@@ -283,11 +283,12 @@ the merged vendor and ODM declarations. The receipt binds the graphics
 export and the staged file inventory to the resulting logical images.
 
 `--activate-turnip` also requires the read-only inode probe in the signed
-boot manifest. It verifies the pinned Turnip RPM and places its library
+boot manifest and the paired system image. It verifies the pinned Turnip RPM and places its library
 on the AVB-protected vendor_dlkm image within the original partition size.
 Android init binds the library to the reserved vendor path during
 `early-fs`. The probe compares the two read-only file handles before the
-`fs` action selects Freedreno and minigbm. The stock Vulkan choice remains
-available when the probe reports failure. The receipt binds the Turnip
-storage, rebuilt image and init script. EGL provider selection, framework
-compatibility and physical rendering have separate acceptance tests.
+`fs` action selects Freedreno, system ANGLE and minigbm. The stock graphics
+selectors remain available when the probe reports failure. The AVB signer
+checks the three AxionOS ANGLE libraries in the paired system image.
+The receipt binds these libraries, the Turnip storage and the init script.
+Framework compatibility and physical rendering have separate acceptance tests.

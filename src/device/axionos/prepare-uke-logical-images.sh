@@ -42,6 +42,10 @@ if (( ${#turnip_inputs[@]} && ! ${#graphics_export[@]} )); then
     printf 'Turnip activation requires the native graphics userspace export.\n' >&2
     exit 64
 fi
+if (( ${#turnip_inputs[@]} && $# < 9 )); then
+    printf 'Turnip activation with system ANGLE requires the paired AxionOS system image and init input.\n' >&2
+    exit 64
+fi
 stock=$(realpath -e -- "$1")
 platform=$(realpath -e -- "$2")
 rpm=$(realpath -e -- "$3")
@@ -205,7 +209,7 @@ if (( ${#native[@]} )); then
         bash "$here/stage-uke-turnip-storage.sh" "$vendor_dlkm" "$original_hash" \
             "${turnip_inputs[@]}" "$verity" turnip
         (cd turnip; sha256sum --check --strict --status SHA256SUMS)
-        turnip_storage=$(jq -ec '.turnip_storage' turnip/turnip-storage.json)
+        turnip_storage=$(jq -ec '.turnip_storage + {egl_provider:"system-angle-vulkan"}' turnip/turnip-storage.json)
         native_graphics=$(jq -ec --slurpfile turnip turnip/turnip-storage.json \
             '.images += $turnip[0].images' <<< "$native_graphics")
         vendor_dlkm=turnip/vendor_dlkm.img
