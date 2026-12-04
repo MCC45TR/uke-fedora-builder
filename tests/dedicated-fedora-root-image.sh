@@ -62,4 +62,13 @@ truncate -s 80M unsafe.ext4
 mke2fs -F -q -b 4096 -t ext4 -L UKE_LINUX -d tree unsafe.ext4
 reject unsafe.ext4 "$target_bytes"
 grep -F 'a separate entry refers to Android userdata or metadata' refusal.log
+sed -i '$d' tree/etc/fstab
+source_uuid=5aa10000-0000-4000-8000-000000000123
+printf '/dev/disk/by-uuid/%s /mnt/old-root ext4 defaults,x-systemd.growfs 0 2\n' "$source_uuid" >> tree/etc/fstab
+truncate -s 80M alias.ext4
+mke2fs -F -q -b 4096 -t ext4 -L UKE_LINUX -U "$source_uuid" -d tree alias.ext4
+sha256sum alias.ext4 > alias.sha256
+reject alias.ext4 "$target_bytes"
+grep -F 'a separate entry refers to the Fedora source filesystem' refusal.log
+sha256sum -c alias.sha256
 sha256sum -c original.sha256

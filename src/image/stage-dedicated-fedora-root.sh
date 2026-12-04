@@ -82,7 +82,7 @@ fuse2fs -o rw,fakeroot,nodev,nosuid,noexec "$image" "$root"
 mountpoint -q -- "$root"
 [[ -d $root/etc && ! -L $root/etc && -f $root/etc/fstab && ! -L $root/etc/fstab ]]
 [[ $(stat -c %h -- "$root/etc/fstab") == 1 ]]
-bash "$here/stage-dedicated-root-fstab.sh" "$root/etc/fstab" "$work/fstab"
+bash "$here/stage-dedicated-root-fstab.sh" "$root/etc/fstab" "$work/fstab" "$uuid"
 # Write through the existing inode to retain ownership, mode and xattrs.
 cat -- "$work/fstab" > "$root/etc/fstab"
 sync -- "$root/etc/fstab"

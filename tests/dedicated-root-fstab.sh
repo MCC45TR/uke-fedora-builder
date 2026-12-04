@@ -25,8 +25,10 @@ bash "$prepare" label labeled-output
 grep -Fx 'PARTLABEL=linux / ext4 defaults 0 0' labeled-output
 
 reject() {
-    if bash "$prepare" "$1" refused > /dev/null 2>&1; then
-        printf 'Unexpected migration fstab acceptance for %s\n' "$1" >&2
+    local input=$1
+    shift
+    if bash "$prepare" "$input" refused "$@" > /dev/null 2>&1; then
+        printf 'Unexpected migration fstab acceptance for %s\n' "$input" >&2
         exit 1
     fi
     [[ ! -e refused ]]
@@ -44,6 +46,24 @@ reject formatting-root
 cp userdata android-mount
 printf '/dev/block/bootdevice/by-name/metadata /mnt/other f2fs defaults 0 0\n' >> android-mount
 reject android-mount
+
+source_uuid=5aa10000-0000-4000-8000-000000000123
+sed "s/^PARTLABEL=userdata/UUID=\"${source_uuid^^}\"/" userdata > uuid-root
+bash "$prepare" uuid-root uuid-output "$source_uuid"
+cmp expected uuid-output
+reject uuid-root
+reject uuid-root 5aa10000-0000-4000-8000-000000000124
+for locator in "UUID=\"${source_uuid^^}\"" "/dev/disk/by-uuid/$source_uuid" \
+    LABEL=UKE_LINUX /dev/disk/by-label/UKE_LINUX /dev/disk/by-label/metadata; do
+    cp -- userdata duplicate-source
+    printf '%s /mnt/old-root ext4 defaults,x-systemd.growfs 0 2\n' "$locator" >> duplicate-source
+    reject duplicate-source "$source_uuid"
+done
+cp -- userdata unrelated-uuid
+printf '%s /mnt/other ext4 defaults 0 0\n' 'UUID=5aa10000-0000-4000-8000-000000000124' >> unrelated-uuid
+bash "$prepare" unrelated-uuid unrelated-output "$source_uuid"
+tail -n 1 unrelated-uuid | cmp - <(tail -n 1 unrelated-output)
+
 ln -s userdata symlink
 reject symlink
 if bash "$prepare" userdata dedicated; then exit 1; fi
