@@ -113,6 +113,22 @@ run_soong() {
         return 1
     fi
 }
+run_graph_config() {
+    local required
+    required=$(grep -oE '\$\([A-Z][A-Z0-9_]*\)' vendor/lineage/build/soong/Android.bp |
+        sed -e 's/^\$(//' -e 's/)$//' | sort -u | jq -Rnc '[inputs]')
+    run_soong "$build_root/graph-config.log" --make-mode --config-only
+    jq -e --arg product "$product" --argjson required "$required" '
+        .VendorVars.lineageVarsPlugin as $exports |
+        .DeviceProduct == $product and .DeviceArch == "arm64" and .Debuggable == false and
+        ($required | index("TARGET_KERNEL_PLATFORM_TARGET") != null) and
+        all($required[]; . as $name | ($exports[$name] | type) == "string")
+    ' "$build_root/out/soong/soong.variables" >/dev/null || {
+        printf 'The AxionOS generic product did not export the Lineage generator variables\n' >&2
+        return 1
+    }
+    printf 'AxionOS product configuration exports all Lineage generator variables\n'
+}
 run_soong_graph() (
     run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing &
     graph=$!
@@ -121,6 +137,7 @@ run_soong_graph() (
     trap 'kill "$observer" 2>/dev/null || true; wait "$observer" 2>/dev/null || true' EXIT
     wait "$graph"
 )
+run_graph_config
 run_soong_graph
 if [[ ${6:-} == --graphics-only ]]; then
     jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null
