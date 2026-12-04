@@ -4,6 +4,13 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+turnip_inputs=()
+turnip_activation=()
+if (( $# >= 3 )) && [[ ${@: -3:1} == --activate-turnip ]]; then
+    turnip_inputs=("$(realpath -e -- "${@: -2:1}")" "$(realpath -e -- "${!#}")")
+    turnip_activation=(--activate-turnip)
+    set -- "${@:1:$(( $# - 3 ))}"
+fi
 graphics_export=()
 if (( $# >= 3 )) && [[ ${@: -3:1} == --graphics-userspace-export ]]; then
     graphics_export=("$(realpath -e -- "${@: -2:1}")" "${!#}")
@@ -20,7 +27,7 @@ if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
     set -- "${@:1:$(( $# - 4 ))}"
 fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256 [--activate-turnip TURNIP_RPM TURNIP_TRUST_DB]]]]\n' "${0##*/}" >&2
     exit 64
 }
 if (( ${#activation[@]} && ! ${#native[@]} )); then
@@ -29,6 +36,10 @@ if (( ${#activation[@]} && ! ${#native[@]} )); then
 fi
 if (( ${#graphics_export[@]} && ! ${#activation[@]} )); then
     printf 'The native graphics userspace requires the activated module and firmware cohort.\n' >&2
+    exit 64
+fi
+if (( ${#turnip_inputs[@]} && ! ${#graphics_export[@]} )); then
+    printf 'Turnip activation requires the native graphics userspace export.\n' >&2
     exit 64
 fi
 stock=$(realpath -e -- "$1")
@@ -116,7 +127,7 @@ read_graphics_configuration() {
 graphics_userspace=null
 if (( ${#graphics_export[@]} )); then
     read_graphics_configuration stock-graphics
-    bash "$here/stage-uke-native-graphics-config.sh" stock-graphics "${graphics_export[@]}" graphics-userspace
+    bash "$here/stage-uke-native-graphics-config.sh" stock-graphics "${graphics_export[@]}" graphics-userspace "${turnip_activation[@]}"
     read -r stage_digest _ < <(sha256sum graphics-userspace/SHA256SUMS)
     graphics_userspace=$(jq -nc --arg inventory_sha256 "${graphics_export[1]}" --arg stage_sha256 "$stage_digest" \
         '{$inventory_sha256,$stage_sha256}')
@@ -132,6 +143,9 @@ printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --sta
     jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
     if [[ -n $core ]]; then
         jq -er '.stock_module_gate_files | keys[] | "vendor/" + .' "$lock"
+    fi
+    if (( ${#turnip_activation[@]} )); then
+        printf '%s\n' vendor/etc/init/init.qti.graphics.rc
     fi
     if (( ${#native[@]} )); then
         jq -er '.files[] | .source | select(. != "admitted-zap")' "$profile/native-firmware-lock.json"
@@ -159,23 +173,24 @@ if [[ -n $core ]]; then
         cp --reflink=auto -- "$core" core.rpm
         core=$work/core.rpm
     fi
-    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules "${activation[@]}"
+    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules \
+        "${activation[@]}" "${turnip_activation[@]}"
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
 fi
 if (( ${#activation[@]} )); then
     firmware+=(--firmware-readback --native-render-node)
 fi
 if (( ${#graphics_export[@]} )); then
-    firmware+=(--native-graphics-userspace)
+    firmware+=(--native-graphics-userspace "${turnip_activation[@]}")
 fi
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 native_graphics=null
+turnip_storage=null
 if (( ${#native[@]} )); then
     bash "$here/verify-uke-native-graphics-dlkm.sh" "$core" boot-modules/boot-modules.json \
         "$late_bundle" "$late_bundle_sha" late-verified
-    mv -- late-verified/vendor_dlkm.img result/vendor_dlkm.img
     firmware_manifest=$(sha256sum < policy/SHA256SUMS)
     native_graphics=$(jq -ec --arg firmware_manifest_sha256 "${firmware_manifest%% *}" \
         --argjson boot_modules "$boot_modules" '
@@ -184,6 +199,18 @@ if (( ${#native[@]} )); then
             .late_modules += ($boot_modules | {activation, loader_init_sha256})
         else . end
     ' late-verified/logical-overlay.json)
+    vendor_dlkm=late-verified/vendor_dlkm.img
+    if (( ${#turnip_inputs[@]} )); then
+        original_hash=$(jq -er '.images["vendor_dlkm.img"].sha256' <<< "$native_graphics")
+        bash "$here/stage-uke-turnip-storage.sh" "$vendor_dlkm" "$original_hash" \
+            "${turnip_inputs[@]}" "$verity" turnip
+        (cd turnip; sha256sum --check --strict --status SHA256SUMS)
+        turnip_storage=$(jq -ec '.turnip_storage' turnip/turnip-storage.json)
+        native_graphics=$(jq -ec --slurpfile turnip turnip/turnip-storage.json \
+            '.images += $turnip[0].images' <<< "$native_graphics")
+        vendor_dlkm=turnip/vendor_dlkm.img
+    fi
+    mv -- "$vendor_dlkm" result/vendor_dlkm.img
 fi
 if [[ -v init_build ]]; then
     cp --reflink=auto --sparse=always -- "$stock_system" result/system.img
@@ -193,7 +220,7 @@ fi
 stock_udc=$(jq -er '.stock_usb_udc' "$lock")
 udc=$(jq -er '.usb_udc' "$lock")
 mkdir -p usb/vendor
-awk -v stock="$stock_udc" -v native="$udc" '
+awk -v stock="$stock_udc" -v native="$udc" -v turnip="${#turnip_activation[@]}" '
     /^vendor\.usb\.controller=/ {
         if ($0 != "vendor.usb.controller=" stock || ++usb_matches != 1) exit 1
         print "vendor.usb.controller=" native
@@ -204,8 +231,12 @@ awk -v stock="$stock_udc" -v native="$udc" '
         print "ro.crypto.metadata_init_delete_all_keys.enabled=false"
         next
     }
+    turnip && /^[[:space:]]*vendor\.senemos\.turnip\.ready[[:space:]]*=/ { exit 1 }
     { print }
-    END { if (usb_matches != 1 || key_matches != 1) exit 1 }
+    END {
+        if (usb_matches != 1 || key_matches != 1) exit 1
+        if (turnip) print "vendor.senemos.turnip.ready=0"
+    }
 ' mount-tree/vendor/build.prop > usb/vendor/build.prop
 fstab=mount-tree/vendor/etc/fstab.qcom
 hash=$(jq -er '.stock_vendor_fstab_sha256' "$lock")
@@ -341,6 +372,7 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
     --argjson init_rpm "$init_rpm" --argjson native_graphics "$native_graphics" \
     --argjson graphics_userspace "$graphics_userspace" \
+    --argjson turnip_storage "$turnip_storage" \
     --arg vendor_build_prop_sha256 "${vendor_props%% *}" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
@@ -357,7 +389,8 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     if $init_rpm != null then . + {$init_rpm} else . end |
     if $native_graphics != null then .images += $native_graphics.images |
         .late_modules = $native_graphics.late_modules else . end |
-    if $graphics_userspace != null then . + {$graphics_userspace} else . end
+    if $graphics_userspace != null then . + {$graphics_userspace} else . end |
+    if $turnip_storage != null then . + {$turnip_storage} else . end
 ' > result/logical-images.json
 if (( ${#native[@]} )); then parts+=(vendor_dlkm); fi
 (cd result && sha256sum "${parts[@]/%/.img}" logical-images.json > SHA256SUMS)

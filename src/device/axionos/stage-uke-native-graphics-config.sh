@@ -6,8 +6,9 @@ export LC_ALL=C
 umask 077
 
 fail() { printf 'AxionOS graphics staging: %s\n' "$*" >&2; exit 1; }
-[[ $# == 4 && -d $1 && -d $2 && $3 =~ ^[0-9a-f]{64}$ && ! -e $4 && ! -L $4 ]] ||
-    fail 'expected STOCK_DEVICE_TREE GRAPHICS_EXPORT INVENTORY_SHA256 NEW_OUTPUT'
+[[ ( $# == 4 || ( $# == 5 && $5 == --activate-turnip ) ) &&
+   -d $1 && -d $2 && $3 =~ ^[0-9a-f]{64}$ && ! -e $4 && ! -L $4 ]] ||
+    fail 'expected STOCK_DEVICE_TREE GRAPHICS_EXPORT INVENTORY_SHA256 NEW_OUTPUT [--activate-turnip]'
 stock=$(realpath -e -- "$1")
 graphics=$(realpath -e -- "$2")
 output=$(realpath -m -- "$4")
@@ -54,6 +55,9 @@ for path in resolved-manifest.xml "${runtime_files[@]}"; do
 done
 cmp -s -- "$profile/init-platform-lock.xml" "$result/resolved-manifest.xml" ||
     fail 'graphics export uses a different Android platform lock'
+if (( $# == 5 )); then
+    install -m644 -- /dev/null "$result/vendor/lib64/hw/vulkan.freedreno.so"
+fi
 
 # Only small configuration directories are needed for the merge check.
 for part in vendor odm; do

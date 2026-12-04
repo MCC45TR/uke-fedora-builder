@@ -17,7 +17,8 @@ src/device/axionos/prepare-uke-logical-images.sh \
     STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT \
     [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] \
     [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 \
-        [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256]]]
+        [--activate-native-graphics [--graphics-userspace-export EXPORT INVENTORY_SHA256 \
+            [--activate-turnip TURNIP_RPM TURNIP_TRUST_DB]]]]
 ```
 
 `STOCK_IMAGES` contains the raw `vendor.img` and `odm.img` reconstructed from
@@ -280,5 +281,13 @@ The producer verifies the installed bytes, SELinux labels and file modes,
 rebuilds the vendor hashtree within the original partition size and checks
 the merged vendor and ODM declarations. The receipt binds the graphics
 export and the staged file inventory to the resulting logical images.
-EGL and Vulkan provider integration, framework compatibility and physical
-rendering remain subject to their own tests.
+
+`--activate-turnip` also requires the read-only inode probe in the signed
+boot manifest. It verifies the pinned Turnip RPM and places its library
+on the AVB-protected vendor_dlkm image within the original partition size.
+Android init binds the library to the reserved vendor path during
+`early-fs`. The probe compares the two read-only file handles before the
+`fs` action selects Freedreno and minigbm. The stock Vulkan choice remains
+available when the probe reports failure. The receipt binds the Turnip
+storage, rebuilt image and init script. EGL provider selection, framework
+compatibility and physical rendering have separate acceptance tests.

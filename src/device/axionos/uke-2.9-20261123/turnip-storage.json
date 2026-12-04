@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "rpm_nevra": "uke-gbos-turnip-android-26.3.1-2.fc46.x86_64",
+  "rpm_sha256": "50ac98dc5805d49e3959380adddced61963bd4123765a45dded15e634f6ce15e",
+  "signing_key_fingerprint": "b55f43731bed8df0550f0c5d91d58c536b12758f",
+  "library_sha256": "827cddd78b14795861ab781361df20176d1aa4058b176c5164fc7bd644f32866",
+  "library_bytes": 13993656,
+  "source_path": "/vendor_dlkm/lib64/vulkan.freedreno.so",
+  "vendor_path": "/vendor/lib64/hw/vulkan.freedreno.so"
+}

@@ -76,6 +76,9 @@ while IFS= read -r name; do
             type=hal_graphics_allocator_default_exec; mode=0755 ;;
         lib64/hw/mapper.minigbm.so|lib64/hw/gralloc.minigbm.so|lib64/libminigbm_gralloc.so)
             type=same_process_hal_file ;;
+        lib64/hw/vulkan.freedreno.so)
+            [[ $bytes == 0 ]] || fail 'Vulkan bind destination must be empty'
+            type=vendor_uke_vulkan_mountpoint_file ;;
         etc/init/*|etc/vintf/manifest/*) type=vendor_configs_file ;;
         lib64/*.so) type=vendor_file ;;
         *) fail "no file context for $name" ;;

@@ -4,8 +4,13 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+turnip=false
+if (( $# == 6 )) && [[ $5 == --activate-native-graphics && $6 == --activate-turnip ]]; then
+    turnip=true
+    set -- "${@:1:5}"
+fi
 [[ $# == 4 || ( $# == 5 && $5 == --activate-native-graphics ) ]] || {
-    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT [--activate-native-graphics]\n' "${0##*/}" >&2
+    printf 'Usage: %s STOCK_VENDOR CORE_RPM COPR_TRUST_DB NEW_OUTPUT [--activate-native-graphics [--activate-turnip]]\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -77,6 +82,15 @@ if (( $# == 5 )); then
         exit 1
     fi
 fi
+turnip_probe=
+if "$turnip"; then
+    turnip_probe=readonly-inode-v1
+    if ! jq -e --arg probe "$turnip_probe" '.android_bootstrap.turnip_bind_probe == $probe' "$manifest" >/dev/null ||
+        ! strings -- "$helper" | grep -Fx -- '--check-turnip-bind' >/dev/null; then
+        printf 'The signed AxionOS boot helper lacks the %s Turnip probe.\n' "$turnip_probe" >&2
+        exit 1
+    fi
+fi
 
 result=$work/result
 mkdir -p "$result/vendor/"{bin,etc/init/hw,etc/selinux}
@@ -127,11 +141,23 @@ awk -v ready="$ready" '
         print ready " u:object_r:vendor_modprobe_prop:s0 exact bool"
     }
 ' "$stock/etc/selinux/vendor_property_contexts" > "$result/vendor/etc/selinux/vendor_property_contexts"
+turnip_init_sha256=
+if "$turnip"; then
+    graphics_rc=etc/init/init.qti.graphics.rc
+    printf 'c9d47599ac3278615c2865f993ccdb4bf236a898eff09439c13a75b5b1f7e08a  %s\n' "$stock/$graphics_rc" |
+        sha256sum --check --strict --quiet
+    awk -f "$here/render-uke-turnip-init.awk" "$stock/$graphics_rc" > "$result/vendor/$graphics_rc"
+    turnip_init_sha256=$(sha256sum < "$result/vendor/$graphics_rc")
+    printf '%s\n' 'vendor.senemos.turnip.ready u:object_r:vendor_modprobe_prop:s0 exact bool' \
+        >> "$result/vendor/etc/selinux/vendor_property_contexts"
+fi
 jq -n --arg release_id "$release" --arg boot_sha256 "$boot_digest" \
     --arg helper_sha256 "$helper_digest" --arg ready_property "$ready" \
-    --arg activation "$activation" --arg loader_init_sha256 "${loader_init_sha256%% *}" '
+    --arg activation "$activation" --arg loader_init_sha256 "${loader_init_sha256%% *}" \
+    --arg turnip_bind_probe "$turnip_probe" --arg turnip_init_sha256 "${turnip_init_sha256%% *}" '
     {$release_id, $boot_sha256, $helper_sha256, $ready_property} |
-    if $activation != "" then . + {$activation, $loader_init_sha256} else . end
+    if $activation != "" then . + {$activation, $loader_init_sha256} else . end |
+    if $turnip_bind_probe != "" then . + {$turnip_bind_probe,$turnip_init_sha256} else . end
 ' > "$result/boot-modules.json"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]

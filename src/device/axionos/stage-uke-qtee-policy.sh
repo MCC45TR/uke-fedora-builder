@@ -4,6 +4,11 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+turnip=false
+if (( $# == 8 )) && [[ $8 == --activate-turnip ]]; then
+    turnip=true
+    set -- "${@:1:7}"
+fi
 native_graphics=false
 if (( $# == 7 )) && [[ $7 == --native-graphics-userspace ]]; then
     native_graphics=true
@@ -20,10 +25,11 @@ if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
     set -- "${@:1:4}"
 fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node [--native-graphics-userspace]]]]\n' "${0##*/}" >&2
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node [--native-graphics-userspace [--activate-turnip]]]]]\n' "${0##*/}" >&2
     exit 64
 fi
 [[ $native_graphics == false || $native_render_node == true ]]
+[[ $turnip == false || $native_graphics == true ]]
 native_zap=
 if (( $# == 4 )); then
     [[ -f $4 && ! -L $4 ]] || {
@@ -141,6 +147,9 @@ fi
     if "$native_graphics"; then
         cat "$profile/native-graphics.file_contexts"
     fi
+    if "$turnip"; then
+        cat "$profile/turnip.file_contexts"
+    fi
 } > "$result/$vendor/selinux/vendor_file_contexts"
 {
     cat "$stock/$vendor/ueventd.rc"
@@ -152,6 +161,9 @@ fi
 
 # Android init selects the matching precompiled ODM policy on this release.
 # Keep the stock platform checksums and compile the amended policy with neverallow checks.
+if "$turnip"; then
+    cat "$profile/turnip-mountpoint.cil" >> "$result/$vendor/selinux/vendor_sepolicy.cil"
+fi
 secilc -m -M true -G -c "$version" -o "$result/$odm/precompiled_sepolicy" -f /dev/null \
     "$stock/$platform/plat_sepolicy.cil" "$stock/$platform/mapping/$mapping.cil" \
     "$stock/system_ext/etc/selinux/system_ext_sepolicy.cil" \
