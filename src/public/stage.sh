@@ -364,9 +364,6 @@ public_desktop_repository "$desktop" /etc/yum.repos.d/uke-desktop.repo /etc/pki/
 source /builder/src/public/root-packages.sh
 release=$(jq -er .kernel_release /job/artifacts/kernel/kernel-info.json)
 public_root_packages packages "$fedora_release" "$channel" "$desktop" "$(jq -er .default_shell "$request")" || die 'Unsupported root package selection'
-if [[ $release == 7.4.5-senemos ]]; then
-    [[ $partition != userdata ]] || packages+=(uke-senemos-dtbo)
-fi
 if [[ $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ]]; then
     packages+=('uke-control(normal-release-abi-v1)')
 fi
@@ -379,8 +376,31 @@ while IFS= read -r component; do
     [[ -f $package ]]
     local_rpms+=("$package")
 done <<< "$components"
+dtbo=/usr/lib/senemos/dtbo/dtbo.img
+dtbo_owner=$base-singleboot
 if [[ $partition == userdata ]]; then
-    local_rpms+=("/job/artifacts/kernel/$base-singleboot-$rpm_release$dist.aarch64.rpm")
+    singleboot_rpm="/job/artifacts/kernel/$base-singleboot-$rpm_release$dist.aarch64.rpm"
+    local_rpms+=("$singleboot_rpm")
+    if [[ $release == 7.4.5-senemos ]]; then
+        singleboot_files=$(rpm -qpl "$singleboot_rpm")
+        if ! grep -Fxq "$dtbo" <<<"$singleboot_files"; then
+            # This early signed kernel predates the embedded DTBO payload.
+            legacy_dtbo=/builder/referances/dtbo/uke-senemos-dtbo-1.0-1.fc46.aarch64.rpm
+            legacy_key=/builder/referances/dtbo/uke-unstable.gpg
+            legacy_fingerprint=$(gpg --show-keys --with-colons "$legacy_key" | awk -F: '$1=="fpr" {print $10;exit}')
+            [[ $legacy_fingerprint == 2204A661EA630A5303500085538797E72A3E4ECA ]] ||
+                die 'Retained DTBO signer mismatch'
+            printf '%s  %s\n' 549a5827f2cab21b45a4be5bb740bffb35a2306a1bc4f5dcdbcdc5e414bbab9b "$legacy_dtbo" |
+                sha256sum --check --strict || die 'Retained DTBO package digest mismatch'
+            # shellcheck source=root-kernel-signatures.sh
+            # shellcheck disable=SC1091
+            source /builder/src/public/root-kernel-signatures.sh
+            public_root_kernel_signatures "$legacy_key" /job/legacy-dtbo-keydb "$legacy_dtbo" ||
+                die 'Retained DTBO package signature verification failed'
+            local_rpms+=("$legacy_dtbo")
+            dtbo_owner=uke-senemos-dtbo
+        fi
+    fi
 fi
 if jq -e '.kernel_rpm_signature == "verified COPR signature"' /job/artifacts/kernel/kernel-info.json >/dev/null; then
     # Do not depend on the producer's temporary key database crossing jobs.
@@ -442,9 +462,6 @@ cmp /job/artifacts/boot.img "/job/artifacts/boot-$partition.img"
 if [[ $partition == userdata && $KERNEL_PROFILE == normal &&
       ( $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ||
         $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ]]; then
-    dtbo_owner=$base-singleboot
-    [[ $release != 7.4.5-senemos ]] || dtbo_owner=uke-senemos-dtbo
-    dtbo=/usr/lib/senemos/dtbo/dtbo.img
     [[ $(rpm --root "$root" -qf --qf '%{NAME}' "$dtbo") == "$dtbo_owner" ]]
     install -m644 "$root$dtbo" /job/artifacts/dtbo.img
     install -m644 "$root/usr/lib/senemos/dtbo/source-cohort.json" /job/artifacts/dtbo-source-cohort.json
