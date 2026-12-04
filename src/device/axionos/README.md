@@ -66,6 +66,9 @@ helper mode. Vendor init sets the firmware path after the first-stage module
 gate, and the helper checks that path in the `vendor_modprobe` domain before
 loading the verified cohort. The manifest records `firmware-readback-v1` and
 the SHA-256 of the updated `/vendor/etc/init/hw/init.qti.kernel.rc`.
+Activation also labels the `/dev/dri/renderD128` character device as
+`gpu_device` so the allocator can open the Adreno render node through
+the policy's existing GPU permissions.
 
 `stage-uke-touch-input.sh STOCK_ODM_IMAGE NEW_OUTPUT` verifies the pinned
 ODM image and stages its stock IDC and key layout under the Senemos
