@@ -239,6 +239,18 @@ The image producer checks the resulting `modules.preloaded` record
 against the same boot manifest and binds those names in the logical
 image receipt.
 
+To prepare WCN6750 firmware, run
+`stage-uke-wireless-firmware.sh UKE_FIRMWARE_RPM WIRELESS_REGDB_RPM RPM_TRUST_DB NEW_OUTPUT`.
+Supply the signed package versions in the product lock and a trust database
+with the pinned Senemos and Fedora keys. The tool verifies RPM signatures,
+file digests and the detached regulatory database signature.
+
+Pass `--wireless-firmware STAGE SHA256` before the other
+`prepare-uke-vendor-dlkm.sh` arguments to add the checked files under
+`/vendor_dlkm/firmware`. It requires a late WLAN and WPSS module stage.
+The output binds the exact firmware inventory in the AVB image receipt.
+The loader must make the files available before starting WPSS or ath11k.
+
 The producer snapshots that stage, verifies the inventory, and checks the
 module release and dependency order. The new image uses the original
 partition size and filesystem geometry. It replaces the contents of

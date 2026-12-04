@@ -5,8 +5,17 @@ set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
 
+wireless=
+wireless_pin=
+if [[ ${1:-} == --wireless-firmware ]]; then
+    (( $# == 9 ))
+    wireless=$(realpath -e -- "$2")
+    wireless_pin=$3
+    [[ -d $wireless && $wireless_pin =~ ^[0-9a-f]{64}$ ]]
+    shift 3
+fi
 [[ $# == 6 ]] || {
-    printf 'Usage: %s STOCK_VENDOR_DLKM VERIFIED_BOOT_PROOF VERIFIED_MODULE_STAGE STAGE_INVENTORY_SHA256 VERITYSETUP NEW_OUTPUT\n' "${0##*/}" >&2
+    printf 'Usage: %s [--wireless-firmware STAGE SHA256] STOCK_VENDOR_DLKM VERIFIED_BOOT_PROOF VERIFIED_MODULE_STAGE STAGE_INVENTORY_SHA256 VERITYSETUP NEW_OUTPUT\n' "${0##*/}" >&2
     exit 64
 }
 die() { printf 'vendor_dlkm: %s\n' "$1" >&2; exit 1; }
@@ -105,6 +114,37 @@ for file in alias blocklist options softdep; do
 done
 (cd flat; for name in *.ko; do sha256sum -- "$name"; done) > flat/modules.sha256
 
+wireless_receipt=null
+if [[ -n $wireless ]]; then
+    for name in ath11k_ahb.ko qcom_q6v5_pas.ko cfg80211.ko qrtr-smd.ko; do
+        [[ -f flat/$name ]] || die "wireless firmware requires $name"
+    done
+    for name in SHA256SUMS wireless-firmware.json; do
+        [[ -f $wireless/$name && ! -L $wireless/$name ]]
+        cp -- "$wireless/$name" "$name"
+    done
+    printf '%s  SHA256SUMS\n' "$wireless_pin" | sha256sum --check --strict --quiet
+    awk '$2 == "wireless-firmware.json" && NF == 2 {print; ++n} END {if (n != 1) exit 1}' SHA256SUMS |
+        sha256sum --check --strict --quiet
+    firmware_lock=$here/uke-2.9-20261123/wireless-firmware-lock.json
+    wireless_receipt=$(jq -ec --arg pin "$wireless_pin" --slurpfile lock "$firmware_lock" '
+        select(.schema_version == 1 and .packages == ($lock[0] | del(.schema_version) | map_values(del(.files)))) |
+        select((.files | map({key:.package,value:.path}) | group_by(.key) |
+            map({key:.[0].key,value:(map(.value) | sort)}) | from_entries) ==
+            ($lock[0] | del(.schema_version) | map_values(.files | sort))) |
+        select(all(.files[]; (.sha256 | test("^[0-9a-f]{64}$")) and (.bytes | floor == . and . > 0))) |
+        . + {inventory_sha256:$pin}
+    ' wireless-firmware.json)
+    jq -er '.files[] | [.path,.bytes,.sha256] | @tsv' <<< "$wireless_receipt" > wireless.tsv
+    while IFS=$'\t' read -r path size digest; do
+        source=$wireless/firmware/$path
+        [[ -f $source && $(realpath -e -- "$source") == "$source" ]]
+        install -D -m 0644 -- "$source" "firmware/$path"
+        [[ $(stat -c %s -- "firmware/$path") == "$size" ]]
+        printf '%s  firmware/%s\n' "$digest" "$path" | sha256sum --check --strict --quiet
+    done < wireless.tsv
+fi
+
 # Keep the stock filesystem UUID, directory inodes and non-module files.
 # The stock flat directory contains only regular files, each owned by root.
 debugfs -R 'ls -p /lib/modules' "$stock" 2> debugfs.log |
@@ -129,6 +169,18 @@ for source in flat/*; do
     printf 'ea_set -f expected-label /lib/modules/%s security.selinux\n' "$name"
     printf 'set_inode_field /lib/modules/%s uid 0\nset_inode_field /lib/modules/%s gid 0\nset_inode_field /lib/modules/%s mode 0100644\n' "$name" "$name" "$name"
 done >> edit
+if [[ -n $wireless ]]; then
+    debugfs -R 'ls -p /' "$stock" 2>> debugfs.log |
+        awk -F/ '$6 == "firmware" {found=1} END {exit found}'
+    printf 'u:object_r:vendor_uke_native_firmware_file:s0\0' > firmware-label
+    printf 'u:object_r:vendor_firmware_file:s0\0' > firmware-directory-label
+    while IFS= read -r directory; do
+        printf 'mkdir /%s\nea_set -f firmware-directory-label /%s security.selinux\n' "$directory" "$directory"
+    done < <(find firmware -type d -print | sort) >> edit
+    while IFS=$'\t' read -r path _; do
+        printf 'write firmware/%s /firmware/%s\nea_set -f firmware-label /firmware/%s security.selinux\n' "$path" "$path" "$path"
+    done < wireless.tsv >> edit
+fi
 debugfs -w -f edit "$image" >> debugfs.log 2>&1
 debugfs -R 'ls -p /lib/modules' "$image" 2>> debugfs.log |
     awk -F/ '
@@ -145,10 +197,28 @@ for source in flat/*; do
     debugfs -R "ea_get -f readback/$name.label /lib/modules/$name security.selinux" "$image" 2>> debugfs.log
     cmp -- expected-label "readback/$name.label"
 done
+if [[ -n $wireless ]]; then
+    while IFS= read -r directory; do
+        debugfs -R "ea_get -f readback/firmware-context /$directory security.selinux" "$image" 2>> debugfs.log
+        cmp -- firmware-directory-label readback/firmware-context
+        rm -- readback/firmware-context
+    done < <(find firmware -type d -print)
+    while IFS=$'\t' read -r path _; do
+        debugfs -R "dump /firmware/$path readback/firmware-file" "$image" 2>> debugfs.log
+        cmp -- "firmware/$path" readback/firmware-file
+        debugfs -R "ea_get -f readback/firmware-context /firmware/$path security.selinux" "$image" 2>> debugfs.log
+        cmp -- firmware-label readback/firmware-context
+        debugfs -R "stat /firmware/$path" "$image" 2>> debugfs.log > readback/firmware-inode
+        grep -Eq 'Type: regular +Mode: +0644 ' readback/firmware-inode
+        grep -Eq 'User: +0 +Group: +0 ' readback/firmware-inode
+        rm -- readback/firmware-file readback/firmware-context
+    done < wireless.tsv
+fi
 for dir in / /lib /lib/modules /etc; do
     if [[ $dir != /lib/modules ]]; then
         debugfs -R "ls -p $dir" "$stock" 2>> debugfs.log |
-            cmp -- - <(debugfs -R "ls -p $dir" "$image" 2>> debugfs.log)
+            cmp -- - <(debugfs -R "ls -p $dir" "$image" 2>> debugfs.log |
+                awk -F/ -v added="$([[ $dir == / && -n $wireless ]] && printf firmware || :)" '$6 != added || added == ""')
     fi
     debugfs -R "ea_list $dir" "$stock" 2>> debugfs.log |
         cmp -- - <(debugfs -R "ea_list $dir" "$image" 2>> debugfs.log)
@@ -177,10 +247,12 @@ module_manifest=$(sha256sum < readback/modules.sha256)
 module_load=$(sha256sum < readback/modules.load)
 jq -n --arg sha256 "${new_sha%% *}" --arg verity_root_digest "$(<vendor_dlkm.digest)" --arg release_id "$release" \
     --arg boot_sha256 "$boot" --arg module_inventory_sha256 "$inventory" --arg modules_sha256 "${module_manifest%% *}" \
-    --arg modules_load_sha256 "${module_load%% *}" --argjson module_count "${#modules[@]}" --argjson preloaded_modules "$preloaded" '
+    --arg modules_load_sha256 "${module_load%% *}" --argjson module_count "${#modules[@]}" --argjson preloaded_modules "$preloaded" \
+    --argjson wireless_firmware "$wireless_receipt" '
     {images:{"vendor_dlkm.img":{$sha256,$verity_root_digest}},
      late_modules:{schema_version:1,$release_id,$boot_sha256,$module_inventory_sha256,$modules_sha256,$modules_load_sha256,$module_count}} |
-    if $preloaded_modules != [] then .late_modules += {$preloaded_modules} else . end
+    (if $preloaded_modules != [] then .late_modules += {$preloaded_modules} else . end) |
+    if $wireless_firmware != null then . + {$wireless_firmware} else . end
 ' > result/logical-overlay.json
 cp -- readback/modules.{sha256,load,dep} result/
 (cd result; sha256sum vendor_dlkm.img logical-overlay.json modules.sha256 modules.load modules.dep > SHA256SUMS)
