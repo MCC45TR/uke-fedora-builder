@@ -113,7 +113,15 @@ run_soong() {
         return 1
     fi
 }
-run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing
+run_soong_graph() (
+    run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing &
+    graph=$!
+    bash "$here/observe-soong-graph.sh" "$graph" "$build_root/out/host/linux-arm64/bin/soong_build" 120 &
+    observer=$!
+    trap 'kill "$observer" 2>/dev/null || true; wait "$observer" 2>/dev/null || true' EXIT
+    wait "$graph"
+)
+run_soong_graph
 if [[ ${6:-} == --graphics-only ]]; then
     jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null
     modules=(android.hardware.composer.hwc3-service.drm android.hardware.graphics.allocator-service.minigbm
