@@ -155,12 +155,17 @@ udc=$(jq -er '.usb_udc' "$lock")
 mkdir -p usb/vendor
 awk -v stock="$stock_udc" -v native="$udc" '
     /^vendor\.usb\.controller=/ {
-        if ($0 != "vendor.usb.controller=" stock || ++matches != 1) exit 1
+        if ($0 != "vendor.usb.controller=" stock || ++usb_matches != 1) exit 1
         print "vendor.usb.controller=" native
         next
     }
+    /^[[:space:]]*ro\.crypto\.metadata_init_delete_all_keys\.enabled[[:space:]]*=/ {
+        if ($0 != "ro.crypto.metadata_init_delete_all_keys.enabled=true" || ++key_matches != 1) exit 1
+        print "ro.crypto.metadata_init_delete_all_keys.enabled=false"
+        next
+    }
     { print }
-    END { if (matches != 1) exit 1 }
+    END { if (usb_matches != 1 || key_matches != 1) exit 1 }
 ' mount-tree/vendor/build.prop > usb/vendor/build.prop
 fstab=mount-tree/vendor/etc/fstab.qcom
 hash=$(jq -er '.stock_vendor_fstab_sha256' "$lock")
@@ -272,6 +277,7 @@ done
 
 vendor=$(sha256sum < result/vendor.img)
 odm=$(sha256sum < result/odm.img)
+vendor_props=$(sha256sum < usb/vendor/build.prop)
 vendor_fstab=$(sha256sum < storage/vendor/etc/fstab.qcom)
 system_companion=null
 system_root=
@@ -287,12 +293,14 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
     --argjson init_rpm "$init_rpm" --argjson native_graphics "$native_graphics" \
+    --arg vendor_build_prop_sha256 "${vendor_props%% *}" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
         transport_rpm_sha256:$transport[0].transport_rpm_sha256,
         persist_mount:{path:"/mnt/vendor/persist", readonly:true, journal_replay:false,
                        fsck:false, fstab_sha256:$vendor_fstab_sha256},
+        metadata_key_init:{delete_all_keys:false, vendor_build_prop_sha256:$vendor_build_prop_sha256},
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}} |
     if $boot_modules != null then . + {$boot_modules} else . end |
