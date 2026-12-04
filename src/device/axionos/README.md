@@ -253,11 +253,16 @@ Allocator V2 and its shared core and utilities, stable Mapper 5, and the
 matching legacy gralloc module. The build verifies the observed versioned
 AIDL dependencies and Mapper ELF version. The platform supplies its AIDL,
 Binder, Bionic, DRM and UI libraries. Source-exact service configuration
-and VINTF fragments are stored beside the binaries. The resolved manifest,
-product source and export hashes identify the build input and payload.
+and VINTF fragments are verified against the files installed by Soong and
+stored at their final paths under the export's `vendor/` tree. The resolved
+manifest, product source and export hashes identify the build input and
+payload.
 
-Before activating a native graphics profile, verify the installed ARM64
-library closure and Android linker namespaces, reconcile registration of
-the default Composer and Allocator against the stock providers, and check
-the merged VINTF declarations. Profile selection, SELinux path labels and
-display and buffer-import qualification belong to the image integration.
+Run `verify-uke-native-graphics-config.sh DEVICE_TREE GRAPHICS_EXPORT` with
+`xmllint` on the host after populating vendor and ODM. This checks the actual
+init files and VINTF manifests from both partitions for one Composer3 V4,
+Allocator V2 and minigbm Mapper 5. The graphics export must come from the
+verified platform build. Preserve the separate Qualcomm color and
+post-processing service when reconciling the stock registrations.
+Verify Android linker namespaces, the DSO dependency closure, merged
+framework compatibility and runtime buffer import before activation.

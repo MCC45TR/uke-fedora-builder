@@ -41,7 +41,22 @@ files=(
 work=$(mktemp -d -- "${output%/*}/.axion-graphics-export.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 result=$work/result
-mkdir -p -- "$result"/{vendor/bin/hw,vendor/lib64/hw,fragments,needed}
+mkdir -p -- "$result"/{vendor/bin/hw,vendor/lib64/hw,vendor/etc/init,vendor/etc/vintf/manifest,needed}
+while read -r digest path destination; do
+    file=$source/$path
+    installed=$product/vendor/$destination
+    [[ -f $file && $(realpath -e -- "$file") == "$file" ]] || fail "missing source fragment $path"
+    printf '%s  %s\n' "$digest" "$file" | sha256sum -c --strict --quiet
+    [[ -f $installed && $(realpath -e -- "$installed") == "$installed" ]] &&
+        cmp -s -- "$file" "$installed" || fail "missing or different installed fragment vendor/$destination"
+    install -m644 -- "$installed" "$result/vendor/$destination"
+done <<'FRAGMENTS'
+6399fd2e6ab2b4297a64eac9d3593d9c4dd9c0cfd12094ac75f3858f1ff7ad4e external/minigbm/cros_gralloc/aidl/allocator.rc etc/init/allocator.rc
+35476a3d2e05a5e53b0620c2f7a8c2f38d9632abde27d5afd5fd5c931d791001 external/minigbm/cros_gralloc/aidl/allocator.xml etc/vintf/manifest/allocator.xml
+f0ac3ccce6dc2c0e9e129cad271c92192f7e19d8b3efa7c8f88e2eb80574819f external/minigbm/cros_gralloc/mapper_stablec/mapper.minigbm.xml etc/vintf/manifest/mapper.minigbm.xml
+4dc24ee1cd109644dbebcc0e4b4ef60bee2dda2c9f21ca38bbfc4a5de085a0a9 external/drm_hwcomposer/hwc3/hwc3-drm.rc etc/init/hwc3-drm.rc
+6b891e5d58cadc73f7a34de0312a8398076276242bccf536a47acc224f04fc7c external/drm_hwcomposer/hwc3/hwc3-drm.xml etc/vintf/manifest/hwc3-drm.xml
+FRAGMENTS
 for path in "${files[@]}"; do
     file=$product/vendor/$path
     [[ -s $file && -f $file && $(realpath -e -- "$file") == "$file" ]] || fail "missing output $path"
@@ -102,21 +117,9 @@ for path in "${files[@]}"; do
     install -m"$mode" -- "$file" "$result/vendor/$path"
 done
 
-while read -r digest path name; do
-    file=$source/$path
-    [[ -f $file && $(realpath -e -- "$file") == "$file" ]] || fail "missing source fragment $path"
-    printf '%s  %s\n' "$digest" "$file" | sha256sum -c --strict --quiet
-    install -m644 -- "$file" "$result/fragments/$name"
-done <<'FRAGMENTS'
-6399fd2e6ab2b4297a64eac9d3593d9c4dd9c0cfd12094ac75f3858f1ff7ad4e external/minigbm/cros_gralloc/aidl/allocator.rc allocator.rc
-35476a3d2e05a5e53b0620c2f7a8c2f38d9632abde27d5afd5fd5c931d791001 external/minigbm/cros_gralloc/aidl/allocator.xml allocator.xml
-f0ac3ccce6dc2c0e9e129cad271c92192f7e19d8b3efa7c8f88e2eb80574819f external/minigbm/cros_gralloc/mapper_stablec/mapper.minigbm.xml mapper.minigbm.xml
-4dc24ee1cd109644dbebcc0e4b4ef60bee2dda2c9f21ca38bbfc4a5de085a0a9 external/drm_hwcomposer/hwc3/hwc3-drm.rc hwc3-drm.rc
-6b891e5d58cadc73f7a34de0312a8398076276242bccf536a47acc224f04fc7c external/drm_hwcomposer/hwc3/hwc3-drm.xml hwc3-drm.xml
-FRAGMENTS
 install -m644 -- "$stage/aosp_arm64.mk" "$result/aosp_arm64.mk"
 install -m644 -- "$manifest" "$result/resolved-manifest.xml"
-(cd -- "$result"; find vendor fragments needed -type f -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
+(cd -- "$result"; find vendor needed -type f -print0 | sort -z | xargs -0 -r sha256sum > SHA256SUMS
  sha256sum aosp_arm64.mk resolved-manifest.xml >> SHA256SUMS)
 mv -T --no-clobber -- "$result" "$output"
 [[ ! -d $result ]]
