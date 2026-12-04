@@ -258,9 +258,12 @@ and init, an activated native graphics cohort and a signed core
 that declares `wpss-registration-v1`. The post-fs action binds
 four firmware targets and launches the wireless loader. The ODM
 policy grants mount access to those targets and read access to
-the fitted WPSS subtree. This option prepares the native driver
-path. Android Wi-Fi service integration and device validation
-remain separate qualification steps.
+the fitted WPSS subtree. The producer omits the pinned Qualcomm
+IWifi service and ICNSS init action, so the Android Wi-Fi framework
+can use its nl80211 interface path. It preserves the separate AIDL
+supplicant and hostapd services and checks the final vendor and ODM
+declarations. Connectivity, concurrency and power behavior require
+fitted Android tests.
 
 The producer snapshots that stage, verifies the inventory, and checks the
 module release and dependency order. The new image uses the original

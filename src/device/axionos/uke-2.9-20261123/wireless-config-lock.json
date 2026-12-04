@@ -1,0 +1,13 @@
+{
+  "remove": {
+    "vendor/etc/init/android.hardware.wifi-service.rc": "392ddaa25fcf242c88368e6a59e261c0074215dce02d0eddda60340b804e52bd",
+    "vendor/etc/init/init.vendor.wlan.rc": "f81ac3fc0812fe06e108b7a336a0bc57666260947bdda1c32071942570027da6",
+    "vendor/etc/vintf/manifest/android.hardware.wifi-service.xml": "b0244c7741b58325669b372154776f5b800f6c19c73f08688ad1aaa45ba596a8"
+  },
+  "preserve": {
+    "vendor/etc/init/android.hardware.wifi.supplicant-service.rc": "72a3f1662472db5e34211de59ad71eb550e801bdd9e96c8c13badea734c01769",
+    "vendor/etc/init/hostapd.android.rc": "a09021175637f73d790f1015b849e3a6c441dba05477fbcde33fa35ce64fb1b6",
+    "vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml": "2bb8b7148536575a9022ad2bb008a02ed2f0fbcec341b0efbbc5f59e470e8881",
+    "vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml": "caf23fceed52948fa0b76895e181c0245f7d3e4ec62c81cc1236dd24f66b46c2"
+  }
+}

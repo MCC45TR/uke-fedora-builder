@@ -121,7 +121,7 @@ for part in vendor odm; do
         exit 1
     }
 done
-read_graphics_configuration() {
+read_device_configuration() {
     local destination=$1 partition directory path
     local -a manifests
     for partition in vendor odm; do
@@ -142,9 +142,14 @@ read_graphics_configuration() {
     done
 }
 graphics_userspace=null
+if (( ${#graphics_export[@]} || ${#wireless_activation[@]} )); then
+    read_device_configuration stock-config
+fi
+if (( ${#wireless_activation[@]} )); then
+    bash "$here/verify-uke-wireless-config.sh" stock stock-config
+fi
 if (( ${#graphics_export[@]} )); then
-    read_graphics_configuration stock-graphics
-    bash "$here/stage-uke-native-graphics-config.sh" stock-graphics "${graphics_export[@]}" graphics-userspace "${turnip_activation[@]}"
+    bash "$here/stage-uke-native-graphics-config.sh" stock-config "${graphics_export[@]}" graphics-userspace "${turnip_activation[@]}"
     read -r stage_digest _ < <(sha256sum graphics-userspace/SHA256SUMS)
     graphics_userspace=$(jq -nc --arg inventory_sha256 "${graphics_export[1]}" --arg stage_sha256 "$stage_digest" \
         '{$inventory_sha256,$stage_sha256}')
@@ -355,6 +360,11 @@ for part in "${parts[@]}"; do
         done < entries
     done
     [[ -s expected.tsv ]]
+    if [[ $part == vendor ]] && (( ${#wireless_activation[@]} )); then
+        jq -er '.remove | keys[] | ltrimstr("vendor/") |
+            if test("^etc/(init|vintf/manifest)/[A-Za-z0-9._-]+$") then "rm /" + . else error("invalid removal path") end
+        ' "$profile/wireless-config-lock.json" >> edit.debugfs
+    fi
     debugfs -w -f edit.debugfs "$image" >> debugfs.log 2>&1
     while IFS=$'\t' read -r source path context mode uid gid; do
         rm -f readback readback.context
@@ -384,9 +394,14 @@ for part in "${parts[@]}"; do
     e2fsck -fn "$image"
     refresh_verity "$image" "$part"
 done
+if [[ $graphics_userspace != null ]] || (( ${#wireless_activation[@]} )); then
+    read_device_configuration final-config
+fi
 if [[ $graphics_userspace != null ]]; then
-    read_graphics_configuration final-graphics
-    bash "$here/verify-uke-native-graphics-config.sh" final-graphics graphics-userspace
+    bash "$here/verify-uke-native-graphics-config.sh" final-config graphics-userspace
+fi
+if (( ${#wireless_activation[@]} )); then
+    bash "$here/verify-uke-wireless-config.sh" native final-config
 fi
 
 vendor=$(sha256sum < result/vendor.img)
@@ -426,7 +441,7 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     if $native_graphics != null then .images += $native_graphics.images |
         .late_modules = $native_graphics.late_modules |
         if $native_graphics.wireless_firmware != null then
-            .wireless_firmware = $native_graphics.wireless_firmware else . end
+            .wireless_firmware = ($native_graphics.wireless_firmware + {wifi_service_mode:"native-nl80211"}) else . end
         else . end |
     if $graphics_userspace != null then . + {$graphics_userspace} else . end |
     if $turnip_storage != null then . + {$turnip_storage} else . end
