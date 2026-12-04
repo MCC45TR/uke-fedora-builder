@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Build the native Qualcomm TEE policy for the pinned AxionOS mount tree.
+# Build the native device policy for the pinned AxionOS mount tree.
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
@@ -117,7 +117,8 @@ fi
 {
     cat "$stock/$vendor/selinux/vendor_sepolicy.cil"
     printf '\n'
-    cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$profile/qtee-gatekeeper.cil"
+    cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$profile/qtee-gatekeeper.cil" \
+        "$profile/native-health-telemetry.cil"
     if [[ -n $native_zap ]]; then
         printf '\n'
         cat "$profile/native-firmware.cil"
