@@ -11,7 +11,7 @@ ExclusiveArch:  aarch64
 AutoReqProv:    no
 
 BuildRequires:  bash bc bison binutils bzip2 coreutils curl diffutils file findutils flex gawk
-BuildRequires:  gcc gcc-c++ git-core gnupg2 gnupg2-verify hostname jq libxml2 libxslt make patch perl
+BuildRequires:  gcc gcc-c++ git-core git-lfs gnupg2 gnupg2-verify hostname jq libxml2 libxslt make patch perl
 BuildRequires:  procps-ng python3 rsync tar unzip util-linux which xz zip zlib-devel
 
 %global debug_package %{nil}

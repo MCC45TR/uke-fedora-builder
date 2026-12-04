@@ -116,16 +116,21 @@ run_soong() {
 }
 run_graph_config() {
     local required
+    local variables="$build_root/out/soong/soong.$product.variables"
     required=$(grep -oE '\$\([A-Z][A-Z0-9_]*\)' vendor/lineage/build/soong/Android.bp |
         sed -e 's/^\$(//' -e 's/)$//' | sort -u | jq -Rnc '[inputs]')
     # The configuration-only mode leaves Ninja enabled unless explicitly skipped.
     run_soong "$build_root/graph-config.log" --make-mode --config-only --skip-ninja
+    if [[ ! -s $variables ]]; then
+        printf 'Soong did not write product configuration to %s\n' "$variables" >&2
+        return 1
+    fi
     jq -e --arg product "$product" --argjson required "$required" '
         .VendorVars.lineageVarsPlugin as $exports |
         .DeviceProduct == $product and .DeviceArch == "arm64" and .Debuggable == false and
         ($required | index("TARGET_KERNEL_PLATFORM_TARGET") != null) and
         all($required[]; . as $name | ($exports[$name] | type) == "string")
-    ' "$build_root/out/soong/soong.variables" >/dev/null || {
+    ' "$variables" >/dev/null || {
         printf 'The AxionOS generic product did not export the Lineage generator variables\n' >&2
         return 1
     }
