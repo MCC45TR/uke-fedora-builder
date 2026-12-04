@@ -20,8 +20,15 @@ while kill -0 "$graph" 2>/dev/null; do
     printf 'AxionOS graph sample %s%s\n' "$timestamp" "$available"
     while IFS= read -r process; do
         [[ $(readlink "/proc/$process/exe" 2>/dev/null || true) == "$binary" ]] || continue
-        if sample=$(ps -p "$process" -o pid=,stat=,rss=,time=); then
-            printf 'AxionOS soong_build (pid state rss_KiB cpu_time): %s\n' "$sample"
+        if sample=$(ps -p "$process" -o pid=,stat=,rss=,time=,maj_flt=); then
+            read -r pid state resident cpu_time faults <<< "$sample"
+            printf 'AxionOS soong_build (pid state rss_KiB cpu_time): %s %s %s %s\n' \
+                "$pid" "$state" "$resident" "$cpu_time"
+            swapped=$(awk '/^VmSwap:/ {print $2}' "/proc/$pid/status" 2>/dev/null || true)
+            if [[ $swapped =~ ^[0-9]+$ ]]; then
+                printf 'AxionOS soong_build memory pid=%s swap_kib=%s major_faults=%s\n' \
+                    "$pid" "$swapped" "$faults"
+            fi
             group=$(awk -F: '$1 == "0" && NF == 3 { print $3 }' "/proc/$process/cgroup" 2>/dev/null || true)
             if [[ $group == /* && /$group/ != */../* ]]; then
                 root=/sys/fs/cgroup${group%/}
@@ -29,6 +36,21 @@ while kill -0 "$graph" 2>/dev/null; do
                     IFS= read -r usage < "$root/memory.current" && IFS= read -r cap < "$root/memory.max"; then
                     printf 'AxionOS soong_build cgroup memory_bytes=%s limit_bytes=%s\n' "$usage" "$cap"
                 fi
+                for pressure in memory io; do
+                    total=$(awk '
+                        $1 == "some" || $1 == "full" {
+                            for (i = 2; i <= NF; i++) {
+                                if ($i ~ /^total=[0-9]+$/) {
+                                    sub(/^total=/, "", $i)
+                                    printf " %s_us=%s", $1, $i
+                                }
+                            }
+                        }
+                    ' "$root/$pressure.pressure" 2>/dev/null || true)
+                    if [[ -n $total ]]; then
+                        printf 'AxionOS soong_build cgroup %s_pressure pid=%s%s\n' "$pressure" "$pid" "$total"
+                    fi
+                done
             fi
         fi
     done < <(pgrep -x soong_build || true)
