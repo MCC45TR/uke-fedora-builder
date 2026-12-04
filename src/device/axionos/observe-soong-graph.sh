@@ -36,6 +36,20 @@ while kill -0 "$graph" 2>/dev/null; do
                     IFS= read -r usage < "$root/memory.current" && IFS= read -r cap < "$root/memory.max"; then
                     printf 'AxionOS soong_build cgroup memory_bytes=%s limit_bytes=%s\n' "$usage" "$cap"
                 fi
+                # The file counter includes shmem, so report both without summing them.
+                breakdown=$(awk '
+                    $2 ~ /^[0-9]+$/ && $1 ~ /^(anon|file|shmem|kernel|swapcached)$/ {
+                        printf " %s_bytes=%s", $1, $2
+                    }
+                    $2 ~ /^[0-9]+$/ && $1 == "pgmajfault" { printf " major_faults=%s", $2 }
+                ' "$root/memory.stat" 2>/dev/null || true)
+                if [[ -r $root/memory.swap.current ]] && IFS= read -r swap < "$root/memory.swap.current" &&
+                    [[ $swap =~ ^[0-9]+$ ]]; then
+                    breakdown+=" swap_bytes=$swap"
+                fi
+                if [[ -n $breakdown ]]; then
+                    printf 'AxionOS soong_build cgroup memory_breakdown pid=%s%s\n' "$pid" "$breakdown"
+                fi
                 for pressure in memory io; do
                     total=$(awk '
                         $1 == "some" || $1 == "full" {
