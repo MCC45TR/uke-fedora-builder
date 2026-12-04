@@ -4,13 +4,18 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+native_render_node=false
+if (( $# == 6 )) && [[ $5 == --firmware-readback && $6 == --native-render-node ]]; then
+    native_render_node=true
+    set -- "${@:1:5}"
+fi
 firmware_readback=false
 if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
     firmware_readback=true
     set -- "${@:1:4}"
 fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback]]\n' "${0##*/}" >&2
+    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback [--native-render-node]]]\n' "${0##*/}" >&2
     exit 64
 fi
 native_zap=
@@ -104,7 +109,24 @@ fi
     fi
 } > "$result/$vendor/selinux/vendor_sepolicy.cil"
 {
-    cat "$stock/$vendor/selinux/vendor_file_contexts"
+    contexts=$stock/$vendor/selinux/vendor_file_contexts
+    if "$native_render_node"; then
+        awk '
+            $1 == "/dev/dri/renderD128" {
+                if (++matches != 1 || NF != 2 || $2 != "u:object_r:graphics_device:s0") exit 1
+                count = split("-- -b -c -d -l -p -s", modes, " ")
+                for (i = 1; i <= count; ++i) {
+                    type = modes[i] == "-c" ? "gpu_device" : "graphics_device"
+                    print $1, modes[i], "u:object_r:" type ":s0"
+                }
+                next
+            }
+            { print }
+            END { if (matches != 1) exit 1 }
+        ' "$contexts"
+    else
+        cat "$contexts"
+    fi
     # The pinned policy already grants the QTI services access to tee_device.
     printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
     for file in "${firmware_files[@]}"; do

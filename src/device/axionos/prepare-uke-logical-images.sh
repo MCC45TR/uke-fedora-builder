@@ -126,7 +126,7 @@ if [[ -n $core ]]; then
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
 fi
 if (( ${#activation[@]} )); then
-    firmware+=(--firmware-readback)
+    firmware+=(--firmware-readback --native-render-node)
 fi
 bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
 bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
