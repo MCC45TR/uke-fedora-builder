@@ -117,7 +117,8 @@ run_graph_config() {
     local required
     required=$(grep -oE '\$\([A-Z][A-Z0-9_]*\)' vendor/lineage/build/soong/Android.bp |
         sed -e 's/^\$(//' -e 's/)$//' | sort -u | jq -Rnc '[inputs]')
-    run_soong "$build_root/graph-config.log" --make-mode --config-only
+    # The configuration-only mode leaves Ninja enabled unless explicitly skipped.
+    run_soong "$build_root/graph-config.log" --make-mode --config-only --skip-ninja
     jq -e --arg product "$product" --argjson required "$required" '
         .VendorVars.lineageVarsPlugin as $exports |
         .DeviceProduct == $product and .DeviceArch == "arm64" and .Debuggable == false and

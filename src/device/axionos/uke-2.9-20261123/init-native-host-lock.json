@@ -49,6 +49,18 @@
         },
         {
           "git_mode": 33261,
+          "git_oid": "809ea764b6fb24b31a5081a1f3216376af0fec9f",
+          "path": "lib64/libnl.so",
+          "sha256": "9255fe1b1de69edfb12eccbb7c8a43e14f3fc011e85c241e6e843b5e85ddcfd6"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "96c2de0f864811df42750d43cdf6712f9a9d16fd",
+          "path": "lib64/libprotobuf-cpp-full.so",
+          "sha256": "9a0fb9833c6a99efddd5e19b64a71cbcaf0213f4fe88bb7f580692d37697de4f"
+        },
+        {
+          "git_mode": 33261,
           "git_oid": "1fc88d3760b4bb4cf3efc52421ecd8c5708b03ca",
           "path": "lib64/libz-host.so",
           "sha256": "41ae19cac19543999cf455d3590f306f616b4d3d382993421520ee26ef843d05"

@@ -29,6 +29,7 @@ printf '%%s  %%s\n' 1211b57b57e4122a9c546295a59b37d24068f1164d0e87bef096d5323c41
 
 %build
 axion=src/device/axionos
+bash "$axion/check-uke-init-sandbox.sh"
 bash "$axion/fetch-uke-init-host-inputs.sh" native-inputs
 bash "$axion/fetch-uke-init-platform.sh" "%{SOURCE1}" platform 25769803776 200000 10800 --batch-storage
 bash "$axion/build-uke-init-second-stage.sh" platform native-inputs/repos native-inputs/java build-root output
