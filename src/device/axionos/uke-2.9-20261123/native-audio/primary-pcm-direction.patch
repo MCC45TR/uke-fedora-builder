@@ -1,0 +1,47 @@
+diff --git a/primary/PrimaryMixer.cpp b/primary/PrimaryMixer.cpp
+index 2753c3a..a033832 100644
+--- a/primary/PrimaryMixer.cpp
++++ b/primary/PrimaryMixer.cpp
+@@ -100,6 +100,17 @@ int PrimaryMixer::getAlsaDevice() {
+     return device;
+ }
+
++int PrimaryMixer::getAlsaDeviceForStream(bool isInput) {
++    const char* readOnlyProperty = isInput ? "ro.vendor.audio.primary.capture_device"
++                                           : "ro.vendor.audio.primary.playback_device";
++    const char* persistentProperty = isInput ? "persist.vendor.audio.primary.capture_device"
++                                             : "persist.vendor.audio.primary.playback_device";
++    const int readOnlyDevice =
++            ::android::base::GetIntProperty(readOnlyProperty, kInvalidAlsaDevice, 0);
++    const int device = ::android::base::GetIntProperty(persistentProperty, readOnlyDevice, 0);
++    return device == kInvalidAlsaDevice ? getAlsaDevice() : device;
++}
++
+ PrimaryMixer::PrimaryMixer() : alsa::Mixer(getAlsaCard()) {
+     LOG(INFO) << "PrimaryMixer initialized with card=" << getAlsaCard()
+               << " device=" << getAlsaDevice();
+diff --git a/primary/PrimaryMixer.h b/primary/PrimaryMixer.h
+index 890f823..56ad34e 100644
+--- a/primary/PrimaryMixer.h
++++ b/primary/PrimaryMixer.h
+@@ -32,6 +32,7 @@ class PrimaryMixer : public alsa::Mixer {
+     static PrimaryMixer& getInstance();
+     static int getAlsaCard();
+     static int getAlsaDevice();
++    static int getAlsaDeviceForStream(bool isInput);
+     static int findAlsaCardByName(const std::string& cardName);
+
+   private:
+diff --git a/primary/StreamPrimary.cpp b/primary/StreamPrimary.cpp
+index 571409c..f9c3687 100644
+--- a/primary/StreamPrimary.cpp
++++ b/primary/StreamPrimary.cpp
+@@ -163,7 +163,7 @@ ndk::ScopedAStatus StreamPrimary::setConnectedDevices(const ConnectedDevices& de
+
+ std::vector<alsa::DeviceProfile> StreamPrimary::getDeviceProfiles() {
+     return {alsa::DeviceProfile{.card = primary::PrimaryMixer::getAlsaCard(),
+-                                .device = primary::PrimaryMixer::getAlsaDevice(),
++                                .device = primary::PrimaryMixer::getAlsaDeviceForStream(mIsInput),
+                                 .direction = mIsInput ? PCM_IN : PCM_OUT,
+                                 .isExternal = false}};
+ }
