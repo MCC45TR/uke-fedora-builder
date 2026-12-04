@@ -8,6 +8,9 @@ UDC. Android continues to authorize USB debugging through its ADB key store.
 The vendor fstab mounts the fitted persist partition read-only and omits
 journal recovery and fsck. The Android userdata and metadata entries retain
 their encryption and mount configuration.
+On first use of a separate Android metadata area, Vold provisions its own
+keys without requesting a device-wide KeyMint key deletion. The logical
+image receipt binds this setting to the prepared vendor property file.
 
 ```sh
 src/device/axionos/prepare-uke-logical-images.sh \
