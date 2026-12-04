@@ -34,11 +34,23 @@ done
 chmod 0700 "$work/bin/nsjail"
 group=nogroup
 getent group "$group" >/dev/null || group=nobody
+proc_mount=()
+outer_kcore=
+if [[ ${UKE_SOONG_COPR_PROC:-0} == 1 ]]; then
+    proc_mount=(--disable_proc -R /proc)
+    outer_kcore=$(stat -Lc '%d:%i:%F:%t:%T' /proc/kcore 2>/dev/null || printf 'missing')
+fi
 cd -- "$work/src"
 if ! timeout --kill-after=5s 30s "$work/bin/nsjail" \
-    -H android-build -e -u nobody -g "$group" -R / \
+    -H android-build -e -u nobody -g "$group" -R / "${proc_mount[@]}" \
     -B /tmp -B "$work/src" -B "$work/out" --disable_clone_newcgroup \
-    -- /bin/bash -c '[[ $(hostname) == android-build ]]'; then
+    -- /bin/bash -ec '
+        [[ $(hostname) == android-build ]]
+        findmnt -rn -M /proc -o TARGET,VFS-OPTIONS | grep -Eq "^/proc ro(,|$)"
+        if [[ -n $1 ]]; then
+            [[ $(stat -Lc "%d:%i:%F:%t:%T" /proc/kcore 2>/dev/null || printf missing) == "$1" ]]
+        fi
+    ' _ "$outer_kcore"; then
     printf 'The COPR worker could not run the native AxionOS Soong sandbox\n' >&2
     exit 1
 fi

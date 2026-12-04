@@ -144,7 +144,13 @@
 @@ -120 +120 @@
 -		cmd := exec.CommandContext(c.ctx.Context, nsjailPath, sandboxArgs...)
 +		cmd := exec.CommandContext(c.ctx.Context, c.nsjailPath(), sandboxArgs...)
-@@ -366 +366 @@
+@@ -191,0 +192,5 @@
++		if os.Getenv("UKE_SOONG_COPR_PROC") == "1" {
++			// Mock's nspawn container masks proc entries. Retain that proc view
++			// read-only and leave the other nsjail namespaces enabled.
++			return []string{"-R", "/", "--disable_proc", "-R", "/proc"}
++		}
+@@ -366 +371 @@
 -	c.Path = nsjailPath
 +	c.Path = c.nsjailPath()
 --- a/build/soong/rust/bindgen.go

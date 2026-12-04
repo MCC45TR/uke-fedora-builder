@@ -98,6 +98,7 @@ build_environment=(
     TARGET_BUILD_VARIANT="$variant" TARGET_BUILD_TYPE=release
     OVERRIDE_ANDROID_JAVA_HOME="$checkout/$java_path"
     GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1
+    UKE_SOONG_COPR_PROC="${UKE_SOONG_COPR_PROC:-0}"
     "${tool_environment[@]}"
 )
 
