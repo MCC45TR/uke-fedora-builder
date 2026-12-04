@@ -22,6 +22,8 @@ cmp -s -- "$profile/init-platform-lock.xml" "$manifest" || fail 'unexpected plat
 (cd -- "$stage"; sha256sum -c --strict --quiet SHA256SUMS)
 cmp -s -- "$stage/aosp_arm64.mk" "$source/build/make/target/product/aosp_arm64.mk" ||
     fail 'the working product differs from the staged graphics product'
+cmp -s -- "$stage/ResourceManager.cpp" "$source/external/drm_hwcomposer/drm/ResourceManager.cpp" ||
+    fail 'drm_hwcomposer differs from the staged graphics source'
 
 composer=android.hardware.composer.hwc3-service.drm
 allocator=android.hardware.graphics.allocator-service.minigbm

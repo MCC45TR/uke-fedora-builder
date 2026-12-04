@@ -53,7 +53,8 @@ tools=$build_root/native-tools
 bash "$here/stage-uke-init-host-tools.sh" "$host_lock" "$repositories" "$java_inputs" "$tools"
 bash "$here/prepare-uke-init-host-arm64.sh" "$checkout" "$build_root/host-patch"
 if [[ ${6:-} == --graphics-only ]]; then
-    bash "$here/prepare-uke-graphics-source.sh" "$checkout/build/make" "$build_root/graphics-product"
+    bash "$here/prepare-uke-graphics-source.sh" "$checkout/build/make" \
+        "$checkout/external/drm_hwcomposer" "$build_root/graphics-product"
 else
     bash "$here/prepare-uke-init-source.sh" "$checkout/system/core" "$build_root/init-patch"
 fi
@@ -76,6 +77,7 @@ while IFS=$'\t' read -r before after file; do
 done < "$profile/init-arm64-host.tsv"
 if [[ ${6:-} == --graphics-only ]]; then
     cp --preserve=mode -- "$build_root/graphics-product/aosp_arm64.mk" "$checkout/build/make/target/product/aosp_arm64.mk"
+    cp --preserve=mode -- "$build_root/graphics-product/ResourceManager.cpp" "$checkout/external/drm_hwcomposer/drm/ResourceManager.cpp"
 else
     for file in Android.bp property_service.cpp; do
         cp --preserve=mode -- "$build_root/init-patch/init/$file" "$checkout/system/core/init/$file"
@@ -128,6 +130,12 @@ run_graph_config() {
         return 1
     }
     printf 'AxionOS product configuration exports all Lineage generator variables\n'
+    if [[ $1 == --graphics-only ]]; then
+        jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null || {
+            printf 'The AxionOS graphics product did not select the MSM minigbm backend\n' >&2
+            return 1
+        }
+    fi
 }
 run_soong_graph() (
     run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing &
@@ -137,10 +145,9 @@ run_soong_graph() (
     trap 'kill "$observer" 2>/dev/null || true; wait "$observer" 2>/dev/null || true' EXIT
     wait "$graph"
 )
-run_graph_config
+run_graph_config "${6:-}"
 run_soong_graph
 if [[ ${6:-} == --graphics-only ]]; then
-    jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null
     modules=(android.hardware.composer.hwc3-service.drm android.hardware.graphics.allocator-service.minigbm
              drm_hwcomposer_atom_reporter libminigbm_gralloc libminigbm_gralloc4_utils mapper.minigbm gralloc.minigbm)
     run_soong "$build_root/graphics.log" --make-mode -j"$jobs" "${modules[@]}"
