@@ -66,7 +66,7 @@ jq -e '
         (.commit | commit) and (.tree_oid | commit) and (.git_url | startswith("https://android.googlesource.com/platform/prebuilts/"))
         and (tool("go-arm64"; "."; "prebuilts/go/linux-arm64")
             or tool("clang-arm64"; "clang-r584948b"; "prebuilts/clang/host/linux-arm64/clang-r584948b")
-            or tool("rust-arm64"; "1.95.0"; "prebuilts/uke-init-rust/linux-arm64/1.95.0"))
+            or tool("rust-arm64"; "1.95.0"; "prebuilts/rust/linux-arm64/1.95.0"))
         and all(.objects[]; (.git_oid | commit) and (.sha256 == null or (.sha256 | digest))))
     and (.worker_java | .architecture == "aarch64" and .os == "linux" and .libc == "glibc"
         and .selector == "OVERRIDE_ANDROID_JAVA_HOME" and .destination == "prebuilts/uke-init-jdk"

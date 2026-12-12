@@ -144,7 +144,13 @@
 @@ -120 +120 @@
 -		cmd := exec.CommandContext(c.ctx.Context, nsjailPath, sandboxArgs...)
 +		cmd := exec.CommandContext(c.ctx.Context, c.nsjailPath(), sandboxArgs...)
-@@ -366 +366 @@
+@@ -191,0 +192,5 @@
++		if os.Getenv("UKE_SOONG_COPR_PROC") == "1" {
++			// Mock's nspawn container masks proc entries. Retain that proc view
++			// read-only and leave the other nsjail namespaces enabled.
++			return []string{"-R", "/", "--disable_proc", "-R", "/proc"}
++		}
+@@ -366 +371 @@
 -	c.Path = nsjailPath
 +	c.Path = c.nsjailPath()
 --- a/build/soong/rust/bindgen.go
@@ -161,3 +167,38 @@
 @@ -56 +61 @@
 -		if ctx.Config().UseHostMusl() {
 +		if ctx.Config().UseHostMusl() && ctx.Config().PrebuiltOS() != "linux-arm64" {
+--- a/prebuilts/misc/protobuf_vendorcompat/Android.bp
++++ b/prebuilts/misc/protobuf_vendorcompat/Android.bp
+@@ -1,3 +1,6 @@
++// AxionOS supplies the globally named vendorcompat libraries.
++soong_namespace {}
++
+ package {
+     default_applicable_licenses: ["prebuilts_misc_protobuf_vendorcompat_license"],
+ }
+--- a/prebuilts/rust/soong/rustprebuilts.go
++++ b/prebuilts/rust/soong/rustprebuilts.go
+@@ -86,0 +87 @@
++		Linux_musl_arm64   targetProps
+@@ -129,0 +131,2 @@
++		} else if ctx.Config().BuildOS == android.LinuxMusl && ctx.Config().BuildArch == android.Arm64 {
++			p.Target.Linux_musl_arm64.addPrebuiltToTarget(ctx, name, rustDir, "linux-arm64", "aarch64-unknown-linux-musl", rlib, solib)
+@@ -170,0 +174,2 @@
++		} else if ctx.Config().BuildOS == android.LinuxMusl && ctx.Config().BuildArch == android.Arm64 {
++			archTriple = "aarch64-unknown-linux-musl"
+--- a/packages/apps/Etar/app/src/test/Android.bp
++++ b/packages/apps/Etar/app/src/test/Android.bp
+@@ -2 +2 @@
+-    name: "CalendarTests",
++    name: "EtarTests",
+--- a/build/make/target/board/generic_arm64/BoardConfig.mk
++++ b/build/make/target/board/generic_arm64/BoardConfig.mk
+@@ -65,3 +65,8 @@
+ # TODO(b/36764215): remove this setting when the generic system image
+ # no longer has QCOM-specific directories under /.
+ BOARD_SEPOLICY_DIRS += build/make/target/board/generic_arm64/sepolicy
++
++# Export the pinned Lineage generator variables for the generic AxionOS target.
++ifeq ($(TARGET_PRODUCT),aosp_arm64)
++include vendor/lineage/config/BoardConfigSoong.mk
++endif

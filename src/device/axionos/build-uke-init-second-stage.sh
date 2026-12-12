@@ -98,6 +98,7 @@ build_environment=(
     TARGET_BUILD_VARIANT="$variant" TARGET_BUILD_TYPE=release
     OVERRIDE_ANDROID_JAVA_HOME="$checkout/$java_path"
     GIT_ALLOW_PROTOCOL= GIT_NO_LAZY_FETCH=1
+    UKE_SOONG_COPR_PROC="${UKE_SOONG_COPR_PROC:-0}"
     "${tool_environment[@]}"
 )
 
@@ -113,7 +114,38 @@ run_soong() {
         return 1
     fi
 }
-run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing
+run_graph_config() {
+    local required
+    local variables="$build_root/out/soong/soong.$product.variables"
+    required=$(grep -oE '\$\([A-Z][A-Z0-9_]*\)' vendor/lineage/build/soong/Android.bp |
+        sed -e 's/^\$(//' -e 's/)$//' | sort -u | jq -Rnc '[inputs]')
+    # The configuration-only mode leaves Ninja enabled unless explicitly skipped.
+    run_soong "$build_root/graph-config.log" --make-mode --config-only --skip-ninja
+    if [[ ! -s $variables ]]; then
+        printf 'Soong did not write product configuration to %s\n' "$variables" >&2
+        return 1
+    fi
+    jq -e --arg product "$product" --argjson required "$required" '
+        .VendorVars.lineageVarsPlugin as $exports |
+        .DeviceProduct == $product and .DeviceArch == "arm64" and .Debuggable == false and
+        ($required | index("TARGET_KERNEL_PLATFORM_TARGET") != null) and
+        all($required[]; . as $name | ($exports[$name] | type) == "string")
+    ' "$variables" >/dev/null || {
+        printf 'The AxionOS generic product did not export the Lineage generator variables\n' >&2
+        return 1
+    }
+    printf 'AxionOS product configuration exports all Lineage generator variables\n'
+}
+run_soong_graph() (
+    run_soong "$build_root/graph.log" --make-mode -j"$jobs" nothing &
+    graph=$!
+    bash "$here/observe-soong-graph.sh" "$graph" "$build_root/out/host/linux-arm64/bin/soong_build" 120 &
+    observer=$!
+    trap 'kill "$observer" 2>/dev/null || true; wait "$observer" 2>/dev/null || true' EXIT
+    wait "$graph"
+)
+run_graph_config
+run_soong_graph
 if [[ ${6:-} == --graphics-only ]]; then
     jq -e '.VendorVars.minigbm.platform == "msm"' "$build_root/out/soong/soong.variables" >/dev/null
     modules=(android.hardware.composer.hwc3-service.drm android.hardware.graphics.allocator-service.minigbm

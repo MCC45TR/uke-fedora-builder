@@ -2,7 +2,6 @@
   "environment": {
     "GOTOOLCHAIN": "local",
     "LLVM_ARM64_HOST_PREBUILTS_VERSION": "clang-r584948b",
-    "RUST_PREBUILTS_BASE": "prebuilts/uke-init-rust",
     "RUST_PREBUILTS_VERSION": "1.95.0"
   },
   "host_architecture": "aarch64",
@@ -47,6 +46,18 @@
           "git_oid": "829e132f4676a4986a2c8c9fd0e832cae124b8cb",
           "path": "lib64/libc_musl.so",
           "sha256": "6d78c8fdc717a30d4f590f9569bebbbe9fe3dd9600f5779f40718f7ef553420e"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "809ea764b6fb24b31a5081a1f3216376af0fec9f",
+          "path": "lib64/libnl.so",
+          "sha256": "9255fe1b1de69edfb12eccbb7c8a43e14f3fc011e85c241e6e843b5e85ddcfd6"
+        },
+        {
+          "git_mode": 33261,
+          "git_oid": "96c2de0f864811df42750d43cdf6712f9a9d16fd",
+          "path": "lib64/libprotobuf-cpp-full.so",
+          "sha256": "9a0fb9833c6a99efddd5e19b64a71cbcaf0213f4fe88bb7f580692d37697de4f"
         },
         {
           "git_mode": 33261,
@@ -170,7 +181,7 @@
     },
     {
       "commit": "18a059d3ab0fd39ccb2587e0dc64d9b09dd4abe2",
-      "destination": "prebuilts/uke-init-rust/linux-arm64/1.95.0",
+      "destination": "prebuilts/rust/linux-arm64/1.95.0",
       "git_url": "https://android.googlesource.com/platform/prebuilts/rust-toolchain/linux-arm64",
       "id": "rust-arm64",
       "objects": [

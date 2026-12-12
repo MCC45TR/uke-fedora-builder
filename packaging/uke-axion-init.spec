@@ -11,7 +11,7 @@ ExclusiveArch:  aarch64
 AutoReqProv:    no
 
 BuildRequires:  bash bc bison binutils bzip2 coreutils curl diffutils file findutils flex gawk
-BuildRequires:  gcc gcc-c++ git-core gnupg2 gnupg2-verify hostname jq libxml2 libxslt make patch perl
+BuildRequires:  gcc gcc-c++ git-core git-lfs gnupg2 gnupg2-verify hostname jq libxml2 libxslt make patch perl
 BuildRequires:  procps-ng python3 rsync tar unzip util-linux which xz zip zlib-devel
 
 %global debug_package %{nil}
@@ -29,6 +29,8 @@ printf '%%s  %%s\n' 1211b57b57e4122a9c546295a59b37d24068f1164d0e87bef096d5323c41
 
 %build
 axion=src/device/axionos
+export UKE_SOONG_COPR_PROC=1
+bash "$axion/check-uke-init-sandbox.sh"
 bash "$axion/fetch-uke-init-host-inputs.sh" native-inputs
 bash "$axion/fetch-uke-init-platform.sh" "%{SOURCE1}" platform 25769803776 200000 10800 --batch-storage
 bash "$axion/build-uke-init-second-stage.sh" platform native-inputs/repos native-inputs/java build-root output
@@ -45,14 +47,18 @@ install -Dm644 LICENSE "%{buildroot}%{_licensedir}/%{name}/LICENSE"
 
 %check
 (cd output; sha256sum --check --strict SHA256SUMS)
+profile=src/device/axionos/uke-2.9-20261123
+cmp -- "$profile/init-platform-lock.xml" output/resolved-manifest.xml
 jq -e --arg init "$(sha256sum < output/init | cut -d' ' -f1)" \
     --arg manifest "$(sha256sum < output/resolved-manifest.xml | cut -d' ' -f1)" \
-    --arg notice "$(sha256sum < output/NOTICE | cut -d' ' -f1)" '
+    --arg notice "$(sha256sum < output/NOTICE | cut -d' ' -f1)" \
+    --arg native "$(sha256sum < "$profile/init-native-host-lock.json" | cut -d' ' -f1)" \
+    --slurpfile source "$profile/init-source.json" '
     .schema_version == 1 and .target == "init_second_stage" and .spoof_safetynet == false and
     .build_product == {product:"aosp_arm64",release:"bp4a",variant:"user"} and
-    .init_sha256 == $init and .source.platform_manifest_sha256 == $manifest and
+    .init_sha256 == $init and .source == $source[0] and .source.platform_manifest_sha256 == $manifest and
     .resolved_manifest_sha256 == $manifest and .notice_sha256 == $notice and
-    .native_host.lock_sha256 == "67b6244e4cb3cbec7e70d42338fdd3214c7089d5f315bef63d60032002773ac3"
+    .native_host.lock_sha256 == $native
 ' output/init-build.json > /dev/null
 
 %files
