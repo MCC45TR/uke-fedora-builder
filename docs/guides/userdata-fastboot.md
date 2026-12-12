@@ -434,6 +434,13 @@ If the Android signing workflow runs in another Uke repository, set
 same `fastboot_shared_run` and independent receipt digest apply. The
 assembler checks the Android boot images against the exact Fedora kernel.
 
+For an offline signing producer, the same four handoff files can come from a
+GitHub release associated with that producer. Set `fastboot_shared_run` to
+`release:<numeric-id>`, supply the independent receipt digest and give the
+workflow read access to that release. The workflow checks the receipt before
+downloading the three images, then checks the image sizes and digests before
+assembly.
+
 For affected unlocked Xiaomi Pad 7 firmware that chains `boot` in stock
 `vbmeta`, select `fastboot_boot_avb` in the workflow. The packager adds a
 96 MiB `boot` partition footer to `boot.img` and `rescue-boot.img` using
