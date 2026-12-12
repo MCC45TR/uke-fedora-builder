@@ -277,3 +277,31 @@ the system image and system-prelink.json. Pass the verified receipt and
 its independent digest to the authorized Android signing producer.
 The original November OTA path remains separate. The prelink directory
 has no boot wrapper or slot assignment and cannot be installed directly.
+
+### December GMS logical module partitions
+
+Use the kernel repository's `tools/build/audit-axion-module-set.sh` on the
+signed core first. Retain its independently verified audit JSON digest.
+Supply raw stock December `vendor_dlkm.img` and `system_dlkm.img` in one
+directory. The host needs e2fsprogs including e2image, kmod, zstd,
+avbtool and veritysetup with FEC support.
+
+```sh
+bash prepare-uke-gms-dlkm.sh --check-only "$stock" "$core" "$audit" \
+    "$audit_sha256" "$veritysetup"
+bash prepare-uke-gms-dlkm.sh "$stock" "$core" "$audit" \
+    "$audit_sha256" "$veritysetup" "$new_output"
+```
+
+The first command exercises the filesystem conversion without exporting
+images. The second also requires the matching December boot module helper
+and signed core manifest. The staged output contains two logical images,
+`dlkm.json` and checksums. Check the inventory, kernel release, core,
+certificate and boot digest against the release being assembled. Include
+the new verity roots in the signed AVB chain before using those images.
+
+The profile covers the MSM display path, touch and keyboard drivers,
+Bluetooth transport and their signed dependencies. The system module
+directory follows the common release. The flat vendor directory follows
+the native loader. The stage does not activate drivers, configure a HAL
+or qualify remaining OEM features for release.
