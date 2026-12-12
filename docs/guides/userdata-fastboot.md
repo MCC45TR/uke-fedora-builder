@@ -132,6 +132,8 @@ and at least 64 GiB of capacity. The clean installation requires a
 backup and prepares a fresh Android data filesystem.
 Enable the optional prompts to request a separate `/boot` for boot files,
 an ESP for EFI use, a fixed swap partition or a Fedora rescue partition.
+The installer offers image-backed partitions only when the ZIP includes
+their images.
 
 | GPT entry | Size and filesystem | Purpose |
 | --- | --- | --- |
@@ -267,8 +269,9 @@ bash apply-gpt-serial.sh --verify-readback NEW_CAPTURE_DIR/capture.bin BUNDLE_DI
 Verification checks both GPT copies and the UFS identity from the capture.
 Fastboot must report the enrolled Uke serial, an unlocked bootloader, an
 idle snapshot state, and the expected sizes of the selected partitions.
-Android + Fedora and stock restoration are preview choices in the current
-production manifest.
+The ZIP manifest marks Android + Fedora and stock restoration as available
+when the verified shared boot and provisioning images are included. Fedora-only
+ZIPs can preview both partition requests.
 
 The clean-install step erases the reviewed Android `userdata` partition
 after explicit backup confirmation. Android's first boot initializes the

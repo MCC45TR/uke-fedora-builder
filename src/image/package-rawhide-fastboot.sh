@@ -238,17 +238,19 @@ fi
 if [[ $shared_input == true ]]; then
     installer_files+=(provision-capture.json provision-write.json)
     jq '
-        .shared_install_assets |= . + {provisioning:{
+        (.shared_install_assets |= . + {provisioning:{
             capture:{boot:"provision-capture.img",receipt:"provision-capture.json"},
-            write:{boot:"provision-write.img",receipt:"provision-write.json"}}}
+            write:{boot:"provision-write.img",receipt:"provision-write.json"}}}) |
+        .installer_modes.android_fedora = true |
+        .installer_modes.stock_restore = true
     ' "$work/manifest.json" > "$work/manifest.next.json"
     mv "$work/manifest.next.json" "$work/manifest.json"
 fi
 cat > "$work/README.txt" <<TEXT
-Fedora Rawhide / $desktop_name / EXT4 singleboot
+Fedora Rawhide / $desktop_name / EXT4
 Kernel $release (COPR ${channel} RPM $evr)
 
-This installation replaces Android super and userdata. Back up all data and
+Direct installation replaces Android super and userdata. Back up all data and
 keep the matching Xiaomi stock firmware package before installing. An unlocked
 Uke with working, compatible vendor_boot and bootloader firmware is required.
 
@@ -262,9 +264,7 @@ Fastboot client that normalizes numeric getvar responses. Install with:
 
 For guided Fedora-only installation, extract install.sh on Linux or
 install.ps1 on Windows and provide the archive and its SHA-256 from the
-release receipt. The scripts also save Android + Fedora partition choices
-and stock restoration requests for PC-side review. A compatible PC partitioning
-tool is required to apply either plan.
+release receipt.
 
 In the default Android + Fedora layout, choose only the size of the Linux root.
 The layout reserves 4 MiB for uke_boot_state automatically. Fedora keeps /boot
@@ -322,6 +322,13 @@ uke-recoveryctl tool and the included boot-state image generator. Windows
 uses WSL for offline GPT planning and native Fastboot and serial for tablet
 operations.
 The Fastboot update flash list still selects Fedora only.
+TEXT
+else
+    cat >> "$work/README.txt" <<'TEXT'
+
+The PC installer can preview Android + Fedora and stock restoration requests
+with this archive. Applying either request requires an archive with the
+matching shared Android boot and provisioning images.
 TEXT
 fi
 if [[ $shared_input == true ]]; then

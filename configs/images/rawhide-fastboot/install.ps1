@@ -330,11 +330,19 @@ if ($Mode -ne '1') {
         $Partitions = @(Add-TentativePartition linux ext4 "Fedora kökü (sistem ve dosyalar), MiB [en az $RootMinimumMiB]" $RootMinimumMiB $Budget ([ref]$Budget))
         switch (Read-Host 'İsteğe bağlı ek bölümleri ayarlamak ister misiniz? [e/H]') {
             'e' {
+                $zip = [IO.Compression.ZipFile]::OpenRead($Archive)
+                try { $archiveNames = @($zip.Entries.FullName) } finally { $zip.Dispose() }
                 $Partitions += @(
-                    Add-TentativePartition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]' 512 $Budget ([ref]$Budget)
+                    if (@($archiveNames -ceq 'linux_boot.img').Count -eq 1) {
+                        Add-TentativePartition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]' 512 $Budget ([ref]$Budget)
+                    }
                     Add-TentativePartition linux_swap linux-swap 'Ayrı swap (sabit takas alanı), MiB [boş: Fedora swap dosyası]' 1024 $Budget ([ref]$Budget)
-                    Add-TentativePartition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]' 512 4096 ([ref]$Budget)
-                    Add-TentativePartition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]' 1 $Budget ([ref]$Budget)
+                    if (@($archiveNames -ceq 'esp.img').Count -eq 1) {
+                        Add-TentativePartition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]' 512 4096 ([ref]$Budget)
+                    }
+                    if (@($archiveNames -ceq 'fedora_rescue.img').Count -eq 1) {
+                        Add-TentativePartition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]' 1 $Budget ([ref]$Budget)
+                    }
                 )
             }
             'h' {}

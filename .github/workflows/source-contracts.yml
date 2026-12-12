@@ -399,6 +399,9 @@ jobs:
           archive=${archives[0]##*/}
           printf 'file=%s\n' "$archive" >> "$GITHUB_OUTPUT"
           printf 'Install on stock Uke with `fastboot update ./%s`.\n' "$archive" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n $SHARED_PIN ]]; then
+            printf 'For Android + Fedora, extract the bundled scripts and use `install.sh` or `install.ps1` with this ZIP.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
           printf 'Signed %s kernel `%s` (COPR RPM `%s`).\n' "$IMAGE_CHANNEL" "$IMAGE_RELEASE" "$IMAGE_EVR" >> "$GITHUB_STEP_SUMMARY"
           if [[ $IMAGE_BOOT_AVB == true ]]; then
             printf 'Includes boot AVB footers signed with the public AOSP test key. Requires an unlocked bootloader.\n' >> "$GITHUB_STEP_SUMMARY"

@@ -254,6 +254,7 @@ if [[ $mode != 1 ]]; then
     original_capture=-
     if [[ $mode == 2 ]]; then
         action=setup
+        entries=$(unzip -Z1 "$archive")
         mib=1048576
         root_bytes=$(sparse_member_bytes userdata.img) || fail 'The ZIP does not contain a supported Fedora sparse root image.'
         root_min_mib=$(((root_bytes+mib-1)/mib))
@@ -267,10 +268,16 @@ if [[ $mode != 1 ]]; then
         read -r -p 'İsteğe bağlı ek bölümleri ayarlamak ister misiniz? [e/H]: ' extra
         case $extra in
             e|E)
-                add_partition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]:' 512 "$budget_mib"
+                if [[ $(grep -Fxc linux_boot.img <<< "$entries") == 1 ]]; then
+                    add_partition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]:' 512 "$budget_mib"
+                fi
                 add_partition linux_swap linux-swap 'Ayrı swap (sabit takas alanı), MiB [boş: Fedora swap dosyası]:' 1024 "$budget_mib"
-                add_partition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]:' 512 4096
-                add_partition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]:' 1 "$budget_mib"
+                if [[ $(grep -Fxc esp.img <<< "$entries") == 1 ]]; then
+                    add_partition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]:' 512 4096
+                fi
+                if [[ $(grep -Fxc fedora_rescue.img <<< "$entries") == 1 ]]; then
+                    add_partition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]:' 1 "$budget_mib"
+                fi
                 ;;
             ''|h|H) ;;
             *) fail 'E veya H girin.' ;;

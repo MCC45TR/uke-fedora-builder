@@ -99,7 +99,7 @@ assert_receipt() {
 exercise() {
     local host=$1 output=$work/$1 record
     shift
-    mkdir -p "$output"/{setup,minimal,restore,rejected}
+    mkdir -p "$output"/{setup,minimal,swap-only,restore,rejected}
     printf '2\n40960\ne\n512\n1024\n512\n1024\n%s\n' "$output/setup" |
         "$@" "$archive" "$digest" > "$output/setup.log"
     record=("$output/setup/"uke-partition-request*)
@@ -143,9 +143,13 @@ exercise() {
         "$@" "$work/missing-root.zip" "${missing_digest%% *}" > "$output/rejected-missing-root.log" 2>&1; then
         printf '%s accepted a ZIP without the Fedora root image\n' "$host" >&2; exit 1
     fi
-    if printf '2\n40960\nE\n512\n\n\n\n%s\n' "$output/rejected" |
-        "$@" "$work/missing-optional.zip" "${missing_optional_digest%% *}" > "$output/rejected-missing-boot.log" 2>&1; then
-        printf '%s accepted a separate boot without its image\n' "$host" >&2; exit 1
+    printf '2\n40960\nE\n1024\n%s\n' "$output/swap-only" |
+        "$@" "$work/missing-optional.zip" "${missing_optional_digest%% *}" > "$output/swap-only.log"
+    record=("$output/swap-only/"uke-partition-request*)
+    [[ ${#record[@]} == 1 && -f ${record[0]}/request.json ]] || { cat "$output/swap-only.log" >&2; return 1; }
+    jq -e '.action=="setup" and [.partitions[].role]==["linux","linux_swap"]' "${record[0]}/request.json" >/dev/null
+    if grep -Eq 'Ayrı /boot|isteğe bağlı EFI|Fedora kurtarma' "$output/swap-only.log"; then
+        printf '%s displayed a partition without its image\n' "$host" >&2; exit 1
     fi
     [[ -z $(find "$output/rejected" -mindepth 1 -print -quit) ]]
     printf '%s request, restore preview and refusal fixtures passed\n' "$host"
