@@ -23,6 +23,7 @@ if bash "$state_writer" "${ids[@]}" "${ids[3]}" "$epoch" >/dev/null 2>&1; then e
 
 truncate -s 4096 "$work/vmlinuz"
 printf 'fixture kernel' | dd of="$work/vmlinuz" conv=notrunc status=none
+printf 'ARM\144' | dd of="$work/vmlinuz" bs=1 seek=56 conv=notrunc status=none
 truncate -s 100663296 "$input/boot.img"
 printf 'ANDROID!\x00\x10\x00\x00\x00\x00\x00\x00\xa8\x01\x00\x22\x30\x06\x00\x00' |
     dd of="$input/boot.img" conv=notrunc status=none
@@ -85,6 +86,41 @@ reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
 cp "$work/gms-kernel.json" "$work/signed-kernel.json"
 mkdir "$work/gms"
 stage "$(digest "$input/axion-cohort.json")" "$work/vmlinuz" "$work/gms"
+(
+    cd "$work/gms"
+    check="$repo/src/image/verify-shared-fastboot-zip.sh"
+    pin=$(digest shared-android-cohort.json)
+    printf 'desktop root' > userdata.img
+    root=$(digest userdata.img)
+    size=$(stat -c %s userdata.img)
+    ln -s shared-boot.img boot.img
+    bundle() {
+        jq -n --arg pin "$pin" --arg sha "$(digest boot.img)" --arg shared "$(digest shared-boot.img)" \
+            --arg root "$root" --argjson size "$size" '
+            {shared_install_assets:{receipt:"shared-android-cohort.json",receipt_sha256:$pin,
+               boot:"shared-boot.img",fedora_root:"userdata.img"},boot_sha256:$sha,
+             images:{"userdata.img":{sha256:$root,stored_bytes:$size},
+               "boot.img":{sha256:$sha,stored_bytes:100663296},
+               "shared-boot.img":{sha256:$shared,stored_bytes:100663296}}}
+        ' > manifest.json
+        zip -q -1 "$1" boot.img shared-boot.img manifest.json userdata.img shared-android-cohort.json
+    }
+    verify() {
+        bash "$check" "$1" "$work/vmlinuz" "$work/gms-kernel.json" "$pin" "$root" "$size"
+    }
+    bundle valid.zip
+    verify valid.zip
+    printf 'Desktop root' > userdata.img
+    zip -q -1 valid.zip userdata.img
+    if verify valid.zip > refused-root; then exit 1; fi
+    printf 'desktop root' > userdata.img
+    unlink boot.img
+    cp --reflink=auto shared-boot.img boot.img
+    printf 'X' | dd of=boot.img bs=1 seek=4096 conv=notrunc status=none
+    bundle other-kernel.zip
+    if verify other-kernel.zip > refused-kernel; then exit 1; fi
+    grep -Fq 'differ' refused-kernel
+)
 for f in dtbo init_boot vendor_boot product system_ext; do
     jq --arg f "$f.img" --arg other "$other" '.images[$f]=$other' "$work/gms.json" > "$input/axion-cohort.json"
     reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
