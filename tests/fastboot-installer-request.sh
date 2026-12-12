@@ -101,6 +101,24 @@ write_fixture_gpt() {
 if [[ -n ${RECOVERYCTL:-} ]]; then
     truncate -s "$(((userdata_start+stock_sectors+2048)*logical_sector))" "$disk"
     write_fixture_gpt "$stock_sectors"
+    case $(stat -f -c %t -- "$work") in
+        ef53|9123683e|f2f52010|58465342) ;;
+        *)
+            # COPR workers can keep the entire build root on tmpfs. The
+            # shipped client must reject a coordinator there. The same
+            # fixture covers the full transaction on persistent PC storage.
+            if "$RECOVERYCTL" gpt backup --image "$disk" --sector-size "$logical_sector" --profile fixture \
+                --output "$work/original" > "$work/refusal.json" 2>&1; then
+                echo 'The GPT client accepted a coordinator on unsupported storage.' >&2
+                exit 1
+            fi
+            jq -e '.result=="error" and .error.code=="ownership-unavailable" and
+                (.error.message | contains("accepted persistent"))' "$work/refusal.json" >/dev/null ||
+                { cat "$work/refusal.json" >&2; exit 1; }
+            [[ ! -e $work/original ]]
+            echo "GPT $logical_sector-byte-sector fixture refused an unsupported coordinator filesystem."
+            exit 0 ;;
+    esac
     "$RECOVERYCTL" gpt backup --image "$disk" --sector-size "$logical_sector" --profile fixture --output "$work/original" \
         > "$work/gpt-backup.log" || { cat "$work/gpt-backup.log" >&2; exit 1; }
 else
