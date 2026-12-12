@@ -16,15 +16,21 @@ tools=x86_64-linux-gnu
 for name in gcc g++ ar ranlib; do command -v "$tools-$name" >/dev/null; done
 qemu=$(command -v qemu-x86_64-static || command -v qemu-x86_64)
 
+# The cross compiler's default libgcc spec omits the glibc unwind runtime.
+# Keep the two RPM-provided archives in GCC's regular static library group.
+[[ -f $UKE_X86_GCC/libgcc.a && -f $UKE_X86_GCC/libgcc_eh.a ]]
+export UKE_X86_LINK_SPECS="$output/fedora-static-libgcc.specs"
+printf '*libgcc:\n%s/libgcc.a %s/libgcc_eh.a\n\n' "$UKE_X86_GCC" "$UKE_X86_GCC" > "$UKE_X86_LINK_SPECS"
+
 cat > "$output/x86-cc" <<'CC'
 #!/usr/bin/env bash
-exec x86_64-linux-gnu-gcc --sysroot="$UKE_X86_SYSROOT" -B"$UKE_X86_GCC/" \
+exec x86_64-linux-gnu-gcc --sysroot="$UKE_X86_SYSROOT" -specs="$UKE_X86_LINK_SPECS" -B"$UKE_X86_GCC/" \
     -B"$UKE_X86_SYSROOT/usr/lib64/" -isystem "$UKE_X86_GCC/include" \
     -isystem "$UKE_X86_SYSROOT/usr/include" "$@"
 CC
 cat > "$output/x86-cxx" <<'CXX'
 #!/usr/bin/env bash
-exec x86_64-linux-gnu-g++ --sysroot="$UKE_X86_SYSROOT" -B"$UKE_X86_GCC/" \
+exec x86_64-linux-gnu-g++ --sysroot="$UKE_X86_SYSROOT" -specs="$UKE_X86_LINK_SPECS" -B"$UKE_X86_GCC/" \
     -B"$UKE_X86_SYSROOT/usr/lib64/" -isystem "$UKE_X86_SYSROOT/usr/include/c++/16" \
     -isystem "$UKE_X86_SYSROOT/usr/include/c++/16/x86_64-redhat-linux" \
     -isystem "$UKE_X86_SYSROOT/usr/include/c++/16/backward" -isystem "$UKE_X86_GCC/include" \
