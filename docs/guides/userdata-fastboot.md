@@ -150,8 +150,10 @@ on Linux or `install.ps1` on Windows. Select **Android + Fedora** and choose
 a local directory for the installation record and backups. The installer
 checks the installed Android build, prepares the selected layout and asks
 for approval before changing the partition table or erasing Android data.
-It prompts for the tablet's serial device during provisioning and for the
-tablet to return to bootloader Fastboot between profiles.
+Keep the tablet on the same USB port while switching profiles. The installer
+looks for the Senemos serial interface at the USB location of the selected
+Fastboot device. It prompts for the serial device when the match is unavailable
+and for the tablet to return to bootloader Fastboot between profiles.
 
 Install Android Platform Tools. The installer uses the PC GPT client in the
 ZIP when available for the host architecture. A local `uke-recoveryctl` on

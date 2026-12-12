@@ -9,6 +9,8 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
     fail 'Usage: install-shared-fastboot.sh ZIP RELEASE_SHA256 REQUEST_DIR ORIGINAL_CAPTURE_OR_DASH [resume|resume-gpt]'
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=src/image/provisioning-usb.sh
+source "$here/provisioning-usb.sh"
 archive=$(realpath -e -- "$1")
 archive_sha=$2
 record=$(realpath -e -- "$3")
@@ -51,9 +53,22 @@ ensure_fastboot() {
     fi
 }
 start_profile() {
+    local usb_path tty deadline
     ensure_fastboot
     [[ $(fastboot_slot) == "$slot" ]] || fail 'The enrolled Android slot changed before starting the provisioning profile.'
+    usb_path=$(uke_fastboot_usb_path "$serial") || usb_path=
     bash "$here/install.sh" --boot-profile "$1" "$archive" "$archive_sha"
+    if [[ -n $usb_path ]]; then
+        deadline=$((SECONDS+25))
+        while ((SECONDS < deadline)); do
+            if tty=$(uke_provisioning_tty "$usb_path") && [[ -c $tty && -r $tty && -w $tty ]]; then
+                port=$tty
+                printf 'Hazırlama profili için %s kullanılıyor.\n' "$port"
+                return
+            fi
+            sleep 1
+        done
+    fi
     read -r -p 'Hazırlama profili açıldığında seri aygıtın yolunu girin (ör. /dev/ttyACM0): ' port
     [[ -c $port ]] || fail 'Select the tablet provisioning serial device.'
 }

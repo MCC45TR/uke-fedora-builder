@@ -66,11 +66,57 @@ function Wait-EnrolledFastboot {
     }
 }
 
+function Get-UsbLocationPaths([string]$InstanceId) {
+    $property = Get-PnpDeviceProperty -InstanceId $InstanceId -KeyName 'DEVPKEY_Device_LocationPaths' -ErrorAction Stop
+    @($property.Data | Where-Object { $_ -match '(?:^|#)USB\([0-9]+\)$' })
+}
+
+function Get-FastbootUsbLocation {
+    if (!$windowsHost -or @(Get-Command Get-PnpDevice,Get-PnpDeviceProperty -ErrorAction SilentlyContinue).Count -ne 2) { return }
+    $pattern = '^USB\\VID_[0-9A-F]{4}&PID_[0-9A-F]{4}\\' + [regex]::Escape($serial) + '$'
+    try {
+        $devices = @(Get-PnpDevice -PresentOnly -ErrorAction Stop | Where-Object InstanceId -Match $pattern)
+        if ($devices.Count -eq 1) { Get-UsbLocationPaths $devices[0].InstanceId }
+    } catch { return }
+}
+
+function Get-ProvisioningComPort([string[]]$LocationPaths) {
+    try {
+        $ports = @(foreach ($device in Get-PnpDevice -PresentOnly -Class Ports -ErrorAction Stop) {
+            $id = $device.InstanceId
+            if ($id -notmatch '^USB\\VID_1D6B&PID_0104(?:&MI_[0-9A-F]{2})?\\[A-Z0-9&._-]+$') { continue }
+            $parent = $id
+            if ($id -match '&MI_[0-9A-F]{2}\\') {
+                $parent = (Get-PnpDeviceProperty -InstanceId $id -KeyName 'DEVPKEY_Device_Parent' -ErrorAction Stop).Data
+            }
+            if ($parent -notmatch '^USB\\VID_1D6B&PID_0104\\[A-Z0-9&._-]+$') { continue }
+            $paths = @(Get-UsbLocationPaths $parent)
+            if (!($paths | Where-Object { $_ -in $LocationPaths })) { continue }
+            $settings = "Registry::HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\$id\Device Parameters"
+            $name = Get-ItemPropertyValue -LiteralPath $settings -Name PortName -ErrorAction Stop
+            if ($name -cmatch '^COM[1-9][0-9]*$') { $name }
+        })
+        if ($ports.Count -eq 1) { $ports[0] }
+    } catch { return }
+}
+
 function Start-ProvisioningProfile([string]$Profile) {
     Wait-EnrolledFastboot
     if ((Get-EnrolledSlot) -cne $slot) { throw 'The enrolled Android slot changed before starting the provisioning profile.' }
+    $location = @(Get-FastbootUsbLocation)
     & (Join-Path $PSScriptRoot 'install.ps1') -Archive $Archive -ReleaseSha256 $ReleaseSha256 -BootProfile $Profile | Out-Host
     if ($LASTEXITCODE -ne 0) { throw 'Fastboot could not start the provisioning profile.' }
+    if ($location.Count) {
+        $timer = [Diagnostics.Stopwatch]::StartNew()
+        while ($timer.Elapsed.TotalSeconds -lt 25) {
+            $detected = Get-ProvisioningComPort $location
+            if ($detected) {
+                Write-Host "Hazırlama profili için $detected kullanılıyor."
+                return $detected
+            }
+            Start-Sleep -Seconds 1
+        }
+    }
     $port = Read-Host 'Hazırlama profili açıldığında seri aygıtı girin (ör. COM5)'
     if ($windowsHost -and $port -notmatch '^COM[1-9][0-9]*$') { throw 'Select the tablet provisioning COM port.' }
     $port

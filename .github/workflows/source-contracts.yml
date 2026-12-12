@@ -105,6 +105,8 @@ jobs:
           PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh --vendor-boot
           bash tests/fastboot-installer-request.sh
           bash tests/fastboot-installer-backup.sh
+          shellcheck src/image/provisioning-usb.sh
+          bash -n src/image/install-shared-fastboot.sh
           bash tests/android-slot-capture.sh
           PATH="$tools:$PATH" bash tests/gpt-readback.sh
           shellcheck tests/distribution-routing.sh
