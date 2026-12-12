@@ -405,14 +405,42 @@ and `vbmeta_system.img` at its root. Use the independent SHA-256 of that
 exact `axion-cohort.json`. The corresponding Android system must be installed
 separately. Direct `fastboot update` uses the Fedora-only flash list.
 
-For the December AxionOS GMS profile, prepare the artifact on the packaging
-host after root AVB signing. Use the paired kernel and logical-image output,
-the signed Android images and the approved public keys.
+For the December AxionOS GMS profile, use the paired kernel and logical-image
+output and the approved public keys. To verify a set that already includes
+the signed root, run this command on the packaging host.
 
 ```sh
 bash src/image/export-axion-gms-fastboot.sh PAIR_DIR PAIR_SHA256 SIGNED_IMAGES \
     ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 CHILD_PUBLIC_PEM DLKM_JSON DLKM_SHA256 NEW_ARTIFACT_DIR
 ```
+
+To request a root signature from the authorized signing service, leave
+`vbmeta.img` out of `IMAGES`. Supply the original December root separately.
+Include the signed system child, exact shared `boot.img`, retained
+`recovery.img` and all partitions referenced by both AVB images in `IMAGES`.
+
+```sh
+bash src/image/export-axion-gms-fastboot.sh \
+    --sign-root STOCK_VBMETA_IMG RETAINED_RECOVERY_SHA256 SIGNING_HELPER \
+    PAIR_DIR PAIR_SHA256 IMAGES ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 \
+    CHILD_PUBLIC_PEM DLKM_JSON DLKM_SHA256 NEW_ARTIFACT_DIR
+```
+
+Obtain the recovery digest independently from the approved recovery release.
+Use canonical OpenSSL RSA-4096 public PEM files. Key digests refer to the
+binary AVB public keys. Keep private keys in the signing service. The
+executable must implement the `avbtool --signing_helper` interface for
+`SHA256_RSA4096`. The helper receives the algorithm and public key path
+as arguments, reads the padded message on standard input and returns the
+signature on standard output. Run this step only on a trusted signing host
+with the approved helper, tools and release records.
+
+The exporter uses the original root as the source of the partition layout
+and salts. It preserves the contents of the boot and recovery partitions,
+binds their full sizes, verifies the system child and checks the five
+changed verity roots before requesting the signature. Both modes require
+verification enabled, a matching kernel Image and the December storage
+policy. Only the verified export is written to the new directory.
 
 Use the December module producer’s `dlkm.json`. Obtain its digest and the
 pair and root public key digests from the release records. The

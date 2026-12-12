@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# Export the PC installer's Android boot inputs from an already signed GMS set.
+# Verify an existing Android set or request its root signature before export.
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
@@ -9,6 +9,16 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 digest() { sha256sum < "$1" | cut -d ' ' -f 1; }
 identity() { stat -Lc '%d:%i:%s:%y:%z' -- "$1"; }
 sha='^[0-9a-f]{64}$'
+sign=false
+if [[ ${1:-} == --sign-root ]]; then
+    [[ $# == 13 && $3 =~ $sha && -x $4 && -f $4 ]] ||
+        fail 'Expected --sign-root STOCK_ROOT RETAINED_RECOVERY_SHA256 SIGNING_HELPER before the usual arguments.'
+    reference=$2
+    recovery=$3
+    helper=$(realpath -e -- "$4")
+    sign=true
+    shift 4
+fi
 [[ $# == 9 && $2 =~ $sha && $5 =~ $sha && $8 =~ $sha && ! -e $9 && ! -L $9 ]] ||
     fail 'Usage: export-axion-gms-fastboot.sh PAIR_DIR PAIR_SHA256 SIGNED_IMAGES ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 CHILD_PUBLIC_PEM DLKM_JSON DLKM_SHA256 NEW_OUTPUT'
 pair=$(realpath -e -- "$1")
@@ -32,8 +42,14 @@ copy_record() {
 copy_record "$pair/pair.json" "$work/pair.json"
 copy_record "$pair/proof/unified-boot-manifest.json" "$work/kernel.json"
 copy_record "$pair/logical/logical-images.json" "$work/logical.json"
-copy_record "$root_key" "$work/root.pem"
-copy_record "$child_key" "$work/child.pem"
+public_key() {
+    [[ -f $1 && ! -L $1 && $(stat -c %s -- "$1") -le 8192 ]] || fail 'Expected a public PEM file.'
+    # Pass only one canonical public key to avbtool and the signing helper.
+    head -c 8193 -- "$1" | openssl pkey -pubin -pubout -out "$2"
+    cmp -s -- "$1" "$2" || fail 'Provide a single canonical OpenSSL public PEM.'
+}
+public_key "$root_key" "$work/root.pem"
+public_key "$child_key" "$work/child.pem"
 copy_record "$7" "$work/dlkm.json"
 [[ $(digest "$work/dlkm.json") == "$8" ]] || fail "Unexpected module receipt digest."
 [[ $(digest "$work/pair.json") == "$2" ]] || fail 'The paired Android and Fedora record differs from its independent digest.'
@@ -60,14 +76,21 @@ jq -se --arg kernel "$(digest "$work/kernel.json")" --arg logical "$(digest "$wo
 ' "$work/pair.json" >/dev/null || fail 'The signed set does not describe the paired December GMS kernel inputs.'
 
 for key in root child; do
-    openssl pkey -pubin -in "$work/$key.pem" -noout
     "$tool" extract_public_key --key "$work/$key.pem" --output "$work/$key.avbpubkey"
+    [[ $(stat -c %s "$work/$key.avbpubkey") == 1032 ]] || fail 'Require a 4096-bit AVB public key.'
 done
 [[ $(digest "$work/root.avbpubkey") == "$5" &&
    $(digest "$work/child.avbpubkey") == "$(jq -er .pins.avbpubkey_sha256 "$work/pair.json")" ]] ||
     fail 'The root or system child public key differs from its independent digest.'
 
-required=(boot dtbo init_boot odm product recovery system system_dlkm system_ext vbmeta vbmeta_system vendor vendor_boot vendor_dlkm)
+required=(boot dtbo init_boot odm product recovery system system_dlkm system_ext vbmeta_system vendor vendor_boot vendor_dlkm)
+root_name=vbmeta
+if "$sign"; then
+    [[ ! -e $images/vbmeta.img && ! -L $images/vbmeta.img ]] || fail 'Supply the stock root separately from the signing inputs.'
+    root_name=descriptor-set
+else
+    required+=(vbmeta)
+fi
 for name in "${required[@]}"; do
     file=$images/$name.img
     [[ -f $file && ! -L $file ]] || fail "Missing regular Android image $name.img."
@@ -79,51 +102,103 @@ for name in "${required[@]}"; do
         '{key:$file,value:{sha256:$hash,$bytes}}' >> "$work/images.jsonl"
 done
 jq -s 'from_entries' "$work/images.jsonl" > "$work/inventory.json"
-jq -e --slurpfile kernel "$work/kernel.json" --slurpfile logical "$work/logical.json" '
+jq -e --argjson signing "$sign" --slurpfile kernel "$work/kernel.json" --slurpfile logical "$work/logical.json" '
     .["boot.img"]=={sha256:$kernel[0].boot.boot_sha256,bytes:100663296} and
     .["vbmeta_system.img"]=={sha256:$kernel[0].android_bootstrap.vbmeta_system_sha256,bytes:4096} and
-    .["vbmeta.img"].bytes==8192 and
+    ($signing or .["vbmeta.img"].bytes==8192) and
     ([.["odm.img"].sha256,.["system.img"].sha256,.["vendor.img"].sha256]==
         [$logical[0].images["odm.img"].sha256,$logical[0].images["system.img"].sha256,$logical[0].images["vendor.img"].sha256])
 ' "$work/inventory.json" >/dev/null || fail 'The boot or logical images differ from the signed kernel pairing.'
 
 descriptor_roles() {
+    local algorithm=SHA256_RSA4096
+    if [[ $1 == descriptor-set ]]; then algorithm=NONE; fi
     "$tool" info_image --image "$work/images/$1.img" |
-        awk -v rollback="$2" -v chains="$3" '
+        awk -v rollback="$2" -v chains="$3" -v alg="$algorithm" '
+            /^Algorithm:/ { if ($2 != alg) exit 1; algorithms++ }
             /^Rollback Index:/ { if ($3 != rollback) exit 1; indices++ }
             /^Rollback Index Location:/ { if ($4 != 0) exit 1; locations++ }
             /^Flags:/ { if ($2 != 0) exit 1; flags++ }
             /^ +Flags:/ { if ($2 != 0) exit 1 }
-            /^[[:space:]]+Chain Partition descriptor:/ { chain_count++; pending_chain=1 }
-            pending_chain && /^ +Partition Name: +[a-z_]+$/ {
-                if ($3!="vbmeta_system") exit 1
-                pending_chain=0
+            /^    [^ ]/ {
+                if (pending) exit 1
+                if ($1=="Prop:") next
+                if ($1=="Chain") {chain_count++; kind="chain"}
+                else if ($1=="Hash") kind="hash"
+                else if ($1=="Hashtree") kind="tree"
+                else exit 1
+                pending=1; bytes=0; hash=""
             }
-            /^ +Partition Name: +[a-z_]+$/ { print $3 }
-            END { if (indices != 1 || locations != 1 || flags != 1 || chain_count+0 != chains || pending_chain) exit 1 }' | sort
+            /^ +Image Size:/ { bytes=$3 }
+            /^ +Hash Algorithm:/ { hash=$3 }
+            /^ +Partition Name:/ {
+                if (!pending || NF!=3 || $3!~/^[a-z_]+$/) exit 1
+                pending=0
+                if ($3=="vbmeta_system") {
+                    if (kind!="chain") exit 1
+                } else {
+                    if (hash!="sha256" || bytes!~/^[1-9][0-9]*$/) exit 1
+                    if ($3~/^(boot|dtbo|init_boot|recovery|vendor_boot)$/) {
+                        if (kind!="hash" || ($3=="boot" && bytes!=100663296) ||
+                            ($3=="recovery" && bytes!=104857600)) exit 1
+                    } else if (kind!="tree") exit 1
+                }
+                print $3
+            }
+            END { if (algorithms != 1 || indices != 1 || locations != 1 || flags != 1 || chain_count+0 != chains || pending) exit 1 }' | sort
 }
-descriptor_roles vbmeta 0 1 | cmp -s - <(printf '%s\n' boot dtbo init_boot odm recovery system_dlkm vbmeta_system vendor vendor_boot vendor_dlkm) ||
-    fail 'Unexpected partitions or rollback policy in the root AVB metadata.'
+check_root_roles() {
+    descriptor_roles "$1" 0 1 | cmp -s - <(printf '%s\n' boot dtbo init_boot odm recovery system_dlkm vbmeta_system vendor vendor_boot vendor_dlkm) ||
+        fail 'Unexpected partitions or rollback policy in the root AVB metadata.'
+}
 descriptor_roles vbmeta_system 1 0 | cmp -s - <(printf '%s\n' product system system_ext) ||
     fail 'Unexpected partitions or rollback policy in the system child metadata.'
 # avbtool applies the top-level --key to every image when following chains.
 # Verify the descriptor and then the child explicitly with its configured key.
-"$tool" verify_image --image "$work/images/vbmeta.img" --key "$work/root.pem" \
-    --expected_chain_partition "vbmeta_system:1:$work/child.avbpubkey" >&2
 "$tool" verify_image --image "$work/images/vbmeta_system.img" --key "$work/child.pem" >&2
-"$tool" info_image --image "$work/images/vbmeta.img" |
+unchanged() {
+    local name
+    for name in "${required[@]}"; do
+        printf '%s\t%s\n' "$name" "$(identity "$work/images/$name.img")"
+    done | cmp -s - "$work/before.tsv" || fail 'An Android input changed during verified export.'
+}
+# shellcheck source=src/image/axion-gms-root.sh
+source "$here/axion-gms-root.sh"
+verify_gms_signing_inputs "$work" "${late%/*}/stock-companions.json"
+if "$sign"; then
+    prepare_gms_root "$work" "$tool" "$reference" "$recovery"
+fi
+check_root_roles "$root_name"
+for member in "$root_name" vbmeta_system; do
+    "$tool" info_image --image "$work/images/$member.img"
+done |
     awk '/^    [^ ]/ {part=""}
         /^ +Partition Name:/ {part=$3}
-        /^ +Root Digest:/ && (part=="system_dlkm" || part=="vendor_dlkm") {
+        /^ +Root Digest:/ && part~/^(system|vendor|odm|system_dlkm|vendor_dlkm)$/ {
             if (seen[part]++ || length($3)!=64 || $3!~/^[0-9a-f]+$/) exit 1
             print part, $3
         }
-        END {if (length(seen)!=2) exit 1}' |
+        END {if (length(seen)!=5) exit 1}' |
     jq -Rs 'split("\n")|map(select(length>0)|split(" ")|{key:.[0],value:.[1]})|from_entries' > "$work/roots.json"
+jq -e --slurpfile logical "$work/logical.json" '
+    . as $roots | all("system","vendor","odm"; . as $p |
+        $roots[$p]==$logical[0].images[$p+".img"].verity_root_digest)
+' "$work/roots.json" >/dev/null || fail 'Logical AVB roots differ from the paired images.'
+jq '{system_dlkm,vendor_dlkm}' "$work/roots.json" > "$work/dlkm-roots.json"
 jq -se --slurpfile kernel "$work/kernel.json" --slurpfile pair "$work/pair.json" \
-    --slurpfile late "$late" --slurpfile images "$work/inventory.json" --slurpfile roots "$work/roots.json" \
+    --slurpfile late "$late" --slurpfile images "$work/inventory.json" --slurpfile roots "$work/dlkm-roots.json" \
     --arg profile_sha "$(digest "$late")" -f "$here/verify-axion-gms-dlkm.jq" "$work/dlkm.json" > /dev/null ||
     fail 'The two signed DLKM images must match the reviewed module stage and this kernel.'
+if "$sign"; then
+    unchanged
+    sign_gms_root "$work" "$tool" "$helper"
+    check_root_roles vbmeta
+    jq --arg h "$(digest "$work/images/vbmeta.img")" '.["vbmeta.img"]={sha256:$h,bytes:8192}' \
+        "$work/inventory.json" > "$work/full-inventory"
+    mv "$work/full-inventory" "$work/inventory.json"
+fi
+"$tool" verify_image --image "$work/images/vbmeta.img" --key "$work/root.pem" \
+    --expected_chain_partition "vbmeta_system:1:$work/child.avbpubkey" >&2
 vbmeta_digest=$("$tool" calculate_vbmeta_digest --hash_algorithm sha256 --image "$work/images/vbmeta.img")
 [[ $vbmeta_digest =~ $sha ]]
 
@@ -131,9 +206,7 @@ for name in boot vbmeta vbmeta_system; do
     cp --reflink=auto -- "$work/images/$name.img" "$work/result/$name.img"
     [[ $(digest "$work/result/$name.img") == "$(jq -er --arg file "$name.img" '.[$file].sha256' "$work/inventory.json")" ]]
 done
-for name in "${required[@]}"; do
-    printf '%s\t%s\n' "$name" "$(identity "$work/images/$name.img")"
-done | cmp -s - "$work/before.tsv" || fail 'An Android input changed during verified export.'
+unchanged
 
 jq -n --arg pair_sha256 "$2" --arg dlkm_sha256 "$8" --arg root_avbpubkey_sha256 "$5" --arg vbmeta_digest "$vbmeta_digest" \
     --slurpfile inventory "$work/inventory.json" \
