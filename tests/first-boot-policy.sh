@@ -100,8 +100,9 @@ jq -e '.root_capacity_backend == "compatibility-shell"' "$work/policy.json" >/de
 mkdir -p "$work/root/usr/libexec/uke-control"
 printf '#!/bin/sh\nexit 0\n' > "$work/root/usr/libexec/uke-control/ukectl"
 chmod +x "$work/root/usr/libexec/uke-control/ukectl"
+rpm_capacity_provide='root-capacity-guard-v1'
 rpm() {
-    [[ $* == *'--whatprovides uke-control(root-capacity-guard-v1)'* ]] || return 1
+    [[ $* == *"--whatprovides uke-control($rpm_capacity_provide)"* ]] || return 1
     printf '%s\n' uke-control
 }
 public_first_boot_policy "$work/root" "$work/native-policy.json"
@@ -109,10 +110,7 @@ grep -Fxq 'ExecStart=/usr/libexec/uke-control/ukectl verify-root-capacity' "$wor
 grep -Fxq 'StandardOutput=journal' "$work/root/etc/systemd/system/uke-root-capacity.service"
 public_first_boot_policy "$work/root" "$work/portable-policy.json" "UUID=$uuid"
 jq -e --arg source "UUID=$uuid" '.root_selector==$source and .root_capacity_backend=="compatibility-shell"' "$work/portable-policy.json" >/dev/null
-rpm() {
-    [[ $* == *'--whatprovides uke-control(root-capacity-guard-v2)'* ]] || return 1
-    printf '%s\n' uke-control
-}
+rpm_capacity_provide='root-capacity-guard-v2'
 public_first_boot_policy "$work/root" "$work/portable-native-policy.json" "UUID=$uuid"
 jq -e '.root_capacity_backend=="ukectl"' "$work/portable-native-policy.json" >/dev/null
 grep -Fxq 'Requires=systemd-growfs-root.service' "$work/root/etc/systemd/system/uke-root-capacity.service"
