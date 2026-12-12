@@ -396,14 +396,19 @@ images can be applied.
 
 The workflow accepts `fastboot_shared_run` together with
 `fastboot_shared_receipt_sha256` to include the verified shared Senemos
-boot and Android AVB images. The corresponding Android system must be
-installed separately. Direct `fastboot update` continues to use the
-Fedora-only flash list.
+boot and Android AVB images. The Android producer uploads an artifact named
+`android-shared-fastboot` with `axion-cohort.json`, `boot.img`, `vbmeta.img`
+and `vbmeta_system.img` at its root. Use the independent SHA-256 of that
+exact `axion-cohort.json`. The corresponding Android system must be installed
+separately. Direct `fastboot update` uses the Fedora-only flash list.
 
 Use `fastboot_components_only` to prepare the Fedora root and matching
 rescue and provisioning inputs while Android signing is pending. Pass
 that completed run as `fastboot_components_run` when assembling the ZIP
-with the signed Android boot assets.
+with the signed Android boot assets. The Fedora root needs the installed
+selector from the same kernel RPM. The KDE Plasma root also needs the Uke
+Control boot selector settings. Set `fastboot_host_gpt_build` to the signed
+PC client build to include the Linux and WSL planners in the ZIP.
 
 If the Android signing workflow runs in another Uke repository, set
 `fastboot_shared_repository` to that repository and provide

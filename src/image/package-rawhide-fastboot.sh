@@ -108,6 +108,17 @@ public_fastboot_verify_root "$work/userdata.raw" "$root_uuid"
 shared_input=false
 if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L $components/shared-boot ]]; then
     [[ -n $root_uuid && -d $components/shared-boot && ! -L $components/shared-boot ]]
+    if ! debugfs -R "stat /usr/lib/modules/$release/uke-boot-selector" "$work/userdata.raw" |
+        grep -E 'Type: regular[[:space:]]+Mode:[[:space:]]+0755' >/dev/null; then
+        printf '%s\n' 'The Fedora root must contain the boot selector from its signed kernel RPM.' >&2
+        exit 1
+    fi
+    if [[ $desktop_profile == kde ]] &&
+        ! debugfs -R 'stat /usr/libexec/uke-control-qt/boot-selector-settings' "$work/userdata.raw" |
+            grep -E 'Type: regular[[:space:]]+Mode:[[:space:]]+0755' >/dev/null; then
+        printf '%s\n' 'Rebuild the KDE Plasma root with Uke Control boot selector settings installed.' >&2
+        exit 1
+    fi
     provision=$boots/provisioning-images
     if [[ ! -d $provision || -L $provision || ! -f $provision/SHA256SUMS || -L $provision/SHA256SUMS ]]; then
         printf 'The Android + Fedora ZIP requires both provisioning profiles from the matching signed kernel.\n' >&2
