@@ -49,6 +49,8 @@ while IFS= read -r row; do
     [[ $(git -C "$checkout/$project" rev-parse --verify "$git_tree") == "$(jq -er '.tree_oid' <<< "$row")" ]]
 done < "$build_root/platform-toolchains.jsonl"
 
+bash "$here/stage-uke-java8-classpath.sh" "$checkout/prebuilts/jdk/jdk8"
+
 tools=$build_root/native-tools
 bash "$here/stage-uke-init-host-tools.sh" "$host_lock" "$repositories" "$java_inputs" "$tools"
 bash "$here/prepare-uke-init-host-arm64.sh" "$checkout" "$build_root/host-patch"
