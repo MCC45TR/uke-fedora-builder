@@ -24,6 +24,10 @@ digest() { sha256sum < "$1" | cut -d ' ' -f 1; }
 install -m644 -- "$source_receipt" "$work/shared-android-cohort.json"
 receipt=$work/shared-android-cohort.json
 [[ $(digest "$receipt") == "$pin" ]]
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+jq -se --slurpfile kernel "$kernel_manifest" \
+    --slurpfile stock "$here/../device/axionos/uke-2.9-20261208-gms/stock-companions.json" \
+    --arg image "$(digest "$kernel")" -f "$here/verify-axion-gms-companions.jq" "$receipt" >/dev/null
 jq -e --arg release "$release" --slurpfile kernel "$kernel_manifest" '
     def digest: type=="string" and test("^[0-9a-f]{64}$");
     def image_size: type=="number" and .==floor and .>0 and .<=34359738368;

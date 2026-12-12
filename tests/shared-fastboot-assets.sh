@@ -66,6 +66,39 @@ reject() {
     [[ -z $(find "$work/refused" -mindepth 1 -print -quit) ]]
 }
 reject "$other" "$work/vmlinuz"
+# The December profile binds fixed stock inputs and the module build to the
+# same raw Image. Keep the legacy fixture above as an independent control.
+stock=$repo/src/device/axionos/uke-2.9-20261208-gms/stock-companions.json
+jq --slurpfile stock "$stock" --arg other "$other" '
+    $stock[0] as $s |
+    . + {profile_id:$s.profile_id,fastboot_sha256:$s.fastboot_sha256,dlkm_sha256:$other,
+        module_inventory_sha256:$other,module_certificate_sha256:$other,common_image_sha256:$other} |
+    .images+=($s.images|map_values(.sha256)) | .image_bytes+=($s.images|map_values(.bytes))
+' "$work/original.json" > "$work/gms.json"
+jq --slurpfile c "$work/gms.json" '
+    $c[0] as $g | .boot={boot_sha256:$g.images["boot.img"],kernel_sha256:$g.common_image_sha256} |
+    .+=($g|{module_inventory_sha256,module_certificate_sha256}) |
+    .android_bootstrap+=($g|{profile_id,fastboot_sha256,module_inventory_sha256,module_certificate_sha256})
+' "$work/signed-kernel.original.json" > "$work/gms-kernel.json"
+cp "$work/gms.json" "$input/axion-cohort.json"
+reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
+cp "$work/gms-kernel.json" "$work/signed-kernel.json"
+mkdir "$work/gms"
+stage "$(digest "$input/axion-cohort.json")" "$work/vmlinuz" "$work/gms"
+for f in dtbo init_boot vendor_boot product system_ext; do
+    jq --arg f "$f.img" --arg other "$other" '.images[$f]=$other' "$work/gms.json" > "$input/axion-cohort.json"
+    reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
+done
+for filter in 'del(.profile_id)' 'del(.dlkm_sha256)' '.ota_sha256="legacy"' \
+    '.module_certificate_sha256=("f"*64)' '.module_inventory_sha256=("e"*64)' \
+    '.common_image_sha256=("c"*64)' '.image_bytes["init_boot.img"]+=1'; do
+    jq "$filter" "$work/gms.json" > "$input/axion-cohort.json"
+    reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
+done
+cp "$work/original.json" "$input/axion-cohort.json"
+reject "$pin" "$work/vmlinuz"
+cp "$work/signed-kernel.original.json" "$work/signed-kernel.json"
+echo 'December profile, companion hashes, signed module inventory and Image identity checks passed.'
 cp "$work/vmlinuz" "$work/other-kernel"
 printf 'x' | dd of="$work/other-kernel" conv=notrunc status=none
 reject "$pin" "$work/other-kernel"
