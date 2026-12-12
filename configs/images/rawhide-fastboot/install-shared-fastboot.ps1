@@ -11,7 +11,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $windowsHost = [Environment]::OSVersion.Platform -eq [PlatformID]::Win32NT
 $client = if ($env:FASTBOOT) { $env:FASTBOOT } else { 'fastboot' }
-$gptTool = if ($env:UKE_GPT_TOOL) { $env:UKE_GPT_TOOL } else { 'uke-recoveryctl' }
+$gptTool = if ($env:UKE_GPT_TOOL) { $env:UKE_GPT_TOOL } else { 'auto' }
 $stateTool = '-'
 
 function Get-Digest([string]$Path) {
@@ -117,7 +117,15 @@ if ($setup) {
     throw 'Choose the original capture directory containing capture.bin and capture.json.'
 }
 if ($windowsHost -and !(Get-Command wsl.exe -ErrorAction SilentlyContinue)) { throw 'Install WSL for the offline GPT planner.' }
-Invoke-Planner check @()
+$planner = Get-PlannerPath (Join-Path $PSScriptRoot 'plan-host-gpt.sh')
+$plannerArchive = Get-PlannerPath $Archive
+$located = if ($windowsHost) {
+    & wsl.exe --exec bash $planner $gptTool '-' locate $plannerArchive $ReleaseSha256
+} else {
+    & bash $planner $gptTool '-' locate $plannerArchive $ReleaseSha256
+}
+if ($LASTEXITCODE -ne 0 -or $located -isnot [string] -or !$located) { throw 'The PC GPT tool could not be prepared.' }
+$gptTool = $located
 
 $lockPath = Join-Path $RequestDirectory '.install.lock'
 if ((Test-Path -LiteralPath $lockPath) -and (Get-Item -LiteralPath $lockPath).LinkType) {

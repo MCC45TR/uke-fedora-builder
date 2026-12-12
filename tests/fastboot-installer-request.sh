@@ -50,6 +50,32 @@ digest=${digest%% *}
 large_digest=$(sha256sum < "$work/large-fedora.zip")
 missing_digest=$(sha256sum < "$work/missing-root.zip")
 missing_optional_digest=$(sha256sum < "$work/missing-optional.zip")
+
+# Resolve a ZIP client on the planner's own filesystem, as in WSL.
+host_arch=$(uname -m)
+if [[ $host_arch == x86_64 || $host_arch == aarch64 ]]; then
+    mkdir "$work/host-archive"
+    member=uke-recoveryctl-linux-$host_arch
+    printf '#!/bin/sh\nexit 0\n' > "$work/host-archive/$member"
+    tool_hash=$(sha256sum < "$work/host-archive/$member")
+    jq -n --arg arch "$host_arch" --arg member "$member" --arg sha "${tool_hash%% *}" \
+        --argjson bytes "$(stat -c %s "$work/host-archive/$member")" \
+        '{host_gpt_clients:{($arch):{member:$member,sha256:$sha,bytes:$bytes}}}' > "$work/host-archive/manifest.json"
+    (cd "$work/host-archive"; zip -q "$work/host.zip" manifest.json "$member")
+    host_digest=$(sha256sum < "$work/host.zip")
+    resolve_host_tool() {
+        UKE_GPT_WORK_DIRECTORY="$work/host-cache" bash "$repo/src/image/plan-host-gpt.sh" auto - locate "$work/host.zip" "$1"
+    }
+    cached=$(resolve_host_tool "${host_digest%% *}")
+    [[ $cached == "$work/host-cache/tools/"* && -x $cached ]]
+    cmp -- "$cached" "$work/host-archive/$member"
+    [[ $(resolve_host_tool "${host_digest%% *}") == "$cached" ]]
+    if resolve_host_tool "$digest" >/dev/null; then exit 1; fi
+    chmod u+w "$cached"
+    printf 'different bytes\n' > "$cached"
+    if resolve_host_tool "${host_digest%% *}" >/dev/null; then exit 1; fi
+fi
+
 # The native integration branch uses a private sparse regular file only.
 logical_sector=${TEST_GPT_SECTOR_SIZE:-512}
 [[ $logical_sector == 512 || $logical_sector == 4096 ]]

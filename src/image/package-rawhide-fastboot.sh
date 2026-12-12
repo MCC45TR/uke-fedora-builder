@@ -236,6 +236,24 @@ if [[ $shared_input == true ]]; then
     ' "$work/manifest.json" > "$work/manifest.next.json"
     mv "$work/manifest.next.json" "$work/manifest.json"
 fi
+if [[ $shared_input == true && -n ${UKE_HOST_GPT_CLIENTS:-} ]]; then
+    clients=$UKE_HOST_GPT_CLIENTS/host-gpt-clients.json
+    jq -e '
+        type=="object" and length>0 and all(keys[]; IN("x86_64","aarch64")) and
+        all(to_entries[]; .key as $arch | (.value.member==("uke-recoveryctl-linux-"+$arch) and
+            (.value.sha256|test("^[a-f0-9]{64}$")) and (.value.bytes|type=="number" and .==floor and .>0 and .<=33554432)))
+    ' "$clients" >/dev/null
+    while IFS=$'\t' read -r arch member sha bytes; do
+        file=$UKE_HOST_GPT_CLIENTS/$member
+        license=uke-host-gpt-$arch-LICENSES.txt
+        [[ -f $file && ! -L $file && $(stat -c %s -- "$file") == "$bytes" && $(hash "$file") == "$sha" ]]
+        install -m0755 "$file" "$work/$member"
+        install -m0644 "$UKE_HOST_GPT_CLIENTS/$license" "$work/$license"
+        installer_files+=("$member" "$license")
+    done < <(jq -er 'to_entries[] | [.key,.value.member,.value.sha256,.value.bytes] | @tsv' "$clients")
+    jq --slurpfile clients "$clients" '.host_gpt_clients=$clients[0]' "$work/manifest.json" > "$work/manifest.next.json"
+    mv "$work/manifest.next.json" "$work/manifest.json"
+fi
 if [[ $shared_input == true ]]; then
     installer_files+=(provision-capture.json provision-write.json)
     jq '
@@ -319,9 +337,10 @@ This archive carries the separate shared Senemos boot and AVB images for
 Android + Fedora. The shared Android receipt identifies the Android system
 images that must already be installed. Extract the scripts and choose
 Android + Fedora in install.sh or install.ps1. The PC setup uses the host
-uke-recoveryctl tool and the included boot-state image generator. Windows
-uses WSL for offline GPT planning and native Fastboot and serial for tablet
-operations.
+uke-recoveryctl tool and the included boot-state image generator. The
+installer selects the bundled PC tool when the ZIP supplies one for the
+host architecture. Windows uses WSL for GPT planning and native Fastboot
+and serial for tablet operations.
 The Fastboot update flash list still selects Fedora only.
 TEXT
 else

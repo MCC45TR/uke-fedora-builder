@@ -55,6 +55,10 @@ on:
         description: Independent SHA-256 of that artifact's axion-cohort.json
         type: string
         default: ''
+      fastboot_host_gpt_build:
+        description: Optional signed COPR build ID for the portable PC GPT clients
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -347,6 +351,7 @@ jobs:
         env:
           SHARED_PIN: ${{ inputs.fastboot_shared_receipt_sha256 }}
           IMAGE_RELEASE: ${{ inputs.fastboot_kernel_release }}
+          HOST_GPT_BUILD: ${{ inputs.fastboot_host_gpt_build }}
           IMAGE_EVR: ${{ inputs.fastboot_kernel_rpm }}
           IMAGE_SOURCE: ${{ inputs.fastboot_kernel_source }}
           IMAGE_CHANNEL: ${{ inputs.fastboot_channel }}
@@ -375,7 +380,10 @@ jobs:
           fi
           jq -e --arg shell "$IMAGE_SHELL" '.default_shell==$shell' \
             "$RUNNER_TEMP/fastboot-desktop/manifest.json" >/dev/null
-          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER "${shared_args[@]}" \
+          if [[ -n $HOST_GPT_BUILD ]]; then
+            [[ -n $SHARED_PIN && $HOST_GPT_BUILD =~ ^[1-9][0-9]{0,10}$ ]]
+          fi
+          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER --env HOST_GPT_BUILD "${shared_args[@]}" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-desktop,target=/desktop,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-rescue,target=/components,readonly" \
@@ -383,8 +391,13 @@ jobs:
             "$image" bash -Eeuo pipefail -c '
               packages=(android-tools e2fsprogs dosfstools util-linux jq zip unzip socat diffutils findutils grep tzdata)
               if (( $# == 6 )); then packages+=(openssl); fi
+              if [[ -n $HOST_GPT_BUILD ]]; then packages+=(binutils cpio gnupg2 rpm); fi
               dnf5 -y --setopt=install_weak_deps=False install "${packages[@]}"
               if (( $# == 6 )); then bash /builder/tests/fastboot-boot-avb.sh "${6}"; fi
+              if [[ -n $HOST_GPT_BUILD ]]; then
+                export UKE_HOST_GPT_CLIENTS=/export/gpt-clients
+                bash /builder/src/image/stage-fastboot-host-gpt.sh "$HOST_GPT_BUILD" "$UKE_HOST_GPT_CLIENTS"
+              fi
               bash /builder/src/image/package-rawhide-fastboot.sh /desktop /components /export/final "$@"
               cd /export/final
               sha256sum -c --strict SHA256SUMS

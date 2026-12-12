@@ -7,7 +7,7 @@ URL:            https://github.com/MCC45TR/uke-fedora-builder
 Source0:        %{name}-%{version}.tar.xz
 Source1:        https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
 ExclusiveArch:  x86_64 aarch64
-BuildRequires:  gcc-c++ cmake ninja-build binutils make perl-interpreter perl-FindBin perl-IPC-Cmd perl-File-Compare perl-File-Copy
+BuildRequires:  gcc-c++ cmake ninja-build binutils make perl perl-Text-Template
 BuildRequires:  glibc-static libstdc++-static
 BuildRequires:  zlib-ng-compat-devel zlib-ng-compat-static xz-devel xz-static libzstd-devel libzstd-static
 BuildRequires:  bash coreutils diffutils findutils util-linux jq zip unzip gzip
@@ -52,9 +52,12 @@ done
 %install
 install -Dpm755 build/uke-recoveryctl %{buildroot}%{_libexecdir}/%{name}/uke-recoveryctl
 install -Dpm644 source-identity.json %{buildroot}%{_datadir}/%{name}/source-identity.json
+install -Dpm644 LICENSE %{buildroot}%{_licensedir}/%{name}/Uke-Recoveryctl.txt
+install -Dpm644 jsoncpp/LICENSE %{buildroot}%{_licensedir}/%{name}/JsonCpp.txt
+install -Dpm644 openssl-3.5.10/LICENSE.txt %{buildroot}%{_licensedir}/%{name}/OpenSSL.txt
 
 %files
-%license LICENSE jsoncpp/LICENSE openssl-3.5.10/LICENSE.txt
+%license %{_licensedir}/%{name}/
 %{_libexecdir}/%{name}/
 %{_datadir}/%{name}/
 

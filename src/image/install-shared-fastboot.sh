@@ -21,7 +21,8 @@ exec {install_lock}>> "$record/.install.lock"
 flock -n "$install_lock" || fail 'This installation is already running on the PC.'
 [[ $(digest "$archive") == "$archive_sha" ]] || fail 'The ZIP differs from the requested release.'
 command -v jq >/dev/null || fail 'Install jq to prepare the Android + Fedora layout.'
-gpt_tool=$(command -v "${UKE_GPT_TOOL:-uke-recoveryctl}") || fail 'The PC GPT tool is required. Set UKE_GPT_TOOL to uke-recoveryctl.'
+gpt_tool=$(bash "$here/plan-host-gpt.sh" "${UKE_GPT_TOOL:-auto}" - locate "$archive" "$archive_sha") ||
+    fail 'The PC GPT tool could not be prepared.'
 state_tool=-
 action=$(jq -er '.action | select(.=="setup" or .=="restore-default")' "$record/request.json")
 serial=$(jq -er --arg sha "$archive_sha" --arg request "$(digest "$record/request.json")" '
