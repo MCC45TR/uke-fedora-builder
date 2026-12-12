@@ -36,6 +36,9 @@ if [[ -s $overlay ]]; then
     git -C "$source" apply --check --whitespace=error-all "$overlay"
     git -C "$source" apply --whitespace=error-all "$overlay"
 fi
+build_fix=$here/rescue-error-write.patch
+git -C "$source" apply --check --whitespace=error-all "$build_fix"
+git -C "$source" apply --whitespace=error-all "$build_fix"
 git -C "$jsoncpp" archive "$jsoncpp_commit" LICENSE include src/lib_json | tar -xf - -C "$source/jsoncpp"
 git -C "$builder" archive "$builder_commit" tests/fastboot-installer-request.sh \
     configs/images/rawhide-fastboot/install.sh \
@@ -43,8 +46,9 @@ git -C "$builder" archive "$builder_commit" tests/fastboot-installer-request.sh 
     tar -xf - -C "$source"
 install -m0755 -- "$here/build-x86-client.sh" "$source/build-x86-client.sh"
 jq -n --arg recovery "$recovery_commit" --arg jsoncpp "$jsoncpp_commit" --arg builder "$builder_commit" --arg ssl "$ssl_pin" --arg sdk "$sdk_pin" \
-    --arg overlay "$(sha256sum < "$overlay" | cut -d ' ' -f 1)" '
+    --arg overlay "$(sha256sum < "$overlay" | cut -d ' ' -f 1)" --arg fix "$(sha256sum < "$build_fix" | cut -d ' ' -f 1)" '
     {schema_version:1, recoveryctl_source:$recovery, recoveryctl_overlay_sha256:$overlay,
+     pc_build_fix_sha256:$fix,
      jsoncpp_source:$jsoncpp, openssl_source_sha256:$ssl, x86_64_sdk_sha256:$sdk, installer_source:$builder}
 ' > "$source/source-identity.json"
 epoch=$(git -C "$builder" show -s --format=%ct "$builder_commit")
