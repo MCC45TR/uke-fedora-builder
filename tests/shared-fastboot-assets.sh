@@ -136,10 +136,10 @@ jq '.new_rows += [
   {role:"linux_boot",label:"linux_boot",bytes:536870912},
   {role:"esp",label:"esp",bytes:536870912},
   {role:"fedora_rescue",label:"fedora_rescue",bytes:536870912},
-  {role:"linux_swap",label:"linux_swap",bytes:1073741824}]' "$work/minimal.json" > "$work/full.json"
+  {role:"linux_swap",label:"linux_swap",bytes:1073741824,partuuid:"3fe8c41f-6bea-4929-a150-8713bc6c2399"}]' "$work/minimal.json" > "$work/full.json"
 
 prepare() {
-    bash "$repo/src/image/prepare-shared-payloads.sh" "$1" "$artifacts/manifest.json" "$2" "$work/uke_boot_state.img" "$3" "$4"
+    bash "$repo/src/image/prepare-shared-payloads.sh" "$1" "$artifacts/manifest.json" "$2" "$work/uke_boot_state.img" "$3" "$4" "${@:5}"
 }
 prepare "$work/no-optionals.zip" "$work/minimal.json" "$(digest "$work/no-optionals.zip")" "$work/minimal-plan.json"
 jq -e --arg state "$(digest "$work/uke_boot_state.img")" '
@@ -152,10 +152,12 @@ jq -e --arg state "$(digest "$work/uke_boot_state.img")" '
 
 prepare "$archive" "$work/minimal.json" "$(digest "$archive")" "$work/minimal-plus-optionals-plan.json"
 jq -e '([.fedora[].partition]==["linux"]) and .swap.mode=="swapfile"' "$work/minimal-plus-optionals-plan.json" >/dev/null
-prepare "$archive" "$work/full.json" "$(digest "$archive")" "$work/full-plan.json"
-jq -e '
-    ([.fedora[]|[.partition,.source.member]] ==
+prepare "$archive" "$work/full.json" "$(digest "$archive")" "$work/full-plan.json" "$work/linux_swap.img"
+jq -e --arg swap "$(digest "$work/linux_swap.img")" '
+    ([.fedora[]|select(.source.kind=="zip-member")|[.partition,.source.member]] ==
        [["linux","userdata.img"],["linux_boot","linux_boot.img"],["esp","esp.img"],["fedora_rescue","fedora_rescue.img"]])
+    and (.fedora[]|select(.partition=="linux_swap")|
+        .partition_bytes==1073741824 and .source=={kind:"verified-bundle",file:"linux_swap.img",sha256:$swap,stored_bytes:4096})
     and .swap.mode=="partition" and ([..|objects|.partition? // empty]|all(.!="super"))
 ' "$work/full-plan.json" >/dev/null
 
@@ -257,7 +259,7 @@ exercise_stager() {
     bind_stage_bundle "$archive" "$work/minimal-plus-optionals-plan.json" "$work/minimal.json"
     "$client" "$archive" "$dir/minimal"
     [[ -f $dir/minimal/linux.img && ! -e $dir/minimal/userdata.img ]]
-    for file in esp.img linux_boot.img fedora_rescue.img super.img; do [[ ! -e $dir/minimal/$file ]]; done
+    for file in esp.img linux_boot.img fedora_rescue.img linux_swap.img super.img; do [[ ! -e $dir/minimal/$file ]]; done
     cmp "$bundle/uke_boot_state.img" "$dir/minimal/uke_boot_state.img"
     for file in shared-boot.img shared-vbmeta.img shared-vbmeta_system.img shared-android-cohort.json; do
         cmp "$artifacts/$file" "$dir/minimal/$file"
@@ -273,8 +275,13 @@ exercise_stager() {
     [[ $(cat "$dir/existing/user-file") == keep ]]
 
     bind_stage_bundle "$archive" "$work/full-plan.json" "$work/full.json"
+    cp "$work/linux_swap.img" "$bundle/linux_swap.img"
     "$client" "$archive" "$dir/full"
     for file in esp.img linux_boot.img fedora_rescue.img; do cmp "$artifacts/$file" "$dir/full/$file"; done
+    cmp "$work/linux_swap.img" "$dir/full/linux_swap.img"
+    printf X | dd of="$bundle/linux_swap.img" bs=1 seek=4086 conv=notrunc status=none
+    if "$client" "$archive" "$dir/rejected" > "$dir/refused.log" 2>&1; then exit 1; fi
+    [[ ! -e $dir/rejected ]]
 
     jq --arg archive "$(digest "$work/tampered.zip")" '.archive_sha256=$archive' "$work/minimal-plan.json" > "$dir/damaged-image.json"
     bind_stage_bundle "$work/tampered.zip" "$dir/damaged-image.json" "$work/minimal.json"

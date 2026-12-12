@@ -416,7 +416,7 @@ function Write-FedoraImages {
         throw 'The staged payload receipt differs from the reviewed setup.'
     }
 
-    $fedora = @{linux = 'userdata.img'; linux_boot = 'linux_boot.img'; esp = 'esp.img'; fedora_rescue = 'fedora_rescue.img'}
+    $fedora = @{linux = 'userdata.img'; linux_boot = 'linux_boot.img'; esp = 'esp.img'; fedora_rescue = 'fedora_rescue.img'; linux_swap = 'linux_swap.img'}
     $expectedRoles = @($reviewed.Keys | Where-Object { $_ -cin $fedora.Keys })
     $items = @($payloadPlan.fedora) + @($payloadPlan.boot_state)
     $assets = @($staged.files | Where-Object phase -CIn 'fedora', 'boot-state')
@@ -437,6 +437,14 @@ function Write-FedoraImages {
                 $member = 'uke_boot_state.img'
                 $file = $member
                 $phase = 'boot-state'
+            } elseif ($label -ceq 'linux_swap') {
+                $member = $fedora[$label]
+                if ($label -cnotin $expectedRoles -or $item.source.kind -cne 'verified-bundle' -or
+                    $item.source.file -cne $member -or $item.source.stored_bytes -ne 4096 -or $reviewed[$label] -lt 1GB) {
+                    throw 'The swap header differs from the reviewed bundle.'
+                }
+                $file = $member
+                $phase = 'fedora'
             } else {
                 if ($label -cnotin $expectedRoles -or $item.source.kind -cne 'zip-member' -or
                     $item.source.member -cne $fedora[$label] -or

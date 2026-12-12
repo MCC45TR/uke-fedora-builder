@@ -141,7 +141,7 @@ their images.
 | `linux` | From 40 GiB and at least as large as the expanded Fedora image, ext4 | Fedora root and `/boot` in the default layout. |
 | `uke_boot_state` | 4 MiB, automatically allocated | Boot choice and shared-kernel update state. |
 | `linux_boot` | Optional, from 512 MiB, ext4 | Separate Fedora `/boot`. The ZIP supplies its filesystem image when this option is available. |
-| `linux_swap` | Optional, from 1 GiB | Fixed swap area. Fedora uses a swap file in the default layout. |
+| `linux_swap` | Optional, from 1 GiB | Fixed swap area. The PC installer writes a swap header for the selected capacity. Fedora uses a swap file in the default layout. |
 | `esp` | Optional, 512 MiB to 4 GiB, FAT32 | EFI files when the ZIP supplies an ESP image. |
 | `fedora_rescue` | Optional, large enough for the ZIP's image | Separate Fedora rescue filesystem. |
 
@@ -156,10 +156,11 @@ tablet to return to bootloader Fastboot between profiles.
 Install Android Platform Tools. The installer uses the PC GPT client in the
 ZIP when available for the host architecture. A local `uke-recoveryctl` on
 `PATH` or `UKE_GPT_TOOL` pointing to it also works. The ZIP includes the
-4 MiB state image generator. Linux also uses `jq`, `unzip` and `gzip`.
+4 MiB state image generator. Linux also uses `jq`, `unzip`, `gzip` and the
+`util-linux` tools, including `mkswap` for the optional swap partition.
 Windows uses PowerShell, native Fastboot and the COM port.
-Its offline GPT planner uses WSL with the GNU shell tools, `jq`, `unzip`,
-`gzip` installed in the WSL distribution. It runs the included Linux GPT
+Its offline GPT planner uses WSL with the same Linux tools installed in
+the WSL distribution. It runs the included Linux GPT
 client there when available.
 The planner keeps its temporary sparse disk on the Linux cache filesystem
 and copies the finished plan and backup metadata to the chosen directory.

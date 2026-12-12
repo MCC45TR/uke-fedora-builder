@@ -194,7 +194,7 @@ if [[ $action == setup ]]; then
             "$work/release-manifest.json") || fail 'The release manifest is invalid.'
         if [[ $has_shared_assets == true ]]; then
             bash "$here/prepare-shared-payloads.sh" "$archive" "$work/release-manifest.json" \
-                "$work/plan.json" "$result/uke_boot_state.img" "$archive_hash" "$result/payload-plan.json"
+                "$work/plan.json" "$result/uke_boot_state.img" "$archive_hash" "$result/payload-plan.json" "$result/linux_swap.img"
             payload_plan_hash=$(digest "$result/payload-plan.json")
         fi
     fi

@@ -71,7 +71,7 @@ if ($plan.schema -ne 1 -or $plan.format -cne 'uke-shared-fastboot-payload-plan' 
 }
 Assert-Digest $plan.shared_boot.receipt_sha256
 
-$fedora = @{linux = 'userdata.img'; linux_boot = 'linux_boot.img'; esp = 'esp.img'; fedora_rescue = 'fedora_rescue.img'}
+$fedora = @{linux = 'userdata.img'; linux_boot = 'linux_boot.img'; esp = 'esp.img'; fedora_rescue = 'fedora_rescue.img'; linux_swap = 'linux_swap.img'}
 $capacities = @{}
 foreach ($row in $bundle.new_rows) {
     $role = $row.role
@@ -88,10 +88,17 @@ $seen = @{}
 foreach ($image in $plan.fedora) {
     $role = $image.partition
     if ($role -cnotin $fedora.Keys -or !$capacities.ContainsKey($role) -or $seen.ContainsKey($role) -or
-        $image.operation -cne 'flash' -or $image.source.kind -cne 'zip-member' -or
-        $image.source.member -cne $fedora[$role] -or $image.partition_bytes -ne $capacities[$role] -or
-        !(Test-PositiveBytes $image.source.expanded_bytes $capacities[$role])) {
+        $image.operation -cne 'flash' -or $image.partition_bytes -ne $capacities[$role]) {
         throw 'The selected Fedora payload differs from the reviewed layout.'
+    }
+    if ($role -ceq 'linux_swap') {
+        if ($image.source.kind -cne 'verified-bundle' -or $image.source.file -cne $fedora[$role] -or
+            $image.source.stored_bytes -ne 4096 -or $capacities[$role] -lt 1GB) {
+            throw 'The swap header differs from the reviewed layout.'
+        }
+    } elseif ($image.source.kind -cne 'zip-member' -or $image.source.member -cne $fedora[$role] -or
+        !(Test-PositiveBytes $image.source.expanded_bytes $capacities[$role])) {
+        throw 'The selected Fedora image differs from the reviewed layout.'
     }
     $seen.Add($role, $true)
     $files.Add((New-Selection $image 'fedora' $fedora[$role]))
@@ -181,7 +188,7 @@ try {
         $null = [IO.Directory]::CreateDirectory($work)
         try {
             foreach ($entry in $files) {
-                if ($entry.phase -ceq 'boot-state') {
+                if ($entry.phase -ceq 'boot-state' -or $entry.partition -ceq 'linux_swap') {
                     $member = Get-RegularFile (Join-Path $BundlePath $entry.member)
                     $source = [IO.File]::OpenRead($member.FullName)
                 } else {

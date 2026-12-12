@@ -5,8 +5,8 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 fail() { printf '%s\n' "$*" >&2; exit 1; }
-[[ $# == 6 && -f $1 && -f $2 && -f $3 && -f $4 && ! -L $4 && ${5:-} =~ ^[0-9a-f]{64}$ && ! -e $6 && ! -L $6 ]] ||
-    fail "Usage: ${0##*/} ZIP RELEASE_MANIFEST PARTITION_PLAN BOOT_STATE_IMAGE VERIFIED_ZIP_SHA256 NEW_OUTPUT_PATH"
+[[ ( $# == 6 || $# == 7 ) && -f $1 && -f $2 && -f $3 && -f $4 && ! -L $4 && ${5:-} =~ ^[0-9a-f]{64}$ && ! -e $6 && ! -L $6 ]] ||
+    fail "Usage: ${0##*/} ZIP RELEASE_MANIFEST PARTITION_PLAN BOOT_STATE_IMAGE VERIFIED_ZIP_SHA256 NEW_OUTPUT_PATH [NEW_SWAP_HEADER]"
 archive=$(realpath -e -- "$1")
 manifest=$2
 plan=$3
@@ -150,6 +150,28 @@ for partition in vbmeta_system vbmeta boot; do
 done
 
 [[ $(digest "$archive") == "$archive_sha" ]] || fail 'The release ZIP differs from its independently reviewed digest.'
+swap_row=$(jq -r '.new_rows[] | select(.label=="linux_swap") | [.bytes,.partuuid] | @tsv' "$plan")
+if [[ -n $swap_row ]]; then
+    [[ $# == 7 && ${7##*/} == linux_swap.img && ! -e $7 && ! -L $7 ]] ||
+        fail 'A new swap header destination is required for the selected linux_swap partition.'
+    IFS=$'\t' read -r capacity swap_uuid <<< "$swap_row"
+    [[ $capacity =~ ^[1-9][0-9]{9,11}$ && $swap_uuid =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] &&
+        (( capacity >= 1073741824 && capacity % 4096 == 0 )) || fail 'Invalid linux_swap geometry.'
+
+    # The temporary regular file is sparse. The 4 KiB Senemos page holds the
+    # swap header for the whole allocation. Fastboot transfers just that page.
+    truncate -s "$capacity" "$work/swap.raw"
+    mkswap -p 4096 -L linux_swap -U "$swap_uuid" "$work/swap.raw" >&2
+    [[ $(blkid -p -s TYPE -o value "$work/swap.raw") == swap &&
+       $(blkid -p -s LABEL -o value "$work/swap.raw") == linux_swap &&
+       $(blkid -p -s UUID -o value "$work/swap.raw") == "$swap_uuid" ]] || fail 'The generated swap signature differs.'
+    read -r version last_page < <(od --endian=little -An -j 1024 -N8 -tu4 "$work/swap.raw")
+    [[ $version == 1 && $last_page == "$((capacity/4096-1))" ]] || fail 'The swap header does not cover the selected partition.'
+    (set -o noclobber; head -c 4096 "$work/swap.raw" > "$7")
+    jq -nc --arg sha256 "$(digest "$7")" --argjson partition_bytes "$capacity" '
+        {partition:"linux_swap",operation:"flash",source:{kind:"verified-bundle",file:"linux_swap.img",$sha256,stored_bytes:4096},$partition_bytes}
+    ' >> "$work/data.jsonl"
+fi
 jq -n --arg archive_sha256 "$archive_sha" --arg release_manifest_sha256 "$manifest_sha" \
     --arg receipt_sha256 "$receipt_sha" --arg state_sha256 "$state_sha" --slurpfile release "$manifest" --slurpfile layout "$plan" \
     --slurpfile data "$work/data.jsonl" --slurpfile boot "$work/boot.jsonl" '

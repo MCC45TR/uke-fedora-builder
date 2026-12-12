@@ -371,16 +371,20 @@ write_fedora() {
                $staged.reviewed_bundle_sha256==$reviewed and $staged.payload_plan_sha256==$b.payload_plan_sha256 and
                $staged.archive_sha256==$b.archive_sha256 and $staged.requires_post_gpt_readback==true and
                $staged.requires_installed_android_cohort==true) |
-        {linux:"userdata.img",linux_boot:"linux_boot.img",esp:"esp.img",fedora_rescue:"fedora_rescue.img"} as $allowed |
+        {linux:"userdata.img",linux_boot:"linux_boot.img",esp:"esp.img",fedora_rescue:"fedora_rescue.img",linux_swap:"linux_swap.img"} as $allowed |
         ($b.new_rows | map(select(.role as $role | $allowed|has($role)) | .role) | sort) as $roles |
         select(($p.fedora|map(.partition)|sort)==$roles and ($roles|index("linux"))!=null) |
         select($p.boot_state.partition=="uke_boot_state" and $p.boot_state.operation=="flash" and
                $p.boot_state.source.kind=="verified-bundle" and $p.boot_state.source.file=="uke_boot_state.img" and
                $p.boot_state.source.stored_bytes==4194304 and $p.boot_state.partition_bytes==4194304) |
         ([$p.fedora[] | .partition as $role | $allowed[$role] as $member |
-            select(.operation=="flash" and .source.kind=="zip-member" and .source.member==$member and
+            select(.operation=="flash" and
                    .partition_bytes==($b.new_rows[]|select(.role==$role).bytes) and
-                   (.source.expanded_bytes | bytes) and .source.expanded_bytes<=.partition_bytes) |
+                   (if $role=="linux_swap" then
+                        .source.kind=="verified-bundle" and .source.file==$member and
+                        .source.stored_bytes==4096 and .partition_bytes>=1073741824
+                    else .source.kind=="zip-member" and .source.member==$member and
+                        (.source.expanded_bytes | bytes) and .source.expanded_bytes<=.partition_bytes end)) |
             asset("fedora";$member;(if $role=="linux" then "linux.img" else $member end))] +
          [$p.boot_state | asset("boot-state";.source.file;.source.file)]) as $expected |
         select(($expected|length)==(($roles|length)+1) and

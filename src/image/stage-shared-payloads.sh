@@ -42,16 +42,20 @@ jq -se --arg payload "$payload_sha" --slurpfile manifest "$work/partition-bundle
     select($plan.schema==1 and $plan.format=="uke-shared-fastboot-payload-plan" and
            $plan.archive_sha256==$bundle.archive_sha256 and $plan.requires_post_gpt_readback==true and
            $plan.shared_boot.requires_installed_android_cohort==true and ($plan.shared_boot.receipt_sha256|digest)) |
-    {linux:"userdata.img",linux_boot:"linux_boot.img",esp:"esp.img",fedora_rescue:"fedora_rescue.img"} as $fedora |
+    {linux:"userdata.img",linux_boot:"linux_boot.img",esp:"esp.img",fedora_rescue:"fedora_rescue.img",linux_swap:"linux_swap.img"} as $fedora |
     {boot:"shared-boot.img",vbmeta:"shared-vbmeta.img",vbmeta_system:"shared-vbmeta_system.img"} as $boot |
     ($bundle.new_rows | map(select(.role as $r | $fedora|has($r)) | .role) | sort) as $selected |
     select(($plan.fedora | type)=="array" and ($selected|unique|length)==($selected|length) and
            ($selected|index("linux"))!=null and ($plan.fedora | map(.partition) | sort)==$selected) |
     select(all($plan.fedora[];
           .partition as $p | .partition_bytes as $capacity |
-          .operation=="flash" and .source.kind=="zip-member" and .source.member==$fedora[$p] and
+          .operation=="flash" and
+          (if $p=="linux_swap" then
+               .source.kind=="verified-bundle" and .source.file==$fedora[$p] and .source.stored_bytes==4096 and $capacity>=1073741824
+           else .source.kind=="zip-member" and .source.member==$fedora[$p] and
+               (.source.expanded_bytes|positive_bytes) and .source.expanded_bytes<=$capacity end) and
           (.source.sha256|digest) and (.source.stored_bytes|source_size) and
-          ($capacity|positive_bytes and .<=549755813888) and (.source.expanded_bytes|positive_bytes and .<=$capacity) and
+          ($capacity|positive_bytes and .<=549755813888) and
           ($bundle.new_rows | exact_role($p))==[$capacity])) |
     select($plan.boot_state.partition=="uke_boot_state" and $plan.boot_state.operation=="flash" and
            $plan.boot_state.source.kind=="verified-bundle" and $plan.boot_state.source.file=="uke_boot_state.img" and
@@ -65,7 +69,7 @@ jq -se --arg payload "$payload_sha" --slurpfile manifest "$work/partition-bundle
                (if $p=="boot" then .source.stored_bytes==100663296
                 else .source.stored_bytes>=256 and .source.stored_bytes<=8192 end))) |
     {archive_sha256:$plan.archive_sha256,receipt_sha256:$plan.shared_boot.receipt_sha256,
-     files:([$plan.fedora[] | entry("fedora";.source.member)] +
+     files:([$plan.fedora[] | entry("fedora";(.source.member // .source.file))] +
             [$plan.boot_state | entry("boot-state";.source.file)] +
             [$plan.shared_boot.images[] | entry("shared-boot";.source.member)])}
 ' "$work/payload-plan.json" > "$work/selection.json" || fail 'The payload plan differs from the reviewed partition layout.'
@@ -103,11 +107,11 @@ write_member() {
         fail "Extracted bytes differ for $name."
 }
 while IFS=$'\t' read -r phase member file bytes sha; do
-    if [[ $phase == boot-state ]]; then
-        [[ -f $bundle/$member && ! -L $bundle/$member ]] || fail 'The verified boot-state image is absent.'
+    if [[ $phase == boot-state || $member == linux_swap.img ]]; then
+        [[ -f $bundle/$member && ! -L $bundle/$member ]] || fail "The verified bundle image $member is absent."
         head -c "$((bytes+1))" -- "$bundle/$member" > "$work/result/$file"
         [[ $(stat -c %s -- "$work/result/$file") == "$bytes" && $(digest "$work/result/$file") == "$sha" ]] ||
-            fail 'The copied boot-state image differs from the partition bundle.'
+            fail "The copied image $member differs from the partition bundle."
     else
         write_member "$member" "$file" "$bytes" "$sha"
     fi
