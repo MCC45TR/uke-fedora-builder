@@ -67,6 +67,13 @@ backup_android_folders() {
 
 profile=
 preview=false
+resume=
+if [[ ${1:-} == --resume || ${1:-} == --resume-gpt ]]; then
+    [[ $# == 4 && -d $2 ]] || fail 'Usage: install.sh --resume|--resume-gpt REQUEST_DIR ARCHIVE.zip RELEASE_SHA256'
+    resume=${1#--}
+    record=$2
+    shift 2
+fi
 if [[ ${1:-} == --preview ]]; then preview=true; shift; fi
 if [[ ${1:-} == --boot-profile ]]; then
     [[ $preview == false && $# == 4 && ( $2 == capture || $2 == write ) ]] ||
@@ -86,6 +93,10 @@ fi
 [[ -f $archive && ${expected,,} =~ ^[0-9a-f]{64}$ ]] || fail 'A ZIP and its release SHA-256 are required.'
 archive=$(realpath -- "$archive")
 verify_archive
+if [[ -n $resume ]]; then
+    here=$(cd -- "$(dirname -- "$0")" && pwd)
+    exec bash "$here/install-shared-fastboot.sh" "$archive" "${expected,,}" "$record" - "$resume"
+fi
 
 if [[ -z $profile ]]; then
     read -r -p $'1. Yalnızca Fedora\n2. Android + Fedora\n3. Stok düzene dön\n> ' mode

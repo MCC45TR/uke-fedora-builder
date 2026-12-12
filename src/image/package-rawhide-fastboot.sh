@@ -224,7 +224,7 @@ if [[ $shared_input == true ]]; then
         install -m644 "$profile/$script" "$work/$script"
         installer_files+=("$script")
     done
-    for script in install-shared-fastboot.sh plan-host-gpt.sh make-boot-state-image.sh capture-gpt-serial.sh import-gpt-capture.sh prepare-fastboot-gpt.sh prepare-shared-payloads.sh stage-shared-payloads.sh apply-gpt-serial.sh capture-android-slot.sh verify-bootchain-serial.sh; do
+    for script in install-shared-fastboot.sh check-shared-install.sh plan-host-gpt.sh make-boot-state-image.sh capture-gpt-serial.sh import-gpt-capture.sh prepare-fastboot-gpt.sh prepare-shared-payloads.sh stage-shared-payloads.sh apply-gpt-serial.sh capture-android-slot.sh verify-bootchain-serial.sh; do
         install -m755 "$repo/src/image/$script" "$work/$script"
         installer_files+=("$script")
     done

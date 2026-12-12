@@ -247,8 +247,15 @@ jq -n --arg archive "$archive_sha" --arg state "$state_sha" --arg fedora "$fedor
                  source:{kind:"verified-bundle",file:"uke_boot_state.img",sha256:$state,stored_bytes:4194304}}}
 ' > "$bundle/payload-plan.json"
 payload_sha=$(digest "$bundle/payload-plan.json")
+resume_dir=$work/resume-checkpoint
+mkdir "$resume_dir"
+printf '%s\n' '{"schema":1,"action":"setup"}' > "$resume_dir/request.json"
+jq -n --arg archive "$archive_sha" --arg request "$(digest "$resume_dir/request.json")" '
+    {serial:"uke-fixture",archive_sha256:$archive,request_sha256:$request}' > "$resume_dir/receipt.json"
 jq --arg archive "$archive_sha" --arg state "$state_sha" --arg plan "$payload_sha" \
-    '. + {archive_sha256:$archive,state_image_sha256:$state,payload_plan_sha256:$plan}' "$bundle/partition-bundle.json" > "$work/manifest"
+    --arg request "$(digest "$resume_dir/request.json")" --arg receipt "$(digest "$resume_dir/receipt.json")" '
+    . + {archive_sha256:$archive,state_image_sha256:$state,payload_plan_sha256:$plan,request_sha256:$request,receipt_sha256:$receipt}
+' "$bundle/partition-bundle.json" > "$work/manifest"
 mv -- "$work/manifest" "$bundle/partition-bundle.json"
 manifest_sha=$(digest "$bundle/partition-bundle.json")
 
@@ -380,6 +387,34 @@ verify_shared_boot_writer() {
 verify_shared_boot_writer bash_shared_boot
 if command -v "$pwsh" >/dev/null; then verify_shared_boot_writer ps_shared_boot; fi
 printf 'Shared boot install and restore write only the verified slot boot and vbmeta partitions.\n'
+
+# The next invocation can trust completed receipts only for the same plan and GPT.
+cp -a "$bundle" "$resume_dir/gpt-bundle"
+mkdir "$resume_dir/android-boot"
+cp "$boot_backup/receipt.json" "$resume_dir/android-boot/"
+jq -n --arg reviewed "$manifest_sha" '
+    {schema:1,format:"uke-pc-install-checkpoint",action:"setup",serial:"uke-fixture",slot:"b",
+     reviewed_bundle_sha256:$reviewed,can_reboot:true}
+' > "$resume_dir/install-checkpoint.json"
+checkpoint=(bash "$repo/src/image/check-shared-install.sh" "$resume_dir" "$archive_sha")
+"${checkpoint[@]}" b - | jq -e '.started==false' >/dev/null
+"${checkpoint[@]}" b "$work/fresh" | jq -e '.backup and (.fedora|not) and (.erase|not) and (.boot|not)' >/dev/null
+cp "$work/bash_write-success.jsonl" "$resume_dir/write-fedora.jsonl"
+cp "$work/bash_erase-incomplete.jsonl" "$resume_dir/erase-android.jsonl"
+refuse "${checkpoint[@]}" b "$work/fresh"
+cp "$work/bash_erase-success.jsonl" "$resume_dir/erase-android.jsonl"
+"${checkpoint[@]}" b "$work/fresh" | jq -e '.backup and .fedora and .erase and (.boot|not)' >/dev/null
+cp "$work/bash_shared_boot-install.jsonl" "$resume_dir/write-boot.jsonl"
+"${checkpoint[@]}" b "$work/fresh" | jq -e '.backup and .fedora and .erase and .boot' >/dev/null
+refuse "${checkpoint[@]}" a "$work/fresh"
+refuse "${checkpoint[@]}" b "$work/other-ufs"
+if command -v "$pwsh" >/dev/null; then
+    cp "$work/ps_write-success.jsonl" "$resume_dir/write-fedora.jsonl"
+    cp "$work/ps_erase-success.jsonl" "$resume_dir/erase-android.jsonl"
+    cp "$work/ps_shared_boot-install.jsonl" "$resume_dir/write-boot.jsonl"
+    "${checkpoint[@]}" b "$work/fresh" | jq -e '.fedora and .erase and .boot' >/dev/null
+fi
+printf 'Restart recognizes complete Bash and PowerShell transfers and refuses interrupted erases or mismatched devices.\n'
 
 if command -v socat >/dev/null; then
     bootchain_peer=

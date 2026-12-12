@@ -5,16 +5,20 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 fail() { printf '%s\n' "$*" >&2; exit 1; }
-[[ $# == 4 && -f $1 && $2 =~ ^[a-f0-9]{64}$ && -d $3 ]] ||
-    fail 'Usage: install-shared-fastboot.sh ZIP RELEASE_SHA256 REQUEST_DIR ORIGINAL_CAPTURE_OR_DASH'
+[[ ( $# == 4 || ( $# == 5 && ( $5 == resume || $5 == resume-gpt ) ) ) && -f $1 && $2 =~ ^[a-f0-9]{64}$ && -d $3 ]] ||
+    fail 'Usage: install-shared-fastboot.sh ZIP RELEASE_SHA256 REQUEST_DIR ORIGINAL_CAPTURE_OR_DASH [resume|resume-gpt]'
 
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 archive=$(realpath -e -- "$1")
 archive_sha=$2
 record=$(realpath -e -- "$3")
 original=$4
+resume=${5:-}
 client=${FASTBOOT:-fastboot}
 digest() { sha256sum < "$1" | cut -d ' ' -f1; }
+[[ ! -L $record/.install.lock ]] || fail 'The installation lock must be a local file.'
+exec {install_lock}>> "$record/.install.lock"
+flock -n "$install_lock" || fail 'This installation is already running on the PC.'
 [[ $(digest "$archive") == "$archive_sha" ]] || fail 'The ZIP differs from the requested release.'
 command -v jq >/dev/null || fail 'Install jq to prepare the Android + Fedora layout.'
 gpt_tool=$(command -v "${UKE_GPT_TOOL:-uke-recoveryctl}") || fail 'The PC GPT tool is required. Set UKE_GPT_TOOL to uke-recoveryctl.'
@@ -26,7 +30,7 @@ serial=$(jq -er --arg sha "$archive_sha" --arg request "$(digest "$record/reques
 if [[ $action == setup ]]; then
     [[ $original == - ]] || fail 'A new installation captures its own stock GPT.'
     state_tool=${UKE_BOOT_STATE_TOOL:-bundled}
-else
+elif [[ -z $resume ]]; then
     # An independently imported GPT backup includes the UFS identity stamp.
     [[ -f $original/capture.json && -f $original/capture.bin ]] ||
         fail 'Choose the original capture directory containing capture.bin and capture.json.'
@@ -62,26 +66,40 @@ fastboot_slot() {
 
 ensure_fastboot
 slot=$(fastboot_slot)
-can_reboot=true
-start_profile capture
-if [[ $action == setup ]]; then current=$record/original-gpt; else current=$record/before-restore; fi
-bash "$here/capture-gpt-serial.sh" "$port" "$gpt_tool" "$current"
-if [[ $action == setup ]]; then original=$current; fi
 bundle=$record/gpt-bundle
-bash "$here/plan-host-gpt.sh" "$gpt_tool" "$state_tool" bundle "$record" "$current" "$original" "$archive" "$bundle"
-reviewed=$(digest "$bundle/partition-bundle.json")
-jq -r '.new_rows[] | "  \(.label)  \(.bytes/1048576) MiB"' "$bundle/partition-bundle.json"
+staged=$record/staged
+attempt=$record
+backup_done=false fedora_done=false erase_done=false boot_done=false
+if [[ -n $resume ]]; then
+    saved=$(bash "$here/check-shared-install.sh" "$record" "$archive_sha" "$slot" -)
+    reviewed=$(jq -er .reviewed_bundle_sha256 <<< "$saved")
+    can_reboot=$(jq -r .can_reboot <<< "$saved")
+    if [[ $resume == resume-gpt && $(jq -r .started <<< "$saved") != false ]]; then
+        fail 'A payload operation already started. Use --resume to verify the existing GPT.'
+    fi
+    attempt=$(mktemp -d "$record/resume.XXXXXXXX")
+else
+    can_reboot=true
+    start_profile capture
+    if [[ $action == setup ]]; then current=$record/original-gpt; else current=$record/before-restore; fi
+    bash "$here/capture-gpt-serial.sh" "$port" "$gpt_tool" "$current"
+    if [[ $action == setup ]]; then original=$current; fi
+    bash "$here/plan-host-gpt.sh" "$gpt_tool" "$state_tool" bundle "$record" "$current" "$original" "$archive" "$bundle"
+    reviewed=$(digest "$bundle/partition-bundle.json")
+    jq -r '.new_rows[] | "  \(.label)  \(.bytes/1048576) MiB"' "$bundle/partition-bundle.json"
+fi
 
 if [[ $action == setup ]]; then
-    staged=$record/staged
-    bash "$here/stage-shared-payloads.sh" "$archive" "$bundle" "$reviewed" "$staged"
+    if [[ -z $resume ]]; then bash "$here/stage-shared-payloads.sh" "$archive" "$bundle" "$reviewed" "$staged"; fi
     cohort=$staged/shared-android-cohort.json
     cohort_sha=$(digest "$cohort")
     # Match the installed Android release before changing the partition table.
-    start_profile capture
-    bash "$here/capture-android-slot.sh" "$port" "$current/capture.bin" "$(digest "$current/capture.bin")" \
-        "$slot" "$cohort" "$cohort_sha" "$record/android-preflight.json"
-else
+    if [[ -z $resume ]]; then
+        start_profile capture
+        bash "$here/capture-android-slot.sh" "$port" "$current/capture.bin" "$(digest "$current/capture.bin")" \
+            "$slot" "$cohort" "$cohort_sha" "$record/android-preflight.json"
+    fi
+elif [[ -z $resume ]]; then
     # A stock GPT with Android's super requires Android's original boot chain.
     # Use the corresponding completed setup before removing its Linux partitions.
     setup=$(dirname -- "$original")
@@ -101,10 +119,21 @@ else
     fi
 fi
 
-start_profile write
-bash "$here/apply-gpt-serial.sh" "$port" "$bundle" "$reviewed"
+if [[ -z $resume ]]; then
+    checkpoint=$record/install-checkpoint.json
+    (set -o noclobber; jq -n --arg action "$action" --arg serial "$serial" --arg slot "$slot" --arg hash "$reviewed" \
+        --argjson can_reboot "$can_reboot" \
+        '{schema:1,format:"uke-pc-install-checkpoint",$action,$serial,$slot,reviewed_bundle_sha256:$hash,$can_reboot}' > "$checkpoint") ||
+        fail 'The installation checkpoint already exists or could not be saved.'
+    sync -d -- "$checkpoint"
+    start_profile write
+    bash "$here/apply-gpt-serial.sh" "$port" "$bundle" "$reviewed"
+elif [[ $resume == resume-gpt ]]; then
+    start_profile write
+    bash "$here/apply-gpt-serial.sh" "$port" "$bundle" "$reviewed" --resume
+fi
 start_profile capture
-result=$record/applied-gpt
+result=$attempt/applied-gpt
 bash "$here/capture-gpt-serial.sh" "$port" "$gpt_tool" "$result"
 capture=$result/capture.bin
 capture_sha=$(digest "$capture")
@@ -113,22 +142,28 @@ ensure_fastboot
 readback=(bash "$here/apply-gpt-serial.sh" --verify-readback "$capture" "$bundle" "$reviewed")
 "${readback[@]}"
 
+if [[ -n $resume ]]; then
+    resumed=$(bash "$here/check-shared-install.sh" "$record" "$archive_sha" "$slot" "$capture")
+    read -r backup_done fedora_done erase_done boot_done < <(jq -r '[.backup,.fedora,.erase,.boot]|join(" ")' <<< "$resumed")
+fi
 if [[ $action == setup ]]; then
     backup=$record/android-boot
-    start_profile capture
-    bash "$here/capture-android-slot.sh" "$port" "$capture" "$capture_sha" "$slot" \
-        "$cohort" "$cohort_sha" "$backup" --backup-boot-chain
+    if [[ $backup_done == false ]]; then
+        start_profile capture
+        bash "$here/capture-android-slot.sh" "$port" "$capture" "$capture_sha" "$slot" \
+            "$cohort" "$cohort_sha" "$backup" --backup-boot-chain
+    fi
     ensure_fastboot
     [[ $(fastboot_slot) == "$slot" ]] || fail 'The enrolled Android slot changed before the Fastboot transfers.'
-    "${readback[@]}" --write-fedora "$staged" "$record/write-fedora.jsonl"
+    if [[ $fedora_done == false ]]; then "${readback[@]}" --write-fedora "$staged" "$record/write-fedora.jsonl"; fi
 fi
-"${readback[@]}" --clean-android "$record/erase-android.jsonl"
+if [[ $erase_done == false ]]; then "${readback[@]}" --clean-android "$record/erase-android.jsonl"; fi
 if [[ $action == setup ]]; then
     transfer=$record/write-boot.jsonl
-    "${readback[@]}" --write-shared-boot "$staged" "$backup" "$transfer"
+    if [[ $boot_done == false ]]; then "${readback[@]}" --write-shared-boot "$staged" "$backup" "$transfer"; fi
     start_profile capture
     bash "$here/verify-bootchain-serial.sh" "$port" "$capture" "$capture_sha" "$transfer" "$(digest "$transfer")" \
-        "$record/verified-boot.json"
+        "$attempt/verified-boot.json"
 fi
 ensure_fastboot
 [[ $(fastboot_slot) == "$slot" ]] || fail 'The enrolled Android slot changed before reboot.'

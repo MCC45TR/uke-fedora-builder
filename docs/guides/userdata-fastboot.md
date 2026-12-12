@@ -169,6 +169,25 @@ leaves the tablet in Fastboot for the Android boot image installation.
 Use `--preview` on Linux or `-Preview` on Windows if you only want to
 save the partition request for review.
 
+After a power or USB interruption, reconnect the tablet in bootloader
+Fastboot and use the same ZIP and installation record directory.
+
+```sh
+bash install.sh --resume INSTALL_RECORD FEDORA_ZIP RELEASE_SHA256
+```
+
+```powershell
+.\install.ps1 -ResumeDirectory .\INSTALL_RECORD -Archive .\FEDORA.zip -ReleaseSha256 RELEASE_SHA256
+```
+
+The installer captures the current GPT, checks it against the saved
+transaction and skips completed operations for that tablet and slot.
+It reads the installed boot chain again before offering to reboot.
+If power failed while writing GPT itself, use `--resume-gpt` on Linux
+or add `-ResumeGpt` on Windows. The device resumes only from exact GPT
+checkpoints, after a new confirmation. A partial Fastboot write or erase
+keeps its journal for recovery and stops automatic continuation.
+
 On Linux, a partition request can be prepared for review alongside verified
 GPT backups from the current and original layout. Use the host
 `uke-recoveryctl` build and the bundled state image generator.

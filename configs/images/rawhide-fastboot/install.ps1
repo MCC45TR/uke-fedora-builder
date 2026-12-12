@@ -1,8 +1,11 @@
 ﻿# SPDX-License-Identifier: MIT
-param([string]$Archive, [string]$ReleaseSha256, [ValidateSet('capture', 'write')][string]$BootProfile, [switch]$Preview)
+param([string]$Archive, [string]$ReleaseSha256, [ValidateSet('capture', 'write')][string]$BootProfile,
+      [switch]$Preview, [string]$ResumeDirectory, [switch]$ResumeGpt)
 
 $ErrorActionPreference = 'Stop'
 if ($Preview -and $BootProfile) { throw 'Choose the capture or write provisioning profile without -Preview.' }
+if ($ResumeGpt -and !$ResumeDirectory) { throw 'Specify -ResumeDirectory with -ResumeGpt.' }
+if ($ResumeDirectory -and ($Preview -or $BootProfile)) { throw 'Resume the installation without -Preview or -BootProfile.' }
 if (!$Archive) { $Archive = Read-Host 'Fedora Fastboot ZIP' }
 if (!$ReleaseSha256) { $ReleaseSha256 = Read-Host 'SHA-256 from the trusted release receipt' }
 if ($ReleaseSha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'A release SHA-256 is required.' }
@@ -13,6 +16,12 @@ function Confirm-UkeArchiveSha256 {
     }
 }
 Confirm-UkeArchiveSha256
+if ($ResumeDirectory) {
+    $mode = if ($ResumeGpt) { 'resume-gpt' } else { 'resume' }
+    & (Join-Path $PSScriptRoot 'install-shared-fastboot.ps1') -Archive $Archive -ReleaseSha256 ($ReleaseSha256.ToLowerInvariant()) `
+        -RequestDirectory (Get-Item -LiteralPath $ResumeDirectory).FullName -OriginalCapture '-' -ResumeAction $mode
+    exit 0
+}
 
 function Get-SparseMemberBytes([string]$Member) {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
