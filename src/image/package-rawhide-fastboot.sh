@@ -113,6 +113,11 @@ if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L 
         printf '%s\n' 'The Fedora root must contain the boot selector from its signed kernel RPM.' >&2
         exit 1
     fi
+    if ! debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.raw" |
+        grep -Fx 'ExecStart=/usr/libexec/uke-control/ukectl verify-root-capacity' >/dev/null; then
+        printf '%s\n' 'Rebuild the Fedora root with Uke Control support for the separate Linux partition.' >&2
+        exit 1
+    fi
     if [[ $desktop_profile == kde ]] &&
         ! debugfs -R 'stat /usr/libexec/uke-control-qt/boot-selector-settings' "$work/userdata.raw" |
             grep -E 'Type: regular[[:space:]]+Mode:[[:space:]]+0755' >/dev/null; then

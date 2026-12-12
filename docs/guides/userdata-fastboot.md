@@ -407,8 +407,9 @@ Use `fastboot_components_only` to prepare the Fedora root and matching
 rescue and provisioning inputs while Android signing is pending. Pass
 that completed run as `fastboot_components_run` when assembling the ZIP
 with the signed Android boot assets. The Fedora root needs the installed
-selector from the same kernel RPM. The KDE Plasma root also needs the Uke
-Control boot selector settings. Set `fastboot_host_gpt_build` to the signed
+selector from the same kernel RPM and Uke Control support for the separate
+Linux partition. The KDE Plasma root also needs the Uke Control boot
+selector settings. Set `fastboot_host_gpt_build` to the signed
 PC client build to include the Linux and WSL planners in the ZIP.
 
 If the Android signing workflow runs in another Uke repository, set
