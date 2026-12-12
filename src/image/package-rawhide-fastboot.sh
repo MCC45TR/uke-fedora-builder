@@ -114,7 +114,8 @@ if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L 
         exit 1
     fi
     bash "$repo/src/image/stage-shared-fastboot.sh" "$components/shared-boot" \
-        "${UKE_SHARED_FASTBOOT_RECEIPT_SHA256:?Missing independent Android boot receipt digest}" "$release" "$work/vmlinuz" "$work"
+        "${UKE_SHARED_FASTBOOT_RECEIPT_SHA256:?Missing independent Android boot receipt digest}" "$release" "$work/vmlinuz" \
+        "$boots/shared-kernel-manifest.json" "$work"
     shared_input=true
     (
         cd "$provision"

@@ -30,6 +30,12 @@ for profile in userdata-super rescue; do
 done
 cp "$receipt" "$output/super-profiles.json"
 
+shared=$bundle/shared-signing-input/unified-boot-manifest.json
+if [[ -e $shared || -L $shared ]]; then
+    [[ -f $shared && ! -L $shared && $(stat -c %s -- "$shared") -le 32768 ]]
+    install -m0644 -- "$shared" "$output/shared-kernel-manifest.json"
+fi
+
 provision=$bundle/provisioning-images
 if [[ -e $provision || -L $provision ]]; then
     [[ -d $provision && ! -L $provision && -f $provision/SHA256SUMS && ! -L $provision/SHA256SUMS ]]

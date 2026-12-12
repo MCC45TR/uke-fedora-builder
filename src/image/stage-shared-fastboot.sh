@@ -4,22 +4,27 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ $# == 5 && -d $1 && -d $5 && -f $4 ]]
+[[ $# == 6 && -d $1 && -d $6 && -f $4 ]]
 input=$(realpath -e -- "$1")
 pin=$2
 release=$3
 kernel=$4
-output=$(realpath -e -- "$5")
+kernel_manifest=$5
+output=$(realpath -e -- "$6")
 [[ $pin =~ ^[0-9a-f]{64}$ && $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-unstable$ ]]
 source_receipt=$input/axion-cohort.json
 [[ -f $source_receipt && ! -L $source_receipt && $(stat -c %s "$source_receipt") -le 32768 ]]
+[[ -f $kernel_manifest && ! -L $kernel_manifest && $(stat -c %s "$kernel_manifest") -le 32768 ]] || {
+    printf '%s\n' 'The signed kernel package must provide its shared boot manifest.' >&2
+    exit 1
+}
 work=$(mktemp -d -- "$output/.shared-files.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 digest() { sha256sum < "$1" | cut -d ' ' -f 1; }
 install -m644 -- "$source_receipt" "$work/shared-android-cohort.json"
 receipt=$work/shared-android-cohort.json
 [[ $(digest "$receipt") == "$pin" ]]
-jq -e --arg release "$release" '
+jq -e --arg release "$release" --slurpfile kernel "$kernel_manifest" '
     def digest: type=="string" and test("^[0-9a-f]{64}$");
     def image_size: type=="number" and .==floor and .>0 and .<=34359738368;
     ["boot.img","vbmeta.img","vbmeta_system.img","init_boot.img","vendor_boot.img","dtbo.img","recovery.img",
@@ -27,7 +32,12 @@ jq -e --arg release "$release" '
     . as $cohort |
     .schema_version==1 and .evidence_class=="source-built" and .boot_profile=="systemd-shared-v1" and
     .release_id==$release and all(.receipt_sha256,.vbmeta_digest,.android_payload_sha256; digest) and
-    all($required[]; . as $name | ($cohort.images[$name]|digest) and ($cohort.image_bytes[$name]|image_size))
+    all($required[]; . as $name | ($cohort.images[$name]|digest) and ($cohort.image_bytes[$name]|image_size)) and
+    ($kernel|length)==1 and ($kernel[0] |
+        .schema_version==1 and .release_id==$release and .boot_profile=="systemd-shared-v1" and
+        (.android_bootstrap |
+            .evidence_class=="prelink" and .payload_sha256==$cohort.android_payload_sha256 and
+            .vbmeta_system_sha256==$cohort.images["vbmeta_system.img"]))
 ' "$receipt" >/dev/null
 
 for file in boot.img vbmeta.img vbmeta_system.img; do

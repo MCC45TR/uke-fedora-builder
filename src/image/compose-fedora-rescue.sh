@@ -65,7 +65,7 @@ mkdir "$work/kernel" /job/artifacts/super-boots
     cd "$work/kernel"
     rpm2cpio "$core" | cpio -idm --quiet --no-absolute-filenames \
         "./$modules/*" "./$bundle/boot-image" "./$bundle/super-profiles.json" \
-        "./$bundle/provisioning-images/*"
+        "./$bundle/provisioning-images/*" "./$bundle/shared-signing-input/unified-boot-manifest.json"
 )
 if [[ $expected_release != 7.4.5-senemos ]]; then
     grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||

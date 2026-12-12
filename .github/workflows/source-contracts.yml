@@ -241,7 +241,10 @@ jobs:
               bash /builder/src/image/compose-fedora-rescue.sh
               bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue 4294967296 /job/artifacts/super-seed
               (cd /job/artifacts/super-seed; sha256sum -c --strict SHA256SUMS)
-              (cd /job/artifacts/super-boots; sha256sum boot.img rescue-boot.img super-profiles.json > SHA256SUMS)
+              cd /job/artifacts/super-boots
+              files=(boot.img rescue-boot.img super-profiles.json)
+              if [[ -f shared-kernel-manifest.json ]]; then files+=(shared-kernel-manifest.json); fi
+              sha256sum "${files[@]}" > SHA256SUMS
             '
           owner="$(id -u):$(id -g)"
           sudo chown "$owner" "$job/artifacts"

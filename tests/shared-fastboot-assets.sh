@@ -46,7 +46,11 @@ jq -n --arg release "$release" --arg boot "$(digest "$input/boot.img")" \
     .image_bytes = (.images | map_values(4096) | .["boot.img"]=100663296)
 ' > "$input/axion-cohort.json"
 cp "$input/axion-cohort.json" "$work/original.json"
-stage() { bash "$repo/src/image/stage-shared-fastboot.sh" "$input" "$1" "$release" "$2" "$3"; }
+jq '{schema_version, release_id, boot_profile, android_bootstrap:{evidence_class:"prelink",
+    payload_sha256:.android_payload_sha256, vbmeta_system_sha256:.images["vbmeta_system.img"]}}' \
+    "$work/original.json" > "$work/signed-kernel.json"
+cp "$work/signed-kernel.json" "$work/signed-kernel.original.json"
+stage() { bash "$repo/src/image/stage-shared-fastboot.sh" "$input" "$1" "$release" "$2" "$work/signed-kernel.json" "$3"; }
 pin=$(digest "$input/axion-cohort.json")
 stage "$pin" "$work/vmlinuz" "$work/checked"
 diff -u <(printf '%s\n' shared-android-cohort.json shared-boot.img shared-vbmeta.img shared-vbmeta_system.img) \
@@ -72,6 +76,13 @@ reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
 jq 'del(.image_bytes["system.img"])' "$work/original.json" > "$input/axion-cohort.json"
 reject "$(digest "$input/axion-cohort.json")" "$work/vmlinuz"
 cp "$work/original.json" "$input/axion-cohort.json"
+jq --arg hash "$(digest "$work/other-kernel")" '.android_bootstrap.payload_sha256=$hash' \
+    "$work/signed-kernel.original.json" > "$work/signed-kernel.json"
+reject "$pin" "$work/vmlinuz"
+jq --arg hash "$(digest "$work/other-kernel")" '.android_bootstrap.vbmeta_system_sha256=$hash' \
+    "$work/signed-kernel.original.json" > "$work/signed-kernel.json"
+reject "$pin" "$work/vmlinuz"
+cp "$work/signed-kernel.original.json" "$work/signed-kernel.json"
 printf 'X' | dd of="$input/vbmeta_system.img" conv=notrunc status=none
 reject "$pin" "$work/vmlinuz"
 echo 'Shared ZIP asset release binding, payload integrity and direct-flash separation passed.'
