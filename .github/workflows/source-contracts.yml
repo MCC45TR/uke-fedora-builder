@@ -89,6 +89,7 @@ jobs:
           shellcheck --exclude=SC2015 src/public/*.sh packaging/rpm/image-tools/*.sh tests/public-build-contract.sh tests/public-channel-contract.sh
           bash tests/public-build-contract.sh
           bash tests/shared-fastboot-assets.sh
+          shellcheck src/image/export-axion-gms-fastboot.sh
           bash tests/public-root-packages.sh
           shellcheck src/image/add-fastboot-vendor-boot.sh tests/fastboot-vendor-boot-packaging.sh
           bash tests/fastboot-vendor-boot-packaging.sh

@@ -403,6 +403,20 @@ and `vbmeta_system.img` at its root. Use the independent SHA-256 of that
 exact `axion-cohort.json`. The corresponding Android system must be installed
 separately. Direct `fastboot update` uses the Fedora-only flash list.
 
+For the December AxionOS GMS profile, prepare the artifact on the packaging
+host after root AVB signing. Use the paired kernel and logical-image output,
+the signed Android images and the approved public keys.
+
+```sh
+bash src/image/export-axion-gms-fastboot.sh PAIR_DIR PAIR_SHA256 SIGNED_IMAGES \
+    ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 CHILD_PUBLIC_PEM NEW_ARTIFACT_DIR
+```
+
+Obtain the pair and root public key digests from the release records. The
+exporter verifies both AVB signatures, the system chain, every image named in
+that chain and the exact signed kernel pairing. It prints the receipt digest
+for the Fedora workflow. Upload the output directory as `android-shared-fastboot`.
+
 Use `fastboot_components_only` to prepare the Fedora root and matching
 rescue and provisioning inputs while Android signing is pending. Pass
 that completed run as `fastboot_components_run` when assembling the ZIP
