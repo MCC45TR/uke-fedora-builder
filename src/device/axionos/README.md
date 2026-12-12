@@ -256,3 +256,24 @@ library closure and Android linker namespaces, reconcile registration of
 the default Composer and Allocator against the stock providers, and check
 the merged VINTF declarations. Profile selection, SELinux path labels and
 display and buffer-import qualification belong to the image integration.
+
+### December GMS system input
+
+For the system-only Android 16 GMS profile, run the following from this
+directory on the packaging host with the signed ARM64 init RPM and its
+independently verified SHA-256.
+
+```sh
+bash prepare-uke-gms-system.sh system.img vbmeta_system.img "$init_rpm" \
+    "$trust_db" "$rpm_sha256" "$veritysetup" "$new_directory"
+```
+
+The input images must match the December 8 Fastboot release. The shared
+init build uses its pinned platform source manifest. December has its own
+system image, init binary and AVB pins. The builder checks the replacement
+ELF against the bootstrap libraries, retains the SELinux label and inode
+permissions and refreshes the dm-verity tree and FEC. The output contains
+the system image and system-prelink.json. Pass the verified receipt and
+its independent digest to the authorized Android signing producer.
+The original November OTA path remains separate. The prelink directory
+has no boot wrapper or slot assignment and cannot be installed directly.
