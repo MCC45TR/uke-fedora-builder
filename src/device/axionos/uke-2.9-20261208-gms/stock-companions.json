@@ -1,0 +1,26 @@
+{
+  "profile_id": "axionos-2.9-20261208-gms-uke",
+  "fastboot_sha256": "2a521ffc838593889fc4eaa46e4e8a13a17d99402d60461dd308b06006cc116a",
+  "images": {
+    "dtbo.img": {
+      "sha256": "28f6e0cf1c3e8d3df06ace65722865052578fef40856990950c2f9d390edde35",
+      "bytes": 25165824
+    },
+    "init_boot.img": {
+      "sha256": "482307c6896e6ff4906d441a5cab097f6e3c6adcc112f8c40b52330e216dc764",
+      "bytes": 8388608
+    },
+    "vendor_boot.img": {
+      "sha256": "bb96ce5e36f30110304f89b7a4931998a4eb762e4269591f23247912bbe68828",
+      "bytes": 100663296
+    },
+    "product.img": {
+      "sha256": "857713e45798f2f3cc85cc3ca7884231d5e3444869a5a007c78504991b5f8fd9",
+      "bytes": 1474367488
+    },
+    "system_ext.img": {
+      "sha256": "1d1c555d4fd5f71a4d2d5c93499c1b3c38e9346142891a1d65e29c2767ab0d84",
+      "bytes": 981082112
+    }
+  }
+}

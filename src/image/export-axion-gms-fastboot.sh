@@ -138,12 +138,19 @@ done | cmp -s - "$work/before.tsv" || fail 'An Android input changed during veri
 jq -n --arg pair_sha256 "$2" --arg dlkm_sha256 "$8" --arg root_avbpubkey_sha256 "$5" --arg vbmeta_digest "$vbmeta_digest" \
     --slurpfile inventory "$work/inventory.json" \
     '{schema_version:1,$pair_sha256,$dlkm_sha256,$root_avbpubkey_sha256,$vbmeta_digest,images:$inventory[0]}' > "$work/result/avb-verification.json"
-jq -n --arg receipt_sha256 "$(digest "$work/result/avb-verification.json")" --arg vbmeta_digest "$vbmeta_digest" \
+jq -n --arg dlkm_sha256 "$8" --arg receipt_sha256 "$(digest "$work/result/avb-verification.json")" --arg vbmeta_digest "$vbmeta_digest" \
     --slurpfile manifest "$work/kernel.json" --slurpfile inventory "$work/inventory.json" '
     $manifest[0] as $m | {schema_version:1,evidence_class:"source-built",$receipt_sha256,$vbmeta_digest,
         release_id:$m.release_id,boot_profile:$m.boot_profile,android_payload_sha256:$m.android_bootstrap.payload_sha256,
+        profile_id:$m.android_bootstrap.profile_id,fastboot_sha256:$m.android_bootstrap.fastboot_sha256,
+        module_inventory_sha256:$m.module_inventory_sha256,module_certificate_sha256:$m.module_certificate_sha256,
+        common_image_sha256:$m.boot.kernel_sha256,$dlkm_sha256,
         images:($inventory[0]|map_values(.sha256)),image_bytes:($inventory[0]|map_values(.bytes))}
 ' > "$work/result/axion-cohort.json"
+jq -se --slurpfile kernel "$work/kernel.json" --slurpfile stock "${late%/*}/stock-companions.json" \
+    --arg image "$(jq -er .image.common_image_sha256 "$work/pair.json")" \
+    -f "$here/verify-axion-gms-companions.jq" "$work/result/axion-cohort.json" >/dev/null ||
+    fail 'December boot inputs or signed module identities differ from the shared build.'
 mv -T --no-clobber -- "$work/result" "$output"
 [[ ! -e $work/result ]] || fail 'The Android artifact destination already exists.'
 sha256sum -- "$output/axion-cohort.json"

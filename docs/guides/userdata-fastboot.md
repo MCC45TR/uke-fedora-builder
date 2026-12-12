@@ -414,11 +414,16 @@ bash src/image/export-axion-gms-fastboot.sh PAIR_DIR PAIR_SHA256 SIGNED_IMAGES \
     ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 CHILD_PUBLIC_PEM DLKM_JSON DLKM_SHA256 NEW_ARTIFACT_DIR
 ```
 
-Use the December module producer’s dlkm.json. Obtain its digest and the
+Use the December module producer’s `dlkm.json`. Obtain its digest and the
 pair and root public key digests from the release records. The
 exporter verifies both AVB signatures, the system chain, every image named in
 that chain and the exact signed kernel pairing. It prints the receipt digest
 for the Fedora workflow. Upload the output directory as `android-shared-fastboot`.
+
+Both export and ZIP staging check the December stock digests and sizes for
+`init_boot`, `vendor_boot`, `dtbo`, `system_ext` and `product`. Keep those
+images from the same GMS package. The receipt links the raw Image, signed
+module inventory, certificate and DLKM stage to the installed Fedora kernel.
 
 Use `fastboot_components_only` to prepare the Fedora root and matching
 rescue and provisioning inputs while Android signing is pending. Pass
