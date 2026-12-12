@@ -55,10 +55,13 @@ static int verify_tree(const fs::path &directory, const char *contexts) {
 }
 int main(int argc, char **argv) {
     try {
+        if (argc == 2 && !std::strcmp(argv[1], "supports-boot-context")) return 0;
         if (argc == 4 && !std::strcmp(argv[1], "verify-tree")) return verify_tree(argv[2], argv[3]);
         initialize_ext2_error_table();
-        if (argc != 5 || (std::strcmp(argv[1], "apply") && std::strcmp(argv[1], "verify")))
-            throw std::runtime_error("Usage: ext4-labels apply|verify IMAGE ROOT FILE_CONTEXTS; verify-tree ROOT FILE_CONTEXTS");
+        if ((argc != 5 && argc != 6) || (argc == 6 && std::strcmp(argv[5], "/boot")) ||
+            (std::strcmp(argv[1], "apply") && std::strcmp(argv[1], "verify")))
+            throw std::runtime_error("Usage: ext4-labels apply|verify IMAGE ROOT FILE_CONTEXTS [/boot]; verify-tree ROOT FILE_CONTEXTS");
+        const bool separate_boot = argc == 6;
         struct stat image_stat {};
         if (lstat(argv[2], &image_stat) || !S_ISREG(image_stat.st_mode))
             throw std::runtime_error("Image must be a regular file, never a symlink or block device");
@@ -85,8 +88,9 @@ int main(int argc, char **argv) {
             }
             char *context = nullptr;
             // ENOENT also represents the target policy's explicit <<none>> entries.
-            if (selabel_lookup_raw(labels, &context, path.c_str(), inode.i_mode) && errno != ENOENT)
-                throw std::runtime_error("Policy has no context for " + path);
+            const std::string policy_path = separate_boot ? (path == "/" ? "/boot" : "/boot" + path) : path;
+            if (selabel_lookup_raw(labels, &context, policy_path.c_str(), inode.i_mode) && errno != ENOENT)
+                throw std::runtime_error("Policy has no context for " + policy_path);
             ext2_xattr_handle *attrs = nullptr;
             check(ext2fs_xattrs_open(image, number, &attrs), "open xattrs");
             check(ext2fs_xattrs_read(attrs), "read xattrs");
@@ -127,7 +131,7 @@ int main(int argc, char **argv) {
                 ext2_inode_large timed {};
                 check(ext2fs_read_inode_full(image, number, reinterpret_cast<ext2_inode *>(&timed),
                                             sizeof(timed)), "read extended inode time");
-                if (!ext2fs_inode_includes(EXT2_GOOD_OLD_INODE_SIZE + timed.i_extra_isize, i_mtime_extra))
+                if (!ext2fs_inode_includes(static_cast<std::size_t>(EXT2_GOOD_OLD_INODE_SIZE) + timed.i_extra_isize, i_mtime_extra))
                     throw std::runtime_error("Image inode cannot retain subsecond time: " + path);
                 const std::int64_t seconds = original.st_mtim.tv_sec;
                 const auto nanoseconds = original.st_mtim.tv_nsec;

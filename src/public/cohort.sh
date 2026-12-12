@@ -1,5 +1,25 @@
 #!/usr/bin/env bash
 # Host-only cohort checks. Sources only functions; never activates a boot image.
+# shellcheck source=ext4-filesystem.sh
+# shellcheck disable=SC1091
+source "$(dirname -- "${BASH_SOURCE[0]}")/ext4-filesystem.sh"
+
+# Keep the workflow, rescue producer and ZIP packager on the same signed tuple.
+cohort_fastboot_profile() {
+    local evr=$1 release=$2 channel=$3 abi
+    [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ ]] || return 1
+    case $channel in stable|testing|unstable) ;; *) return 1;; esac
+    abi=${evr%.fc46}
+    if [[ $channel == unstable && $release == "$abi-unstable" ]]; then
+        printf 'unstable\n'
+    elif [[ ( $abi =~ ^7[.]3[.][56]- && $release == "$abi" ) ||
+            ( $abi =~ ^7[.]3[.]5- && $release =~ ^7[.]4[.][0-9]+-senemos$ ) ]]; then
+        printf 'normal\n'
+    else
+        return 1
+    fi
+}
+
 cohort_identity() {
     local request=$1 info=$2 manifest=$3
     jq -e --slurpfile r "$request" --slurpfile k "$info" '
@@ -177,6 +197,7 @@ cohort_root_check_main() (
     local info=$artifacts/kernel/kernel-info.json manifest=$artifacts/manifest.json
     cohort_identity "$request" "$info" "$manifest"
     local release partition filesystem modules bundle scratch hash component nevra expected actual releases family rpm_release dist profile components
+    local root_entry root_source root_type root_uuid=
     release=$(jq -er .kernel_release "$info")
     family=$(jq -er .kernel_family "$info")
     rpm_release=$(jq -er .rpm_version_release "$info")
@@ -221,7 +242,16 @@ cohort_root_check_main() (
     awk -F '\t' '$1 ~ /^senemos-uke-linux-kernel-mainline-/ {print $1 "\t" $2}' "$installed_packages" |
         LC_ALL=C sort > "$scratch/installed-sorted"
     cmp "$scratch/expected-sorted" "$scratch/installed-sorted"
-    [[ $(awk '$1 !~ /^#/ && $2=="/" {print $1 " " $3}' "$root/etc/fstab") == "PARTLABEL=$partition $filesystem" ]]
+    root_entry=$(public_root_fstab_entry "$root/etc/fstab")
+    read -r root_source _ root_type _ <<< "$root_entry"
+    [[ $root_type == "$filesystem" ]]
+    if [[ $partition == userdata && $filesystem == ext4 && $root_source == UUID=* ]]; then
+        root_uuid=${root_source#UUID=}
+        public_ext4_uuid_valid "$root_uuid"
+        [[ $root_entry == "$root_source / ext4 defaults,noatime,x-systemd.growfs 0 0" ]]
+    else
+        [[ $root_source == "PARTLABEL=$partition" ]]
+    fi
     for path in "$artifacts/boot.img" "$artifacts/boot-$partition.img" "$bundle/$partition.img"; do
         [[ -f $path && ! -L $path ]]
     done
@@ -230,10 +260,11 @@ cohort_root_check_main() (
     cohort_boot_root_check "$artifacts/boot.img" "$partition" "$codec"
     "$codec" extract "$artifacts/boot.img" "$scratch/Image"
     cmp "$modules/vmlinuz" "$scratch/Image"
-    jq -n '{source:"matched-request-and-producer",packages:"matched-producer-rpm-identities",
+    jq -n --arg uuid "$root_uuid" '{source:"matched-request-and-producer",packages:"matched-producer-rpm-identities",
       kernel_modules_config_dt:"matched-producer-payload-bytes",boot_kernel:"extracted-and-matched",
       root_selector:"matched-fstab",final_filesystem_hashes_verified:false,
-      runtime_firmware_compatibility:"unverified",physical_boot_tested:false,rollback_tested:false}'
+      runtime_firmware_compatibility:"unverified",physical_boot_tested:false,rollback_tested:false} |
+      if $uuid != "" then .root_filesystem_uuid = $uuid else . end'
 )
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then

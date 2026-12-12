@@ -14,7 +14,7 @@ BuildRequires:  rpm-build ripgrep dtc git-core make f2fs-tools e2fsprogs xfsprog
 BuildRequires:  util-linux-core util-linux shadow-utils
 BuildRequires:  libguestfs-tools-c kernel-core kernel-modules qemu-kvm-core
 BuildRequires:  bsdtar gnupg2 createrepo_c
-BuildRequires:  android-tools
+BuildRequires:  android-tools dosfstools systemd
 BuildRequires:  libarchive-devel
 
 %description
@@ -63,6 +63,7 @@ bash tests/kernel-export-contract.sh
 bash tests/original-kde-payload.sh
 bash tests/kernel-dt-admission.sh
 bash tests/ext4-labels-contract.sh build-tools/ext4-labels
+bash tests/shared-boot-mounts.sh build-tools/ext4-labels
 bash tests/boot-image-contract.sh build-tools/boot-image
 bash tests/userdata-payload-contract.sh build-tools/check-userdata-payload build-tools/boot-image
 bash tests/userdata-filesystem-payload.sh build-tools/check-userdata-payload build-tools/boot-image

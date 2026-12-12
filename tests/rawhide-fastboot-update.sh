@@ -2,6 +2,9 @@
 # Exercise stock fastboot update over loopback with non-bootable test images.
 set -Eeuo pipefail
 export LC_ALL=C
+client=${FASTBOOT:-fastboot}
+preserve_padding=${UKE_TEST_PADDED_GETVAR:-0}
+[[ $preserve_padding == 0 || $preserve_padding == 1 ]]
 metadata=
 vendor_boot=false
 if [[ ${1:-} == --vendor-boot ]]; then vendor_boot=true; shift; fi
@@ -47,6 +50,10 @@ RULES
     }
     sparse_fixture '\x00\x00\x10\x00' '\xff\xff\x0f\x00' > super.img
     sparse_fixture '\x00\x00\x20\x00' '\xff\xff\x1f\x00' > userdata.img
+    sparse_fixture '\x00\x00\x02\x00' '\xff\xff\x01\x00' > linux_boot.img
+    cp linux_boot.img esp.img
+    truncate -s 4096 shared-boot.img shared-vbmeta.img shared-vbmeta_system.img
+    printf '{}\n' > shared-android-cohort.json
     if [[ -n $metadata ]]; then cp "$metadata" super_empty.img; fi
     zip -q "$work/fedora-fixture.zip" ./*
 )
@@ -66,6 +73,10 @@ run_case() {
     local case_dir=$work/$name dtbo
     mkdir "$case_dir"
     cat > "$case_dir/vars.json"
+    if [[ $preserve_padding == 0 ]]; then
+        jq '."partition-size:userdata" |= ltrimstr(" ")' "$case_dir/vars.json" > "$case_dir/trimmed.json"
+        mv "$case_dir/trimmed.json" "$case_dir/vars.json"
+    fi
     dtbo=dtbo_$slot
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
     jq -n --arg slot "$slot" --arg dtbo "$dtbo" --argjson vendor "$vendor_boot" '
@@ -82,7 +93,7 @@ run_case() {
         server=''
     done
     [[ -n $server ]]
-    timeout --kill-after=2s 20s fastboot -s "tcp:127.0.0.1:$port" update "$work/fedora-fixture.zip" > "$case_dir/client.log" 2>&1 || status=$?
+    timeout --kill-after=2s 20s "$client" -s "tcp:127.0.0.1:$port" update "$work/fedora-fixture.zip" > "$case_dir/client.log" 2>&1 || status=$?
     kill "$server" 2>/dev/null || :
     wait "$server" 2>/dev/null || :
     server=''
@@ -127,6 +138,7 @@ run_case foreign a reject < <(jq '.product="foreign"' "$work/vars.json")
 run_case fastbootd a reject < <(jq '."is-userspace"="yes"' "$work/vars.json")
 run_case snapshot a reject < <(jq '."snapshot-update-status"="merging"' "$work/vars.json")
 run_case single-slot a reject < <(jq '."slot-count"="1"' "$work/vars.json")
+run_case android-fedora a reject < <(jq '."partition-size:userdata"="0x0000006000000000"' "$work/vars.json")
 run_case too-small a undersized < <(jq '."partition-size:super"=" 0x20000000"' "$work/vars.json")
 if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")

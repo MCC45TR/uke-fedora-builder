@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce the two boot wrappers attested by the signed Stable core RPM.
+# Reproduce the two boot wrappers attested by the signed core RPM.
 set -Eeuo pipefail
 [[ $# == 4 ]]
 bundle=$1 image=$2 kernel=$3 output=$4
@@ -29,3 +29,32 @@ for profile in userdata-super rescue; do
     unlink "$output/readback.Image"
 done
 cp "$receipt" "$output/super-profiles.json"
+
+provision=$bundle/provisioning-images
+if [[ -e $provision || -L $provision ]]; then
+    [[ -d $provision && ! -L $provision && -f $provision/SHA256SUMS && ! -L $provision/SHA256SUMS ]]
+    mkdir "$output/provisioning-images"
+    for profile in capture write; do
+        file=provision-$profile.img
+        record=provision-$profile.json
+        [[ -f $provision/$file && ! -L $provision/$file && -f $provision/$record && ! -L $provision/$record ]]
+        [[ $(stat -c %s -- "$provision/$file") == 100663296 && $(stat -c %s -- "$provision/$record") -le 16384 ]]
+        if [[ $profile == capture ]]; then
+            cmdline='senemos.boot=provision-v1 rd.systemd.unit=uke-provision-capture.target'
+        else
+            cmdline='senemos.boot=provision-write-v1 rd.systemd.unit=uke-provision-write.target'
+        fi
+        jq -e --arg release "$release" --arg profile "$profile" --arg cmdline "$cmdline" \
+            --arg sha256 "$(sha256sum < "$provision/$file" | cut -d ' ' -f 1)" '
+            .schema_version==1 and .release==$release and .profile==$profile and .cmdline==$cmdline and
+            .sha256==$sha256 and .bytes==100663296 and (.initramfs_sha256|type=="string" and test("^[a-f0-9]{64}$"))
+        ' "$provision/$record" >/dev/null
+        "$codec" inspect "$provision/$file" | jq -e '
+            .header_version==4 and .image_bytes==100663296 and .os_version_encoded==570425768 and
+            .ramdisk_bytes==0 and .signature_bytes==0 and (.avb_footer_present|not)
+        ' >/dev/null
+        cp --reflink=auto -- "$provision/$file" "$provision/$record" "$output/provisioning-images/"
+    done
+    (cd "$output/provisioning-images"; sha256sum provision-{capture,write}.{img,json} > SHA256SUMS)
+    cmp "$provision/SHA256SUMS" "$output/provisioning-images/SHA256SUMS"
+fi

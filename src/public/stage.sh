@@ -459,9 +459,11 @@ bundle=$root/usr/lib/senemos/kernel-updates/$release
 (cd "$root/usr/lib/modules/$release"; sha256sum -c "$bundle/modules.sha256")
 cp "$bundle/$partition.img" /job/artifacts/boot.img
 cmp /job/artifacts/boot.img "/job/artifacts/boot-$partition.img"
-if [[ $partition == userdata && $KERNEL_PROFILE == normal &&
-      ( $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ||
-        $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ]]; then
+if [[ $partition == userdata && (
+      ( $KERNEL_PROFILE == normal && (
+        $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ||
+        $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ) ||
+      ( $KERNEL_PROFILE == unstable && -f $root$dtbo && -f $root/usr/lib/senemos/dtbo/source-cohort.json ) ) ]]; then
     [[ $(rpm --root "$root" -qf --qf '%{NAME}' "$dtbo") == "$dtbo_owner" ]]
     install -m644 "$root$dtbo" /job/artifacts/dtbo.img
     install -m644 "$root/usr/lib/senemos/dtbo/source-cohort.json" /job/artifacts/dtbo-source-cohort.json
@@ -505,8 +507,20 @@ internal_channel=$channel
 [[ $channel != testing ]] || internal_channel='test'
 printf '%s\n' "$internal_channel" > "$root/etc/uke-control/channel"
 root_options=defaults,noatime
-[[ $partition != userdata || $filesystem != ext4 ]] || root_options+=,x-systemd.growfs
-printf 'PARTLABEL=%s / %s %s 0 0\n' "$partition" "$filesystem" "$root_options" > "$root/etc/fstab"
+root_source=PARTLABEL=$partition
+if [[ $partition == userdata && $filesystem == ext4 ]]; then
+    read -r root_uuid < /proc/sys/kernel/random/uuid
+    public_ext4_uuid_valid "$root_uuid"
+    root_source=UUID=$root_uuid
+    root_options+=,x-systemd.growfs
+    read -r boot_uuid < /proc/sys/kernel/random/uuid
+    public_ext4_uuid_valid "$boot_uuid"
+    install -d "$root/usr/lib/senemos/shared-boot" "$root/boot/efi"
+    printf '%s\n' "$boot_uuid" > "$root/usr/lib/senemos/shared-boot/boot-filesystem.uuid"
+    install -Dm755 /builder/src/public/shared-mount-generator.sh \
+        "$root/usr/lib/systemd/system-generators/uke-shared-mount"
+fi
+printf '%s / %s %s 0 0\n' "$root_source" "$filesystem" "$root_options" > "$root/etc/fstab"
 cat /builder/configs/images/uke-persist.fstab >> "$root/etc/fstab"
 mkdir -p "$root/mnt/vendor/persist"
 chmod 700 "$root/mnt/vendor/persist"
@@ -539,12 +553,17 @@ if [[ $partition == userdata && $filesystem == ext4 ]]; then
     # shellcheck source=first-boot-policy.sh
     # shellcheck disable=SC1091
     source /builder/src/public/first-boot-policy.sh
-    public_first_boot_policy "$root" /job/artifacts/first-boot-policy.json
-    mkdir -p /job/fstab-generated/{normal,early,late}
-    SYSTEMD_FSTAB="$root/etc/fstab" SYSTEMD_PROC_CMDLINE='root=PARTLABEL=userdata rw' SYSTEMD_SYSFS_CHECK=0 SYSTEMD_IN_INITRD=0 \
-        /usr/lib/systemd/system-generators/systemd-fstab-generator /job/fstab-generated/normal /job/fstab-generated/early /job/fstab-generated/late
+    public_first_boot_policy "$root" /job/artifacts/first-boot-policy.json "$root_source"
+    for boot_partition in userdata linux; do
+        generated=/job/fstab-generated/$boot_partition
+        mkdir -p "$generated"/{normal,early,late}
+        SYSTEMD_FSTAB="$root/etc/fstab" SYSTEMD_PROC_CMDLINE="root=PARTLABEL=$boot_partition rw" SYSTEMD_SYSFS_CHECK=0 SYSTEMD_IN_INITRD=0 \
+            /usr/lib/systemd/system-generators/systemd-fstab-generator "$generated/normal" "$generated/early" "$generated/late"
+        grep -Fx "What=/dev/disk/by-uuid/$root_uuid" "$generated/normal/-.mount"
+        find "$generated" -type l -printf '%P -> %l\n' > "$generated/links"
+        grep -F 'systemd-growfs-root.service' "$generated/links" || die "Fedora fstab generator did not connect root growth for $boot_partition"
+    done
     find /job/fstab-generated -type l -printf '%P -> %l\n' > /job/artifacts/fstab-generated-links.txt
-    grep -F 'systemd-growfs-root.service' /job/artifacts/fstab-generated-links.txt || die 'Fedora fstab generator did not connect root growth'
 fi
 # The source initramfs grows only provisioned F2FS userdata before mounting it.
 find "$root/etc/ssh" -maxdepth 1 -type f -name 'ssh_host_*' -delete

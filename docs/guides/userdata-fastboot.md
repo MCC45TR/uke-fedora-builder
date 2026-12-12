@@ -123,6 +123,270 @@ the selected slot's boot and DTBO. The plan needs a matching stock Uke
 bootloader and vendor boot. Installation replaces Android userdata and super.
 Use the ZIP and matching checksum from the same Actions run.
 
+The Android + Fedora installer defaults to a separate `linux`
+root and an automatically reserved 4 MiB `uke_boot_state` partition.
+Choose only the Fedora size for this layout. Fedora keeps `/boot` in
+its ext4 root and uses a swap file. The existing Android `super` stays
+in place. Android retains the original `userdata` partition identity
+and at least 64 GiB of capacity. The clean installation requires a
+backup and prepares a fresh Android data filesystem.
+Enable the optional prompts to request a separate `/boot` for boot files,
+an ESP for EFI use, a fixed swap partition or a Fedora rescue partition.
+
+| GPT entry | Size and filesystem | Purpose |
+| --- | --- | --- |
+| `userdata` | At least 64 GiB, f2fs | Android data; the installer keeps its partition identity and recreates its data filesystem. |
+| `linux` | From 40 GiB and at least as large as the expanded Fedora image, ext4 | Fedora root and `/boot` in the default layout. |
+| `uke_boot_state` | 4 MiB, automatically allocated | Boot choice and shared-kernel update state. |
+| `linux_boot` | Optional, from 512 MiB, ext4 | Separate Fedora `/boot`. The ZIP supplies its filesystem image when this option is available. |
+| `linux_swap` | Optional, from 1 GiB | Fixed swap area. Fedora uses a swap file in the default layout. |
+| `esp` | Optional, 512 MiB to 4 GiB, FAT32 | EFI files when the ZIP supplies an ESP image. |
+| `fedora_rescue` | Optional, large enough for the ZIP's image | Separate Fedora rescue filesystem. |
+
+Extract the scripts alongside the trusted release ZIP and run `install.sh`
+on Linux or `install.ps1` on Windows. Select **Android + Fedora** and choose
+a local directory for the installation record and backups. The installer
+checks the installed Android build, prepares the selected layout and asks
+for approval before changing the partition table or erasing Android data.
+It prompts for the tablet's serial device during provisioning and for the
+tablet to return to bootloader Fastboot between profiles.
+
+Install Android Platform Tools and make the host `uke-recoveryctl`
+executable available on `PATH` or set `UKE_GPT_TOOL` to its path. The ZIP
+includes the 4 MiB state image generator. Linux also uses `jq`, `unzip`
+and `gzip`. Windows uses PowerShell, native Fastboot and the COM port.
+Its offline GPT planner uses WSL with the GNU shell tools, `jq`, `unzip`,
+`gzip` and `uke-recoveryctl` installed in the WSL distribution.
+The planner keeps its temporary sparse disk on the Linux cache filesystem
+and copies the finished plan and backup metadata to the chosen directory.
+
+Choose **Stok düzene dön** and point it at the saved `original-gpt`
+capture to restore the factory partition layout. Keep the entire record
+directory with the capture. The installer uses its saved Android boot
+backup to restore the original slot when available. A layout-only restore
+leaves the tablet in Fastboot for the Android boot image installation.
+
+Use `--preview` on Linux or `-Preview` on Windows if you only want to
+save the partition request for review.
+
+On Linux, a partition request can be prepared for review alongside verified
+GPT backups from the current and original layout. Use the host
+`uke-recoveryctl` build and the bundled state image generator.
+
+```sh
+bash src/image/prepare-fastboot-gpt.sh \
+    ./uke-recoveryctl bundled REQUEST_DIR CURRENT_GPT ORIGINAL_GPT \
+    FEDORA_ZIP NEW_BUNDLE_DIR
+```
+
+For stock restoration, pass a dash in place of `./boot-state-image`.
+The generated private directory contains the original bytes, replacement
+GPT ranges, confirmation phrase and an integrity manifest. Setup also
+contains the 4 MiB boot-state image. Preparation checks the replacement in
+a sparse PC image. A live installer still needs to bind the GPT backup
+to the connected tablet and verify its sector reads and writes.
+When both inputs come from Senemos serial capture, supply their capture
+directories. Preparation reimports the captures and checks their UFS
+identity before including it in `gpt-transaction.bin`. The transaction
+also contains the original, current and replacement GPT regions.
+
+The shared ZIP supports receiving a GPT capture from the dedicated
+Senemos provisioning profile. Start the profile from the trusted ZIP
+while the tablet is connected in bootloader Fastboot mode.
+
+```sh
+bash install.sh --boot-profile capture FEDORA_ZIP RELEASE_SHA256
+```
+
+```powershell
+.\install.ps1 -Archive .\FEDORA.zip -ReleaseSha256 RELEASE_SHA256 -BootProfile capture
+```
+
+Use `write` in place of `capture` when the reviewed GPT transaction is
+ready. Both commands load the selected profile into memory with
+`fastboot boot`. The write profile waits for the PC transaction and its
+explicit confirmation.
+
+The Linux client imports the capture
+through the host GPT parser. The PowerShell client checks and saves the
+same byte stream for import through `import-gpt-capture.sh`.
+
+```sh
+bash capture-gpt-serial.sh /dev/ttyACM0 ./uke-recoveryctl NEW_CAPTURE_DIR
+```
+
+```powershell
+.\capture-gpt.ps1 -Port COM5 -OutputPath .\capture.bin
+```
+
+The provision writer takes the reviewed bundle digest and asks for the
+exact destructive confirmation. Prepare the bundle from captures of
+the same Uke unit. Once the dedicated write profile is running, the
+client receives a digest-bound acknowledgement after the tablet verifies
+both GPT copies.
+
+```sh
+bash apply-gpt-serial.sh /dev/ttyACM0 BUNDLE_DIR REVIEWED_BUNDLE_SHA256
+```
+
+```powershell
+.\apply-gpt.ps1 -Port COM5 -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256
+```
+
+After the write, restart into the read-only provisioning profile and collect
+a new capture. Set the tablet back to bootloader Fastboot with the same
+device attached. Verify the new capture against the approved bundle.
+
+```sh
+bash apply-gpt-serial.sh --verify-readback NEW_CAPTURE_DIR/capture.bin BUNDLE_DIR REVIEWED_BUNDLE_SHA256
+```
+
+```powershell
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256
+```
+
+Verification checks both GPT copies and the UFS identity from the capture.
+Fastboot must report the enrolled Uke serial, an unlocked bootloader, an
+idle snapshot state, and the expected sizes of the selected partitions.
+Android + Fedora and stock restoration are preview choices in the current
+production manifest.
+
+The clean-install step erases the reviewed Android `userdata` partition
+after explicit backup confirmation. Android's first boot initializes the
+encrypted F2FS filesystem. The operation records the bootloader
+acknowledgement for the same Uke and slot.
+
+```sh
+bash apply-gpt-serial.sh --verify-readback POST_WRITE_CAPTURE BUNDLE_DIR REVIEWED_BUNDLE_SHA256 \
+    --clean-android NEW_ERASE_RECEIPT
+```
+
+```powershell
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256 -CleanAndroid .\erase.jsonl
+```
+
+A ZIP with a shared Android cohort also produces a payload plan inside
+the reviewed GPT bundle. It maps `userdata.img` to `linux`, verifies the
+generated boot-state image, and adds separate boot, EFI or rescue images
+only when their corresponding partitions were selected. A separately
+selected rescue partition requires `fedora_rescue.img` in the archive.
+A layout configured without a swap partition uses the Fedora swap file.
+
+After GPT readback, the same command can stage the selected images in a
+new local directory. This requires space for the selected ZIP files as
+stored, plus a local operating reserve. The Fedora root is named
+`linux.img` in the staging directory. The receipt records the verified
+file hashes and the remaining Android slot check.
+
+```sh
+bash apply-gpt-serial.sh --verify-readback NEW_CAPTURE_DIR/capture.bin BUNDLE_DIR REVIEWED_BUNDLE_SHA256 \
+    --stage-payloads FEDORA.zip NEW_STAGING_DIR
+```
+
+```powershell
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256 -StageArchive .\FEDORA.zip -StageDestination .\staged
+```
+
+The separate `stage-shared-payloads.sh` and
+`stage-shared-payloads.ps1` commands also support offline staging.
+The staged files remain subject to the GPT readback and installed
+Android cohort checks before flashing.
+
+The Android slot check reads the active slot's fixed boot companions and
+logical Android images from the read-only Senemos provisioning profile.
+Use the GPT capture that the PC has already verified and the Android
+inventory pinned by the release. The report binds the matching image
+prefixes to the slot, the UFS identity and the captured GPT.
+
+```sh
+bash capture-android-slot.sh /dev/ttyACM0 POST_WRITE_CAPTURE GPT_CAPTURE_SHA256 a \
+    shared-android-cohort.json COHORT_SHA256 NEW_SLOT_RECEIPT
+```
+
+```powershell
+.\capture-android-slot.ps1 -Port COM5 -GptCapture .\post-write.bin -GptSha256 GPT_CAPTURE_SHA256 -Slot a -AndroidCohort .\shared-android-cohort.json -CohortSha256 COHORT_SHA256 -OutputPath .\slot.json
+```
+
+For shared boot installation, use a new directory as the output and add
+`--backup-boot-chain` or `-BackupBootChain`. The PC saves the complete
+boot and AVB partitions after matching the installed Android image
+inventory. Keep the backup with the files for this device and slot.
+The shared boot transfer checks this backup, the reviewed partition
+layout and the staged ZIP. It writes the selected slot's boot image,
+then its root AVB metadata. The verified child AVB partition stays in
+place. To restore the previous boot and root AVB images while the
+reviewed split layout is still present, use the corresponding restore
+option with the same backup and a new transfer receipt.
+
+```sh
+bash apply-gpt-serial.sh --verify-readback POST_WRITE_CAPTURE BUNDLE_DIR REVIEWED_BUNDLE_SHA256 \
+    --write-shared-boot STAGED_DIR ANDROID_BOOT_BACKUP NEW_WRITE_RECEIPT
+bash apply-gpt-serial.sh --verify-readback POST_WRITE_CAPTURE BUNDLE_DIR REVIEWED_BUNDLE_SHA256 \
+    --restore-shared-boot ANDROID_BOOT_BACKUP NEW_RESTORE_RECEIPT
+```
+
+```powershell
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256 -WriteSharedBoot .\staged -AndroidBootBackup .\android-boot -BootReceipt .\write.jsonl
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256 -RestoreSharedBoot -AndroidBootBackup .\android-boot -BootReceipt .\restore.jsonl
+```
+
+After the boot transfer, start the read-only provisioning profile again
+for the same slot. Verify the shared boot, root AVB and unchanged child AVB
+on the tablet using the captured GPT and the completed transfer receipt.
+The verification produces a new receipt only when all three digests match.
+
+```sh
+bash verify-bootchain-serial.sh /dev/ttyACM0 POST_WRITE_CAPTURE GPT_CAPTURE_SHA256 \
+    TRANSFER_RECEIPT TRANSFER_RECEIPT_SHA256 NEW_READBACK_RECEIPT
+```
+
+```powershell
+.\verify-bootchain.ps1 -Port COM5 -GptCapture .\post-write.bin -GptSha256 GPT_CAPTURE_SHA256 -TransferReceipt .\write.jsonl -TransferSha256 TRANSFER_RECEIPT_SHA256 -OutputPath .\verified.json
+```
+
+The Fedora transfer can consume the verified staging directory after the
+GPT readback. It takes an exact `WRITE FEDORA` confirmation and creates a
+new local receipt. The bootloader must report the selected Fedora
+partitions as unslotted. The installer sends the 4 MiB boot-state image
+after the Fedora filesystem images.
+
+```sh
+bash apply-gpt-serial.sh --verify-readback POST_WRITE_CAPTURE BUNDLE_DIR REVIEWED_BUNDLE_SHA256 \
+    --write-fedora STAGED_DIRECTORY NEW_RECEIPT.jsonl
+```
+
+```powershell
+.\apply-gpt.ps1 -VerifyReadback .\post-write.bin -BundlePath .\bundle -ReviewedSha256 REVIEWED_BUNDLE_SHA256 -WriteFedora .\staged -WriteReceipt .\fedora-write.jsonl
+```
+
+Each successful entry in the receipt records the bootloader's transfer
+acknowledgement. A failed transfer stops the phase and retains the
+receipt. Device-byte verification and Android slot activation are
+separate checks.
+
+The setup sender requires the verified payload plan before GPT writes.
+After readback, the plan identifies the Android userdata recreation
+step and matching-slot boot images. The bootloader slot must contain the
+Android system associated with the verified AVB receipt before shared
+images can be applied.
+
+The workflow accepts `fastboot_shared_run` together with
+`fastboot_shared_receipt_sha256` to include the verified shared Senemos
+boot and Android AVB images. The corresponding Android system must be
+installed separately. Direct `fastboot update` continues to use the
+Fedora-only flash list.
+
+Use `fastboot_components_only` to prepare the Fedora root and matching
+rescue and provisioning inputs while Android signing is pending. Pass
+that completed run as `fastboot_components_run` when assembling the ZIP
+with the signed Android boot assets.
+
+If the Android signing workflow runs in another Uke repository, set
+`fastboot_shared_repository` to that repository and provide
+`UKE_ANDROID_ARTIFACT_READ_TOKEN` with Actions read access there. The
+same `fastboot_shared_run` and independent receipt digest apply. The
+assembler checks the Android boot images against the exact Fedora kernel.
+
 For affected unlocked Xiaomi Pad 7 firmware that chains `boot` in stock
 `vbmeta`, select `fastboot_boot_avb` in the workflow. The packager adds a
 96 MiB `boot` partition footer to `boot.img` and `rescue-boot.img` using

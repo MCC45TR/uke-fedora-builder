@@ -116,3 +116,14 @@ jq --arg fs "$filesystem" --arg raw "$(cut -d ' ' -f1 /job/root.raw.sha256)" --a
       | .cohort_validation.final_filesystem_hashes_verified = true' \
     /job/artifacts/manifest.json > /job/manifest.tmp
 mv /job/manifest.tmp /job/artifacts/manifest.json
+
+boot_uuid_file=/job/root/usr/lib/senemos/shared-boot/boot-filesystem.uuid
+if [[ -f $boot_uuid_file ]] && /job/ext4-labels supports-boot-context >/dev/null 2>&1; then
+    bash /builder/src/public/shared-boot-filesystem.sh \
+        /job/root /job/ext4-labels /job/artifacts/linux_boot.img
+    jq --arg uuid "$(<"$boot_uuid_file")" \
+        --arg sha "$(sha256sum /job/artifacts/linux_boot.img | cut -d ' ' -f 1)" \
+        '. + {optional_linux_boot:{uuid:$uuid,sparse_sha256:$sha,expanded_bytes:536870912}}' \
+        /job/artifacts/manifest.json > /job/manifest.tmp
+    mv /job/manifest.tmp /job/artifacts/manifest.json
+fi

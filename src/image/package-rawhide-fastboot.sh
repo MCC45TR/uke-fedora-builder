@@ -9,8 +9,11 @@ repo=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 release=$4 evr=$5 source=$6 channel=$7 desktop_profile=$8
 test_key=${9:-}
 [[ $# == 8 || -f $test_key ]]
-[[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ && $source =~ ^[0-9a-f]{40}$ ]]
-[[ $channel == stable || $channel == testing || $channel == unstable ]]
+[[ $source =~ ^[0-9a-f]{40}$ ]]
+# shellcheck source=../public/cohort.sh
+# shellcheck disable=SC1091
+source "$repo/src/public/cohort.sh"
+kernel_profile=$(cohort_fastboot_profile "$evr" "$release" "$channel")
 desktop_slug=$desktop_profile
 case $desktop_profile in
     kde) desktop_slug=kde-plasma; desktop_name='KDE Plasma' ;;
@@ -38,7 +41,8 @@ desktop_manifest=$work/desktop.json
 boots=$components/super-boots
 seed=$components/super-seed
 jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$channel" \
-    --arg release "$release" --arg evr "$evr" --arg source "$source" --arg builder "${DESKTOP_BUILDER:-}" --arg desktop "$desktop_profile" '
+    --arg release "$release" --arg evr "$evr" --arg source "$source" --arg builder "${DESKTOP_BUILDER:-}" --arg desktop "$desktop_profile" \
+    --arg kernel_profile "$kernel_profile" '
     .channel==$channel and .fedora_release=="rawhide" and .architecture=="aarch64" and
     .device=="uke" and .desktop==$desktop and (.default_shell|IN("bash","zsh","fish")) and .mode=="singleboot" and
     .partition=="userdata" and .filesystem=="ext4" and .root_raw_bytes==8589934592 and
@@ -50,10 +54,11 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
       .autologin_enabled==false else true end) and
     (if $desktop=="gnome" then .account_setup=="gnome-initial-setup" else true end) and
     .kernel_release==$release and (.rpm_version_release+.rpm_dist)==$evr and .kernel_source_commit==$source and
-    .kernel_profile=="normal" and .kernel_rpm_signature=="verified COPR signature" and
+    .kernel_profile==$kernel_profile and .kernel_rpm_signature=="verified COPR signature" and
     ($rescue[0] as $k | .kernel_release==$k.kernel_release and .kernel_source_commit==$k.kernel_source_commit and
         .payload_sha256==$k.payload_sha256 and .rpm_version_release==$k.rpm_version_release and .rpm_dist==$k.rpm_dist and
-        .kernel_repository==$k.kernel_repository and .kernel_key_fingerprint==$k.kernel_key_fingerprint and .kernel_rpm_signature==$k.kernel_rpm_signature)
+        .kernel_profile==$k.kernel_profile and .kernel_family==$k.kernel_family and .kernel_repository==$k.kernel_repository and
+        .kernel_key_fingerprint==$k.kernel_key_fingerprint and .kernel_rpm_signature==$k.kernel_rpm_signature)
 ' "$desktop_manifest" >/dev/null
 jq -e '
     .liblp_three_slot_readback and .independent_aosp_decode and .both_logical_payloads_byte_matched and
@@ -94,8 +99,65 @@ debugfs -R 'cat /etc/systemd/system/uke-swap-ready.service' "$work/userdata.raw"
     grep -Fx 'ExecStart=/usr/bin/uke-control swap apply'
 debugfs -R 'stat /usr/libexec/uke-control/super-swap/prepare.sh' "$work/userdata.raw" |
     grep -Eq 'Type: regular[[:space:]]+Mode:[[:space:]]+0755'
-debugfs -R 'cat /etc/fstab' "$work/userdata.raw" |
-    grep -Fx 'PARTLABEL=userdata / ext4 defaults,noatime,x-systemd.growfs 0 0'
+root_uuid=$(jq -er '
+    if .cohort_validation | has("root_filesystem_uuid") then
+        .cohort_validation.root_filesystem_uuid | select(type == "string" and length > 0)
+    else "" end
+' "$desktop_manifest")
+public_fastboot_verify_root "$work/userdata.raw" "$root_uuid"
+shared_input=false
+if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L $components/shared-boot ]]; then
+    [[ -n $root_uuid && -d $components/shared-boot && ! -L $components/shared-boot ]]
+    provision=$boots/provisioning-images
+    if [[ ! -d $provision || -L $provision || ! -f $provision/SHA256SUMS || -L $provision/SHA256SUMS ]]; then
+        printf 'The Android + Fedora ZIP requires both provisioning profiles from the matching signed kernel.\n' >&2
+        exit 1
+    fi
+    bash "$repo/src/image/stage-shared-fastboot.sh" "$components/shared-boot" \
+        "${UKE_SHARED_FASTBOOT_RECEIPT_SHA256:?Missing independent Android boot receipt digest}" "$release" "$work/vmlinuz" "$work"
+    shared_input=true
+    (
+        cd "$provision"
+        sha256sum provision-{capture,write}.{img,json} | cmp - SHA256SUMS
+    )
+    for role in capture write; do
+        file=provision-$role.img
+        record=provision-$role.json
+        [[ -f $provision/$file && ! -L $provision/$file && -f $provision/$record && ! -L $provision/$record ]]
+        [[ $(stat -c %s -- "$provision/$file") == 100663296 && $(stat -c %s -- "$provision/$record") -le 16384 ]]
+        jq -e --arg release "$release" --arg profile "$role" --arg sha256 "$(hash "$provision/$file")" '
+            .schema_version==1 and .release==$release and .profile==$profile and .sha256==$sha256 and .bytes==100663296
+        ' "$provision/$record" >/dev/null
+        ln -s "$provision/$file" "$work/$file"
+        install -m644 -- "$provision/$record" "$work/$record"
+    done
+fi
+if jq -e 'has("optional_linux_boot")' "$desktop_manifest" >/dev/null; then
+    linux_boot_uuid=$(jq -er .optional_linux_boot.uuid "$desktop_manifest")
+    public_ext4_uuid_valid "$linux_boot_uuid"
+    [[ $(hash "$desktop/linux_boot.img") == "$(jq -er .optional_linux_boot.sparse_sha256 "$desktop_manifest")" &&
+       $(jq -er .optional_linux_boot.expanded_bytes "$desktop_manifest") == 536870912 ]]
+    [[ $(debugfs -R 'cat /usr/lib/senemos/shared-boot/boot-filesystem.uuid' "$work/userdata.raw") == "$linux_boot_uuid" ]]
+    ln -s "$desktop/linux_boot.img" "$work/linux_boot.img"
+    simg2img "$work/linux_boot.img" "$work/linux_boot.raw"
+    [[ $(stat -c %s "$work/linux_boot.raw") == 536870912 &&
+       $(blkid -p -s LABEL -o value "$work/linux_boot.raw") == UKE_BOOT ]]
+    public_ext4_verify_root_uuid "$work/linux_boot.raw" "$linux_boot_uuid"
+    unlink "$work/linux_boot.raw"
+fi
+if [[ -n $root_uuid ]] &&
+   debugfs -R 'stat /usr/lib/systemd/system-generators/uke-shared-mount' "$work/userdata.raw" |
+       grep -E 'Type: regular[[:space:]]+Mode:[[:space:]]+0755' >/dev/null; then
+    truncate -s 512M "$work/esp.raw"
+    mkfs.fat -F 32 -S 4096 -s 1 -n UKE_ESP "$work/esp.raw"
+    img2simg "$work/esp.raw" "$work/esp.img"
+    simg2img "$work/esp.img" "$work/esp-readback.raw"
+    cmp "$work/esp.raw" "$work/esp-readback.raw"
+    [[ $(blkid -p -s VERSION -o value "$work/esp-readback.raw") == FAT32 &&
+       $(blkid -p -s LABEL -o value "$work/esp-readback.raw") == UKE_ESP ]]
+    unlink "$work/esp.raw"
+    unlink "$work/esp-readback.raw"
+fi
 debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.raw" |
     grep -Fx 'Requires=systemd-growfs-root.service'
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
@@ -113,11 +175,16 @@ else
     for file in boot.img rescue-boot.img; do ln -s "$boots/$file" "$work/$file"; done
 fi
 files=(boot.img dtbo.img rescue-boot.img super.img userdata.img)
+if [[ -e $work/linux_boot.img ]]; then files+=(linux_boot.img); fi
+if [[ -e $work/esp.img ]]; then files+=(esp.img); fi
+if [[ $shared_input == true ]]; then files+=(shared-boot.img shared-vbmeta.img shared-vbmeta_system.img); fi
+if [[ $shared_input == true ]]; then files+=(provision-capture.img provision-write.img); fi
 for file in "${files[@]}"; do
     stored=$(stat -Lc %s "$work/$file")
     case $file in
         super.img) expanded=4294967296;;
         userdata.img) expanded=8589934592;;
+        linux_boot.img|esp.img) expanded=536870912;;
         *) expanded=$stored;;
     esac
     jq -nc --arg file "$file" --arg hash "$(hash "$work/$file")" --argjson stored "$stored" --argjson expanded "$expanded" '
@@ -132,7 +199,9 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          super_layout:$super[0].layout,
          targets:["super","userdata","dtbo_active","boot_active"],required_current_slot:null,
          super_empty_sha256:$empty_sha256,super_empty_role:"Metadata only, parsed by fastboot and never a flash task",
-         installation:"fastboot update",installation_script:false,
+         installation:"fastboot update",installation_script:true,
+         installer_modes:{fedora_only:true,android_fedora:false,stock_restore:false},
+         installer_previews:{android_fedora:true,stock_restore:true},
          capacity_policy:"Grow to the measured physical userdata and super partitions during first boot",
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
@@ -141,6 +210,40 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end
 ' "$desktop_manifest" > "$work/manifest.json"
 cp "$profile/"{android-info,fastboot-info}.txt "$work/"
+installer_files=(install.sh install.ps1 android-backup-manifest.sh)
+backup_verifier_sha=$(hash "$profile/android-backup-manifest.sh")
+for file in install.sh install.ps1; do
+    grep -Fq "$backup_verifier_sha" "$profile/$file"
+done
+for file in "${installer_files[@]}"; do
+    install -m 0644 "$profile/$file" "$work/$file"
+done
+if [[ $shared_input == true ]]; then
+    installer_files+=(shared-android-cohort.json)
+    for script in install-shared-fastboot.ps1 capture-gpt.ps1 apply-gpt.ps1 stage-shared-payloads.ps1 capture-android-slot.ps1 verify-bootchain.ps1; do
+        install -m644 "$profile/$script" "$work/$script"
+        installer_files+=("$script")
+    done
+    for script in install-shared-fastboot.sh plan-host-gpt.sh make-boot-state-image.sh capture-gpt-serial.sh import-gpt-capture.sh prepare-fastboot-gpt.sh prepare-shared-payloads.sh stage-shared-payloads.sh apply-gpt-serial.sh capture-android-slot.sh verify-bootchain-serial.sh; do
+        install -m755 "$repo/src/image/$script" "$work/$script"
+        installer_files+=("$script")
+    done
+    jq --arg receipt_sha "$UKE_SHARED_FASTBOOT_RECEIPT_SHA256" '
+        . + {shared_install_assets:{receipt:"shared-android-cohort.json",receipt_sha256:$receipt_sha,
+             boot:"shared-boot.img",vbmeta:"shared-vbmeta.img",vbmeta_system:"shared-vbmeta_system.img",
+             fedora_root:"userdata.img"}}
+    ' "$work/manifest.json" > "$work/manifest.next.json"
+    mv "$work/manifest.next.json" "$work/manifest.json"
+fi
+if [[ $shared_input == true ]]; then
+    installer_files+=(provision-capture.json provision-write.json)
+    jq '
+        .shared_install_assets |= . + {provisioning:{
+            capture:{boot:"provision-capture.img",receipt:"provision-capture.json"},
+            write:{boot:"provision-write.img",receipt:"provision-write.json"}}}
+    ' "$work/manifest.json" > "$work/manifest.next.json"
+    mv "$work/manifest.next.json" "$work/manifest.json"
+fi
 cat > "$work/README.txt" <<TEXT
 Fedora Rawhide / $desktop_name / EXT4 singleboot
 Kernel $release (COPR ${channel} RPM $evr)
@@ -151,16 +254,33 @@ Uke with working, compatible vendor_boot and bootloader firmware is required.
 
 Use Android SDK Platform-Tools 37.0.1 and bootloader fastboot on the stock
 Xiaomi Pad 7 or POCO Pad X1 partition layout. This archive needs at least
-4 GiB in super and 8 GiB in userdata. Install with:
+4 GiB in super and checks userdata against the supported stock capacities.
+If the bootloader prefixes its partition size with whitespace, use the Uke
+Fastboot client that normalizes numeric getvar responses. Install with:
 
   fastboot update ./$archive
+
+For guided Fedora-only installation, extract install.sh on Linux or
+install.ps1 on Windows and provide the archive and its SHA-256 from the
+release receipt. The scripts also save Android + Fedora partition choices
+and stock restoration requests for PC-side review. A compatible PC partitioning
+tool is required to apply either plan.
+
+In the default Android + Fedora layout, choose only the size of the Linux root.
+The layout reserves 4 MiB for uke_boot_state automatically. Fedora keeps /boot
+in its Linux root and uses a swap file. A separate /boot, ESP, swap or Fedora
+rescue partition is optional.
+
+When connected through ADB, the installer can copy selected shared folders and
+verify the copy against the device's file names and SHA-256 hashes. Keep the
+private verification records with the backup.
 
 An optional .sig notice or a sparse AVB footer warning may appear in stock
 Fastboot. Check the Sending, Writing and Rebooting results for installation
 status. super_empty.img contains only the matching liblp layout for Fastboot
 to read. super.img contains the payload sent to the physical super partition.
 
-The archive writes super, userdata, and the active slot's DTBO and boot.
+Direct fastboot update writes super, userdata, and the active slot's DTBO and boot.
 It preserves partition sizes, the other slot's boot and DTBO, vendor_boot,
 vbmeta, and the device firmware.
 
@@ -191,16 +311,40 @@ bootloader. Keep the bootloader unlocked. Automatic kernel slot staging
 requires an updater that supports these AVB-wrapped boot images.
 TEXT
 fi
+if [[ $shared_input == true ]]; then
+    cat >> "$work/README.txt" <<'TEXT'
+
+This archive carries the separate shared Senemos boot and AVB images for
+Android + Fedora. The shared Android receipt identifies the Android system
+images that must already be installed. Extract the scripts and choose
+Android + Fedora in install.sh or install.ps1. The PC setup uses the host
+uke-recoveryctl tool and the included boot-state image generator. Windows
+uses WSL for offline GPT planning and native Fastboot and serial for tablet
+operations.
+The Fastboot update flash list still selects Fedora only.
+TEXT
+fi
+if [[ $shared_input == true ]]; then
+    cat >> "$work/README.txt" <<'TEXT'
+
+The PC installer can use provision-capture.img to read the device layout
+and provision-write.img to apply the reviewed layout. Their boot and
+verification files are included with the shared installation assets.
+On Linux use install.sh --boot-profile capture ZIP RELEASE_SHA256.
+On Windows use install.ps1 -Archive ZIP -ReleaseSha256 RELEASE_SHA256
+-BootProfile capture. Use the write profile when the GPT transaction is ready.
+TEXT
+fi
 (
     cd "$work"
-    sha256sum android-info.txt fastboot-info.txt manifest.json README.txt super_empty.img "${files[@]}" > SHA256SUMS
-    zip -q -1 "$output/$archive" android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}"
+    sha256sum android-info.txt fastboot-info.txt manifest.json README.txt super_empty.img "${files[@]}" "${installer_files[@]}" > SHA256SUMS
+    zip -q -1 "$output/$archive" android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${installer_files[@]}"
 )
 unzip -tq "$output/$archive"
 for file in android-info.txt fastboot-info.txt; do
     unzip -p "$output/$archive" "$file" | cmp - "$profile/$file"
 done
-printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" |
+printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${installer_files[@]}" |
     LC_ALL=C sort > "$work/expected-entries"
 unzip -Z -1 "$output/$archive" | LC_ALL=C sort | cmp - "$work/expected-entries"
 cp "$work/"{manifest.json,README.txt} "$output/"

@@ -5,6 +5,13 @@ repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 # shellcheck source=../src/public/cohort.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/cohort.sh"
+[[ $(cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable unstable) == unstable ]]
+[[ $(cohort_fastboot_profile 7.3.6-2.fc46 7.3.6-2 testing) == normal ]]
+[[ $(cohort_fastboot_profile 7.3.5-55.fc46 7.4.5-senemos stable) == normal ]]
+for channel in stable testing; do
+    if cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable "$channel"; then exit 1; fi
+done
+if cohort_fastboot_profile 7.3.8-30.fc46 7.3.8-31-unstable unstable; then exit 1; fi
 fixture=$(mktemp -d)
 trap 'rm -rf -- "$fixture"' EXIT
 c++ -std=c++20 -O2 -Wall -Wextra -Werror "$repo/src/boot/boot-image.cpp" -o "$fixture/codec"
@@ -177,6 +184,13 @@ cp "$fixture/packages.original" "$artifacts/installed-rpms.tsv"
 cat "$fixture/packages.original" >> "$artifacts/installed-rpms.tsv"; reject 'duplicate installed kernel packages'
 cp "$fixture/packages.original" "$artifacts/installed-rpms.tsv"
 printf 'PARTLABEL=linux / ext4 defaults 0 0\n' > "$root/etc/fstab"; reject 'wrong root selector'
+uuid=05c76449-4492-4909-a798-2e18367307c6
+printf 'UUID=%s / ext4 defaults,noatime,x-systemd.growfs 0 0\n' "$uuid" > "$root/etc/fstab"
+check | jq -e --arg uuid "$uuid" '.root_filesystem_uuid==$uuid'
+printf 'PARTLABEL=userdata / ext4 defaults 0 0\n' >> "$root/etc/fstab"
+reject 'multiple root entries with the correct UUID'
+printf 'UUID=00000000-0000-0000-0000-000000000000 / ext4 defaults,noatime,x-systemd.growfs 0 0\n' > "$root/etc/fstab"
+reject 'zero root UUID'
 printf 'PARTLABEL=userdata / ext4 defaults 0 0\n' > "$root/etc/fstab"
 printf wrong >> "$artifacts/boot.img"; reject 'changed selected boot'
 cp "$bundle/userdata.img" "$artifacts/boot.img"

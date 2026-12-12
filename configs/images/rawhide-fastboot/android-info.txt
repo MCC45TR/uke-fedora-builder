@@ -3,3 +3,4 @@ require is-userspace=no
 require slot-count=2
 require current-slot=a|b
 require snapshot-update-status=none
+require partition-size:userdata=0x73D7700000|0x73d7700000|0x00000073D7700000|0x00000073d7700000|0x37D7700000|0x37d7700000|0x00000037D7700000|0x00000037d7700000|0x1A767FB000|0x1a767fb000|0x0000001A767FB000|0x0000001a767fb000

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       fastboot_kernel_rpm:
-        description: Exact signed normal COPR kernel RPM EVR (leave empty for source checks only)
+        description: Exact signed COPR kernel RPM EVR (leave empty for source checks only)
         type: string
         default: ''
       fastboot_kernel_release:
@@ -35,14 +35,30 @@ on:
         description: Optional completed run with matching desktop and rescue artifacts
         type: string
         default: ''
+      fastboot_components_only:
+        description: Prepare the signed kernel's desktop and rescue inputs for a later shared ZIP run
+        type: boolean
+        default: false
       fastboot_boot_avb:
         description: Add boot AVB footers for affected unlocked Pad 7 firmware
         type: boolean
         default: false
+      fastboot_shared_run:
+        description: Optional run containing the verified Android shared boot artifact
+        type: string
+        default: ''
+      fastboot_shared_repository:
+        description: Repository containing the Android artifact, when produced outside this repository
+        type: string
+        default: ''
+      fastboot_shared_receipt_sha256:
+        description: Independent SHA-256 of that artifact's axion-cohort.json
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
-  group: image-source-contracts-${{ github.ref }}-${{ inputs.fastboot_kernel_rpm }}-${{ inputs.fastboot_channel }}-${{ inputs.fastboot_desktop }}-${{ inputs.fastboot_boot_avb }}
+  group: image-source-contracts-${{ github.ref }}-${{ inputs.fastboot_kernel_rpm }}-${{ inputs.fastboot_channel }}-${{ inputs.fastboot_desktop }}-${{ inputs.fastboot_boot_avb }}-${{ inputs.fastboot_shared_repository }}-${{ inputs.fastboot_shared_run }}-${{ inputs.fastboot_components_only }}
   cancel-in-progress: false
 jobs:
   source:
@@ -68,6 +84,7 @@ jobs:
           for script in src/public/*.sh packaging/rpm/image-tools/*.sh; do bash -n "$script"; done
           shellcheck --exclude=SC2015 src/public/*.sh packaging/rpm/image-tools/*.sh tests/public-build-contract.sh tests/public-channel-contract.sh
           bash tests/public-build-contract.sh
+          bash tests/shared-fastboot-assets.sh
           bash tests/public-root-packages.sh
           shellcheck src/image/add-fastboot-vendor-boot.sh tests/fastboot-vendor-boot-packaging.sh
           bash tests/fastboot-vendor-boot-packaging.sh
@@ -81,6 +98,10 @@ jobs:
           "$tools/fastboot" --version
           PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh
           PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh --vendor-boot
+          bash tests/fastboot-installer-request.sh
+          bash tests/fastboot-installer-backup.sh
+          bash tests/android-slot-capture.sh
+          PATH="$tools:$PATH" bash tests/gpt-readback.sh
           shellcheck tests/distribution-routing.sh
           bash tests/distribution-routing.sh
           shellcheck src/ubuntu/configure-root.sh tests/ubuntu-root-contract.sh
@@ -136,21 +157,22 @@ jobs:
         shell: bash
         run: |
           set -Eeuo pipefail
-          [[ $(uname -m) == aarch64 && $IMAGE_EVR =~ ^7[.]3[.][56]-[1-9][0-9]*[.]fc46$ &&
-             $IMAGE_SOURCE =~ ^[0-9a-f]{40}$ && -n $IMAGE_RELEASE ]]
+          [[ $(uname -m) == aarch64 && $IMAGE_SOURCE =~ ^[0-9a-f]{40}$ ]]
+          source src/public/cohort.sh
+          kernel_profile=$(cohort_fastboot_profile "$IMAGE_EVR" "$IMAGE_RELEASE" "$IMAGE_CHANNEL")
           [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends jq zstd
           output="$RUNNER_TEMP/rawhide-fastboot-desktop-build"
           bash scripts/build-image.sh --release rawhide --mode singleboot --filesystem ext4 \
-            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile normal --kernel-rpm "$IMAGE_EVR" \
+            --desktop "$IMAGE_DESKTOP" --shell "$IMAGE_SHELL" --channel "$IMAGE_CHANNEL" --kernel-profile "$kernel_profile" --kernel-rpm "$IMAGE_EVR" \
             --linux-size 8192 --jobs 2 --out "$output" --yes
           mapfile -t manifests < <(find "$output" -mindepth 3 -maxdepth 3 -path '*/artifacts/manifest.json')
           [[ ${#manifests[@]} == 1 ]]
           artifacts=${manifests[0]%/manifest.json}
-          jq -e --arg release "$IMAGE_RELEASE" --arg source "$IMAGE_SOURCE" --arg evr "$IMAGE_EVR" --arg desktop "$IMAGE_DESKTOP" '
+          jq -e --arg release "$IMAGE_RELEASE" --arg source "$IMAGE_SOURCE" --arg evr "$IMAGE_EVR" --arg desktop "$IMAGE_DESKTOP" --arg profile "$kernel_profile" '
             .desktop==$desktop and .kernel_release==$release and
-            .kernel_source_commit==$source and (.rpm_version_release+.rpm_dist)==$evr
+            .kernel_profile==$profile and .kernel_source_commit==$source and (.rpm_version_release+.rpm_dist)==$evr
           ' "$artifacts/manifest.json" >/dev/null
           awk -F '\t' '
             $1 ~ /^uke-pipewire-/ {bad=1}
@@ -160,8 +182,10 @@ jobs:
           ' "$artifacts/installed-rpms.tsv"
           payload="$RUNNER_TEMP/rawhide-fastboot-desktop"
           mkdir "$payload"
-          mv "$artifacts/"{manifest.json,userdata.img,dtbo.img,dtbo-source-cohort.json,installed-rpms.tsv} "$payload/"
-          (cd "$payload"; sha256sum manifest.json userdata.img dtbo.img dtbo-source-cohort.json installed-rpms.tsv > SHA256SUMS)
+          files=(manifest.json userdata.img dtbo.img dtbo-source-cohort.json installed-rpms.tsv)
+          if jq -e 'has("optional_linux_boot")' "$artifacts/manifest.json" >/dev/null; then files+=(linux_boot.img); fi
+          mv "${files[@]/#/$artifacts/}" "$payload/"
+          (cd "$payload"; sha256sum "${files[@]}" > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: rawhide-fastboot-desktop
@@ -195,14 +219,16 @@ jobs:
         run: |
           set -Eeuo pipefail
           [[ $(uname -m) == aarch64 ]]
+          source src/public/cohort.sh
+          kernel_profile=$(cohort_fastboot_profile "$IMAGE_EVR" "$IMAGE_RELEASE" "$IMAGE_CHANNEL")
           image=$(jq -er '.fedora_targets.rawhide.images.aarch64' configs/build-rules.json)
           [[ $image =~ ^registry[.]fedoraproject[.]org/fedora@sha256:[a-f0-9]{64}$ ]]
           job="$RUNNER_TEMP/uke-rescue-job"
           cache="$RUNNER_TEMP/uke-rescue-cache"
           mkdir -m700 "$job" "$cache"
           (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 24*1024*1024 ))
-          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" '
-            {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
+          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" --arg profile "$kernel_profile" '
+            {channel:$channel,fedora_release:"rawhide",kernel_profile:$profile,kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
           ' > "$job/request.json"
           docker run --rm --cpus=2 --memory=3g --pids-limit=512 \
             --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
@@ -233,7 +259,7 @@ jobs:
   fastboot:
     if: >-
       !cancelled() && github.event_name == 'workflow_dispatch' && inputs.fastboot_kernel_rpm != '' &&
-      needs.source.result == 'success' &&
+      !inputs.fastboot_components_only && needs.source.result == 'success' &&
       (inputs.fastboot_components_run != '' ||
        (needs.fastboot-desktop.result == 'success' && needs.fastboot-rescue.result == 'success'))
     needs: [source, fastboot-desktop, fastboot-rescue]
@@ -281,9 +307,42 @@ jobs:
           github-token: ${{ inputs.fastboot_components_run != '' && github.token || '' }}
           run-id: ${{ inputs.fastboot_components_run || github.run_id }}
           path: ${{ runner.temp }}/fastboot-rescue
-      - name: Assemble the singleboot fastboot ZIP
+      - name: Verify shared Android input selection
+        id: android-origin
+        env:
+          SHARED_RUN: ${{ inputs.fastboot_shared_run }}
+          SHARED_PIN: ${{ inputs.fastboot_shared_receipt_sha256 }}
+          SHARED_REPOSITORY: ${{ inputs.fastboot_shared_repository }}
+          ANDROID_ARTIFACT_TOKEN_AVAILABLE: ${{ secrets.UKE_ANDROID_ARTIFACT_READ_TOKEN != '' }}
+        shell: bash
+        run: |
+          if [[ -z $SHARED_RUN && -z $SHARED_PIN && -z $SHARED_REPOSITORY ]]; then exit 0; fi
+          [[ $SHARED_RUN =~ ^[1-9][0-9]{0,13}$ && $SHARED_PIN =~ ^[0-9a-f]{64}$ ]]
+          repository=${SHARED_REPOSITORY:-$GITHUB_REPOSITORY}
+          [[ $repository =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]]
+          owner=${repository%%/*}
+          [[ ${owner,,} == "${GITHUB_REPOSITORY_OWNER,,}" ]]
+          external=false
+          if [[ ${repository,,} != "${GITHUB_REPOSITORY,,}" ]]; then
+            external=true
+            if [[ $ANDROID_ARTIFACT_TOKEN_AVAILABLE != true ]]; then
+              printf 'Configure UKE_ANDROID_ARTIFACT_READ_TOKEN with Actions read access to the producer repository.\n' >&2
+              exit 1
+            fi
+          fi
+          printf 'repository=%s\nexternal=%s\n' "$repository" "$external" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: ${{ inputs.fastboot_shared_run != '' }}
+        with:
+          name: android-shared-fastboot
+          github-token: ${{ steps.android-origin.outputs.external == 'true' && secrets.UKE_ANDROID_ARTIFACT_READ_TOKEN || github.token }}
+          repository: ${{ steps.android-origin.outputs.repository }}
+          run-id: ${{ inputs.fastboot_shared_run }}
+          path: ${{ runner.temp }}/fastboot-rescue/shared-boot
+      - name: Assemble the Fedora Fastboot ZIP
         id: package
         env:
+          SHARED_PIN: ${{ inputs.fastboot_shared_receipt_sha256 }}
           IMAGE_RELEASE: ${{ inputs.fastboot_kernel_release }}
           IMAGE_EVR: ${{ inputs.fastboot_kernel_rpm }}
           IMAGE_SOURCE: ${{ inputs.fastboot_kernel_source }}
@@ -307,15 +366,19 @@ jobs:
             avb_args=(/export/avb-test-key.pem)
           fi
           [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
+          shared_args=()
+          if [[ -n $SHARED_PIN ]]; then
+            shared_args=(--env "UKE_SHARED_FASTBOOT_RECEIPT_SHA256=$SHARED_PIN")
+          fi
           jq -e --arg shell "$IMAGE_SHELL" '.default_shell==$shell' \
             "$RUNNER_TEMP/fastboot-desktop/manifest.json" >/dev/null
-          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER \
+          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER "${shared_args[@]}" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-desktop,target=/desktop,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-rescue,target=/components,readonly" \
             --mount "type=bind,source=$export_dir,target=/export" \
             "$image" bash -Eeuo pipefail -c '
-              packages=(android-tools e2fsprogs jq zip unzip socat diffutils findutils grep tzdata)
+              packages=(android-tools e2fsprogs dosfstools util-linux jq zip unzip socat diffutils findutils grep tzdata)
               if (( $# == 6 )); then packages+=(openssl); fi
               dnf5 -y --setopt=install_weak_deps=False install "${packages[@]}"
               if (( $# == 6 )); then bash /builder/tests/fastboot-boot-avb.sh "${6}"; fi

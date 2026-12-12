@@ -36,6 +36,9 @@ while receive_length; do
             }
             send_packet "OKAY$value";;
         set_active:a|set_active:b) send_packet OKAY;;
+        erase:userdata)
+            [[ -f $work/erase-userdata ]]
+            send_packet OKAY;;
         download:*)
             size=${command#download:}
             [[ $size =~ ^[0-9a-f]{8}$ ]] && ((16#$size <= max_download))
