@@ -1,0 +1,7 @@
+; Only the kernel may load the five verified native Uke firmware aliases.
+(type vendor_uke_native_firmware_file)
+(roletype object_r vendor_uke_native_firmware_file)
+(typeattributeset file_type (vendor_uke_native_firmware_file))
+(typeattributeset vendor_file_type (vendor_uke_native_firmware_file))
+(allow kernel_202504 vendor_uke_native_firmware_file (file (getattr open read)))
+(allow kernel_202504 vendor_uke_native_firmware_file (system (firmware_load)))

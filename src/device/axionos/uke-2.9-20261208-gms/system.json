@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "profile_id": "axionos-2.9-20261208-gms-uke",
+  "fastboot_sha256": "2a521ffc838593889fc4eaa46e4e8a13a17d99402d60461dd308b06006cc116a",
+  "filesystem_epoch": 1230768000,
+  "stock_system": {
+    "image_bytes": 790134784,
+    "image_sha256": "e2f5140f1826a587547b28394c070473b0f997f320179ffd061e4a6479fa69d5",
+    "init_sha256": "4cad4622a62bc277145c9ec0f770586d00c4c01dd8af5f0fe9c9036a8951ea09",
+    "verity_root": "d611d0410b0b45ff2da4c26d2b0c406fd6a6061752d57f9f1e3e3c561d4163f8",
+    "child_sha256": "599addde0f0edd5b42a998094780975201443e8b63c6f580129620985ec624be"
+  },
+  "init_source_sha256": "28ad516df5c00008b9035b9c738d06b896f4e4bedb7392627c8602abc906ad67",
+  "platform_manifest_sha256": "f76ba83dbc9c235c81c9c75e9d40ebb1707246dca6756889d18c4fb4b46597b0"
+}

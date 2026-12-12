@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "profile_id": "axionos-2.9-20261208-gms-uke",
+  "fastboot_sha256": "2a521ffc838593889fc4eaa46e4e8a13a17d99402d60461dd308b06006cc116a",
+  "vendor_dlkm": {
+    "sha256": "c3c871abb5a0a2d874625ba302593d9deb3068ef99fb3fae9bda0b8980bfaaba",
+    "bytes": 87916544,
+    "filesystem_bytes": 86446080,
+    "stock_modules": 416,
+    "modules": [
+      "i2c-qcom-geni",
+      "ktz8866",
+      "spi-geni-qcom",
+      "dispcc-sm8550",
+      "gpucc-cliffs",
+      "llcc-qcom",
+      "ubwc_config",
+      "ocmem",
+      "gpu-sched",
+      "drm_exec",
+      "drm_gpuvm",
+      "mdt_loader",
+      "drm_dp_aux_bus",
+      "cec",
+      "drm_display_helper",
+      "msm",
+      "panel-xiaomi-o82",
+      "nt36532-uke-touch",
+      "hid-nanosic-uke"
+    ]
+  },
+  "system_dlkm": {
+    "sha256": "02fe612c7b7d14933ef5bde29ef86ba1a9110dd4c6b4685cbc82a5b1390d3077",
+    "bytes": 10301440,
+    "filesystem_bytes": 10059776,
+    "stock_modules": 60,
+    "modules": [
+      "kpp",
+      "ecc",
+      "ecdh_generic",
+      "rfkill",
+      "bluetooth",
+      "btbcm",
+      "btqca",
+      "hci_uart",
+      "rfcomm",
+      "hidp"
+    ]
+  }
+}

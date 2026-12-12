@@ -1,0 +1,149 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: MIT
+# Build the native Qualcomm TEE policy for the pinned AxionOS mount tree.
+set -Eeuo pipefail
+export LC_ALL=C
+umask 077
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+source "$here/select-uke-profile.sh"
+firmware_readback=false
+if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
+    firmware_readback=true
+    set -- "${@:1:4}"
+fi
+if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
+    printf 'Usage: %s [--gms] AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback]]\n' "${0##*/}" >&2
+    exit 64
+fi
+native_zap=
+if (( $# == 4 )); then
+    [[ -f $4 && ! -L $4 ]] || {
+        printf 'The admitted ZAP must be a regular file\n' >&2
+        exit 1
+    }
+    native_zap=$(realpath -e -- "$4")
+fi
+stock=$(realpath -e -- "$1")
+output=$(realpath -m -- "$2")
+[[ -d $stock && ! -e $output && ! -L $output ]]
+lock=$profile/qtee-policy-lock.json
+work=$(mktemp -d -- "${output%/*}/.axion-uke-policy.XXXXXXXX")
+trap 'find "$work" -depth -delete' EXIT
+
+version=$(jq -er '.policy_version' "$lock")
+mapping=$(jq -er '.mapping_version' "$lock")
+ota=$(jq -er "$identity" "$lock")
+[[ $ota == "$(jq -er "$identity" "$profile/qtee-lock.json")" ]]
+jq -er '.stock_files | to_entries[] | [.key,.value] | @tsv' "$lock" > "$work/inputs"
+while IFS=$'\t' read -r path digest; do
+    [[ -f $stock/$path && $(realpath -e -- "$stock/$path") == "$stock/$path" ]]
+    if ! printf '%s  %s\n' "$digest" "$stock/$path" | sha256sum --check --strict --status; then
+        printf 'AxionOS policy input mismatch for %s\n' "$path" >&2
+        exit 1
+    fi
+done < "$work/inputs"
+
+platform=system/etc/selinux
+vendor=vendor/etc
+odm=odm/etc/selinux
+for file in plat_sepolicy_vers.txt genfs_labels_version.txt; do
+    [[ $(<"$stock/$vendor/selinux/$file") == "$mapping" ]]
+done
+binary_version=$(od -An -tu4 -j16 -N4 "$stock/$odm/precompiled_sepolicy")
+[[ ${binary_version// /} == "$version" ]]
+cmp "$stock/$platform/plat_sepolicy_and_mapping.sha256" \
+    "$stock/$odm/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256"
+for partition in system_ext product; do
+    name=${partition}_sepolicy_and_mapping.sha256
+    cmp "$stock/$partition/etc/selinux/$name" "$stock/$odm/precompiled_sepolicy.$name"
+done
+
+if (( ${#profile_args[@]} )); then
+    # The signed transport waits on this property before opening KeyMint.
+    grep -Eq '^vendor[.]sys[.]listeners[.]registered[[:space:]]+u:object_r:vendor_tee_listener_prop:s0$' \
+        "$stock/$vendor/selinux/vendor_property_contexts"
+    cil=$stock/$vendor/selinux/vendor_sepolicy.cil
+    grep -Fxq '(allow tee_202504 vendor_tee_listener_prop (property_service (set)))' "$cil"
+    for service in vendor_hal_keymint_qti vendor_hal_gatekeeper_qti; do
+        grep -Fxq "(allow $service vendor_tee_listener_prop (file (read getattr map open)))" "$cil"
+    done
+fi
+
+result=$work/result
+mkdir -p "$result/$vendor/selinux" "$result/$odm"
+firmware_files=()
+if [[ -n $native_zap ]]; then
+    firmware_lock=$profile/native-firmware-lock.json
+    jq -er --arg ota "$ota" '
+        select(.schema_version == 1 and .ota_sha256 == $ota and (.files | length == 5)) |
+        .files[] | [.source, .target, .bytes, .sha256] | @tsv
+    ' "$firmware_lock" > "$work/firmware-inputs"
+    while IFS=$'\t' read -r source target bytes digest; do
+        [[ $target =~ ^qcom/(gen71100_(gmu\.bin|sqe\.fw|zap\.mbn)|uke/touch/(csot|tm)/normal\.bin)$ &&
+            $bytes =~ ^[1-9][0-9]*$ && $digest =~ ^[a-f0-9]{64}$ ]]
+        if [[ $target == qcom/gen71100_zap.mbn ]]; then
+            [[ $source == admitted-zap ]]
+            input=$native_zap
+        else
+            [[ $source =~ ^(vendor|odm)/firmware/[a-z0-9_]+\.[a-z0-9]+$ ]]
+            input=$stock/$source
+            [[ -f $input && $(realpath -e -- "$input") == "$input" ]]
+        fi
+        destination=vendor/firmware/uke-native/$target
+        [[ ! -e $result/$destination ]]
+        mkdir -p -- "$result/${destination%/*}"
+        install -m 0644 -- "$input" "$result/$destination"
+        if [[ $(stat -c %s -- "$result/$destination") != "$bytes" ]] ||
+            ! printf '%s  %s\n' "$digest" "$result/$destination" | sha256sum --check --strict --status; then
+            printf 'AxionOS native firmware input mismatch for %s\n' "$target" >&2
+            exit 1
+        fi
+        firmware_files+=("$destination")
+    done < "$work/firmware-inputs"
+    [[ ${#firmware_files[@]} == 5 ]]
+fi
+{
+    cat "$stock/$vendor/selinux/vendor_sepolicy.cil"
+    printf '\n'
+    cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$here/uke-2.9-20261123/qtee-gatekeeper.cil"
+    if [[ -n $native_zap ]]; then
+        printf '\n'
+        cat "$profile/native-firmware.cil"
+        if "$firmware_readback"; then
+            cat "$profile/firmware-path-reader.cil"
+        fi
+    fi
+} > "$result/$vendor/selinux/vendor_sepolicy.cil"
+{
+    cat "$stock/$vendor/selinux/vendor_file_contexts"
+    # The pinned policy already grants the QTI services access to tee_device.
+    printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
+    for file in "${firmware_files[@]}"; do
+        printf '^/%s$ -- u:object_r:vendor_uke_native_firmware_file:s0\n' "${file//./[.]}"
+    done
+} > "$result/$vendor/selinux/vendor_file_contexts"
+{
+    cat "$stock/$vendor/ueventd.rc"
+    printf '\n# The Linux TEE normal-client slots are 0 through 15.\n'
+    for ((index = 0; index < 16; index++)); do
+        printf '/dev/tee%d 0660 root system\n' "$index"
+    done
+} > "$result/$vendor/ueventd.rc"
+
+# Android init selects the matching precompiled ODM policy on this release.
+# Keep the stock platform checksums and compile the amended policy with neverallow checks.
+secilc -m -M true -G -c "$version" -o "$result/$odm/precompiled_sepolicy" -f /dev/null \
+    "$stock/$platform/plat_sepolicy.cil" "$stock/$platform/mapping/$mapping.cil" \
+    "$stock/system_ext/etc/selinux/system_ext_sepolicy.cil" \
+    "$stock/system_ext/etc/selinux/mapping/$mapping.cil" \
+    "$stock/product/etc/selinux/product_sepolicy.cil" \
+    "$stock/product/etc/selinux/mapping/$mapping.cil" \
+    "$stock/$vendor/selinux/plat_pub_versioned.cil" "$result/$vendor/selinux/vendor_sepolicy.cil" \
+    "$stock/$odm/odm_sepolicy.cil" "$stock/$platform/plat_sepolicy_genfs_$mapping.cil"
+chmod 0644 "$result/$vendor/ueventd.rc" "$result/$vendor/selinux/"* "$result/$odm/precompiled_sepolicy"
+(
+    cd "$result"
+    sha256sum "$odm/precompiled_sepolicy" "$vendor/selinux/"* "$vendor/ueventd.rc" "${firmware_files[@]}" > SHA256SUMS
+)
+mv -T --no-clobber "$result" "$output"
+[[ ! -e $result ]]
