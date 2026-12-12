@@ -455,9 +455,13 @@ jobs:
       - name: Verify the downloadable bytes match the fastboot ZIP
         env:
           ARTIFACT_DIGEST: ${{ steps.download.outputs.artifact-digest }}
+          ARTIFACT_URL: ${{ steps.download.outputs.artifact-url }}
           ARCHIVE: ${{ steps.package.outputs.file }}
         run: |
           cd "$RUNNER_TEMP/rawhide-fastboot"
           expected=$(awk -v archive="$ARCHIVE" '$2 == archive {print $1}' SHA256SUMS)
           [[ $expected =~ ^[0-9a-f]{64}$ && $ARTIFACT_DIGEST == "$expected" ]]
+          artifact_path="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts/"
+          [[ $ARTIFACT_URL == "$artifact_path"* && ${ARTIFACT_URL#"$artifact_path"} =~ ^[1-9][0-9]*$ ]]
+          printf '[Download %s](%s)\n\n' "$ARCHIVE" "$ARTIFACT_URL" >> "$GITHUB_STEP_SUMMARY"
           printf 'Fastboot ZIP SHA-256 `%s`.\n' "$expected" >> "$GITHUB_STEP_SUMMARY"

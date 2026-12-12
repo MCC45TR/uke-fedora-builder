@@ -115,6 +115,7 @@ with the exact signed COPR kernel RPM, its reported kernel release and source
 commit. Select Testing, Stable or Unstable and choose KDE Plasma or GNOME.
 Cutefish uses Unstable. The resulting ZIP is named
 `fedora-rawhide-uke-<desktop>-<DDMMYY>-<HHMM>.zip` in Europe/Istanbul time.
+The Actions summary links directly to the ZIP and shows its verified SHA-256.
 
 The public ZIP contains `boot.img`, `dtbo.img`, `super.img`,
 `super_empty.img`, `userdata.img`, a separate `rescue-boot.img` and the
