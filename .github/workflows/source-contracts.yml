@@ -44,7 +44,7 @@ on:
         type: boolean
         default: false
       fastboot_shared_run:
-        description: Optional run containing the verified Android shared boot artifact
+        description: Android artifact run ID or release:ID with the signed handoff files
         type: string
         default: ''
       fastboot_shared_repository:
@@ -89,7 +89,7 @@ jobs:
           shellcheck --exclude=SC2015 src/public/*.sh packaging/rpm/image-tools/*.sh tests/public-build-contract.sh tests/public-channel-contract.sh
           bash tests/public-build-contract.sh
           bash tests/shared-fastboot-assets.sh
-          shellcheck src/image/export-axion-gms-fastboot.sh
+          shellcheck src/image/export-axion-gms-fastboot.sh src/image/download-shared-android-release.sh
           bash tests/gms-module-pair.sh
           bash tests/public-root-packages.sh
           shellcheck src/image/add-fastboot-vendor-boot.sh tests/fastboot-vendor-boot-packaging.sh
@@ -328,28 +328,47 @@ jobs:
         shell: bash
         run: |
           if [[ -z $SHARED_RUN && -z $SHARED_PIN && -z $SHARED_REPOSITORY ]]; then exit 0; fi
-          [[ $SHARED_RUN =~ ^[1-9][0-9]{0,13}$ && $SHARED_PIN =~ ^[0-9a-f]{64}$ ]]
+          [[ $SHARED_PIN =~ ^[0-9a-f]{64}$ ]]
+          if [[ $SHARED_RUN =~ ^release:([1-9][0-9]{0,13})$ ]]; then
+            kind=release
+            id=${BASH_REMATCH[1]}
+          else
+            [[ $SHARED_RUN =~ ^[1-9][0-9]{0,13}$ ]]
+            kind=actions
+            id=$SHARED_RUN
+          fi
           repository=${SHARED_REPOSITORY:-$GITHUB_REPOSITORY}
-          [[ $repository =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ ]]
+          [[ $repository =~ ^[A-Za-z0-9-]+/[A-Za-z0-9_.-]+$ && ${repository#*/} != . && ${repository#*/} != .. ]]
           owner=${repository%%/*}
           [[ ${owner,,} == "${GITHUB_REPOSITORY_OWNER,,}" ]]
           external=false
           if [[ ${repository,,} != "${GITHUB_REPOSITORY,,}" ]]; then
             external=true
             if [[ $ANDROID_ARTIFACT_TOKEN_AVAILABLE != true ]]; then
-              printf 'Configure UKE_ANDROID_ARTIFACT_READ_TOKEN with Actions read access to the producer repository.\n' >&2
+              printf 'Configure UKE_ANDROID_ARTIFACT_READ_TOKEN with read access to the selected producer artifact or release.\n' >&2
               exit 1
             fi
           fi
-          printf 'repository=%s\nexternal=%s\n' "$repository" "$external" >> "$GITHUB_OUTPUT"
+          printf 'repository=%s\nexternal=%s\nkind=%s\nid=%s\n' "$repository" "$external" "$kind" "$id" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        if: ${{ inputs.fastboot_shared_run != '' }}
+        if: ${{ steps.android-origin.outputs.kind == 'actions' }}
         with:
           name: android-shared-fastboot
           github-token: ${{ steps.android-origin.outputs.external == 'true' && secrets.UKE_ANDROID_ARTIFACT_READ_TOKEN || github.token }}
           repository: ${{ steps.android-origin.outputs.repository }}
-          run-id: ${{ inputs.fastboot_shared_run }}
+          run-id: ${{ steps.android-origin.outputs.id }}
           path: ${{ runner.temp }}/fastboot-rescue/shared-boot
+      - name: Download signed Android release assets
+        if: ${{ steps.android-origin.outputs.kind == 'release' }}
+        env:
+          GH_TOKEN: ${{ steps.android-origin.outputs.external == 'true' && secrets.UKE_ANDROID_ARTIFACT_READ_TOKEN || github.token }}
+          SHARED_REPOSITORY: ${{ steps.android-origin.outputs.repository }}
+          SHARED_RELEASE: ${{ steps.android-origin.outputs.id }}
+          SHARED_PIN: ${{ inputs.fastboot_shared_receipt_sha256 }}
+        shell: bash
+        run: |
+          bash src/image/download-shared-android-release.sh "$SHARED_REPOSITORY" "$SHARED_RELEASE" "$SHARED_PIN" \
+            "$RUNNER_TEMP/fastboot-rescue/shared-boot"
       - name: Assemble the Fedora Fastboot ZIP
         id: package
         env:
