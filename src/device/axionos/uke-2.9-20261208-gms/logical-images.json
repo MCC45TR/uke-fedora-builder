@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "filesystem_epoch": 1230768000,
+  "stock_usb_udc": "a600000.dwc3",
+  "usb_udc": "a600000.ssusb",
+  "stock_vendor_fstab_sha256": "2714faf42e1ab680144ed8518fdd96d8a74f1a131baba42f2a42fd294d9daa06",
+  "stock_system": {
+    "image_bytes": 790134784,
+    "image_sha256": "e2f5140f1826a587547b28394c070473b0f997f320179ffd061e4a6479fa69d5",
+    "init_sha256": "4cad4622a62bc277145c9ec0f770586d00c4c01dd8af5f0fe9c9036a8951ea09",
+    "verity_root": "d611d0410b0b45ff2da4c26d2b0c406fd6a6061752d57f9f1e3e3c561d4163f8",
+    "child_sha256": "599addde0f0edd5b42a998094780975201443e8b63c6f580129620985ec624be"
+  },
+  "platform_file_contexts_sha256": "24b3d7e47bb1d7ae083f529e6e6812d4f6d42390505fb13db54e90c7da71dc05",
+  "stock_module_gate_files": {
+    "etc/init/hw/init.qti.kernel.rc": "bf871dd2aa13ad6fbc4637e09f351288c9d7bf6deb65260c84e5a0d8bff7981b",
+    "etc/init/hw/init.target.rc": "1a44364b379f75215631b13ac94a8890484acf637714d401a8102107cd943c9c",
+    "etc/selinux/vendor_property_contexts": "e86fcd20a1a88522baa094303105ad7652b04b7a6b46223a3acfc7bc6beca08d"
+  },
+  "stock_images": {
+    "vendor.img": "dcd04081f694806d3dceed514c7756bc6be2bae7abe0bdcf74a8c7be2b66c18f",
+    "odm.img": "b8dafb283bc4a4b4b7cbbf20e626e550fafc5cd61efbbee899ac5fa56b5c5302"
+  },
+  "profile_id": "axionos-2.9-20261208-gms-uke",
+  "fastboot_sha256": "2a521ffc838593889fc4eaa46e4e8a13a17d99402d60461dd308b06006cc116a"
+}

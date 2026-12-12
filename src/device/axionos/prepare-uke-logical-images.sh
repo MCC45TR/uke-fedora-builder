@@ -4,6 +4,8 @@
 set -Eeuo pipefail
 export LC_ALL=C TZ=UTC
 umask 077
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+source "$here/select-uke-profile.sh"
 activation=()
 if (( $# )) && [[ ${!#} == --activate-native-graphics ]]; then
     activation=(--activate-native-graphics)
@@ -15,7 +17,7 @@ if (( $# >= 4 )) && [[ ${@: -4:1} == --native-graphics ]]; then
     set -- "${@:1:$(( $# - 4 ))}"
 fi
 [[ $# == 6 || $# == 7 || $# == 9 || $# == 10 ]] || {
-    printf 'Usage: %s STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]\n' "${0##*/}" >&2
+    printf 'Usage: %s [--gms] STOCK_IMAGES PLATFORM_POLICY_TREE QTEE_RPM COPR_TRUST_DB VERITYSETUP NEW_OUTPUT [SHARED_BOOT_CORE_RPM [STOCK_SYSTEM_IMAGE INIT_BUILD_DIRECTORY_OR_RPM [INIT_RPM_SHA256]]] [--native-graphics ADMITTED_ZAP LATE_BUNDLE BUNDLE_SHA256 [--activate-native-graphics]]\n' "${0##*/}" >&2
     exit 64
 }
 if (( ${#activation[@]} && ! ${#native[@]} )); then
@@ -41,6 +43,11 @@ if (( ${#native[@]} )); then
     late_bundle=$(realpath -e -- "${native[1]}")
     late_bundle_sha=${native[2]}
 fi
+# December system/init and graphics have independent signed producers.
+if (( ${#profile_args[@]} )) && (( $# > 7 || ${#native[@]} )); then
+    echo 'Supply the December system and graphics through their matched producers.' >&2
+    exit 1
+fi
 parts=(vendor odm)
 init_rpm_digest=()
 if [[ $# -ge 9 ]]; then
@@ -55,13 +62,11 @@ if [[ $# -ge 9 ]]; then
     parts+=(system)
 fi
 [[ -d $stock && -d $platform && -f $rpm && -d $trust && -x $verity && ! -e $output && ! -L $output ]]
-here=$(cd -- "$(dirname -- "$0")" && pwd)
-profile=$here/uke-2.9-20261123
 lock=$profile/logical-images.json
-ota=$(jq -er '.ota_sha256' "$lock")
+ota=$(jq -er "$identity" "$lock")
 epoch=$(jq -er '.filesystem_epoch' "$lock")
-[[ $epoch =~ ^[0-9]{1,10}$ && $ota == "$(jq -er '.ota_sha256' "$profile/qtee-lock.json")" &&
-   $ota == "$(jq -er '.ota_sha256' "$profile/qtee-policy-lock.json")" ]]
+[[ $epoch =~ ^[0-9]{1,10}$ && $ota == "$(jq -er "$identity" "$profile/qtee-lock.json")" &&
+   $ota == "$(jq -er "$identity" "$profile/qtee-policy-lock.json")" ]]
 
 work=$(mktemp -d -- "${output%/*}/.axion-logical.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
@@ -90,6 +95,7 @@ printf '%s  platform-file-contexts\n' "$hash" | sha256sum --check --strict --sta
 
 {
     printf '%s\n' vendor/build.prop vendor/etc/fstab.qcom
+    if (( ${#profile_args[@]} )); then awk '{print $2}' "$profile/services.sha256"; fi
     jq -er '.vendor_files | keys[] | "vendor/" + .' "$profile/qtee-lock.json"
     jq -er '.listener_files | keys[] | "vendor/lib64/" + .' "$profile/qtee-lock.json"
     jq -er '.stock_files | keys[]' "$profile/qtee-policy-lock.json"
@@ -115,6 +121,15 @@ while IFS= read -r path; do
     esac
     [[ -s mount-tree/$path ]]
 done < inputs
+services=null
+if (( ${#profile_args[@]} )); then
+    bash "$here/stage-uke-gms-services.sh" mount-tree services
+    (cd services && sha256sum --check --quiet --strict SHA256SUMS)
+    power=$(sha256sum < services/vendor/etc/powerhint.json)
+    services=$(jq -cn --arg hash "${power%% *}" '
+        {powerhint_sha256:$hash,adpf:"ADPF_DEFAULT",uffd_gc:true,
+         fuse_passthrough_requested:true,usb_midi_function:"midi.gs5"}')
+fi
 boot_modules=null
 if [[ -n $core ]]; then
     if (( ${#native[@]} )); then
@@ -122,14 +137,14 @@ if [[ -n $core ]]; then
         cp --reflink=auto -- "$core" core.rpm
         core=$work/core.rpm
     fi
-    bash "$here/stage-uke-boot-modules.sh" mount-tree/vendor "$core" "$trust" boot-modules "${activation[@]}"
+    bash "$here/stage-uke-boot-modules.sh" "${profile_args[@]}" mount-tree/vendor "$core" "$trust" boot-modules "${activation[@]}"
     boot_modules=$(jq -ec . boot-modules/boot-modules.json)
 fi
 if (( ${#activation[@]} )); then
     firmware+=(--firmware-readback)
 fi
-bash "$here/stage-uke-qtee-transport.sh" mount-tree/vendor "$rpm" "$trust" transport
-bash "$here/stage-uke-qtee-policy.sh" mount-tree policy "${firmware[@]}"
+bash "$here/stage-uke-qtee-transport.sh" "${profile_args[@]}" mount-tree/vendor "$rpm" "$trust" transport
+bash "$here/stage-uke-qtee-policy.sh" "${profile_args[@]}" mount-tree policy "${firmware[@]}"
 for stage in transport policy; do (cd "$stage" && sha256sum --check --strict --status SHA256SUMS); done
 native_graphics=null
 if (( ${#native[@]} )); then
@@ -155,12 +170,17 @@ udc=$(jq -er '.usb_udc' "$lock")
 mkdir -p usb/vendor
 awk -v stock="$stock_udc" -v native="$udc" '
     /^vendor\.usb\.controller=/ {
-        if ($0 != "vendor.usb.controller=" stock || ++matches != 1) exit 1
+        if ($0 != "vendor.usb.controller=" stock || ++usb_matches != 1) exit 1
         print "vendor.usb.controller=" native
         next
     }
+    /^[[:space:]]*ro\.crypto\.metadata_init_delete_all_keys\.enabled[[:space:]]*=/ {
+        if ($0 != "ro.crypto.metadata_init_delete_all_keys.enabled=true" || ++key_matches != 1) exit 1
+        print "ro.crypto.metadata_init_delete_all_keys.enabled=false"
+        next
+    }
     { print }
-    END { if (matches != 1) exit 1 }
+    END { if (usb_matches != 1 || key_matches != 1) exit 1 }
 ' mount-tree/vendor/build.prop > usb/vendor/build.prop
 fstab=mount-tree/vendor/etc/fstab.qcom
 hash=$(jq -er '.stock_vendor_fstab_sha256' "$lock")
@@ -200,7 +220,7 @@ for part in "${parts[@]}"; do
                 "$directory" "$directory" "$directory"
         done >> edit.debugfs
     fi
-    for stage in transport policy usb storage boot-modules system-init; do
+    for stage in transport policy services usb storage boot-modules system-init; do
         [[ -d $stage/$part ]] || continue
         find "$stage/$part" -type f -printf '%P\n' | sort > entries
         while IFS= read -r path; do
@@ -272,6 +292,7 @@ done
 
 vendor=$(sha256sum < result/vendor.img)
 odm=$(sha256sum < result/odm.img)
+vendor_props=$(sha256sum < usb/vendor/build.prop)
 vendor_fstab=$(sha256sum < storage/vendor/etc/fstab.qcom)
 system_companion=null
 system_root=
@@ -287,14 +308,22 @@ jq -n --slurpfile stock "$lock" --slurpfile transport transport/qtee-provenance.
     --arg vendor "${vendor%% *}" --arg odm "${odm%% *}" \
     --argjson boot_modules "$boot_modules" --argjson system_companion "$system_companion" --arg system_root "$system_root" \
     --argjson init_rpm "$init_rpm" --argjson native_graphics "$native_graphics" \
+    --argjson services "$services" --arg vendor_build_prop_sha256 "${vendor_props%% *}" \
     --arg vendor_fstab_sha256 "${vendor_fstab%% *}" \
     --arg vendor_root "$(<vendor.digest)" --arg odm_root "$(<odm.digest)" '
     $stock[0] | {schema_version, ota_sha256, stock_images, usb_udc,
         transport_rpm_sha256:$transport[0].transport_rpm_sha256,
         persist_mount:{path:"/mnt/vendor/persist", readonly:true, journal_replay:false,
                        fsck:false, fstab_sha256:$vendor_fstab_sha256},
+        metadata_key_init:{delete_all_keys:false, vendor_build_prop_sha256:$vendor_build_prop_sha256},
         images:{"vendor.img":{sha256:$vendor, verity_root_digest:$vendor_root},
                 "odm.img":{sha256:$odm, verity_root_digest:$odm_root}}} |
+    if $services != null then
+        select($transport[0].fastboot_sha256==$stock[0].fastboot_sha256) |
+        del(.ota_sha256) + ($stock[0] | {profile_id,fastboot_sha256}) +
+        {services:$services,qtee:{version:$transport[0].transport_version,requires_listeners:true},
+         boot_module_gate_staged:($boot_modules!=null)}
+    else . end |
     if $boot_modules != null then . + {$boot_modules} else . end |
     if $system_companion != null then . + {$system_companion} |
         .images["system.img"] = {sha256:$system_companion.system_sha256, verity_root_digest:$system_root} else . end |

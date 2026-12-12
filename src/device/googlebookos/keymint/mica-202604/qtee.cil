@@ -1,0 +1,10 @@
+; SPDX-License-Identifier: MIT
+(type vendor_sysfs_uke_tee)
+(roletype object_r vendor_sysfs_uke_tee)
+(typeattributeset fs_type (vendor_sysfs_uke_tee))
+(typeattributeset sysfs_type (vendor_sysfs_uke_tee))
+(genfscon sysfs "/class/tee" (u object_r vendor_sysfs_uke_tee ((s0) (s0))))
+(genfscon sysfs "/devices/virtual/tee" (u object_r vendor_sysfs_uke_tee ((s0) (s0))))
+(allow vendor_hal_keymint_qti vendor_sysfs_uke_tee (dir (getattr open read search)))
+(allow vendor_hal_keymint_qti vendor_sysfs_uke_tee (lnk_file (getattr read)))
+(allow vendor_hal_keymint_qti vendor_sysfs_uke_tee (file (getattr open read)))

@@ -4,13 +4,15 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+source "$here/select-uke-profile.sh"
 firmware_readback=false
 if (( $# == 5 )) && [[ $5 == --firmware-readback ]]; then
     firmware_readback=true
     set -- "${@:1:4}"
 fi
 if (( $# != 2 )) && { (( $# != 4 )) || [[ $3 != --native-firmware ]]; }; then
-    printf 'Usage: %s AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback]]\n' "${0##*/}" >&2
+    printf 'Usage: %s [--gms] AXION_MOUNT_TREE NEW_OUTPUT [--native-firmware ADMITTED_ZAP [--firmware-readback]]\n' "${0##*/}" >&2
     exit 64
 fi
 native_zap=
@@ -24,16 +26,14 @@ fi
 stock=$(realpath -e -- "$1")
 output=$(realpath -m -- "$2")
 [[ -d $stock && ! -e $output && ! -L $output ]]
-here=$(cd -- "$(dirname -- "$0")" && pwd)
-profile=$here/uke-2.9-20261123
 lock=$profile/qtee-policy-lock.json
 work=$(mktemp -d -- "${output%/*}/.axion-uke-policy.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 
 version=$(jq -er '.policy_version' "$lock")
 mapping=$(jq -er '.mapping_version' "$lock")
-ota=$(jq -er '.ota_sha256' "$lock")
-[[ $ota == "$(jq -er '.ota_sha256' "$profile/qtee-lock.json")" ]]
+ota=$(jq -er "$identity" "$lock")
+[[ $ota == "$(jq -er "$identity" "$profile/qtee-lock.json")" ]]
 jq -er '.stock_files | to_entries[] | [.key,.value] | @tsv' "$lock" > "$work/inputs"
 while IFS=$'\t' read -r path digest; do
     [[ -f $stock/$path && $(realpath -e -- "$stock/$path") == "$stock/$path" ]]
@@ -57,6 +57,17 @@ for partition in system_ext product; do
     name=${partition}_sepolicy_and_mapping.sha256
     cmp "$stock/$partition/etc/selinux/$name" "$stock/$odm/precompiled_sepolicy.$name"
 done
+
+if (( ${#profile_args[@]} )); then
+    # The signed transport waits on this property before opening KeyMint.
+    grep -Eq '^vendor[.]sys[.]listeners[.]registered[[:space:]]+u:object_r:vendor_tee_listener_prop:s0$' \
+        "$stock/$vendor/selinux/vendor_property_contexts"
+    cil=$stock/$vendor/selinux/vendor_sepolicy.cil
+    grep -Fxq '(allow tee_202504 vendor_tee_listener_prop (property_service (set)))' "$cil"
+    for service in vendor_hal_keymint_qti vendor_hal_gatekeeper_qti; do
+        grep -Fxq "(allow $service vendor_tee_listener_prop (file (read getattr map open)))" "$cil"
+    done
+fi
 
 result=$work/result
 mkdir -p "$result/$vendor/selinux" "$result/$odm"
@@ -94,7 +105,7 @@ fi
 {
     cat "$stock/$vendor/selinux/vendor_sepolicy.cil"
     printf '\n'
-    cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$profile/qtee-gatekeeper.cil"
+    cat "$here/../googlebookos/keymint/mica-202604/qtee.cil" "$here/uke-2.9-20261123/qtee-gatekeeper.cil"
     if [[ -n $native_zap ]]; then
         printf '\n'
         cat "$profile/native-firmware.cil"

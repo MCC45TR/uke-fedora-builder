@@ -4,8 +4,10 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+source "$here/select-uke-profile.sh"
 [[ $# == 4 ]] || {
-    printf 'Usage: %s AXION_VENDOR_TREE QTEE_RPM COPR_TRUST_DB NEW_OUTPUT\n' "${0##*/}" >&2
+    printf 'Usage: %s [--gms] AXION_VENDOR_TREE QTEE_RPM COPR_TRUST_DB NEW_OUTPUT\n' "${0##*/}" >&2
     exit 64
 }
 stock=$(realpath -e -- "$1")
@@ -13,14 +15,20 @@ rpm=$(realpath -e -- "$2")
 trust=$(realpath -e -- "$3")
 output=$(realpath -m -- "$4")
 [[ -d $stock && -f $rpm && -d $trust && ! -e $output && ! -L $output ]]
-here=$(cd -- "$(dirname -- "$0")" && pwd)
-lock=$here/uke-2.9-20261123/qtee-lock.json
+lock=$profile/qtee-lock.json
 work=$(mktemp -d -- "${output%/*}/.axion-uke-qtee.XXXXXXXX")
 trap 'find "$work" -depth -delete' EXIT
 
+cp --reflink=auto -- "$rpm" "$work/transport.rpm"
+rpm=$work/transport.rpm
 expected_rpm=$(jq -er '.transport_rpm_sha256' "$lock")
 printf '%s  %s\n' "$expected_rpm" "$rpm" | sha256sum --check --strict --status
-rpmkeys --dbpath "$trust" --checksig "$rpm"
+rpmkeys --dbpath "$trust" -Kv "$rpm" > "$work/signatures"
+key=2204a661ea630a5303500085538797e72a3e4eca
+if grep -Eq 'NOKEY|BAD|NOT OK' "$work/signatures"; then exit 1; fi
+for kind in Header Legacy; do
+    grep -Eq "^[[:space:]]+$kind OpenPGP .+ signature, key fingerprint: $key: OK$" "$work/signatures"
+done
 jq -er '.vendor_files | to_entries[] | [.key,.value] | @tsv' "$lock" > "$work/vendor-inputs"
 while IFS=$'\t' read -r path digest; do
     [[ -f $stock/$path && $(realpath -e -- "$stock/$path") == "$stock/$path" ]]
@@ -91,7 +99,7 @@ done
     cd "$result"
     find vendor -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
 )
-jq -e '{schema_version, ota_sha256, transport_version, transport_rpm_sha256, vendor_files, listener_files}' \
+jq -e '{schema_version, transport_version, transport_rpm_sha256, vendor_files, listener_files} + (if .fastboot_sha256 then {profile_id, fastboot_sha256} else {ota_sha256} end)' \
     "$lock" > "$result/qtee-provenance.json"
 mv -T --no-clobber "$result" "$output"
 [[ ! -e $result ]]
