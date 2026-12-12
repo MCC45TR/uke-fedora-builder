@@ -62,7 +62,7 @@ COMMAND
 public_first_boot_policy() {
     local root=$1 receipt=$2 command unit epoch capacity_exec capacity_backend
     local root_source=${3:-PARTLABEL=userdata} capacity_api=root-capacity-guard-v1
-    if [[ $root_source == UUID=* ]]; then capacity_api=root-capacity-guard-v2; fi
+    if [[ $root_source == UUID=* ]]; then capacity_api='root-capacity-guard-v2'; fi
     [[ -d $root && ! -L $root && $root != / ]] || return 1
     [[ -x $root/usr/bin/clear && -x $root/usr/bin/uke-control && -x $root/usr/libexec/senemos-uke/uke-install-profile &&
        -x $root/usr/lib/systemd/systemd-growfs && -f $root/usr/lib/systemd/system/systemd-growfs-root.service ]] || return 1
