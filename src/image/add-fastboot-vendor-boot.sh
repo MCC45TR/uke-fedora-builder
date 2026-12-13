@@ -46,6 +46,15 @@ dtb_digest=$(dd if="$vendor" iflag=skip_bytes,count_bytes bs=65536 skip="$dtb_st
 
 files=(android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img
     boot.img dtbo.img rescue-boot.img super.img userdata.img)
+if jq -e '.verified_rescue_rpm != null' < <(unzip -p "$input" manifest.json) >/dev/null; then
+    expected_rpm=$(unzip -p "$input" manifest.json | jq -er '
+        .verified_rescue_rpm | select(.entry=="uke-verified-rescue.rpm" and .auto_flash==false) |
+        .rpm_sha256 | select(test("^[0-9a-f]{64}$"))
+    ')
+    [[ $(unzip -p "$input" uke-verified-rescue.rpm | sha256sum | cut -d ' ' -f1) == "$expected_rpm" ]] ||
+        fail 'Verified rescue RPM differs from the Actions manifest.'
+    files+=(uke-verified-rescue.rpm)
+fi
 printf '%s\n' "${files[@]}" | sort | cmp - <(unzip -Z -1 "$input" | sort) ||
     fail 'Unexpected entries in the Actions ZIP.'
 for file in android-info.txt fastboot-info.txt; do

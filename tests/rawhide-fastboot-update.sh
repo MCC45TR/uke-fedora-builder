@@ -35,6 +35,7 @@ mkdir "$work/images"
     cd "$work/images"
     cp "$repo/configs/images/rawhide-fastboot/"*.txt .
     truncate -s 4096 boot.img dtbo.img rescue-boot.img
+    printf 'Auxiliary RPM fixture\n' > uke-verified-rescue.rpm
     if [[ $vendor_boot == true ]]; then
         truncate -s 4096 vendor_boot.img
         sed -i '/^flash dtbo/i flash vendor_boot vendor_boot.img' fastboot-info.txt
