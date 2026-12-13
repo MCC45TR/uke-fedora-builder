@@ -9,7 +9,7 @@ public_desktop_setup() {
             printf '{"account_setup":"deferred-to-desktop","credentials_included":false}\n' > "$receipt"
             return;;
         kde|plasma-mobile|nextkde)
-            rpm --root "$root" -q plasma-setup plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
+            rpm --root "$root" -q plasma-setup plasma-keyboard plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
             rpm --root "$root" -ql kio-admin > /job/artifacts/kio-admin-files.txt
             grep -E '/kio/.*admin.*\.so$' /job/artifacts/kio-admin-files.txt
             grep -E '/polkit-1/actions/.*kio.*admin.*\.policy$' /job/artifacts/kio-admin-files.txt
@@ -18,6 +18,7 @@ public_desktop_setup() {
             [[ ! -e $root/etc/plasma-setup-done ]]
             chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
             chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
+            public_plasma_setup_keyboard "$root" || return
             systemctl --root="$root" enable plasma-setup.service plasmalogin.service
             if [[ $desktop == plasma-mobile ]]; then
                 rpm --root "$root" -q plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile >/dev/null
