@@ -119,6 +119,14 @@ Use disposable test userdata and independently confirm that the trial slot
 has no pending update or snapshot merge. Android's stock update engine and
 verifier still handle boot health and any previously staged update state.
 
+Pass `--native-graphics` to `prepare-uke-logical-images.sh` to include this
+firmware and a `prepare-uke-vendor-dlkm.sh` output directory in one logical
+cohort. `BUNDLE_SHA256` pins that directory's `SHA256SUMS` file. The producer
+requires the signed shared-boot core RPM and compares all 19 modules in the
+image with their complete bytes in that RPM. The logical images manifest marks
+late activation as `staged`. A runtime loader needs a verified firmware path
+readback before loading through Android's `vendor_modprobe` domain.
+
 ## Android init source
 
 `prepare-uke-init-source.sh AXION_SYSTEM_CORE NEW_OUTPUT` stages the patched

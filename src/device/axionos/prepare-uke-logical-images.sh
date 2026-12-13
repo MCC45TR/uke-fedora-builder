@@ -131,6 +131,7 @@ if (( ${#profile_args[@]} )); then
          fuse_passthrough_requested:true,usb_midi_function:"midi.gs5"}')
 fi
 boot_modules=null
+native_graphics=null
 if [[ -n $core ]]; then
     if (( ${#native[@]} )); then
         # Use the same private input for signature admission and module extraction.
