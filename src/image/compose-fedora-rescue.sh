@@ -48,6 +48,9 @@ trap cleanup EXIT
 # shellcheck source=../public/repository-tools.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/repository-tools.sh"
+# shellcheck source=../public/cohort.sh
+# shellcheck disable=SC1091
+source "$repo/src/public/cohort.sh"
 bash "$repo/src/public/repository-kernel.sh"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile "$kernel_profile" '
@@ -79,7 +82,7 @@ rpmkeys --dbpath "$work/keydb-fedora" --import "$fedora_key"
 cat > "$work/repos/rescue.repo" <<REPO
 [rescue-fedora]
 name=Original Fedora Rawhide rescue inputs
-baseurl=https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/
+baseurl=$fedora_repository
 enabled=1
 gpgcheck=1
 gpgkey=file://$fedora_key
@@ -111,7 +114,15 @@ for archive in "${rpms[@]}"; do
     [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'
     rpmkeys --dbpath "$work/keydb-fedora" --checksig "$archive" | grep -F 'signatures OK' >/dev/null
     rpm -qpl "$archive" > "$work/files.list"
-    if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list"; then fail 'Python file in rescue closure'; fi
+    if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list" > "$work/python-files"; then
+        [[ $recoveryctl_record != null && $name == libstdc++ && ! -e $work/omit-gcc-debugger-files ]] ||
+            fail 'Python file in rescue closure'
+        debugger_paths='^(/usr/share/gcc-[0-9]+/python(/libstdcxx(/[A-Za-z0-9_.-]+)*)?|/usr/share/gdb/auto-load/usr/lib64/(libstdc[+][+][.]so[.][0-9.]+-gdb[.]py|__pycache__/libstdc[+][+][.]so[.][0-9.]+-gdb[.]cpython-[0-9]+([.]opt-[0-9]+)?[.]pyc))$'
+        if grep -Ev "$debugger_paths" "$work/python-files" || grep -E '(^|/)[.]{1,2}(/|$)' "$work/python-files"; then
+            fail 'unexpected Python file outside the Fedora C++ debugger helpers'
+        fi
+        sort -ru "$work/python-files" > "$work/omit-gcc-debugger-files"
+    fi
     printf '%s\t%s\t%s\n' "$nevra" "$(sha256sum "$archive" | cut -d ' ' -f1)" "$size" >> "$out/packages.tsv"
 done
 ((installed_bytes <= 1024*1024*1024)) || fail 'rescue RPM closure exceeds1GiB'
@@ -150,7 +161,7 @@ bash "$repo/src/image/configure-fedora-rescue.sh" "$root"
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
 # Documentation is deliberately omitted; required units and executable paths
 # remain a strict recursive admission check.
-systemd-analyze --root="$root" --man=no --recursive-errors=yes verify rescue.target uke-rescue-usb.service uke-rescue-console.service > "$out/units-audit.txt" 2>&1
+systemd-analyze --root="$root" --man=no --recursive-errors=yes verify "${console_units[@]}" > "$out/units-audit.txt" 2>&1
 bash "$repo/src/audit/check-target-payload.sh" "$root" > "$out/python-audit.txt"
 [[ $(find "$root/usr/lib/modules" -mindepth 1 -maxdepth 1 -printf '%f\n') == "$release" ]]
 (cd "$root/usr/lib/modules/$release"; sha256sum -c "/job/artifacts/kernel/payload.sha256") > "$out/kernel-payload-audit.txt"
@@ -158,6 +169,25 @@ rpm --root "$root" -qa --qf $'%{NEVRA}\n' | LC_ALL=C sort > "$out/installed-nevr
 cut -f1 "$out/packages.tsv" | LC_ALL=C sort -u > "$work/expected-nevras"
 grep -v '^gpg-pubkey-' "$out/installed-nevras.txt" > "$work/actual-nevras"
 cmp "$work/expected-nevras" "$work/actual-nevras"
+if [[ $recoveryctl_record != null ]]; then
+    recoveryctl_path=/usr/bin/uke-recoveryctl
+    [[ -f $root$recoveryctl_path && -x $root$recoveryctl_path && ! -L $root$recoveryctl_path ]]
+    readelf -hW "$root$recoveryctl_path" | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64$'
+    modprobe --dirname "$root" --set-version "$release" --show-depends libcomposite > "$out/recoveryctl-usb-observation.txt"
+    recoveryctl_payload_sha=$(rpm -qp --qf '[%{FILENAMES}\t%{FILEDIGESTS}\n]' "$recoveryctl_rpm" |
+        awk -F '\t' -v path="$recoveryctl_path" '$1==path {print $2; ++matches} END {exit matches!=1}')
+    [[ $recoveryctl_payload_sha =~ ^[a-f0-9]{64}$ ]]
+    printf '%s  %s\n' "$recoveryctl_payload_sha" "$root$recoveryctl_path" | sha256sum -c --strict --quiet
+    f2fs_tools=(/usr/bin/mkfs.f2fs /usr/bin/fsck.f2fs)
+    rpm --root "$root" -q --qf '[%{FILENAMES}\t%{FILEDIGESTS}\n]' f2fs-tools > "$work/f2fs-tool-digests"
+    for path in "${f2fs_tools[@]}"; do
+        [[ -f $root$path && -x $root$path && ! -L $root$path ]]
+        readelf -hW "$root$path" | grep -Eq '^[[:space:]]*Machine:[[:space:]]+AArch64$'
+        digest=$(awk -F '\t' -v path="$path" '$1==path {print $2; ++matches} END {exit matches!=1}' "$work/f2fs-tool-digests")
+        [[ $digest =~ ^[a-f0-9]{64}$ ]]
+        printf '%s  %s\n' "$digest" "$root$path" | sha256sum -c --strict --quiet
+    done
+fi
 # Remove only this fresh root's assembly cache/logs; keep normal RPM ownership.
 for path in "$root/var/cache" "$root/var/log"; do find "$path" -mindepth 1 -depth -delete; done
 used=$(du -sb "$root" | awk '{print $1}')
@@ -188,15 +218,26 @@ if [[ $installed_root_profile == userdata ]]; then
 fi
 debugfs -R "dump /usr/lib/systemd/systemd $work/readback-systemd" "$image" >/dev/null 2>&1
 cmp "$root/usr/lib/systemd/systemd" "$work/readback-systemd"
+if [[ $recoveryctl_record != null ]]; then
+    debugfs -R "dump $recoveryctl_path $work/readback-recoveryctl" "$image" >/dev/null 2>&1
+    cmp "$root$recoveryctl_path" "$work/readback-recoveryctl"
+    for path in "${f2fs_tools[@]}"; do
+        debugfs -R "dump $path $work/readback-${path##*/}" "$image" >/dev/null 2>&1
+        cmp "$root$path" "$work/readback-${path##*/}"
+    done
+    debugfs -R "dump /etc/modules-load.d/40-uke-usb-observation.conf $work/readback-usb-observation" "$image" >/dev/null 2>&1
+    printf 'libcomposite\n' | cmp - "$work/readback-usb-observation"
+fi
 cp "$info" "$out/kernel-info.json"
 sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout,compose-signed-super-boots}.sh \
     "$repo/src/image/"{rescue-console-login,rescue-admin-policy,select-uke-userdata}.sh \
-    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/40-uke-rescue-serial.conf" \
+    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/"40-uke-{rescue-serial,usb-console}.conf \
     "$repo/scripts/verify-rescue-console.sh" \
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
     --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
+    --argjson recoveryctl_rpm "$recoveryctl_record" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
       installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
@@ -204,6 +245,7 @@ jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg 
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,
       root_password_locked:true,automatic_repair:false,source_compiled_here:false,
       firmware_or_gpt_written:false,operating_system_boot_tested:false,physical_ufs_tested:false,
-      secure_boot_qualified:false,encryption_qualified:false}' > "$out/rescue-composition.json"
+      secure_boot_qualified:false,encryption_qualified:false} |
+      if $recoveryctl_rpm == null then . else . + {$recoveryctl_rpm} end' > "$out/rescue-composition.json"
 bash "$repo/scripts/verify-rescue-console.sh" "$image" "$out/rescue-composition.json" "$out/rescue-console-readback.json"
 printf 'Original Fedora rescue filesystem composed; protected boot, authenticated repair and physical acceptance remain open.\n'

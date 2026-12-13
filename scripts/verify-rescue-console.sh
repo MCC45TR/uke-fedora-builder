@@ -17,7 +17,7 @@ jq -e '.artifact_kind=="unqualified-fedora-rescue-root" and .filesystem=="ext4" 
  (.sha256|test("^[a-f0-9]{64}$"))' "$composition" >/dev/null || fail 'unqualified rescue composition input differs'
 source_hash=$(jq -er .sha256 "$composition")
 profile=$(jq -er 'if has("installed_root_profile") then .installed_root_profile else "userdata" end |
- select(. == "userdata" or . == "linux")' "$composition") || fail 'invalid installed Fedora root profile'
+ select(. == "userdata" or . == "linux" or . == "usb-console")' "$composition") || fail 'invalid installed Fedora root profile'
 expected_hash=$source_hash
 expected_bytes=$(jq -er .raw_bytes "$composition")
 super_hash=''
@@ -52,23 +52,49 @@ dump(){
  debugfs -R "dump $path $destination" "$image" > "$work/debugfs.log" 2>&1 || fail 'cannot read rescue filesystem'
  [[ -f $destination && ! -L $destination && $(stat -c %s "$destination") -le 1048576 ]] || fail "missing or oversized rescue file: $path"
 }
+absent(){
+ debugfs -R "stat $1" "$image" > "$work/stat.txt" 2>&1
+ sed 's/[[:space:]]*$//' "$work/stat.txt" | grep -Fxq "$1: File not found by ext2_lookup" ||
+  fail "unexpected rescue file: $1"
+}
 : > "$work/files.jsonl"
 marker=/usr/libexec/uke-rescue/credential-source
-if [[ $profile == linux ]]; then
+if [[ $profile != userdata ]]; then
  dump "$marker" "$work/profile"
  grep -Eq 'Type: regular[[:space:]]+Mode:[[:space:]]+0?444([[:space:]]|$)' "$work/stat.txt" || fail 'credential source mode differs'
  grep -Eq 'Links:[[:space:]]+1[[:space:]]' "$work/stat.txt" || fail 'credential source link count differs'
- cmp -s "$work/profile" <(printf 'linux\n') || fail 'credential source differs'
+ cmp -s "$work/profile" <(printf '%s\n' "$profile") || fail 'credential source differs'
  jq -n --arg path "$marker" --arg sha "$(sha256sum "$work/profile" | cut -d' ' -f1)" '{path:$path,sha256:$sha}' >> "$work/files.jsonl"
 else
- debugfs -R "stat $marker" "$image" > "$work/stat.txt" 2>&1
- grep -Eq "^$marker: File not found by ext2_lookup[[:space:]]*$" "$work/stat.txt" || fail 'legacy rescue contains a credential source'
+ absent "$marker"
 fi
-for name in rescue-console-login.sh rescue-admin-policy.sh select-uke-userdata.sh uke-rescue-usb.service uke-rescue-console.service 40-uke-rescue-serial.conf;do
+files=(rescue-console-login.sh rescue-admin-policy.sh select-uke-userdata.sh)
+activations=(uke-rescue-usb.service uke-rescue-console.service)
+operator_hash=/usr/lib/uke-rescue/operator-password-hash
+if [[ $profile == usb-console ]]; then
+ files+=(40-uke-usb-console.conf)
+ dump "$operator_hash" "$work/operator"
+ grep -Eq 'Type: regular[[:space:]]+Mode:[[:space:]]+0?400([[:space:]]|$)' "$work/stat.txt" || fail 'USB operator verifier mode differs'
+ grep -Eq 'Links:[[:space:]]+1[[:space:]]' "$work/stat.txt" || fail 'USB operator verifier link count differs'
+ # shellcheck source=../src/image/rescue-admin-policy.sh
+ source "$source_dir/rescue-admin-policy.sh"
+ uke_rescue_usb_operator_hash "$work/operator" >/dev/null || fail 'invalid USB operator verifier'
+ for unit in "${activations[@]}"; do
+  absent "/etc/systemd/system/$unit"
+  absent "/etc/systemd/system/rescue.target.wants/$unit"
+ done
+ activations=()
+else
+ files+=("${activations[@]}" 40-uke-rescue-serial.conf)
+ absent "$operator_hash"
+ absent /etc/systemd/system/rescue.service.d/40-uke-usb-console.conf
+fi
+for name in "${files[@]}";do
  case $name in
   rescue-console-login.sh) path=/usr/libexec/uke-rescue/console-login;;
   *.sh) path=/usr/libexec/uke-rescue/$name;;
   *.service) path=/etc/systemd/system/$name;;
+  40-uke-usb-console.conf) path=/etc/systemd/system/rescue.service.d/$name;;
   *.conf) path=/etc/modprobe.d/$name;;
  esac
  dump "$path" "$work/file"
@@ -88,7 +114,7 @@ dump /etc/shadow "$work/shadow"
 awk -F: '$1=="root"{n++;if(NF!=9||$2!~/^[!*]/)bad=1} END{exit n!=1||bad}' "$work/shadow" || fail 'rescue root account is not locked'
 dump /etc/passwd "$work/passwd"
 awk -F: '$3>=1000&&$3<65534{exit 1}' "$work/passwd" || fail 'rescue includes a human account'
-for unit in uke-rescue-usb.service uke-rescue-console.service;do
+for unit in "${activations[@]}";do
  debugfs -R "stat /etc/systemd/system/rescue.target.wants/$unit" "$image" > "$work/stat.txt" 2>&1
  grep -Fxq "Fast link dest: \"../$unit\"" "$work/stat.txt" || fail 'rescue activation link differs'
 done

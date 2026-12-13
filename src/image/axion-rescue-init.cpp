@@ -6,6 +6,7 @@
 #include <chrono>
 #include <cstdio>
 #include <fcntl.h>
+#include <libdevmapper.h>
 #include <linux/magic.h>
 #include <stdexcept>
 #include <string>
@@ -20,7 +21,31 @@
 
 namespace {
 using namespace uke::protected_boot;
+#ifdef UKE_FEDORA_RESCUE_INIT
+constexpr std::string_view enrollment_dir = "/usr/lib/uke-fedora-rescue/";
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+constexpr auto metadata_domain = MetadataDomain::fedora_usb_rescue;
+constexpr auto validate_manifest = validate_fedora_usb_rescue_manifest;
+constexpr auto mount_rescue = mount_fedora_rescue_usb;
+#else
+constexpr auto metadata_domain = MetadataDomain::fedora_rescue;
+constexpr auto mount_rescue = mount_fedora_rescue;
+auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
+    return validate_fedora_rescue_manifest(bytes, kernel);
+}
+#endif
+constexpr auto rejection = "UKE_FEDORA_RESCUE_REJECTED";
+constexpr auto context_mismatch = "Fedora rescue requires matching PID 1 kernel context";
+#else
 constexpr std::string_view enrollment_dir = "/usr/lib/uke-axion-rescue/";
+constexpr auto metadata_domain = MetadataDomain::axion_rescue;
+constexpr auto mount_rescue = mount_axion_rescue;
+constexpr auto rejection = "UKE_AXION_RESCUE_REJECTED";
+constexpr auto context_mismatch = "AxionOS rescue requires matching PID 1 kernel context";
+auto validate_manifest(const VerifiedCohortBytes& bytes, const ImmutableKernelContext& kernel) {
+    return validate_axion_rescue_manifest(bytes, kernel);
+}
+#endif
 
 void require_dir(const char* path) {
     if (mkdir(path, 0755) && errno != EEXIST)
@@ -36,6 +61,8 @@ public:
     EarlyMounts(const EarlyMounts&) = delete;
     EarlyMounts& operator=(const EarlyMounts&) = delete;
     ~EarlyMounts() {
+        // Device-mapper caches its control descriptor under the private /dev.
+        dm_lib_release();
         while (count_) {
             const auto* path = owned_[--count_];
             if (umount(path)) std::fprintf(stderr, "UKE_AXION_RESCUE_CLEANUP_FAILED %s\n", path);
@@ -73,25 +100,21 @@ private:
     size_t count_{};
 };
 
-void load_modules() {
-    // The matching kernel builder installs these raw signed modules in
-    // dependency order. finit_module applies its mandatory signature policy.
-    for (const auto* name : {"phy-qcom-qmp-ufs.ko", "qcom_ice.ko", "ufs-qcom.ko",
-                             "dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) {
-        const auto path = std::string(enrollment_dir) + "modules/" + name;
-        const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
-        if (fd < 0) throw std::system_error(errno, std::generic_category(), name);
-        struct stat state{};
-        const bool trusted = !fstat(fd, &state) && S_ISREG(state.st_mode) &&
-                             state.st_uid == 0 && !(state.st_mode & 0022);
-        const auto result = trusted ? syscall(SYS_finit_module, fd, "", 0) : -1;
-        const int failure = errno;
-        close(fd);
-        if (!trusted) throw std::runtime_error(std::string("untrusted recovery module: ") + name);
-        if (result && failure != EEXIST) throw std::system_error(failure, std::generic_category(), name);
-    }
+void load_module(const std::string& name) {
+    const auto path = std::string(enrollment_dir) + "modules/" + name;
+    const int fd = open(path.c_str(), O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+    if (fd < 0) throw std::system_error(errno, std::generic_category(), name);
+    struct stat state{};
+    const bool trusted = !fstat(fd, &state) && S_ISREG(state.st_mode) &&
+                         state.st_uid == 0 && !(state.st_mode & 0022);
+    const auto result = trusted ? syscall(SYS_finit_module, fd, "", 0) : -1;
+    const int failure = errno;
+    close(fd);
+    if (!trusted) throw std::runtime_error("untrusted recovery module: " + name);
+    if (result && failure != EEXIST) throw std::system_error(failure, std::generic_category(), name);
 }
 
+#ifndef UKE_FEDORA_USB_RESCUE_INIT
 PhysicalBootDevices wait_for_storage() {
     using Clock = std::chrono::steady_clock;
     const auto deadline = Clock::now() + std::chrono::seconds(20);
@@ -104,9 +127,33 @@ PhysicalBootDevices wait_for_storage() {
         }
     }
 }
+#endif
 
 std::vector<unsigned char> input(std::string_view name, size_t limit) {
     return read_cohort_metadata_file(std::string(enrollment_dir) + std::string(name), limit);
+}
+
+void load_modules() {
+    // The builder stages raw modules in kernel dependency order. The
+    // kernel verifies every module signature during finit_module.
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+    for (const auto* name : {"dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) load_module(name);
+    const auto list = input("modules.usb", 4096);
+    std::string_view names(reinterpret_cast<const char*>(list.data()), list.size());
+    if (names.empty()) throw std::runtime_error("USB rescue modules are missing");
+    while (!names.empty()) {
+        const auto end = names.find('\n');
+        const auto name = names.substr(0, end);
+        if (end == names.npos || name.size() > 128 || !name.ends_with(".ko") ||
+            name.find_first_not_of("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.") != name.npos)
+            throw std::runtime_error("invalid USB rescue module list");
+        load_module(std::string(name));
+        names.remove_prefix(end + 1);
+    }
+#else
+    for (const auto* name : {"phy-qcom-qmp-ufs.ko", "qcom_ice.ko", "ufs-qcom.ko",
+                             "dm-mod.ko", "dm-bufio.ko", "dm-verity.ko"}) load_module(name);
+#endif
 }
 
 std::string field(std::string_view& policy, std::string_view prefix) {
@@ -133,21 +180,26 @@ int main(int argc, char**) {
         if (!policy.empty()) throw std::runtime_error("extra embedded recovery policy fields");
         struct utsname running{};
         if (uname(&running) || kernel.kernel_release != running.release)
-            throw std::runtime_error("AxionOS rescue requires matching PID 1 kernel context");
+            throw std::runtime_error(context_mismatch);
         const auto pubkey = input("key.pub", 8192);
         const auto manifest = input("manifest.bytes", 65536);
         const auto signature = input("manifest.sig", 512);
         const auto signed_bytes = verify_cohort_signature_bytes(pubkey, pin, manifest, signature,
-                                                                MetadataDomain::axion_rescue);
-        const auto proof = validate_axion_rescue_manifest(signed_bytes, kernel);
+                                                                metadata_domain);
+        const auto proof = validate_manifest(signed_bytes, kernel);
         EarlyMounts mounts;
         mounts.prepare();
         load_modules();
+#ifdef UKE_FEDORA_USB_RESCUE_INIT
+        auto rescue = mount_rescue(proof);
+#else
         const auto physical = wait_for_storage();
-        auto rescue = mount_axion_rescue(physical, proof);
+        auto rescue = mount_rescue(physical, proof);
+#endif
+        dm_lib_release();
         rescue.enter();
     } catch (const std::exception& error) {
-        std::fprintf(stderr, "UKE_AXION_RESCUE_REJECTED: %s\n", error.what());
+        std::fprintf(stderr, "%s: %s\n", rejection, error.what());
         return 1;
     }
 }

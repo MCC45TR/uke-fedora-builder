@@ -1,14 +1,25 @@
 #!/usr/bin/env bash
 # Configure an owned offline root; never mount or repair userdata.
+set +x
 set -Eeuo pipefail
 trap 'printf "UKE_RESCUE_CONFIG_FAILED: line=%s status=%s\n" "$LINENO" "$?" >&2' ERR
-[[ ( $# == 1 || $# == 2 ) && $(id -u) == 0 && -d $1 && ! -L $1 ]]
+(( $# >= 1 && $# <= 3 ))
+[[ $(id -u) == 0 && -d $1 && ! -L $1 ]]
 root=$(realpath "$1")
 profile=${2:-userdata}
-[[ $profile == userdata || $profile == linux ]]
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 [[ $root != / && -f $root/usr/lib/os-release && -x $root/usr/bin/systemctl && -f $root/etc/shadow ]]
 [[ -z $(find "$root/proc" -mindepth 1 -maxdepth 1 -print -quit) ]]
+if [[ $profile == usb-console ]]; then
+    [[ $# == 3 && $(realpath -e -- "$3") == "$3" && -f $3 && ! -L $3 &&
+       $(stat -c '%u:%g:%a:%h' -- "$3") =~ ^0:0:[46]00:1$ ]]
+    # shellcheck source=rescue-admin-policy.sh
+    source "$here/rescue-admin-policy.sh"
+    operator_hash=$(uke_rescue_usb_operator_hash "$3")
+else
+    (( $# <= 2 ))
+    [[ $profile == userdata || $profile == linux ]]
+fi
 mkdir -p "$root/etc/systemd/system" "$root/etc/systemd/system-generators" "$root/etc/systemd/journald.conf.d" "$root/etc/ssh/sshd_config.d"
 cat > "$root/etc/fstab" <<'FSTAB'
 LABEL=FEDORA_RESCUE / ext4 ro 0 0
@@ -49,15 +60,28 @@ install -Dm755 "$here/rescue-console-login.sh" "$root/usr/libexec/uke-rescue/con
 install -m644 "$here/rescue-admin-policy.sh" "$here/select-uke-userdata.sh" "$root/usr/libexec/uke-rescue/"
 credential_source=$root/usr/libexec/uke-rescue/credential-source
 [[ ! -e $credential_source && ! -L $credential_source ]]
-if [[ $profile == linux ]]; then
-    printf 'linux\n' > "$credential_source"
+if [[ $profile != userdata ]]; then
+    printf '%s\n' "$profile" > "$credential_source"
     chmod 0444 "$credential_source"
 fi
-mkdir -p "$root/etc/modprobe.d" "$root/etc/systemd/system/rescue.target.wants"
-install -m644 "$here/40-uke-rescue-serial.conf" "$root/etc/modprobe.d/"
-install -m644 "$here/"uke-rescue-{usb,console}.service "$root/etc/systemd/system/"
-ln -s ../uke-rescue-usb.service "$root/etc/systemd/system/rescue.target.wants/uke-rescue-usb.service"
-ln -s ../uke-rescue-console.service "$root/etc/systemd/system/rescue.target.wants/uke-rescue-console.service"
+if [[ $profile == usb-console ]]; then
+    install -d -m0755 "$root/usr/lib/uke-rescue" "$root/etc/systemd/system/rescue.service.d"
+    hash_file=$root/usr/lib/uke-rescue/operator-password-hash
+    [[ ! -e $hash_file && ! -L $hash_file ]]
+    (umask 0377; set -o noclobber; printf '%s\n' "$operator_hash" > "$hash_file")
+    unset operator_hash
+    install -m0644 "$here/40-uke-usb-console.conf" "$root/etc/systemd/system/rescue.service.d/"
+    if [[ -x $root/usr/bin/uke-recoveryctl ]]; then
+        mkdir -p -- "$root/etc/modules-load.d"
+        printf 'libcomposite\n' > "$root/etc/modules-load.d/40-uke-usb-observation.conf"
+    fi
+else
+    mkdir -p "$root/etc/modprobe.d" "$root/etc/systemd/system/rescue.target.wants"
+    install -m644 "$here/40-uke-rescue-serial.conf" "$root/etc/modprobe.d/"
+    install -m644 "$here/"uke-rescue-{usb,console}.service "$root/etc/systemd/system/"
+    ln -s ../uke-rescue-usb.service "$root/etc/systemd/system/rescue.target.wants/uke-rescue-usb.service"
+    ln -s ../uke-rescue-console.service "$root/etc/systemd/system/rescue.target.wants/uke-rescue-console.service"
+fi
 printf 'uke-rescue\n' > "$root/etc/hostname"
 : > "$root/etc/machine-id"
 [[ ! -L $root/var/lib/dbus/machine-id ]] || unlink "$root/var/lib/dbus/machine-id"

@@ -75,4 +75,41 @@ ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& v
 ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
                                                    const ImmutableKernelContext& expected,
                                                    const ObservedAxionRescueExtent& observed);
+
+// Standalone Fedora LP views have a separate role contract. Sectors use the
+// same dm-linear 512-byte units as the AxionOS extent.
+struct ObservedFedoraRescueExtent {
+    uint64_t super_bytes, logical_block_bytes, start_sector, sectors;
+    bool operator==(const ObservedFedoraRescueExtent&) const = default;
+};
+class ValidatedFedoraRescue {
+public:
+    const ObservedFedoraRescueExtent& extent() const noexcept { return extent_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedFedoraRescue(ObservedFedoraRescueExtent, RescueVerityParameters);
+    const ObservedFedoraRescueExtent extent_;
+    const RescueVerityParameters verity_;
+    friend ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&);
+};
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected);
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected,
+                                                     const ObservedFedoraRescueExtent& observed);
+
+class ValidatedFedoraUsbRescue {
+public:
+    uint64_t container_bytes() const noexcept { return container_bytes_; }
+    const RescueVerityParameters& verity() const noexcept { return verity_; }
+private:
+    ValidatedFedoraUsbRescue(uint64_t container_bytes, RescueVerityParameters verity);
+    const uint64_t container_bytes_;
+    const RescueVerityParameters verity_;
+    friend ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes&,
+        const ImmutableKernelContext&);
+};
+ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                            const ImmutableKernelContext& expected);
 }

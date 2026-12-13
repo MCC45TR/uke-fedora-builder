@@ -23,6 +23,7 @@ using Json = nlohmann::json;
 static_assert(!std::is_default_constructible_v<VerifiedCohortBytes>);
 static_assert(!std::is_aggregate_v<VerifiedCohortBytes>);
 constexpr uint64_t alignment = 1048576, block = 4096, max_storage = 2199023255552;
+constexpr uint64_t sector = 512;
 [[noreturn]] void refuse() { throw std::runtime_error("Cohort manifest rejected"); }
 void keys(const Json& value, std::initializer_list<const char*> names) {
     if (!value.is_object() || value.size() != names.size()) refuse();
@@ -174,6 +175,18 @@ void match_kernel_context(const Json& root, const ImmutableKernelContext& expect
         text(root.at("kernel_release"), 64) != expected.kernel_release ||
         text(root.at("kernel_source_commit"), 40) != expected.kernel_source_commit) refuse();
 }
+template<typename Extent>
+Extent rescue_extent(const Json& root) {
+    const Extent enrolled{number(root.at("super_bytes")), number(root.at("logical_block_bytes")),
+                          number(root.at("rescue_start_sector")), number(root.at("rescue_sectors"))};
+    storage(enrolled.super_bytes);
+    const uint64_t super_sectors = enrolled.super_bytes / sector;
+    if (enrolled.logical_block_bytes != block ||
+        enrolled.start_sector < alignment / sector || enrolled.start_sector >= super_sectors ||
+        enrolled.start_sector % (alignment / sector) || enrolled.sectors % (block / sector) ||
+        enrolled.sectors < 805306368 / sector || enrolled.sectors > super_sectors - enrolled.start_sector) refuse();
+    return enrolled;
+}
 }
 
 ValidatedCohortManifest validate_cohort_manifest(const VerifiedCohortBytes& verified,
@@ -227,7 +240,6 @@ ValidatedAxionRescue::ValidatedAxionRescue(ObservedAxionRescueExtent extent, Res
 
 ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& verified,
                                                    const ImmutableKernelContext& expected) {
-    constexpr uint64_t sector = 512;
     const auto root = parse(verified, MetadataDomain::axion_rescue);
     keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
                 "layout", "logical_partition", "logical_group", "super_bytes", "logical_block_bytes",
@@ -236,14 +248,7 @@ ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& v
     if (text(root.at("layout"), 32) != "axion-uke-rescue-v1" ||
         text(root.at("logical_partition"), 32) != "fedora_rescue" ||
         text(root.at("logical_group"), 32) != "senemos_recovery") refuse();
-    const ObservedAxionRescueExtent enrolled{number(root.at("super_bytes")), number(root.at("logical_block_bytes")),
-                                            number(root.at("rescue_start_sector")), number(root.at("rescue_sectors"))};
-    storage(enrolled.super_bytes);
-    const uint64_t super_sectors = enrolled.super_bytes / sector;
-    if (enrolled.logical_block_bytes != block ||
-        enrolled.start_sector < alignment / sector || enrolled.start_sector >= super_sectors ||
-        enrolled.start_sector % (alignment / sector) || enrolled.sectors % (block / sector) ||
-        enrolled.sectors < 805306368 / sector || enrolled.sectors > super_sectors - enrolled.start_sector) refuse();
+    const auto enrolled = rescue_extent<ObservedAxionRescueExtent>(root);
     return {enrolled, verity_parameters(root.at("verity"), enrolled.sectors * sector)};
 }
 
@@ -254,13 +259,56 @@ ValidatedAxionRescue validate_axion_rescue_manifest(const VerifiedCohortBytes& v
     if (result.extent() != observed) refuse();
     return result;
 }
+
+ValidatedFedoraRescue::ValidatedFedoraRescue(ObservedFedoraRescueExtent extent, RescueVerityParameters verity)
+    : extent_(extent), verity_(std::move(verity)) {}
+
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected) {
+    const auto root = parse(verified, MetadataDomain::fedora_rescue);
+    keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
+                "layout", "logical_partition", "logical_group", "super_bytes", "logical_block_bytes",
+                "rescue_start_sector", "rescue_sectors", "verity"});
+    match_kernel_context(root, expected);
+    if (text(root.at("layout"), 32) != "fedora-standalone-rescue-v1" ||
+        text(root.at("logical_partition"), 32) != "fedora_rescue" ||
+        text(root.at("logical_group"), 32) != "fedora_volumes") refuse();
+    const auto enrolled = rescue_extent<ObservedFedoraRescueExtent>(root);
+    if (enrolled.sectors != enrolled.super_bytes / sector - enrolled.start_sector) refuse();
+    return {enrolled, verity_parameters(root.at("verity"), enrolled.sectors * sector)};
+}
+
+ValidatedFedoraRescue validate_fedora_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                     const ImmutableKernelContext& expected,
+                                                     const ObservedFedoraRescueExtent& observed) {
+    auto result = validate_fedora_rescue_manifest(verified, expected);
+    if (result.extent() != observed) refuse();
+    return result;
+}
+
+ValidatedFedoraUsbRescue::ValidatedFedoraUsbRescue(uint64_t container_bytes, RescueVerityParameters verity)
+    : container_bytes_(container_bytes), verity_(std::move(verity)) {}
+
+ValidatedFedoraUsbRescue validate_fedora_usb_rescue_manifest(const VerifiedCohortBytes& verified,
+                                                            const ImmutableKernelContext& expected) {
+    const auto root = parse(verified, MetadataDomain::fedora_usb_rescue);
+    keys(root, {"schema_version", "platform", "cohort_id", "kernel_release", "kernel_source_commit",
+                "layout", "container_bytes", "verity"});
+    match_kernel_context(root, expected);
+    const uint64_t bytes = number(root.at("container_bytes"));
+    if (text(root.at("layout"), 32) != "fedora-standalone-usb-rescue-v1" ||
+        !bytes || bytes > max_storage || bytes % block) refuse();
+    return {bytes, verity_parameters(root.at("verity"), bytes)};
+}
 }
 
 #ifdef UKE_COHORT_MANIFEST_CLI
 // Inspection fixture only: its CLI context/geometry are not trusted authority.
 int main(int argc, char** argv) {
     const bool axion_rescue = argc == 13 && std::string_view(argv[1]) == "--axion-rescue";
-    if (!axion_rescue && argc != 17) return 2;
+    const bool fedora_rescue = argc == 13 && std::string_view(argv[1]) == "--fedora-rescue";
+    const bool fedora_usb_rescue = argc == 10 && std::string_view(argv[1]) == "--fedora-usb-rescue";
+    if (!axion_rescue && !fedora_rescue && !fedora_usb_rescue && argc != 17) return 2;
     try {
         auto number = [](const char* input) {
             std::string_view value(input);
@@ -271,21 +319,42 @@ int main(int argc, char** argv) {
             if (conversion.ec != std::errc{} || conversion.ptr != value.data() + value.size()) throw std::runtime_error("number");
             return result;
         };
-        if (axion_rescue) {
+        if (fedora_usb_rescue) {
             using namespace uke::protected_boot;
             const ImmutableKernelContext expected{argv[6], argv[7], argv[8]};
-            const ObservedAxionRescueExtent observed{number(argv[9]), number(argv[10]),
-                                                    number(argv[11]), number(argv[12])};
             const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
-                                                          MetadataDomain::axion_rescue);
-            const auto result = validate_axion_rescue_manifest(verified, expected, observed);
-            const nlohmann::json report{
-                {"signature_verified", true}, {"extent_matched", true}, {"start_sector", result.extent().start_sector},
-                {"sectors", result.extent().sectors}, {"data_blocks", result.verity().data_blocks},
-                {"hash_start_blocks", result.verity().hash_start_blocks}, {"hash_blocks", result.verity().hash_blocks},
-                {"root_sha256", result.verity().root_sha256}, {"salt", result.verity().salt},
+                                                          MetadataDomain::fedora_usb_rescue);
+            const auto result = validate_fedora_usb_rescue_manifest(verified, expected);
+            if (result.container_bytes() != number(argv[9])) throw std::runtime_error("container size");
+            const nlohmann::json output{
+                {"signature_verified", true}, {"container_bytes", result.container_bytes()},
                 {"container_sha256", result.verity().container_sha256}, {"mapping_created", false}};
-            std::cout << report.dump() << '\n';
+            std::cout << output.dump() << '\n';
+            return 0;
+        }
+        if (axion_rescue || fedora_rescue) {
+            using namespace uke::protected_boot;
+            const ImmutableKernelContext expected{argv[6], argv[7], argv[8]};
+            const auto super = number(argv[9]), logical_block = number(argv[10]);
+            const auto start = number(argv[11]), sectors = number(argv[12]);
+            const auto report = [](const auto& result) {
+                const nlohmann::json output{
+                    {"signature_verified", true}, {"extent_matched", true}, {"start_sector", result.extent().start_sector},
+                    {"sectors", result.extent().sectors}, {"data_blocks", result.verity().data_blocks},
+                    {"hash_start_blocks", result.verity().hash_start_blocks}, {"hash_blocks", result.verity().hash_blocks},
+                    {"root_sha256", result.verity().root_sha256}, {"salt", result.verity().salt},
+                    {"container_sha256", result.verity().container_sha256}, {"mapping_created", false}};
+                std::cout << output.dump() << '\n';
+            };
+            if (axion_rescue) {
+                const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
+                                                              MetadataDomain::axion_rescue);
+                report(validate_axion_rescue_manifest(verified, expected, {super, logical_block, start, sectors}));
+            } else {
+                const auto verified = verify_cohort_signature(argv[2], argv[3], argv[4], argv[5],
+                                                              MetadataDomain::fedora_rescue);
+                report(validate_fedora_rescue_manifest(verified, expected, {super, logical_block, start, sectors}));
+            }
             return 0;
         }
         const uke::protected_boot::ImmutableKernelContext expected{argv[5], argv[6], argv[7]};

@@ -85,3 +85,31 @@ jq '.verity.root_sha256="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
 reject "${context[@]}"
 
 echo 'AxionOS rescue signature, immutable context, dedicated extent and verity bounds passed'
+
+jq 'del(.logical_partition,.logical_group,.super_bytes,.logical_block_bytes,.rescue_start_sector)
+    | .layout="fedora-standalone-usb-rescue-v1" | .container_bytes=(.rescue_sectors*512)
+    | del(.rescue_sectors)' valid.json > usb.json
+usb_domain=UKE-FEDORA-USB-RESCUE-v1
+usb_context=("$id" "$release" "$commit" "$bytes")
+usb_run() { timeout 5s "$tool" --fedora-usb-rescue key.pub "$pin" signed signature "$@"; }
+usb_reject() {
+    local status=0
+    usb_run "$@" > refusal.json 2> refusal.log || status=$?
+    [[ $status == 1 && ! -s refusal.json ]]
+    grep -Fxq UKE_COHORT_MANIFEST_REJECTED refusal.log
+}
+sign usb.json "$usb_domain"
+usb_run "${usb_context[@]}" | jq -e --argjson bytes "$bytes" --arg digest "$hash" '
+    .signature_verified and (.mapping_created|not) and
+    .container_bytes==$bytes and .container_sha256==$digest' >/dev/null
+usb_reject "$id" "$release" "$commit" "$((bytes - 4096))"
+usb_reject "$id" "7.3.7-9-unstable" "$commit" "$bytes"
+sign usb.json UKE-FEDORA-RESCUE-v1
+usb_reject "${usb_context[@]}"
+for change in '.logical_partition="fedora_rescue"' '.container_bytes+=1' \
+              '.verity.hash_blocks+=1' '.verity.container_sha256="invalid"'; do
+    jq "$change" usb.json > changed.json
+    sign changed.json "$usb_domain"
+    usb_reject "${usb_context[@]}"
+done
+echo 'Removable rescue signature, exact container length, geometry and domain separation passed'

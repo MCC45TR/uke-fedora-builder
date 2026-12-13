@@ -87,6 +87,8 @@ std::string_view metadata_domain_prefix(MetadataDomain domain) {
     switch (domain) {
     case MetadataDomain::protected_cohort: return "UKE-PROTECTED-COHORT-v1\n";
     case MetadataDomain::axion_rescue: return "UKE-AXION-RESCUE-v1\n";
+    case MetadataDomain::fedora_rescue: return "UKE-FEDORA-RESCUE-v1\n";
+    case MetadataDomain::fedora_usb_rescue: return "UKE-FEDORA-USB-RESCUE-v1\n";
     }
     refuse();
 }
