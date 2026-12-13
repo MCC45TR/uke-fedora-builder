@@ -104,16 +104,25 @@ This installation replaces the Fedora system, rescue in super and the
 Fedora filesystem in userdata. Back up the files you need and retain a
 working Fedora restoration archive before installation.
 
-Use bootloader Fastboot and run fastboot update with this ZIP.
+Use bootloader Fastboot and the client from the signed uke-fastboot-host
+package. It normalizes partition-size replies from the Uke bootloader
+before comparing them with the exact capacities in this ZIP. Pass the
+absolute path to the archive.
+
+    /usr/libexec/uke-fastboot-host/fastboot update /absolute/path/to/test.zip
+
+Fastboot extracts super.img to a temporary file. Set TMPDIR to a
+directory on a disk with enough free space for that image.
 Keep the bootloader unlocked. On first boot, Android is configured to
 format /data through vold using a fresh metadata-encryption key.
 EOF
 if [[ $usb_log == true ]]; then
     cat >> "$payload/README.txt" <<'EOF'
 
-For the first boot, extract capture-first-boot.sh and start it on the
-Linux host immediately before rebooting the tablet. Give it a new log
-filename. The CDC ACM device is named Uke GBOS first boot log and
+For the first boot, pass --skip-reboot before update. Extract
+capture-first-boot.sh and start it on the Linux host immediately before
+rebooting the tablet. Give it a new log filename. The CDC ACM device is
+named Uke GBOS first boot log and
 streams the retained kernel log plus new messages from Android init.
 The USB endpoint provides no login. Logs before a failed USB handoff
 can require a separate transport or a surviving pstore record.

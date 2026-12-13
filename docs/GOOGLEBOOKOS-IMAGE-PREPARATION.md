@@ -418,7 +418,17 @@ on fitted Uke before release.
 The replacement destroys the installed Fedora root and its rescue in
 `super`. Retain a verified Fedora restoration archive and any files to
 keep before the installation. Use the tablet's unlocked bootloader mode
-with `fastboot update` after qualifying the boot and data path on Uke.
+and the client from the signed `uke-fastboot-host` package. Its partition
+size comparison trims whitespace returned by the bootloader and requires
+an exact match. Pass the absolute ZIP path to the client.
+
+```sh
+/usr/libexec/uke-fastboot-host/fastboot update /absolute/path/to/test.zip
+```
+
+Fastboot extracts `super.img` to a temporary file before writing it to
+the device. Set `TMPDIR` to a directory on a disk with sufficient space
+for the unpacked image when the default temporary filesystem is too small.
 
 ### Capture the first boot over USB
 
@@ -427,9 +437,9 @@ option for the vendor ramdisk and boot image, then pass the same option
 to `package-googlebookos-replacement.sh`. The packager verifies the
 diagnostic entrypoint and requires an unlocked Uke bootloader.
 
-After the update with `--skip-reboot`, extract `capture-first-boot.sh`
-from the archive and start it on a Linux host with access to the ACM
-device. Reboot the tablet while the collector is waiting.
+Place `--skip-reboot` before `update`. After the update, extract
+`capture-first-boot.sh` from the archive and start it on a Linux host with
+access to the ACM device. Reboot the tablet while the collector is waiting.
 
 ```sh
 unzip test.zip capture-first-boot.sh
