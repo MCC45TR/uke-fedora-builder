@@ -35,6 +35,14 @@ on:
         description: Optional completed run with matching desktop and rescue artifacts
         type: string
         default: ''
+      fastboot_verified_rescue:
+        description: Require the matching signed dm-verity recovery companion RPM
+        type: boolean
+        default: false
+      fastboot_prepare_verified_rescue_sources:
+        description: Prepare the matching dm-verity recovery inputs for COPR
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -111,7 +119,7 @@ jobs:
           bash tests/desktop-isolation.sh
           echo 'Native helper builds and file fixtures run in the uke-image-tools COPR build.' >> "$GITHUB_STEP_SUMMARY"
   fastboot-desktop:
-    if: github.event_name == 'workflow_dispatch' && inputs.fastboot_kernel_rpm != '' && inputs.fastboot_components_run == ''
+    if: github.event_name == 'workflow_dispatch' && inputs.fastboot_kernel_rpm != '' && inputs.fastboot_components_run == '' && !inputs.fastboot_prepare_verified_rescue_sources
     needs: source
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 110
@@ -186,18 +194,24 @@ jobs:
           IMAGE_RELEASE: ${{ inputs.fastboot_kernel_release }}
           IMAGE_SOURCE: ${{ inputs.fastboot_kernel_source }}
           IMAGE_CHANNEL: ${{ inputs.fastboot_channel }}
+          VERIFIED_RESCUE: ${{ inputs.fastboot_verified_rescue }}
+          PREPARE_VERIFIED_RESCUE: ${{ inputs.fastboot_prepare_verified_rescue_sources }}
         shell: bash
         run: |
           set -Eeuo pipefail
           [[ $(uname -m) == aarch64 ]]
+          [[ $VERIFIED_RESCUE != true || $PREPARE_VERIFIED_RESCUE != true ]]
           image=$(jq -er '.fedora_targets.rawhide.images.aarch64' configs/build-rules.json)
           [[ $image =~ ^registry[.]fedoraproject[.]org/fedora@sha256:[a-f0-9]{64}$ ]]
           job="$RUNNER_TEMP/uke-rescue-job"
           cache="$RUNNER_TEMP/uke-rescue-cache"
           mkdir -m700 "$job" "$cache"
           (( $(df -Pk "$job" | awk 'NR==2{print $4}') >= 24*1024*1024 ))
-          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" '
-            {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,expected_kernel_release:$release,expected_kernel_source:$source}
+          jq -n --arg evr "$IMAGE_EVR" --arg source "$IMAGE_SOURCE" --arg release "$IMAGE_RELEASE" --arg channel "$IMAGE_CHANNEL" \
+            --argjson verified_rescue "$VERIFIED_RESCUE" --argjson prepare "$PREPARE_VERIFIED_RESCUE" '
+            {channel:$channel,fedora_release:"rawhide",kernel_profile:"normal",kernel_rpm_request:$evr,
+             expected_kernel_release:$release,expected_kernel_source:$source,verified_rescue:$verified_rescue,
+             prepare_verified_rescue:$prepare}
           ' > "$job/request.json"
           docker run --rm --cpus=2 --memory=3g --pids-limit=512 \
             --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
@@ -208,15 +222,32 @@ jobs:
               dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod android-tools dnf5-plugins
               : > /.uke-rescue-worker
               bash /builder/src/image/compose-fedora-rescue.sh
+              if [[ $(jq -er .prepare_verified_rescue /job/request.json) == true ]]; then
+                  dnf5 -y --setopt=install_weak_deps=False install veritysetup zstd
+                  core=(/job/artifacts/kernel/*-core-*.aarch64.rpm)
+                  [[ ${#core[@]} == 1 && -f ${core[0]} ]]
+                  epoch=$(rpm -qp --qf "%{BUILDTIME}" "${core[0]}")
+                  bash /builder/packaging/rpm/verified-rescue/prepare.sh /job/artifacts/rescue \
+                      /job/artifacts/super-boots/super-profiles.json "$epoch" /job/artifacts/verified-rescue-sources
+                  exit 0
+              fi
               bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue 4294967296 /job/artifacts/super-seed
               (cd /job/artifacts/super-seed; sha256sum -c --strict SHA256SUMS)
-              (cd /job/artifacts/super-boots; sha256sum boot.img rescue-boot.img super-profiles.json > SHA256SUMS)
+              (cd /job/artifacts/super-boots
+               files=(boot.img rescue-boot.img super-profiles.json)
+               if [[ -f uke-verified-rescue.rpm ]]; then files+=(uke-verified-rescue.rpm verified-rescue-key.asc); fi
+               sha256sum "${files[@]}" > SHA256SUMS)
             '
           owner="$(id -u):$(id -g)"
           sudo chown "$owner" "$job/artifacts"
+          if [[ $PREPARE_VERIFIED_RESCUE == true ]]; then
+              sudo chown -R "$owner" "$job/artifacts/verified-rescue-sources"
+              exit 0
+          fi
           sudo chown -R "$owner" "$job/artifacts/super-boots" "$job/artifacts/super-seed"
           printf 'Signed boot wrapper reproduction, FEDORA_RESCUE readback and the linux_swap/super seed verified.\n' >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: '!inputs.fastboot_prepare_verified_rescue_sources'
         with:
           name: rawhide-fastboot-rescue
           path: |
@@ -225,10 +256,19 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 6
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.fastboot_prepare_verified_rescue_sources
+        with:
+          name: rawhide-verified-rescue-sources
+          path: ${{ runner.temp }}/uke-rescue-job/artifacts/verified-rescue-sources
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
   fastboot:
     if: >-
       !cancelled() && github.event_name == 'workflow_dispatch' && inputs.fastboot_kernel_rpm != '' &&
       needs.source.result == 'success' &&
+      !inputs.fastboot_prepare_verified_rescue_sources &&
       (inputs.fastboot_components_run != '' ||
        (needs.fastboot-desktop.result == 'success' && needs.fastboot-rescue.result == 'success'))
     needs: [source, fastboot-desktop, fastboot-rescue]
@@ -286,6 +326,7 @@ jobs:
           IMAGE_DESKTOP: ${{ inputs.fastboot_desktop }}
           IMAGE_SHELL: ${{ inputs.fastboot_shell }}
           DESKTOP_BUILDER: ${{ steps.producer.outputs.builder }}
+          VERIFIED_RESCUE: ${{ inputs.fastboot_verified_rescue }}
         run: |
           set -Eeuo pipefail
           (( $(df -Pk "$RUNNER_TEMP" | awk 'NR==2{print $4}') >= 16*1024*1024 ))
@@ -302,7 +343,7 @@ jobs:
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-rescue,target=/components,readonly" \
             --mount "type=bind,source=$export_dir,target=/export" \
             "$image" bash -Eeuo pipefail -c '
-              dnf5 -y --setopt=install_weak_deps=False install android-tools e2fsprogs jq zip unzip socat diffutils findutils grep tzdata
+              dnf5 -y --setopt=install_weak_deps=False install android-tools e2fsprogs jq zip unzip socat diffutils findutils grep tzdata rpm cpio gnupg2
               bash /builder/src/image/package-rawhide-fastboot.sh /desktop /components /export/final "$@"
               cd /export/final
               sha256sum -c --strict SHA256SUMS
@@ -312,7 +353,7 @@ jobs:
               fastboot --version
               bash /builder/tests/rawhide-fastboot-update.sh /export/super_empty.img
               bash /builder/tests/rawhide-fastboot-update.sh --vendor-boot /export/super_empty.img
-            ' bash "$IMAGE_RELEASE" "$IMAGE_EVR" "$IMAGE_SOURCE" "$IMAGE_CHANNEL" "$IMAGE_DESKTOP"
+            ' bash "$IMAGE_RELEASE" "$IMAGE_EVR" "$IMAGE_SOURCE" "$IMAGE_CHANNEL" "$IMAGE_DESKTOP" "$VERIFIED_RESCUE"
           sudo chown -R "$(id -u):$(id -g)" "$export_dir/final"
           mv "$export_dir/final" "$RUNNER_TEMP/rawhide-fastboot"
           archives=("$RUNNER_TEMP/rawhide-fastboot"/fedora-rawhide-uke-*.zip)

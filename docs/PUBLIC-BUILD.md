@@ -63,6 +63,30 @@ package selects the separately packaged upstream desktop. Its image profile
 controls display-manager activation. Fedora 44/45 image composition remains
 gated on signed package availability and dependency resolution.
 
+### Rawhide verified recovery snapshot
+
+The Fastboot workflow input `fastboot_verified_rescue` requires a signed
+`uke-verified-rescue` RPM for the requested kernel EVR and ABI. The rescue worker
+checks for the kernel's dm-verity module. The assembly job verifies the COPR
+signature, both boot wrapper hashes and the recovery container digest before
+adding the RPM to the ZIP. Fastboot only executes the existing flash task list.
+
+The companion installs through DNF and depends on the exact kernel RPM and
+dm-verity module. `sudo uke-verified-rescue open` opens the packaged snapshot
+as `/dev/mapper/uke-verified-rescue` while the matching kernel is running.
+The administrator can mount it read-only. After unmounting, close the mapping
+with `sudo veritysetup close uke-verified-rescue`. The installed desktop uses
+its existing writable filesystem.
+
+The release producer uses
+`packaging/rpm/verified-rescue/prepare.sh RESCUE_DIR SUPER_PROFILES_JSON EPOCH OUT`
+to prepare source inputs for the matching COPR channel. The reserve required by
+that command includes the expanded snapshot and the compression workspace.
+Set the workflow input `fastboot_prepare_verified_rescue_sources` to generate
+these inputs from the selected signed kernel and original Fedora recovery
+packages. Once COPR publishes the matching RPM, enable
+`fastboot_verified_rescue` for ZIP assembly.
+
 ## Start
 
 Use a Linux host running Ubuntu, Fedora, openSUSE, Arch Linux or Alpine, with

@@ -3,10 +3,12 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ $# == 8 && -d $1 && -d $2 && ! -e $3 ]]
+[[ ( $# == 8 || $# == 9 ) && -d $1 && -d $2 && ! -e $3 ]]
 desktop=$(realpath "$1") components=$(realpath "$2") output=$(realpath -m "$3")
 repo=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 release=$4 evr=$5 source=$6 channel=$7 desktop_profile=$8
+verified_rescue=${9:-false}
+[[ $verified_rescue == true || $verified_rescue == false ]]
 [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ && $source =~ ^[0-9a-f]{40}$ ]]
 [[ $channel == stable || $channel == testing || $channel == unstable ]]
 desktop_slug=$desktop_profile
@@ -78,6 +80,14 @@ hash() { sha256sum "$1" | cut -d ' ' -f1; }
 [[ $(hash "$work/boot.img") == "$(jq -er .userdata_super_sha256 "$boots/super-profiles.json")" ]]
 [[ $(hash "$work/rescue-boot.img") == "$(jq -er .rescue_sha256 "$boots/super-profiles.json")" ]]
 [[ $(hash "$work/super.img") == "$(jq -er .super_sparse_sha256 "$seed/super-composition.json")" ]]
+companions=()
+printf 'null\n' > "$work/verified-rescue.json"
+if [[ $verified_rescue == true ]]; then
+    bash "$repo/src/image/verify-fastboot-rescue-rpm.sh" "$boots/uke-verified-rescue.rpm" "$boots/verified-rescue-key.asc" \
+        "$channel" "$seed/rescue-source/kernel-info.json" "$boots/super-profiles.json" > "$work/verified-rescue.json"
+    ln -s "$boots/uke-verified-rescue.rpm" "$work/uke-verified-rescue.rpm"
+    companions=(uke-verified-rescue.rpm)
+fi
 [[ $(stat -Lc %s "$work/boot.img") == 100663296 && $(stat -Lc %s "$work/rescue-boot.img") == 100663296 ]]
 (( $(stat -Lc %s "$work/dtbo.img") <= 25165824 ))
 # Verify that the reused desktop root has the native swap manager and that its
@@ -115,6 +125,7 @@ for file in "${files[@]}"; do
     '
 done > "$work/images.jsonl"
 jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-composition.json" \
+    --slurpfile verified_rescue "$work/verified-rescue.json" \
     --arg empty_sha256 "$(hash "$work/super_empty.img")" --arg channel "$channel" '
     . + {schema_version:1,artifact_kind:"uke-rawhide-super-fastboot",images:($images|from_entries),
          boot_sha256:($images|from_entries|.["boot.img"].sha256),boot_profile:"userdata-super",
@@ -124,6 +135,7 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          installation:"fastboot update",installation_script:false,
          capacity_policy:"Grow to the measured physical userdata and super partitions during first boot",
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
+         verified_rescue_rpm:$verified_rescue[0],
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false}
 ' "$desktop_manifest" > "$work/manifest.json"
 cp "$profile/"{android-info,fastboot-info}.txt "$work/"
@@ -164,16 +176,27 @@ Fedora setup has created the administrator.
 Live rescue USB login uses the administrator password and first mounts
 userdata read-only. Temporary rescue boot and login still need hardware testing.
 TEXT
+if [[ $verified_rescue == true ]]; then
+    cat >> "$work/README.txt" <<'TEXT'
+
+The archive includes a signed uke-verified-rescue RPM for this kernel.
+With the matching signed Uke COPR channel enabled, install the companion
+with sudo dnf install uke-verified-rescue. Later versions arrive through
+DNF. To use the copy in this ZIP, keep localpkg_gpgcheck enabled at install.
+The packaged snapshot opens on demand with sudo uke-verified-rescue open.
+The Fastboot task list retains its independent recovery path.
+TEXT
+fi
 (
     cd "$work"
-    sha256sum android-info.txt fastboot-info.txt manifest.json README.txt super_empty.img "${files[@]}" > SHA256SUMS
-    zip -q -1 "$output/$archive" android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}"
+    sha256sum android-info.txt fastboot-info.txt manifest.json README.txt super_empty.img "${files[@]}" "${companions[@]}" > SHA256SUMS
+    zip -q -1 "$output/$archive" android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${companions[@]}"
 )
 unzip -tq "$output/$archive"
 for file in android-info.txt fastboot-info.txt; do
     unzip -p "$output/$archive" "$file" | cmp - "$profile/$file"
 done
-printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" |
+printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${companions[@]}" |
     LC_ALL=C sort > "$work/expected-entries"
 unzip -Z -1 "$output/$archive" | LC_ALL=C sort | cmp - "$work/expected-entries"
 cp "$work/"{manifest.json,README.txt} "$output/"

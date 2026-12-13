@@ -64,6 +64,24 @@ if [[ $expected_release != 7.4.5-senemos ]]; then
         fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
 fi
 bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz"     "$info" /job/artifacts/super-boots
+if jq -e '.verified_rescue==true or .prepare_verified_rescue==true' /job/request.json >/dev/null; then
+    rpm -qpl "$core" > "$work/core-files"
+    for module in dm-verity dm-bufio; do
+        grep -Fx "/$modules/kernel/drivers/md/$module.ko.zst" "$work/core-files" ||
+            fail "signed kernel RPM lacks $module for this ABI"
+    done
+fi
+if [[ $(jq -r '.verified_rescue // false' /job/request.json) == true ]]; then
+    mkdir -m700 "$work/verified-rescue-rpm"
+    dnf5 --disable-repo='*' --enable-repo=uke-kernel download --destdir="$work/verified-rescue-rpm" \
+        "uke-verified-rescue-$evr.aarch64"
+    candidate="$work/verified-rescue-rpm/uke-verified-rescue-$evr.aarch64.rpm"
+    key=/cache/${kernel_repo##*/}.asc
+    bash "$repo/src/image/verify-fastboot-rescue-rpm.sh" "$candidate" "$key" "$channel" "$info" \
+        /job/artifacts/super-boots/super-profiles.json > "$work/verified-rescue.json"
+    mv "$candidate" /job/artifacts/super-boots/uke-verified-rescue.rpm
+    cp "$key" /job/artifacts/super-boots/verified-rescue-key.asc
+fi
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
 mkdir "$work/repos" "$work/keydb-fedora"
