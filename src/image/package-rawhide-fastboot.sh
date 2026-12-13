@@ -44,6 +44,10 @@ jq --arg hash "$dtbo_sha" --slurpfile dtbo "$desktop/dtbo-source-cohort.json" \
 desktop_manifest=$work/desktop.json
 boots=$components/super-boots
 seed=$components/super-seed
+# shellcheck source=fastboot-singleboot-layout.sh
+# shellcheck disable=SC1091
+source "$repo/src/image/fastboot-singleboot-layout.sh"
+fastboot_rescue_kernel "$seed/rescue-source/kernel-info.json"
 jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$channel" \
     --arg release "$release" --arg evr "$evr" --arg source "$source" --arg builder "${DESKTOP_BUILDER:-}" --arg desktop "$desktop_profile" \
     --arg kernel_profile "$kernel_profile" '

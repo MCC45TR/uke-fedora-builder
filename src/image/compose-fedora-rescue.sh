@@ -60,7 +60,6 @@ jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile 
 release=$(jq -er .kernel_release "$info")
 evr=$(jq -er '.rpm_version_release+.rpm_dist' "$info")
 family=$(jq -er .kernel_family "$info")
-core=/job/artifacts/kernel/$family-core-$evr.aarch64.rpm
 bundle=usr/lib/senemos/kernel-updates/$release
 modules=usr/lib/modules/$release
 mkdir "$work/kernel" /job/artifacts/super-boots

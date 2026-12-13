@@ -1,0 +1,52 @@
+--- a/uke-verified-rescue.spec
++++ b/uke-verified-rescue.spec
+@@ -15,0 +16,5 @@
++%if %{defined uke_axion_context_sha256}
++Source1:        prepare-verifier.sh
++Source2:        verified-rescue-axion-b.patch
++BuildRequires:  patch openssl-libs
++%endif
+@@ -30,0 +36,9 @@
++%if %{defined uke_axion_context_sha256}
++axion_context_sha='%{uke_axion_context_sha256}'
++[[ $axion_context_sha =~ ^[a-f0-9]{64}$ ]]
++printf '%%s  %%s\n' "$axion_context_sha" axion-b/context.json | sha256sum -c --strict --quiet
++mkdir -m700 axion-source
++install -m755 '%{SOURCE1}' axion-source/prepare-verifier.sh
++install -m644 '%{SOURCE2}' axion-source/verified-rescue-axion-b.patch
++bash axion-source/prepare-verifier.sh verified-rescue.sh axion-source/verified-rescue.sh
++%endif
+@@ -32,0 +47,3 @@
++%if %{defined uke_axion_context_sha256}
++install -Dm755 axion-source/verified-rescue.sh %{buildroot}%{_bindir}/%{name}
++%else
+@@ -33,0 +51 @@
++%endif
+@@ -37,0 +56,8 @@
++%if %{defined uke_axion_context_sha256}
++carrier_dir='%{buildroot}%{_datadir}/%{name}/axion-b'
++install -dm755 "$carrier_dir/enrollment"
++install -m644 axion-b/{context,recipe,lp-readback}.json "$carrier_dir/"
++install -m644 axion-b/enrollment/{key.pub,manifest.bytes,manifest.sig} "$carrier_dir/enrollment/"
++cp --sparse=always axion-b/rescue.verity "$carrier_dir/rescue.verity"
++chmod 0644 "$carrier_dir/rescue.verity"
++%endif
+@@ -42,0 +69,18 @@
++%if %{defined uke_axion_context_sha256}
++carrier_dir='%{buildroot}%{_datadir}/%{name}/axion-b'
++jq -e --arg evr '%{version}-%{release}' --arg abi '%{uke_kernel_abi}' \
++    '.kernel.rpm_evr==$evr and .kernel.release==$abi' "$carrier_dir/context.json" >/dev/null
++lp_pin=$(jq -er '.lp_readback_sha256 | select(test("^[a-f0-9]{64}$"))' "$carrier_dir/context.json")
++printf '%%s  %%s\n' "$lp_pin" "$carrier_dir/lp-readback.json" | sha256sum -c --strict --quiet
++jq -e --slurpfile context "$carrier_dir/context.json" '
++    $context[0].extent as $extent |
++    .schema_version==1 and .layout=="axion-uke-rescue-v1" and
++    .logical_partition=="fedora_rescue" and .logical_group=="senemos_recovery" and
++    .verified_metadata_slots==[0,1,2] and
++    (.verified_metadata_copies | sort)==["backup:0","backup:1","backup:2","primary:0","primary:1","primary:2"] and
++    .super_bytes==$extent.super_bytes and .rescue_bytes==($extent.sectors*512) and
++    .mapping.start_sector==$extent.start_sector and .mapping.sectors==$extent.sectors
++' "$carrier_dir/lp-readback.json" >/dev/null
++bash '%{buildroot}%{_bindir}/%{name}' verify-axion "$carrier_dir/rescue.verity" "$carrier_dir/recipe.json" \
++    "$carrier_dir/context.json" '%{uke_axion_context_sha256}' "$carrier_dir/enrollment" axion-b/verify-cohort
++%endif

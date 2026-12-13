@@ -465,6 +465,7 @@ if [[ $partition == userdata && (
         $release =~ ^7[.]3[.](5-([2-9][0-9]|[1-9][0-9]{2,})|6-[1-9][0-9]*)$ ) ) ||
       ( $KERNEL_PROFILE == unstable && -f $root$dtbo && -f $root/usr/lib/senemos/dtbo/source-cohort.json ) ) ]]; then
     [[ $(rpm --root "$root" -qf --qf '%{NAME}' "$dtbo") == "$dtbo_owner" ]]
+    [[ $(rpm --root "$root" -qf --qf '%{NAME}' "${dtbo%/*}/source-cohort.json") == "$dtbo_owner" ]]
     install -m644 "$root$dtbo" /job/artifacts/dtbo.img
     install -m644 "$root/usr/lib/senemos/dtbo/source-cohort.json" /job/artifacts/dtbo-source-cohort.json
 fi
