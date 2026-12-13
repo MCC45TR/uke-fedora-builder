@@ -115,7 +115,24 @@ fi
     fi
 } > "$result/$vendor/selinux/vendor_sepolicy.cil"
 {
-    cat "$stock/$vendor/selinux/vendor_file_contexts"
+    contexts=$stock/$vendor/selinux/vendor_file_contexts
+    if "$native_render_node"; then
+        awk '
+            $1 == "/dev/dri/renderD128" {
+                if (++matches != 1 || NF != 2 || $2 != "u:object_r:graphics_device:s0") exit 1
+                count = split("-- -b -c -d -l -p -s", modes, " ")
+                for (i = 1; i <= count; ++i) {
+                    type = modes[i] == "-c" ? "gpu_device" : "graphics_device"
+                    print $1, modes[i], "u:object_r:" type ":s0"
+                }
+                next
+            }
+            { print }
+            END { if (matches != 1) exit 1 }
+        ' "$contexts"
+    else
+        cat "$contexts"
+    fi
     # The pinned policy already grants the QTI services access to tee_device.
     printf '\n/dev/tee[0-9]+    u:object_r:tee_device:s0\n'
     for file in "${firmware_files[@]}"; do
