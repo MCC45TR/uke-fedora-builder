@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-06",
+  "issue": "https://github.com/MCC45TR/uke-linux/issues/14",
+  "scope": "Source qualification; no physical acceptance or full kernel delivery by this workstream",
+  "references": {
+    "qcom_abl": "aef4e86045bd151a54d33bab8ae5e8e62462a8f4",
+    "openabl_inventory": "78b81b585f0f82882e9272cead99e1d395622de5",
+    "aosp_avb": "5ac0c3a071d811846a62412383dd6e259f341e6e",
+    "avbtool_sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+    "stock_boot_sha256": "1eaf4858a7c70bee9b663b485f3192b164738bbdae3edbb986a5419621c8ef30"
+  },
+  "source_sha256": {
+    "kernel_codec": "deab992b29201d6973f6f8f1a694c356e7c7ba5f2d6b5f4d31ddca35f085358b",
+    "builder_codec": "883d86f94c2880e6cce7aa0e3fa71132ffde2464ecdc3e4f222086ccd02edcb0",
+    "shared_core": "34edfe5f4fcbc8947c225115d9f4629e7cfd3e1cfba155f54b6afd58fd2ec225",
+    "policy": "d02041a958ffcad7cace288accd2d139485594da862789979c05adcbcc743171",
+    "runtime_overlay": "4c1c6b8e8ae78a1ab20f4f86682347fdd145f8fa57c8fccec8b117de819786e5",
+    "runtime_fixture": "4b745a1a19e2b83da751b9c9d1229cec91c4e698abcd306c136af937554c7332"
+  },
+  "runtime_parent": {
+    "copr_build": 11268277,
+    "source_rpm_sha256": "cef12922b9e63b90562fc974ac8d1791fdb336a1f1a4a01639ef92a6d070f21a",
+    "native_archive_sha256": "7a305eb540317555dae09e146f23b0d4aca452e35c48d9f64d3db29c2da088d7",
+    "untouched_files": 192
+  },
+  "writer_first_qualification": {
+    "copr_build": 11268910,
+    "release": "0.1-1",
+    "state": "succeeded",
+    "duration_seconds": 232,
+    "compiler_sanitizer_modes": 4,
+    "rpm_sha256": "aec3902539e1d674f97d83b61f01ef809c7bdafb2c471f72eb3d96e236f106d4",
+    "srpm_sha256": "fc54658683e621a0d894d6fddb77ec0e2ec771e067167cbeeb2afc64b1921c14",
+    "log_sha256": "33054ddc25fa0403595110125e888fd3db0da974b1231d6107fa06872804c89f",
+    "signing_fingerprint": "2204a661ea630a5303500085538797e72a3e4eca",
+    "text_only": true,
+    "scripts": false,
+    "dependencies": "rpmlib only",
+    "scope": "Pre-refactor writer and actual Qualcomm getter; not later runtime integration"
+  },
+  "integration_qualification": {
+    "copr_build": 11269016,
+    "release": "0.1-4",
+    "state": "failed",
+    "factory_git_blob": "3f7124493e94de0a840fd15d115f9efa794aa669",
+    "factory_sha256": "c3b22a2a6faa6b6a4fac15646547769e73983190707a08dbd732e45ad1c184cc",
+    "source_archive_sha256": "ad39c30cfa7c653a5f4a67132bf4b904492ec668e3881447bc8bbb7419e265db",
+    "scope": "Complete baseline matrix before the final supersede-preflight call; see final_follow_up",
+    "runtime_overlay_sha256": "1e310a55423da6f29ca308ec4e8df502d8eeb3b44a27b850c6dfa59e90d415e5",
+    "result": "All four native modes, inherited policy/prewrite/firmware/color assertions passed; unused template packaging check refused expanded /usr/bin spelling. No signed receipt produced.",
+    "srpm_sha256": "0d9292399cb0d40a41395ec53ca295ac28ecb18fbcc328bd0f1f51c2350ddcb2",
+    "log_sha256": "2ad460fb0af87083dbe38da6ae11f84085d43dd0d6886845d1ba8177f3a4fa37"
+  },
+  "previous_failures": [
+    {
+      "copr_build": 11268993,
+      "release": "0.1-2",
+      "result": "New test missing explicit userdata-update.hpp include; no runtime RPM",
+      "srpm_sha256": "aa0bc4947d007add4576672f1c05a85f5fe6dcdce536347cfe875922ebc48340",
+      "log_sha256": "6b3b49d63ee3a9e22c10077cd2179bd5467ea36d4c5fd03ff5957fbb835bd991"
+    },
+    {
+      "copr_build": 11269010,
+      "release": "0.1-3",
+      "result": "New test used production trusted-file reader on relative fixture path; changed to bounded regular-file fixture reader without weakening production checks",
+      "srpm_sha256": "cde37376fc3bf93e4c06c288bd36b8fccda3b295aa69b20c07fb36952078c1b8",
+      "log_sha256": "85a83f622fe63009c670f46d4a20d57fd63533403c56bc21ffc31e02209735f3"
+    }
+  ],
+  "delivery": {
+    "runtime_capability": "uke-kernel-update(boot-avb-metadata-v1) >= 1",
+    "runtime_nvr_reserved": false,
+    "avb_producer_enabled": false,
+    "full_kernel_submitted": false,
+    "device_installed": false,
+    "vbmeta_or_firmware_written": false,
+    "boot_selected": false,
+    "reboot_requested": false,
+    "issue14_hardware_accepted": false,
+    "scope": "This AVB follow-up workstream; excludes the coordinator footer-free kernel candidate"
+  },
+  "final_follow_up": {
+    "copr_build": 11269024,
+    "release": "0.1-5",
+    "state": "succeeded",
+    "scope": "Final supersede-preflight call; actual production GCC/Clang translation units, four native unit/sanitizer modes, independent AOSP outputs and complete source factory",
+    "factory_git_blob": "748ed55ae735b6029122ed0d55eeb3903e8cdcac",
+    "factory_sha256": "a3642fc120adcdb513eef0343cfc3e1abb301fa221b1732043cff43bf9eea222",
+    "source_archive_sha256": "de2012ba53f24326c5305f95b4a1ba6fbca8853d1f5178d7cf624fb0f7c1903d",
+    "duration_seconds": 142,
+    "rpm_sha256": "ea86fbaddeac8782aa929e0a810ac832c88c91ce5e4373beddeaa8f68d514b62",
+    "srpm_sha256": "9bc0da77f75298772348e48322570c0a4113887e9fee907c7e8b188bbe65ec3a",
+    "log_sha256": "d5dda1b8833f80bc011fd200b42a2cd26b5cfbf599e9f980149816c1dfbd997c",
+    "signing_fingerprint": "2204a661ea630a5303500085538797e72a3e4eca",
+    "scripts": false,
+    "text_only": true,
+    "dependencies": "rpmlib only"
+  },
+  "complete_qualification": {
+    "copr_build": 11269027,
+    "release": "0.1-6",
+    "state": "succeeded",
+    "factory_git_blob": "4f45e2961175748ac6641d8c84c00c4aab3a8bec",
+    "factory_sha256": "5cf32b6ec9a514cfb5fa327e48dc003ef7d531e7b087b41845cfc89f6e8d419c",
+    "source_archive_sha256": "d82e6a76d695e759e140fa7805b87a93b939f9ccd3d991c625869e80b672a867",
+    "scope": "Final complete matrix plus checked source factory; only packaging fixture re-spells the already-expanded executable path, production scripts unchanged",
+    "duration_seconds": 600,
+    "rpm_sha256": "a9968afc7554173b5245c0a4cda9bbffcc2ed6c1bfd6f87677fe44d51f186b2f",
+    "srpm_sha256": "6b4f22c7def363387f3d6729101964c7759731c3c7cf3244140c96a29212264c",
+    "log_sha256": "ff5d1c2614577e99b098712d9c83b925f162aa04e46a8a218ae59ca64ebc59a2",
+    "signing_fingerprint": "2204a661ea630a5303500085538797e72a3e4eca",
+    "text_only": true,
+    "scripts": false,
+    "dependencies": "rpmlib only",
+    "signed_current_files_admitted": 25,
+    "mutant_failure_reasons_admitted": true,
+    "compiler_sanitizer_modes": 4,
+    "qualcomm_getter_cases_per_mode": 144
+  },
+  "source_preview": {
+    "scope": "Unreserved source-only preview, not a runtime build or delivery",
+    "version": "1.8.100.1",
+    "archive_sha256": "dfb0b138b8b9812d0f93020181460a3aebb025b406e9cb557bcfa1e8cf5a6cc7",
+    "spec_sha256": "75f96d4fdc6bc5fc38bf0cc450fb944753ac8d19a1ec573a770bf37423775df9",
+    "identical_independent_copr_jobs": [
+      11269024,
+      11269027
+    ]
+  },
+  "retirement": {
+    "retired_copr_builds": [
+      11268910,
+      11268993,
+      11269010,
+      11269016,
+      11269024
+    ],
+    "api_after": "404",
+    "preserved": "Exact SRPMs, signed text receipts where produced, native logs and public Git source factories",
+    "reason": "Completed temporary or superseded fixtures; no runtime, source build or recovery dependency",
+    "retained_essential_qualification": 11269027
+  }
+}

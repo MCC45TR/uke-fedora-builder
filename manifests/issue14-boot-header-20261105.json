@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-05",
+  "issue": 14,
+  "scope": "boot-container source qualification",
+  "kernel_parent": "424caffa1313639827d8a5c523a2b3dd7d01f37a",
+  "builder_parent": "dd8a732b20ba8df2bb24d961c11761e5e90e61f6",
+  "kernel_codec_before": "13cb6a40a5e11234e5f349260f266e66c48699d68dcfcf6742d47e69bc9bf0fb",
+  "kernel_codec_after": "d8391eacf845448f3134892f1be431ba1e3f51c58aa522370728ff4965f3dcfa",
+  "builder_codec_before": "2ae13fe24a21a9720e8a0568b34a143abc95b6b83aae6e376f2ad366913a79cb",
+  "builder_codec_after": "557baff5aaf599b514d9ffd2b83e6b637e71c146a1de7ec8135e5eb73a2716a1",
+  "fixture": {
+    "build": 11267985,
+    "state": "succeeded",
+    "duration_seconds": 94,
+    "package": "uke-boot-header-check-0.1-2.fc46.aarch64",
+    "rpm_sha256": "9e07a1a0e936ab03cd1dcfd3221721a7757a6176848cf0121be15d556fec3c99",
+    "srpm_sha256": "91ed028b580207e1e540e6a0e3b14e84a65f1efc0716756a62f1ec71b6264bf7",
+    "signer_fingerprint": "2204A661EA630A5303500085538797E72A3E4ECA",
+    "native_log_sha256": "c828cdae6c41adbbae382b665281b3c4e789365139961bd446fded30649a972a",
+    "payload": "text-only",
+    "scripts": false,
+    "runtime_dependencies": "rpmlib only",
+    "compilers": [
+      "GCC",
+      "Clang"
+    ],
+    "modes": [
+      "ordinary",
+      "ASan+UBSan"
+    ],
+    "positive_combinations": 8,
+    "required_negative_controls": 24,
+    "builder_private_vrr_retained": true,
+    "builder_existing_cohort_passed": true,
+    "retired_after_qualification": true,
+    "retirement_reason": "Completed temporary text-only check; signed receipt, exact source capsules and logs retained; no runtime/build/recovery dependency"
+  },
+  "reproduction": {
+    "repository": "MCC45TR/senemos-uke-kernel-mainline",
+    "factory_git_blob": "9ec2cdcad093924a9c0f5d6f345f64a0822f3898",
+    "factory_sha256": "373f30280127acaabf1a1e67859249339b0ad48e06271b824a7c1cbe79553317",
+    "source_archive_sha256": "7d16eb771e9bfad6c58a58191048ad48a20e6709e53694a6cc28daad3d7b9c63"
+  },
+  "artifacts": {
+    "fork_r1": {
+      "bytes": 100663296,
+      "sha256": "e927d352f83ceb35f80a11c60570d457e555a9740f2f207095cc742d2ada23d7",
+      "kernel_bytes": 73775616,
+      "kernel_sha256": "030cc3dae299c6731dcebcf9daf25c90f3544458e8e8205057b98184c08b6568",
+      "header_version": 4,
+      "os_version_encoded": 0,
+      "android_version": "0.0.0",
+      "cmdline": "",
+      "external_ramdisk_bytes": 0,
+      "signature_bytes": 0,
+      "avb_footer": true,
+      "avb": {
+        "original_image_bytes": 73781248,
+        "vbmeta_offset": 73781248,
+        "vbmeta_bytes": 896,
+        "magic": "AVB0",
+        "algorithm": 0
+      }
+    },
+    "issue_12101": {
+      "bytes": 100663296,
+      "sha256": "d0c2df20d010461ee9bb26907c4fb1c18274d0a300be21f29eeb264543260929",
+      "kernel_bytes": 67021312,
+      "kernel_sha256": "3327d49d20d70236862144fcccc80412bb74e08692c7082d4521f86232e0a2ca",
+      "header_version": 4,
+      "os_version_encoded": 570425768,
+      "android_version": "17.0.0",
+      "cmdline": "senemos.root=userdata",
+      "external_ramdisk_bytes": 0,
+      "signature_bytes": 0,
+      "avb_footer": false
+    },
+    "installed_12206": {
+      "bytes": 100663296,
+      "sha256": "ddd65d1ca0390616cdfe50775b4a6fa94a463e1e02ea53a09f0d65c29e61be09",
+      "kernel_bytes": 67308032,
+      "kernel_sha256": "bcb3e02c564954af71f140113ae06351e61ef16027871f812fdc2d1eb85fe78a",
+      "header_version": 4,
+      "os_version_encoded": 570425768,
+      "android_version": "17.0.0",
+      "cmdline": "senemos.root=userdata",
+      "external_ramdisk_bytes": 0,
+      "signature_bytes": 0,
+      "avb_footer": false
+    }
+  },
+  "reference_full_compressed_archive_verified": false,
+  "reference_boot_avb_hash_verified": true,
+  "full_kernel_built": false,
+  "device_installed": false,
+  "boot_selection_changed": false,
+  "physical_issue_14_acceptance": false,
+  "prior_fixture": {
+    "build": 11267976,
+    "state": "failed",
+    "reason": "RPM install phase preceded test evidence generation",
+    "retired": true
+  },
+  "production_delivery": {
+    "date": "2026-11-06",
+    "kernel_release": "7.3.1-12207-unstable",
+    "kernel_source": "5fbe231e12679776e5bb069ff6af5b5e9a9db570",
+    "copr_build": 11268117,
+    "full_build_state": "succeeded",
+    "dnf_installed": true,
+    "header_os_version": 0,
+    "userdata_image_sha256": "c609dd7acc4c2617240935c17ab0a97a38bfa67f9eeddeaf36e6e89013ac0f26",
+    "avb_footer_present": false,
+    "expected_kernel_observed_running": false,
+    "returned_kernel": "7.3.1-12206-unstable",
+    "candidate_slot_unbootable": true,
+    "raw_running_image_unchanged": true,
+    "raw_candidate_matches_package": true,
+    "persistent_preferences_unchanged": true,
+    "pstore_records_captured": 0,
+    "physical_acceptance": false,
+    "cause": "unknown; cumulative candidate also contains audio/CAMCC changes",
+    "delivery_hold_preserved": true
+  }
+}

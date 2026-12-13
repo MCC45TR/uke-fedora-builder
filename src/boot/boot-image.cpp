@@ -116,27 +116,32 @@ int main(int argc, char** argv) {
             const auto b = read(argv[2]); const auto h = inspect(b);
             write_new(argv[3], std::vector<uint8_t>(b.begin() + page, b.begin() + page + h.kernel));
         } else if ((argc == 6 && std::string(argv[1]) == "pack") ||
-                   ((argc == 4 || argc == 5) && std::string(argv[1]) == "create")) {
-            const bool create = std::string(argv[1]) == "create";
+                   ((argc == 4 || argc == 5) && (std::string(argv[1]) == "create" ||
+                    std::string(argv[1]) == "create-bootloader-compat"))) {
+            const bool create = std::string(argv[1]) != "pack";
+            const bool compatibility = std::string(argv[1]) == "create-bootloader-compat";
             const std::string profile = create && argc == 5 ? argv[4] : "";
             if (!profile.empty() && profile != "linux" && profile != "userdata" && profile != "userdata-vrr")
                 throw std::runtime_error("Root profile must be linux, userdata or private userdata-vrr");
             if (create && argc == 5 && profile.empty())
                 throw std::runtime_error("Empty root profile refused");
-            // Uke stock-ABL metadata and capacity from the accepted boot_b header.
+            // Retain Uke partition capacity independently of the header policy.
             const auto stock = create ? std::vector<uint8_t>(100663296) : read(argv[2]);
-            const auto h = create ? Header{0, 0, 570425768, 0, 0, false} : inspect(stock);
+            const auto h = create ? Header{} : inspect(stock);
             const auto kernel = read(argv[create ? 2 : 3]); raw_arm64(kernel);
             const auto capacity = create ? 100663296 : number(argv[5]);
             if (h.ramdisk || h.signature || capacity != stock.size() || capacity % page ||
                 capacity > limit || page + aligned(kernel.size()) > capacity)
                 throw std::runtime_error("Template or capacity does not admit a kernel-only v4 image");
-            // Copy only the OS metadata. Neither stale signatures nor footer,
-            // stock command line, kernel bytes or authentication data survive.
+            // Canonical GKI uses zero version metadata. Explicit compatibility
+            // retains the previously booted Uke encoding for ABL with verification
+            // disabled and missing primary properties. This is a firmware input,
+            // not an Android/Linux security claim. Never inherit template metadata.
             std::vector<uint8_t> b(static_cast<size_t>(capacity), 0);
             std::memcpy(b.data(), "ANDROID!", 8);
             put32(b.data() + 8, static_cast<uint32_t>(kernel.size()));
-            put32(b.data() + 16, h.os); put32(b.data() + 20, 1584); put32(b.data() + 40, 4);
+            if (compatibility) put32(b.data() + 16, 570425768U);
+            put32(b.data() + 20, 1584); put32(b.data() + 40, 4);
             if (!profile.empty()) {
                 const std::string selector = profile=="userdata-vrr" ?
                     "senemos.root=userdata msm.o82_vrr_test_min_hz=30" : "senemos.root=" + profile;
@@ -146,7 +151,7 @@ int main(int argc, char** argv) {
             write_new(argv[create ? 3 : 4], b);
             inspect(b);
         } else {
-            throw std::runtime_error("Usage: boot-image inspect IMAGE | check-root IMAGE linux|userdata | extract IMAGE NEW_KERNEL | pack STOCK IMAGE NEW_BOOT CAPACITY_BYTES | create IMAGE NEW_BOOT [linux|userdata|userdata-vrr]");
+            throw std::runtime_error("Usage: boot-image inspect IMAGE | check-root IMAGE linux|userdata | extract IMAGE NEW_KERNEL | pack STOCK IMAGE NEW_BOOT CAPACITY_BYTES | create IMAGE NEW_BOOT [linux|userdata|userdata-vrr] | create-bootloader-compat IMAGE NEW_BOOT [linux|userdata|userdata-vrr]");
         }
     } catch (const std::exception& e) { std::cerr << "boot-image: " << e.what() << '\n'; return 1; }
 }

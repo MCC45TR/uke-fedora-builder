@@ -21,7 +21,7 @@ destination=$job/delivery
 [[ ! -e $destination && ! -L $destination ]]
 mkdir -m700 "$destination" "$destination/checks"
 cp --reflink=auto "$job/image/$image.zst" "$destination/$image.zst"
-"$job/tools/boot-image" create "$job/root/usr/lib/modules/$release/vmlinuz" \
+"$job/tools/boot-image" create-bootloader-compat "$job/root/usr/lib/modules/$release/vmlinuz" \
     "$destination/boot-userdata.img" userdata-vrr
 cp "$job/installed-rpms.tsv" "$job/audit/installed-origins.tsv" "$job/language-audit.json" "$destination/checks/"
 cp "$growth" "$destination/checks/growth-policy.json"
