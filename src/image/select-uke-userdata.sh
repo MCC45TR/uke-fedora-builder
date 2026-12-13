@@ -71,3 +71,5 @@ uke_open_physical_fedora_partition() {
     [[ $(readlink -e "$selected") == "$node" && $(< "$node/dev") == "$uke_userdata_devno" &&
        $(< "$node/size") == "$sectors" ]] || uke_userdata_reject 'physical identity changed while opening'
 }
+
+uke_open_physical_userdata() { uke_open_physical_fedora_partition userdata; }

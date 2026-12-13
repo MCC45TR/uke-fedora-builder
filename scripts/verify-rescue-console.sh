@@ -128,5 +128,6 @@ jq -n --arg hash "$hash" --arg source_hash "$source_hash" --arg super_hash "$sup
  source_scripts_verified:true,unit_files_verified:true,locked_root_verified:true,
  human_account_absent:true,activation_links_verified:true,inspection_read_only:true,
  files:$files,password_authentication_tested:false,usb_carrier_tested:false,
- operating_system_boot_tested:false,chroot_repair_tested:false}' > "$receipt"
+ operating_system_boot_tested:false,chroot_repair_tested:false} |
+ if $profile=="linux" then . + {installed_root_profile:$profile} else . end' > "$receipt"
 printf 'Rescue source files, locked root, activation and unchanged image verified; USB boot/authentication remain separate.\n'

@@ -74,11 +74,17 @@ if [[ $expected_release != 7.4.5-senemos ]]; then
     grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||
         fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
 fi
-bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz"     "$info" /job/artifacts/super-boots
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
 mkdir "$work/repos" "$work/keydb-fedora"
 rpmkeys --dbpath "$work/keydb-fedora" --import "$fedora_key"
+fedora_repository=https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/
+uke_repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/
+if [[ $installed_root_profile == linux && -n ${UKE_COPR_ROOT_INPUTS:-} ]]; then
+    # repository-kernel.sh has already validated the SDK marker and input path.
+    fedora_repository=file:///inputs/target/rpms/fedora
+    uke_repository=file:///inputs/target/rpms/uke
+fi
 cat > "$work/repos/rescue.repo" <<REPO
 [rescue-fedora]
 name=Original Fedora Rawhide rescue inputs
@@ -88,6 +94,21 @@ gpgcheck=1
 gpgkey=file://$fedora_key
 skip_if_unavailable=False
 REPO
+root_keys=("$fedora_key")
+if [[ $installed_root_profile == linux ]]; then
+    uke_key=/cache/uke-linux-unstable.asc
+    root_keys+=("$uke_key")
+    cat >> "$work/repos/rescue.repo" <<REPO
+[rescue-uke]
+name=Signed Uke firmware for standalone Fedora rescue
+baseurl=$uke_repository
+enabled=1
+gpgcheck=1
+gpgkey=file://$uke_key
+includepkgs=uke-firmware
+skip_if_unavailable=False
+REPO
+fi
 packages=()
 mapfile -t packages < <(jq -er '.packages[]' "$policy")
 dnf=(dnf5 --use-host-config --installroot="$root" --releasever=rawhide
@@ -96,23 +117,49 @@ dnf=(dnf5 --use-host-config --installroot="$root" --releasever=rawhide
     --setopt=optional_metadata_types=filelists --setopt=max_parallel_downloads=3
     --setopt=gpgcheck=True --setopt=localpkg_gpgcheck=True
     --setopt='excludepkgs=python*,pypy*,*-debuginfo,*-debugsource,kernel,kernel-core,kernel-modules*')
-"${dnf[@]}" -y install --downloadonly "${packages[@]}" > "$work/download.log" 2>&1
+if [[ $installed_root_profile == linux && ${UKE_OFFLINE:-0} == 1 && -z ${UKE_COPR_ROOT_INPUTS:-} ]]; then
+    dnf+=(--cacheonly)
+fi
+"${dnf[@]}" -y install --downloadonly "${kernel_rpms[@]}" "${packages[@]}" > "$work/download.log" 2>&1
 # Freeze, independently verify and budget the entire solved closure before any
 # RPM scriptlet executes in the new root. No repository drift during replay.
 find "$work/cache" -type f -name '*.rpm' -print0 > "$work/rpms.list"
-rpms=()
+rpms=("${kernel_rpms[@]}")
 while IFS= read -r -d '' rpm_file; do rpms+=("$rpm_file"); done < "$work/rpms.list"
 (( ${#rpms[@]} >= ${#packages[@]} && ${#rpms[@]} <= 256 )) || fail 'unexpected closure size'
 installed_bytes=0
 : > "$out/packages.tsv"
+if [[ $installed_root_profile == linux ]]; then
+    : > "$out/debugger-omissions.tsv"
+fi
+declare -A seen_packages=()
 for archive in "${rpms[@]}"; do
     [[ -f $archive && ! -L $archive ]]
-    IFS=$'\t' read -r arch vendor size nevra < <(rpm -qp --qf $'%{ARCH}\t%{VENDOR}\t%{SIZE}\t%{NEVRA}\n' "$archive")
+    IFS=$'\t' read -r arch size nevra name vendor < <(rpm -qp --qf $'%{ARCH}\t%{SIZE}\t%{NEVRA}\t%{NAME}\t%{VENDOR}\n' "$archive")
     [[ $arch == aarch64 || $arch == noarch ]]
     [[ $size =~ ^[0-9]+$ ]]
     installed_bytes=$((installed_bytes + size))
-    [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'
-    rpmkeys --dbpath "$work/keydb-fedora" --checksig "$archive" | grep -F 'signatures OK' >/dev/null
+    keydb=$work/keydb-fedora
+    if [[ $installed_root_profile == linux ]]; then
+        [[ $name =~ ^[A-Za-z0-9][A-Za-z0-9._+-]*$ && ! ${seen_packages[$name]+seen} ]] ||
+            fail 'duplicate or invalid rescue RPM name'
+        seen_packages[$name]=1
+    fi
+    if [[ $installed_root_profile == linux && $archive == "$core" ]]; then
+        [[ $name == "$family-core" && $nevra == "$family-core-$evr.aarch64" ]] ||
+            fail 'kernel package differs from the verified cohort'
+        keydb=/job/kernel-keydb
+    elif [[ $installed_root_profile == linux && $name == uke-firmware ]]; then
+        keydb=/job/kernel-keydb
+    else
+        [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'
+        if [[ $installed_root_profile == linux ]]; then
+            case $name in
+                python*|pypy*|kernel|kernel-core|kernel-modules*|uke-*|senemos-uke-*) fail 'forbidden rescue provider' ;;
+            esac
+        fi
+    fi
+    rpmkeys --dbpath "$keydb" --checksig "$archive" | grep -F 'signatures OK' >/dev/null
     rpm -qpl "$archive" > "$work/files.list"
     if grep -E '(^|/)(python[0-9.]*|pypy[^/]*|libpython[^/]*)(/|$)|[.](py|pyc|pyo|pyz)$' "$work/files.list" > "$work/python-files"; then
         [[ $recoveryctl_record != null && $name == libstdc++ && ! -e $work/omit-gcc-debugger-files ]] ||
@@ -128,7 +175,7 @@ done
 ((installed_bytes <= 1024*1024*1024)) || fail 'rescue RPM closure exceeds1GiB'
 (( $(df -Pk /job | awk 'NR==2{print $4}') >= (installed_bytes*3+2147483648+1023)/1024 )) || fail 'closure exceeds the remaining storage budget'
 rpm --root "$root" --initdb
-rpm --root "$root" --import "$fedora_key"
+rpm --root "$root" --import "${root_keys[@]}"
 # A fresh proc belongs to this container PID namespace, read-only. No host /dev,
 # physical disk, userdata or firmware partition is made available to scriptlets.
 mount -t proc -o ro,nosuid,nodev,noexec proc "$root/proc"
@@ -146,16 +193,24 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
-# The merged kernel RPM requires the desktop update stack. The immutable
-# rescue root needs its signed module payload and original Fedora kmod only.
-install -d -m755 "$root/usr/lib/modules"
-cp -a "$work/kernel/$modules" "$root/usr/lib/modules/"
-install -d -m755 "$root/usr/share/senemos/uke/$release"
-printf "%s\n" "$expected_source" > "$root/usr/share/senemos/uke/$release/source-commit"
-chmod 644 "$root/usr/share/senemos/uke/$release/source-commit"
+rescue_config=("$root")
+if [[ $installed_root_profile == linux ]]; then
+    rescue_omit_debugger_files "$root" "$out/debugger-omissions.tsv" ||
+        fail 'C++ debugger helper differs from its signed RPM file digest'
+    cmp "$root/usr/share/senemos/uke/$release/source-commit" <(printf '%s\n' "$expected_source")
+    rescue_config+=(linux compact)
+else
+    # The immutable Fastboot rescue needs its signed module payload and
+    # original Fedora kmod only.
+    install -d -m755 "$root/usr/lib/modules"
+    cp -a "$work/kernel/$modules" "$root/usr/lib/modules/"
+    install -d -m755 "$root/usr/share/senemos/uke/$release"
+    printf "%s\n" "$expected_source" > "$root/usr/share/senemos/uke/$release/source-commit"
+    chmod 644 "$root/usr/share/senemos/uke/$release/source-commit"
+fi
 modprobe --show-depends -d "$root" -S "$release" g_serial > "$out/rescue-usb-module-closure.txt"
 grep -Eq '/g_serial[.]ko([.]zst)?[[:space:]]*$' "$out/rescue-usb-module-closure.txt"
-bash "$repo/src/image/configure-fedora-rescue.sh" "$root"
+bash "$repo/src/image/configure-fedora-rescue.sh" "${rescue_config[@]}"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
    -f $root/usr/libexec/uke-rescue/select-uke-userdata.sh ]]
@@ -235,6 +290,9 @@ sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescu
     "$repo/scripts/verify-rescue-console.sh" \
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$policy" > "$out/source-sha256.txt"
+if [[ $installed_root_profile == linux ]]; then
+    sha256sum "$repo/src/image/rescue-debugger-files.sh" >> "$out/source-sha256.txt"
+fi
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
     --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
     --argjson recoveryctl_rpm "$recoveryctl_record" \
