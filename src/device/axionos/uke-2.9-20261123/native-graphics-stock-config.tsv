@@ -1,0 +1,6 @@
+b50778544a9f52cc7fbd127b7f886a75a2a19f53379341051bbb0afc0bab2ce9 vendor/etc/init/vendor.qti.hardware.display.composer-service.rc remove
+5f1d3dbdd7c2ca4ffbcdfd54883f5d6f1b98fe0eed6f0f0c84f67644da828f78 vendor/etc/init/vendor.qti.hardware.display.allocator-service.rc remove
+3450fe247a18826c31edf172ccc48895bfba4dac507a757678ec1773806f2d65 vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml remove
+e09ba6aafc700909640f95ae2a60cfb402e895ab68e5f262c442b33ddc9251ff vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml filter
+c9166f397475efb10d41df8396a6a34b9e66b187ea20e800b9135f3db7729bd9 vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml filter
+d59294d8b2deb4266d7cf6531f21b731edd9dfe1e875688acbd49f6078f87ce9 vendor/etc/init/vendor.qti.hardware.display.color-service.rc keep

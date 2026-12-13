@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": {
+    "url": "https://github.com/LineageOS/android_hardware_baylibre_audio.git",
+    "commit": "8964b1c6882e86bed1c0cbc8496c647cae440c72",
+    "files": {
+      "primary/PrimaryMixer.cpp": "82b70207a4168aff063a78a0ecc2d5c2241389af52e7c01fc1dc61cebac32a1a",
+      "primary/PrimaryMixer.h": "b57ae367ea45edf49bdd853dcca68f9d9d00601c74299004af7c230fefffa592",
+      "primary/StreamPrimary.cpp": "2de5adbe1d8da43b4489232129802b74a9b10a5e2f91ed976207079177e82180"
+    }
+  },
+  "patch": {
+    "file": "primary-pcm-direction.patch",
+    "sha256": "2b2339ef8c3c48f0fe5599b6aa998446d7c7ebb29dc45aa2773ebbcb292d7884"
+  },
+  "fitted_primary": {
+    "compatible": "xiaomi,uke",
+    "card_id": "POCOPadX1",
+    "speaker_pcm": 1,
+    "capture_pcm": 2,
+    "displayport_pcm": 0
+  }
+}

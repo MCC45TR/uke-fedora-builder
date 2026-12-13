@@ -1,0 +1,4 @@
+^/vendor/firmware/uke-native/ath11k$ -d u:object_r:vendor_uke_wireless_mountpoint:s0
+^/vendor/firmware/uke-native/qca6750$ -d u:object_r:vendor_uke_wireless_mountpoint:s0
+^/vendor/firmware/uke-native/regulatory[.]db$ -- u:object_r:vendor_uke_wireless_mountpoint:s0
+^/vendor/firmware/uke-native/regulatory[.]db[.]p7s$ -- u:object_r:vendor_uke_wireless_mountpoint:s0

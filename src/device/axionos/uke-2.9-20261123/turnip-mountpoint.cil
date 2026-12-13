@@ -1,0 +1,5 @@
+; SPDX-License-Identifier: MIT
+(type vendor_uke_vulkan_mountpoint_file)
+(typeattributeset file_type (vendor_uke_vulkan_mountpoint_file))
+(typeattributeset vendor_file_type (vendor_uke_vulkan_mountpoint_file))
+(allow init vendor_uke_vulkan_mountpoint_file (file (mounton)))

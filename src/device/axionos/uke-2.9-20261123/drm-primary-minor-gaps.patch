@@ -1,0 +1,30 @@
+diff --git a/ResourceManager.cpp b/ResourceManager.cpp
+index c202c24..3b75cb5 100644
+--- a/ResourceManager.cpp
++++ b/ResourceManager.cpp
+@@ -50,8 +50,9 @@ void ResourceManager::Init() {
+     return;
+   }
+
+-  // Could be a valid path or it can have at the end of it the wildcard %
+-  // which means that it will try open all devices until an error is met.
++  // A trailing % selects the primary DRM nodes. Probe the first 64
++  // primary minor slots even when a device was removed from the list.
++  constexpr int kPrimaryMinorSlots = 64;
+   std::string path_pattern = Properties::GetDevicePath();
+   if (path_pattern.empty()) {
+     path_pattern = "/dev/dri/card%";
+@@ -68,8 +69,11 @@ void ResourceManager::Init() {
+       path << path_pattern << idx;
+
+       struct stat buf {};
+-      if (stat(path.str().c_str(), &buf) != 0)
+-        break;
++      if (stat(path.str().c_str(), &buf) != 0) {
++        if (idx >= kPrimaryMinorSlots)
++          break;
++        continue;
++      }
+
+       auto dev = DrmDevice::CreateInstance(path.str(), this, idx);
+       if (dev) {
