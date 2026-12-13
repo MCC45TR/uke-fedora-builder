@@ -20,9 +20,9 @@ printf '%s\n' "$@" > "$HOSTED_FIXTURE/arguments"
 exit 77
 BUILD
 chmod +x "$fixture/bin/"* "$fixture/workspace/ukelinux.sh"
-for desktop in kde gnome cutefish plasma-mobile; do
+for desktop in kde-plasma gnome kde-mobile; do
     status=0
-    PATH="$fixture/bin:$PATH" RUNNER_TEMP=$fixture GITHUB_OUTPUT=$fixture/output GITHUB_RUN_ID=1 IMAGE_DESKTOP=$desktop IMAGE_KERNEL_RPM=7.3.3-28.fc46 bash "$root/scripts/hosted-image.sh" || status=$?
+    PATH="$fixture/bin:$PATH" RUNNER_TEMP=$fixture GITHUB_OUTPUT=$fixture/output GITHUB_RUN_ID=1 IMAGE_CHANNEL=dev IMAGE_DESKTOP=$desktop IMAGE_KERNEL_RPM=7.3.3-28.fc46 bash "$root/scripts/hosted-image.sh" || status=$?
     [[ $status == 77 ]]
     grep -Fx "$desktop" "$fixture/arguments" > /dev/null
     grep -Fx -- '--kernel-profile' "$fixture/arguments" > /dev/null
@@ -32,4 +32,4 @@ done
 status=0
 PATH="$fixture/bin:$PATH" IMAGE_DESKTOP=unsupported bash "$root/scripts/hosted-image.sh" || status=$?
 [[ $status == 2 ]]
-printf 'Hosted KDE, GNOME, Cutefish and Plasma Mobile selection reached the stub builder; invalid selection refused.\n'
+printf 'Hosted KDE, GNOME, and KDE Mobile selection reached the stub builder; invalid selection refused.\n'

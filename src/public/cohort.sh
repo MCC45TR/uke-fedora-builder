@@ -8,9 +8,9 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/ext4-filesystem.sh"
 cohort_fastboot_profile() {
     local evr=$1 release=$2 channel=$3 abi
     [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ ]] || return 1
-    case $channel in stable|testing|unstable) ;; *) return 1;; esac
+    case $channel in stable|dev) ;; *) return 1;; esac
     abi=${evr%.fc46}
-    if [[ $channel == unstable && $release == "$abi-unstable" ]]; then
+    if [[ $channel == dev && $release == "$abi-unstable" ]]; then
         printf 'unstable\n'
     elif [[ ( $abi =~ ^7[.]3[.][56]- && $release == "$abi" ) ||
             ( $abi =~ ^7[.]3[.]5- && $release =~ ^7[.]4[.][0-9]+-senemos$ ) ]]; then
@@ -41,7 +41,7 @@ cohort_identity() {
          (($k.rpm_version_release | startswith($k.kernel_release + ".")) and
           ($k.rpm_version_release | ltrimstr($k.kernel_release + ".") | test("^[1-9][0-9]*$"))))) or
        (($k.kernel_release | rtrimstr("-unstable")) as $abi |
-        $k.kernel_profile == "unstable" and $r.channel == "unstable" and
+        $k.kernel_profile == "unstable" and $r.channel == "dev" and
         $r.fedora_release == "rawhide" and
         $k.kernel_family == "senemos-uke-linux-kernel-mainline-unstable" and
         ($k.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-unstable$")) and
@@ -245,7 +245,7 @@ cohort_root_check_main() (
     root_entry=$(public_root_fstab_entry "$root/etc/fstab")
     read -r root_source _ root_type _ <<< "$root_entry"
     [[ $root_type == "$filesystem" ]]
-    if [[ $partition == userdata && $filesystem == ext4 && $root_source == UUID=* ]]; then
+    if [[ $filesystem == ext4 && $root_source == UUID=* ]]; then
         root_uuid=${root_source#UUID=}
         public_ext4_uuid_valid "$root_uuid"
         [[ $root_entry == "$root_source / ext4 defaults,noatime,x-systemd.growfs 0 0" ]]

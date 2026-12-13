@@ -229,7 +229,8 @@ fi
 
 add_partition() {
     local label=$1 filesystem=$2 prompt=$3 minimum=$4 maximum=$5 entered size bytes
-    read -r -p "$prompt (kalan $budget_mib MiB) " entered
+    if [[ $label == esp ]]; then entered=512
+    else read -r -p "$prompt ($budget_mib MiB available) " entered; fi
     [[ -n $entered ]] || entered=0
     [[ $entered =~ ^(0|[1-9][0-9]{0,5})$ ]] || fail "Invalid MiB value for $label."
     size=$((10#$entered))
@@ -261,10 +262,11 @@ if [[ $mode != 1 ]]; then
         if (( root_min_mib < 40960 )); then root_min_mib=40960; fi
         budget_mib=$((userdata_bytes/mib-65536-4))
         original_budget=$budget_mib
-        (( budget_mib >= root_min_mib )) || fail 'Not enough space for the Fedora ZIP and Android userdata.'
+        (( budget_mib >= root_min_mib+512 )) || fail 'Not enough space for the Fedora ZIP and Android userdata.'
         printf 'Fedora ve ek bölümler için en çok %s MiB. Android için en az 64 GiB kalır.\n' "$budget_mib"
         printf '  uke_boot_state: 4 MiB (açılış tercihleri ve güncelleme kaydı)\n'
-        add_partition linux ext4 "Fedora kökü (sistem ve dosyalar), MiB [en az $root_min_mib]:" "$root_min_mib" "$budget_mib"
+        add_partition linux ext4 "Fedora kökü (sistem ve dosyalar), MiB [en az $root_min_mib]:" "$root_min_mib" "$((budget_mib-512))"
+        add_partition esp fat32 'Required EFI system partition' 512 512
         read -r -p 'İsteğe bağlı ek bölümleri ayarlamak ister misiniz? [e/H]: ' extra
         case $extra in
             e|E)
@@ -272,9 +274,6 @@ if [[ $mode != 1 ]]; then
                     add_partition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]:' 512 "$budget_mib"
                 fi
                 add_partition linux_swap linux-swap 'Ayrı swap (sabit takas alanı), MiB [boş: Fedora swap dosyası]:' 1024 "$budget_mib"
-                if [[ $(grep -Fxc esp.img <<< "$entries") == 1 ]]; then
-                    add_partition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]:' 512 4096
-                fi
                 if [[ $(grep -Fxc fedora_rescue.img <<< "$entries") == 1 ]]; then
                     add_partition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]:' 1 "$budget_mib"
                 fi

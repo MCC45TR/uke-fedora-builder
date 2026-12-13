@@ -43,12 +43,32 @@ if [[ $filesystem == ext4 ]]; then
 else
 truncate -s "${size}M" /job/root.raw
 [[ -f /job/root.raw && ! -L /job/root.raw ]]
-guestfish --rw --format=raw -a /job/root.raw <<GUEST
+if [[ $filesystem == btrfs ]]; then
+    guestfish --rw --format=raw -a /job/root.raw <<GUEST > /job/btrfs-layout.txt
 set-smp $cpus
 set-memsize 2048
 run
 $format
 mount /dev/sda /
+btrfs-subvolume-create /@
+btrfs-subvolume-list /
+sync
+umount-all
+GUEST
+    subvol=$(awk '$1=="btrfssubvolume_id:" {print $2}' /job/btrfs-layout.txt)
+    [[ $subvol =~ ^[1-9][0-9]*$ ]]
+    format="mount /dev/sda /
+btrfs-subvolume-set-default $subvol /
+umount-all
+mount-options subvol=@,compress=zstd /dev/sda /"
+else
+    format+=$'\nmount /dev/sda /'
+fi
+guestfish --rw --format=raw -a /job/root.raw <<GUEST
+set-smp $cpus
+set-memsize 2048
+run
+$format
 tar-in /job/rootfs.tar / xattrs:true selinux:true acls:true
 sync
 umount-all
@@ -62,6 +82,7 @@ run
 vfs-type /dev/sda
 vfs-label /dev/sda
 mount-options $read_options /dev/sda /
+statvfs /
 getxattr /etc/passwd security.selinux
 tar-out / /job/root-readback.tar numericowner:true xattrs:true acls:true excludes:lost+found
 umount-all
@@ -104,11 +125,17 @@ wait "$hash_pid"
 wait "$ours_pid"
 wait "$aosp_pid"
 fi
-jq --arg fs "$filesystem" --arg raw "$(cut -d ' ' -f1 /job/root.raw.sha256)" --argjson bytes "$(stat -c %s /job/root.raw)" \
+if [[ $filesystem == ext4 ]]; then
+    used=$(LC_ALL=C dumpe2fs -h /job/root.raw | awk '/^Block count:/ {blocks=$3} /^Free blocks:/ {free=$3} /^Block size:/ {size=$3} END {if (blocks<=free || !size || !free) exit 1; printf "%.0f", (blocks-free)*size}')
+else
+    used=$(awk '/^(b?f_)?frsize:/ {sz=$2} /^(f_)?blocks:/ {blocks=$2} /^(f_)?bfree:/ {free=$2}
+    END {if (!sz || blocks<=free || !free) exit 1; printf "%.0f", (blocks-free)*sz}' /job/filesystem-readback.txt)
+fi
+jq --argjson used "$used" --arg fs "$filesystem" --arg raw "$(cut -d ' ' -f1 /job/root.raw.sha256)" --argjson bytes "$(stat -c %s /job/root.raw)" \
     --arg sparse "$(sha256sum "/job/artifacts/$partition.img" | cut -d ' ' -f1)" \
     --arg boot "$(sha256sum /job/artifacts/boot.img | cut -d ' ' -f1)" \
     --argjson boot_bytes "$(stat -c %s /job/artifacts/boot.img)" \
-    '. + {root_raw_bytes:$bytes,root_raw_sha256:$raw,root_sparse_sha256:$sparse,boot_sha256:$boot,boot_bytes:$boot_bytes,
+    '. + {root_raw_bytes:$bytes,root_used_bytes:$used,minimum_root_partition_bytes:$bytes,root_raw_sha256:$raw,root_sparse_sha256:$sparse,boot_sha256:$boot,boot_bytes:$boot_bytes,
       image_built:true,filesystem_contents_readback:true,filesystem_metadata_readback:true,selinux_relabel_performed:true,
       serialized_language_payload_verified:true,translated_documentation_included:true,
       selinux_policy_contexts_verified:($fs=="ext4"),

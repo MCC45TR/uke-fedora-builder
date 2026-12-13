@@ -5,13 +5,13 @@ repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 # shellcheck source=../src/public/cohort.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/cohort.sh"
-[[ $(cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable unstable) == unstable ]]
-[[ $(cohort_fastboot_profile 7.3.6-2.fc46 7.3.6-2 testing) == normal ]]
+[[ $(cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable dev) == unstable ]]
+[[ $(cohort_fastboot_profile 7.3.6-2.fc46 7.3.6-2 stable) == normal ]]
 [[ $(cohort_fastboot_profile 7.3.5-55.fc46 7.4.5-senemos stable) == normal ]]
 for channel in stable testing; do
     if cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable "$channel"; then exit 1; fi
 done
-if cohort_fastboot_profile 7.3.8-30.fc46 7.3.8-31-unstable unstable; then exit 1; fi
+if cohort_fastboot_profile 7.3.8-30.fc46 7.3.8-31-unstable dev; then exit 1; fi
 fixture=$(mktemp -d)
 trap 'rm -rf -- "$fixture"' EXIT
 c++ -std=c++20 -O2 -Wall -Wextra -Werror "$repo/src/boot/boot-image.cpp" -o "$fixture/codec"

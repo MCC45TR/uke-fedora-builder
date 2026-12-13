@@ -81,7 +81,7 @@ for expression in '.source_commit=("b"*40)' '.kernel_release="7.3.3-26"' \
 done
 cp "$work/unstable-composition" "$source_dir/source-composition.json"
 jq -n --arg sha "$sha" '{builder_commit:$sha,kernel_commit:$sha,kernel_version:"7.3.3",
-    kernel_profile:"unstable",channel:"unstable",fedora_release:"rawhide",partition:"userdata",
+    kernel_profile:"unstable",channel:"dev",fedora_release:"rawhide",partition:"userdata",
     filesystem:"ext4",mode:"singleboot",target:"image"}' > "$work/request"
 jq -n --arg sha "$sha" '{kernel_source_commit:$sha,kernel_version:"7.3.3",kernel_profile:"unstable",
     kernel_family:"senemos-uke-linux-kernel-mainline-unstable",kernel_release:"7.3.3-26-unstable",
@@ -148,7 +148,7 @@ for expression in 'del(.publication.normal_parent_copr_build)' '.publication.sou
 done
 jq --arg abi "$new_abi" '.kernel_release=$abi | .rpm_version_release="7.3.5-19"' \
     "$work/normal-info" > "$work/new-normal-info"
-jq '.channel="unstable"' "$work/normal-request" > "$work/new-normal-request"
+jq '.channel="dev"' "$work/normal-request" > "$work/new-normal-request"
 jq -s '.[0]+.[1]' "$work/new-normal-request" "$work/new-normal-info" > "$work/manifest"
 cohort_identity "$work/new-normal-request" "$work/new-normal-info" "$work/manifest"
 

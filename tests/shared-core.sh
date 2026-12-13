@@ -8,7 +8,7 @@ source "$builder/src/public/shared-core.sh"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work/export/artifacts/kernel" "$work/export/original-fedora"
-jq -n '{desktop:"core",shared_core_phase:"export",target:"image",fedora_release:"rawhide",channel:"unstable",
+jq -n '{desktop:"core",shared_core_phase:"export",target:"image",fedora_release:"rawhide",channel:"dev",
     filesystem:"ext4",architecture:"aarch64",mode:"singleboot",partition:"userdata",size_mib:8192,
     default_shell:"bash",builder_commit:("a"*40),kernel_profile:"normal",kernel_rpm_request:"latest",kernel_commit:("b"*40),jobs:2}' > "$work/export/request.json"
 jq '. + {credentials_included:false,image_built:false}' "$work/export/request.json" > "$work/export/artifacts/manifest.json"
@@ -57,6 +57,18 @@ done
 # A previous desktop work directory cannot alter another clone or the producer.
 printf 'KDE-only-mutated-state' > "$work/clean-kde/shared-core/rootfs.tar"
 cmp "$work/export/rootfs.tar" "$work/clean-gnome/shared-core/rootfs.tar"
+candidate unsafe-reverse
+jq '.mode="multiboot"|.partition="linux"' "$work/unsafe-reverse/request.json" > "$work/next"
+mv "$work/next" "$work/unsafe-reverse/request.json"
+reject public_core_restore "$work/core.tar.zst" "$work/unsafe-reverse"
+candidate neutral-to-userdata
+for item in request.json artifacts/manifest.json; do
+    jq '.mode="multiboot"|.partition="linux"' "$work/export/$item" > "$work/next"
+    mv "$work/next" "$work/export/$item"
+done
+seal
+public_core_restore "$work/core.tar.zst" "$work/neutral-to-userdata"
+jq -e '.mode=="singleboot" and .partition=="userdata"' "$work/neutral-to-userdata/artifacts/manifest.json" >/dev/null
 candidate explicit-producer
 jq '.builder_commit=("d"*40)' "$work/explicit-producer/request.json" > "$work/next"
 mv "$work/next" "$work/explicit-producer/request.json"

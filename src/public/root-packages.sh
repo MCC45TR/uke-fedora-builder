@@ -4,10 +4,10 @@ public_root_packages() {
     local -n selection=$1
     local release=$2 channel=$3 desktop=$4 login_shell=$5 package
     case $release in 44|45|rawhide) ;; *) return 1;; esac
-    case $channel in stable|testing|unstable) ;; *) return 1;; esac
+    case $channel in stable|dev) ;; *) return 1;; esac
     case $desktop in core|kde|plasma-mobile|gnome|cutefish|nextkde) ;; *) return 1;; esac
     case $login_shell in bash|fish|zsh) ;; *) return 1;; esac
-    [[ $desktop != cutefish || ( $release == rawhide && $channel == unstable ) ]] || return 1
+    [[ $desktop != cutefish || ( $release == rawhide && $channel == dev ) ]] || return 1
     selection=(fedora-release fedora-repos bash "$login_shell" coreutils dnf5 dnf5-plugins glibc-all-langpacks
         systemd systemd-udev systemd-pam NetworkManager NetworkManager-wifi bluez chrony
         firewalld openssh-server sudo shadow-utils cracklib-dicts selinux-policy-targeted policycoreutils
@@ -21,7 +21,7 @@ public_root_packages() {
         uke-touchscreen uke-ssc-fileservice uke-adaptive-display uke-battery-observer
         uke-charge-control uke-offline-charge)
     [[ $release != rawhide ]] || selection+=(fedora-repos-rawhide)
-    if [[ $channel == unstable || $release == rawhide ]]; then
+    if [[ $channel == dev || $release == rawhide ]]; then
         local individual=()
         for package in "${selection[@]}"; do
             case $package in
@@ -49,7 +49,7 @@ public_root_packages() {
             gvfs-mtp gvfs-smb gvfs-afc gvfs-fuse gvfs-goa gvfs-gphoto2 sushi glib-networking
             gnome-keyring PackageKit PackageKit-gtk3-module yelp orca)
     elif [[ $desktop == cutefish ]]; then
-        [[ $release == rawhide && $channel == unstable ]] || return 1
+        [[ $release == rawhide && $channel == dev ]] || return 1
         # shellcheck source=cutefish-profile.sh
         # shellcheck disable=SC1091
         source "$(dirname -- "${BASH_SOURCE[0]}")/cutefish-profile.sh"

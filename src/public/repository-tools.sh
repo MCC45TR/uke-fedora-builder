@@ -3,12 +3,15 @@
 set -Eeuo pipefail
 [[ $(uname -m) == aarch64 ]]
 tools_policy=/builder/configs/public-build.json
-tools_channel=unstable
+tools_channel=stable
 if [[ -f /job/request.json ]]; then tools_channel=$(jq -er .channel /job/request.json); fi
+# shellcheck disable=SC1091
+source /builder/src/public/channel.sh
+public_channel "$tools_channel" "$tools_policy"
 tools_project=$(jq -er --arg channel "$tools_channel" '.channels[$channel].project' "$tools_policy")
 tools_fingerprint=$(jq -er --arg channel "$tools_channel" '.channels[$channel].fingerprint' "$tools_policy")
 tools_nevra=$(jq -er .build_tools.nevra "$tools_policy")
-[[ $tools_project =~ ^uke-linux(-test|-unstable)?$ && $tools_fingerprint =~ ^[A-F0-9]{40}$ &&
+[[ $tools_project =~ ^uke-linux(-unstable)?$ && $tools_fingerprint =~ ^[A-F0-9]{40}$ &&
    $tools_nevra =~ ^uke-image-tools-[0-9]+\.[0-9]+\.[0-9]+-[0-9]+\.fc46\.aarch64$ ]]
 tools_key=/cache/$tools_project.asc
 if [[ ${UKE_OFFLINE:-0} != 1 ]]; then

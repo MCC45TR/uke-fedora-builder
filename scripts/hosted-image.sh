@@ -3,9 +3,9 @@
 set -Eeuo pipefail
 root=$(git rev-parse --show-toplevel)
 [[ -x $root/ukelinux.sh && $(uname -m) == aarch64 ]]
-case ${IMAGE_DESKTOP:-kde} in kde|gnome|cutefish|plasma-mobile|nextkde) ;; *) exit 2;; esac
+case ${IMAGE_DESKTOP:-kde} in kde|kde-plasma|gnome|plasma-mobile|kde-mobile) ;; *) exit 2;; esac
 case ${IMAGE_SHELL:-bash} in bash|fish|zsh) ;; *) exit 2;; esac
-case ${IMAGE_CHANNEL:-unstable} in stable|testing|unstable) ;; *) exit 2;; esac
+case ${IMAGE_CHANNEL:-stable} in stable|dev) ;; *) exit 2;; esac
 case ${IMAGE_SIZE_MIB:-16384} in 8192|16384) ;; *) exit 2;; esac
 build_date=${IMAGE_BUILD_DATE:-$(TZ=Europe/Istanbul date +%d%m%y)}
 revision=${IMAGE_REVISION:-0}
@@ -17,14 +17,14 @@ mkdir -p "$output" "$release"
 # Docker is provisioned on the hosted runner. Do not select an unrelated Podman store.
 export UKE_CONTAINER_ENGINE=docker
 kernel_profile=normal
-if [[ ${IMAGE_CHANNEL:-unstable} == unstable ]]; then kernel_profile=unstable; fi
+if [[ ${IMAGE_CHANNEL:-stable} == dev ]]; then kernel_profile=unstable; fi
 if [[ -n ${IMAGE_CORE_INPUT:-} ]]; then
     export UKE_SHARED_CORE_PHASE=import UKE_SHARED_CORE_INPUT=$IMAGE_CORE_INPUT UKE_SHARED_CORE_PRODUCER=${IMAGE_CORE_PRODUCER:-}
     export UKE_SHARED_CORE_WORKSPACE=${IMAGE_CORE_WORKSPACE:-} UKE_SHARED_CORE_RUN_ID=${IMAGE_CORE_RUN_ID:-}
 fi
 "$root/ukelinux.sh" --build image --mode singleboot --filesystem ext4 \
     --release rawhide --desktop "${IMAGE_DESKTOP:-kde}" --shell "${IMAGE_SHELL:-bash}" \
-    --channel "${IMAGE_CHANNEL:-unstable}" --kernel-profile "$kernel_profile" --kernel-rpm "${IMAGE_KERNEL_RPM:-latest}" \
+    --channel "${IMAGE_CHANNEL:-stable}" --kernel-profile "$kernel_profile" --kernel-rpm "${IMAGE_KERNEL_RPM:-latest}" \
     --linux-size "${IMAGE_SIZE_MIB:-16384}" --out "$output" --yes
 mapfile -t manifests < <(printf '%s\n' "$output"/image-*/artifacts/manifest.json)
 [[ ${#manifests[@]} == 1 && -f ${manifests[0]} ]]

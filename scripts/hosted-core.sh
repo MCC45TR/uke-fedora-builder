@@ -6,8 +6,8 @@ root=$(git rev-parse --show-toplevel)
 case ${IMAGE_SHELL:-bash} in bash|fish|zsh) ;; *) exit 2;; esac
 case ${IMAGE_SIZE_MIB:-8192} in 8192|16384) ;; *) exit 2;; esac
 export UKE_CONTAINER_ENGINE=docker UKE_SHARED_CORE_PHASE=export
-"$root/ukelinux.sh" --build image --mode singleboot --filesystem ext4 \
-    --release rawhide --desktop kde --shell "${IMAGE_SHELL:-bash}" --channel unstable \
+"$root/ukelinux.sh" --build image --mode multiboot --filesystem ext4 \
+    --release "${IMAGE_RELEASE:-rawhide}" --desktop kde-plasma --shell "${IMAGE_SHELL:-bash}" --channel "${IMAGE_CHANNEL:-stable}" \
     --kernel-rpm "${IMAGE_KERNEL_RPM:-latest}" --linux-size "${IMAGE_SIZE_MIB:-8192}" \
     --out "$RUNNER_TEMP/uke-build" --yes
 shopt -s nullglob

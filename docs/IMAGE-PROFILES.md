@@ -1,0 +1,52 @@
+# Fedora image profiles
+
+Use the Fedora workspace entry. With no arguments it opens the menu. Preview the default profile without provisioning a build host by running
+
+```sh
+./ukelinux.sh --build image --distro fedora --release rawhide \
+  --desktop kde-plasma --shell bash --filesystem ext4 --mode singleboot \
+  --channel stable --dry-run
+```
+
+Remove `--dry-run` to assemble a development root on a prepared host. A valid selection still needs matching signed packages and sufficient space. No tablet is required.
+
+| Input | Default | Other values and limits |
+|---|---|---|
+| Release | `rawhide` | `45` waits for native Stable inputs. Dev lacks a Fedora 45 target. |
+| Desktop | `kde-plasma` | `kde-mobile`, `gnome` |
+| Shell | `bash` | `fish` is recommended for new accounts. `zsh` is also available. Existing accounts and root retain their shells. |
+| Filesystem | `ext4` | `btrfs`, `xfs` and `f2fs` are experimental. `zfs` requires matching signed OpenZFS, root pool and recovery support. |
+| Boot | `singleboot` | `multiboot` is experimental. `singleboot-ab` requires independent rescue and verified rollback. |
+| Channel | `stable` | `dev` selects the existing Rawhide development repository. |
+
+The resolver accepts `kde`, `plasma-mobile` and `unstable` as compatibility aliases. Only Stable and Dev are selectable. An existing kernel's `-unstable` suffix is part of its ABI. A channel label does not change it.
+
+## Archives and installation
+
+The standard workflow combines KDE Plasma and GNOME with LinuxOnly and Linux+Android. Every worker consumes the same checksummed core and selected kernel. Each uses Bash and ext4. Each archive has its own SHA-256 list. Names use Europe/Istanbul packaging time, for example `fedora-rawhide-gnome-bash-ext4-singb-131226-0940.zip`. Keep the two channels in different directories.
+
+**LinuxOnly** (`singb`) uses userdata for Fedora and super for swap and independent rescue. Installing a full archive erases Android userdata. Back up your files and confirm your independent recovery path first. Only run `fastboot update <verified-linuxonly.zip>` with a released archive for the exact device and layout. Keep normal kernel updates on the signed DNF path. Boot rollback cannot restore shared data.
+
+**Linux+Android** (`multib`) requires separate esp and linux partitions. The development ZIP has no automatic flash tasks. Extract it into an empty directory after checking the outer digest. Run the following read-only checks with the serial from `fastboot devices`. PowerShell requires a recent version and Fastboot on PATH.
+
+```sh
+sha256sum --check --strict SHA256SUMS
+bash install.sh "$serial" "$(jq -er .esp_bytes manifest.json)" "$(jq -er .root_raw_bytes manifest.json)"
+```
+
+```powershell
+$m = Get-Content -Raw .\manifest.json | ConvertFrom-Json
+.\install.ps1 -Serial $serial -EspRawBytes $m.esp_bytes -LinuxRawBytes $m.root_raw_bytes
+```
+
+The preview checks device state and partition capacities. Stop if either partition is missing. Stock Fastboot installation, GPT edits and physical EFI boot remain unqualified. Never use a LinuxOnly update ZIP to install beside Android.
+
+The worker-only `scripts/prepare-efi-update.sh` prepares a signed, content-addressed EFI candidate plus `update.json` for a future manager. It requires an isolated ARM64 worker populated with the verified kernel family, matching drivers and signing credentials. It refuses forced command lines. It neither changes the live ESP nor activates the candidate.
+
+**LinuxOnlyAB** (`sbab`) is reserved. The capacity calculator accepts measured super size, metadata overhead, used root bytes, peak extra transaction bytes and reserve bytes. It never accesses a block device. A positive headroom estimate does not qualify a system update.
+
+## Boot verification
+
+The Xiaomi bootloader stays unlocked. An unlocked loader can accept a replacement boot stage, which limits the hardware trust guarantee. A signed RPM, Android AVB footer, kernel lockdown or signed EFI file alone cannot demonstrate firmware enforcement. The qualification tool runs on the PC only. Its PE output is unsuitable for Android boot partitions. It checks the kernel, embedded initramfs, device tree, overlay bytes, command line and stub. Applying the correct overlay, preserving firmware data, enforcing the EFI trust policy, and returning to a working slot all require independent on-device verification.
+
+See [Android device states](https://source.android.com/docs/security/features/verifiedboot/device-state) and [Linux module signing](https://docs.kernel.org/admin-guide/module-signing.html).

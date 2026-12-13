@@ -4,7 +4,7 @@ Fedora Rawhide AArch64 image and build tools for the **Xiaomi Pad 7** and **POCO
 
 This repository contains the image recipes, boot integration and validation tools used by [Uke Linux](https://github.com/MCC45TR/uke-linux). Kernel sources and RPM packaging are maintained separately in [Senemos Uke Mainline Kernel](https://github.com/MCC45TR/senemos-uke-kernel-mainline).
 
-[Build guide](docs/PUBLIC-BUILD.md) · [Hardware status](https://github.com/MCC45TR/uke-linux#hardware-support) · [Development COPR](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-test/) · [Image releases](https://github.com/MCC45TR/uke-linux-images/releases)
+[Build guide](docs/PUBLIC-BUILD.md) · [Hardware status](https://github.com/MCC45TR/uke-linux#hardware-support) · [Development COPR](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-unstable/) · [Image releases](https://github.com/MCC45TR/uke-linux-images/releases)
 
 > [!WARNING]
 > Uke Linux is still experimental. Successful build and image checks do not guarantee a working installation on the tablet. Keep a verified recovery path and backups before flashing.
@@ -34,43 +34,38 @@ As of **1 November 2026**, `--distro fedora` selects the existing Fedora backend
 | Build target | Fedora image or kernel |
 | Boot layout | `singleboot`, `multiboot` |
 | Filesystem | `ext4`, `f2fs`, `btrfs`, `xfs` |
-| Desktop | Original Fedora KDE Plasma, Plasma Mobile or GNOME; signed COPR Cutefish or NextKDE |
+| Desktop | KDE Plasma, KDE Mobile or GNOME |
 | Login shell | `bash` (default), `zsh`, `fish` |
-| Package channel | `stable`, `testing`, `unstable` |
+| Package channel | `stable`, `dev` |
 
 For non-interactive builds:
 
 ```sh
 # Signed Fedora/COPR package image using userdata (default assembly route)
 ./ukelinux.sh --build image --mode singleboot --filesystem ext4 \
-  --release rawhide --shell bash --desktop kde --channel unstable --out ./out
+  --release rawhide --shell bash --desktop kde --channel dev --out ./out
 
 # Explicit source build instead of published kernel/platform RPMs
-./ukelinux.sh --build image --build-from-source --channel testing --out ./out
+./ukelinux.sh --build image --build-from-source --channel stable --out ./out
 
 # Kernel packages and boot profiles
-./ukelinux.sh --build kernel --channel testing --out ./out
+./ukelinux.sh --build kernel --channel stable --out ./out
 
 # Check a configuration without building
 ./ukelinux.sh --build image --mode multiboot --filesystem btrfs \
-  --desktop gnome --channel unstable --dry-run
+  --desktop gnome --channel dev --dry-run
 ```
 
 The builder checks source and package inputs, keeps build records and generates checksums. It does **not** repartition the tablet, flash images or switch boot slots. Supported options and prerequisites are documented in the [public build guide](docs/PUBLIC-BUILD.md).
 
-Package assembly never falls back to source compilation. `unstable` selects
+Package assembly never falls back to source compilation. `dev` selects
 `mcc45tr/uke-linux-unstable` directly with its pinned signing fingerprint.
 `--kernel-rpm` can freeze an exact published kernel release. Kernel source options
 require `--build-from-source` for image builds. Plasma Mobile uses the original
 Fedora mobile environment and application groups from the November 14 reference
 compose, with original Plasma Setup, touch keyboard and mobile look-and-feel.
-Cutefish uses the independently built upstream RPM set, Cutefish DM and a
-credentials-free first-account session. It is limited to Rawhide unstable.
-Both new profiles retain the shared kernel, filesystem and package checks;
-physical setup, login, touch/GPU and application acceptance remain pending.
-The [desktop image guide](docs/guides/desktop-image-profiles.md) describes the supported profiles.
-Cutefish test images remain Actions artifacts until physical acceptance permits
-publication. Existing KDE/GNOME release assets are unchanged.
+See the [current profiles and installation limits](docs/IMAGE-PROFILES.md).
+Existing release assets retain their original compatibility records.
 
 Managed build environments may set `UKE_CA_BUNDLE` to a PEM trust bundle. It is
 mounted temporarily into workers and BuildKit build steps; it is not copied into
@@ -81,9 +76,9 @@ the target filesystem. TLS and RPM signature checks remain enabled.
 | Layout | Root filesystem | Requirements |
 | --- | --- | --- |
 | `singleboot` | `userdata` | Replaces Android userdata and its contents |
-| `multiboot` | Existing Linux partition | Requires a previously created `linux` partition; no boot menu is provided |
+| `multiboot` | Existing linux partition | Requires esp and linux. Development preflight only. |
 
-Both stock-bootloader layouts use a matching `boot_b` image. Keep the kernel, modules, device trees and initramfs from the same build. UEFI/ESP development is a separate boot path and is not covered by the stock-bootloader results.
+Keep kernel, modules, device trees and initramfs from the same build.
 
 > [!CAUTION]
 > Flashing a singleboot root image to `userdata` **erases Android apps, files and encryption metadata**. The builder does not create the Linux partition required by multiboot.

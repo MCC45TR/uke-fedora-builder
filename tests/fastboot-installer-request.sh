@@ -40,7 +40,8 @@ write_sparse_root '\x00\x00\x02\x00' > "$work/linux_boot.img"
 cp "$work/linux_boot.img" "$work/esp.img"
 cp "$work/linux_boot.img" "$work/fedora_rescue.img"
 (cd "$work"; zip -q fedora.zip README userdata.img linux_boot.img esp.img fedora_rescue.img)
-(cd "$work"; zip -q missing-optional.zip userdata.img)
+(cd "$work"; zip -q missing-optional.zip userdata.img esp.img)
+(cd "$work"; zip -q missing-esp.zip userdata.img)
 write_sparse_root '\x00\x00\xa4\x00' > "$work/userdata.img"
 (cd "$work"; zip -q large-fedora.zip userdata.img)
 (cd "$work"; zip -q missing-root.zip README)
@@ -144,7 +145,7 @@ exercise() {
     local host=$1 output=$work/$1 record
     shift
     mkdir -p "$output"/{setup,minimal,swap-only,restore,rejected}
-    printf '2\n40960\ne\n512\n1024\n512\n1024\n%s\n' "$output/setup" |
+    printf '2\n40960\ne\n512\n1024\n1024\n%s\n' "$output/setup" |
         "$@" "$archive" "$digest" > "$output/setup.log"
     record=("$output/setup/"uke-partition-request*)
     [[ ${#record[@]} == 1 && -f ${record[0]}/request.json ]] || { cat "$output/setup.log" >&2; return 1; }
@@ -152,16 +153,19 @@ exercise() {
         .schema==1 and .format=="uke-android-fedora-request" and .action=="setup" and .advanced==false and
         .keep_userdata==true and .userdata_filesystem=="f2fs" and
         [.partitions[] | [.role,.size,.unit,.filesystem]]==[
-          ["linux","40960","MiB","ext4"],["linux_boot","512","MiB","ext4"],["linux_swap","1024","MiB","linux-swap"],
-          ["esp","512","MiB","fat32"],["fedora_rescue","1024","MiB","raw"]]
+          ["linux","40960","MiB","ext4"],["esp","512","MiB","fat32"],["linux_boot","512","MiB","ext4"],["linux_swap","1024","MiB","linux-swap"],
+          ["fedora_rescue","1024","MiB","raw"]]
     ' "${record[0]}/request.json" >/dev/null
     assert_receipt "${record[0]}" "$((0x37d7700000))" ''
 
+    missing_esp_digest=$(sha256sum < "$work/missing-esp.zip")
+    if printf '2\n40960\n\n%s\n' "$output/rejected" |
+        "$@" "$work/missing-esp.zip" "${missing_esp_digest%% *}" > "$output/missing-esp.log" 2>&1; then exit 1; fi
     printf '2\n40960\n\n%s\n' "$output/minimal" |
         "$@" "$work/missing-optional.zip" "${missing_optional_digest%% *}" > "$output/minimal.log"
     record=("$output/minimal/"uke-partition-request*)
     [[ ${#record[@]} == 1 && -f ${record[0]}/request.json ]] || { cat "$output/minimal.log" >&2; return 1; }
-    jq -e '.action=="setup" and [.partitions[].role]==["linux"]' "${record[0]}/request.json" >/dev/null
+    jq -e '.action=="setup" and [.partitions[].role]==["linux","esp"]' "${record[0]}/request.json" >/dev/null
     grep -Fq 'uke_boot_state: 4 MiB' "$output/minimal.log"
 
     printf '3\n%s\n%s\n' "$work/original" "$output/restore" |
@@ -191,7 +195,7 @@ exercise() {
         "$@" "$work/missing-optional.zip" "${missing_optional_digest%% *}" > "$output/swap-only.log"
     record=("$output/swap-only/"uke-partition-request*)
     [[ ${#record[@]} == 1 && -f ${record[0]}/request.json ]] || { cat "$output/swap-only.log" >&2; return 1; }
-    jq -e '.action=="setup" and [.partitions[].role]==["linux","linux_swap"]' "${record[0]}/request.json" >/dev/null
+    jq -e '.action=="setup" and [.partitions[].role]==["linux","esp","linux_swap"]' "${record[0]}/request.json" >/dev/null
     if grep -Eq 'Ayrı /boot|isteğe bağlı EFI|Fedora kurtarma' "$output/swap-only.log"; then
         printf '%s displayed a partition without its image\n' "$host" >&2; exit 1
     fi
@@ -314,7 +318,7 @@ if [[ -n ${RECOVERYCTL:-} ]]; then
            any(.commands[]; .role=="linux" and .operation=="install-fedora-root" and .archive_member=="userdata.img") and
            any(.new_rows[]; .role=="uke_boot_state" and .bytes==4194304)' "$work/setup-plan.json" >/dev/null
     plan_with_receipt "${minimal[0]}" "$work/minimal-plan.json" --archive-sha256 "${missing_optional_digest%% *}" --bootloader-serial uke-fixture
-    jq -e '([.new_rows[].role] | sort)==["linux","uke_boot_state","userdata"] and
+    jq -e '([.new_rows[].role] | sort)==["esp","linux","uke_boot_state","userdata"] and
            any(.new_rows[]; .role=="uke_boot_state" and .bytes==4194304)' "$work/minimal-plan.json" >/dev/null
     if [[ -n ${BOOT_STATE_IMAGE_TOOL:-} ]]; then
         prepare() {

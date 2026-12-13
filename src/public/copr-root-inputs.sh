@@ -2,7 +2,7 @@
 # Validate the complete frozen public root before starting a guest.
 public_copr_root_request() {
     jq -e '.device=="uke" and .architecture=="aarch64" and .distribution=="fedora" and
-        .fedora_release=="rawhide" and .channel=="unstable" and .target=="image" and
+        .fedora_release=="rawhide" and .channel=="dev" and .target=="image" and
         (.kernel_profile=="normal" or .kernel_profile=="unstable") and (.desktop=="kde" or .desktop=="gnome") and
         (.default_shell=="bash" or .default_shell=="fish" or .default_shell=="zsh") and
         ((.mode=="multiboot" and .partition=="linux") or (.mode=="singleboot" and .partition=="userdata")) and

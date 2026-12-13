@@ -11,7 +11,7 @@ source "$root/src/public/entry.sh"
 bootstrap() { exit 90; }
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
-for channel in stable testing unstable; do
+for channel in stable dev; do
     for rpm in latest 7.3.0-48.fc46 7.3.1-1010.1.fc46; do
         public_main --kernel-rpm "$rpm" --channel "$channel" --mode singleboot --filesystem ext4 --dry-run > "$work/plan"
         grep -F "Kernel input: signed $channel RPMs" "$work/plan" >/dev/null
@@ -23,7 +23,7 @@ for channel in stable testing unstable; do
 done
 public_main --kernel-profile unstable --channel unstable --mode singleboot --kernel-rpm 7.3.3-26.fc46 --dry-run > "$work/cumulative"
 grep -F 'Kernel profile: unstable;' "$work/cumulative" >/dev/null
-grep -F 'Kernel input: signed unstable RPMs (7.3.3-26.fc46)' "$work/cumulative" >/dev/null
+grep -F 'Kernel input: signed dev RPMs (7.3.3-26.fc46)' "$work/cumulative" >/dev/null
 for options in '--channel testing' '--channel stable' '--channel unstable --build-from-source' \
     '--channel unstable --build kernel' '--channel unstable --release 45' '--channel unstable --reuse-kernel'; do
     status=0
@@ -38,10 +38,10 @@ for options in '--kernel-rpm invalid' '--kernel-rpm 7.4-rc1' '--kernel-rpm 7.3.0
     (public_main $options --dry-run) > "$work/refused" 2>&1 || status=$?
     ((status > 0 && status < 90))
 done
-jq -e '.channels.unstable.project == "uke-linux-unstable" and .channels.unstable.project != .channels.testing.project' "$root/configs/public-build.json" >/dev/null
+jq -e '.channels.dev.project == "uke-linux-unstable" and .channels.dev.project != .channels.stable.project' "$root/configs/public-build.json" >/dev/null
 for desktop in cutefish nextkde; do
     status=0
     (public_main --desktop "$desktop" --yes) > "$work/refused" 2>&1 || status=$?
     ((status > 0 && status < 90))
 done
-printf 'Default signed package routes, distinct unstable repository, source opt-in and desktop routing passed\n'
+printf 'Default signed package routes, distinct Dev repository, source opt-in and desktop routing passed\n'

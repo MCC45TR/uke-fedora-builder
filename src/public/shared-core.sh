@@ -29,16 +29,22 @@ public_core_restore() {
     chmod -R u+rX "$work/shared-core/original-fedora" || return
     (cd "$work/shared-core" && sha256sum --check --strict --quiet core-SHA256SUMS) || return
     jq -e '.desktop=="core" and .shared_core_phase=="export" and .target=="image" and
-        .fedora_release=="rawhide" and .channel=="unstable" and .filesystem=="ext4" and
-        .architecture=="aarch64" and .mode=="singleboot" and .partition=="userdata"' "$work/shared-core/request.json" >/dev/null || return
+        .fedora_release=="rawhide" and (.channel|IN("stable","dev")) and .filesystem=="ext4" and
+        .architecture=="aarch64" and ((.mode=="singleboot" and .partition=="userdata") or
+            (.mode=="multiboot" and .partition=="linux"))' "$work/shared-core/request.json" >/dev/null || return
     consumer=$(jq -er .builder_commit "$work/request.json")
     producer=${producer:-$consumer}
     [[ $producer =~ ^[0-9a-f]{40}$ && $(jq -er .builder_commit "$work/shared-core/request.json") == "$producer" ]] || return 1
-    for key in default_shell fedora_release channel filesystem size_mib mode partition kernel_profile kernel_rpm_request; do
+    # Only a linux core is independent of the singleboot RPM. Never import
+    # a userdata core into a Linux+Android root.
+    jq -e --slurpfile producer "$work/shared-core/request.json" '
+        (.mode=="singleboot" and .partition=="userdata") or
+        (.mode=="multiboot" and .partition=="linux" and $producer[0].mode=="multiboot")' "$work/request.json" >/dev/null || return
+    for key in default_shell fedora_release channel filesystem size_mib kernel_profile kernel_rpm_request; do
         [[ $(jq -c --arg key "$key" '.[$key]' "$work/request.json") == "$(jq -c --arg key "$key" '.[$key]' "$work/shared-core/request.json")" ]] || return 1
     done
     # Retain the exact source/module tuple resolved by the core producer. Only
-    # the desktop selection and current worker count may change in the request.
+    # the desktop, root destination and worker count may change.
     public_core_desktop_free "$work/shared-core/artifacts/core-installed-rpms.tsv" || return
     # shellcheck source=languages.sh
     # shellcheck disable=SC1091
@@ -48,14 +54,14 @@ public_core_restore() {
         return 1
     }
     jq --slurpfile selected "$work/request.json" --arg producer "$producer" \
-        '. + {desktop:$selected[0].desktop,jobs:$selected[0].jobs,builder_commit:$selected[0].builder_commit,
+        '. + {mode:$selected[0].mode,partition:$selected[0].partition,image_profile:$selected[0].image_profile,desktop:$selected[0].desktop,jobs:$selected[0].jobs,builder_commit:$selected[0].builder_commit,
             shared_core_producer_builder_commit:$producer,shared_core_phase:"import"}' \
         "$work/shared-core/request.json" > "$work/request.next" || return
     mv "$work/request.next" "$work/request.json"
     cp -a "$work/shared-core/artifacts/." "$work/artifacts/" || return
-    jq --arg desktop "$(jq -er .desktop "$work/request.json")" --arg sha "$(sha256sum "$archive" | cut -d ' ' -f1)" --arg producer "$producer" --arg consumer "$consumer" \
+    jq --slurpfile selected "$work/request.json" --arg desktop "$(jq -er .desktop "$work/request.json")" --arg sha "$(sha256sum "$archive" | cut -d ' ' -f1)" --arg producer "$producer" --arg consumer "$consumer" \
         --arg workspace "$producer_workspace" --arg run "$producer_run" \
-        '. + {desktop:$desktop,builder_commit:$consumer,shared_core_producer_builder_commit:$producer,shared_core_phase:"import",shared_core_sha256:$sha}
+        '. + {mode:$selected[0].mode,partition:$selected[0].partition,image_profile:$selected[0].image_profile,desktop:$desktop,builder_commit:$consumer,shared_core_producer_builder_commit:$producer,shared_core_phase:"import",shared_core_sha256:$sha}
          + (if $run=="" then {} else {shared_core_producer_workspace_commit:$workspace,shared_core_producer_run_id:$run} end)' \
         "$work/artifacts/manifest.json" > "$work/manifest.next" || return
     mv "$work/manifest.next" "$work/artifacts/manifest.json"

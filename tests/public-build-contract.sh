@@ -20,31 +20,40 @@ reject() {
     ((status > 0 && status < 90)) || { echo 'Invalid request accepted or reached host preparation' >&2; exit 1; }
 }
 count=0
-for fedora_release in 44 45 rawhide; do
+admitted=0
+for fedora_release in rawhide 45; do
 for login_shell in bash fish zsh; do
-for mode in multiboot singleboot; do
-    for filesystem in ext4 f2fs btrfs xfs; do
-        for desktop in kde gnome; do
-            for channel in stable testing unstable; do
-                (cd "$fixture"; public_main --build-from-source --build image --release "$fedora_release" --shell "$login_shell" --mode "$mode" --filesystem "$filesystem" --desktop "$desktop" --channel "$channel" --offline --dry-run) > "$fixture/plan"
-                grep -F "$mode; $filesystem; $desktop; $channel" "$fixture/plan" >/dev/null
-                grep -F "$fixture/out" "$fixture/plan" >/dev/null
-                ((count+=1))
-            done
-        done
-    done
+for mode in multiboot singleboot singleboot-ab; do
+for filesystem in ext4 f2fs btrfs xfs zfs; do
+for desktop in kde-plasma gnome kde-mobile; do
+for channel in stable dev; do
+    image_profile "$fedora_release" "$desktop" "$login_shell" "$filesystem" "$mode" "$channel"
+    args=(--release "$fedora_release" --shell "$login_shell" --mode "$mode" --filesystem "$filesystem" --desktop "$desktop" --channel "$channel")
+    if [[ $fedora_release == 45 || $filesystem == zfs || $mode == singleboot-ab ]]; then
+        [[ -n $PROFILE_BLOCK ]]
+        reject "${args[@]}" --dry-run
+    else
+        [[ -z $PROFILE_BLOCK ]]
+        (cd "$fixture"; public_main --build image "${args[@]}" --offline --dry-run) > "$fixture/plan"
+        grep -F "$mode; $filesystem; $PROFILE_DESKTOP; $channel" "$fixture/plan" >/dev/null
+        grep -F "$fixture/out" "$fixture/plan" >/dev/null
+        ((++admitted))
+    fi
+    ((++count))
 done
 done
 done
-[[ $count == 432 && ! -e $fixture/out ]]
-for suspended in nextkde kdenext; do reject --desktop "$suspended" --dry-run; done
-for choice in cutefish plasma-mobile kde-mobile; do
-    public_main --build image --desktop "$choice" --channel unstable --release rawhide --dry-run > "$fixture/plan"
-    grep -F 'unstable' "$fixture/plan" >/dev/null
 done
-reject --desktop cutefish --channel testing --dry-run
-reject --desktop cutefish --channel unstable --release 45 --dry-run
-for channel in stable testing unstable; do
+done
+done
+[[ $count == 540 && $admitted == 144 && ! -e $fixture/out ]]
+for suspended in nextkde kdenext cutefish; do reject --desktop "$suspended" --dry-run; done
+reject --channel testing --dry-run
+image_profile rawhide kde bash ext4 singb unstable
+[[ $PROFILE_CHANNEL == dev && $(image_archive_name 1797144000) == fedora-rawhide-kde-plasma-bash-ext4-singb-131226-0940.zip ]]
+image_profile 45 plasma-mobile fish btrfs singleboot stable
+[[ $(image_archive_name 1797144000) == fedora45-kde-mobile-fish-btrfs-singb-131226-0940.zip ]]
+for channel in stable dev; do
     public_main --build-from-source --build kernel --channel "$channel" --dry-run > "$fixture/plan"
     grep -F 'kernel: Fedora Rawhide AArch64' "$fixture/plan" >/dev/null
 done
@@ -89,7 +98,8 @@ truncate -s 5432 "$fixture/reference.bin"
 )
 for partition in linux userdata; do
     public_flash_help "$partition" > "$fixture/flash"
-    grep -Fx "       fastboot flash $partition $partition.img" "$fixture/flash" >/dev/null
+    grep -F "These intermediate files" "$fixture/flash" >/dev/null
+    if [[ $partition == linux ]]; then grep -F "esp and linux" "$fixture/flash" >/dev/null; fi
     grep -F 'sudo dnf update --refresh' "$fixture/flash" >/dev/null
     if grep -E 'fastboot (erase|format)|fastboot flash (boot_a|persist|xbl|abl)' "$fixture/flash"; then exit 1; fi
 done
@@ -116,7 +126,7 @@ jq -e '.kernel | (.ref|type=="string") and (.default_version|test("^[0-9]+\\.[0-
     "$root/configs/public-build.json" >/dev/null
 bash -n "$root"/src/public/*.sh
 bash "$root/tests/public-source-inputs.sh"
-printf '%s\n' '432 image selections, suspended desktop refusals, three kernel channels and host-manager mappings passed; no builds ran.'
+printf '%s\n' '540 classified image selections, 144 build plans, two channels and host-manager mappings passed; no builds ran.'
 quiet_fail() { if ("$@") > /dev/null 2>&1; then echo "Accepted: $*" >&2; exit 1; fi; }
 # Kernel selection: explicit versions, latest and its alias are accepted; anything else is refused before a build starts.
 for choice in 7.2.12 7.3 latest lastest; do public_main --build-from-source --kernel "$choice" --dry-run > /dev/null; done
@@ -199,7 +209,7 @@ cache_fixture=$(mktemp -d)
     WORK=$cache_fixture/work output=$cache_fixture/out JOBS=2
     KERNEL_COMMIT=$(printf 'a%.0s' {1..40}) KERNEL_VERSION=7.2.12
     mkdir -p "$WORK/recipe/configs" "$WORK/artifacts/kernel"
-    printf '{"channel":"testing","kernel_requested":"latest"}\n' > "$WORK/request.json"
+    printf '{"channel":"stable","kernel_requested":"latest"}\n' > "$WORK/request.json"
     say() { :; }
     mkdir "$cache_fixture/recipe"
     cp -a "$root/src" "$root/configs" "$root/containers" "$cache_fixture/recipe/"
@@ -234,7 +244,7 @@ cache_fixture=$(mktemp -d)
     entry=$(kernel_cache_dir); [[ -d $entry && $entry == *"-7.2.12-${KERNEL_PRODUCER_SHA:0:16}" ]]
     rm -rf "$WORK/artifacts"; mkdir "$WORK/artifacts"
     kernel_cache_restore
-    [[ -f $WORK/artifacts/boot-linux.img && $(jq -r '.kernel_release + .channel' "$WORK/artifacts/manifest.json") == 7.2.12-20testing ]]
+    [[ -f $WORK/artifacts/boot-linux.img && $(jq -r '.kernel_release + .channel' "$WORK/artifacts/manifest.json") == 7.2.12-20stable ]]
     [[ $(jq -r .kernel_requested "$WORK/artifacts/manifest.json") == latest ]]
     [[ $(kernel_producer_sha "$WORK/artifacts/kernel/producer.json") == "$KERNEL_PRODUCER_SHA" ]]
     # Another producer or version never sees this entry.
@@ -270,7 +280,7 @@ reject --build kernel --reuse-kernel --dry-run
     bootstrap() { :; }
     df() { printf 'Filesystem 1024-blocks Used Available Capacity Mounted\nfixture 999999999 0 999999999 0%% /\n'; }
     public_worker() { printf '%s %s\n' "$1" "$3" >> "$fixture/worker-targets"; exit 91; }
-    for release in 44 45; do
+    for release in rawhide 45; do
         status=0
         (public_main --build-from-source --build kernel --release "$release" --yes --out "$fixture/worker-$release") > /dev/null 2>&1 || status=$?
         [[ $status == 91 ]]

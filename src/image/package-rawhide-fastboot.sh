@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 export LC_ALL=C
 umask 077
-[[ ( $# == 8 || $# == 9 ) && -d $1 && -d $2 && ! -e $3 ]]
+[[ ( $# == 8 || $# == 9 ) && -d $1 && -d $2 && ! -e $3 && ! -L $3 ]]
 desktop=$(realpath "$1") components=$(realpath "$2") output=$(realpath -m "$3")
 repo=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 release=$4 evr=$5 source=$6 channel=$7 desktop_profile=$8
@@ -13,16 +13,20 @@ test_key=${9:-}
 # shellcheck source=../public/cohort.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/cohort.sh"
+source "$repo/src/public/profile.sh"
+image_profile "$(jq -er .fedora_release "$desktop/manifest.json")" "$desktop_profile" \
+    "$(jq -er .default_shell "$desktop/manifest.json")" "$(jq -er .filesystem "$desktop/manifest.json")" singleboot "$channel"
+[[ -z $PROFILE_BLOCK && $PROFILE_FS == ext4 ]]
+desktop_profile=$PROFILE_SESSION channel=$PROFILE_CHANNEL
 kernel_profile=$(cohort_fastboot_profile "$evr" "$release" "$channel")
-desktop_slug=$desktop_profile
+
 case $desktop_profile in
-    kde) desktop_slug=kde-plasma; desktop_name='KDE Plasma' ;;
+    kde) desktop_name='KDE Plasma' ;;
     gnome) desktop_name=GNOME ;;
-    cutefish) [[ $channel == unstable ]]; desktop_name=Cutefish ;;
+    plasma-mobile) desktop_name="KDE Mobile" ;;
     *) exit 1;;
 esac
 [[ -r /usr/share/zoneinfo/Europe/Istanbul ]]
-archive="fedora-rawhide-uke-$desktop_slug-$(TZ=Europe/Istanbul date +%d%m%y-%H%M).zip"
 profile=$repo/configs/images/rawhide-fastboot
 (cd "$desktop"; sha256sum -c --strict SHA256SUMS)
 for dir in super-boots super-seed; do (cd "$components/$dir"; sha256sum -c --strict SHA256SUMS); done
@@ -281,6 +285,8 @@ if [[ $shared_input == true ]]; then
     ' "$work/manifest.json" > "$work/manifest.next.json"
     mv "$work/manifest.next.json" "$work/manifest.json"
 fi
+# shellcheck disable=SC2119
+archive=$(image_archive_name)
 cat > "$work/README.txt" <<TEXT
 Fedora Rawhide / $desktop_name / EXT4
 Kernel $release (COPR ${channel} RPM $evr)

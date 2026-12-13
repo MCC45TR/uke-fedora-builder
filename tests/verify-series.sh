@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+tree=$(cd "$(dirname "$0")/.." && pwd)
+source "$tree/src/public/profile.sh"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+core=$(printf '%064d' 1)
+for desktop in kde-plasma gnome; do
+    for boot in singb multib; do
+        image_profile rawhide "$desktop" bash ext4 "$boot" stable
+        dir=$work/stable-$desktop-$boot
+        mkdir -p "$dir/payload"
+        cd "$dir/payload"
+        image_profile_json | jq --arg sha "$core" '{
+            image_profile:.,channel:.channel,filesystem:.filesystem,default_shell:.shell,
+            shared_core_sha256:$sha,kernel_repository:"mcc45tr/uke-linux",
+            kernel_key_fingerprint:"30DFB81A724CE0762F9DF77F844A293E5068FAFE",
+            kernel_rpm_signature:"verified COPR signature",physical_boot_tested:false,
+            cohort_validation:{final_filesystem_hashes_verified:true},root_used_bytes:1,root_raw_bytes:2,
+            kernel_release:"7.3.8",kernel_source_commit:("b"*40),rpm_version_release:"7.3.8-1",
+            rpm_dist:".fc46",payload_sha256:("c"*64), boot_profile:"userdata-super",
+            partition:"userdata", targets:["esp","linux"],direct_fastboot:false}' >manifest.json
+        if [[ $boot == singb ]]; then
+            touch README.txt boot.img rescue-boot.img dtbo.img super.img super_empty.img userdata.img android-info.txt
+            cp "$tree/configs/images/rawhide-fastboot/fastboot-info.txt" .
+            cp README.txt ..
+        else
+            touch esp.img install.ps1 install.sh linux.img
+        fi
+        sha256sum ./* | sed 's|  [.]/*|  |' > ../checks
+        mv ../checks SHA256SUMS
+# shellcheck disable=SC2119
+        name=$(image_archive_name)
+        zip -q "../$name" ./*
+        cp manifest.json ..
+        cd ..
+        files=("$name")
+        if [[ $boot == singb ]]; then files+=(README.txt); fi
+        sha256sum "${files[@]}" manifest.json > SHA256SUMS
+    done
+done
+verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide stable "$core"; }
+verify
+: > payload/SHA256SUMS
+zip -q -j "$name" payload/SHA256SUMS
+sha256sum "$name" manifest.json > SHA256SUMS
+if verify >/dev/null 2>&1; then exit 1; fi
+mv "$name" ../missing.zip
+if verify >/dev/null 2>&1; then exit 1; fi
+echo 'Incomplete series and missing internal checksums refused.'

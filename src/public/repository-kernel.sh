@@ -11,7 +11,7 @@ dist=$(rpm --eval '%{?dist}')
 [[ $dist =~ ^[.]fc[0-9]+$ ]]
 profile=$(jq -er .kernel_profile /job/request.json)
 case $profile in normal|unstable) ;; *) exit 1;; esac
-[[ $profile != unstable || $channel == unstable ]]
+[[ $profile != unstable || $channel == dev ]]
 base=$(jq -er --arg profile "$profile" '.kernel.profiles[$profile].family' /builder/configs/public-build.json)
 project=$(jq -er --arg channel "$channel" '.channels[$channel].project' /builder/configs/public-build.json)
 # shellcheck source=channel.sh

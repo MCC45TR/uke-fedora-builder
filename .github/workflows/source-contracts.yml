@@ -19,18 +19,18 @@ on:
       fastboot_channel:
         description: Signed COPR package channel
         type: choice
-        options: [testing, stable, unstable]
-        default: testing
+        options: [stable, dev]
+        default: stable
       fastboot_desktop:
         description: Fedora Rawhide desktop
         type: choice
-        options: [kde-plasma, gnome, cutefish]
+        options: [kde-plasma, gnome, kde-mobile]
         default: kde-plasma
       fastboot_shell:
         description: First-login shell
         type: choice
         options: [zsh, bash, fish]
-        default: zsh
+        default: bash
       fastboot_components_run:
         description: Optional completed run with matching desktop and rescue artifacts
         type: string
@@ -88,6 +88,9 @@ jobs:
           for script in src/public/*.sh packaging/rpm/image-tools/*.sh; do bash -n "$script"; done
           shellcheck --exclude=SC2015 src/public/*.sh packaging/rpm/image-tools/*.sh tests/public-build-contract.sh tests/public-channel-contract.sh
           bash tests/public-build-contract.sh
+          bash tests/multiboot-preflight.sh
+          bash tests/verify-series.sh
+          bash tests/plan-system-slots.sh
           bash tests/shared-fastboot-assets.sh
           shellcheck src/image/export-axion-gms-fastboot.sh src/image/download-shared-android-release.sh
           bash tests/gms-module-pair.sh
@@ -168,7 +171,9 @@ jobs:
           [[ $(uname -m) == aarch64 && $IMAGE_SOURCE =~ ^[0-9a-f]{40}$ ]]
           source src/public/cohort.sh
           kernel_profile=$(cohort_fastboot_profile "$IMAGE_EVR" "$IMAGE_RELEASE" "$IMAGE_CHANNEL")
-          [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
+          source src/public/profile.sh
+          image_profile rawhide "$IMAGE_DESKTOP" "$IMAGE_SHELL" ext4 singleboot "$IMAGE_CHANNEL"
+          IMAGE_DESKTOP=$PROFILE_SESSION
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends jq zstd
           output="$RUNNER_TEMP/rawhide-fastboot-desktop-build"
@@ -396,7 +401,9 @@ jobs:
               base64 -d > "$export_dir/avb-test-key.pem"
             avb_args=(/export/avb-test-key.pem)
           fi
-          [[ $IMAGE_DESKTOP != kde-plasma ]] || IMAGE_DESKTOP=kde
+          source src/public/profile.sh
+          image_profile rawhide "$IMAGE_DESKTOP" "$IMAGE_SHELL" ext4 singleboot "$IMAGE_CHANNEL"
+          IMAGE_DESKTOP=$PROFILE_SESSION
           shared_args=()
           if [[ -n $SHARED_PIN ]]; then
             shared_args=(--env "UKE_SHARED_FASTBOOT_RECEIPT_SHA256=$SHARED_PIN")
@@ -424,7 +431,7 @@ jobs:
               bash /builder/src/image/package-rawhide-fastboot.sh /desktop /components /export/final "$@"
               cd /export/final
               sha256sum -c --strict SHA256SUMS
-              archive=(fedora-rawhide-uke-*.zip)
+              archive=(fedora-rawhide-*-singb-*.zip)
               [[ ${#archive[@]} == 1 && -f ${archive[0]} ]]
               unzip -p "${archive[0]}" super_empty.img > /export/super_empty.img
               fastboot --version
@@ -433,7 +440,7 @@ jobs:
             ' bash "$IMAGE_RELEASE" "$IMAGE_EVR" "$IMAGE_SOURCE" "$IMAGE_CHANNEL" "$IMAGE_DESKTOP" "${avb_args[@]}"
           sudo chown -R "$(id -u):$(id -g)" "$export_dir/final"
           mv "$export_dir/final" "$RUNNER_TEMP/rawhide-fastboot"
-          archives=("$RUNNER_TEMP/rawhide-fastboot"/fedora-rawhide-uke-*.zip)
+          archives=("$RUNNER_TEMP/rawhide-fastboot"/fedora-rawhide-*-singb-*.zip)
           [[ ${#archives[@]} == 1 && -f ${archives[0]} ]]
           archive=${archives[0]##*/}
           printf 'file=%s\n' "$archive" >> "$GITHUB_OUTPUT"

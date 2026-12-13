@@ -24,7 +24,7 @@ work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
 mkdir "$work/target" "$work/audit"
 jq -n '{device:"uke",architecture:"aarch64",distribution:"fedora",fedora_release:"rawhide",
-    channel:"unstable",target:"image",kernel_profile:"normal",desktop:"kde",default_shell:"bash",
+    channel:"dev",target:"image",kernel_profile:"normal",desktop:"kde",default_shell:"bash",
     mode:"multiboot",partition:"linux",filesystem:"ext4",size_mib:16384,jobs:2,
     kernel_rpm_request:"7.3.1-3.fc46",kernel_version:"7.3.1",kernel_commit:("a"*40),
     firmware_review_sha256:("b"*64)}' > "$work/request.json"
@@ -102,7 +102,7 @@ printf 'KEEP_APPLIANCE\n' > "$work/kept-appliance/proof"
     [[ $LIBGUESTFS_PATH == KEEP_SEARCH_PATH ]]
 )
 grep -Fxq KEEP_APPLIANCE "$work/kept-appliance/proof"
-for project in uke-linux uke-linux-test uke-linux-unstable; do
+for project in uke-linux uke-linux-unstable; do
     public_root_repository "$work/runtime.repo" "$project" rawhide
     grep -Fxq "baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/$project/fedora-rawhide-\$basearch/" "$work/runtime.repo"
     grep -Fxq 'gpgcheck=1' "$work/runtime.repo"

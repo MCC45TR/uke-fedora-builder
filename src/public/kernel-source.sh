@@ -108,7 +108,7 @@ kernel_producer_sha() {
 # Cache key: source commit, exact version and producer. The release is derived from the source and recorded in it.
 kernel_cache_dir() {
     # shellcheck disable=SC2154
-    printf '%s/cache/kernel-builds/fedora-%s-%s-aarch64/%s-%s-%s\n' "$output" "${FEDORA_TARGET:-rawhide}" "${UKE_CACHE_CHANNEL:-testing}" "$KERNEL_COMMIT" "$KERNEL_VERSION" "${KERNEL_PRODUCER_SHA:0:16}"
+    printf '%s/cache/kernel-builds/fedora-%s-%s-aarch64/%s-%s-%s\n' "$output" "${FEDORA_TARGET:-rawhide}" "${UKE_CACHE_CHANNEL:-stable}" "$KERNEL_COMMIT" "$KERNEL_VERSION" "${KERNEL_PRODUCER_SHA:0:16}"
 }
 # Succeeds only for an entry that is complete, checksummed and was produced for this source and producer.
 kernel_cache_check() {

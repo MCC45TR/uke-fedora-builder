@@ -6,10 +6,10 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 # shellcheck disable=SC1091
 source "$root/src/public/root-packages.sh"
 contains() { local value; for value in "${packages[@]}"; do [[ $value != "$1" ]] || return 0; done; return 1; }
-for channel in stable testing unstable; do
+for channel in stable dev; do
     for desktop in core kde plasma-mobile gnome cutefish nextkde; do
         for login_shell in bash fish zsh; do
-            if [[ $desktop == cutefish && $channel != unstable ]]; then
+            if [[ $desktop == cutefish && $channel != dev ]]; then
                 if public_root_packages packages rawhide "$channel" "$desktop" "$login_shell"; then exit 1; fi
                 continue
             fi
@@ -49,10 +49,10 @@ for channel in stable testing unstable; do
     done
 done
 for release in 44 45; do
-    public_root_packages packages "$release" testing kde bash
+    public_root_packages packages "$release" stable kde bash
     if contains fedora-repos-rawhide; then exit 1; fi
 done
-for choice in '43 unstable kde bash' 'rawhide invalid kde bash' 'rawhide unstable nonexistent bash' 'rawhide unstable kde /bin/sh'; do
+for choice in '43 unstable kde bash' 'rawhide invalid kde bash' 'rawhide dev nonexistent bash' 'rawhide dev kde /bin/sh'; do
     packages=(keep-previous-selection)
     # Fixed source fixture arguments, intentionally split.
     # shellcheck disable=SC2086

@@ -19,7 +19,7 @@ evr=$(jq -er --argjson id "$id" '
 ' "$work/build.json")
 "${fetch[@]}" "$api/build-chroot/list?build_id=$id" > "$work/chroots.json"
 "${fetch[@]}" "$repository/pubkey.gpg" > "$work/key.asc"
-pin=$(jq -er .channels.unstable.fingerprint "$tree/configs/public-build.json")
+pin=$(jq -er .channels.dev.fingerprint "$tree/configs/public-build.json")
 [[ $(gpg --batch --show-keys --with-colons "$work/key.asc" | awk -F: '$1=="fpr" && !seen++ {print $10}') == "$pin" ]]
 mkdir "$work/keys" "$output"
 rpmkeys --dbpath "$work/keys" --import "$work/key.asc"

@@ -4,21 +4,23 @@
 # shellcheck source=kernel-source.sh
 # shellcheck disable=SC1091
 source "$BUILDER/src/public/kernel-source.sh"
+# shellcheck disable=SC1091
+source "$BUILDER/src/public/profile.sh"
 public_help() {
     cat <<'HELP'
 Uke Linux AArch64 source and image builder
 Usage: ./ukelinux.sh [--build image|kernel] [options]
   --distro fedora|ubuntu|arch        Target distribution; default Fedora
                                     Ubuntu and Arch backends are not implemented yet
-  --mode multiboot|singleboot        Root partition: linux or userdata
-  --filesystem ext4|f2fs|btrfs|xfs   Single-device root filesystem
-  --release 44|45|rawhide            Target Fedora version; default Rawhide
-  --desktop kde|gnome|cutefish|plasma-mobile
+  --mode singleboot|multiboot|singleboot-ab   Default LinuxOnly (singleboot)
+  --filesystem ext4|btrfs|zfs|xfs|f2fs    Default ext4
+  --release 45|rawhide            Target Fedora version; default Rawhide
+  --desktop kde-plasma|kde-mobile|gnome
                                     Graphical session; unavailable sessions fail explicitly
   --build-from-source               Compile kernel and missing platform RPMs (opt-in)
   --shell bash|fish|zsh              New user login shell; default Bash
-  --channel stable|testing|unstable Uke RPM channel; independent of Fedora version
-  --kernel-rpm EVR|latest           Verified testing/unstable RPMs; unstable defaults to latest
+  --channel stable|dev            Default Stable, Dev requires Rawhide
+  --kernel-rpm EVR|latest           Verified signed channel RPMs
   --kernel VERSION|latest|lastest   Linux version to build; latest is kernel.org's newest stable
                                     release and needs a reviewed Uke profile (default: policy version)
   --kernel-profile normal|unstable|el2-require|el2-exit-experimental
@@ -39,7 +41,7 @@ Supported Linux hosts: Ubuntu, Fedora, openSUSE, Arch Linux and Alpine;
 x86_64 and AArch64. Bash bootstraps after confirmation on minimal hosts.
 Image builds install signed Fedora/COPR RPMs into a new filesystem by default.
 Kernel-only builds produce its source RPM, binary RPMs and both boot profiles.
-Unstable Rawhide selections consume signed COPR kernels and image helpers.
+Dev Rawhide selections consume signed COPR kernels and image helpers.
 Existing core, boot, boot-pair and --check-device commands remain available.
 Run sudo dnf update --refresh after the first Fedora boot. This is required.
 Build output is unqualified until its separate physical installation test.
@@ -54,30 +56,15 @@ public_choice() {
 }
 public_flash_help() {
     local partition=$1
-    cat <<TEXT
-Manual installation of this exact output (no command below was executed):
-  1. Unlock the Uke bootloader and retain verified backups and a working recovery route.
-     Confirm matching stock firmware in slot B. Preserve Android slot A and stock early firmware.
-  2. Verify SHA256SUMS in the output directory. Enter bootloader fastboot, then inspect:
-       fastboot getvar product
-       fastboot getvar current-slot
-       fastboot getvar partition-size:$partition
-       fastboot getvar partition-size:boot_b
-     Confirm the product is uke and both capacities cover the RAW sizes in manifest.json.
-     For multiboot, the existing GPT partition must be named linux; this builder does not create it.
-  3. Flash only after confirming the correct files and recovery backups:
-TEXT
-    if [[ $partition == userdata ]]; then
-        printf '%s\n' '     WARNING: flashing userdata destroys Android apps, files and encryption metadata.'
+    if [[ $partition == linux ]]; then
+        printf '%s\n' 'Linux+Android requires existing esp and linux partitions and a verified EFI boot path.' \
+            'Use the Uke installer for a read-only preflight. Direct Fastboot installation is unqualified.'
     else
-        printf '%s\n' '     WARNING: flashing linux replaces the existing Linux filesystem.'
+        printf '%s\n' 'LinuxOnly replaces userdata. Back up Android data and verify independent recovery first.' \
+            'Use only a complete verified LinuxOnly Fastboot update ZIP for the exact device.'
     fi
-    printf '       fastboot flash %s %s.img\n' "$partition" "$partition"
-    printf '%s\n' '       fastboot flash boot_b boot.img' '       fastboot set_active b' '       fastboot reboot' \
-        '  4. Complete the original desktop account setup.' \
-        '     REQUIRED: run sudo dnf update --refresh in Fedora after the first boot.' \
-        '     Automatic kernel activation stays disabled. Updates do not authorize a slot write.' \
-        '     EXT4 userdata grows to its physical partition capacity before graphical setup and disk swap.'
+    printf '%s\n' 'These intermediate files do not establish physical boot or Secure Boot support.'
+    printf "%s\n" "After the first Fedora boot, run sudo dnf update --refresh."
 }
 public_main() {
     # Resolve distribution before legacy routing or any Fedora-specific preparation.
@@ -107,7 +94,7 @@ public_main() {
         *) die 'Distribution must be fedora, ubuntu or arch';;
     esac
     set -- "${distro_args[@]}"
-    local target=image mode=multiboot filesystem=ext4 desktop=kde channel=testing fedora_release=rawhide login_shell=bash
+    local target=image mode=singleboot filesystem=ext4 desktop=kde-plasma channel=stable fedora_release=rawhide login_shell=bash
     local output=$PWD/out out_given=0 reference='' root_mib=16384 key value argument prior='' kernel_request='' kernel_rpm=''
     local build_from_source=0
     local core_phase=${UKE_SHARED_CORE_PHASE:-none} core_input=${UKE_SHARED_CORE_INPUT:-}
@@ -145,57 +132,54 @@ public_main() {
             --desktop) desktop=$value; selected[desktop]=1;; --channel) channel=$value; selected[channel]=1;; --out) output=$value; out_given=1;;
             --kernel) kernel_request=$value;;
             --kernel-rpm) kernel_rpm=$value;;
-            --kernel-profile) KERNEL_PROFILE=$value;;
+            --kernel-profile) KERNEL_PROFILE=$value; selected[kernel_profile]=1;;
             --jobs) JOBS=$value;; --linux-size) root_mib=$value;; --touch-reference) reference=$value;;
         esac
         shift
     done
     public_choice target 'Build image or kernel'
-    public_choice fedora_release 'Fedora target: 44, 45 or rawhide'
+    public_choice fedora_release 'Fedora target: rawhide or 45'
     if [[ $target == image ]]; then
-        public_choice mode 'Boot mode: multiboot or singleboot'
-        public_choice filesystem 'Root filesystem: ext4, f2fs, btrfs or xfs'
-        public_choice desktop 'Desktop: kde, gnome, cutefish or plasma-mobile'
-        public_choice login_shell 'New user shell: bash, fish or zsh'
+        public_choice mode 'Boot mode: LinuxOnly, Linux+Android or LinuxOnlyAB'
+        public_choice filesystem 'Root filesystem: ext4, btrfs, zfs, xfs or f2fs'
+        public_choice desktop 'Desktop: kde-plasma, kde-mobile or gnome'
+        public_choice login_shell 'New user shell: bash, fish (recommended for new users) or zsh'
     fi
-    public_choice channel 'Package channel: stable, testing or unstable'
+    public_choice channel 'Package channel: stable or dev'
     ((out_given)) || public_choice output 'Output directory'
-    case $desktop in kdenext) desktop=nextkde;; kde-mobile) desktop=plasma-mobile;; kde-plasma) desktop=kde;; esac
-    case $target in image|kernel) :;; *) die 'Build target must be image or kernel';; esac
-    case $mode in multiboot|singleboot) :;; *) die 'Mode must be multiboot or singleboot';; esac
-    case $filesystem in ext4|f2fs|btrfs|xfs) :;; *) die 'Unsupported root filesystem';; esac
-    case $fedora_release in 44|45|rawhide) :;; *) die 'Fedora target must be 44, 45 or rawhide';; esac
-    case $desktop in
-        kde|gnome) :;;
-        cutefish|plasma-mobile) ;;
-        nextkde) die 'This desktop profile is suspended; select kde, gnome, cutefish or plasma-mobile';;
-        *) die 'Unsupported desktop';;
-    esac
-    case $login_shell in bash|fish|zsh) :;; *) die 'Login shell must be bash, fish or zsh';; esac
+    case $target in image|kernel) ;; *) die 'Build target must be image or kernel';; esac
+    image_profile "$fedora_release" "$desktop" "$login_shell" "$filesystem" "$mode" "$channel" ||
+        die 'Invalid profile. Use --help for available releases, desktops, shells, filesystems, modes and channels.'
+    mode=$PROFILE_MODE channel=$PROFILE_CHANNEL desktop=$PROFILE_SESSION
+    if [[ $target == image ]]; then
+        say "Image profile: $PROFILE_DISTRO $PROFILE_DESKTOP $PROFILE_SHELL $PROFILE_FS $PROFILE_BOOT $PROFILE_CHANNEL"
+        say "Required partitions: $PROFILE_PARTITIONS"
+        if [[ -n $PROFILE_BLOCK ]]; then die "$PROFILE_BLOCK"; fi
+        if [[ $channel == dev && $build_from_source == 0 && ! -v selected[kernel_profile] ]]; then KERNEL_PROFILE=unstable; fi
+    fi
     if [[ $target == kernel && ( ${selected[desktop]:-0} == 1 || ${selected[login_shell]:-0} == 1 ) ]]; then
         die 'Desktop and login shell apply only to image builds'
     fi
-    case $channel in stable|testing|unstable) :;; *) die 'Unknown package channel';; esac
     case $KERNEL_PROFILE in
         normal|unstable|el2-require) ;;
         el2-exit-experimental) die 'Firmware exit is not admitted: exact Uke firmware/ownership contract is unverified';;
         *) die 'Unknown kernel profile';;
     esac
-    [[ $KERNEL_PROFILE != el2-require || $channel == testing ]] || die 'EL2 candidates require --channel testing'
+    [[ $KERNEL_PROFILE != el2-require ]] || die 'EL2 trials are isolated from image channels'
     if [[ $KERNEL_PROFILE == unstable ]]; then
-        [[ $channel == unstable && $fedora_release == rawhide && $target == image && $build_from_source == 0 ]] ||
-            die 'Unstable kernel profile requires a signed repository Rawhide unstable image; cumulative compilation belongs in COPR'
+        [[ $channel == dev && $fedora_release == rawhide && $target == image && $build_from_source == 0 ]] ||
+            die 'Unstable kernel profile requires a signed repository Rawhide Dev image'
     fi
     [[ -z $kernel_request || $kernel_request =~ ^(latest|lastest|[0-9]+\.[0-9]+(\.[0-9]+)?)$ ]] ||
         die 'Kernel must be an explicit version such as 7.2.12, latest or lastest'
-    if [[ ( $target == image || $channel == unstable ) && $build_from_source == 0 ]]; then
+    if [[ ( $target == image || $channel == dev ) && $build_from_source == 0 ]]; then
         [[ -z $kernel_request && $REUSE_KERNEL == 0 ]] || die 'Source kernel options require --build-from-source'
         kernel_rpm=${kernel_rpm:-latest}
     fi
     [[ $build_from_source == 0 || -z $kernel_rpm ]] || die '--build-from-source conflicts with --kernel-rpm'
     if [[ -n $kernel_rpm ]]; then
         [[ $kernel_rpm == latest || $kernel_rpm =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]] || die 'Kernel RPM must be latest or an exact 7.3.x-N[.revision].fc46 release'
-        [[ ( $target == image || $channel == unstable ) && $fedora_release == rawhide &&
+        [[ ( $target == image || $channel == dev ) && $fedora_release == rawhide &&
            ( $KERNEL_PROFILE == normal || $KERNEL_PROFILE == unstable ) && $REUSE_KERNEL == 0 && -z $kernel_request ]] || die 'Repository kernel requires an admitted Rawhide profile without source/reuse options'
         [[ -z ${UKE_KERNEL_REPO:-} || $UKE_KERNEL_REPO == none ]] || die 'Repository kernel cannot use a local kernel source'
     fi
@@ -214,9 +198,15 @@ public_main() {
     [[ $mode != singleboot ]] || partition=userdata
     local release_label=$fedora_release
     [[ $fedora_release != rawhide ]] || release_label=Rawhide
-    say "$target: Fedora $release_label AArch64; $mode; $filesystem; $desktop; $channel; $JOBS workers"
+    say "$target: Fedora $release_label AArch64; $mode; $filesystem; $PROFILE_DESKTOP; $channel; $JOBS workers"
     say "Fedora chroot: fedora-$fedora_release-aarch64; new user shell: $login_shell; RPM dist resolved in target worker"
-    say "Root target: $partition; userdata flashing destroys Android data; linux must already exist. Builds never flash."
+    if [[ $target == image ]]; then
+        if [[ $partition == linux ]]; then
+            say "Root target: linux. Existing esp and linux partitions are required. Builds never flash."
+        else
+            say "Root target: userdata. Installing the archive erases Android data. Builds never flash."
+        fi
+    fi
     say "Output parent: $output (a new run directory is created; existing output is preserved)"
     say "Kernel profile: $KERNEL_PROFILE; kernel tests enabled: $RUN_TESTS"
     [[ -z $kernel_rpm ]] || say "Kernel input: signed $channel RPMs ($kernel_rpm), with signature and matching boot/module checks; no source fallback"
@@ -230,14 +220,13 @@ public_main() {
     elif [[ -n $kernel_rpm ]]; then say 'Kernel: exact source revision will be read from the signed RPM cohort'
     else say "Kernel: ${kernel_request:-the policy default version}; source: the policy repository, resolved once when the build starts"; fi
     ((REUSE_KERNEL == 0)) || say 'Kernel: reusing the cached build of this source; a missing cache stops the build'
-    [[ $desktop != cutefish || ( $channel == unstable && $fedora_release == rawhide ) ]] || die 'Cutefish currently requires Rawhide unstable'
     ((DRY_RUN == 0)) || return 0
-    [[ $channel != unstable || $fedora_release == rawhide ]] || die 'Unstable packages are available only for Fedora Rawhide AArch64'
+    [[ $channel != dev || $fedora_release == rawhide ]] || die 'Dev packages are available only for Fedora Rawhide AArch64'
     [[ $target != image || $fedora_release == rawhide ]] || die "Unsupported Fedora $fedora_release image: signed native Uke family builds and complete dependency resolution are pending; no Rawhide RPM fallback is allowed"
     case $core_phase in none|export|import) ;; *) die 'Invalid shared core phase';; esac
     if [[ $core_phase != none ]]; then
-        [[ $target == image && $channel == unstable && $fedora_release == rawhide && $mode == singleboot && $filesystem == ext4 &&
-           ( $KERNEL_PROFILE == normal || $KERNEL_PROFILE == unstable ) && $build_from_source == 0 && -z $reference ]] || die 'Shared core requires the public Rawhide unstable EXT4 singleboot package profile'
+        [[ $target == image && $fedora_release == rawhide && $filesystem == ext4 &&
+           ( $KERNEL_PROFILE == normal || $KERNEL_PROFILE == unstable ) && $build_from_source == 0 && -z $reference ]] || die 'Shared core requires the public Rawhide EXT4 package profile'
         [[ $core_phase != import || ( -f $core_input && ! -L $core_input ) ]] || die 'Missing regular shared core archive'
     fi
     bootstrap
@@ -299,6 +288,11 @@ public_main() {
         '{device:"uke",architecture:"aarch64",distribution:"fedora",fedora_release:$release,release:$release,default_shell:$shell,copr_chroot:("fedora-"+$release+"-aarch64"),source_checked:false,rpm_transaction_validated:false,image_built:false,vm_tested:false,tablet_tested:false,target:$target,mode:$mode,filesystem:$fs,desktop:$desktop,channel:$channel,partition:$partition,size_mib:$size,jobs:$jobs,builder_commit:$builder,
           kernel_commit:$commit,kernel_version:$version,kernel_requested:$requested,kernel_url:$url,kernel_rpm_request:$kernel_rpm,kernel_profile:$profile,kernel_native_config_sha256:$config,run_kernel_tests:($tests==1)}
          + (if $bundle == "" then {} else {kernel_bundle:$bundle} end)' > "$WORK/request.json"
+    if [[ $target == image ]]; then
+        image_profile_json > "$WORK/profile.json"
+        jq --slurpfile profile "$WORK/profile.json" '.image_profile=$profile[0]' "$WORK/request.json" >"$WORK/request.next"
+        mv "$WORK/request.next" "$WORK/request.json"
+    fi
     if [[ $core_phase == export ]]; then
         jq '.desktop="core"|.shared_core_phase="export"' "$WORK/request.json" > "$WORK/request.next"
         mv "$WORK/request.next" "$WORK/request.json"
@@ -312,7 +306,7 @@ public_main() {
     local native_image arm_image native_base arm_base recipe_sha arm_recipe=Containerfile.public native_recipe=Containerfile.public-native
     [[ -z $kernel_rpm ]] || arm_recipe=Containerfile.public-repository
     local signed_assembly=0
-    if [[ -n $kernel_rpm && ( $channel == unstable || $architecture == aarch64 ) ]]; then
+    if [[ -n $kernel_rpm && ( $channel == dev || $architecture == aarch64 ) ]]; then
         signed_assembly=1
         arm_recipe=Containerfile.public-unstable
         native_recipe=$arm_recipe
@@ -413,7 +407,10 @@ public_main() {
          + (if $tools == null then {} else {image_tools:$tools} end)' \
         "$WORK/artifacts/manifest.json" > "$WORK/manifest.tmp"
     mv "$WORK/manifest.tmp" "$WORK/artifacts/manifest.json"
-    if [[ $target == image ]]; then public_flash_help "$partition" > "$WORK/artifacts/FLASHING.txt";
+    if [[ $target == image ]]; then
+        jq --slurpfile profile "$WORK/profile.json" '.image_profile=$profile[0]' "$WORK/artifacts/manifest.json" > "$WORK/manifest.next"
+        mv "$WORK/manifest.next" "$WORK/artifacts/manifest.json"
+        public_flash_help "$partition" > "$WORK/artifacts/FLASHING.txt"
     else
         cat > "$WORK/artifacts/FLASHING.txt" <<'TEXT'
 Kernel-only manual installation (none of these commands was executed):

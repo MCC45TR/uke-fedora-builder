@@ -30,7 +30,7 @@ if [[ ${UKE_OUTPUT_OWNER:-none} != none ]]; then
 fi
 channel=$(jq -er .channel "$request")
 if [[ ( $stage == repository-kernel || $stage == root || $stage == filesystem ) &&
-      ( $channel == unstable || ( $(uname -m) == aarch64 && -n $(jq -er '.kernel_rpm_request // ""' "$request") ) ) ]]; then
+      ( $channel == dev || ( $(uname -m) == aarch64 && -n $(jq -er '.kernel_rpm_request // ""' "$request") ) ) ]]; then
     [[ $fedora_release == rawhide ]] || exit 1
     # shellcheck source=repository-tools.sh
     # shellcheck disable=SC1091
@@ -56,7 +56,7 @@ export KERNEL_CONFIG_SHA
 RUN_TESTS=$(jq -r 'if .run_kernel_tests == false then 0 else 1 end' "$request")
 case $KERNEL_PROFILE in normal|unstable|el2-require) ;; *) die 'Unadmitted kernel profile';; esac
 if [[ $KERNEL_PROFILE == unstable ]]; then
-    [[ $channel == unstable && -n $(jq -er .kernel_rpm_request "$request") &&
+    [[ $channel == dev && -n $(jq -er .kernel_rpm_request "$request") &&
        ( $stage == repository-kernel || $stage == root || $stage == filesystem ) ]] ||
         die 'Cumulative unstable profile accepts signed repository assembly only'
 fi
@@ -503,22 +503,31 @@ mkdir -p "$root/etc/senemos" "$root/etc/uke-control" "$root/etc/dnf" "$root/var/
 # Fresh-image defaults retain seamless inactive-slot staging on later DNF updates.
 printf 'automatic=1\n' > "$root/etc/senemos/kernel-update.conf"
 printf 'automatic=1\nvrr_min_hz=0\n' > "$root/etc/senemos/userdata-update.conf"
-internal_channel=$channel
-[[ $channel != testing ]] || internal_channel='test'
-printf '%s\n' "$internal_channel" > "$root/etc/uke-control/channel"
+printf '%s\n' "$channel" > "$root/etc/uke-control/channel"
+if jq -e '.image_profile != null' "$request" >/dev/null; then
+    install -d "$root/usr/lib/uke-control"
+    jq -e '.image_profile | select(.boot=="singb" or .boot=="multib")' "$request" > "$root/usr/lib/uke-control/image-profile.json"
+    chmod 644 "$root/usr/lib/uke-control/image-profile.json"
+fi
 root_options=defaults,noatime
+case $filesystem in
+    btrfs) root_options+=,subvol=@,compress=zstd,x-systemd.growfs;;
+    xfs) root_options+=,x-systemd.growfs;;
+esac
 root_source=PARTLABEL=$partition
-if [[ $partition == userdata && $filesystem == ext4 ]]; then
+if [[ $filesystem == ext4 ]]; then
     read -r root_uuid < /proc/sys/kernel/random/uuid
     public_ext4_uuid_valid "$root_uuid"
     root_source=UUID=$root_uuid
     root_options+=,x-systemd.growfs
+    if [[ $partition == userdata ]]; then
     read -r boot_uuid < /proc/sys/kernel/random/uuid
     public_ext4_uuid_valid "$boot_uuid"
     install -d "$root/usr/lib/senemos/shared-boot" "$root/boot/efi"
     printf '%s\n' "$boot_uuid" > "$root/usr/lib/senemos/shared-boot/boot-filesystem.uuid"
     install -Dm755 /builder/src/public/shared-mount-generator.sh \
         "$root/usr/lib/systemd/system-generators/uke-shared-mount"
+    fi
 fi
 printf '%s / %s %s 0 0\n' "$root_source" "$filesystem" "$root_options" > "$root/etc/fstab"
 cat /builder/configs/images/uke-persist.fstab >> "$root/etc/fstab"
@@ -549,7 +558,7 @@ printf '[Unit]\nConditionPathExists=/var/lib/uke-touch/reference.bin\n' > "$root
 for unit in uke-touchscreen.service uke-wifi-factory.service uke-install-profile.service; do
     systemctl --root="$root" enable "$unit"
 done
-if [[ $partition == userdata && $filesystem == ext4 ]]; then
+if [[ $filesystem == ext4 ]]; then
     # shellcheck source=first-boot-policy.sh
     # shellcheck disable=SC1091
     source /builder/src/public/first-boot-policy.sh

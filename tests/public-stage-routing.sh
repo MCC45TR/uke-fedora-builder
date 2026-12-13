@@ -27,7 +27,7 @@ podman() {
     esac
 }
 for fedora_release in 44 45 rawhide; do
- for channel in testing stable unstable; do
+ for channel in stable dev; do
   for pair in 'linux/amd64 root' 'linux/amd64 kernel' 'linux/amd64 filesystem' 'linux/arm64 root'; do
     read -r platform stage <<< "$pair"
     public_stage fixture-image "$platform" "$stage"
@@ -53,4 +53,4 @@ done
 if (fixture_exit_code=7; public_stage fixture-image linux/arm64 root) > "$fixture/refused" 2>&1; then
     echo 'Failed worker accepted' >&2; exit 1
 fi
-printf '36 stage routes: root-only privilege, exact target/channel cache, read-only recipe, offline network and failed-worker refusal passed; no container executed\n'
+printf '24 stage routes: root-only privilege, exact target/channel cache, read-only recipe, offline network and failed-worker refusal passed; no container executed\n'

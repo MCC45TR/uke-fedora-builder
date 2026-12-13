@@ -3,7 +3,7 @@
 public_root_repository() {
     local output=$1 project=$2 release=$3 mode=${4:-public} desktop=${5:-core} baseurl
     local allowed='uke-*,senemos-uke-linux-kernel-*' cutefish_packages
-    case $project in uke-linux|uke-linux-test|uke-linux-unstable) ;; *) return 1;; esac
+    case $project in uke-linux|uke-linux-unstable) ;; *) return 1;; esac
     case $release in 44|45|rawhide) ;; *) return 1;; esac
     if [[ $project == uke-linux-unstable ]]; then
         [[ $release == rawhide ]] || return 1

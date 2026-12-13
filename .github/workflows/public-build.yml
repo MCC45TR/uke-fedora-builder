@@ -13,19 +13,19 @@ on:
       mode:
         type: choice
         options: [multiboot, singleboot]
-        default: multiboot
+        default: singleboot
       filesystem:
         type: choice
         options: [ext4, f2fs, btrfs, xfs]
         default: ext4
       desktop:
         type: choice
-        options: [kde, gnome]
-        default: kde
+        options: [kde-plasma, kde-mobile, gnome]
+        default: kde-plasma
       channel:
         type: choice
-        options: [stable, testing, unstable]
-        default: testing
+        options: [stable, dev]
+        default: stable
 permissions:
   contents: read
 jobs:

@@ -297,7 +297,7 @@ if ($Mode -ne '3' -and $UserdataBytes -notin $StockCapacities) {
 
 function Add-TentativePartition([string]$Label, [string]$Filesystem, [string]$Prompt,
                                 [long]$MinimumMiB, [long]$MaximumMiB, [ref]$Budget) {
-    $entered = Read-Host "$Prompt (kalan $($Budget.Value) MiB)"
+    $entered = if ($Label -eq 'esp') { '512' } else { Read-Host "$Prompt ($($Budget.Value) MiB available)" }
     if (!$entered) { $entered = '0' }
     if ($entered -cnotmatch '^(0|[1-9][0-9]{0,5})$') { throw "Invalid MiB value for $Label." }
     $size = [long]$entered
@@ -324,10 +324,11 @@ if ($Mode -ne '1') {
         $UserdataMiB = [long][math]::Floor($UserdataBytes / 1MB)
         $OriginalBudget = $UserdataMiB - 65536 - 4
         $Budget = $OriginalBudget
-        if ($Budget -lt $RootMinimumMiB) { throw 'Not enough space for the Fedora ZIP and Android userdata.' }
+        if ($Budget -lt ($RootMinimumMiB + 512)) { throw 'Not enough space for the Fedora ZIP and Android userdata.' }
         Write-Host "Fedora ve ek bölümler için en çok $Budget MiB. Android için en az 64 GiB kalır."
         Write-Host '  uke_boot_state: 4 MiB (açılış tercihleri ve güncelleme kaydı)'
-        $Partitions = @(Add-TentativePartition linux ext4 "Fedora kökü (sistem ve dosyalar), MiB [en az $RootMinimumMiB]" $RootMinimumMiB $Budget ([ref]$Budget))
+        $Partitions = @(Add-TentativePartition linux ext4 "Fedora kökü (sistem ve dosyalar), MiB [en az $RootMinimumMiB]" $RootMinimumMiB ($Budget - 512) ([ref]$Budget))
+        $Partitions += @(Add-TentativePartition esp fat32 'Required EFI system partition' 512 512 ([ref]$Budget))
         switch (Read-Host 'İsteğe bağlı ek bölümleri ayarlamak ister misiniz? [e/H]') {
             'e' {
                 $zip = [IO.Compression.ZipFile]::OpenRead($Archive)
@@ -337,9 +338,6 @@ if ($Mode -ne '1') {
                         Add-TentativePartition linux_boot ext4 'Ayrı /boot (Fedora boot dosyaları), MiB [boş: atla]' 512 $Budget ([ref]$Budget)
                     }
                     Add-TentativePartition linux_swap linux-swap 'Ayrı swap (sabit takas alanı), MiB [boş: Fedora swap dosyası]' 1024 $Budget ([ref]$Budget)
-                    if (@($archiveNames -ceq 'esp.img').Count -eq 1) {
-                        Add-TentativePartition esp fat32 'ESP (isteğe bağlı EFI açılışı), MiB [boş: atla]' 512 4096 ([ref]$Budget)
-                    }
                     if (@($archiveNames -ceq 'fedora_rescue.img').Count -eq 1) {
                         Add-TentativePartition fedora_rescue raw 'Fedora kurtarma (bağımsız kurtarma imajı), MiB [boş: atla]' 1 $Budget ([ref]$Budget)
                     }

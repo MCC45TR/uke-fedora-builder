@@ -14,7 +14,7 @@ input=$(realpath -- "$1")
 vendor=$(realpath -- "$3")
 output=$(realpath -m -- "$5")
 archive=${input##*/}
-[[ $archive =~ ^fedora-rawhide-uke-(kde-plasma|gnome|cutefish)-[0-9]{6}-[0-9]{4}[.]zip$ ]] ||
+[[ $archive =~ ^fedora-rawhide-(uke-(kde-plasma|gnome|cutefish)|(kde-plasma|kde-mobile|gnome)-(bash|fish|zsh)-ext4-singb)-[0-9]{6}-[0-9]{4}[.]zip$ ]] ||
     fail 'Expected a dated Rawhide Fastboot artifact.'
 hash() { sha256sum < "$1" | cut -d ' ' -f1; }
 [[ $(hash "$input") == "$2" && $(hash "$vendor") == "$4" ]] || fail 'Input SHA-256 mismatch.'
