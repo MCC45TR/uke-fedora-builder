@@ -59,24 +59,16 @@ if [[ $release == latest ]]; then
     release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}' "$base-core")
 fi
 [[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
-layout=split
-if [[ $# == 1 ]]; then
-    inventory=/job/repository-kernel.available
-    "${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
-    layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
-fi
-components=('' -core)
-split_components=(-modules -dtbs -boot)
-if [[ $layout == split ]]; then components+=("${split_components[@]}"); fi
-components+=(-singleboot)
-packages=()
 inventory=/job/repository-kernel.available
 "${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
-components=$(cohort_kernel_components "$inventory" "$base" "$release")
-while IFS= read -r component; do
+layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
+components=('' -core)
+if [[ $layout == split ]]; then components+=(-modules -dtbs -boot); fi
+components+=(-singleboot)
+packages=()
+for component in "${components[@]}"; do
     packages+=("$base$component-$release.aarch64")
-done <<< "$components"
-packages+=("$base-singleboot-$release.aarch64")
+done
 if [[ $standalone_rescue == true && ${#packages[@]} != 3 ]]; then
     echo 'Standalone rescue requires the compact meta, core and singleboot RPM cohort' >&2
     exit 1
