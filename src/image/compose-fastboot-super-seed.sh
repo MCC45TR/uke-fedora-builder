@@ -4,7 +4,7 @@ set -Eeuo pipefail
 trap 'printf "UKE_SUPER_SEED_FAILED: line=%s status=%s\n" "$LINENO" "$?" >&2' ERR
 export LC_ALL=C
 umask 077
-[[ $# == 3 && -d $1 && ! -L $1 && ! -e $3 && ! -L $3 ]]
+[[ ( $# == 3 || $# == 4 ) && -d $1 && ! -L $1 && ! -e $3 && ! -L $3 ]]
 input=$(realpath "$1")
 minimum=$2
 output=$(realpath -m "$3")
