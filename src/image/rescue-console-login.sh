@@ -38,9 +38,21 @@ source "$here/select-uke-userdata.sh"
 # shellcheck disable=SC1091
 source "$here/rescue-admin-policy.sh"
 uke_userdata_devno=''
-uke_open_physical_userdata
-[[ $uke_userdata_devno =~ ^[0-9]+:[0-9]+$ ]] || fail 'physical userdata selection did not provide a device identity'
+role=userdata
+profile=$here/credential-source
+if [[ -e $profile || -L $profile ]]; then
+    if ! [[ -f $profile && ! -L $profile && $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:6 ]] ||
+       ! cmp -s "$profile" <(printf 'linux\n'); then
+        fail 'invalid Fedora rescue credential source'
+    fi
+    role=linux
+fi
+uke_open_physical_fedora_partition "$role"
+[[ $uke_userdata_devno =~ ^[0-9]+:[0-9]+$ ]] || fail 'physical Fedora selection did not provide a device identity'
 [[ $(blkid -p -s TYPE -o value /proc/self/fd/3) == ext4 ]] || fail 'a mountable installed EXT4 root is required; no automatic unlock or filesystem repair is performed'
+if [[ $role == linux ]]; then
+    [[ $(blkid -p -s LABEL -o value /proc/self/fd/3) == UKE_LINUX ]] || fail 'Linux root label differs'
+fi
 work=$(mktemp -d "$runtime/check.XXXXXXXX")
 mkdir -m700 "$work/installed"
 mounted=false
@@ -58,10 +70,10 @@ cleanup(){
 trap cleanup EXIT
 mount -t ext4 -o ro,noload /proc/self/fd/3 "$work/installed"
 mounted=true
-[[ $(findmnt -rn -o MAJ:MIN --mountpoint "$work/installed") == "$uke_userdata_devno" ]] || fail 'mounted userdata identity differs'
+[[ $(findmnt -rn -o MAJ:MIN --mountpoint "$work/installed") == "$uke_userdata_devno" ]] || fail 'mounted Fedora identity differs'
 case ,$(findmnt -rn -o OPTIONS --mountpoint "$work/installed"), in
     *,ro,*) :;;
-    *) fail 'installed userdata is not read-only';;
+    *) fail 'installed Fedora root is not read-only';;
 esac
 account=$(awk -F: '$3==1000{n++;who=$1} END{if(n!=1)exit 1;print who}' "$work/installed/etc/passwd") || fail 'one primary installed account with UID1000 is required'
 hash=$(uke_rescue_admin_hash "$work/installed" "$account") || fail 'an enabled installed administrator in wheel is required'
@@ -87,4 +99,4 @@ ln -- "$credential" "$runtime/etc/shadow"
 rm -- "$credential"
 credential=''
 printf 'Authenticate with the installed primary administrator password (%s).\n' "$account"
-printf 'Installed userdata is released after this identity check. Mount and chroot repair require explicit commands.\n'
+printf 'Installed Fedora is released after this identity check. Mount and chroot repair require explicit commands.\n'

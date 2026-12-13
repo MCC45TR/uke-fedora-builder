@@ -35,6 +35,8 @@ public:
     PhysicalBootDevices& operator=(const PhysicalBootDevices&) = delete;
     const std::array<PhysicalPartitionFacts, 10>& partitions() const;
     ObservedBootGeometry geometry() const;
+    // Borrowed read-only descriptor. The physical owner retains the handle.
+    int super_fd() const;
     void revalidate() const;
 private:
     explicit PhysicalBootDevices(std::unique_ptr<PhysicalCohortState>);

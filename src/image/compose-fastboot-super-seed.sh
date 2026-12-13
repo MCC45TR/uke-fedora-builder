@@ -15,6 +15,7 @@ for file in "$composition" "$image" "$input/kernel-info.json" "$input/source-sha
     [[ -f $file && ! -L $file ]]
 done
 jq -e '.artifact_kind=="unqualified-fedora-rescue-root" and .architecture=="aarch64" and
+  ((has("installed_root_profile")|not) or .installed_root_profile=="userdata") and
   .filesystem=="ext4" and .label=="FEDORA_RESCUE" and .signatures_verified==true and
   .python_payload_audited==true and .matching_kernel_payload_verified==true and .ext4_readback_verified==true and
   .selinux_labels_verified==true and .root_read_only==true and .userdata_automount==false and
@@ -27,6 +28,7 @@ bytes=$(jq -er .raw_bytes "$composition")
 [[ $(blkid -p -s TYPE -o value "$image") == ext4 && $(blkid -p -s LABEL -o value "$image") == FEDORA_RESCUE ]]
 jq -e --arg hash "$(jq -er .sha256 "$composition")" '
  .artifact_kind=="uke-rescue-console-source-readback" and .rescue_raw_sha256==$hash and
+ ((has("installed_root_profile")|not) or .installed_root_profile=="userdata") and
  .source_scripts_verified and .unit_files_verified and .locked_root_verified and
  .human_account_absent and .activation_links_verified and .inspection_read_only' "$input/rescue-console-readback.json" >/dev/null
 # Check a fixed allowlist instead of executing paths supplied by a receipt.

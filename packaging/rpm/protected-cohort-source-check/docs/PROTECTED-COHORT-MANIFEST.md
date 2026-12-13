@@ -67,6 +67,28 @@ still required before the common ZIP can be admitted.
 
 ## Qualification boundary
 
+The AxionOS shared Super uses a separate signed rescue record under
+`UKE-AXION-RESCUE-v1`. The same RSA-PSS primitive verifies this record
+with an explicitly selected domain. The original protected cohort
+continues to use its own signing domain and manifest schema.
+
+The AxionOS record binds the immutable kernel context to
+`fedora_rescue` in `senemos_recovery`, the exact physical Super
+capacity, its 4-KiB logical block size and the inspected extent
+start and length in 512-byte sectors. The independent layout
+inspector verifies the named partition and its extent across the
+LP metadata copies. The signed record also includes the inner verity
+data and hash geometry, salt, root digest and whole-container digest.
+Validation requires an exact match with the observed extent and
+recomputes the bounds of the verity tree. The record contains no
+Linux swap or userdata provisioning request.
+
+The test fixture exercises the dedicated domain and rejects a
+different role, a moved extent, obsolete seed fields, incorrect
+verity geometry and a changed unsigned digest. The native policy
+still needs to obtain the immutable trust pin and physically pinned
+Super descriptor and create the read-only kernel mappings.
+
 The source fixture runs the actual signature primitive before the manifest
 consumer, including correctly signed invalid schemas, duplicate/escaped keys,
 capacity and both-slot overflows, invalid nonselected geometries, resource
