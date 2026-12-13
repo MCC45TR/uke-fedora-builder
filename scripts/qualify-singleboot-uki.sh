@@ -4,6 +4,7 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 [[ $# == 5 ]] || { echo "Usage: $0 PRODUCTION TRUSTED_RPM_FINGERPRINT KEY CERT NEW_DIRECTORY" >&2; exit 2; }
+scripts=$(cd "$(dirname "$0")" && pwd)
 input=$(realpath -e "$1")
 key=$(realpath -e "$3")
 cert=$(realpath -e "$4")
@@ -98,13 +99,19 @@ for part in .text .linux initramfs .dtb .ukedtbo .cmdline; do
     grep -Ei 'hash mismatch|signature verification failed|digest mismatch' check.log >/dev/null || { cat check.log; exit 1; }
     echo "Rejected modified $part"
 done
-jq -n --arg abi "$abi" --arg sha "$(hash "$pe")" --arg core "$(hash "$core")" --arg single "$(hash "$single")" \
+vm=false
+if [[ -n ${UKE_TEST_EDK2_DIR:-} ]]; then
+    [[ $UKE_TEST_EDK2_DIR == /* ]]
+    "$scripts/test-uki-efi.sh" "$pe" "$cert" "$((offsets[.linux]+65536))" "${offsets[initramfs]}" "$UKE_TEST_EDK2_DIR"
+    vm=true
+fi
+jq -n --argjson vm "$vm" --arg abi "$abi" --arg sha "$(hash "$pe")" --arg core "$(hash "$core")" --arg single "$(hash "$single")" \
     --arg dtbo "$(hash "$dtbo")" --arg dtb "$(hash "$dtb")" --arg kernel "$(hash "$m/vmlinuz")" \
     --arg cert "$(openssl x509 -in "$cert" -outform DER | sha256sum | cut -d' ' -f1)" \
     --argjson size "$bytes" --argjson initramfs "$len" \
     '{kernel:$abi,sha256:$sha,bytes:$size,embedded_initramfs_bytes:$initramfs,core_sha256:$core,singleboot_sha256:$single,
       rejected_mutations:["stub","kernel","embedded_initramfs","dtb","dtbo","cmdline"],
       kernel_sha256:$kernel,dtb_sha256:$dtb,dtbo_sha256:$dtbo,certificate_sha256:$cert,
-      host_signature_verified:true,physical_tested:false,efi_secure_boot_verified:false,flashable:false}' >result/qualification.json
+      host_signature_verified:true,qemu_efi_admission_verified:$vm,physical_tested:false,efi_secure_boot_verified:false,flashable:false}' >result/qualification.json
 mv -Tn result "$out"
 [[ ! -d result ]]

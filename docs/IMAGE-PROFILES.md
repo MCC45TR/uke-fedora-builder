@@ -50,3 +50,9 @@ The worker-only `scripts/prepare-efi-update.sh` prepares a signed, content-addre
 The Xiaomi bootloader stays unlocked. An unlocked loader can accept a replacement boot stage, which limits the hardware trust guarantee. A signed RPM, Android AVB footer, kernel lockdown or signed EFI file alone cannot demonstrate firmware enforcement. The qualification tool runs on the PC only. Its PE output is unsuitable for Android boot partitions. It checks the kernel, embedded initramfs, device tree, overlay bytes, command line and stub. Applying the correct overlay, preserving firmware data, enforcing the EFI trust policy, and returning to a working slot all require independent on-device verification.
 
 See [Android device states](https://source.android.com/docs/security/features/verifiedboot/device-state) and [Linux module signing](https://docs.kernel.org/admin-guide/module-signing.html).
+
+### PC-only qualification
+
+Run `scripts/qualify-singleboot-uki.sh PRODUCTION TRUSTED_RPM_FINGERPRINT KEY CERT NEW_DIRECTORY` on the x86_64 build PC. Use an independently authenticated RPM fingerprint and a disposable signing pair. The command expects the local signed production layout. Keep private keys outside all input, output and source directories.
+
+For a separate firmware test, point `UKE_TEST_EDK2_DIR` to the absolute directory containing Fedora AArch64 `QEMU_EFI.qemuvars.fd` and `vars.secboot.json`. The test needs QEMU with the uefi-vars device, dosfstools, mtools and xxd. It uses a temporary copy of the emulator's variable template. It requires the firmware to start the signed file and deny the modified kernel and modified embedded initramfs. The VM only tests EFI image admission. It cannot establish Uke kernel startup, board firmware behavior or hardware recovery.
