@@ -122,6 +122,27 @@ cohort_repository_release() (
     printf '%s\n' "$abi"
 )
 
+# Classify a single EVR using concrete repository package names.
+cohort_kernel_package_layout() {
+    local inventory=$1 family=$2 evr=$3 component split_count=0
+    for component in '' -core -singleboot; do
+        grep -Fxq -- "$family$component-$evr.aarch64" "$inventory" || {
+            printf 'Missing concrete kernel package %s\n' "$family$component-$evr.aarch64" >&2
+            return 1
+        }
+    done
+    for component in -modules -dtbs -boot; do
+        if grep -Fxq -- "$family$component-$evr.aarch64" "$inventory"; then
+            split_count=$((split_count + 1))
+        fi
+    done
+    case $split_count in
+        0) printf '%s\n' compact ;;
+        3) printf '%s\n' split ;;
+        *) printf 'Incomplete split kernel RPM family for %s %s\n' "$family" "$evr" >&2; return 1 ;;
+    esac
+}
+
 # Canonical producer/root byte inventory. Do not parse filenames supplied by a receipt.
 cohort_payload_inventory() (
     set -Eeuo pipefail

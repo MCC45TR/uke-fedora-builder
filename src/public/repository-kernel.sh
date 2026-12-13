@@ -59,6 +59,16 @@ if [[ $release == latest ]]; then
     release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}' "$base-core")
 fi
 [[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
+layout=split
+if [[ $# == 1 ]]; then
+    inventory=/job/repository-kernel.available
+    "${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
+    layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
+fi
+components=('' -core)
+split_components=(-modules -dtbs -boot)
+if [[ $layout == split ]]; then components+=("${split_components[@]}"); fi
+components+=(-singleboot)
 packages=()
 inventory=/job/repository-kernel.available
 "${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
@@ -143,6 +153,6 @@ jq -n --arg release "$release" --arg version "$version" --arg project "$project"
 jq --slurpfile info /job/artifacts/kernel/kernel-info.json '. + $info[0]' /job/request.json > /job/request.tmp
 mv /job/request.tmp /job/request.json
 cp /job/request.json /job/artifacts/manifest.json
-jq -n --arg project "$project" --arg route repository --arg evr "$rpm_evr" --arg fingerprint "$expected" '{route:$route,rpm_evr:$evr,repository:("mcc45tr/"+$project),signer_fingerprint:$fingerprint}' > /job/artifacts/kernel/producer.json
+jq -n --arg project "$project" --arg route repository --arg evr "$rpm_evr" --arg fingerprint "$expected" --arg layout "$layout" '{route:$route,rpm_evr:$evr,repository:("mcc45tr/"+$project),signer_fingerprint:$fingerprint,kernel_package_layout:$layout}' > /job/artifacts/kernel/producer.json
 # Consumers only need the retained RPMs and receipts; discard the temporary extraction.
 rm -rf /job/kernel-payload /job/payload.cpio /job/linux.Image /job/userdata.Image
