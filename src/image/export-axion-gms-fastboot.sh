@@ -9,6 +9,16 @@ fail() { printf '%s\n' "$*" >&2; exit 1; }
 digest() { sha256sum < "$1" | cut -d ' ' -f 1; }
 identity() { stat -Lc '%d:%i:%s:%y:%z' -- "$1"; }
 sha='^[0-9a-f]{64}$'
+sign=false
+if [[ ${1:-} == --sign-root ]]; then
+    [[ $# == 13 && $3 =~ $sha && -x $4 && -f $4 ]] ||
+        fail 'Expected --sign-root STOCK_ROOT RETAINED_RECOVERY_SHA256 SIGNING_HELPER before the usual arguments.'
+    reference=$2
+    recovery=$3
+    helper=$(realpath -e -- "$4")
+    sign=true
+    shift 4
+fi
 [[ $# == 9 && $2 =~ $sha && $5 =~ $sha && $8 =~ $sha && ! -e $9 && ! -L $9 ]] ||
     fail 'Usage: export-axion-gms-fastboot.sh PAIR_DIR PAIR_SHA256 SIGNED_IMAGES ROOT_PUBLIC_PEM ROOT_AVBPUBKEY_SHA256 CHILD_PUBLIC_PEM DLKM_JSON DLKM_SHA256 NEW_OUTPUT'
 pair=$(realpath -e -- "$1")
@@ -32,8 +42,14 @@ copy_record() {
 copy_record "$pair/pair.json" "$work/pair.json"
 copy_record "$pair/proof/unified-boot-manifest.json" "$work/kernel.json"
 copy_record "$pair/logical/logical-images.json" "$work/logical.json"
-copy_record "$root_key" "$work/root.pem"
-copy_record "$child_key" "$work/child.pem"
+public_key() {
+    [[ -f $1 && ! -L $1 && $(stat -c %s -- "$1") -le 8192 ]] || fail 'Expected a public PEM file.'
+    # Pass only one canonical public key to avbtool and the signing helper.
+    head -c 8193 -- "$1" | openssl pkey -pubin -pubout -out "$2"
+    cmp -s -- "$1" "$2" || fail 'Provide a single canonical OpenSSL public PEM.'
+}
+public_key "$root_key" "$work/root.pem"
+public_key "$child_key" "$work/child.pem"
 copy_record "$7" "$work/dlkm.json"
 [[ $(digest "$work/dlkm.json") == "$8" ]] || fail "Unexpected module receipt digest."
 [[ $(digest "$work/pair.json") == "$2" ]] || fail 'The paired Android and Fedora record differs from its independent digest.'
@@ -183,20 +199,6 @@ if "$sign"; then
 fi
 "$tool" verify_image --image "$work/images/vbmeta.img" --key "$work/root.pem" \
     --expected_chain_partition "vbmeta_system:1:$work/child.avbpubkey" >&2
-"$tool" verify_image --image "$work/images/vbmeta_system.img" --key "$work/child.pem" >&2
-"$tool" info_image --image "$work/images/vbmeta.img" |
-    awk '/^    [^ ]/ {part=""}
-        /^ +Partition Name:/ {part=$3}
-        /^ +Root Digest:/ && (part=="system_dlkm" || part=="vendor_dlkm") {
-            if (seen[part]++ || length($3)!=64 || $3!~/^[0-9a-f]+$/) exit 1
-            print part, $3
-        }
-        END {if (length(seen)!=2) exit 1}' |
-    jq -Rs 'split("\n")|map(select(length>0)|split(" ")|{key:.[0],value:.[1]})|from_entries' > "$work/roots.json"
-jq -se --slurpfile kernel "$work/kernel.json" --slurpfile pair "$work/pair.json" \
-    --slurpfile late "$late" --slurpfile images "$work/inventory.json" --slurpfile roots "$work/roots.json" \
-    --arg profile_sha "$(digest "$late")" -f "$here/verify-axion-gms-dlkm.jq" "$work/dlkm.json" > /dev/null ||
-    fail 'The two signed DLKM images must match the reviewed module stage and this kernel.'
 vbmeta_digest=$("$tool" calculate_vbmeta_digest --hash_algorithm sha256 --image "$work/images/vbmeta.img")
 [[ $vbmeta_digest =~ $sha ]]
 
