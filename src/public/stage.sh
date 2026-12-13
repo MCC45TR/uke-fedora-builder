@@ -545,7 +545,7 @@ cat > "$root/etc/dnf/dnf.conf" <<'DNF'
 [main]
 install_weak_deps=False
 installonly_limit=0
-excludepkgs=kernel,kernel-core,kernel-modules*,*-debuginfo,*-debugsource
+excludepkgs=kernel,kernel-core,kernel-modules*,*-debuginfo,*-debugsource,uke-libaccounts-glib,uke-libaccounts-glib-*
 DNF
 private=false
 if [[ -f /job/inputs/reference.bin ]]; then

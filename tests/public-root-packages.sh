@@ -62,6 +62,7 @@ done
 for profile in normal unstable el2-require; do
     excluded=$(public_root_exclusions "$profile")
     [[ $excluded == *uke-local-touch-data* && $excluded == *uke-video-firmware-local* ]]
+    [[ ,$excluded, == *,uke-libaccounts-glib,uke-libaccounts-glib-\*,* ]]
     IFS=, read -r -a patterns <<< "$excluded"
     for component in '' -core -modules -dtbs -boot -singleboot; do
         for family in senemos-uke-linux-kernel-mainline senemos-uke-linux-kernel-mainline-unstable senemos-uke-linux-kernel-mainline-kvm; do
