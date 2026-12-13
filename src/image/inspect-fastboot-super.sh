@@ -34,7 +34,12 @@ case ${1:-} in
 esac
 [[ $slot_selection == all || $slot_selection =~ ^[012]$ ]] || fail 'invalid slot selection'
 layout=$(fastboot_super_layout "$capacity" "$phase") || fail 'unsupported capacity or phase'
-group=$(jq -er .group.name <<< "$layout")
+geometry=$(jq -ers 'select(length == 1) | .[0]
+    | [.group.name, .partitions[0].bytes, .partitions[1].bytes,
+    .usable_payload_bytes, .first_logical_byte]
+    | select((.[0] | type == "string") and all(.[1:][]; type == "number"))
+    | @tsv' <<< "$layout")
+IFS=$'\t' read -r group swap rescue usable first <<< "$geometry"
 ((capacity % 4096 == 0)) || fail 'capacity is not 4096-byte aligned'
 if [[ $1 == --image ]]; then
     [[ $(stat -c %s "$device") == "$capacity" ]] || fail 'full raw image required; compact metadata files do not contain independent slot copies'
@@ -42,10 +47,6 @@ if [[ $1 == --image ]]; then
     device=/proc/self/fd/3
 fi
 cmp -s -n 4096 /dev/zero "$device" || fail 'raw super reserved prefix is not zero; compact/sparse input is not a physical layout'
-swap=$(jq -er '.partitions[0].bytes' <<< "$layout")
-rescue=$(jq -er '.partitions[1].bytes' <<< "$layout")
-usable=$(jq -er .usable_payload_bytes <<< "$layout")
-first=$(jq -er .first_logical_byte <<< "$layout")
 swap_sectors=$((swap / 512))
 rescue_sectors=$((rescue / 512))
 rescue_start=$((first / 512))
@@ -146,9 +147,10 @@ for slot in "${slots[@]}"; do
     cmp -s "$work/expected.txt" "$work/normalized.txt" || fail "slot $slot has unexpected extents, attributes or geometry"
 done
 [[ $(dump --dump-metadata-size 2> "$work/diagnostic") == "$first" ]] || fail 'metadata reservation differs'
+slots_json=$(IFS=,; printf '[%s]' "${slots[*]}")
 jq -M -n --argjson layout "$layout" --argjson swap_start "$swap_start" --argjson rescue_start "$rescue_start" \
     --argjson swap_sectors "$swap_sectors" --argjson rescue_sectors "$rescue_sectors" \
-    --argjson slots "$(printf '%s\n' "${slots[@]}" | jq -s .)" \
+    --argjson slots "$slots_json" \
     '{schema_version:2,layout:$layout,verified_metadata_slots:$slots,three_slot_topology_verified:($slots|length==3),
       mappings:[{role:"swap",start_sector:$swap_start,sectors:$swap_sectors},
                 {role:"rescue",start_sector:$rescue_start,sectors:$rescue_sectors}],

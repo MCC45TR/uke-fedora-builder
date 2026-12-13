@@ -54,12 +54,30 @@ if dmsetup info "$name" >/dev/null 2>&1; then
 else
     [[ $verify == false ]] || fail 'swap mapping is unavailable for verification'
 fi
-TMPDIR="$work" bash "$here/inspect-fastboot-super.sh" --block /proc/self/fd/3 > "$work/plan.json"
-[[ $(jq -er .layout.super_bytes "$work/plan.json") == "$capacity" ]]
-start=$(jq -er '.mappings[] | select(.role == "swap") | .start_sector' "$work/plan.json")
-sectors=$(jq -er '.mappings[] | select(.role == "swap") | .sectors' "$work/plan.json")
+snapshot=$work/topology.raw
+prefix_bytes=1048576
+# The ready layout puts both geometry records and every primary/backup slot
+# before its first logical extent. Decode one stable copy of those bytes.
+dd if=/proc/self/fd/3 of="$snapshot" bs="$prefix_bytes" count=1 iflag=fullblock status=none
+[[ $(stat -c %s "$snapshot") == "$prefix_bytes" ]] || fail 'short super metadata snapshot'
+truncate -s "$capacity" "$snapshot"
+TMPDIR="$work" bash "$here/inspect-fastboot-super.sh" --image "$capacity" "$snapshot" > "$work/plan.json"
+geometry=$(jq -ers --argjson capacity "$capacity" --argjson prefix "$prefix_bytes" '
+    select(length == 1) | .[0]
+    | select(.layout.super_bytes == $capacity and .layout.first_logical_byte == $prefix
+             and .three_slot_topology_verified)
+    | [.mappings[] | select(.role == "swap")]
+    | select(length == 1)
+    | .[0] | [.start_sector, .sectors] | @tsv' "$work/plan.json")
+IFS=$'\t' read -r start sectors <<< "$geometry"
 [[ $start =~ ^[1-9][0-9]*$ && $sectors =~ ^[1-9][0-9]*$ ]]
 printf '0 %s linear %s %s\n' "$sectors" "$devno" "$start" > "$work/table"
+verify_super_unchanged() {
+    [[ $(blockdev --getsize64 /proc/self/fd/3) == "$capacity" ]] &&
+        cmp -s -n "$prefix_bytes" "$snapshot" /proc/self/fd/3 ||
+        fail 'super topology changed while mapping'
+}
+verify_super_unchanged
 # Set ownership before invoking dmsetup so interrupted create is cleaned only
 # if the resulting UUID matches this attempt's independently checked device.
 if [[ $verify == false ]];then
@@ -77,16 +95,20 @@ mapped=/dev/mapper/$name
 actual=$(dmsetup table "$name")
 [[ $actual == "$(< "$work/table")" ]] || fail 'active mapper table differs'
 [[ $(getconf PAGESIZE) == 4096 ]] || fail 'this swap contract requires 4096-byte pages'
-[[ $(blkid -p -s TYPE -o value "$mapped") == swap &&
-   $(blkid -p -s LABEL -o value "$mapped") == linux_swap ]] || fail 'swap payload lacks the provisioned Linux swap signature and label'
+signature=$(blkid -p -s TYPE -s LABEL -o export -- "$mapped") ||
+    fail 'swap payload lacks the provisioned Linux swap signature and label'
+signature=${signature#"DEVNAME=$mapped"$'\n'}
+case $signature in
+    $'LABEL=linux_swap\nTYPE=swap'|$'TYPE=swap\nLABEL=linux_swap') ;;
+    *) fail 'swap payload lacks the provisioned Linux swap signature and label' ;;
+esac
 # Linux swap_info v1: version, last_page, nr_badpages at byte 1024. Read
 # only one header, retaining the descriptor and the topology admission above.
 read -r version last_page bad_pages < <(od --endian=little -An -tu4 -j1024 -N12 "$mapped")
 [[ $version == 1 && $last_page =~ ^[1-9][0-9]*$ && $bad_pages == 0 ]] || fail 'unsupported swap header geometry'
 (((last_page + 1) * 4096 == sectors * 512)) || fail 'swap signature does not cover its logical allocation'
 # Recheck metadata before making the mapper available to the caller.
-TMPDIR="$work" bash "$here/inspect-fastboot-super.sh" --block /proc/self/fd/3 > "$work/rechecked.json"
-cmp "$work/plan.json" "$work/rechecked.json" || fail 'super topology changed while mapping'
+verify_super_unchanged
 jq -M -n --arg path "$mapped" --arg uuid "$uuid" --argjson capacity "$((sectors * 512))" --argjson verify "$verify" \
     '{schema_version:1,swap_device:$path,dm_uuid:$uuid,swap_bytes:$capacity,
       existing_mapping_verified:$verify,

@@ -18,9 +18,13 @@ uuid=UKE-SWAP-v1-${devno/:/-}
 occupied=UKE-SWAP-FIXTURE-v1-${devno/:/-}
 if dmsetup info linux_swap >/dev/null 2>&1;then echo 'Fixture swap mapper name already exists' >&2;exit 1;fi
 work=$(mktemp -d "$fixture/swap-map.XXXXXXXX")
+restore_metadata_byte=0
 cleanup() {
     local status=$? actual
     trap - EXIT
+    if ((restore_metadata_byte)); then
+        dd if="$work/metadata-byte" of="$device" bs=1 seek=1048575 count=1 conv=notrunc,fsync status=none || status=1
+    fi
     if actual=$(dmsetup info -c --noheadings -o uuid linux_swap 2>/dev/null | tr -d '[:space:]');then
         if [[ $actual == "$uuid" || $actual == "$occupied" ]];then
             dmsetup --noudevsync remove --retry linux_swap || status=1
@@ -50,6 +54,24 @@ jq -e '.existing_mapping_verified and .writable_linear_mapping and .three_slot_t
  .swap_label_and_full_capacity_verified and (.partition_write_executed|not) and (.swap_activated|not)' "$work/verified.json" > /dev/null
 [[ $(blkid -p -s LABEL -o value /dev/mapper/linux_swap) == linux_swap ]]
 table=$(dmsetup table linux_swap)
+dd if="$device" of="$work/metadata-byte" bs=1 skip=1048575 count=1 status=none
+cmp -s "$work/metadata-byte" <(printf '\000')
+mkdir "$work/bin"
+cat > "$work/bin/dmsetup" <<'SH'
+#!/usr/bin/bash
+set -euo pipefail
+if [[ ${1:-} == table && ${2:-} == linux_swap ]]; then
+    printf '\001' | dd of="$UKE_FIXTURE_SUPER" bs=1 seek=1048575 count=1 conv=notrunc,fsync status=none
+fi
+exec "$UKE_FIXTURE_DMSETUP" "$@"
+SH
+chmod 755 "$work/bin/dmsetup"
+restore_metadata_byte=1
+UKE_FIXTURE_SUPER="$device" UKE_FIXTURE_DMSETUP="$(command -v dmsetup)" PATH="$work/bin:$PATH" \
+    refused 'super topology changed while mapping' --verify "$device"
+dd if="$work/metadata-byte" of="$device" bs=1 seek=1048575 count=1 conv=notrunc,fsync status=none
+restore_metadata_byte=0
+[[ $(dmsetup table linux_swap) == "$table" ]]
 dd if=/dev/mapper/linux_swap of="$work/header" bs=4096 count=1 status=none
 # Mutate only the owned disposable fixture, then restore its exact header.
 swaplabel -L fixture_wrong /dev/mapper/linux_swap
@@ -77,6 +99,7 @@ dmsetup --noudevsync remove --retry linux_swap
 jq -n --slurpfile mapping "$work/final.json" --arg hash "$before" '
  {schema_version:1,owned_loop_only:true,original_tools_used:true,mapping:$mapping[0],
  foreign_mapping_preserved:true,missing_mapping_refused:true,readonly_mapping_refused:true,
+ changed_super_snapshot_refused:true,
  wrong_label_refused:true,short_swap_header_refused:true,new_failed_mapping_removed:true,
  complete_device_bytes_restored:true,device_sha256:$hash,swap_activated:false,
  physical_ufs_tested:false,operating_system_booted:false,encryption_tested:false,hibernate_tested:false}' > "$report"

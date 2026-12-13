@@ -4,9 +4,12 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <optional>
 #include <span>
 #include <string>
+#include <string_view>
 #include <utility>
+#include <vector>
 
 namespace uke::protected_boot {
 struct VbmetaTrustPins {
@@ -18,6 +21,17 @@ struct AvbBootHash {
     uint64_t image_bytes;
     std::array<unsigned char, 32> salt, digest;
 };
+struct AblBootVersion {
+    uint32_t os_version;
+    uint32_t security_patch;
+};
+struct KeyMintVersionBinding {
+    uint32_t os_version;
+    uint32_t os_patchlevel;
+    uint32_t vendor_patchlevel;
+    std::optional<AblBootVersion> abl_boot;
+};
+
 class VerifiedVbmetaCohort {
 public:
     VerifiedVbmetaCohort(const VerifiedVbmetaCohort&) = default;
@@ -31,16 +45,24 @@ public:
     const std::array<AvbBootHash, 3>& boot_hashes() const noexcept { return boot_hashes_; }
     const std::string& vbmeta_sha256() const noexcept { return vbmeta_sha256_; }
     uint64_t signed_rollback_index() const noexcept { return rollback_index_; }
+    // Authenticated metadata. Releasing a key also requires an admitted boot.
+    const std::optional<KeyMintVersionBinding>& keymint_version_binding() const noexcept { return keymint_; }
+    // Prepare the fitted QTEE Configure frame only when the bootloader
+    // digest matches this signature-checked, unchained VBMeta and the paired
+    // ABL/KeyMint metadata is present. The caller owns digest provenance.
+    // Transmission and authorization to release a key are separate.
+    std::vector<unsigned char> prepare_keymint_configure(std::string_view bootloader_digest) const;
 private:
     VerifiedVbmetaCohort(ValidatedCohortManifest manifest, std::array<AvbBootHash, 3> hashes, ObservedBootGeometry observed,
-                         std::string digest, uint64_t rollback)
+                         std::string digest, uint64_t rollback, std::optional<KeyMintVersionBinding> keymint)
         : manifest_(std::move(manifest)), boot_hashes_(std::move(hashes)), observed_(observed),
-          vbmeta_sha256_(std::move(digest)), rollback_index_(rollback) {}
+          vbmeta_sha256_(std::move(digest)), rollback_index_(rollback), keymint_(keymint) {}
     ValidatedCohortManifest manifest_;
     std::array<AvbBootHash, 3> boot_hashes_;
     ObservedBootGeometry observed_;
     std::string vbmeta_sha256_;
     uint64_t rollback_index_;
+    std::optional<KeyMintVersionBinding> keymint_;
     friend VerifiedVbmetaCohort verify_vbmeta_cohort_bytes(std::span<const unsigned char>,
                                                           const VbmetaTrustPins&,
                                                           const ImmutableKernelContext&,

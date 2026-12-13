@@ -1,6 +1,6 @@
 Name:           uke-protected-cohort-source-check
 Version:        1.0
-Release:        16%{?dist}
+Release:        28%{?dist}
 Summary:        Native source verification of Uke AVB and signed cohort constraints
 License:        MIT AND BSD-2-Clause AND BSD-3-Clause
 URL:            https://github.com/MCC45TR/uke-fedora-builder
@@ -29,12 +29,15 @@ owned-loop block-I/O test without a formatter or Python on the target. The
 physical HWKM diagnostic can explicitly exercise a disposable generated key
 only on the fitted wrapped-only UFS profile. Explicit test-record commands can
 persist one disposable wrapped key for a separate reboot test; this is never
-a production volume key. No production key release, boot admission, boot
+a production volume key. Compare one read-only ICE block using that same
+record before and after a reboot. No production key release, boot admission, boot
 selection or runtime service is granted.
 No physical UFS or OEM trust qualification follows from these test fixtures.
 The bounded QTEE information diagnostic uses ordinary userspace credentials
 through original Fedora libqcomtee and an unmodified upstream MINK adapter.
-It exposes only the TPM TA version/type queries, never TCG startup or writes.
+It exposes TPM TA information and the fitted keymaster64 version query.
+The explicit storage test generates one disposable KeyMint storage key and
+prepares it from an anonymous private file on the same boot.
 
 %prep
 %autosetup
@@ -129,7 +132,11 @@ g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror -Isrc/image \
     tests/hwkm-disposable-record.cpp -o build/hwkm-record-test $LDFLAGS \
     -Wl,--wrap=ioctl,--wrap=pread,--wrap=pwrite,--wrap=fsync,--wrap=fstatvfs,--wrap=syscall,--wrap=mmap,--wrap=munmap
 g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror -Isrc/image \
-    src/image/probe-hwkm.cpp src/image/hwkm-wrapped-key.cpp \
+    src/image/hwkm-inlinecrypt-read.cpp src/image/hwkm-wrapped-key.cpp tests/hwkm-inlinecrypt-read.cpp \
+    -o build/hwkm-inlinecrypt-read-test $LDFLAGS -lcrypto \
+    -Wl,--wrap=ioctl,--wrap=fstat,--wrap=fcntl,--wrap=open,--wrap=close,--wrap=getrandom,--wrap=syscall,--wrap=pread,--wrap=pwrite,--wrap=fsync
+g++ $CXXFLAGS -std=c++20 -Wall -Wextra -Werror -Isrc/image \
+    src/image/probe-hwkm.cpp src/image/hwkm-wrapped-key.cpp src/image/hwkm-inlinecrypt-read.cpp \
     src/image/hwkm-disposable-record.cpp \
     build/cohort-{auth,manifest,vbmeta,content}.o build/physical-cohort.o build/libavb.a \
     -o build/hwkm-probe $LDFLAGS -lcrypto -lsystemd
@@ -152,6 +159,8 @@ readelf -h build/cohort-physical | grep -E 'Machine:.*AArch64'
 build/cohort-physical-test > build/physical-result.json
 readelf -h build/hwkm-wrapped-key-test | grep -E 'Machine:.*AArch64'
 build/hwkm-wrapped-key-test > build/hwkm-result.json
+readelf -h build/hwkm-inlinecrypt-read-test | grep -E 'Machine:.*AArch64'
+build/hwkm-inlinecrypt-read-test > build/hwkm-inlinecrypt-read-result.json
 readelf -h build/hwkm-record-test | grep -E 'Machine:.*AArch64'
 build/hwkm-record-test > build/hwkm-record-result.json
 readelf -h build/qtee-tpm-test | grep -E 'Machine:.*AArch64'
@@ -162,11 +171,32 @@ readelf -h build/qtee-tpm-probe | grep -E 'Machine:.*AArch64'
 if build/qtee-tpm-probe --inspect > build/qtee-host-refusal.txt 2>&1; then exit 1; fi
 test "$(id -u)" -ne 0
 grep -Fx 'UKE_QTEE_TPM_PROBE_REJECTED stage=root-required' build/qtee-host-refusal.txt
+if build/qtee-tpm-probe --keymaster-version > build/keymaster-host-refusal.txt 2>&1; then exit 1; fi
+grep -Fx 'UKE_QTEE_KEYMASTER_PROBE_REJECTED stage=root-required' build/keymaster-host-refusal.txt
+if build/qtee-tpm-probe --keymaster-storage > build/keymaster-storage-host-refusal.txt 2>&1; then exit 1; fi
+grep -Fx 'UKE_QTEE_KEYMASTER_PROBE_REJECTED stage=root-required' build/keymaster-storage-host-refusal.txt
 readelf -h build/hwkm-probe | grep -E 'Machine:.*AArch64'
 if build/hwkm-probe --inspect > build/hwkm-host-refusal.txt 2>&1; then exit 1; fi
 grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' build/hwkm-host-refusal.txt
 if build/hwkm-probe --exercise-disposable-key > build/hwkm-host-refusal-exercise.txt 2>&1; then exit 1; fi
 grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' build/hwkm-host-refusal-exercise.txt
+if build/hwkm-probe --read-disposable-inlinecrypt > build/hwkm-host-refusal-inlinecrypt.txt 2>&1; then exit 1; fi
+grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' build/hwkm-host-refusal-inlinecrypt.txt
+if build/hwkm-probe --read-disposable-inlinecrypt-record > build/hwkm-host-refusal-inlinecrypt-record.txt 2>&1; then exit 1; fi
+grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' build/hwkm-host-refusal-inlinecrypt-record.txt
+test_digest=$(printf '0%.0s' {1..64})
+if build/hwkm-probe --read-disposable-vbmeta-profile-record a "$test_digest" > build/hwkm-host-refusal-vbmeta-profile.txt 2>&1; then exit 1; fi
+grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' build/hwkm-host-refusal-vbmeta-profile.txt
+for action in write read; do
+    if build/hwkm-probe "--$action-disposable-rescue-block" a "$test_digest" "$test_digest" "$test_digest" > "build/hwkm-host-refusal-rescue-$action.txt" 2>&1; then exit 1; fi
+    grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' "build/hwkm-host-refusal-rescue-$action.txt"
+done
+for args in 'a c' 'x '"$test_digest" 'a'; do
+    read -r -a bad <<<"$args"
+    rc=0
+    build/hwkm-probe --read-disposable-vbmeta-profile-record "${bad[@]}" || rc=$?
+    test "$rc" -eq 2
+done
 for mode in create prepare remove; do
     if build/hwkm-probe "--$mode-disposable-key-record" > "build/hwkm-host-refusal-$mode.txt" 2>&1; then exit 1; fi
     grep -Fx 'UKE_HWKM_PROBE_REJECTED stage=physical-owner-open' "build/hwkm-host-refusal-$mode.txt"
@@ -178,6 +208,7 @@ sha256sum src/image/protected-cohort-{auth,manifest,vbmeta,content}.* tests/prot
     tests/protected-cohort-blocks.sh src/image/protected-physical-cohort.{cpp,hpp} \
     src/image/inspect-physical-cohort.cpp tests/protected-cohort-physical.cpp \
     src/image/hwkm-wrapped-key.{cpp,hpp} tests/hwkm-wrapped-key.cpp src/image/probe-hwkm.cpp \
+    src/image/hwkm-inlinecrypt-read.{cpp,hpp} tests/hwkm-inlinecrypt-read.cpp \
     src/image/hwkm-disposable-record.{cpp,hpp} tests/hwkm-disposable-record.cpp \
     src/image/qtee-tpm-discovery.{cpp,hpp} src/image/probe-qtee-tpm.cpp \
     tests/qtee-tpm-discovery.cpp tests/qtee-fedora-credentials.c packaging/qtee-mink-source.json > build/source-sha256.txt
@@ -185,6 +216,9 @@ find build/upstream/libavb -type f -print0 | sort -z | xargs -0 sha256sum > buil
 find build/upstream/mink -type f -print0 | sort -z | xargs -0 sha256sum > build/mink-upstream-sha256.txt
 
 %check
+jq -e '.readonly_mapping_fixture and .sha256_fixture and .refused_cases==5 and
+    .rescue_single_block_fixture and .wrong_rescue_digest_refused and
+    (.physical_encrypted_io|not)' build/hwkm-inlinecrypt-read-result.json
 jq -e '.openssl_interoperability and .refused_cases==27 and .exact_limit_passed and
     .original_inputs_unchanged and (.role_admitted|not) and (.snapshot_authenticated|not)' build/native-result.json
 jq -e '.real_signature_then_semantic_validation and .signed_invalid_cases_refused==64 and
@@ -192,6 +226,9 @@ jq -e '.real_signature_then_semantic_validation and .signed_invalid_cases_refuse
     (.boot_payloads_verified|not) and (.role_admitted|not)' build/manifest-result.json
 jq -e '.original_fedora_avbtool_interoperability and .outer_avb_and_inner_pss_verified and
     .refused_cases==35 and .typed_manifest_and_hash_descriptor_sizes_bound and
+    .keymint_signed_version_binding_verified and .keymint_refused_cases==10 and
+    .abl_boot_version_binding_verified and .abl_boot_version_refused_cases==9 and
+    .keymint_configure_frame_verified and .keymint_configure_refused_cases==5 and (.keymint_configure_sent|not) and
     (.rollback_state_verified|not) and (.role_admitted|not)' build/vbmeta-result.json
 jq -e '.real_signed_metadata_then_fd_content_verification and .refused_cases==31 and
     .partial_duplicate_failure_cleaned_up and .large_streaming_result.peak_rss_kib<65536 and
@@ -214,7 +251,9 @@ jq -e '.real_private_file_transactions and .cross_process_readback and .atomic_n
 (cd build/content-fixture; sha256sum -c SHA256SUMS)
 jq -e '.production_parser_tested and .mink_api_and_provider_facts_doubled and
     .three_tpm_types_checked and .fixed_queries_only and .no_handle_leak and
-    .refused_cases==31 and (.physical_tpm_found|not) and
+    .refused_cases==31 and .keymaster_fixed_version_checked and .keymaster_refused_cases==15 and
+    .keymaster_storage_rpc_checked and .keymaster_storage_refused_cases==6 and
+    (.physical_tpm_found|not) and
     (.credential_firmware_acceptance_proved|not) and (.sealed_release_proved|not)' build/qtee-tpm-result.json
 jq -e '.original_fedora_credentials_checked and .actual_mink_and_fedora_marshalling and
     .ordinary_operation_2_nonnull_user_credential and .tee_output_flag_1 and
@@ -228,8 +267,12 @@ install -pm644 build/native-result.json build/original-tools.txt build/source-sh
     build/manifest-result.json build/vbmeta-result.json build/content-result.json build/upstream-sha256.txt \
     build/third-party-license-sha256.txt build/physical-result.json build/hwkm-result.json \
     build/hwkm-host-refusal.txt build/hwkm-host-refusal-exercise.txt \
+    build/hwkm-inlinecrypt-read-result.json build/hwkm-host-refusal-inlinecrypt{,-record}.txt \
+    build/hwkm-host-refusal-vbmeta-profile.txt \
+    build/hwkm-host-refusal-rescue-{write,read}.txt \
     build/hwkm-record-result.json build/hwkm-host-refusal-{create,prepare,remove}.txt \
-    build/qtee-tpm-result.json build/qtee-credentials-result.json build/qtee-host-refusal.txt build/mink-upstream-sha256.txt \
+    build/qtee-tpm-result.json build/qtee-credentials-result.json build/qtee-host-refusal.txt \
+    build/keymaster-host-refusal.txt build/keymaster-storage-host-refusal.txt build/mink-upstream-sha256.txt \
     %{SOURCE1} %{buildroot}%{_datadir}/%{name}/
 install -d %{buildroot}%{_libexecdir}/%{name} %{buildroot}%{_datadir}/%{name}/fixtures
 install -pm755 build/cohort-content %{buildroot}%{_libexecdir}/%{name}/cohort-content-inspect
@@ -248,6 +291,30 @@ install -pm644 build/content-fixture/* %{buildroot}%{_datadir}/%{name}/fixtures/
 %{_libexecdir}/%{name}/
 
 %changelog
+* Mon Nov 23 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-28
+- Preserve the native test's open interposition with fortified libc.
+
+* Mon Nov 23 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-27
+- Exercise the fixed disposable Fedora Live Rescue block with wrapped-key ICE.
+
+* Sun Nov 22 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-26
+- Gate a disposable HWKM read on an explicitly pinned physical VBMeta partition digest.
+
+* Sun Nov 22 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-25
+- Use a nonzero data unit number for the read-only single-block ICE probe.
+
+* Sun Nov 22 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-24
+- Read one UFS block through ICE with a persistent disposable key and report digests for cross-boot comparison.
+
+* Sat Nov 21 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-19
+- Verify authenticated AVB version metadata for KeyMint.
+
+* Sat Nov 21 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-18
+- Exercise an isolated KeyMint storage key and reject an altered copy.
+
+* Sat Nov 21 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-17
+- Query the fitted keymaster64 version through the ordinary QTEE object interface.
+
 * Sun Nov 15 2026 Uke Maintainers <75160848+MCC45TR@users.noreply.github.com> - 1.0-16
 - Check the root-required refusal on the unprivileged COPR worker.
 

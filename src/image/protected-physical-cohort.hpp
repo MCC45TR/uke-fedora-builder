@@ -57,6 +57,9 @@ public:
     InspectedPhysicalBoot& operator=(const InspectedPhysicalBoot&) = delete;
     const PhysicalBootDevices& devices() const noexcept { return devices_; }
     const VerifiedBootContents& contents() const noexcept { return contents_; }
+    const std::optional<KeyMintVersionBinding>& keymint_version_binding() const noexcept {
+        return metadata_.cohort().keymint_version_binding();
+    }
 private:
     InspectedPhysicalBoot(PhysicalBootDevices, VerifiedVbmetaFd, VerifiedBootContents);
     PhysicalBootDevices devices_;

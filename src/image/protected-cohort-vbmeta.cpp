@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "protected-cohort-vbmeta.hpp"
+#include <chrono>
 #include <libavb/libavb.h>
 #include <linux/fs.h>
 #include <openssl/evp.h>
@@ -31,8 +32,11 @@ namespace {
 static_assert(!std::is_default_constructible_v<VerifiedVbmetaCohort>);
 static_assert(!std::is_aggregate_v<VerifiedVbmetaCohort>);
 constexpr size_t maximum_vbmeta = 65536;
-constexpr std::array<std::string_view, 3> property_names{
-    "com.uke.protected.cohort", "com.uke.protected.signature", "com.uke.protected.public_key"};
+constexpr std::array<std::string_view, 8> property_names{
+    "com.uke.protected.cohort", "com.uke.protected.signature", "com.uke.protected.public_key",
+    "com.android.build.system.os_version", "com.android.build.system.security_patch",
+    "com.android.build.vendor.security_patch", "com.android.build.boot.os_version",
+    "com.android.build.boot.security_patch"};
 constexpr std::array<std::string_view, 3> partition_names{"boot", "vendor_boot", "dtbo"};
 [[noreturn]] void refuse() { throw std::runtime_error("VBMeta cohort rejected"); }
 bool hex(const std::string& value) {
@@ -59,8 +63,9 @@ template<size_t N> size_t index_of(std::string_view name, const std::array<std::
 }
 struct Descriptors {
     size_t count = 0;
-    std::array<bool, 3> property_seen{}, hash_seen{};
-    std::array<std::vector<unsigned char>, 3> properties;
+    std::array<bool, property_names.size()> property_seen{};
+    std::array<bool, partition_names.size()> hash_seen{};
+    std::array<std::vector<unsigned char>, property_names.size()> properties;
     std::array<AvbBootHash, 3> hashes{};
 };
 void property(const AvbDescriptor* raw, const AvbDescriptor& header, Descriptors& output) {
@@ -80,10 +85,77 @@ void property(const AvbDescriptor* raw, const AvbDescriptor& header, Descriptors
                                                 static_cast<size_t>(descriptor.key_num_bytes)), property_names);
     if (output.property_seen[index]) refuse();
     const auto size = descriptor.value_num_bytes;
+    const bool os_version = index == 3 || index == 6;
     if ((index == 0 && (size == 0 || size > 65536)) || (index == 1 && size != 512) ||
-        (index == 2 && (size == 0 || size > 8192))) refuse();
+        (index == 2 && (size == 0 || size > 8192)) ||
+        (index >= 3 && (os_version ? (size == 0 || size > 8) : size != 10))) refuse();
     output.property_seen[index] = true;
     output.properties[index].assign(bytes + key_end + 1, bytes + value_end);
+}
+
+uint32_t decimal_component(std::string_view value) {
+    uint32_t number = 0;
+    const auto parsed = std::from_chars(value.data(), value.data() + value.size(), number);
+    if (value.empty() || parsed.ec != std::errc{} || parsed.ptr != value.data() + value.size()) refuse();
+    return number;
+}
+
+uint32_t keymint_os_version(std::string_view value) {
+    // Android encodes A.B.C as A*10000 + B*100 + C.
+    uint32_t version = 0;
+    for (unsigned slot = 0; slot < 3; ++slot) {
+        version *= 100;
+        if (value.empty()) continue;
+        const size_t dot = value.find('.');
+        const auto component = value.substr(0, dot);
+        if (component.size() > 2 || (component.size() > 1 && component.front() == '0')) refuse();
+        version += decimal_component(component);
+        if (dot == value.npos) {
+            value = {};
+        } else {
+            value.remove_prefix(dot + 1);
+            if (value.empty() || slot == 2) refuse();
+        }
+    }
+    if (!version) refuse();
+    return version;
+}
+
+uint32_t keymint_patch_date(std::string_view value) {
+    if (value.size() != 10 || value[4] != '-' || value[7] != '-') refuse();
+    const auto year = decimal_component(value.substr(0, 4));
+    const auto month = decimal_component(value.substr(5, 2));
+    const auto day = decimal_component(value.substr(8, 2));
+    if (!year || !std::chrono::year_month_day{std::chrono::year(static_cast<int>(year)),
+            std::chrono::month(month), std::chrono::day(day)}.ok()) refuse();
+    return year * 10000 + month * 100 + day;
+}
+
+std::optional<KeyMintVersionBinding> keymint_version_binding(const Descriptors& descriptors) {
+    const auto& seen = descriptors.property_seen;
+    if (std::none_of(seen.begin() + 3, seen.end(), [](bool value) { return value; })) return std::nullopt;
+    if (!seen[3] || !seen[4] || !seen[5] || seen[6] != seen[7]) refuse();
+    auto property_text = [&](size_t index) {
+        const auto& bytes = descriptors.properties[index];
+        return std::string_view(reinterpret_cast<const char*>(bytes.data()), bytes.size());
+    };
+    const auto version = keymint_os_version(property_text(3));
+    const auto patch = keymint_patch_date(property_text(4));
+    KeyMintVersionBinding binding{version, patch / 100, keymint_patch_date(property_text(5)), std::nullopt};
+    if (!seen[6]) return binding;
+
+    // ABL consumes the boot properties. The Fedora cohort describes one OS
+    // release for both consumers. Keep the representations distinct.
+    if (keymint_os_version(property_text(6)) != version ||
+        keymint_patch_date(property_text(7)) != patch) refuse();
+    const uint32_t year = patch / 10000;
+    if (year < 2000 || year > 2127) refuse();
+    const uint32_t packed_version = ((version / 10000) << 14) |
+        (((version / 100) % 100) << 7) | (version % 100);
+    const uint32_t packed_patch = ((patch % 100) << 11) |
+        ((year - 2000) << 4) | (patch / 100 % 100);
+    binding.abl_boot = AblBootVersion{packed_version, packed_patch};
+    return binding;
 }
 void hash_descriptor(const AvbDescriptor* raw, const AvbDescriptor& header, Descriptors& output) {
     if (header.num_bytes_following < sizeof(AvbHashDescriptor) - sizeof(AvbDescriptor)) refuse();
@@ -113,7 +185,7 @@ bool collect(const AvbDescriptor* descriptor, void* data) noexcept {
     // Never unwind a C++ exception through upstream C library frames.
     try {
         auto& output = *static_cast<Descriptors*>(data);
-        if (++output.count > 6) return false;
+        if (++output.count > property_names.size() + partition_names.size()) return false;
         AvbDescriptor header{};
         if (!avb_descriptor_validate_and_byteswap(descriptor, &header)) return false;
         if (header.tag == AVB_DESCRIPTOR_TAG_PROPERTY) property(descriptor, header, output);
@@ -184,8 +256,8 @@ VerifiedVbmetaCohort verify_vbmeta_cohort_bytes(std::span<const unsigned char> c
     if (end > bytes.size() || !zero({bytes.data() + end, bytes.size() - static_cast<size_t>(end)}) ||
         !zero({bytes.data() + AVB_VBMETA_IMAGE_HEADER_SIZE + 544, 32})) refuse();
     Descriptors descriptors;
-    if (!avb_descriptor_foreach(bytes.data(), bytes.size(), collect, &descriptors) || descriptors.count != 6 ||
-        !std::all_of(descriptors.property_seen.begin(), descriptors.property_seen.end(), [](bool value) { return value; }) ||
+    if (!avb_descriptor_foreach(bytes.data(), bytes.size(), collect, &descriptors) ||
+        !std::all_of(descriptors.property_seen.begin(), descriptors.property_seen.begin() + 3, [](bool value) { return value; }) ||
         !std::all_of(descriptors.hash_seen.begin(), descriptors.hash_seen.end(), [](bool value) { return value; })) refuse();
     const auto verified = verify_cohort_signature_bytes(descriptors.properties[2], trusted.cohort_spki_sha256,
                                                         descriptors.properties[0], descriptors.properties[1]);
@@ -194,7 +266,32 @@ VerifiedVbmetaCohort verify_vbmeta_cohort_bytes(std::span<const unsigned char> c
     for (size_t i = 0; i < sizes.size(); ++i)
         if (sizes[i] != descriptors.hashes[i].image_bytes) refuse();
     return {std::move(manifest), std::move(descriptors.hashes), observed,
-            sha256({bytes.data(), static_cast<size_t>(end)}), header.rollback_index};
+            sha256({bytes.data(), static_cast<size_t>(end)}), header.rollback_index, keymint_version_binding(descriptors)};
+}
+
+std::vector<unsigned char> VerifiedVbmetaCohort::prepare_keymint_configure(std::string_view bootloader_digest) const {
+    if (bootloader_digest != vbmeta_sha256_ || !keymint_ || !keymint_->abl_boot) refuse();
+
+    // Both fitted keymaster64 variants use little-endian command 0x2116,
+    // followed by a CBOR map. Entry 22 counts the following three values.
+    std::vector<unsigned char> frame{0x16, 0x21, 0, 0, 0xa4, 22, 3};
+    auto append_unsigned = [&](uint32_t value) {
+        if (value < 24) {
+            frame.push_back(static_cast<unsigned char>(value));
+            return;
+        }
+        const unsigned width = value <= 0xff ? 1 : value <= 0xffff ? 2 : 4;
+        frame.push_back(width == 1 ? 0x18 : width == 2 ? 0x19 : 0x1a);
+        for (unsigned i = width; i > 0; --i)
+            frame.push_back(static_cast<unsigned char>(value >> (8 * (i - 1))));
+    };
+    append_unsigned(0x300002c1);
+    append_unsigned(keymint_->os_version);
+    append_unsigned(0x300002c2);
+    append_unsigned(keymint_->os_patchlevel);
+    append_unsigned(0x300002ce);
+    append_unsigned(keymint_->vendor_patchlevel);
+    return frame;
 }
 
 VerifiedVbmetaFd::VerifiedVbmetaFd(VerifiedVbmetaCohort cohort,
@@ -232,7 +329,7 @@ VerifiedVbmetaFd verify_vbmeta_cohort_fd(int fd, uint64_t capacity, const Vbmeta
 #ifdef UKE_COHORT_VBMETA_CLI
 // Inspection only; supplied CLI pins/context are ephemeral fixtures.
 int main(int argc, char** argv) {
-    if (argc != 16) return 2;
+    if (argc != 16 && argc != 17) return 2;
     try {
         auto number = [](const char* input) {
             std::string_view value(input);
@@ -249,12 +346,24 @@ int main(int argc, char** argv) {
             {number(argv[10]), number(argv[11])}, {number(argv[12]), number(argv[13])}, {number(argv[14]), number(argv[15])}};
         const auto bytes = uke::protected_boot::read_cohort_metadata_file(argv[1], 65536);
         const auto result = uke::protected_boot::verify_vbmeta_cohort_bytes(bytes, trust, expected, observed);
-        const nlohmann::json report{{"avb_signature_verified", true}, {"cohort_signature_verified", true},
+        nlohmann::json report{{"avb_signature_verified", true}, {"cohort_signature_verified", true},
             {"manifest_schema_valid", true}, {"exact_geometry_selected", true}, {"both_slot_limits_checked", true},
             {"boot_hash_descriptors_bound", true}, {"vbmeta_sha256", result.vbmeta_sha256()},
             {"signed_rollback_index", result.signed_rollback_index()}, {"boot_payloads_verified", false},
             {"rollback_state_verified", false}, {"physical_identity_verified", false},
             {"hardware_trust_qualified", false}, {"role_admitted", false}, {"storage_or_key_release_executed", false}};
+        if (const auto& version = result.keymint_version_binding()) {
+            report["keymint_version_binding"] = {{"os_version", version->os_version},
+                {"os_patchlevel", version->os_patchlevel}, {"vendor_patchlevel", version->vendor_patchlevel}};
+            if (const auto& boot = version->abl_boot) {
+                report["abl_boot_version"] = {{"os_version", boot->os_version},
+                    {"security_patch", boot->security_patch}};
+            }
+        }
+        if (argc == 17) {
+            report["keymint_configure_frame"] = result.prepare_keymint_configure(argv[16]);
+            report["keymint_configure_sent"] = false;
+        }
         std::cout << report.dump() << '\n';
         return 0;
     } catch (const std::exception&) {

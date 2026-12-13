@@ -23,4 +23,19 @@ public:
 // command, privileged NULL credential, TA loader, Startup, Clear or NV write.
 // Caller owns physical-board admission and the process deadline.
 Information inspect_owned_provider(int provider_fd, const char*& phase);
+
+struct KeymasterVersion {
+    std::uint32_t hal_major, hal_minor, app_major, app_minor;
+};
+
+// The fitted OTA names keymaster64. Request its fixed version through the
+// named object path using ordinary credentials and no firmware input.
+KeymasterVersion inspect_keymaster_owned_provider(int provider_fd, const char*& phase);
+
+struct KeymasterStorageResult {
+    std::uint32_t long_term_bytes, ephemeral_bytes;
+};
+
+// Exercise a new disposable storage key and an anonymous private disk record.
+KeymasterStorageResult exercise_keymaster_storage(int provider_fd, const char*& phase);
 }

@@ -85,11 +85,31 @@ int select_provider() {
         return selected;
     } catch (...) { if (selected >= 0) close(selected); throw; }
 }
-nlohmann::json inspect(const char*& phase) {
+nlohmann::json inspect(const char*& phase, std::string_view mode) {
     phase = "physical-owner";
     auto physical = open_physical_boot_devices();
     phase = "qtee-provider-selection";
     Fd provider(select_provider());
+    if (mode == "--keymaster-storage") {
+        const auto storage = qtee_tpm::exercise_keymaster_storage(provider.transfer(), phase);
+        phase = "physical-owner-after";
+        physical.revalidate();
+        return {{"schema_version", 1}, {"physical_ufs_topology_verified", true},
+            {"qtee_provider_verified", true}, {"application", "keymaster64"},
+            {"disposable_storage_key_generation", true}, {"record_flushed_and_read", true},
+            {"long_term_bytes", storage.long_term_bytes}, {"ephemeral_bytes", storage.ephemeral_bytes},
+            {"altered_blob_refused", true}, {"objects_released", true}};
+    }
+    if (mode == "--keymaster-version") {
+        const auto version = qtee_tpm::inspect_keymaster_owned_provider(provider.transfer(), phase);
+        phase = "physical-owner-after";
+        physical.revalidate();
+        return {{"schema_version", 1}, {"physical_ufs_topology_verified", true},
+            {"qtee_provider_verified", true}, {"application", "keymaster64"},
+            {"hal_major", version.hal_major}, {"hal_minor", version.hal_minor},
+            {"app_major", version.app_major}, {"app_minor", version.app_minor},
+            {"fixed_version_queries", 1}, {"objects_released", true}};
+    }
     const auto information = qtee_tpm::inspect_owned_provider(provider.transfer(), phase);
     phase = "physical-owner-after";
     physical.revalidate();
@@ -107,7 +127,11 @@ nlohmann::json inspect(const char*& phase) {
 }
 }
 int main(int argc, char** argv) {
-    if (argc != 2 || std::string_view(argv[1]) != "--inspect") return 2;
+    if (argc != 2) return 2;
+    const std::string_view mode(argv[1]);
+    const bool keymaster = mode == "--keymaster-version" || mode == "--keymaster-storage";
+    if (!keymaster && mode != "--inspect") return 2;
+    const char* rejection = keymaster ? "UKE_QTEE_KEYMASTER_PROBE_REJECTED" : "UKE_QTEE_TPM_PROBE_REJECTED";
     const char* phase = "root-required";
     try {
         if (geteuid() != 0) reject();
@@ -118,7 +142,7 @@ int main(int argc, char** argv) {
         if (sigaction(SIGALRM, &action, nullptr)) reject();
         alarm(5);
         const auto initial = descriptors();
-        auto report = inspect(phase);
+        auto report = inspect(phase, mode);
         phase = "owned-handle-release";
         if (descriptors() != initial) reject();
         struct rusage usage{};
@@ -127,19 +151,19 @@ int main(int argc, char** argv) {
         report["owned_handles_released"] = true;
         report["peak_rss_kib"] = usage.ru_maxrss;
         std::cout << report.dump() << '\n';
-        return report.at("reported_tpm_type") == "none" ? 77 : 0;
+        return !keymaster && report.at("reported_tpm_type") == "none" ? 77 : 0;
     } catch (const qtee_tpm::RemoteRefusal& error) {
         alarm(0);
-        std::cerr << "UKE_QTEE_TPM_PROBE_REJECTED stage=" << phase << " remote=" << error.result << '\n';
+        std::cerr << rejection << " stage=" << phase << " remote=" << error.result << '\n';
         // This says only that service lookup was refused, not that firmware
         // lacks a TPM. Credentials and service admission may differ by model.
         return std::string_view(phase) == "qtee-tpm-service-open" ? 77 : 1;
     } catch (const std::system_error& error) {
         alarm(0);
-        std::cerr << "UKE_QTEE_TPM_PROBE_REJECTED stage=" << phase << " errno=" << error.code().value() << '\n';
+        std::cerr << rejection << " stage=" << phase << " errno=" << error.code().value() << '\n';
         return 1;
     } catch (const std::exception&) {
         alarm(0);
-        std::cerr << "UKE_QTEE_TPM_PROBE_REJECTED stage=" << phase << '\n'; return 1;
+        std::cerr << rejection << " stage=" << phase << '\n'; return 1;
     }
 }

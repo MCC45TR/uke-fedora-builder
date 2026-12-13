@@ -5,7 +5,7 @@
 uke_super_reject() { printf 'UKE_PHYSICAL_SUPER_REJECTED: %s\n' "$*" >&2; exit 1; }
 
 uke_open_physical_super() {
-    local compatible=/sys/firmware/devicetree/base/compatible bytes metadata key value count=0
+    local compatible=/sys/firmware/devicetree/base/compatible bytes metadata metadata_lines key value count=0
     local selected='' node='' parent driver major minor sectors partition link
     local -A event=()
     [[ $(id -u) == 0 ]] || uke_super_reject 'root is required'
@@ -20,7 +20,9 @@ uke_open_physical_super() {
     # Udev's last-writer-wins name link does not establish uniqueness.
     for metadata in /sys/class/block/*/uevent; do
         [[ -r $metadata ]] || continue
-        if grep -Fxq PARTNAME=super "$metadata"; then
+        metadata_lines=$(< "$metadata") || continue
+        # Pad both ends so the first and last records use the same exact match.
+        if [[ $'\n'$metadata_lines$'\n' == *$'\nPARTNAME=super\n'* ]]; then
             count=$((count+1))
             selected=${metadata%/uevent}
         fi

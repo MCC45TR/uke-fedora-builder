@@ -96,5 +96,42 @@ those authority checks as false. It must never authorize key release or be
 renamed to the missing admission policy. A native test result is not tablet
 boot or secure-boot acceptance.
 
+## KeyMint version properties
+
+The signed outer VBMeta can carry three version properties alongside the
+existing cohort descriptors. Include the complete set of
+`com.android.build.system.os_version`, `com.android.build.system.security_patch`
+and `com.android.build.vendor.security_patch` for a KeyMint-capable release.
+Existing VBMeta images without these properties still validate.
+
+The verifier rejects a partial set, duplicate properties, malformed versions
+and invalid Gregorian dates after verifying the pinned outer signature. It
+converts the OS version to the packed major/minor/patch value, the OS patch
+date to `YYYYMM`, and the vendor patch date to `YYYYMMDD`. The physical
+cohort inspector retains the typed values with the inspected image. The
+protected boot policy still has to identify that image as the running,
+firmware-authenticated cohort before a KeyMint configuration request.
+[AOSP version binding](https://source.android.com/docs/security/features/keystore/version-binding)
+
+On the protected Fedora profile, include
+`com.android.build.boot.os_version` and
+`com.android.build.boot.security_patch` in the same signed outer VBMeta.
+Both fitted Uke ABL binaries contain these property names. The linked
+Qualcomm source in the OEM trust investigation reads them for the boot-state
+version and security level. The validator accepts the boot properties as a
+pair and requires them to describe the same Fedora release and patch date
+as the `system` properties. The typed result retains the ABL bit-field
+values and the KeyMint decimal values for their respective consumers.
+Existing signed inputs with just the three KeyMint fields still pass and
+have no paired ABL version result. A production key-release policy must
+require the paired result and verify the boot identity independently.
+See the [OEM trust investigation](OEM-TRUST-INVESTIGATION.md).
+
+[COPR 11374205][paired-version-build] passed on Rawhide AArch64 with two
+paired-format fixtures and nine refusals. The signed result also retained
+the 35 existing VBMeta and ten KeyMint version-property refusals. This
+fixture did not enroll a key or configure KeyMint on a device.
+
 [callback]: https://json.nlohmann.me/api/basic_json/parser_callback_t/
 [native-build]: https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-test/build/11328876/
+[paired-version-build]: https://copr.fedorainfracloud.org/coprs/build/11374205/
