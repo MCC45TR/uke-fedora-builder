@@ -5,6 +5,11 @@ set -Eeuo pipefail
 bundle=$1 image=$2 kernel=$3 output=$4
 codec=$bundle/boot-image
 receipt=$bundle/super-profiles.json
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+# shellcheck source=fastboot-singleboot-layout.sh
+# shellcheck disable=SC1091
+source "$here/fastboot-singleboot-layout.sh"
+fastboot_signed_super_format "$receipt" >/dev/null
 release=$(jq -er .kernel_release "$kernel")
 image_sha=$(sha256sum "$image" | cut -d ' ' -f1)
 jq -e --arg release "$release" --arg image "$image_sha" '

@@ -27,11 +27,15 @@ if [[ $# == 4 ]];then
  jq -e '.liblp_three_slot_readback and .independent_aosp_decode and .both_logical_payloads_byte_matched and
   .rescue_full_capacity and .layout.phase=="seed" and
   (.super_sparse_sha256|test("^[a-f0-9]{64}$")) and
-  (.rescue_raw_sha256|test("^[a-f0-9]{64}$"))' "$4" >/dev/null || fail 'missing native seed expansion/readback proof'
+  (.rescue_raw_sha256|test("^[a-f0-9]{64}$")) and
+  (if .layout.schema_version==4 then .all_logical_payloads_byte_matched and
+    .esp_fat32_readback_verified and (.esp_raw_sha256|test("^[a-f0-9]{64}$")) else true end)' "$4" >/dev/null ||
+  fail 'missing native seed expansion/readback proof'
  # shellcheck source=../src/image/fastboot-singleboot-layout.sh
  # shellcheck disable=SC1091
  source "$source_dir/fastboot-singleboot-layout.sh"
- layout=$(fastboot_super_layout "$(jq -er .layout.super_bytes "$4")" seed)
+ format=$(fastboot_super_format "$(jq -er .layout.schema_version "$4")")
+ layout=$(fastboot_super_layout "$(jq -er .layout.super_bytes "$4")" seed "$format")
  [[ $(jq -Sc .layout "$4") == "$(jq -Sc . <<< "$layout")" ]] || fail 'expanded rescue layout differs from the exact seed policy'
  expected_hash=$(jq -er .rescue_raw_sha256 "$4")
  expected_bytes=$(jq -er '.layout.partitions[]|select(.role=="fedora-live-rescue")|.bytes' "$4")

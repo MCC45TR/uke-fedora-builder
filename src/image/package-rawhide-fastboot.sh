@@ -6,6 +6,9 @@ umask 077
 [[ ( $# == 8 || $# == 9 ) && -d $1 && -d $2 && ! -e $3 && ! -L $3 ]]
 desktop=$(realpath "$1") components=$(realpath "$2") output=$(realpath -m "$3")
 repo=$(cd -- "$(dirname -- "$0")/../.." && pwd)
+# shellcheck source=fastboot-singleboot-layout.sh
+# shellcheck disable=SC1091
+source "$repo/src/image/fastboot-singleboot-layout.sh"
 release=$4 evr=$5 source=$6 channel=$7 desktop_profile=$8
 test_key=${9:-}
 [[ $# == 8 || -f $test_key ]]
@@ -68,10 +71,22 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
         .kernel_profile==$k.kernel_profile and .kernel_family==$k.kernel_family and .kernel_repository==$k.kernel_repository and
         .kernel_key_fingerprint==$k.kernel_key_fingerprint and .kernel_rpm_signature==$k.kernel_rpm_signature)
 ' "$desktop_manifest" >/dev/null
-jq -e '
+super_format=$(fastboot_signed_super_format "$boots/super-profiles.json")
+super_bytes=4294967296
+super_size='4 GiB'
+super_roles='The super seed grows in place, allocating about 80% to linux_swap and 20% to FEDORA_RESCUE.'
+if [[ $super_format == esp ]]; then
+    super_bytes=$(fastboot_esp_seed_bytes)
+    super_size='6.25 GiB'
+    super_roles='The super seed grows in place. The 768 MiB FAT32 FEDORA_ESP volume comes from the Live Rescue allocation. Boot firmware must expose this logical volume to use it.'
+fi
+super_layout=$(fastboot_super_layout "$super_bytes" seed "$super_format")
+[[ $(jq -Sc . "$seed/super-layout.json") == "$(jq -Sc . <<< "$super_layout")" ]]
+jq -e --argjson layout "$super_layout" '
     .liblp_three_slot_readback and .independent_aosp_decode and .both_logical_payloads_byte_matched and
-    .layout.super_bytes==4294967296 and .layout.phase=="seed" and (.layout.partition_table_changes|not) and
-    [.layout.partitions[] | [.name,.label,.percentage]]==[["system_a","linux_swap",80],["system_b","FEDORA_RESCUE",20]]
+    .layout==$layout and (if $layout.schema_version==4 then .all_logical_payloads_byte_matched and
+        .esp_fat32_readback_verified and (.esp_raw_sha256|test("^[a-f0-9]{64}$"))
+        else true end)
 ' "$seed/super-composition.json" >/dev/null
 jq -e --slurpfile super "$seed/super-composition.json" '
     .seed_super_sparse_sha256==$super[0].super_sparse_sha256 and .rescue_raw_sha256==$super[0].rescue_raw_sha256 and
@@ -209,7 +224,7 @@ if [[ $shared_input == true ]]; then files+=(provision-capture.img provision-wri
 for file in "${files[@]}"; do
     stored=$(stat -Lc %s "$work/$file")
     case $file in
-        super.img) expanded=4294967296;;
+        super.img) expanded=$super_bytes;;
         userdata.img) expanded=8589934592;;
         linux_boot.img|esp.img) expanded=536870912;;
         *) expanded=$stored;;
@@ -331,10 +346,9 @@ Direct fastboot update writes super, userdata, and the active slot's DTBO and bo
 It preserves partition sizes, the other slot's boot and DTBO, vendor_boot,
 vbmeta, and the device firmware.
 
-On first boot Fedora grows EXT4 to the detected userdata size. The 4 GiB
-super seed grows in place to the detected super size, allocating about 80%
-to linux_swap and 20% to FEDORA_RESCUE. Xiaomi Pad 7 physical boot
-still needs testing.
+On first boot Fedora grows EXT4 to the detected userdata size.
+$super_roles
+Xiaomi Pad 7 physical boot still needs testing.
 The live rescue root is in super. Extract rescue-boot.img separately for a
 temporary boot on a bootloader that supports fastboot boot, after ordinary
 Fedora setup has created the administrator.
