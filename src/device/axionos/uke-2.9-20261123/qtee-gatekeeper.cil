@@ -1,0 +1,4 @@
+; SPDX-License-Identifier: MIT
+(allow vendor_hal_gatekeeper_qti vendor_sysfs_uke_tee (dir (getattr open read search)))
+(allow vendor_hal_gatekeeper_qti vendor_sysfs_uke_tee (lnk_file (getattr read)))
+(allow vendor_hal_gatekeeper_qti vendor_sysfs_uke_tee (file (getattr open read)))

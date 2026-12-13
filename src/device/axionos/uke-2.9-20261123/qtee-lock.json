@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "ota": "axion-2.9-NOESIS-20261123-OFFICIAL-VANILLA-uke.zip",
+  "ota_sha256": "b7653e7ae9782ddf0c4d9c57782e0820fdbc60102d82d1e4c900e25924e8971b",
+  "transport_version": "0.4.0",
+  "transport_rpm_sha256": "eb91c5fa5de163b739f2caa0284914e6a89bdae10d239e9ed22edbdc64cf9ffd",
+  "vendor_files": {
+    "bin/qseecomd": "e3d5f7810a2608c9bd991f10ba14b572bd8d1ee1b97d4d271ac7e0e4eb21e9f0",
+    "etc/init/qseecomd.rc": "09a1eaa5077f1ab8833676d2fc352cd9730b763da9823caba8c882a3a1d05baa",
+    "etc/init/android.hardware.security.keymint-service-qti.rc": "b9e599d625b4fe6573c02939dbebb1b4114762e56e898254632884d9f303b48f",
+    "etc/init/android.hardware.gatekeeper-service-qti.rc": "6adc5db1c1636667d4aa4005ce0155eaea19ecc7d21fc250341ac7a4f6be8ab8",
+    "bin/hw/android.hardware.security.keymint-service-qti": "28435ee7b70c30db6b6bcc6c2726ee8430ffd09d05389bf027e061150976f8f1",
+    "bin/hw/android.hardware.gatekeeper-service-qti": "61b2d6643ede5a859d6798ffd344b1f1ee8314757f113cd518a7bd550383b6af",
+    "lib64/libkeymasterdeviceutils.so": "5e7a41ff0b6d5f81bbc6c65ac22a66a24dede61342f8e3ca19fc216b7cd1c1fa",
+    "lib64/libqtikeymint.so": "0bb2b6a3cf98a980f11e3b735b387b6d31f0561bc27a0080f0a31d455de04b60",
+    "lib64/hw/libqtigatekeeper.so": "eebf4413e68fdf7e66df0b3c8bdb71e802e405ac46722528621be659094c0658",
+    "lib64/android.hardware.keymaster@4.1.so": "c4a7c23cc9e4a24be121032806117659b3f058e4762451e7aa9f8bb509ace236",
+    "lib64/libminkdescriptor.so": "afb2f9a5b5742c79ed3ff21afca071dfb83b8273d5aa7601563bd39f89948ec1",
+    "lib64/libQSEEComAPI.so": "604a84bab08798506d66c716d86e7857f3ea452225399ada4906a8d73d544d90"
+  },
+  "listener_files": {
+    "librpmb.so": "82c6f321590d18b4232112a9ef07cb99f606c16ec2eaba413c8616d82d10c77b",
+    "libssd.so": "667b6ec360b6a14538a231379966726ea6b1e4c2a209d808aa4a0d509679b253",
+    "libgpt.so": "4607116b911f7ca77be079da75e453bf786d2f165e52b97e09b6ea94f36f87a8",
+    "libdrmtime.so": "cbacdc2024f48a296be91c70e38fa207017a64767fe44d32626315838f94a424",
+    "libdrmfs.so": "bd5137ada6960540c7a0e627e3acc454da8ff93ef9c0b268f9c87801357ca997",
+    "libGPreqcancel.so": "2076547b53d049f4fe7a04bccf76bdd282911652b7263dfc90148f6225eb78b8",
+    "libGPreqcancel_svc.so": "34db75b64f513ca0c34428c0abee6d583c1c68111cfeeee0c120055d04c0817f",
+    "libops.so": "99910663d0055782338d3426dad2424518fe4b06a6136d49295c634bda0201b3",
+    "libspl.so": "929b1c1c4c2e0914c479e1a901299e5f73fda62f483ad529c1849074f4ec4875",
+    "libqisl.so": "52eed4da8f8b5c47f23b42d49b6d031d084dec22dc1858762bbe7a22f66f1122"
+  }
+}

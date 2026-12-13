@@ -1,0 +1,25 @@
+--- a/init/Android.bp
++++ b/init/Android.bp
+@@ -134 +134 @@
+-        "-DSPOOF_SAFETYNET=1",
++        "-DSPOOF_SAFETYNET=0",
+@@ -453 +453 @@
+-        "-DSPOOF_SAFETYNET=1",
++        "-DSPOOF_SAFETYNET=0",
+@@ -750,0 +751,6 @@
++}
++
++gen_notice {
++    name: "uke_axion_init_notice",
++    for: ["init_second_stage"],
++    stem: "NOTICE.axion-init",
+--- a/init/property_service.cpp
++++ b/init/property_service.cpp
+@@ -405 +405 @@
+-            bool can_override_vbmeta = name == "ro.boot.vbmeta.digest" &&
++            bool can_override_vbmeta = SPOOF_SAFETYNET && name == "ro.boot.vbmeta.digest" &&
+@@ -1656 +1656,3 @@
+-            LoadVbMetaOverrides();
++            if (SPOOF_SAFETYNET) {
++                LoadVbMetaOverrides();
++            }

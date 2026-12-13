@@ -110,6 +110,7 @@ root_uuid=$(jq -er '
 ' "$desktop_manifest")
 public_fastboot_verify_root "$work/userdata.raw" "$root_uuid"
 shared_input=false
+readback_gms=false
 if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L $components/shared-boot ]]; then
     [[ -n $root_uuid && -d $components/shared-boot && ! -L $components/shared-boot ]]
     if ! debugfs -R "stat /usr/lib/modules/$release/uke-boot-selector" "$work/userdata.raw" |
@@ -137,6 +138,8 @@ if [[ -v UKE_SHARED_FASTBOOT_RECEIPT_SHA256 || -e $components/shared-boot || -L 
         "${UKE_SHARED_FASTBOOT_RECEIPT_SHA256:?Missing independent Android boot receipt digest}" "$release" "$work/vmlinuz" \
         "$boots/shared-kernel-manifest.json" "$work"
     shared_input=true
+    shared_profile=$(jq -er '.profile_id // "legacy"' "$work/shared-android-cohort.json")
+    if [[ $shared_profile == axionos-2.9-20261208-gms-uke ]]; then readback_gms=true; fi
     (
         cd "$provision"
         sha256sum provision-{capture,write}.{img,json} | cmp - SHA256SUMS
@@ -184,7 +187,6 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 unlink "$work/userdata.raw"
-unlink "$work/vmlinuz"
 boot_avb=false
 if [[ -n $test_key ]]; then
     bash "$repo/src/image/sign-fastboot-boot.sh" "$boots/boot.img" "$boot_source_sha" "$work/boot.img" "$test_key"
@@ -396,5 +398,10 @@ done
 printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${installer_files[@]}" |
     LC_ALL=C sort > "$work/expected-entries"
 unzip -Z -1 "$output/$archive" | LC_ALL=C sort | cmp - "$work/expected-entries"
+if [[ $readback_gms == true ]]; then
+    bash "$repo/src/image/verify-shared-fastboot-zip.sh" "$output/$archive" "$work/vmlinuz" \
+        "$boots/shared-kernel-manifest.json" "$UKE_SHARED_FASTBOOT_RECEIPT_SHA256" \
+        "$(jq -er .root_sparse_sha256 "$desktop_manifest")" "$(stat -Lc %s "$work/userdata.img")"
+fi
 cp "$work/"{manifest.json,README.txt} "$output/"
 (cd "$output"; sha256sum "$archive" README.txt manifest.json > SHA256SUMS)

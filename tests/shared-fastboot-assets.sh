@@ -23,6 +23,7 @@ if bash "$state_writer" "${ids[@]}" "${ids[3]}" "$epoch" >/dev/null 2>&1; then e
 
 truncate -s 4096 "$work/vmlinuz"
 printf 'fixture kernel' | dd of="$work/vmlinuz" conv=notrunc status=none
+printf 'ARM\144' | dd of="$work/vmlinuz" bs=1 seek=56 conv=notrunc status=none
 truncate -s 100663296 "$input/boot.img"
 printf 'ANDROID!\x00\x10\x00\x00\x00\x00\x00\x00\xa8\x01\x00\x22\x30\x06\x00\x00' |
     dd of="$input/boot.img" conv=notrunc status=none

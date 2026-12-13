@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "ota_sha256": "b7653e7ae9782ddf0c4d9c57782e0820fdbc60102d82d1e4c900e25924e8971b",
+  "admitted_zap_package": "uke-local-gpu-firmware-3.0.304.0-1.local.fc46",
+  "files": [
+    {
+      "source": "vendor/firmware/gen71100_gmu.bin",
+      "target": "qcom/gen71100_gmu.bin",
+      "bytes": 80680,
+      "sha256": "435c7bac9a328b8a100df930b84b65b4d579e42be44785d0e60e3729291bb864"
+    },
+    {
+      "source": "vendor/firmware/gen71100_sqe.fw",
+      "target": "qcom/gen71100_sqe.fw",
+      "bytes": 66036,
+      "sha256": "b6df660d109504dbea5a266910b037a33d893a11c6de52f524a5fd112008c401"
+    },
+    {
+      "source": "admitted-zap",
+      "target": "qcom/gen71100_zap.mbn",
+      "bytes": 12088,
+      "sha256": "ac0165a5e2bb5735746d5c19ce71a964cdf99c7b36dedeb300db7496779e09b3"
+    },
+    {
+      "source": "odm/firmware/novatek_nt36532_o82_fw_csot.bin",
+      "target": "qcom/uke/touch/csot/normal.bin",
+      "bytes": 245760,
+      "sha256": "a4f949fb89c7eaad9da85a5885cd2dcc1fffbf08bc1e7ffe9f0bb97c1769b310"
+    },
+    {
+      "source": "odm/firmware/novatek_nt36532_o82_fw_tm.bin",
+      "target": "qcom/uke/touch/tm/normal.bin",
+      "bytes": 245760,
+      "sha256": "12ce2693b965a35e3469984fd95afebb4c0a740ca908159b0a5e6bdad5968619"
+    }
+  ]
+}
