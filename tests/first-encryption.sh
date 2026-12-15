@@ -46,4 +46,42 @@ test -L "$root/etc/systemd/system/plasma-setup.service.wants/uke-first-encryptio
 dest=$root/usr/share/plasma/packages/org.uke.plasmasetup.encryption
 jq -e '.KPackageStructure=="KDE/PlasmaSetup" and ."X-KDE-Weight">20 and ."X-KDE-Weight"<200' "$dest/metadata.json" >/dev/null
 cmp "$dest/contents/ui/main.qml" "$here/src/public/plasma-encryption/contents/ui/main.qml"
-echo 'First setup image eligibility and refusal tests passed'
+guard=$root/usr/libexec/uke-control-qt/first-setup-ready
+test -x "$guard"
+cmp "$guard" "$here/src/public/plasma-encryption/check-ready"
+grep -Fxq 'ExecCondition=/usr/libexec/uke-control-qt/first-setup-ready' \
+    "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
+
+# Run the real status and version checks against an isolated setup fixture.
+sed -e 's|/dev/uke-hwkm-luks|/dev/null|g' \
+    -e 's|/sys/class/power_supply/qcom-battmgr-usb/online|$base/online|g' \
+    -e 's|/sys/class/power_supply/qcom-battmgr-bat/capacity|$base/capacity|g' \
+    -e 's|/usr/libexec/senemos-uke/|$root/usr/libexec/senemos-uke/|g' \
+    -e 's|/etc/plasma-setup-done|$root/etc/plasma-setup-done|g' \
+    -e 's|/dev/mapper/uke-root|$root/already-open|g' "$guard" > "$base/guard"
+export base root release
+ukectl() { [[ $* == 'update status --json' ]] && cat "$base/state"; }
+findmnt() { echo ext4; }
+uname() { echo "$release"; }
+export -f ukectl findmnt uname
+echo 1 > "$base/online"
+echo 80 > "$base/capacity"
+jq -n --arg v "$release" '{complete:true,issues:[],pending_slot_switch:false,
+   running_kernel:$v,current_slot:"b",next_boot_slot:"b",
+   kernel_approval:{running_kernel_approved:true,accepted_kernel_verified:true,accepted_slot:"b",accepted_kernel:$v},
+   slots:[{slot:"a",bootable:true,kernel_release:$v},{slot:"b",bootable:true,kernel_release:$v}]}' >"$base/good"
+cp "$base/good" "$base/state"
+bash "$base/guard"
+for change in '.slots[0].kernel_release="7.3.8-36-unstable"' '.slots[0].bootable=false' \
+              '.pending_slot_switch=true' '.kernel_approval.accepted_kernel_verified=false' \
+              '.slots[1].slot="a"' '.issues=["error"]'; do
+    jq "$change" "$base/good" >"$base/state"
+    if bash "$base/guard"; then exit 1; fi
+done
+cp "$base/good" "$base/state"
+echo 79 > "$base/capacity"
+if bash "$base/guard"; then exit 1; fi
+echo 80 > "$base/capacity"
+echo 0 > "$base/online"
+if bash "$base/guard"; then exit 1; fi
+echo 'First setup image, slot compatibility, power and refusal tests passed'

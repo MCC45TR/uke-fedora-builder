@@ -32,8 +32,8 @@ PlasmaSetupComponents.SetupModule {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: page.trLocale
-                ? "Kurulum bitince tablet yeniden başlar ve Linux bölümünü şifreler. Şarj en az %80 olmalı. İşlem bitene kadar güç kablosunu çıkarmayın."
-                : "After setup, the tablet restarts to encrypt the Linux partition. Charge to at least 80% and keep external power connected until it finishes."
+                ? "Şifreleme için her iki açılış yuvasında uyumlu çekirdek, en az %80 şarj ve harici güç gerekir. Kurulumdan sonra tablet yeniden başlar. İşlem bitene kadar kabloyu çıkarmayın."
+                : "Encryption requires compatible kernels in both boot slots, at least 80% battery and external power. The tablet restarts after setup. Keep power connected until it finishes."
         }
         Controls.Label {
             Layout.fillWidth: true
@@ -71,7 +71,7 @@ PlasmaSetupComponents.SetupModule {
             Layout.fillWidth: true
             visible: false
             wrapMode: Text.WordWrap
-            text: page.trLocale ? "İstek kabul edilmedi. Parolanızı kontrol edin veya sonra Uke Control üzerinden yeniden deneyin." : "Request declined. Check the password or try again later in Uke Control."
+            text: page.trLocale ? "Linux hâlâ şifresiz. Parolayı ve yukarıdaki şartları kontrol edin. İki yuva da uyumlu olduğunda Uke Control → Depolama bölümünden tekrar deneyebilirsiniz." : "Linux is still unencrypted. Check the password and the requirements above. You can retry in Uke Control → Storage once both slots are compatible."
         }
         Controls.Label {
             Layout.fillWidth: true

@@ -1,0 +1,27 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: MIT
+# Refuse an enrollment before acknowledging it. The signed root-setup still
+# performs its own checks after the account exists and before shutdown.
+set -euo pipefail
+exec </dev/null
+export LC_ALL=C
+[[ ! -e /etc/plasma-setup-done && ! -e /dev/mapper/uke-root &&
+   -c /dev/uke-hwkm-luks && $(findmnt -nro FSTYPE /) == ext4 ]]
+[[ $(</sys/class/power_supply/qcom-battmgr-usb/online) == 1 &&
+   $(</sys/class/power_supply/qcom-battmgr-bat/capacity) -ge 80 ]]
+status=$(ukectl update status --json)
+versions=$(jq -er --arg r "$(uname -r)" '
+    select(.complete == true and .issues == [] and .pending_slot_switch == false and
+           .kernel_approval.running_kernel_approved == true and
+           .kernel_approval.accepted_kernel_verified == true and
+           .current_slot == .next_boot_slot and .current_slot == .kernel_approval.accepted_slot and
+           .kernel_approval.accepted_kernel == $r and .running_kernel == $r and
+           ([.slots[].slot] | sort) == ["a","b"] and
+           all(.slots[]; .bootable == true and (.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+(-unstable)?$")))) |
+    .slots[].kernel_release' <<< "$status")
+while IFS= read -r version; do
+    for file in root-setup root-convert root-shutdown root-policy uke-hwkm-luks; do
+        path=/usr/libexec/senemos-uke/$version/$file
+        [[ -f $path && ! -L $path && -x $path ]]
+    done
+done <<< "$versions"

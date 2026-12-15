@@ -37,6 +37,9 @@ public_first_encryption() {
     local dropin=$root/etc/systemd/system/uke-first-encryption@.service.d
     install -d -m755 "$dropin" || return
     [[ ! -e $dropin/10-setup.conf && ! -L $dropin/10-setup.conf ]] || return 1
-    printf '[Service]\nSuccessExitStatus=75\n' > "$dropin/10-setup.conf" || return
+    local guard=$root/usr/libexec/uke-control-qt/first-setup-ready
+    [[ ! -e $guard && ! -L $guard && ! -L $root/usr/libexec && ! -L $root/usr/libexec/uke-control-qt ]] || return 1
+    install -m755 "$dir/check-ready" "$guard" || return
+    printf '[Service]\nExecCondition=/usr/libexec/uke-control-qt/first-setup-ready\nSuccessExitStatus=75\n' > "$dropin/10-setup.conf" || return
     install -m644 /dev/null "$root/etc/uke-first-encryption"
 }
