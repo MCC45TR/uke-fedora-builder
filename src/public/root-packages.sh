@@ -31,6 +31,14 @@ public_root_packages() {
         done
         selection=("${individual[@]}" uke-core-meta)
     fi
+    if [[ $channel == dev ]]; then
+        selection+=(uke-fidelityfx)
+        case $desktop in
+            kde|plasma-mobile|nextkde) selection+=(uke-plasma-keyboard-rs uke-plasma-camera);;
+            gnome) selection+=(uke-gnome-meta uke-plasma-camera);;
+        esac
+        [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)
+    fi
     if [[ $desktop == plasma-mobile ]]; then
         local mobile_profile mobile_selection
         mobile_profile=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../../configs/images" && pwd)/plasma-mobile-rawhide.json
@@ -64,7 +72,7 @@ public_root_exclusions() {
     case $profile in normal|unstable|el2-require) ;; *) return 1;; esac
     local excluded='kernel,kernel-core,kernel-modules*,*-debuginfo,*-debugsource,uke-local-touch-data,uke-video-firmware-local'
     excluded+=',uke-libaccounts-glib,uke-libaccounts-glib-*'
-    [[ $profile == unstable ]] || excluded+=',senemos-uke-linux-kernel-mainline-unstable*'
+    [[ $profile == unstable ]] || excluded+=',senemos-uke-linux-kernel-mainline-dev*'
     if [[ $profile != el2-require ]]; then
         excluded+=',senemos-uke-linux-kernel-mainline-kvm*'
     fi

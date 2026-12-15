@@ -54,3 +54,12 @@ grep -Fq 'Plasma Keyboard is missing' "$work/refusal"
 [[ ! -e $work/missing/etc/tmpfiles.d ]]
 refuse /
 printf 'First-setup keyboard is scoped to the volatile setup home and preserves existing settings.\n'
+
+root=$work/dev
+fixture "$root"
+if public_plasma_setup_keyboard "$root" dev; then exit 1; fi
+cp "$root/usr/bin/plasma-keyboard" "$root/usr/bin/uke-plasma-keyboard-rs"
+touch "$root/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop"
+public_plasma_setup_keyboard "$root" dev
+systemd-tmpfiles --root="$root" --create --prefix=/run/plasma-setup
+grep -Fx 'InputMethod=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop' "$root/run/plasma-setup/.config/kwinrc"

@@ -43,7 +43,7 @@ cohort_identity() {
        (($k.kernel_release | rtrimstr("-unstable")) as $abi |
         $k.kernel_profile == "unstable" and $r.channel == "dev" and
         $r.fedora_release == "rawhide" and
-        $k.kernel_family == "senemos-uke-linux-kernel-mainline-unstable" and
+        $k.kernel_family == "senemos-uke-linux-kernel-mainline-dev" and
         ($k.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-unstable$")) and
         ($k.rpm_version_release == $abi or
          (($k.rpm_version_release | startswith($abi + ".")) and

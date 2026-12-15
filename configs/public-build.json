@@ -18,7 +18,7 @@
       "unstable": {
         "ref": "c7adc996350e3692b4492ab007cad63070dde6c2",
         "default_version": "7.3.3",
-        "family": "senemos-uke-linux-kernel-mainline-unstable",
+        "family": "senemos-uke-linux-kernel-mainline-dev",
         "repository_only": true
       },
       "el2-require": {
@@ -39,8 +39,8 @@
       "fingerprint": "30DFB81A724CE0762F9DF77F844A293E5068FAFE"
     },
     "dev": {
-      "project": "uke-linux-unstable",
-      "fingerprint": "2204A661EA630A5303500085538797E72A3E4ECA"
+      "project": "uke-dev",
+      "fingerprint": "F16290E5387AE26B559583FB3CD338352EBB7B4A"
     }
   },
   "boot": {

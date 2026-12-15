@@ -65,7 +65,7 @@ for profile in normal unstable el2-require; do
     [[ ,$excluded, == *,uke-libaccounts-glib,uke-libaccounts-glib-\*,* ]]
     IFS=, read -r -a patterns <<< "$excluded"
     for component in '' -core -modules -dtbs -boot -singleboot; do
-        for family in senemos-uke-linux-kernel-mainline senemos-uke-linux-kernel-mainline-unstable senemos-uke-linux-kernel-mainline-kvm; do
+        for family in senemos-uke-linux-kernel-mainline senemos-uke-linux-kernel-mainline-dev senemos-uke-linux-kernel-mainline-kvm; do
             blocked=0
             for pattern in "${patterns[@]}"; do
                 # Intentional matching against the actual DNF exclude globs.
@@ -74,7 +74,7 @@ for profile in normal unstable el2-require; do
             done
             case $profile in
                 normal) selected_family=senemos-uke-linux-kernel-mainline;;
-                unstable) selected_family=senemos-uke-linux-kernel-mainline-unstable;;
+                unstable) selected_family=senemos-uke-linux-kernel-mainline-dev;;
                 el2-require) selected_family=senemos-uke-linux-kernel-mainline-kvm;;
             esac
             if [[ $family == "$selected_family" ]]; then ((blocked == 0)); else ((blocked == 1)); fi

@@ -42,7 +42,7 @@ public_copr_root_inputs() {
         return 1
     fi
     fingerprint=$(gpg --batch --show-keys --with-colons "$target/uke-key.asc" | awk -F: '$1=="fpr" {print $10;exit}') || return
-    [[ $fingerprint == 2204A661EA630A5303500085538797E72A3E4ECA ]] || return 1
+    [[ $fingerprint == F16290E5387AE26B559583FB3CD338352EBB7B4A ]] || return 1
     for path in rpms rpms/fedora rpms/uke; do
         [[ -d $target/$path && ! -L $target/$path ]] || return 1
     done

@@ -102,25 +102,25 @@ printf 'KEEP_APPLIANCE\n' > "$work/kept-appliance/proof"
     [[ $LIBGUESTFS_PATH == KEEP_SEARCH_PATH ]]
 )
 grep -Fxq KEEP_APPLIANCE "$work/kept-appliance/proof"
-for project in uke-linux uke-linux-unstable; do
+for project in uke-linux uke-dev; do
     public_root_repository "$work/runtime.repo" "$project" rawhide
     grep -Fxq "baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/$project/fedora-rawhide-\$basearch/" "$work/runtime.repo"
     grep -Fxq 'gpgcheck=1' "$work/runtime.repo"
-    if [[ $project == uke-linux-unstable ]]; then
+    if [[ $project == uke-dev ]]; then
         grep -Eq '^includepkgs=.*[, ]thirparty-repos,thirparty-repos-\*(,|$)' "$work/runtime.repo"
     elif grep -Eq '^includepkgs=.*[, ]thirparty-repos(-[^, ]+)?(,|$)' "$work/runtime.repo"; then
         exit 1
     fi
 done
-public_root_repository "$work/worker.repo" uke-linux-unstable rawhide copr-frozen
+public_root_repository "$work/worker.repo" uke-dev rawhide copr-frozen
 grep -Fxq 'baseurl=file:///inputs/target/rpms/uke' "$work/worker.repo"
-public_root_repository "$work/runtime.repo" uke-linux-unstable rawhide
+public_root_repository "$work/runtime.repo" uke-dev rawhide
 if grep -Fq '/inputs/' "$work/runtime.repo"; then echo 'Worker repository escaped into runtime' >&2; exit 1; fi
-public_root_repository "$work/cutefish.repo" uke-linux-unstable rawhide public cutefish
-grep -Fxq "baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-\$basearch/" "$work/cutefish.repo"
+public_root_repository "$work/cutefish.repo" uke-dev rawhide public cutefish
+grep -Fxq "baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-dev/fedora-rawhide-\$basearch/" "$work/cutefish.repo"
 grep -Eq '^includepkgs=.*[, ]cutefish-desktop(,|$)' "$work/cutefish.repo"
 if public_root_repository "$work/invalid.repo" uke-linux rawhide public cutefish; then exit 1; fi
-if public_root_repository "$work/invalid.repo" uke-linux-unstable 45; then exit 1; fi
+if public_root_repository "$work/invalid.repo" uke-dev 45; then exit 1; fi
 if public_root_repository "$work/invalid.repo" uke-linux-test rawhide copr-frozen; then exit 1; fi
 [[ ! -e $work/invalid.repo ]]
 echo 'Frozen full-root schema, private/foreign/unpinned request and incomplete-rights/metadata-only/host-mount refusals passed; no guest or target RPM ran.'
