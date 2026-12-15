@@ -26,6 +26,8 @@ public_root_packages() {
         for package in "${selection[@]}"; do
             case $package in
                 uke-core|uke-hw|uke-power|uke-sensors|uke-additional) ;;
+                uke-firmware)
+                    if [[ $channel == dev ]]; then individual+=(uke-firmware-303040); else individual+=("$package"); fi;;
                 *) individual+=("$package");;
             esac
         done

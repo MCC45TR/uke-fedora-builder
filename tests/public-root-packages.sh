@@ -17,7 +17,12 @@ for channel in stable dev; do
             contains "$login_shell"
             contains fedora-repos-rawhide
             contains uke-touchscreen
-            contains uke-firmware
+            if [[ $channel == dev ]]; then
+                contains uke-firmware-303040
+                if contains uke-firmware; then exit 1; fi
+            else
+                contains uke-firmware
+            fi
             contains uke-offline-charge
             contains uke-core-meta
             contains pipewire

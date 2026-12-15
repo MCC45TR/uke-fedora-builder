@@ -152,7 +152,7 @@ baseurl=$uke_repository
 enabled=1
 gpgcheck=1
 gpgkey=file://$uke_key
-includepkgs=uke-firmware
+includepkgs=uke-firmware-303040
 skip_if_unavailable=False
 REPO
 fi
@@ -204,7 +204,7 @@ for archive in "${rpms[@]}"; do
     elif [[ $recoveryctl_record != null && $archive == "$recoveryctl_rpm" && $name == uke-recoveryctl ]]; then
         printf "%s  %s\n" "$recoveryctl_sha" "$archive" | sha256sum -c --strict --quiet
         keydb=/job/kernel-keydb
-    elif [[ $installed_root_profile == linux && $name == uke-firmware ]]; then
+    elif [[ $installed_root_profile == linux && $name == uke-firmware-303040 ]]; then
         keydb=/job/kernel-keydb
     else
         [[ $vendor == 'Fedora Project' ]] || fail 'non-Fedora userspace'
