@@ -17,8 +17,8 @@ jq -e --slurpfile info "$info" '
     (.kernel.kernel_profile=="normal" or
       (.kernel.kernel_profile=="unstable" and
        .kernel.kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
-       .kernel.kernel_repository=="mcc45tr/uke-dev" and
-       .kernel.kernel_key_fingerprint=="F16290E5387AE26B559583FB3CD338352EBB7B4A" and
+       .kernel.kernel_repository=="mcc45tr/uke-linux-dev" and
+       .kernel.kernel_key_fingerprint=="67F63EFD4602A9FC1D506C9F323C18871901F98C" and
        .kernel.kernel_release==(.kernel.rpm_version_release+"-unstable") and
        .kernel.rpm_dist==".fc46")) and
     .kernel.kernel_rpm_signature=="verified COPR signature"

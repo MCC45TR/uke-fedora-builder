@@ -5,7 +5,7 @@ public_channel() {
     local channel=$1 policy=$2 project fingerprint expected_project expected_fingerprint
     case $channel in
         stable) expected_project=uke-linux; expected_fingerprint=30DFB81A724CE0762F9DF77F844A293E5068FAFE;;
-        dev) expected_project=uke-dev; expected_fingerprint=F16290E5387AE26B559583FB3CD338352EBB7B4A;;
+        dev) expected_project=uke-linux-dev; expected_fingerprint=67F63EFD4602A9FC1D506C9F323C18871901F98C;;
         *) return 1;;
     esac
     project=$(jq -er --arg channel "$channel" '.channels[$channel].project' "$policy") || return

@@ -3,14 +3,14 @@
 public_root_repository() {
     local output=$1 project=$2 release=$3 mode=${4:-public} desktop=${5:-core} baseurl
     local allowed='uke-*,senemos-uke-linux-kernel-*' cutefish_packages
-    case $project in uke-linux|uke-dev) ;; *) return 1;; esac
+    case $project in uke-linux|uke-linux-dev) ;; *) return 1;; esac
     case $release in 44|45|rawhide) ;; *) return 1;; esac
-    if [[ $project == uke-dev ]]; then
+    if [[ $project == uke-linux-dev ]]; then
         [[ $release == rawhide ]] || return 1
         allowed+=',thirparty-repos,thirparty-repos-*,gstreamer1-plugins-good,gstreamer1-plugins-good-qt6,gstreamer1-plugins-bad-free,gstreamer1-plugins-bad-free-libs'
     fi
     if [[ $desktop == cutefish ]]; then
-        [[ $project == uke-dev && $release == rawhide ]] || return 1
+        [[ $project == uke-linux-dev && $release == rawhide ]] || return 1
         # shellcheck source=cutefish-profile.sh
         # shellcheck disable=SC1091
         source "$(dirname -- "${BASH_SOURCE[0]}")/cutefish-profile.sh"
@@ -20,7 +20,7 @@ public_root_repository() {
     case $mode in
         public) baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/$project/fedora-$release-\$basearch/;;
         copr-frozen)
-            [[ $project == uke-dev && $release == rawhide ]] || return 1
+            [[ $project == uke-linux-dev && $release == rawhide ]] || return 1
             baseurl=file:///inputs/target/rpms/uke;;
         *) return 1;;
     esac

@@ -388,7 +388,7 @@ if [[ $partition == userdata ]]; then
             legacy_dtbo=/builder/referances/dtbo/uke-senemos-dtbo-1.0-1.fc46.aarch64.rpm
             legacy_key=/builder/referances/dtbo/uke-unstable.gpg
             legacy_fingerprint=$(gpg --show-keys --with-colons "$legacy_key" | awk -F: '$1=="fpr" {print $10;exit}')
-            [[ $legacy_fingerprint == F16290E5387AE26B559583FB3CD338352EBB7B4A ]] ||
+            [[ $legacy_fingerprint == 2204A661EA630A5303500085538797E72A3E4ECA ]] ||
                 die 'Retained DTBO signer mismatch'
             printf '%s  %s\n' 549a5827f2cab21b45a4be5bb740bffb35a2306a1bc4f5dcdbcdc5e414bbab9b "$legacy_dtbo" |
                 sha256sum --check --strict || die 'Retained DTBO package digest mismatch'
