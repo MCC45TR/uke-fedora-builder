@@ -38,7 +38,7 @@ for options in '--kernel-rpm invalid' '--kernel-rpm 7.4-rc1' '--kernel-rpm 7.3.0
     (public_main $options --dry-run) > "$work/refused" 2>&1 || status=$?
     ((status > 0 && status < 90))
 done
-jq -e '.channels.dev.project == "uke-dev" and .channels.dev.project != .channels.stable.project' "$root/configs/public-build.json" >/dev/null
+jq -e '.channels.dev.project == "uke-linux-dev" and .channels.dev.project != .channels.stable.project' "$root/configs/public-build.json" >/dev/null
 for desktop in cutefish nextkde; do
     status=0
     (public_main --desktop "$desktop" --yes) > "$work/refused" 2>&1 || status=$?

@@ -1,7 +1,7 @@
 # Fedora Rawhide AArch64 packages
 
 For Xiaomi Pad 7 and POCO Pad X1, use the Stable channel at `mcc45tr/uke-linux`
-or the Dev channel at `mcc45tr/uke-dev`. Switch channels through Uke Control.
+or the Dev channel at `mcc45tr/uke-linux-dev`. Switch channels through Uke Control.
 Keep the versioned kernel, core, deployment control and boot profile together.
 Dev RPM names use `senemos-uke-linux-kernel-mainline-dev`. The kernel release
 continues to end in `-unstable`. Updates can stage an inactive slot. Keep the

@@ -10,10 +10,10 @@ trap 'rm -rf -- "$work"' EXIT
 policy=$root/configs/public-build.json
 for channel in stable dev; do
     public_channel "$channel" "$policy"
-    case $channel in stable) expected=uke-linux;; dev) expected=uke-dev;; esac
+    case $channel in stable) expected=uke-linux;; dev) expected=uke-linux-dev;; esac
     [[ $PUBLIC_PROJECT == "$expected" && $PUBLIC_FINGERPRINT =~ ^[0-9A-F]{40}$ ]]
 done
-[[ $PUBLIC_FINGERPRINT == F16290E5387AE26B559583FB3CD338352EBB7B4A ]]
+[[ $PUBLIC_FINGERPRINT == 67F63EFD4602A9FC1D506C9F323C18871901F98C ]]
 if public_channel invalid "$policy"; then exit 1; fi
 jq '.channels.dev=.channels.stable' "$policy" > "$work/alias.json"
 if public_channel dev "$work/alias.json"; then echo 'Test-repository alias admitted' >&2; exit 1; fi

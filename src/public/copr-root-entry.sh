@@ -29,7 +29,7 @@ sha256sum -c /job/mke2fs.sha256
 rpm --initdb
 public_copr_root_inputs /builder /inputs/target /job/input-audit
 cp /inputs/target/request.json /job/request.json
-cp /inputs/target/uke-key.asc /cache/uke-dev.asc
+cp /inputs/target/uke-key.asc /cache/uke-linux-dev.asc
 mkdir -p /job/artifacts/tools
 tools=$(jq -er .build_tools.nevra /builder/configs/public-build.json)
 [[ $tools =~ ^uke-image-tools-[0-9]+\.[0-9]+\.[0-9]+-[0-9]+\.fc46\.aarch64$ ]]
