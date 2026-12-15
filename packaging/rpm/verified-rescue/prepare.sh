@@ -13,12 +13,21 @@ composition=$rescue/rescue-composition.json
 jq -e --slurpfile info "$info" '
     .architecture=="aarch64" and .signatures_verified and .root_read_only and
     .python_payload_audited and .ext4_readback_verified and .matching_kernel_payload_verified and
-    .kernel==$info[0] and .kernel.kernel_profile=="normal" and
+    .kernel==$info[0] and
+    (.kernel.kernel_profile=="normal" or
+      (.kernel.kernel_profile=="unstable" and
+       .kernel.kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
+       .kernel.kernel_repository=="mcc45tr/uke-dev" and
+       .kernel.kernel_key_fingerprint=="F16290E5387AE26B559583FB3CD338352EBB7B4A" and
+       .kernel.kernel_release==(.kernel.rpm_version_release+"-unstable") and
+       .kernel.rpm_dist==".fc46")) and
     .kernel.kernel_rpm_signature=="verified COPR signature"
 ' "$composition" >/dev/null
 read -r release evr source < <(jq -er '[.kernel_release,(.rpm_version_release+.rpm_dist),.kernel_source_commit] | @tsv' "$info")
 [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ && $source =~ ^[0-9a-f]{40}$ &&
    $release =~ ^[0-9][a-z0-9.-]{0,63}$ ]]
+family=senemos-uke-linux-kernel-mainline
+if [[ $(jq -er .kernel_profile "$info") == unstable ]]; then family+=-dev; fi
 version=${evr%%-*}
 rpm_release=${evr#*-}; rpm_release=${rpm_release%.fc46}
 read -r boot recovery < <(jq -er --arg release "$release" '
@@ -47,6 +56,7 @@ tar --sort=name --sparse --mtime="@$epoch" --owner=0 --group=0 --numeric-owner \
     -I 'zstd -q -T1 -5' -cf "$work/$name.tar.zst" -C "$work" "$name"
 {
     printf '%%global uke_kernel_version %s\n%%global uke_kernel_release %s\n%%global uke_kernel_abi %s\n' "$version" "$rpm_release" "$release"
+    printf '%%global uke_kernel_family %s\n' "$family"
     cat "$repo/packaging/rpm/verified-rescue/uke-verified-rescue.spec"
 } > "$work/uke-verified-rescue.spec"
 mkdir "$out"

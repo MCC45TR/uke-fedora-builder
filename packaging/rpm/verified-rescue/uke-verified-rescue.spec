@@ -8,7 +8,7 @@ URL:            https://github.com/MCC45TR/uke-fedora-builder
 Source0:        %{name}-%{version}-%{uke_kernel_release}.tar.zst
 ExclusiveArch:  aarch64
 BuildRequires:  bash jq coreutils gawk veritysetup zstd e2fsprogs
-Requires:       senemos-uke-linux-kernel-mainline-core = %{version}-%{release}
+Requires:       %{uke_kernel_family}-core = %{version}-%{release}
 Requires:       /usr/lib/modules/%{uke_kernel_abi}/kernel/drivers/md/dm-verity.ko.zst
 Requires:       bash jq coreutils gawk rpm veritysetup
 
