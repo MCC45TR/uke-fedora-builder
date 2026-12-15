@@ -11,8 +11,8 @@ printf '%s\n' "$source_commit" | jq -R '{
     kernel_repository:"mcc45tr/uke-linux", kernel_rpm_signature:"verified COPR signature",
     kernel_release:"7.3.6-4", rpm_version_release:"7.3.6-4", rpm_dist:".fc46"
 }' > "$work/normal.json"
-jq '. + {kernel_profile:"unstable",kernel_family:"senemos-uke-linux-kernel-mainline-unstable",
-    kernel_repository:"mcc45tr/uke-linux-unstable",kernel_release:"7.3.8-35-unstable",rpm_version_release:"7.3.8-35"}' \
+jq '. + {kernel_profile:"unstable",kernel_family:"senemos-uke-linux-kernel-mainline-dev",
+    kernel_repository:"mcc45tr/uke-dev",kernel_release:"7.3.8-35-unstable",rpm_version_release:"7.3.8-35"}' \
     "$work/normal.json" > "$work/unstable.json"
 program=$repo/src/image/rescue-seed-manifest.sh
 for profile in normal unstable; do

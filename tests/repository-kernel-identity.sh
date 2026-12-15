@@ -84,7 +84,7 @@ jq -n --arg sha "$sha" '{builder_commit:$sha,kernel_commit:$sha,kernel_version:"
     kernel_profile:"unstable",channel:"dev",fedora_release:"rawhide",partition:"userdata",
     filesystem:"ext4",mode:"singleboot",target:"image"}' > "$work/request"
 jq -n --arg sha "$sha" '{kernel_source_commit:$sha,kernel_version:"7.3.3",kernel_profile:"unstable",
-    kernel_family:"senemos-uke-linux-kernel-mainline-unstable",kernel_release:"7.3.3-26-unstable",
+    kernel_family:"senemos-uke-linux-kernel-mainline-dev",kernel_release:"7.3.3-26-unstable",
     rpm_version_release:"7.3.3-26",rpm_dist:".fc46",payload_sha256:("c"*64)}' > "$work/info"
 jq -s '.[0]+.[1]' "$work/request" "$work/info" > "$work/manifest"
 cohort_identity "$work/request" "$work/info" "$work/manifest"
@@ -116,7 +116,7 @@ reject 7.4.5-12
 bad_compositions=(
     'del(.publication)'
     '.publication.source_kernel_release="7.3.5-13-unstable"'
-    '.publication.family="senemos-uke-linux-kernel-mainline-unstable"'
+    '.publication.family="senemos-uke-linux-kernel-mainline-dev"'
     '.publication.parent_copr_build=0'
 )
 for expression in "${bad_compositions[@]}"; do

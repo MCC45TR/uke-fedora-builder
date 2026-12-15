@@ -4,7 +4,7 @@ Fedora Rawhide AArch64 image and build tools for the **Xiaomi Pad 7** and **POCO
 
 This repository contains the image recipes, boot integration and validation tools used by [Uke Linux](https://github.com/MCC45TR/uke-linux). Kernel sources and RPM packaging are maintained separately in [Senemos Uke Mainline Kernel](https://github.com/MCC45TR/senemos-uke-kernel-mainline).
 
-[Build guide](docs/PUBLIC-BUILD.md) · [Hardware status](https://github.com/MCC45TR/uke-linux#hardware-support) · [Development COPR](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-linux-unstable/) · [Image releases](https://github.com/MCC45TR/uke-linux-images/releases)
+[Build guide](docs/PUBLIC-BUILD.md) · [Hardware status](https://github.com/MCC45TR/uke-linux#hardware-support) · [Development COPR](https://copr.fedorainfracloud.org/coprs/mcc45tr/uke-dev/) · [Image releases](https://github.com/MCC45TR/uke-linux-images/releases)
 
 > [!WARNING]
 > Uke Linux is still experimental. Successful build and image checks do not guarantee a working installation on the tablet. Keep a verified recovery path and backups before flashing.
@@ -59,7 +59,7 @@ For non-interactive builds:
 The builder checks source and package inputs, keeps build records and generates checksums. It does **not** repartition the tablet, flash images or switch boot slots. Supported options and prerequisites are documented in the [public build guide](docs/PUBLIC-BUILD.md).
 
 Package assembly never falls back to source compilation. `dev` selects
-`mcc45tr/uke-linux-unstable` directly with its pinned signing fingerprint.
+`mcc45tr/uke-dev` directly with its pinned signing fingerprint.
 `--kernel-rpm` can freeze an exact published kernel release. Kernel source options
 require `--build-from-source` for image builds. Plasma Mobile uses the original
 Fedora mobile environment and application groups from the November 14 reference

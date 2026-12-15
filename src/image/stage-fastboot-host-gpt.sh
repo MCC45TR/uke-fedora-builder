@@ -10,11 +10,11 @@ tree=$(cd -- "$(dirname -- "$0")/../.." && pwd)
 work=$(mktemp -d)
 trap 'find "$work" -depth -delete' EXIT
 api=https://copr.fedorainfracloud.org/api_3
-repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable
+repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-dev
 fetch=(curl -qfsSL --proto '=https' --retry 3 --max-time 90 --max-filesize 45000000)
 "${fetch[@]}" "$api/build/$id" > "$work/build.json"
 evr=$(jq -er --argjson id "$id" '
-    select(.id==$id and .ownername=="mcc45tr" and .projectname=="uke-linux-unstable" and .state=="succeeded" and
+    select(.id==$id and .ownername=="mcc45tr" and .projectname=="uke-dev" and .state=="succeeded" and
         .source_package.name=="uke-host-gpt") | .source_package.version | select(test("^[0-9]+[.][0-9]+[.][0-9]+-1$"))
 ' "$work/build.json")
 "${fetch[@]}" "$api/build-chroot/list?build_id=$id" > "$work/chroots.json"

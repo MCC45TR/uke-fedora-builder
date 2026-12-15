@@ -20,7 +20,7 @@ jq -n --arg boot "$boot_sha" --arg root "$root_sha" '{distribution:"fedora",arch
  cohort_validation:{source:"matched-request-and-producer",packages:"matched-producer-rpm-identities",final_filesystem_hashes_verified:true,kernel_modules_config_dt:"matched-producer-payload-bytes",boot_kernel:"extracted-and-matched",root_selector:"matched-fstab"},
  kernel_profile:"normal",kernel_family:"senemos-uke-linux-kernel-mainline",kernel_version:"7.3.1",kernel_release:"7.3.1-115",
  kernel_commit:("a"*40),kernel_source_commit:("a"*40),rpm_dist:".fc46",rpm_version_release:"7.3.1-115",
- kernel_repository:"mcc45tr/uke-linux-unstable",kernel_key_fingerprint:("B"*40),payload_sha256:("c"*64),boot_sha256:$boot,root_sparse_sha256:$root}' > "$work/kde/manifest.json"
+ kernel_repository:"mcc45tr/uke-dev",kernel_key_fingerprint:("B"*40),payload_sha256:("c"*64),boot_sha256:$boot,root_sparse_sha256:$root}' > "$work/kde/manifest.json"
 for file in FLASHING.txt installed-rpms.tsv kernel/packages.tsv kernel/RPM-SHA256SUMS; do printf 'fixture receipt\n' > "$work/kde/$file"; done
 cp -a "$work/kde" "$work/gnome"
 printf 'GNOME root fixture\n' > "$work/gnome/userdata.img"

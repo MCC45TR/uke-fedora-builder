@@ -107,7 +107,7 @@ fedora_key=$repo/configs/keys/fedora-46.asc
 mkdir "$work/repos" "$work/keydb-fedora"
 rpmkeys --dbpath "$work/keydb-fedora" --import "$fedora_key"
 fedora_repository=https://dl.fedoraproject.org/pub/fedora/linux/development/rawhide/Everything/aarch64/os/
-uke_repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-unstable/fedora-rawhide-aarch64/
+uke_repository=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-dev/fedora-rawhide-aarch64/
 if [[ $installed_root_profile == linux && -n ${UKE_COPR_ROOT_INPUTS:-} ]]; then
     # repository-kernel.sh has already validated the SDK marker and input path.
     fedora_repository=file:///inputs/target/rpms/fedora
@@ -143,7 +143,7 @@ if jq -e 'has("recoveryctl_rpm")' /job/request.json >/dev/null; then
     recoveryctl_rpms+=("$recoveryctl_rpm")
 fi
 if [[ $installed_root_profile == linux ]]; then
-    uke_key=/cache/uke-linux-unstable.asc
+    uke_key=/cache/uke-dev.asc
     root_keys+=("$uke_key")
     cat >> "$work/repos/rescue.repo" <<REPO
 [rescue-uke]
