@@ -5,8 +5,10 @@ root=$(git rev-parse --show-toplevel)
 [[ $(uname -m) == aarch64 && -n ${RUNNER_TEMP:-} && -n ${GITHUB_OUTPUT:-} ]]
 case ${IMAGE_SHELL:-bash} in bash|fish|zsh) ;; *) exit 2;; esac
 case ${IMAGE_SIZE_MIB:-8192} in 8192|16384) ;; *) exit 2;; esac
+mode=multiboot
+if [[ ${IMAGE_LAYOUTS:-all} == singb ]]; then mode=singleboot; fi
 export UKE_CONTAINER_ENGINE=docker UKE_SHARED_CORE_PHASE=export
-"$root/ukelinux.sh" --build image --mode multiboot --filesystem ext4 \
+"$root/ukelinux.sh" --build image --mode "$mode" --filesystem ext4 \
     --release "${IMAGE_RELEASE:-rawhide}" --desktop kde-plasma --shell "${IMAGE_SHELL:-bash}" --channel "${IMAGE_CHANNEL:-stable}" \
     --kernel-rpm "${IMAGE_KERNEL_RPM:-latest}" --linux-size "${IMAGE_SIZE_MIB:-8192}" \
     --out "$RUNNER_TEMP/uke-build" --yes

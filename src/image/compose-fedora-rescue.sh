@@ -24,6 +24,17 @@ read -r channel expected_release expected_source requested_evr requested_profile
     jq -er '[.channel, .expected_kernel_release, .expected_kernel_source, .kernel_rpm_request, .kernel_profile] | @tsv' /job/request.json
 )
 kernel_profile=$(cohort_fastboot_profile "$requested_evr" "$expected_release" "$channel")
+installed_root_profile=$(jq -er 'if has("installed_root_profile") then .installed_root_profile else "userdata" end |
+    select(. == "userdata" or . == "linux" or . == "usb-console")' /job/request.json)
+console_args=("$installed_root_profile")
+console_units=(rescue.target)
+if [[ $installed_root_profile == usb-console ]]; then
+    operator_hash=/job/usb-console.password-hash
+    [[ -f $operator_hash && ! -L $operator_hash ]] || fail 'private USB console enrollment is required'
+    console_args+=("$operator_hash")
+else
+    console_units+=(uke-rescue-usb.service uke-rescue-console.service)
+fi
 [[ $requested_profile == "$kernel_profile" ]] || fail 'kernel profile differs from the signed release request'
 (( $(df -Pk /job | awk 'NR==2{print $4}') >= 8*1024*1024 )) || fail '8GiB free required, including the operating reserve'
 mkdir -p /job/artifacts
@@ -51,7 +62,9 @@ source "$repo/src/public/repository-tools.sh"
 # shellcheck source=../public/cohort.sh
 # shellcheck disable=SC1091
 source "$repo/src/public/cohort.sh"
-bash "$repo/src/public/repository-kernel.sh"
+kernel_options=()
+if [[ $installed_root_profile == linux ]]; then kernel_options+=(--standalone-rescue); fi
+bash "$repo/src/public/repository-kernel.sh" "${kernel_options[@]}"
 info=/job/artifacts/kernel/kernel-info.json
 jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile "$kernel_profile" '
   .kernel_profile==$profile and .kernel_repository==$repo and
@@ -60,18 +73,34 @@ jq -e --arg repo "$kernel_repo" --arg release "$expected_release" --arg profile 
 release=$(jq -er .kernel_release "$info")
 evr=$(jq -er '.rpm_version_release+.rpm_dist' "$info")
 family=$(jq -er .kernel_family "$info")
+core=/job/artifacts/kernel/$family-core-$evr.aarch64.rpm
+[[ $evr == "$requested_evr" && -f $core ]] || fail "Missing signed kernel core"
+kernel_rpms=()
+seed_format=legacy
 bundle=usr/lib/senemos/kernel-updates/$release
 modules=usr/lib/modules/$release
-mkdir "$work/kernel" /job/artifacts/super-boots
-(
-    cd "$work/kernel"
-    rpm2cpio "$core" | cpio -idm --quiet --no-absolute-filenames \
-        "./$modules/*" "./$bundle/boot-image" "./$bundle/super-profiles.json" \
-        "./$bundle/provisioning-images/*" "./$bundle/shared-signing-input/unified-boot-manifest.json"
-)
-if [[ $expected_release != 7.4.5-senemos ]]; then
-    grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||
-        fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
+if [[ $installed_root_profile == linux ]]; then
+    kernel_rpms=("$core")
+    # shellcheck source=rescue-debugger-files.sh
+    # shellcheck disable=SC1091
+    source "$repo/src/image/rescue-debugger-files.sh"
+else
+    mkdir "$work/kernel" /job/artifacts/super-boots
+    (
+        cd "$work/kernel"
+        rpm2cpio "$core" | cpio -idm --quiet --no-absolute-filenames \
+            "./$modules/*" "./$bundle/boot-image" "./$bundle/super-profiles.json" \
+            "./$bundle/provisioning-images/*" "./$bundle/shared-signing-input/unified-boot-manifest.json"
+    )
+    if [[ $expected_release != 7.4.5-senemos ]]; then
+        grep -aFq 'Uke ABL DT: using firmware ramoops layout' "$work/kernel/$modules/vmlinuz" ||
+            fail 'signed kernel lacks the Pad 7 firmware ramoops fallback'
+    fi
+    bash "$repo/src/image/compose-signed-super-boots.sh" "$work/kernel/$bundle" "$work/kernel/$modules/vmlinuz" "$info" /job/artifacts/super-boots
+    # shellcheck source=fastboot-singleboot-layout.sh
+    # shellcheck disable=SC1091
+    source "$repo/src/image/fastboot-singleboot-layout.sh"
+    seed_format=$(fastboot_signed_super_format /job/artifacts/super-boots/super-profiles.json)
 fi
 fedora_key=$repo/configs/keys/fedora-46.asc
 [[ $(gpg --show-keys --with-colons "$fedora_key" | awk -F: '$1=="fpr"{print $10;exit}') == D924B10D3E810DABDD8B56B596E7E91491211FCE ]]
@@ -94,6 +123,25 @@ gpgkey=file://$fedora_key
 skip_if_unavailable=False
 REPO
 root_keys=("$fedora_key")
+recoveryctl_rpms=()
+recoveryctl_record=null
+if jq -e 'has("recoveryctl_rpm")' /job/request.json >/dev/null; then
+    [[ $installed_root_profile == usb-console ]] || fail 'the recovery CLI is only used in the standalone USB profile'
+    recoveryctl_record=$(jq -cer '
+        .recoveryctl_rpm | select(keys == ["evr","sha256"]) |
+        select(.evr | test("^[1-9][0-9]*[.][0-9]+[.][0-9]+-1[.]fc46$")) |
+        select(.sha256 | test("^[0-9a-f]{64}$"))
+    ' /job/request.json)
+    recoveryctl_evr=$(jq -er .evr <<< "$recoveryctl_record")
+    recoveryctl_sha=$(jq -er .sha256 <<< "$recoveryctl_record")
+    recoveryctl_rpm=/job/uke-recoveryctl.rpm
+    [[ -f $recoveryctl_rpm && ! -L $recoveryctl_rpm ]]
+    printf '%s  %s\n' "$recoveryctl_sha" "$recoveryctl_rpm" | sha256sum -c --strict --quiet
+    recoveryctl_metadata=$(rpm -qp --qf '%{EPOCHNUM} %{NAME} %{VERSION}-%{RELEASE} %{ARCH}' "$recoveryctl_rpm")
+    [[ $recoveryctl_metadata == "0 uke-recoveryctl $recoveryctl_evr aarch64" ]]
+    rpmkeys --dbpath /job/kernel-keydb --checksig "$recoveryctl_rpm" | grep -F 'signatures OK' >/dev/null
+    recoveryctl_rpms+=("$recoveryctl_rpm")
+fi
 if [[ $installed_root_profile == linux ]]; then
     uke_key=/cache/uke-linux-unstable.asc
     root_keys+=("$uke_key")
@@ -110,6 +158,11 @@ REPO
 fi
 packages=()
 mapfile -t packages < <(jq -er '.packages[]' "$policy")
+if [[ $recoveryctl_record != null ]]; then
+    packages+=(f2fs-tools)
+    root_keys+=("/cache/${kernel_repo#mcc45tr/}.asc")
+    kernel_rpms+=("${recoveryctl_rpms[@]}")
+fi
 dnf=(dnf5 --use-host-config --installroot="$root" --releasever=rawhide
     --setopt="reposdir=$work/repos" --setopt="cachedir=$work/cache" --setopt=keepcache=True
     --setopt=install_weak_deps=False --setopt=tsflags=nodocs --setopt=installonly_limit=0
@@ -147,6 +200,9 @@ for archive in "${rpms[@]}"; do
     if [[ $installed_root_profile == linux && $archive == "$core" ]]; then
         [[ $name == "$family-core" && $nevra == "$family-core-$evr.aarch64" ]] ||
             fail 'kernel package differs from the verified cohort'
+        keydb=/job/kernel-keydb
+    elif [[ $recoveryctl_record != null && $archive == "$recoveryctl_rpm" && $name == uke-recoveryctl ]]; then
+        printf "%s  %s\n" "$recoveryctl_sha" "$archive" | sha256sum -c --strict --quiet
         keydb=/job/kernel-keydb
     elif [[ $installed_root_profile == linux && $name == uke-firmware ]]; then
         keydb=/job/kernel-keydb
@@ -192,12 +248,11 @@ selection=("${packages[@]}")
 public_root_transaction "$root" "$work/install.log" offline_dnf rpms selection
 umount "$root/proc"
 mounted=false
-rescue_config=("$root")
+rescue_config=("$root" "${console_args[@]}")
 if [[ $installed_root_profile == linux ]]; then
     rescue_omit_debugger_files "$root" "$out/debugger-omissions.tsv" ||
         fail 'C++ debugger helper differs from its signed RPM file digest'
     cmp "$root/usr/share/senemos/uke/$release/source-commit" <(printf '%s\n' "$expected_source")
-    rescue_config+=(linux compact)
 else
     # The immutable Fastboot rescue needs its signed module payload and
     # original Fedora kmod only.
@@ -209,6 +264,18 @@ else
 fi
 modprobe --show-depends -d "$root" -S "$release" g_serial > "$out/rescue-usb-module-closure.txt"
 grep -Eq '/g_serial[.]ko([.]zst)?[[:space:]]*$' "$out/rescue-usb-module-closure.txt"
+if [[ -f $work/omit-gcc-debugger-files ]]; then
+    while IFS= read -r path; do
+        installed=$root$path
+        [[ $(realpath -m -- "$installed") == "$installed" ]]
+        if [[ -d $installed ]]; then
+            rmdir -- "$installed"
+        elif [[ -e $installed ]]; then
+            unlink -- "$installed"
+        fi
+    done < "$work/omit-gcc-debugger-files"
+    cp -- "$work/omit-gcc-debugger-files" "$out/omitted-debugger-files.txt"
+fi
 bash "$repo/src/image/configure-fedora-rescue.sh" "${rescue_config[@]}"
 [[ -x $root/usr/libexec/uke-rescue/console-login &&
    -f $root/usr/libexec/uke-rescue/rescue-admin-policy.sh &&
@@ -253,7 +320,9 @@ maximum=$(jq -er .maximum_image_mib "$policy")
 # This immutable public record survives filesystem growth and interrupted
 # metadata transitions. It grants no repair, key or resume authority.
 if [[ $installed_root_profile == userdata ]]; then
-    bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" 6442450944
+    minimum_super=4294967296
+    if [[ $seed_format == esp ]]; then minimum_super=$(fastboot_esp_seed_bytes); fi
+    bash "$repo/src/image/rescue-seed-manifest.sh" "$root" "$((image_mib*1048576))" "$info" "$minimum_super" "$seed_format"
 fi
 image=$out/rescue.ext4
 chmod 0755 "$root"
@@ -294,10 +363,10 @@ if [[ $installed_root_profile == linux ]]; then
 fi
 jq -n --slurpfile kernel "$info" --argjson bytes "$((image_mib*1048576))" --arg hash "$(sha256sum "$image" | cut -d ' ' -f1)" \
     --argjson installed "$installed_bytes" --argjson packages "${#rpms[@]}" --arg installed_root_profile "$installed_root_profile" \
-    --argjson recoveryctl_rpm "$recoveryctl_record" \
+    --arg seed_format "$seed_format" --argjson recoveryctl_rpm "$recoveryctl_record" \
     '{schema_version:1,artifact_kind:"unqualified-fedora-rescue-root",architecture:"aarch64",filesystem:"ext4",
       label:"FEDORA_RESCUE",raw_bytes:$bytes,sha256:$hash,kernel:$kernel[0],rpm_count:$packages,
-      installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
+      seed_layout_format:$seed_format,installed_rpm_bytes:$installed,$installed_root_profile,original_fedora_userspace:true,signatures_verified:true,
       python_payload_audited:true,matching_kernel_payload_verified:true,ext4_readback_verified:true,
       selinux_labels_verified:true,root_read_only:true,userdata_automount:false,network_enabled:false,
       root_password_locked:true,automatic_repair:false,source_compiled_here:false,

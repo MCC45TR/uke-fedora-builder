@@ -4,14 +4,14 @@ set -Eeuo pipefail
 root=$(git rev-parse --show-toplevel)
 tree=$root/uke-fedora-builder
 source "$tree/src/public/profile.sh"
-image_profile "$IMAGE_RELEASE" "$IMAGE_DESKTOP" bash ext4 "$IMAGE_BOOT" "$IMAGE_CHANNEL"
+image_profile "$IMAGE_RELEASE" "$IMAGE_DESKTOP" "${IMAGE_SHELL:-bash}" ext4 "$IMAGE_BOOT" "$IMAGE_CHANNEL"
 [[ -z $PROFILE_BLOCK && $PROFILE_BOOT != sbab && $PROFILE_DESKTOP != kde-mobile ]]
 [[ $CORE_SHA =~ ^[0-9a-f]{64}$ ]]
 archive=$RUNNER_TEMP/shared/core.tar.zst
 printf '%s  %s\n' "$CORE_SHA" "$archive" | sha256sum --check --strict
 export UKE_SHARED_CORE_PHASE=import UKE_SHARED_CORE_INPUT=$archive UKE_CONTAINER_ENGINE=docker
 out=$RUNNER_TEMP/desktop
-"$root/ukelinux.sh" --build image --mode "$PROFILE_MODE" --filesystem ext4 --shell bash \
+"$root/ukelinux.sh" --build image --mode "$PROFILE_MODE" --filesystem ext4 --shell "$PROFILE_SHELL" \
     --desktop "$PROFILE_DESKTOP" --release "$IMAGE_RELEASE" --channel "$PROFILE_CHANNEL" \
     --kernel-rpm "$IMAGE_KERNEL_RPM" --linux-size 8192 --out "$out" --yes
 dirs=("$out"/image-*/artifacts)
@@ -33,10 +33,15 @@ if [[ $PROFILE_BOOT == singb ]]; then
           expected_kernel_release:$release,expected_kernel_source:$source}' > "$job/request.json"
     docker run --rm --cpus=2 --memory=3g --pids-limit=512 --cap-add=SYS_ADMIN --security-opt apparmor=unconfined \
         "${mounts[@]}" -v "$job/cache:/cache" "$base" bash -Eeuo pipefail -c '
-        dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod android-tools dnf5-plugins
+        dnf5 -y --setopt=install_weak_deps=False install jq gnupg2 curl cpio e2fsprogs util-linux coreutils findutils diffutils grep sed gawk binutils systemd systemd-libs libselinux libstdc++ kmod android-tools dosfstools dnf5-plugins
         : > /.uke-rescue-worker
         bash /builder/src/image/compose-fedora-rescue.sh
-        bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue 4294967296 /job/artifacts/super-seed
+        minimum=4294967296
+        if [[ $(jq -er .seed_layout_format /job/artifacts/rescue/rescue-composition.json) == esp ]]; then
+            source /builder/src/image/fastboot-singleboot-layout.sh
+            minimum=$(fastboot_esp_seed_bytes)
+        fi
+        bash /builder/src/image/compose-fastboot-super-seed.sh /job/artifacts/rescue "$minimum" /job/artifacts/super-seed
         cd /job/artifacts/super-boots
         files=(boot.img rescue-boot.img super-profiles.json)
         if [[ -f shared-kernel-manifest.json ]]; then files+=(shared-kernel-manifest.json); fi

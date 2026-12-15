@@ -36,7 +36,7 @@ expected=$(mktemp)
 trap 'unlink "$expected"' EXIT
 sha256sum "$repo/src/image/"{compose-fedora-rescue,configure-fedora-rescue,rescue-seed-manifest,fastboot-singleboot-layout,compose-signed-super-boots}.sh \
     "$repo/src/image/"{rescue-console-login,rescue-admin-policy,select-uke-userdata}.sh \
-    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/40-uke-rescue-serial.conf" \
+    "$repo/src/image/"uke-rescue-{usb,console}.service "$repo/src/image/"40-uke-{rescue-serial,usb-console}.conf \
     "$repo/scripts/verify-rescue-console.sh" \
     "$repo/src/public/"{repository-tools,repository-kernel,cohort,root-transaction}.sh \
     "$repo/src/audit/check-target-payload.sh" "$repo/configs/images/rescue-rawhide.json" |

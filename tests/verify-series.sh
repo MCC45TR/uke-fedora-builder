@@ -5,9 +5,12 @@ source "$tree/src/public/profile.sh"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 core=$(printf '%064d' 1)
+login_shell=${IMAGE_SHELL:-bash}
+layouts=(singb multib)
+if [[ ${IMAGE_LAYOUTS:-all} == singb ]]; then layouts=(singb); fi
 for desktop in kde-plasma gnome; do
-    for boot in singb multib; do
-        image_profile rawhide "$desktop" bash ext4 "$boot" stable
+    for boot in "${layouts[@]}"; do
+        image_profile rawhide "$desktop" "$login_shell" ext4 "$boot" stable
         dir=$work/stable-$desktop-$boot
         mkdir -p "$dir/payload"
         cd "$dir/payload"
@@ -43,7 +46,7 @@ verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide stable "$core";
 verify
 : > payload/SHA256SUMS
 zip -q -j "$name" payload/SHA256SUMS
-sha256sum "$name" manifest.json > SHA256SUMS
+sha256sum "${files[@]}" manifest.json > SHA256SUMS
 if verify >/dev/null 2>&1; then exit 1; fi
 mv "$name" ../missing.zip
 if verify >/dev/null 2>&1; then exit 1; fi

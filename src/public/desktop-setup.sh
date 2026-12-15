@@ -1,5 +1,29 @@
 #!/usr/bin/env bash
 # Runs in the disposable assembly worker, targeting its new root only.
+public_plasma_setup_keyboard() {
+    local root=$1 directory rule file
+    [[ -d $root && ! -L $root ]] || return 1
+    root=$(realpath -e "$root") || return
+    [[ $root != / && ! -e $root/etc/plasma-setup-done && ! -L $root/etc/plasma-setup-done ]] || return 1
+    [[ -f $root/usr/lib/tmpfiles.d/plasma-setup-tmpfiles.conf &&
+       -f $root/usr/share/applications/org.kde.plasma.keyboard.desktop &&
+       -x $root/usr/bin/plasma-keyboard ]] || { echo 'First-setup keyboard: Fedora Plasma Setup or Plasma Keyboard is missing.' >&2; return 1; }
+
+    for directory in etc etc/tmpfiles.d; do
+        [[ ! -L $root/$directory && ( ! -e $root/$directory || -d $root/$directory ) ]] || return 1
+    done
+    file=$root/etc/tmpfiles.d/uke-plasma-setup-keyboard.conf
+    # Fedora's earlier plasma-setup-tmpfiles.conf prepares this volatile home.
+    # KWin's AnyInput (2) shows the keyboard on text focus, including pointer input.
+    rule='f /run/plasma-setup/.config/kwinrc 0600 plasma-setup plasma-setup - [Wayland]\nInputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop\nVirtualKeyboardMode=2\n'
+    if [[ -e $file || -L $file ]]; then
+        [[ -f $file && ! -L $file ]] && printf '%s\n' "$rule" | cmp -s - "$file"
+        return
+    fi
+    mkdir -p "$root/etc/tmpfiles.d" || return
+    (umask 022; set -o noclobber; printf '%s\n' "$rule" > "$file")
+}
+
 public_desktop_setup() {
     local root=$1 desktop=$2 receipt=$3 unit
     [[ $(id -u) == 0 && -d $root && ! -L $root && $root != / ]] || return 1
@@ -18,6 +42,13 @@ public_desktop_setup() {
             [[ ! -e $root/etc/plasma-setup-done ]]
             chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
             chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
+            if [[ $desktop == kde && ${4:-stable} == dev ]]; then
+                local provider=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop
+                rpm --root "$root" -q uke-kde-plasma-meta uke-plasma-keyboard-rs >/dev/null || return
+                [[ -x $root/usr/bin/uke-plasma-keyboard-rs &&
+                   $(rpm --root "$root" -qf --qf "%{NAME}" "$provider") == uke-plasma-keyboard-rs &&
+                   $(chroot "$root" /usr/bin/kreadconfig6 --file /etc/xdg/kwinrc --group Wayland --key InputMethod) == "$provider" ]] || return 1
+            fi
             public_plasma_setup_keyboard "$root" || return
             systemctl --root="$root" enable plasma-setup.service plasmalogin.service
             if [[ $desktop == plasma-mobile ]]; then

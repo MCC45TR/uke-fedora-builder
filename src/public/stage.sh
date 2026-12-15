@@ -499,7 +499,7 @@ systemctl --root="$root" mask debug-shell.service uke-boot-guard.service
 # shellcheck source=desktop-setup.sh
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-setup.sh
-public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json
+public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json "$channel"
 mkdir -p "$root/etc/senemos" "$root/etc/uke-control" "$root/etc/dnf" "$root/var/lib/uke-touch"
 # Fresh-image defaults retain seamless inactive-slot staging on later DNF updates.
 printf 'automatic=1\n' > "$root/etc/senemos/kernel-update.conf"
@@ -556,6 +556,12 @@ fi
 # Generic images can complete setup using USB input until their own touch data exist.
 mkdir -p "$root/etc/systemd/system/uke-touchscreen.service.d"
 printf '[Unit]\nConditionPathExists=/var/lib/uke-touch/reference.bin\n' > "$root/etc/systemd/system/uke-touchscreen.service.d/local-data.conf"
+if [[ $partition == userdata && $channel == dev ]]; then
+    # shellcheck source=userdata-acceptance.sh
+    # shellcheck disable=SC1091
+    source /builder/src/public/userdata-acceptance.sh
+    public_userdata_acceptance "$root" || die "Singleboot health watcher is unavailable"
+fi
 for unit in uke-touchscreen.service uke-wifi-factory.service uke-install-profile.service; do
     systemctl --root="$root" enable "$unit"
 done

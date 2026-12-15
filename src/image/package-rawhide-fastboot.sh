@@ -205,6 +205,12 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
     grep -Fx 'Requires=systemd-growfs-root.service'
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
+if [[ $channel == dev ]]; then
+    debugfs -R "stat /etc/systemd/system/graphical.target.wants/uke-userdata-accept.service" "$work/userdata.raw" |
+        grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
+    debugfs -R "cat /usr/lib/systemd/system/uke-userdata-accept.service" "$work/userdata.raw" |
+        grep -Fx "ExecStart=/usr/bin/uke-kernel-update boot-watch"
+fi
 unlink "$work/userdata.raw"
 boot_avb=false
 if [[ -n $test_key ]]; then
@@ -318,7 +324,7 @@ Uke with working, compatible vendor_boot and bootloader firmware is required.
 
 Use Android SDK Platform-Tools 37.0.1 and bootloader fastboot on the stock
 Xiaomi Pad 7 or POCO Pad X1 partition layout. This archive needs at least
-4 GiB in super and checks userdata against the supported stock capacities.
+$super_size in super and checks userdata against the supported stock capacities.
 If the bootloader prefixes its partition size with whitespace, use the Uke
 Fastboot client that normalizes numeric getvar responses. Install with:
 
