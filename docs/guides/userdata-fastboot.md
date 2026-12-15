@@ -1,5 +1,7 @@
 # Uke userdata test images
 
+> This guide records the original Testing image. For current Stable and Dev builds, see the [public build guide](../PUBLIC-BUILD.md).
+
 22 October 2026 · Uke / SM7675 · Fedora Rawhide AArch64 · original Fedora Plasma.
 This private test image includes the firmware and touch data matched to the
 current tablet. Do not upload or redistribute the system image. No existing

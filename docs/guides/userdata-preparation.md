@@ -1,5 +1,7 @@
 # Fedora userdata F2FS preparation
 
+> This guide records the original Testing image. For current Stable and Dev builds, see the [public build guide](../PUBLIC-BUILD.md).
+
 Retained private-root maintenance recipe. New public composition from an empty root is documented in [PUBLIC-BUILD.md](../PUBLIC-BUILD.md); it does not require this recipe or any retained device image.
 
 21 October 2026 refresh: the retained private image selects the completed signed

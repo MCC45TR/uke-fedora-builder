@@ -1,15 +1,12 @@
-For **Fedora Rawhide AArch64** on Xiaomi Pad 7 / POCO Pad X1:
+# Fedora Rawhide AArch64 packages
 
-```sh
-sudo dnf copr enable mcc45tr/uke-linux-test
-sudo dnf install senemos-uke-linux-kernel-mainline
-sudo dnf upgrade --refresh
-```
+For Xiaomi Pad 7 and POCO Pad X1, use the Stable channel at `mcc45tr/uke-linux`
+or the Dev channel at `mcc45tr/uke-dev`. Switch channels through Uke Control.
+Keep the versioned kernel, core, deployment control and boot profile together.
+Dev RPM names use `senemos-uke-linux-kernel-mainline-dev`. The kernel release
+continues to end in `-unstable`. Updates can stage an inactive slot. Keep the
+accepted boot slot and verified recovery available.
 
-The kernel meta package installs matching core, module and device-tree packages.
-Keep that set together. DNF installs files; it does not flash `boot_b`, write
-Android partitions or change the active boot slot. Kernel ABI directory names
-are independent of RPM release numbers and must match the loaded kernel.
 
 Recovery preview delivery is optional:
 
