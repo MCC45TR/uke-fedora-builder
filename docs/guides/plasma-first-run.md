@@ -53,3 +53,23 @@ under 2 GiB; a larger direct system `.img` needs an agreed delivery method.
 Public firmware provisioning and firmware-dependent hardware acceptance remain
 separate. Installing a power manager does not establish working power profiles,
 charging or suspend.
+
+## Disk encryption on Dev ext4 images
+
+During Plasma Setup, confirm the new account password on the Disk encryption
+page and select **Encrypt when setup finishes**. Use at least 12 characters.
+Keep a separate backup and save the original password securely. Changing your
+login password later leaves the recovery password unchanged. You can choose
+**Set up later** to continue with a plain Linux partition.
+
+Connect external power, charge to at least 80% and finish within five minutes.
+The tablet verifies the new administrator account and both boot slots before
+restarting for offline conversion. Keep power connected until the login screen
+returns. Confirm the result in Uke Control under Storage. If the device stays
+at the initial login screen, sign in and check Storage before saving sensitive
+data. A retained slot from an older installation can require a compatible
+kernel update first. Keep the verified recovery path intact.
+
+The hardware key normally unlocks the Linux partition at boot. On an unlocked
+bootloader another system on the tablet may also be able to request this
+key. The login password remains necessary to sign in.

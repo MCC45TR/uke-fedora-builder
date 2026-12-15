@@ -500,6 +500,10 @@ systemctl --root="$root" mask debug-shell.service uke-boot-guard.service
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-setup.sh
 public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json "$channel"
+# shellcheck source=first-encryption.sh
+# shellcheck disable=SC1091
+source /builder/src/public/first-encryption.sh
+public_first_encryption "$root" "$desktop" "$channel" "$filesystem" "$release" || die "Incomplete first-run disk encryption support"
 mkdir -p "$root/etc/senemos" "$root/etc/uke-control" "$root/etc/dnf" "$root/var/lib/uke-touch"
 # Fresh-image defaults retain seamless inactive-slot staging on later DNF updates.
 printf 'automatic=1\n' > "$root/etc/senemos/kernel-update.conf"

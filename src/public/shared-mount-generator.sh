@@ -51,6 +51,15 @@ mounted_fedora_disk() {
         END { if (roots!=1 || device !~ /^[0-9]+:[0-9]+$/) exit 1; print device }
     ' /proc/self/mountinfo) || return
     sys=$(readlink -e "/sys/dev/block/$number") || return
+    if [[ $sys == /sys/devices/virtual/block/dm-* ]]; then
+        local mapped slave uuid extra
+        read -r mapped slave uuid extra </run/uke-hwkm-active || return 1
+        [[ $mapped == "$number" && $slave =~ ^[0-9]+:[0-9]+$ && $uuid =~ ^[a-f0-9]{32}$ && -z $extra &&
+           $(<"$sys/dm/name") == uke-root && $(<"$sys/dm/uuid") == "CRYPT-LUKS2-$uuid-uke-root" ]] || return 1
+        local -a children=("$sys"/slaves/*)
+        [[ ${#children[@]} == 1 && $(<"${children[0]}/dev") == "$slave" ]] || return 1
+        sys=$(readlink -e "${children[0]}") || return 1
+    fi
     case $sys in /sys/devices/*/1d84000.ufshc/*/block/*/*) ;; *) return 1 ;; esac
     label=$(partition_name "$sys") || return
     [[ $label == linux ]] && dirname -- "$sys"
