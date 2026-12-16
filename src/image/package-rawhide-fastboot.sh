@@ -205,7 +205,26 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
     grep -Fx 'Requires=systemd-growfs-root.service'
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
+encryption=null
 if [[ $channel == dev ]]; then
+    debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx dev
+    debugfs -R 'cat /etc/yum.repos.d/uke-selected.repo' "$work/userdata.raw" |
+        grep -Fx 'baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-dev/fedora-rawhide-$basearch/'
+    enrollment=false
+    support=(/usr/bin/{cryptsetup,dmsetup,uke-control-qt} /usr/lib/dracut/dracut-install
+        /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
+        /usr/libexec/senemos-uke/"$release"/{root-setup,root-policy,root-convert,root-shutdown,uke-hwkm-luks})
+    if [[ $desktop_profile == kde || $desktop_profile == plasma-mobile ]]; then
+        enrollment=true
+        support+=(/usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
+            /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+    fi
+    for path in "${support[@]}"; do
+        debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
+            { echo "Missing disk encryption input in userdata: $path" >&2; exit 1; }
+    done
+    encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:true,
+        plasma_setup:$setup,automatic_unlock:"hwkm",requires_compatible_slots:true}')
     debugfs -R "stat /etc/systemd/system/graphical.target.wants/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
     debugfs -R "cat /usr/lib/systemd/system/uke-userdata-accept.service" "$work/userdata.raw" |
@@ -241,7 +260,7 @@ for file in "${files[@]}"; do
 done > "$work/images.jsonl"
 jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-composition.json" \
     --argjson boot_avb "$boot_avb" --arg boot_source "$boot_source_sha" --arg rescue_source "$rescue_source_sha" \
-    --arg empty_sha256 "$(hash "$work/super_empty.img")" --arg channel "$channel" '
+    --arg empty_sha256 "$(hash "$work/super_empty.img")" --arg channel "$channel" --argjson encryption "$encryption" '
     . + {schema_version:1,artifact_kind:"uke-rawhide-super-fastboot",images:($images|from_entries),
          boot_sha256:($images|from_entries|.["boot.img"].sha256),boot_profile:"userdata-super",
          super_layout:$super[0].layout,
@@ -253,6 +272,7 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          capacity_policy:"Grow to the measured physical userdata and super partitions during first boot",
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
+    if $channel=="dev" then . + {root_encryption:$encryption} else . end |
     if $boot_avb then . + {boot_avb:{partition_name:"boot",partition_size:100663296,algorithm:"SHA256_RSA4096",
         signing_key:"AOSP RSA4096 test key",rollback_index:0,requires_unlocked_bootloader:true,
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end
@@ -369,6 +389,26 @@ on devices that reject this command.
 Live rescue USB login uses the administrator password and first mounts
 userdata read-only. Temporary rescue boot and login still need hardware testing.
 TEXT
+if [[ $channel == dev ]]; then
+    cat >> "$work/README.txt" <<'TEXT'
+
+Root encryption
+
+The installed ext4 root starts unencrypted. Back up your data first.
+Choose Storage in Uke Control (Qt) to encrypt it with your account password.
+Both slots must have compatible bootable kernels. The installer preserves
+the other slot, so you may need a signed kernel update first. Use external
+power and at least 80% battery. Keep power connected through the restart.
+
+The tablet uses a hardware key to unlock at startup. Save the original
+password for recovery. Changing the login password does not change the
+recovery password. The unlocked bootloader limits protection against
+another operating system running on this tablet.
+TEXT
+    if [[ $enrollment == true ]]; then
+        echo 'Plasma Setup also offers encryption during account creation.' >> "$work/README.txt"
+    fi
+fi
 if [[ $boot_avb == true ]]; then
     cat >> "$work/README.txt" <<'TEXT'
 

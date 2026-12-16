@@ -19,6 +19,9 @@ for channel in stable dev; do
             contains uke-touchscreen
             if [[ $channel == dev ]]; then
                 contains uke-firmware-303040
+                if [[ $desktop != core && $desktop != cutefish ]]; then
+                    for required in uke-control-gui-qt cryptsetup dracut device-mapper; do contains "$required"; done
+                fi
                 if contains uke-firmware; then exit 1; fi
             else
                 contains uke-firmware
@@ -36,7 +39,7 @@ for channel in stable dev; do
                 if contains gdm; then exit 1; fi
             elif [[ $desktop == gnome ]]; then
                 contains gnome-initial-setup
-                if contains plasma-setup; then exit 1; fi
+                if contains plasma-setup || contains uke-plasma-keyboard-rs; then exit 1; fi
             elif [[ $desktop == cutefish ]]; then
                 contains cutefish-desktop
                 contains cutefish-dm

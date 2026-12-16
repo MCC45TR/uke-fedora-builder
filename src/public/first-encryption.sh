@@ -2,10 +2,32 @@
 # Install only on a newly composed, compatible first-run root.
 public_first_encryption() {
     local root=$1 desktop=$2 channel=$3 fs=$4 release=$5 dir path dest wants
-    case $desktop in kde|plasma-mobile|nextkde) ;; *) return 0 ;; esac
+    case $desktop in kde|plasma-mobile|nextkde|gnome) ;; *) return 0 ;; esac
     [[ $channel == dev && $fs == ext4 ]] || return 0
     [[ $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+-unstable$ ]] || return 1
     [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
+    # Both desktops offer guarded conversion in Uke Control. The setup
+    # socket belongs exclusively to Plasma Setup and must stay off in GNOME.
+    [[ $(readlink "$root/usr/bin/ukectl") == uke-control ]] || return 1
+    for path in usr/bin/uke-control-qt usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup \
+                usr/lib/dracut/dracut-install \
+                usr/libexec/senemos-uke/"$release"/{root-setup,root-convert,root-shutdown,root-policy,uke-hwkm-luks} \
+                usr/libexec/uke-control-qt/root-encryption; do
+        [[ -f $root/$path && -x $root/$path && ! -L $root/$path ]] ||
+            { echo "Missing encryption executable $path" >&2; return 1; }
+    done
+    for path in usr/lib/pam.d/uke-root-encryption usr/share/applications/org.uke.ControlQt.desktop \
+                usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy; do
+        [[ -s $root/$path && ! -L $root/$path ]] || { echo "Missing encryption input $path" >&2; return 1; }
+    done
+    rpm --root "$root" -q --whatprovides 'uke-control(hwkm-root-v1)' >/dev/null || return 1
+    rpm --root "$root" -q cryptsetup device-mapper dracut >/dev/null || return 1
+    if [[ $desktop == gnome ]]; then
+        for path in etc/uke-first-encryption etc/systemd/system/plasma-setup.service.wants/uke-first-encryption.socket; do
+            [[ ! -e $root/$path && ! -L $root/$path ]] || return 1
+        done
+        return 0
+    fi
     for path in etc etc/systemd etc/systemd/system etc/systemd/system/plasma-setup.service.wants etc/systemd/system/uke-first-encryption@.service.d \
                 usr usr/share usr/share/plasma usr/share/plasma/packages; do
         [[ ! -L $root/$path && ( ! -e $root/$path || -d $root/$path ) ]] || return 1
@@ -16,15 +38,11 @@ public_first_encryption() {
     [[ $(awk '$1=="UID_MIN" {print $2}' "$root/etc/login.defs") == 1000 ]] || return 1
     awk -F: '$3>=1000 && $3<=60000 {exit 1} $1=="plasma-setup" && $3>0 && $3<1000 {found=1}
              END {if (!found) exit 1}' "$root/etc/passwd" || return 1
-    for path in usr/libexec/senemos-uke/"$release"/{root-setup,root-convert,root-shutdown,root-policy,uke-hwkm-luks} \
-                usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption \
-                usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
+    for path in usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
                 usr/lib/systemd/system/uke-first-encryption{.socket,@.service} \
                 usr/share/plasma/packages/org.kde.plasmasetup.{account,finished}/metadata.json; do
         [[ -s $root/$path && ! -L $root/$path ]] || { echo "Missing enrollment input $path" >&2; return 1; }
     done
-    [[ -x $root/usr/libexec/senemos-uke/$release/root-setup && -x $root/usr/libexec/uke-control-qt/root-encryption ]] || return 1
-    rpm --root "$root" -q --whatprovides 'uke-control(hwkm-root-v1)' >/dev/null || return 1
     dir=$(dirname "$(realpath -e "${BASH_SOURCE[0]}")")/plasma-encryption
     dest=$root/usr/share/plasma/packages/org.uke.plasmasetup.encryption
     wants=$root/etc/systemd/system/plasma-setup.service.wants

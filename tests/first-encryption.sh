@@ -9,7 +9,10 @@ base=$(mktemp -d)
 trap 'rm -rf -- "$base"' EXIT
 root=$base/root
 release=7.3.8-38-unstable
-rpm() { [[ $* == "--root $root -q --whatprovides uke-control(hwkm-root-v1)" ]]; }
+rpm() {
+    [[ $* == "--root $root -q --whatprovides uke-control(hwkm-root-v1)" ||
+       $* == "--root $root -q cryptsetup device-mapper dracut" ]]
+}
 expect_refusal() {
     if public_first_encryption "$root" kde dev ext4 "$release" 2>/dev/null; then exit 1; fi
     [[ ! -e $root/etc/uke-first-encryption ]]
@@ -18,13 +21,23 @@ mkdir -p "$root/etc"
 echo 'UID_MIN 1000' >"$root/etc/login.defs"
 echo 'plasma-setup:x:951:951::/run/plasma-setup:/sbin/nologin' >"$root/etc/passwd"
 for path in usr/libexec/senemos-uke/"$release"/{root-setup,root-convert,root-shutdown,root-policy,uke-hwkm-luks} \
-    usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption \
-    usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
+    usr/bin/uke-control-qt usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup usr/lib/dracut/dracut-install \
+    usr/share/applications/org.uke.ControlQt.desktop usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy \
+    usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption; do
+    install -Dm755 /usr/bin/true "$root/$path"
+done
+ln -s uke-control "$root/usr/bin/ukectl"
+public_first_encryption "$root" gnome dev ext4 "$release"
+test ! -e "$root/etc/uke-first-encryption"
+test ! -e "$root/etc/systemd"
+chmod -x "$root/usr/libexec/senemos-uke/$release/root-setup"
+if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then exit 1; fi
+chmod +x "$root/usr/libexec/senemos-uke/$release/root-setup"
+for path in usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
     usr/lib/systemd/system/uke-first-encryption{.socket,@.service} \
     usr/share/plasma/packages/org.kde.plasmasetup.{account,finished}/metadata.json; do
     install -Dm755 /usr/bin/true "$root/$path"
 done
-public_first_encryption "$root" gnome dev ext4 "$release"
 public_first_encryption "$root" kde stable ext4 "$release"
 public_first_encryption "$root" kde dev btrfs "$release"
 test ! -e "$root/etc/uke-first-encryption"
@@ -42,6 +55,7 @@ expect_refusal
 unlink "$root/etc/systemd"
 public_first_encryption "$root" kde dev ext4 "$release"
 test -f "$root/etc/uke-first-encryption"
+if public_first_encryption "$root" gnome dev ext4 "$release"; then exit 1; fi
 test -L "$root/etc/systemd/system/plasma-setup.service.wants/uke-first-encryption.socket"
 dest=$root/usr/share/plasma/packages/org.uke.plasmasetup.encryption
 jq -e '.KPackageStructure=="KDE/PlasmaSetup" and ."X-KDE-Weight">20 and ."X-KDE-Weight"<200' "$dest/metadata.json" >/dev/null

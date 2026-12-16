@@ -47,6 +47,12 @@ for desktop in kde-plasma gnome; do
             .image_profile.boot==$boot and .image_profile.desktop==$desktop and
             .channel==$channel and .shared_core_sha256==$sha and .kernel_repository==$repo and
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
+            (if $channel=="dev" and $boot=="singb" then
+                .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
+                .root_encryption.encrypted_at_install==false and .root_encryption.control_qt==true and
+                .root_encryption.plasma_setup==($desktop=="kde-plasma") and
+                .root_encryption.automatic_unlock=="hwkm" and .root_encryption.requires_compatible_slots==true
+             else true end) and
             .filesystem=="ext4" and .default_shell==$shell and .cohort_validation.final_filesystem_hashes_verified==true and
             (.root_used_bytes|type=="number") and .root_used_bytes>0 and .root_used_bytes<=.root_raw_bytes and .physical_boot_tested==false and
             (if $boot=="multib" then .targets==["esp","linux"] and .direct_fastboot==false

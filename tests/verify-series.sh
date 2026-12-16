@@ -2,6 +2,9 @@
 set -Eeuo pipefail
 tree=$(cd "$(dirname "$0")/.." && pwd)
 source "$tree/src/public/profile.sh"
+source "$tree/src/public/channel.sh"
+channel=${IMAGE_CHANNEL:-stable}
+public_channel "$channel" "$tree/configs/public-build.json"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 core=$(printf '%064d' 1)
@@ -10,19 +13,23 @@ layouts=(singb multib)
 if [[ ${IMAGE_LAYOUTS:-all} == singb ]]; then layouts=(singb); fi
 for desktop in kde-plasma gnome; do
     for boot in "${layouts[@]}"; do
-        image_profile rawhide "$desktop" "$login_shell" ext4 "$boot" stable
-        dir=$work/stable-$desktop-$boot
+        image_profile rawhide "$desktop" "$login_shell" ext4 "$boot" "$channel"
+        dir=$work/$channel-$desktop-$boot
         mkdir -p "$dir/payload"
         cd "$dir/payload"
-        image_profile_json | jq --arg sha "$core" '{
+        image_profile_json | jq --arg sha "$core" --arg repo "mcc45tr/$PUBLIC_PROJECT" --arg key "$PUBLIC_FINGERPRINT" '{
             image_profile:.,channel:.channel,filesystem:.filesystem,default_shell:.shell,
-            shared_core_sha256:$sha,kernel_repository:"mcc45tr/uke-linux",
-            kernel_key_fingerprint:"30DFB81A724CE0762F9DF77F844A293E5068FAFE",
+            shared_core_sha256:$sha,kernel_repository:$repo,kernel_key_fingerprint:$key,
             kernel_rpm_signature:"verified COPR signature",physical_boot_tested:false,
             cohort_validation:{final_filesystem_hashes_verified:true},root_used_bytes:1,root_raw_bytes:2,
             kernel_release:"7.3.8",kernel_source_commit:("b"*40),rpm_version_release:"7.3.8-1",
             rpm_dist:".fc46",payload_sha256:("c"*64), boot_profile:"userdata-super",
-            partition:"userdata", targets:["esp","linux"],direct_fastboot:false}' >manifest.json
+            partition:"userdata", targets:["esp","linux"],direct_fastboot:false} |
+            if .channel=="dev" then
+                .kernel_family="senemos-uke-linux-kernel-mainline-dev" |
+                .root_encryption={encrypted_at_install:false,control_qt:true,automatic_unlock:"hwkm",
+                    requires_compatible_slots:true,plasma_setup:(.image_profile.desktop=="kde-plasma")}
+            else . end' >manifest.json
         if [[ $boot == singb ]]; then
             touch README.txt boot.img rescue-boot.img dtbo.img super.img super_empty.img userdata.img android-info.txt
             cp "$tree/configs/images/rawhide-fastboot/fastboot-info.txt" .
@@ -42,8 +49,21 @@ for desktop in kde-plasma gnome; do
         sha256sum "${files[@]}" manifest.json > SHA256SUMS
     done
 done
-verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide stable "$core"; }
+verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide "$channel" "$core"; }
 verify
+if [[ $channel == dev && $boot == singb ]]; then
+    cp manifest.json saved.json
+    jq 'del(.root_encryption)' saved.json >payload/manifest.json
+    cp payload/manifest.json .
+    (cd payload && sha256sum ./* | sed 's|  [.]/*|  |' | grep -v '  SHA256SUMS$' >../checks)
+    mv checks payload/SHA256SUMS
+    zip -q -j "$name" payload/manifest.json payload/SHA256SUMS
+    sha256sum "${files[@]}" manifest.json > SHA256SUMS
+    if verify >/dev/null 2>&1; then exit 1; fi
+    cp saved.json manifest.json
+    cp saved.json payload/manifest.json
+    zip -q -j "$name" payload/manifest.json
+fi
 : > payload/SHA256SUMS
 zip -q -j "$name" payload/SHA256SUMS
 sha256sum "${files[@]}" manifest.json > SHA256SUMS

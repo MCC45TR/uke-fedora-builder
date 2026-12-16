@@ -90,6 +90,8 @@ jobs:
           bash tests/public-build-contract.sh
           bash tests/multiboot-preflight.sh
           bash tests/verify-series.sh
+          IMAGE_CHANNEL=dev IMAGE_SHELL=fish IMAGE_LAYOUTS=singb bash tests/verify-series.sh
+          bash tests/first-encryption.sh
           bash tests/plan-system-slots.sh
           bash tests/shared-fastboot-assets.sh
           shellcheck -x src/image/export-axion-gms-fastboot.sh src/image/download-shared-android-release.sh

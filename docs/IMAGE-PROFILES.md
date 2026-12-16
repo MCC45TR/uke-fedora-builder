@@ -21,6 +21,23 @@ Remove `--dry-run` to assemble a development root on a prepared host. A valid se
 
 The resolver accepts `kde`, `plasma-mobile` and `unstable` as compatibility aliases. Only Stable and Dev are selectable. An existing kernel's `-unstable` suffix is part of its ABI. A channel label does not change it.
 
+Rawhide Dev installs Uke packages from `mcc45tr/uke-linux-dev`. The online
+assembler uses a separate, checksum-pinned Stable build of `uke-image-tools`
+inside the worker. Its key and repository stay outside the Dev root.
+
+### Root encryption on Dev
+
+The ext4 Fastboot images start unencrypted. Plasma Setup offers encryption
+when creating the first account. On GNOME or Plasma, open **Uke Control (Qt)**
+and select **Storage** to enable it later. Back up your data, connect power
+and charge to at least 80%. Both boot slots must contain compatible kernels.
+The installer preserves the other slot, so a signed update may be necessary.
+
+The hardware key unlocks the encrypted root automatically. Keep the original
+account password for recovery even if you later change your login password.
+An unlocked bootloader allows other operating systems to run on the tablet,
+which limits the protection available from automatic unlock.
+
 ## Archives and installation
 
 The standard workflow combines KDE Plasma and GNOME with LinuxOnly and Linux+Android. Every worker consumes the same checksummed core and selected kernel. Each uses Bash and ext4. Each archive has its own SHA-256 list. Names use Europe/Istanbul packaging time, for example `fedora-rawhide-gnome-bash-ext4-singb-131226-0940.zip`. Keep the two channels in different directories.
