@@ -39,7 +39,7 @@ manifests=("$work/delivery/receipts/images/"*.json)
 jq -e --arg desktop "$IMAGE_DESKTOP" --arg producer "$producer" --arg core "$IMAGE_CORE_SHA" \
     '.desktop==$desktop and .builder_commit==$producer and .shared_core_sha256==$core and
     .desktop_isolation_audited==true and .previous_desktop_image_input==false and .fedora_release=="rawhide" and
-    .channel=="unstable" and .default_shell=="bash"' "${manifests[0]}" >/dev/null
+    .channel=="dev" and .default_shell=="bash"' "${manifests[0]}" >/dev/null
 jq -e --arg date "$IMAGE_BUILD_DATE" --arg revision "$IMAGE_REVISION" '.date==$date and .revision==$revision' "$work/delivery/receipts/layout.json" >/dev/null
 jq -n --arg run "$REUSE_DESKTOP_RUN_ID" --arg workspace "$workspace" --arg producer "$producer" \
     --arg artifact "$artifact" --arg sha "$digest" '{producer_run_id:$run,producer_workspace_commit:$workspace,

@@ -2,7 +2,7 @@
   "schema": 1,
   "desktop": "plasma-mobile",
   "release": "rawhide",
-  "package_policy": "original signed Fedora RPMs; Uke hardware and unstable kernel remain shared",
+  "package_policy": "original signed Fedora RPMs; Uke hardware and Dev kernel remain shared",
   "reference": {
     "compose": "Fedora-Rawhide-20261114.n.0",
     "image": "Fedora-KDE-Mobile-Disk-Rawhide-20261114.n.0.aarch64.raw.xz",

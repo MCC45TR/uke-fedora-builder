@@ -61,6 +61,8 @@
     "policy": "Use the signed packages and key of the selected channel only."
   },
   "build_tools": {
-    "nevra": "uke-image-tools-1.0.0-26.fc46.aarch64"
+    "nevra": "uke-image-tools-1.0.0-26.fc46.aarch64",
+    "worker_channel": "stable",
+    "worker_rpm_sha256": "d510a5fd63928b4805c585677e676b126040eebf3d41d23889248cfd7067a0f0"
   }
 }

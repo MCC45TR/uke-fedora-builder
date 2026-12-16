@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       kernel_rpm:
-        description: Exact signed unstable kernel RPM version-release
+        description: Exact signed Dev kernel RPM version-release
         type: string
         required: true
       kernel_source:
@@ -56,7 +56,7 @@ jobs:
           release=${KERNEL_RPM%.fc*}-unstable
           jq -n --arg evr "$KERNEL_RPM" --arg source "$KERNEL_SOURCE" \
             --arg release "$release" --arg version "${release%%-*}" '
-            {channel:"unstable",fedora_release:"rawhide",kernel_profile:"unstable",installed_root_profile:"linux",
+            {channel:"dev",fedora_release:"rawhide",kernel_profile:"unstable",installed_root_profile:"linux",
              kernel_rpm_request:$evr,expected_kernel_source:$source,expected_kernel_release:$release,
              kernel_commit:$source,kernel_version:$version}
           ' > "$job/request.json"

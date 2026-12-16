@@ -78,7 +78,7 @@ for desktop in kde gnome cutefish nextkde; do
     printf '%s independent root\n' "$desktop" > "$work/set-$desktop/userdata.img"
     jq --arg desktop "$desktop" --arg core "$core_sha" --arg sha "$(sha256sum "$work/set-$desktop/userdata.img" | cut -d ' ' -f1)" \
         '.desktop=$desktop|.shared_core_sha256=$core|.desktop_isolation_audited=true|.previous_desktop_image_input=false|
-         .channel="unstable"|.default_shell="bash"|.builder_commit=("b"*40)|.root_sparse_sha256=$sha|
+         .channel="dev"|.default_shell="bash"|.builder_commit=("b"*40)|.root_sparse_sha256=$sha|
          if $desktop=="cutefish" then .credentials_included=false|
            .account_setup="uke-cutefish-firstboot"|.firstboot_backend_input_tests=true|.systemd_units_verified=true|.root_password_locked=true|
            .autologin_enabled=false|.remote_password_login=false|.passwordless_sudo=false else . end' \

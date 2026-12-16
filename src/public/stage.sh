@@ -58,7 +58,7 @@ case $KERNEL_PROFILE in normal|unstable|el2-require) ;; *) die 'Unadmitted kerne
 if [[ $KERNEL_PROFILE == unstable ]]; then
     [[ $channel == dev && -n $(jq -er .kernel_rpm_request "$request") &&
        ( $stage == repository-kernel || $stage == root || $stage == filesystem ) ]] ||
-        die 'Cumulative unstable profile accepts signed repository assembly only'
+        die 'The Dev profile accepts signed repository assembly only'
 fi
 kernel_family=$(jq -er --arg profile "$KERNEL_PROFILE" '.kernel.profiles[$profile].family' "$policy")
 [[ $source_commit =~ ^[0-9a-f]{40}$ && $kernel_version =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]

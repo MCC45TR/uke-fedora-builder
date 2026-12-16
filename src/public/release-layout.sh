@@ -117,7 +117,7 @@ release_desktop_set() {
     fi
     for manifest in "${manifests[@]}"; do
         jq -e --arg core "$core" '.shared_core_sha256==$core and .desktop_isolation_audited==true and
-            .previous_desktop_image_input==false and .fedora_release=="rawhide" and .channel=="unstable" and .default_shell=="bash"' \
+            .previous_desktop_image_input==false and .fedora_release=="rawhide" and .channel=="dev" and .default_shell=="bash"' \
             "$manifest" >/dev/null || release_fail 'Desktop set has a different core, profile or unverified isolation'
         if [[ $policy == gnome-plasma ]]; then
             jq -e '.language_payload_verified==true and .translated_documentation_included==true and

@@ -2,7 +2,7 @@
   "schema": 1,
   "desktop": "cutefish",
   "release": "rawhide",
-  "channel": "unstable",
+  "channel": "dev",
   "upstream_packaging": "dbf5421ba38c1ef9cbf9c725febb782f8fd49a7e",
   "packages": [
     "cutefish-toolkit",

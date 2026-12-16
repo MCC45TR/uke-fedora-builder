@@ -23,7 +23,7 @@ Usage: ./ukelinux.sh [--build image|kernel] [options]
   --kernel-rpm EVR|latest           Verified signed channel RPMs
   --kernel VERSION|latest|lastest   Linux version to build; latest is kernel.org's newest stable
                                     release and needs a reviewed Uke profile (default: policy version)
-  --kernel-profile normal|unstable|el2-require|el2-exit-experimental
+  --kernel-profile normal|dev|el2-require|el2-exit-experimental
                                     Explicit kernel family; firmware exit is not admitted
   --skip-tests                     Defer kernel tests; keep source/payload integrity checks
   --out DIRECTORY                   Default: ./out in the invoking directory
@@ -161,6 +161,7 @@ public_main() {
         die 'Desktop and login shell apply only to image builds'
     fi
     case $KERNEL_PROFILE in
+        dev) KERNEL_PROFILE=unstable;; # Preserve the deployed ABI and manifest schema.
         normal|unstable|el2-require) ;;
         el2-exit-experimental) die 'Firmware exit is not admitted: exact Uke firmware/ownership contract is unverified';;
         *) die 'Unknown kernel profile';;
@@ -168,7 +169,7 @@ public_main() {
     [[ $KERNEL_PROFILE != el2-require ]] || die 'EL2 trials are isolated from image channels'
     if [[ $KERNEL_PROFILE == unstable ]]; then
         [[ $channel == dev && $fedora_release == rawhide && $target == image && $build_from_source == 0 ]] ||
-            die 'Unstable kernel profile requires a signed repository Rawhide Dev image'
+            die 'Dev kernel profile requires a signed repository Rawhide Dev image'
     fi
     [[ -z $kernel_request || $kernel_request =~ ^(latest|lastest|[0-9]+\.[0-9]+(\.[0-9]+)?)$ ]] ||
         die 'Kernel must be an explicit version such as 7.2.12, latest or lastest'
@@ -208,7 +209,7 @@ public_main() {
         fi
     fi
     say "Output parent: $output (a new run directory is created; existing output is preserved)"
-    say "Kernel profile: $KERNEL_PROFILE; kernel tests enabled: $RUN_TESTS"
+    say "Kernel profile: ${KERNEL_PROFILE/unstable/dev}; kernel tests enabled: $RUN_TESTS"
     [[ -z $kernel_rpm ]] || say "Kernel input: signed $channel RPMs ($kernel_rpm), with signature and matching boot/module checks; no source fallback"
     say 'REQUIRED after first Fedora boot: sudo dnf update --refresh'
     # An explicit local checkout must be valid; it is never silently ignored.
@@ -308,12 +309,12 @@ public_main() {
     local signed_assembly=0
     if [[ -n $kernel_rpm && ( $channel == dev || $architecture == aarch64 ) ]]; then
         signed_assembly=1
-        arm_recipe=Containerfile.public-unstable
+        arm_recipe=Containerfile.public-signed
         native_recipe=$arm_recipe
     fi
     native_base=$(jq -er --arg release "$fedora_release" --arg arch "$architecture" '.fedora_targets[$release].images[$arch]' "$WORK/recipe/configs/build-rules.json")
     arm_base=$(jq -er --arg release "$fedora_release" '.fedora_targets[$release].images.aarch64' "$WORK/recipe/configs/build-rules.json")
-    recipe_sha=$({ printf '%s\n' "$fedora_release" "$native_base" "$arm_base" "$arm_recipe"; cat "$WORK/recipe/containers/Containerfile.public" "$WORK/recipe/containers/Containerfile.public-native" "$WORK/recipe/containers/Containerfile.public-repository" "$WORK/recipe/containers/Containerfile.public-unstable" "$WORK/recipe/configs/public-build.json" "$WORK/recipe/configs/build-rules.json"; } | sha256sum | cut -d ' ' -f1)
+    recipe_sha=$({ printf '%s\n' "$fedora_release" "$native_base" "$arm_base" "$arm_recipe"; cat "$WORK/recipe/containers/Containerfile.public" "$WORK/recipe/containers/Containerfile.public-native" "$WORK/recipe/containers/Containerfile.public-repository" "$WORK/recipe/containers/Containerfile.public-signed" "$WORK/recipe/configs/public-build.json" "$WORK/recipe/configs/build-rules.json"; } | sha256sum | cut -d ' ' -f1)
     native_image=localhost/uke-public-native:${recipe_sha:0:16}-$architecture
     arm_image=localhost/uke-public-arm64:${recipe_sha:0:16}
     if [[ -n $kernel_rpm && $architecture == x86_64 && ${UKE_CROSS:-1} != 0 && $signed_assembly == 0 ]]; then

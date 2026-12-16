@@ -13,3 +13,23 @@ public_channel() {
     [[ $project == "$expected_project" && $fingerprint == "$expected_fingerprint" ]] || return 1
     PUBLIC_PROJECT=$project PUBLIC_FINGERPRINT=$fingerprint
 }
+
+# Resolve the assembler independently of the image's RPM trust database.
+public_worker_tools() {
+    local target=$1 policy=$2 mode=$3 worker
+    local PUBLIC_PROJECT PUBLIC_FINGERPRINT
+    public_channel "$target" "$policy" || return 1
+    case $mode in
+        public)
+            worker=$(jq -er .build_tools.worker_channel "$policy") || return 1
+            PUBLIC_TOOLS_DIGEST=$(jq -er .build_tools.worker_rpm_sha256 "$policy") || return 1
+            [[ $worker == stable && $PUBLIC_TOOLS_DIGEST =~ ^[0-9a-f]{64}$ ]] || return 1;;
+        copr-frozen)
+            worker=$target
+            PUBLIC_TOOLS_DIGEST='';;
+        *) return 1;;
+    esac
+    public_channel "$worker" "$policy" || return 1
+    PUBLIC_TOOLS_PROJECT=$PUBLIC_PROJECT
+    PUBLIC_TOOLS_FINGERPRINT=$PUBLIC_FINGERPRINT
+}

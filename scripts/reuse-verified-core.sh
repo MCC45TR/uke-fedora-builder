@@ -41,9 +41,9 @@ source "$builder/src/public/languages.sh"
 public_language_receipt "$work/language-audit.json"
 jq -e --arg producer "$producer" --arg kernel "${IMAGE_KERNEL_RPM:-latest}" --argjson size "${IMAGE_SIZE_MIB:-8192}" '
     .builder_commit==$producer and .desktop=="core" and .shared_core_phase=="export" and .target=="image" and
-    .architecture=="aarch64" and .distribution=="fedora" and .fedora_release=="rawhide" and .channel=="unstable" and
+    .architecture=="aarch64" and .distribution=="fedora" and .fedora_release=="rawhide" and .channel=="dev" and
     .default_shell=="bash" and .mode=="singleboot" and .partition=="userdata" and .filesystem=="ext4" and
-    .kernel_profile=="normal" and .kernel_rpm_request==$kernel and .size_mib==$size' "$work/request.json" >/dev/null
+    .kernel_profile=="unstable" and .kernel_rpm_request==$kernel and .size_mib==$size' "$work/request.json" >/dev/null
 # shellcheck source=../src/public/shared-core.sh
 # shellcheck disable=SC1091
 source "$builder/src/public/shared-core.sh"

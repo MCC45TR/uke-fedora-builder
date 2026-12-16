@@ -22,7 +22,9 @@ for channel in stable dev; do
     if grep -F 'Kernel input: signed' "$work/source"; then exit 1; fi
 done
 public_main --kernel-profile unstable --channel unstable --mode singleboot --kernel-rpm 7.3.3-26.fc46 --dry-run > "$work/cumulative"
-grep -F 'Kernel profile: unstable;' "$work/cumulative" >/dev/null
+grep -F 'Kernel profile: dev;' "$work/cumulative" >/dev/null
+public_main --kernel-profile dev --channel dev --mode singleboot --kernel-rpm 7.3.3-26.fc46 --dry-run > "$work/dev"
+cmp "$work/cumulative" "$work/dev"
 grep -F 'Kernel input: signed dev RPMs (7.3.3-26.fc46)' "$work/cumulative" >/dev/null
 for options in '--channel testing' '--channel stable' '--channel unstable --build-from-source' \
     '--channel unstable --build kernel' '--channel unstable --release 45' '--channel unstable --reuse-kernel'; do

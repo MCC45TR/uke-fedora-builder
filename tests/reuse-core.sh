@@ -11,8 +11,8 @@ jq -n '{repository:{full_name:"MCC45TR/fixture"},event:"workflow_dispatch",head_
 printf '[{"jobs":[{"name":"core","conclusion":"success"}]}]\n' > "$state/jobs.json"
 jq -n '{tree:[{path:"uke-fedora-builder",mode:"160000",sha:("b"*40)}]}' > "$state/tree.json"
 jq -n '{builder_commit:("b"*40),desktop:"core",shared_core_phase:"export",target:"image",architecture:"aarch64",
-    distribution:"fedora",fedora_release:"rawhide",channel:"unstable",default_shell:"bash",mode:"singleboot",
-    partition:"userdata",filesystem:"ext4",kernel_profile:"normal",kernel_rpm_request:"latest",size_mib:8192}' > "$state/payload/request.json"
+    distribution:"fedora",fedora_release:"rawhide",channel:"dev",default_shell:"bash",mode:"singleboot",
+    partition:"userdata",filesystem:"ext4",kernel_profile:"unstable",kernel_rpm_request:"latest",size_mib:8192}' > "$state/payload/request.json"
 printf 'bash-0:1-1.fc46.aarch64\nplasma-workspace-common-0:6-1.fc46.aarch64\n' > "$state/payload/artifacts/core-installed-rpms.tsv"
 jq -n '{schema:2,documentation_translations_included:true,desktop:"core",rpm_install_languages:"all",localized_paths_checked:100,
     turkish_catalogs:2,missing_localized_paths:0,turkish_utf8_locale:true}' > "$state/payload/artifacts/language-audit.json"
