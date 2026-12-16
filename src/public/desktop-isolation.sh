@@ -36,18 +36,18 @@ public_desktop_isolation() {
             forbidden=(gnome-shell gdm cutefish-desktop);;
         *) return 1;;
     esac
-    if [[ $channel == dev ]]; then
-        case $desktop in
-            gnome) required+=(uke-control-gui-gtk); forbidden+=(uke-control-gui-qt);;
-            kde|plasma-mobile|nextkde) required+=(uke-control-gui-qt); forbidden+=(uke-control-gui-gtk);;
-        esac
-    fi
+    case $channel in stable|dev) ;; *) return 1;; esac
+    case $desktop in
+        gnome) required+=(uke-control-gui-gtk); forbidden+=(uke-control-gui-qt uke-control-qt);;
+        kde|plasma-mobile|nextkde) required+=(uke-control-gui-qt); forbidden+=(uke-control-gui-gtk uke-control-gtk);;
+        cutefish) forbidden+=(uke-control-gui-qt uke-control-gui-gtk uke-control-qt uke-control-gtk);;
+    esac
     for package in "${required[@]}"; do
         LC_ALL=C grep -qE "^$package-[0-9]" "$inventory" || { printf 'Missing selected desktop package: %s\n' "$package" >&2; return 1; }
     done
     for package in "${forbidden[@]}"; do
         if LC_ALL=C grep -E "^$package-[0-9]" "$inventory"; then
-            printf 'Unrelated desktop session in %s image: %s\n' "$desktop" "$package" >&2
+            printf 'Unrelated desktop package in %s image: %s\n' "$desktop" "$package" >&2
             return 1
         fi
     done

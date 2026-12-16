@@ -14,12 +14,21 @@ public_root_packages() {
         e2fsprogs f2fs-tools btrfs-progs xfsprogs util-linux kbd ncurses less nano fastfetch
         procps-ng iproute iputils psmisc usbutils file findutils which curl tar gzip unzip jq bash-completion
         google-noto-sans-vf-fonts google-noto-sans-cjk-vf-fonts google-noto-color-emoji-fonts
-        qt6-qttranslations ibus ibus-gtk3 ibus-gtk4
-        ibus-libpinyin ibus-hangul ibus-anthy ibus-chewing ibus-m17n uke-control
+        uke-control
         pipewire pipewire-pulseaudio wireplumber
         uke-core uke-hw uke-power uke-sensors uke-additional uke-firmware
         uke-touchscreen uke-ssc-fileservice uke-adaptive-display uke-battery-observer
         uke-charge-control uke-offline-charge)
+    # The shared root carries ukectl. Select the frontend and input engines
+    # only when installing a desktop, including on a reused core.
+    if [[ $desktop != core ]]; then
+        selection+=(ibus ibus-gtk3 ibus-gtk4 ibus-libpinyin ibus-hangul ibus-anthy ibus-chewing ibus-m17n)
+    fi
+    case $desktop in
+        gnome) selection+=(uke-control-gui-gtk);;
+        kde|plasma-mobile|nextkde) selection+=(uke-control-gui-qt qt6-qttranslations);;
+        cutefish) selection+=(qt6-qttranslations);;
+    esac
     [[ $release != rawhide ]] || selection+=(fedora-repos-rawhide)
     if [[ $channel == dev || $release == rawhide ]]; then
         local individual=()
@@ -39,9 +48,9 @@ public_root_packages() {
             kde|plasma-mobile|nextkde|gnome)
                 selection+=(uke-plasma-camera cryptsetup dracut device-mapper)
                 if [[ $desktop == gnome ]]; then
-                    selection+=(uke-gnome-meta uke-control-gui-gtk)
+                    selection+=(uke-gnome-meta)
                 else
-                    selection+=(uke-control-gui-qt plasma-keyboard uke-plasma-keyboard-rs)
+                    selection+=(plasma-keyboard uke-plasma-keyboard-rs)
                 fi;;
         esac
         [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)

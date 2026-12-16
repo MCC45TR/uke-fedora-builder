@@ -17,17 +17,28 @@ for channel in stable dev; do
             contains "$login_shell"
             contains fedora-repos-rawhide
             contains uke-touchscreen
+            contains uke-control
+            if [[ $desktop == core ]]; then
+                if contains ibus || contains ibus-gtk4 || contains qt6-qttranslations; then exit 1; fi
+            else
+                contains ibus
+                contains ibus-anthy
+            fi
+            case $desktop in
+                gnome)
+                    contains uke-control-gui-gtk
+                    if contains uke-control-gui-qt || contains qt6-qttranslations; then exit 1; fi;;
+                kde|plasma-mobile|nextkde)
+                    contains uke-control-gui-qt
+                    contains qt6-qttranslations
+                    if contains uke-control-gui-gtk; then exit 1; fi;;
+                core|cutefish)
+                    if contains uke-control-gui-qt || contains uke-control-gui-gtk; then exit 1; fi;;
+            esac
             if [[ $channel == dev ]]; then
                 contains uke-firmware-303040
                 if [[ $desktop != core && $desktop != cutefish ]]; then
                     for required in cryptsetup dracut device-mapper; do contains "$required"; done
-                    if [[ $desktop == gnome ]]; then
-                        contains uke-control-gui-gtk
-                        if contains uke-control-gui-qt; then exit 1; fi
-                    else
-                        contains uke-control-gui-qt
-                        if contains uke-control-gui-gtk; then exit 1; fi
-                    fi
                 fi
                 if contains uke-firmware; then exit 1; fi
             else

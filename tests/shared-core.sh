@@ -23,6 +23,10 @@ printf 'bash-1\ncommon-1\n' > "$work/baseline"
 printf 'bash-1\ncommon-1\ndesktop-1\n' > "$work/installed"
 public_core_packages_check "$work/baseline" "$work/installed"
 reject() { if (set -Eeuo pipefail; "$@") > "$work/rejected" 2>&1; then echo "Invalid shared core accepted: $*" >&2; exit 1; fi; }
+for gui in uke-control-gui-gtk uke-control-gui-qt uke-control-qt uke-control-gtk uke-kde-mobile-meta; do
+    printf 'uke-control-0:3.82.4-1.fc46.aarch64\n%s-0:1.0.0-1.fc46.aarch64\n' "$gui" > "$work/foreign"
+    reject public_core_desktop_free "$work/foreign"
+done
 printf 'bash-2\ncommon-1\ndesktop-1\n' > "$work/changed"
 reject public_core_packages_check "$work/baseline" "$work/changed"
 printf 'bash-1\ndesktop-1\n' > "$work/removed"
