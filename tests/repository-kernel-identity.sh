@@ -160,6 +160,13 @@ query_dev_kernel() {
     printf '%s\n' "$family-dev"{,-core,-singleboot}"-$evr.aarch64"
 }
 cohort_kernel_inventory "$family-dev" query_dev_kernel > "$work/dev-inventory"
+printf '%s\n' "$family-dev-deploy-control = $evr" > "$work/requires"
+printf '%s\n' "$family-dev-deploy-control-$evr.noarch"$'\t'"$family-dev-deploy-control-$evr.src.rpm" > "$work/control"
+cohort_deploy_control "$family-dev" "$evr" "$work/requires" | cmp - "$work/control"
+for invalid in "$family-dev-deploy-control >= $evr" "$family-dev-deploy-control = 7.3.5-1.fc46" "$family-deploy-control = $evr"; do
+    printf '%s\n' "$invalid" > "$work/requires"
+    if cohort_deploy_control "$family-dev" "$evr" "$work/requires"; then exit 1; fi
+done
 [[ $(cohort_kernel_package_layout "$work/dev-inventory" "$family-dev" "$evr") == compact ]]
 tr -d '\n' < "$work/dev-inventory" > "$work/merged"
 if cohort_kernel_package_layout "$work/merged" "$family-dev" "$evr" >/dev/null 2>&1; then exit 1; fi

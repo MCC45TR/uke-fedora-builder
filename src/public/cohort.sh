@@ -150,6 +150,16 @@ cohort_kernel_package_layout() {
     esac
 }
 
+# DNF installs this separate noarch RPM through the signed Dev core's
+# exact dependency. Derive its source identity independently of the root.
+cohort_deploy_control() {
+    local family=$1 evr=$2 requires=$3
+    [[ $family == senemos-uke-linux-kernel-mainline-dev ]] || return 1
+    grep -Fxq -- "$family-deploy-control = $evr" "$requires" || return 1
+    printf '%s-deploy-control-%s.noarch\t%s-deploy-control-%s.src.rpm\n' \
+        "$family" "$evr" "$family" "$evr"
+}
+
 # Canonical producer/root byte inventory. Do not parse filenames supplied by a receipt.
 cohort_payload_inventory() (
     set -Eeuo pipefail
@@ -266,10 +276,16 @@ cohort_root_check_main() (
         [[ -n $expected && $expected != *$'\n'* && $expected == "$actual" && $expected != *$'\t' ]]
         printf '%s\n' "$expected" >> "$scratch/expected-packages"
     fi
+    if [[ $family == senemos-uke-linux-kernel-mainline-dev ]]; then
+        local core_rpm=$artifacts/kernel/$family-core-$rpm_release$dist.aarch64.rpm
+        [[ -f $core_rpm && ! -L $core_rpm ]]
+        rpm -qp --requires "$core_rpm" > "$scratch/core-requires"
+        cohort_deploy_control "$family" "$rpm_release$dist" "$scratch/core-requires" >> "$scratch/expected-packages"
+    fi
     LC_ALL=C sort "$scratch/expected-packages" > "$scratch/expected-sorted"
     awk -F '\t' '$1 ~ /^senemos-uke-linux-kernel-mainline-/ {print $1 "\t" $2}' "$installed_packages" |
         LC_ALL=C sort > "$scratch/installed-sorted"
-    cmp "$scratch/expected-sorted" "$scratch/installed-sorted"
+    diff -u "$scratch/expected-sorted" "$scratch/installed-sorted" >&2
     root_entry=$(public_root_fstab_entry "$root/etc/fstab")
     read -r root_source _ root_type _ <<< "$root_entry"
     [[ $root_type == "$filesystem" ]]
