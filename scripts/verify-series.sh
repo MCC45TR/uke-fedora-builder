@@ -49,7 +49,9 @@ for desktop in kde-plasma gnome; do
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
             (if $channel=="dev" and $boot=="singb" then
                 .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
-                .root_encryption.encrypted_at_install==false and .root_encryption.control_qt==true and
+                .root_encryption.encrypted_at_install==false and
+                .root_encryption.control_qt==($desktop=="kde-plasma") and
+                .root_encryption.control_gtk==($desktop=="gnome") and
                 .root_encryption.plasma_setup==($desktop=="kde-plasma") and
                 .root_encryption.automatic_unlock=="hwkm" and .root_encryption.requires_compatible_slots==true
              else true end) and

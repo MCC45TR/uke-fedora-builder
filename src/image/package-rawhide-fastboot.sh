@@ -211,19 +211,31 @@ if [[ $channel == dev ]]; then
     debugfs -R 'cat /etc/yum.repos.d/uke-selected.repo' "$work/userdata.raw" |
         grep -Fx 'baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-dev/fedora-rawhide-$basearch/'
     enrollment=false
-    support=(/usr/bin/{cryptsetup,dmsetup,uke-control-qt} /usr/lib/dracut/dracut-install
-        /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
+    support=(/usr/bin/{cryptsetup,dmsetup,uke-control,pkexec} /usr/lib/dracut/dracut-install
         /usr/libexec/senemos-uke/"$release"/{root-setup,root-policy,root-convert,root-shutdown,uke-hwkm-luks})
-    if [[ $desktop_profile == kde || $desktop_profile == plasma-mobile ]]; then
+    if [[ $desktop_profile == gnome ]]; then
+        support+=(/usr/bin/uke-control-gtk /usr/share/applications/org.uke.Control.Gtk.desktop
+            /usr/libexec/uke-control-gtk/root-encryption /usr/lib/pam.d/uke-gtk-root-encryption
+            /usr/share/polkit-1/actions/org.senemos.uke.gtk-root-encryption.policy)
+        for path in /usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop /etc/uke-first-encryption; do
+            if debugfs -R "stat $path" "$work/userdata.raw" 2>/dev/null | grep -q '^Inode:'; then
+                echo "Unexpected Plasma component in GNOME userdata: $path" >&2
+                exit 1
+            fi
+        done
+    else
         enrollment=true
-        support+=(/usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
+        support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
+            /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
+            /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy
+            /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
             /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
     fi
     for path in "${support[@]}"; do
         debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
             { echo "Missing disk encryption input in userdata: $path" >&2; exit 1; }
     done
-    encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:true,
+    encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:$setup,control_gtk:($setup|not),
         plasma_setup:$setup,automatic_unlock:"hwkm",requires_compatible_slots:true}')
     debugfs -R "stat /etc/systemd/system/graphical.target.wants/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
@@ -395,7 +407,6 @@ if [[ $channel == dev ]]; then
 Root encryption
 
 The installed ext4 root starts unencrypted. Back up your data first.
-Choose Storage in Uke Control (Qt) to encrypt it with your account password.
 Both slots must have compatible bootable kernels. The installer preserves
 the other slot, so you may need a signed kernel update first. Use external
 power and at least 80% battery. Keep power connected through the restart.
@@ -406,7 +417,9 @@ recovery password. The unlocked bootloader limits protection against
 another operating system running on this tablet.
 TEXT
     if [[ $enrollment == true ]]; then
-        echo 'Plasma Setup also offers encryption during account creation.' >> "$work/README.txt"
+        echo 'Choose encryption in Plasma Setup or open Storage in Uke Control (Qt) later.' >> "$work/README.txt"
+    else
+        echo 'In Uke Control (GTK), select Status > Encrypt Linux disk and confirm with your account password.' >> "$work/README.txt"
     fi
 fi
 if [[ $boot_avb == true ]]; then

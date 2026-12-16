@@ -11,7 +11,8 @@ root=$base/root
 release=7.3.8-38-unstable
 rpm() {
     [[ $* == "--root $root -q --whatprovides uke-control(hwkm-root-v1)" ||
-       $* == "--root $root -q cryptsetup device-mapper dracut" ]]
+       $* == "--root $root -q cryptsetup device-mapper dracut uke-control-gui-gtk" ||
+       $* == "--root $root -q cryptsetup device-mapper dracut uke-control-gui-qt" ]]
 }
 expect_refusal() {
     if public_first_encryption "$root" kde dev ext4 "$release" 2>/dev/null; then exit 1; fi
@@ -21,19 +22,32 @@ mkdir -p "$root/etc"
 echo 'UID_MIN 1000' >"$root/etc/login.defs"
 echo 'plasma-setup:x:951:951::/run/plasma-setup:/sbin/nologin' >"$root/etc/passwd"
 for path in usr/libexec/senemos-uke/"$release"/{root-setup,root-convert,root-shutdown,root-policy,uke-hwkm-luks} \
-    usr/bin/uke-control-qt usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup usr/lib/dracut/dracut-install \
-    usr/share/applications/org.uke.ControlQt.desktop usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy \
-    usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption; do
+    usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup usr/lib/dracut/dracut-install; do
     install -Dm755 /usr/bin/true "$root/$path"
 done
 ln -s uke-control "$root/usr/bin/ukectl"
+gtk=(usr/bin/uke-control-gtk usr/share/applications/org.uke.Control.Gtk.desktop
+     usr/share/polkit-1/actions/org.senemos.uke.gtk-root-encryption.policy
+     usr/libexec/uke-control-gtk/root-encryption usr/lib/pam.d/uke-gtk-root-encryption)
+for path in "${gtk[@]}"; do
+    if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then exit 1; fi
+    install -Dm755 /usr/bin/true "$root/$path"
+done
 public_first_encryption "$root" gnome dev ext4 "$release"
+expect_refusal
+install -Dm755 /usr/bin/true "$root/usr/bin/uke-control-qt"
+if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then exit 1; fi
+rm "$root/usr/bin/uke-control-qt"
 test ! -e "$root/etc/uke-first-encryption"
 test ! -e "$root/etc/systemd"
 chmod -x "$root/usr/libexec/senemos-uke/$release/root-setup"
 if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then exit 1; fi
 chmod +x "$root/usr/libexec/senemos-uke/$release/root-setup"
-for path in usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
+for path in "${gtk[@]}"; do rm "$root/$path"; done
+for path in usr/bin/uke-control-qt usr/share/applications/org.uke.ControlQt.desktop \
+    usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy \
+    usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption \
+    usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
     usr/lib/systemd/system/uke-first-encryption{.socket,@.service} \
     usr/share/plasma/packages/org.kde.plasmasetup.{account,finished}/metadata.json; do
     install -Dm755 /usr/bin/true "$root/$path"

@@ -122,6 +122,13 @@ cohort_repository_release() (
     printf '%s\n' "$abi"
 )
 
+# DNF5 writes the query format verbatim, including the record separator.
+cohort_kernel_inventory() {
+    local query_family=$1
+    shift
+    "$@" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}\n' "$query_family*"
+}
+
 # Classify a single EVR using concrete repository package names.
 cohort_kernel_package_layout() {
     local inventory=$1 family=$2 evr=$3 component split_count=0

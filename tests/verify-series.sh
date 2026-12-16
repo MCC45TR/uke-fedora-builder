@@ -27,7 +27,8 @@ for desktop in kde-plasma gnome; do
             partition:"userdata", targets:["esp","linux"],direct_fastboot:false} |
             if .channel=="dev" then
                 .kernel_family="senemos-uke-linux-kernel-mainline-dev" |
-                .root_encryption={encrypted_at_install:false,control_qt:true,automatic_unlock:"hwkm",
+                .root_encryption={encrypted_at_install:false,control_qt:(.image_profile.desktop=="kde-plasma"),
+                    control_gtk:(.image_profile.desktop=="gnome"),automatic_unlock:"hwkm",
                     requires_compatible_slots:true,plasma_setup:(.image_profile.desktop=="kde-plasma")}
             else . end' >manifest.json
         if [[ $boot == singb ]]; then
@@ -53,13 +54,15 @@ verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide "$channel" "$co
 verify
 if [[ $channel == dev && $boot == singb ]]; then
     cp manifest.json saved.json
-    jq 'del(.root_encryption)' saved.json >payload/manifest.json
-    cp payload/manifest.json .
-    (cd payload && sha256sum ./* | sed 's|  [.]/*|  |' | grep -v '  SHA256SUMS$' >../checks)
-    mv checks payload/SHA256SUMS
-    zip -q -j "$name" payload/manifest.json payload/SHA256SUMS
-    sha256sum "${files[@]}" manifest.json > SHA256SUMS
-    if verify >/dev/null 2>&1; then exit 1; fi
+    for change in 'del(.root_encryption)' '.root_encryption.control_qt=true' '.root_encryption.control_gtk=false'; do
+        jq "$change" saved.json >payload/manifest.json
+        cp payload/manifest.json .
+        (cd payload && sha256sum ./* | sed 's|  [.]/*|  |' | grep -v '  SHA256SUMS$' >../checks)
+        mv checks payload/SHA256SUMS
+        zip -q -j "$name" payload/manifest.json payload/SHA256SUMS
+        sha256sum "${files[@]}" manifest.json > SHA256SUMS
+        if verify >/dev/null 2>&1; then exit 1; fi
+    done
     cp saved.json manifest.json
     cp saved.json payload/manifest.json
     zip -q -j "$name" payload/manifest.json

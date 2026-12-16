@@ -445,7 +445,7 @@ rpm --root "$root" -qa --qf '%{NEVRA}\t%{SOURCERPM}\t%{VENDOR}\n' | LC_ALL=C sor
 # shellcheck source=desktop-isolation.sh
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-isolation.sh
-public_desktop_isolation /job/artifacts/installed-rpms.tsv "$desktop" || die 'Installed desktop isolation audit failed'
+public_desktop_isolation /job/artifacts/installed-rpms.tsv "$desktop" "$channel" || die 'Installed desktop isolation audit failed'
 printf '{"desktop_isolation_audited":true,"previous_desktop_image_input":false}\n' > /job/artifacts/desktop-isolation.json
 if [[ -f /job/artifacts/core-installed-rpms.tsv ]]; then
     # shellcheck source=shared-core.sh

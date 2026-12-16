@@ -37,11 +37,11 @@ public_root_packages() {
         selection+=(uke-fidelityfx)
         case $desktop in
             kde|plasma-mobile|nextkde|gnome)
-                selection+=(uke-plasma-camera uke-control-gui-qt cryptsetup dracut device-mapper)
+                selection+=(uke-plasma-camera cryptsetup dracut device-mapper)
                 if [[ $desktop == gnome ]]; then
-                    selection+=(uke-gnome-meta)
+                    selection+=(uke-gnome-meta uke-control-gui-gtk)
                 else
-                    selection+=(plasma-keyboard uke-plasma-keyboard-rs)
+                    selection+=(uke-control-gui-qt plasma-keyboard uke-plasma-keyboard-rs)
                 fi;;
         esac
         [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)

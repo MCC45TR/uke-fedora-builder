@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Audit actual installed NEVRAs, distinguishing shared libraries from sessions.
 public_desktop_isolation() {
-    local inventory=$1 desktop=$2 package
+    local inventory=$1 desktop=$2 channel=${3:-stable} package
     local required=() forbidden=()
     [[ -s $inventory ]] || return 1
     case $desktop in
@@ -36,6 +36,12 @@ public_desktop_isolation() {
             forbidden=(gnome-shell gdm cutefish-desktop);;
         *) return 1;;
     esac
+    if [[ $channel == dev ]]; then
+        case $desktop in
+            gnome) required+=(uke-control-gui-gtk); forbidden+=(uke-control-gui-qt);;
+            kde|plasma-mobile|nextkde) required+=(uke-control-gui-qt); forbidden+=(uke-control-gui-gtk);;
+        esac
+    fi
     for package in "${required[@]}"; do
         LC_ALL=C grep -qE "^$package-[0-9]" "$inventory" || { printf 'Missing selected desktop package: %s\n' "$package" >&2; return 1; }
     done

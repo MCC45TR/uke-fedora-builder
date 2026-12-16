@@ -20,7 +20,14 @@ for channel in stable dev; do
             if [[ $channel == dev ]]; then
                 contains uke-firmware-303040
                 if [[ $desktop != core && $desktop != cutefish ]]; then
-                    for required in uke-control-gui-qt cryptsetup dracut device-mapper; do contains "$required"; done
+                    for required in cryptsetup dracut device-mapper; do contains "$required"; done
+                    if [[ $desktop == gnome ]]; then
+                        contains uke-control-gui-gtk
+                        if contains uke-control-gui-qt; then exit 1; fi
+                    else
+                        contains uke-control-gui-qt
+                        if contains uke-control-gui-gtk; then exit 1; fi
+                    fi
                 fi
                 if contains uke-firmware; then exit 1; fi
             else

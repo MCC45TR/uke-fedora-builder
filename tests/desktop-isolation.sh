@@ -17,6 +17,14 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
         nextkde) packages plasma-workspace plasma-setup nextkde quickshell > "$work/$desktop";;
     esac
     public_desktop_isolation "$work/$desktop" "$desktop"
+    if [[ $desktop != cutefish ]]; then
+        if public_desktop_isolation "$work/$desktop" "$desktop" dev >/dev/null 2>&1; then exit 1; fi
+        if [[ $desktop == gnome ]]; then native=gtk other=qt; else native=qt other=gtk; fi
+        packages "uke-control-gui-$native" >> "$work/$desktop"
+        public_desktop_isolation "$work/$desktop" "$desktop" dev
+        { cat "$work/$desktop"; packages "uke-control-gui-$other"; } > "$work/mixed"
+        if public_desktop_isolation "$work/mixed" "$desktop" dev >/dev/null 2>&1; then exit 1; fi
+    fi
 done
 packages plasma-workspace >> "$work/gnome"
 if public_desktop_isolation "$work/gnome" gnome > /dev/null 2>&1; then exit 1; fi

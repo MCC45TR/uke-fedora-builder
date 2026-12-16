@@ -154,6 +154,15 @@ cohort_identity "$work/new-normal-request" "$work/new-normal-info" "$work/manife
 
 family=senemos-uke-linux-kernel-mainline
 evr=7.3.5-12.fc46
+query_dev_kernel() {
+    [[ $1 == repoquery && $2 == --arch=aarch64 && $3 == --qf && $5 == "$family-dev*" ]] || return 1
+    [[ $4 == '%{name}-%{version}-%{release}.%{arch}\n' ]] || return 1
+    printf '%s\n' "$family-dev"{,-core,-singleboot}"-$evr.aarch64"
+}
+cohort_kernel_inventory "$family-dev" query_dev_kernel > "$work/dev-inventory"
+[[ $(cohort_kernel_package_layout "$work/dev-inventory" "$family-dev" "$evr") == compact ]]
+tr -d '\n' < "$work/dev-inventory" > "$work/merged"
+if cohort_kernel_package_layout "$work/merged" "$family-dev" "$evr" >/dev/null 2>&1; then exit 1; fi
 printf '%s\n' "$family-$evr.aarch64" "$family-core-$evr.aarch64" > "$work/inventory"
 [[ $(cohort_kernel_components "$work/inventory" "$family" "$evr") == $'\n-core' ]]
 printf '%s\n' "$family-modules-$evr.aarch64" >> "$work/inventory"

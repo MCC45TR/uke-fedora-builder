@@ -6,24 +6,31 @@ public_first_encryption() {
     [[ $channel == dev && $fs == ext4 ]] || return 0
     [[ $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+-unstable$ ]] || return 1
     [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
-    # Both desktops offer guarded conversion in Uke Control. The setup
-    # socket belongs exclusively to Plasma Setup and must stay off in GNOME.
+    # Check the native frontend separately from the shared kernel tools.
+    local frontend=qt pam=uke-root-encryption policy=org.senemos.uke.root-encryption app=org.uke.ControlQt
+    if [[ $desktop == gnome ]]; then
+        frontend=gtk
+        pam=uke-gtk-root-encryption
+        policy=org.senemos.uke.gtk-root-encryption
+        app=org.uke.Control.Gtk
+    fi
     [[ $(readlink "$root/usr/bin/ukectl") == uke-control ]] || return 1
-    for path in usr/bin/uke-control-qt usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup \
+    for path in usr/bin/uke-control-"$frontend" usr/bin/uke-control usr/bin/pkexec usr/bin/cryptsetup usr/bin/dmsetup \
                 usr/lib/dracut/dracut-install \
                 usr/libexec/senemos-uke/"$release"/{root-setup,root-convert,root-shutdown,root-policy,uke-hwkm-luks} \
-                usr/libexec/uke-control-qt/root-encryption; do
+                usr/libexec/uke-control-"$frontend"/root-encryption; do
         [[ -f $root/$path && -x $root/$path && ! -L $root/$path ]] ||
             { echo "Missing encryption executable $path" >&2; return 1; }
     done
-    for path in usr/lib/pam.d/uke-root-encryption usr/share/applications/org.uke.ControlQt.desktop \
-                usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy; do
+    for path in usr/lib/pam.d/"$pam" usr/share/applications/"$app".desktop \
+                usr/share/polkit-1/actions/"$policy".policy; do
         [[ -s $root/$path && ! -L $root/$path ]] || { echo "Missing encryption input $path" >&2; return 1; }
     done
     rpm --root "$root" -q --whatprovides 'uke-control(hwkm-root-v1)' >/dev/null || return 1
-    rpm --root "$root" -q cryptsetup device-mapper dracut >/dev/null || return 1
+    rpm --root "$root" -q cryptsetup device-mapper dracut "uke-control-gui-$frontend" >/dev/null || return 1
     if [[ $desktop == gnome ]]; then
-        for path in etc/uke-first-encryption etc/systemd/system/plasma-setup.service.wants/uke-first-encryption.socket; do
+        for path in usr/bin/uke-control-qt usr/share/applications/org.uke.ControlQt.desktop \
+                    etc/uke-first-encryption etc/systemd/system/plasma-setup.service.wants/uke-first-encryption.socket; do
             [[ ! -e $root/$path && ! -L $root/$path ]] || return 1
         done
         return 0

@@ -28,8 +28,9 @@ inside the worker. Its key and repository stay outside the Dev root.
 ### Root encryption on Dev
 
 The ext4 Fastboot images start unencrypted. Plasma Setup offers encryption
-when creating the first account. On GNOME or Plasma, open **Uke Control (Qt)**
-and select **Storage** to enable it later. Back up your data, connect power
+when creating the first account. To enable it later, use **Storage** in
+Uke Control (Qt) on Plasma or **Status → Encrypt Linux disk** in Uke Control
+(GTK) on GNOME. Back up your data, connect power
 and charge to at least 80%. Both boot slots must contain compatible kernels.
 The installer preserves the other slot, so a signed update may be necessary.
 

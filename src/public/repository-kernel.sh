@@ -56,11 +56,11 @@ dnf=(dnf5 --forcearch=aarch64 --disable-repo='*' --enable-repo=uke-kernel
 # Freeze this release branch; remote package updates must not change its kernel tuple.
 release=$(jq -er .kernel_rpm_request /job/request.json)
 if [[ $release == latest ]]; then
-    release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}' "$base-core")
+    release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}\n' "$base-core")
 fi
 [[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
 inventory=/job/repository-kernel.available
-"${dnf[@]}" repoquery --arch=aarch64 --qf '%{name}-%{version}-%{release}.%{arch}' "$base*" > "$inventory"
+cohort_kernel_inventory "$base" "${dnf[@]}" > "$inventory"
 layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
 components=('' -core)
 if [[ $layout == split ]]; then components+=(-modules -dtbs -boot); fi
