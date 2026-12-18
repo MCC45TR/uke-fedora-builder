@@ -12,7 +12,7 @@ printf '%s\n' "$source_commit" | jq -R '{
     kernel_release:"7.3.6-4", rpm_version_release:"7.3.6-4", rpm_dist:".fc46"
 }' > "$work/normal.json"
 jq '. + {kernel_profile:"unstable",kernel_family:"senemos-uke-linux-kernel-mainline-dev",
-    kernel_repository:"mcc45tr/uke-linux-dev",kernel_release:"7.3.8-35-unstable",rpm_version_release:"7.3.8-35"}' \
+    kernel_repository:"mcc45tr/uke-linux-dev",kernel_release:"7.3.9-8-unstable",rpm_version_release:"7.3.9-8"}' \
     "$work/normal.json" > "$work/unstable.json"
 program=$repo/src/image/rescue-seed-manifest.sh
 for profile in normal unstable; do
@@ -23,7 +23,8 @@ for profile in normal unstable; do
     ' "$work/$profile/usr/share/uke-rescue/seed-layout.json" >/dev/null
 done
 for wrong in '.kernel_repository="mcc45tr/uke-linux"' '.kernel_family="senemos-uke-linux-kernel-mainline"' \
-             '.rpm_version_release="7.3.7-8"' '.kernel_rpm_signature="unchecked"' '.rpm_dist=".fc45"'; do
+             '.rpm_version_release="7.3.8-8"' '.kernel_rpm_signature="unchecked"' '.rpm_dist=".fc45"' \
+             '.rpm_version_release="7.3.9-0" | .kernel_release="7.3.9-0-unstable"'; do
     jq "$wrong" "$work/unstable.json" > "$work/rejected.json"
     if bash "$program" "$work/rejected" 671088640 "$work/rejected.json" 6442450944; then
         printf 'Accepted incorrect rescue kernel metadata: %s\n' "$wrong" >&2

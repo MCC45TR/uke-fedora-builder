@@ -17,7 +17,7 @@ fastboot_rescue_kernel() {
          (.kernel_profile=="unstable" and
           .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
           .kernel_repository=="mcc45tr/uke-linux-dev" and .rpm_dist==".fc46" and
-          (.rpm_version_release|test("^7[.]3[.][5678]-[1-9][0-9]*$")) and
+          (.rpm_version_release|test("^7[.]3[.][0-9]+-[1-9][0-9]*$")) and
           .kernel_release==(.rpm_version_release+"-unstable")))
     ' "$1" >/dev/null
 }

@@ -8,8 +8,12 @@ here=$(cd -- "$(dirname -- "$0")" && pwd)
 # shellcheck source=fastboot-singleboot-layout.sh
 # shellcheck disable=SC1091
 source "$here/fastboot-singleboot-layout.sh"
-fastboot_rescue_kernel "$info"
-layout=$(fastboot_seed_layout "$bytes" "$minimum" "${5:-legacy}")
+fastboot_rescue_kernel "$info" || { printf 'Rescue seed kernel metadata does not match a signed Fastboot cohort\n' >&2; exit 1; }
+format=${5:-legacy}
+layout=$(fastboot_seed_layout "$bytes" "$minimum" "$format") || {
+    printf 'Rescue filesystem of %s bytes does not fit the %s seed contract of %s bytes\n' "$bytes" "$format" "$minimum" >&2
+    exit 1
+}
 for path in usr usr/share usr/share/uke-rescue;do
  [[ ! -L $root/$path && ( ! -e $root/$path || -d $root/$path ) ]]
 done
