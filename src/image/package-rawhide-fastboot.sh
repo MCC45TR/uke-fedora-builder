@@ -436,6 +436,10 @@ Both slots must have compatible bootable kernels. The installer preserves
 the other slot, so you may need a signed kernel update first. Use external
 power and at least 80% battery. Keep power connected through the restart.
 
+For a fresh Fedora-only installation where both slots may be replaced, use
+fastboot --slot=all update with this archive. This replaces the previous
+boot fallback and requires compatible early firmware in both slots.
+
 The tablet uses a hardware key to unlock at startup. Save the original
 password for recovery. Changing the login password does not change the
 recovery password. The unlocked bootloader limits protection against

@@ -68,7 +68,11 @@ restarting for offline conversion. Keep power connected until the login screen
 returns. Confirm the result in Uke Control under Storage. If the device stays
 at the initial login screen, sign in and check Storage before saving sensitive
 data. A retained slot from an older installation can require a compatible
-kernel update first. Keep the verified recovery path intact.
+kernel update first. For a fresh Fedora-only installation where both slots
+may be replaced, `fastboot --slot=all update <archive.zip>` installs the
+matching boot images in both slots. This also replaces the previous boot
+fallback and requires compatible early firmware in both slots. Keep the
+verified recovery path intact.
 
 The hardware key normally unlocks the Linux partition at boot. On an unlocked
 bootloader another system on the tablet may also be able to request this

@@ -80,7 +80,8 @@ jq -n '{
 
 run_case() {
     local name=$1 slot=$2 condition=$3 port status=0
-    local case_dir=$work/$name dtbo
+    local case_dir=$work/$name dtbo active=$slot
+    local -a options=() boot_targets=()
     mkdir "$case_dir"
     cat > "$case_dir/vars.json"
     if [[ $preserve_padding == 0 ]]; then
@@ -89,8 +90,16 @@ run_case() {
     fi
     dtbo=dtbo_$slot
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
-    jq -n --arg slot "$slot" --arg dtbo "$dtbo" --argjson vendor "$vendor_boot" '
-        ["super","userdata"]+(if $vendor then ["vendor_boot_"+$slot] else [] end)+[$dtbo,"boot_"+$slot]'  > "$case_dir/allowed.json"
+    if [[ $condition == accept-both ]]; then
+        active=a
+        options=(--slot=all)
+        if [[ $vendor_boot == true ]]; then boot_targets+=(vendor_boot_a vendor_boot_b); fi
+        boot_targets+=(dtbo_a dtbo_b boot_a boot_b)
+    else
+        if [[ $vendor_boot == true ]]; then boot_targets+=("vendor_boot_$slot"); fi
+        boot_targets+=("$dtbo" "boot_$slot")
+    fi
+    printf '%s\n' super userdata "${boot_targets[@]}" | jq -Rn '[inputs]' > "$case_dir/allowed.json"
     : > "$case_dir/commands.txt"
     for _ in {1..10}; do
         port=$((30000 + RANDOM % 20000))
@@ -103,23 +112,22 @@ run_case() {
         server=''
     done
     [[ -n $server ]]
-    timeout --kill-after=2s 20s "$client" -s "tcp:127.0.0.1:$port" update "$work/fedora-fixture.zip" > "$case_dir/client.log" 2>&1 || status=$?
+    timeout --kill-after=2s 20s "$client" -s "tcp:127.0.0.1:$port" "${options[@]}" update "$work/fedora-fixture.zip" > "$case_dir/client.log" 2>&1 || status=$?
     kill "$server" 2>/dev/null || :
     wait "$server" 2>/dev/null || :
     server=''
     case $condition in
-        accept)
+        accept|accept-both)
             [[ $status == 0 ]]
             {
                 printf 'super %s\nuserdata 8589934592\n' "$super_bytes"
-                if [[ $vendor_boot == true ]]; then printf 'vendor_boot_%s 4096\n' "$slot"; fi
-                printf '%s 4096\nboot_%s 4096\n' "$dtbo" "$slot"
+                printf '%s 4096\n' "${boot_targets[@]}"
             } | cmp - "$case_dir/accepted.txt"
             grep -Ev '^(getvar:|download:)' "$case_dir/commands.txt" > "$case_dir/mutations.txt"
             {
-                printf 'set_active:%s\nflash:super\nflash:userdata\n' "$slot"
-                if [[ $vendor_boot == true ]]; then printf 'flash:vendor_boot_%s\n' "$slot"; fi
-                printf 'flash:%s\nflash:boot_%s\nreboot\n' "$dtbo" "$slot"
+                printf 'set_active:%s\nflash:super\nflash:userdata\n' "$active"
+                printf 'flash:%s\n' "${boot_targets[@]}"
+                printf 'reboot\n'
             } | cmp - "$case_dir/mutations.txt"
             if [[ -n $metadata ]]; then
                 grep -Fq 'extracting super_empty.img' "$case_dir/client.log"
@@ -136,6 +144,7 @@ run_case() {
     esac
 }
 run_case poco-512 a accept < "$work/vars.json"
+run_case fresh-encryption-both b accept-both < <(jq '."current-slot"="b"' "$work/vars.json")
 run_case pad-256 b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x220000000" |
     ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
 # Pad 7 128 GB reported userdata size, with a simulated minimum-size super.
@@ -154,4 +163,4 @@ if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")
     run_case vendor-boot-too-small b reject < <(jq '."partition-size:vendor_boot_b"="0x05000000"' "$work/vars.json")
 fi
-printf 'Stock fastboot update passed active-slot, 128/256/512 GB geometry, and refusal fixtures.\n'
+printf 'Stock fastboot update passed active-slot, explicit both-slot, 128/256/512 GB geometry, and refusal fixtures.\n'
