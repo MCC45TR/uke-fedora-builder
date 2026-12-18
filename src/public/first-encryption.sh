@@ -35,6 +35,8 @@ public_first_encryption() {
         done
         return 0
     fi
+    # A provisioned test account skips the setup wizard. Keep the Qt storage tools.
+    if [[ $desktop == plasma-mobile && -n ${UKE_MOBILE_TEST_HASH:-} ]]; then return 0; fi
     for path in etc etc/systemd etc/systemd/system etc/systemd/system/plasma-setup.service.wants etc/systemd/system/uke-first-encryption@.service.d \
                 usr usr/share usr/share/plasma usr/share/plasma/packages; do
         [[ ! -L $root/$path && ( ! -e $root/$path || -d $root/$path ) ]] || return 1

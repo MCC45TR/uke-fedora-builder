@@ -466,6 +466,7 @@ public_stage() {
         trust=(-v "$UKE_CA_BUNDLE:/run/uke-ca.pem:ro" -e CURL_CA_BUNDLE=/run/uke-ca.pem -e UKE_WORKER_CA=/run/uke-ca.pem)
     fi
     [[ $stage != root ]] || devices+=(--privileged)
+    if [[ $stage == root && -n ${UKE_MOBILE_TEST_HASH:-} ]]; then devices+=(-e UKE_MOBILE_TEST_HASH); fi
     # Only the filesystem appliance benefits from hardware virtualization; it falls back to TCG without it.
     if [[ $stage == filesystem && $platform == "$host_platform" && -r /dev/kvm && -w /dev/kvm ]]; then devices=(--device /dev/kvm); fi
     mkdir -p "$output/cache/fedora-$fedora_release-$channel"

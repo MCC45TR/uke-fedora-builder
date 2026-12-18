@@ -505,6 +505,9 @@ public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json
 # shellcheck disable=SC1091
 source /builder/src/public/first-encryption.sh
 public_first_encryption "$root" "$desktop" "$channel" "$filesystem" "$release" || die "Incomplete first-run disk encryption support"
+if [[ -n ${UKE_MOBILE_TEST_HASH:-} ]]; then
+    public_mobile_test_account "$root" "$request" /job/artifacts/account-provisioning.json
+fi
 mkdir -p "$root/etc/senemos" "$root/etc/uke-control" "$root/etc/dnf" "$root/var/lib/uke-touch"
 # Fresh-image defaults retain seamless inactive-slot staging on later DNF updates.
 printf 'automatic=1\n' > "$root/etc/senemos/kernel-update.conf"

@@ -10,6 +10,7 @@ export UKE_CONTAINER_ENGINE=docker
 if [[ $PROFILE_DESKTOP == kde-mobile ]]; then
     # Fedora Mobile requires its own release identity, incompatible with the basic core.
     [[ $PROFILE_CHANNEL == dev && $PROFILE_BOOT == singb ]]
+    [[ -n ${UKE_MOBILE_TEST_HASH:-} ]] || { echo "Missing temporary Mobile test account input" >&2; exit 1; }
     CORE_SHA=''
 else
     [[ $CORE_SHA =~ ^[0-9a-f]{64}$ ]]

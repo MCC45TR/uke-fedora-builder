@@ -105,3 +105,26 @@ AUTOSTART
     awk -F: '$3>=1000 && $3<65534 {exit 1}' "$root/etc/passwd"
     systemctl --root="$root" set-default graphical.target
 }
+
+# Only the explicitly selected, non-release Mobile test build may include a user.
+public_mobile_test_account() {
+    local root=$1 request=$2 receipt=$3 login_shell
+    [[ $root == /job/root && ! -L $root && -d $root ]]
+    jq -e '.desktop=="plasma-mobile" and .channel=="dev" and .mode=="singleboot" and
+        .default_shell=="fish" and .filesystem=="ext4" and .fedora_release=="rawhide"' "$request" >/dev/null
+    [[ $UKE_MOBILE_TEST_HASH =~ ^\$6\$[./a-zA-Z0-9]{1,16}\$[./a-zA-Z0-9]{86}$ ]]
+    login_shell=$(jq -er '.path | select(.=="/usr/bin/fish" or .=="/bin/fish")' /job/artifacts/login-shell.json)
+    chroot "$root" /usr/sbin/useradd -m -u 1000 -U -G wheel -s "$login_shell" fedora
+    printf 'fedora:%s\n' "$UKE_MOBILE_TEST_HASH" | chroot "$root" /usr/sbin/chpasswd -e
+    awk -F: '$1=="fedora" && $2==ENVIRON["UKE_MOBILE_TEST_HASH"] {ok=1}
+        $1=="root" && $2~/^[!*]/ {locked=1} END {exit !(ok && locked)}' "$root/etc/shadow"
+    unset UKE_MOBILE_TEST_HASH
+    [[ $(stat -c %u "$root/home/fedora") == 1000 ]]
+    awk -F: '$1=="wheel" && $4~/(^|,)fedora(,|$)/ {ok=1} END {exit !ok}' "$root/etc/group"
+    systemctl --root="$root" disable plasma-setup.service
+    install -m644 /dev/null "$root/etc/plasma-setup-done"
+    [[ $(readlink "$root/etc/systemd/system/display-manager.service") == /usr/lib/systemd/system/plasmalogin.service ]]
+    [[ -z $(chroot "$root" /usr/bin/kreadconfig6 --file /etc/plasmalogin.conf --group Autologin --key User) ]]
+    jq -n '{account_setup:"mobile-test-account",credentials_included:true,root_password_locked:true,
+            autologin_enabled:false,release_eligible:false,graphical_login_hardware_tested:false}' > "$receipt"
+}

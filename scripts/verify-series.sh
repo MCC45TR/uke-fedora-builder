@@ -47,7 +47,7 @@ for desktop in "${desktops[@]}"; do
             --arg repo "mcc45tr/$PUBLIC_PROJECT" --arg key "$PUBLIC_FINGERPRINT" '
             .image_profile.distro==$distro and .image_profile.channel==$channel and .image_profile.filesystem=="ext4" and .image_profile.shell==$shell and
             .image_profile.boot==$boot and .image_profile.desktop==$desktop and
-            .channel==$channel and (if $desktop=="kde-mobile" then .shared_core_sha256==null and .account_setup=="plasma-setup" else .shared_core_sha256==$sha end) and .kernel_repository==$repo and
+            .channel==$channel and (if $desktop=="kde-mobile" then .shared_core_sha256==null and .account_setup=="mobile-test-account" and .credentials_included==true and .release_eligible==false and .autologin_enabled==false else .shared_core_sha256==$sha end) and .kernel_repository==$repo and
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
             (if $channel=="dev" and $boot=="singb" then
                 .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
@@ -55,7 +55,7 @@ for desktop in "${desktops[@]}"; do
                 .root_encryption.encrypted_at_install==false and
                 .root_encryption.control_qt==($desktop!="gnome") and
                 .root_encryption.control_gtk==($desktop=="gnome") and
-                .root_encryption.plasma_setup==($desktop!="gnome") and
+                .root_encryption.plasma_setup==($desktop=="kde-plasma") and
                 .root_encryption.automatic_unlock=="hwkm" and .root_encryption.requires_compatible_slots==true
              else true end) and
             .filesystem=="ext4" and .default_shell==$shell and .cohort_validation.final_filesystem_hashes_verified==true and

@@ -59,7 +59,11 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
     .partition=="userdata" and .filesystem=="ext4" and .root_raw_bytes==8589934592 and
     ($builder|test("^[0-9a-f]{40}$")) and .builder_commit==$builder and
     .cohort_validation.final_filesystem_hashes_verified and .independent_aosp_decoder_verified and
-    .selinux_policy_contexts_verified and (.credentials_included|not) and (.device_private_data_included|not) and
+    .selinux_policy_contexts_verified and (.device_private_data_included|not) and
+    (if $desktop=="plasma-mobile" and $channel=="dev" then
+        .account_setup=="mobile-test-account" and .credentials_included==true and .release_eligible==false and
+        .ssh_enabled==false and .root_password_locked==true and .autologin_enabled==false
+     else .credentials_included==false end) and
     (if $desktop=="cutefish" then .account_setup=="uke-cutefish-firstboot" and
       .firstboot_backend_input_tests and .systemd_units_verified and .root_password_locked and
       .autologin_enabled==false else true end) and
@@ -224,12 +228,22 @@ if [[ $channel == dev ]]; then
             fi
         done
     else
-        enrollment=true
         support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
             /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
-            /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy
-            /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
-            /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+            /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy)
+        if [[ $desktop_profile == plasma-mobile ]]; then
+            support+=(/etc/plasma-setup-done)
+            debugfs -R 'cat /etc/passwd' "$work/userdata.raw" |
+                awk -F: '$3>=1000 && $3<65534 {n++; if ($1=="fedora" && $3==1000 && $6=="/home/fedora" && $7~/^\/(usr\/)?bin\/fish$/) ok=1} END {exit !(ok && n==1)}'
+            debugfs -R 'cat /etc/shadow' "$work/userdata.raw" |
+                awk -F: '$1=="fedora" && $2~/^\$6\$/ {ok=1} $1=="root" && $2~/^[!*]/ {locked=1} END {exit !(ok && locked)}'
+            debugfs -R 'cat /etc/plasmalogin.conf' "$work/userdata.raw" |
+                grep -Fx 'PreselectedSession=/usr/share/wayland-sessions/plasma-mobile.desktop'
+        else
+            enrollment=true
+            support+=(/usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
+                /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+        fi
     fi
     for path in /usr/bin/kstage-reload /usr/libexec/kstage-drop-target /usr/lib64/qt6/plugins/kwin/effects/configs/kwin_ukestage_config.so; do
         if [[ $desktop_profile == kde ]]; then
@@ -246,7 +260,7 @@ if [[ $channel == dev ]]; then
         debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
             { echo "Missing required file in userdata: $path" >&2; exit 1; }
     done
-    encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:$setup,control_gtk:($setup|not),
+    encryption=$(jq -nc --argjson setup "$enrollment" --arg desktop "$desktop_profile" '{encrypted_at_install:false,control_qt:($desktop!="gnome"),control_gtk:($desktop=="gnome"),
         plasma_setup:$setup,automatic_unlock:"hwkm",requires_compatible_slots:true}')
     debugfs -R "stat /etc/systemd/system/graphical.target.wants/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
@@ -427,7 +441,9 @@ password for recovery. Changing the login password does not change the
 recovery password. The unlocked bootloader limits protection against
 another operating system running on this tablet.
 TEXT
-    if [[ $enrollment == true ]]; then
+    if [[ $desktop_profile == plasma-mobile ]]; then
+        echo "Mobile test build with a preset local administrator. Change the password after signing in. Disk encryption is available in Uke Control (Qt)." >> "$work/README.txt"
+    elif [[ $enrollment == true ]]; then
         echo 'Choose encryption in Plasma Setup or open Storage in Uke Control (Qt) later.' >> "$work/README.txt"
     else
         echo 'In Uke Control (GTK), select Status > Encrypt Linux disk and confirm with your account password.' >> "$work/README.txt"
