@@ -5,23 +5,34 @@
 set -euo pipefail
 exec </dev/null
 export LC_ALL=C
+refuse() {
+    printf 'First-run disk encryption unavailable: %s\n' "$1" >&2
+    exit 1
+}
 [[ ! -e /etc/plasma-setup-done && ! -e /dev/mapper/uke-root &&
-   -c /dev/uke-hwkm-luks && $(findmnt -nro FSTYPE /) == ext4 ]]
-[[ $(</sys/class/power_supply/qcom-battmgr-usb/online) == 1 &&
-   $(</sys/class/power_supply/qcom-battmgr-bat/capacity) -ge 80 ]]
-status=$(ukectl update status --json)
-versions=$(jq -er --arg r "$(uname -r)" '
-    select(.complete == true and .issues == [] and .pending_slot_switch == false and
-           .kernel_approval.running_kernel_approved == true and
-           .kernel_approval.accepted_kernel_verified == true and
-           .current_slot == .next_boot_slot and .current_slot == .kernel_approval.accepted_slot and
-           .kernel_approval.accepted_kernel == $r and .running_kernel == $r and
+   -c /dev/uke-hwkm-luks && $(findmnt -nro FSTYPE /) == ext4 ]] ||
+    refuse 'setup is complete or the root filesystem does not support enrollment'
+[[ $(</sys/class/power_supply/qcom-battmgr-usb/online) == 1 ]] || refuse 'external power is offline'
+capacity=$(</sys/class/power_supply/qcom-battmgr-bat/capacity) || refuse 'battery capacity is unavailable'
+[[ $capacity =~ ^[0-9]{1,3}$ ]] && ((10#$capacity >= 80 && 10#$capacity <= 100)) ||
+    refuse 'battery capacity must be at least 80 percent'
+status=$(ukectl update status --json) || refuse 'boot slot status is unavailable'
+versions=$(jq -er '
+    select(
            ([.slots[].slot] | sort) == ["a","b"] and
-           all(.slots[]; .bootable == true and (.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+(-unstable)?$")))) |
-    .slots[].kernel_release' <<< "$status")
+           all(.slots[]; .bootable == true and (.kernel_release | tostring | test("^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+(-unstable)?$")))) |
+    .slots[].kernel_release' <<< "$status") || refuse 'both slots need compatible Uke kernels'
+jq -e --arg r "$(uname -r)" '
+    .pending_slot_switch == false and
+    .kernel_approval.running_kernel_approved == true and
+    .kernel_approval.accepted_kernel_verified == true and
+    .current_slot == .next_boot_slot and .current_slot == .kernel_approval.accepted_slot and
+    .kernel_approval.accepted_kernel == $r and .running_kernel == $r' <<< "$status" >/dev/null ||
+    refuse 'the running kernel is awaiting boot approval or a slot switch is pending'
+jq -e '.complete == true and .issues == []' <<< "$status" >/dev/null || refuse 'the boot status checks found a problem'
 while IFS= read -r version; do
     for file in root-setup root-convert root-shutdown root-policy uke-hwkm-luks; do
         path=/usr/libexec/senemos-uke/$version/$file
-        [[ -f $path && ! -L $path && -x $path ]]
+        [[ -f $path && ! -L $path && -x $path ]] || refuse 'a slot is missing its installed encryption tools'
     done
 done <<< "$versions"

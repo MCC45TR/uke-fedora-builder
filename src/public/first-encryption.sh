@@ -67,6 +67,6 @@ public_first_encryption() {
     local guard=$root/usr/libexec/uke-control-qt/first-setup-ready
     [[ ! -e $guard && ! -L $guard && ! -L $root/usr/libexec && ! -L $root/usr/libexec/uke-control-qt ]] || return 1
     install -m755 "$dir/check-ready" "$guard" || return
-    printf '[Service]\nExecCondition=/usr/libexec/uke-control-qt/first-setup-ready\nSuccessExitStatus=75\n' > "$dropin/10-setup.conf" || return
+    printf '[Service]\nExecCondition=/usr/libexec/uke-control-qt/first-setup-ready\nStandardError=journal\nSuccessExitStatus=75\n' > "$dropin/10-setup.conf" || return
     install -m644 /dev/null "$root/etc/uke-first-encryption"
 }

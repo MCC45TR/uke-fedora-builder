@@ -56,11 +56,11 @@ charging or suspend.
 
 ## Disk encryption on Dev ext4 images
 
-During Plasma Setup, confirm the new account password on the Disk encryption
-page and select **Encrypt when setup finishes**. Use at least 12 characters.
-Keep a separate backup and save the original password securely. Changing your
-login password later leaves the recovery password unchanged. You can choose
-**Set up later** to continue with a plain Linux partition.
+Choose an account password of at least 12 characters in Plasma Setup. On the
+Disk encryption page, select **Encrypt when setup finishes** to use that
+password for recovery. Keep a separate backup and save the original password
+securely for recovery after future password changes. You can choose **Set up
+later** to continue with a plain Linux partition.
 
 Connect external power, charge to at least 80% and finish within five minutes.
 The tablet verifies the new administrator account and both boot slots before

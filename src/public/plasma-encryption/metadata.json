@@ -5,7 +5,8 @@
         "License": "MIT",
         "Name": "Disk encryption",
         "Name[tr]": "Disk şifreleme",
-        "Description": "Choose how to protect this Linux installation"
+        "Description": "Choose how to protect this Linux installation",
+        "Description[tr]": "Bu Linux kurulumunu nasıl koruyacağınızı seçin"
     },
     "X-KDE-ParentApp": "org.kde.plasmasetup",
     "X-KDE-Weight": 190

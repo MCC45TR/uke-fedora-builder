@@ -5,11 +5,14 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasmasetup
 import org.kde.plasmasetup.components as PlasmaSetupComponents
+import org.kde.plasmasetup.languageutil as Language
 import org.uke.FirstSetup 1.0
 
 PlasmaSetupComponents.SetupModule {
     id: page
-    readonly property bool trLocale: Qt.locale().name.startsWith("tr")
+    readonly property bool trLocale: Language.LanguageUtil.currentLanguage.startsWith("tr")
+    readonly property bool passwordLongEnough: AccountController.password.length >= 12
+    property bool requestFailed: false
     available: !AccountController.hasExistingUsers && enrollment.available
     nextEnabled: enrollment.pending || later.checked
 
@@ -22,7 +25,7 @@ PlasmaSetupComponents.SetupModule {
 
     function resetChoice(): void {
         enrollment.cancel()
-        confirmation.clear()
+        requestFailed = false
         later.checked = false
     }
 
@@ -39,19 +42,17 @@ PlasmaSetupComponents.SetupModule {
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
             text: page.trLocale
-                ? "Normal açılışta donanım anahtarı kullanılır. Kurtarma için ilk hesap parolanızı ayrı ve güvenli bir yerde saklayın. Parolanızı daha sonra değiştirmeniz kurtarma parolasını değiştirmez. Kilidi açık önyükleyicide başka bir sistem de donanım anahtarını isteyebilir."
-                : "The hardware key unlocks the disk at startup. Keep your original account password separately for recovery, even if you change it later. With an unlocked bootloader, another OS on this tablet may also request the hardware key."
+                ? "Normal açılışta donanım anahtarı kullanılır. Bu kurulumda oluşturduğunuz hesap parolası kurtarma parolası olarak kullanılır. Hesap parolanızı daha sonra değiştirmeniz kurtarma parolasını değiştirmez. Kilidi açık önyükleyicide başka bir sistem de donanım anahtarını isteyebilir."
+                : "The hardware key unlocks the disk at startup. The account password you chose during setup is used for recovery. Changing your account password later leaves the recovery password as it was. With an unlocked bootloader, another OS on this tablet may also request the hardware key."
         }
-        Kirigami.PasswordField {
-            id: confirmation
+        Controls.Label {
             Layout.fillWidth: true
-            visible: !enrollment.pending && !later.checked
-            placeholderText: page.trLocale ? "Yeni hesap parolanızı doğrulayın (en az 12 karakter)" : "Confirm your new account password (12 characters minimum)"
-            onTextChanged: error.visible = false
+            wrapMode: Text.WordWrap
+            visible: !page.passwordLongEnough
+            text: page.trLocale ? "Şifrelemek için geri dönüp en az 12 karakterli bir hesap parolası belirleyin." : "To enable encryption, go back and choose an account password with at least 12 characters."
         }
         Controls.Button {
-            visible: !later.checked
-            enabled: enrollment.pending || confirmation.text.length >= 12
+            enabled: enrollment.pending || page.passwordLongEnough
             text: enrollment.pending
                 ? (page.trLocale ? "Şifreleme isteğini iptal et" : "Cancel encryption request")
                 : (page.trLocale ? "Kurulum sonunda şifrele" : "Encrypt when setup finishes")
@@ -60,18 +61,15 @@ PlasmaSetupComponents.SetupModule {
                     page.resetChoice()
                     return
                 }
-                const accepted = confirmation.text === AccountController.password &&
-                                 enrollment.request(confirmation.text)
-                confirmation.clear()
-                error.visible = !accepted
+                later.checked = false
+                page.requestFailed = !enrollment.request(AccountController.password)
             }
         }
         Controls.Label {
-            id: error
             Layout.fillWidth: true
-            visible: false
+            visible: page.requestFailed
             wrapMode: Text.WordWrap
-            text: page.trLocale ? "Linux hâlâ şifresiz. Parolayı ve yukarıdaki şartları kontrol edin. İki yuva da uyumlu olduğunda Uke Control → Depolama bölümünden tekrar deneyebilirsiniz." : "Linux is still unencrypted. Check the password and the requirements above. You can retry in Uke Control → Storage once both slots are compatible."
+            text: page.trLocale ? "Şifreleme isteği kabul edilmedi. Yukarıdaki koşulları sağlayıp tekrar deneyin veya kurulumu şimdilik şifresiz tamamlayın. Kurulumdan sonra Uke Control → Depolama bölümünden tekrar deneyebilirsiniz." : "Setup could not schedule encryption. Check the requirements and try again, or finish setup without encryption for now. You can retry in Uke Control → Storage after setup."
         }
         Controls.Label {
             Layout.fillWidth: true
@@ -83,7 +81,7 @@ PlasmaSetupComponents.SetupModule {
             id: later
             visible: !enrollment.pending
             text: page.trLocale ? "Sonra yap, Linux şimdilik şifresiz kalsın" : "Set up later and leave Linux unencrypted for now"
-            onCheckedChanged: confirmation.clear()
+            onCheckedChanged: if (checked) page.requestFailed = false
         }
     }
 }

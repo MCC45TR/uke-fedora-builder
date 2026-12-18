@@ -40,9 +40,9 @@ if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then e
 rm "$root/usr/bin/uke-control-qt"
 test ! -e "$root/etc/uke-first-encryption"
 test ! -e "$root/etc/systemd"
-chmod -x "$root/usr/libexec/senemos-uke/$release/root-setup"
+chmod a-x "$root/usr/libexec/senemos-uke/$release/root-setup"
 if public_first_encryption "$root" gnome dev ext4 "$release" 2>/dev/null; then exit 1; fi
-chmod +x "$root/usr/libexec/senemos-uke/$release/root-setup"
+chmod a+x "$root/usr/libexec/senemos-uke/$release/root-setup"
 for path in "${gtk[@]}"; do rm "$root/$path"; done
 for path in usr/bin/uke-control-qt usr/share/applications/org.uke.ControlQt.desktop \
     usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy \
@@ -79,6 +79,8 @@ test -x "$guard"
 cmp "$guard" "$here/src/public/plasma-encryption/check-ready"
 grep -Fxq 'ExecCondition=/usr/libexec/uke-control-qt/first-setup-ready' \
     "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
+grep -Fxq 'StandardError=journal' \
+    "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
 
 # Run the real status and version checks against an isolated setup fixture.
 sed -e 's|/dev/uke-hwkm-luks|/dev/null|g' \
@@ -100,6 +102,9 @@ jq -n --arg v "$release" '{complete:true,issues:[],pending_slot_switch:false,
    slots:[{slot:"a",bootable:true,kernel_release:$v},{slot:"b",bootable:true,kernel_release:$v}]}' >"$base/good"
 cp "$base/good" "$base/state"
 bash "$base/guard"
+jq '.slots[1].kernel_release=null' "$base/good" >"$base/state"
+if bash "$base/guard" 2>"$base/refusal"; then exit 1; fi
+grep -Fq 'both slots need compatible Uke kernels' "$base/refusal"
 for change in '.slots[0].kernel_release="7.3.8-36-unstable"' '.slots[0].bootable=false' \
               '.pending_slot_switch=true' '.kernel_approval.accepted_kernel_verified=false' \
               '.slots[1].slot="a"' '.issues=["error"]'; do
@@ -107,8 +112,10 @@ for change in '.slots[0].kernel_release="7.3.8-36-unstable"' '.slots[0].bootable
     if bash "$base/guard"; then exit 1; fi
 done
 cp "$base/good" "$base/state"
-echo 79 > "$base/capacity"
-if bash "$base/guard"; then exit 1; fi
+for capacity in 79 101 '80+1'; do
+    echo "$capacity" > "$base/capacity"
+    if bash "$base/guard"; then exit 1; fi
+done
 echo 80 > "$base/capacity"
 echo 0 > "$base/online"
 if bash "$base/guard"; then exit 1; fi
