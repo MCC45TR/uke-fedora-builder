@@ -25,6 +25,13 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
     for channel in stable dev; do
         if public_desktop_isolation "$work/$desktop" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
         { cat "$work/$desktop"; packages "uke-control-gui-$native"; } > "$work/selected"
+        if [[ $desktop == kde && $channel == dev ]]; then
+            if public_desktop_isolation "$work/selected" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
+            packages uke-kstage >> "$work/selected"
+        else
+            { cat "$work/selected"; packages uke-kstage; } > "$work/leak"
+            if public_desktop_isolation "$work/leak" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
+        fi
         public_desktop_isolation "$work/selected" "$desktop" "$channel"
         for leak in "uke-control-gui-$other" "uke-control-$other"; do
             { cat "$work/selected"; packages "$leak"; } > "$work/mixed"

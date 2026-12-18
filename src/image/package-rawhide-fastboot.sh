@@ -231,9 +231,20 @@ if [[ $channel == dev ]]; then
             /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
             /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
     fi
+    for path in /usr/bin/kstage-reload /usr/libexec/kstage-drop-target /usr/lib64/qt6/plugins/kwin/effects/configs/kwin_ukestage_config.so; do
+        if [[ $desktop_profile == kde ]]; then
+            support+=("$path")
+        elif debugfs -R "stat $path" "$work/userdata.raw" 2>/dev/null | grep '^Inode:'; then
+            echo "Unexpected KStage file in $desktop_profile: $path" >&2
+            exit 1
+        fi
+    done
+    if [[ $desktop_profile == plasma-mobile ]]; then
+        support+=(/usr/share/wayland-sessions/plasma-mobile.desktop /usr/share/plasma/look-and-feel/org.fedoraproject.fedora.mobile/metadata.json)
+    fi
     for path in "${support[@]}"; do
         debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
-            { echo "Missing disk encryption input in userdata: $path" >&2; exit 1; }
+            { echo "Missing required file in userdata: $path" >&2; exit 1; }
     done
     encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:$setup,control_gtk:($setup|not),
         plasma_setup:$setup,automatic_unlock:"hwkm",requires_compatible_slots:true}')

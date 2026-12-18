@@ -42,6 +42,11 @@ public_desktop_isolation() {
         kde|plasma-mobile|nextkde) required+=(uke-control-gui-qt); forbidden+=(uke-control-gui-gtk uke-control-gtk);;
         cutefish) forbidden+=(uke-control-gui-qt uke-control-gui-gtk uke-control-qt uke-control-gtk);;
     esac
+    if [[ $channel == dev && $desktop == kde ]]; then
+        required+=(uke-kstage)
+    else
+        forbidden+=(uke-kstage)
+    fi
     for package in "${required[@]}"; do
         LC_ALL=C grep -qE "^$package-[0-9]" "$inventory" || { printf 'Missing selected desktop package: %s\n' "$package" >&2; return 1; }
     done

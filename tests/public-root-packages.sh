@@ -18,6 +18,7 @@ for channel in stable dev; do
             contains fedora-repos-rawhide
             contains uke-touchscreen
             contains uke-control
+            if [[ $channel == dev && $desktop == kde ]]; then contains uke-kstage; elif contains uke-kstage; then exit 1; fi
             if [[ $desktop == core ]]; then
                 if contains ibus || contains ibus-gtk4 || contains qt6-qttranslations; then exit 1; fi
             else

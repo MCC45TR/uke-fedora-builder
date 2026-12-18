@@ -446,7 +446,8 @@ rpm --root "$root" -qa --qf '%{NEVRA}\t%{SOURCERPM}\t%{VENDOR}\n' | LC_ALL=C sor
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-isolation.sh
 public_desktop_isolation /job/artifacts/installed-rpms.tsv "$desktop" "$channel" || die 'Installed desktop isolation audit failed'
-printf '{"desktop_isolation_audited":true,"previous_desktop_image_input":false}\n' > /job/artifacts/desktop-isolation.json
+kstage=$(awk -F "\t" '/^uke-kstage-[0-9]/ {print $1}' /job/artifacts/installed-rpms.tsv)
+jq -n --arg kstage "$kstage" '{desktop_isolation_audited:true,previous_desktop_image_input:false,kstage_nevra:$kstage}' > /job/artifacts/desktop-isolation.json
 if [[ -f /job/artifacts/core-installed-rpms.tsv ]]; then
     # shellcheck source=shared-core.sh
     # shellcheck disable=SC1091

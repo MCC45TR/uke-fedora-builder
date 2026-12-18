@@ -18,7 +18,9 @@ case ${IMAGE_LAYOUTS:-all} in
     *) exit 2;;
 esac
 shopt -s nullglob
-for desktop in kde-plasma gnome; do
+desktops=(kde-plasma gnome)
+if [[ $3 == dev && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(kde-plasma kde-mobile gnome); fi
+for desktop in "${desktops[@]}"; do
     for boot in "${layouts[@]}"; do
         image_profile "$2" "$desktop" "$login_shell" ext4 "$boot" "$3"
         [[ -z $PROFILE_BLOCK ]]
@@ -45,20 +47,23 @@ for desktop in kde-plasma gnome; do
             --arg repo "mcc45tr/$PUBLIC_PROJECT" --arg key "$PUBLIC_FINGERPRINT" '
             .image_profile.distro==$distro and .image_profile.channel==$channel and .image_profile.filesystem=="ext4" and .image_profile.shell==$shell and
             .image_profile.boot==$boot and .image_profile.desktop==$desktop and
-            .channel==$channel and .shared_core_sha256==$sha and .kernel_repository==$repo and
+            .channel==$channel and (if $desktop=="kde-mobile" then .shared_core_sha256==null and .account_setup=="plasma-setup" else .shared_core_sha256==$sha end) and .kernel_repository==$repo and
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
             (if $channel=="dev" and $boot=="singb" then
                 .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
+                (if $desktop=="kde-plasma" then (.kstage_nevra|test("^uke-kstage-[0-9].*[.]aarch64$")) else .kstage_nevra=="" end) and
                 .root_encryption.encrypted_at_install==false and
-                .root_encryption.control_qt==($desktop=="kde-plasma") and
+                .root_encryption.control_qt==($desktop!="gnome") and
                 .root_encryption.control_gtk==($desktop=="gnome") and
-                .root_encryption.plasma_setup==($desktop=="kde-plasma") and
+                .root_encryption.plasma_setup==($desktop!="gnome") and
                 .root_encryption.automatic_unlock=="hwkm" and .root_encryption.requires_compatible_slots==true
              else true end) and
             .filesystem=="ext4" and .default_shell==$shell and .cohort_validation.final_filesystem_hashes_verified==true and
             (.root_used_bytes|type=="number") and .root_used_bytes>0 and .root_used_bytes<=.root_raw_bytes and .physical_boot_tested==false and
             (if $boot=="multib" then .targets==["esp","linux"] and .direct_fastboot==false
              else .boot_profile=="userdata-super" and .partition=="userdata" end)' "$dir/manifest.json" >/dev/null
+        sha256sum "$zip"
+        jq -c '{image_profile,kernel_release,kstage_nevra,account_setup}' "$dir/manifest.json"
         current=$(jq -ce '[.kernel_release,.kernel_source_commit,.rpm_version_release,.rpm_dist,.payload_sha256] |
             select(all(.[];type=="string" and length>0))' "$dir/manifest.json")
         [[ -z $identity || $identity == "$current" ]]
@@ -78,4 +83,4 @@ for desktop in kde-plasma gnome; do
         done < "$work/list"
     done
 done
-printf 'All selected images share the same signed kernel and Fedora core.\n'
+printf 'All selected images share the same signed kernel.\n'

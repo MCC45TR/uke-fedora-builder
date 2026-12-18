@@ -1,15 +1,22 @@
 #!/usr/bin/env bash
-# A matrix worker consumes one immutable, already resolved Fedora core.
+# Keep the standard Fedora core immutable. Compose the Mobile identity independently.
 set -Eeuo pipefail
 root=$(git rev-parse --show-toplevel)
 tree=$root/uke-fedora-builder
 source "$tree/src/public/profile.sh"
 image_profile "$IMAGE_RELEASE" "$IMAGE_DESKTOP" "${IMAGE_SHELL:-bash}" ext4 "$IMAGE_BOOT" "$IMAGE_CHANNEL"
-[[ -z $PROFILE_BLOCK && $PROFILE_BOOT != sbab && $PROFILE_DESKTOP != kde-mobile ]]
-[[ $CORE_SHA =~ ^[0-9a-f]{64}$ ]]
-archive=$RUNNER_TEMP/shared/core.tar.zst
-printf '%s  %s\n' "$CORE_SHA" "$archive" | sha256sum --check --strict
-export UKE_SHARED_CORE_PHASE=import UKE_SHARED_CORE_INPUT=$archive UKE_CONTAINER_ENGINE=docker
+[[ -z $PROFILE_BLOCK && $PROFILE_BOOT != sbab ]]
+export UKE_CONTAINER_ENGINE=docker
+if [[ $PROFILE_DESKTOP == kde-mobile ]]; then
+    # Fedora Mobile requires its own release identity, incompatible with the basic core.
+    [[ $PROFILE_CHANNEL == dev && $PROFILE_BOOT == singb ]]
+    CORE_SHA=''
+else
+    [[ $CORE_SHA =~ ^[0-9a-f]{64}$ ]]
+    archive=$RUNNER_TEMP/shared/core.tar.zst
+    printf '%s  %s\n' "$CORE_SHA" "$archive" | sha256sum --check --strict
+    export UKE_SHARED_CORE_PHASE=import UKE_SHARED_CORE_INPUT=$archive
+fi
 out=$RUNNER_TEMP/desktop
 "$root/ukelinux.sh" --build image --mode "$PROFILE_MODE" --filesystem ext4 --shell "$PROFILE_SHELL" \
     --desktop "$PROFILE_DESKTOP" --release "$IMAGE_RELEASE" --channel "$PROFILE_CHANNEL" \
@@ -18,7 +25,7 @@ dirs=("$out"/image-*/artifacts)
 [[ ${#dirs[@]} == 1 && -s ${dirs[0]}/manifest.json ]]
 (cd "${dirs[0]}"; sha256sum --check --quiet --strict SHA256SUMS)
 read -r abi evr commit kernel_profile < <(jq -er --arg sha "$CORE_SHA" --arg channel "$PROFILE_CHANNEL" '
-    select(.shared_core_sha256==$sha and .channel==$channel and .kernel_rpm_signature=="verified COPR signature") |
+    select((.shared_core_sha256 // "")==$sha and .channel==$channel and .kernel_rpm_signature=="verified COPR signature") |
     [.kernel_release, (.rpm_version_release+.rpm_dist), .kernel_source_commit,.kernel_profile] | @tsv' "${dirs[0]}/manifest.json")
 base=$(jq -er --arg target "$IMAGE_RELEASE" '.fedora_targets[$target].images.aarch64' "$tree/configs/build-rules.json")
 [[ $base =~ ^registry[.]fedoraproject[.]org/fedora@sha256:[a-f0-9]{64}$ ]]

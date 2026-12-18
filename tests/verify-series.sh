@@ -11,7 +11,9 @@ core=$(printf '%064d' 1)
 login_shell=${IMAGE_SHELL:-bash}
 layouts=(singb multib)
 if [[ ${IMAGE_LAYOUTS:-all} == singb ]]; then layouts=(singb); fi
-for desktop in kde-plasma gnome; do
+desktops=(kde-plasma gnome)
+if [[ $channel == dev && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(kde-plasma kde-mobile gnome); fi
+for desktop in "${desktops[@]}"; do
     for boot in "${layouts[@]}"; do
         image_profile rawhide "$desktop" "$login_shell" ext4 "$boot" "$channel"
         dir=$work/$channel-$desktop-$boot
@@ -27,9 +29,11 @@ for desktop in kde-plasma gnome; do
             partition:"userdata", targets:["esp","linux"],direct_fastboot:false} |
             if .channel=="dev" then
                 .kernel_family="senemos-uke-linux-kernel-mainline-dev" |
-                .root_encryption={encrypted_at_install:false,control_qt:(.image_profile.desktop=="kde-plasma"),
+                .kstage_nevra=(if .image_profile.desktop=="kde-plasma" then "uke-kstage-2.30.1-1.fc46.aarch64" else "" end) |
+                (if .image_profile.desktop=="kde-mobile" then del(.shared_core_sha256) | .account_setup="plasma-setup" else . end) |
+                .root_encryption={encrypted_at_install:false,control_qt:(.image_profile.desktop!="gnome"),
                     control_gtk:(.image_profile.desktop=="gnome"),automatic_unlock:"hwkm",
-                    requires_compatible_slots:true,plasma_setup:(.image_profile.desktop=="kde-plasma")}
+                    requires_compatible_slots:true,plasma_setup:(.image_profile.desktop!="gnome")}
             else . end' >manifest.json
         if [[ $boot == singb ]]; then
             touch README.txt boot.img rescue-boot.img dtbo.img super.img super_empty.img userdata.img android-info.txt
@@ -54,7 +58,7 @@ verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide "$channel" "$co
 verify
 if [[ $channel == dev && $boot == singb ]]; then
     cp manifest.json saved.json
-    for change in 'del(.root_encryption)' '.root_encryption.control_qt=true' '.root_encryption.control_gtk=false'; do
+    for change in '.kstage_nevra="uke-kstage-2.30.1-1.fc46.aarch64"' 'del(.root_encryption)' '.root_encryption.control_qt=true' '.root_encryption.control_gtk=false'; do
         jq "$change" saved.json >payload/manifest.json
         cp payload/manifest.json .
         (cd payload && sha256sum ./* | sed 's|  [.]/*|  |' | grep -v '  SHA256SUMS$' >../checks)

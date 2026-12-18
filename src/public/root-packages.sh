@@ -53,6 +53,7 @@ public_root_packages() {
                     selection+=(plasma-keyboard uke-plasma-keyboard-rs)
                 fi;;
         esac
+        [[ $desktop != kde ]] || selection+=(uke-kstage)
         [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)
     fi
     if [[ $desktop == plasma-mobile ]]; then
