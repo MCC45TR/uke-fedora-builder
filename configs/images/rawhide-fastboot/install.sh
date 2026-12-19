@@ -107,6 +107,22 @@ if [[ -z $profile ]]; then
 fi
 
 client=${FASTBOOT:-fastboot}
+if [[ -z ${FASTBOOT:-} && -z $profile && $mode == 1 && $(uname -sm) == 'Linux x86_64' ]]; then
+    client_member=uke-fastboot-linux-x86_64
+    entries=$(unzip -Z1 "$archive") || fail 'Cannot read the Fastboot ZIP.'
+    if grep -Fxq "$client_member" <<< "$entries"; then
+        [[ $(grep -Fxc "$client_member" <<< "$entries") == 1 ]] || fail 'Duplicate bundled Fastboot executable.'
+        client_dir=$(mktemp -d)
+        trap 'find "$client_dir" -depth -delete' EXIT
+        client=$client_dir/fastboot
+        unzip -p "$archive" "$client_member" > "$client"
+        chmod 0700 "$client"
+        "$client" --version >/dev/null ||
+            fail 'The bundled Uke Fastboot needs the Fedora fmt runtime (libfmt.so.12). Set FASTBOOT to a compatible client.'
+    elif [[ -x /usr/libexec/uke-fastboot-host/fastboot ]]; then
+        client=/usr/libexec/uke-fastboot-host/fastboot
+    fi
+fi
 command -v "$client" >/dev/null || fail 'Install Fastboot or set FASTBOOT to the Uke Fastboot executable.'
 fastboot_serials() {
     local devices
@@ -338,4 +354,4 @@ verify_bootloader
 [[ $(partition_bytes "$(getvar partition-size:userdata)") == "$userdata_bytes" ]] ||
     fail 'Userdata capacity changed while preparing the installation.'
 verify_archive
-exec "$client" -s "$serials" update "$archive"
+"$client" -s "$serials" update "$archive"

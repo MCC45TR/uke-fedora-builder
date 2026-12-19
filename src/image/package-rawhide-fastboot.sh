@@ -323,6 +323,10 @@ done
 for file in "${installer_files[@]}"; do
     install -m 0644 "$profile/$file" "$work/$file"
 done
+if [[ ${UKE_BUNDLE_FASTBOOT:-0} == 1 ]]; then
+    bash "$repo/src/image/stage-fastboot-host.sh" "$work"
+    installer_files+=(uke-fastboot-linux-x86_64 uke-fastboot-linux-x86_64-notices.tar.xz)
+fi
 if [[ $shared_input == true ]]; then
     installer_files+=(shared-android-cohort.json)
     for script in install-shared-fastboot.ps1 capture-gpt.ps1 apply-gpt.ps1 stage-shared-payloads.ps1 capture-android-slot.ps1 verify-bootchain.ps1; do
@@ -382,14 +386,31 @@ Uke with working, compatible vendor_boot and bootloader firmware is required.
 Use Android SDK Platform-Tools 37.0.1 and bootloader fastboot on the stock
 Xiaomi Pad 7 or POCO Pad X1 partition layout. This archive needs at least
 $super_size in super and checks userdata against the supported stock capacities.
-If the bootloader prefixes its partition size with whitespace, use the Uke
-Fastboot client that normalizes numeric getvar responses. Install with:
+If a partition-size reply starts with whitespace, the stock client refuses
+the archive. On Fedora x86_64, use the client from uke-fastboot-host:
 
-  fastboot update ./$archive
+  /usr/libexec/uke-fastboot-host/fastboot -S 96M update ./$archive
 
-For guided Fedora-only installation, extract install.sh on Linux or
-install.ps1 on Windows and provide the archive and its SHA-256 from the
-release receipt.
+Other hosts need a Fastboot client that handles the bootloader's response.
+For guided Fedora-only installation, extract install.sh on Linux or install.ps1
+on Windows and provide the ZIP and its SHA-256 from the release receipt.
+TEXT
+if [[ ${UKE_BUNDLE_FASTBOOT:-0} == 1 ]]; then
+    cat >> "$work/README.txt" <<TEXT
+
+On Fedora x86_64, install.sh uses the signed Uke Fastboot executable included
+in this ZIP. Keep the ZIP intact and extract only the installer to get started:
+
+  unzip -j ./$archive install.sh
+  bash install.sh ./$archive RELEASE_SHA256
+
+The bundled client is from COPR uke-host-tools build 11331168. It uses the
+Fedora fmt runtime (libfmt.so.12). Source and licensing information are in
+https://github.com/MCC45TR/uke-fedora-builder/blob/b88f4e44ef375bdb77ec85b2f5d5e08861b5ff2b/docs/FASTBOOT-HOST.md
+and the included notices archive.
+TEXT
+fi
+cat >> "$work/README.txt" <<TEXT
 
 In the default Android + Fedora layout, choose only the size of the Linux root.
 The layout reserves 4 MiB for uke_boot_state automatically. Fedora keeps /boot
