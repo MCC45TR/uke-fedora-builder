@@ -37,7 +37,7 @@ jq --arg original "$original_digest" '
 ' "$directory/manifest.json" > "$work/manifest.json"
 super_bytes=$(jq -er '.images["super.img"].expanded_bytes | select(type=="number" and .>0)' "$directory/manifest.json")
 printf 'This archive requires at least %s bytes in super.\n\n' "$super_bytes" > "$work/direct-install"
-sed "s/ARCHIVE_NAME/$new_name/g" "$profile/direct-install.txt" >> "$work/direct-install"
+sed "s/ARCHIVE_NAME/$new_name/g" "$profile/direct-install.txt.in" >> "$work/direct-install"
 awk -v intro="$work/direct-install" '
     /^Use Android SDK Platform-Tools / {
         if (++found != 1) exit 1

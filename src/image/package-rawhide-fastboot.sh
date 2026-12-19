@@ -383,7 +383,7 @@ Uke with working, compatible vendor_boot and bootloader firmware is required.
 This archive needs at least $super_size in super.
 
 TEXT
-sed "s/ARCHIVE_NAME/$archive/g" "$profile/direct-install.txt" >> "$work/README.txt"
+sed "s/ARCHIVE_NAME/$archive/g" "$profile/direct-install.txt.in" >> "$work/README.txt"
 cat >> "$work/README.txt" <<TEXT
 
 In the default Android + Fedora layout, choose only the size of the Linux root.
