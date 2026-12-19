@@ -63,3 +63,26 @@ touch "$root/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop"
 public_plasma_setup_keyboard "$root" dev
 systemd-tmpfiles --root="$root" --create --prefix=/run/plasma-setup
 grep -Fx 'InputMethod=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop' "$root/run/plasma-setup/.config/kwinrc"
+
+
+for path in /usr/share/plasma/packages/org.uke.plasmasetup.apps/{metadata.json,contents/ui/main.qml} \
+            /usr/libexec/uke-control-qt/first-setup-apps \
+            /usr/share/uke-control-qt/first-setup/{geometry.conf,kwinrulesrc} \
+            /usr/lib/systemd/system/uke-first-apps{.socket,@.service} \
+            /usr/lib/systemd/system/plasma-setup.service.d/30-uke-setup-geometry.conf; do
+    install -Dm755 /usr/bin/true "$root$path"
+done
+mkdir -p "$root/usr/lib/systemd/system/plasma-setup.service.wants"
+ln -s ../uke-first-apps.socket "$root/usr/lib/systemd/system/plasma-setup.service.wants/uke-first-apps.socket"
+rpm() {
+    if [[ $* == "--root $root -q plasma-discover uke-control-gui-qt" ]]; then
+        return 0
+    fi
+    [[ $* == "--root $root -qf --qf %{NAME} /usr/"* ]] &&
+        printf '%s' "${owner:-uke-control-gui-qt}"
+}
+public_plasma_setup_apps "$root"
+if owner=unrelated public_plasma_setup_apps "$root"; then exit 1; fi
+unlink "$root/usr/lib/systemd/system/plasma-setup.service.wants/uke-first-apps.socket"
+if public_plasma_setup_apps "$root"; then exit 1; fi
+echo 'Packaged application page, setup-only geometry and socket checks passed'

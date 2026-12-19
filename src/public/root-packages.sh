@@ -62,7 +62,7 @@ public_root_packages() {
         mobile_selection=$(jq -er '.packages[]' "$mobile_profile") || return
         while IFS= read -r package; do selection+=("$package"); done <<< "$mobile_selection"
     elif [[ $desktop == kde || $desktop == nextkde ]]; then
-        selection+=(uke-kde-plasma-meta plasma-setup kde-settings-plasmalogin kio-admin)
+        selection+=(uke-kde-plasma-meta plasma-setup kde-settings-plasmalogin kio-admin plasma-discover)
         [[ $desktop != nextkde ]] || selection+=(nextkde quickshell)
     elif [[ $desktop == gnome ]]; then
         selection+=(gnome-shell gnome-session-wayland-session gdm gnome-initial-setup
