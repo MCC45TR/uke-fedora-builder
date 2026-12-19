@@ -7,7 +7,10 @@ metadata=
 super_bytes=4294967296
 minimum_super=' 0x100000000'
 vendor_boot=false
+both_slots=false
 if [[ ${1:-} == --vendor-boot ]]; then vendor_boot=true; shift; fi
+if [[ ${1:-} == --both-slots ]]; then both_slots=true; shift; fi
+[[ $vendor_boot == false || $both_slots == false ]]
 (( $# <= 1 ))
 if (( $# )); then
     [[ $# == 1 && -f $1 && $(stat -c %s "$1") -le 69632 ]]
@@ -31,7 +34,10 @@ trap cleanup EXIT
 mkdir "$work/images"
 (
     cd "$work/images"
-    cp "$repo/configs/images/rawhide-fastboot/"*.txt .
+    cp "$repo/configs/images/rawhide-fastboot/"{android-info,fastboot-info}.txt .
+    if [[ $both_slots == true ]]; then
+        cp "$repo/configs/images/rawhide-fastboot/fastboot-info-both-slots.txt.in" fastboot-info.txt
+    fi
     truncate -s 4096 boot.img dtbo.img rescue-boot.img
     printf 'Auxiliary RPM fixture\n' > uke-verified-rescue.rpm
     if [[ $vendor_boot == true ]]; then
@@ -86,7 +92,12 @@ run_case() {
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
     if [[ ${4:-} == explicit ]]; then options=("--slot=$slot"); fi
     if [[ $vendor_boot == true ]]; then boot_targets+=("vendor_boot_$slot"); fi
-    boot_targets+=("$dtbo" "boot_$slot")
+    if [[ $both_slots == true ]]; then
+        boot_targets+=(dtbo_a dtbo_b boot_a boot_b)
+        options+=(--skip-reboot)
+    else
+        boot_targets+=("$dtbo" "boot_$slot")
+    fi
     printf '%s\n' super userdata "${boot_targets[@]}" | jq -Rn '[inputs]' > "$case_dir/allowed.json"
     : > "$case_dir/commands.txt"
     for _ in {1..10}; do
@@ -115,7 +126,7 @@ run_case() {
             {
                 printf 'set_active:%s\nflash:super\nflash:userdata\n' "$slot"
                 printf 'flash:%s\n' "${boot_targets[@]}"
-                printf 'reboot\n'
+                if [[ $both_slots == false ]]; then printf 'reboot\n'; fi
             } | cmp - "$case_dir/mutations.txt"
             if [[ -n $metadata ]]; then
                 grep -Fq 'extracting super_empty.img' "$case_dir/client.log"

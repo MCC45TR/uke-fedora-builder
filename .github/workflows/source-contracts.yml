@@ -43,6 +43,10 @@ on:
         description: Add boot AVB footers for affected unlocked Pad 7 firmware
         type: boolean
         default: false
+      fastboot_both_slots:
+        description: Fresh Dev Plasma installation with matching boot and DTBO images in A and B
+        type: boolean
+        default: false
       fastboot_shared_run:
         description: Android artifact run ID or release:ID with the signed handoff files
         type: string
@@ -111,6 +115,7 @@ jobs:
           "$tools/fastboot" --version
           PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh
           PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh --vendor-boot
+          PATH="$tools:$PATH" bash tests/rawhide-fastboot-update.sh --both-slots
           bash tests/fastboot-installer-request.sh
           bash tests/fastboot-installer-backup.sh
           shellcheck src/image/provisioning-usb.sh
@@ -390,6 +395,7 @@ jobs:
           IMAGE_DESKTOP: ${{ inputs.fastboot_desktop }}
           IMAGE_SHELL: ${{ inputs.fastboot_shell }}
           IMAGE_BOOT_AVB: ${{ inputs.fastboot_boot_avb }}
+          UKE_FASTBOOT_BOTH_SLOTS: ${{ inputs.fastboot_both_slots }}
           DESKTOP_BUILDER: ${{ steps.producer.outputs.builder }}
         run: |
           set -Eeuo pipefail
@@ -417,7 +423,7 @@ jobs:
           if [[ -n $HOST_GPT_BUILD ]]; then
             [[ -n $SHARED_PIN && $HOST_GPT_BUILD =~ ^[1-9][0-9]{0,10}$ ]]
           fi
-          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER --env HOST_GPT_BUILD "${shared_args[@]}" \
+          docker run --rm --cpus=2 --memory=3g --env DESKTOP_BUILDER --env HOST_GPT_BUILD --env UKE_FASTBOOT_BOTH_SLOTS "${shared_args[@]}" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/builder,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-desktop,target=/desktop,readonly" \
             --mount "type=bind,source=$RUNNER_TEMP/fastboot-rescue,target=/components,readonly" \
@@ -441,6 +447,10 @@ jobs:
               fastboot --version
               bash /builder/tests/rawhide-fastboot-update.sh /export/super_empty.img
               bash /builder/tests/rawhide-fastboot-update.sh --vendor-boot /export/super_empty.img
+              if [[ $UKE_FASTBOOT_BOTH_SLOTS == true ]]; then
+                bash /builder/tests/rawhide-fastboot-update.sh --both-slots /export/super_empty.img
+                unzip -p "${archive[0]}" fastboot-info.txt | cmp - /builder/configs/images/rawhide-fastboot/fastboot-info-both-slots.txt.in
+              fi
             ' bash "$IMAGE_RELEASE" "$IMAGE_EVR" "$IMAGE_SOURCE" "$IMAGE_CHANNEL" "$IMAGE_DESKTOP" "${avb_args[@]}"
           sudo chown -R "$(id -u):$(id -g)" "$export_dir/final"
           mv "$export_dir/final" "$RUNNER_TEMP/rawhide-fastboot"
@@ -448,7 +458,11 @@ jobs:
           [[ ${#archives[@]} == 1 && -f ${archives[0]} ]]
           archive=${archives[0]##*/}
           printf 'file=%s\n' "$archive" >> "$GITHUB_OUTPUT"
-          printf 'Install on stock Uke with `fastboot update ./%s`.\n' "$archive" >> "$GITHUB_STEP_SUMMARY"
+          if [[ $UKE_FASTBOOT_BOTH_SLOTS == true ]]; then
+            printf 'Install on stock Uke with `fastboot --skip-reboot update ./%s && fastboot set_active b && fastboot set_active a && fastboot reboot`. Both Boot and DTBO slots are replaced.\n' "$archive" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Install on stock Uke with `fastboot update ./%s`.\n' "$archive" >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [[ -n $SHARED_PIN ]]; then
             printf 'For Android + Fedora, extract the bundled scripts and use `install.sh` or `install.ps1` with this ZIP.\n' >> "$GITHUB_STEP_SUMMARY"
           fi

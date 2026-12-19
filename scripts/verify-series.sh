@@ -75,7 +75,12 @@ for desktop in "${desktops[@]}"; do
                 grep -Fqx "$member" "$work/members"
             done
             unzip -p "$zip" README.txt | cmp - "$dir/README.txt"
-            unzip -p "$zip" fastboot-info.txt | cmp - "$tree/configs/images/rawhide-fastboot/fastboot-info.txt"
+            fastboot_plan=fastboot-info.txt
+            if jq -e '.targets==["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' "$dir/manifest.json" >/dev/null; then
+                [[ $3 == dev && $desktop == kde-plasma ]]
+                fastboot_plan=fastboot-info-both-slots.txt.in
+            fi
+            unzip -p "$zip" fastboot-info.txt | cmp - "$tree/configs/images/rawhide-fastboot/$fastboot_plan"
         fi
         while read -r digest member; do
             [[ $digest =~ ^[0-9a-f]{64}$ && $member =~ ^[A-Za-z0-9._/-]+$ && $member != /* && $member != *..* ]]

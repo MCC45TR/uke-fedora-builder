@@ -210,6 +210,11 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 encryption=null
+both_slots=${UKE_FASTBOOT_BOTH_SLOTS:-false}
+[[ $both_slots == true || $both_slots == false ]]
+if [[ $both_slots == true ]]; then
+    [[ $channel == dev && $desktop_profile == kde && $shared_input == false ]]
+fi
 if [[ $channel == dev ]]; then
     debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx dev
     debugfs -R 'cat /etc/yum.repos.d/uke-selected.repo' "$work/userdata.raw" |
@@ -243,6 +248,10 @@ if [[ $channel == dev ]]; then
             enrollment=true
             support+=(/usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
                 /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+            if [[ $both_slots == true ]]; then
+                support+=(/usr/lib/systemd/system/uke-managed-firmware.service
+                    /usr/lib/modprobe.d/uke-managed-firmware.conf)
+            fi
         fi
     fi
     for path in /usr/bin/kstage-reload /usr/libexec/kstage-drop-target /usr/lib64/qt6/plugins/kwin/effects/configs/kwin_ukestage_config.so; do
@@ -266,6 +275,15 @@ if [[ $channel == dev ]]; then
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
     debugfs -R "cat /usr/lib/systemd/system/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -Fx "ExecStart=/usr/bin/uke-kernel-update boot-watch"
+    if [[ $both_slots == true ]]; then
+        debugfs -R 'stat /usr/lib/systemd/system/multi-user.target.wants/uke-managed-firmware.service' "$work/userdata.raw" |
+            grep -F 'Fast link dest: "../uke-managed-firmware.service"'
+        debugfs -R 'cat /usr/lib/modprobe.d/uke-managed-firmware.conf' "$work/userdata.raw" |
+            grep -Fx 'blacklist hid_nanosic_uke'
+        debugfs -R "dump /usr/libexec/senemos-uke/$release/root-policy $work/root-policy" "$work/userdata.raw"
+        [[ $(bash "$work/root-policy" --minimum-charge encrypt-first-setup) == 36 ]]
+        [[ $(bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup) == 6 ]]
+    fi
 fi
 unlink "$work/userdata.raw"
 boot_avb=false
@@ -316,6 +334,11 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end
 ' "$desktop_manifest" > "$work/manifest.json"
 cp "$profile/"{android-info,fastboot-info}.txt "$work/"
+if [[ $both_slots == true ]]; then
+    cp "$profile/fastboot-info-both-slots.txt.in" "$work/fastboot-info.txt"
+    jq '.targets=["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' "$work/manifest.json" > "$work/manifest.next.json"
+    mv "$work/manifest.next.json" "$work/manifest.json"
+fi
 installer_files=(install.sh install.ps1 android-backup-manifest.sh)
 backup_verifier_sha=$(hash "$profile/android-backup-manifest.sh")
 for file in install.sh install.ps1; do
@@ -383,7 +406,11 @@ Uke with working, compatible vendor_boot and bootloader firmware is required.
 This archive needs at least $super_size in super.
 
 TEXT
-sed "s/ARCHIVE_NAME/$archive/g" "$profile/direct-install.txt.in" >> "$work/README.txt"
+if [[ $both_slots == true ]]; then
+    sed "s|  fastboot update ./ARCHIVE_NAME|  fastboot --skip-reboot update ./$archive \&\&\n  fastboot set_active b \&\&\n  fastboot set_active a \&\&\n  fastboot reboot|" "$profile/direct-install.txt.in" >> "$work/README.txt"
+else
+    sed "s/ARCHIVE_NAME/$archive/g" "$profile/direct-install.txt.in" >> "$work/README.txt"
+fi
 cat >> "$work/README.txt" <<TEXT
 
 In the default Android + Fedora layout, choose only the size of the Linux root.
@@ -400,9 +427,14 @@ Fastboot. Check the Sending, Writing and Rebooting results for installation
 status. super_empty.img contains only the matching liblp layout for Fastboot
 to read. super.img contains the payload sent to the physical super partition.
 
-Direct fastboot update writes super, userdata, and the active slot's DTBO and boot.
-It preserves partition sizes, the other slot's boot and DTBO, vendor_boot,
-vbmeta, and the device firmware.
+$(if [[ $both_slots == true ]]; then
+    printf '%s\n' "This fresh Fedora-only installation writes super, userdata, and both slots' DTBO and boot." \
+        "It preserves partition sizes, vendor_boot, vbmeta, and the device firmware."
+else
+    printf '%s\n' "Direct fastboot update writes super, userdata, and the active slot's DTBO and boot." \
+        "It preserves partition sizes, the other slot's boot and DTBO, vendor_boot," \
+        "vbmeta, and the device firmware."
+fi)
 
 On first boot Fedora grows EXT4 to the detected userdata size.
 $super_roles
@@ -427,8 +459,7 @@ if [[ $channel == dev ]]; then
 Root encryption
 
 The installed ext4 root starts unencrypted. Back up your data first.
-Both slots must have compatible bootable kernels. The installer preserves
-the other slot, so you may need a signed kernel update first. Use external
+Both slots must have compatible bootable kernels. Use external
 power and keep it connected through the restart. Plasma Setup shows the
 required charge for the installed kernel. Other conversion paths require 80%.
 

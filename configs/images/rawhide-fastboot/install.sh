@@ -331,11 +331,26 @@ if [[ $preview == true ]]; then
     printf '%s\n' 'Yalnızca Fedora kurulumu stok bölüm düzenini kullanır.'
     exit 0
 fi
+both_slots=false
+if unzip -p "$archive" fastboot-info.txt 2>/dev/null | cmp -s - <(
+    printf '%s\n' 'version 1' 'flash super super.img' 'flash userdata userdata.img' \
+        'flash dtbo_a dtbo.img' 'flash dtbo_b dtbo.img' 'flash boot_a boot.img' 'flash boot_b boot.img'
+); then
+    both_slots=true
+fi
 printf 'Target %s. The Fedora installation replaces super and userdata.\n' "$serials"
+if [[ $both_slots == true ]]; then printf '%s\n' 'Both boot and DTBO slots will also be replaced.'; fi
 read -r -p 'Verify your backups, then type ERASE USERDATA to install: ' approval
 [[ $approval == 'ERASE USERDATA' ]] || fail 'Cancelled.'
 verify_bootloader
 [[ $(partition_bytes "$(getvar partition-size:userdata)") == "$userdata_bytes" ]] ||
     fail 'Userdata capacity changed while preparing the installation.'
 verify_archive
-"$client" -s "$serials" update "$archive"
+if [[ $both_slots == true ]]; then
+    "$client" -s "$serials" --skip-reboot update "$archive"
+    "$client" -s "$serials" set_active b
+    "$client" -s "$serials" set_active a
+    "$client" -s "$serials" reboot
+else
+    "$client" -s "$serials" update "$archive"
+fi

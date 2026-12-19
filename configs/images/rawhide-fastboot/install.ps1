@@ -415,10 +415,35 @@ if ($Preview) {
     Write-Host 'Yalnızca Fedora kurulumu stok bölüm düzenini kullanır.'
     exit 0
 }
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$zip = [IO.Compression.ZipFile]::OpenRead($Archive)
+$BothSlots = $false
+try {
+    $entry = $zip.GetEntry('fastboot-info.txt')
+    if ($null -ne $entry -and $entry.Length -lt 4096) {
+        $reader = [IO.StreamReader]::new($entry.Open())
+        try {
+            $plan = $reader.ReadToEnd().TrimEnd() -replace "`r`n", "`n"
+            $BothSlots = $plan -ceq (@('version 1', 'flash super super.img', 'flash userdata userdata.img',
+                'flash dtbo_a dtbo.img', 'flash dtbo_b dtbo.img', 'flash boot_a boot.img', 'flash boot_b boot.img') -join "`n")
+        } finally { $reader.Dispose() }
+    }
+} finally { $zip.Dispose() }
 Write-Host "Target $Serial. The Fedora installation replaces super and userdata."
+if ($BothSlots) { Write-Host 'Both boot and DTBO slots will also be replaced.' }
 if ((Read-Host 'Verify your backups, then type ERASE USERDATA to install') -cne 'ERASE USERDATA') { throw 'Cancelled.' }
 Assert-UkeBootloader
 if ((Get-PartitionBytes userdata) -ne $UserdataBytes) { throw 'Userdata capacity changed while preparing the installation.' }
 Confirm-UkeArchiveSha256
-& $Fastboot -s $Serial update $Archive
+if ($BothSlots) {
+    & $Fastboot -s $Serial --skip-reboot update $Archive
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $Fastboot -s $Serial set_active b
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $Fastboot -s $Serial set_active a
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $Fastboot -s $Serial reboot
+} else {
+    & $Fastboot -s $Serial update $Archive
+}
 exit $LASTEXITCODE
