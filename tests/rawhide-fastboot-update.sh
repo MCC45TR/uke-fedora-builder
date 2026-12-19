@@ -3,8 +3,6 @@
 set -Eeuo pipefail
 export LC_ALL=C
 client=${FASTBOOT:-fastboot}
-preserve_padding=${UKE_TEST_PADDED_GETVAR:-0}
-[[ $preserve_padding == 0 || $preserve_padding == 1 || $preserve_padding == reject ]]
 metadata=
 super_bytes=4294967296
 minimum_super=' 0x100000000'
@@ -69,7 +67,7 @@ RULES
 )
 jq -n '{
     product:"uke", "is-userspace":"no", "current-slot":"a", "slot-count":"2",
-    "snapshot-update-status":"none", "version-bootloader":"fixture", "version-baseband":"fixture",
+    "snapshot-update-status":"none", unlocked:"yes", "version-bootloader":"fixture", "version-baseband":"fixture",
     serialno:"FIXTURE", "max-download-size":"0x00100000",
     "has-slot:vendor_boot":"yes", "partition-size:vendor_boot_a":"0x06000000", "partition-size:vendor_boot_b":"0x06000000",
     "has-slot:boot":"yes", "has-slot:dtbo":"yes", "has-slot:super":"no", "has-slot:userdata":"no",
@@ -84,10 +82,6 @@ run_case() {
     local -a options=() boot_targets=()
     mkdir "$case_dir"
     cat > "$case_dir/vars.json"
-    if [[ $preserve_padding == 0 ]]; then
-        jq '."partition-size:userdata" |= ltrimstr(" ")' "$case_dir/vars.json" > "$case_dir/trimmed.json"
-        mv "$case_dir/trimmed.json" "$case_dir/vars.json"
-    fi
     dtbo=dtbo_$slot
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
     if [[ $condition == accept-both ]]; then
@@ -143,16 +137,12 @@ run_case() {
             if grep -Eq '^flash:(userdata|boot|dtbo)|^reboot$' "$case_dir/commands.txt"; then return 1; fi;;
     esac
 }
-if [[ $preserve_padding == reject ]]; then
-    run_case poco-512 a reject < <(jq '."partition-size:userdata"=" 0x73D7700000"' "$work/vars.json")
-    grep -Fq "Device partition-size:userdata is ' 0x73D7700000'." "$work/poco-512/client.log"
-    printf 'Stock Fastboot refused the padded Xiaomi reply before any mutation.\n'
-    exit 0
-fi
 run_case poco-512 a accept < <(jq '."partition-size:userdata"=" 0x73D7700000"' "$work/vars.json")
 run_case fresh-encryption-both b accept-both < <(jq '."current-slot"="b"' "$work/vars.json")
-run_case pad-256 b accept < <(jq '."current-slot"="b" | ."partition-size:super"=" 0x220000000" |
+run_case pad-256 b accept < <(jq '."current-slot"="b" |
     ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
+run_case pad-128 b accept < <(jq '."current-slot"="b" |
+    ."partition-size:userdata"=" 0x1A767FB000"' "$work/vars.json")
 # Pad 7 128 GB reported userdata size, with a simulated minimum-size super.
 run_case pad-128-minimum b accept < <(jq --arg bytes "$minimum_super" '."current-slot"="b" | ."partition-size:super"=$bytes |
     ."partition-size:userdata"=" 0x1A767FB000"' "$work/vars.json")
@@ -163,10 +153,10 @@ run_case foreign a reject < <(jq '.product="foreign"' "$work/vars.json")
 run_case fastbootd a reject < <(jq '."is-userspace"="yes"' "$work/vars.json")
 run_case snapshot a reject < <(jq '."snapshot-update-status"="merging"' "$work/vars.json")
 run_case single-slot a reject < <(jq '."slot-count"="1"' "$work/vars.json")
-run_case android-fedora a reject < <(jq '."partition-size:userdata"="0x0000006000000000"' "$work/vars.json")
-if [[ $preserve_padding == 1 ]]; then
-    run_case wrong-padded-size a reject < <(jq '."partition-size:userdata"=" 0x73D7700001"' "$work/vars.json")
-fi
+run_case locked a reject < <(jq '.unlocked="no"' "$work/vars.json")
+# The direct interface cannot reject a changed GPT when all other getvars
+# match. The guided installers still compare the numeric stock capacities.
+run_case modified-gpt a accept < <(jq '."partition-size:userdata"=" 0x6000000000"' "$work/vars.json")
 run_case too-small a undersized < <(jq '."partition-size:super"=" 0x20000000"' "$work/vars.json")
 if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")

@@ -152,20 +152,6 @@ exercise() {
 }
 
 exercise bash bash "$profile/install.sh"
-if [[ $(uname -sm) == 'Linux x86_64' ]]; then
-    bundle=$work/bundle.zip
-    cp "$archive" "$bundle"
-    cp "$FASTBOOT" "$work/archive/uke-fastboot-linux-x86_64"
-    (cd "$work/archive"; zip -q "$bundle" uke-fastboot-linux-x86_64)
-    bundle_hash=$(sha256sum < "$bundle")
-    export TEST_REBOOT=$work/bundle-connected
-    touch "$TEST_REBOOT"
-    : > "$TEST_LOG"
-    printf '1\nERASE USERDATA\n' |
-        env -u FASTBOOT bash "$profile/install.sh" "$bundle" "${bundle_hash%% *}"
-    grep -Fxq 'fastboot --version' "$TEST_LOG"
-    grep -Fxq "fastboot -s uke-fixture update $bundle" "$TEST_LOG"
-fi
 pwsh=${PWSH:-pwsh}
 if command -v "$pwsh" >/dev/null; then
     exercise powershell "$pwsh" -NoLogo -NoProfile -File "$profile/install.ps1"

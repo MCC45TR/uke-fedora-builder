@@ -58,10 +58,6 @@ fi
 docker run --rm "${mounts[@]}" -e DESKTOP_BUILDER -e PROFILE_BOOT="$PROFILE_BOOT" -e PROFILE_CHANNEL="$PROFILE_CHANNEL" "$base" bash -Eeuo pipefail -c '
     packages=(android-tools e2fsprogs dosfstools util-linux jq zip unzip socat diffutils findutils grep tzdata)
     if [[ $PROFILE_BOOT == multib ]]; then packages+=(systemd-ukify systemd-boot-unsigned-aa64 systemd-tools sbsigntools openssl mtools); fi
-    if [[ $PROFILE_BOOT == singb && $PROFILE_CHANNEL == dev ]]; then
-        packages+=(curl cpio)
-        export UKE_BUNDLE_FASTBOOT=1
-    fi
     dnf5 -y --setopt=install_weak_deps=False install "${packages[@]}"
     if [[ $PROFILE_BOOT == singb ]]; then
         bash /builder/src/image/package-rawhide-fastboot.sh /desktop /job/artifacts /job/final "$@"

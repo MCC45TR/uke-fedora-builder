@@ -1,0 +1,13 @@
+Download the original Android SDK Platform-Tools 37.0.1 or a compatible newer
+version. Use bootloader fastboot on an unlocked Xiaomi Pad 7 or POCO Pad X1
+with the original, unmodified partition table (128, 256 or 512 GB).
+
+  fastboot update ./ARCHIVE_NAME
+
+The sparse userdata filesystem grows to the device capacity on first boot.
+Stock Fastboot cannot compare Xiaomi's space-prefixed partition sizes against
+an exact android-info requirement. Restore the original partition layout
+before using this archive. Direct installation cannot detect a resized GPT.
+Use the existing guided installer for numeric stock-capacity verification.
+For guided installation, extract install.sh on Linux or install.ps1 on Windows
+and provide the ZIP and its SHA-256 from the release receipt.
