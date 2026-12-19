@@ -432,10 +432,6 @@ the other slot, so you may need a signed kernel update first. Use external
 power and keep it connected through the restart. Plasma Setup shows the
 required charge for the installed kernel. Other conversion paths require 80%.
 
-For a fresh Fedora-only installation where both slots may be replaced, use
-fastboot --slot=all update with this archive. This replaces the previous
-boot fallback and requires compatible early firmware in both slots.
-
 The tablet uses a hardware key to unlock at startup. Save the recovery
 password. Plasma Setup asks for a separate recovery password if the
 account password is too short. The unlocked bootloader limits protection against

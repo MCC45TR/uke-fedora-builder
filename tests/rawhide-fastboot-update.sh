@@ -78,21 +78,15 @@ jq -n '{
 
 run_case() {
     local name=$1 slot=$2 condition=$3 port status=0
-    local case_dir=$work/$name dtbo active=$slot
+    local case_dir=$work/$name dtbo
     local -a options=() boot_targets=()
     mkdir "$case_dir"
     cat > "$case_dir/vars.json"
     dtbo=dtbo_$slot
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
-    if [[ $condition == accept-both ]]; then
-        active=a
-        options=(--slot=all)
-        if [[ $vendor_boot == true ]]; then boot_targets+=(vendor_boot_a vendor_boot_b); fi
-        boot_targets+=(dtbo_a dtbo_b boot_a boot_b)
-    else
-        if [[ $vendor_boot == true ]]; then boot_targets+=("vendor_boot_$slot"); fi
-        boot_targets+=("$dtbo" "boot_$slot")
-    fi
+    if [[ ${4:-} == explicit ]]; then options=("--slot=$slot"); fi
+    if [[ $vendor_boot == true ]]; then boot_targets+=("vendor_boot_$slot"); fi
+    boot_targets+=("$dtbo" "boot_$slot")
     printf '%s\n' super userdata "${boot_targets[@]}" | jq -Rn '[inputs]' > "$case_dir/allowed.json"
     : > "$case_dir/commands.txt"
     for _ in {1..10}; do
@@ -111,7 +105,7 @@ run_case() {
     wait "$server" 2>/dev/null || :
     server=''
     case $condition in
-        accept|accept-both)
+        accept)
             [[ $status == 0 ]]
             {
                 printf 'super %s\nuserdata 8589934592\n' "$super_bytes"
@@ -119,7 +113,7 @@ run_case() {
             } | cmp - "$case_dir/accepted.txt"
             grep -Ev '^(getvar:|download:)' "$case_dir/commands.txt" > "$case_dir/mutations.txt"
             {
-                printf 'set_active:%s\nflash:super\nflash:userdata\n' "$active"
+                printf 'set_active:%s\nflash:super\nflash:userdata\n' "$slot"
                 printf 'flash:%s\n' "${boot_targets[@]}"
                 printf 'reboot\n'
             } | cmp - "$case_dir/mutations.txt"
@@ -138,7 +132,8 @@ run_case() {
     esac
 }
 run_case poco-512 a accept < <(jq '."partition-size:userdata"=" 0x73D7700000"' "$work/vars.json")
-run_case fresh-encryption-both b accept-both < <(jq '."current-slot"="b"' "$work/vars.json")
+run_case explicit-slot-a a accept explicit < <(jq '."current-slot"="b"' "$work/vars.json")
+run_case explicit-slot-b b accept explicit < <(cat "$work/vars.json")
 run_case pad-256 b accept < <(jq '."current-slot"="b" |
     ."partition-size:userdata"=" 0x37D7700000"' "$work/vars.json")
 run_case pad-128 b accept < <(jq '."current-slot"="b" |
@@ -162,4 +157,4 @@ if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")
     run_case vendor-boot-too-small b reject < <(jq '."partition-size:vendor_boot_b"="0x05000000"' "$work/vars.json")
 fi
-printf 'Fastboot update passed active-slot, explicit both-slot, 128/256/512 GB geometry, and refusal fixtures.\n'
+printf 'Fastboot update passed active-slot, explicit slot A and B, 128/256/512 GB geometry, and refusal fixtures.\n'
