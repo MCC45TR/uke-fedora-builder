@@ -10,6 +10,47 @@ verify_archive() {
     [[ ${actual%% *} == "${expected,,}" ]] || fail 'ZIP digest differs from the release receipt.'
 }
 
+extract_bundled_fastboot() {
+    local output=$1 member=uke-fastboot-linux-x86_64
+    unzip -p "$archive" "$member" > "$output" || fail 'Cannot extract the bundled Uke Fastboot.'
+    chmod 0700 "$output"
+    "$output" --version >/dev/null ||
+        fail 'The bundled Uke Fastboot needs the Fedora fmt runtime (libfmt.so.12). For guided installation, set FASTBOOT to a compatible client.'
+}
+
+enable_fastboot() {
+    local host_dir=$HOME/.local/libexec/uke-fastboot entry=$HOME/.local/bin/fastboot
+    local listing launcher=$host_dir/fastboot-update
+    [[ $(uname -sm) == 'Linux x86_64' ]] || fail 'This setup requires Fedora x86_64.'
+    listing=$(unzip -Z1 "$archive") || fail 'Cannot read the Fastboot ZIP.'
+    [[ $(grep -Fxc 'uke-fastboot-linux-x86_64' <<< "$listing") == 1 ]] ||
+        fail 'Expected one bundled Uke Fastboot executable.'
+    if [[ -e $entry || -L $entry ]]; then
+        [[ -L $entry && $(readlink -- "$entry") == "$launcher" ]] ||
+            fail "A Fastboot command already exists at $entry."
+    fi
+    mkdir -p -- "$host_dir" "${entry%/*}"
+    setup_dir=$(mktemp -d "$host_dir/.setup.XXXXXXXX")
+    trap 'find "$setup_dir" -depth -delete' EXIT
+    extract_bundled_fastboot "$setup_dir/client"
+    cat > "$setup_dir/launcher" <<'LAUNCHER'
+#!/usr/bin/env bash
+if [[ $# == 2 && $1 == update && -f $2 ]]; then
+    archive=$(realpath -- "$2") || exit 1
+    requirements=$(unzip -p "$archive" android-info.txt 2>/dev/null | head -c 4096)
+    if [[ $requirements == $'require product=uke\n'* && $requirements == *$'\nrequire partition-size:userdata='* ]]; then
+        exec "$HOME/.local/libexec/uke-fastboot/client" -S 96M "$@"
+    fi
+fi
+exec /usr/bin/fastboot "$@"
+LAUNCHER
+    chmod 0700 "$setup_dir/launcher"
+    mv -fT -- "$setup_dir/client" "$host_dir/client"
+    mv -fT -- "$setup_dir/launcher" "$launcher"
+    [[ -L $entry && $(readlink -- "$entry") == "$launcher" ]] || ln -s -- "$launcher" "$entry"
+    printf 'Open a new terminal and run fastboot update ARCHIVE.zip. The ~/.local/bin directory must precede /usr/bin in PATH.\n'
+}
+
 sparse_member_bytes() {
     local member=$1 entries data blocks count
     local -a h
@@ -68,6 +109,15 @@ backup_android_folders() {
 profile=
 preview=false
 resume=
+if [[ ${1:-} == --enable-fastboot ]]; then
+    [[ $# == 3 && -f $2 && ${3,,} =~ ^[0-9a-f]{64}$ ]] ||
+        fail 'Usage: install.sh --enable-fastboot ARCHIVE.zip RELEASE_SHA256'
+    archive=$(realpath -- "$2")
+    expected=$3
+    verify_archive
+    enable_fastboot
+    exit
+fi
 if [[ ${1:-} == --resume || ${1:-} == --resume-gpt ]]; then
     [[ $# == 4 && -d $2 ]] || fail 'Usage: install.sh --resume|--resume-gpt REQUEST_DIR ARCHIVE.zip RELEASE_SHA256'
     resume=${1#--}
@@ -115,10 +165,7 @@ if [[ -z ${FASTBOOT:-} && -z $profile && $mode == 1 && $(uname -sm) == 'Linux x8
         client_dir=$(mktemp -d)
         trap 'find "$client_dir" -depth -delete' EXIT
         client=$client_dir/fastboot
-        unzip -p "$archive" "$client_member" > "$client"
-        chmod 0700 "$client"
-        "$client" --version >/dev/null ||
-            fail 'The bundled Uke Fastboot needs the Fedora fmt runtime (libfmt.so.12). Set FASTBOOT to a compatible client.'
+        extract_bundled_fastboot "$client"
     elif [[ -x /usr/libexec/uke-fastboot-host/fastboot ]]; then
         client=/usr/libexec/uke-fastboot-host/fastboot
     fi
