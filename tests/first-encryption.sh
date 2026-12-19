@@ -9,7 +9,12 @@ base=$(mktemp -d)
 trap 'rm -rf -- "$base"' EXIT
 root=$base/root
 release=7.3.8-38-unstable
+package=usr/share/plasma/packages/org.uke.plasmasetup.encryption
 rpm() {
+    if [[ $* == "--root $root -qf --qf %{NAME} /$package/"* ]]; then
+        printf '%s' "${page_owner:-uke-control-gui-qt}"
+        return
+    fi
     [[ $* == "--root $root -q --whatprovides uke-control(hwkm-root-v1)" ||
        $* == "--root $root -q cryptsetup device-mapper dracut uke-control-gui-gtk" ||
        $* == "--root $root -q cryptsetup device-mapper dracut uke-control-gui-qt" ]]
@@ -46,12 +51,17 @@ chmod a+x "$root/usr/libexec/senemos-uke/$release/root-setup"
 for path in "${gtk[@]}"; do rm "$root/$path"; done
 for path in usr/bin/uke-control-qt usr/share/applications/org.uke.ControlQt.desktop \
     usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy \
-    usr/libexec/uke-control-qt/root-encryption usr/lib/pam.d/uke-root-encryption \
+    usr/libexec/uke-control-qt/{root-encryption,first-setup-ready} usr/lib/pam.d/uke-root-encryption \
     usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
     usr/lib/systemd/system/uke-first-encryption{.socket,@.service} \
     usr/share/plasma/packages/org.kde.plasmasetup.{account,finished}/metadata.json; do
     install -Dm755 /usr/bin/true "$root/$path"
 done
+expect_refusal
+install -Dm644 /dev/null "$root/$package/metadata.json"
+printf '%s\n' '{"KPackageStructure":"KDE/PlasmaSetup","X-KDE-Weight":190}' >"$root/$package/metadata.json"
+install -Dm644 /usr/bin/true "$root/$package/contents/ui/main.qml"
+page_owner=another-package expect_refusal
 public_first_encryption "$root" kde stable ext4 "$release"
 public_first_encryption "$root" kde dev btrfs "$release"
 test ! -e "$root/etc/uke-first-encryption"
@@ -73,50 +83,7 @@ if public_first_encryption "$root" gnome dev ext4 "$release"; then exit 1; fi
 test -L "$root/etc/systemd/system/plasma-setup.service.wants/uke-first-encryption.socket"
 dest=$root/usr/share/plasma/packages/org.uke.plasmasetup.encryption
 jq -e '.KPackageStructure=="KDE/PlasmaSetup" and ."X-KDE-Weight">20 and ."X-KDE-Weight"<200' "$dest/metadata.json" >/dev/null
-cmp "$dest/contents/ui/main.qml" "$here/src/public/plasma-encryption/contents/ui/main.qml"
-guard=$root/usr/libexec/uke-control-qt/first-setup-ready
-test -x "$guard"
-cmp "$guard" "$here/src/public/plasma-encryption/check-ready"
-grep -Fxq 'ExecCondition=/usr/libexec/uke-control-qt/first-setup-ready' \
-    "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
-grep -Fxq 'StandardError=journal' \
-    "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
-
-# Run the real status and version checks against an isolated setup fixture.
-sed -e 's|/dev/uke-hwkm-luks|/dev/null|g' \
-    -e 's|/sys/class/power_supply/qcom-battmgr-usb/online|$base/online|g' \
-    -e 's|/sys/class/power_supply/qcom-battmgr-bat/capacity|$base/capacity|g' \
-    -e 's|/usr/libexec/senemos-uke/|$root/usr/libexec/senemos-uke/|g' \
-    -e 's|/etc/plasma-setup-done|$root/etc/plasma-setup-done|g' \
-    -e 's|/dev/mapper/uke-root|$root/already-open|g' "$guard" > "$base/guard"
-export base root release
-ukectl() { [[ $* == 'update status --json' ]] && cat "$base/state"; }
-findmnt() { echo ext4; }
-uname() { echo "$release"; }
-export -f ukectl findmnt uname
-echo 1 > "$base/online"
-echo 80 > "$base/capacity"
-jq -n --arg v "$release" '{complete:true,issues:[],pending_slot_switch:false,
-   running_kernel:$v,current_slot:"b",next_boot_slot:"b",
-   kernel_approval:{running_kernel_approved:true,accepted_kernel_verified:true,accepted_slot:"b",accepted_kernel:$v},
-   slots:[{slot:"a",bootable:true,kernel_release:$v},{slot:"b",bootable:true,kernel_release:$v}]}' >"$base/good"
-cp "$base/good" "$base/state"
-bash "$base/guard"
-jq '.slots[1].kernel_release=null' "$base/good" >"$base/state"
-if bash "$base/guard" 2>"$base/refusal"; then exit 1; fi
-grep -Fq 'both slots need compatible Uke kernels' "$base/refusal"
-for change in '.slots[0].kernel_release="7.3.8-36-unstable"' '.slots[0].bootable=false' \
-              '.pending_slot_switch=true' '.kernel_approval.accepted_kernel_verified=false' \
-              '.slots[1].slot="a"' '.issues=["error"]'; do
-    jq "$change" "$base/good" >"$base/state"
-    if bash "$base/guard"; then exit 1; fi
-done
-cp "$base/good" "$base/state"
-for capacity in 79 101 '80+1'; do
-    echo "$capacity" > "$base/capacity"
-    if bash "$base/guard"; then exit 1; fi
-done
-echo 80 > "$base/capacity"
-echo 0 > "$base/online"
-if bash "$base/guard"; then exit 1; fi
-echo 'First setup image, slot compatibility, power and refusal tests passed'
+cmp "$dest/contents/ui/main.qml" /usr/bin/true
+test -x "$root/usr/libexec/uke-control-qt/first-setup-ready"
+test ! -e "$root/etc/systemd/system/uke-first-encryption@.service.d/10-setup.conf"
+echo 'First setup uses the Qt RPM page and opts in only on supported fresh roots'

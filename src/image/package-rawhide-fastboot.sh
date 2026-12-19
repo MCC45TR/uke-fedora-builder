@@ -455,15 +455,16 @@ Root encryption
 The installed ext4 root starts unencrypted. Back up your data first.
 Both slots must have compatible bootable kernels. The installer preserves
 the other slot, so you may need a signed kernel update first. Use external
-power and at least 80% battery. Keep power connected through the restart.
+power and keep it connected through the restart. Plasma Setup shows the
+required charge for the installed kernel. Other conversion paths require 80%.
 
 For a fresh Fedora-only installation where both slots may be replaced, use
 fastboot --slot=all update with this archive. This replaces the previous
 boot fallback and requires compatible early firmware in both slots.
 
-The tablet uses a hardware key to unlock at startup. Save the original
-password for recovery. Changing the login password does not change the
-recovery password. The unlocked bootloader limits protection against
+The tablet uses a hardware key to unlock at startup. Save the recovery
+password. Plasma Setup asks for a separate recovery password if the
+account password is too short. The unlocked bootloader limits protection against
 another operating system running on this tablet.
 TEXT
     if [[ $desktop_profile == plasma-mobile ]]; then
