@@ -33,6 +33,12 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
             if public_desktop_isolation "$work/leak" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
         fi
         public_desktop_isolation "$work/selected" "$desktop" "$channel"
+        if [[ $channel == dev && $native == qt ]]; then
+            for app in google-chrome-stable solidcraft brave-browser firefox blender; do
+                { cat "$work/selected"; packages "$app"; } > "$work/bundled-app"
+                if public_desktop_isolation "$work/bundled-app" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
+            done
+        fi
         for leak in "uke-control-gui-$other" "uke-control-$other"; do
             { cat "$work/selected"; packages "$leak"; } > "$work/mixed"
             if public_desktop_isolation "$work/mixed" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
@@ -49,4 +55,4 @@ for leak in uke-control-gui-qt uke-control-gui-gtk gdm gnome-shell gnome-session
     packages "$leak" >> "$work/leak"
     if public_desktop_isolation "$work/leak" cutefish >/dev/null 2>&1; then exit 1; fi
 done
-echo 'GNOME cannot inherit Plasma, KDE cannot inherit GNOME, and every selected session is required; Cutefish rejects every foreign desktop dependency.'
+echo 'Desktop isolation and on-demand Plasma Setup applications verified.'

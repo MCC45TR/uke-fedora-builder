@@ -39,7 +39,14 @@ public_desktop_isolation() {
     case $channel in stable|dev) ;; *) return 1;; esac
     case $desktop in
         gnome) required+=(uke-control-gui-gtk); forbidden+=(uke-control-gui-qt uke-control-qt);;
-        kde|plasma-mobile|nextkde) required+=(uke-control-gui-qt); forbidden+=(uke-control-gui-gtk uke-control-gtk);;
+        kde|plasma-mobile|nextkde)
+            required+=(uke-control-gui-qt)
+            forbidden+=(uke-control-gui-gtk uke-control-gtk)
+            if [[ $channel == dev ]] &&
+               LC_ALL=C grep -E '^(google-chrome-stable|solidcraft|brave-browser|firefox|blender)-[0-9]' "$inventory"; then
+                echo 'Optional Plasma Setup applications must be installed on demand using DNF.' >&2
+                return 1
+            fi;;
         cutefish) forbidden+=(uke-control-gui-qt uke-control-gui-gtk uke-control-qt uke-control-gtk);;
     esac
     if [[ $channel == dev && $desktop == kde ]]; then
