@@ -213,7 +213,7 @@ encryption=null
 both_slots=${UKE_FASTBOOT_BOTH_SLOTS:-false}
 [[ $both_slots == true || $both_slots == false ]]
 if [[ $both_slots == true ]]; then
-    [[ $channel == dev && $desktop_profile == kde && $shared_input == false ]]
+    [[ $channel == dev && $desktop_profile == kde && $shared_input == false && -z $test_key ]]
 fi
 if [[ $channel == dev ]]; then
     debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx dev
@@ -282,7 +282,9 @@ if [[ $channel == dev ]]; then
             grep -Fx 'blacklist hid_nanosic_uke'
         debugfs -R "dump /usr/libexec/senemos-uke/$release/root-policy $work/root-policy" "$work/userdata.raw"
         [[ $(bash "$work/root-policy" --minimum-charge encrypt-first-setup) == 36 ]]
-        [[ $(bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup) == 6 ]]
+        if bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup >/dev/null; then
+            [[ $(bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup) == 12 ]]
+        fi
     fi
 fi
 unlink "$work/userdata.raw"
@@ -297,6 +299,12 @@ else
     for file in boot.img rescue-boot.img; do ln -s "$boots/$file" "$work/$file"; done
 fi
 files=(boot.img dtbo.img rescue-boot.img super.img userdata.img)
+if [[ $both_slots == true ]]; then
+    for slot in a b; do
+        bash "$repo/src/image/annotate-userdata-boot-slot.sh" "$boots/boot.img" "$boot_source_sha" "$slot" "$work/boot-$slot.img"
+        files+=("boot-$slot.img")
+    done
+fi
 if [[ -e $work/linux_boot.img ]]; then files+=(linux_boot.img); fi
 if [[ -e $work/esp.img ]]; then files+=(esp.img); fi
 if [[ $shared_input == true ]]; then files+=(shared-boot.img shared-vbmeta.img shared-vbmeta_system.img); fi

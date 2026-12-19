@@ -78,6 +78,7 @@ for desktop in "${desktops[@]}"; do
             fastboot_plan=fastboot-info.txt
             if jq -e '.targets==["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' "$dir/manifest.json" >/dev/null; then
                 [[ $3 == dev && $desktop == kde-plasma ]]
+                for member in boot-a.img boot-b.img; do grep -Fqx "$member" "$work/members"; done
                 fastboot_plan=fastboot-info-both-slots.txt.in
             fi
             unzip -p "$zip" fastboot-info.txt | cmp - "$tree/configs/images/rawhide-fastboot/$fastboot_plan"

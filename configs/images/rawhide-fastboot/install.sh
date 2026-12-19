@@ -334,7 +334,7 @@ fi
 both_slots=false
 if unzip -p "$archive" fastboot-info.txt 2>/dev/null | cmp -s - <(
     printf '%s\n' 'version 1' 'flash super super.img' 'flash userdata userdata.img' \
-        'flash dtbo_a dtbo.img' 'flash dtbo_b dtbo.img' 'flash boot_a boot.img' 'flash boot_b boot.img'
+        'flash dtbo_a dtbo.img' 'flash dtbo_b dtbo.img' 'flash boot_a boot-a.img' 'flash boot_b boot-b.img'
 ); then
     both_slots=true
 fi

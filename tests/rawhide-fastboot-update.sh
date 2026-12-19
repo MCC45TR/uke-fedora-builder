@@ -37,6 +37,9 @@ mkdir "$work/images"
     cp "$repo/configs/images/rawhide-fastboot/"{android-info,fastboot-info}.txt .
     if [[ $both_slots == true ]]; then
         cp "$repo/configs/images/rawhide-fastboot/fastboot-info-both-slots.txt.in" fastboot-info.txt
+        truncate -s 4096 boot-a.img boot-b.img
+        printf 'slot-a' | dd of=boot-a.img conv=notrunc status=none
+        printf 'slot-b' | dd of=boot-b.img conv=notrunc status=none
     fi
     truncate -s 4096 boot.img dtbo.img rescue-boot.img
     printf 'Auxiliary RPM fixture\n' > uke-verified-rescue.rpm
@@ -95,6 +98,7 @@ run_case() {
     if [[ $both_slots == true ]]; then
         boot_targets+=(dtbo_a dtbo_b boot_a boot_b)
         options+=(--skip-reboot)
+        mkdir "$case_dir/captured"
     else
         boot_targets+=("$dtbo" "boot_$slot")
     fi
@@ -118,6 +122,10 @@ run_case() {
     case $condition in
         accept)
             [[ $status == 0 ]]
+            if [[ $both_slots == true ]]; then
+                cmp "$work/images/boot-a.img" "$case_dir/captured/boot_a-000005.img"
+                cmp "$work/images/boot-b.img" "$case_dir/captured/boot_b-000006.img"
+            fi
             {
                 printf 'super %s\nuserdata 8589934592\n' "$super_bytes"
                 printf '%s 4096\n' "${boot_targets[@]}"

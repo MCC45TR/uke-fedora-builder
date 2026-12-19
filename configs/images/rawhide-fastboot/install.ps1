@@ -425,7 +425,7 @@ try {
         try {
             $plan = $reader.ReadToEnd().TrimEnd() -replace "`r`n", "`n"
             $BothSlots = $plan -ceq (@('version 1', 'flash super super.img', 'flash userdata userdata.img',
-                'flash dtbo_a dtbo.img', 'flash dtbo_b dtbo.img', 'flash boot_a boot.img', 'flash boot_b boot.img') -join "`n")
+                'flash dtbo_a dtbo.img', 'flash dtbo_b dtbo.img', 'flash boot_a boot-a.img', 'flash boot_b boot-b.img') -join "`n")
         } finally { $reader.Dispose() }
     }
 } finally { $zip.Dispose() }
