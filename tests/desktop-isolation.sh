@@ -36,10 +36,10 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
         if [[ $channel == dev && $native == qt ]]; then
             optional_apps=(
                 google-chrome-stable solidcraft brave-browser firefox blender
-                gimp inkscape krita audacity shotcut kdenlive obs-studio vlc
+                rawtherapee xournalpp krita audacity shotcut kdenlive obs-studio vlc
                 libreoffice-writer libreoffice-calc libreoffice-impress darktable digikam
                 scribus godot thunderbird filezilla keepassxc qbittorrent transmission-gtk
-                remmina calibre stellarium marble prusa-slicer
+                remmina musescore stellarium marble prusa-slicer
             )
             for app in "${optional_apps[@]}"; do
                 { cat "$work/selected"; packages "$app"; } > "$work/bundled-app"
