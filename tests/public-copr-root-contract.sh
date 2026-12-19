@@ -108,7 +108,8 @@ for project in uke-linux uke-linux-dev; do
     grep -Fxq 'gpgcheck=1' "$work/runtime.repo"
     if [[ $project == uke-linux-dev ]]; then
         grep -Eq '^includepkgs=.*[, ]thirparty-repos,thirparty-repos-\*(,|$)' "$work/runtime.repo"
-    elif grep -Eq '^includepkgs=.*[, ]thirparty-repos(-[^, ]+)?(,|$)' "$work/runtime.repo"; then
+        grep -Eq '^includepkgs=.*[, ]solidcraft(,|$)' "$work/runtime.repo"
+    elif grep -Eq '^includepkgs=.*[, ](thirparty-repos(-[^, ]+)?|solidcraft)(,|$)' "$work/runtime.repo"; then
         exit 1
     fi
 done

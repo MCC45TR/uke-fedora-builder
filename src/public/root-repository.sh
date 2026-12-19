@@ -7,7 +7,7 @@ public_root_repository() {
     case $release in 44|45|rawhide) ;; *) return 1;; esac
     if [[ $project == uke-linux-dev ]]; then
         [[ $release == rawhide ]] || return 1
-        allowed+=',thirparty-repos,thirparty-repos-*,gstreamer1-plugins-good,gstreamer1-plugins-good-qt6,gstreamer1-plugins-bad-free,gstreamer1-plugins-bad-free-libs'
+        allowed+=',thirparty-repos,thirparty-repos-*,solidcraft,gstreamer1-plugins-good,gstreamer1-plugins-good-qt6,gstreamer1-plugins-bad-free,gstreamer1-plugins-bad-free-libs'
     fi
     if [[ $desktop == cutefish ]]; then
         [[ $project == uke-linux-dev && $release == rawhide ]] || return 1
