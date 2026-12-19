@@ -398,15 +398,11 @@ TEXT
 if [[ ${UKE_BUNDLE_FASTBOOT:-0} == 1 ]]; then
     cat >> "$work/README.txt" <<TEXT
 
-On Fedora x86_64, enable the bundled Uke Fastboot for direct updates once.
-Keep ~/.local/bin ahead of /usr/bin in PATH and open a new terminal after setup:
+On Fedora x86_64, install.sh uses the signed Uke Fastboot executable included
+in this ZIP. Keep the ZIP intact and extract only the installer to get started:
 
   unzip -j ./$archive install.sh
-  bash install.sh --enable-fastboot ./$archive RELEASE_SHA256
-  fastboot update ./$archive
-
-The setup checks the ZIP digest and activates the client for plain Uke updates.
-For guided installation, run: bash install.sh ./$archive RELEASE_SHA256
+  bash install.sh ./$archive RELEASE_SHA256
 
 The bundled client is from COPR uke-host-tools build 11331168. It uses the
 Fedora fmt runtime (libfmt.so.12). Source and licensing information are in
