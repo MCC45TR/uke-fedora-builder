@@ -67,9 +67,8 @@ grep -Fx 'InputMethod=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop
 
 for path in /usr/share/plasma/packages/org.uke.plasmasetup.apps/{metadata.json,contents/ui/main.qml} \
             /usr/libexec/uke-control-qt/first-setup-apps \
-            /usr/share/uke-control-qt/first-setup/{geometry.conf,kwinrulesrc} \
-            /usr/lib/systemd/system/uke-first-apps{.socket,@.service} \
-            /usr/lib/systemd/system/plasma-setup.service.d/30-uke-setup-geometry.conf; do
+            /usr/lib64/qt6/qml/org/uke/FirstSetup/libuke_first_setup.so \
+            /usr/lib/systemd/system/uke-first-apps{.socket,@.service}; do
     install -Dm755 /usr/bin/true "$root$path"
 done
 mkdir -p "$root/usr/lib/systemd/system/plasma-setup.service.wants"
@@ -85,4 +84,4 @@ public_plasma_setup_apps "$root"
 if owner=unrelated public_plasma_setup_apps "$root"; then exit 1; fi
 unlink "$root/usr/lib/systemd/system/plasma-setup.service.wants/uke-first-apps.socket"
 if public_plasma_setup_apps "$root"; then exit 1; fi
-echo 'Packaged application page, setup-only geometry and socket checks passed'
+echo 'Packaged application page, full-screen layout and socket checks passed'

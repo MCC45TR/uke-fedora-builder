@@ -43,7 +43,7 @@ public_desktop_isolation() {
             required+=(uke-control-gui-qt)
             forbidden+=(uke-control-gui-gtk uke-control-gtk)
             if [[ $channel == dev ]] &&
-               LC_ALL=C grep -E '^(google-chrome-stable|solidcraft|brave-browser|firefox|blender)-[0-9]' "$inventory"; then
+               LC_ALL=C grep -E '^(google-chrome-stable|solidcraft|brave-browser|firefox|blender|gimp|inkscape|krita|audacity|shotcut|kdenlive|obs-studio|vlc|libreoffice-writer|libreoffice-calc|libreoffice-impress|darktable|digikam|scribus|godot|thunderbird|filezilla|keepassxc|qbittorrent|transmission-gtk|remmina|calibre|stellarium|marble|prusa-slicer)-[0-9]' "$inventory"; then
                 echo 'Optional Plasma Setup applications must be installed on demand using DNF.' >&2
                 return 1
             fi;;

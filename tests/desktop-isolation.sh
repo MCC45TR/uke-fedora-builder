@@ -34,7 +34,14 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
         fi
         public_desktop_isolation "$work/selected" "$desktop" "$channel"
         if [[ $channel == dev && $native == qt ]]; then
-            for app in google-chrome-stable solidcraft brave-browser firefox blender; do
+            optional_apps=(
+                google-chrome-stable solidcraft brave-browser firefox blender
+                gimp inkscape krita audacity shotcut kdenlive obs-studio vlc
+                libreoffice-writer libreoffice-calc libreoffice-impress darktable digikam
+                scribus godot thunderbird filezilla keepassxc qbittorrent transmission-gtk
+                remmina calibre stellarium marble prusa-slicer
+            )
+            for app in "${optional_apps[@]}"; do
                 { cat "$work/selected"; packages "$app"; } > "$work/bundled-app"
                 if public_desktop_isolation "$work/bundled-app" "$desktop" "$channel" >/dev/null 2>&1; then exit 1; fi
             done

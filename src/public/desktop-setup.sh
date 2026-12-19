@@ -28,21 +28,21 @@ public_plasma_setup_keyboard() {
     (umask 022; set -o noclobber; printf '%s\n' "$rule" > "$file")
 }
 
-# The Qt RPM supplies both the setup page and its keyboard window rule.
+# The Qt RPM supplies the setup page and adjusts its content for the keyboard.
 public_plasma_setup_apps() {
     local root=$1 path
     [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
     rpm --root "$root" -q plasma-discover uke-control-gui-qt >/dev/null || return 1
     for path in /usr/share/plasma/packages/org.uke.plasmasetup.apps/{metadata.json,contents/ui/main.qml} \
                 /usr/libexec/uke-control-qt/first-setup-apps \
-                /usr/share/uke-control-qt/first-setup/{geometry.conf,kwinrulesrc} \
-                /usr/lib/systemd/system/uke-first-apps{.socket,@.service} \
-                /usr/lib/systemd/system/plasma-setup.service.d/30-uke-setup-geometry.conf; do
+                /usr/lib64/qt6/qml/org/uke/FirstSetup/libuke_first_setup.so \
+                /usr/lib/systemd/system/uke-first-apps{.socket,@.service}; do
         [[ -s $root$path && ! -L $root$path &&
            $(rpm --root "$root" -qf --qf '%{NAME}' "$path") == uke-control-gui-qt ]] ||
             { echo "Missing packaged Plasma Setup input: $path" >&2; return 1; }
     done
     [[ -x $root/usr/libexec/uke-control-qt/first-setup-apps &&
+       ! -e $root/usr/share/uke-control-qt/first-setup/kwinrulesrc &&
        $(readlink "$root/usr/lib/systemd/system/plasma-setup.service.wants/uke-first-apps.socket") == ../uke-first-apps.socket ]]
 }
 
