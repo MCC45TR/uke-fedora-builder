@@ -56,7 +56,7 @@ export KERNEL_CONFIG_SHA
 RUN_TESTS=$(jq -r 'if .run_kernel_tests == false then 0 else 1 end' "$request")
 case $KERNEL_PROFILE in normal|unstable|el2-require) ;; *) die 'Unadmitted kernel profile';; esac
 if [[ $KERNEL_PROFILE == unstable ]]; then
-    [[ $channel == dev && -n $(jq -er .kernel_rpm_request "$request") &&
+    [[ ( $channel == dev || ( $channel == stable && $(jq -er .kernel_rpm_request "$request") == 7.3.9-72.fc46 ) ) && -n $(jq -er .kernel_rpm_request "$request") &&
        ( $stage == repository-kernel || $stage == root || $stage == filesystem ) ]] ||
         die 'The Dev profile accepts signed repository assembly only'
 fi
@@ -354,7 +354,7 @@ source /builder/src/public/root-repository.sh
 repository_mode=public
 [[ -z $copr_inputs ]] || repository_mode=copr-frozen
 desktop=$(jq -er .desktop "$request")
-public_root_repository /etc/yum.repos.d/uke-selected.repo "$project" "$fedora_release" "$repository_mode" "$desktop"
+public_root_repository /etc/yum.repos.d/uke-selected.repo "$project" "$fedora_release" "$repository_mode" "$desktop" "$(jq -r .kernel_rpm_request "$request")"
 # shellcheck source=desktop-repository.sh
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-repository.sh
@@ -363,7 +363,7 @@ public_desktop_repository "$desktop" /etc/yum.repos.d/uke-desktop.repo /etc/pki/
 # shellcheck disable=SC1091
 source /builder/src/public/root-packages.sh
 release=$(jq -er .kernel_release /job/artifacts/kernel/kernel-info.json)
-public_root_packages packages "$fedora_release" "$channel" "$desktop" "$(jq -er .default_shell "$request")" || die 'Unsupported root package selection'
+public_root_packages packages "$fedora_release" "$channel" "$desktop" "$(jq -er .default_shell "$request")" "$release" || die 'Unsupported root package selection'
 if [[ $release =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ]]; then
     packages+=('uke-control(normal-release-abi-v1)')
 fi
@@ -445,7 +445,7 @@ rpm --root "$root" -qa --qf '%{NEVRA}\t%{SOURCERPM}\t%{VENDOR}\n' | LC_ALL=C sor
 # shellcheck source=desktop-isolation.sh
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-isolation.sh
-public_desktop_isolation /job/artifacts/installed-rpms.tsv "$desktop" "$channel" || die 'Installed desktop isolation audit failed'
+public_desktop_isolation /job/artifacts/installed-rpms.tsv "$desktop" "$channel" "$release" || die 'Installed desktop isolation audit failed'
 kstage=$(awk -F "\t" '/^uke-kstage-[0-9]/ {print $1}' /job/artifacts/installed-rpms.tsv)
 jq -n --arg kstage "$kstage" '{desktop_isolation_audited:true,previous_desktop_image_input:false,kstage_nevra:$kstage}' > /job/artifacts/desktop-isolation.json
 if [[ -f /job/artifacts/core-installed-rpms.tsv ]]; then
@@ -500,7 +500,7 @@ systemctl --root="$root" mask debug-shell.service uke-boot-guard.service
 # shellcheck source=desktop-setup.sh
 # shellcheck disable=SC1091
 source /builder/src/public/desktop-setup.sh
-public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json "$channel"
+public_desktop_setup "$root" "$desktop" /job/artifacts/account-provisioning.json "$channel" "$release"
 # shellcheck source=first-encryption.sh
 # shellcheck disable=SC1091
 source /builder/src/public/first-encryption.sh
@@ -544,7 +544,7 @@ mkdir -p "$root/mnt/vendor/persist"
 chmod 700 "$root/mnt/vendor/persist"
 printf 'SELINUX=enforcing\nSELINUXTYPE=targeted\n' > "$root/etc/selinux/config"
 install -m644 /etc/pki/rpm-gpg/RPM-GPG-KEY-uke-selected "$root/etc/pki/rpm-gpg/"
-public_root_repository "$root/etc/yum.repos.d/uke-selected.repo" "$project" "$fedora_release" public "$desktop"
+public_root_repository "$root/etc/yum.repos.d/uke-selected.repo" "$project" "$fedora_release" public "$desktop" "$(jq -r .kernel_rpm_request "$request")"
 if [[ $desktop == nextkde ]]; then
     cp /etc/yum.repos.d/uke-desktop.repo "$root/etc/yum.repos.d/uke-desktop.repo"
     cp /etc/pki/rpm-gpg/RPM-GPG-KEY-uke-kdenext "$root/etc/pki/rpm-gpg/"
@@ -564,7 +564,7 @@ fi
 # Generic images can complete setup using USB input until their own touch data exist.
 mkdir -p "$root/etc/systemd/system/uke-touchscreen.service.d"
 printf '[Unit]\nConditionPathExists=/var/lib/uke-touch/reference.bin\n' > "$root/etc/systemd/system/uke-touchscreen.service.d/local-data.conf"
-if [[ $partition == userdata && $channel == dev ]]; then
+if [[ $partition == userdata && $KERNEL_PROFILE == unstable ]]; then
     # shellcheck source=userdata-acceptance.sh
     # shellcheck disable=SC1091
     source /builder/src/public/userdata-acceptance.sh

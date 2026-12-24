@@ -10,7 +10,7 @@ cohort_fastboot_profile() {
     [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ ]] || return 1
     case $channel in stable|dev) ;; *) return 1;; esac
     abi=${evr%.fc46}
-    if [[ $channel == dev && $release == "$abi-unstable" ]]; then
+    if [[ ( $channel == dev || ( $channel == stable && $evr == 7.3.9-72.fc46 ) ) && $release == "$abi-unstable" ]]; then
         printf 'unstable\n'
     elif [[ ( $abi =~ ^7[.]3[.][56]- && $release == "$abi" ) ||
             ( $abi =~ ^7[.]3[.]5- && $release =~ ^7[.]4[.][0-9]+-senemos$ ) ]]; then
@@ -41,7 +41,10 @@ cohort_identity() {
          (($k.rpm_version_release | startswith($k.kernel_release + ".")) and
           ($k.rpm_version_release | ltrimstr($k.kernel_release + ".") | test("^[1-9][0-9]*$"))))) or
        (($k.kernel_release | rtrimstr("-unstable")) as $abi |
-        $k.kernel_profile == "unstable" and $r.channel == "dev" and
+        $k.kernel_profile == "unstable" and
+        ($r.channel == "dev" or ($r.channel == "stable" and $k.kernel_repository=="mcc45tr/uke-linux" and
+          $k.kernel_key_fingerprint=="30DFB81A724CE0762F9DF77F844A293E5068FAFE" and
+          $k.rpm_version_release=="7.3.9-72" and $k.rpm_dist==".fc46" and $k.kernel_release=="7.3.9-72-unstable")) and
         $r.fedora_release == "rawhide" and
         $k.kernel_family == "senemos-uke-linux-kernel-mainline-dev" and
         ($k.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-unstable$")) and

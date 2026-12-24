@@ -215,10 +215,10 @@ both_slots=${UKE_FASTBOOT_BOTH_SLOTS:-false}
 if [[ $both_slots == true ]]; then
     [[ $channel == dev && $desktop_profile == kde && $shared_input == false && -z $test_key ]]
 fi
-if [[ $channel == dev ]]; then
-    debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx dev
+if [[ $kernel_profile == unstable ]]; then
+    debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx "$channel"
     debugfs -R 'cat /etc/yum.repos.d/uke-selected.repo' "$work/userdata.raw" |
-        grep -Fx 'baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-dev/fedora-rawhide-$basearch/'
+        grep -Fx "baseurl=https://download.copr.fedorainfracloud.org/results/$(jq -er .kernel_repository "$desktop_manifest")/fedora-rawhide-\$basearch/"
     enrollment=false
     support=(/usr/bin/{cryptsetup,dmsetup,uke-control,pkexec} /usr/lib/dracut/dracut-install
         /usr/libexec/senemos-uke/"$release"/{root-setup,root-policy,root-convert,root-shutdown,uke-hwkm-luks})
@@ -336,7 +336,9 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          direct_fastboot_layout:"stock-gpt-only",direct_fastboot_exact_capacity_check:false,
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
-    if $channel=="dev" then . + {root_encryption:$encryption} else . end |
+    if $encryption!=null then . + {root_encryption:$encryption} else . end |
+    if $channel=="stable" and .kernel_release=="7.3.9-72-unstable" then
+        . + {kernel_display_name:"7.3.9-72-senemos",release_eligible:false} else . end |
     if $boot_avb then . + {boot_avb:{partition_name:"boot",partition_size:100663296,algorithm:"SHA256_RSA4096",
         signing_key:"AOSP RSA4096 test key",rollback_index:0,requires_unlocked_bootloader:true,
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end
@@ -405,7 +407,8 @@ fi
 archive=$(image_archive_name)
 cat > "$work/README.txt" <<TEXT
 Fedora Rawhide / $desktop_name / EXT4
-Kernel $release (COPR ${channel} RPM $evr)
+Kernel $(jq -er ".kernel_display_name // .kernel_release" "$work/manifest.json")
+Kernel ABI $release (COPR ${channel} RPM $evr)
 
 Direct installation replaces Android super and userdata. Back up all data and
 keep the matching Xiaomi stock firmware package before installing. An unlocked
@@ -461,7 +464,7 @@ on devices that reject this command.
 Live rescue USB login uses the administrator password and first mounts
 userdata read-only. Temporary rescue boot and login still need hardware testing.
 TEXT
-if [[ $channel == dev ]]; then
+if [[ $kernel_profile == unstable ]]; then
     cat >> "$work/README.txt" <<'TEXT'
 
 Root encryption

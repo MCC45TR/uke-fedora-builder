@@ -3,7 +3,7 @@
 public_first_encryption() {
     local root=$1 desktop=$2 channel=$3 fs=$4 release=$5 path dest wants
     case $desktop in kde|plasma-mobile|nextkde|gnome) ;; *) return 0 ;; esac
-    [[ $channel == dev && $fs == ext4 ]] || return 0
+    [[ ( $channel == dev || ( $channel == stable && $release == 7.3.9-72-unstable ) ) && $fs == ext4 ]] || return 0
     [[ $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+-unstable$ ]] || return 1
     [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
     # Check the native frontend separately from the shared kernel tools.

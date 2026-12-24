@@ -36,13 +36,13 @@ public_root_packages() {
             case $package in
                 uke-core|uke-hw|uke-power|uke-sensors|uke-additional) ;;
                 uke-firmware)
-                    if [[ $channel == dev ]]; then individual+=(uke-firmware-303040); else individual+=("$package"); fi;;
+                    if [[ $channel == dev || ${6:-} == 7.3.9-72-unstable ]]; then individual+=(uke-firmware-303040); else individual+=("$package"); fi;;
                 *) individual+=("$package");;
             esac
         done
         selection=("${individual[@]}" uke-core-meta)
     fi
-    if [[ $channel == dev ]]; then
+    if [[ $channel == dev || ${6:-} == 7.3.9-72-unstable ]]; then
         selection+=(uke-fidelityfx)
         case $desktop in
             kde|plasma-mobile|nextkde|gnome)

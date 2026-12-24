@@ -19,6 +19,7 @@ case ${IMAGE_LAYOUTS:-all} in
 esac
 shopt -s nullglob
 desktops=(kde-plasma gnome)
+if [[ ${IMAGE_DESKTOP:-} == kde-plasma && $3 == stable && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(kde-plasma); fi
 if [[ $3 == dev && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(kde-plasma kde-mobile gnome); fi
 for desktop in "${desktops[@]}"; do
     for boot in "${layouts[@]}"; do
@@ -49,7 +50,7 @@ for desktop in "${desktops[@]}"; do
             .image_profile.boot==$boot and .image_profile.desktop==$desktop and
             .channel==$channel and (if $desktop=="kde-mobile" then .shared_core_sha256==null and .account_setup=="mobile-test-account" and .credentials_included==true and .release_eligible==false and .autologin_enabled==false else .shared_core_sha256==$sha end) and .kernel_repository==$repo and
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
-            (if $channel=="dev" and $boot=="singb" then
+            (if ($channel=="dev" or .kernel_display_name=="7.3.9-72-senemos") and $boot=="singb" then
                 .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
                 (if $desktop=="kde-plasma" then (.kstage_nevra|test("^uke-kstage-[0-9].*[.]aarch64$")) else .kstage_nevra=="" end) and
                 .root_encryption.encrypted_at_install==false and

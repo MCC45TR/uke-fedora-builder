@@ -16,7 +16,7 @@ public_plasma_setup_keyboard() {
     # Fedora's earlier plasma-setup-tmpfiles.conf prepares this volatile home.
     # KWin's AnyInput (2) shows the keyboard on text focus, including pointer input.
     rule='f /run/plasma-setup/.config/kwinrc 0600 plasma-setup plasma-setup - [Wayland]\nInputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop\nVirtualKeyboardMode=2\n'
-    if [[ ${2:-stable} == dev ]]; then
+    if [[ ${2:-stable} == dev || ${3:-} == 7.3.9-72-unstable ]]; then
         [[ -x $root/usr/bin/uke-plasma-keyboard-rs && -f $root/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop ]] || return 1
         rule=${rule/org.kde.plasma.keyboard.desktop/org.uke.PlasmaKeyboardRust.desktop}
     fi
@@ -64,7 +64,7 @@ public_desktop_setup() {
             [[ ! -e $root/etc/plasma-setup-done ]]
             chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
             chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
-            if [[ ${4:-stable} == dev ]]; then
+            if [[ ${4:-stable} == dev || ${5:-} == 7.3.9-72-unstable ]]; then
                 local provider=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop
                 rpm --root "$root" -q uke-plasma-keyboard-rs >/dev/null || return
                 [[ -x $root/usr/bin/uke-plasma-keyboard-rs &&
@@ -72,7 +72,7 @@ public_desktop_setup() {
                    $(chroot "$root" /usr/bin/kreadconfig6 --file /etc/xdg/kwinrc --group Wayland --key InputMethod) == "$provider" ]] || return 1
                 public_plasma_setup_apps "$root" || return
             fi
-            public_plasma_setup_keyboard "$root" "${4:-stable}" || return
+            public_plasma_setup_keyboard "$root" "${4:-stable}" "${5:-}" || return
             systemctl --root="$root" enable plasma-setup.service plasmalogin.service
             if [[ $desktop == plasma-mobile ]]; then
                 rpm --root "$root" -q plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile >/dev/null

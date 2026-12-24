@@ -49,7 +49,7 @@ public_desktop_isolation() {
             fi;;
         cutefish) forbidden+=(uke-control-gui-qt uke-control-gui-gtk uke-control-qt uke-control-gtk);;
     esac
-    if [[ $channel == dev && $desktop == kde ]]; then
+    if [[ $desktop == kde && ( $channel == dev || ${4:-} == 7.3.9-72-unstable ) ]]; then
         required+=(uke-kstage)
     else
         forbidden+=(uke-kstage)
