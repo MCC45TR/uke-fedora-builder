@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 #[path = "files_crypto.rs"]
-mod crypto;
+pub(crate) mod crypto;
 #[path = "files_exchange.rs"]
 pub(crate) mod exchange_tools;
 #[path = "files_formats.rs"]
@@ -129,7 +129,7 @@ fn rename(a: &File, p: &CStr, b: &File, q: &CStr) -> io::Result<()> {
     a.sync_all()?;
     b.sync_all()
 }
-fn space(root: &File, need: u64, nodes: u64) -> io::Result<u64> {
+pub(crate) fn space(root: &File, need: u64, nodes: u64) -> io::Result<u64> {
     // Linux glibc statvfs, both targets use the LP64 ABI.
     let mut v = [0u64; 16];
     check(unsafe { fstatvfs(root.as_raw_fd(), v.as_mut_ptr()) })?;

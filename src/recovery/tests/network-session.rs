@@ -64,6 +64,11 @@ pub mod remote;
 // The diskless fixture deliberately denies every account. Keep the vault at
 // that boundary too so this network-only binary never links a file writer.
 mod vault {
+    pub fn raw_attach(_: super::UnixStream) -> std::io::Result<()> { Ok(()) }
+    pub fn raw_serve(mut parent: super::UnixStream) {
+        use std::io::Read;
+        let _ = parent.read_exact(&mut [0]);
+    }
     pub fn request(_: u8, _: &str, _: &str) -> std::io::Result<String> {
         Err(std::io::ErrorKind::PermissionDenied.into())
     }

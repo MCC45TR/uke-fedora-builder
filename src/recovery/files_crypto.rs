@@ -99,28 +99,22 @@ pub(super) fn run(
             return Err(error(74));
         }
     }
-    let mut key = Secret(vec![0; 32]);
-    ok(unsafe {
-        EVP_PBE_scrypt(
-            password.0.as_ptr().cast(),
-            password.0.len(),
-            header[8..24].as_ptr(),
-            16,
-            1 << 17,
-            8,
-            1,
-            144 << 20,
-            key.0.as_mut_ptr(),
-            32,
-        )
-    })?;
+    let key = derive(&password.0, &header)?;
     drop(password);
     advance(job, 0)?;
     job.lock().unwrap().total = if encrypt { size } else { size * 2 };
     // Authenticate before creating even the temporary plaintext file. The
     // second pass authenticates again to catch changes during the operation.
     if !encrypt {
-        cipher(job, &mut input, &mut io::sink(), &key, &header, size, false)?;
+        cipher(
+            Some(job),
+            &mut input,
+            &mut io::sink(),
+            &key,
+            &header,
+            size,
+            false,
+        )?;
         stamp.verify(&input)?;
         input.rewind()?;
         let mut repeated = [0; HEADER];
@@ -133,7 +127,7 @@ pub(super) fn run(
         if encrypt {
             out.write_all(&header)?;
         }
-        cipher(job, &mut input, out, &key, &header, size, encrypt)?;
+        cipher(Some(job), &mut input, out, &key, &header, size, encrypt)?;
         stamp.verify(&input)?;
         if out.metadata()?.len() != target {
             return Err(error(5));
@@ -143,11 +137,11 @@ pub(super) fn run(
 }
 
 fn cipher(
-    job: &Job,
-    input: &mut File,
+    job: Option<&Job>,
+    input: &mut dyn Read,
     out: &mut dyn Write,
     key: &Secret,
-    header: &[u8; HEADER],
+    header: &[u8],
     mut left: u64,
     encrypt: bool,
 ) -> io::Result<()> {
@@ -162,7 +156,7 @@ fn cipher(
             EVP_aes_256_gcm(),
             null_mut(),
             key.0.as_ptr(),
-            header[24..].as_ptr(),
+            header[24..HEADER].as_ptr(),
             encrypt as i32,
         ))?;
         ok(EVP_CipherUpdate(
@@ -170,7 +164,7 @@ fn cipher(
             null_mut(),
             &mut written,
             header.as_ptr(),
-            HEADER as i32,
+            header.len() as i32,
         ))?;
     }
     let mut plain = Secret(vec![0; 256 << 10]);
@@ -191,7 +185,9 @@ fn cipher(
             return Err(error(5));
         }
         out.write_all(&result.0[..n])?;
-        advance(job, n as u64)?;
+        if let Some(job) = job {
+            advance(job, n as u64)?;
+        }
         left -= n as u64;
     }
     let mut tag = [0; 16];
@@ -209,4 +205,53 @@ fn cipher(
         out.write_all(&tag)?;
     }
     Ok(())
+}
+
+fn derive(password: &[u8], header: &[u8]) -> io::Result<Secret> {
+    let mut key = Secret(vec![0; 32]);
+    ok(unsafe {
+        EVP_PBE_scrypt(
+            password.as_ptr().cast(),
+            password.len(),
+            header[8..24].as_ptr(),
+            16,
+            1 << 17,
+            8,
+            1,
+            144 << 20,
+            key.0.as_mut_ptr(),
+            32,
+        )
+    })?;
+    Ok(key)
+}
+
+// Distinct domain for fixed-size partition images. Bind the canonical USB
+// basename (including slot and generation) as additional authenticated data.
+pub(crate) const IMAGE_OVERHEAD: u64 = OVERHEAD;
+pub(crate) fn image(
+    input: &mut dyn Read,
+    out: &mut dyn Write,
+    password: &str,
+    name: &str,
+    size: u64,
+    encrypt: bool,
+) -> io::Result<()> {
+    if name.len() > 128 || size > MAX {
+        return Err(error(27));
+    }
+    let mut header = vec![0; HEADER];
+    if encrypt {
+        header[..8].copy_from_slice(b"UKERAW01");
+        random(&mut header[8..])?;
+        out.write_all(&header)?;
+    } else {
+        input.read_exact(&mut header)?;
+        if &header[..8] != b"UKERAW01" {
+            return Err(error(74));
+        }
+    }
+    let key = derive(password.as_bytes(), &header)?;
+    header.extend_from_slice(name.as_bytes());
+    cipher(None, input, out, &key, &header, size, encrypt)
 }

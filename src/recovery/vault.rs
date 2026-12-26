@@ -3,6 +3,9 @@
 // command, device, filesystem path, or passphrase is passed to a shell.
 #[path = "vault_read.rs"]
 mod vault_read;
+#[path = "raw.rs"]
+mod raw;
+pub(crate) use raw::{raw_attach, raw_serve};
 use crate::fedora::{account_at, Identity};
 use std::{
     ffi::{c_char, c_void, CStr, CString},
@@ -946,6 +949,7 @@ pub fn request(op: u8, arg: &str, user: &str) -> io::Result<String> {
         41..=44 => backup(user, &who, op, arg),
         45 if arg.is_empty() => archives(user),
         46 | 47 => archive(user, &who, arg, op == 47),
+        48 => raw::request(arg),
         49 if arg.is_empty() => {
             let before = cache_size()?;
             run(tool("dnf5").args(["--no-plugins", "--cacheonly", "clean", "packages"]))?;
@@ -1071,7 +1075,7 @@ mod tests {
     }
     #[test]
     fn refuse_unknown_archive_actions() {
-        for op in [40u8, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] {
+        for op in [40u8, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] {
             assert!(request(op, "../../user", "demo").is_err());
         }
         assert!(request(40, "", "../../root").is_err());

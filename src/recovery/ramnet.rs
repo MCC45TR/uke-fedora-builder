@@ -412,7 +412,11 @@ fn supervise(socket: UnixStream, user: &str) -> io::Result<()> {
             // PR_SET_PDEATHSIG race even though getppid() is 0 inside.
             check(unsafe { crate::prctl(1, 9usize, 0usize, 0usize, 0usize) })?;
             child.write_all(&[1])?;
-            drop(child);
+            if MEDIA.load(std::sync::atomic::Ordering::Relaxed) {
+                crate::vault::raw_attach(child)?;
+            } else {
+                drop(child);
+            }
             check(unsafe { close_range(3, u32::MAX, 4) })?;
             check(unsafe { unshare(0x20000) })?;
             view()?;
@@ -422,9 +426,10 @@ fn supervise(socket: UnixStream, user: &str) -> io::Result<()> {
     }
     drop(socket);
     drop(child);
-    let result = wait(pid);
-    drop(parent);
-    result
+    if MEDIA.load(std::sync::atomic::Ordering::Relaxed) {
+        crate::vault::raw_serve(parent);
+    }
+    wait(pid)
 }
 
 pub fn run(socket: UnixStream, user: &str, dev: &str) -> io::Result<()> {
