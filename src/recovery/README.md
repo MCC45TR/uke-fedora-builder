@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.8.0
+# Uke Linux Recovery 3.0.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -96,14 +96,26 @@ in this interface provides no disk encryption.
 
 ### USB access
 
-Choose **Connections → USB** on the tablet. Serial and ADB require one-time confirmation on the touchscreen and a new
-password check within two minutes. MTP + Serial is the only combined profile.
-Serial uses CDC ACM at 115200 8N1. Both inspection shells provide help, pwd,
-id, ls, cd, stat, cat and exit inside the account home directory. Use diag, wifi,
-power, cpu, usb and log for bounded read-only reports. Disconnecting the
-cable ends the grant. Disk, sideload and composite profiles retain the
-release acceptance requirement. Use the
-touchscreen CHROOT workflow for unrestricted system repair.
+Choose **Connections → USB** on the tablet. Approve standalone serial
+or ADB on the touchscreen. Confirm the Fedora account within two minutes.
+Serial can also use the active network administrator after a fresh tap.
+Back keeps standalone serial and networking running. Reopen the corresponding
+page to stop each service. Locking ends both. USB disconnect ends serial.
+
+Use CDC ACM at 115200 8N1. Standalone serial has a private 32 MiB RAM
+workspace, cleared on exit. Run `help` for the Rust commands. The interpreter
+supports quoting, escapes, pipelines, redirects and conditional lists. It
+handles UTF-8 text up to 64 KiB per stage and 512 bytes per command line.
+Use SSH for installed Fedora files, scripts, expansions and external programs.
+
+    diag > snapshot
+    cpu | grep policy >> snapshot
+    cat snapshot | tee copy | wc -l
+    printf '%s\n' beta alpha beta | sort | uniq -c
+    ps && free
+
+ADB and MTP + Serial keep their account-home inspection commands.
+Disk, sideload and composite profiles require release acceptance.
 
 Approve the ADB computer fingerprint on the tablet. Choose once or remember
 for this account. Use **Trusted computers** to forget a PC or clear a received pair.
@@ -263,10 +275,18 @@ No display manager or regular Fedora service manager starts.
 - **SSH** shows the connection command and Ed25519 host fingerprint.
   Use a trusted Wi-Fi network and compare the fingerprint on the PC.
   The temporary listener accepts a registered public key for the selected
-  user on the current Wi-Fi IPv4 address. Leaving Network, locking, changing
+  user on the current Wi-Fi IPv4 address. Stopping networking, locking, changing
   networks or reaching the 15-minute limit ends temporary access.
-  Place a dedicated public key in ~/.ssh/uke_recovery_keys (mode 0600).
-  When this file exists, Recovery uses it exclusively. Otherwise it uses
+  On the Linux PC run `./uke-recovery-pair create` once, then
+  `./uke-recovery-pair send` with standalone serial active. To use a preexisting
+  Ed25519 public key specify its .pub file after send. Only the public key
+  travels over USB. In Connections → SSH compare the full SHA256 fingerprint
+  within two minutes. Choose Session only for this network session, Save to
+  create ~/.ssh/uke_recovery_keys (0600) without replacing an existing file,
+  or Reject. Then start SSH. Use `ssh -i ~/.ssh/uke_recovery_ed25519 user@IP`.
+  Session keys take priority until networking stops. To revoke a saved key,
+  edit the dedicated file in Fedora.
+  Without a session key, Recovery uses the dedicated file if present or
   ~/.ssh/authorized_keys. No password, root login or forwarding is enabled.
   Use sftp or scp for file transfers with the same login.
 

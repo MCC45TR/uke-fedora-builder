@@ -246,9 +246,12 @@ void foot() {
         else
             label(a,
                   page == Planner ? L("Bağımsız Recovery", "Standalone Recovery")
+                  : (serialLive || netFd>=0)
+                      ? string(serialLive ? "USB ACM" : "") + (serialLive && netFd>=0 ? " · " : "") +
+                        (netFd>=0 ? L("Ağ açık","Network active") : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   2.8.0",
+                      : "Uke Recovery   ·   3.0.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

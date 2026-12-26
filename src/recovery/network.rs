@@ -41,6 +41,7 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
             Ok(v)
         }
         5 if !v.is_empty() && v.len() <= 20 && v.bytes().all(|c| c.is_ascii_digit()) => Ok(v),
+        17 | 18 if remote::pairing::fingerprint(v).is_some()=>Ok(v),
         20..=39 if b.len() <= 480 => Ok(v),
         40..=59 | 65..=69 if b.len() <= 512 => Ok(v),
         1 | 2 | 4 | 6..=16 if v.is_empty() => Ok(v),
@@ -48,10 +49,11 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
     }
 }
 pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
-    socket.set_read_timeout(Some(Duration::from_secs(240)))?;
+    socket.set_read_timeout(Some(Duration::from_secs(960)))?;
     socket.set_write_timeout(Some(Duration::from_secs(5)))?;
     socket.write_all(&[0])?;
     let mut ssh: Option<remote::Remote> = None;
+    let mut initial = true;
     loop {
         let mut header = [0u8; 3];
         if socket.read(&mut header[..1])? == 0 {
@@ -68,7 +70,9 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
         let arg = decode(op, b)?;
         let value = (|| -> io::Result<String> {
             match op {
-                1 | 2 => wifi::scan(op == 2),
+                1 => wifi::scan(false),
+                2 if initial => { initial=false; wifi::first_scan() }
+                2 => wifi::scan(true),
                 3 => {
                     ssh = None;
                     wifi::connect(&arg[1..18], &arg[18..], arg.starts_with('1'))?;
@@ -101,6 +105,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     ssh = None;
                     crate::care::request(op)
                 }
+                17 | 18 => {ssh=None;remote::pairing::install(user,arg,op==18)}
                 20..=39 => {
                     ssh = None;
                     images::request(op, arg)
@@ -123,6 +128,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                 &mut socket,
                 1,
                 match e.kind() {
+                    io::ErrorKind::NotFound if op==6 => "no-key",
                     io::ErrorKind::NotFound if op==2 => "no-radio",
                     io::ErrorKind::Unsupported if op==2 => "unmanaged",
                     io::ErrorKind::WouldBlock if op==2 => "not-ready",

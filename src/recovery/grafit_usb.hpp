@@ -14,6 +14,8 @@ string usbQuery(int op, const string &key = {}) {
     }
 #else
     (void)key;
+    if (op==9) return "SHA256:1234567890123456789012345678901234567890123";
+    if (op==10) return "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB";
 #endif
     if (op == 0)
         return "device\nconfigured\nhigh-speed\nsuper-speed\nPD\n9.0 V · 1.8 A · 16.2 W\n—";
@@ -50,11 +52,11 @@ void usbDraw() {
              serial ? "USB · CDC ACM · 115200 8N1" : "USB · ADB",
              serial ? artwork::serial : artwork::adb, true);
         paragraphs(band(32, 34), serial
-            ? L("Bağlı bilgisayar ev klasörünü ve cihaz tanılarını okuyabilir. Yalnızca güvendiğiniz bir bilgisayara izin verin. Bağlantı kesilince izin sona erer.",
-                "The connected computer can read your home folder and diagnostics. Only allow a trusted computer. Disconnecting ends access.")
+            ? L("Bilgisayar cihaz tanılarını okuyabilir ve 32 MiB geçici alana yazabilir. Seri kabuk arka planda çalışır. Bağlantı kesilince dosyalar silinir.",
+                "Allow diagnostics and a 32 MiB temporary workspace. Serial stays active in the background. Disconnecting deletes temporary files.")
             : L("ADB, ev klasöründe dosya aktarımına ve tanılara erişir. Yeni bilgisayarın anahtarını ayrıca doğrulayın. Bağlantı kesilince oturum biter.",
                 "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."), 20, fg);
-        label(band(68, 10), L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
+        label(band(68, 10), netFd>=0 && serial ? L("Mevcut yönetici oturumu", "Current administrator session") : L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
         auto row = band(82, 15);
         chip(row.cell(0,0,2,1,u(10)), UsbTab, L("Vazgeç","Cancel"));
         chip(row.cell(1,0,2,1,u(10)), 636, L("Bir kez izin ver","Allow once"), true);
@@ -83,7 +85,7 @@ void usbDraw() {
         card(tile(2), 620, "ADB", L("Kabuk ve dosya", "Shell and files"), artwork::adb);
         card(tile(3), 621, "ADB sideload", L("ZIP al", "Receive ZIP"),
                         artwork::sideload);
-        card(tile(4), 622, L("Seri kabuk", "Serial shell"), "USB · CDC ACM",
+        card(tile(4), 622, L("Seri kabuk", "Serial shell"), serialLive ? L("Açık · Yönet", "Active · Manage") : "USB · CDC ACM",
                         artwork::serial);
         card(tile(5), 623, L("MTP + seri kabuk", "MTP + serial shell"), L("Dosya ve kabuk", "Files and shell"),
                         artwork::composite);
@@ -177,7 +179,7 @@ bool usbSharingDraw() {
              "/dev/ttyACM*   ·   115200   ·   8N1",
              request == 82 ? artwork::serial : artwork::composite, true);
         label(band(39, 13),
-              L("Kendi ev klasörünüz · Salt okunur komutlar",
+              request==82 ? L("RAM · 32 MiB · Geri tuşu oturumu açık tutar", "32 MiB RAM · Back keeps the shell running") : L("Kendi ev klasörünüz · Salt okunur komutlar",
                 "Your home folder · Read-only commands"),
               20, fg, 1);
         label(band(53, 12), "help    diag    wifi    power    cpu    usb    log    exit", 18, muted, 1);
@@ -244,7 +246,11 @@ bool usbPress(int id) {
     if (page == Usb && usbTab == 3 && id == 636 && (request == 80 || request == 82)) {
         const int mode = request;
         usbTab = 0;
-        endSession();
+        if (netFd>=0 && mode!=82) {
+            notice(L("ADB için önce ağ oturumunu durdurun.", "Stop networking before starting ADB."),Usb);
+            return true;
+        }
+        if(netFd<0) endSession();
         if (b) {
             action(b, 50, nullptr, nullptr);
             error = action(b, mode == 80 ? 87 : 88, nullptr, nullptr);
@@ -254,8 +260,18 @@ bool usbPress(int id) {
                 return true;
             }
         }
-        begin(mode, Sharing);
+        if(netFd>=0 && mode==82){
+            request=82;
+            serialLive=true;
+            go(Sharing);
+        }else begin(mode, Sharing);
     } else if (page == Usb && usbTab == 0 && (id == 620 || id == 622)) {
+        if(serialLive){
+            if(id!=622){notice(L("Önce seri kabuğu durdurun.","Stop serial first."),Usb);return true;}
+            request=82;
+            go(Sharing);
+            return true;
+        }
         usbPending.clear();
         request = 80 + id - 620;
         usbTab = 3;

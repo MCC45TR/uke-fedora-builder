@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MIT
-// The chrooted console can request only these six reports from PID 1.
+// The chrooted console can request only these reports from PID 1.
 // No user-selected path, command, SSID, address, key or calibration data.
 use std::{fs, io, os::unix::net::UnixDatagram, path::Path};
-const COMMANDS: [&str; 6] = ["diag", "wifi", "power", "cpu", "usb", "log"];
+const COMMANDS: [&str; 16] = [
+    "diag", "wifi", "power", "cpu", "usb", "log", "ps", "uname", "uptime", "free", "lsmod",
+    "lsblk", "ip", "sensors", "lsusb", "df",
+];
 pub(super) fn command(text: &str) -> Option<u8> {
     COMMANDS
         .iter()
@@ -132,6 +135,67 @@ pub(super) fn report(code: u8) -> Option<String> {
     if matches!(code, 0 | 5) {
         rows.push(crate::recovery_log::diagnostics());
     }
+    match *name {
+        "ps" => {
+            for p in fs::read_dir("/proc")
+                .ok()?
+                .flatten()
+                .filter(|p| {
+                    p.file_name()
+                        .as_encoded_bytes()
+                        .iter()
+                        .all(u8::is_ascii_digit)
+                })
+                .take(128)
+            {
+                fields(
+                    &mut rows,
+                    &p.path(),
+                    &p.file_name().to_string_lossy(),
+                    &["comm"],
+                );
+            }
+        }
+        "uname" => rows.push(format!(
+            "Linux {} {}",
+            crate::read("/proc/sys/kernel/osrelease"),
+            std::env::consts::ARCH
+        )),
+        "uptime" => rows.push(crate::read("/proc/uptime")),
+        "free" => rows.extend(
+            crate::read("/proc/meminfo")
+                .lines()
+                .take(16)
+                .map(str::to_owned),
+        ),
+        "lsmod" => rows.extend(
+            crate::read("/proc/modules")
+                .lines()
+                .take(220)
+                .map(|s| s.split_whitespace().take(3).collect::<Vec<_>>().join(" ")),
+        ),
+        "lsblk" => devices(&mut rows, "/sys/block", "", &["size", "ro", "removable"]),
+        "ip" => devices(
+            &mut rows,
+            "/sys/class/net",
+            "",
+            &["operstate", "carrier", "mtu"],
+        ),
+        "sensors" => devices(
+            &mut rows,
+            "/sys/class/thermal",
+            "thermal_zone",
+            &["type", "temp"],
+        ),
+        "lsusb" => devices(
+            &mut rows,
+            "/sys/class/udc",
+            "",
+            &["state", "current_speed", "maximum_speed"],
+        ),
+        "df" => rows.push("Serial tmpfs capacity 32 MiB, 2048 inodes; du / for file bytes".into()),
+        _ => {}
+    }
     Some(rows.join("\n").chars().take(7500).collect())
 }
 #[test]
@@ -148,7 +212,7 @@ fn fixed_diagnostic_requests() {
     ] {
         assert_eq!(command(s), None);
     }
-    assert!(report(6).is_none());
+    assert!(report(16).is_none());
     assert!(report(255).is_none());
     let (parent, child) = UnixDatagram::pair().unwrap();
     std::thread::scope(|scope| {

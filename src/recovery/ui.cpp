@@ -351,8 +351,25 @@ struct UI {
         wipe();
         planReset();
     }
+    bool serialLive = false;
+    void checkSerial() {
+        if(serialLive && b && !status(b,19)) {
+            serialLive=false;
+            if(page==Sharing && request==82) go(Usb);
+        }
+        dirty=true;
+    }
     void leave() {
         showingAuth = false;
+        if (netFd >= 0 && !jobRunning()) {
+            if (page == WifiKey) wipe();
+            go(Home);
+            return;
+        }
+        if (serialLive && (page==Usb || (page==Sharing && request==82))) {
+            go(Home);
+            return;
+        }
         if (netBusy >= 10)
             return;
         if (login && b && touchPress && (page == Sharing || page == Network || page == Terminal) &&
@@ -388,6 +405,8 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        if (serialLive && b) action(b,95,nullptr,nullptr);
+        serialLive = false;
         statusOpen = false;
         if (jobRunning()) {
             lights.stop();
@@ -446,6 +465,10 @@ struct UI {
         }
     }
     void begin(int op, Page next) {
+        if (netFd>=0 && op!=Online) {
+            notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
+            return;
+        }
         if (op == FileAuth && authenticated()) {
             enter(next);
             return;
@@ -637,8 +660,10 @@ struct UI {
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
-        } else
+        } else {
+            if(request==82) serialLive=true;
             go(Sharing);
+        }
     }
     void press(int id, string_view put = {}) {
         if (jobLocked)
@@ -713,6 +738,17 @@ struct UI {
             showQR(id - CodeFirst, page);
             return;
         }
+        if (id>=730 && id<=732 && page==Network && netTab==3 && !netBusy && touchPress && serialLive && sshPair.starts_with("SHA256:")) {
+            auto key=usbQuery(id==730 ? 11 : 10,sshPair);
+            sshPair.clear();
+            if(id!=730 && key.starts_with("ssh-ed25519 ")) netSend(id==731?17:18,key);
+            return;
+        }
+        if (id==637 && page==Network && touchPress && !netBusy) {
+            endSession();
+            go(Usb);
+            return;
+        }
         if (id == OpenNetwork || id == OpenDnf) {
             netOpen(id == OpenNetwork ? 0 : 2);
             return;
@@ -765,8 +801,17 @@ struct UI {
             recordMask ^= 1 << (id - LogFirst);
         else
             switch (id) {
-            case Back:
             case Stop:
+                if(page==Sharing && request==82 && serialLive) {
+                    if(!touchPress) return;
+                    if(b) action(b,95,nullptr,nullptr);
+                    serialLive=false;
+                    go(Usb);
+                    return;
+                }
+                back();
+                return;
+            case Back:
                 back();
                 return;
             case ToHome:
@@ -908,6 +953,7 @@ struct UI {
                 return;
             case RepairStart:
             case ChrootStart:
+                if (netFd>=0) { notice(L("Önce ağ oturumunu durdurun.","Stop networking first."),Home); return; }
                 if (page != (id == RepairStart ? RepairWarning : Chroot) || !touchPress)
                     return;
                 if (!login || !authenticated())
@@ -1199,7 +1245,8 @@ static int run(UI &ui) {
             activity = now;
             interacted = false;
         }
-        int limit = ui.page == Home && !ui.sessionLive ? ui.idle
+        int limit = (ui.serialLive || ui.netFd >= 0) && (ui.page == Home || ui.page == Usb || ui.page == Network) ? 540
+                    : ui.page == Home && !ui.sessionLive ? ui.idle
                     : ui.page == Sharing               ? 540
                                                        : ui.privateIdle;
         if (ui.jobLocked && !ui.jobRunning())
@@ -1227,6 +1274,7 @@ static int run(UI &ui) {
             jobTick = now + milliseconds(500);
         }
         if (now >= refresh) {
+            if(ui.serialLive) ui.checkSerial();
             if (ui.page == Usb || ui.page == Sharing || (ui.jobLocked && !ui.backlightOff))
                 ui.dirty = true;
             if (ui.backlightOff && !ui.jobLocked)
@@ -1260,7 +1308,7 @@ static int run(UI &ui) {
                     ui.dirty = true;
                 }
             }
-            if (ui.page == Sharing && !status(ui.b, 6))
+            if (ui.page == Sharing && !ui.serialLive && !status(ui.b, 6))
                 ui.screenLock();
             refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
         }
@@ -1312,11 +1360,13 @@ static int run(UI &ui) {
                 }
             oldY = y;
         }
-        array<pollfd, 68> fds{};
+        array<pollfd, 70> fds{};
+        fds[67] = {status(ui.b,17), POLLPRI, 0};
+        fds[68] = {status(ui.b,18), POLLIN, 0};
         for (size_t i = 0; i < devs.size(); i++)
             fds[i] = {devs[i].fd, POLLIN, 0};
         fds[64] = {status(ui.b, 8),
-                   short((UI::consolePage(ui.page) || UI::netPage(ui.page)) ? POLLIN : POLLPRI), 0};
+                   short((UI::consolePage(ui.page) || ui.netFd>=0) ? POLLIN : POLLPRI), 0};
         fds[65] = {ui.locked ? -1 : status(ui.b, 9), POLLIN, 0};
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
@@ -1333,7 +1383,9 @@ static int run(UI &ui) {
             continue;
         if (fds[65].revents)
             tick = Clock::now();
-        if (fds[64].revents && UI::netPage(ui.page))
+        if (fds[67].revents || fds[68].revents)
+            ui.checkSerial();
+        if (fds[64].revents && ui.netFd>=0)
             ui.netRead();
         if (fds[64].revents && UI::consolePage(ui.page)) {
             char chunk[4096];
@@ -1343,7 +1395,7 @@ static int run(UI &ui) {
             else
                 ui.leave();
         }
-        if (fds[64].revents && ui.page == Sharing) {
+        if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;
             ui.press(Back);
             continue;

@@ -393,7 +393,7 @@ fn inspect_root(mut socket: UnixStream, id: Identity, root: File) -> io::Result<
         socket.write_all(reply.as_bytes())?;
     }
 }
-fn normalized(dir: &str, arg: &str) -> io::Result<String> {
+pub(super) fn normalized(dir: &str, arg: &str) -> io::Result<String> {
     let mut parts = Vec::new();
     if !arg.starts_with('/') && !dir.is_empty() {
         parts.extend(dir.split('/'));

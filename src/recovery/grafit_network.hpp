@@ -7,7 +7,7 @@ int netFd = -1, netBusy = 0, netTab = 0, netOffset = 0, netSelected = 0, netChoi
     netLogOffset = 0;
 bool wifiFailed = false;
 bool netSave = false, netFailed = false;
-string netWire, netMessage;
+string netWire, netMessage, sshPair;
 uint64_t downloaded = 0, downloadSize = 0;
 static vector<string> fields(const string &line, char delim) {
     vector<string> result;
@@ -50,6 +50,7 @@ void netClear() {
     wifiClear();
     vaultShortcut = 0;
     netMedia = false;
+    sshPair.clear();
     netFd = -1;
     netBusy = netOffset = netSelected = netChoice = netLogOffset = 0;
     wifiFailed = netSave = netFailed = false;
@@ -188,9 +189,16 @@ void netRead() {
             continue;
         }
         if (code) {
+            if(op==17 || op==18) {
+                netMessage=data=="exists"?L("Anahtar mevcut. Oturumluk ekleyin.","Key exists. Use session only."):L("Anahtar eklenemedi.","Key installation failed.");
+                continue;
+            }
             if (op == 6 || op == 8)
                 remoteInfo.clear();
             netMessage =
+                data == "no-key" ? L("SSH açık anahtarı eksik.", "Missing SSH public key.")
+                : data == "offline" ? L("Önce Wi-Fi bağlantısı kurun.", "Connect to Wi-Fi first.")
+                :
                 data == "no-radio" ? L("Wi-Fi arayüzü bulunamadı.", "Wi-Fi interface missing.")
                 : data == "unmanaged" ? L("NetworkManager Wi-Fi aygıtını yönetmiyor.", "Wi-Fi device unmanaged.")
                 : data == "not-ready" ? L("Wi-Fi aygıtı hazır değil.", "Wi-Fi device unavailable.")
@@ -205,7 +213,9 @@ void netRead() {
                                      : L("İşlem tamamlanamadı.", "Operation failed.");
             continue;
         }
-        if (op <= 3) {
+        if (op==17 || op==18) {
+            netMessage = op==17 ? L("Anahtar bu oturumda geçerli.","Session key installed.") : L("Recovery anahtarı kaydedildi.","Recovery key saved.");
+        } else if (op <= 3) {
             aps = parseRows(data, 7);
             netOffset = 0;
             if (op == 3)
@@ -240,6 +250,16 @@ void netOpen(int tab) {
         (page != Home && page != Chroot && page != Backup && page != Health && page != Usb &&
          page != SectionMenu && page != Manager))
         return;
+    if (netFd>=0) {
+        if(netBusy && netBusy!=1 && netBusy!=2 && netBusy!=-1) return;
+        netTab=tab;
+        netOffset=0;
+        go(Network);
+        if(!netBusy && tab==3 && !remoteInfo.empty()) netSend(8);
+        if(!netBusy && tab==0 && aps.empty()) netSend(2);
+        if(!netBusy && tab==1 && assets.empty()) netSend(21);
+        return;
+    }
     if (login && authenticated())
         netClear();
     else
@@ -377,9 +397,9 @@ void netDraw() {
                                      "SHA-256 is checked. No installation.") +
                                    "\n/var/lib/uke-recovery/downloads/"
                         : ssh ? L("Kayıtlı SSH anahtarınızla en fazla 15 dakika bağlanabilirsiniz. "
-                                  "Ağ ekranından çıktığınızda erişim kapanır.",
-                                  "Use a registered SSH key for up to 15 minutes. Leaving the "
-                                  "network screen ends access.")
+                                  "Kilitleyince veya ağı durdurunca erişim kapanır.",
+                                  "Use a registered SSH key for up to 15 minutes. Locking or stopping "
+                                  "the network ends access.")
                         : update
                             ? L("DNF, Fedora kullanıcı alanını günceller. Çekirdek, Recovery "
                                 "ve önyükleme paketleri hariç tutulur. İşlem bitene kadar "
@@ -397,7 +417,7 @@ void netDraw() {
         chip(band(82, 15).cell(0, 0, 2, 1, gap), Back, L("Vazgeç", "Cancel"));
         chip(band(82, 15).cell(1, 0, 2, 1, gap), NetApply,
              file  ? L("İndir", "Download")
-             : ssh ? L("Erişimi denetle", "Check access")
+             : ssh ? L("SSH’ı aç", "Start SSH")
                    : L("Başlat", "Start"),
              true);
         return;
@@ -529,6 +549,15 @@ void netDraw() {
             for (int i = 0; i < 4 && i + netLogOffset < int(netLog.size()); i++)
                 label(a.cell(0, i, 1, 4), netLog[i + netLogOffset], 16, fg);
         nav(netLog.size());
+    } else if (netTab==3 && serialLive && (sshPair=usbQuery(9)).starts_with("SHA256:")) {
+        label(band(23,12),L("PC anahtarını karşılaştırın","Compare the PC fingerprint"),22,fg,1);
+        label(band(36,10),sshPair.substr(0,25),19,blue,1);
+        label(band(46,10),sshPair.substr(25),19,blue,1);
+        label(band(60,10),L("Yalnızca Recovery erişimi","Recovery login only"),17,muted,1);
+        Rect r=band(75,18);
+        chip(r.cell(0,0,3,1,gap),730,L("Reddet","Reject"));
+        chip(r.cell(1,0,3,1,gap),731,L("Bu oturum","Session only"),true);
+        chip(r.cell(2,0,3,1,gap),732,L("Kaydet","Save"));
     } else if (remoteInfo.size() == 5) {
         auto &a = remoteInfo;
         summary = L("Geçici erişim   ·   En fazla 15 dk.", "Temporary access   ·   Up to 15 min");
@@ -546,13 +575,13 @@ void netDraw() {
         card(band(26, 24), 0, L("PC’den bağlan", "Connect from PC"),
              L("Wi-Fi üzerinden SSH", "SSH over Wi-Fi"), artwork::ssh);
         paragraphs(band(55, 22),
-                   L("PC ve tableti aynı güvenilir ağa bağlayın. Geçici erişim "
-                     "için kayıtlı bir SSH anahtarı gerekir.",
-                     "Use the same trusted Wi-Fi network. Temporary access "
-                     "requires a registered SSH key."),
+                   L("Anahtar eklemek için seri kabuktan ssh-key ve Ed25519 açık anahtarını gönderin. Parmak izini burada doğrulayın.",
+                     "Send ssh-key and an Ed25519 public key over serial. Confirm the fingerprint here."),
                    18, muted);
         chip(band(82, 15), NetSsh, L("SSH bağlantısı", "SSH connection"), true);
     }
+    if (netTab == 0)
+        chip(band(12, 10).cell(1,0,3,1,u(6)),637,L("Ağı durdur","Stop network"));
     if (netTab == 0)
         chip(band(12, 10).cell(2, 0, 3, 1), 640, L("Gelişmiş", "Advanced"));
     label(netTab == 0 ? band(12, 10).cell(0, 0, 3, 1) : band(12, 10), summary, 17,

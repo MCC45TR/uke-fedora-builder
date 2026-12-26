@@ -260,7 +260,7 @@ fn radio_ready(rows:&str)->io::Result<()> {
     }
     Err(reason.into())
 }
-fn initial_scan()->io::Result<String> {
+fn initial_scan(automatic:bool)->io::Result<String> {
     // NetworkManager starts with a new cache. Firmware and wpa_supplicant
     // can register the interface after the system bus reports NM is up.
     let until=std::time::Instant::now()+std::time::Duration::from_secs(10);
@@ -270,6 +270,14 @@ fn initial_scan()->io::Result<String> {
             Ok(())=>break,
             Err(e) if std::time::Instant::now()>=until=>return Err(e),
             _=>std::thread::sleep(std::time::Duration::from_millis(400)),
+        }
+    }
+    if automatic {
+        // Prefer the scan NetworkManager already triggers on device arrival.
+        for delay in [0, 250, 500, 750] {
+            std::thread::sleep(std::time::Duration::from_millis(delay));
+            let rows=networks(false)?;
+            if !scan_rows(&rows,"").is_empty(){return Ok(rows);}
         }
     }
     let mut rows=networks(true)?;
@@ -290,8 +298,12 @@ fn wait_for_real_wifi_device(){
     assert!(radio_ready("wifi:disconnected").is_ok());
     assert!(radio_ready("wifi:connected").is_ok());
 }
+pub fn first_scan() -> io::Result<String> {
+    let rows=initial_scan(true)?;
+    Ok(scan_rows(&rows,&profiles().unwrap_or_default()))
+}
 pub fn scan(rescan: bool) -> io::Result<String> {
-    let data = if rescan {initial_scan()?} else {networks(false)?};
+    let data = if rescan {initial_scan(false)?} else {networks(false)?};
     let stored = profiles().unwrap_or_default();
     Ok(scan_rows(&data, &stored))
 }

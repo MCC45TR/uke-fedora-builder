@@ -155,6 +155,18 @@ fn remember(uid: u32, k: &adb::Key) -> io::Result<()> {
     publish(&f, &File::open(&dir)?, &name)
 }
 
+// Standalone ACM never holds an installed filesystem open. The shell uses
+// a bounded, per-user RAM workspace. Backing out of a view is not a logout.
+pub fn background(b:&mut Backend,uid:u32,gid:u32)->i32 {
+    if !b.touched || b.session.is_some() || b.serial.is_some() || b.layout_frozen
+        || b.provision_media || !(1000..65534).contains(&uid) || gid==0 {return 9;}
+    let Some(dev)=b.device.as_deref() else{return 4};
+    match Session::start(dev,82,&format!("{uid}:{gid}"),true) {
+        Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 configured");0}
+        Err(e)=>{crate::recovery_log::note(&format!("USB mode=82 failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
+          if e.kind()==io::ErrorKind::NotConnected {7}else{8}}
+    }
+}
 pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
     let interactive = matches!(id, 80 | 82);
     let approved = consent(b.usb_intent.take(), id, Instant::now());
@@ -168,6 +180,10 @@ pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
         || !b.users.iter().any(|u| u.as_bytes() == name.as_bytes())
     {
         return 2;
+    }
+    if id==82 {
+        let Ok(who)=fedora::account_at(name,Path::new(ROOT)) else{return 4};
+        return background(b,who.uid,who.gid);
     }
     b.logout();
     let Some(device) = b.device.as_deref() else {
@@ -208,6 +224,7 @@ fn local_transport() -> bool {
 mod diag;
 struct Channel {
     serial: bool,
+    pair:Option<(String,String,Instant)>,
     ipc: UnixDatagram,
     uid: u32,
     pending: Option<adb::Key>,
@@ -223,6 +240,14 @@ impl Channel {
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => break,
                 r => r?,
             };
+            if self.serial && buf[..n].starts_with(b"Kssh-ed25519 ") {
+                let result=if let Some((line,hash))=std::str::from_utf8(&buf[1..n]).ok().and_then(|line|crate::remote::pairing::fingerprint(line).map(|h|(line,h))) {
+                    self.pair=Some((line.to_owned(),hash.clone(),Instant::now()));
+                    format!("Confirm in Connections > SSH within 2 minutes: {hash}")
+                }else{"Invalid Ed25519 public key".into()};
+                self.ipc.send(result.as_bytes())?;
+                continue;
+            }
             if let [b'?', code] = buf[..n] {
                 check(!self.sideload && self.pending.is_none())?;
                 let answer = diag::report(code).ok_or_else(denied)?;
@@ -288,7 +313,7 @@ impl Session {
                 && super::partition().as_deref() == Some(device)
                 && matches!(id, 12 | 13 | 59 | 80..=84),
         )?;
-        check(
+        check(id==82 ||
             fs::read_to_string("/proc/self/mountinfo")?
                 .lines()
                 .all(|line| line.split_whitespace().nth(4) != Some("/system")),
@@ -322,11 +347,11 @@ impl Session {
             fs::write(f.join("lun.0/file"), device)?;
             symlink(f, g.join("configs/c.1/linux"))?;
         } else {
-            let ro = matches!(id, 12 | 82 | 83);
-            check(crate::volume::mount(device, if ro { 15 } else { 14 }))?;
-            session.mounted = true;
-            let account = fedora::account_at(name, Path::new(ROOT))?;
             if id != 82 {
+                let ro = matches!(id, 12 | 83);
+                check(crate::volume::mount(device, if ro { 15 } else { 14 }))?;
+                session.mounted = true;
+                let account = fedora::account_at(name, Path::new(ROOT))?;
                 let adb = matches!(id, 80 | 81);
                 let function = if adb { "adb" } else { "mtp" };
                 let dir = if adb { "/dev/adb" } else { "/dev/mtp" };
@@ -354,7 +379,7 @@ impl Session {
                     .stdin(Stdio::from(OwnedFd::from(child)))
                     .stdout(stage.try_clone()?);
                     session.channel = Some(Channel {
-                        serial: false,
+                        serial: false, pair:None,
                         ipc,
                         uid: account.uid,
                         pending: None,
@@ -386,7 +411,7 @@ impl Session {
             let (ipc, child) = UnixDatagram::pair()?;
             ipc.set_nonblocking(true)?;
             if id == 82 {
-                session.channel=Some(Channel {serial:true,ipc,uid:0,pending:None,status:String::new(),stage:None,sideload:false});
+                session.channel=Some(Channel {serial:true,pair:None,ipc,uid:name.split_once(':').and_then(|p|p.0.parse().ok()).ok_or_else(denied)?,pending:None,status:String::new(),stage:None,sideload:false});
             }
             session.workers.push(
                 Command::new("/init")
@@ -404,6 +429,7 @@ impl Session {
         }
         Err(io::ErrorKind::NotConnected.into())
     }
+    pub fn ipc(&self)->i32 {self.channel.as_ref().map_or(-1,|ch|ch.ipc.as_raw_fd())}
     pub fn fd(&self) -> i32 {
         self.monitor.as_raw_fd()
     }
@@ -451,6 +477,24 @@ impl Drop for Session {
     }
 }
 
+#[path="shell.rs"]
+mod tools;
+
+fn workspace(user:&str)->io::Result<fedora::Identity>{
+    let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
+    let uid=uid.parse::<u32>().map_err(|_|denied())?;
+    let gid=gid.parse::<u32>().map_err(|_|denied())?;
+    check((1000..65534).contains(&uid)&&gid>0)?;
+    let base="/run/serial-work";
+    if !Path::new(base).exists(){fs::create_dir(base)?;}
+    // New private mount for each connection. It dies with the worker.
+    unsafe extern "C" {fn unshare(flags:i32)->i32; fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
+    check(unsafe{unshare(0x20000)}==0 && mount_fs("","/","",0x40000|0x4000,""))?;
+    check(mount_fs("tmpfs",base,"tmpfs",14,"mode=0700,size=32m,nr_inodes=2048"))?;
+    let home=CString::new(base).unwrap();
+    check(unsafe{chown(home.as_ptr(),uid,gid)}==0)?;
+    Ok(fedora::Identity{uid,gid,home})
+}
 fn enter(id: &fedora::Identity) -> io::Result<File> {
     unsafe extern "C" {
         fn chroot(p: *const c_char) -> i32;
@@ -512,7 +556,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
             && credentials[..2] == [1, 0]
             && matches!(mode, "adb" | "sideload" | "serial" | "composite"),
     )?;
-    let id = fedora::account_at(user, Path::new(ROOT))?;
+    let id = if mode=="serial" {workspace(user)?} else {fedora::account_at(user, Path::new(ROOT))?};
     if matches!(mode,"serial"|"composite") {
         let peer = unsafe { UnixDatagram::from_raw_fd(0) };
         peer.set_read_timeout(Some(Duration::from_secs(4)))?;
@@ -534,7 +578,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
         let root = enter(&id)?;
         let mut dir = String::new();
         let mut input = Vec::new();
-        tty.write_all(b"Uke Recovery - help\r\n$ ")?;
+        tty.write_all(if mode=="serial" {b"Uke Recovery Rust shell | RAM only | help\r\n$ "} else {b"Uke Recovery - help\r\n$ "})?;
         loop {
             let mut byte = [0];
             tty.read_exact(&mut byte)?;
@@ -542,7 +586,11 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
                 if s == "exit" {
                     return Ok(());
                 }
-                tty.write_all(line(&root, &mut dir, &s, (mode == "serial").then_some(&peer)).as_bytes())?;
+                let answer=if mode=="serial" {
+                    if s.trim().is_empty(){ continue }
+                    tools::run(&root,&mut dir,&s,&peer).replace('\n',"\r\n")+"\r\n"
+                }else{line(&root,&mut dir,&s,None)};
+                tty.write_all(answer.as_bytes())?;
                 tty.write_all(b"$ ")?;
             }
         }
@@ -672,6 +720,16 @@ fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
         return Ok(properties());
     }
     check(std::process::id() == 1 && b.touched)?;
+    if matches!(op,9..=11) {
+        let ch=b.serial.as_mut().and_then(|s|s.channel.as_mut()).ok_or_else(denied)?;
+        check(b.network_active && b.network_owner.is_some_and(|(uid,_)|uid==ch.uid))?;
+        let (_,hash,at)=ch.pair.as_ref().ok_or_else(denied)?;
+        check(at.elapsed()<Duration::from_secs(120))?;
+        if op==9{return Ok(hash.clone())}
+        check(expected==hash)?;
+        let (line,_,_)=ch.pair.take().ok_or_else(denied)?;
+        return Ok(if op==10 {line}else{String::new()});
+    }
     if let Some(ch) = b.session.as_mut().and_then(|s| s.channel.as_mut()) {
         ch.update()?;
         match op {
@@ -787,7 +845,7 @@ mod tests {
         let (ipc, peer) = UnixDatagram::pair().unwrap();
         ipc.set_nonblocking(true).unwrap();
         let mut ch = Channel {
-            serial: false,
+            serial: false, pair:None,
             ipc,
             uid: 1000,
             pending: None,

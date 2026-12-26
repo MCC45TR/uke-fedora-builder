@@ -27,6 +27,7 @@ extern "C" int status(Backend *b, int i) {
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+    if (i == 95) { b->op=i; return 0; }
     if (i == 50)
         b->touched = true;
     else if (i == 53) {
@@ -327,6 +328,16 @@ int main() {
             click(Unlock);
         }
         assert(ui.page == Sharing && b.op == 80 + k && !ui.len);
+        if (k==2) {
+            click(Back);
+            assert(ui.serialLive && ui.page==Home);
+            click(ToolFirst+1);
+            click(622);
+            assert(ui.page==Sharing);
+            click(Stop);
+            assert(!ui.serialLive && ui.page==Usb && b.op==95);
+            continue;
+        }
         click(Stop);
         assert(ui.sessionLive && ui.page == Home && b.auth);
     }
@@ -358,6 +369,11 @@ int main() {
     click(Unlock);
     assert(ui.page == Network && ui.netFd == server[0]);
     assert(ui.netBusy == -1);
+    click(Back);
+    assert(ui.page==Home && ui.netFd==server[0]);
+    click(ToolFirst+1);
+    click(OpenNetwork);
+    assert(ui.page==Network && ui.netBusy==-1);
     assert(write(server[1], "\0", 1) == 1);
     ui.netRead();
     char message[256];
@@ -365,7 +381,30 @@ int main() {
     assert(write(server[1], "\0\0\0", 3) == 3);
     ui.netRead();
     assert(ui.netBusy == 0);
+    click(Back);
+    click(ToolFirst+1);
+    click(622);
+    click(636);
+    assert(ui.page==Sharing && ui.serialLive && ui.netFd==server[0]);
+    click(Back);
+    click(ToolFirst+1);
+    click(OpenSsh);
+    assert(ui.page==Network && ui.netTab==3 && !ui.netBusy);
+    click(731,false);
+    assert(!ui.netBusy);
+    click(731);
+    assert(ui.netBusy==17);
+    assert(read(server[1],message,83)==83 && message[0]==17);
+    assert(write(server[1],"\0\0\0",3)==3);
+    ui.netRead();
+    click(Back);
+    click(ToolFirst+1);
+    click(622);
+    click(Stop);
+    assert(!ui.serialLive && ui.netFd==server[0]);
     ui.netExample();
+    click(OpenNetwork);
+    assert(ui.page==Network && ui.netTab==0 && !ui.netBusy);
     {
         click(NetTab + 1);
         click(563);

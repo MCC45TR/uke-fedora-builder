@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Temporary OpenSSH listener inside the authenticated offline Fedora root.
+#[path="pairing.rs"]
+pub(crate) mod pairing;
 use std::{
     fs,
     io::{self, Error, Result},
@@ -252,7 +254,7 @@ impl Drop for Remote {
 pub fn start(user: &str, addr: &str) -> io::Result<Remote> {
     let passwd = fs::read_to_string("/etc/passwd")?;
     let (uid, home) = account(&passwd, user)?;
-    let key = check_keys(uid, home)?;
+    let key = if Path::new(pairing::VOLATILE).try_exists()? { pairing::VOLATILE } else { check_keys(uid, home)? };
     let device = wireless(addr)?;
     let public = fs::read_to_string(PUBLIC)?;
     let fingerprint = fingerprint()?;

@@ -248,6 +248,10 @@ pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
     {
         return 4;
     }
+    let owner=if let Some(name)=user {
+        let Ok(who)=crate::fedora::account_at(name,Path::new(ROOT)) else{return 4};
+        Some((who.uid, who.gid))
+    }else{None};
     let media = b.media_requested;
     b.logout();
     let Ok((mut socket, other)) = UnixStream::pair() else {
@@ -265,6 +269,7 @@ pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
         return 4;
     }
     b.repair_active = true;
+    b.network_owner=owner;
     b.network_active = user.is_some();
     let args = match user {
         Some(name) => vec![
@@ -322,6 +327,7 @@ pub(super) fn finish(b: &mut Backend) {
             let _ = child.wait();
         }
     }
+    b.network_owner=None;
     b.network_active = false;
     b.repair_active = false;
     b.users.clear();

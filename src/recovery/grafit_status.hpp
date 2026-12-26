@@ -213,8 +213,8 @@ vector<Indicator> statusItems() const {
                      G::None, level});
     const auto &role = usbStatus[0], &link = usbStatus[1], &speed = usbStatus[2];
     bool host = role == "host", pc = !host && link == "configured", suspended = link == "suspended";
-    bool sharing = page == Sharing;
-    bool pending = sharing && (request == 80 || request == 81) && adbState.size() == 64;
+    bool sharing = page == Sharing || serialLive;
+    bool pending = !serialLive && sharing && (request == 80 || request == 81) && adbState.size() == 64;
     string usbDesc = host               ? "OTG"
                      : pc               ? connected
                      : suspended        ? L("Askıda", "Suspended")
@@ -232,7 +232,7 @@ vector<Indicator> statusItems() const {
         usbDesc += L(" · Harici disk", " · External disk");
     if (s.usbOnline == 1 && usbStatus[4] != "—")
         usbDesc += " · " + usbStatus[4];
-    if (sharing) {
+    if (serialLive) {usbTag="TTY"; usbDesc=L("Seri kabuk açık","Serial shell active");} else if (sharing) {
         usbTag = request == Raw                   ? "Disk"
                  : request == 80 || request == 81 ? "ADB"
                  : request == 82                  ? "TTY"
@@ -294,7 +294,7 @@ vector<Indicator> statusItems() const {
                      lights.torch() ? amber() : muted, lights.torch() ? 90 : 0});
     items.push_back({locked ? G::Fixed : G::Rotate, L("Otomatik döndürme", "Auto-rotate"),
                      locked ? off : on, fg, 0});
-    bool access = sessionLive || netPage(page) || sharing || page == Terminal || page == Transfer ||
+    bool access = netFd >= 0 || sessionLive || netPage(page) || sharing || page == Terminal || page == Transfer ||
                   page == Manager || page == Backup || page == Details || page == Modes ||
                   page == Target || page == FileConfirm || page == EditName || page == Planner;
     items.push_back({access ? G::Open : G::Lock, L("Oturum", "Session"),

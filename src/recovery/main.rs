@@ -124,7 +124,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.8.0";
+const VERSION: &str = "3.0.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -304,6 +304,8 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 struct Backend {
     startup_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
+    serial: Option<usb::Session>,
+    network_owner: Option<(u32,u32)>,
     network_ready: bool,
     media_requested: bool,
     fs_job: Option<(std::process::Child, std::thread::JoinHandle<bool>)>,
@@ -616,6 +618,16 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         15 if b.users.is_empty() => 13,
         15 => 4,
         16 => governor::mode(),
+        17 => b.serial.as_ref().map_or(-1,usb::Session::fd),
+        18 => b.serial.as_ref().map_or(-1,usb::Session::ipc),
+        19 => {
+            if b.serial.as_mut().is_some_and(|s|!s.connected()){
+                b.serial=None;
+                recovery_log::note("USB serial disconnected");
+            }
+            i32::from(b.serial.is_some())
+        }
+        20 => i32::from(b.network_active),
         2 | 3 if b.device.is_some() => unsafe {
             let all = storage(0);
             let bytes = if i == 2 {
@@ -638,6 +650,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==95 { b.serial=None; return 0; }
     if b.fs_job.is_some() {
         return 4;
     }
@@ -655,6 +668,12 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         recovery_log::note(&format!("Wi-Fi scan={result}"));
         return 0;
     }
+    if id==88 && b.serial.is_none() && b.network_active && b.touched && b.sharing && b.session.is_none() {
+        // A private network session already holds a fresh local administrator login.
+        let Some((uid,gid))=b.network_owner else{return 9};
+        return usb::background(b,uid,gid);
+    }
+    if b.serial.is_some() && matches!(id,12|13|59|80..=84|87|88) {return 8;}
     if matches!(id, 87 | 88) {
         b.usb_intent = None;
         if !b.touched || b.session.is_some() || b.sharing || b.provision_media || b.repair_active {
@@ -758,6 +777,10 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
     }
     if matches!(id, 58 | 60 | 65 | 71) && !b.touched {
         return 9;
+    }
+    if id==8 {
+        b.serial=None;
+        if b.network_active { b.sharing=false; b.link=None; b.logout(); }
     }
     if b.sharing && !matches!(id, 50 | 51 | 53) {
         return 4;
@@ -1078,6 +1101,7 @@ fn boot() {
         )
     };
     hardware_status();
+    backend.serial=None;
     backend.logout();
     if rc != 1 {
         recovery_log::note(&format!("interface ended, rc={rc}"));
