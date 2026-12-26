@@ -526,6 +526,43 @@ impl Drop for Session {
 #[path="shell.rs"]
 pub(crate) mod tools;
 
+// A cloned mount namespace would keep Fedora mounted read-only even after
+// PID 1 unmounts it to start the private NetworkManager session. Release
+// only our own copy, before creating the RAM home or dropping privileges.
+fn isolate_workspace(system: &CStr) -> io::Result<()> {
+    unsafe extern "C" { fn unshare(flags: i32) -> i32; }
+    check(unsafe { unshare(0x20000) } == 0 && mount_fs("", "/", "", 0x40000 | 0x4000, ""))?;
+    if unsafe { umount(system.as_ptr()) } != 0 {
+        let err = io::Error::last_os_error();
+        // No mount when networking was started first or Fedora is absent.
+        if !matches!(err.raw_os_error(), Some(22 | 2)) {
+            return Err(err);
+        }
+    }
+    Ok(())
+}
+
+#[test]
+#[ignore = "run in a private mount namespace with CAP_SYS_ADMIN"]
+fn serial_releases_inherited_mount() {
+    let path = std::env::temp_dir().join(format!("uke-serial-{}", std::process::id()));
+    fs::create_dir(&path).unwrap();
+    let dst = path.to_str().unwrap();
+    let c = CString::new(dst).unwrap();
+    assert!(mount_fs("tmpfs", dst, "tmpfs", 15, "size=64k"));
+    let before = fs::metadata(dst).unwrap().dev();
+    std::thread::scope(|scope| {
+        scope.spawn(|| {
+            isolate_workspace(&c).unwrap();
+            assert_ne!(fs::metadata(dst).unwrap().dev(), before);
+            isolate_workspace(&c).unwrap();
+        }).join().unwrap();
+    });
+    assert_eq!(fs::metadata(dst).unwrap().dev(), before);
+    assert_eq!(unsafe { umount(c.as_ptr()) }, 0);
+    fs::remove_dir(path).unwrap();
+}
+
 fn workspace(user:&str)->io::Result<fedora::Identity>{
     let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
     let uid=uid.parse::<u32>().map_err(|_|denied())?;
@@ -534,8 +571,8 @@ fn workspace(user:&str)->io::Result<fedora::Identity>{
     let base="/run/serial-work";
     if !Path::new(base).exists(){fs::create_dir(base)?;}
     // New private mount for each connection. It dies with the worker.
-    unsafe extern "C" {fn unshare(flags:i32)->i32; fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
-    check(unsafe{unshare(0x20000)}==0 && mount_fs("","/","",0x40000|0x4000,""))?;
+    unsafe extern "C" {fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
+    isolate_workspace(c"/system")?;
     check(mount_fs("tmpfs",base,"tmpfs",14,"mode=0700,size=32m,nr_inodes=2048"))?;
     let home=CString::new(base).unwrap();
     check(unsafe{chown(home.as_ptr(),uid,gid)}==0)?;
