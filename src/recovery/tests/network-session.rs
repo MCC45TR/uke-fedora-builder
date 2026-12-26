@@ -95,7 +95,7 @@ fn main() {
         let mut ack = [1];
         b.read_exact(&mut ack).unwrap();
         assert_eq!(ack, [0]);
-        for op in [1u8, 2, 6, 10, 9, 11, 12] {
+        for op in [70u8, 1, 2, 6, 10, 9, 11, 12, 71, 70, 71] {
             b.write_all(&[op, 0, 0]).unwrap();
             let mut header = [0; 3];
             b.read_exact(&mut header).unwrap();
@@ -115,10 +115,10 @@ fn main() {
                 assert_eq!(header[0], 1);
                 assert_eq!(msg, b"no-radio");
             }
-            if op == 1 || op == 10 || op == 9 {
+            if matches!(op, 1 | 9 | 10 | 70 | 71) {
                 assert_eq!(header[0], 0);
             }
-            if op == 6 || op >= 11 {
+            if matches!(op, 6 | 11 | 12) {
                 assert_eq!(header[0], 1);
                 assert_eq!(
                     msg,
@@ -134,6 +134,7 @@ fn main() {
         return;
     }
     drop(b);
+    ramnet::OFFLINE.store(std::env::var("REGULAR").unwrap() == "1", std::sync::atomic::Ordering::Relaxed);
     ramnet::exercise(a).unwrap();
     let mut status = -1;
     assert_eq!(unsafe { waitpid(pid, &mut status, 0) }, pid);

@@ -20,6 +20,8 @@ mount -t sysfs -o ro sysfs sys
 for x in null zero full tty random urandom;do touch dev/$x; mount --bind /dev/$x dev/$x; done
 mount --bind /proc proc
 cd system
+# Match Fedora root traversal. The dbus user needs /proc/self/fdinfo for PID checks.
+chmod 0755 .
 for x in lib64 bin;do ln -s usr/$x $x; done
 if [ "${REGULAR:-0}" = 1 ]; then printf fixture > etc/resolv.conf; else ln -s ../run/systemd/resolve/stub-resolv.conf etc/resolv.conf; fi
 for x in passwd group nsswitch.conf machine-id;do cp -L /etc/$x etc/;done
