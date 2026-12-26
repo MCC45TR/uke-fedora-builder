@@ -513,7 +513,7 @@ fn temporary_shadow(pass:&str)->io::Result<()> {
         fn free(p:*mut std::ffi::c_void);
     }
     if pass.chars().count()<12||pass.len()>128||pass.chars().any(char::is_control){return Err(io::ErrorKind::InvalidInput.into());}
-    let mut salt=[0i8;192];
+    let mut salt=[0 as c_char;192];
     let mut buf=std::ptr::null_mut();let mut size=0;
     let mut key=CString::new(pass)?.into_bytes_with_nul();
     let hash=unsafe{
