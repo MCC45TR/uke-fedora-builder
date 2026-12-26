@@ -320,6 +320,7 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          installation:"fastboot update",installation_script:true,
          installer_modes:{fedora_only:true,android_fedora:false,stock_restore:false},
          installer_previews:{android_fedora:true,stock_restore:true},
+         direct_fastboot_layout:"stock-gpt-only",direct_fastboot_exact_capacity_check:false,
          capacity_policy:"Grow to the measured physical userdata and super partitions during first boot",
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
@@ -399,11 +400,12 @@ Direct installation replaces Android super and userdata. Back up all data and
 keep the matching Xiaomi stock firmware package before installing. An unlocked
 Uke with working, compatible vendor_boot and bootloader firmware is required.
 
-Use Android SDK Platform-Tools 37.0.1 and bootloader fastboot on the stock
-Xiaomi Pad 7 or POCO Pad X1 partition layout. This archive needs at least
-$super_size in super and checks userdata against the supported stock capacities.
-If the bootloader prefixes its partition size with whitespace, use the Uke
-Fastboot client that normalizes numeric getvar responses. Install with:
+Use original Android SDK Platform-Tools 37.0.1 and bootloader fastboot.
+Only use this ZIP with the original, unmodified partition table on Xiaomi
+Pad 7 or POCO Pad X1 (128, 256 or 512 GB). At least $super_size is required
+in super. Direct Fastboot cannot detect a resized GPT. The guided installer
+checks the numeric userdata capacity. Restore the stock layout first if it
+has been modified.
 
 $(if [[ $both_slots == true ]]; then
     printf '%s\n' 'Fresh installation only. Both boot and DTBO slots will be replaced.' \
