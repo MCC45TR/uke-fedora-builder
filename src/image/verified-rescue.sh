@@ -34,7 +34,9 @@ fi
 values=$(jq -er '
     def uint($min; $max): type=="number" and floor==. and .>=$min and .<=$max;
     select(.schema_version==1 and .artifact_kind=="uke-verified-rescue" and
-      (.kernel_rpm_evr|test("^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$")) and
+      ((.kernel_rpm_evr|test("^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$")) or
+       (.kernel_rpm_evr=="7.4.0-20.fc46" and .kernel_release=="7.4.0-20-senemos-development" and
+        .kernel_source_commit=="d76c1b289d67cc50b73664da5d658d125360eaab")) and
       (.kernel_release|test("^[a-z0-9][a-z0-9.-]{0,63}$")) and
       (.kernel_source_commit|test("^[0-9a-f]{40}$")) and
       ([.boot_sha256,.rescue_boot_sha256,.container_sha256,.root_hash,.salt] |

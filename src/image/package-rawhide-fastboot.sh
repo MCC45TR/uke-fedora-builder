@@ -45,6 +45,12 @@ jq -e --arg hash "$dtbo_sha" '
 jq --arg hash "$dtbo_sha" --slurpfile dtbo "$desktop/dtbo-source-cohort.json" \
     '. + {dtbo_sha256:$hash,dtbo_source:$dtbo[0]}' "$desktop/manifest.json" > "$work/desktop.json"
 desktop_manifest=$work/desktop.json
+if [[ $desktop_profile == kde && $channel == dev && $release == 7.4.0-20-senemos-development ]]; then
+    [[ $source == d76c1b289d67cc50b73664da5d658d125360eaab ]]
+    awk -F '\t' '$1=="uke-control-3.119.0-1.fc46.aarch64" {n++} END {exit n!=1}' "$desktop/installed-rpms.tsv"
+    jq '.control_nevra="uke-control-3.119.0-1.fc46.aarch64"' "$desktop_manifest" >"$work/pinned.json"
+    mv "$work/pinned.json" "$desktop_manifest"
+fi
 boots=$components/super-boots
 seed=$components/super-seed
 # shellcheck source=fastboot-singleboot-layout.sh
