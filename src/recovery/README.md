@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.5.0
+# Uke Linux Recovery 2.5.1
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and

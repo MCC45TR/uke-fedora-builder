@@ -124,9 +124,17 @@ fn add_tree(archive: &mut Newc, root: &Path, rel: &Path) -> io::Result<()> {
 }
 
 fn zstd(data: &[u8], level: &str) -> io::Result<Vec<u8>> {
+    let out = filter(&["-q", "-c", level, "-T1"], data)?;
+    if !out.starts_with(&ZSTD) {
+        return Err(invalid("zstd failed"));
+    }
+    Ok(out)
+}
+
+fn filter(args: &[&str], data: &[u8]) -> io::Result<Vec<u8>> {
     let mut child = Command::new("/usr/bin/zstd")
         .env_clear()
-        .args(["-q", "-c", level, "-T1"])
+        .args(args)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()?;
@@ -136,10 +144,14 @@ fn zstd(data: &[u8], level: &str) -> io::Result<Vec<u8>> {
     let mut out = Vec::new();
     child.stdout.take().unwrap().read_to_end(&mut out)?;
     feeder.join().map_err(|_| invalid("zstd input failed"))??;
-    if !child.wait()?.success() || !out.starts_with(&ZSTD) {
+    if !child.wait()?.success() {
         return Err(invalid("zstd failed"));
     }
     Ok(out)
+}
+
+pub(crate) fn unzstd(data: &[u8]) -> io::Result<Vec<u8>> {
+    filter(&["-q", "-d", "-c"], data)
 }
 
 /// Build time: the kernel-independent runtime archive, console node first.
@@ -247,9 +259,16 @@ pub(crate) fn kernel_archive(release: &str, base: &Path, work: &Path) -> io::Res
     fs::create_dir_all(&target)?;
     for path in module_closure(release, base)? {
         let rel = path.strip_prefix(tree.canonicalize()?).map_err(|_| invalid("module path"))?;
-        let dest = target.join(rel);
+        let mut dest = target.join(rel);
         fs::create_dir_all(dest.parent().unwrap())?;
-        fs::copy(&path, &dest)?;
+        // Store plain .ko as the paired carrier does: the kernel has no
+        // module decompression and the archive is compressed already.
+        if dest.extension().is_some_and(|e| e == "zst") {
+            dest.set_extension("");
+            fs::write(&dest, unzstd(&fs::read(&path)?)?)?;
+        } else {
+            fs::copy(&path, &dest)?;
+        }
     }
     for meta in ["modules.order", "modules.builtin", "modules.builtin.modinfo"] {
         fs::copy(tree.join(meta), target.join(meta))?;

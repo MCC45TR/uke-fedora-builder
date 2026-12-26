@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        2.5.0
+Version:        2.5.1
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -59,12 +59,12 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 2.5.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 2.5.1"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules; do
     grep -Fxq "$f" runtime-out/files
 done
-! grep -q '^lib/modules/' runtime-out/files
+if grep -q '^lib/modules/' runtime-out/files; then exit 1; fi
 for option in --stage --boot-key --run-trial --request-trial --capture-reboot --network-broker --shell-broker --slot-broker --repair-broker --mtp-broker; do
     rc=0
     recovery-out/recovery "$option" || rc=$?
@@ -107,6 +107,12 @@ esac
 %{_bindir}/uke-recoveryctl
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.5.1-1
+- Allow reboot to Recovery under a kernel that accepts an independent
+  Recovery when the slot's carrier was composed for that kernel.
+- Store composed modules as plain .ko and fail the build when the runtime
+  archive carries modules.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.5.0-1
 - Ship a kernel-independent Recovery runtime archive and compose a carrier
   for a given installed kernel with recovery --compose.

@@ -203,7 +203,7 @@ fn valid_slot_or_unique_image_required() {
 // Recovery boot for the approved Image that pins these exact zstd bytes.
 // The in-kernel selector repeats the check before unpacking anything.
 const SELECTOR: &[u8] = b"Uke: verified recovery ramdisk, skipping embedded root";
-fn recovery_digest(mut input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
+fn recovery_archive(mut input: impl io::Read) -> io::Result<Vec<u8>> {
     let mut h = [0u8; 4096];
     input.read_exact(&mut h)?;
     let word = |i: usize| u32::from_le_bytes(h[i..i + 4].try_into().unwrap()) as usize;
@@ -219,6 +219,11 @@ fn recovery_digest(mut input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
     let mut data = vec![0u8; len];
     input.read_exact(&mut data)?;
     require(data.starts_with(&[0x28, 0xb5, 0x2f, 0xfd]))?;
+    Ok(data)
+}
+fn recovery_digest(input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
+    let data = recovery_archive(input)?;
+    let len = data.len();
     #[link(name = "crypto")]
     unsafe extern "C" {
         fn SHA256(p: *const u8, len: usize, out: *mut u8) -> *mut u8;
@@ -261,6 +266,21 @@ fn kernel_record(mut image: impl io::Read) -> io::Result<(u32, [u8; 32])> {
     record.ok_or_else(|| io::Error::other("Missing standalone Recovery record"))
 }
 
+// A kernel built with UKE-RECOVERY-ANY-V1 accepts an independently
+// installed Recovery, as OrangeFox does. Its modules still belong to one
+// kernel, so the slot's carrier must have been composed for this release.
+const ANY: &[u8] = b"UKE-RECOVERY-ANY-V1\0";
+const INDEPENDENT: &[u8] = b"Uke: independent recovery ramdisk, skipping embedded root";
+fn independent_kernel(image: &[u8]) -> bool {
+    let has = |needle: &[u8]| image.windows(needle.len()).any(|w| w == needle);
+    has(ANY) && has(INDEPENDENT)
+}
+fn composed_for(archive: &[u8], release: &str) -> bool {
+    let name = format!("lib/modules/{release}/modules.dep\0");
+    super::compose::unzstd(archive)
+        .is_ok_and(|cpio| cpio.windows(name.len()).any(|w| w == name.as_bytes()))
+}
+
 fn matched(slot: i32) -> Result<(), &'static str> {
     use std::os::unix::fs::FileTypeExt;
     let suffix = match slot {
@@ -278,7 +298,15 @@ fn matched(slot: i32) -> Result<(), &'static str> {
     if !meta.is_file() || meta.len() > 96 * 1024 * 1024 - 4096 {
         return Err("invalid_kernel_file");
     }
-    let pin = kernel_record(kernel).map_err(|_| "kernel_selector_missing_or_invalid")?;
+    let mut image = Vec::new();
+    io::Read::read_to_end(&mut io::Read::take(&kernel, 96 * 1024 * 1024), &mut image)
+        .map_err(|_| "kernel_unavailable")?;
+    let independent = independent_kernel(&image);
+    let pin = if independent {
+        None
+    } else {
+        Some(kernel_record(image.as_slice()).map_err(|_| "kernel_selector_missing_or_invalid")?)
+    };
     let recovery = File::open(format!("/dev/disk/by-partlabel/recovery_{suffix}"))
         .map_err(|_| "recovery_unavailable")?;
     if !recovery
@@ -289,11 +317,27 @@ fn matched(slot: i32) -> Result<(), &'static str> {
     {
         return Err("invalid_recovery_device");
     }
+    let Some(pin) = pin else {
+        let archive = recovery_archive(recovery).map_err(|_| "invalid_recovery_ramdisk")?;
+        return if composed_for(&archive, &release) {
+            Ok(())
+        } else {
+            Err("recovery_not_composed_for_kernel")
+        };
+    };
     let actual = recovery_digest(recovery).map_err(|_| "invalid_recovery_ramdisk")?;
     if pin != actual {
         return Err("recovery_ramdisk_mismatch");
     }
     Ok(())
+}
+#[test]
+fn independent_kernel_needs_marker_and_selector() {
+    let mut image = b"xxUKE-RECOVERY-ANY-V1\0yy".to_vec();
+    assert!(!independent_kernel(&image));
+    image.extend_from_slice(INDEPENDENT);
+    assert!(independent_kernel(&image));
+    assert!(!independent_kernel(INDEPENDENT));
 }
 #[test]
 fn standalone_pair_rejects_stale_or_truncated_carrier() {
