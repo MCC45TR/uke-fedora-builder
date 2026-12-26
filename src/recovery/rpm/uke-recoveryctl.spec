@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        2.4.2
+Version:        2.5.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -12,10 +12,14 @@ ExclusiveArch:  aarch64
 BuildRequires:  cmake gcc-c++ ninja-build openssl-devel zlib-devel xz-devel libzstd-devel
 BuildRequires:  bash coreutils diffutils findutils gawk grep jq sed tar xz
 BuildRequires:  rust gcc libdrm-devel freetype-devel libxcrypt-devel google-noto-sans-fonts
+# Tools bundled into the kernel-independent Recovery runtime archive.
+BuildRequires:  binutils cpio cryptsetup e2fsprogs kmod openssl rsync util-linux zstd
 Requires:       google-noto-sans-fonts
 Requires:       /usr/bin/sha256sum
 Requires:       /usr/bin/jq /usr/bin/systemctl /usr/bin/rpm
 Requires:       /usr/bin/rpmkeys /usr/bin/dnf5 /usr/bin/bash /usr/bin/lsblk
+# recovery --compose adds the target kernel's modules on the device.
+Requires:       /usr/bin/zstd /usr/bin/modprobe /usr/bin/modinfo /usr/bin/depmod
 
 %description
 Native Fedora command-line tools for inspecting Uke storage and creating,
@@ -33,11 +37,15 @@ cmake -S %{control_dir} -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DBUILD_TESTING=OFF -DUKE_JSONCPP_SOURCE="$PWD/vendor/jsoncpp"
 ninja -C build %{?_smp_mflags} uke-recoveryctl
 bash linux-recovery/build.sh "$PWD/recovery-out"
+SOURCE_DATE_EPOCH=0 bash linux-recovery/runtime.sh recovery-out/recovery \
+    /usr/share/fonts/google-noto/NotoSans-Regular.ttf "$PWD/runtime-out"
 
 %install
 install -Dm0644 linux-recovery/artwork/uke-recovery.svg %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/uke-recovery.svg
 install -Dm0755 build/uke-recoveryctl %{buildroot}%{_bindir}/uke-recoveryctl
 install -Dm0755 recovery-out/recovery %{buildroot}%{_libexecdir}/uke-recovery/recovery
+install -Dm0644 -t %{buildroot}%{_datadir}/uke-recovery runtime-out/runtime.cpio.zst \
+    runtime-out/modules runtime-out/network-modules
 install -Dm0644 linux-recovery/uke-recovery-firmware.service %{buildroot}%{_prefix}/lib/systemd/system/uke-recovery-firmware.service
 install -d -m0700 %{buildroot}%{_localstatedir}/lib/uke-recovery
 install -d %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants
@@ -51,7 +59,12 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 2.4.2"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 2.5.0"
+zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
+for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules; do
+    grep -Fxq "$f" runtime-out/files
+done
+! grep -q '^lib/modules/' runtime-out/files
 for option in --stage --boot-key --run-trial --request-trial --capture-reboot --network-broker --shell-broker --slot-broker --repair-broker --mtp-broker; do
     rc=0
     recovery-out/recovery "$option" || rc=$?
@@ -85,6 +98,7 @@ esac
 %license linux-recovery/LICENSE
 %{_datadir}/icons/hicolor/scalable/apps/uke-recovery.svg
 %{_libexecdir}/uke-recovery
+%{_datadir}/uke-recovery
 %dir %attr(0700,root,root) %{_localstatedir}/lib/uke-recovery
 %{_prefix}/lib/systemd/system/uke-recovery-firmware.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
@@ -93,6 +107,10 @@ esac
 %{_bindir}/uke-recoveryctl
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.5.0-1
+- Ship a kernel-independent Recovery runtime archive and compose a carrier
+  for a given installed kernel with recovery --compose.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.4.2-1
 - Fix a hang when a Recovery log write fails and restart to Fedora with a
   record if the interface does not start within 90 seconds.

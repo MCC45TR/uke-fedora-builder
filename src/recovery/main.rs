@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 mod auth;
 mod care;
+mod compose;
 mod console;
 mod deploy;
 mod encrypted;
@@ -120,7 +121,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.4.2";
+const VERSION: &str = "2.5.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1095,6 +1096,18 @@ fn main() {
             }
         }
         Some("--version") => println!("Uke Recovery {VERSION}"),
+        Some("--runtime-archive") if args.len() == 4 => {
+            if let Err(err) = compose::runtime_archive(Path::new(&args[2]), Path::new(&args[3])) {
+                eprintln!("Uke Recovery runtime archive failed. {err}");
+                std::process::exit(1)
+            }
+        }
+        Some("--compose") if args.len() == 4 => {
+            if let Err(err) = compose::compose(&args[2], Path::new("/"), Path::new(&args[3])) {
+                eprintln!("Uke Recovery compose failed. {err}");
+                std::process::exit(1)
+            }
+        }
         Some("--show-log") if args.len() == 2 => match recovery_log::show_installed() {
             Ok(text) => print!("{text}"),
             Err(err) => {

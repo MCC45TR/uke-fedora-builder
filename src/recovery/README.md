@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.4.2
+# Uke Linux Recovery 2.5.0
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
@@ -326,6 +326,23 @@ a restart. A failed attempt leaves evidence in /var/lib/uke-recovery and
 does not automatically retry. Inspect the service journal before retrying.
 This workflow updates Fedora files. It does not execute third-party
 installers or overwrite Xiaomi bootloader, modem or trust firmware.
+
+### Independent Recovery carrier
+
+Recovery is installed independently of the kernel. Kernels with the
+`UKE-RECOVERY-ANY-V1` marker accept any zstd Recovery archive after the
+vendor ramdisks; earlier kernels accept only the carrier pinned at build
+time. Recovery's modules still belong to one kernel release, so the
+carrier is composed for the kernel in the target slot:
+
+1. `/usr/share/uke-recovery/runtime.cpio.zst`, built with this package,
+   holds the application, libraries, tools, font and module lists.
+2. `recovery --compose RELEASE OUT` adds a second zstd archive with the
+   signed module closure of `/usr/lib/modules/RELEASE` and the installed
+   touch and Wi-Fi firmware, behind a kernel-less Android v4 header.
+
+`--compose` only writes the new file named `OUT`. Writing it to a Recovery
+partition is left to the installer, which verifies its own readback.
 
 ### Recovery log
 
