@@ -1,6 +1,10 @@
-# Uke Linux Recovery 3.9.0
+# Uke Linux Recovery 3.10.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
+
+The lock screen follows the swipe and slides back on a short drag.
+USB serial and ADB wait up to 20 seconds for the host in the background.
+A setup timeout preserves the local session after revalidating the account.
 
 
 Recovery reads the private clock anchor from the read-only Fedora installation
@@ -541,7 +545,7 @@ the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
 
-### Recovery 3.9.0
+### Recovery 3.10.0
 
 The Grafit panel retains its navigation and touch confirmation flow. Open
 System and disk for the new disk map and performance charts. The map separates
