@@ -248,7 +248,7 @@ void foot() {
                   page == Planner ? L("Bağımsız Recovery", "Standalone Recovery")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   2.4.1",
+                      : "Uke Recovery   ·   2.4.2",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

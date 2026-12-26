@@ -1413,6 +1413,7 @@ static int run(UI &ui) {
 // Provided by Recovery's Rust log. Weak so the UI tests link without it.
 extern "C" __attribute__((weak)) void recovery_log_note(const char *);
 extern "C" __attribute__((weak)) void recovery_log_flush(const char *);
+extern "C" __attribute__((weak)) void recovery_log_ready();
 extern "C" const char *panel_trace() { return Panel::panel_trace_text().c_str(); }
 
 extern "C" int display(Backend *b, const char *font, int preview) {
@@ -1431,6 +1432,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
             recovery_log_note(("display ready on card" + to_string(p.card) + " " + to_string(p.w) + "x" +
                                to_string(p.h))
                                   .c_str());
+            // The display is up: stand the watchdog down before the write.
+            if (recovery_log_ready) recovery_log_ready();
             recovery_log_flush("first frame");
         }
         ui.tr = ui.turkish = use_turkish();

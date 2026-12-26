@@ -11,8 +11,11 @@ use std::{
     io::{self, Read},
     os::unix::fs::{DirBuilderExt, FileExt, MetadataExt, OpenOptionsExt},
     path::{Path, PathBuf},
-    sync::Mutex,
-    time::Instant,
+    sync::{
+        atomic::{AtomicBool, AtomicI32, Ordering},
+        Mutex,
+    },
+    time::{Duration, Instant},
 };
 
 pub(crate) const FILE_SIZE: usize = 1 << 20;
@@ -135,16 +138,51 @@ pub(crate) fn note(text: &str) {
     }
 }
 
-/// Write the current slot to persist. Failures never stop Recovery.
-pub(crate) fn flush(reason: &str) -> bool {
-    let mut log = LOG.lock().unwrap_or_else(|e| e.into_inner());
-    let Some(s) = log.as_mut() else { return false };
-    if s.disabled {
-        return false;
+static READY: AtomicBool = AtomicBool::new(false);
+static STAGE: Mutex<String> = Mutex::new(String::new());
+static MOUNT_ERRNO: AtomicI32 = AtomicI32::new(0);
+
+/// Live kernel log only; never touches the Recovery log or its lock.
+pub(crate) fn kmsg(text: &str) {
+    use std::io::Write;
+    if let Ok(mut f) = OpenOptions::new().write(true).open("/dev/kmsg") {
+        let _ = writeln!(f, "Uke Recovery: {}", clean_text(text));
     }
-    let Some(dev) = persist_device(Path::new("/sys/class/block")) else {
+}
+
+/// What Recovery is doing now, for the watchdog record.
+pub(crate) fn stage(text: &str) {
+    let mut s = STAGE.lock().unwrap_or_else(|e| e.into_inner());
+    s.clear();
+    s.push_str(&clean_text(text));
+}
+
+/// The interface drew its first frame; the watchdog stands down.
+pub(crate) fn ready() {
+    READY.store(true, Ordering::SeqCst);
+}
+
+// Conditions that can clear later in the same boot: retry at the next milestone.
+fn retryable(why: &str) -> bool {
+    matches!(
+        why,
+        "superblock unreadable" | "persist already mounted" | "mount point unavailable" | "persist mount failed"
+    )
+}
+
+fn flush_locked(s: &mut State, reason: &str) -> Result<(), String> {
+    if s.disabled {
+        return Err(String::new());
+    }
+    stage(&format!("writing log: {reason}"));
+    let dev = persist_device(Path::new("/sys/class/block"));
+    flush_to(s, reason, dev)
+}
+
+fn flush_to(s: &mut State, reason: &str, dev: Option<String>) -> Result<(), String> {
+    let Some(dev) = dev else {
         s.push("log: persist partition not available");
-        return false;
+        return Err(String::new());
     };
     let result = with_mounted(&dev, |root| {
         let file = open_log(root, 0)?;
@@ -158,16 +196,85 @@ pub(crate) fn flush(reason: &str) -> bool {
     match result {
         Ok(slot) => {
             s.slot = Some(slot);
-            true
+            Ok(())
+        }
+        Err(why) if retryable(why) => {
+            let errno = MOUNT_ERRNO.swap(0, Ordering::SeqCst);
+            let text = format!("log: not written ({why}, errno {errno}), retrying at the next step");
+            s.push(&text);
+            Err(text)
         }
         Err(why) => {
-            // Report once, then stop touching persist for the rest of this boot.
+            // A refusal: stop touching persist for the rest of this boot.
             s.disabled = true;
-            s.push(&format!("log: not written ({why}), logging stopped for this boot"));
-            crate::boot_note(&format!("log not written: {why}"));
+            let text = format!("log: not written ({why}), logging stopped for this boot");
+            s.push(&text);
+            Err(text)
+        }
+    }
+}
+
+/// Write the current slot to persist. Failures never stop Recovery.
+pub(crate) fn flush(reason: &str) -> bool {
+    let result = {
+        let mut log = LOG.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(s) = log.as_mut() else { return false };
+        flush_locked(s, reason)
+    };
+    // The lock is released before anything else is logged.
+    match result {
+        Ok(()) => true,
+        Err(text) => {
+            if !text.is_empty() {
+                kmsg(&text);
+            }
             false
         }
     }
+}
+
+/// Restart to Fedora if the interface has not drawn within `limit`, so a
+/// hang before the first frame neither needs a forced restart nor loses
+/// the record of where Recovery stopped.
+pub(crate) fn watchdog(limit: Duration) {
+    let started = Instant::now();
+    let _ = std::thread::Builder::new().name("watchdog".into()).spawn(move || {
+        std::thread::sleep(limit);
+        if READY.load(Ordering::SeqCst) {
+            return;
+        }
+        let stage = STAGE.lock().map(|s| s.clone()).unwrap_or_default();
+        let head = format!(
+            "watchdog: no interface after {} s, stage: {}",
+            started.elapsed().as_secs(),
+            if stage.is_empty() { "unknown" } else { &stage }
+        );
+        kmsg(&head);
+        let lines = display_lines();
+        // The main thread may be stuck while holding the log lock.
+        let until = Instant::now() + Duration::from_secs(10);
+        loop {
+            if let Ok(mut log) = LOG.try_lock() {
+                if let Some(s) = log.as_mut() {
+                    s.push(&head);
+                    for line in &lines {
+                        s.push(line);
+                    }
+                    let _ = flush_locked(s, "watchdog, restarting to Fedora");
+                }
+                break;
+            }
+            if Instant::now() >= until {
+                kmsg("watchdog: log busy, restarting without a final write");
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(200));
+        }
+        unsafe {
+            crate::sync();
+            crate::reboot(0x01234567);
+        }
+    });
 }
 
 fn uevent_field<'a>(values: &'a str, name: &str) -> Option<&'a str> {
@@ -263,6 +370,7 @@ fn with_mounted<T>(
         .map_err(|_| "mount point unavailable")?;
     // MS_NOSUID | MS_NODEV | MS_NOEXEC | MS_NOATIME
     if !crate::mount_fs(dev, MOUNT, "ext4", 2 | 4 | 8 | 1024, "errors=remount-ro") {
+        MOUNT_ERRNO.store(io::Error::last_os_error().raw_os_error().unwrap_or(0), Ordering::SeqCst);
         return Err("persist mount failed");
     }
     let same = fs::metadata(MOUNT)
@@ -485,8 +593,10 @@ fn snippet(path: &Path, limit: u64) -> String {
     String::from_utf8_lossy(&data).trim().to_string()
 }
 
-/// What the kernel saw when the panel did not come up, as log events.
-pub(crate) fn display_failure() {
+/// What the kernel saw when the panel did not come up. Collected without
+/// the log lock so the watchdog can use it while the main thread is stuck.
+fn display_lines() -> Vec<String> {
+    let mut out = Vec::new();
     unsafe extern "C" {
         fn klogctl(action: i32, buffer: *mut u8, len: i32) -> i32;
     }
@@ -498,12 +608,12 @@ pub(crate) fn display_failure() {
             .collect();
         names.sort();
         if names.is_empty() {
-            note("drm: no DRM devices registered");
+            out.push("drm: no DRM devices registered".into());
         }
         for name in names.iter().take(24) {
             let p = Path::new("/sys/class/drm").join(name);
             if name.contains('-') {
-                note(&format!(
+                out.push(format!(
                     "drm: {name} status={} enabled={} dpms={}",
                     snippet(&p.join("status"), 32),
                     snippet(&p.join("enabled"), 32),
@@ -516,14 +626,14 @@ pub(crate) fn display_failure() {
                     o.and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
                         .unwrap_or_else(|| "?".into())
                 };
-                note(&format!("drm: {name} device={} driver={}", base(dev), base(drv)));
+                out.push(format!("drm: {name} device={} driver={}", base(dev), base(drv)));
             }
         }
     }
     if let Ok(entries) = fs::read_dir("/sys/class/backlight") {
         for e in entries.flatten().take(4) {
             let p = e.path();
-            note(&format!(
+            out.push(format!(
                 "backlight: {} brightness={} actual={} max={} bl_power={}",
                 e.file_name().to_string_lossy(),
                 snippet(&p.join("brightness"), 16),
@@ -541,20 +651,28 @@ pub(crate) fn display_failure() {
         }
     }
     if deferred.is_empty() {
-        note("deferred probes: none");
+        out.push("deferred probes: none".into());
     }
     for line in deferred.lines().take(40) {
-        note(&format!("deferred probe: {line}"));
+        out.push(format!("deferred probe: {line}"));
     }
     // SYSLOG_ACTION_READ_ALL reads the ring without clearing it.
     let mut data = vec![0u8; 262144];
     let got = unsafe { klogctl(3, data.as_mut_ptr(), data.len() as i32) };
     if got <= 0 {
-        note("kernel log unavailable");
-        return;
+        out.push("kernel log unavailable".into());
+        return out;
     }
     for line in kernel_tail(&data[..got as usize], 80) {
-        note(&format!("kernel: {line}"));
+        out.push(format!("kernel: {line}"));
+    }
+    out
+}
+
+/// What the kernel saw when the panel did not come up, as log events.
+pub(crate) fn display_failure() {
+    for line in display_lines() {
+        note(&line);
     }
 }
 
@@ -794,6 +912,37 @@ mod tests {
         println!("VM last_mounted={last} writable={}", ext4_writable(&sb));
         println!("PASS vm {mode}");
         unsafe { reboot(0x4321fedcu32 as i32) };
+    }
+
+    // 2.4.0 logged a failed write while holding the log lock and hung PID 1.
+    #[test]
+    fn failed_writes_release_the_lock_and_only_refusals_stop_logging() {
+        let mut s = State::new("header".into());
+        let missing = scratch("missing").join("dev").to_string_lossy().into_owned();
+        let retry = flush_to(&mut s, "early", Some(missing)).unwrap_err();
+        assert!(retry.contains("superblock unreadable") && retry.contains("retrying"));
+        assert!(!s.disabled);
+        let dirty = scratch("dirty");
+        fs::write(dirty.join("dev"), vec![0u8; 4096]).unwrap();
+        let refused = flush_to(&mut s, "later", Some(dirty.join("dev").to_string_lossy().into_owned())).unwrap_err();
+        assert!(refused.contains("not clean") && refused.contains("stopped"));
+        assert!(s.disabled);
+        assert_eq!(flush_locked(&mut s, "after"), Err(String::new()));
+        // flush() itself returns with the lock free, even on an error.
+        begin("lock test".into());
+        let done = std::sync::Arc::new(AtomicBool::new(false));
+        let flag = done.clone();
+        std::thread::spawn(move || {
+            flush("lock test");
+            note("after flush");
+            flag.store(true, Ordering::SeqCst);
+        });
+        let until = Instant::now() + Duration::from_secs(10);
+        while !done.load(Ordering::SeqCst) && Instant::now() < until {
+            std::thread::sleep(Duration::from_millis(20));
+        }
+        assert!(done.load(Ordering::SeqCst), "flush or note did not return");
+        assert!(LOG.try_lock().is_ok());
     }
 
     #[test]

@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.4.1
+# Uke Linux Recovery 2.4.2
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
@@ -344,6 +344,11 @@ kept. A display failure adds the per-card modeset result, DRM connector
 state, backlight state, pending driver probes and up to 80 display or
 error kernel lines. Lines that mention serial numbers, keys, tokens,
 network names or the kernel command line are left out.
+
+If the interface has not drawn its first frame 90 seconds after Recovery
+starts, a watchdog records the current step, the display state and the
+kernel log tail, then restarts to Fedora. A write that cannot reach
+`persist` yet, for example a failed mount, is retried at the next step.
 
 `persist` is mounted read-write only for the duration of each write, with
 `nosuid,nodev,noexec,noatime,errors=remount-ro`, and unmounted straight after.

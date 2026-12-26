@@ -120,7 +120,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.4.1";
+const VERSION: &str = "2.4.2";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -863,6 +863,8 @@ const DISPLAY_CHAIN: [&str; 11] = [
 ];
 // The first display-specific module. UFS and I2C are already up by then.
 const EARLY_FLUSH_BEFORE: [&str; 1] = ["dispcc-sm8550"];
+// Longer than the module set and the 15 s panel search together.
+const WATCHDOG_SECONDS: u64 = 90;
 fn has_display_chain(modules: &str) -> bool {
     DISPLAY_CHAIN.iter().all(|&name| modules.lines().any(|m| m == name))
 }
@@ -871,6 +873,10 @@ fn on_panel_failure(rc: i32, restart: impl FnOnce()) {
     if rc == 1 {
         restart();
     }
+}
+#[no_mangle]
+extern "C" fn recovery_log_ready() {
+    recovery_log::ready();
 }
 fn boot_note(note: &str) {
     use std::io::Write;
@@ -942,6 +948,8 @@ fn boot() {
         boot_id.get(..8).unwrap_or("unknown"),
         battery()
     ));
+    // A hang before the first frame restarts to Fedora with a record.
+    recovery_log::watchdog(std::time::Duration::from_secs(WATCHDOG_SECONDS));
     let modules_started = Instant::now();
     let (mut loaded, mut failed, mut early) = (0, 0, false);
     for name in read("/modules").lines() {
@@ -949,10 +957,12 @@ fn boot() {
         // still leaves the earlier steps on persist.
         if !early && EARLY_FLUSH_BEFORE.contains(&name) {
             early = true;
+            recovery_log::stage("waiting for persist");
             recovery_log::wait_for_persist(3000);
             recovery_log::note(&format!("modules: {loaded} loaded, {failed} failed before display"));
             recovery_log::flush("before display modules");
         }
+        recovery_log::stage(&format!("loading module {name}"));
         let started = Instant::now();
         let ok = run("/bin/modprobe", &[name]);
         let ms = started.elapsed().as_millis();
@@ -976,6 +986,7 @@ fn boot() {
     ));
     // Separates a stop while the display modules load from a panel failure.
     if !early {
+        recovery_log::stage("waiting for persist");
         recovery_log::wait_for_persist(3000);
     }
     recovery_log::flush("modules loaded");
@@ -986,7 +997,9 @@ fn boot() {
         slot: observed(&read("/proc/cmdline"), &read("/proc/bootconfig")),
         ..Default::default()
     };
+    recovery_log::stage("finding installations");
     backend.discover();
+    recovery_log::stage("starting the display");
     let rc = unsafe {
         display(
             (&mut backend as *mut Backend).cast(),
