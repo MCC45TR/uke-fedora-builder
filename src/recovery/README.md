@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.2.2
+# Uke Linux Recovery 2.3.0
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
@@ -326,3 +326,38 @@ a restart. A failed attempt leaves evidence in /var/lib/uke-recovery and
 does not automatically retry. Inspect the service journal before retrying.
 This workflow updates Fedora files. It does not execute third-party
 installers or overwrite Xiaomi bootloader, modem or trust firmware.
+
+### Optional panel failure report
+
+A Fedora administrator can arm a single report before testing a newly paired
+Recovery image. This option applies only to a clean, unencrypted ext4
+`userdata` installation. The root-owned `/var/lib/uke-recovery` directory
+must already exist with mode 0700. Keep the file private. It contains DRM
+connector state, pending driver probes and a filtered tail of display-related
+kernel messages.
+
+Run the following in an authorized Fedora root shell. It refuses to replace
+an existing report. Archive a previous report privately before arming again.
+
+```bash
+(
+  set -euC
+  umask 077
+  cd /var/lib/uke-recovery
+  test "$(stat -c '%u:%a' .)" = 0:700
+  { printf 'UKE-PANEL-REPORT-ONCE-v1\n'
+    head -c 32743 /dev/zero
+  } >panel-failure.log
+  sync panel-failure.log
+)
+```
+
+Only failure before the first frame consumes this file. Recovery verifies
+the private, single-link, fully allocated 32 KiB slot on the read-only
+mount, checks the filesystem and battery, then mounts the identified
+volume for the report and verifies the same inode again. It writes a fixed
+size report, checks readback and unmounts before the normal restart.
+It never creates the file. A successful display leaves the request armed.
+Remove an unused request from Fedora to cancel. Other failures, missing
+permissions, insufficient power, a dirty filesystem or a missing slot
+leave the original normal-boot fallback in place.

@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        2.2.2
+Version:        2.3.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -51,7 +51,7 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 2.2.2"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 2.3.0"
 for option in --stage --boot-key --run-trial --request-trial --capture-reboot --network-broker --shell-broker --slot-broker --repair-broker --mtp-broker; do
     rc=0
     recovery-out/recovery "$option" || rc=$?
@@ -93,6 +93,9 @@ esac
 %{_bindir}/uke-recoveryctl
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.3.0-1
+- Add an opt-in, single-use report when the display fails before the first frame.
+
 * Fri Dec 25 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 2.2.2-1
 - Check the display bridge chain and request normal boot if the panel cannot initialize.
 

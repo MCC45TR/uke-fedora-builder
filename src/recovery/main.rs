@@ -11,6 +11,7 @@ mod images;
 mod maintenance;
 mod mtp;
 mod network;
+mod panel_report;
 mod preferences;
 mod ramnet;
 mod remote;
@@ -119,7 +120,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.2.2";
+const VERSION: &str = "2.3.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -947,6 +948,9 @@ fn boot() {
     backend.logout();
     on_panel_failure(rc, || {
         boot_note("panel initialization failed before first frame, requesting normal boot");
+        if let Some(dev) = backend.device.as_deref() {
+            panel_report::record(dev);
+        }
         unsafe {
             sync();
             reboot(0x01234567);
