@@ -74,6 +74,18 @@ RULES
     if [[ -n $metadata ]]; then cp "$metadata" super_empty.img; fi
     zip -q "$work/fedora-fixture.zip" ./*
 )
+if [[ $vendor_boot == false ]]; then
+    # shellcheck disable=SC1091
+    source "$repo/src/image/fastboot-singleboot-layout.sh"
+    profile_dir=$repo/configs/images/rawhide-fastboot
+    fastboot_verify_plan "$work/fedora-fixture.zip" "$profile_dir" "$both_slots"
+    opposite=true
+    if [[ $both_slots == true ]]; then opposite=false; fi
+    if fastboot_verify_plan "$work/fedora-fixture.zip" "$profile_dir" "$opposite" >/dev/null 2>&1; then
+        echo 'Fastboot slot scope mismatch accepted' >&2
+        exit 1
+    fi
+fi
 jq -n '{
     product:"uke", "is-userspace":"no", "current-slot":"a", "slot-count":"2",
     "snapshot-update-status":"none", unlocked:"yes", "version-bootloader":"fixture", "version-baseband":"fixture",

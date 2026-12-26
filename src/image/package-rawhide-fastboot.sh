@@ -522,9 +522,7 @@ fi
     zip -q -1 "$output/$archive" android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${installer_files[@]}"
 )
 unzip -tq "$output/$archive"
-for file in android-info.txt fastboot-info.txt; do
-    unzip -p "$output/$archive" "$file" | cmp - "$profile/$file"
-done
+fastboot_verify_plan "$output/$archive" "$profile" "$both_slots"
 printf '%s\n' android-info.txt fastboot-info.txt manifest.json README.txt SHA256SUMS super_empty.img "${files[@]}" "${installer_files[@]}" |
     LC_ALL=C sort > "$work/expected-entries"
 unzip -Z -1 "$output/$archive" | LC_ALL=C sort | cmp - "$work/expected-entries"
