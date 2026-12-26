@@ -755,6 +755,47 @@ mod tests {
         print!("{text}");
     }
 
+    // ARM64 VM check of the real mount path, run as PID 1 with /dev/vda
+    // holding a persist-like ext4 image. UKE_RLOG_VM=boot writes three
+    // boots; UKE_RLOG_VM=cut powers off while persist is still mounted.
+    #[test]
+    #[ignore]
+    fn vm_mount_path() {
+        unsafe extern "C" {
+            fn reboot(cmd: i32) -> i32;
+        }
+        let mode = std::env::var("UKE_RLOG_VM").unwrap();
+        for (what, at, kind) in [("proc", "/proc", "proc"), ("sysfs", "/sys", "sysfs"), ("devtmpfs", "/dev", "devtmpfs")] {
+            let _ = fs::create_dir_all(at);
+            // As Recovery does: nosuid only, so the device nodes stay usable.
+            assert!(crate::mount_fs(what, at, kind, 2, ""), "{what}");
+        }
+        let dev = "/dev/vda";
+        let boots = if mode == "cut" { 1 } else { 3 };
+        for _ in 0..boots {
+            let r = with_mounted(dev, |root| {
+                let file = open_log(root, 0)?;
+                let (i, seq) = choose_slot(&file)?;
+                let mut s = State::new(format!("vm {mode} boot {seq}"));
+                s.push("panel: card0 absent");
+                write_slot(&file, i, &s.render(seq, "vm"))?;
+                if mode == "cut" {
+                    println!("CUT while mounted");
+                    unsafe { reboot(0x4321fedcu32 as i32) };
+                }
+                Ok(())
+            });
+            assert_eq!(r, Ok(()));
+            assert!(!mounted_at(MOUNT));
+        }
+        let mut sb = [0u8; 256];
+        File::open(dev).unwrap().read_exact_at(&mut sb, 1024).unwrap();
+        let last = String::from_utf8_lossy(&sb[136..200]).trim_end_matches('\0').to_string();
+        println!("VM last_mounted={last} writable={}", ext4_writable(&sb));
+        println!("PASS vm {mode}");
+        unsafe { reboot(0x4321fedcu32 as i32) };
+    }
+
     #[test]
     fn finds_only_a_single_persist_partition_of_the_measured_size() {
         let class = scratch("class");

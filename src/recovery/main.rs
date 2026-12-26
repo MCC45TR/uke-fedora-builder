@@ -120,7 +120,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.4.0";
+const VERSION: &str = "2.4.1";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -974,6 +974,11 @@ fn boot() {
         "modules: {loaded} loaded, {failed} failed in {} ms",
         modules_started.elapsed().as_millis()
     ));
+    // Separates a stop while the display modules load from a panel failure.
+    if !early {
+        recovery_log::wait_for_persist(3000);
+    }
+    recovery_log::flush("modules loaded");
     if !date_ready() {
         run("/bin/hwclock", &["--hctosys", "--utc", "--noadjfile"]);
     }

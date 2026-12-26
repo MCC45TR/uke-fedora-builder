@@ -12,12 +12,12 @@ export SOURCE_DATE_EPOCH=1797897600 LC_ALL=C TZ=UTC
 mkdir -p "$out"/{SPECS,SOURCES,SRPMS}
 tmp=$(mktemp -d "$out/tmp.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
-name=uke-recoveryctl-2.4.0
+name=uke-recoveryctl-2.4.1
 src=$tmp/$name
 mkdir -p "$src/linux-recovery"
 tar --strip-components=1 -xf "$parent" -C "$src"
 (cd "$src";sha256sum --quiet -c SOURCE-FILES.sha256)
-sed -i 's/1\.0\.0/2.4.0/' "$src/src/device/xiaomi/uke/recoveryctl/release.hpp"
+sed -i 's/1\.0\.0/2.4.1/' "$src/src/device/xiaomi/uke/recoveryctl/release.hpp"
 patch --fuzz=0 -d "$src/src/device/xiaomi/uke/recoveryctl" -p1 < "$here/cli.patch"
 install -m0644 "$here/.."/{*.rs,ui.cpp,*.hpp,grafit_*_test.cpp,global-304.sha256,uke-recovery-firmware.service,build.sh,test-hash} "$here/../../../LICENSE" "$src/linux-recovery/"
 install -d "$src/linux-recovery/artwork"

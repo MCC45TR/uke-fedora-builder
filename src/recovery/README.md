@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.4.0
+# Uke Linux Recovery 2.4.1
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
@@ -335,14 +335,15 @@ Recovery keeps its own log on the `persist` partition in
 touches anything else on `persist`. The file holds eight 128 KiB slots, one
 per Recovery boot; a new boot replaces only the oldest slot.
 
-Events are kept in memory and written at a few points only: before the
-display modules load, at the first frame or a display failure, when the
-interface ends, and before a restart chosen from the menu. Identical
-consecutive events are counted instead of repeated, and a full slot records
-how many further events were not kept. A display failure adds the per-card
-modeset result, DRM connector state, backlight state, pending driver probes
-and up to 80 display or error kernel lines. Lines that mention serial
-numbers, keys, tokens, network names or the kernel command line are left out.
+Events are kept in memory and written at a few points only: before
+the display modules load, after all modules load, at the first frame
+or a display failure, when the interface ends, and before a restart
+chosen from the menu. Identical consecutive events are counted instead
+of repeated, and a full slot records how many further events were not
+kept. A display failure adds the per-card modeset result, DRM connector
+state, backlight state, pending driver probes and up to 80 display or
+error kernel lines. Lines that mention serial numbers, keys, tokens,
+network names or the kernel command line are left out.
 
 `persist` is mounted read-write only for the duration of each write, with
 `nosuid,nodev,noexec,noatime,errors=remount-ro`, and unmounted straight after.
