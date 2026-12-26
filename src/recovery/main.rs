@@ -11,7 +11,7 @@ mod images;
 mod maintenance;
 mod mtp;
 mod network;
-mod panel_report;
+mod recovery_log;
 mod preferences;
 mod ramnet;
 mod remote;
@@ -120,12 +120,13 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.3.0";
+const VERSION: &str = "2.4.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
     fn report_install() -> i32;
     fn display(b: *mut c_void, font: *const c_char, preview: i32) -> i32;
+    fn panel_trace() -> *const c_char;
     fn storage(available: i32) -> u64;
     fn mount(
         source: *const c_char,
@@ -823,6 +824,8 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             if id != 8 && !select_boot(id, b.slot) {
                 return 4;
             }
+            recovery_log::note(&format!("restart requested from the menu, choice {id}"));
+            recovery_log::flush("restart from menu");
             unsafe {
                 sync();
                 reboot(0x01234567);
@@ -858,6 +861,8 @@ const DISPLAY_CHAIN: [&str; 11] = [
     "pmic_glink", "aux-hpd-bridge", "pmic_glink_altmode", "aux-bridge",
     "dispcc-sm8550", "ktz8866", "panel-xiaomi-o82", "msm",
 ];
+// The first display-specific module. UFS and I2C are already up by then.
+const EARLY_FLUSH_BEFORE: [&str; 1] = ["dispcc-sm8550"];
 fn has_display_chain(modules: &str) -> bool {
     DISPLAY_CHAIN.iter().all(|&name| modules.lines().any(|m| m == name))
 }
@@ -869,11 +874,11 @@ fn on_panel_failure(rc: i32, restart: impl FnOnce()) {
 }
 fn boot_note(note: &str) {
     use std::io::Write;
-    for path in ["/dev/kmsg", "/dev/pmsg0"] {
-        if let Ok(mut f) = fs::OpenOptions::new().write(true).open(path) {
-            let _ = writeln!(f, "Uke Recovery {VERSION}: {note}");
-        }
+    // Live kernel log only. The persistent record is Recovery's own log.
+    if let Ok(mut f) = fs::OpenOptions::new().write(true).open("/dev/kmsg") {
+        let _ = writeln!(f, "Uke Recovery {VERSION}: {note}");
     }
+    recovery_log::note(note);
 }
 fn boot() {
     if !mount_fs("devtmpfs", "/dev", "devtmpfs", 2, "mode=0755")
@@ -925,11 +930,50 @@ fn boot() {
     }
     mount_fs("configfs", "/sys/kernel/config", "configfs", 14, "");
     mount_fs("pstore", "/sys/fs/pstore", "pstore", 15, "");
+    let boot_id = read("/proc/sys/kernel/random/boot_id");
+    recovery_log::begin(format!(
+        "Uke Recovery {VERSION} kernel={} slot={} boot={} battery={}%",
+        read("/proc/sys/kernel/osrelease"),
+        match observed(&read("/proc/cmdline"), &read("/proc/bootconfig")) {
+            1 => "a",
+            2 => "b",
+            _ => "unknown",
+        },
+        boot_id.get(..8).unwrap_or("unknown"),
+        battery()
+    ));
+    let modules_started = Instant::now();
+    let (mut loaded, mut failed, mut early) = (0, 0, false);
     for name in read("/modules").lines() {
-        if !run("/bin/modprobe", &[name]) && DISPLAY_CHAIN.contains(&name) {
-            boot_note(&format!("display module failed: {name}"));
+        // Record the boot before the display stack loads, so a hang there
+        // still leaves the earlier steps on persist.
+        if !early && EARLY_FLUSH_BEFORE.contains(&name) {
+            early = true;
+            recovery_log::wait_for_persist(3000);
+            recovery_log::note(&format!("modules: {loaded} loaded, {failed} failed before display"));
+            recovery_log::flush("before display modules");
+        }
+        let started = Instant::now();
+        let ok = run("/bin/modprobe", &[name]);
+        let ms = started.elapsed().as_millis();
+        if ok {
+            loaded += 1;
+            if ms >= 500 {
+                recovery_log::note(&format!("module {name} slow: {ms} ms"));
+            }
+        } else {
+            failed += 1;
+            if DISPLAY_CHAIN.contains(&name) {
+                boot_note(&format!("display module failed: {name}"));
+            } else {
+                recovery_log::note(&format!("module {name} failed"));
+            }
         }
     }
+    recovery_log::note(&format!(
+        "modules: {loaded} loaded, {failed} failed in {} ms",
+        modules_started.elapsed().as_millis()
+    ));
     if !date_ready() {
         run("/bin/hwclock", &["--hctosys", "--utc", "--noadjfile"]);
     }
@@ -946,11 +990,18 @@ fn boot() {
         )
     };
     backend.logout();
+    if rc != 1 {
+        recovery_log::note(&format!("interface ended, rc={rc}"));
+        recovery_log::flush("interface ended");
+    }
     on_panel_failure(rc, || {
         boot_note("panel initialization failed before first frame, requesting normal boot");
-        if let Some(dev) = backend.device.as_deref() {
-            panel_report::record(dev);
+        let trace = unsafe { CStr::from_ptr(panel_trace()) }.to_string_lossy().into_owned();
+        for line in trace.lines() {
+            recovery_log::note(&format!("panel: {line}"));
         }
+        recovery_log::display_failure();
+        recovery_log::flush("panel failure, restarting to Fedora");
         unsafe {
             sync();
             reboot(0x01234567);
@@ -1026,6 +1077,13 @@ fn main() {
             }
         }
         Some("--version") => println!("Uke Recovery {VERSION}"),
+        Some("--show-log") if args.len() == 2 => match recovery_log::show_installed() {
+            Ok(text) => print!("{text}"),
+            Err(err) => {
+                eprintln!("Uke Recovery log: {err}");
+                std::process::exit(1)
+            }
+        },
         Some("--preview") => {
             let n = args[2].parse::<i32>().unwrap();
             assert!((0..80).contains(&n) && n % 10 <= 8 || n == 99 || (100..=999).contains(&n));

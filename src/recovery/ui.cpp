@@ -1410,12 +1410,29 @@ static int run(UI &ui) {
     }
 }
 
+// Provided by Recovery's Rust log. Weak so the UI tests link without it.
+extern "C" __attribute__((weak)) void recovery_log_note(const char *);
+extern "C" __attribute__((weak)) void recovery_log_flush(const char *);
+extern "C" const char *panel_trace() { return Panel::panel_trace_text().c_str(); }
+
 extern "C" int display(Backend *b, const char *font, int preview) {
     Panel p;
     if (!p.init(font, preview >= 0))
         return 1;
     UI ui(p, b);
     if (preview < 0) {
+        if (recovery_log_note && recovery_log_flush) {
+            for (size_t at = 0, end; at < Panel::panel_trace_text().size(); at = end + 1) {
+                end = Panel::panel_trace_text().find('\n', at);
+                if (end == string::npos)
+                    end = Panel::panel_trace_text().size();
+                recovery_log_note(("panel: " + Panel::panel_trace_text().substr(at, end - at)).c_str());
+            }
+            recovery_log_note(("display ready on card" + to_string(p.card) + " " + to_string(p.w) + "x" +
+                               to_string(p.h))
+                                  .c_str());
+            recovery_log_flush("first frame");
+        }
         ui.tr = ui.turkish = use_turkish();
         return run(ui);
     }

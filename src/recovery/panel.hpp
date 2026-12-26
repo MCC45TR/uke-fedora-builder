@@ -5,6 +5,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <cerrno>
 #include <cstring>
 #include <fcntl.h>
 #include <ft2build.h>
@@ -75,18 +76,35 @@ struct Panel {
         if (lib)
             FT_Done_FreeType(lib);
     }
+    // Why the last openCard() attempt stopped, per card. Read by the log.
+    string stage;
+    bool fail(const char *what, bool with_errno = true) {
+        stage = what;
+        if (with_errno)
+            stage += " errno=" + to_string(errno);
+        return false;
+    }
     bool openCard(int index) {
         string dev = "/dev/dri/card" + to_string(index);
+        stage.clear();
         fd = open(dev.c_str(), O_RDWR | O_CLOEXEC);
         if (fd < 0)
-            return false;
+            return errno == ENOENT ? fail("absent", false) : fail("open");
         auto res = drmModeGetResources(fd);
         if (!res)
-            return false;
+            return fail("no KMS resources");
+        int dsi = 0;
+        string seen;
         for (int i = 0; i < res->count_connectors && !connector; i++) {
             auto c = drmModeGetConnector(fd, res->connectors[i]);
             if (!c)
                 continue;
+            if (c->connector_type == DRM_MODE_CONNECTOR_DSI) {
+                dsi++;
+                seen += " DSI-" + to_string(c->connector_type_id) + " connection=" +
+                        to_string(c->connection) + " modes=" + to_string(c->count_modes) +
+                        " encoders=" + to_string(c->count_encoders);
+            }
             if (c->connector_type == DRM_MODE_CONNECTOR_DSI &&
                 c->connection == DRM_MODE_CONNECTED && c->count_modes) {
                 for (int j = 0; j < c->count_encoders && !crtc; j++) {
@@ -112,9 +130,14 @@ struct Panel {
             }
             drmModeFreeConnector(c);
         }
+        int connectors = res->count_connectors, crtcs = res->count_crtcs;
         drmModeFreeResources(res);
         if (!connector)
-            return false;
+            return fail((dsi ? "no usable DSI:" + seen
+                             : "no DSI connector, connectors=" + to_string(connectors) +
+                                   " crtcs=" + to_string(crtcs))
+                            .c_str(),
+                        false);
         w = mode.hdisplay;
         h = mode.vdisplay;
         drm_mode_create_dumb create{};
@@ -122,20 +145,39 @@ struct Panel {
         create.height = h;
         create.bpp = 32;
         if (drmIoctl(fd, DRM_IOCTL_MODE_CREATE_DUMB, &create))
-            return false;
+            return fail("create dumb buffer");
         stride = create.pitch / 4;
         if (drmModeAddFB(fd, w, h, 24, 32, create.pitch, create.handle, &fb))
-            return false;
+            return fail("add framebuffer");
         drm_mode_map_dumb map{};
         map.handle = create.handle;
         if (drmIoctl(fd, DRM_IOCTL_MODE_MAP_DUMB, &map))
-            return false;
+            return fail("map dumb buffer");
         auto ptr = mmap(nullptr, create.size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, map.offset);
         if (ptr == MAP_FAILED)
-            return false;
+            return fail("mmap");
         scan = static_cast<Color *>(ptr);
         mapped = create.size;
-        return drmModeSetCrtc(fd, crtc, fb, 0, 0, &connector, 1, &mode) == 0;
+        if (drmModeSetCrtc(fd, crtc, fb, 0, 0, &connector, 1, &mode) != 0)
+            return fail("set CRTC");
+        stage = "ok " + to_string(w) + "x" + to_string(h) + "@" + to_string(mode.vrefresh);
+        return true;
+    }
+    int card = -1;
+    // One line per change of the card state, not one per attempt.
+    string last;
+    void note(int attempt, const string &round) {
+        if (round == last || trace_lines >= 24)
+            return;
+        last = round;
+        trace_lines++;
+        panel_trace_text() += "attempt " + to_string(attempt + 1) + " (+" +
+                              to_string(attempt * 250) + " ms): " + round + "\n";
+    }
+    int trace_lines = 0;
+    static string &panel_trace_text() {
+        static string text;
+        return text;
     }
     bool init(const char *font, bool preview) {
         if (FT_Init_FreeType(&lib) || FT_New_Face(lib, font, 0, &face))
@@ -145,11 +187,18 @@ struct Panel {
             h = 854;
         } else
             for (int tries = 0; !scan && tries < 60; tries++) {
+                string round;
                 for (int i = 0; i < 8; i++) {
-                    if (openCard(i))
+                    bool ok = openCard(i);
+                    if (stage != "absent")
+                        round += "card" + to_string(i) + ": " + stage + "; ";
+                    if (ok) {
+                        card = i;
                         break;
+                    }
                     releaseDisplay();
                 }
+                note(tries, round.empty() ? string("no DRM card") : round);
                 if (!scan)
                     usleep(250000);
             }
