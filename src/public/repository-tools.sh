@@ -30,19 +30,11 @@ rpmkeys --dbpath /job/tools-keydb --import "$tools_key"
 tools_archive=/job/artifacts/tools/$tools_nevra.rpm
 if [[ ! -f $tools_archive ]]; then
     [[ $tools_mode == public ]]
-    cat > /etc/yum.repos.d/uke-image-tools.repo <<REPO
-[uke-image-tools]
-name=Signed Uke image assembly tools
-baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/$PUBLIC_TOOLS_PROJECT/fedora-rawhide-aarch64/
-enabled=0
-gpgcheck=1
-gpgkey=file://$tools_key
-skip_if_unavailable=False
-REPO
-    tools_dnf=(dnf5 --forcearch=aarch64 --disable-repo='*' --enable-repo=uke-image-tools
-        --setopt=cachedir=/cache/image-tools-repository --setopt=keepcache=True)
-    [[ ${UKE_OFFLINE:-0} != 1 ]] || tools_dnf+=(--cacheonly)
-    "${tools_dnf[@]}" download --destdir=/job/artifacts/tools "$tools_nevra"
+    # The host SDK is retired from the index. Authenticate the pinned archive below.
+    [[ ${UKE_OFFLINE:-0} != 1 ]]
+    curl --proto "=https" --proto-redir "=https" -fsSL --retry 3 --max-filesize 1048576 \
+        "https://download.copr.fedorainfracloud.org/results/mcc45tr/$PUBLIC_TOOLS_PROJECT/fedora-rawhide-aarch64/Packages/u/$tools_nevra.rpm" -o "$tools_archive.part"
+    mv "$tools_archive.part" "$tools_archive"
 fi
 if [[ $tools_mode == public ]]; then
     printf '%s  %s\n' "$PUBLIC_TOOLS_DIGEST" "$tools_archive" | sha256sum --check --strict

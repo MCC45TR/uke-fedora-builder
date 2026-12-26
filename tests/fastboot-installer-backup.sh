@@ -25,6 +25,7 @@ cat > "$FASTBOOT" <<'MOCK'
 #!/usr/bin/env bash
 set -eu
 printf 'fastboot %s\n' "$*" >> "$TEST_LOG"
+if [[ $1 == --version ]]; then exit 0; fi
 if [[ $1 == devices ]]; then
     if [[ -f $TEST_REBOOT ]]; then printf 'uke-fixture\tfastboot\n'; fi
     exit 0

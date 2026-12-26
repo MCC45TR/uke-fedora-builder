@@ -33,7 +33,14 @@ for desktop in kde-plasma gnome; do
             else . end' >manifest.json
         if [[ $boot == singb ]]; then
             touch README.txt boot.img rescue-boot.img dtbo.img super.img super_empty.img userdata.img android-info.txt
-            cp "$tree/configs/images/rawhide-fastboot/fastboot-info.txt" .
+            if [[ ${IMAGE_PLASMA_BOTH_SLOTS:-false} == true && $desktop == kde-plasma ]]; then
+                touch boot-a.img boot-b.img
+                jq '.targets=["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' manifest.json > updated.json
+                mv updated.json manifest.json
+                cp "$tree/configs/images/rawhide-fastboot/fastboot-info-both-slots.txt.in" fastboot-info.txt
+            else
+                cp "$tree/configs/images/rawhide-fastboot/fastboot-info.txt" .
+            fi
             cp README.txt ..
         else
             touch esp.img install.ps1 install.sh linux.img
@@ -52,6 +59,9 @@ for desktop in kde-plasma gnome; do
 done
 verify() { bash "$tree/scripts/verify-series.sh" "$work" rawhide "$channel" "$core"; }
 verify
+if [[ ${IMAGE_PLASMA_BOTH_SLOTS:-false} == true ]]; then
+    if IMAGE_PLASMA_BOTH_SLOTS=false verify >/dev/null 2>&1; then exit 1; fi
+fi
 if [[ $channel == dev && $boot == singb ]]; then
     cp manifest.json saved.json
     for change in 'del(.root_encryption)' '.root_encryption.control_qt=true' '.root_encryption.control_gtk=false'; do

@@ -36,13 +36,13 @@ public_root_packages() {
             case $package in
                 uke-core|uke-hw|uke-power|uke-sensors|uke-additional) ;;
                 uke-firmware)
-                    if [[ $channel == dev ]]; then individual+=(uke-firmware-303040); else individual+=("$package"); fi;;
+                    if [[ $channel == dev || ${6:-} =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then individual+=(uke-firmware-303040); else individual+=("$package"); fi;;
                 *) individual+=("$package");;
             esac
         done
         selection=("${individual[@]}" uke-core-meta)
     fi
-    if [[ $channel == dev ]]; then
+    if [[ $channel == dev || ${6:-} =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
         selection+=(uke-fidelityfx)
         case $desktop in
             kde|plasma-mobile|nextkde|gnome)
@@ -53,6 +53,7 @@ public_root_packages() {
                     selection+=(plasma-keyboard uke-plasma-keyboard-rs)
                 fi;;
         esac
+        [[ $desktop != kde ]] || selection+=(uke-kstage)
         [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)
     fi
     if [[ $desktop == plasma-mobile ]]; then
@@ -61,7 +62,7 @@ public_root_packages() {
         mobile_selection=$(jq -er '.packages[]' "$mobile_profile") || return
         while IFS= read -r package; do selection+=("$package"); done <<< "$mobile_selection"
     elif [[ $desktop == kde || $desktop == nextkde ]]; then
-        selection+=(uke-kde-plasma-meta plasma-setup kde-settings-plasmalogin kio-admin)
+        selection+=(uke-kde-plasma-meta plasma-setup kde-settings-plasmalogin kio-admin plasma-discover)
         [[ $desktop != nextkde ]] || selection+=(nextkde quickshell)
     elif [[ $desktop == gnome ]]; then
         selection+=(gnome-shell gnome-session-wayland-session gdm gnome-initial-setup

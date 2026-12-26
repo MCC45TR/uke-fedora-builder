@@ -19,7 +19,7 @@ dist=$(rpm --eval '%{?dist}')
 [[ $dist =~ ^[.]fc[0-9]+$ ]]
 profile=$(jq -er .kernel_profile /job/request.json)
 case $profile in normal|unstable) ;; *) exit 1;; esac
-[[ $profile != unstable || $channel == dev ]]
+[[ $profile != unstable || $channel == dev || ( $channel == stable && $(jq -er .kernel_rpm_request /job/request.json) == 7.3.9-72.fc46 ) ]]
 base=$(jq -er --arg profile "$profile" '.kernel.profiles[$profile].family' /builder/configs/public-build.json)
 project=$(jq -er --arg channel "$channel" '.channels[$channel].project' /builder/configs/public-build.json)
 # shellcheck source=channel.sh
@@ -58,7 +58,7 @@ release=$(jq -er .kernel_rpm_request /job/request.json)
 if [[ $release == latest ]]; then
     release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}\n' "$base-core")
 fi
-[[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
+[[ $release =~ ^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
 inventory=/job/repository-kernel.available
 cohort_kernel_inventory "$base" "${dnf[@]}" > "$inventory"
 layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
@@ -99,6 +99,10 @@ fi
 rpm_evr=$release
 rpm_release=${release%"$dist"}
 release=$(cohort_repository_release /job/kernel-payload "$rpm_release" "$profile")
+if [[ $release == *-senemos-development || $release == "$rpm_release-senemos" ]]; then
+    [[ $(cohort_fastboot_profile "$rpm_evr" "$release" "$channel") == "$profile" ]]
+    grep -Fxq "kernel-uname-r($release)" /job/kernel-core.provides
+fi
 version=${rpm_release%%-*}
 source_commit=$(cat "/job/kernel-payload/usr/share/senemos/uke/$release/source-commit")
 [[ $source_commit =~ ^[0-9a-f]{40}$ ]]

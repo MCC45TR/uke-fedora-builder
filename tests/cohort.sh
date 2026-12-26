@@ -8,6 +8,12 @@ source "$repo/src/public/cohort.sh"
 [[ $(cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable dev) == unstable ]]
 [[ $(cohort_fastboot_profile 7.3.6-2.fc46 7.3.6-2 stable) == normal ]]
 [[ $(cohort_fastboot_profile 7.3.5-55.fc46 7.4.5-senemos stable) == normal ]]
+[[ $(cohort_fastboot_profile 7.4.0-16.fc46 7.4.0-16-senemos-development dev) == unstable ]]
+[[ $(cohort_fastboot_profile 7.3.9-72.fc46 7.3.9-72-senemos stable) == normal ]]
+[[ $(cohort_fastboot_profile 7.3.9-72.fc46 7.3.9-72-unstable stable) == unstable ]]
+if cohort_fastboot_profile 7.4.0-16.fc46 7.4.0-16-senemos-development stable; then exit 1; fi
+if cohort_fastboot_profile 7.3.9-72.fc46 7.3.9-72-senemos dev; then exit 1; fi
+if cohort_fastboot_profile 7.4.0-15.fc46 7.4.0-16-senemos-development dev; then exit 1; fi
 for channel in stable testing; do
     if cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable "$channel"; then exit 1; fi
 done
@@ -204,3 +210,33 @@ printf X | dd of="$fixture/wrong.Image" bs=1 seek=0 conv=notrunc status=none
 for path in "$artifacts/boot.img" "$artifacts/boot-userdata.img" "$bundle/userdata.img"; do cp "$fixture/wrong.img" "$path"; done
 reject 'self-consistent boot files with wrong embedded kernel'
 echo 'Cohort identity, package, module/config/DT, boot and root mismatch fixtures passed; firmware/runtime/rollback remain unverified'
+
+# New names must survive signed payload selection without rewriting paths.
+# shellcheck disable=SC1091
+source "$repo/src/image/fastboot-singleboot-layout.sh"
+for abi in 7.4.0-16-senemos-development 7.3.9-72-senemos; do
+    case $abi in
+        *-development) nvr=7.4.0-16 profile=unstable family=senemos-uke-linux-kernel-mainline-dev project=uke-linux-dev ;;
+        *) nvr=7.3.9-72 profile=normal family=senemos-uke-linux-kernel-mainline project=uke-linux ;;
+    esac
+    tmp=$fixture/$abi
+    meta=$tmp/usr/share/senemos/uke/$abi
+    update=$tmp/usr/lib/senemos/kernel-updates/$abi
+    mkdir -p "$tmp/usr/lib/modules/$abi" "$meta" "$update"
+    printf 'kernel_release=%s\n' "$abi" >"$update/manifest"
+    printf '%s\n' "$sha" >"$meta/source-commit"
+    jq -n --arg abi "$abi" --arg nvr "$nvr" --arg src "$sha" '
+        {kernel_release:$abi, upstream_version:($nvr|split("-")[0]),
+         source_commit:$src,rpm_revision:($nvr|split("-")[1])}' >"$meta/source-composition.json"
+    [[ $(cohort_repository_release "$tmp" "$nvr" "$profile") == "$abi" ]]
+    if cohort_repository_release "$tmp" "${nvr%-*}-10" "$profile"; then exit 1; fi
+    echo 'kernel_release=7.4.0-16-unstable' >"$update/manifest"
+    if cohort_repository_release "$tmp" "$nvr" "$profile"; then exit 1; fi
+    jq -n --arg abi "$abi" --arg profile "$profile" --arg family "$family" --arg repo "$project" \
+        --arg nvr "$nvr" --arg src "$sha" '{kernel_rpm_signature:"verified COPR signature",kernel_release:$abi,
+          kernel_profile:$profile,kernel_family:$family,kernel_repository:("mcc45tr/"+$repo),
+          rpm_version_release:$nvr,rpm_dist:".fc46",kernel_source_commit:$src}' >"$tmp/info"
+    fastboot_rescue_kernel "$tmp/info"
+    jq '.rpm_version_release="7.3.9-1"' "$tmp/info" >"$tmp/mismatch"
+    if fastboot_rescue_kernel "$tmp/mismatch"; then exit 1; fi
+done
