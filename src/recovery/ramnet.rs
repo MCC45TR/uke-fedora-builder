@@ -423,7 +423,23 @@ pub fn run(socket: UnixStream, user: &str, dev: &str) -> io::Result<()> {
                 && crate::auth::admins(Path::new(ROOT), None)
                     .is_some_and(|users| users.iter().any(|s| s == user)),
         )?;
-        supervise(socket, user)
+        // PID 1 supplied a second, independent socket on stdout. Mount once
+        // and give the file worker the same validated user, never root.
+        let id = crate::fedora::account_at(user, Path::new(ROOT))?;
+        let worker = check(unsafe { fork() })?;
+        if worker == 0 {
+            drop(socket);
+            let stream = unsafe { UnixStream::from_raw_fd(1) };
+            let ok = crate::files::session(stream, id).is_ok();
+            unsafe { _exit(i32::from(!ok)) }
+        }
+        // Do not pass this data channel to NetworkManager or to SSH.
+        unsafe extern "C" { fn dup2(old: i32, new: i32) -> i32; }
+        check(unsafe { dup2(2, 1) })?;
+        let result = supervise(socket, user);
+        // PID 1 closes the file socket before closing the network socket.
+        let _ = wait(worker);
+        result
     })();
     let synced = check(unsafe { syncfs(root.as_raw_fd()) });
     drop(root);

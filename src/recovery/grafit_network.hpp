@@ -52,6 +52,7 @@ void netClear() {
     netMedia = false;
     sshPair.clear();
     netFd = -1;
+    shellOperation=0; serviceFiles=false; lastServiceResult="idle";
     netBusy = netOffset = netSelected = netChoice = netLogOffset = 0;
     wifiFailed = netSave = netFailed = false;
     downloaded = downloadSize = 0;
@@ -102,7 +103,7 @@ void netSend(int op, string_view arg = {}, bool withKey = false) {
         return;
     }
     // Mirror the broker's session teardown as soon as the operation starts.
-    if (op == 3 || op == 7 || op >= 10)
+    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50))
         remoteInfo.clear();
     if (op == 3 || op == 66)
         wifiFailed = false;
@@ -127,6 +128,7 @@ void netRead() {
             return;
         }
         netBusy = 0;
+        if (b && status(b,23)) action(b,102,nullptr,nullptr);
         dirty = true;
         if (!netTab)
             netSend(2);
@@ -172,6 +174,12 @@ void netRead() {
                    data == "not-ready" ? 93 : 94, nullptr, nullptr);
         if (op == 3 || op == 66)
             wifiFailed = code != 0;
+        if(shellOperation==op){
+            if((op==10||op==11||op==12) && !(data=="OK"||data.starts_with("OK\n")))code=1;
+            shellOperation=0;
+            lastServiceResult=string(code?"failed: ":"completed: ")+(op==3||op==19||op==6 ? (code?data:"ok") : data.substr(0,16000));
+            if(op>=9 && op!=19){continue;}
+        }
         if (op >= 20 && op <= 39) {
             wizardReply(op, code, data);
             continue;

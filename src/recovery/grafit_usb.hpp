@@ -60,7 +60,7 @@ string usbQuery(int op, const string &key = {}) {
 #ifndef GRAFIT_UI_TEST
     extern int usb_command(Backend *, int, const char *, char *, size_t) asm("usb_command");
     if (b) {
-        char out[1024] = {};
+        char out[8192] = {};
         if (usb_command(b, op, key.c_str(), out, sizeof(out)))
             return "!";
         return out;
@@ -98,6 +98,17 @@ void usbFingerprint(const string &hash, int y) {
 }
 void usbDraw() {
     if(usbTab==4){zipPanel();return;}
+    if(usbTab==5){
+        heading(L("Hizmetler","Services"));
+        auto state=fields(serviceStatus(),'\n');
+        for(unsigned i=1;i<state.size();++i)label(band(1+9*(i-1),8),state[i],18,fg);
+        auto row=band(60,16);
+        chip(row.cell(0,0,2,1,u(8)),1058,L("Seri kabuk","Serial shell"));
+        chip(row.cell(1,0,2,1,u(8)),OpenSsh,"SSH");
+        chip(band(80,16).cell(0,0,2,1,u(8)),OpenNetwork,"Wi-Fi");
+        chip(band(80,16).cell(1,0,2,1,u(8)),1059,L("Bağlantılar","Connections"));
+        return;
+    }
     heading(L("Bağlantılar", "Connections"));
     if (usbTab == 3) {
         const bool serial = request == 82;
@@ -106,8 +117,8 @@ void usbDraw() {
              serial ? "USB · CDC ACM · 115200 8N1" : "USB · ADB",
              serial ? artwork::serial : artwork::adb, true);
         paragraphs(band(32, 34), serial
-            ? L("Bilgisayar cihaz tanılarını okuyabilir ve 32 MiB geçici alana yazabilir. Seri kabuk arka planda çalışır. Bağlantı kesilince dosyalar silinir.",
-                "Allow diagnostics and a 32 MiB temporary workspace. Serial stays active in the background. Disconnecting deletes temporary files.")
+            ? L("Bu PC, ukerec ile Wi-Fi, SSH, dosya, yedek ve güncelleme işlemlerini yönetebilir. Yalnız güvendiğiniz PC’ye izin verin. Kabuk alanı geçicidir.",
+                "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary.")
             : L("ADB, ev klasöründe dosya aktarımına ve tanılara erişir. Yeni bilgisayarın anahtarını ayrıca doğrulayın. Bağlantı kesilince oturum biter.",
                 "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."), 20, fg);
         label(band(68, 10), guest() && serial ? L("Geçici RAM oturumu","Temporary RAM session") : netFd>=0 && serial ? L("Mevcut yönetici oturumu", "Current administrator session") : L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
@@ -119,10 +130,11 @@ void usbDraw() {
     if (usbTab != 2)
         usbCleanup.clear();
     if (usbTab == 0) {
-        auto nav = [&](int i) { return band(0, 11).cell(i, 0, 4, 1, u(8)); };
+        auto nav = [&](int i) { return band(0, 11).cell(i, 0, 5, 1, u(8)); };
         chip(nav(0), UsbTab, "USB", true);
         chip(nav(1), OpenNetwork, "Wi-Fi");
         chip(nav(2), OpenSsh, "SSH");
+        chip(nav(4),1057,L("Hizmetler","Services"));
         chip(nav(3), DeviceInfo, L("Aygıtlar", "Devices"));
     } else {
         choices(band(0, 11), UsbTab, {"USB", L("Bağlantı bilgileri", "Connection details"),
@@ -295,6 +307,10 @@ bool usbSharingDraw() {
     return true;
 }
 bool usbPress(int id) {
+    if(page==Usb && touchPress && id>=1057&&id<=1059){
+        usbTab=id==1057?5:0;dirty=true;
+        return id==1058?usbPress(622):true;
+    }
     if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipVerified=false;dirty=true;return true;}
     if (id>=735 && id<=740){
         if(!b || !touchPress || page!=Usb || zipBusy || (id!=735 && usbTab!=4))return true;

@@ -1,0 +1,225 @@
+// SPDX-License-Identifier: MIT
+//! Local command channel. Only a live, locally authorized session can own it.
+//! The server never executes text. UI dispatches one bounded request at a time.
+use crate::Backend;
+use std::{
+    io::{self, Read, Write},
+    os::{
+        fd::AsRawFd,
+        linux::net::SocketAddrExt,
+        unix::net::{SocketAddr, UnixListener, UnixStream},
+    },
+    time::Duration,
+};
+pub const HELP:&str = "ukerec status | ps | jobs | result | version
+ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
+ukerec ssh status | password [guest-passphrase] | keys | off
+ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3
+ukerec cpu auto|save | files ls [home/path] | files mkdir home/path
+ukerec files cp|mv home/source home/destination | files status|cancel
+ukerec backup status|list|snapshots | backup usb|full|incremental PASSPHRASE | backup remote USER@HOST PASSPHRASE
+ukerec update status|check|apply CONFIRM|repair CONFIRM | images list|download ID
+ukerec diag [wifi|power|cpu|usb|log|rotation|network|memory|mounts|thermal|storage|services]
+Start Wi-Fi services before files, backup and updates. Use result after queued work.
+Via SSH use --stdin instead of a secret (read one line from stdin).";
+fn invalid() -> io::Error {
+    io::ErrorKind::InvalidInput.into()
+}
+fn address() -> io::Result<SocketAddr> {
+    SocketAddr::from_abstract_name(b"uke.recovery.control.v1")
+}
+fn peer(s: &UnixStream) -> io::Result<u32> {
+    unsafe extern "C" {
+        fn getsockopt(fd: i32, level: i32, opt: i32, buf: *mut u32, len: *mut u32) -> i32;
+    }
+    let mut creds = [0; 3];
+    let mut len = 12;
+    if unsafe { getsockopt(s.as_raw_fd(), 1, 17, creds.as_mut_ptr(), &mut len) } != 0 || len != 12 {
+        return Err(invalid());
+    }
+    Ok(creds[1])
+}
+fn valid(s: &str) -> bool {
+    !s.is_empty()
+        && s.len() <= 512
+        && s.split('\t').count() <= 8
+        && s.chars().all(|c| !c.is_control() || c == '\t')
+}
+#[derive(Default)]
+pub struct Port {
+    socket: Option<UnixListener>,
+    client: Option<UnixStream>,
+}
+pub fn fd(b: &mut Backend) -> i32 {
+    if std::process::id() != 1 || (b.serial.is_none() && !b.network_active) {
+        b.control = Port::default();
+        return -1;
+    }
+    if b.control.socket.is_none() {
+        let Ok(listener) = address().and_then(|a| UnixListener::bind_addr(&a)) else {
+            return -1;
+        };
+        if listener.set_nonblocking(true).is_err() {
+            return -1;
+        }
+        b.control.socket = Some(listener);
+    }
+    b.control.socket.as_ref().map_or(-1, AsRawFd::as_raw_fd)
+}
+pub fn receive(b: &mut Backend) -> io::Result<String> {
+    let (mut stream, _) = b.control.socket.as_ref().ok_or_else(invalid)?.accept()?;
+    let uid = peer(&stream)?;
+    let owner = b
+        .network_owner
+        .map(|p| p.0)
+        .or_else(|| crate::usb::owner(b));
+    if uid < 1000 || owner != Some(uid) || b.layout_frozen || b.detached.is_some() {
+        return Err(invalid());
+    }
+    stream.set_read_timeout(Some(Duration::from_millis(60)))?;
+    stream.set_write_timeout(Some(Duration::from_millis(60)))?;
+    let mut raw = String::new();
+    (&mut stream).take(513).read_to_string(&mut raw)?;
+    if !valid(&raw) {
+        return Err(invalid());
+    }
+    b.control.client = Some(stream);
+    Ok(raw)
+}
+pub fn respond(b: &mut Backend, text: &str) -> io::Result<String> {
+    let mut stream = b.control.client.take().ok_or_else(invalid)?;
+    let msg = if text.len() > 32768 {
+        "error: response too long"
+    } else {
+        text
+    };
+    stream.write_all(msg.as_bytes())?;
+    Ok("ok".into())
+}
+pub fn request(a: &[&str]) -> io::Result<String> {
+    if a.is_empty() || matches!(a, ["help" | "-h" | "--help"]) {
+        return Ok(HELP.into());
+    }
+    if a == ["version"] {
+        return Ok(crate::VERSION.into());
+    }
+    if a.iter().any(|s| s.chars().any(char::is_control)) {
+        return Err(invalid());
+    }
+    let raw = a.join("\t");
+    if !valid(&raw) {
+        return Err(invalid());
+    }
+    let mut stream = UnixStream::connect_addr(&address()?)?;
+    if peer(&stream)? != 0 {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    stream.set_read_timeout(Some(Duration::from_secs(12)))?;
+    stream.write_all(raw.as_bytes())?;
+    stream.shutdown(std::net::Shutdown::Write)?;
+    let mut msg = String::new();
+    stream.take(32769).read_to_string(&mut msg)?;
+    if msg.is_empty() || msg.len() > 32768 {
+        return Err(io::ErrorKind::UnexpectedEof.into());
+    }
+    if msg.starts_with("error:") {
+        return Err(io::Error::other(msg));
+    }
+    Ok(msg)
+}
+pub fn cli(mut a: Vec<String>) -> io::Result<()> {
+    if a.last().is_some_and(|v| v == "--stdin") {
+        let mut line = String::new();
+        use std::io::BufRead;
+        io::stdin().lock().take(514).read_line(&mut line)?;
+        if line.ends_with('\n') {
+            line.pop();
+        }
+        *a.last_mut().unwrap() = line;
+    }
+    let msg = request(&a.iter().map(String::as_str).collect::<Vec<_>>())?;
+    println!("{msg}");
+    Ok(())
+}
+#[test]
+fn control_frames_and_identity() {
+    assert!(valid("wifi\tlist"));
+    for text in [
+        "",
+        "wifi\nreboot",
+        "ps\0",
+        "a\tb\tc\td\te\tf\tg\th\ti",
+        &"a".repeat(513),
+    ] {
+        assert!(!valid(text));
+    }
+    let (a, _) = UnixStream::pair().unwrap();
+    unsafe extern "C" {
+        fn getuid() -> u32;
+    }
+    assert_eq!(peer(&a).unwrap(), unsafe { getuid() });
+    assert!(request(&["help"]).unwrap().contains("backup"));
+    assert!(request(&["wifi\toff"]).is_err());
+    assert_eq!(fd(&mut Backend::default()), -1);
+}
+
+#[test]
+#[ignore = "private PID, user and network namespaces only"]
+fn authorized_control_socket() {
+    assert_eq!(std::process::id(), 1);
+    let mut b = Backend {
+        network_active: true,
+        network_owner: Some((1000, 1000)),
+        ..Default::default()
+    };
+    assert!(fd(&mut b) >= 0);
+    unsafe extern "C" {
+        fn fork() -> i32;
+        fn setuid(uid: u32) -> i32;
+        fn waitpid(pid: i32, status: *mut i32, flags: i32) -> i32;
+        fn _exit(code: i32) -> !;
+    }
+    for uid in [1001, 1000] {
+        let pid = unsafe { fork() };
+        if pid == 0 {
+            if unsafe { setuid(uid) } != 0 {
+                unsafe { _exit(2) }
+            }
+            let result = request(&["wifi", "list"]);
+            let ok = if uid == 1000 {
+                result.as_deref().ok() == Some("connected")
+            } else {
+                result.is_err()
+            };
+            unsafe { _exit(i32::from(!ok)) }
+        }
+        assert!(pid > 0);
+        let mut accepted = false;
+        for _ in 0..100 {
+            match receive(&mut b) {
+                Err(e) if e.kind() == io::ErrorKind::WouldBlock => {
+                    std::thread::sleep(Duration::from_millis(10))
+                }
+                Err(e) => {
+                    assert_eq!(uid, 1001);
+                    assert_eq!(e.kind(), io::ErrorKind::InvalidInput);
+                    accepted = true;
+                    break;
+                }
+                Ok(s) => {
+                    assert_eq!(uid, 1000);
+                    assert_eq!(s, "wifi\tlist");
+                    respond(&mut b, "connected").unwrap();
+                    accepted = true;
+                    break;
+                }
+            }
+        }
+        assert!(accepted);
+        let mut exit = 0;
+        assert_eq!(unsafe { waitpid(pid, &mut exit, 0) }, pid);
+        assert_eq!(exit, 0);
+    }
+    b.network_active = false;
+    assert_eq!(fd(&mut b), -1);
+}

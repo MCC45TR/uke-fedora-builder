@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.1.2
+Version:        3.2.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -55,6 +55,8 @@ install -d -m0700 %{buildroot}%{_localstatedir}/lib/uke-recovery
 install -d %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants
 ln -s ../uke-recovery-firmware.service %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
 
+ln -s ../libexec/uke-recovery/recovery %{buildroot}%{_bindir}/ukerec
+
 %check
 bash -n linux-recovery/uke-recovery-info
 bash linux-recovery/uke-recovery-info --help | grep -F "display input wifi"
@@ -67,7 +69,7 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.1.2"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.2.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
@@ -103,6 +105,7 @@ case "$(stat -f -c '%%T' "$TMPDIR")" in
 esac
 
 %files
+%{_bindir}/ukerec
 %license linux-recovery/LICENSE
 %{_datadir}/icons/hicolor/scalable/apps/uke-recovery.svg
 %{_libexecdir}/uke-recovery
@@ -116,6 +119,9 @@ esac
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.2.0-1
+- Run files alongside network services, add ukerec, diagnostics and rotation controls.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.1.2-1
 - Release the serial worker copy of the read-only system mount before starting Wi-Fi.
 

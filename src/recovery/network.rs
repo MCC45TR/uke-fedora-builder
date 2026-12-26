@@ -107,7 +107,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                 }
                 9 => maintenance::logs(),
                 10..=12 => {
-                    ssh = None;
+                    if op!=10 {ssh = None;}
                     maintenance::launch(op)
                 }
                 13..=16 => {
@@ -120,7 +120,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     images::request(op, arg)
                 }
                 40..=59 => {
-                    ssh = None;
+                    if !matches!(op,40..=46|50){ssh = None;}
                     crate::vault::request(op, arg, user)
                 }
                 65..=69 => {

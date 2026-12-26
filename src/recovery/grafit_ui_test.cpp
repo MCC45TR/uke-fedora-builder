@@ -3,7 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
-    bool touched = false, auth = false, guest = false;
+    bool parallel = false, touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
     string a, c;
 };
@@ -24,6 +24,7 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==23)return b->parallel;
     if(i==21)return b->guest;
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
@@ -423,6 +424,20 @@ int main() {
     click(622);
     click(636);
     assert(ui.page==Sharing && ui.serialLive && ui.netFd==server[0]);
+    assert(ui.dispatchService({"status"}).find("serial")!=string::npos);
+    assert(ui.dispatchService({"display","rotate","90"})=="ok" && ui.pendingRotation==1);
+    assert(ui.dispatchService({"display","rotate","auto"})=="ok" && !ui.locked);
+    assert(ui.dispatchService({"display","scale","2.5"})=="ok" && ui.scale==10);
+    assert(ui.dispatchService({"update","apply"}).starts_with("error:"));
+    assert(ui.dispatchService({"wifi","scan"}).starts_with("queued"));
+    assert(read(server[1],message,3)==3 && message[0]==2);
+    assert(write(server[1],"\0\0\0",3)==3);ui.netRead();
+    assert(ui.dispatchService({"result"}).starts_with("completed"));
+    b.parallel=b.touched=b.auth=true;
+    ui.go(Home);ui.touchPress=true;ui.begin(FileAuth,Manager);
+    assert(ui.page==Manager && ui.netFd==server[0] && ui.serialLive);
+    b.parallel=b.auth=false;
+    ui.go(Sharing);ui.request=82;
     click(Back);
     click(ToolFirst+1);
     click(OpenSsh);

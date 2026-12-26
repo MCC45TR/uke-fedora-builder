@@ -269,6 +269,14 @@ pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
         return 4;
     }
     b.repair_active = true;
+    let files = if owner.is_some() { UnixStream::pair().ok() } else { None };
+    let output = if let Some((client, worker)) = files {
+        if client.set_read_timeout(Some(Duration::from_secs(3))).is_ok() &&
+           client.set_write_timeout(Some(Duration::from_secs(2))).is_ok() {
+            b.network_files = Some(crate::fedora::Link(client));
+        }
+        Stdio::from(OwnedFd::from(worker))
+    } else { Stdio::null() };
     b.network_owner=owner;
     b.network_active = user.is_some();
     let args = match user {
@@ -287,7 +295,7 @@ pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
         .env_clear()
         .args(args)
         .stdin(Stdio::from(OwnedFd::from(other)))
-        .stdout(Stdio::null())
+        .stdout(output)
         .stderr(Stdio::null())
         .spawn();
     let mut code = [1];
@@ -307,6 +315,7 @@ pub(super) fn finish(b: &mut Backend) {
     if !b.repair_active {
         return;
     }
+    b.network_files = None;
     b.link = None;
     b.sharing = false;
     if let Some(mut child) = b.offline_child.take() {

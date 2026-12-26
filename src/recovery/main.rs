@@ -22,6 +22,7 @@ mod remote;
 mod repair;
 mod reset;
 mod usb;
+mod control;
 mod vault;
 mod volume;
 mod wifi;
@@ -29,7 +30,7 @@ use std::{
     ffi::{c_char, c_void, CStr, CString},
     fs,
     os::unix::fs::FileTypeExt,
-    path::{Path, PathBuf},
+    path::Path,
     process::Command,
     time::{Duration, Instant},
 };
@@ -124,7 +125,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.1.2";
+const VERSION: &str = "3.2.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -208,15 +209,17 @@ fn battery() -> i32 {
         .filter(|n| (0..=100).contains(n))
         .unwrap_or(-1)
 }
+static LAST_ANGLE:std::sync::atomic::AtomicI32=std::sync::atomic::AtomicI32::new(-2);
 fn sample(path: &Path) -> Option<i32> {
-    let get = |name: &str| read(path.join(name)).parse::<f64>().ok();
+    let kind=if read(path.join("name"))=="uke-ssc-gravity" {"gravity"} else {"accel"};
+    let get = |name: &str| read(path.join(name.replace("accel",kind))).parse::<f64>().ok();
     let scale = get("in_accel_scale")?;
     let raw = [
         get("in_accel_x_raw")?,
         get("in_accel_y_raw")?,
         get("in_accel_z_raw")?,
     ];
-    let matrix = read(path.join("in_accel_mount_matrix"))
+    let matrix = read(path.join(format!("in_{kind}_mount_matrix")))
         .split([',', ';'])
         .map(|s| s.trim().parse::<f64>())
         .collect::<Result<Vec<_>, _>>()
@@ -244,7 +247,7 @@ fn sample(path: &Path) -> Option<i32> {
 }
 #[derive(Default)]
 struct Orientation {
-    path: Option<PathBuf>,
+    pending: Option<std::thread::JoinHandle<Option<i32>>>,
     candidate: Option<(i32, Instant)>,
 }
 impl Orientation {
@@ -266,15 +269,24 @@ impl Orientation {
         -1
     }
     fn update(&mut self) -> i32 {
-        if self.path.is_none() {
-            self.path = (0..64)
-                .map(|n| PathBuf::from(format!("/sys/bus/iio/devices/iio:device{n}")))
-                .find(|p| read(p.join("name")) == "uke-ssc-accel");
-        }
-        self.observe(
-            self.path.as_deref().and_then(sample).unwrap_or(-2),
-            Instant::now(),
-        )
+        // Direct IIO samples can block while SSC starts. Never stall PID 1.
+        if self.pending.as_ref().is_some_and(|w| !w.is_finished()){return -1;}
+        let previous=self.pending.take().and_then(|w|w.join().ok()).flatten();
+        self.pending=std::thread::Builder::new().name("uke-rotation".into()).spawn(||{
+            let mut paths=Vec::new();
+            for entry in fs::read_dir("/sys/bus/iio/devices").ok()?.flatten(){
+                let p=entry.path();
+                match read(p.join("name")).as_str(){
+                    "uke-ssc-accel"=>paths.insert(0,p),
+                    "uke-ssc-gravity"=>paths.push(p),
+                    _=>()
+                }
+            }
+            paths.iter().find_map(|p|sample(p))
+        }).ok();
+        let r=previous.unwrap_or(-1);
+        LAST_ANGLE.store(previous.unwrap_or(-2),std::sync::atomic::Ordering::Relaxed);
+        self.observe(r,Instant::now())
     }
 }
 // e2fsck -n can exit zero after declining a metadata fix. Drain both streams
@@ -302,9 +314,11 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 }
 #[derive(Default)]
 struct Backend {
+    control: control::Port,
     startup_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
     serial: Option<usb::Session>,
+    network_files: Option<fedora::Link>,
     network_owner: Option<(u32,u32)>,
     network_ready: bool,
     media_requested: bool,
@@ -634,7 +648,9 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             }
             i32::from(b.serial.is_some())
         }
+        24 => control::fd(b),
         20 => i32::from(b.network_active),
+        23 => i32::from(b.network_active && b.network_files.is_some() && !b.guest_active),
         21=>i32::from(b.guest_active||b.standalone()),
         22=>i32::from(!usb::qualified()),
         2 | 3 if b.device.is_some() => unsafe {
@@ -659,6 +675,23 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==103 {
+        if std::process::id()!=1 || b.sharing || b.network_active || b.repair_active || b.fs_job.is_some() || b.provision_media || b.layout_frozen {return 9}
+        let Some(uid)=usb::owner(b) else{return 9};
+        b.touched=true;
+        if b.standalone(){return repair::guest(b)}
+        let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 9};
+        if b.file_rw || b.file_usb {return 4}
+        b.media_requested=true;
+        return repair::start(b,Some(&user))
+    }
+    if id==102 {
+        let Some(link)=b.network_files.as_mut() else {return 4};
+        let mut ready=[1];
+        if std::io::Read::read_exact(&mut link.0,&mut ready).is_ok() && ready==[0] {return 0;}
+        b.network_files=None;
+        return 4
+    }
     if id==95 { b.serial=None; return 0; }
     if b.fs_job.is_some() {
         return 4;
@@ -1161,6 +1194,10 @@ fn main() {
         }
     }
     let args: Vec<_> = std::env::args().collect();
+    if args.first().is_some_and(|s|s.rsplit('/').next()==Some("ukerec")){
+        if let Err(e)=control::cli(args[1..].to_vec()){eprintln!("ukerec: {e}"); std::process::exit(1)}
+        return
+    }
     if args.first().is_some_and(|s|matches!(s.rsplit('/').next(),Some("uke-guest-shell"|"-uke-guest-shell"))) {std::process::exit(i32::from(usb::tools::guest(&args[1..]).is_err()));}
     match args.get(1).map(String::as_str) {
         #[cfg(not(test))]
@@ -1372,4 +1409,21 @@ fn planner_never_detaches_an_unverified_system() {
             assert_eq!(status(&mut b, 13), 0);
         }
     }
+}
+
+#[test]
+fn recovery_rotation_from_mounted_iio_axes() {
+    let root=std::env::temp_dir().join(format!("uke-accel-{}",std::process::id()));
+    fs::create_dir(&root).unwrap();
+    for kind in ["accel","gravity"]{
+        fs::write(root.join("name"),format!("uke-ssc-{kind}\n")).unwrap();
+        let field=|k:&str|root.join(format!("in_{kind}_{k}"));
+        fs::write(field("scale"),"0.000001\n").unwrap();
+        fs::write(field("mount_matrix"),"0, 1, 0; -1, 0, 0; 0, 0, 1\n").unwrap();
+        for (x,y,z,r) in [(-9800000,0,0,0),(0,9800000,0,1),(9800000,0,0,2),(0,-9800000,0,3),(0,0,9800000,-1)]{
+            for (key,val) in [("x_raw",x),("y_raw",y),("z_raw",z)]{fs::write(field(key),val.to_string()).unwrap();}
+            assert_eq!(sample(&root),Some(r));
+        }
+    }
+    fs::remove_dir_all(root).unwrap();
 }

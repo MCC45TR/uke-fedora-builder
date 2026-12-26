@@ -49,7 +49,10 @@ bool fileOp(int op, const string &src, const string &dst = "", string *data = nu
             *data = result.data();
         return true;
     }
-    if (!authenticated()) {
+    if (netFd>=0 && !status(b,23)) {
+        notice(L("Dosya hizmeti kapandı. Ağ çalışmaya devam ediyor.","File service stopped. Networking is still active.")); return false;
+    }
+    if (netFd<0 && !authenticated()) {
         endSession();
         notice(L("Oturum kapandı. Yeniden giriş yap.", "Session closed. Sign in again."));
         return false;

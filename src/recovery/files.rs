@@ -535,6 +535,9 @@ fn start(input: Vec<Input>, dest: File, leaf: CString, backup: bool) -> io::Resu
     }));
     let worker = job.clone();
     std::thread::Builder::new().spawn(move || {
+        // Lower this copy thread only. UI and thermal handling retain priority.
+        unsafe extern "C" {fn nice(incr:i32)->i32;}
+        unsafe { nice(5); }
         let result = transfer(&worker, input, dest, leaf, backup);
         let mut s = worker.lock().unwrap();
         s.failure = result.err().map(code);
@@ -592,10 +595,11 @@ extern "C" fn files(
             *out = 0;
         }
     }
-    let Some(_) = b.authorized.as_mut() else {
+    let concurrent = b.network_active && b.network_files.is_some() && !b.guest_active;
+    if !concurrent && b.authorized.is_none() {
         return 13;
     };
-    if !(0..=11).contains(&op) || !b.touched || b.sharing {
+    if !(0..=11).contains(&op) || !b.touched || (b.sharing && !concurrent) {
         return 13;
     }
     let read = |p: *const c_char| {
@@ -616,11 +620,12 @@ extern "C" fn files(
             return NO_MEDIA;
         }
     }
-    let Some(link) = b.authorized.as_mut() else {
+    let channel = if concurrent { &mut b.network_files } else { &mut b.authorized };
+    let Some(link) = channel.as_mut() else {
         return 13;
     };
     let Ok((errno, text)) = exchange(&mut link.0, op as u8, a, c) else {
-        b.authorized = None;
+        *channel = None;
         return 5;
     };
     if !text.is_empty() {

@@ -337,6 +337,7 @@ struct UI {
 #include "grafit_settings.hpp"
 #include "grafit_tools.hpp"
 #include "grafit_sections.hpp"
+#include "grafit_control.hpp"
 
     bool authenticated() {
         return b && ((page == Planner && status(b, 13) == 1) || status(b, 12) == 1);
@@ -437,7 +438,7 @@ struct UI {
         switch (target) {
         case Manager:
         case Backup:
-            if (b && action(b, 72, nullptr, nullptr)) {
+            if (b && !(netFd>=0 && status(b,23)) && action(b, 72, nullptr, nullptr)) {
                 notice(L("Dosya erişimi açılamadı.", "Cannot open file session."));
                 return;
             }
@@ -477,6 +478,11 @@ struct UI {
     void begin(int op, Page next) {
         if (guest() && op!=Online && op!=Decrypt){
             notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
+            return;
+        }
+        if (netFd>=0 && op==FileAuth && (next==Manager || next==Backup || next==Diagnostics) &&
+            b && status(b,23) && netBusy!=-1) {
+            enter(next);
             return;
         }
         if (netFd>=0 && op!=Online) {
@@ -776,6 +782,12 @@ struct UI {
             netChoice=19;
             go(NetConfirm);
             return;
+        }
+        if(id>=1050 && id<=1054 && touchPress && page==Settings && settingsTab==0){
+            locked=id!=1050;
+            pendingRotation=locked?id-1051:-1;
+            if(b)action(b,51,nullptr,nullptr);
+            dirty=true; preferences(true); return;
         }
         if (id>=730 && id<=732 && page==Network && netTab==3 && !netBusy && touchPress && serialLive && sshPair.starts_with("SHA256:")) {
             auto key=usbQuery(id==730 ? 11 : 10,sshPair);
@@ -1355,8 +1367,9 @@ static int run(UI &ui) {
             wasLocked = ui.locked;
             tick = ui.locked ? Clock::time_point::max() : now;
         }
-        if (now >= tick) {
-            int r = ui.locked ? -1 : status(ui.b, 5);
+        if (now >= tick || ui.pendingRotation>=0) {
+            int r = ui.pendingRotation>=0 ? ui.pendingRotation : ui.locked ? -1 : status(ui.b,5);
+            ui.pendingRotation=-1;
             if (r >= 0 && r != p.rot) {
                 p.rotate(r);
                 mx = p.logicalW / 2;
@@ -1399,7 +1412,8 @@ static int run(UI &ui) {
                 }
             oldY = y;
         }
-        array<pollfd, 70> fds{};
+        array<pollfd, 71> fds{};
+        fds[69]={status(ui.b,24),POLLIN,0};
         fds[67] = {status(ui.b,17), POLLPRI, 0};
         fds[68] = {status(ui.b,18), POLLIN, 0};
         for (size_t i = 0; i < devs.size(); i++)
@@ -1439,6 +1453,7 @@ static int run(UI &ui) {
             ui.press(Back);
             continue;
         }
+        if (fds[69].revents & POLLIN) ui.pollService();
         if (fds.back().revents & POLLIN) {
             char data[4096];
             while (read(notify, data, sizeof(data)) > 0) {

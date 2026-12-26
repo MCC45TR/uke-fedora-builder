@@ -18,6 +18,11 @@ tr FROM TO | sed s/old/new/g | rev tac nl join
 diff cmp sha256sum base64 [-d] hex strings od du df find tree date +%s id whoami
 diag wifi power cpu usb log ps uname uptime free lsmod lsblk ip link sensors lsusb
 ssh-key ssh-ed25519 PUBLIC_BLOB   (confirm fingerprint on tablet)
+help ukerec | which type clear reset who groups hostname arch nproc uname -a
+column expand xxd awk '{print $1}' fold -w N paste basename dirname
+upper lower trim sum min max avg count dos2unix comm file readlink
+display input routes sockets interrupts pressure vmstat diskstats cpufreq battery loadavg
+ukerec help | mfetch | jobs | services | rotation | network | memory | mounts | thermal | storage
 Quotes, escapes, | < > >> ; && ||. UTF-8. 512-byte commands. 64 KiB per stage.";
 fn bad() -> io::Error {
     io::Error::new(
@@ -189,7 +194,59 @@ impl Shell<'_> {
             return Ok(match self.ipc {Some(sock)=>diag::query(sock,code)?,None=>diag::report(code).ok_or_else(bad)?} + "\n");
         }
         match cmd {
+            "ukerec" => row(&mut out, &crate::control::request(a)?)?,
+            "jobs" => row(&mut out,&crate::control::request(&["ps"])?)?,
+            "help" if a==["ukerec"]=>row(&mut out,crate::control::HELP)?,
+            "help" if !a.is_empty() => {
+                let entry=HELP.lines().find(|line|line.split_whitespace().any(|word|Some(&word)==a.first())).ok_or_else(bad)?;
+                row(&mut out,entry)?;
+            }
             "help" => row(&mut out, HELP)?,
+            "type"|"which" => for name in a {
+                check(diag::command(name).is_some() || HELP.split_whitespace().any(|w|w==*name))?;
+                row(&mut out,&format!("{name}: Rust builtin"))?;
+            }
+            "clear"|"reset"=>out.push_str(&"\n".repeat(32)),
+            "arch"=>row(&mut out,std::env::consts::ARCH)?,
+            "hostname"=>row(&mut out,"uke-recovery")?,
+            "nproc"=>row(&mut out,&std::thread::available_parallelism()?.get().to_string())?,
+            "groups"|"who"=> {
+                unsafe extern "C"{fn getuid()->u32; fn getgid()->u32;}
+                row(&mut out,&unsafe{if cmd=="who"{getuid()}else{getgid()}}.to_string())?;
+            }
+            "file"|"readlink"=>for name in a{
+                let path=self.path(name)?;
+                let m=fs::symlink_metadata(&path)?;
+                if cmd=="readlink"{
+                    check(m.file_type().is_symlink())?;
+                    row(&mut out,&fs::read_link(path)?.to_string_lossy())?;
+                }else{
+                    let kind=if m.is_dir(){"directory"}else if m.len()==0{"empty"}else if self.read(name).is_ok(){"UTF-8 text"}else{"data"};
+                    row(&mut out,&format!("{name}: {kind}"))?;
+                }
+            }
+            "paste"|"comm"=>{
+                check(a.len()==2)?;
+                let (x,y)=(self.read(a[0])?,self.read(a[1])?);
+                if cmd=="paste"{
+                    let mut left=x.lines(); let mut right=y.lines();
+                    loop{
+                        let (l,r)=(left.next(),right.next());
+                        if l.is_none()&&r.is_none(){break}
+                        row(&mut out,&format!("{}\t{}",l.unwrap_or(""),r.unwrap_or("")))?;
+                    }
+                }else{
+                    let mut left=x.lines().peekable(); let mut right=y.lines().peekable();
+                    while left.peek().is_some()||right.peek().is_some(){
+                        match (left.peek(),right.peek()){
+                            (Some(l),Some(r)) if l==r=>{row(&mut out,&format!("\t\t{}",left.next().unwrap()))?;right.next();},
+                            (None,Some(_))=>row(&mut out,&format!("\t{}",right.next().unwrap()))?,
+                            (Some(l),Some(r)) if l>r=> row(&mut out,&format!("\t{}",right.next().unwrap()))?,
+                            _=>row(&mut out,left.next().unwrap())?
+                        }
+                    }
+                }
+            }
             "true" => {}
             "false" => return Err(io::Error::other("false")),
             "pwd" => row(&mut out, &format!("/{}", self.dir))?,
@@ -478,7 +535,9 @@ impl Shell<'_> {
                 }
                 ("", "")
             }
-            "grep" | "sed" => (arg()?, ""),
+            "awk" | "grep" | "sed" => (arg()?, ""),
+            "fold"=>{check(arg()?=="-w")?; n=number(arg()?)?;check((1..=4096).contains(&n))?;("","")},
+            "upper"|"lower"|"trim"|"sum"|"min"|"max"|"avg"|"count"|"dos2unix"|"xxd"|"column"|"expand"=>("",""),
             "tr" | "cut" => (arg()?, arg()?),
             "cat" | "sort" | "uniq" | "wc" | "rev" | "tac" | "nl" | "join" | "hex" | "od"
             | "base64" | "strings" | "sha256sum" => ("", ""),
@@ -488,6 +547,31 @@ impl Shell<'_> {
         let lines = || data.lines();
         match cmd {
             "cat" => out = data,
+            "upper"=>out=data.to_uppercase(),
+            "lower"=>out=data.to_lowercase(),
+            "count"=>row(&mut out,&data.lines().count().to_string())?,
+            "trim"=>for l in data.lines(){row(&mut out,l.trim())?},
+            "expand"=>out=data.replace('\t',"        "),
+            "dos2unix"=>out=data.replace("\r\n","\n"),
+            "column"=>for line in data.lines(){row(&mut out,&line.split_whitespace().collect::<Vec<_>>().join("\t"))?;},
+            "fold"=>for line in data.lines(){for part in line.chars().collect::<Vec<_>>().chunks(n){row(&mut out,&part.iter().collect::<String>())?;}},
+            "awk"=>{
+                let field=p.strip_prefix("{print $").and_then(|s|s.strip_suffix('}')).ok_or_else(bad)?;
+                let idx=number(field)?;
+                for l in data.lines(){row(&mut out,if idx==0{l}else{l.split_whitespace().nth(idx-1).unwrap_or("")})?;}
+            },
+            "sum"|"min"|"max"|"avg"=>{
+                let mut value=0f64;let mut num=0;
+                for v in data.split_whitespace(){
+                    let x=v.parse::<f64>().map_err(|_|bad())?;
+                    check(x.is_finite())?;
+                    value=match cmd{"min" if num>0=>value.min(x),"max" if num>0=>value.max(x),"min"|"max"=>x,_=>value+x};
+                    num+=1;
+                }
+                check(num>0&&value.is_finite())?;
+                if cmd=="avg"{value/=num as f64;}
+                row(&mut out,&value.to_string())?;
+            },
             "head" => {
                 for s in lines().take(n) {
                     row(&mut out, s)?
@@ -626,7 +710,7 @@ impl Shell<'_> {
                     row(&mut out, s)?
                 }
             }
-            "hex" | "od" => {
+            "xxd" | "hex" | "od" => {
                 for chunk in data.as_bytes().chunks(16) {
                     for c in chunk {
                         push(&mut out, &format!("{c:02x} "))?;
@@ -750,6 +834,9 @@ fn private_ram_shell() {
         dir: &mut String::new(),
         ipc: Some(&a),
     };
+    assert_eq!(sh.eval("seq 5 | avg").unwrap(),"3\n");
+    assert_eq!(sh.eval("echo ab cd | awk '{print $2}' | upper").unwrap(),"CD\n");
+    assert!(sh.eval("ukerec help").unwrap().contains("wifi on"));
     assert_eq!(sh.eval("mkdir work && cd work && pwd").unwrap(), "/work\n");
     assert_eq!(sh.eval("printf '%s\\n' beta alpha beta > 'a b'; echo delta >> 'a b'; sort -u < 'a b' | head -n 2 | tr a-z A-Z").unwrap(),"ALPHA\nBETA\n");
     assert_eq!(

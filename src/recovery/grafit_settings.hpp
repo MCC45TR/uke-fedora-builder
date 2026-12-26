@@ -195,7 +195,10 @@ void settings() {
         toggle(line(49), ToggleAuto, L("Otomatik parlaklık", "Automatic brightness"),
                lights.automatic());
         toggle(line(60), ToggleTorch, L("El feneri · 60 sn", "Flashlight · 60 s"), lights.torch());
-        toggle(line(71), Lock, L("Otomatik döndürme", "Auto rotation"), !locked);
+        auto rotation=line(71);
+        label(rotation.cell(0,0,3,1,u(5)),L("Döndürme","Rotation"),18,fg);
+        rotation.x+=rotation.w/3;rotation.w=rotation.w*2/3;
+        choices(rotation,1050,{L("Oto","Auto"),"0°","90°","180°","270°"},locked?p.rot+1:0);
         Rect bottom = line(87);
         choices(bottom.cell(0, 0, 2, 1, u(10)), ThemeFirst, {L("Koyu", "Dark"), L("Açık", "Light")}, light);
         choices(bottom.cell(1, 0, 2, 1, u(10)), CpuFirst,
@@ -282,7 +285,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.1.2", 23, fg);
+        label(r, "Uke Recovery    3.2.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

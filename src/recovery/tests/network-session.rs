@@ -23,6 +23,11 @@ fn mount_fs(dev: &str, target: &str, kind: &str, flags: usize, opts: &str) -> bo
     let [a, b, c, d] = [dev, target, kind, opts].map(|s| CString::new(s).unwrap());
     unsafe { mount(a.as_ptr(), b.as_ptr(), c.as_ptr(), flags, d.as_ptr()) == 0 }
 }
+mod files {
+    pub fn session(_:std::os::unix::net::UnixStream,_:crate::fedora::Identity)->std::io::Result<()> {
+        Err(std::io::ErrorKind::PermissionDenied.into())
+    }
+}
 mod auth {
     use super::*;
     pub fn admins(_: &Path, _: Option<(&str, &std::ffi::CStr)>) -> Option<Vec<String>> {

@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.1.2
+# Uke Linux Recovery 3.2.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -450,3 +450,25 @@ Read the log from Fedora as root. Fedora keeps `persist` mounted read-only:
 ```bash
 sudo uke-recoveryctl recovery-log
 ```
+
+## Parallel services and command access
+
+After allowing the serial shell on the tablet, use `ukerec help`. The same
+client is installed for the selected Fedora user in Recovery SSH. The local
+control socket checks the peer UID and accepts commands only for a live
+session. Locking the panel ends access. Services can also be inspected from
+Connections → Services. Use `mfetch` in the serial shell for a device overview.
+
+Start with `ukerec wifi on`, then `ukerec wifi list`. Select an index with
+`ukerec wifi connect INDEX`. For an unsaved network supply the passphrase
+as the next argument in the non-echoing serial shell. Use `save` in place of
+`connect` to store a profile. In SSH use `--stdin` as the last argument
+and feed one line from a private source. Keep secrets out of shell history.
+Check `ukerec jobs` and `ukerec result` for asynchronous work.
+
+The file manager has a separate channel while networking is running.
+`ukerec files ls home` operates on that account. Serial shell paths still
+refer to temporary RAM. USB backup needs a supported drive when starting
+the network session. Full and incremental backups require a passphrase.
+Signed system package maintenance excludes the kernel, boot and Recovery.
+Disk layout changes, erasure and USB authorization still use the panel.

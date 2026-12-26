@@ -144,7 +144,14 @@ pub fn launch(id: u8) -> io::Result<String> {
         .recursive(true)
         .create("/run/uke-recovery-dnf")?;
     let (reader, writer) = io::pipe()?;
-    let mut child = system(cmd[0])
+    use std::os::unix::process::CommandExt;
+    let mut command=system(cmd[0]);
+    // Apply a lower CPU priority to the DNF child, never the display or network.
+    unsafe { command.pre_exec(||{
+        unsafe extern "C" { fn nice(incr:i32)->i32; }
+        nice(8); Ok(())
+    }); }
+    let mut child = command
         .args(&cmd[1..])
         .stdout(writer.try_clone()?)
         .stderr(writer)
