@@ -442,7 +442,6 @@ struct UI {
             repeat = {};
             return;
         }
-        sleepPanel(false);
         jobLocked = false;
         showingAuth = false;
         lights.stop();
@@ -573,7 +572,10 @@ struct UI {
     void settingsOpen(int tab) {
         section = 7;
         settingsTab = tab;
-        if (tab == 5 || tab == 6 || (b && getpid() == 1 && admin(b, 0)))
+        // Local controls never need a second mount. Slot changes still require
+        // fresh authentication and exclusive access to the installation.
+        if(netFd>=0 && tab!=5) {go(Settings);return;}
+        if (tab == 5 || (tab == 6 && !guest()) || (b && getpid() == 1 && admin(b, 0)))
             begin(FileAuth, Settings);
         else
             go(Settings);
@@ -806,6 +808,9 @@ struct UI {
             go(NetConfirm);
             return;
         }
+        if(id>=1060&&id<1066&&page==Settings&&settingsTab==1){
+            screenSeconds=timeouts[id-1060];dirty=true;preferences(true);return;
+        }
         if(id>=1050 && id<=1054 && touchPress && page==Settings && settingsTab==0){
             locked=id!=1050;
             pendingRotation=locked?id-1051:-1;
@@ -924,6 +929,7 @@ struct UI {
                     notice(L("Ortam ışığı sensörüne erişilemedi.",
                              "Ambient light sensor unavailable."),
                            Settings);
+                else if(lights.automatic()){manualBrightness=-1;preferences(true);}
                 return;
             case CpuFirst:
             case CpuLast:
@@ -945,9 +951,8 @@ struct UI {
                     for (auto btn : buttons)
                         if (btn.id == id) {
                             int v = clamp((tapX - btn.x) * 100 / btn.w, 5, 100);
-                            lights.automatic(false, false);
-                            if (!b || grafit::setBrightness(v))
-                                health.brightness = v;
+                            if (brightness(v))
+                                preferences(true);
                             else
                                 notice(L("Parlaklık denetimine erişilemiyor.",
                                          "Brightness control unavailable."),
@@ -1282,7 +1287,7 @@ static int run(UI &ui) {
     int mx = p.w / 2, my = p.h / 2;
     ui.preferences(false);
     ui.installation = grafit::installation(false);
-    if (ui.guest()) ui.login=false;
+    if (ui.guest() || !admin(ui.b,0)) ui.login=false;
     if (ui.login) ui.screenLock();
     int oldY = -1;
     auto jobTick = Clock::now();
@@ -1342,6 +1347,8 @@ static int run(UI &ui) {
             }
         } else if (!ui.jobLocked && limit && now >= activity + seconds(limit))
             ui.screenLock();
+        if (ui.screenSeconds && !ui.backlightOff && now >= activity+seconds(ui.screenSeconds))
+            ui.sleepPanel(true);
         if (ui.fsState == 2 && now >= jobTick) {
             ui.fsState = status(ui.b, 14);
             ui.dirty = true;
@@ -1352,8 +1359,7 @@ static int run(UI &ui) {
             if(ui.serialLive) ui.checkSerial();
             if (ui.page == Usb || ui.page == Sharing || (ui.jobLocked && !ui.backlightOff))
                 ui.dirty = true;
-            if (ui.backlightOff && !ui.jobLocked)
-                ui.sleepPanel(false);
+
             auto update = [&](int &field, int i) {
                 int v = status(ui.b, i);
                 if (field != v) {
@@ -1452,6 +1458,8 @@ static int run(UI &ui) {
             due = min(due, jobTick);
         else if (ui.page != LockedScreen && limit && !ui.jobLocked)
             due = min(due, activity + seconds(limit));
+        if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
+            due=min(due,activity+seconds(ui.screenSeconds));
         for (auto t : {ui.reveal, ui.repeat})
             if (t != Clock::time_point{})
                 due = min(due, t);
@@ -1607,6 +1615,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         demo(32, "userdata", 23691264, 971749376);
     }
     if (preview == 99) {
+        assert(ui.login);
+        ui.login = false; // Simulate the no-account configuration until the login tests.
         ui.draw();
         ui.key(KEY_VOLUMEDOWN, 1);
         assert(ui.selection == 1);

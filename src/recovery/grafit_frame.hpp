@@ -4,7 +4,8 @@ Color bg, fg, blue, red, muted, rule, cell, alt, ink, mint;
 static constexpr Color accent[] = {0x83dfaa, 0x8ec8ff, 0xffce7d, 0xff9eaa,
                                    0x84deeb, 0xaebcff, 0xffad7d, 0xcca8ff};
 int section = -1, scale = 10, tapX = -1, gesture = -1, idle = 60, privateIdle = 90;
-bool light = false, mouse = false, hardwareKeyboard = false, focus = false, login = false,
+int screenSeconds = 60, manualBrightness = -1;
+bool light = false, mouse = false, hardwareKeyboard = false, focus = false, login = true,
      hidden = true, readOnly = true;
 bool ctrlLatch = false, altLatch = false, physicalAlt = false;
 int left = 0, bar = 0, bottom = 0;
@@ -251,7 +252,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.4.0",
+                      : "Uke Recovery   ·   3.5.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

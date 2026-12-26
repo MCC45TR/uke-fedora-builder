@@ -15,6 +15,7 @@ pub const HELP:&str = "ukerec status | ps | jobs | result | version
 ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
 ukerec ssh status | password [guest-passphrase] | keys | off
 ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3
+ukerec display brightness 5..100|auto | display timeout 0|15|30|60|120|300 (seconds)
 ukerec services stop | files on | files free [home|usb] | files chmod home/path MODE
 ukerec wifi profiles | hidden SSID PSK | hidden-save SSID PSK
 ukerec wifi dhcp UUID CONFIRM | static UUID IP/PREFIX GATEWAY DNS CONFIRM | forget UUID CONFIRM

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 mod adsp;
+mod sensors;
 mod auth;
 mod counter;
 mod governor;
@@ -125,7 +126,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.4.0";
+const VERSION: &str = "3.5.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -316,6 +317,8 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 struct Backend {
     control: control::Port,
     startup_attempted: bool,
+    sensor_child: Option<std::process::Child>,
+    sensor_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
     serial: Option<usb::Session>,
     network_files: Option<fedora::Link>,
@@ -618,6 +621,11 @@ extern "C" fn admin(b: &Backend, index: usize) -> *const c_char {
 }
 #[no_mangle]
 extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
+    if i==0 {if let Some(proc)=b.sensor_child.as_mut(){
+        if let Ok(Some(code))=proc.try_wait(){
+            recovery_log::note(&format!("SSC supervisor exit={:?}",code.code()));b.sensor_child=None;
+        }
+    }}
     if i == 14 {
         return b.fs_poll();
     }
@@ -931,6 +939,11 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             }
             if b.touched {
                 recovery_log::note("local administrator authenticated via touchscreen");
+                if !b.sensor_attempted && b.device.is_some(){
+                    b.sensor_attempted=true;
+                    b.sensor_child=sensors::begin().ok();
+                    recovery_log::note(&format!("SSC supervisor started={}",b.sensor_child.is_some()));
+                }
                 hardware_status();
             }
             b.disk_confirmed = false;
@@ -1215,6 +1228,7 @@ fn main() {
         Some("--ram-network") if args.len()==2 && unsafe{getppid()}==1=>{
             if repair::guest_broker().is_err(){std::process::exit(1)}
         }
+        Some("--sensor-service") if args.len()==2 && unsafe{getppid()}==1=>std::process::exit(sensors::supervise()),
         Some("--network-offline" | "--network-usb" | "--files-only")
             if args.len() == 4 && unsafe { getppid() } == 1 =>
         {

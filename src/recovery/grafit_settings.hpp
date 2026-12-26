@@ -1,6 +1,16 @@
 // SPDX-License-Identifier: MIT
 // Persistent preferences contain no session handles or credentials.
 static constexpr const char *prefPath = "/system/var/lib/uke-recovery/grafit.conf";
+static constexpr array<int,6> timeouts={0,15,30,60,120,300};
+static bool validTimeout(int t){return find(timeouts.begin(),timeouts.end(),t)!=timeouts.end();}
+bool brightness(int percent) {
+    if(percent<5||percent>100||backlightOff)return false;
+    lights.automatic(false,false);
+    if(b&&!grafit::setBrightness(percent))return false;
+    manualBrightness=health.brightness=percent;
+    dirty=true;
+    return true;
+}
 void preferences(bool save) {
 #ifdef GRAFIT_UI_TEST
     return;
@@ -27,8 +37,9 @@ void preferences(bool save) {
         if (fd < 0)
             return;
         bool ok =
-            dprintf(fd, "1 %d %d %d %d %d %d %d %d %d %d %d\n", scale, light, idle, privateIdle,
-                    login, hidden, readOnly, tr, turkish, locked, recordMask) > 0 &&
+            dprintf(fd, "2 %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n", scale, light, idle, privateIdle,
+                    login, hidden, readOnly, tr, turkish, locked, recordMask,screenSeconds,manualBrightness,
+                    pendingRotation>=0?pendingRotation:p.rot) > 0 &&
             fsync(fd) == 0;
         int result = close(fd);
         if (!ok || result || rename(temp.c_str(), prefPath))
@@ -45,9 +56,13 @@ void preferences(bool save) {
                 read(fd, data, 128) == st.st_size;
     close(fd);
     int z, d, a, k, l, h, m, tv, kv, o, mask;
-    if (!safe || sscanf(data, "1 %d %d %d %d %d %d %d %d %d %d %d", &z, &d, &a, &k, &l, &h, &m, &tv,
-                        &kv, &o, &mask) != 11)
-        return;
+    int version, timeout=60, bright=-1, rot=0;
+    if(!safe)return;
+    int n=sscanf(data,"%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d",
+        &version,&z,&d,&a,&k,&l,&h,&m,&tv,&kv,&o,&mask,&timeout,&bright,&rot);
+    if(!((n==12 && version==1)||(n==15 && version==2)) ||
+       (l!=0&&l!=1) || !validTimeout(timeout) || rot<0 || rot>3 ||
+       (bright!=-1 && (bright<5 || bright>100)))return;
     if (z < 6 || z > 12 || !(a == 0 || a == 30 || a == 60 || a == 120 || a == 300) ||
         !(k == 60 || k == 90 || k == 180) || mask < 0 || mask > 15)
         return;
@@ -55,7 +70,11 @@ void preferences(bool save) {
     light = d;
     idle = a;
     privateIdle = k;
-    login = l;
+    // v1 stored the old opt-in default even when the user had never changed it.
+    login = version==1 || l;
+    screenSeconds=timeout;
+    if(bright>=5 && grafit::setBrightness(bright))manualBrightness=bright;
+    if(o && version==2)pendingRotation=rot;
     hidden = h;
     readOnly = m;
     tr = tv;
@@ -213,14 +232,20 @@ void settings() {
                 : idle == 120 ? 3
                               : 4);
         panel(band(32, 43), cell);
-        toggle(line(34), LoginToggle,
+        toggle(line(34), (netFd>=0||guest()) ? 0 : LoginToggle,
                L("Açılışta kullanıcı parolası sor", "Authenticate at startup"), login);
         label(line(46), L("Hassas ekranları kilitle", "Lock private screens"), 18, muted);
         choices(line(59), PrivacyFirst, {"60 s", "90 s", "180 s"},
                 privateIdle == 60   ? 0
                 : privateIdle == 90 ? 1
                                     : 2);
-        chip(line(82), ScreenLock, L("Şimdi kilitle", "Lock now"), true);
+        label(line(72),L("Ekranı kapat", "Screen off"),18,fg);
+        auto row=line(84);
+        row.w=row.w*3/4;
+        choices(row,1060,{L("Yok","Off"),"15s","30s","1m","2m","5m"},
+                int(find(timeouts.begin(),timeouts.end(),screenSeconds)-timeouts.begin()));
+        auto lock=line(84);lock.x+=row.w+u(6);lock.w-=row.w+u(6);
+        chip(lock, ScreenLock, L("Kilitle", "Lock"), true);
     } else if (settingsTab == 2) {
         panel(band(0, 60), cell);
         toggle(line(3), HiddenToggle, L("Gizli dosyaları sakla", "Hide hidden files"), hidden);
@@ -285,7 +310,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.4.0", 23, fg);
+        label(r, "Uke Recovery    3.5.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

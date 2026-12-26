@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.4.0
+# Uke Linux Recovery 3.5.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -267,8 +267,18 @@ pointer. The terminal sends Ctrl, Alt, Esc, Tab and navigation sequences.
 Automatic brightness uses the dual light sensor. Moving the slider disables
 automatic control. The flashlight switches off at lock, exit or after 60 seconds.
 
-Enable startup authentication to reuse a local administrator session until
-lock. Passwords are never saved. Persistent settings require an authenticated
+Installations with a Fedora administrator ask for a password by default.
+An authenticated administrator can turn this off in Settings. Systems without
+an eligible account keep the guest menus. Screen blanking is independent of
+the session lock. Choose off, 15, 30, 60 (default), 120 or 300 seconds.
+The first tap wakes the display without activating a button. Use
+`ukerec display timeout 60`, `ukerec display brightness 50` (5–100) or
+`ukerec display brightness auto` for session changes. Automatic rotation uses
+the installed sensor services after local login. Check `ukerec diag rotation`
+for sensor availability. Settings remain accessible while Wi-Fi runs.
+Boot slot changes require ending active services first.
+
+An authenticated administrator session lasts until lock. Passwords are never saved. Persistent settings require an authenticated
 session and a writable installation. The file manager opens the identified
 Fedora root for writing only after authentication. The worker drops privileges
 to the selected user. It confines operations to the user's home and one

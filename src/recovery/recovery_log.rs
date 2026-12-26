@@ -294,7 +294,7 @@ fn uevent_field<'a>(values: &'a str, name: &str) -> Option<&'a str> {
 }
 
 /// The single UFS partition labelled persist with the measured 32 MiB size.
-fn persist_device(class: &Path) -> Option<String> {
+pub(crate) fn persist_device(class: &Path) -> Option<String> {
     let ufs = Path::new("/sys/devices/platform/soc/1d84000.ufshc");
     let mut found = None;
     for entry in fs::read_dir(class).ok()? {

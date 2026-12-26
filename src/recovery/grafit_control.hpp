@@ -45,7 +45,7 @@ string serviceStatus(){
         "serial        high      "+(serialLive?string("running"):string("off"))+
         "\nwifi          normal    "+(netFd<0||offlineFiles?"off":netBusy==-1?"starting":"running")+
         "\nssh           normal    "+(remoteInfo.empty()?"off":remoteInfo[0]=="1"?"password + keys":"keys")+
-        "\nfiles         normal    "+((serviceFiles||page==Transfer)?"transferring":b&&status(b,23)?"ready":"idle")+
+        "\nfiles         normal    "+((serviceFiles||page==Transfer)?"transferring":netFd<0?"off":netBusy==-1?"starting":b&&status(b,23)?"ready":guest()?"guest":"unavailable")+
         "\nmaintenance   low       "+taskName();
 }
 string dispatchService(const vector<string>& v){
@@ -83,7 +83,20 @@ string dispatchService(const vector<string>& v){
         return s=="!"?"error: unknown diagnostic":s;
     }
     if(group=="display"){
-        if(sub=="status"||sub.empty())return string(locked?"manual ":"auto ")+to_string(p.rot*90)+" scale="+to_string(scale*0.25);
+        if(sub=="status"||sub.empty())return string(locked?"manual ":"auto ")+to_string(p.rot*90)+" scale="+to_string(scale*0.25)+
+            " brightness="+to_string(health.brightness)+" timeout="+to_string(screenSeconds)+" panel="+(backlightOff?"off":"on");
+        if(sub=="timeout" && v.size()==3){
+            for(int t:timeouts)if(at(2)==to_string(t)){screenSeconds=t;dirty=true;return "ok";}
+            return "error: timeout 0|15|30|60|120|300";
+        }
+        if(sub=="brightness" && v.size()==3){
+            if(at(2)=="auto"){
+                if(!lights.automatic(true,false))return "error: ambient sensor unavailable";
+                manualBrightness=-1;dirty=true;return "ok";
+            }
+            for(int i=5;i<=100;i++)if(at(2)==to_string(i))return brightness(i)?"ok":"error: backlight unavailable";
+            return "error: brightness 5..100|auto";
+        }
         if(sub=="rotate" && v.size()==3){
             if(at(2)=="auto"){locked=false;pendingRotation=-1;action(b,51,nullptr,nullptr);}
             else{
@@ -129,6 +142,8 @@ string dispatchService(const vector<string>& v){
     if(group=="ssh"&&sub=="status"){
         return remoteInfo.size()!=5?"off":remoteInfo[1]+"@"+remoteInfo[2]+":"+remoteInfo[3]+" "+remoteInfo[4];
     }
+    if(group=="files" && netBusy==-1)return "error: file service starting";
+    if(group=="files" && !status(b,23))return "error: file service unavailable";
     if(group=="files" && netBusy!=-1 && status(b,23) && page!=Transfer){
         auto call=[&](int op,string a={},string d={}){
             vector<char> out(262145);

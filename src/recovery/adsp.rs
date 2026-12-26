@@ -40,7 +40,7 @@ const PROFILES: &[(&str, usize, bool)] = &[
         true,
     ),
 ];
-fn digest(data: &[u8]) -> Option<String> {
+pub(super) fn digest(data: &[u8]) -> Option<String> {
     unsafe extern "C" {
         fn SHA256(data: *const u8, n: usize, out: *mut u8) -> *mut u8;
     }

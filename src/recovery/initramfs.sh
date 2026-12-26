@@ -29,6 +29,9 @@ work=$(mktemp -d "$(dirname "$out")/.recovery.XXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 cd "$work"
 mkdir -p root/{bin,dev,proc,sys,tmp,system,usb,run,etc,lib,lib64}
+# The file worker opens /system/home after dropping all root privileges.
+# Permit traversal only. Never make private initramfs directories readable.
+chmod 0711 root
 printf 'ID=uke-recovery\n' >root/etc/initrd-release
 mkdir root/run/uke-provision
 # Only the separate signed installer carries an issuer key.
@@ -113,6 +116,7 @@ msm
 nt36532-uke-touch
 ucsi_glink
 qcom_battmgr
+fastrpc
 uke-ssc
 leds-qcom-flash
 phy-msm-snps-eusb2-uke

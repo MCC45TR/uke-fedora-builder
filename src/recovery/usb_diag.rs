@@ -67,13 +67,14 @@ fn fields(rows: &mut Vec<String>, dir: &Path, prefix: &str, names: &[&str]) {
 fn devices(rows: &mut Vec<String>, dir: &str, prefix: &str, names: &[&str]) {
     let mut count = 0;
     if let Ok(entries) = fs::read_dir(dir) {
-        for item in entries.flatten().take(24) {
+        for item in entries.flatten().take(512) {
+            if count == 64 { break; }
             let Some(s) = item.file_name().into_string().ok() else {
                 continue;
             };
             if s.starts_with(prefix)
                 && s.bytes()
-                    .all(|v| v.is_ascii_alphanumeric() || b"_.-".contains(&v))
+                    .all(|v| v.is_ascii_alphanumeric() || b"_.-:".contains(&v))
             {
                 fields(rows, &item.path(), &s, names);
                 count += 1;
@@ -198,6 +199,10 @@ pub(super) fn report(code: u8) -> Option<String> {
             );
         }
         "rotation" => {
+            fields(&mut rows, Path::new("/sys/bus/platform/devices/firmware:ssc-sensors"),
+                "SSC", &["ssc_client_connected", "ssc_service_count", "ssc_declared_sensors",
+                    "ssc_discovered_sensors", "ssc_registered_sensors", "ssc_ready_sensors",
+                    "ssc_last_error", "ssc_last_error_stage", "ssc_suspended"]);
             rows.push(format!(
                 "last sample: {}",
                 crate::LAST_ANGLE.load(std::sync::atomic::Ordering::Relaxed)
@@ -210,6 +215,8 @@ pub(super) fn report(code: u8) -> Option<String> {
                     "name",
                     "in_accel_scale",
                     "in_accel_mount_matrix",
+                    "in_gravity_scale",
+                    "in_gravity_mount_matrix",
                     "buffer/enable",
                 ],
             );

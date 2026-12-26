@@ -79,6 +79,8 @@ int main() {
     assert(p.init("/usr/share/fonts/google-noto/NotoSans-Regular.ttf", true));
     Backend b;
     UI ui(p, &b);
+    assert(ui.login && ui.screenSeconds==60);
+    ui.login=false; // Also exercise the explicitly opted-out and guest flows.
     ui.tr = true;
     {
         UI demo(p, nullptr);
@@ -428,6 +430,13 @@ int main() {
     assert(ui.dispatchService({"display","rotate","90"})=="ok" && ui.pendingRotation==1);
     assert(ui.dispatchService({"display","rotate","auto"})=="ok" && !ui.locked);
     assert(ui.dispatchService({"display","scale","2.5"})=="ok" && ui.scale==10);
+    assert(ui.dispatchService({"display","brightness","4"}).starts_with("error:"));
+    assert(ui.dispatchService({"display","brightness","101"}).starts_with("error:"));
+    for(auto t: UI::timeouts) {assert(ui.dispatchService({"display","timeout",to_string(t)})=="ok");assert(ui.screenSeconds==t);}
+    assert(ui.dispatchService({"display","timeout","-1"}).starts_with("error:"));
+    ui.screenSeconds=60;
+    for(int tab=0;tab<8;tab++)if(tab!=5){ui.settingsOpen(tab);assert(ui.page==Settings && ui.netFd==server[0]);}
+    ui.go(Sharing);
     assert(ui.dispatchService({"update","apply"}).starts_with("error:"));
     assert(ui.dispatchService({"wifi","scan"}).starts_with("queued"));
     assert(read(server[1],message,3)==3 && message[0]==2);

@@ -225,8 +225,7 @@ void inputDraw() {
 }
 void tap(int x, int y, bool down, bool touch) {
     if (jobLocked || backlightOff) {
-        if (touch && down)
-            sleepPanel(false);
+        if (down) { gesture=-1; repeat={}; sleepPanel(false); }
         return;
     }
     if (page == LockedScreen) {
