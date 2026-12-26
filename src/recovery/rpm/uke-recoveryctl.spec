@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.7.0
+Version:        3.7.1
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -69,7 +69,7 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.7.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.7.1"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
@@ -119,6 +119,9 @@ esac
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.7.1-1
+- Load Qualcomm SoC identity for SSC and diagnose serial service startup.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.7.0-1
 - Add Rust diagnostics, Fedora repair, file transfer, backup inspection and guarded USB partitioning.
 

@@ -29,6 +29,7 @@ extern "C" int status(Backend *b, int i) {
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+    if(i==103 || i==104){assert(!pass);b->op=i;return b->auth?0:13;}
     if(i==105 || i==106) {
         assert(b->auth && b->touched && !pass);
         b->op=i==105?80:82;
@@ -405,6 +406,20 @@ int main() {
     int server[2];
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, server) == 0);
     b.fd = server[0];
+    {
+        UI probe(p,&b);
+        probe.serialLive=true;
+        probe.go(Home);
+        assert(probe.dispatchService({"wifi","on"}).find("serial owner")!=string::npos);
+        b.auth=true;
+        probe.go(Manager);
+        assert(probe.dispatchService({"wifi","on"}).find("file manager")!=string::npos);
+        probe.go(Home);
+        assert(probe.dispatchService({"wifi","on"}).starts_with("starting"));
+        assert(b.op==103 && probe.serialLive && probe.netFd==server[0]);
+        probe.netFd=-1;
+        b.auth=false;
+    }
     click(ToolFirst + 1);
     click(OpenNetwork, false);
     assert(ui.page == Usb);

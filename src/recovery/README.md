@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.7.0
+# Uke Linux Recovery 3.7.1
 
 See [Recovery commands](COMMANDS.md) for inspection, USB partitioning,
 PC transfers and backup commands. [Offline Fedora tools](RESCUE.md) covers

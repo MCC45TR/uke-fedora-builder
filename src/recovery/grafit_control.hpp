@@ -208,7 +208,15 @@ string dispatchService(const vector<string>& v){
     if(filesOnly && guest())return "error: Fedora account required";
     if(filesOnly && netFd>=0)return status(b,23)?"already running":"error: files unavailable";
     if(netFd<0 && (filesOnly || (group=="wifi"&&sub=="on"))){
-        if(jobRunning()||serviceFiles||action(b,filesOnly?104:103,nullptr,nullptr))return "error: close conflicting file operations or unlock";
+        if(jobRunning()||page==Manager||page==Details||page==Target||page==Backup)
+            return "error: finish the active job or leave the file manager";
+        switch(action(b,filesOnly?104:103,nullptr,nullptr)){
+        case 0: break;
+        case 9: return "error: another service owns the volume or layout is locked";
+        case 13: return "error: serial owner is not a current Fedora administrator";
+        case 16: return "error: release USB storage or finish file writes";
+        default: return "error: service startup failed; check ukerec diag log";
+        }
         netClear();netFd=status(b,8);
         if(netFd<0)return "error: startup failed";
         netTab=0;netBusy=-1;sessionLive=false;dirty=true;

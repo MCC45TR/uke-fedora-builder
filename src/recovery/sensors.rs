@@ -169,15 +169,18 @@ fn prepare(stage: &mut i32) -> io::Result<()> {
     // PID 1 can now switch the Fedora mount without racing this namespace.
     io::stdout().write_all(b"R")?;
     io::stdout().flush()?;
-    *stage = 10;
-    for f in [
+    for (index, f) in [
         "hw_platform",
         "platform_subtype",
         "platform_subtype_id",
         "platform_version",
         "soc_id",
         "revision",
-    ] {
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        *stage = 21 + index as i32;
         data_copy(
             &Path::new("/sys/devices/soc0").join(f),
             &base.join("sys/devices/soc0").join(f),

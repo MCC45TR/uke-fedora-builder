@@ -116,6 +116,7 @@ msm
 nt36532-uke-touch
 ucsi_glink
 qcom_battmgr
+socinfo
 system_heap
 nvmem-reboot-mode
 fastrpc

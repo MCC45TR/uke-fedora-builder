@@ -1,4 +1,4 @@
-# Recovery 3.7.0 command guide
+# Recovery 3.7.1 command guide
 
 Authorize the serial connection on the tablet or sign in over SSH with
 your installed Fedora account. Run `ukerec help`, `ukerec help partition`

@@ -249,6 +249,7 @@ pub(super) fn start_mode(b: &mut Backend, user: Option<&str>, offline: bool) -> 
         || b.session.is_some()
         || b.sharing
     {
+        crate::recovery_log::note("service start refused: root or session check");
         return 4;
     }
     let owner=if let Some(name)=user {
@@ -267,9 +268,19 @@ pub(super) fn start_mode(b: &mut Backend, user: Option<&str>, offline: bool) -> 
             8
         })))
         .is_err()
-        || unsafe { crate::umount(c"/system".as_ptr()) } != 0
     {
         return 4;
+    }
+    // Short-lived filesystem references can outlast the reaped worker.
+    // Never lazily detach a busy mount before the writable session.
+    for attempt in 0..=5 {
+        if unsafe { crate::umount(c"/system".as_ptr()) } == 0 { break; }
+        let errno = std::io::Error::last_os_error().raw_os_error();
+        if errno != Some(16) || attempt == 5 {
+            crate::recovery_log::note(&format!("service start refused: unmount errno={errno:?}"));
+            return 4;
+        }
+        std::thread::sleep(Duration::from_millis(20));
     }
     b.repair_active = true;
     let files = if owner.is_some() { UnixStream::pair().ok() } else { None };

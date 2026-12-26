@@ -132,7 +132,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.7.0";
+const VERSION: &str = "3.7.1";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -691,13 +691,13 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
     if matches!(id,103|104) {
         if std::process::id()!=1 || b.sharing || b.network_active || b.repair_active || b.fs_job.is_some() || b.provision_media || b.layout_frozen {return 9}
-        let Some(uid)=usb::owner(b) else{return 9};
+        let Some(uid)=usb::owner(b) else{return 13};
         b.touched=true;
         if b.standalone(){return if id==103 {repair::guest(b)} else {9}}
-        let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 9};
-        if b.file_rw || b.file_usb {return 4}
-        b.media_requested=true;
+        let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 13};
         let local=b.file_user.as_deref()==Some(user.as_str()) && b.authenticated();
+        if b.file_usb || (b.file_rw && (!local || files::mode(b,false)!=0)) {return 16}
+        b.media_requested=true;
         let rc=repair::start_mode(b,Some(&user),id==104);
         if local && rc==0 {
             if let Some((owner,gid))=b.network_owner.filter(|p|p.0==uid) {
