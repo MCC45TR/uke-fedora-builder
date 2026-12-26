@@ -128,3 +128,15 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
         *) printf 'Usage: %s layout SUPER_BYTES [ready|seed|growing] [legacy|esp] | seed RESCUE_BYTES MINIMUM_SUPER_BYTES [legacy|esp]\n' "${0##*/}" >&2; exit 2;;
     esac
 fi
+
+# Require the archived plan to match the requested slot scope byte for byte.
+fastboot_verify_plan() {
+    local archive=$1 profile_dir=$2 expected
+    case $3 in
+        true) expected=fastboot-info-both-slots.txt.in ;;
+        false) expected=fastboot-info.txt ;;
+        *) return 1 ;;
+    esac
+    unzip -p "$archive" android-info.txt | cmp - "$profile_dir/android-info.txt" || return 1
+    unzip -p "$archive" fastboot-info.txt | cmp - "$profile_dir/$expected"
+}
