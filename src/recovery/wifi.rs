@@ -519,6 +519,10 @@ pub fn advanced(op: u8, arg: &str) -> io::Result<String> {
         .collect::<Vec<_>>()
         .join("\n"))
 }
+pub fn networking(enabled: bool) -> io::Result<String> {
+    nm(&["networking", if enabled { "on" } else { "off" }], None)?;
+    Ok(String::new())
+}
 pub fn address() -> io::Result<String> {
     ipv4(&nm(
         &[

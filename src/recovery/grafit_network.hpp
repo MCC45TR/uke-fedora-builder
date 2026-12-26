@@ -52,7 +52,7 @@ void netClear() {
     netMedia = false;
     sshPair.clear();
     netFd = -1;
-    shellOperation=0; serviceFiles=false; lastServiceResult="idle";
+    shellOperation=0; serviceFiles=false; fileResult="idle"; offlineFiles=false; lastServiceResult="idle";
     netBusy = netOffset = netSelected = netChoice = netLogOffset = 0;
     wifiFailed = netSave = netFailed = false;
     downloaded = downloadSize = 0;
@@ -103,7 +103,7 @@ void netSend(int op, string_view arg = {}, bool withKey = false) {
         return;
     }
     // Mirror the broker's session teardown as soon as the operation starts.
-    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50))
+    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50 && op!=65 && op!=13 && op!=14))
         remoteInfo.clear();
     if (op == 3 || op == 66)
         wifiFailed = false;
@@ -130,7 +130,8 @@ void netRead() {
         netBusy = 0;
         if (b && status(b,23)) action(b,102,nullptr,nullptr);
         dirty = true;
-        if (!netTab)
+        if(lastServiceResult=="starting")lastServiceResult="completed: ready";
+        if (!netTab && !offlineFiles)
             netSend(2);
         if (netTab == 4)
             vaultClear();
@@ -174,10 +175,20 @@ void netRead() {
                    data == "not-ready" ? 93 : 94, nullptr, nullptr);
         if (op == 3 || op == 66)
             wifiFailed = code != 0;
+        if(op==70||op==71){
+            shellOperation=0;
+            if(code){lastServiceResult="failed: "+data;continue;}
+            offlineFiles=op==71;
+            aps.clear();
+            lastServiceResult=offlineFiles?"completed: offline":"completed: online";
+            if(!offlineFiles)netSend(2);
+            continue;
+        }
         if(shellOperation==op){
-            if((op==10||op==11||op==12) && !(data=="OK"||data.starts_with("OK\n")))code=1;
+            if((op>=10 && op<=14) && !(data=="OK"||data.starts_with("OK\n")))code=1;
             shellOperation=0;
             lastServiceResult=string(code?"failed: ":"completed: ")+(op==3||op==19||op==6 ? (code?data:"ok") : data.substr(0,16000));
+            if(op==66 && !code)netSend(1);
             if(op>=9 && op!=19){continue;}
         }
         if (op >= 20 && op <= 39) {
@@ -263,12 +274,15 @@ void netOpen(int tab) {
         return;
     }
     if (netFd>=0) {
-        if(netBusy && netBusy!=1 && netBusy!=2 && netBusy!=-1) return;
+        if(netBusy && netBusy!=1 && netBusy!=2 && netBusy!=-1){
+            if(backgroundSafe())go(Network);
+            return;
+        }
         netTab=tab;
         netOffset=0;
         go(Network);
         if(!netBusy && tab==3 && !remoteInfo.empty()) netSend(8);
-        if(!netBusy && tab==0 && aps.empty()) netSend(2);
+        if(!netBusy && tab==0 && aps.empty()) netSend(offlineFiles?70:2);
         if(!netBusy && tab==1 && assets.empty()) netSend(21);
         return;
     }

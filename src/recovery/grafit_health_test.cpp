@@ -22,6 +22,9 @@ int main() {
     assert(!detail::setupTime("Plasma Setup completed at 2026-02-31T19:14:49Z"));
     assert(!detail::setupTime("Plasma Setup completed at 2026-11-02T00:00:00Zx"));
     assert(detail::setupTime("Plasma Setup completed at 2026-11-02T00:00:00ZZ") == 1793577600);
+    assert(detail::channel("7.4.0-17-senemos-development") == "Dev");
+    assert(detail::channel("7.4.0-0-senemos-development").empty());
+    assert(detail::channel("7.4.0-17-senemos-development-old").empty());
     assert(detail::channel("7.4.0-dev") == "Dev");
     assert(detail::channel("7.3.10-senemos") == "Stable");
     assert(detail::channel("7.4.0-1-dev") == "Dev");

@@ -237,6 +237,9 @@ pub(super) fn correct_root(device: &str) -> bool {
             .all(|f| flags.split(',').any(|s| s == *f))
 }
 pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
+    start_mode(b, user, false)
+}
+pub(super) fn start_mode(b: &mut Backend, user: Option<&str>, offline: bool) -> i32 {
     let Some(dev) = b.device.clone() else {
         return 4;
     };
@@ -281,7 +284,9 @@ pub(super) fn start(b: &mut Backend, user: Option<&str>) -> i32 {
     b.network_active = user.is_some();
     let args = match user {
         Some(name) => vec![
-            if media {
+            if offline {
+                "--files-only"
+            } else if media {
                 "--network-usb"
             } else {
                 "--network-offline"

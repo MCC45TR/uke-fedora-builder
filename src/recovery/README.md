@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.2.1
+# Uke Linux Recovery 3.3.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -465,6 +465,12 @@ as the next argument in the non-echoing serial shell. Use `save` in place of
 `connect` to store a profile. In SSH use `--stdin` as the last argument
 and feed one line from a private source. Keep secrets out of shell history.
 Check `ukerec jobs` and `ukerec result` for asynchronous work.
+
+Use `ukerec files on` to start with networking disabled. `ukerec wifi on`
+enables networking in that session. `ukerec wifi off` disconnects SSH and
+keeps the file session alive. Use `ukerec services stop` when finished.
+Use `ukerec wifi profiles` to obtain profile UUIDs before changing DHCP,
+static addresses or saved connections. A profile change affects Fedora.
 
 The file manager has a separate channel while networking is running.
 `ukerec files ls home` operates on that account. Serial shell paths still

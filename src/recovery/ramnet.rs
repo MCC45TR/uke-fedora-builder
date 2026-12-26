@@ -120,6 +120,7 @@ fn devices() -> io::Result<()> {
     )
 }
 
+pub static OFFLINE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 pub static MEDIA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 fn view() -> io::Result<()> {
     for dir in [
@@ -331,6 +332,11 @@ fn services(socket: UnixStream, user: &str) -> io::Result<()> {
         running(&mut [&mut bus], until)?;
     }
     let mut wpa = command("/usr/bin/wpa_supplicant", &["-u", "-s"])?;
+    let offline = OFFLINE.load(std::sync::atomic::Ordering::Relaxed);
+    if offline {
+        // State is private to this service namespace. No automatic connection.
+        fs::write("/run/NetworkManager.state", "[main]\nNetworkingEnabled=false\n")?;
+    }
     let mut nm = command(
         "/usr/bin/NetworkManager",
         &[
@@ -346,6 +352,9 @@ fn services(socket: UnixStream, user: &str) -> io::Result<()> {
         running(&mut [&mut bus, &mut wpa, &mut nm], until)?;
     }
     running(&mut [&mut bus, &mut wpa, &mut nm], until)?;
+    if offline {
+        ensure(nmcli(&["-w","2","networking","off"],until)?)?;
+    }
     let result = crate::network::serve(socket, user);
     // Flush addresses and disassociate while both managers still run.
     // StateFile is in this private /run so Fedora's radio policy survives.

@@ -3,16 +3,45 @@
 // as the panel. There is no command interpreter in the privileged process.
 string lastServiceResult="idle";
 int shellOperation=0, pendingRotation=-1;
-bool serviceFiles=false;
+bool serviceFiles=false, offlineFiles=false;
+string fileResult="idle";
+void pollCopy(){
+    if(!serviceFiles || !b)return;
+    char reply[256]={};
+    int rc=files(b,9,"","",reply,sizeof(reply));
+    fileResult=rc?"error: file errno "+to_string(rc):string(reply);
+    if(rc || fileResult.starts_with("done")){
+        serviceFiles=false;
+        dirty=true;
+    }
+}
+bool backgroundSafe() const {
+    return netBusy==5 || netBusy==10 || netBusy==13 || netBusy==14 ||
+           (netBusy>=40 && netBusy<=46) || netBusy==50 || netBusy>=65;
+}
+string taskName() const {
+    switch(netBusy){
+    case -1:return "startup";
+    case 0:return "idle";
+    case 1:case 2:return "scan";
+    case 3:case 66:return "connect";
+    case 4:case 5:return "images";
+    case 6:case 7:case 8:case 17:case 18:case 19:return "ssh";
+    case 9:case 10:case 13:case 14:return "check";
+    case 11:case 12:return "dnf";
+    case 70:case 71:return "network";
+    default:return netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
+    }
+}
 string serviceStatus(){
     return "SERVICE       PRIORITY  STATE\n"
         "safety        critical  running\n"
         "display       high      "+to_string(p.rot*90)+" degrees\n"
         "serial        high      "+(serialLive?string("running"):string("off"))+
-        "\nwifi          normal    "+(netFd<0?"off":netBusy==-1?"starting":"running")+
+        "\nwifi          normal    "+(netFd<0||offlineFiles?"off":netBusy==-1?"starting":"running")+
         "\nssh           normal    "+(remoteInfo.empty()?"off":remoteInfo[0]=="1"?"password + keys":"keys")+
-        "\nfiles         normal    "+(serviceFiles?"transferring":b&&status(b,23)?"ready":"idle")+
-        "\nmaintenance   low       "+(netBusy?"operation "+to_string(netBusy):"idle");
+        "\nfiles         normal    "+((serviceFiles||page==Transfer)?"transferring":b&&status(b,23)?"ready":"idle")+
+        "\nmaintenance   low       "+taskName();
 }
 string dispatchService(const vector<string>& v){
     if(v.empty()||!b||page==LockedScreen||jobLocked)return "error: locked";
@@ -21,7 +50,15 @@ string dispatchService(const vector<string>& v){
     const auto sub=at(1);
     if(group=="ps"||group=="jobs"||group=="status")return serviceStatus();
     if(group=="result")return lastServiceResult;
-    if(group=="services")return serviceStatus();
+    if(group=="services" && (sub.empty()||sub=="status"))return serviceStatus();
+    if(group=="services" && sub=="stop" && v.size()==2){
+        if(netBusy||jobRunning()||serviceFiles||zipBusy)return "error: busy";
+        if(netFd>=0){endSession();go(Home);}
+        return "stopped";
+    }
+    if((group=="cpu" && sub=="status") || (v.size()==1 &&
+       (group=="log"||group=="power"||group=="mfetch"||group=="thermal"||group=="rotation")))
+        return usbQuery(14,group);
     if(group=="diag"){
         string s=usbQuery(14,sub.empty()?"diag":sub);
         return s=="!"?"error: unknown diagnostic":s;
@@ -48,16 +85,22 @@ string dispatchService(const vector<string>& v){
     if(group=="cpu" && (sub=="auto"||sub=="save")){
         return action(b,sub=="auto"?85:86,nullptr,nullptr)?"error: policy refused":"ok";
     }
-    if(group=="wifi"&&sub=="on"){
-        if(netFd>=0)return "already running";
-        if(jobRunning()||serviceFiles||action(b,103,nullptr,nullptr))return "error: close conflicting file operations or unlock";
+    const bool filesOnly=group=="files" && sub=="on";
+    if(filesOnly && guest())return "error: Fedora account required";
+    if(filesOnly && netFd>=0)return status(b,23)?"already running":"error: files unavailable";
+    if(netFd<0 && (filesOnly || (group=="wifi"&&sub=="on"))){
+        if(jobRunning()||serviceFiles||action(b,filesOnly?104:103,nullptr,nullptr))return "error: close conflicting file operations or unlock";
         netClear();netFd=status(b,8);
         if(netFd<0)return "error: startup failed";
         netTab=0;netBusy=-1;sessionLive=false;dirty=true;
-        lastServiceResult="starting";return "starting; use ukerec wifi list";
+        offlineFiles=filesOnly;
+        lastServiceResult="starting";
+        return filesOnly?"starting; use ukerec files status":"starting; use ukerec wifi list";
     }
-    if(group=="wifi"&&sub=="status")return netFd<0?"off":netBusy==-1?"starting":usbQuery(14,"network");
-    if(netFd<0)return "error: use ukerec wifi on first";
+    if(group=="wifi"&&sub=="status")return netFd<0||offlineFiles?"off":netBusy==-1?"starting":usbQuery(14,"network");
+    if(netFd<0)return "error: use ukerec files on or ukerec wifi on first";
+    if(offlineFiles && (group=="ssh" || (group=="wifi" && sub!="on" && sub!="off" && sub!="profiles")))
+        return "error: use ukerec wifi on first";
     if(group=="wifi"&&sub=="list"){
         string s;
         int i=0;
@@ -73,35 +116,44 @@ string dispatchService(const vector<string>& v){
             int rc=files(b,op,a.c_str(),d.c_str(),out.data(),out.size());
             return rc?"error: file errno "+to_string(rc):out[0]?string(out.data()):string("ok");
         };
-        if(sub=="status"||sub=="cancel"){
+        if(sub=="free" && v.size()<=3)return call(8,v.size()==3?v[2]:"home");
+        if((sub=="status"||sub=="cancel") && v.size()==2){
+            if(!serviceFiles)return fileResult;
             auto s=call(sub=="cancel"?10:9);
             if(s.starts_with("done")||s.starts_with("error:"))serviceFiles=false;
             return s;
         }
+        if(sub!="ls" && (serviceFiles || (netBusy>=9 && netBusy<=64 && netBusy!=19)))return "error: files busy";
         if(sub=="ls")return call(0,v.size()>2?v[2]:"home");
         if(sub=="mkdir"&&v.size()==3)return call(4,v[2]);
-        if((sub=="cp"||sub=="mv")&&v.size()==4){
+        if((sub=="cp"||sub=="mv"||sub=="chmod")&&v.size()==4){
             auto split=v[2].rfind('/');
             if(split==string::npos)return "error: expected home/path";
             auto listed=call(0,v[2].substr(0,split));
             if(listed.starts_with("error:"))return listed;
-            auto result=call(sub=="cp"?1:2,v[2],v[3]);
-            serviceFiles|=sub=="cp"&&result=="ok";return result;
+            auto result=call(sub=="cp"?1:sub=="mv"?2:5,v[2],v[3]);
+            if(sub=="cp"&&result=="ok"){serviceFiles=true;fileResult="queued";}
+            return result;
         }
         return "error: file command";
     }
-    if(netBusy||jobRunning()||zipBusy)return "error: busy; use ukerec jobs";
+    if(netBusy||fsState==2||zipBusy)return "error: busy; use ukerec jobs";
     auto queue=[&](int op,const string &arg=string())->string{
-        if(arg.size()>512|| (guest() && !(op==2||op==3||op==6||op==7||op==19)))return "error: unavailable";
+        if(arg.size()>512|| (guest() && !(op==2||op==3||op==6||op==7||op==19||op==70||op==71)))return "error: unavailable";
         netSend(op,arg);
         if(netBusy!=op)return "error: unavailable";
         shellOperation=op;lastServiceResult="running";return "queued; use ukerec result";
     };
     if(group=="wifi"){
-        if(sub=="off"){
-            if(serviceFiles)return "error: check ukerec files status";
-            endSession();go(Home);return "stopped";
-        }
+        if(sub=="on")return offlineFiles?queue(70):"already running";
+        if(sub=="off"&&v.size()==2)return offlineFiles?"already off":queue(71);
+        if(sub=="profiles" && v.size()==2)return queue(65);
+        if((sub=="hidden"||sub=="hidden-save") && v.size()==4 && !v[2].empty() && v[2].size()<=32)
+            return queue(66,string(sub=="hidden"?"0":"1")+(v[2].size()<10?"0":"")+to_string(v[2].size())+v[2]+v[3]);
+        if((sub=="dhcp"||sub=="forget") && v.size()==4 && v[3]=="CONFIRM" && v[2].size()==36)
+            return queue(sub=="dhcp"?68:67,v[2]);
+        if(sub=="static"&&v.size()==7&&v[6]=="CONFIRM"&&v[2].size()==36)
+            return queue(69,v[2]+"|"+v[3]+"|"+v[4]+"|"+v[5]);
         if(sub=="scan")return queue(2);
         if((sub=="connect"||sub=="save")&&(v.size()==3||v.size()==4)){
             if(guest()&&sub=="save")return "error: temporary account";
@@ -115,11 +167,15 @@ string dispatchService(const vector<string>& v){
         if(sub=="keys")return queue(6);
         if(sub=="password"&&((guest()&&at(2).size()>=12)||(!guest()&&v.size()==2)))return queue(19,at(2));
     }
-    if(serviceFiles)return "error: check ukerec files status";
+    if(serviceFiles||page==Transfer)return "error: check ukerec files status";
+    if(group=="check"&&sub=="packages")return queue(14);
+    if(group=="check"&&sub=="system")return queue(13);
     if(group=="backup"){
         if(sub=="status")return queue(40);
         if(sub=="list")return queue(45);
         if(sub=="snapshots")return queue(50);
+        if(sub=="snapshot"&&v.size()==3&&v[2]=="CONFIRM")return queue(51);
+        if(sub=="clone"&&v.size()==4&&v[3]=="CONFIRM")return queue(52,v[2]);
         if((sub=="usb"||sub=="full"||sub=="incremental")&&v.size()==3)return queue(sub=="incremental"?42:41,"|"+v[2]);
         if(sub=="remote"&&v.size()==4)return queue(43,v[2]+"|"+v[3]);
     }
@@ -131,7 +187,7 @@ string dispatchService(const vector<string>& v){
     if(group=="update"){
         if(sub=="status")return queue(9);
         if(sub=="check")return queue(10);
-        if((sub=="repair"||sub=="apply")&&at(2)=="CONFIRM")return queue(sub=="repair"?12:11);
+        if((sub=="repair"||sub=="apply")&&v.size()==3&&at(2)=="CONFIRM")return queue(sub=="repair"?12:11);
     }
     return "error: ukerec help";
 }

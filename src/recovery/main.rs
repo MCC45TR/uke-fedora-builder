@@ -125,7 +125,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.2.1";
+const VERSION: &str = "3.3.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -675,15 +675,15 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
-    if id==103 {
+    if matches!(id,103|104) {
         if std::process::id()!=1 || b.sharing || b.network_active || b.repair_active || b.fs_job.is_some() || b.provision_media || b.layout_frozen {return 9}
         let Some(uid)=usb::owner(b) else{return 9};
         b.touched=true;
-        if b.standalone(){return repair::guest(b)}
+        if b.standalone(){return if id==103 {repair::guest(b)} else {9}}
         let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 9};
         if b.file_rw || b.file_usb {return 4}
         b.media_requested=true;
-        return repair::start(b,Some(&user))
+        return repair::start_mode(b,Some(&user),id==104)
     }
     if id==102 {
         let Some(link)=b.network_files.as_mut() else {return 4};
@@ -1215,12 +1215,13 @@ fn main() {
         Some("--ram-network") if args.len()==2 && unsafe{getppid()}==1=>{
             if repair::guest_broker().is_err(){std::process::exit(1)}
         }
-        Some("--network-offline" | "--network-usb")
+        Some("--network-offline" | "--network-usb" | "--files-only")
             if args.len() == 4 && unsafe { getppid() } == 1 =>
         {
             unsafe {
                 prctl(4, 0usize, 0usize, 0usize, 0usize);
             }
+            ramnet::OFFLINE.store(args[1] == "--files-only", std::sync::atomic::Ordering::Relaxed);
             ramnet::MEDIA.store(
                 args[1] == "--network-usb",
                 std::sync::atomic::Ordering::Relaxed,

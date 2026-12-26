@@ -248,10 +248,10 @@ void foot() {
                   page == Planner ? L("Bağımsız Recovery", "Standalone Recovery")
                   : (serialLive || netFd>=0)
                       ? string(serialLive ? "USB ACM" : "") + (serialLive && netFd>=0 ? " · " : "") +
-                        (netFd>=0 ? L("Ağ açık","Network active") : "") + (remoteInfo.empty() ? "" : " · SSH")
+                        (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.2.1",
+                      : "Uke Recovery   ·   3.3.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

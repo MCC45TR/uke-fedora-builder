@@ -35,7 +35,7 @@ out=$(realpath -e -- "$3")
 [[ ! -L $4 ]] || die "pair directory is a symlink"
 pair=$(realpath -m -- "$4")
 abi=$(<"$out/include/config/kernel.release")
-[[ $abi =~ ^[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*-unstable$ ]] || die "production ABI required"
+[[ $abi =~ ^[0-9]+\.[0-9]+\.[0-9]+-[1-9][0-9]*-(unstable|senemos-development)$ ]] || die "production ABI required"
 modules=$out/boot-modules/lib/modules/$abi
 certificate=$out/certs/signing_key.x509
 for option in CMDLINE_FORCE INITRAMFS_FORCE MODULE_SIG_FORCE CRYPTO_LIB_SHA256 RD_ZSTD; do

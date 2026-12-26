@@ -372,7 +372,7 @@ struct UI {
             return;
         }
         showingAuth = false;
-        if (netFd >= 0 && !jobRunning()) {
+        if (netFd >= 0 && (!jobRunning() || ((backgroundSafe() || serviceFiles) && page!=Transfer))) {
             if (page == WifiKey) wipe();
             go(Home);
             return;
@@ -399,7 +399,7 @@ struct UI {
     }
     bool jobLocked = false, backlightOff = false;
     bool jobRunning() const {
-        return page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
+        return serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
     }
     void sleepPanel(bool off) {
         if (off == backlightOff || getpid() != 1)
@@ -478,6 +478,10 @@ struct UI {
     void begin(int op, Page next) {
         if (guest() && op!=Online && op!=Decrypt){
             notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
+            return;
+        }
+        if(netFd>=0 && (serviceFiles|| (netBusy>=40 && netBusy<=59)) && op==FileAuth && (next==Manager||next==Backup)){
+            notice(L("Dosyalar kullanılıyor.","File operation in progress."),Home);
             return;
         }
         if (netFd>=0 && op==FileAuth && (next==Manager || next==Backup || next==Diagnostics) &&
@@ -715,7 +719,10 @@ struct UI {
             statusPress(id);
             return;
         }
-        if (netBusy >= 10 || fsState == 2)
+        if ((netBusy>=10 && !backgroundSafe()) || fsState == 2)
+            return;
+        if ((serviceFiles || backgroundSafe()) &&
+            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart))
             return;
         dirty = true;
         if (page == LockedScreen)
@@ -795,7 +802,7 @@ struct UI {
             if(id!=730 && key.starts_with("ssh-ed25519 ")) netSend(id==731?17:18,key);
             return;
         }
-        if (id==637 && page==Network && touchPress && !netBusy) {
+        if (id==637 && !serviceFiles && page==Network && touchPress && !netBusy) {
             endSession();
             go(Usb);
             return;
@@ -1325,6 +1332,7 @@ static int run(UI &ui) {
             jobTick = now + milliseconds(500);
         }
         if (now >= refresh) {
+            ui.pollCopy();
             if(ui.serialLive) ui.checkSerial();
             if (ui.page == Usb || ui.page == Sharing || (ui.jobLocked && !ui.backlightOff))
                 ui.dirty = true;

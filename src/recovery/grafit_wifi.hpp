@@ -20,7 +20,7 @@ bool wifiBack() {
     return true;
 }
 void wifiReply(int op, int code, const string &data) {
-    remoteInfo.clear();
+    if(op!=65)remoteInfo.clear();
     if (code) {
         netMessage = L("İşlem başarısız. Alanları kontrol edin.", "Failed. Check your entries.");
         return;

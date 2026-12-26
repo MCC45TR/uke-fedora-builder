@@ -15,12 +15,18 @@ pub const HELP:&str = "ukerec status | ps | jobs | result | version
 ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
 ukerec ssh status | password [guest-passphrase] | keys | off
 ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3
-ukerec cpu auto|save | files ls [home/path] | files mkdir home/path
+ukerec services stop | files on | files free [home|usb] | files chmod home/path MODE
+ukerec wifi profiles | hidden SSID PSK | hidden-save SSID PSK
+ukerec wifi dhcp UUID CONFIRM | static UUID IP/PREFIX GATEWAY DNS CONFIRM | forget UUID CONFIRM
+ukerec cpu status|auto|save | files ls [home/path] | files mkdir home/path
 ukerec files cp|mv home/source home/destination | files status|cancel
 ukerec backup status|list|snapshots | backup usb|full|incremental PASSPHRASE | backup remote USER@HOST PASSPHRASE
 ukerec update status|check|apply CONFIRM|repair CONFIRM | images list|download ID
 ukerec diag [wifi|power|cpu|usb|log|rotation|network|memory|mounts|thermal|storage|services]
-Start Wi-Fi services before files, backup and updates. Use result after queued work.
+ukerec backup snapshot CONFIRM | backup clone ID CONFIRM | check packages|system
+ukerec log | ukerec mfetch | ukerec power | ukerec rotation | ukerec thermal
+Start offline with files on or use wifi on. wifi off keeps files active.
+Use result after queued work. services stop closes Wi-Fi, SSH and files.
 Via SSH use --stdin instead of a secret (read one line from stdin).";
 fn invalid() -> io::Error {
     io::ErrorKind::InvalidInput.into()
@@ -100,7 +106,7 @@ pub fn request(a: &[&str]) -> io::Result<String> {
     if a.is_empty() || matches!(a, ["help" | "-h" | "--help"]) {
         return Ok(HELP.into());
     }
-    if a == ["version"] {
+    if a == ["version"] || a == ["--version"] {
         return Ok(crate::VERSION.into());
     }
     if a.iter().any(|s| s.chars().any(char::is_control)) {
@@ -138,8 +144,10 @@ pub fn cli(mut a: Vec<String>) -> io::Result<()> {
         *a.last_mut().unwrap() = line;
     }
     let msg = request(&a.iter().map(String::as_str).collect::<Vec<_>>())?;
-    println!("{msg}");
-    Ok(())
+    match writeln!(io::stdout().lock(), "{msg}") {
+        Err(e) if e.kind() == io::ErrorKind::BrokenPipe => Ok(()),
+        result => result,
+    }
 }
 #[test]
 fn control_frames_and_identity() {

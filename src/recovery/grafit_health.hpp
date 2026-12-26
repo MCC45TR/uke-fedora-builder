@@ -330,9 +330,14 @@ inline string channel(string_view text, ReleaseOrder *order = nullptr) {
             *order = {0, *minor, *patch, 0};
         return "Stable";
     }
-    const bool dev = text.ends_with("-unstable") || text.ends_with("-dev");
-    if (dev)
-        text.remove_suffix(text.ends_with("-dev") ? 4 : 9);
+    bool dev = false;
+    for (string_view suffix : {"-senemos-development", "-unstable", "-dev"}) {
+        if (text.ends_with(suffix)) {
+            text.remove_suffix(suffix.size());
+            dev = true;
+            break;
+        }
+    }
     const auto revision = part(text).value_or(0);
     if (!revision)
         return {};
