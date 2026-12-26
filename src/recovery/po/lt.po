@@ -1,0 +1,267 @@
+# Uke Recovery, lt. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: lt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Apie"
+
+msgid "Actions"
+msgstr "Veiksmai"
+
+msgid "Add"
+msgstr "Pridėti"
+
+msgid "Advanced"
+msgstr "Išplėstiniai"
+
+msgid "Archives"
+msgstr "Archyvai"
+
+msgid "Authentication"
+msgstr "Tapatybės nustatymas"
+
+msgid "Back"
+msgstr "Atgal"
+
+msgid "Backup"
+msgstr "Atsarginė kopija"
+
+msgid "Battery"
+msgstr "Akumuliatorius"
+
+msgid "Brightness"
+msgstr "Ryškumas"
+
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+msgid "Close"
+msgstr "Užverti"
+
+msgid "Confirm"
+msgstr "Patvirtinti"
+
+msgid "Connect"
+msgstr "Prisijungti"
+
+msgid "Connected"
+msgstr "Prisijungta"
+
+msgid "Connections"
+msgstr "Ryšiai"
+
+msgid "Continue"
+msgstr "Tęsti"
+
+msgid "Copy"
+msgstr "Kopijuoti"
+
+msgid "Create"
+msgstr "Sukurti"
+
+msgid "Delete"
+msgstr "Ištrinti"
+
+msgid "Details"
+msgstr "Išsamiau"
+
+msgid "Device"
+msgstr "Įrenginys"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Disabled"
+msgstr "Išjungta"
+
+msgid "Disconnect"
+msgstr "Atsijungti"
+
+msgid "Disk"
+msgstr "Diskas"
+
+msgid "Done"
+msgstr "Atlikta"
+
+msgid "Edit"
+msgstr "Taisyti"
+
+msgid "Enabled"
+msgstr "Įjungtas"
+
+msgid "Encryption"
+msgstr "Šifravimas"
+
+msgid "Extract"
+msgstr "Išpakuoti"
+
+msgid "File system"
+msgstr "Failų sistema"
+
+msgid "Files"
+msgstr "Failai"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "Help"
+msgstr "Pagalba"
+
+msgid "Hide"
+msgstr "Slėpti"
+
+msgid "History"
+msgstr "Istorija"
+
+msgid "Home folder"
+msgstr "Namų aplankas"
+
+msgid "Information"
+msgstr "Informacija"
+
+msgid "Kernel"
+msgstr "Branduolys"
+
+msgid "Language"
+msgstr "Kalba"
+
+msgid "Language name"
+msgstr "Lietuvių"
+
+msgid "Lock"
+msgstr "Užrakinti"
+
+msgid "Mount"
+msgstr "Prijungti"
+
+msgid "Mouse"
+msgstr "Pelė"
+
+msgid "Move"
+msgstr "Perkelti"
+
+msgid "Network"
+msgstr "Tinklas"
+
+msgid "New folder"
+msgstr "Naujas aplankas"
+
+msgid "Next"
+msgstr "Kitas"
+
+msgid "OK"
+msgstr "Gerai"
+
+msgid "Off"
+msgstr "Išjungta"
+
+msgid "Offline"
+msgstr "Atjungtas"
+
+msgid "On"
+msgstr "Įjungta"
+
+msgid "Open"
+msgstr "Atverti"
+
+msgid "Owner"
+msgstr "Savininkas"
+
+msgid "Password"
+msgstr "Slaptažodis"
+
+msgid "Paste"
+msgstr "Įdėti"
+
+msgid "Permissions"
+msgstr "Leidimai"
+
+msgid "Preview"
+msgstr "Peržiūra"
+
+msgid "Previous"
+msgstr "Ankstesnis"
+
+msgid "Privacy"
+msgstr "Privatumas"
+
+msgid "Properties"
+msgstr "Savybės"
+
+msgid "Refresh"
+msgstr "Įkelti iš naujo"
+
+msgid "Remove"
+msgstr "Šalinti"
+
+msgid "Rename"
+msgstr "Pervadinti"
+
+msgid "Repair"
+msgstr "Taisymas"
+
+msgid "Reset"
+msgstr "Atstatyti"
+
+msgid "Restart"
+msgstr "Paleisti iš naujo"
+
+msgid "Restore"
+msgstr "Atkurti"
+
+msgid "Save"
+msgstr "Įrašyti"
+
+msgid "Search"
+msgstr "Ieškoti"
+
+msgid "Select"
+msgstr "Pasirinkti"
+
+msgid "Session"
+msgstr "Seansas"
+
+msgid "Settings"
+msgstr "Nuostatos"
+
+msgid "Show"
+msgstr "Rodyti"
+
+msgid "Size"
+msgstr "Dydis"
+
+msgid "Sorting"
+msgstr "Rikiavimas"
+
+msgid "Start"
+msgstr "Paleisti"
+
+msgid "Status"
+msgstr "Būsena"
+
+msgid "Stop"
+msgstr "Stabdyti"
+
+msgid "System and disk"
+msgstr "Sistema ir diskas"
+
+msgid "System health"
+msgstr "Sistemos būklė"
+
+msgid "Terminal"
+msgstr "Terminalas"
+
+msgid "Unknown"
+msgstr "Nežinoma"
+
+msgid "Unlock"
+msgstr "Atrakinti"
+
+msgid "Unmount"
+msgstr "Atjungti"
+
+msgid "Update"
+msgstr "Atnaujinti"
+
+msgid "Warning"
+msgstr "Dėmesio"

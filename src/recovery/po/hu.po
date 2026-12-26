@@ -1,0 +1,267 @@
+# Uke Recovery, hu. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Névjegy"
+
+msgid "Actions"
+msgstr "Műveletek"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Advanced"
+msgstr "Speciális"
+
+msgid "Archives"
+msgstr "Archívumok"
+
+msgid "Authentication"
+msgstr "Hitelesítés"
+
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Backup"
+msgstr "Biztonsági mentés"
+
+msgid "Battery"
+msgstr "Akkumulátor"
+
+msgid "Brightness"
+msgstr "Fényerő"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "Confirm"
+msgstr "Megerősít"
+
+msgid "Connect"
+msgstr "Kapcsolódás"
+
+msgid "Connected"
+msgstr "Kapcsolódva"
+
+msgid "Connections"
+msgstr "Kapcsolatok"
+
+msgid "Continue"
+msgstr "Folytatás"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Create"
+msgstr "Létrehozás"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Details"
+msgstr "Részletek"
+
+msgid "Device"
+msgstr "Eszköz"
+
+msgid "Diagnostics"
+msgstr "Diagnosztika"
+
+msgid "Disabled"
+msgstr "Letiltva"
+
+msgid "Disconnect"
+msgstr "Kapcsolat bontása"
+
+msgid "Disk"
+msgstr "Lemez"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Enabled"
+msgstr "Bekapcsolva"
+
+msgid "Encryption"
+msgstr "Titkosítás"
+
+msgid "Extract"
+msgstr "Kibontás"
+
+msgid "File system"
+msgstr "Fájlrendszer"
+
+msgid "Files"
+msgstr "Fájlok"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Help"
+msgstr "Súgó"
+
+msgid "Hide"
+msgstr "Elrejtés"
+
+msgid "History"
+msgstr "Előzmények"
+
+msgid "Home folder"
+msgstr "Saját mappa"
+
+msgid "Information"
+msgstr "Információ"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Nyelv"
+
+msgid "Language name"
+msgstr "Magyar"
+
+msgid "Lock"
+msgstr "Zárolás"
+
+msgid "Mount"
+msgstr "Csatlakoztatás"
+
+msgid "Mouse"
+msgstr "Egér"
+
+msgid "Move"
+msgstr "Mozgatás"
+
+msgid "Network"
+msgstr "Hálózat"
+
+msgid "New folder"
+msgstr "Új mappa"
+
+msgid "Next"
+msgstr "Tovább"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Ki"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "On"
+msgstr "Be"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Owner"
+msgstr "Tulajdonos"
+
+msgid "Password"
+msgstr "Jelszó"
+
+msgid "Paste"
+msgstr "Beillesztés"
+
+msgid "Permissions"
+msgstr "Jogosultságok"
+
+msgid "Preview"
+msgstr "Előnézet"
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Privacy"
+msgstr "Adatvédelem"
+
+msgid "Properties"
+msgstr "Tulajdonságok"
+
+msgid "Refresh"
+msgstr "Frissítés"
+
+msgid "Remove"
+msgstr "Eltávolítás"
+
+msgid "Rename"
+msgstr "Átnevezés"
+
+msgid "Repair"
+msgstr "Javítás"
+
+msgid "Reset"
+msgstr "Visszaállítás"
+
+msgid "Restart"
+msgstr "Újraindítás"
+
+msgid "Restore"
+msgstr "Visszaállítás"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Select"
+msgstr "Kiválasztás"
+
+msgid "Session"
+msgstr "Munkamenet"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Show"
+msgstr "Megjelenítés"
+
+msgid "Size"
+msgstr "Méret"
+
+msgid "Sorting"
+msgstr "Rendezés"
+
+msgid "Start"
+msgstr "Indítás"
+
+msgid "Status"
+msgstr "Állapot"
+
+msgid "Stop"
+msgstr "Leállítás"
+
+msgid "System and disk"
+msgstr "Rendszer és lemez"
+
+msgid "System health"
+msgstr "Rendszerállapot"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
+msgid "Unlock"
+msgstr "Feloldás"
+
+msgid "Unmount"
+msgstr "Leválasztás"
+
+msgid "Update"
+msgstr "Frissítés"
+
+msgid "Warning"
+msgstr "Figyelmeztetés"

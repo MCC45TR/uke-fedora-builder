@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: MIT
+#include "grafit_repair.hpp"
 int careStatus = 0, fsState = 0;
 string careResult;
 void careClear() {
+    clearCheck();checkGroup=-1;
     careStatus = 0;
     careResult.clear();
 }
 bool careBack() {
+    if(page==Network&&netTab==5&&checkGroup>=0){
+        if(!netBusy){if(checkItem<0)checkGroup=-1;clearCheck();}
+        return true;
+    }
     if (page == Network && netTab == 5 && careStatus) {
         careClear();
         return true;
@@ -60,6 +66,7 @@ void careDraw() {
         label(band(35, 20), L("Sistem denetleniyor…", "Checking system…"), 25, fg, 1);
         return;
     }
+    if(checkGroup>=0){checkDraw();return;}
     if (careStatus) {
         card(band(15, 19), 0,
              careStatus == 1   ? L("Doğrulandı", "Verified")
@@ -85,12 +92,14 @@ void careDraw() {
             chip(half(1), 684, L("Geri yükle", "Restore"), true);
         return;
     }
-    card(band(15, 25), 680, L("Otomatik tanılama", "Automatic diagnosis"),
+    card(band(15, 18),3150,L("Fedora onarım merkezi","Fedora repair center"),
+         L("18 denetim · Önce raporu inceleyin","18 checks · Review the report first"),artwork::wizard,true);
+    card(band(36, 18), 680, L("Otomatik tanılama", "Automatic diagnosis"),
          L("Bağımlılıklar ve temel dosyalar", "Dependencies and core files"), artwork::diagnose,
          true);
-    card(band(43, 25), 681, L("Dosya bütünlüğü", "File integrity"),
+    card(band(57, 18), 681, L("Dosya bütünlüğü", "File integrity"),
          "RPM · bash, coreutils, rpm, dnf5", artwork::integrity);
-    card(band(71, 25), 682, L("Çekirdek kurtarma", "Kernel recovery"),
+    card(band(78, 18), 682, L("Çekirdek kurtarma", "Kernel recovery"),
          "linux.img · vmlinuz · SHA-256", artwork::kernelRescue);
 }
 void fsDraw() {

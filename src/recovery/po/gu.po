@@ -1,0 +1,45 @@
+# Uke Recovery, gu. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: gu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "પાછળ"
+
+msgid "Backup"
+msgstr "બેકઅપ"
+
+msgid "Cancel"
+msgstr "રદ કરો"
+
+msgid "Connections"
+msgstr "જોડાણો"
+
+msgid "Diagnostics"
+msgstr "નિદાન"
+
+msgid "Files"
+msgstr "ફાઇલો"
+
+msgid "Language name"
+msgstr "ગુજરાતી"
+
+msgid "Lock"
+msgstr "તાળુ મારો"
+
+msgid "Repair"
+msgstr "સમારકામ"
+
+msgid "Restart"
+msgstr "ફરી શરુ કરો"
+
+msgid "Settings"
+msgstr "ગોઠવણીઓ"
+
+msgid "System and disk"
+msgstr "સિસ્ટમ અને ડિસ્ક"
+
+msgid "System health"
+msgstr "સિસ્ટમની સ્થિતિ"
+
+msgid "Terminal"
+msgstr "ટર્મિનલ"

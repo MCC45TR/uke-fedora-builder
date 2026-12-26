@@ -1,0 +1,48 @@
+# Uke Recovery, th. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: th\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "ย้อนกลับ"
+
+msgid "Backup"
+msgstr "สำรองข้อมูล"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Connections"
+msgstr "การเชื่อมต่อ"
+
+msgid "Diagnostics"
+msgstr "การวินิจฉัย"
+
+msgid "Files"
+msgstr "ไฟล์"
+
+msgid "Language"
+msgstr "ภาษา"
+
+msgid "Language name"
+msgstr "ภาษาไทย"
+
+msgid "Lock"
+msgstr "ล็อค"
+
+msgid "Repair"
+msgstr "ซ่อมแซม"
+
+msgid "Restart"
+msgstr "เริ่มใหม่"
+
+msgid "Settings"
+msgstr "ตั้งค่า"
+
+msgid "System and disk"
+msgstr "ระบบและดิสก์"
+
+msgid "System health"
+msgstr "สถานะระบบ"
+
+msgid "Terminal"
+msgstr "เทอร์มินัล"

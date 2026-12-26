@@ -1,0 +1,42 @@
+# Uke Recovery, fa. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "پس‌سو‌"
+
+msgid "Backup"
+msgstr "پشتیبان‌گیری"
+
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Connections"
+msgstr "اتصال‌ها"
+
+msgid "Diagnostics"
+msgstr "عیب‌یابی"
+
+msgid "Files"
+msgstr "پرونده‌ها"
+
+msgid "Language name"
+msgstr "فارسی"
+
+msgid "Repair"
+msgstr "تعمیر"
+
+msgid "Restart"
+msgstr "بازآغازی"
+
+msgid "Settings"
+msgstr "تنظیمات‌"
+
+msgid "System and disk"
+msgstr "سیستم و دیسک"
+
+msgid "System health"
+msgstr "سلامت سیستم"
+
+msgid "Terminal"
+msgstr "پایانه"

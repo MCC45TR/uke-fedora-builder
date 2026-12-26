@@ -1,0 +1,48 @@
+# Uke Recovery, mr. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: mr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "मागे"
+
+msgid "Backup"
+msgstr "बॅकअप"
+
+msgid "Cancel"
+msgstr "रद्द करा"
+
+msgid "Connections"
+msgstr "जोडण्या"
+
+msgid "Diagnostics"
+msgstr "निदान"
+
+msgid "Files"
+msgstr "फायली"
+
+msgid "Language name"
+msgstr "मराठी"
+
+msgid "Lock"
+msgstr "कुलूपबंद करा"
+
+msgid "Repair"
+msgstr "दुरुस्ती"
+
+msgid "Restart"
+msgstr "पुन्हा सुरु करा"
+
+msgid "Settings"
+msgstr "संयोजना"
+
+msgid "System and disk"
+msgstr "प्रणाली आणि डिस्क"
+
+msgid "System health"
+msgstr "प्रणालीची स्थिती"
+
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+msgid "Unlock"
+msgstr "कुलूप काढून टाका"

@@ -1,0 +1,159 @@
+# Uke Recovery, wa. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: wa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Radjouter"
+
+msgid "Advanced"
+msgstr "Sipepieus"
+
+msgid "Back"
+msgstr "En erî"
+
+msgid "Backup"
+msgstr "Copeye di såvrité"
+
+msgid "Battery"
+msgstr "Batreye"
+
+msgid "Cancel"
+msgstr "Rinoncî"
+
+msgid "Close"
+msgstr "Clôre"
+
+msgid "Connections"
+msgstr "Raloyaedjes"
+
+msgid "Continue"
+msgstr "Continouwer"
+
+msgid "Copy"
+msgstr "Copyî"
+
+msgid "Delete"
+msgstr "Disfacer"
+
+msgid "Details"
+msgstr "Detays"
+
+msgid "Device"
+msgstr "Éndjin"
+
+msgid "Diagnostics"
+msgstr "Diagnostike"
+
+msgid "Disabled"
+msgstr "Essocté"
+
+msgid "Edit"
+msgstr "Candjî"
+
+msgid "Encryption"
+msgstr "Ecriptaedje"
+
+msgid "File system"
+msgstr "Sistinme di fitchî"
+
+msgid "Files"
+msgstr "Fitchîs"
+
+msgid "Help"
+msgstr "Aidance"
+
+msgid "Home folder"
+msgstr "Ridant måjhon"
+
+msgid "Information"
+msgstr "Infôrmåcion"
+
+msgid "Kernel"
+msgstr "Nawea"
+
+msgid "Language name"
+msgstr "Walon"
+
+msgid "Lock"
+msgstr "Eclawer"
+
+msgid "Move"
+msgstr "Bodjî"
+
+msgid "Off"
+msgstr "Dismetou"
+
+msgid "Open"
+msgstr "Drovi"
+
+msgid "Owner"
+msgstr "Prôpietaire"
+
+msgid "Paste"
+msgstr "Aclaper"
+
+msgid "Permissions"
+msgstr "Droets"
+
+msgid "Preview"
+msgstr "Prévoeyaedje"
+
+msgid "Properties"
+msgstr "Prôpietés"
+
+msgid "Refresh"
+msgstr "Rafrister"
+
+msgid "Remove"
+msgstr "Oister"
+
+msgid "Rename"
+msgstr "Rilomer"
+
+msgid "Repair"
+msgstr "Remantchaedje"
+
+msgid "Reset"
+msgstr "Rimete a zero"
+
+msgid "Restart"
+msgstr "Renonder"
+
+msgid "Save"
+msgstr "Schaper"
+
+msgid "Search"
+msgstr "Cweri"
+
+msgid "Select"
+msgstr "Tchoezi"
+
+msgid "Settings"
+msgstr "Apontiaedjes"
+
+msgid "Size"
+msgstr "Grandeu"
+
+msgid "Sorting"
+msgstr "Relére"
+
+msgid "Stop"
+msgstr "Arester"
+
+msgid "System and disk"
+msgstr "Sistinme et deure plake"
+
+msgid "System health"
+msgstr "Estat do sistinme"
+
+msgid "Terminal"
+msgstr "Terminå"
+
+msgid "Unknown"
+msgstr "Nén cnoxhou"
+
+msgid "Unlock"
+msgstr "Dizeclawer"
+
+msgid "Warning"
+msgstr "Adviertixhmint"

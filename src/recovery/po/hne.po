@@ -1,0 +1,39 @@
+# Uke Recovery, hne. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hne\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "पीछू"
+
+msgid "Backup"
+msgstr "बैकअप"
+
+msgid "Cancel"
+msgstr "खारिज"
+
+msgid "Connections"
+msgstr "कनेक्शन"
+
+msgid "Diagnostics"
+msgstr "निदान"
+
+msgid "Files"
+msgstr "फाइल मन"
+
+msgid "Language name"
+msgstr "छत्तीसगढ़ी"
+
+msgid "Repair"
+msgstr "मरम्मत"
+
+msgid "Settings"
+msgstr "सेटिंग"
+
+msgid "System and disk"
+msgstr "सिस्टम अउ डिस्क"
+
+msgid "System health"
+msgstr "सिस्टम के हालत"
+
+msgid "Terminal"
+msgstr "टर्मिनल"

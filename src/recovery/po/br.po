@@ -1,0 +1,132 @@
+# Uke Recovery, br. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: br\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Ouzhpennañ"
+
+msgid "Back"
+msgstr "War-gil"
+
+msgid "Backup"
+msgstr "Gwarediñ"
+
+msgid "Close"
+msgstr "Serriñ"
+
+msgid "Connections"
+msgstr "Kennaskoù"
+
+msgid "Continue"
+msgstr "Kenderc'hel"
+
+msgid "Copy"
+msgstr "Eilañ"
+
+msgid "Delete"
+msgstr "Distruj"
+
+msgid "Details"
+msgstr "Munudoù"
+
+msgid "Device"
+msgstr "Trobarzhell"
+
+msgid "Diagnostics"
+msgstr "Dezarn"
+
+msgid "Disabled"
+msgstr "Marv"
+
+msgid "Edit"
+msgstr "Aozañ"
+
+msgid "File system"
+msgstr "Reizhiad restroù"
+
+msgid "Files"
+msgstr "Restroù"
+
+msgid "Help"
+msgstr "Skoazell"
+
+msgid "Home folder"
+msgstr "Renkell ar gêr"
+
+msgid "Information"
+msgstr "Titouroù"
+
+msgid "Kernel"
+msgstr "Kalon"
+
+msgid "Language name"
+msgstr "Brezhoneg"
+
+msgid "Move"
+msgstr "Fiñval"
+
+msgid "New folder"
+msgstr "Renkell nevez"
+
+msgid "Off"
+msgstr "Ebet"
+
+msgid "Open"
+msgstr "Digeriñ"
+
+msgid "Owner"
+msgstr "Perc'henn"
+
+msgid "Paste"
+msgstr "Pegañ"
+
+msgid "Permissions"
+msgstr "Aotreoù"
+
+msgid "Properties"
+msgstr "Perzhioù"
+
+msgid "Refresh"
+msgstr "Adtresañ"
+
+msgid "Remove"
+msgstr "Lemel"
+
+msgid "Rename"
+msgstr "Adenvel"
+
+msgid "Repair"
+msgstr "Dresañ"
+
+msgid "Reset"
+msgstr "Adkorañ"
+
+msgid "Save"
+msgstr "Enrollañ"
+
+msgid "Search"
+msgstr "Klask"
+
+msgid "Settings"
+msgstr "Kefluniadur"
+
+msgid "Size"
+msgstr "Ment"
+
+msgid "Sorting"
+msgstr "Emaon o rummañ"
+
+msgid "Stop"
+msgstr "Paouez"
+
+msgid "System and disk"
+msgstr "Reizhiad ha kantenn"
+
+msgid "System health"
+msgstr "Stad ar reizhiad"
+
+msgid "Unknown"
+msgstr "Dianav"
+
+msgid "Warning"
+msgstr "Diwallit"

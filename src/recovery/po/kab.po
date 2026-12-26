@@ -1,0 +1,135 @@
+# Uke Recovery, kab. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: kab\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Ɣef"
+
+msgid "Actions"
+msgstr "Tigawin"
+
+msgid "Add"
+msgstr "Rnu"
+
+msgid "Backup"
+msgstr "Aḥraz"
+
+msgid "Cancel"
+msgstr "Sefsex"
+
+msgid "Connections"
+msgstr "Tuqqniwin"
+
+msgid "Continue"
+msgstr "Ddu"
+
+msgid "Copy"
+msgstr "Nɣel"
+
+msgid "Delete"
+msgstr "Kkes"
+
+msgid "Details"
+msgstr "Talqayt"
+
+msgid "Device"
+msgstr "Ibenk"
+
+msgid "Diagnostics"
+msgstr "Tifin n wuguren"
+
+msgid "Edit"
+msgstr "Ẓreg"
+
+msgid "Encryption"
+msgstr "Awgelhen"
+
+msgid "Files"
+msgstr "Ifuyla"
+
+msgid "Help"
+msgstr "Tallelt"
+
+msgid "Hide"
+msgstr "Seggelmes"
+
+msgid "Home folder"
+msgstr "Akaram agejdan"
+
+msgid "Information"
+msgstr "Talɣut"
+
+msgid "Language name"
+msgstr "Taqbaylit"
+
+msgid "Mount"
+msgstr "Serkeb"
+
+msgid "Move"
+msgstr "Senkez"
+
+msgid "Network"
+msgstr "Aẓeṭṭa"
+
+msgid "New folder"
+msgstr "Akaram amaynut"
+
+msgid "Open"
+msgstr "Ldi"
+
+msgid "Owner"
+msgstr "Bab-is"
+
+msgid "Paste"
+msgstr "Senṭeḍ"
+
+msgid "Permissions"
+msgstr "Tisirag"
+
+msgid "Properties"
+msgstr "Ayla"
+
+msgid "Refresh"
+msgstr "Smiren"
+
+msgid "Remove"
+msgstr "Kkes"
+
+msgid "Rename"
+msgstr "Snifel isem"
+
+msgid "Repair"
+msgstr "Aseggem"
+
+msgid "Reset"
+msgstr "Ales"
+
+msgid "Settings"
+msgstr "Iɣewwaṛen"
+
+msgid "Size"
+msgstr "Tiddi"
+
+msgid "Sorting"
+msgstr "Asmizwer"
+
+msgid "Stop"
+msgstr "Seḥbes"
+
+msgid "System and disk"
+msgstr "Anagraw d uḍebsi"
+
+msgid "System health"
+msgstr "Addad n unagraw"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "D arussin"
+
+msgid "Unmount"
+msgstr "Kkes aserkeb"
+
+msgid "Warning"
+msgstr "Ḥader"

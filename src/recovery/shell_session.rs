@@ -8,6 +8,7 @@ use std::{
 pub struct Session {
     pub(super) status: u8,
     pub(super) wait: Duration,
+    pub(super) reports: Option<std::os::unix::net::UnixStream>,
     history: Vec<String>,
     aliases: BTreeMap<String, Vec<String>>,
     pager: Option<Pager>,
@@ -56,6 +57,9 @@ impl Buffer {
     }
 }
 impl Session {
+    pub(super) fn interactive(&self) -> bool {
+        self.pager.is_some() || self.buffer.is_some()
+    }
     pub(super) fn record(&mut self, s: &str) {
         if crate::client::remember(s) && self.history.last().is_none_or(|last| last != s) {
             if self.history.len() == 16 {
@@ -79,7 +83,7 @@ impl Session {
 }
 // Wrappers and alias expansions can never select privileged control requests,
 // session mutation, file writes, another wrapper or an external executable.
-fn read_only(cmd: &str) -> bool {
+pub(super) fn read_only(cmd: &str) -> bool {
     matches!(
         cmd,
         "echo"

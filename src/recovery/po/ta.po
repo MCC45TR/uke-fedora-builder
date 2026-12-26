@@ -1,0 +1,57 @@
+# Uke Recovery, ta. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ta\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "பின்னே"
+
+msgid "Backup"
+msgstr "காப்புப் பிரதி"
+
+msgid "Cancel"
+msgstr "ரத்து செய்"
+
+msgid "Connections"
+msgstr "இணைப்புகள்"
+
+msgid "Diagnostics"
+msgstr "பிழை கண்டறிதல்"
+
+msgid "Done"
+msgstr "முடிந்தது"
+
+msgid "Files"
+msgstr "கோப்புகள்"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Language name"
+msgstr "தமிழ்"
+
+msgid "Lock"
+msgstr "பூட்டு"
+
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+msgid "Repair"
+msgstr "பழுதுபார்ப்பு"
+
+msgid "Restart"
+msgstr "மீள்துவக்கு"
+
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+msgid "System and disk"
+msgstr "கணினியும் வட்டும்"
+
+msgid "System health"
+msgstr "கணினி நிலை"
+
+msgid "Terminal"
+msgstr "முனையம்"
+
+msgid "Unlock"
+msgstr "திற"

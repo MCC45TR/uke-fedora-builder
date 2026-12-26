@@ -1,0 +1,165 @@
+# Uke Recovery, uz. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: uz\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Haqida"
+
+msgid "Actions"
+msgstr "Amallar"
+
+msgid "Add"
+msgstr "Qoʻshish"
+
+msgid "Back"
+msgstr "Orqaga"
+
+msgid "Backup"
+msgstr "Zaxira nusxa"
+
+msgid "Cancel"
+msgstr "Bekor qiliş"
+
+msgid "Close"
+msgstr "Yopiş"
+
+msgid "Connections"
+msgstr "Ulanishlar"
+
+msgid "Continue"
+msgstr "Davom etiş"
+
+msgid "Copy"
+msgstr "Nusxalaş"
+
+msgid "Delete"
+msgstr "Öçiriş"
+
+msgid "Details"
+msgstr "Tafsilotlar"
+
+msgid "Device"
+msgstr "Uskuna"
+
+msgid "Diagnostics"
+msgstr "Tashxis"
+
+msgid "Disabled"
+msgstr "Öçirilgan"
+
+msgid "Edit"
+msgstr "Tahrirlaş"
+
+msgid "Encryption"
+msgstr "Şifrlaş"
+
+msgid "File system"
+msgstr "Fayl tizimi"
+
+msgid "Files"
+msgstr "Fayllar"
+
+msgid "Help"
+msgstr "Yordam"
+
+msgid "Hide"
+msgstr "Yaşiriş"
+
+msgid "Home folder"
+msgstr "Uy jildi"
+
+msgid "Information"
+msgstr "Malumot"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "Oʻzbekcha"
+
+msgid "Mount"
+msgstr "Ulaş"
+
+msgid "Move"
+msgstr "Koʻchirish"
+
+msgid "Network"
+msgstr "Tarmoq"
+
+msgid "New folder"
+msgstr "Yangi jild"
+
+msgid "Off"
+msgstr "Oʻchirilgan"
+
+msgid "Open"
+msgstr "Oçiş"
+
+msgid "Owner"
+msgstr "Egasi"
+
+msgid "Paste"
+msgstr "Qöyiş"
+
+msgid "Permissions"
+msgstr "Ruxsatlar"
+
+msgid "Preview"
+msgstr "Oldindan köriş"
+
+msgid "Properties"
+msgstr "Xususiyatlar"
+
+msgid "Refresh"
+msgstr "Yangilaş"
+
+msgid "Remove"
+msgstr "Olib taşlaş"
+
+msgid "Rename"
+msgstr "Qayta nomlaş"
+
+msgid "Repair"
+msgstr "Tuzatish"
+
+msgid "Reset"
+msgstr "Tiklaş"
+
+msgid "Save"
+msgstr "Saqlash"
+
+msgid "Search"
+msgstr "Qidiriş"
+
+msgid "Select"
+msgstr "Tanlang"
+
+msgid "Settings"
+msgstr "Moslamalar"
+
+msgid "Size"
+msgstr "Ölçami"
+
+msgid "Sorting"
+msgstr "Saralaş"
+
+msgid "Stop"
+msgstr "Töxtatiş"
+
+msgid "System and disk"
+msgstr "Tizim va disk"
+
+msgid "System health"
+msgstr "Tizim holati"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Nomaʼlum"
+
+msgid "Unmount"
+msgstr "Uziş"
+
+msgid "Warning"
+msgstr "Ogohlantiriş"

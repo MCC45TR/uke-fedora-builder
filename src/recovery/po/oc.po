@@ -1,0 +1,132 @@
+# Uke Recovery, oc. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: oc\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Apondre"
+
+msgid "Advanced"
+msgstr "A_vançat"
+
+msgid "Back"
+msgstr "Precedent"
+
+msgid "Backup"
+msgstr "Salvagarda"
+
+msgid "Close"
+msgstr "Tampar"
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Continue"
+msgstr "Contunhar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Delete"
+msgstr "Suprimir"
+
+msgid "Details"
+msgstr "Detalhs"
+
+msgid "Device"
+msgstr "Periferic"
+
+msgid "Diagnostics"
+msgstr "Diagnostic"
+
+msgid "Disabled"
+msgstr "Desactivat"
+
+msgid "Edit"
+msgstr "Edicion"
+
+msgid "File system"
+msgstr "Sistèma de fichièrs"
+
+msgid "Files"
+msgstr "Fichièrs"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Home folder"
+msgstr "Repertòri personal"
+
+msgid "Information"
+msgstr "Entresenhas"
+
+msgid "Language name"
+msgstr "Occitan"
+
+msgid "Move"
+msgstr "Desplaçar"
+
+msgid "New folder"
+msgstr "Repertòri nòu"
+
+msgid "Off"
+msgstr "Inactiu"
+
+msgid "Open"
+msgstr "Dobrir"
+
+msgid "Owner"
+msgstr "Propietari"
+
+msgid "Paste"
+msgstr "Pegar"
+
+msgid "Permissions"
+msgstr "Permissions"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Remove"
+msgstr "Suprimir"
+
+msgid "Rename"
+msgstr "Tornar nomenar"
+
+msgid "Repair"
+msgstr "Reparacion"
+
+msgid "Reset"
+msgstr "Reinicializar"
+
+msgid "Save"
+msgstr "Enregistrar"
+
+msgid "Search"
+msgstr "Recercar"
+
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Size"
+msgstr "Talha"
+
+msgid "Sorting"
+msgstr "A s'ordenar"
+
+msgid "Stop"
+msgstr "Arrestar"
+
+msgid "System and disk"
+msgstr "Sistèma e disc"
+
+msgid "System health"
+msgstr "Estat del sistèma"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
+msgid "Warning"
+msgstr "Alèrta"

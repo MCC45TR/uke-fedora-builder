@@ -1,0 +1,267 @@
+# Uke Recovery, ca. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ca\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Quant a"
+
+msgid "Actions"
+msgstr "Accions"
+
+msgid "Add"
+msgstr "Afegeix"
+
+msgid "Advanced"
+msgstr "Avançat"
+
+msgid "Archives"
+msgstr "Arxius"
+
+msgid "Authentication"
+msgstr "Autenticació"
+
+msgid "Back"
+msgstr "Enrere"
+
+msgid "Backup"
+msgstr "Còpia de seguretat"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Brightness"
+msgstr "Lluminositat"
+
+msgid "Cancel"
+msgstr "Cancel·la"
+
+msgid "Close"
+msgstr "Tanca"
+
+msgid "Confirm"
+msgstr "Confirmeu"
+
+msgid "Connect"
+msgstr "Connecta"
+
+msgid "Connected"
+msgstr "Connectat"
+
+msgid "Connections"
+msgstr "Connexions"
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Delete"
+msgstr "Suprimeix"
+
+msgid "Details"
+msgstr "Detalls"
+
+msgid "Device"
+msgstr "Dispositiu"
+
+msgid "Diagnostics"
+msgstr "Diagnòstic"
+
+msgid "Disabled"
+msgstr "Desactivat"
+
+msgid "Disconnect"
+msgstr "Desconnecta"
+
+msgid "Disk"
+msgstr "Disc"
+
+msgid "Done"
+msgstr "Fet"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Encryption"
+msgstr "Encriptatge"
+
+msgid "Extract"
+msgstr "Extreu"
+
+msgid "File system"
+msgstr "Sistema de fitxers"
+
+msgid "Files"
+msgstr "Fitxers"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Hide"
+msgstr "Oculta"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "Home folder"
+msgstr "Carpeta d'inici"
+
+msgid "Information"
+msgstr "Informació"
+
+msgid "Kernel"
+msgstr "Nucli"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Language name"
+msgstr "Català"
+
+msgid "Lock"
+msgstr "Bloqueja"
+
+msgid "Mount"
+msgstr "Munta"
+
+msgid "Mouse"
+msgstr "Ratolí"
+
+msgid "Move"
+msgstr "Mou"
+
+msgid "Network"
+msgstr "Xarxa"
+
+msgid "New folder"
+msgstr "Carpeta nova"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "OK"
+msgstr "D'acord"
+
+msgid "Off"
+msgstr "Inactiu"
+
+msgid "Offline"
+msgstr "Desconnectat"
+
+msgid "On"
+msgstr "Activa"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Owner"
+msgstr "Propietari"
+
+msgid "Password"
+msgstr "Contrasenya"
+
+msgid "Paste"
+msgstr "Enganxa"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Preview"
+msgstr "Vista prèvia"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Privacy"
+msgstr "Privadesa"
+
+msgid "Properties"
+msgstr "Propietats"
+
+msgid "Refresh"
+msgstr "Actualitza"
+
+msgid "Remove"
+msgstr "Elimina"
+
+msgid "Rename"
+msgstr "Reanomena"
+
+msgid "Repair"
+msgstr "Reparació"
+
+msgid "Reset"
+msgstr "Inicialitza"
+
+msgid "Restart"
+msgstr "Reinicia"
+
+msgid "Restore"
+msgstr "Restaura"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Select"
+msgstr "Selecció"
+
+msgid "Session"
+msgstr "Sessió"
+
+msgid "Settings"
+msgstr "Configuració"
+
+msgid "Show"
+msgstr "Mostra"
+
+msgid "Size"
+msgstr "Mida"
+
+msgid "Sorting"
+msgstr "Ordenació"
+
+msgid "Start"
+msgstr "Inicia"
+
+msgid "Status"
+msgstr "Estat"
+
+msgid "Stop"
+msgstr "Atura"
+
+msgid "System and disk"
+msgstr "Sistema i disc"
+
+msgid "System health"
+msgstr "Estat del sistema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
+msgid "Unlock"
+msgstr "Desbloqueja"
+
+msgid "Unmount"
+msgstr "Desmunta"
+
+msgid "Update"
+msgstr "Actualitza"
+
+msgid "Warning"
+msgstr "Avís"

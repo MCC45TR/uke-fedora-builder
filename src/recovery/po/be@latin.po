@@ -1,0 +1,186 @@
+# Uke Recovery, be@latin. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: be@latin\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Pra prahramu"
+
+msgid "Actions"
+msgstr "Dziejanni"
+
+msgid "Add"
+msgstr "Dadać"
+
+msgid "Advanced"
+msgstr "Dadatkovyja nalady"
+
+msgid "Back"
+msgstr "Nazad"
+
+msgid "Backup"
+msgstr "Rezervovaja kopija"
+
+msgid "Cancel"
+msgstr "Skasavać"
+
+msgid "Close"
+msgstr "Zakryć"
+
+msgid "Connections"
+msgstr "Złučenni"
+
+msgid "Continue"
+msgstr "Praciahnuć"
+
+msgid "Copy"
+msgstr "Kapijavać"
+
+msgid "Delete"
+msgstr "Vydalić"
+
+msgid "Details"
+msgstr "Padrabiaznasci"
+
+msgid "Device"
+msgstr "Prylada"
+
+msgid "Diagnostics"
+msgstr "Dyjahnostyka"
+
+msgid "Edit"
+msgstr "Redahavannie"
+
+msgid "Enabled"
+msgstr "Ukliučana"
+
+msgid "Encryption"
+msgstr "Šyfravannie"
+
+msgid "File system"
+msgstr "Fajlavaja sistema"
+
+msgid "Files"
+msgstr "Fajły"
+
+msgid "Folder"
+msgstr "Kataloh"
+
+msgid "Help"
+msgstr "Daviedka"
+
+msgid "Hide"
+msgstr "Schavać"
+
+msgid "Home folder"
+msgstr "Chatni kataloh"
+
+msgid "Information"
+msgstr "Zviestki"
+
+msgid "Kernel"
+msgstr "Jadro"
+
+msgid "Language name"
+msgstr "Bielaruskaja (lacinka)"
+
+msgid "Mount"
+msgstr "Prymantavać"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Pierasuń"
+
+msgid "Network"
+msgstr "Sietka"
+
+msgid "New folder"
+msgstr "Novy kataloh"
+
+msgid "Next"
+msgstr "Daliej"
+
+msgid "Open"
+msgstr "Adkryć"
+
+msgid "Owner"
+msgstr "Ulasnik"
+
+msgid "Paste"
+msgstr "Ustavić"
+
+msgid "Permissions"
+msgstr "Pravy dostupu"
+
+msgid "Preview"
+msgstr "Papiaredni prahliad"
+
+msgid "Previous"
+msgstr "Nazad"
+
+msgid "Properties"
+msgstr "Ulascivasci"
+
+msgid "Refresh"
+msgstr "Abnavić"
+
+msgid "Remove"
+msgstr "Vydalić"
+
+msgid "Rename"
+msgstr "Zmianić nazvu"
+
+msgid "Repair"
+msgstr "Ramont"
+
+msgid "Reset"
+msgstr "Skinuć"
+
+msgid "Restart"
+msgstr "Perazapuscić"
+
+msgid "Save"
+msgstr "Zachavać"
+
+msgid "Search"
+msgstr "Pošuk"
+
+msgid "Select"
+msgstr "Abrać"
+
+msgid "Settings"
+msgstr "Nalady"
+
+msgid "Show"
+msgstr "Pakazvać"
+
+msgid "Size"
+msgstr "Pamier"
+
+msgid "Sorting"
+msgstr "Sartavannie"
+
+msgid "Stop"
+msgstr "Spynić"
+
+msgid "System and disk"
+msgstr "Sistema i dysk"
+
+msgid "System health"
+msgstr "Stan sistemy"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Nieviadoma"
+
+msgid "Unmount"
+msgstr "Admantavać"
+
+msgid "Update"
+msgstr "Abnavić"
+
+msgid "Warning"
+msgstr "Uvaha"

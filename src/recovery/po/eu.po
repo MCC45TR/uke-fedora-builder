@@ -1,0 +1,267 @@
+# Uke Recovery, eu. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: eu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Honi buruz"
+
+msgid "Actions"
+msgstr "Ekintzak"
+
+msgid "Add"
+msgstr "Gehitu"
+
+msgid "Advanced"
+msgstr "Aurreratua"
+
+msgid "Archives"
+msgstr "Artxiboak"
+
+msgid "Authentication"
+msgstr "Autentifikazioa"
+
+msgid "Back"
+msgstr "Atzera"
+
+msgid "Backup"
+msgstr "Babeskopia"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Brightness"
+msgstr "Distira"
+
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "Close"
+msgstr "Itxi"
+
+msgid "Confirm"
+msgstr "Baieztatu"
+
+msgid "Connect"
+msgstr "Konektatu"
+
+msgid "Connected"
+msgstr "Konektatuta"
+
+msgid "Connections"
+msgstr "Konexioak"
+
+msgid "Continue"
+msgstr "Jarraitu"
+
+msgid "Copy"
+msgstr "Kopiatu"
+
+msgid "Create"
+msgstr "Sortu"
+
+msgid "Delete"
+msgstr "Ezabatu"
+
+msgid "Details"
+msgstr "Xehetasunak"
+
+msgid "Device"
+msgstr "Gailua"
+
+msgid "Diagnostics"
+msgstr "Diagnostikoa"
+
+msgid "Disabled"
+msgstr "Desgaituta"
+
+msgid "Disconnect"
+msgstr "Deskonektatu"
+
+msgid "Disk"
+msgstr "Diskoa"
+
+msgid "Done"
+msgstr "Eginda"
+
+msgid "Edit"
+msgstr "Editatu"
+
+msgid "Enabled"
+msgstr "Gaituta"
+
+msgid "Encryption"
+msgstr "Zifratzea"
+
+msgid "Extract"
+msgstr "Erauzi"
+
+msgid "File system"
+msgstr "Fitxategi-sistema"
+
+msgid "Files"
+msgstr "Fitxategiak"
+
+msgid "Folder"
+msgstr "Karpeta"
+
+msgid "Help"
+msgstr "Laguntza"
+
+msgid "Hide"
+msgstr "Ezkutatu"
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Home folder"
+msgstr "Etxeko karpeta"
+
+msgid "Information"
+msgstr "Informazioa"
+
+msgid "Kernel"
+msgstr "Muina"
+
+msgid "Language"
+msgstr "Hizkuntza"
+
+msgid "Language name"
+msgstr "Euskara"
+
+msgid "Lock"
+msgstr "Giltzatu"
+
+msgid "Mount"
+msgstr "Muntatu"
+
+msgid "Mouse"
+msgstr "Sagua"
+
+msgid "Move"
+msgstr "Mugitu"
+
+msgid "Network"
+msgstr "Sarea"
+
+msgid "New folder"
+msgstr "Karpeta berria"
+
+msgid "Next"
+msgstr "Hurrengoa"
+
+msgid "OK"
+msgstr "Ados"
+
+msgid "Off"
+msgstr "Itzalita"
+
+msgid "Offline"
+msgstr "Lerroz kanpo"
+
+msgid "On"
+msgstr "Piztuta"
+
+msgid "Open"
+msgstr "Ireki"
+
+msgid "Owner"
+msgstr "Jabea"
+
+msgid "Password"
+msgstr "Pasahitza"
+
+msgid "Paste"
+msgstr "Itsatsi"
+
+msgid "Permissions"
+msgstr "Baimenak"
+
+msgid "Preview"
+msgstr "Aurreikuspegia"
+
+msgid "Previous"
+msgstr "Aurrekoa"
+
+msgid "Privacy"
+msgstr "Pribatutasuna"
+
+msgid "Properties"
+msgstr "Propietateak"
+
+msgid "Refresh"
+msgstr "Berritu"
+
+msgid "Remove"
+msgstr "Kendu"
+
+msgid "Rename"
+msgstr "Berrizendatu"
+
+msgid "Repair"
+msgstr "Konpondu"
+
+msgid "Reset"
+msgstr "Berrezarri"
+
+msgid "Restart"
+msgstr "Berrabiarazi"
+
+msgid "Restore"
+msgstr "Lehengoratu"
+
+msgid "Save"
+msgstr "Gorde"
+
+msgid "Search"
+msgstr "Bilatu"
+
+msgid "Select"
+msgstr "Hautatu"
+
+msgid "Session"
+msgstr "Saioa"
+
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgid "Show"
+msgstr "Erakutsi"
+
+msgid "Size"
+msgstr "Neurria"
+
+msgid "Sorting"
+msgstr "Sailkatzea"
+
+msgid "Start"
+msgstr "Hasi"
+
+msgid "Status"
+msgstr "Egoera"
+
+msgid "Stop"
+msgstr "Gelditu"
+
+msgid "System and disk"
+msgstr "Sistema eta diskoa"
+
+msgid "System health"
+msgstr "Sistemaren egoera"
+
+msgid "Terminal"
+msgstr "Terminala"
+
+msgid "Unknown"
+msgstr "Ezezaguna"
+
+msgid "Unlock"
+msgstr "Giltzapetik askatu"
+
+msgid "Unmount"
+msgstr "Desmuntatu"
+
+msgid "Update"
+msgstr "Eguneratu"
+
+msgid "Warning"
+msgstr "Abisua"

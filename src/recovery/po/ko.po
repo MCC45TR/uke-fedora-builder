@@ -1,0 +1,57 @@
+# Uke Recovery, ko. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ko\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Backup"
+msgstr "백업"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Connections"
+msgstr "연결"
+
+msgid "Diagnostics"
+msgstr "진단"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Files"
+msgstr "파일"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Language name"
+msgstr "한국어"
+
+msgid "Lock"
+msgstr "잠금"
+
+msgid "Password"
+msgstr "암호"
+
+msgid "Repair"
+msgstr "복구"
+
+msgid "Restart"
+msgstr "다시 시작"
+
+msgid "Settings"
+msgstr "설정"
+
+msgid "System and disk"
+msgstr "시스템 및 디스크"
+
+msgid "System health"
+msgstr "시스템 상태"
+
+msgid "Terminal"
+msgstr "터미널"
+
+msgid "Unlock"
+msgstr "잠금 해제"

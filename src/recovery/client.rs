@@ -326,7 +326,11 @@ pub struct Editor {
     tail: usize,
 }
 impl Editor {
+    pub(crate) fn tail_bytes(&self) -> usize {
+        self.tail
+    }
     pub fn save(&mut self, s: &str) {
+        self.escape = 0;
         self.tail = 0;
         if s.trim() == "history -c" {
             self.history.clear()
@@ -343,6 +347,22 @@ impl Editor {
         // This is also a no-echo command transport. Never repaint arbitrary
         // input (a Wi-Fi or backup passphrase could be under the cursor).
         let visible = line.is_empty() || std::str::from_utf8(line).is_ok_and(remember);
+        if self.escape == 3 {
+            self.escape = 0;
+            if k == b'~' && self.tail != 0 {
+                let at = line.len().saturating_sub(self.tail);
+                let end = (at + 1..line.len())
+                    .find(|&i| line[i] & 0xc0 != 0x80)
+                    .unwrap_or(line.len());
+                line.drain(at..end);
+                self.tail = line.len() - at;
+            }
+            return Ok(true);
+        }
+        if self.escape == 2 && k == b'3' {
+            self.escape = 3;
+            return Ok(true);
+        }
         let k = if self.escape == 2 {
             match k {
                 b'H' => {
@@ -481,7 +501,7 @@ impl Editor {
         let matches = if s.starts_with("ukerec ") {
             complete(s)
         } else if s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
-            "ukerec help man apropos alias unalias history echo printf pwd ls cd cp mv rm mkdir touch rmdir stat find du df tree cat less more nano grep sed awk jq xargs split shuf diff comm cmp sort head tail cut tr wc tee seq uniq base64 sha256sum sha512sum b2sum gzip gunzip tar hexdump file readlink realpath chmod truncate mktemp time timeout sleep clear date reboot top htop ip uname free ps dmesg lsblk lsusb".split_whitespace().filter(|v|v.starts_with(s)).collect()
+            "ukerec help man apropos alias unalias history echo printf pwd ls cd cp mv rm mkdir touch rmdir stat find du df tree cat less more nano grep sed awk jq xargs rg fd locate fmt rename strings fold rev whereis which sync column paste split shuf diff comm cmp sort head tail cut tr wc tee seq uniq base64 sha256sum sha512sum b2sum gzip gunzip tar hexdump file readlink realpath chmod truncate mktemp time timeout sleep clear date reboot top htop ip uname free ps dmesg lsblk lsusb uptime vmstat iostat mpstat pidstat lsmod modinfo lscpu lspci sensors blkid parted ss jobs exit".split_whitespace().filter(|v|v.starts_with(s)).collect()
         } else {
             return Ok(true);
         };

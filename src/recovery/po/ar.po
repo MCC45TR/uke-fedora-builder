@@ -1,0 +1,57 @@
+# Uke Recovery, ar. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "عُد"
+
+msgid "Backup"
+msgstr "نسخة احتياطية"
+
+msgid "Cancel"
+msgstr "ألغِ"
+
+msgid "Connections"
+msgstr "الاتصالات"
+
+msgid "Diagnostics"
+msgstr "التشخيص"
+
+msgid "Done"
+msgstr "تمّ"
+
+msgid "Files"
+msgstr "الملفات"
+
+msgid "Language"
+msgstr "اللغة"
+
+msgid "Language name"
+msgstr "العربيّة"
+
+msgid "Lock"
+msgstr "اقفل"
+
+msgid "Password"
+msgstr "كلمة السر"
+
+msgid "Repair"
+msgstr "إصلاح"
+
+msgid "Restart"
+msgstr "أعد التّشغيل"
+
+msgid "Settings"
+msgstr "إعدادات"
+
+msgid "System and disk"
+msgstr "النظام والقرص"
+
+msgid "System health"
+msgstr "حالة النظام"
+
+msgid "Terminal"
+msgstr "الطرفية"
+
+msgid "Unlock"
+msgstr "فكّ القفل"

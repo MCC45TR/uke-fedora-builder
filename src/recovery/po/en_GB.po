@@ -1,0 +1,276 @@
+# Uke Recovery, en_GB. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "About"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Add"
+msgstr "Add"
+
+msgid "Advanced"
+msgstr "Advanced"
+
+msgid "Archives"
+msgstr "Archives"
+
+msgid "Authentication"
+msgstr "Authentication"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Battery"
+msgstr "Battery"
+
+msgid "Brightness"
+msgstr "Brightness"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Close"
+msgstr "Close"
+
+msgid "Confirm"
+msgstr "Confirm"
+
+msgid "Connect"
+msgstr "Connect"
+
+msgid "Connected"
+msgstr "Connected"
+
+msgid "Connections"
+msgstr "Connections"
+
+msgid "Continue"
+msgstr "Continue"
+
+msgid "Copy"
+msgstr "Copy"
+
+msgid "Create"
+msgstr "Create"
+
+msgid "Delete"
+msgstr "Delete"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Device"
+msgstr "Device"
+
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+msgid "Disabled"
+msgstr "Disabled"
+
+msgid "Disconnect"
+msgstr "Disconnect"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Enabled"
+msgstr "Enabled"
+
+msgid "Encryption"
+msgstr "Encryption"
+
+msgid "Extract"
+msgstr "Extract"
+
+msgid "File system"
+msgstr "File system"
+
+msgid "Files"
+msgstr "Files"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Hide"
+msgstr "Hide"
+
+msgid "History"
+msgstr "History"
+
+msgid "Home folder"
+msgstr "Home folder"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Language name"
+msgstr "British English"
+
+msgid "Lock"
+msgstr "Lock"
+
+msgid "Mount"
+msgstr "Mount"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Move"
+msgstr "Move"
+
+msgid "Network"
+msgstr "Network"
+
+msgid "New folder"
+msgstr "New folder"
+
+msgid "Next"
+msgstr "Next"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Off"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "On"
+msgstr "On"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Owner"
+msgstr "Owner"
+
+msgid "Password"
+msgstr "Password"
+
+msgid "Paste"
+msgstr "Paste"
+
+msgid "Permissions"
+msgstr "Permissions"
+
+msgid "Preview"
+msgstr "Preview"
+
+msgid "Previous"
+msgstr "Previous"
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Properties"
+msgstr "Properties"
+
+msgid "Refresh"
+msgstr "Refresh"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Rename"
+msgstr "Rename"
+
+msgid "Repair"
+msgstr "Repair"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Restart"
+msgstr "Restart"
+
+msgid "Restore"
+msgstr "Restore"
+
+msgid "Save"
+msgstr "Save"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Select"
+msgstr "Select"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Show"
+msgstr "Show"
+
+msgid "Size"
+msgstr "Size"
+
+msgid "Sorting"
+msgstr "Sorting"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "Storage"
+msgstr "Storage"
+
+msgid "System and disk"
+msgstr "System and disk"
+
+msgid "System health"
+msgstr "System health"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Unknown"
+
+msgid "Unlock"
+msgstr "Unlock"
+
+msgid "Unmount"
+msgstr "Unmount"
+
+msgid "Update"
+msgstr "Update"
+
+msgid "Warning"
+msgstr "Warning"

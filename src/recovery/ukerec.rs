@@ -4,6 +4,7 @@
 #[allow(dead_code)]
 mod client;
 mod pc_transfer;
+mod pc_lan;
 use std::{
     fs::{self, File, OpenOptions},
     io::{self, IsTerminal, Read, Write},
@@ -89,8 +90,9 @@ fn read_reply(f: &mut File) -> io::Result<String> {
 }
 fn run() -> io::Result<()> {
     let mut args: Vec<_> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|s|s=="lan"){return pc_lan::run(&args[1..]);}
     if args.is_empty() || args == ["--help"] {
-        println!("Uke Recovery PC • USB ACM\nukerec help | doctor | boot verify | wait tools | status --json | partition list | help partition\nukerec report export RAPOR.tar | files pull home/yol YEREL | files push YEREL home/yol\nParolaları komut satırına yazmayın. Son argüman olarak --stdin ile borudan bir satır verin.\nÖnce tablette Seri kabuk izni verin ve diğer seri terminalleri kapatın.");
+        println!("Uke Recovery PC • USB ACM + LAN\nukerec lan help\nukerec help | doctor | boot verify | wait tools | status --json | partition list | help partition\nukerec report export RAPOR.tar | files pull home/yol YEREL | files push YEREL home/yol\nParolaları komut satırına yazmayın. Son argüman olarak --stdin ile borudan bir satır verin.\nÖnce tablette Seri kabuk izni verin ve diğer seri terminalleri kapatın.");
         return Ok(());
     }
     let secret = args.last().is_some_and(|v| v == "--stdin");
@@ -155,10 +157,10 @@ fn run() -> io::Result<()> {
     tty.write_all(b"ukerec version\r")?;
     if !matches!(
         read_reply(&mut tty)?.as_str(),
-        "3.2.1" | "3.3.0" | "3.4.0" | "3.5.0" | "3.6.0" | "3.7.0" | "3.7.1" | "3.8.0"
+        "3.2.1" | "3.3.0" | "3.4.0" | "3.5.0" | "3.6.0" | "3.7.0" | "3.7.1" | "3.8.0" | "3.9.0"
     ) {
         return Err(err(
-            "Recovery 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.6.0, 3.7.0, 3.7.1 veya 3.8.0 bekleniyor.",
+            "Recovery 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.6.0, 3.7.0, 3.7.1, 3.8.0 veya 3.9.0 bekleniyor.",
         ));
     }
     if pc_transfer::run(&mut tty, &args)? {
@@ -240,7 +242,7 @@ fn archive_data(text: &str) -> io::Result<Vec<u8>> {
 #[test]
 fn private_report_member() {
     assert!(archive_data("failed").is_err());
-    let bytes = archive_data("recovery=3.8.0\nslot=A").unwrap();
+    let bytes = archive_data("recovery=3.9.0\nslot=A").unwrap();
     let mut child = Command::new("/usr/bin/tar")
         .args(["-xOf", "-", "summary.txt"])
         .stdin(Stdio::piped())
@@ -250,5 +252,5 @@ fn private_report_member() {
     child.stdin.take().unwrap().write_all(&bytes).unwrap();
     let result = child.wait_with_output().unwrap();
     assert!(result.status.success());
-    assert_eq!(result.stdout, b"recovery=3.8.0\nslot=A\n");
+    assert_eq!(result.stdout, b"recovery=3.9.0\nslot=A\n");
 }

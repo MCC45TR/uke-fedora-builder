@@ -1,0 +1,126 @@
+# Uke Recovery, csb. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: csb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Dzejania"
+
+msgid "Add"
+msgstr "Dodôj"
+
+msgid "Advanced"
+msgstr "Awansowóné"
+
+msgid "Back"
+msgstr "Nazôd"
+
+msgid "Backup"
+msgstr "Zapasnô kòpijô"
+
+msgid "Cancel"
+msgstr "Anulëjë"
+
+msgid "Close"
+msgstr "Zamkni"
+
+msgid "Connections"
+msgstr "Pòłączenia"
+
+msgid "Continue"
+msgstr "Biéj dali"
+
+msgid "Copy"
+msgstr "Kòpérëjë"
+
+msgid "Delete"
+msgstr "Rëmôj"
+
+msgid "Details"
+msgstr "Detale"
+
+msgid "Device"
+msgstr "Ùrzãdzenie"
+
+msgid "Diagnostics"
+msgstr "Diagnòstika"
+
+msgid "Edit"
+msgstr "Editëjë"
+
+msgid "Files"
+msgstr "Lopczi"
+
+msgid "Help"
+msgstr "Pòmòc"
+
+msgid "Home folder"
+msgstr "Domôcy katalog"
+
+msgid "Information"
+msgstr "Wëdowiédzô"
+
+msgid "Kernel"
+msgstr "Jądro"
+
+msgid "Language name"
+msgstr "Kaszëbsczi"
+
+msgid "Move"
+msgstr "Przeniesë"
+
+msgid "Open"
+msgstr "Òtemkni"
+
+msgid "Paste"
+msgstr "Wlepi"
+
+msgid "Preview"
+msgstr "Pòdzérk"
+
+msgid "Properties"
+msgstr "Swòjizna"
+
+msgid "Remove"
+msgstr "Rëmôj"
+
+msgid "Rename"
+msgstr "Zmieni miono"
+
+msgid "Repair"
+msgstr "Naprawa"
+
+msgid "Reset"
+msgstr "Doprowôdzë nazôd"
+
+msgid "Restart"
+msgstr "Zrëszë znowa"
+
+msgid "Save"
+msgstr "Zapiszë"
+
+msgid "Search"
+msgstr "Szëkba"
+
+msgid "Select"
+msgstr "Wëbierzë"
+
+msgid "Settings"
+msgstr "Nastôwë"
+
+msgid "Sorting"
+msgstr "Zortowanié"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "System and disk"
+msgstr "Systema i disk"
+
+msgid "System health"
+msgstr "Stón systemë"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "NIeznóny"

@@ -1,0 +1,42 @@
+# Uke Recovery, te. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: te\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "వెనుకకు"
+
+msgid "Backup"
+msgstr "బ్యాకప్"
+
+msgid "Cancel"
+msgstr "రద్దుచేయి"
+
+msgid "Connections"
+msgstr "అనుసంధానాలు"
+
+msgid "Diagnostics"
+msgstr "లోప నిర్ధారణ"
+
+msgid "Files"
+msgstr "ఫైళ్లు"
+
+msgid "Language name"
+msgstr "తెలుగు"
+
+msgid "Repair"
+msgstr "మరమ్మతు"
+
+msgid "Restart"
+msgstr "మరల మొదలుపెట్టు"
+
+msgid "Settings"
+msgstr "అమరికలు"
+
+msgid "System and disk"
+msgstr "వ్యవస్థ మరియు డిస్క్"
+
+msgid "System health"
+msgstr "వ్యవస్థ స్థితి"
+
+msgid "Terminal"
+msgstr "టెర్మినల్"

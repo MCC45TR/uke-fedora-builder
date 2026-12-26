@@ -1,0 +1,267 @@
+# Uke Recovery, uk. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: uk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Про програму"
+
+msgid "Actions"
+msgstr "Дії"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Advanced"
+msgstr "Додатково"
+
+msgid "Archives"
+msgstr "Архіви"
+
+msgid "Authentication"
+msgstr "Розпізнавання"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Backup"
+msgstr "Резервна копія"
+
+msgid "Battery"
+msgstr "Акумулятор"
+
+msgid "Brightness"
+msgstr "Яскравість"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Confirm"
+msgstr "Підтвердити"
+
+msgid "Connect"
+msgstr "З'єднатися"
+
+msgid "Connected"
+msgstr "З'єднано"
+
+msgid "Connections"
+msgstr "З’єднання"
+
+msgid "Continue"
+msgstr "Продовжити"
+
+msgid "Copy"
+msgstr "Копіювати"
+
+msgid "Create"
+msgstr "Створити"
+
+msgid "Delete"
+msgstr "Вилучити"
+
+msgid "Details"
+msgstr "Подробиці"
+
+msgid "Device"
+msgstr "Пристрій"
+
+msgid "Diagnostics"
+msgstr "Діагностика"
+
+msgid "Disabled"
+msgstr "Вимкнено"
+
+msgid "Disconnect"
+msgstr "Від’єднатися"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Done"
+msgstr "Виконано"
+
+msgid "Edit"
+msgstr "Змінити"
+
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgid "Encryption"
+msgstr "Шифрування"
+
+msgid "Extract"
+msgstr "Видобути"
+
+msgid "File system"
+msgstr "Файлова система"
+
+msgid "Files"
+msgstr "Файли"
+
+msgid "Folder"
+msgstr "Тека"
+
+msgid "Help"
+msgstr "Довідка"
+
+msgid "Hide"
+msgstr "Приховати"
+
+msgid "History"
+msgstr "Журнал"
+
+msgid "Home folder"
+msgstr "Домівка"
+
+msgid "Information"
+msgstr "Інформація"
+
+msgid "Kernel"
+msgstr "Ядро"
+
+msgid "Language"
+msgstr "Мова"
+
+msgid "Language name"
+msgstr "Українська"
+
+msgid "Lock"
+msgstr "Заблокувати"
+
+msgid "Mount"
+msgstr "Змонтувати"
+
+msgid "Mouse"
+msgstr "Миша"
+
+msgid "Move"
+msgstr "Пересунути"
+
+msgid "Network"
+msgstr "Мережа"
+
+msgid "New folder"
+msgstr "Нова тека"
+
+msgid "Next"
+msgstr "Далі"
+
+msgid "OK"
+msgstr "Гаразд"
+
+msgid "Off"
+msgstr "Вимкнено"
+
+msgid "Offline"
+msgstr "Поза мережею"
+
+msgid "On"
+msgstr "Увімкнено"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Owner"
+msgstr "Власник"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Paste"
+msgstr "Вставити"
+
+msgid "Permissions"
+msgstr "Права доступу"
+
+msgid "Preview"
+msgstr "Перегляд"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Privacy"
+msgstr "Конфіденційність"
+
+msgid "Properties"
+msgstr "Властивості"
+
+msgid "Refresh"
+msgstr "Освіжити"
+
+msgid "Remove"
+msgstr "Вилучити"
+
+msgid "Rename"
+msgstr "Перейменувати"
+
+msgid "Repair"
+msgstr "Відновлення"
+
+msgid "Reset"
+msgstr "Скинути"
+
+msgid "Restart"
+msgstr "Перезапустити"
+
+msgid "Restore"
+msgstr "Відновити"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Select"
+msgstr "Вибрати"
+
+msgid "Session"
+msgstr "Сеанс"
+
+msgid "Settings"
+msgstr "Параметри"
+
+msgid "Show"
+msgstr "Показати"
+
+msgid "Size"
+msgstr "Розмір"
+
+msgid "Sorting"
+msgstr "Впорядкування"
+
+msgid "Start"
+msgstr "Пуск"
+
+msgid "Status"
+msgstr "Стан"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "System and disk"
+msgstr "Система й диск"
+
+msgid "System health"
+msgstr "Стан системи"
+
+msgid "Terminal"
+msgstr "Термінал"
+
+msgid "Unknown"
+msgstr "Невідомий"
+
+msgid "Unlock"
+msgstr "Розблокувати"
+
+msgid "Unmount"
+msgstr "Демонтувати"
+
+msgid "Update"
+msgstr "Оновити"
+
+msgid "Warning"
+msgstr "Попередження"

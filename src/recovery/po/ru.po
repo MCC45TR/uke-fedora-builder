@@ -1,0 +1,267 @@
+# Uke Recovery, ru. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "О программе"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Add"
+msgstr "Добавить"
+
+msgid "Advanced"
+msgstr "Дополнительно"
+
+msgid "Archives"
+msgstr "Архивы"
+
+msgid "Authentication"
+msgstr "Проверка подлинности"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Backup"
+msgstr "Резервная копия"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Brightness"
+msgstr "Яркость"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Close"
+msgstr "Закрыть"
+
+msgid "Confirm"
+msgstr "Подтвердить"
+
+msgid "Connect"
+msgstr "Подключить"
+
+msgid "Connected"
+msgstr "Подключено"
+
+msgid "Connections"
+msgstr "Подключения"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Create"
+msgstr "Создать"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+msgid "Disabled"
+msgstr "Отключено"
+
+msgid "Disconnect"
+msgstr "Отключить"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Enabled"
+msgstr "Включено"
+
+msgid "Encryption"
+msgstr "Шифрование"
+
+msgid "Extract"
+msgstr "Распаковать"
+
+msgid "File system"
+msgstr "Файловая система"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Help"
+msgstr "Справка"
+
+msgid "Hide"
+msgstr "Скрыть"
+
+msgid "History"
+msgstr "История"
+
+msgid "Home folder"
+msgstr "Домашняя папка"
+
+msgid "Information"
+msgstr "Сведения"
+
+msgid "Kernel"
+msgstr "Ядро"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Language name"
+msgstr "Русский"
+
+msgid "Lock"
+msgstr "Заблокировать"
+
+msgid "Mount"
+msgstr "Подключить"
+
+msgid "Mouse"
+msgstr "Мышь"
+
+msgid "Move"
+msgstr "Переместить"
+
+msgid "Network"
+msgstr "Сеть"
+
+msgid "New folder"
+msgstr "Новая папка"
+
+msgid "Next"
+msgstr "Далее"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Off"
+msgstr "Выключено"
+
+msgid "Offline"
+msgstr "Не в сети"
+
+msgid "On"
+msgstr "Включена"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Owner"
+msgstr "Владелец"
+
+msgid "Password"
+msgstr "Пароль"
+
+msgid "Paste"
+msgstr "Вставить"
+
+msgid "Permissions"
+msgstr "Права доступа"
+
+msgid "Preview"
+msgstr "Просмотр"
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+msgid "Properties"
+msgstr "Свойства"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Rename"
+msgstr "Переименовать"
+
+msgid "Repair"
+msgstr "Восстановление"
+
+msgid "Reset"
+msgstr "Сброс"
+
+msgid "Restart"
+msgstr "Перезагрузить"
+
+msgid "Restore"
+msgstr "Восстановить"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Select"
+msgstr "Выбрать"
+
+msgid "Session"
+msgstr "Управление сеансами"
+
+msgid "Settings"
+msgstr "Настройка"
+
+msgid "Show"
+msgstr "Показывать"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Sorting"
+msgstr "Сортировка"
+
+msgid "Start"
+msgstr "Запустить"
+
+msgid "Status"
+msgstr "Состояние"
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "System and disk"
+msgstr "Система и диск"
+
+msgid "System health"
+msgstr "Состояние системы"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Unlock"
+msgstr "Разблокировать"
+
+msgid "Unmount"
+msgstr "Размонтировать"
+
+msgid "Update"
+msgstr "Обновить"
+
+msgid "Warning"
+msgstr "Предупреждение"

@@ -11,40 +11,41 @@ bool brightness(int percent) {
     dirty=true;
     return true;
 }
+// v1/v2 are read only for migration. Never remount the Fedora root to save UI state.
+bool preferenceError=false;
+RecoveryPrefs previousPrefs{};
 void preferences(bool save) {
-#ifdef GRAFIT_UI_TEST
-    return;
-#endif
-    if (!b || getpid() != 1)
+    if(!b || getpid()!=1 || !recovery_preferences) return;
+    RecoveryPrefs pref{};
+    if(save){
+        if(page!=Settings)return;
+        pref={{scale,light,idle,privateIdle,login,hidden,readOnly,tr,turkish,locked,recordMask,
+               screenSeconds,manualBrightness,locked?(pendingRotation>=0?pendingRotation:p.rot):0,
+               accentChoice,0},{}};
+        auto locale=localeCode();
+        if(locale.size()>=sizeof(pref.language)){preferenceError=true;return;}
+        memcpy(pref.language,locale.data(),locale.size());
+        if(!memcmp(&pref,&previousPrefs,sizeof(pref)))return;
+        preferenceError=!authenticated()||recovery_preferences(b,&pref,true)!=0;
+        if(!preferenceError) previousPrefs=pref;
         return;
-    if (save && (!authenticated() || page != Settings || action(b, 72, nullptr, nullptr)))
-        return;
-    struct ReturnToReadOnly {
-        Backend *backend;
-        ~ReturnToReadOnly() {
-            if (backend)
-                action(backend, 73, nullptr, nullptr);
-        }
-    } guard{save ? b : nullptr};
+    }
+    int result=recovery_preferences(b,&pref,false);
+    if(result==0){
+        auto v=pref.value;
+        scale=v[0];light=v[1];idle=v[2];privateIdle=v[3];login=v[4];hidden=v[5];
+        readOnly=v[6];tr=v[7];turkish=v[8];locked=v[9];recordMask=v[10];screenSeconds=v[11];
+        if(v[12]>=5&&grafit::setBrightness(v[12]))manualBrightness=v[12];
+        if(locked)pendingRotation=v[13];
+        accentChoice=v[14];
+        setLocale(pref.language);
+        previousPrefs=pref;return;
+    }
+    preferenceError=result<0;
     for (auto path : {"/system/var", "/system/var/lib", "/system/var/lib/uke-recovery"}) {
         struct stat dir{};
         if (lstat(path, &dir) || !S_ISDIR(dir.st_mode) || dir.st_uid != 0 || (dir.st_mode & 0022))
             return;
-    }
-    if (save) {
-        string temp = string(prefPath) + ".new";
-        int fd = open(temp.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
-        if (fd < 0)
-            return;
-        bool ok =
-            dprintf(fd, "2 %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n", scale, light, idle, privateIdle,
-                    login, hidden, readOnly, tr, turkish, locked, recordMask,screenSeconds,manualBrightness,
-                    pendingRotation>=0?pendingRotation:p.rot) > 0 &&
-            fsync(fd) == 0;
-        int result = close(fd);
-        if (!ok || result || rename(temp.c_str(), prefPath))
-            unlink(temp.c_str());
-        return;
     }
     int fd = open(prefPath, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0)
@@ -152,11 +153,47 @@ string settingsName(int i) const {
                              "USB aygıtları", "Açılış ve yuvalar", "Günlükler", "Hakkında"};
     const char *enNames[] = {"Display and CPU",     "Lock and session", "Privacy", "Language and input",
                              "USB devices", "System slots",     "Logs",    "About"};
-    return tr ? trNames[i] : enNames[i];
+    return L(trNames[i], enNames[i]);
 }
 int settingsTab = 0;
+static constexpr int perPage = 12;
+static constexpr int languagePages = (size(i18n::locales) + perPage - 1) / perPage;
+int languagePage = 0;
+bool languageOpen = false;
+void languageGrid(Rect area) {
+    int gap = u(7);
+    int cols = vertical ? 2 : 3;
+    int rows = perPage/cols;
+    Rect nav = area.cell(0, rows, 1, rows+1, gap);
+    for (int n=0; n<perPage; ++n) {
+        int index = languagePage*perPage + n;
+        if (index >= int(size(i18n::locales))) break;
+        auto &l = i18n::locales[index];
+        auto cell = area.cell(n%cols,n/cols,cols,rows+1,gap);
+        chip(cell, LangFirst+n, string(l.lookup("Language name")), l.code == localeCode());
+    }
+    chip(nav.cell(0,0,3,1,gap), LangFirst+perPage, "←");
+    label(nav.cell(1,0,3,1,gap), to_string(languagePage+1)+" / "+to_string(languagePages),18,fg,1);
+    chip(nav.cell(2,0,3,1,gap), LangFirst+perPage+1, "→");
+}
+bool languagePress(int id) {
+    int n = id-LangFirst;
+    if (n<0 || n>perPage+1) return false;
+    if (n>=perPage)
+        languagePage = (languagePage + (n==perPage ? -1 : 1) + languagePages)%languagePages;
+    else {
+        int index = languagePage*perPage+n;
+        if (index >= int(size(i18n::locales))) return true;
+        setLocale(i18n::locales[index].code);
+        languageOpen = false;
+        refreshHealth();
+        if (page == Settings) preferences(true);
+    }
+    dirty = true;
+    return true;
+}
 void settings() {
-    heading(L("Ayarlar", "Settings"));
+    heading(preferenceError?L("Ayarlar · Kaydedilemedi","Settings · Could not save"):L("Ayarlar", "Settings"));
     Rect a = content(), side = a;
     int gap = u(14);
     if (vertical) {
@@ -194,7 +231,8 @@ void settings() {
     };
     if (settingsTab == 0) {
         panel(band(0, 27), cell);
-        label(line(2), L("Arayüz ölçeği", "Interface scale"), 21, fg);
+        label(line(2).cell(0,0,2,1), L("Arayüz ölçeği", "Interface scale"), 21, fg);
+        chip(line(2).cell(1,0,2,1),3101,L("Vurgu","Accent")+" · "+(accentChoice?to_string(accentChoice):L("Oto","Auto")),true);
         choices(line(14), ScaleFirst, {"1.5×", "1.75×", "2×", "2.25×", "2.5×", "2.75×", "3×"},
                 scale - 6);
         panel(band(30, 56), cell);
@@ -257,12 +295,10 @@ void settings() {
              L("Kilitlenince yetkiler kapanır.", "Locking ends authorization."),
              artwork::sessionLock);
     } else if (settingsTab == 3) {
-        panel(band(0, 68), cell);
-        label(line(3), L("Arayüz dili", "Interface language"), 21, fg);
-        choices(line(16), LangFirst, {"Türkçe", "English"}, !tr);
-        label(line(36), L("Klavye düzeni", "Keyboard layout"), 21, fg);
-        choices(line(49), KbFirst, {"Türkçe Q", "English US"}, !turkish);
-        label(line(75), "Ctrl   Alt   Esc   Tab   Home   End   PgUp   PgDn   ↑ ↓ ← →", 18, muted);
+        label(line(0), L("Dil", "Language"), 21, fg);
+        languageGrid(band(13,55));
+        label(line(69), L("Klavye düzeni", "Keyboard layout"), 21, fg);
+        choices(line(82), KbFirst, {"Türkçe Q", "English US"}, !turkish);
     } else if (settingsTab == 4) {
         panel(band(0, 50), cell);
         rowInfo(line(3), L("Fare", "Mouse"), mouse ? L("Bağlı", "Connected") : "—");
@@ -310,7 +346,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.8.0", 23, fg);
+        label(r, "Uke Recovery    3.9.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

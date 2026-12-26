@@ -1,0 +1,267 @@
+# Uke Recovery, nl. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: nl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Info over"
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+msgid "Archives"
+msgstr "Archieven"
+
+msgid "Authentication"
+msgstr "Authenticatie"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Backup"
+msgstr "Reservekopie"
+
+msgid "Battery"
+msgstr "Batterij"
+
+msgid "Brightness"
+msgstr "Helderheid"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Close"
+msgstr "Sluiten"
+
+msgid "Confirm"
+msgstr "Bevestigen"
+
+msgid "Connect"
+msgstr "Verbinden"
+
+msgid "Connected"
+msgstr "Verbonden"
+
+msgid "Connections"
+msgstr "Verbindingen"
+
+msgid "Continue"
+msgstr "Doorgaan"
+
+msgid "Copy"
+msgstr "Kopiëren"
+
+msgid "Create"
+msgstr "Aanmaken"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Diagnostics"
+msgstr "Diagnostiek"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Disconnect"
+msgstr "Verbinding verbreken"
+
+msgid "Disk"
+msgstr "Schijf"
+
+msgid "Done"
+msgstr "Gereed"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Enabled"
+msgstr "Ingeschakeld"
+
+msgid "Encryption"
+msgstr "Versleuteling"
+
+msgid "Extract"
+msgstr "Uitpakken"
+
+msgid "File system"
+msgstr "Bestandssysteem"
+
+msgid "Files"
+msgstr "Bestanden"
+
+msgid "Folder"
+msgstr "Map"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Hide"
+msgstr "Verbergen"
+
+msgid "History"
+msgstr "Geschiedenis"
+
+msgid "Home folder"
+msgstr "Persoonlijke map"
+
+msgid "Information"
+msgstr "Informatie"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Language name"
+msgstr "Nederlands"
+
+msgid "Lock"
+msgstr "Vergrendelen"
+
+msgid "Mount"
+msgstr "Aankoppelen"
+
+msgid "Mouse"
+msgstr "Muis"
+
+msgid "Move"
+msgstr "Verplaatsen"
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "New folder"
+msgstr "Nieuwe map"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Uit"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Owner"
+msgstr "Eigenaar"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Paste"
+msgstr "Plakken"
+
+msgid "Permissions"
+msgstr "Toegangsrechten"
+
+msgid "Preview"
+msgstr "Voorbeeld"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Privacy"
+msgstr "Privacy"
+
+msgid "Properties"
+msgstr "Eigenschappen"
+
+msgid "Refresh"
+msgstr "Vernieuwen"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Rename"
+msgstr "Hernoemen"
+
+msgid "Repair"
+msgstr "Reparatie"
+
+msgid "Reset"
+msgstr "Reset"
+
+msgid "Restart"
+msgstr "Herstarten"
+
+msgid "Restore"
+msgstr "Herstellen"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Select"
+msgstr "Selecteren"
+
+msgid "Session"
+msgstr "Sessie"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Show"
+msgstr "Tonen"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Sorting"
+msgstr "Sorteren"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Stoppen"
+
+msgid "System and disk"
+msgstr "Systeem en schijf"
+
+msgid "System health"
+msgstr "Systeemstatus"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Unlock"
+msgstr "Ontgrendelen"
+
+msgid "Unmount"
+msgstr "Afkoppelen"
+
+msgid "Update"
+msgstr "Bijwerken"
+
+msgid "Warning"
+msgstr "Waarschuwing"

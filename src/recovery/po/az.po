@@ -1,0 +1,264 @@
+# Uke Recovery, az. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: az\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Haqqında"
+
+msgid "Actions"
+msgstr "Əməllər"
+
+msgid "Add"
+msgstr "Əlavə etmək"
+
+msgid "Advanced"
+msgstr "Əlavə"
+
+msgid "Archives"
+msgstr "Arxivlər"
+
+msgid "Authentication"
+msgstr "Kimlik doğrulaması"
+
+msgid "Back"
+msgstr "Geriyə"
+
+msgid "Backup"
+msgstr "Ehtiyat nüsxə"
+
+msgid "Battery"
+msgstr "Batareya"
+
+msgid "Brightness"
+msgstr "Parlaqlıq"
+
+msgid "Cancel"
+msgstr "İmtina"
+
+msgid "Close"
+msgstr "Bağlamaq"
+
+msgid "Connect"
+msgstr "Qoşmaq"
+
+msgid "Connected"
+msgstr "Qoşuldu"
+
+msgid "Connections"
+msgstr "Bağlantılar"
+
+msgid "Continue"
+msgstr "Davam et"
+
+msgid "Copy"
+msgstr "Kopyalamaq"
+
+msgid "Create"
+msgstr "Yaratmaq"
+
+msgid "Delete"
+msgstr "Silmək"
+
+msgid "Details"
+msgstr "Təfərrüatlar"
+
+msgid "Device"
+msgstr "Cihaz"
+
+msgid "Diagnostics"
+msgstr "Diaqnostika"
+
+msgid "Disabled"
+msgstr "Söndürülüb"
+
+msgid "Disconnect"
+msgstr "Ayırmaq"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Done"
+msgstr "Hazırdır"
+
+msgid "Edit"
+msgstr "Düzəliş etmək"
+
+msgid "Enabled"
+msgstr "Aktivdir"
+
+msgid "Encryption"
+msgstr "Şifrələmə"
+
+msgid "Extract"
+msgstr "Çıxartmaq"
+
+msgid "File system"
+msgstr "Fayl sistemi"
+
+msgid "Files"
+msgstr "Fayllar"
+
+msgid "Folder"
+msgstr "Qovluq"
+
+msgid "Help"
+msgstr "Kömək"
+
+msgid "Hide"
+msgstr "Gizlətmək"
+
+msgid "History"
+msgstr "Tarixçə"
+
+msgid "Home folder"
+msgstr "Ev Qovluğu"
+
+msgid "Information"
+msgstr "Məlumat"
+
+msgid "Kernel"
+msgstr "Nüvə"
+
+msgid "Language"
+msgstr "Dil"
+
+msgid "Language name"
+msgstr "Azərbaycanca"
+
+msgid "Lock"
+msgstr "Kilidləmək"
+
+msgid "Mount"
+msgstr "Qoşmaq"
+
+msgid "Mouse"
+msgstr "Siçan"
+
+msgid "Move"
+msgstr "Köçürmək"
+
+msgid "Network"
+msgstr "Şəbəkə"
+
+msgid "New folder"
+msgstr "Yeni Qovluq"
+
+msgid "Next"
+msgstr "İrəli"
+
+msgid "OK"
+msgstr "Ok"
+
+msgid "Off"
+msgstr "Söndürülüb"
+
+msgid "Offline"
+msgstr "Oflayn"
+
+msgid "On"
+msgstr "Açıq"
+
+msgid "Open"
+msgstr "Açmaq"
+
+msgid "Owner"
+msgstr "Sahibi"
+
+msgid "Password"
+msgstr "Şifrə"
+
+msgid "Paste"
+msgstr "Yerləşdirmək"
+
+msgid "Permissions"
+msgstr "İcazələr"
+
+msgid "Preview"
+msgstr "Öncədən baxış"
+
+msgid "Previous"
+msgstr "Əvvəlki"
+
+msgid "Privacy"
+msgstr "Məxfilik"
+
+msgid "Properties"
+msgstr "Xüsusiyyətlər"
+
+msgid "Refresh"
+msgstr "Yeniləmək"
+
+msgid "Remove"
+msgstr "Silmək"
+
+msgid "Rename"
+msgstr "Adını dəyişin"
+
+msgid "Repair"
+msgstr "Təmir"
+
+msgid "Reset"
+msgstr "Sıfırlamaq"
+
+msgid "Restart"
+msgstr "Yenidən başlat"
+
+msgid "Restore"
+msgstr "Bərpa etmək"
+
+msgid "Save"
+msgstr "Saxlayın"
+
+msgid "Search"
+msgstr "Axtarış"
+
+msgid "Select"
+msgstr "Seçim"
+
+msgid "Session"
+msgstr "Sesiya"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Show"
+msgstr "Göstərmək"
+
+msgid "Size"
+msgstr "Ölçüsü"
+
+msgid "Sorting"
+msgstr "Çeşidlə"
+
+msgid "Start"
+msgstr "Başlamaq"
+
+msgid "Status"
+msgstr "Vəziyyət"
+
+msgid "Stop"
+msgstr "Dayandırmaq"
+
+msgid "System and disk"
+msgstr "Sistem və disk"
+
+msgid "System health"
+msgstr "Sistemin vəziyyəti"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Naməlum"
+
+msgid "Unlock"
+msgstr "Kiliddən çıxartmaq"
+
+msgid "Unmount"
+msgstr "Ayırmaq"
+
+msgid "Update"
+msgstr "Yenilə"
+
+msgid "Warning"
+msgstr "Xəbərdarlıq"

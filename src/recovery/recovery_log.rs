@@ -1004,3 +1004,6 @@ pub(crate) fn failed_modules()->String{
     let state=LOG.lock().unwrap_or_else(|e|e.into_inner());
     state.as_ref().map(|s|s.events.iter().filter(|e|e.text.starts_with("module ")&&e.text.ends_with(" failed")||e.text.starts_with("display module failed:")||e.text.starts_with("modules:")).map(|e|e.text.clone()).collect::<Vec<_>>().join("\n")).unwrap_or_default()
 }
+
+#[path = "persist_ui.rs"]
+mod preferences;

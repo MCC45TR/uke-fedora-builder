@@ -9,6 +9,22 @@ void button(int id, string_view title, int x, int y, int w, int h, Color c, bool
     label(r, title, 19, enter ? ink : c, 1);
     hit(r, id, std::move(value));
 }
+bool entryPage() const {
+    return page==Terminal||page==Auth||page==EditName||page==WifiKey;
+}
+bool keyboardVisible() const {return hardwareKeyboard?keyboardCollapsed:!keyboardCollapsed;}
+int keyboardTop() const {
+    int height=page==Terminal ? min(content().h*59/100,u(356)) : min(content().h/2,u(300));
+    return bottom-u(6)-(keyboardVisible()?height:0);
+}
+void keyboardPopup(){
+    if(!entryPage())return;
+    if(keyboardVisible()){
+        int y=keyboardTop();
+        p.rounded({left-u(5),y-u(5),W-2*left+u(10),bottom-y+u(1)},u(11),rule);
+        keyboard(y);
+    }
+}
 void keyboard(int start) {
     int W = this->W - 2 * left;
     if (page == Terminal) {
@@ -78,9 +94,11 @@ void keyboard(int start) {
 
 void inputDraw() {
     if (page == Chroot) {
-        heading(L("CHROOT seçenekleri", "CHROOT options"));
+        heading(L("Terminal", "Terminal"));
         bool canNetwork = terminalFd < 0;
-        auto cells = [&](int i) { return content().cell(0, i, 1, canNetwork ? 4 : 2, u(12)); };
+        auto cells = [&](int i) { return content().cell(0, i+1, 1, canNetwork ? 5 : 3, u(12)); };
+        card(cells(-1), RamStart, L("Rust kabuğu", "Rust shell"),
+             L("Geçici dosyalar · RAM", "Temporary files · RAM"), 21);
         card(cells(0), RepairReview, L("CHROOT · Sistem onarımı", "CHROOT · Repair system"),
              L("Fedora · Okuma ve yazma", "Fedora · Read and write"), artwork::chroot, true);
         card(cells(1), ChrootStart, L("Salt okunur inceleme", "Read-only inspection"),
@@ -125,34 +143,8 @@ void inputDraw() {
             : request == Decrypt ? string(t("Unlock encrypted storage"))
                                  : string(t("Administrator authentication")));
     auto a = content();
-    int kh = hardwareKeyboard ? 0 : min(a.h * (term ? 59 : 50) / 100, u(term ? 356 : 300));
-    int start = bottom - kh - u(6);
-    a.h = start - a.y - u(8);
-    if (!hardwareKeyboard)
-        keyboard(start);
-    if (term) {
-        int h = min(a.h / 4, u(47));
-        if (request == Repair)
-            label({a.x, a.y, a.w, h},
-                  L("CHROOT   ·   root   ·   Yazılabilir", "CHROOT   ·   root   ·   Writable"), 18,
-                  red);
-        else if (request == Jail)
-            label({a.x, a.y, a.w, h}, L("CHROOT   ·   Salt okunur", "CHROOT   ·   Read only"), 18,
-                  mint);
-        else {
-            label({a.x, a.y, a.w / 2, h}, "Recovery   ·   Bash", 18, mint);
-            chip({a.x + a.w - u(166), a.y, u(166), h}, ChrootPage, "CHROOT");
-        }
-        a.y += h + u(8);
-        a.h -= h + u(8);
-        panel(a, 0x101113);
-        a = a.pad(u(17), u(10));
-        int step = u(25);
-        size_t first = lines.size() - min(lines.size(), size_t(max(1, a.h / step)));
-        for (size_t i = first; i < lines.size(); ++i)
-            label({a.x, a.y + int(i - first) * step, a.w, step}, lines[i], 18, 0xe9edf6);
-        return;
-    }
+    a.h = keyboardTop() - a.y - u(8);
+    if (term) {terminalDraw(a); return;}
     a = a.pad(vertical ? u(5) : a.w / 7, max(0, (a.h - u(222)) / 2));
     auto part = [&](int i) { return a.cell(0, i, 1, 4, u(7)); };
     const char *name = b ? admin(b, user) : "demo";
@@ -246,8 +238,10 @@ void tap(int x, int y, bool down, bool touch) {
        (x<floating.x||x>=floating.x+floating.w||y<floating.y||y>=floating.y+floating.h)){
         closeMenu();return;
     }
+    if (termTouch(x,y,down)) return;
     if(!down&&heldId>=0){
         fileMotion(x,y);
+        if(dragging){releaseDrag(x,y);return;}
         int id=heldId;
         heldUntil={};heldId=-1;
         if(id>=0&&page==Manager&&!statusOpen&&overlay==Overlay::None){
@@ -318,6 +312,9 @@ void key(int code, int value) {
         return;
     }
     if (page == Terminal && value) {
+        if (ctrl && physicalShift && (code == KEY_C || code == KEY_V)) {
+            termAction(code == KEY_C ? TermCopy : TermPaste); return;
+        }
         int codes[] = {KEY_ESC,    KEY_TAB,      0,      0,        KEY_HOME, KEY_END,
                        KEY_PAGEUP, KEY_PAGEDOWN, KEY_UP, KEY_DOWN, KEY_LEFT, KEY_RIGHT};
         for (int i = 0; i < 12; i++)

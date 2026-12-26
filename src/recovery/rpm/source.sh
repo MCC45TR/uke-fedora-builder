@@ -12,15 +12,16 @@ export SOURCE_DATE_EPOCH=1797897600 LC_ALL=C TZ=UTC
 mkdir -p "$out"/{SPECS,SOURCES,SRPMS}
 tmp=$(mktemp -d "$out/tmp.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
-name=uke-recoveryctl-3.8.0
+name=uke-recoveryctl-3.9.0
 src=$tmp/$name
 mkdir -p "$src/linux-recovery"
 tar --strip-components=1 -xf "$parent" -C "$src"
 (cd "$src";sha256sum --quiet -c SOURCE-FILES.sha256)
-sed -i 's/1\.0\.0/3.8.0/' "$src/src/device/xiaomi/uke/recoveryctl/release.hpp"
+sed -i 's/1\.0\.0/3.9.0/' "$src/src/device/xiaomi/uke/recoveryctl/release.hpp"
 patch --fuzz=0 -d "$src/src/device/xiaomi/uke/recoveryctl" -p1 < "$here/cli.patch"
 install -m0644 "$here/.."/{uke-recovery-info,*.rs,ui.cpp,*.hpp,grafit_*_test.cpp,global-304.sha256,emergency-adsp.sha256,uke-recovery-firmware.service,build.sh,runtime.sh,guest-runtime.sh,initramfs.sh,test-hash} "$here/../../../LICENSE" "$src/linux-recovery/"
 install -m0644 "$here/../COMMANDS.md" "$here/../RESCUE.md" "$here/../SHELL.md" "$here/../DIAGNOSTICS.md" "$here/../FILETOOLS.md" "$src/linux-recovery/"
+cp -a "$here/../po" "$src/linux-recovery/"
 install -d "$src/linux-recovery/artwork"
 install -m0644 "$here/../artwork/"{*.svg,pack.cpp} "$src/linux-recovery/artwork/"
 (cd "$src";find . -type f ! -name SOURCE-FILES.sha256 -print0 |sort -z |xargs -0 sha256sum > "$tmp/manifest"

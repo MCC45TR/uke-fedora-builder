@@ -1,0 +1,42 @@
+# Uke Recovery, bn. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: bn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "ফিরে যাও"
+
+msgid "Backup"
+msgstr "ব্যাকআপ"
+
+msgid "Cancel"
+msgstr "বাতিল করো"
+
+msgid "Connections"
+msgstr "সংযোগ"
+
+msgid "Diagnostics"
+msgstr "রোগনির্ণয়"
+
+msgid "Files"
+msgstr "ফাইল"
+
+msgid "Language name"
+msgstr "বাংলা"
+
+msgid "Repair"
+msgstr "মেরামত"
+
+msgid "Restart"
+msgstr "নতুন করে শুরু করো"
+
+msgid "Settings"
+msgstr "পছন্দ"
+
+msgid "System and disk"
+msgstr "সিস্টেম ও ডিস্ক"
+
+msgid "System health"
+msgstr "সিস্টেমের অবস্থা"
+
+msgid "Terminal"
+msgstr "টার্মিনাল"

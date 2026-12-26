@@ -1,0 +1,267 @@
+# Uke Recovery, fi. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: fi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Tietoa"
+
+msgid "Actions"
+msgstr "Toiminnot"
+
+msgid "Add"
+msgstr "Lisää"
+
+msgid "Advanced"
+msgstr "Lisäasetukset"
+
+msgid "Archives"
+msgstr "Arkistot"
+
+msgid "Authentication"
+msgstr "Todennus"
+
+msgid "Back"
+msgstr "Takaisin"
+
+msgid "Backup"
+msgstr "Varmuuskopiointi"
+
+msgid "Battery"
+msgstr "Akku"
+
+msgid "Brightness"
+msgstr "Kirkkaus"
+
+msgid "Cancel"
+msgstr "Peru"
+
+msgid "Close"
+msgstr "Sulje"
+
+msgid "Confirm"
+msgstr "Vahvista"
+
+msgid "Connect"
+msgstr "Yhdistä"
+
+msgid "Connected"
+msgstr "Yhdistetty"
+
+msgid "Connections"
+msgstr "Yhteydet"
+
+msgid "Continue"
+msgstr "Jatka"
+
+msgid "Copy"
+msgstr "Kopioi"
+
+msgid "Create"
+msgstr "Luo"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Details"
+msgstr "Yksityiskohdat"
+
+msgid "Device"
+msgstr "Laite"
+
+msgid "Diagnostics"
+msgstr "Diagnostiikka"
+
+msgid "Disabled"
+msgstr "Ei käytössä"
+
+msgid "Disconnect"
+msgstr "Katkaise yhteys"
+
+msgid "Disk"
+msgstr "Levy"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Enabled"
+msgstr "Käytössä"
+
+msgid "Encryption"
+msgstr "Salaus"
+
+msgid "Extract"
+msgstr "Pura"
+
+msgid "File system"
+msgstr "Tiedostojärjestelmä"
+
+msgid "Files"
+msgstr "Tiedostot"
+
+msgid "Folder"
+msgstr "Kansio"
+
+msgid "Help"
+msgstr "Ohje"
+
+msgid "Hide"
+msgstr "Piilota"
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Home folder"
+msgstr "Kotikansio"
+
+msgid "Information"
+msgstr "Tietoa"
+
+msgid "Kernel"
+msgstr "Ydin"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Language name"
+msgstr "Suomi"
+
+msgid "Lock"
+msgstr "Lukitse"
+
+msgid "Mount"
+msgstr "Liitä"
+
+msgid "Mouse"
+msgstr "Hiiri"
+
+msgid "Move"
+msgstr "Siirrä"
+
+msgid "Network"
+msgstr "Verkko"
+
+msgid "New folder"
+msgstr "Uusi kansio"
+
+msgid "Next"
+msgstr "Seuraava"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Ei käytössä"
+
+msgid "Offline"
+msgstr "Ei verkossa"
+
+msgid "On"
+msgstr "Käytössä"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Owner"
+msgstr "Omistaja"
+
+msgid "Password"
+msgstr "Salasana"
+
+msgid "Paste"
+msgstr "Liitä"
+
+msgid "Permissions"
+msgstr "Oikeudet"
+
+msgid "Preview"
+msgstr "Esikatselu"
+
+msgid "Previous"
+msgstr "Edellinen"
+
+msgid "Privacy"
+msgstr "Yksityisyys"
+
+msgid "Properties"
+msgstr "Ominaisuudet"
+
+msgid "Refresh"
+msgstr "Virkistä"
+
+msgid "Remove"
+msgstr "Poista"
+
+msgid "Rename"
+msgstr "Muuta nimeä"
+
+msgid "Repair"
+msgstr "Korjaus"
+
+msgid "Reset"
+msgstr "Palauta"
+
+msgid "Restart"
+msgstr "Käynnistä uudelleen"
+
+msgid "Restore"
+msgstr "Palauta"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Search"
+msgstr "Etsi"
+
+msgid "Select"
+msgstr "Valitse"
+
+msgid "Session"
+msgstr "Istunto"
+
+msgid "Settings"
+msgstr "Asetukset"
+
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Size"
+msgstr "Koko"
+
+msgid "Sorting"
+msgstr "Lajittelu"
+
+msgid "Start"
+msgstr "Käynnistä"
+
+msgid "Status"
+msgstr "Tila"
+
+msgid "Stop"
+msgstr "Pysäytä"
+
+msgid "System and disk"
+msgstr "Järjestelmä ja levy"
+
+msgid "System health"
+msgstr "Järjestelmän tila"
+
+msgid "Terminal"
+msgstr "Pääte"
+
+msgid "Unknown"
+msgstr "Tuntematon"
+
+msgid "Unlock"
+msgstr "Avaa lukitus"
+
+msgid "Unmount"
+msgstr "Irrota"
+
+msgid "Update"
+msgstr "Päivitä"
+
+msgid "Warning"
+msgstr "Varoitus"

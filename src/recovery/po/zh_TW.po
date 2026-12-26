@@ -1,0 +1,57 @@
+# Uke Recovery, zh_TW. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Backup"
+msgstr "備份"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Connections"
+msgstr "連線"
+
+msgid "Diagnostics"
+msgstr "診斷"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Files"
+msgstr "檔案"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Language name"
+msgstr "正體中文"
+
+msgid "Lock"
+msgstr "鎖定"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Repair"
+msgstr "修復"
+
+msgid "Restart"
+msgstr "重新啟動"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "System and disk"
+msgstr "系統與磁碟"
+
+msgid "System health"
+msgstr "系統狀態"
+
+msgid "Terminal"
+msgstr "終端"
+
+msgid "Unlock"
+msgstr "解除鎖定"

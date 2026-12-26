@@ -1,0 +1,36 @@
+# Uke Recovery, hy. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "Հետ"
+
+msgid "Backup"
+msgstr "Պահուստային պատճեն"
+
+msgid "Connections"
+msgstr "Կապեր"
+
+msgid "Diagnostics"
+msgstr "Ախտորոշում"
+
+msgid "Files"
+msgstr "Ֆայլեր"
+
+msgid "Language name"
+msgstr "Հայերեն"
+
+msgid "Repair"
+msgstr "Վերանորոգում"
+
+msgid "Restart"
+msgstr "Վերագործարկել"
+
+msgid "Settings"
+msgstr "Կարգավորում"
+
+msgid "System and disk"
+msgstr "Համակարգ և սկավառակ"
+
+msgid "System health"
+msgstr "Համակարգի վիճակ"

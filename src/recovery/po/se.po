@@ -1,0 +1,159 @@
+# Uke Recovery, se. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: se\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Dieđut"
+
+msgid "Actions"
+msgstr "Doaimmat"
+
+msgid "Add"
+msgstr "Lasit"
+
+msgid "Advanced"
+msgstr "Erenoamáš"
+
+msgid "Back"
+msgstr "Maŋos"
+
+msgid "Backup"
+msgstr "Sihkkarastin"
+
+msgid "Cancel"
+msgstr "Gaskkalduhte"
+
+msgid "Close"
+msgstr "Gidde"
+
+msgid "Connections"
+msgstr "Oktavuođat"
+
+msgid "Continue"
+msgstr "Joatkke"
+
+msgid "Copy"
+msgstr "Máŋge"
+
+msgid "Delete"
+msgstr "Sihko"
+
+msgid "Details"
+msgstr "Bienat"
+
+msgid "Device"
+msgstr "Ovttadat"
+
+msgid "Diagnostics"
+msgstr "Diagnostihkka"
+
+msgid "Disabled"
+msgstr "Eret"
+
+msgid "Edit"
+msgstr "Doaimmat"
+
+msgid "Encryption"
+msgstr "Krypteren"
+
+msgid "Files"
+msgstr "Fiillat"
+
+msgid "Help"
+msgstr "Veahkki"
+
+msgid "Home folder"
+msgstr "Ruovttomáhppa"
+
+msgid "Information"
+msgstr "Diehtu"
+
+msgid "Kernel"
+msgstr "Čoahkku"
+
+msgid "Language"
+msgstr "Giella"
+
+msgid "Language name"
+msgstr "Davvisámegiella"
+
+msgid "Mouse"
+msgstr "Sáhpán"
+
+msgid "Move"
+msgstr "Sirdde"
+
+msgid "Network"
+msgstr "Fierbmi"
+
+msgid "New folder"
+msgstr "Ođđa máhppa"
+
+msgid "Off"
+msgstr "Eret"
+
+msgid "Open"
+msgstr "Raba"
+
+msgid "Owner"
+msgstr "Eaiggát"
+
+msgid "Paste"
+msgstr "Liibme"
+
+msgid "Permissions"
+msgstr "Vuoigatvuođat"
+
+msgid "Properties"
+msgstr "Iešvuođat"
+
+msgid "Refresh"
+msgstr "Ođasmahte"
+
+msgid "Remove"
+msgstr "Váldde eret"
+
+msgid "Rename"
+msgstr "Molsso nama"
+
+msgid "Repair"
+msgstr "Divvun"
+
+msgid "Reset"
+msgstr "Máhcat"
+
+msgid "Restart"
+msgstr "Álggat ođđasit"
+
+msgid "Save"
+msgstr "Vurke"
+
+msgid "Search"
+msgstr "Oza"
+
+msgid "Settings"
+msgstr "Heivehusat"
+
+msgid "Size"
+msgstr "Sturrodat"
+
+msgid "Sorting"
+msgstr "Sorteren"
+
+msgid "Stop"
+msgstr "Bisset"
+
+msgid "System and disk"
+msgstr "Vuogádat ja skearru"
+
+msgid "System health"
+msgstr "Vuogádatdilli"
+
+msgid "Terminal"
+msgstr "Terminála"
+
+msgid "Unknown"
+msgstr "Amas"
+
+msgid "Warning"
+msgstr "Váruhus"

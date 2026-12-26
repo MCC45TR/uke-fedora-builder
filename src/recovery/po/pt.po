@@ -1,0 +1,261 @@
+# Uke Recovery, pt. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: pt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Acerca"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Advanced"
+msgstr "Avançado"
+
+msgid "Archives"
+msgstr "Pacotes"
+
+msgid "Authentication"
+msgstr "Autenticação"
+
+msgid "Back"
+msgstr "Recuar"
+
+msgid "Backup"
+msgstr "Cópia de segurança"
+
+msgid "Battery"
+msgstr "Bateria"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Connect"
+msgstr "Ligar"
+
+msgid "Connected"
+msgstr "Ligada"
+
+msgid "Connections"
+msgstr "Ligações"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Create"
+msgstr "Criar"
+
+msgid "Delete"
+msgstr "Apagar"
+
+msgid "Details"
+msgstr "Detalhes"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Diagnostics"
+msgstr "Diagnóstico"
+
+msgid "Disabled"
+msgstr "Desativado"
+
+msgid "Disconnect"
+msgstr "Desligar"
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Enabled"
+msgstr "Activo"
+
+msgid "Encryption"
+msgstr "Encriptação"
+
+msgid "Extract"
+msgstr "Extrair"
+
+msgid "File system"
+msgstr "Sistema de ficheiros"
+
+msgid "Files"
+msgstr "Ficheiros"
+
+msgid "Folder"
+msgstr "Pasta"
+
+msgid "Help"
+msgstr "Ajuda"
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "History"
+msgstr "Histórico"
+
+msgid "Home folder"
+msgstr "Pasta Pessoal"
+
+msgid "Information"
+msgstr "Informação"
+
+msgid "Kernel"
+msgstr "'Kernel'"
+
+msgid "Language"
+msgstr "Língua"
+
+msgid "Language name"
+msgstr "Português"
+
+msgid "Lock"
+msgstr "Bloquear"
+
+msgid "Mount"
+msgstr "Montar"
+
+msgid "Mouse"
+msgstr "Rato"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "New folder"
+msgstr "Nova Pasta"
+
+msgid "Next"
+msgstr "Seguinte"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Desligado"
+
+msgid "Offline"
+msgstr "Desligado"
+
+msgid "On"
+msgstr "Ligado"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Owner"
+msgstr "Proprietário"
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Paste"
+msgstr "Colar"
+
+msgid "Permissions"
+msgstr "Permissões"
+
+msgid "Preview"
+msgstr "Pré-visualização"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Privacy"
+msgstr "Privacidade"
+
+msgid "Properties"
+msgstr "Propriedades"
+
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Rename"
+msgstr "Mudar o nome"
+
+msgid "Repair"
+msgstr "Reparação"
+
+msgid "Reset"
+msgstr "Repor"
+
+msgid "Restart"
+msgstr "Reiniciar"
+
+msgid "Restore"
+msgstr "Repor"
+
+msgid "Save"
+msgstr "Gravar"
+
+msgid "Search"
+msgstr "Procurar"
+
+msgid "Select"
+msgstr "Seleccionar"
+
+msgid "Session"
+msgstr "Sessão"
+
+msgid "Settings"
+msgstr "Configuração"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Size"
+msgstr "Tamanho"
+
+msgid "Sorting"
+msgstr "Ordenação"
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "System and disk"
+msgstr "Sistema e disco"
+
+msgid "System health"
+msgstr "Estado do sistema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Desconhecido"
+
+msgid "Unlock"
+msgstr "Desbloquear"
+
+msgid "Unmount"
+msgstr "Desmontar"
+
+msgid "Update"
+msgstr "Atualizar"
+
+msgid "Warning"
+msgstr "Aviso"

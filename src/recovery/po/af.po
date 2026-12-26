@@ -1,0 +1,162 @@
+# Uke Recovery, af. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: af\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Aangaande"
+
+msgid "Actions"
+msgstr "Aksies"
+
+msgid "Add"
+msgstr "Voeg by"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Backup"
+msgstr "Rugsteun"
+
+msgid "Cancel"
+msgstr "Kanselleer"
+
+msgid "Close"
+msgstr "Maak toe"
+
+msgid "Connections"
+msgstr "Verbindings"
+
+msgid "Continue"
+msgstr "Gaan voort"
+
+msgid "Copy"
+msgstr "Kopieer"
+
+msgid "Delete"
+msgstr "Skrap"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Device"
+msgstr "Toestel"
+
+msgid "Diagnostics"
+msgstr "Diagnostiek"
+
+msgid "Disabled"
+msgstr "Deaktiveer"
+
+msgid "Edit"
+msgstr "Redigeer"
+
+msgid "Encryption"
+msgstr "Enkripsie"
+
+msgid "File system"
+msgstr "Lêer stelsel"
+
+msgid "Files"
+msgstr "Lêers"
+
+msgid "Help"
+msgstr "Hulp"
+
+msgid "Hide"
+msgstr "Versteek"
+
+msgid "Home folder"
+msgstr "Tuisgids"
+
+msgid "Information"
+msgstr "Inligting"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "Afrikaans"
+
+msgid "Mount"
+msgstr "Heg"
+
+msgid "Move"
+msgstr "Beweeg"
+
+msgid "Network"
+msgstr "Netwerk"
+
+msgid "New folder"
+msgstr "Nuwe gids"
+
+msgid "Off"
+msgstr "Af"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Owner"
+msgstr "Eienaar"
+
+msgid "Paste"
+msgstr "Plak"
+
+msgid "Permissions"
+msgstr "Regte"
+
+msgid "Preview"
+msgstr "Voorskou"
+
+msgid "Properties"
+msgstr "Eienskappe"
+
+msgid "Refresh"
+msgstr "Verfris"
+
+msgid "Remove"
+msgstr "Verwyder"
+
+msgid "Rename"
+msgstr "Herbenoem"
+
+msgid "Repair"
+msgstr "Herstel"
+
+msgid "Reset"
+msgstr "Herstel"
+
+msgid "Save"
+msgstr "Stoor"
+
+msgid "Search"
+msgstr "Soek"
+
+msgid "Settings"
+msgstr "Instellings"
+
+msgid "Size"
+msgstr "Grootte"
+
+msgid "Sorting"
+msgstr "Sortering"
+
+msgid "Stop"
+msgstr "Stop"
+
+msgid "System and disk"
+msgstr "Stelsel en skyf"
+
+msgid "System health"
+msgstr "Stelselstatus"
+
+msgid "Terminal"
+msgstr "Terminaal"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
+msgid "Unmount"
+msgstr "Ontkoppel"
+
+msgid "Warning"
+msgstr "Waarskuwing"

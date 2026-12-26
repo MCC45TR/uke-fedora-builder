@@ -1,0 +1,57 @@
+# Uke Recovery, zh_CN. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "后退"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Connections"
+msgstr "连接"
+
+msgid "Diagnostics"
+msgstr "诊断"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Language name"
+msgstr "简体中文"
+
+msgid "Lock"
+msgstr "锁定"
+
+msgid "Password"
+msgstr "密码"
+
+msgid "Repair"
+msgstr "修复"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "System and disk"
+msgstr "系统和磁盘"
+
+msgid "System health"
+msgstr "系统状态"
+
+msgid "Terminal"
+msgstr "终端"
+
+msgid "Unlock"
+msgstr "解锁"

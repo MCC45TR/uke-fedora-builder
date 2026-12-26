@@ -206,3 +206,122 @@ fn standard_stored_zip_rejects_traversal_symlink_corruption_and_size_mismatch() 
         }
     }
 }
+
+#[test]
+fn queued_copy_is_confined_and_cancel_wakes_paused_workers() {
+    let fixture = Fixture::new("queue");
+    let mut m = fixture.manager();
+    let home = fixture.0.join("home");
+    fs::write(home.join("note"), "note").unwrap();
+    symlink("../usb", home.join("bad")).unwrap();
+    m.execute(0, "home", "").unwrap();
+    for (a, b) in [
+        ("home/note\nhome/note", "usb"),
+        ("home/bad", "usb"),
+        ("home/note", "home/bad"),
+        ("home/Documents", "home/Documents"),
+        ("home/note", "usb/.."),
+        ("home/note", "home"),
+    ] {
+        assert!(m.execute(30, a, b).is_err());
+    }
+    m.execute(30, "home/Documents\nhome/note", "usb").unwrap();
+    assert!(finish(&mut m).unwrap().contains("\t2\t2\nnote"));
+    assert_eq!(
+        fs::read(fixture.0.join("usb/Documents/a")).unwrap(),
+        b"fixture"
+    );
+    assert_eq!(fs::read(fixture.0.join("usb/note")).unwrap(), b"note");
+    fs::write(home.join("note"), "updated").unwrap();
+    assert_eq!(
+        m.execute(30, "home/note", "home/Documents")
+            .unwrap_err()
+            .raw_os_error(),
+        Some(STALE)
+    );
+
+    // Deterministically pause before the first copy checkpoint.
+    for cancel in [false, true] {
+        let job = Arc::new(Mutex::new(State {
+            phase: "copy",
+            tasks: 2,
+            paused: true,
+            ..Default::default()
+        }));
+        m.job = Some(job.clone());
+        let t = std::thread::spawn(move || advance(&job, 1));
+        assert!(m.execute(9, "", "").unwrap().starts_with("paused"));
+        m.execute(0, "home", "").unwrap();
+        assert_eq!(
+            m.execute(3, "home/note", "").unwrap_err().raw_os_error(),
+            Some(16)
+        );
+        m.execute(if cancel { 10 } else { 24 }, "", "").unwrap();
+        assert_eq!(t.join().unwrap().is_err(), cancel);
+    }
+}
+#[test]
+fn usage_duplicates_and_digest_recheck_files() {
+    let fixture = Fixture::new("analysis");
+    let mut m = fixture.manager();
+    let home = fixture.0.join("home");
+    fs::write(home.join("note"), "fixture").unwrap();
+    fs::write(home.join("same_size"), "differs").unwrap();
+    symlink("../usb", home.join("bad")).unwrap();
+    assert!(m.execute(25, "home/bad", "").is_err());
+    assert!(m.execute(26, "home/..", "").is_err());
+    m.execute(25, "home", "").unwrap();
+    let report = finish(&mut m).unwrap();
+    assert!(
+        report.contains("21 B") && report.contains("1 skipped") && report.contains("Documents")
+    );
+    m.execute(26, "home", "").unwrap();
+    let duplicates = finish(&mut m).unwrap();
+    assert!(
+        duplicates.contains("Documents/a")
+            && duplicates.contains("note")
+            && !duplicates.contains("same_size")
+    );
+    assert!(m.execute(27, "home/note", "").is_err());
+    m.execute(0, "home", "").unwrap();
+    m.execute(27, "home/note", "").unwrap();
+    assert!(finish(&mut m).unwrap().contains("SHA-256\n"));
+    fs::write(home.join("note"), "changed").unwrap();
+    assert!(m.execute(27, "home/note", "").is_err());
+}
+#[test]
+fn passive_media_samples_are_bounded() {
+    let fixture = Fixture::new("preview-media");
+    let mut m = fixture.manager();
+    let mut preview = |data: &[u8]| {
+        fs::write(fixture.0.join("home/test"), data).unwrap();
+        m.execute(0, "home", "").unwrap();
+        m.execute(16, "home/test", "").unwrap()
+    };
+    let webp=unpack_hex("52 49 46 46 1e 00 00 00 57 45 42 50 56 50 38 4c 11 00 00 00 2f 00 00 00 00 07 50 91 46 74 a6 ff 81 88 e8 7f 00 00");
+    let image = preview(&webp);
+    // QEMU user mode may see the host x86 library through stat but cannot
+    // load it. The native package checks require both actual decoders.
+    let required=std::env::var_os("UKE_REQUIRE_CODECS").is_some();
+    if required||formats::available(c"/lib64/libwebp.so.7") {
+        assert_eq!(image, "RGB\t1\t1\n112233");
+    } else {
+        assert!(image.starts_with("WebP"));
+    }
+    if required||formats::available(c"/lib64/libturbojpeg.so.0"){
+        let jpeg=unpack_hex("ff d8 ff e0 00 10 4a 46 49 46 00 01 01 00 00 01 00 01 00 00 ff db 00 43 00 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 ff c0 00 0b 08 00 01 00 01 01 01 11 00 ff c4 00 14 00 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 0a ff c4 00 14 10 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 ff da 00 08 01 01 00 00 3f 00 7f 0f ff d9");
+        assert_eq!(preview(&jpeg),"RGB\t1\t1\nffffff");
+    }
+    assert!(preview(&unpack_hex("ff d8 ff c0 00 08 08 00 10 00 20 00")).contains("32 × 16"));
+    assert!(preview(b"%PDF-1.4\n/Title (Example)\n(abc) Tj").contains("Example"));
+    assert!(preview(b"<svg><script>alert(1)</script></svg>").starts_with("SVG"));
+    assert!(preview(b"\0\0\0\x18ftypisomavc1").contains("avc1"));
+    let mut wav=unpack_hex("52 49 46 46 84 00 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 01 00 40 1f 00 00 80 3e 00 00 02 00 10 00 64 61 74 61 60 00 00 00");
+    wav.resize(140, 0x55);
+    assert!(preview(&wav).contains("8000 Hz"));
+    for data in [&webp, &wav] {
+        for n in 0..data.len() {
+            assert!(preview(&data[..n]).len() < LIMIT);
+        }
+    }
+}

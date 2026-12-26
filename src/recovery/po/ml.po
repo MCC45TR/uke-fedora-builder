@@ -1,0 +1,48 @@
+# Uke Recovery, ml. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ml\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "പുറകോട്ടു്"
+
+msgid "Backup"
+msgstr "ബാക്കപ്പ്"
+
+msgid "Cancel"
+msgstr "റദ്ദാക്കുക"
+
+msgid "Connections"
+msgstr "കണക്ഷനുകൾ"
+
+msgid "Diagnostics"
+msgstr "രോഗനിർണയം"
+
+msgid "Files"
+msgstr "ഫയലുകൾ"
+
+msgid "Language name"
+msgstr "മലയാളം"
+
+msgid "Lock"
+msgstr "പൂട്ടുക"
+
+msgid "Repair"
+msgstr "അറ്റകുറ്റപ്പണി"
+
+msgid "Restart"
+msgstr "വീണ്ടും ആരംഭിക്കുക"
+
+msgid "Settings"
+msgstr "സജ്ജീകരണങ്ങള്‍"
+
+msgid "System and disk"
+msgstr "സിസ്റ്റവും ഡിസ്കും"
+
+msgid "System health"
+msgstr "സിസ്റ്റം നില"
+
+msgid "Terminal"
+msgstr "ടെര്‍മിനല്‍"
+
+msgid "Unlock"
+msgstr "പൂട്ടുതുറക്കുക"

@@ -1,0 +1,267 @@
+# Uke Recovery, is. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: is\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Um hugbúnaðinn"
+
+msgid "Actions"
+msgstr "Aðgerðir"
+
+msgid "Add"
+msgstr "Bæta við"
+
+msgid "Advanced"
+msgstr "Ítarlegt"
+
+msgid "Archives"
+msgstr "Safnskrár"
+
+msgid "Authentication"
+msgstr "Auðkenning"
+
+msgid "Back"
+msgstr "Til baka"
+
+msgid "Backup"
+msgstr "Öryggisafrit"
+
+msgid "Battery"
+msgstr "Rafhlaða"
+
+msgid "Brightness"
+msgstr "Birtustig"
+
+msgid "Cancel"
+msgstr "Hætta við"
+
+msgid "Close"
+msgstr "Loka"
+
+msgid "Confirm"
+msgstr "Staðfesta"
+
+msgid "Connect"
+msgstr "Tengjast"
+
+msgid "Connected"
+msgstr "Tengt"
+
+msgid "Connections"
+msgstr "Tengingar"
+
+msgid "Continue"
+msgstr "Áfram"
+
+msgid "Copy"
+msgstr "Afrita"
+
+msgid "Create"
+msgstr "Búa til"
+
+msgid "Delete"
+msgstr "Eyða"
+
+msgid "Details"
+msgstr "Nánar"
+
+msgid "Device"
+msgstr "Tæki"
+
+msgid "Diagnostics"
+msgstr "Greining"
+
+msgid "Disabled"
+msgstr "Óvirkt"
+
+msgid "Disconnect"
+msgstr "Aftengjast"
+
+msgid "Disk"
+msgstr "Diskur"
+
+msgid "Done"
+msgstr "Lokið"
+
+msgid "Edit"
+msgstr "Breyta"
+
+msgid "Enabled"
+msgstr "Virkt"
+
+msgid "Encryption"
+msgstr "Dulritun"
+
+msgid "Extract"
+msgstr "Afþjappa"
+
+msgid "File system"
+msgstr "Skráakerfi"
+
+msgid "Files"
+msgstr "Skrár"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Help"
+msgstr "Hjálp"
+
+msgid "Hide"
+msgstr "Fela"
+
+msgid "History"
+msgstr "Ferill"
+
+msgid "Home folder"
+msgstr "Heimamappa"
+
+msgid "Information"
+msgstr "Upplýsingar"
+
+msgid "Kernel"
+msgstr "Kjarni"
+
+msgid "Language"
+msgstr "Tungumál"
+
+msgid "Language name"
+msgstr "Íslenska"
+
+msgid "Lock"
+msgstr "Læsa"
+
+msgid "Mount"
+msgstr "Tengja í skráakerfið"
+
+msgid "Mouse"
+msgstr "Mús"
+
+msgid "Move"
+msgstr "Færa"
+
+msgid "Network"
+msgstr "Netkerfi"
+
+msgid "New folder"
+msgstr "Ný mappa"
+
+msgid "Next"
+msgstr "Næsta"
+
+msgid "OK"
+msgstr "Í lagi"
+
+msgid "Off"
+msgstr "Slökkt"
+
+msgid "Offline"
+msgstr "Utan nets"
+
+msgid "On"
+msgstr "Kveikt"
+
+msgid "Open"
+msgstr "Opna"
+
+msgid "Owner"
+msgstr "Eigandi"
+
+msgid "Password"
+msgstr "Lykilorð"
+
+msgid "Paste"
+msgstr "Líma"
+
+msgid "Permissions"
+msgstr "Heimildir"
+
+msgid "Preview"
+msgstr "Forskoðun"
+
+msgid "Previous"
+msgstr "Fyrra"
+
+msgid "Privacy"
+msgstr "Gagnaleynd"
+
+msgid "Properties"
+msgstr "Eiginleikar"
+
+msgid "Refresh"
+msgstr "Endurhlaða"
+
+msgid "Remove"
+msgstr "Fjarlægja"
+
+msgid "Rename"
+msgstr "Endurnefna"
+
+msgid "Repair"
+msgstr "Viðgerð"
+
+msgid "Reset"
+msgstr "Endurstilla"
+
+msgid "Restart"
+msgstr "Endurræsa"
+
+msgid "Restore"
+msgstr "Endurheimta"
+
+msgid "Save"
+msgstr "Vista"
+
+msgid "Search"
+msgstr "Leita"
+
+msgid "Select"
+msgstr "Velja"
+
+msgid "Session"
+msgstr "Seta"
+
+msgid "Settings"
+msgstr "Stillingar"
+
+msgid "Show"
+msgstr "Sýna"
+
+msgid "Size"
+msgstr "Stærð"
+
+msgid "Sorting"
+msgstr "Röðun"
+
+msgid "Start"
+msgstr "Ræsa"
+
+msgid "Status"
+msgstr "Staða"
+
+msgid "Stop"
+msgstr "Stöðva"
+
+msgid "System and disk"
+msgstr "Kerfi og diskur"
+
+msgid "System health"
+msgstr "Ástand kerfis"
+
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+msgid "Unknown"
+msgstr "Óþekkt"
+
+msgid "Unlock"
+msgstr "Aflæsa"
+
+msgid "Unmount"
+msgstr "Aftengja skráakerfinu"
+
+msgid "Update"
+msgstr "Uppfæra"
+
+msgid "Warning"
+msgstr "Viðvörun"

@@ -29,6 +29,7 @@ using Clock = steady_clock;
 using Color = uint32_t;
 #include <zlib.h>
 #include "grafit_art.hpp"
+#include "i18n.hpp"
 #include FT_SYNTHESIS_H
 
 struct Rect {
@@ -495,10 +496,41 @@ struct Panel {
         }
         return c;
     }
+    // The boot font alone cannot shape or display every script. Match only
+    // complete, pre-shaped UI labels, never translate arbitrary file contents.
+    bool shapedLabel(string_view text, int x, int y, int size, Color ink, int space, int align) {
+        auto run = i18n::mask(text);
+        if (!run) return false;
+        int w = run->width, h = run->height;
+        uLongf bytes = (w*h+3)/4;
+        vector<unsigned char> alpha(bytes);
+        if (run->offset + run->size > sizeof(i18n::bitmap) ||
+            uncompress(alpha.data(), &bytes, i18n::bitmap+run->offset, run->size) != Z_OK ||
+            bytes != alpha.size()) return false;
+        const int width = min({space, max(1,w*size/16), max(1,w*size/h)});
+        const int height = max(1,h*width/w);
+        x += (space-width)*align/2;
+        y -= height/2;
+        for (int row=0; row<height; ++row) {
+            if (y+row<0 || y+row>=logicalH) continue;
+            for (int col=0; col<width; ++col) {
+                if (x+col<0 || x+col>=logicalW) continue;
+                int i = (row*h/height)*w + col*w/width;
+                unsigned a = (alpha[i/4] >> (2*(i%4))) & 3;
+                auto &pixel = pixels[(y+row)*logicalW+x+col];
+                auto blend = [&](int shift) {
+                    return ((((ink >> shift) & 255)*a + ((pixel >> shift) & 255)*(3-a))/3)<<shift;
+                };
+                pixel = blend(0) | blend(8) | blend(16);
+            }
+        }
+        return true;
+    }
     void text(string_view str, int x, int y, int size, Color ink, int space, int align = 0,
               bool bold = false) {
         if (space <= 0)
             return;
+        if (shapedLabel(str, x, y, size, ink, space, align)) return;
         int clipLeft = x, clipRight = x + space;
         auto paint = [&](bool draw) {
             auto s = str;

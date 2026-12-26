@@ -1,0 +1,267 @@
+# Uke Recovery, cs. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: cs\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Actions"
+msgstr "Činnosti"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Advanced"
+msgstr "Pokročilé"
+
+msgid "Archives"
+msgstr "Archivy"
+
+msgid "Authentication"
+msgstr "Ověření"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Backup"
+msgstr "Záloha"
+
+msgid "Battery"
+msgstr "Baterie"
+
+msgid "Brightness"
+msgstr "Jas"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Confirm"
+msgstr "Potvrdit"
+
+msgid "Connect"
+msgstr "Připojit se"
+
+msgid "Connected"
+msgstr "Připojen"
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Create"
+msgstr "Vytvořit"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Disabled"
+msgstr "Zakázáno"
+
+msgid "Disconnect"
+msgstr "Odpojit se"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Enabled"
+msgstr "Povoleno"
+
+msgid "Encryption"
+msgstr "Šifrování"
+
+msgid "Extract"
+msgstr "Rozbalit"
+
+msgid "File system"
+msgstr "Souborový systém"
+
+msgid "Files"
+msgstr "Soubory"
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "Hide"
+msgstr "Skrýt"
+
+msgid "History"
+msgstr "Historie"
+
+msgid "Home folder"
+msgstr "Domovská složka"
+
+msgid "Information"
+msgstr "Informace"
+
+msgid "Kernel"
+msgstr "Jádro"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Language name"
+msgstr "Český"
+
+msgid "Lock"
+msgstr "Uzamknout"
+
+msgid "Mount"
+msgstr "Připojit"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Přesunout"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "New folder"
+msgstr "Nová složka"
+
+msgid "Next"
+msgstr "Následující"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Offline"
+msgstr "Odpojen"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Owner"
+msgstr "Vlastník"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Permissions"
+msgstr "Oprávnění"
+
+msgid "Preview"
+msgstr "Náhled"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Privacy"
+msgstr "Soukromí"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Remove"
+msgstr "Odstranit"
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Repair"
+msgstr "Oprava"
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Restart"
+msgstr "Restartovat"
+
+msgid "Restore"
+msgstr "Obnovit"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Select"
+msgstr "Vybrat"
+
+msgid "Session"
+msgstr "Sezení"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Show"
+msgstr "Zobrazit"
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Sorting"
+msgstr "Třídění"
+
+msgid "Start"
+msgstr "Spustit"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "System and disk"
+msgstr "Systém a disk"
+
+msgid "System health"
+msgstr "Stav systému"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Unknown"
+msgstr "Neznámý"
+
+msgid "Unlock"
+msgstr "Odemknout"
+
+msgid "Unmount"
+msgstr "Odpojit"
+
+msgid "Update"
+msgstr "Aktualizovat"
+
+msgid "Warning"
+msgstr "Varování"

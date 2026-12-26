@@ -1,0 +1,261 @@
+# Uke Recovery, id. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: id\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Tentang"
+
+msgid "Actions"
+msgstr "Aksi"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Advanced"
+msgstr "Tingkat-lanjut"
+
+msgid "Archives"
+msgstr "Arsip"
+
+msgid "Authentication"
+msgstr "Autentikasi"
+
+msgid "Back"
+msgstr "Mundur"
+
+msgid "Backup"
+msgstr "Cadangan"
+
+msgid "Battery"
+msgstr "Baterai"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Connect"
+msgstr "Koneksikan"
+
+msgid "Connected"
+msgstr "Terkoneksi"
+
+msgid "Connections"
+msgstr "Koneksi"
+
+msgid "Continue"
+msgstr "Teruskan"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Create"
+msgstr "Ciptakan"
+
+msgid "Delete"
+msgstr "Hapus"
+
+msgid "Details"
+msgstr "Perincian"
+
+msgid "Device"
+msgstr "Peranti"
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Disabled"
+msgstr "Dinonfungsikan"
+
+msgid "Disconnect"
+msgstr "Diskoneksikan"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Edit"
+msgstr "Edit"
+
+msgid "Enabled"
+msgstr "Fungsikan"
+
+msgid "Encryption"
+msgstr "Enkripsi"
+
+msgid "Extract"
+msgstr "Ekstrak"
+
+msgid "File system"
+msgstr "Sistem File"
+
+msgid "Files"
+msgstr "Berkas"
+
+msgid "Folder"
+msgstr "Folder"
+
+msgid "Help"
+msgstr "Bantuan"
+
+msgid "Hide"
+msgstr "Sembunyikan"
+
+msgid "History"
+msgstr "Histori"
+
+msgid "Home folder"
+msgstr "Folder Beranda"
+
+msgid "Information"
+msgstr "Informasi"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Bahasa"
+
+msgid "Language name"
+msgstr "Bahasa Indonesia"
+
+msgid "Lock"
+msgstr "Kunci"
+
+msgid "Mount"
+msgstr "Kaitkan"
+
+msgid "Mouse"
+msgstr "Mouse"
+
+msgid "Move"
+msgstr "Pindah"
+
+msgid "Network"
+msgstr "Jaringan"
+
+msgid "New folder"
+msgstr "Folder Baru"
+
+msgid "Next"
+msgstr "Selanjutnya"
+
+msgid "OK"
+msgstr "Oke"
+
+msgid "Off"
+msgstr "Mati"
+
+msgid "Offline"
+msgstr "Luring"
+
+msgid "On"
+msgstr "Nyala"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Owner"
+msgstr "Pemilik"
+
+msgid "Password"
+msgstr "Sandi"
+
+msgid "Paste"
+msgstr "Tempel"
+
+msgid "Permissions"
+msgstr "Perizinan"
+
+msgid "Preview"
+msgstr "Pratinjau"
+
+msgid "Previous"
+msgstr "Sebelumnya"
+
+msgid "Privacy"
+msgstr "Privasi"
+
+msgid "Properties"
+msgstr "Properti"
+
+msgid "Refresh"
+msgstr "Segarkan"
+
+msgid "Remove"
+msgstr "Hapus"
+
+msgid "Rename"
+msgstr "Ubah Nama"
+
+msgid "Repair"
+msgstr "Perbaikan"
+
+msgid "Reset"
+msgstr "Set ulang"
+
+msgid "Restart"
+msgstr "Nyalakan Ulang"
+
+msgid "Restore"
+msgstr "Kembalikan"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Select"
+msgstr "Pilih"
+
+msgid "Session"
+msgstr "Sesi"
+
+msgid "Settings"
+msgstr "Pengaturan"
+
+msgid "Show"
+msgstr "Tampilkan"
+
+msgid "Size"
+msgstr "Ukuran"
+
+msgid "Sorting"
+msgstr "Pengurutan"
+
+msgid "Start"
+msgstr "Mulai"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Hentikan"
+
+msgid "System and disk"
+msgstr "Sistem dan disk"
+
+msgid "System health"
+msgstr "Kondisi sistem"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Tak diketahui"
+
+msgid "Unlock"
+msgstr "Lepas-kunci"
+
+msgid "Unmount"
+msgstr "Lepaskan"
+
+msgid "Update"
+msgstr "Perbarui"
+
+msgid "Warning"
+msgstr "Peringatan"

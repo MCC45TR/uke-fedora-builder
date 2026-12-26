@@ -1,0 +1,162 @@
+# Uke Recovery, tok. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: tok\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "sona"
+
+msgid "Actions"
+msgstr "ken pali"
+
+msgid "Add"
+msgstr "o namako"
+
+msgid "Back"
+msgstr "o lukin e ijo weka"
+
+msgid "Backup"
+msgstr "lipu awen"
+
+msgid "Cancel"
+msgstr "o pini"
+
+msgid "Close"
+msgstr "o weka"
+
+msgid "Connections"
+msgstr "wan"
+
+msgid "Continue"
+msgstr "o awen"
+
+msgid "Copy"
+msgstr "o tu e lipu tawa lipu jo"
+
+msgid "Delete"
+msgstr "o weka"
+
+msgid "Details"
+msgstr "sona namako"
+
+msgid "Device"
+msgstr "ilo"
+
+msgid "Diagnostics"
+msgstr "alasa pakala"
+
+msgid "Disabled"
+msgstr "kepeken ala"
+
+msgid "Edit"
+msgstr "ante"
+
+msgid "Encryption"
+msgstr "nasin len"
+
+msgid "Files"
+msgstr "lipu"
+
+msgid "Help"
+msgstr "lipu sona"
+
+msgid "Hide"
+msgstr "o len e ni"
+
+msgid "History"
+msgstr "ma pi tenpo pini"
+
+msgid "Home folder"
+msgstr "poki tomo"
+
+msgid "Information"
+msgstr "sona pona"
+
+msgid "Language name"
+msgstr "toki pona"
+
+msgid "Mount"
+msgstr "o kama insa e ilo"
+
+msgid "Move"
+msgstr "tawa musi"
+
+msgid "Network"
+msgstr "ilo kulupu"
+
+msgid "New folder"
+msgstr "poki sin"
+
+msgid "Open"
+msgstr "o open"
+
+msgid "Owner"
+msgstr "jan lawa"
+
+msgid "Password"
+msgstr "nimi len"
+
+msgid "Paste"
+msgstr "o pana"
+
+msgid "Permissions"
+msgstr "lawa"
+
+msgid "Properties"
+msgstr "ijo lipu"
+
+msgid "Refresh"
+msgstr "o alasa sin"
+
+msgid "Remove"
+msgstr "o weka"
+
+msgid "Rename"
+msgstr "o ante e nimi"
+
+msgid "Repair"
+msgstr "pona e ilo"
+
+msgid "Reset"
+msgstr "ni o sin sama open"
+
+msgid "Save"
+msgstr "o awen sona"
+
+msgid "Search"
+msgstr "alasa"
+
+msgid "Settings"
+msgstr "nasin ilo"
+
+msgid "Size"
+msgstr "suli"
+
+msgid "Sorting"
+msgstr "nasin pana"
+
+msgid "Start"
+msgstr "o open"
+
+msgid "Status"
+msgstr "pilin"
+
+msgid "Stop"
+msgstr "o pini"
+
+msgid "System and disk"
+msgstr "ilo en poki sona"
+
+msgid "System health"
+msgstr "pona ilo"
+
+msgid "Terminal"
+msgstr "ilo pi toki taso"
+
+msgid "Unknown"
+msgstr "kule pi sona ala"
+
+msgid "Unmount"
+msgstr "o weka e ilo"
+
+msgid "Warning"
+msgstr "o lukin"

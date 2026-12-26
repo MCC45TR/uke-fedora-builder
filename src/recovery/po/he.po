@@ -1,0 +1,57 @@
+# Uke Recovery, he. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: he\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "חזרה"
+
+msgid "Backup"
+msgstr "גיבוי"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Connections"
+msgstr "חיבורים"
+
+msgid "Diagnostics"
+msgstr "אבחון"
+
+msgid "Done"
+msgstr "בוצע"
+
+msgid "Files"
+msgstr "קבצים"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Language name"
+msgstr "עברית"
+
+msgid "Lock"
+msgstr "נעילה"
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "Repair"
+msgstr "תיקון"
+
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "System and disk"
+msgstr "מערכת וכונן"
+
+msgid "System health"
+msgstr "מצב המערכת"
+
+msgid "Terminal"
+msgstr "מסוף"
+
+msgid "Unlock"
+msgstr "שחרור נעילה"

@@ -1,0 +1,57 @@
+# Uke Recovery, ug. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ug\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "قايت"
+
+msgid "Backup"
+msgstr "زاپاسلاش"
+
+msgid "Cancel"
+msgstr "ۋاز كەچ"
+
+msgid "Connections"
+msgstr "ئۇلىنىشلار"
+
+msgid "Diagnostics"
+msgstr "دىياگنوز"
+
+msgid "Done"
+msgstr "تامام"
+
+msgid "Files"
+msgstr "ھۆججەتلەر"
+
+msgid "Language"
+msgstr "تىل"
+
+msgid "Language name"
+msgstr "ئۇيغۇرچە"
+
+msgid "Lock"
+msgstr "قۇلۇپلا"
+
+msgid "Password"
+msgstr "ئىم"
+
+msgid "Repair"
+msgstr "ئوڭشاش"
+
+msgid "Restart"
+msgstr "قايتا قوزغات"
+
+msgid "Settings"
+msgstr "تەڭشەك"
+
+msgid "System and disk"
+msgstr "سىستېما ۋە دىسكا"
+
+msgid "System health"
+msgstr "سىستېما ھالىتى"
+
+msgid "Terminal"
+msgstr "تېرمىنال"
+
+msgid "Unlock"
+msgstr "قۇلۇپ ئاچ"

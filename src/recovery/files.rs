@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: MIT
-#[path = "files_exchange.rs"]
-pub(crate) mod exchange_tools;
 #[path = "files_crypto.rs"]
 mod crypto;
+#[path = "files_exchange.rs"]
+pub(crate) mod exchange_tools;
+#[path = "files_formats.rs"]
+mod formats;
 #[path = "files_preview.rs"]
 mod preview;
+#[path = "files_scan.rs"]
+mod scan;
 #[path = "files_source.rs"]
 mod source;
 #[path = "files_tools.rs"]
@@ -270,16 +274,41 @@ impl Manager {
                     }
                     return Ok(format!("done\n{result}"));
                 }
+                if state.tasks != 0 {
+                    return Ok(format!(
+                        "{}\t{}\t{}\t{}\t{}\n{}",
+                        if state.paused { "paused" } else { state.phase },
+                        state.progress,
+                        state.total,
+                        state.completed,
+                        state.tasks,
+                        state.current
+                    ));
+                }
                 return Ok(format!(
                     "{}\t{}\t{}",
                     state.phase, state.progress, state.total
                 ));
             }
-            if op == 10 {
-                state.cancel = true;
+            if matches!(op, 10 | 23 | 24) {
+                if op != 10 && state.tasks == 0 {
+                    return Err(error(BAD_INPUT));
+                }
+                if op == 10 {
+                    state.cancel = true;
+                }
+                state.paused = op == 23 && !state.cancel && state.phase != "done";
+                if !state.paused {
+                    if let Some(thread) = state.waiter.take() {
+                        thread.unpark();
+                    }
+                }
                 return Ok(String::new());
             }
-            if !matches!(state.phase, "done" | "listed") && state.failure.is_none() {
+            if !matches!(state.phase, "done" | "listed")
+                && state.failure.is_none()
+                && !(state.tasks != 0 && matches!(op, 0 | 8 | 16))
+            {
                 return Err(error(16));
             }
         }
@@ -289,6 +318,54 @@ impl Manager {
             14 | 15 => return self.chunk(op, src, dst),
             16 => return preview::show(self, src, dst),
             17..=21 => self.tool(op, src, dst)?,
+            30 if self.wire.is_none() => {
+                let (root, path) = self.resolve(dst)?;
+                let dir = open(root, &path, DIR)?;
+                let mut copies = Vec::new();
+                let mut targets = std::collections::BTreeSet::new();
+                for src in src.split('\n') {
+                    if copies.len() >= 128 || src == dst || dst.starts_with(&format!("{src}/")) {
+                        return Err(error(BAD_INPUT));
+                    }
+                    let (root, path) = self.resolve(src)?;
+                    let leaf = name(path.rsplit('/').next().unwrap())?;
+                    if !targets.insert(leaf.clone()) {
+                        return Err(error(17));
+                    }
+                    tools::absent(&dir, &leaf)?;
+                    copies.push((vec![(root.try_clone()?, path, self.selected(src)?)], leaf));
+                }
+                self.job = Some(start_queue(copies, dir, false)?);
+            }
+            25 | 26 if self.wire.is_none() && dst.is_empty() => self.scan(src, op == 26)?,
+            27 if self.wire.is_none() && dst.is_empty() => {
+                let (f, stamp) = self.source_file(src)?;
+                if stamp.size > 64 << 30 {
+                    return Err(error(27));
+                }
+                let job = Arc::new(Mutex::new(State {
+                    phase: "hash",
+                    total: stamp.size,
+                    ..Default::default()
+                }));
+                let worker = job.clone();
+                std::thread::Builder::new().spawn(move || {
+                    let result = f
+                        .try_clone()
+                        .and_then(|fd| exchange_tools::hash(fd, stamp.size, Some(&worker)))
+                        .and_then(|sum| stamp.verify(&f).map(|_| sum));
+                    let mut state = worker.lock().unwrap();
+                    state.phase = "listed";
+                    match result {
+                        Ok(sum) => {
+                            state.result =
+                                Some(format!("SHA-256\n{}\n{}\n", &sum[..32], &sum[32..]))
+                        }
+                        Err(e) => state.failure = Some(code(e)),
+                    }
+                })?;
+                self.job = Some(job);
+            }
             1 | 7 => {
                 let (target, q) = self.resolve(dst)?;
                 if q.is_empty() || op == 7 && !dst.starts_with("usb/") {
@@ -383,7 +460,13 @@ impl Manager {
     }
 }
 
+#[derive(Default)]
 struct State {
+    paused: bool,
+    waiter: Option<std::thread::Thread>,
+    current: String,
+    completed: usize,
+    tasks: usize,
     phase: &'static str,
     progress: u64,
     total: u64,
@@ -394,6 +477,12 @@ struct State {
 type Job = Arc<Mutex<State>>;
 fn advance(job: &Job, n: u64) -> io::Result<()> {
     let mut s = job.lock().map_err(|_| error(5))?;
+    while s.paused && !s.cancel {
+        s.waiter = Some(std::thread::current());
+        drop(s);
+        std::thread::park();
+        s = job.lock().map_err(|_| error(5))?;
+    }
     if s.cancel {
         return Err(error(125));
     }
@@ -553,21 +642,37 @@ fn transfer(
     rename(&dest, &tmp, &dest, &leaf)
 }
 fn start(input: Vec<Input>, dest: File, leaf: CString, backup: bool) -> io::Result<Job> {
+    start_queue(vec![(input, leaf)], dest, backup)
+}
+fn start_queue(copies: Vec<(Vec<Input>, CString)>, dest: File, backup: bool) -> io::Result<Job> {
     let job = Arc::new(Mutex::new(State {
         phase: "copy",
-        progress: 0,
-        total: 0,
-        failure: None,
-        result: None,
-        cancel: false,
+        tasks: if backup { 0 } else { copies.len() },
+        ..Default::default()
     }));
     let worker = job.clone();
     std::thread::Builder::new().spawn(move || {
         // Lower this copy thread only. UI and thermal handling retain priority.
-        unsafe extern "C" {fn nice(incr:i32)->i32;}
-        unsafe { nice(5); }
-        let result = transfer(&worker, input, dest, leaf, backup);
+        unsafe extern "C" {
+            fn nice(incr: i32) -> i32;
+        }
+        unsafe {
+            nice(5);
+        }
+        let result = copies.into_iter().try_for_each(|(input, leaf)| {
+            {
+                let mut s = worker.lock().unwrap();
+                s.phase = "copy";
+                s.current = leaf.to_string_lossy().into_owned();
+                s.progress = 0;
+                s.total = 0;
+            }
+            transfer(&worker, input, dest.try_clone()?, leaf, backup)?;
+            worker.lock().unwrap().completed += 1;
+            Ok::<(), io::Error>(())
+        });
         let mut s = worker.lock().unwrap();
+        s.paused = false;
         s.failure = result.err().map(code);
         s.phase = "done";
     })?;
@@ -627,11 +732,15 @@ extern "C" fn files(
     if !concurrent && b.authorized.is_none() {
         return 13;
     };
-    if !(0..=21).contains(&op) || !b.touched || (b.sharing && !concurrent) {
+    if !matches!(op,0..=21|23..=27|30) || !b.touched || (b.sharing && !concurrent) {
         return 13;
     }
-    if op >= 16 && (concurrent || b.guest_active || b.layout_frozen
-        || (!b.file_rw && matches!(op, 17 | 18 | 20 | 21))) {
+    if op >= 16
+        && (concurrent
+            || b.guest_active
+            || b.layout_frozen
+            || (!b.file_rw && matches!(op, 17 | 18 | 20 | 21 | 30)))
+    {
         return 13;
     }
     let read = |p: *const c_char| {
@@ -647,18 +756,26 @@ extern "C" fn files(
     let (Some(a), Some(c)) = (read(src), read(dst)) else {
         return BAD_INPUT;
     };
-    if op == 15 && (c.starts_with("start:") || c == "finish")
+    if op == 15
+        && (c.starts_with("start:") || c == "finish")
         && (crate::battery() < 40
             || crate::read("/sys/class/power_supply/qcom-battmgr-bat/health") != "Good")
     {
         return 11;
     }
-    if b.file_rw && !b.file_usb && (a == "usb" || a.starts_with("usb/") || c.starts_with("usb/")) {
+    if b.file_rw
+        && !b.file_usb
+        && (a == "usb" || a.starts_with("usb/") || c.starts_with("usb/") || op == 30 && c == "usb")
+    {
         if !attach(b) {
             return NO_MEDIA;
         }
     }
-    let channel = if concurrent { &mut b.network_files } else { &mut b.authorized };
+    let channel = if concurrent {
+        &mut b.network_files
+    } else {
+        &mut b.authorized
+    };
     let Some(link) = channel.as_mut() else {
         return 13;
     };
@@ -706,7 +823,9 @@ pub fn session(mut socket: UnixStream, id: Identity) -> io::Result<()> {
         }
         let src = packet(&mut socket)?;
         let mut dst = packet(&mut socket)?;
-        if m.usb.is_none() && (src.starts_with("usb") || dst.starts_with("usb/")) {
+        if m.usb.is_none()
+            && (src.starts_with("usb") || dst.starts_with("usb/") || op[0] == 30 && dst == "usb")
+        {
             m.usb = external();
         }
         if op[0] == source::OPEN {
@@ -1009,7 +1128,7 @@ pub(super) fn mode(b: &mut Backend, write: bool) -> i32 {
         if unsafe { crate::umount(c"/system".as_ptr()) } != 0 {
             return 16;
         }
-        if !crate::volume::mount(&dev,14) {
+        if !crate::volume::mount(&dev, 14) {
             if !crate::installed(&dev) {
                 b.layout_frozen = true;
                 b.device = None;
@@ -1090,10 +1209,19 @@ fn external() -> Option<File> {
         return None;
     }
     let dev = Path::new("/sys/dev/block").join(f[2]).canonicalize().ok()?;
-    if dev.parent()==Some(Path::new("/sys/devices/virtual/block"))
-        && dev.file_name()?.to_str()?.strip_prefix("loop")?.parse::<u32>().is_ok()
-        && f[5].split(',').any(|flag|flag=="ro") && fs::read_to_string(dev.join("ro")).ok()?.trim()=="1"
-        && row.split_once(" - ").is_some_and(|(_,fs)|fs.starts_with("ext4 ")||fs.starts_with("squashfs ")) {
+    if dev.parent() == Some(Path::new("/sys/devices/virtual/block"))
+        && dev
+            .file_name()?
+            .to_str()?
+            .strip_prefix("loop")?
+            .parse::<u32>()
+            .is_ok()
+        && f[5].split(',').any(|flag| flag == "ro")
+        && fs::read_to_string(dev.join("ro")).ok()?.trim() == "1"
+        && row
+            .split_once(" - ")
+            .is_some_and(|(_, fs)| fs.starts_with("ext4 ") || fs.starts_with("squashfs "))
+    {
         return Some(dir);
     }
     dev.ancestors()

@@ -1,0 +1,153 @@
+# Uke Recovery, cy. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: cy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Ynghylch"
+
+msgid "Actions"
+msgstr "Gweithrediadau"
+
+msgid "Add"
+msgstr "Ychwanegu"
+
+msgid "Back"
+msgstr "Yn ôl"
+
+msgid "Backup"
+msgstr "Copi wrth gefn"
+
+msgid "Cancel"
+msgstr "Diddymu"
+
+msgid "Close"
+msgstr "Cau"
+
+msgid "Connections"
+msgstr "Cysylltiadau"
+
+msgid "Continue"
+msgstr "Parhau"
+
+msgid "Copy"
+msgstr "Copio"
+
+msgid "Delete"
+msgstr "Dileu"
+
+msgid "Details"
+msgstr "Manylion"
+
+msgid "Device"
+msgstr "Dyfais"
+
+msgid "Diagnostics"
+msgstr "Diagnosteg"
+
+msgid "Disabled"
+msgstr "Analluogir"
+
+msgid "Edit"
+msgstr "Golygu"
+
+msgid "Encryption"
+msgstr "Amgrytiad"
+
+msgid "Files"
+msgstr "Ffeiliau"
+
+msgid "Help"
+msgstr "Cymorth"
+
+msgid "Home folder"
+msgstr "Plygell Cartref"
+
+msgid "Information"
+msgstr "Gwybodaeth"
+
+msgid "Kernel"
+msgstr "Cnewyllyn"
+
+msgid "Language name"
+msgstr "Cymraeg"
+
+msgid "Mount"
+msgstr "Amdringo"
+
+msgid "Move"
+msgstr "Symud"
+
+msgid "Network"
+msgstr "Rhwydwaith"
+
+msgid "New folder"
+msgstr "Plygell Newydd"
+
+msgid "Off"
+msgstr "I ffwrdd"
+
+msgid "Open"
+msgstr "Agor"
+
+msgid "Owner"
+msgstr "Perchennog"
+
+msgid "Paste"
+msgstr "Gludo"
+
+msgid "Permissions"
+msgstr "Caniatadau"
+
+msgid "Properties"
+msgstr "Priodweddau"
+
+msgid "Refresh"
+msgstr "Adnewyddu"
+
+msgid "Remove"
+msgstr "Godynnu"
+
+msgid "Rename"
+msgstr "Ail-enwi"
+
+msgid "Repair"
+msgstr "Trwsio"
+
+msgid "Reset"
+msgstr "Ail-osod"
+
+msgid "Save"
+msgstr "Cadw"
+
+msgid "Search"
+msgstr "Chwilio"
+
+msgid "Settings"
+msgstr "Gosodiadau"
+
+msgid "Size"
+msgstr "Maint"
+
+msgid "Sorting"
+msgstr "Didoli"
+
+msgid "Stop"
+msgstr "Atal"
+
+msgid "System and disk"
+msgstr "System a disg"
+
+msgid "System health"
+msgstr "Cyflwr y system"
+
+msgid "Terminal"
+msgstr "Terfynell"
+
+msgid "Unknown"
+msgstr "Anhysbys"
+
+msgid "Unmount"
+msgstr "Datosod"
+
+msgid "Warning"
+msgstr "Rhybudd"
