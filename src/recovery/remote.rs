@@ -57,12 +57,19 @@ fn account<'a>(passwd: &'a str, user: &str) -> Result<(u32, &'a str)> {
     Err(Error::other("Invalid Fedora login"))
 }
 
-fn check_keys(uid: u32, home: &str) -> Result<()> {
+fn check_keys(uid: u32, home: &str) -> Result<&'static str> {
     let home = Path::new(home);
+    // A dedicated file takes precedence. An unsafe or dangling file must
+    // never silently fall back to the regular Fedora login keys.
+    let key = match fs::symlink_metadata(home.join(".ssh/uke_recovery_keys")) {
+        Ok(_) => ".ssh/uke_recovery_keys",
+        Err(e) if e.kind() == io::ErrorKind::NotFound => ".ssh/authorized_keys",
+        Err(e) => return Err(e),
+    };
     for (path, directory) in [
         (home.to_owned(), true),
         (home.join(".ssh"), true),
-        (home.join(".ssh/authorized_keys"), false),
+        (home.join(key), false),
     ] {
         let m = fs::symlink_metadata(path)?;
         if (m.uid() != uid && m.uid() != 0)
@@ -76,7 +83,7 @@ fn check_keys(uid: u32, home: &str) -> Result<()> {
             return Err(Error::other("Missing or unsafe SSH keys"));
         }
     }
-    Ok(())
+    Ok(key)
 }
 
 fn ipv4(addr: &str) -> Result<()> {
@@ -141,7 +148,7 @@ fn fingerprint() -> Result<String> {
         .ok_or_else(|| Error::other("Invalid SSH host key"))
 }
 
-fn options(user: &str, addr: &str) -> Vec<String> {
+fn options(user: &str, addr: &str, key: &str) -> Vec<String> {
     // Use the installed host key and crypto policy. Ignore any configured
     // Match blocks, alternative key sources and additional listen addresses.
     [
@@ -169,7 +176,8 @@ fn options(user: &str, addr: &str) -> Vec<String> {
         "-oPubkeyAuthentication=yes",
         "-oPasswordAuthentication=no",
         "-oKbdInteractiveAuthentication=no",
-        "-oAuthorizedKeysFile=.ssh/authorized_keys",
+        &format!("-oAuthorizedKeysFile={key}"),
+        "-oSubsystem=sftp internal-sftp",
         "-oStrictModes=yes",
         "-oDisableForwarding=yes",
         "-oPermitTunnel=no",
@@ -244,14 +252,14 @@ impl Drop for Remote {
 pub fn start(user: &str, addr: &str) -> io::Result<Remote> {
     let passwd = fs::read_to_string("/etc/passwd")?;
     let (uid, home) = account(&passwd, user)?;
-    check_keys(uid, home)?;
+    let key = check_keys(uid, home)?;
     let device = wireless(addr)?;
     let public = fs::read_to_string(PUBLIC)?;
     let fingerprint = fingerprint()?;
     // Never adopt a pre-existing listener, even one using this host key.
     drop(TcpListener::bind((addr, 22))?);
     let mut session = Remote {
-        child: guarded(&options(user, addr)).spawn()?,
+        child: guarded(&options(user, addr, key)).spawn()?,
         device,
         addr: addr.to_owned(),
         details: format!("0\t{user}\t{addr}\t22\t{fingerprint}"),
@@ -314,7 +322,7 @@ mod tests {
 
     #[test]
     fn restrict_new_listener_to_authenticated_session() {
-        let args = options("alice", "192.0.2.1");
+        let args = options("alice", "192.0.2.1", ".ssh/authorized_keys");
         for rule in [
             "-oAllowUsers=alice",
             "-oListenAddress=192.0.2.1",
@@ -386,7 +394,20 @@ mod tests {
         assert!(check_keys(uid, home).is_err());
         fs::write(&keys, "fixture").unwrap();
         fs::set_permissions(&keys, fs::Permissions::from_mode(0o600)).unwrap();
-        assert!(check_keys(uid, home).is_ok());
+        assert_eq!(check_keys(uid, home).unwrap(), ".ssh/authorized_keys");
+        let dedicated = ssh.join("uke_recovery_keys");
+        symlink("missing", &dedicated).unwrap();
+        assert!(check_keys(uid, home).is_err());
+        fs::remove_file(&dedicated).unwrap();
+        fs::write(&dedicated, "fixture").unwrap();
+        fs::set_permissions(&dedicated, fs::Permissions::from_mode(0o600)).unwrap();
+        let key = check_keys(uid, home).unwrap();
+        assert_eq!(key, ".ssh/uke_recovery_keys");
+        let opts = options("alice", "192.0.2.1", key);
+        assert!(opts.contains(&"-oAuthorizedKeysFile=.ssh/uke_recovery_keys".into()));
+        assert!(opts.contains(&"-oSubsystem=sftp internal-sftp".into()));
+        assert!(!opts.iter().any(|s| s.contains("authorized_keys")));
+        fs::remove_file(dedicated).unwrap();
         fs::set_permissions(&keys, fs::Permissions::from_mode(0o620)).unwrap();
         assert!(check_keys(uid, home).is_err());
         fs::remove_file(&keys).unwrap();
@@ -403,7 +424,7 @@ mod tests {
         use std::io::Read;
         use std::sync::mpsc::channel;
         for expire in [false, true] {
-            let mut args = options("alice", "192.0.2.1");
+            let mut args = options("alice", "192.0.2.1", ".ssh/authorized_keys");
             args.truncate(args.iter().position(|s| s == "/usr/sbin/sshd").unwrap());
             if expire {
                 *args.last_mut().unwrap() = "1".to_owned();

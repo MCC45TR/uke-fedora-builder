@@ -1,0 +1,57 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: MIT
+# Read only. Works over a Recovery SSH session or from a local Fedora shell.
+set -u
+export LC_ALL=C PATH=/usr/bin:/usr/sbin
+shopt -s nullglob
+groups=(system display input wifi network dns ssh power thermal storage memory cpu modules firmware usb sound processes tools)
+usage(){
+    printf 'Usage: uke-recovery-info [all | GROUP ...]\nGroups: %s\n' "${groups[*]}"
+    printf 'Runs unprivileged read-only checks. Network results may contain local addresses.\n'
+}
+values(){
+    local f v
+    for f; do
+        [[ -r $f && -f $f ]] || continue
+        IFS= read -r v 2>/dev/null <"$f" || continue
+        printf '%s = %.180s\n' "${f#/sys/}" "$v"
+    done
+}
+probe(){
+    if ! command -v "$1" >/dev/null; then printf '%s unavailable\n' "$1"; return; fi
+    timeout -k 1 4 "$@" 2>/dev/null | head -n 60
+    case ${PIPESTATUS[0]} in 0|141) ;; *) printf '%s unavailable or access restricted\n' "$1";; esac
+}
+case ${1:-help} in
+    help|-h|--help) usage; exit 0;;
+    all) [[ $# == 1 ]] || exit 64; set -- "${groups[@]}";;
+esac
+for group; do
+    [[ " ${groups[*]} " == *" $group "* && $group != *" "* && -n $group ]] || { usage >&2; exit 64; }
+done
+for group; do
+    printf '\n[%s]\n' "$group"
+    case $group in
+        system) uname -rm; uptime; values /sys/firmware/uke/{product_name,identity_status,boot_errors,bootconfig_status}
+                probe rpm -q uke-recoveryctl uke-control;;
+        display) values /sys/class/drm/card*-*/{status,enabled,dpms,modes} /sys/class/backlight/*/{brightness,actual_brightness,max_brightness,bl_power};;
+        input) values /sys/class/input/input*/name;;
+        wifi) values /sys/class/net/wl*/{operstate,carrier,mtu} /sys/class/rfkill/*/{type,soft,hard}
+              probe nmcli -w 2 -t -f DEVICE,TYPE,STATE device status;;
+        network) probe ip -brief address; probe ip route; probe ip -6 route;;
+        dns) probe awk '$1=="nameserver"{print $1,$2}' /etc/resolv.conf;;
+        ssh) probe ss -H -ltn 'sport = :22'; id -u;;
+        power) values /sys/class/power_supply/*/{type,status,capacity,health,online,temp,current_now,voltage_now};;
+        thermal) values /sys/class/thermal/thermal_zone*/{type,temp};;
+        storage) probe df -hT / /tmp /run; probe df -i /; probe findmnt -n -o TARGET,FSTYPE -T /;;
+        memory) probe free -h; values /proc/pressure/{memory,io,cpu};;
+        cpu) values /sys/devices/system/cpu/online /sys/devices/system/cpu/cpufreq/policy*/{scaling_cur_freq,scaling_governor};;
+        modules) probe awk '/^(msm|qrtr|qmi_|pmic_|qcom_|ath11k|cfg80211|mac80211|nt36532|panel_|ktz8866|aux_|phy_qcom|gpucc)/{print $1,$2,$3}' /proc/modules;;
+        firmware) values /sys/class/remoteproc/*/{name,state,firmware};;
+        usb) values /sys/class/typec/port*/{data_role,power_role,power_operation_mode} /sys/class/udc/*/state;;
+        sound) values /sys/class/sound/card*/id;;
+        processes) probe ps -e -o pid,stat,comm --sort=-rss;;
+        tools) for tool in bash sh cat less tail head sort uniq cut tr grep sed awk jq find stat du df lsblk findmnt ps top free uptime lscpu ip ss iw nmcli ping getent curl tar gzip xz zstd rsync sha256sum rpm dnf5; do command -v "$tool" || printf '%s unavailable\n' "$tool"; done;;
+    esac
+done
+exit 0

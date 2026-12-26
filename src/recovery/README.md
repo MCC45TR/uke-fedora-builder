@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.5.1
+# Uke Linux Recovery 2.6.0
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
@@ -255,6 +255,17 @@ No display manager or regular Fedora service manager starts.
   The temporary listener accepts a registered public key for the selected
   user on the current Wi-Fi IPv4 address. Leaving Network, locking, changing
   networks or reaching the 15-minute limit ends temporary access.
+  Place a dedicated public key in ~/.ssh/uke_recovery_keys (mode 0600).
+  When this file exists, Recovery uses it exclusively. Otherwise it uses
+  ~/.ssh/authorized_keys. No password, root login or forwarding is enabled.
+  Use sftp or scp for file transfers with the same login.
+
+Run `uke-recovery-info --help` in the SSH shell for the available groups.
+Try `uke-recovery-info display input wifi power` for a short report or
+`uke-recovery-info all` for a full summary. The checks run as the logged-in
+user and do not modify the system. Network details can include addresses.
+The shell uses the installed Fedora tools. Recovery hides raw storage and
+firmware mounts from the session. No system service manager is running.
 
 Root-only diagnostics on the installed Recovery binary include
 `--network-status` for cached counts, `--network-scan` for a fresh scan

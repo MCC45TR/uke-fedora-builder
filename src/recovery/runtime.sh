@@ -44,6 +44,7 @@ for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd cryptsetup;
  else bundle "bin/$cmd" "$(command -v "$cmd")";fi
 done
 ln -s kmod "$root/bin/modprobe"
+ln -s bin "$root/sbin"
 cp "$font" "$root/font.ttf"
 # One module list, shared with the paired kernel workflow in initramfs.sh.
 sed -n "/^cat >root\/modules <<'MODULES'$/,/^MODULES$/p" "$here/initramfs.sh" | sed '1d;$d' >"$root/modules"

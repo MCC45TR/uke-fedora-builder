@@ -121,7 +121,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.5.1";
+const VERSION: &str = "2.6.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -857,7 +857,8 @@ fn preview(n: i32, font: &CStr) -> i32 {
 }
 // No udev runs in this root. The DPU component master also waits for DP,
 // whose PHY bridge in turn needs the PMIC connector and its Type-C mux.
-const DISPLAY_CHAIN: [&str; 11] = [
+const DISPLAY_CHAIN: [&str; 12] = [
+    "qrtr",
     "i2c-qcom-geni", "wcd939x-uke-typec", "phy-qcom-qmp-combo",
     "pmic_glink", "aux-hpd-bridge", "pmic_glink_altmode", "aux-bridge",
     "dispcc-sm8550", "ktz8866", "panel-xiaomi-o82", "msm",
@@ -867,6 +868,10 @@ const EARLY_FLUSH_BEFORE: [&str; 1] = ["dispcc-sm8550"];
 // Longer than the module set and the 15 s panel search together.
 const WATCHDOG_SECONDS: u64 = 90;
 fn has_display_chain(modules: &str) -> bool {
+    let pos = |name: &str| modules.lines().position(|v| v == name);
+    if !matches!((pos("qrtr"), pos("pmic_glink")), (Some(q), Some(p)) if q < p) {
+        return false;
+    }
     DISPLAY_CHAIN.iter().all(|&name| modules.lines().any(|m| m == name))
 }
 fn on_panel_failure(rc: i32, restart: impl FnOnce()) {
@@ -989,6 +994,9 @@ fn boot() {
     if !early {
         recovery_log::stage("waiting for persist");
         recovery_log::wait_for_persist(3000);
+    }
+    for name in ["qrtr", "pmic_glink", "aux_bridge", "msm"] {
+        recovery_log::note(&format!("module {name} present={}", Path::new("/sys/module").join(name).is_dir()));
     }
     recovery_log::flush("modules loaded");
     if !date_ready() {
@@ -1141,6 +1149,10 @@ mod tests {
     fn display_requires_typec_bridge() {
         let modules = DISPLAY_CHAIN.join("\n");
         assert!(has_display_chain(&modules));
+        assert!(!has_display_chain(&format!("pmic_glink\n{modules}")));
+        let init = include_str!("initramfs.sh");
+        assert!(has_display_chain(init));
+        assert!(init.find("\nqrtr\n").unwrap() < init.find("\nqcom_pd_mapper\n").unwrap());
         for name in DISPLAY_CHAIN {
             let incomplete = modules.lines().filter(|line| *line != name).collect::<Vec<_>>().join("\n");
             assert!(!has_display_chain(&incomplete), "{name}");

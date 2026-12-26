@@ -56,6 +56,7 @@ bundle lib/ld-linux-aarch64.so.1 "$sdk/usr/lib/ld-linux-aarch64.so.1"
 for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd;do bundle bin/$cmd "$sdk/usr/bin/$cmd";done
 bundle bin/cryptsetup "${CRYPTSETUP_ARM64:-$sdk/usr/bin/cryptsetup}"
 ln -s kmod root/bin/modprobe
+ln -s bin root/sbin
 cp "$font" root/font.ttf
 for vendor in csot tm;do
  path=qcom/uke/touch/$vendor/normal.bin
@@ -77,6 +78,7 @@ nvmem_qcom-spmi-sdam
 qcom_rng
 qcom-pbs
 qcom-cpucp-mbox
+qrtr
 qcom_pd_mapper
 qcom-smp2p-switch
 icc-osm-l3
