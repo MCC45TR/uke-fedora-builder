@@ -437,12 +437,16 @@ fi
 # The requested Plasma test image must contain the encryption diagnostic.
 if [[ $desktop == kde && $channel == dev && $release == 7.4.0-20-senemos-development ]]; then
     for i in "${!packages[@]}"; do
-        if [[ ${packages[i]} == uke-control ]]; then packages[i]=uke-control-3.119.0-1.fc46.aarch64; fi
+        case ${packages[i]} in
+            uke-control) packages[i]=uke-control-3.119.0-1.fc46.aarch64;;
+            uke-control-gui-qt) packages[i]=uke-control-gui-qt-1.107.0-1.fc46.aarch64;;
+        esac
     done
 fi
 public_root_transaction "$root" /job/root-install.log dnf local_rpms packages
 if [[ $desktop == kde && $channel == dev && $release == 7.4.0-20-senemos-development ]]; then
     [[ $(rpm --root "$root" -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' uke-control) == 3.119.0-1.fc46.aarch64 ]]
+    [[ $(rpm --root "$root" -q --qf '%{VERSION}-%{RELEASE}.%{ARCH}' uke-control-gui-qt) == 1.107.0-1.fc46.aarch64 ]]
     LC_ALL=C chroot "$root" /usr/bin/uke-control test --help | grep -F 'test encryption'
 fi
 # The loop variable expands in the target's Bash, after chroot.
