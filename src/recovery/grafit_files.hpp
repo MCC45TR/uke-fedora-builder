@@ -296,6 +296,7 @@ void detailsDraw() {
 }
 void progressDraw() {
     heading(fileQueue?L("Kopyalama kuyruğu","Copy queue")+"   "+to_string(finished)+" / "+to_string(taskCount):
+            operation==41?L("ext4 hazırlanıyor","Formatting ext4"):
             operation==23?L("İmaj yazılıyor","Writing image"):operation==24?L("Kurulum hazırlanıyor","Preparing installation"):
             operation>=16?editTitle():operation == 7 ? L("USB yedekleme", "USB backup") : L("Dosya kopyalama", "File copy"));
     auto a = content();
@@ -322,6 +323,7 @@ void progressDraw() {
     if(operation>=25&&operation<=27)chip(a.cell(0,5,1,6),CancelCopy,L("Durdur","Stop"));
 }
 void progress() {
+    if(operation==41){diskFormatProgress();return;}
     string result;
     if(operation==23||operation==24){
         if(!fileMedia(4,result))return;
@@ -534,7 +536,7 @@ void filePress(int id) {
             fileCommit();
             break;
         case CancelCopy:
-            if (operation!=23&&operation!=24&&fileOp(10, "")){
+            if (operation!=23&&operation!=24&&operation!=41&&fileOp(10, "")){
                 cancelling = true;paused=false;
             }
             break;

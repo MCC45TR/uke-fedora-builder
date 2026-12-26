@@ -125,11 +125,21 @@ fn difference(d: &Disk, g: &Gpt, saved: &Backup) -> Result<String> {
     {
         if a != b {
             let action = if a == [0; 128] {
-                "added"
+                format!("added LBA {}..{}", wide(b, 32), wide(b, 40))
             } else if b == [0; 128] {
-                "removed"
+                format!("removed LBA {}..{}", wide(a, 32), wide(a, 40))
+            } else if a[..56] == b[..56] {
+                "GPT name changed".to_string()
+            } else if a[32..48] != b[32..48] {
+                format!(
+                    "LBA {}..{} → {}..{}",
+                    wide(a, 32),
+                    wide(a, 40),
+                    wide(b, 32),
+                    wide(b, 40)
+                )
             } else {
-                "changed"
+                "metadata changed".to_string()
             };
             changes.push(format!("#{} {action}", i + 1));
         }
@@ -137,7 +147,7 @@ fn difference(d: &Disk, g: &Gpt, saved: &Backup) -> Result<String> {
     if changes.is_empty() {
         changes.push("header, padding or MBR differs".into());
     }
-    Ok(format!("Changes since backup: {}", changes.join(", ")))
+    Ok(format!("Changes since backup\n{}", changes.join("\n")))
 }
 
 fn preview(d: &Disk, g: &Gpt, action: &str, n: &str, value: &str) -> Result<String> {
@@ -148,21 +158,15 @@ fn preview(d: &Disk, g: &Gpt, action: &str, n: &str, value: &str) -> Result<Stri
         .iter()
         .find(|p| p.index as u64 == index)
         .ok_or_else(invalid)?;
-    let start = (part.index - 1) * 128;
-    let entry = &g.entries[start..start + 128];
     check(
-        entry[..16] == LINUX_DATA && wide(entry, 48) == 0,
+        g.editable(part),
         "Select an unprotected Linux data partition",
     )?;
     let bytes = (part.last - part.first + 1) * d.sector;
     let details=match action{
         "resize"=>{
-            let unit=MIB/d.sector;
             let mib=number(value)?;
-            check(mib>0&&mib<=d.bytes/MIB&&part.first%unit==0,"Expected an aligned partition and a valid size in MiB")?;
-            let end=part.first + mib*unit - 1;
-            check(end>=part.last,"Shrinking is unsupported")?;
-            check(end<=g.last()&&parts.iter().all(|p|p.first<=part.first||p.first>end),"Expansion would overlap a partition or GPT metadata")?;
+            let end=g.grown_end(d,part,mib)?;
             format!("current_bytes={bytes} proposed_bytes={} LBA {}..{end}. Filesystem growth is separate.",mib*MIB,part.first)
         }
         "format" if matches!(value,"ext4"|"btrfs")=>format!("{value} on {bytes} bytes would destroy all data on this partition. Filesystem feasibility unverified."),

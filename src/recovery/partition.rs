@@ -27,7 +27,7 @@ ukerec partition delete DISK NUMBER --dry-run
 DISK is /dev/sdX. UFS is read-only. Changes require an idle removable USB GPT disk.
 For SSH, attach USB after starting Wi-Fi. Close file sharing before editing the GPT.
 For create/delete only, repeat with CONFIRM within 120 seconds and approve on the tablet.
-Delete can only undo the latest unused partition created here. No formatting or wiping.";
+CLI delete can only undo the latest unused partition created here. For additional USB edits use the local Partition manager.";
 
 const MIB: u64 = 1 << 20;
 const TABLE: u64 = 128 * 128;
@@ -336,6 +336,31 @@ fn header_crc(header: &[u8]) -> u32 {
 }
 
 impl Gpt {
+    fn editable(&self, p: &Part) -> bool {
+        let e = &self.entries[(p.index - 1) * 128..p.index * 128];
+        e[..16] == LINUX_DATA && wide(e, 48) == 0
+    }
+    fn grown_end(&self, d: &Disk, p: &Part, mib: u64) -> Result<u64> {
+        let unit = MIB / d.sector;
+        check(
+            mib > 0 && mib <= d.bytes / MIB && p.first % unit == 0,
+            "Expected an aligned partition and a valid size in MiB",
+        )?;
+        let end = p.first + mib * unit - 1;
+        check(
+            end > p.last,
+            "Select a larger size. Shrinking is unsupported",
+        )?;
+        check(
+            end <= self.last()
+                && self
+                    .parts(d)?
+                    .iter()
+                    .all(|q| q.first <= p.first || q.first > end),
+            "Expansion would overlap a partition or GPT metadata",
+        )?;
+        Ok(end)
+    }
     fn count(&self) -> usize {
         word(&self.primary, 80) as usize
     }
@@ -551,9 +576,21 @@ impl Gpt {
 enum Edit {
     Create(u64, u64),
     Delete(u64),
+    // Available only through the offline Grafit panel, never Edit::parse.
+    Remove(u64),
+    Grow(u64, u64),
+    Rename(u64, String),
+    Undo,
+    Ext4(u64),
 }
 
 impl Edit {
+    fn reversible(&self) -> bool {
+        matches!(
+            self,
+            Self::Create(..) | Self::Remove(_) | Self::Grow(..) | Self::Rename(..)
+        )
+    }
     fn parse<'a>(args: &[&'a str]) -> Result<(&'a str, Self)> {
         match args {
             ["partition", "create", node, start, size] => {
@@ -577,6 +614,10 @@ struct Plan {
 }
 
 impl Plan {
+    fn unchanged(&self, disk: &Disk, before: &Gpt, activity: [u64; 4]) -> bool {
+        self.disk == *disk && self.after == *before && self.activity == activity
+    }
+
     fn make(
         disk: Disk,
         before: Gpt,
@@ -586,22 +627,69 @@ impl Plan {
     ) -> Result<Self> {
         check(disk.usb && before.count() == 128, "USB GPT required")?;
         let mut after = before.clone();
+        let previous = || {
+            undo.filter(|p| p.unchanged(&disk, &before, activity))
+                .ok_or_else(|| io::Error::other("No untouched USB edit to undo"))
+        };
         let index = match edit {
             Edit::Create(start, size) => after.create(&disk, start, size)?,
-            Edit::Delete(n) => {
-                let original = undo
-                    .filter(|p| {
-                        matches!(p.edit, Edit::Create(..))
-                            && p.disk == disk
-                            && p.after == before
-                            && p.index as u64 == n
-                            && p.activity == activity
-                    })
-                    .ok_or_else(|| {
-                        io::Error::other("Only the most recent untouched creation can be undone")
-                    })?;
+            Edit::Delete(_) | Edit::Undo => {
+                let original = previous()?;
+                if let Edit::Delete(n) = edit {
+                    check(
+                        matches!(original.edit, Edit::Create(..)) && original.index as u64 == n,
+                        "Only the most recent untouched creation can be undone",
+                    )?;
+                }
+                check(original.edit.reversible(), "No reversible edit")?;
                 after = original.before.clone();
                 original.index
+            }
+            Edit::Remove(n) | Edit::Grow(n, _) | Edit::Rename(n, _) | Edit::Ext4(n) => {
+                let p = before
+                    .parts(&disk)?
+                    .into_iter()
+                    .find(|p| p.index as u64 == n)
+                    .ok_or_else(|| io::Error::other("Missing partition"))?;
+                check(
+                    before.editable(&p),
+                    "Select an unprotected Linux data partition",
+                )?;
+                let e = &mut after.entries[(p.index - 1) * 128..p.index * 128];
+                match &edit {
+                    Edit::Remove(_) => e.fill(0),
+                    Edit::Grow(_, mib) => {
+                        let end = before.grown_end(&disk, &p, *mib)?;
+                        e[40..48].copy_from_slice(&end.to_le_bytes());
+                    }
+                    Edit::Rename(_, name) => {
+                        check(
+                            (1..=36).contains(&name.len())
+                                && name
+                                    .bytes()
+                                    .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b)),
+                            "Use 1 to 36 letters, digits, dots, underscores or hyphens",
+                        )?;
+                        e[56..].fill(0);
+                        for (field, c) in e[56..].chunks_exact_mut(2).zip(name.bytes()) {
+                            field[0] = c;
+                        }
+                        check(after != before, "Name is unchanged")?;
+                    }
+                    Edit::Ext4(_) => {
+                        let original = previous()?;
+                        check(
+                            original.index == p.index
+                                && matches!(original.edit, Edit::Create(..))
+                                && format_usb::fits((p.last - p.first + 1) * disk.sector),
+                            "Select a fresh untouched 32–256 MiB creation",
+                        )?;
+                    }
+                    _ => return Err(io::ErrorKind::InvalidInput.into()),
+                }
+                after.update_crc();
+                after.parts(&disk)?;
+                p.index
             }
         };
         Ok(Self {
@@ -615,18 +703,46 @@ impl Plan {
             reviewed: false,
         })
     }
+    fn entry(&self) -> &[u8] {
+        let range = (self.index - 1) * 128..self.index * 128;
+        let e = &self.after.entries[range.clone()];
+        if e == [0; 128] {
+            &self.before.entries[range]
+        } else {
+            e
+        }
+    }
+    fn operation(&self) -> String {
+        match &self.edit {
+            Edit::Create(..) => "create".into(),
+            Edit::Delete(..) | Edit::Remove(..) => "delete".into(),
+            Edit::Grow(..) => "grow GPT only (filesystem unchanged)".into(),
+            Edit::Rename(_, name) => format!("set GPT name to {name} on"),
+            Edit::Undo => {
+                let range = (self.index - 1) * 128..self.index * 128;
+                let from = &self.before.entries[range.clone()];
+                let to = &self.after.entries[range];
+                if from == [0; 128] {
+                    "undo deletion and restore entry".into()
+                } else if to == [0; 128] {
+                    "undo creation and delete entry".into()
+                } else if wide(from, 40) != wide(to, 40) {
+                    "undo GPT growth on".into()
+                } else {
+                    "restore previous GPT name on".into()
+                }
+            }
+            Edit::Ext4(_) => "format ext4".into(),
+        }
+    }
     fn summary(&self) -> String {
-        let (op, g) = match self.edit {
-            Edit::Create(..) => ("create", &self.after),
-            Edit::Delete(..) => ("delete", &self.before),
-        };
-        let e = &g.entries[(self.index - 1) * 128..self.index * 128];
+        let e = self.entry();
         format!(
-            "{} {} MiB USB diskseq={} {} #{} UkeData LBA {}..{} ({} MiB), GPT only",
+            "{} {} MiB USB diskseq={} {} #{} LBA {}..{} ({} MiB)",
             self.disk.node,
             self.disk.bytes / MIB,
             self.disk.seq,
-            op,
+            self.operation(),
             self.index,
             wide(e, 32),
             wide(e, 40),
@@ -645,6 +761,7 @@ impl Plan {
                     (wide(e, 40) - wide(e, 32) + 1) / unit,
                 )
             }
+            _ => return self.summary(),
         };
         format!(
             "{} {} #{} at {} MiB, {} MiB. GPT write. Risk of data loss.",
@@ -662,6 +779,7 @@ impl Plan {
     }
     fn write(&self, file: &File) -> Result<()> {
         let d = &self.disk;
+        check(!matches!(self.edit, Edit::Ext4(_)), "Expected a GPT change")?;
         check(
             Gpt::read(file, d)? == self.before,
             "GPT changed since preview",
@@ -787,15 +905,20 @@ pub fn run(args: &[&str], confirmed: bool) -> Result<String> {
         session.pending = Some(plan);
         return Ok(text);
     }
-    let mut plan = preview.ok_or_else(|| io::Error::other("Missing --dry-run"))?;
+    let plan = preview.ok_or_else(|| io::Error::other("Missing --dry-run"))?;
     check(plan.reviewed, "Review the preview on the tablet first")?;
     plan.matches(&disk, &edit, disk.activity()?)?;
     power()?;
     let file = disk.open(true, true)?;
     disk.kernel_map(&plan.before)?;
     plan.matches(&disk, &edit, disk.activity()?)?;
+    commit(&mut session, plan, &file)
+}
+
+fn commit(session: &mut Session, mut plan: Plan, file: &File) -> Result<String> {
+    let disk = &plan.disk;
     session.undo = None;
-    plan.write(&file).map_err(|e| {
+    plan.write(file).map_err(|e| {
         io::Error::other(format!(
             "GPT transaction stopped. Verify both copies before reuse. {e}"
         ))
@@ -809,8 +932,13 @@ pub fn run(args: &[&str], confirmed: bool) -> Result<String> {
         ));
     }
     let text = format!("Verified both GPT copies and rescanned: {}", plan.summary());
-    if matches!(edit, Edit::Create(..)) {
-        if let Some(activity) = disk.activity().ok().filter(|v| v[1] > plan.activity[1]) {
+    if plan.edit.reversible() {
+        // Four sectors written by Plan::write. More sectors or any discard
+        // may indicate another writer. Never offer an undo in that case.
+        if let Some(activity) = disk.activity().ok().filter(|v| {
+            v[1].checked_sub(plan.activity[1]) == Some(4 * disk.sector / 512)
+                && v[2..] == plan.activity[2..]
+        }) {
             plan.activity = activity;
             session.undo = Some(plan);
         } else {
@@ -826,11 +954,14 @@ mod tests {
 
     // These fixtures use unlinked sparse files, never the block-device opener.
     pub(super) fn image(sector: u64) -> (File, Disk, Gpt) {
+        image_size(sector, 32 * MIB)
+    }
+    pub(super) fn image_size(sector: u64, bytes: u64) -> (File, Disk, Gpt) {
         let disk = Disk {
             node: "fixture".into(),
             sys: "fixture".into(),
             seq: 42,
-            bytes: 32 * MIB,
+            bytes,
             sector,
             usb: true,
         };
@@ -1081,11 +1212,13 @@ mod tests {
     }
 }
 
-#[path="file_media.rs"]
+#[path = "file_media.rs"]
 pub(crate) mod media;
 
 #[path = "partition_inspect.rs"]
 pub(crate) mod inspection;
 
+#[path = "partition_format.rs"]
+mod format_usb;
 #[path = "partition_panel.rs"]
 mod panel;
