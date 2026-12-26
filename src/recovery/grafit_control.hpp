@@ -4,6 +4,10 @@
 string lastServiceResult="idle";
 int shellOperation=0, pendingRotation=-1;
 bool serviceFiles=false, offlineFiles=false;
+shared_future<string> firmwareCheck;
+bool checkingFirmware() const {
+    return firmwareCheck.valid() && firmwareCheck.wait_for(chrono::seconds(0))!=future_status::ready;
+}
 string fileResult="idle";
 void pollCopy(){
     if(!serviceFiles || !b)return;
@@ -29,6 +33,7 @@ string taskName() const {
     case 6:case 7:case 8:case 17:case 18:case 19:return "ssh";
     case 9:case 10:case 13:case 14:return "check";
     case 11:case 12:return "dnf";
+    case 72:return "firmware";
     case 70:case 71:return "network";
     default:return netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
     }
@@ -49,6 +54,20 @@ string dispatchService(const vector<string>& v){
     const auto &group=v[0];
     const auto sub=at(1);
     if(group=="ps"||group=="jobs"||group=="status")return serviceStatus();
+    if(group=="firmware" && sub!="stage"){
+        if(v.size()!=2)return "error: firmware list|verify|audit|status";
+        if(sub=="list")return grafit::oem::catalog();
+        if(sub=="status")return !firmwareCheck.valid()?"idle":checkingFirmware()?"running":firmwareCheck.get();
+        if(sub!="verify" && sub!="audit")return "error: firmware command";
+        if(checkingFirmware()||zipBusy||jobRunning())return "error: busy";
+        try {
+            firmwareCheck=async(launch::async,[audit=sub=="audit"]()->string {
+                try {return grafit::oem::inspect(grafit::fastboot::path,audit);}
+                catch(const exception &e){return string("error: ")+e.what();}
+            }).share();
+            return "queued; use ukerec firmware status";
+        }catch(const exception &){return "error: worker unavailable";}
+    }
     if(group=="result")return lastServiceResult;
     if(group=="services" && (sub.empty()||sub=="status"))return serviceStatus();
     if(group=="services" && sub=="stop" && v.size()==2){
@@ -170,6 +189,13 @@ string dispatchService(const vector<string>& v){
     if(serviceFiles||page==Transfer)return "error: check ukerec files status";
     if(group=="check"&&sub=="packages")return queue(14);
     if(group=="check"&&sub=="system")return queue(13);
+    if(group=="firmware" && sub=="stage"){
+        if(v.size()!=4||at(3)!="CONFIRM")return "error: firmware stage RELEASE CONFIRM";
+        if(serviceFiles||checkingFirmware()||guest())return "error: unavailable";
+        for(const auto &pkg:grafit::oem::packages)
+            if(at(2)==pkg.release)return queue(72,at(2));
+        return "error: unsupported release";
+    }
     if(group=="backup"){
         if(sub=="status")return queue(40);
         if(sub=="list")return queue(45);

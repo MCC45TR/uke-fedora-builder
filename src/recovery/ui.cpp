@@ -4,6 +4,22 @@
 #include "grafit_light.hpp"
 #include "grafit_sizes.hpp"
 #include "grafit_fastboot.hpp"
+#include "grafit_oem.hpp"
+
+extern "C" int oem_size(uint64_t len) {
+    return grafit::oem::byLength(len)!=nullptr;
+}
+extern "C" int oem_import(const char *release,size_t len) noexcept {
+    try {
+        uke::provision::File f("/run/uke-import.zip");
+        const auto &pkg=grafit::oem::identify(f.fd);
+        if(std::string_view(release,len)!=pkg.release)return 2;
+        grafit::oem::stage(f.fd,"/var/lib/uke-oem-firmware",pkg);
+        return 0;
+    } catch(const std::exception &) {
+        return 1;
+    }
+}
 #include "i18n.hpp"
 #include "panel.hpp"
 #include "grafit_symbols.hpp"

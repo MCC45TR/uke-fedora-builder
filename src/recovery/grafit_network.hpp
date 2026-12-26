@@ -103,7 +103,7 @@ void netSend(int op, string_view arg = {}, bool withKey = false) {
         return;
     }
     // Mirror the broker's session teardown as soon as the operation starts.
-    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50 && op!=65 && op!=13 && op!=14))
+    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50 && op!=65 && op!=72 && op!=13 && op!=14))
         remoteInfo.clear();
     if (op == 3 || op == 66)
         wifiFailed = false;

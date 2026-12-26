@@ -57,6 +57,10 @@ fn check(q: bool) -> io::Result<()> {
 }
 const RAM:&str="/run/uke-upload";
 const PAYLOAD:&str="/run/uke-upload/payload.zip";
+fn accepted_size(len:u64)->bool {
+    unsafe extern "C" { fn oem_size(n:u64)->i32; }
+    len==LENGTH || unsafe { oem_size(len) == 1 }
+}
 const LENGTH:u64=2293004063;
 fn available()->u64{
     crate::read("/proc/meminfo").lines().find_map(|s|s.strip_prefix("MemAvailable:")?.split_whitespace().next()?.parse::<u64>().ok()).unwrap_or(0)*1024
@@ -80,12 +84,15 @@ pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
     check(crate::repair::external_device(&dev))?;
     check(["exfat","vfat","ext4"].iter().any(|f|mount_fs(&dev,"/usb",f,15,if *f=="ext4"{"noload"}else{""})))?;
     let result=(||{
-        let mut files=fs::read_dir("/usb")?.filter_map(Result::ok).filter(|e|e.file_type().is_ok_and(|f|f.is_file())&&e.file_name().as_encoded_bytes().ends_with(b".zip") && e.metadata().is_ok_and(|m|m.len()==LENGTH));
+        let mut files=fs::read_dir("/usb")?.filter_map(Result::ok).filter(|e|e.file_type().is_ok_and(|f|f.is_file())&&e.file_name().as_encoded_bytes().ends_with(b".zip") && e.metadata().is_ok_and(|m|accepted_size(m.len())));
         let path=files.next().ok_or_else(denied)?.path();
         check(files.next().is_none())?;
-        let mut source=File::options().read(true).custom_flags(0x20000).open(path)?.take(LENGTH);
+        let source=File::options().read(true).custom_flags(0x20000).open(path)?;
+        let length=source.metadata()?.len();
+        check(accepted_size(length))?;
+        let mut source=source.take(length);
         let mut target=temporary(Path::new(RAM))?;
-        check(io::copy(&mut source,&mut target)?==LENGTH)?;
+        check(io::copy(&mut source,&mut target)?==length)?;
         publish(&target,&File::open(RAM)?,"payload.zip")
     })();
     check(unsafe{umount(c"/usb".as_ptr())}==0)?;
@@ -307,7 +314,7 @@ impl Channel {
                         ("sideload.zip.asc", 65536)
                     };
                     let (dir,name)=if self.uid==0{
-                        check(self.sideload&&len==LENGTH)?;
+                        check(self.sideload&&accepted_size(len))?;
                         (Path::new(RAM).to_owned(),"payload.zip")
                     }else{(Path::new(DATA).join("downloads"),name)};
                     if (1..=max).contains(&len) && publish(&stage, &File::open(dir)?, name).is_ok()

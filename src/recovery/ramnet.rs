@@ -140,6 +140,16 @@ fn view() -> io::Result<()> {
     }
     devices()?;
     mount("tmpfs", "/system/run", "tmpfs", SAFE, "size=64m,mode=0755")?;
+    // Pin this session's RAM upload read-only. Never expose the upload directory.
+    let zip = "/run/uke-upload/payload.zip";
+    if let Ok(meta) = fs::symlink_metadata(zip) {
+        if meta.is_file() && meta.uid()==0 && meta.len() <= (150 << 20) {
+            let dest = "/system/run/uke-import.zip";
+            File::create_new(dest)?;
+            mount(zip,dest,"",BIND,"")?;
+            mount("",dest,"",RO_BIND,"")?;
+        }
+    }
     if MEDIA.load(std::sync::atomic::Ordering::Relaxed) {
         if let Some(dev) = crate::reset::media().filter(|d| crate::repair::external_device(d)) {
             let path = "/system/run/uke-usb";

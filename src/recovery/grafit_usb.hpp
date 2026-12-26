@@ -27,6 +27,15 @@ void zipCheck(bool install){
     };
     try{
         uke::provision::File file(grafit::fastboot::path);
+        struct stat st{};
+        if(!install && !fstat(file.fd,&st) && grafit::oem::byLength(st.st_size)){
+            auto &pkg=grafit::oem::identify(file.fd);
+            grafit::oem::verify(file.fd,pkg);
+            zipStatus=string(pkg.release)+" · 22/22";
+            zipBusy=false;
+            dirty=true;
+            return;
+        }
         if(install)grafit::fastboot::install(file.fd,slot,progress);
         else grafit::fastboot::verify(file.fd,progress);
         zipVerified=!install;
@@ -39,7 +48,7 @@ void zipCheck(bool install){
 }
 string planName(unsigned i){return grafit::fastboot::plan[i].name;}
 void zipPanel(){
-    heading("Fedora · Fastboot ZIP");
+    heading("Fedora / Xiaomi ZIP");
     const bool loaded=access(grafit::fastboot::path,F_OK)==0;
     label(band(3,12),zipStatus.empty()?L("USB veya ADB · Özgün ZIP","USB or ADB · Original ZIP"):zipStatus,19,fg,1);
     if(zipBusy){
@@ -47,11 +56,11 @@ void zipPanel(){
         return;
     }
     if(!loaded){
-        paragraphs(band(19,40),L("24.12.26 Stable ZIP’i USB belleğin kök dizinine koyun veya PC’de adb sideload dosya.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
+        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload dosya.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
         chip(band(81,15),737,"ADB sideload",true);
     }else{
-        paragraphs(band(18,41),zipVerified?L("Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın.","Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."):L("Kurulum öncesinde ZIP, dört imaj ve Android sparse verisi doğrulanır.","Verify the ZIP, all four images and expanded sparse data before installation."),19,zipVerified?red:fg);
+        paragraphs(band(18,41),zipVerified?L("Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın.","Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."):L("Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i yalnızca denetlenir. Bölümlere yazılmaz.","Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."),19,zipVerified?red:fg);
         chip(band(61,15),zipVerified?739:738,zipVerified?L("Yedek aldım · Kurulumu incele","Backup verified · Review install"):L("ZIP’i doğrula","Verify ZIP"),true);
         chip(band(81,15),740,L("RAM kopyasını sil","Discard RAM copy"));
     }
@@ -159,7 +168,7 @@ void usbDraw() {
              L("Rol, hız ve güç", "Role, speed and power"), artwork::usbSetup);
         card(tile(7), UsbTab + 2, L("Güvenilen bilgisayarlar", "Trusted computers"),
              L("ADB anahtarları", "ADB keys"), artwork::trustedPc);
-        chip(band(87,12).cell(0,0,2,1,u(8)),735,"Fastboot ZIP",true);
+        chip(band(87,12).cell(0,0,2,1,u(8)),735,"Fedora / Xiaomi ZIP",true);
         toggle(band(87, 12).cell(1,0,2,1,u(8)), ReadToggle, L("Salt okunur MTP", "Read-only MTP"), readOnly);
         return;
     }
@@ -286,7 +295,7 @@ bool usbSharingDraw() {
     card(band(3, 28), 0, statusText, stage ? "adb sideload system.zip" : "adb shell help",
          stage ? artwork::sideload : artwork::adb, true);
     if(request==96){
-        paragraphs(band(40,34),L("Aktarım sonrası paylaşımı durdurun. Fastboot ZIP ekranında doğrulayın. Aktarım diske yazmaz.","Stop sharing after transfer. Verify in Fastboot ZIP. The transfer only writes to RAM."),19,fg);
+        paragraphs(band(40,34),L("Aktarım sonrası paylaşımı durdurun. Fedora / Xiaomi ZIP ekranında doğrulayın. Aktarım diske yazmaz.","Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."),19,fg);
     }else if (stage) {
         label(band(36, 14), "downloads/sideload.zip", 21, fg, 1);
         label(band(52, 13),

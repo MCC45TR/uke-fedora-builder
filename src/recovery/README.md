@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.3.0
+# Uke Linux Recovery 3.4.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -124,6 +124,44 @@ an image, use ADB to push its detached signature to /sideload.zip.asc,
 switch to sideload and run `adb sideload image.zip`. Review the resulting
 archive in **Setup → Local ZIP**. Sideload itself only receives the file.
 
+### Xiaomi firmware-only ZIPs
+
+Use **Connections → Fedora / Xiaomi ZIP**. Load one supported Uke ZIP
+from a USB drive or use `adb sideload file.zip` and stop sharing. Verify ZIP
+checks the archive and all 22 images. The Fedora erase prompt is unavailable
+for firmware. Full HyperOS OTA packages and repacked archives are unsupported.
+
+After granting serial access, use the following commands.
+
+```sh
+ukerec firmware list
+ukerec firmware verify
+ukerec firmware status
+ukerec firmware audit
+ukerec firmware status
+```
+
+Wait for completion after each operation. Audit reads the corresponding image
+length from each A/B partition. The catalog pins specific file digests. A match
+does not establish OEM provenance, region compatibility or rollback eligibility.
+
+To save a verified set for offline use, start an authenticated Fedora file
+session after loading the ZIP. If a session predates the upload, stop it first.
+Use the exact release from the verification result.
+
+```sh
+ukerec files on
+ukerec files status
+ukerec firmware stage OS3.0.304.0.WOZMIXM CONFIRM
+ukerec result
+```
+
+The session pins a read-only copy of the upload. Import rechecks its digest
+and requested release, then publishes the complete set under
+`/var/lib/uke-oem-firmware/<release>`. Existing sets are checked in place.
+No archive scripts run. This operation leaves the boot chain, modem,
+active firmware profile and slot selection unchanged.
+
 ### Clean installation from a fastboot ZIP
 
 **A clean install erases user data and replaces super, userdata and the active
@@ -133,7 +171,7 @@ This release recognizes the original 24 December Stable Rawhide KDE Plasma
 Bash ext4 single-boot archive (241226-2139). Its trusted SHA-256 is
 `bcf6b73e32db3ec831e4def995f527a871c6861005cb35a96d3b5540a9edecd3`.
 
-1. Stop network and USB sharing. Open **Connections → Fastboot ZIP**.
+1. Stop network and USB sharing. Open **Connections → Fedora / Xiaomi ZIP**.
 2. Place a single matching .zip at the root of an ext4, FAT32 or exFAT USB
    partition and select Read USB drive, or choose ADB sideload and run
    `adb sideload fedora-rawhide-kde-plasma-bash-ext4-singb-241226-2139.zip`.

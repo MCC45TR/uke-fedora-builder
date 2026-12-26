@@ -393,7 +393,7 @@ impl<R: Read, W: Write> Link<R, W> {
         // A separate tmpfs holds one pinned fastboot archive. The parent
         // reserved at least 2 GiB of free RAM in addition to this allocation.
         let ram=super::ram_stage(temp)?;
-        if ram{check(size==super::LENGTH)?;}else{space(temp,size)?;}
+        if ram{check(super::accepted_size(size))?;}else{space(temp,size)?;}
         let mut done = 0u64;
         let mut progress = 0;
         while done < size {

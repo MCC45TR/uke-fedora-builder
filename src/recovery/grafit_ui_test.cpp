@@ -433,6 +433,9 @@ int main() {
     assert(read(server[1],message,3)==3 && message[0]==2);
     assert(write(server[1],"\0\0\0",3)==3);ui.netRead();
     assert(ui.dispatchService({"result"}).starts_with("completed"));
+    assert(ui.dispatchService({"firmware","list"}).find("OS3.0.304.0.WOZMIXM")!=string::npos);
+    assert(ui.dispatchService({"firmware","status"})=="idle");
+    assert(ui.dispatchService({"firmware","stage","bogus","CONFIRM"}).starts_with("error:"));
     assert(ui.dispatchService({"wifi","forget","bad"}).starts_with("error:"));
     assert(ui.dispatchService({"backup","snapshot"}).starts_with("error:"));
     assert(ui.dispatchService({"services","status"}).find("safety")!=string::npos);

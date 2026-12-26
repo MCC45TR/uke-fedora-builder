@@ -142,3 +142,6 @@ fn main() {
     assert_eq!(std::fs::read_dir("/system/dev").unwrap().count(), 0);
     println!("PASS offline IPC");
 }
+
+#[unsafe(no_mangle)]
+extern "C" fn oem_import(_: *const u8, _: usize) -> i32 { 1 }

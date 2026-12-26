@@ -40,6 +40,8 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
         {
             Ok(v)
         }
+        72 if v.starts_with("OS") && v.len() <= 32 &&
+            v.bytes().all(|c|c.is_ascii_uppercase()||c.is_ascii_digit()||c==b'.') => Ok(v),
         5 if !v.is_empty() && v.len() <= 20 && v.bytes().all(|c| c.is_ascii_digit()) => Ok(v),
         17 | 18 if remote::pairing::fingerprint(v).is_some()=>Ok(v),
         20..=39 if b.len() <= 480 => Ok(v),
@@ -124,6 +126,15 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     if !matches!(op,40..=46|50){ssh = None;}
                     crate::vault::request(op, arg, user)
                 }
+                72 => {
+                    maintenance::resources()?;
+                    unsafe extern "C" { fn oem_import(release:*const u8, len:usize)->i32; }
+                    match unsafe { oem_import(arg.as_ptr(),arg.len()) } {
+                        0 => Ok(format!("{arg} 22/22 staged only. No firmware partition written.")),
+                        2 => Err(invalid()),
+                        _ => Err(io::Error::other("import failed")),
+                    }
+                }
                 65 => wifi::advanced(op, arg),
                 70 | 71 => {
                     ssh = None;
@@ -199,6 +210,9 @@ mod tests {
     fn fixed_protocol() {
         assert!(decode(3, b"1AB:cd:ef:09:18:ff secret ").is_ok());
         assert!(decode(5, b"42").is_ok());
+        assert!(decode(72,b"OS3.0.304.0.WOZMIXM").is_ok());
+        assert!(decode(72,b"OS/../bad").is_err());
+        assert!(decode(72,b"").is_err());
         for op in [19, 70, 71] {
             assert!(decode(op, b"").is_ok());
             assert!(decode(op, b"argument").is_err());

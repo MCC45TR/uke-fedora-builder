@@ -20,6 +20,7 @@ ukerec wifi profiles | hidden SSID PSK | hidden-save SSID PSK
 ukerec wifi dhcp UUID CONFIRM | static UUID IP/PREFIX GATEWAY DNS CONFIRM | forget UUID CONFIRM
 ukerec cpu status|auto|save | files ls [home/path] | files mkdir home/path
 ukerec files cp|mv home/source home/destination | files status|cancel
+ukerec firmware list|verify|audit|status | firmware stage RELEASE CONFIRM (offline import only)
 ukerec backup status|list|snapshots | backup usb|full|incremental PASSPHRASE | backup remote USER@HOST PASSPHRASE
 ukerec update status|check|apply CONFIRM|repair CONFIRM | images list|download ID
 ukerec diag [wifi|power|cpu|usb|log|rotation|network|memory|mounts|thermal|storage|services]
