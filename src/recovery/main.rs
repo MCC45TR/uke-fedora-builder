@@ -323,7 +323,7 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 struct Backend {
     control: control::Port,
     startup_attempted: bool,
-    sensor_child: Option<std::process::Child>,
+    sensor_child: Option<sensors::Supervisor>,
     sensor_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
     serial: Option<usb::Session>,
@@ -616,6 +616,18 @@ impl Backend {
                 .collect();
         }
     }
+    fn restore_login(&mut self, name: String, uid: u32, gid: u32) -> i32 {
+        self.discover();
+        if !self.touched || self.layout_frozen || self.device != partition()
+            || self.device.is_none() || self.sharing || self.session.is_some()
+            || !self.users.iter().any(|n| n.as_bytes() == name.as_bytes())
+            || !fedora::account_at(&name, Path::new(ROOT))
+                .is_ok_and(|id| id.uid == uid && id.gid == gid)
+        {
+            return 9;
+        }
+        files::offline(self, &name, false)
+    }
     fn close(&mut self) {
         if let Some(s) = self.session.take() {
             drop(s);
@@ -665,6 +677,8 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             i32::from(b.serial.is_some())
         }
         24 => control::fd(b),
+        28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
+            || b.session.as_ref().is_some_and(usb::Session::pending)),
         20 => i32::from(b.network_active),
         23 => i32::from(b.network_active && b.network_files.is_some() && !b.guest_active),
         21=>i32::from(b.guest_active||b.standalone()),
@@ -765,7 +779,10 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         let mode=if id==105 {80} else {82};
         b.usb_intent=Some((mode,Instant::now()));
         let rc=usb::open(b,mode,&name);
-        if rc==0 && mode==80 {b.resume_user=Some((name,who.uid,who.gid));}
+        if mode==80 {
+            if rc==0 {b.resume_user=Some((name,who.uid,who.gid));}
+            else if b.file_user.is_none() {let _=b.restore_login(name,who.uid,who.gid);}
+        }
         return rc;
     }
     if id==88 && b.touched && b.standalone(){return usb::background(b,1000,1000)}
@@ -812,17 +829,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.link = None;
         b.logout();
         b.close();
-        b.discover();
-        if b.layout_frozen
-            || b.device != partition()
-            || b.device.is_none()
-            || !b.users.iter().any(|n| n.as_bytes() == name.as_bytes())
-            || !fedora::account_at(&name, Path::new(ROOT))
-                .is_ok_and(|id| id.uid == uid && id.gid == gid)
-        {
-            return 9;
-        }
-        return files::offline(b, &name, false);
+        return b.restore_login(name,uid,gid);
     }
     if id == 74 {
         if !b.touched || b.sharing || b.session.is_some() {

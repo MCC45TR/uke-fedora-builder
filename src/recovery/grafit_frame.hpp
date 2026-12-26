@@ -269,10 +269,40 @@ void foot() {
             button(ToHome, L("Ana ekran", "Home"));
     }
 }
+// Only the locked view moves. Never draw the previous page under it.
+int lockLift = 0, returnLift = 0;
+Clock::time_point returnStart{}, lockFrame{}, nextPaint{};
+void cancelSlide() {
+    if (lockLift) dirty = true;
+    gesture = -1;
+    lockLift = returnLift = 0;
+    returnStart = lockFrame = {};
+}
+void slideTo(int y) {
+    if (gesture < 0 || page != LockedScreen || jobLocked || backlightOff) return;
+    int lift = clamp(gesture-y, 0, H/4);
+    if (lockLift == lift) return;
+    lockLift = lift;
+    if (lockFrame == Clock::time_point{}) lockFrame = max(Clock::now(), nextPaint);
+}
+void slideFrame(Clock::time_point now) {
+    if (lockFrame == Clock::time_point{} || now < lockFrame) return;
+    nextPaint = now + milliseconds(16);
+    lockFrame = {};
+    if (returnLift) {
+        auto elapsed = duration_cast<milliseconds>(now-returnStart).count();
+        double k = clamp(1.0 - double(elapsed)/155., 0., 1.);
+        lockLift = int(returnLift*k*k);
+        if (lockLift) lockFrame = now + milliseconds(16);
+        else cancelSlide();
+    }
+    dirty = true;
+}
 void lockFace() {
+    const int offset = jobLocked ? 0 : lockLift;
     int c = W / 2;
-    p.picture(8, {c - u(120), H / 15, u(49), u(49)});
-    label({c - u(58), H / 15, u(180), u(49)}, "Uke Recovery", 24, fg);
+    p.picture(8, {c - u(120), H / 15 - min(offset/4, H/18), u(49), u(49)});
+    label({c - u(58), H / 15 - min(offset/4, H/18), u(180), u(49)}, "Uke Recovery", 24, fg);
     time_t now = time(nullptr);
     tm current{};
     char buffer[96]{};
@@ -281,7 +311,7 @@ void lockFace() {
     bool known = now > 1704067200 && localtime_r(&now, &current);
     if (known)
         strftime(buffer, sizeof(buffer), "%H:%M", &current);
-    label({left, H * 36 / 100, W - 2 * left, H / 5}, known ? buffer : "—:—", 160, fg, 1);
+    label({left, H * 36 / 100 - offset, W - 2 * left, H / 5}, known ? buffer : "—:—", 160, fg, 1);
     static const char *months[] = {"Ocak",   "Şubat",   "Mart",  "Nisan", "Mayıs", "Haziran",
                                    "Temmuz", "Ağustos", "Eylül", "Ekim",  "Kasım", "Aralık"};
     static const char *days[] = {"Pazar",    "Pazartesi", "Salı",     "Çarşamba",
@@ -293,15 +323,15 @@ void lockFace() {
         else
             strftime(buffer, sizeof(buffer), "%A, %B %d", &current);
     }
-    label({left, H * 56 / 100, W - 2 * left, H / 16}, known ? buffer : "—", 29, fg, 1);
+    label({left, H * 56 / 100 - offset, W - 2 * left, H / 16}, known ? buffer : "—", 29, fg, 1);
     auto battery = powerIndicator();
     auto size = min(u(36), H / 22);
-    int cy = H * 66 / 100;
+    int cy = H * 66 / 100 - offset;
     drawItem(battery, c - itemWidth(battery, size) / 2, cy, size);
     label({left, cy + size / 2, W - 2 * left, u(24)}, battery.description, 16, muted, 1);
     int markSize = u(32);
     auto task = workIndicator();
-    grafit::symbol(p, {c - markSize / 2, H * 32 / 100 - markSize / 2, markSize, markSize}, G::Lock,
+    grafit::symbol(p, {c - markSize / 2, H * 32 / 100 - offset - markSize / 2, markSize, markSize}, G::Lock,
                    fg, bg);
     if (jobLocked && task.icon != G::None)
         grafit::symbol(p, {c + markSize, H * 32 / 100 - markSize / 2, markSize, markSize},
@@ -323,8 +353,13 @@ void lockFace() {
               L("Güç tuşu · Ekranı kapat", "Power button · Turn off display"), 19, muted, 1);
         return;
     }
-    label({left, H * 83 / 100, W - 2 * left, H / 18}, "⌃", 25, fg, 1);
-    label({left, H * 88 / 100, W - 2 * left, H / 18},
-          L("Yukarı kaydırarak aç", "Swipe up to unlock"), 19, muted, 1);
-    p.rounded({c - u(61), H * 95 / 100, u(122), u(5)}, u(2), muted);
+    bool ready = offset > H / 9;
+    int progress = min(u(122), int(int64_t(offset) * u(122) / max(1,H/9+1)));
+    label({left, H * 83 / 100 - offset, W - 2 * left, H / 18}, "⌃", 25, ready ? mint : fg, 1);
+    label({left, H * 88 / 100 - offset, W - 2 * left, H / 18},
+          ready ? L("Açmak için bırak", "Release to unlock") :
+                  L("Yukarı kaydırarak aç", "Swipe up to unlock"), 19, ready ? mint : muted, 1);
+    Rect handle{c - u(61), H * 95 / 100 - offset, u(122), u(5)};
+    p.rounded(handle, u(2), muted);
+    if (progress) p.rounded({c-progress/2,handle.y,progress,handle.h},u(2),ready?mint:blue);
 }

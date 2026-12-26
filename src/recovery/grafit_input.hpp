@@ -229,17 +229,24 @@ void tap(int x, int y, bool down, bool touch) {
         return;
     }
     if (jobLocked || backlightOff) {
-        if (down) { gesture=-1; repeat={}; sleepPanel(false); }
+        if (down) { cancelSlide(); repeat={}; sleepPanel(false); }
         return;
     }
     if (page == LockedScreen) {
-        if (down)
+        if (down) {
+            cancelSlide();
             gesture = y;
-        else if (gesture >= 0 && gesture - y > H / 9) {
+        } else if (gesture >= 0) {
+            slideTo(y);
             gesture = -1;
-            wake(touch);
-        } else
-            gesture = -1;
+            if (lockLift > H / 9) {
+                cancelSlide();
+                wake(touch);
+            } else if (lockLift) {
+                returnLift = lockLift;
+                returnStart = lockFrame = Clock::now();
+            }
+        }
         return;
     }
     if(page==Manager && overlay!=Overlay::None && down &&

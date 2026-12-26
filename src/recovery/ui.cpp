@@ -289,6 +289,7 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        cancelSlide();
         closeMenu();
         colorTest=-1;
         if(!reviewCommand.empty()){
@@ -386,12 +387,34 @@ struct UI {
             sessionLive=true;
         } else endSession();
     }
+    string usbWaitFailed() const {
+        return L("Bilgisayar yanıt vermedi. USB veri kablosunu kontrol edip yeniden deneyin.",
+                 "No response from the computer. Check the USB data cable and try again.");
+    }
     void checkSerial() {
-        if(serialLive && b && !status(b,19)) {
+        if(!serialLive || !b) return;
+        bool waiting = status(b,28);
+        if (!status(b,19)) {
             serialLive=false;
-            if(page==Sharing && request==82) go(Usb);
+            if(page==Sharing && request==82) {
+                if (waiting) notice(usbWaitFailed(),Usb);
+                else go(Usb);
+            }
+            dirty=true;
+        } else if (waiting && !status(b,28)) dirty=true;
+    }
+    void checkSharing() {
+        if (!b || page!=Sharing || serialLive) return;
+        bool waiting = request==80 && status(b,28);
+        if (status(b,6)) {
+            if (waiting && !status(b,28)) dirty=true;
+            return;
         }
-        dirty=true;
+        if (waiting && login && !action(b,77,nullptr,nullptr)) {
+            forgetFiles();
+            sessionLive=true;
+            notice(usbWaitFailed(),Usb);
+        } else screenLock();
     }
     void leave() {
         if(page==Sharing && request==96){
@@ -433,6 +456,7 @@ struct UI {
         return serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
     }
     void sleepPanel(bool off) {
+        if (off) cancelSlide();
         if (off == backlightOff || getpid() != 1)
             return;
         auto path = string(grafit::health_detail::panel) + "bl_power";
@@ -1423,8 +1447,7 @@ static int run(UI &ui) {
                     ui.dirty = true;
                 }
             }
-            if (ui.page == Sharing && !ui.serialLive && !status(ui.b, 6))
-                ui.screenLock();
+            ui.checkSharing();
             refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
         }
         if (wasLocked != ui.locked) {
@@ -1438,7 +1461,7 @@ static int run(UI &ui) {
                 p.rotate(r);
                 mx = p.logicalW / 2;
                 my = p.logicalH / 2;
-                ui.gesture = -1;
+                ui.cancelSlide();
                 ui.dirty = true;
             }
             tick = now + milliseconds(r == -2 || ui.locked ? 3000 : 300);
@@ -1452,6 +1475,7 @@ static int run(UI &ui) {
             ui.repeat = now + milliseconds(80);
         }
         ui.fileHeld(now);
+        ui.slideFrame(now);
         if (ui.dirty && !ui.backlightOff) {
             ui.draw();
             oldY = -1;
@@ -1489,13 +1513,17 @@ static int run(UI &ui) {
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
         auto due = min(min(refresh, tick), ui.lights.deadline());
+        if (status(ui.b,28)) {
+            refresh = min(refresh, now + milliseconds(250));
+            due = min(due,refresh);
+        }
         if (ui.page == Transfer || ui.fsState == 2)
             due = min(due, jobTick);
         else if (ui.page != LockedScreen && limit && !ui.jobLocked)
             due = min(due, activity + seconds(limit));
         if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
             due=min(due,activity+seconds(ui.screenSeconds));
-        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil})
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1517,7 +1545,8 @@ static int run(UI &ui) {
         }
         if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;
-            ui.press(Back);
+            if (ui.request==80) ui.checkSharing();
+            else ui.press(Back);
             continue;
         }
         if (fds[69].revents & POLLIN) ui.pollService();
@@ -1545,6 +1574,7 @@ static int run(UI &ui) {
             }
 #endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
+                ui.cancelSlide();
                 d.dropped = true;
                 d.inRange = false;
                 d.x = d.y = -1;
@@ -1583,8 +1613,10 @@ static int run(UI &ui) {
                 interacted = true;
                 if (e.code == REL_X)
                     mx = clamp(mx + e.value, 0, p.logicalW - 1);
-                if (e.code == REL_Y)
+                if (e.code == REL_Y) {
                     my = clamp(my + e.value, 0, p.logicalH - 1);
+                    ui.slideTo(my);
+                }
 
             } else if(e.type==EV_KEY && e.code==BTN_RIGHT && e.value==1 && ui.page==Manager &&
                      !ui.backlightOff&&!ui.jobLocked&&!ui.statusOpen&&ui.overlay==UI::Overlay::None){
@@ -1596,12 +1628,13 @@ static int run(UI &ui) {
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && (d.down != d.was || (d.down&&ui.heldId>=0)) && d.x >= 0 && d.y >= 0) {
+                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.gesture>=0))) && d.x >= 0 && d.y >= 0) {
                     auto scale = [](int v, input_absinfo a, int n) {
                         return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
                     };
                     auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
-                    if(d.down==d.was)ui.fileMotion(u,v);
+                    if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
+                    else if(d.down==d.was)ui.fileMotion(u,v);
                     else ui.tap(u, v, d.down, true);
                     d.was = d.down;
                 }

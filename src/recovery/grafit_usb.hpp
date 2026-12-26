@@ -160,7 +160,7 @@ void usbDraw() {
         card(tile(2), 620, "ADB", L("Kabuk ve dosya", "Shell and files"), artwork::adb);
         card(tile(3), 621, "ADB sideload", L("ZIP al", "Receive ZIP"),
                         artwork::sideload);
-        card(tile(4), 622, L("Seri kabuk", "Serial shell"), serialLive ? L("Açık · Yönet", "Active · Manage") : "USB · CDC ACM",
+        card(tile(4), 622, L("Seri kabuk", "Serial shell"), serialLive ? (b && status(b,28) ? L("Bağlantı bekleniyor","Waiting for host") : L("Açık · Yönet", "Active · Manage")) : "USB · CDC ACM",
                         artwork::serial);
         card(tile(5), 623, L("MTP + seri kabuk", "MTP + serial shell"), L("Dosya ve kabuk", "Files and shell"),
                         artwork::composite);
@@ -250,6 +250,15 @@ bool usbSharingDraw() {
             : (request == 81 || request==96) ? "ADB sideload"
             : request == 82 ? "USB Serial"
                             : "MTP + Serial");
+    if ((request==80 || request==82) && b && status(b,28)) {
+        card(band(4,30), 0, L("Bilgisayar bekleniyor", "Waiting for the computer"),
+             L("USB veri kablosunu bağlayın", "Connect a USB data cable"),
+             request==82 ? artwork::serial : artwork::composite, true);
+        paragraphs(band(40,28),L("Bağlantı 20 saniye içinde kurulmazsa izin iptal edilir. Tekrar deneyebilirsiniz.",
+                                  "Permission expires after 20 seconds without a connection. You can try again."),20,fg);
+        chip(band(74,15),Stop,L("İptal","Cancel"));
+        return true;
+    }
     if (request >= 82 && request!=96) {
         card(band(4, 30), 0, L("Seri kabuk açık", "Serial shell active"),
              "/dev/ttyACM*   ·   115200   ·   8N1",

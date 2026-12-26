@@ -3,6 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
+    bool waiting=false, online=false;
     bool parallel = false, touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
     string a, c;
@@ -25,6 +26,8 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==28)return b->waiting;
+    if(i==19 || i==6)return b->online;
     if(i==23)return b->parallel;
     if(i==21)return b->guest;
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
@@ -293,8 +296,38 @@ int main() {
     assert(!b.auth && ui.items.empty());
     ui.login = true;
     ui.screenLock();
-    ui.tap(100, 700, true, true);
-    ui.tap(100, 200, false, true);
+    ui.draw();
+    ui.tap(100,700,true,true);
+    ui.slideTo(655);
+    ui.slideFrame(Clock::now());
+    assert(ui.dirty && ui.lockLift==45 && ui.page==LockedScreen && !b.auth);
+    ui.draw();
+    ui.tap(100,655,false,true);
+    ui.slideFrame(Clock::now()+milliseconds(180));
+    assert(ui.lockLift==0 && ui.page==LockedScreen && !b.auth);
+    ui.tap(100,700,true,true);
+    ui.slideTo(200);
+    assert(ui.lockLift>ui.H/9 && ui.page==LockedScreen);
+    ui.tap(100,200,false,true);
+    assert(!ui.lockLift && ui.lockFrame==Clock::time_point{});
+    {
+        Backend test;
+        UI pending(p,&test);
+        test.waiting = test.touched = test.auth = true;
+        pending.serialLive=pending.sessionLive=true;
+        pending.request=82;
+        pending.go(Sharing);
+        pending.draw();
+        pending.checkSerial();
+        assert(pending.page==Notice && !pending.serialLive && pending.sessionLive && test.auth);
+        pending.login=true;
+        pending.sessionLive=test.auth=false;
+        pending.request=80;
+        pending.go(Sharing);
+        pending.draw();
+        pending.checkSharing();
+        assert(pending.page==Notice && pending.sessionLive && test.auth);
+    }
     signin();
     assert(ui.page == Home && b.actions == 3);
     click(ToolFirst);

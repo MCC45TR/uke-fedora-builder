@@ -218,7 +218,7 @@ pub fn background(b:&mut Backend,uid:u32,gid:u32)->i32 {
         || b.provision_media || !(1000..65534).contains(&uid) || gid==0 {return 9;}
     let dev=b.device.as_deref().unwrap_or("");
     match Session::start(dev,82,&format!("{uid}:{gid}"),true) {
-        Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 configured");0}
+        Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 awaiting host");0}
         Err(e)=>{crate::recovery_log::note(&format!("USB mode=82 failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
           if e.kind()==io::ErrorKind::NotConnected {7}else{8}}
     }
@@ -261,7 +261,7 @@ pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
             return if e.kind()==io::ErrorKind::NotConnected {7} else {8};
         }
     }
-    crate::recovery_log::note(&format!("USB mode={id} configured"));
+    crate::recovery_log::note(&format!("USB mode={id} {}",if id==80 {"awaiting host"}else{"configured"}));
     0
 }
 
@@ -358,7 +358,30 @@ impl Channel {
     }
 }
 
+// A pending USB grant has a short lifetime. Disconnect after enumeration
+// always requires fresh touchscreen consent, even inside the original window.
+fn link_live(until: &mut Option<Instant>, configured: bool, now: Instant) -> bool {
+    if until.is_some_and(|deadline| now >= deadline) { return false; }
+    if configured { *until = None; }
+    configured || until.is_some()
+}
+
+#[test]
+fn pending_usb_grant_is_bounded_and_not_reusable() {
+    let now = Instant::now();
+    let end = now + Duration::from_secs(20);
+    let mut until = Some(end);
+    assert!(link_live(&mut until, false, now));
+    assert!(link_live(&mut until, true, now));
+    assert!(until.is_none());
+    assert!(!link_live(&mut until, false, now));
+    assert!(!link_live(&mut Some(end), false, end));
+    assert!(!link_live(&mut Some(end), true, end));
+}
+
 pub struct Session {
+    waiting: Option<Instant>,
+    bind_adb: Option<String>,
     workers: Vec<Child>,
     monitor: File,
     mounted: bool,
@@ -386,6 +409,8 @@ impl Session {
         let monitor = File::open(format!("/sys/class/udc/{controller}/state"))?;
         fs::create_dir(g)?;
         let mut session = Self {
+            waiting: matches!(id,80|82).then(|| Instant::now()+Duration::from_secs(20)),
+            bind_adb: None,
             workers: vec![],
             monitor,
             mounted: false,
@@ -453,6 +478,10 @@ impl Session {
                     cmd.args(["--mtp", name, if ro { "ro" } else { "rw" }]);
                 }
                 session.workers.push(cmd.spawn()?);
+                if id == 80 {
+                    session.bind_adb = Some(controller);
+                    return Ok(session);
+                }
                 let ep = Path::new(dir).join(if adb { "ep2" } else { "ep3" });
                 for _ in 0..100 {
                     if ep.exists() {
@@ -483,6 +512,7 @@ impl Session {
                     .spawn()?,
             );
         }
+        if id == 82 { return Ok(session); }
         for _ in 0..200 {
             if session.connected() {
                 return Ok(session);
@@ -495,16 +525,32 @@ impl Session {
     pub fn fd(&self) -> i32 {
         self.monitor.as_raw_fd()
     }
+    pub fn pending(&self) -> bool { self.waiting.is_some() }
     pub fn connected(&mut self) -> bool {
+        let pending = self.pending();
         let mut state = String::new();
-        self.monitor.rewind().is_ok()
-            && self.monitor.read_to_string(&mut state).is_ok()
-            && state.trim() == "configured"
-            && self
-                .workers
-                .iter_mut()
-                .all(|child| matches!(child.try_wait(), Ok(None)))
-            && self.channel.as_mut().is_none_or(|ch| ch.update().is_ok())
+        if self.monitor.rewind().is_err() || self.monitor.read_to_string(&mut state).is_err() {
+            return false;
+        }
+        if !self.workers.iter_mut().all(|child| matches!(child.try_wait(), Ok(None))) {
+            crate::recovery_log::note("USB worker exited");
+            return false;
+        }
+        if self.bind_adb.is_some() && Path::new("/dev/adb/ep2").exists() {
+            if self.waiting.is_none_or(|end| Instant::now() >= end) {return false}
+            let controller = self.bind_adb.take().unwrap();
+            if fs::write(Path::new(BASE).join("UDC"), controller).is_err() {
+                crate::recovery_log::note("USB ADB bind failed");
+                return false;
+            }
+        }
+        let configured = self.bind_adb.is_none() && state.trim() == "configured";
+        if !link_live(&mut self.waiting, configured, Instant::now()) {
+            if pending { crate::recovery_log::note("USB host configuration timed out"); }
+            return false;
+        }
+        if pending && configured { crate::recovery_log::note("USB host configured"); }
+        !configured || self.channel.as_mut().is_none_or(|ch| ch.update().is_ok())
     }
 }
 impl Drop for Session {
@@ -835,7 +881,7 @@ pub(super) fn serial_peer(b:&Backend,pid:u32)->bool{
         s.workers.len()==1 && s.workers[0].id()==pid)
 }
 pub(super) fn owner(b:&Backend)->Option<u32>{
-    b.serial.as_ref()?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
+    b.serial.as_ref().filter(|s| !s.pending())?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
 }
 fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
     if matches!(op,17|18){return Ok(crate::toolbox::command(b,expected,op==18))}

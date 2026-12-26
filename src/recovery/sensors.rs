@@ -190,6 +190,14 @@ fn prepare(stage: &mut i32) -> io::Result<()> {
     // Copy only the registry. No journal replay, no writable persist mount,
     // no path to the original data from the listener's chroot.
     *stage = 11;
+    // Keep temporary listener files off the read-only system tree.
+    mount(
+        "tmpfs",
+        "/run/ssc/tmp",
+        "tmpfs",
+        2 | 4 | 8,
+        "mode=0700,size=2m,noswap",
+    )?;
     let dev = crate::recovery_log::persist_device(Path::new("/sys/class/block"))
         .ok_or(io::ErrorKind::NotFound)?;
     let reg = "/run/ssc/persist/sensors/registry";
@@ -222,6 +230,22 @@ fn prepare(stage: &mut i32) -> io::Result<()> {
     Ok(())
 }
 struct Listener(Child);
+const RETRY: i32 = 75; // fastrpc-session returns EX_TEMPFAIL on listener termination.
+const RETRY_LIMIT: u8 = 2;
+
+fn retry_listener(code: Option<i32>, attempts: u8) -> bool {
+    code == Some(RETRY) && attempts < RETRY_LIMIT
+}
+
+#[test]
+fn restart_only_transient_listener_exits() {
+    assert!(retry_listener(Some(75), 0));
+    assert!(retry_listener(Some(75), 1));
+    assert!(!retry_listener(Some(75), 2));
+    for code in [None, Some(0), Some(64), Some(69), Some(78)] {
+        assert!(!retry_listener(code, 0));
+    }
+}
 impl Drop for Listener {
     fn drop(&mut self) {
         let _ = self.0.kill();
@@ -230,6 +254,11 @@ impl Drop for Listener {
 }
 fn start(which: &str) -> io::Result<Listener> {
     let path = format!("{BASE}/run/{which}");
+    // The supervisor owns this private directory. It is read-only in listeners.
+    if let Ok(meta) = fs::symlink_metadata(&path) {
+        require(meta.file_type().is_socket())?;
+        fs::remove_file(&path)?;
+    }
     let notify = UnixDatagram::bind(&path)?;
     notify.set_read_timeout(Some(Duration::from_secs(1)))?;
     let mut cmd = Command::new(LISTENER);
@@ -300,22 +329,85 @@ pub fn supervise() -> i32 {
     if prepare(&mut stage).is_err() {
         return stage;
     }
-    let Ok(mut root) = start("root") else {
-        return 3;
-    };
-    let Ok(mut sensors) = start("sensors") else {
-        return 4;
-    };
+    let mut retries = 0;
+    let mut root = None;
     loop {
-        std::thread::sleep(Duration::from_secs(10));
-        for item in [&mut root, &mut sensors] {
-            if !matches!(item.0.try_wait(), Ok(None)) {
-                return 5;
-            }
+        if root.is_none() {
+            let Ok(listener) = start("root") else {
+                return 3;
+            };
+            root = Some(listener);
         }
+        let Ok(mut sensors) = start("sensors") else {
+            return 4;
+        };
+        // Only restart failed, registered listeners. Never repeat a mount,
+        // touch original sensor data, restart a DSP or reset a healthy root.
+        let (which, status) = loop {
+            std::thread::sleep(Duration::from_secs(5));
+            match root.as_mut().unwrap().0.try_wait() {
+                Ok(Some(status)) => break (0u8, status),
+                Ok(None) => (),
+                Err(_) => return 5,
+            }
+            match sensors.0.try_wait() {
+                Ok(Some(status)) => break (1u8, status),
+                Ok(None) => (),
+                Err(_) => return 6,
+            }
+        };
+        use std::os::unix::process::ExitStatusExt;
+        // Fixed binary status only. No library logs, identifiers or sensor data.
+        let retry = retry_listener(status.code(), retries);
+        let event = [
+            which,
+            status.code().unwrap_or(255) as u8,
+            status.signal().unwrap_or(0) as u8,
+            u8::from(retry),
+        ];
+        if io::stdout()
+            .write_all(&event)
+            .and_then(|_| io::stdout().flush())
+            .is_err()
+            || !retry
+        {
+            return 30 + i32::from(which);
+        }
+        drop(sensors);
+        if which == 0 {
+            root = None;
+        }
+        retries += 1;
+        std::thread::sleep(Duration::from_secs(5));
     }
 }
-pub fn begin() -> io::Result<Child> {
+pub struct Supervisor {
+    child: Child,
+    events: UnixStream,
+    record: [u8; 4],
+    count: usize,
+}
+impl Supervisor {
+    pub fn try_wait(&mut self) -> io::Result<Option<std::process::ExitStatus>> {
+        let status = self.child.try_wait()?;
+        while let Ok(n) = self.events.read(&mut self.record[self.count..]) {
+            if n == 0 {
+                break;
+            }
+            self.count += n;
+            if self.count == 4 {
+                let [id, code, signal, retry] = self.record;
+                let name = if id == 0 { "root" } else { "sensors" };
+                crate::recovery_log::note(&format!(
+                    "SSC {name} exit={code} signal={signal} retry={retry}"
+                ));
+                self.count = 0;
+            }
+        }
+        Ok(status)
+    }
+}
+pub fn begin() -> io::Result<Supervisor> {
     require(
         std::process::id() == 1 && Path::new(DEVICE).is_dir() && crate::repair::local_allowed(),
     )?;
@@ -350,7 +442,17 @@ pub fn begin() -> io::Result<Child> {
         let _ = supervisor.wait();
         return Err(io::ErrorKind::NotConnected.into());
     }
-    Ok(supervisor)
+    if let Err(e) = parent.set_nonblocking(true) {
+        let _ = supervisor.kill();
+        let _ = supervisor.wait();
+        return Err(e);
+    }
+    Ok(Supervisor {
+        child: supervisor,
+        events: parent,
+        record: [0; 4],
+        count: 0,
+    })
 }
 #[cfg(test)]
 mod tests {
