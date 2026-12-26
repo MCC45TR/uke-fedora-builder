@@ -155,6 +155,7 @@ public_main() {
         say "Image profile: $PROFILE_DISTRO $PROFILE_DESKTOP $PROFILE_SHELL $PROFILE_FS $PROFILE_BOOT $PROFILE_CHANNEL"
         say "Required partitions: $PROFILE_PARTITIONS"
         if [[ -n $PROFILE_BLOCK ]]; then die "$PROFILE_BLOCK"; fi
+        if [[ $channel == stable && $kernel_rpm == 7.3.9-72.fc46 && $build_from_source == 0 && ! -v selected[kernel_profile] ]]; then KERNEL_PROFILE=unstable; fi
         if [[ $channel == dev && $build_from_source == 0 && ! -v selected[kernel_profile] ]]; then KERNEL_PROFILE=unstable; fi
     fi
     if [[ $target == kernel && ( ${selected[desktop]:-0} == 1 || ${selected[login_shell]:-0} == 1 ) ]]; then
@@ -168,8 +169,8 @@ public_main() {
     esac
     [[ $KERNEL_PROFILE != el2-require ]] || die 'EL2 trials are isolated from image channels'
     if [[ $KERNEL_PROFILE == unstable ]]; then
-        [[ $channel == dev && $fedora_release == rawhide && $target == image && $build_from_source == 0 ]] ||
-            die 'Dev kernel profile requires a signed repository Rawhide Dev image'
+        [[ ( $channel == dev || ( $channel == stable && $kernel_rpm == 7.3.9-72.fc46 ) ) && $fedora_release == rawhide && $target == image && $build_from_source == 0 ]] ||
+            die 'Kernel profile requires an approved signed Rawhide kernel'
     fi
     [[ -z $kernel_request || $kernel_request =~ ^(latest|lastest|[0-9]+\.[0-9]+(\.[0-9]+)?)$ ]] ||
         die 'Kernel must be an explicit version such as 7.2.12, latest or lastest'
@@ -179,7 +180,7 @@ public_main() {
     fi
     [[ $build_from_source == 0 || -z $kernel_rpm ]] || die '--build-from-source conflicts with --kernel-rpm'
     if [[ -n $kernel_rpm ]]; then
-        [[ $kernel_rpm == latest || $kernel_rpm =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]] || die 'Kernel RPM must be latest or an exact 7.3.x-N[.revision].fc46 release'
+        [[ $kernel_rpm == latest || $kernel_rpm =~ ^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]] || die 'Kernel RPM must be latest or an exact 7.3.x or 7.4.0 RPM release ending in .fc46'
         [[ ( $target == image || $channel == dev ) && $fedora_release == rawhide &&
            ( $KERNEL_PROFILE == normal || $KERNEL_PROFILE == unstable ) && $REUSE_KERNEL == 0 && -z $kernel_request ]] || die 'Repository kernel requires an admitted Rawhide profile without source/reuse options'
         [[ -z ${UKE_KERNEL_REPO:-} || $UKE_KERNEL_REPO == none ]] || die 'Repository kernel cannot use a local kernel source'

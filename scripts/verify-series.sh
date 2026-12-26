@@ -48,7 +48,9 @@ for desktop in kde-plasma gnome; do
             .channel==$channel and .shared_core_sha256==$sha and .kernel_repository==$repo and
             .kernel_key_fingerprint==$key and .kernel_rpm_signature=="verified COPR signature" and
             (if $channel=="dev" and $boot=="singb" then
-                .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
+                .kernel_family=="senemos-uke-linux-kernel-mainline-dev"
+             else true end) and
+            (if $boot=="singb" and ($channel=="dev" or .kernel_release=="7.3.9-72-unstable" or .kernel_release=="7.3.9-72-senemos") then
                 .root_encryption.encrypted_at_install==false and
                 .root_encryption.control_qt==($desktop=="kde-plasma") and
                 .root_encryption.control_gtk==($desktop=="gnome") and
@@ -70,7 +72,17 @@ for desktop in kde-plasma gnome; do
                 grep -Fqx "$member" "$work/members"
             done
             unzip -p "$zip" README.txt | cmp - "$dir/README.txt"
-            unzip -p "$zip" fastboot-info.txt | cmp - "$tree/configs/images/rawhide-fastboot/fastboot-info.txt"
+            fastboot_plan=fastboot-info.txt
+            paired=false
+            if [[ ${IMAGE_PLASMA_BOTH_SLOTS:-false} == true && $desktop == kde-plasma ]]; then paired=true; fi
+            if jq -e '.targets==["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' "$dir/manifest.json" >/dev/null; then
+                [[ $3 == dev && $paired == true ]]
+                for member in boot-a.img boot-b.img; do grep -Fqx "$member" "$work/members"; done
+                fastboot_plan=fastboot-info-both-slots.txt.in
+            else
+                [[ $paired == false ]]
+            fi
+            unzip -p "$zip" fastboot-info.txt | cmp - "$tree/configs/images/rawhide-fastboot/$fastboot_plan"
         fi
         while read -r digest member; do
             [[ $digest =~ ^[0-9a-f]{64}$ && $member =~ ^[A-Za-z0-9._/-]+$ && $member != /* && $member != *..* ]]

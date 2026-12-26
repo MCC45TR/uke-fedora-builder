@@ -47,7 +47,12 @@ if [[ $PROFILE_BOOT == singb ]]; then
         if [[ -f shared-kernel-manifest.json ]]; then files+=(shared-kernel-manifest.json); fi
         sha256sum "${files[@]}" > SHA256SUMS'
 fi
-docker run --rm "${mounts[@]}" -e DESKTOP_BUILDER -e PROFILE_BOOT="$PROFILE_BOOT" "$base" bash -Eeuo pipefail -c '
+both_slots=false
+if [[ ${IMAGE_PLASMA_BOTH_SLOTS:-false} == true && $PROFILE_DESKTOP == kde-plasma && $PROFILE_BOOT == singb ]]; then
+    [[ $PROFILE_CHANNEL == dev ]]
+    both_slots=true
+fi
+docker run --rm "${mounts[@]}" -e UKE_FASTBOOT_BOTH_SLOTS="$both_slots" -e DESKTOP_BUILDER -e PROFILE_BOOT="$PROFILE_BOOT" "$base" bash -Eeuo pipefail -c '
     packages=(android-tools e2fsprogs dosfstools util-linux jq zip unzip socat diffutils findutils grep tzdata)
     if [[ $PROFILE_BOOT == multib ]]; then packages+=(systemd-ukify systemd-boot-unsigned-aa64 systemd-tools sbsigntools openssl mtools); fi
     dnf5 -y --setopt=install_weak_deps=False install "${packages[@]}"

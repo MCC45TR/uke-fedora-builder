@@ -7,10 +7,14 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/ext4-filesystem.sh"
 # Keep the workflow, rescue producer and ZIP packager on the same signed tuple.
 cohort_fastboot_profile() {
     local evr=$1 release=$2 channel=$3 abi
-    [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ ]] || return 1
+    [[ $evr =~ ^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*[.]fc46$ ]] || return 1
     case $channel in stable|dev) ;; *) return 1;; esac
     abi=${evr%.fc46}
-    if [[ $channel == dev && $release == "$abi-unstable" ]]; then
+    if [[ $channel == dev && $release == "$abi-senemos-development" ]]; then
+        printf 'unstable\n'
+    elif [[ $channel == stable && $release == "$abi-senemos" ]]; then
+        printf 'normal\n'
+    elif [[ ( $channel == dev || ( $channel == stable && $evr == 7.3.9-72.fc46 ) ) && $release == "$abi-unstable" ]]; then
         printf 'unstable\n'
     elif [[ ( $abi =~ ^7[.]3[.][56]- && $release == "$abi" ) ||
             ( $abi =~ ^7[.]3[.]5- && $release =~ ^7[.]4[.][0-9]+-senemos$ ) ]]; then
@@ -37,14 +41,19 @@ cohort_identity() {
         $k.kernel_family == "senemos-uke-linux-kernel-mainline" and
         ((($k.kernel_release | test("^7[.]4[.](5|[1-9][0-9]+)-senemos$")) and $k.kernel_version == "7.3.5" and
           ($k.rpm_version_release | test("^7[.]3[.]5-[1-9][0-9]*$"))) or
+         ($r.channel == "stable" and $k.kernel_repository == "mcc45tr/uke-linux" and
+          ($k.rpm_version_release | test("^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*$")) and $k.kernel_release == ($k.rpm_version_release + "-senemos")) or
          $k.kernel_release == $k.rpm_version_release or
          (($k.rpm_version_release | startswith($k.kernel_release + ".")) and
           ($k.rpm_version_release | ltrimstr($k.kernel_release + ".") | test("^[1-9][0-9]*$"))))) or
-       (($k.kernel_release | rtrimstr("-unstable")) as $abi |
-        $k.kernel_profile == "unstable" and $r.channel == "dev" and
+       (($k.kernel_release | sub("-(unstable|senemos-development)$"; "")) as $abi |
+        $k.kernel_profile == "unstable" and
+        ($r.channel == "dev" or ($r.channel == "stable" and $k.kernel_repository=="mcc45tr/uke-linux" and
+          $k.kernel_key_fingerprint=="30DFB81A724CE0762F9DF77F844A293E5068FAFE" and
+          $k.rpm_version_release=="7.3.9-72" and $k.rpm_dist==".fc46" and $k.kernel_release=="7.3.9-72-unstable")) and
         $r.fedora_release == "rawhide" and
         $k.kernel_family == "senemos-uke-linux-kernel-mainline-dev" and
-        ($k.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-unstable$")) and
+        ($k.kernel_release | test("^[0-9]+[.][0-9]+[.][0-9]+-[1-9][0-9]*-(unstable|senemos-development)$")) and
         ($k.rpm_version_release == $abi or
          (($k.rpm_version_release | startswith($abi + ".")) and
           ($k.rpm_version_release | ltrimstr($abi + ".") | test("^[1-9][0-9]*$"))))) or
@@ -75,11 +84,13 @@ cohort_identity() {
 cohort_repository_release() (
     set -Eeuo pipefail
     local root=$1 rpm_release=$2 profile=${3:-normal} abi base_abi source composition bundle published=false
-    [[ $rpm_release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?$ ]] || return 1
+    [[ $rpm_release =~ ^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*([.][1-9][0-9]*)?$ ]] || return 1
     abi=$(find "$root/usr/lib/modules" -mindepth 1 -maxdepth 1 -printf '%f\n') || return 1
     case $profile in
         normal)
-            if [[ $abi =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ]]; then
+            if [[ $abi =~ ^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*-senemos$ ]]; then
+                base_abi=${abi%-senemos}
+            elif [[ $abi =~ ^7[.]4[.](5|[1-9][0-9]+)-senemos$ ]]; then
                 published=true
                 [[ $rpm_release =~ ^7[.]3[.]5-[1-9][0-9]*$ ]] || return 1
                 base_abi=$rpm_release
@@ -88,7 +99,10 @@ cohort_repository_release() (
                 base_abi=$abi
             fi
             ;;
-        unstable) [[ $abi =~ ^7[.]3[.][0-9]+-[1-9][0-9]*-unstable$ ]] || return 1; base_abi=${abi%-unstable};;
+        unstable)
+            [[ $abi =~ (^7[.](3[.][0-9]+|4[.]0)-[1-9][0-9]*)-(unstable|senemos-development)$ ]] || return 1
+            base_abi=${BASH_REMATCH[1]}
+            ;;
         *) return 1;;
     esac
     [[ -d $root/usr/lib/modules/$abi && ! -L $root/usr/lib/modules/$abi ]] || return 1
@@ -98,7 +112,7 @@ cohort_repository_release() (
     if [[ $rpm_release != "$base_abi" ]]; then
         [[ $rpm_release == "$base_abi".* && ${rpm_release#"$base_abi".} =~ ^[1-9][0-9]*$ ]] || return 1
     fi
-    if [[ $profile == unstable || $rpm_release != "$base_abi" || $published == true ]]; then
+    if [[ $profile == unstable || $rpm_release != "$base_abi" || $abi == *-senemos ]]; then
         source=$root/usr/share/senemos/uke/$abi/source-commit
         composition=$root/usr/share/senemos/uke/$abi/source-composition.json
         [[ -f $source && ! -L $source && -f $composition && ! -L $composition ]] || return 1

@@ -16,7 +16,7 @@ public_plasma_setup_keyboard() {
     # Fedora's earlier plasma-setup-tmpfiles.conf prepares this volatile home.
     # KWin's AnyInput (2) shows the keyboard on text focus, including pointer input.
     rule='f /run/plasma-setup/.config/kwinrc 0600 plasma-setup plasma-setup - [Wayland]\nInputMethod=/usr/share/applications/org.kde.plasma.keyboard.desktop\nVirtualKeyboardMode=2\n'
-    if [[ ${2:-stable} == dev ]]; then
+    if [[ ${2:-stable} == dev || ${3:-} =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
         [[ -x $root/usr/bin/uke-plasma-keyboard-rs && -f $root/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop ]] || return 1
         rule=${rule/org.kde.plasma.keyboard.desktop/org.uke.PlasmaKeyboardRust.desktop}
     fi
@@ -26,6 +26,24 @@ public_plasma_setup_keyboard() {
     fi
     mkdir -p "$root/etc/tmpfiles.d" || return
     (umask 022; set -o noclobber; printf '%s\n' "$rule" > "$file")
+}
+
+# The Qt RPM supplies the setup page and adjusts its content for the keyboard.
+public_plasma_setup_apps() {
+    local root=$1 path
+    [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
+    rpm --root "$root" -q plasma-discover uke-control-gui-qt >/dev/null || return 1
+    for path in /usr/share/plasma/packages/org.uke.plasmasetup.apps/{metadata.json,contents/ui/main.qml} \
+                /usr/libexec/uke-control-qt/first-setup-apps \
+                /usr/lib64/qt6/qml/org/uke/FirstSetup/libuke_first_setup.so \
+                /usr/lib/systemd/system/uke-first-apps{.socket,@.service}; do
+        [[ -s $root$path && ! -L $root$path &&
+           $(rpm --root "$root" -qf --qf '%{NAME}' "$path") == uke-control-gui-qt ]] ||
+            { echo "Missing packaged Plasma Setup input: $path" >&2; return 1; }
+    done
+    [[ -x $root/usr/libexec/uke-control-qt/first-setup-apps &&
+       ! -e $root/usr/share/uke-control-qt/first-setup/kwinrulesrc &&
+       $(readlink "$root/usr/lib/systemd/system/plasma-setup.service.wants/uke-first-apps.socket") == ../uke-first-apps.socket ]]
 }
 
 public_desktop_setup() {
@@ -46,14 +64,15 @@ public_desktop_setup() {
             [[ ! -e $root/etc/plasma-setup-done ]]
             chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
             chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
-            if [[ ${4:-stable} == dev ]]; then
+            if [[ ${4:-stable} == dev || ${5:-} =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
                 local provider=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop
                 rpm --root "$root" -q uke-plasma-keyboard-rs >/dev/null || return
                 [[ -x $root/usr/bin/uke-plasma-keyboard-rs &&
                    $(rpm --root "$root" -qf --qf "%{NAME}" "$provider") == uke-plasma-keyboard-rs &&
                    $(chroot "$root" /usr/bin/kreadconfig6 --file /etc/xdg/kwinrc --group Wayland --key InputMethod) == "$provider" ]] || return 1
+                public_plasma_setup_apps "$root" || return
             fi
-            public_plasma_setup_keyboard "$root" "${4:-stable}" || return
+            public_plasma_setup_keyboard "$root" "${4:-stable}" "${5:-}" || return
             systemctl --root="$root" enable plasma-setup.service plasmalogin.service
             if [[ $desktop == plasma-mobile ]]; then
                 rpm --root "$root" -q plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile >/dev/null

@@ -54,22 +54,33 @@ Public firmware provisioning and firmware-dependent hardware acceptance remain
 separate. Installing a power manager does not establish working power profiles,
 charging or suspend.
 
-## Disk encryption on Dev ext4 images
+## Disk encryption during Plasma Setup
 
-During Plasma Setup, confirm the new account password on the Disk encryption
-page and select **Encrypt when setup finishes**. Use at least 12 characters.
-Keep a separate backup and save the original password securely. Changing your
-login password later leaves the recovery password unchanged. You can choose
-**Set up later** to continue with a plain Linux partition.
+Use an ext4 image with the signed Dev kernel or the supported Stable
+7.3.9-72 snapshot. The initial filesystem is plain ext4. Back up your data
+before installation. A standard installation preserves the other boot slot.
+Both slots must be bootable and have their matching kernel tools installed
+in the new system. If one is missing, defer encryption and use Uke Control
+after a signed update has restored compatibility.
 
-Connect external power, charge to at least 80% and finish within five minutes.
-The tablet verifies the new administrator account and both boot slots before
-restarting for offline conversion. Keep power connected until the login screen
-returns. Confirm the result in Uke Control under Storage. If the device stays
-at the initial login screen, sign in and check Storage before saving sensitive
-data. A retained slot from an older installation can require a compatible
-kernel update first. Keep the verified recovery path intact.
+For a **fresh Fedora-only Dev Plasma installation**, the builder workflow
+offers `fastboot_both_slots`. The standard Fedora workflow offers
+`plasma_both_slots` for Rawhide Dev with `singb`. Both default to off. Installing that ZIP replaces
+both boot and DTBO slots, super and userdata. It removes the previous boot
+fallback. Use it only with an independent recovery path and verified backups.
+Follow the installation instructions inside the matching archive.
 
-The hardware key normally unlocks the Linux partition at boot. On an unlocked
-bootloader another system on the tablet may also be able to request this
-key. The login password remains necessary to sign in.
+Connect external power and check the required battery level on the disk
+encryption page. The page uses an account password of 12–24 characters for
+recovery. Otherwise enter a separate recovery password in that range. Save
+it securely. Later account password changes do not change the recovery key.
+Select **Encrypt after setup** and finish within five minutes. Leave power
+connected through the restart. **Set up later** leaves the partition plain.
+
+After signing in, check Storage in Uke Control before saving sensitive data.
+A completed account setup alone does not establish encryption. On a terminal,
+`findmnt -nro SOURCE /` should resolve to the active `uke-root` mapping and
+`sudo cryptsetup status uke-root` should report LUKS2. Check again after
+another normal boot. The hardware key normally unlocks Linux at startup.
+With an unlocked bootloader another system on this tablet may also request
+that key. The login password remains necessary to sign in.

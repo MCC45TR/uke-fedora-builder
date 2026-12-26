@@ -206,10 +206,18 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 encryption=null
-if [[ $channel == dev ]]; then
-    debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx dev
+both_slots=${UKE_FASTBOOT_BOTH_SLOTS:-false}
+[[ $both_slots == true || $both_slots == false ]]
+if [[ $both_slots == true ]]; then
+    [[ $channel == dev && $desktop_profile == kde && $shared_input == false && -z $test_key ]]
+fi
+if [[ $channel == dev || $release =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
+    expected_repo=mcc45tr/uke-linux
+    if [[ $channel == dev ]]; then expected_repo+=-dev; fi
+    [[ $(jq -er .kernel_repository "$desktop_manifest") == "$expected_repo" ]]
+    debugfs -R 'cat /etc/uke-control/channel' "$work/userdata.raw" | grep -Fx "$channel"
     debugfs -R 'cat /etc/yum.repos.d/uke-selected.repo' "$work/userdata.raw" |
-        grep -Fx 'baseurl=https://download.copr.fedorainfracloud.org/results/mcc45tr/uke-linux-dev/fedora-rawhide-$basearch/'
+        grep -Fx "baseurl=https://download.copr.fedorainfracloud.org/results/$expected_repo/fedora-rawhide-\$basearch/"
     enrollment=false
     support=(/usr/bin/{cryptsetup,dmsetup,uke-control,pkexec} /usr/lib/dracut/dracut-install
         /usr/libexec/senemos-uke/"$release"/{root-setup,root-policy,root-convert,root-shutdown,uke-hwkm-luks})
@@ -224,12 +232,20 @@ if [[ $channel == dev ]]; then
             fi
         done
     else
+        # Verify the serialized filesystem, including the systemd activation link.
+        # shellcheck source=../public/first-encryption.sh
+        # shellcheck disable=SC1091
+        source "$repo/src/public/first-encryption.sh"
+        public_encryption_readback "$work/userdata.raw"
         enrollment=true
         support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
             /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
             /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy
             /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
             /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+    fi
+    if [[ $both_slots == true ]]; then
+        support+=(/usr/lib/systemd/system/uke-managed-firmware.service /usr/lib/modprobe.d/uke-managed-firmware.conf)
     fi
     for path in "${support[@]}"; do
         debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
@@ -241,6 +257,17 @@ if [[ $channel == dev ]]; then
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
     debugfs -R "cat /usr/lib/systemd/system/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -Fx "ExecStart=/usr/bin/uke-kernel-update boot-watch"
+    if [[ $both_slots == true ]]; then
+        debugfs -R 'stat /usr/lib/systemd/system/multi-user.target.wants/uke-managed-firmware.service' "$work/userdata.raw" |
+            grep -F 'Fast link dest: "../uke-managed-firmware.service"'
+        debugfs -R 'cat /usr/lib/modprobe.d/uke-managed-firmware.conf' "$work/userdata.raw" |
+            grep -Fx 'blacklist hid_nanosic_uke'
+        debugfs -R "dump /usr/libexec/senemos-uke/$release/root-policy $work/root-policy" "$work/userdata.raw"
+        [[ $(bash "$work/root-policy" --minimum-charge encrypt-first-setup) == 36 ]]
+        if bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup >/dev/null; then
+            [[ $(bash "$work/root-policy" --minimum-recovery-length encrypt-first-setup) == 12 ]]
+        fi
+    fi
 fi
 unlink "$work/userdata.raw"
 boot_avb=false
@@ -254,6 +281,12 @@ else
     for file in boot.img rescue-boot.img; do ln -s "$boots/$file" "$work/$file"; done
 fi
 files=(boot.img dtbo.img rescue-boot.img super.img userdata.img)
+if [[ $both_slots == true ]]; then
+    for slot in a b; do
+        bash "$repo/src/image/annotate-userdata-boot-slot.sh" "$boots/boot.img" "$boot_source_sha" "$slot" "$work/boot-$slot.img"
+        files+=("boot-$slot.img")
+    done
+fi
 if [[ -e $work/linux_boot.img ]]; then files+=(linux_boot.img); fi
 if [[ -e $work/esp.img ]]; then files+=(esp.img); fi
 if [[ $shared_input == true ]]; then files+=(shared-boot.img shared-vbmeta.img shared-vbmeta_system.img); fi
@@ -284,12 +317,18 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          capacity_policy:"Grow to the measured physical userdata and super partitions during first boot",
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
-    if $channel=="dev" then . + {root_encryption:$encryption} else . end |
+    if $encryption!=null then . + {root_encryption:$encryption} else . end |
+    if $channel=="stable" and .kernel_release=="7.3.9-72-unstable" then . + {release_eligible:false} else . end |
     if $boot_avb then . + {boot_avb:{partition_name:"boot",partition_size:100663296,algorithm:"SHA256_RSA4096",
         signing_key:"AOSP RSA4096 test key",rollback_index:0,requires_unlocked_bootloader:true,
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end
 ' "$desktop_manifest" > "$work/manifest.json"
 cp "$profile/"{android-info,fastboot-info}.txt "$work/"
+if [[ $both_slots == true ]]; then
+    cp "$profile/fastboot-info-both-slots.txt.in" "$work/fastboot-info.txt"
+    jq '.targets=["super","userdata","dtbo_a","dtbo_b","boot_a","boot_b"]' "$work/manifest.json" > "$work/manifest.next.json"
+    mv "$work/manifest.next.json" "$work/manifest.json"
+fi
 installer_files=(install.sh install.ps1 android-backup-manifest.sh)
 backup_verifier_sha=$(hash "$profile/android-backup-manifest.sh")
 for file in install.sh install.ps1; do
@@ -360,7 +399,12 @@ $super_size in super and checks userdata against the supported stock capacities.
 If the bootloader prefixes its partition size with whitespace, use the Uke
 Fastboot client that normalizes numeric getvar responses. Install with:
 
-  fastboot update ./$archive
+$(if [[ $both_slots == true ]]; then
+    printf '%s\n' 'Fresh installation only. Both boot and DTBO slots will be replaced.' \
+        "  fastboot --skip-reboot update ./$archive && fastboot set_active b && fastboot set_active a && fastboot reboot"
+else
+    printf '  fastboot update ./%s\n' "$archive"
+fi)
 
 For guided Fedora-only installation, extract install.sh on Linux or
 install.ps1 on Windows and provide the archive and its SHA-256 from the
@@ -380,9 +424,14 @@ Fastboot. Check the Sending, Writing and Rebooting results for installation
 status. super_empty.img contains only the matching liblp layout for Fastboot
 to read. super.img contains the payload sent to the physical super partition.
 
-Direct fastboot update writes super, userdata, and the active slot's DTBO and boot.
-It preserves partition sizes, the other slot's boot and DTBO, vendor_boot,
-vbmeta, and the device firmware.
+$(if [[ $both_slots == true ]]; then
+    printf '%s\n' "This fresh Fedora-only installation writes super, userdata, and both slots' DTBO and boot." \
+        "It preserves partition sizes, vendor_boot, vbmeta, and the device firmware."
+else
+    printf '%s\n' "Direct fastboot update writes super, userdata, and the active slot's DTBO and boot." \
+        "It preserves partition sizes, the other slot's boot and DTBO, vendor_boot," \
+        "vbmeta, and the device firmware."
+fi)
 
 On first boot Fedora grows EXT4 to the detected userdata size.
 $super_roles
@@ -401,15 +450,17 @@ on devices that reject this command.
 Live rescue USB login uses the administrator password and first mounts
 userdata read-only. Temporary rescue boot and login still need hardware testing.
 TEXT
-if [[ $channel == dev ]]; then
+if [[ $encryption != null ]]; then
     cat >> "$work/README.txt" <<'TEXT'
 
 Root encryption
 
 The installed ext4 root starts unencrypted. Back up your data first.
-Both slots must have compatible bootable kernels. The installer preserves
-the other slot, so you may need a signed kernel update first. Use external
-power and at least 80% battery. Keep power connected through the restart.
+Both slots must have compatible bootable kernels. A retained slot may
+require a matching signed kernel update before enrollment. Use external
+power and meet the charge level shown in setup. Keep power connected
+through the restart. After signing in, check Storage in Uke Control.
+A completed setup wizard alone does not confirm disk encryption.
 
 The tablet uses a hardware key to unlock at startup. Save the original
 password for recovery. Changing the login password does not change the
