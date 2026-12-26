@@ -1,0 +1,38 @@
+--- a/recoveryctl.cpp
++++ b/recoveryctl.cpp
+@@ -148,6 +148,7 @@
+                  "       uke-recoveryctl plan-mount esp|linux|linux-btrfs PARTUUID [SYSFS_ROOT]\n"
+                  "       uke-recoveryctl mount-ro esp|linux|linux-btrfs PARTUUID\n"
+                  "       uke-recoveryctl unmount esp|linux|linux-btrfs PARTUUID\n"
++                 "       uke-recoveryctl reboot recovery|recovery-status|recovery-log|firmware-update|firmware-audit\n"
+                  "       uke-recoveryctl rotation show|0|90|180|270\n";
+     return 2;
+ }
+@@ -160,6 +161,27 @@
+         }
+         if (argc < 2) return usage();
+         const std::string_view command = argv[1];
++        if (argc == 2 && (command == "firmware-update" || command == "firmware-audit")) {
++            const char* tool = "/usr/libexec/uke-recovery/recovery";
++            const char* arg = command == "firmware-update" ? "--firmware-update" : "--firmware-audit";
++            execl(tool, tool, arg, static_cast<char*>(nullptr));
++            return 1;
++        }
++        if (command == "reboot" && argc == 3 && std::string_view(argv[2]) == "recovery") {
++            const char* tool = "/usr/libexec/uke-recovery/recovery";
++            execl(tool, tool, "--reboot-recovery", static_cast<char*>(nullptr));
++            return 1;
++        }
++        if (command == "recovery-status" && argc == 2) {
++            const char* tool = "/usr/libexec/uke-recovery/recovery";
++            execl(tool, tool, "--check", static_cast<char*>(nullptr));
++            return 1;
++        }
++        if (command == "recovery-log" && argc == 2) {
++            const char* tool = "/usr/libexec/uke-recovery/recovery";
++            execl(tool, tool, "--show-log", static_cast<char*>(nullptr));
++            return 1;
++        }
+         if (command == "--version" && argc == 2) {
+             std::cout << "uke-recoveryctl " << ure::recoveryctl_version << '\n';
+             return 0;

@@ -1,0 +1,1976 @@
+// SPDX-License-Identifier: MIT
+#include "grafit_health.hpp"
+#include "grafit_install.hpp"
+#include "grafit_light.hpp"
+#include "grafit_sizes.hpp"
+#include "grafit_fastboot.hpp"
+#include "grafit_oem.hpp"
+
+extern "C" int oem_size(uint64_t len) {
+    return grafit::oem::byLength(len)!=nullptr;
+}
+extern "C" int oem_import(const char *release,size_t len) noexcept {
+    try {
+        uke::provision::File f("/run/uke-import.zip");
+        const auto &pkg=grafit::oem::identify(f.fd);
+        if(std::string_view(release,len)!=pkg.release)return 2;
+        grafit::oem::stage(f.fd,"/var/lib/uke-oem-firmware",pkg);
+        return 0;
+    } catch(const std::exception &) {
+        return 1;
+    }
+}
+#include "i18n.hpp"
+#include "panel.hpp"
+#include "grafit_symbols.hpp"
+#include "grafit_indicators.hpp"
+#include <cassert>
+#include <dirent.h>
+#include <set>
+#include <sstream>
+#include <sys/inotify.h>
+#include <sys/socket.h>
+
+// Read the current state, including a key held before evdev was opened.
+extern "C" int volume_up_held(int fd) {
+    unsigned char keys[(KEY_MAX + 8) / 8]{};
+    if (ioctl(fd, EVIOCGKEY(sizeof(keys)), keys) < 0)
+        return -1;
+    return (keys[KEY_VOLUMEUP / 8] >> (KEY_VOLUMEUP % 8)) & 1;
+}
+
+extern "C" int report_install() {
+    if (geteuid() != 0)
+        return 1;
+    auto value = grafit::installation(getpid() != 1);
+    printf("layout=%s\nverified=%d\nlun=%s\nroot=%s\ncapacity_bytes=%"
+           "llu\nallocation_bytes=%"
+           "llu\nlinux_bytes=%llu\npartitions=%zu\nboot_ab=%d\nrecovery_ab=%d\n",
+           value.label(false).c_str(), int(value.verified), value.lun.c_str(), value.root.c_str(),
+           (unsigned long long)value.capacity, (unsigned long long)value.pool,
+           (unsigned long long)value.linuxBytes, value.partitions.size(), int(value.bootAB),
+           int(value.recoveryAB));
+    return value.valid ? 0 : 2;
+}
+
+struct Backend;
+extern "C" {
+int files(Backend *, int, const char *, const char *, char *, size_t);
+const char *product_name();
+bool use_turkish();
+int status(Backend *, int);
+int action(Backend *, int, const char *, const char *);
+const char *admin(Backend *, size_t);
+}
+enum Page {
+    Home,
+    Usb,
+    Auth,
+    Disk,
+    Reset,
+    Confirm,
+    Sharing,
+    Notice,
+    Terminal,
+    Planner,
+    Settings,
+    LockedScreen,
+    Health,
+    KernelPage,
+    IconPage,
+    Diagnostics,
+    Code,
+    Manager,
+    Backup,
+    Details,
+    Modes,
+    FileConfirm,
+    EditName,
+    Transfer,
+    Target,
+    Chroot,
+    RepairWarning,
+    Network,
+    WifiKey,
+    NetConfirm,
+    FsCheck,
+    SectionMenu
+};
+enum Id {
+    Back = 1,
+    Language,
+    Reserved,
+    Lock,
+    Connection,
+    ResetMenu,
+    Reboot = 8,
+    A,
+    B,
+    Rescue,
+    Mtp,
+    Raw,
+    KeepFiles,
+    KeepSystem,
+    User,
+    Show,
+    Unlock,
+    Shift,
+    Caps,
+    Symbols,
+    Layout,
+    Space,
+    Erase,
+    Accept,
+    Stop,
+    Shell = 56,
+    Decrypt = 57,
+    FileAuth = 58,
+    WriteMtp = 59,
+    Jail = 60,
+    Repair = 66,
+    Online = 70,
+    FirstKey = 100,
+    CtrlKey = 170,
+    AltKey,
+    SeqKey,
+    ChrootPage,
+    ChrootStart,
+    ToggleAuto,
+    ToggleTorch,
+    RepairReview,
+    RepairStart,
+    CpuFirst,
+    CpuLast,
+    ToolFirst = 200,
+    ScreenLock = 210,
+    SlotMenu,
+    KernelInfo,
+    ToHome,
+    DisplaySettings,
+    Unsupported,
+    CancelCopy,
+    AboutIcon,
+    SlotRefused,
+    OpenLog,
+    OpenExport,
+    Brightness,
+    LoginToggle,
+    HiddenToggle,
+    ReadToggle,
+    SettingsFirst = 250,
+    ScaleFirst = 260,
+    ThemeFirst = 270,
+    TimeoutFirst = 275,
+    PrivacyFirst = 280,
+    LangFirst = 285,
+    KbFirst = 290,
+    LogFirst = 295,
+    LogTab = 300,
+    HealthTab = 310,
+    UsbTab = 320,
+    KernelFirst = 325,
+    BootFirst = 330,
+    CodeFirst = 340,
+    Reload = 350,
+    LogPrev,
+    LogNext,
+    ExportNow,
+    EntryFirst = 400,
+    DetailFirst = 420,
+    ModeFirst = 430,
+    FileHome = 450,
+    FileUsb,
+    FileNew,
+    FileEnter,
+    FileParent,
+    FilePrev,
+    FileNext,
+    FilePaste,
+    SelectAll,
+    FileTarget,
+    FileApply,
+    OpenNetwork = 500,
+    OpenDnf,
+    NetSave,
+    NetCheck,
+    NetUpgrade,
+    NetReinstall,
+    NetSsh,
+    NetStop,
+    NetRefresh,
+    NetNext,
+    NetPrev,
+    NetApply,
+    NetTab = 520,
+    NetRow = 530,
+    CopyToUsb = 950, OpenPlanner, OpenSsh, DeviceInfo, OpenDiagnostics, OpenFs,
+    OpenKernelRestore, VaultUsb, VaultRemote, VaultSnapshots, VaultArchives, HealthStorage, HealthThermal
+};
+static_assert(sizeof(int) == 4);
+static_assert(Reboot == 8 && Rescue == 11 && Mtp == 12 && Raw == 13 && KeepFiles == 14 &&
+              KeepSystem == 15);
+struct Button {
+    int x, y, w, h, id;
+    string put;
+    bool hit(int u, int v) const { return u >= x && v >= y && u < x + w && v < y + h; }
+};
+struct UI {
+    Panel &p;
+    Backend *b;
+    UI(Panel &screen, Backend *backend) : p(screen), b(backend) {}
+    grafit::Installation installation;
+    Page page = Home;
+    bool touchPress = false;
+    int usbState = -1;
+    bool encrypted = false;
+    int selection = 0, request = 0, user = 0, error = 0;
+    bool media = false, tr = false, turkish = false, shift = false, caps = false, symbol = false,
+         locked = false, dirty = true, touched = false;
+    array<char, 257> pass{};
+    size_t len = 0;
+    Clock::time_point reveal{}, repeat{};
+    vector<Button> buttons;
+    int W = 0, H = 0, S = 0;
+    int percentage = -1, slot = 0, used = 0, total = 0, wait = 0;
+    string_view t(string_view id) const { return tr ? i18n::turkish(id) : id; }
+    vector<string> lines{""};
+    int terminalFd = -1;
+    grafit::Lights lights;
+    int nextSlot = 0, runningSlot = 0;
+    bool slotReady = false;
+    bool ctrl = false;
+    bool escape = false, csi = false;
+    void output(string_view msg) {
+        for (unsigned char c : msg) {
+            if (escape) {
+                if (!csi && c == '[') {
+                    csi = true;
+                    continue;
+                }
+                if (c >= 0x40 && c <= 0x7e)
+                    escape = csi = false;
+                continue;
+            }
+            if (c == 27) {
+                escape = true;
+                continue;
+            }
+            if (c == '\b') {
+                if (!lines.back().empty())
+                    lines.back().pop_back();
+                continue;
+            }
+            if (c == '\r')
+                continue;
+            if (c == '\n' || lines.back().size() >= 72) {
+                if (lines.size() == 18)
+                    lines.erase(lines.begin());
+                lines.emplace_back();
+                if (c == '\n')
+                    continue;
+            }
+            if (c >= 32 && c != 127)
+                lines.back().push_back(c);
+        }
+        dirty = true;
+    }
+    void type(string_view text) {
+        if (terminalFd >= 0 && send(terminalFd, text.data(), text.size(),
+                                    MSG_NOSIGNAL | MSG_DONTWAIT) != ssize_t(text.size()))
+            press(Back);
+    }
+    void wipe() {
+        explicit_bzero(pass.data(), pass.size());
+        len = 0;
+        reveal = {};
+    }
+    static bool consolePage(Page where) {
+        return where == Terminal || where == Chroot || where == RepairWarning;
+    }
+    void go(Page next) {
+        statusOpen = false;
+        if (next == Home || next == LockedScreen || next == Usb) origin = -1;
+        wipe();
+        selection = 0;
+        if (consolePage(page) && !consolePage(next)) {
+            lines = {""};
+            terminalFd = -1;
+            escape = csi = false;
+        }
+        page = next;
+        focus = false;
+        buttons.clear();
+        ctrlLatch = altLatch = false;
+        if (page == Home || page == LockedScreen)
+            section = -1;
+        dirty = true;
+        shift = caps = symbol = false;
+        repeat = {};
+    }
+    void erase() {
+        if (page == Terminal) {
+            type("\177");
+            return;
+        }
+        if (len) {
+            do {
+                len--;
+            } while (len && (pass[len] & 0xc0) == 0x80);
+            explicit_bzero(pass.data() + len, pass.size() - len);
+        }
+        dirty = true;
+    }
+    void append(string_view s) {
+        if (page == Terminal) {
+            if (physicalAlt || altLatch)
+                type("\033");
+            if ((ctrl || ctrlLatch) && s.size() == 1 && s[0] >= '@' && s[0] < 127) {
+                char v = s[0] & 31;
+                type(string_view(&v, 1));
+            } else
+                type(s);
+            ctrlLatch = altLatch = false;
+            dirty = true;
+            return;
+        }
+        if (page != Auth && page != EditName && page != WifiKey)
+            return;
+        if (len + s.size() < pass.size()) {
+            memcpy(pass.data() + len, s.data(), s.size());
+            len += s.size();
+            dirty = true;
+        }
+    }
+#include "grafit_files.hpp"
+#include "grafit_frame.hpp"
+#include "grafit_input.hpp"
+#include "grafit_network.hpp"
+#include "grafit_vault.hpp"
+#include "grafit_wizard.hpp"
+#include "grafit_care.hpp"
+#include "grafit_wifi.hpp"
+#include "grafit_plan.hpp"
+#include "grafit_settings.hpp"
+#include "grafit_tools.hpp"
+#include "grafit_sections.hpp"
+#include "grafit_control.hpp"
+
+    bool authenticated() {
+        return b && ((page == Planner && status(b, 13) == 1) || status(b, 12) == 1);
+    }
+    bool sessionLive = false;
+    void endSession() {
+        netClear();
+        slotReady = false;
+        if (b)
+            action(b, 53, nullptr, nullptr);
+        sessionLive = false;
+        forgetFiles();
+        wipe();
+        planReset();
+    }
+    bool guest() const {return b && status(b,21)==1;}
+    bool serialLive = false;
+    void checkSerial() {
+        if(serialLive && b && !status(b,19)) {
+            serialLive=false;
+            if(page==Sharing && request==82) go(Usb);
+        }
+        dirty=true;
+    }
+    void leave() {
+        if(page==Sharing && request==96){
+            endSession();
+            usbTab=4;
+            zipVerified=false;
+            zipStatus.clear();
+            go(Usb);
+            return;
+        }
+        showingAuth = false;
+        if (netFd >= 0 && (!jobRunning() || ((backgroundSafe() || serviceFiles) && page!=Transfer))) {
+            if (page == WifiKey) wipe();
+            go(Home);
+            return;
+        }
+        if (serialLive && (page==Usb || (page==Sharing && request==82))) {
+            go(Home);
+            return;
+        }
+        if (netBusy >= 10)
+            return;
+        if (login && b && touchPress && (page == Sharing || page == Network || page == Terminal) &&
+            !action(b, 77, nullptr, nullptr)) {
+            netClear();
+            sessionLive = true;
+            forgetFiles();
+            go(Home);
+            return;
+        }
+        if (!login || (b && status(b, 13)) || !authenticated() || action(b, 73, nullptr, nullptr))
+            endSession();
+        else
+            forgetFiles();
+        go(login && !authenticated() ? LockedScreen : Home);
+    }
+    bool jobLocked = false, backlightOff = false;
+    bool jobRunning() const {
+        return serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
+    }
+    void sleepPanel(bool off) {
+        if (off == backlightOff || getpid() != 1)
+            return;
+        auto path = string(grafit::health_detail::panel) + "bl_power";
+        if (off && grafit::health_detail::readFile(path) != "0")
+            return;
+        int fd = grafit::light_detail::attribute(path);
+        if (grafit::light_detail::set(fd, off ? "4" : "0"))
+            backlightOff = off;
+        else if (off)
+            grafit::light_detail::set(fd, "0");
+        grafit::light_detail::drop(fd);
+        dirty = true;
+    }
+    void screenLock() {
+        if (serialLive && b) action(b,95,nullptr,nullptr);
+        serialLive = false;
+        statusOpen = false;
+        if (jobRunning()) {
+            lights.stop();
+            jobLocked = true;
+            dirty = true;
+            repeat = {};
+            return;
+        }
+        sleepPanel(false);
+        jobLocked = false;
+        showingAuth = false;
+        lights.stop();
+        endSession();
+        gesture = -1;
+        go(LockedScreen);
+    }
+    void enter(Page target) {
+        switch (target) {
+        case Manager:
+        case Backup:
+            if (b && !(netFd>=0 && status(b,23)) && action(b, 72, nullptr, nullptr)) {
+                notice(L("Dosya erişimi açılamadı.", "Cannot open file session."));
+                return;
+            }
+            picked.clear();
+            loadDir("home", target == Backup);
+            break;
+        case Diagnostics:
+            loadLog();
+            go(target);
+            break;
+        case Planner:
+            planReset();
+            openLayout();
+            plan.screen = PMap;
+            go(target);
+            break;
+        case Settings:
+            if (settingsTab == 5 && b) {
+                runningSlot = slot;
+                nextSlot = 0;
+                slotReady = false;
+                grafit::refreshSlots(health, slot);
+                slotReady = slot && access("/bin/uke-recovery-boot", X_OK) == 0;
+            }
+            go(target);
+            if (showingAuth) {
+                login = !login;
+                showingAuth = false;
+                preferences(true);
+            }
+            break;
+        default:
+            go(target);
+            break;
+        }
+    }
+    void begin(int op, Page next) {
+        if (guest() && op!=Online && op!=Decrypt){
+            notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
+            return;
+        }
+        if(netFd>=0 && (serviceFiles|| (netBusy>=40 && netBusy<=59)) && op==FileAuth && (next==Manager||next==Backup)){
+            notice(L("Dosyalar kullanılıyor.","File operation in progress."),Home);
+            return;
+        }
+        if (netFd>=0 && op==FileAuth && (next==Manager || next==Backup || next==Diagnostics) &&
+            b && status(b,23) && netBusy!=-1) {
+            enter(next);
+            return;
+        }
+        if (netFd>=0 && op!=Online) {
+            notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
+            return;
+        }
+        if (op == FileAuth && authenticated()) {
+            enter(next);
+            return;
+        }
+        destination = next;
+        request = op;
+        user = 0;
+        error = 0;
+        info.clear();
+        returnTo = Home;
+        if (!touchPress) {
+            error = 9;
+            go(Notice);
+            return;
+        }
+        if (b) {
+            if (op == Shell) {
+                go(Chroot);
+                return;
+            }
+            if (login && (op == Online || op == Repair || op == Jail || next == Sharing) &&
+                authenticated()) {
+                if (op == Online && netMedia)
+                    action(b, 74, nullptr, nullptr);
+                error = action(b, op, nullptr, nullptr);
+                sessionLive = false;
+                forgetFiles();
+                if (error)
+                    go(Notice);
+                else if (op == Online)
+                    netStart();
+                else if (op == Repair || op == Jail) {
+                    terminalFd = status(b, 8);
+                    go(Terminal);
+                } else
+                    go(Sharing);
+                return;
+            }
+            if (op != Raw)
+                error = action(b,
+                               op == Online                  ? 71
+                               : op == Repair                ? 65
+                               : op == Mtp || op == WriteMtp ? 54
+                                                             : 55,
+                               nullptr, nullptr);
+            if (error == 4)
+                error = status(b, 15);
+            sessionLive = false;
+        }
+        go(error ? Notice : Auth);
+    }
+    void wake(bool touch) {
+        if (login && !guest()) {
+            touchPress = touch;
+            if (touch && b)
+                action(b, 50, nullptr, nullptr);
+            begin(FileAuth, Home);
+            touchPress = false;
+        } else
+            go(Home);
+    }
+    void settingsOpen(int tab) {
+        section = 7;
+        settingsTab = tab;
+        if (tab == 5 || tab == 6 || (b && getpid() == 1 && admin(b, 0)))
+            begin(FileAuth, Settings);
+        else
+            go(Settings);
+    }
+    void back() {
+        int parent = origin;
+        backOne();
+        if (parent >= 0 && page == Home) openSection(parent);
+    }
+    void backOne() {
+        if (vaultBack() || (page == Network && netTab == 1 && wizardBack()) || careBack() ||
+            wifiBack())
+            return;
+        switch (page) {
+        case LockedScreen:
+            break;
+        case Transfer:
+            filePress(CancelCopy);
+            break;
+        case NetConfirm:
+        case WifiKey:
+            error = 0;
+            go(Network);
+            break;
+        case RepairWarning:
+            go(Chroot);
+            break;
+        case Chroot:
+            if (terminalFd >= 0)
+                go(Terminal);
+            else
+                leave();
+            break;
+        case Planner:
+            planBack();
+            if (page == Home)
+                leave();
+            break;
+        case Notice:
+            if (returnTo == Home)
+                leave();
+            else
+                go(returnTo);
+            break;
+        case Manager:
+            if (folder.find('/') != string::npos)
+                filePress(FileParent);
+            else
+                leave();
+            break;
+        case Details:
+        case Target:
+            go(page == Target ? Backup : Manager);
+            break;
+        case FileConfirm:
+        case Modes:
+        case EditName:
+            go(operation == 1 || operation == 8 || operation == 4 ? Manager : Details);
+            break;
+        case IconPage:
+            go(Settings);
+            break;
+        case Code:
+            if (qrBack == Home)
+                leave();
+            else
+                go(qrBack);
+            break;
+        case Auth:
+            if(request==100){go(Usb);break;}
+            if(request==98 && netFd>=0){go(Network);break;}
+            [[fallthrough]];
+        case Disk:
+            showingAuth = false;
+            leave();
+            break;
+        default:
+            leave();
+            break;
+        }
+    }
+    void unlock() {
+        if (page == WifiKey) {
+            if (netTab == 4)
+                vaultSubmit();
+            else if (netTab == 6)
+                wifiSubmit();
+            else
+                netJoin();
+            return;
+        }
+        if (page == Terminal) {
+            type("\r");
+            return;
+        }
+        if (page == EditName) {
+            fileCommit();
+            return;
+        }
+        if(page==Auth && request==100){
+            if(!touchPress||!zipVerified||string_view(pass.data(),len)!="ERASE USERDATA"){
+                wipe();error=1;dirty=true;return;
+            }
+            error=action(b,100,nullptr,pass.data());
+            wipe();
+            if(error){notice(L("Kurulum engellendi. Oturum ve diski denetleyin.","Installation blocked. Check session and disk."),Usb);return;}
+            zipCheck(true);
+            return;
+        }
+        if(page==Auth && request==98 && guest()){
+            if(!touchPress || len<12 || len>128){error=1;dirty=true;return;}
+            netSend(19,{},true);
+            if(netFd>=0) go(Network);
+            return;
+        }
+        if (page != Auth || !b || wait)
+            return;
+        reveal = {};
+        draw();
+        if (request == Online && netMedia)
+            action(b, 74, nullptr, nullptr);
+        error = action(b, request, admin(b, user), pass.data());
+        wipe();
+        wait = status(b, 4);
+        dirty = true;
+        if (error == 1)
+            return;
+        if (error) {
+            showingAuth = false;
+            returnTo = Home;
+            go(Notice);
+            return;
+        }
+        if (request == Online) {
+            netStart();
+        } else if (request == Decrypt) {
+            encrypted = false;
+            installation = grafit::installation(false);
+            go(Home);
+        } else if (request == Shell || request == Jail || request == Repair) {
+            terminalFd = status(b, 8);
+            go(Terminal);
+        } else if (request == FileAuth) {
+            sessionLive = true;
+            enter(destination);
+        } else {
+            if(request==82) serialLive=true;
+            go(Sharing);
+        }
+    }
+    void press(int id, string_view put = {}) {
+        if (jobLocked)
+            return;
+        if (id == ScreenLock && jobRunning()) {
+            screenLock();
+            return;
+        }
+        if (page != LockedScreen && (statusOpen || id == StatusToggle)) {
+            statusPress(id);
+            return;
+        }
+        if ((netBusy>=10 && !backgroundSafe()) || fsState == 2)
+            return;
+        if ((serviceFiles || backgroundSafe()) &&
+            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart))
+            return;
+        dirty = true;
+        if (page == LockedScreen)
+            return;
+        if (page == Transfer && id != CancelCopy && id != Back)
+            return;
+        if (id == DisplaySettings && page != Home && page != Settings)
+            return;
+        if (page == Planner && planPress(id))
+            return;
+        if (sectionPress(id)) return;
+        if (id >= ToolFirst && id < ToolFirst + 8) {
+            section = id - ToolFirst;
+            switch (section) {
+            case 0:
+                begin(FileAuth, Manager);
+                break;
+            case 1:
+                usbTab = 0;
+                go(Usb);
+                break;
+            case 2:
+            case 5:
+            case 6:
+            case 7:
+                openSection(section);
+                break;
+            case 3:
+                healthTab = 0;
+                go(Health);
+                break;
+            case 4:
+                logTab = 0;
+                previousBoot = false;
+                begin(FileAuth, Diagnostics);
+                break;
+
+            }
+            return;
+        }
+        if (id >= SettingsFirst && id < SettingsFirst + 8) {
+            settingsOpen(id - SettingsFirst);
+            return;
+        }
+        if (id >= LogTab && id < LogTab + 6) {
+            logTab = id - LogTab;
+            logOffset = 0;
+            return;
+        }
+        if (id >= HealthTab && id < HealthTab + 5) {
+            healthTab = id - HealthTab;
+            return;
+        }
+        if (id >= UsbTab && id < UsbTab + 3) {
+            usbTab = id - UsbTab;
+            return;
+        }
+        if (id >= CodeFirst && id < CodeFirst + 5) {
+            showQR(id - CodeFirst, page);
+            return;
+        }
+        if (id==733 && page==Network && netTab==3 && touchPress && !netBusy && remoteInfo.empty()) {
+            if(guest()){request=98;error=0;go(Auth);return;}
+            netChoice=19;
+            go(NetConfirm);
+            return;
+        }
+        if(id>=1050 && id<=1054 && touchPress && page==Settings && settingsTab==0){
+            locked=id!=1050;
+            pendingRotation=locked?id-1051:-1;
+            if(b)action(b,51,nullptr,nullptr);
+            dirty=true; preferences(true); return;
+        }
+        if (id>=730 && id<=732 && page==Network && netTab==3 && !netBusy && touchPress && serialLive && sshPair.starts_with("SHA256:")) {
+            auto key=usbQuery(id==730 ? 11 : 10,sshPair);
+            sshPair.clear();
+            if(id!=730 && key.starts_with("ssh-ed25519 ")) netSend(id==731?17:18,key);
+            return;
+        }
+        if (id==637 && !serviceFiles && page==Network && touchPress && !netBusy) {
+            endSession();
+            go(Usb);
+            return;
+        }
+        if (id == OpenNetwork || id == OpenDnf) {
+            netOpen(id == OpenNetwork ? 0 : 2);
+            return;
+        }
+        if (id >= NetSave && id <= NetRow + 3) {
+            netAction(id);
+            return;
+        }
+        if (usbPress(id))
+            return;
+        if (id == 548) {
+            netOpen(4);
+            return;
+        }
+        if (id == 549) {
+            netOpen(1);
+            return;
+        }
+        if (id == 550) {
+            netOpen(5);
+            return;
+        }
+        if (page == Network && netTab == 1 && id >= 560 && id <= 599) {
+            wizardAction(id);
+            return;
+        }
+        if (id >= 750 && id <= 799) {
+            vaultAction(id);
+            return;
+        }
+        if (id >= 640 && id < 680) {
+            wifiAction(id);
+            return;
+        }
+        if (id >= 680 && id < 710) {
+            careAction(id);
+            return;
+        }
+        if (id >= EntryFirst || id == CancelCopy) {
+            filePress(id);
+            return;
+        }
+        if (id >= ScaleFirst && id < ScaleFirst + 7)
+            scale = id - ScaleFirst + 6;
+        else if (id >= TimeoutFirst && id < TimeoutFirst + 5)
+            idle = array{0, 30, 60, 120, 300}[id - TimeoutFirst];
+        else if (id >= PrivacyFirst && id < PrivacyFirst + 3)
+            privateIdle = array{60, 90, 180}[id - PrivacyFirst];
+        else if (id >= LogFirst && id < LogFirst + 4)
+            recordMask ^= 1 << (id - LogFirst);
+        else
+            switch (id) {
+            case Stop:
+                if(page==Sharing && request==82 && serialLive) {
+                    if(!touchPress) return;
+                    if(b) action(b,95,nullptr,nullptr);
+                    serialLive=false;
+                    go(Usb);
+                    return;
+                }
+                back();
+                return;
+            case Back:
+                back();
+                return;
+            case ToHome:
+                leave();
+                return;
+            case ScreenLock:
+                screenLock();
+                return;
+            case Language:
+            case LangFirst:
+            case LangFirst + 1:
+                tr = id == Language ? !tr : id == LangFirst;
+                refreshHealth();
+                if (page == Diagnostics) {
+                    loadLog();
+                }
+                break;
+            case KbFirst:
+            case KbFirst + 1:
+                turkish = id == KbFirst;
+                break;
+            case Lock:
+                locked = !locked;
+                if (b)
+                    action(b, 51, nullptr, nullptr);
+                break;
+            case ThemeFirst:
+            case ThemeFirst + 1:
+                light = id == ThemeFirst + 1;
+                break;
+            case DisplaySettings:
+                settingsOpen(0);
+                return;
+            case ToggleAuto:
+                if (b && !lights.automatic(!lights.automatic(), false))
+                    notice(L("Ortam ışığı sensörüne erişilemedi.",
+                             "Ambient light sensor unavailable."),
+                           Settings);
+                return;
+            case CpuFirst:
+            case CpuLast:
+                if (b) {
+                    error = touchPress ? action(b, 85 + id - CpuFirst, nullptr, nullptr) : 9;
+                    if (error) {
+                        returnTo = Settings;
+                        go(Notice);
+                    }
+                }
+                return;
+            case ToggleTorch:
+                if (b && !lights.torch(!lights.torch(), false))
+                    notice(L("Fener güvenle etkinleştirilemedi.", "Flashlight unavailable."),
+                           Settings);
+                return;
+            case Brightness:
+                if (tapX >= 0)
+                    for (auto btn : buttons)
+                        if (btn.id == id) {
+                            int v = clamp((tapX - btn.x) * 100 / btn.w, 5, 100);
+                            lights.automatic(false, false);
+                            if (!b || grafit::setBrightness(v))
+                                health.brightness = v;
+                            else
+                                notice(L("Parlaklık denetimine erişilemiyor.",
+                                         "Brightness control unavailable."),
+                                       Settings);
+                            return;
+                        }
+                return;
+            case HiddenToggle:
+                hidden = !hidden;
+                break;
+            case ReadToggle:
+                readOnly = !readOnly;
+                break;
+            case LoginToggle:
+                showingAuth = true;
+                begin(FileAuth, Settings);
+                if (page == Notice)
+                    showingAuth = false;
+                return;
+            case SlotMenu:
+                settingsOpen(5);
+                return;
+            case KernelInfo:
+                devChannel = health.channel != "Stable";
+                go(KernelPage);
+                return;
+            case KernelFirst:
+            case KernelFirst + 1:
+                devChannel = id == KernelFirst;
+                return;
+            case SlotRefused:
+                showQR(4, Settings);
+                return;
+            case AboutIcon:
+                go(IconPage);
+                return;
+            case Unsupported:
+                notice(L("Bu denetim için etkin masaüstü oturumu gerekiyor.",
+                         "This control requires an active desktop session."),
+                       Settings);
+                return;
+            case OpenLog:
+            case OpenExport:
+                section = 4;
+                logTab = id == OpenLog ? 2 : 4;
+                begin(FileAuth, Diagnostics);
+                return;
+            case BootFirst:
+            case BootFirst + 1:
+                previousBoot = id != BootFirst;
+                logOffset = 0;
+                return;
+            case Reload:
+                refreshHealth();
+                if (page == Diagnostics)
+                    loadLog();
+                return;
+            case ExportNow:
+                exportLog();
+                return;
+            case LogPrev:
+                logOffset = max(0, logOffset - 1);
+                return;
+            case LogNext:
+                logOffset++;
+                return;
+            case Shell:
+                section = 5;
+                begin(Shell, Terminal);
+                return;
+            case ChrootPage:
+                go(Chroot);
+                return;
+            case RepairReview:
+                if (page == Chroot && touchPress)
+                    go(RepairWarning);
+                return;
+            case RepairStart:
+            case ChrootStart:
+                if (netFd>=0) { notice(L("Önce ağ oturumunu durdurun.","Stop networking first."),Home); return; }
+                if (page != (id == RepairStart ? RepairWarning : Chroot) || !touchPress)
+                    return;
+                if (!login || !authenticated())
+                    endSession();
+                if (b)
+                    action(b, 50, nullptr, nullptr);
+                begin(id == RepairStart ? Repair : Jail, Terminal);
+                return;
+            case ResetMenu:
+                begin(FileAuth, Reset);
+                return;
+            case Decrypt: {
+                request = id;
+                error = 0;
+                go(Auth);
+            }
+                return;
+            case Mtp:
+                begin(!readOnly ? WriteMtp : Mtp, Sharing);
+                return;
+            case Raw:
+                request = id;
+                go(Disk);
+                return;
+            case Reboot:
+                request = id;
+                go(Confirm);
+                return;
+            case A:
+            case B:
+                if (!slotReady || !touchPress)
+                    return;
+                [[fallthrough]];
+            case Rescue:
+            case KeepFiles:
+            case KeepSystem:
+                if (authenticated()) {
+                    request = id;
+                    go(Confirm);
+                }
+                return;
+            case User:
+                user = b && admin(b, user + 1) ? user + 1 : 0;
+                wipe();
+                return;
+            case Show:
+                reveal = Clock::now() < reveal ? Clock::time_point{} : Clock::now() + seconds(3);
+                return;
+            case Unlock:
+                unlock();
+                return;
+            case Accept:
+                if (page == Disk && touchPress) {
+                    if (b)
+                        action(b, 52, nullptr, nullptr);
+                    begin(Raw, Sharing);
+                } else if (page == Confirm && b &&
+                           (request == Reboot || (touchPress && authenticated()))) {
+                    endSession();
+                    error = action(b, request, nullptr, nullptr);
+                    returnTo = Home;
+                    go(Notice);
+                }
+                return;
+            case CtrlKey:
+                ctrlLatch = !ctrlLatch;
+                return;
+            case AltKey:
+                altLatch = !altLatch;
+                return;
+            case SeqKey:
+                type(put);
+                return;
+            case Shift:
+                shift = !shift;
+                return;
+            case Caps:
+                caps = !caps;
+                return;
+            case Symbols:
+                symbol = !symbol;
+                shift = false;
+                return;
+            case Layout:
+                turkish = !turkish;
+                return;
+            case Space:
+                append(" ");
+                return;
+            case Erase:
+                erase();
+                return;
+            default:
+                if (id >= FirstKey && id < CtrlKey) {
+                    append(put);
+                    shift = false;
+                }
+                return;
+            }
+        preferences(true);
+    }
+    void draw() {
+        dirty = false;
+        buttons.clear();
+        W = p.logicalW;
+        H = p.logicalH;
+        vertical = H > W;
+        left = W * 39 / 1000;
+        bar = min(H / 10, u(83));
+        bottom = H - min(H / 9, u(90));
+        S = u(21);
+        theme();
+        fill(p.pixels.begin(), p.pixels.end(), bg);
+        if (page == Sharing && !jobLocked && (request == 80 || request == 81 || request==96))
+            adbState = usbQuery(1);
+        else
+            adbState.clear();
+        if (page == LockedScreen || jobLocked)
+            lockFace();
+        else if (statusOpen)
+            statusDraw();
+        else {
+            banner();
+            switch (page) {
+            case SectionMenu:
+                sectionDraw();
+                break;
+            case Home:
+                home();
+                break;
+            case Planner:
+                planDraw();
+                break;
+            case Settings:
+                settings();
+                break;
+            case Manager:
+            case Backup:
+                fileDraw();
+                break;
+            case Details:
+            case FileConfirm:
+            case Modes:
+            case Target:
+                detailsDraw();
+                break;
+            case Transfer:
+                progressDraw();
+                break;
+            case Diagnostics:
+                diagnosticDraw();
+                break;
+            case Code:
+                codeDraw();
+                break;
+            case FsCheck:
+                fsDraw();
+                break;
+            case Health:
+                healthDraw();
+                break;
+            case KernelPage:
+                kernels();
+                break;
+            case Network:
+            case NetConfirm:
+                netDraw();
+                break;
+            case WifiKey:
+                if (netTab == 4)
+                    vaultInput();
+                else if (netTab == 6)
+                    wifiInput();
+                else
+                    inputDraw();
+                break;
+            case Terminal:
+            case Auth:
+            case EditName:
+            case Chroot:
+            case RepairWarning:
+                inputDraw();
+                break;
+            default:
+                legacyDraw();
+                break;
+            }
+            foot();
+        }
+        p.flush();
+    }
+};
+
+struct Device {
+    int fd = -1;
+    input_absinfo ax{}, ay{};
+    int slot = 0, x = -1, y = -1;
+    bool digitizer = false, externalPen = false, inRange = false;
+    bool keyboard = false, mouse = false, mt = false, down = false, was = false, dropped = false;
+};
+static void discover(vector<Device> &devs) {
+    for (int i = 0; i < 64; i++) {
+        string name = "/dev/input/event" + to_string(i);
+        auto &d = devs[i];
+        if (d.fd >= 0)
+            continue;
+        d = Device{};
+        d.fd = open(name.c_str(), O_RDONLY | O_CLOEXEC | O_NONBLOCK);
+        if (d.fd < 0)
+            continue;
+        // Own the power key only while the foreground DRM client is alive.
+        unsigned char keys[KEY_MAX / 8 + 1] = {};
+        if (ioctl(d.fd, EVIOCGBIT(EV_KEY, sizeof(keys)), keys) >= 0 &&
+            (keys[KEY_POWER / 8] & (1 << (KEY_POWER % 8))) &&
+            !(keys[KEY_A / 8] & (1 << (KEY_A % 8))))
+            if (ioctl(d.fd, EVIOCGRAB, 1) < 0) {
+                close(d.fd);
+                d.fd = -1;
+                continue;
+            }
+        auto has = [&](int k) { return (keys[k / 8] >> (k % 8)) & 1; };
+        d.digitizer = has(BTN_TOOL_PEN) || has(BTN_TOOL_RUBBER) || has(BTN_STYLUS);
+        if (d.digitizer) {
+            input_id id{};
+            d.externalPen = ioctl(d.fd, EVIOCGID, &id) == 0 &&
+                            (id.bustype == BUS_USB || id.bustype == BUS_BLUETOOTH);
+            unsigned char current[KEY_MAX / 8 + 1]{};
+            auto held = [&](int code) { return (current[code / 8] >> (code % 8)) & 1; };
+            if (ioctl(d.fd, EVIOCGKEY(sizeof current), current) >= 0)
+                d.inRange = held(BTN_TOOL_PEN) || held(BTN_TOOL_RUBBER);
+        }
+        d.keyboard = has(KEY_A) && has(KEY_ENTER) && has(KEY_SPACE);
+        unsigned char rel[REL_MAX / 8 + 1] = {};
+        d.mouse = has(BTN_LEFT) && ioctl(d.fd, EVIOCGBIT(EV_REL, sizeof rel), rel) >= 0 &&
+                  (rel[0] & 3) == 3;
+        char label[128] = {};
+        ioctl(d.fd, EVIOCGNAME(sizeof(label) - 1), label);
+        d.mt = (string_view(label) == "POCO Pad X1 Touchscreen" ||
+                string_view(label) == "Xiaomi Pad 7 Touchscreen") &&
+               ioctl(d.fd, EVIOCGABS(ABS_MT_POSITION_X), &d.ax) == 0 &&
+               ioctl(d.fd, EVIOCGABS(ABS_MT_POSITION_Y), &d.ay) == 0 &&
+               d.ax.maximum > d.ax.minimum && d.ay.maximum > d.ay.minimum;
+    }
+}
+static int run(UI &ui) {
+    auto &p = ui.p;
+    vector<Device> devs(64);
+    int notify = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
+    if (notify >= 0)
+        inotify_add_watch(notify, "/dev/input", IN_CREATE | IN_DELETE);
+    discover(devs);
+    int mx = p.w / 2, my = p.h / 2;
+    ui.preferences(false);
+    ui.installation = grafit::installation(false);
+    if (ui.guest()) ui.login=false;
+    if (ui.login) ui.screenLock();
+    int oldY = -1;
+    auto jobTick = Clock::now();
+    auto tick = Clock::now(), refresh = tick;
+    auto activity = tick;
+    int minute = -1;
+    bool interacted = false;
+    Page previous = Home;
+    bool wasLocked = false;
+    for (;;) {
+        auto now = Clock::now();
+        if (ui.lights.update()) {
+            ui.refreshHealth();
+            ui.dirty = true;
+        }
+        bool cursor =
+            any_of(devs.begin(), devs.end(), [](auto &d) { return d.fd >= 0 && d.mouse; });
+        bool keys =
+            any_of(devs.begin(), devs.end(), [](auto &d) { return d.fd >= 0 && d.keyboard; });
+        bool stylus = any_of(devs.begin(), devs.end(), [](const auto &d) {
+            return d.fd >= 0 && d.digitizer && (d.externalPen || d.inRange);
+        });
+        if (ui.mouse != cursor || ui.hardwareKeyboard != keys || ui.pen != stylus) {
+            ui.pen = stylus;
+            ui.mouse = cursor;
+            ui.hardwareKeyboard = keys;
+            ui.dirty = true;
+            ui.ctrl = ui.physicalShift = ui.physicalAlt = false;
+        }
+        if (previous != ui.page || interacted) {
+            if (previous != ui.page)
+                refresh = now;
+            previous = ui.page;
+            activity = now;
+            interacted = false;
+        }
+        int limit = (ui.serialLive || ui.netFd >= 0) && (ui.page == Home || ui.page == Usb || ui.page == Network) ? 540
+                    : ui.page == Home && !ui.sessionLive ? ui.idle
+                    : ui.page == Sharing               ? 540
+                                                       : ui.privateIdle;
+        if (ui.jobLocked && !ui.jobRunning())
+            ui.screenLock();
+        if (!ui.jobLocked && ui.jobRunning() && limit && now >= activity + seconds(limit))
+            ui.screenLock();
+        if (ui.page == LockedScreen) {
+            int m = int(time(nullptr) / 60);
+            if (minute != m) {
+                minute = m;
+                ui.dirty = true;
+            }
+        } else if (ui.page == Network && (ui.netBusy == 5 || ui.netBusy >= 10)) {
+            // Continue an explicitly requested download, like a local transfer.
+        } else if (ui.page == Transfer) {
+            if (now >= jobTick) {
+                ui.progress();
+                jobTick = now + milliseconds(500);
+            }
+        } else if (!ui.jobLocked && limit && now >= activity + seconds(limit))
+            ui.screenLock();
+        if (ui.fsState == 2 && now >= jobTick) {
+            ui.fsState = status(ui.b, 14);
+            ui.dirty = true;
+            jobTick = now + milliseconds(500);
+        }
+        if (now >= refresh) {
+            ui.pollCopy();
+            if(ui.serialLive) ui.checkSerial();
+            if (ui.page == Usb || ui.page == Sharing || (ui.jobLocked && !ui.backlightOff))
+                ui.dirty = true;
+            if (ui.backlightOff && !ui.jobLocked)
+                ui.sleepPanel(false);
+            auto update = [&](int &field, int i) {
+                int v = status(ui.b, i);
+                if (field != v) {
+                    field = v;
+                    ui.dirty = true;
+                }
+            };
+            update(ui.percentage, 0);
+            update(ui.slot, 1);
+            update(ui.used, 2);
+            update(ui.total, 3);
+            update(ui.wait, 4);
+            {
+                bool enc = status(ui.b, 11);
+                if (enc != ui.encrypted) {
+                    ui.encrypted = enc;
+                    ui.dirty = true;
+                }
+            }
+            ui.refreshHealth();
+            if (ui.sessionLive && !ui.authenticated())
+                ui.screenLock();
+            if (ui.page == Reset) {
+                bool found = status(ui.b, 7);
+                if (found != ui.media) {
+                    ui.media = found;
+                    ui.dirty = true;
+                }
+            }
+            if (ui.page == Sharing && !ui.serialLive && !status(ui.b, 6))
+                ui.screenLock();
+            refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
+        }
+        if (wasLocked != ui.locked) {
+            wasLocked = ui.locked;
+            tick = ui.locked ? Clock::time_point::max() : now;
+        }
+        if (now >= tick || ui.pendingRotation>=0) {
+            int r = ui.pendingRotation>=0 ? ui.pendingRotation : ui.locked ? -1 : status(ui.b,5);
+            ui.pendingRotation=-1;
+            if (r >= 0 && r != p.rot) {
+                p.rotate(r);
+                mx = p.logicalW / 2;
+                my = p.logicalH / 2;
+                ui.gesture = -1;
+                ui.dirty = true;
+            }
+            tick = now + milliseconds(r == -2 || ui.locked ? 3000 : 300);
+        }
+        if (ui.reveal != Clock::time_point{} && now >= ui.reveal) {
+            ui.reveal = {};
+            ui.dirty = true;
+        }
+        if (ui.repeat != Clock::time_point{} && now >= ui.repeat) {
+            ui.erase();
+            ui.repeat = now + milliseconds(80);
+        }
+        if (ui.dirty && !ui.backlightOff) {
+            ui.draw();
+            oldY = -1;
+        }
+        if (cursor && oldY < 0) {
+            int x = mx, y = my;
+            int h = ui.u(28);
+            // Overlay the pointer on scanout only. The logical canvas stays clean.
+            for (int j = 0; j < h && y + j < p.logicalH; j++)
+                for (int i = 0; i <= j * 2 / 3 && x + i < p.logicalW; i++) {
+                    int xx = x + i, yy = y + j;
+                    int dx = p.rot == 1   ? p.w - 1 - yy
+                             : p.rot == 2 ? p.w - 1 - xx
+                             : p.rot == 3 ? yy
+                                          : xx;
+                    int dy = p.rot == 1   ? xx
+                             : p.rot == 2 ? p.h - 1 - yy
+                             : p.rot == 3 ? p.h - 1 - xx
+                                          : yy;
+                    if (p.scan)
+                        p.scan[dy * p.stride + dx] =
+                            (i < 2 || i + 2 > j * 2 / 3 || j >= h - 2) ? 0 : 0xffffff;
+                }
+            oldY = y;
+        }
+        array<pollfd, 71> fds{};
+        fds[69]={status(ui.b,24),POLLIN,0};
+        fds[67] = {status(ui.b,17), POLLPRI, 0};
+        fds[68] = {status(ui.b,18), POLLIN, 0};
+        for (size_t i = 0; i < devs.size(); i++)
+            fds[i] = {devs[i].fd, POLLIN, 0};
+        fds[64] = {status(ui.b, 8),
+                   short((UI::consolePage(ui.page) || ui.netFd>=0) ? POLLIN : POLLPRI), 0};
+        fds[65] = {ui.locked ? -1 : status(ui.b, 9), POLLIN, 0};
+        fds[66] = {ui.lights.fd(), POLLIN, 0};
+        fds.back() = {notify, POLLIN, 0};
+        auto due = min(min(refresh, tick), ui.lights.deadline());
+        if (ui.page == Transfer || ui.fsState == 2)
+            due = min(due, jobTick);
+        else if (ui.page != LockedScreen && limit && !ui.jobLocked)
+            due = min(due, activity + seconds(limit));
+        for (auto t : {ui.reveal, ui.repeat})
+            if (t != Clock::time_point{})
+                due = min(due, t);
+        int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
+        if (poll(fds.data(), fds.size(), timeout) <= 0)
+            continue;
+        if (fds[65].revents)
+            tick = Clock::now();
+        if (fds[67].revents || fds[68].revents)
+            ui.checkSerial();
+        if (fds[64].revents && ui.netFd>=0)
+            ui.netRead();
+        if (fds[64].revents && UI::consolePage(ui.page)) {
+            char chunk[4096];
+            auto n = recv(ui.terminalFd, chunk, sizeof(chunk), MSG_DONTWAIT);
+            if (n > 0)
+                ui.output(string_view(chunk, n));
+            else
+                ui.leave();
+        }
+        if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
+            ui.statusOpen = false;
+            ui.press(Back);
+            continue;
+        }
+        if (fds[69].revents & POLLIN) ui.pollService();
+        if (fds.back().revents & POLLIN) {
+            char data[4096];
+            while (read(notify, data, sizeof(data)) > 0) {
+            }
+            discover(devs);
+        }
+        for (size_t i = 0; i < devs.size(); i++) {
+            auto &d = devs[i];
+            if (!fds[i].revents)
+                continue;
+            input_event e{};
+            if (read(d.fd, &e, sizeof(e)) != sizeof(e)) {
+                close(d.fd);
+                d.fd = -1;
+                ui.repeat = {};
+                continue;
+            }
+            if (e.type == EV_SYN && e.code == SYN_DROPPED) {
+                d.dropped = true;
+                d.inRange = false;
+                d.x = d.y = -1;
+                d.was = d.down = false;
+                ui.repeat = {};
+            }
+            if (d.dropped) {
+                if (e.type == EV_SYN && e.code == SYN_REPORT)
+                    d.dropped = false;
+                continue;
+            }
+            if ((e.type == EV_KEY && e.value > 0) ||
+                (d.mt && e.type == EV_ABS && e.code == ABS_MT_TRACKING_ID && e.value >= 0))
+                interacted = true;
+            if (d.digitizer && e.type == EV_KEY &&
+                (e.code == BTN_TOOL_PEN || e.code == BTN_TOOL_RUBBER)) {
+                d.inRange = e.value != 0;
+                continue;
+            }
+            if (e.type == EV_ABS && d.mt) {
+                if (e.code == ABS_MT_SLOT)
+                    d.slot = e.value;
+                if (d.slot)
+                    continue;
+                if (e.code == ABS_MT_TRACKING_ID)
+                    d.down = e.value >= 0;
+                if (e.code == ABS_MT_POSITION_X)
+                    d.x = e.value;
+                if (e.code == ABS_MT_POSITION_Y)
+                    d.y = e.value;
+            } else if (e.type == EV_REL && d.mouse) {
+                if (oldY >= 0)
+                    p.flush(oldY, min(p.logicalH, oldY + ui.u(28)));
+                oldY = -1;
+                interacted = true;
+                if (e.code == REL_X)
+                    mx = clamp(mx + e.value, 0, p.logicalW - 1);
+                if (e.code == REL_Y)
+                    my = clamp(my + e.value, 0, p.logicalH - 1);
+
+            } else if (e.type == EV_KEY && e.code == BTN_LEFT) {
+                ui.tap(mx, my, e.value == 1, false);
+            } else if (e.type == EV_KEY)
+                ui.key(e.code, e.value);
+            else if (e.type == EV_SYN && e.code == SYN_REPORT) {
+                if (d.mt && d.down != d.was && d.x >= 0 && d.y >= 0) {
+                    auto scale = [](int v, input_absinfo a, int n) {
+                        return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
+                    };
+                    auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
+                    ui.tap(u, v, d.down, true);
+                    d.was = d.down;
+                }
+            }
+        }
+    }
+}
+
+// Provided by Recovery's Rust log. Weak so the UI tests link without it.
+extern "C" __attribute__((weak)) void recovery_log_note(const char *);
+extern "C" __attribute__((weak)) void recovery_log_flush(const char *);
+extern "C" __attribute__((weak)) void recovery_log_ready();
+extern "C" const char *panel_trace() { return Panel::panel_trace_text().c_str(); }
+
+extern "C" int display(Backend *b, const char *font, int preview) {
+    Panel p;
+    if (!p.init(font, preview >= 0))
+        return 1;
+    UI ui(p, b);
+    if (preview < 0) {
+        if (recovery_log_note && recovery_log_flush) {
+            for (size_t at = 0, end; at < Panel::panel_trace_text().size(); at = end + 1) {
+                end = Panel::panel_trace_text().find('\n', at);
+                if (end == string::npos)
+                    end = Panel::panel_trace_text().size();
+                recovery_log_note(("panel: " + Panel::panel_trace_text().substr(at, end - at)).c_str());
+            }
+            recovery_log_note(("display ready on card" + to_string(p.card) + " " + to_string(p.w) + "x" +
+                               to_string(p.h))
+                                  .c_str());
+            // The display is up: stand the watchdog down before the write.
+            if (recovery_log_ready) recovery_log_ready();
+            recovery_log_flush("first frame");
+        }
+        ui.tr = ui.turkish = use_turkish();
+        return run(ui);
+    }
+    ui.percentage = 85;
+    ui.slot = 1;
+    ui.total = 463;
+    ui.used = 161;
+    ui.tr = ui.turkish = preview >= 100 || preview % 40 >= 10;
+    ui.refreshHealth();
+    // Preview-only data. Hardware discovery always uses the kernel inventory.
+    if (preview >= 100) {
+        auto &d = ui.installation;
+        d.kind = grafit::InstallKind::LinuxOnly;
+        d.valid = d.verified = d.fedora = d.stockSize = d.bootAB = d.recoveryAB = true;
+        d.lun = "sda";
+        d.root = "userdata";
+        d.pool = d.linuxBytes = 0x73d7700000ULL;
+        d.capacity = 509666656256ULL;
+        auto demo = [&](int index, string name, uint64_t start, uint64_t length) {
+            d.partitions.push_back({"sda", "sda" + to_string(index), name, start * 512,
+                                    length * 512, "259:" + to_string(index - 16), 0});
+        };
+        demo(21, "metadata", 131072, 131072);
+        demo(31, "super", 1671168, 22020096);
+        demo(32, "userdata", 23691264, 971749376);
+    }
+    if (preview == 99) {
+        ui.draw();
+        ui.key(KEY_VOLUMEDOWN, 1);
+        assert(ui.selection == 1);
+        ui.key(KEY_VOLUMEUP, 1);
+        assert(!ui.selection);
+        ui.press(Mtp);
+        assert(ui.page == Notice && ui.error == 9);
+        ui.press(Back);
+        ui.press(Shell);
+        assert(ui.page == Notice && ui.error == 9);
+        ui.press(Back);
+        ui.touchPress = true;
+        ui.press(Raw);
+        assert(ui.page == Disk);
+        ui.press(Accept);
+        assert(ui.page == Auth);
+        ui.turkish = true;
+        ui.draw();
+        auto hit = [&](string_view key) {
+            for (auto btn : ui.buttons)
+                if (btn.put == key) {
+                    ui.tap(btn.x + 1, btn.y + 1, true, true);
+                    return true;
+                }
+            return false;
+        };
+        assert(hit("ğ"));
+        ui.press(Shift);
+        ui.draw();
+        assert(hit("İ"));
+        assert(string_view(ui.pass.data(), ui.len) == "ğİ" && ui.touched);
+        ui.erase();
+        assert(ui.len == 2);
+        ui.press(Show);
+        assert(ui.reveal > Clock::now());
+        ui.screenLock();
+        assert(!ui.len && !ui.pass[0]);
+        ui.tap(15, 710, true, true);
+        ui.tap(15, 690, false, true);
+        assert(ui.page == LockedScreen);
+        ui.tap(15, 710, true, true);
+        ui.tap(15, 110, false, true);
+        assert(ui.page == Home);
+        ui.planTest();
+        ui.press(Lock);
+        assert(ui.locked);
+        ui.press(Lock);
+        assert(!ui.locked);
+        ui.go(Terminal);
+        ui.output("a\nb");
+        assert(ui.lines.back() == "b");
+        for (int r = 0; r < 4; r++) {
+            p.rotate(r);
+            auto [x, y] = p.logical(0, 0);
+            assert(x >= 0 && x < p.logicalW && y >= 0 && y < p.logicalH);
+            ui.scale = r >= 2 ? 12 : 6;
+            ui.tr = r < 2;
+            for (int k = Home; k <= RepairWarning; k++) {
+                ui.go(Page(k));
+                ui.draw();
+                for (auto &btn : ui.buttons)
+                    assert(btn.w > 0 && btn.h > 0 && btn.x >= 0 && btn.y >= 0 &&
+                           btn.x + btn.w <= ui.W && btn.y + btn.h <= ui.H);
+            }
+        }
+        // Exercise the same PTY byte sequences on touch and evdev.
+        int pair[2]{};
+        assert(socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair) == 0);
+        ui.go(Terminal);
+        ui.terminalFd = pair[0];
+        ui.draw();
+        ui.press(CtrlKey);
+        ui.press(FirstKey, "c");
+        ui.key(KEY_TAB, 1);
+        ui.key(KEY_ESC, 1);
+        ui.key(KEY_UP, 1);
+        ui.key(KEY_END, 1);
+        ui.key(KEY_ENTER, 1);
+        char received[16]{};
+        assert(recv(pair[1], received, sizeof received, MSG_DONTWAIT) == 10);
+        assert(string_view(received, 10) == "\003\t\033\033[A\033[F\r");
+        ui.press(ChrootPage);
+        ui.press(Back);
+        assert(ui.page == Terminal && ui.terminalFd == pair[0]);
+        close(pair[0]);
+        close(pair[1]);
+        ui.terminalFd = -1;
+        ui.hardwareKeyboard = true;
+        ui.go(Terminal);
+        ui.draw();
+        for (auto &btn : ui.buttons)
+            assert(btn.id != SeqKey);
+        ui.press(Back);
+        ui.press(ToolFirst + 7);
+        assert(ui.page == SectionMenu);
+        ui.press(SettingsFirst);
+        for (int n = 0; n < 7; n++) {
+            ui.press(ScaleFirst + n);
+            assert(ui.scale == 6 + n);
+        }
+        ui.press(TimeoutFirst);
+        assert(!ui.idle);
+        ui.press(ScreenLock);
+        assert(ui.page == LockedScreen);
+        ui.login = true;
+        ui.wake(true);
+        assert(ui.page == Auth);
+        ui.press(Back);
+        assert(ui.page == LockedScreen);
+        ui.login = false;
+        ui.wake(true);
+        ui.press(Reboot);
+        assert(ui.page == Confirm && ui.request == Reboot);
+        return 0;
+    }
+    if (preview < 100) {
+        p.rotate(preview % 40 / 10);
+        ui.go(Page(preview % 10));
+    } else {
+        p.rotate((preview / 100 - 1) % 4);
+        int code = preview % 100;
+        ui.go(code <= RepairWarning ? Page(code) : Home);
+        if (code >= 30 && code < 38) {
+            ui.go(Settings);
+            ui.settingsTab = code - 30;
+        }
+        if (code >= 40 && code <= 54) {
+            ui.go(Planner);
+            ui.openLayout();
+            ui.plan.screen = UI::PlanPage(3000 + code - 40);
+            if (code == 54)
+                ui.plan.selected = 2;
+            if (code == 45) {
+                ui.plan.previous = UI::PReview;
+                ui.plan.local = true;
+            }
+        }
+        if (code >= 60 && code < 65) {
+            ui.go(Diagnostics);
+            ui.logTab = code - 60;
+        }
+        if (code >= 70 && code < 75) {
+            ui.go(Code);
+            ui.qrIndex = code - 70;
+        }
+        if (code >= 87 && code <= 95) {
+            ui.section = 4;
+            ui.netExample();
+            ui.go(Network);
+            ui.request = Online;
+            if (code == 88) {
+                ui.go(WifiKey);
+                ui.append("sampleonly");
+                ui.netSave = true;
+            }
+            if (code == 89 || code == 90)
+                ui.netTab = 1;
+            if (code == 90) {
+                ui.netBusy = 5;
+                ui.downloaded = 800000000;
+                ui.downloadSize = 1752790016;
+            }
+            if (code == 91 || code == 92)
+                ui.netTab = 2;
+            if (code == 92) {
+                ui.netChoice = 11;
+                ui.go(NetConfirm);
+            }
+            if (code == 93 || code == 94)
+                ui.netTab = 3;
+            if (code == 94)
+                ui.remoteInfo = {"0", "demo", "192.0.2.15", "22",
+                                 "SHA256:abcdefgh12345678example0000000000abcdefghijk"};
+            if (code == 95) {
+                ui.netChoice = 5;
+                ui.go(NetConfirm);
+            }
+        }
+        if (code == 80) {
+            ui.go(Terminal);
+            ui.mouse = ui.hardwareKeyboard = true;
+        }
+        if (code == 86) {
+            ui.go(Terminal);
+            ui.request = Repair;
+        }
+        if (code == 81)
+            ui.light = true;
+        if (preview >= 500 && preview <= 619) {
+            ui.netExample();
+            ui.section = 4;
+            ui.go(Network);
+            if (code <= 2) {
+                ui.go(Usb);
+                ui.usbTab = code;
+            }
+            if (code >= 3 && code <= 6) {
+                ui.go(Sharing);
+                ui.section = 1;
+                ui.request = 77 + code;
+            }
+            if (code == 7 || code == 8) {
+                ui.go(Health);
+                ui.healthTab = code == 7 ? 1 : 4;
+                ui.health.electrical = "6.00 W · 4.00 V · 1.50 A";
+                ui.health.minutes = 48;
+                ui.health.eol = 1;
+                ui.health.wearA = ui.health.wearB = "0–10%";
+            }
+            if (code == 9)
+                ui.go(FsCheck);
+            if (code == 10)
+                ui.netTab = 5;
+            if (code == 11) {
+                ui.netTab = 6;
+                ui.profiles = {{"00000000-0000-0000-0000-000000000001", "Studio", "a"}};
+                ui.netMessage = "Kayıtlı ağlar";
+            }
+            if (code == 12 || code == 13) {
+                ui.netTab = 4;
+                if (code == 13)
+                    ui.vaultView = UI::VBackup;
+            }
+            if (code >= 14 && code <= 17) {
+                ui.netTab = 1;
+                ui.wizardFilter = code == 15;
+                if (code >= 16) {
+                    ui.wizardSource = 1;
+                    ui.wizardKey = "D:sideload.zip";
+                    ui.wizardPlan = {code == 16 ? "ready" : "unsigned",
+                                     string(64, 'a'),
+                                     "Fedora 45 · KDE · fish · ext4 · 7.4.0-dev",
+                                     "userdata",
+                                     "8589934592",
+                                     "100663296"};
+                }
+            }
+            if (code == 18) {
+                ui.netBusy = 5;
+                ui.downloaded = 420;
+                ui.downloadSize = 1000;
+                ui.screenLock();
+            }
+            if (code == 19) {
+                ui.netTab = 6;
+                ui.wifiStep = 3;
+                ui.profiles = {{"00000000", "Studio", "a"}};
+            }
+        }
+        // Status gallery. Do not probe the development PC for tablet values.
+        if (preview >= 700 && preview <= 809 && code < 10) {
+            ui.go(Home);
+            auto &s = ui.signals;
+            s.wlan = s.wifiUp = s.address = s.bluetooth = s.pairedLink = true;
+            s.generation = 6;
+            s.dbm = -52;
+            s.accessory = 73;
+            s.memory = 56;
+            s.peakMHz = 1850;
+            ui.usbStatus = ui.usbLines(0);
+            ui.mouse = ui.hardwareKeyboard = ui.pen = true;
+            if (code == 1 || code == 2) {
+                ui.statusOpen = true;
+                ui.statusPage = code - 1;
+            }
+            if (code == 3) {
+                ui.health.cpuHot = true;
+                s.memory = 94;
+                ui.health.powerHealth = "Overheat";
+                ui.health.batteryHealth = "Aşırı sıcak";
+                ui.health.batteryTemp = "49 °C";
+                ui.health.powerState = "Not charging";
+                ui.health.charge = "Şarj olmuyor";
+            }
+            if (code == 4) {
+                ui.go(Transfer);
+                ui.operation = 7;
+                ui.doneBytes = 420;
+                ui.allBytes = 1000;
+            }
+            if (code == 5)
+                ui.health.present = 0;
+            if (code == 6) {
+                s.wifiUp = false;
+                s.wifiBlocked = s.btBlocked = true;
+            }
+            if (code == 7) {
+                ui.light = true;
+                ui.statusOpen = true;
+            }
+            if (code == 8) {
+                ui.go(Network);
+                ui.netBusy = 12;
+            }
+            if (code == 9) {
+                ui.go(Sharing);
+                ui.request = 83;
+            }
+        }
+        if ((preview >= 910 && preview <= 913) || (preview >= 810 && preview <= 813))
+            ui.openSection(array{2,5,6,7}[code-10]);
+        ui.items = {{true, "Belgeler", "0", "755", "1000", "1000"},
+                    {true, "Resimler", "0", "755", "1000", "1000"},
+                    {true, "İndirilenler", "0", "755", "1000", "1000"},
+                    {true, "Müzik", "0", "755", "1000", "1000"},
+                    {true, "Videolar", "0", "755", "1000", "1000"},
+                    {true, "Masaüstü", "0", "755", "1000", "1000"}};
+        ui.chosen = {false, "Notlar.txt", "143", "644", "1000", "1000"};
+        ui.modeBits = 0644;
+        ui.diag.current = "Görünen hata kaydı yok";
+        ui.diag.previous = "Zaman aşımı · 1";
+    }
+    switch (ui.page) {
+    case Terminal:
+    case Chroot:
+    case RepairWarning:
+        if (ui.request == Repair)
+            ui.output("root@recovery / # pwd\n/\nroot@recovery / # ");
+        else
+            ui.output("demo@recovery  ~  $  uname -r\n7.4.0-dev\ndemo@recovery  ~  $");
+        ui.section = 5;
+        break;
+    case Manager:
+    case Details:
+    case Modes:
+    case EditName:
+        ui.section = 0;
+        break;
+    case Usb:
+        ui.section = 1;
+        break;
+    case Backup:
+        ui.section = 2;
+        break;
+    case Health:
+        ui.section = 3;
+        break;
+    case Diagnostics:
+    case Code:
+        ui.section = 4;
+        break;
+    case Planner:
+        ui.section = 6;
+        break;
+    case Settings:
+        ui.section = 7;
+        break;
+    default:
+        break;
+    }
+    ui.draw();
+    printf("P6\n%d %d\n255\n", ui.W, ui.H);
+    for (auto c : p.pixels) {
+        putchar(c >> 16);
+        putchar(c >> 8);
+        putchar(c);
+    }
+    return 0;
+}
+
+extern "C" int object_time(int64_t seconds, char *buffer) {
+    time_t date = seconds;
+    tm utc{};
+    if (!gmtime_r(&date, &utc) || utc.tm_year < 70 || utc.tm_year > 8099)
+        return 0;
+    return int(strftime(buffer, 17, "%Y%m%dT%H%M%SZ", &utc));
+}

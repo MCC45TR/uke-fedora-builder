@@ -1,0 +1,45 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: MIT
+# Linux PC helper. Generate locally, only send the public half over Uke ACM.
+set -euo pipefail
+umask 077
+key="$HOME/.ssh/uke_recovery_ed25519"
+case "${1:-}" in
+    create)
+        [[ ! -e $key && ! -L $key && ! -e $key.pub && ! -L $key.pub ]] || { echo "Key exists, use send"; exit 1; }
+        mkdir -p "$HOME/.ssh"
+        ssh-keygen -t ed25519 -a 64 -f "$key" -C "Uke Recovery"
+        exit
+        ;;
+    send) public=${2:-$key.pub} ;;
+    *) echo 'Usage: uke-recovery-pair create | send [path/to/key.pub]'; exit 2;;
+esac
+[[ -f $public && $public == *.pub && $(stat -Lc %s "$public") -lt 8192 ]]
+mapfile -t lines < "$public"
+[[ ${#lines[@]} == 1 ]]
+read -r type blob comment <<<"${lines[0]}"
+[[ $type == ssh-ed25519 && $blob =~ ^[A-Za-z0-9+/]{68}$ ]]
+fingerprint=$(ssh-keygen -l -E sha256 -f "$public" | awk 'NR==1{print $2}')
+[[ $fingerprint == SHA256:* ]]
+shopt -s nullglob
+found=()
+for t in /sys/class/tty/ttyACM*;do
+  p=$(readlink -e "$t/device") || continue
+  while [[ $p == /sys/devices/* && ! -f $p/idVendor ]];do p=${p%/*}; done
+  [[ -r "$p/serial" && $(cat "$p/serial") == UkeRecovery ]] || continue
+  [[ $(cat "$p/idVendor") == 1d6b && $(cat "$p/idProduct") == 0104 && $(cat "$p/manufacturer") == Xiaomi ]] || continue
+  n=/dev/${t##*/}
+  [[ -c $n && ! -L $n ]] && found+=("$n")
+done
+if [[ ${#found[@]} != 1 ]];then echo "Uke ACM count=${#found[@]}"; exit 3;fi
+node=${found[0]}
+stat -c '%n %a %G' "$node"
+if [[ ! -r $node || ! -w $node ]];then echo 'ACM_ACCESS_REQUIRED';exit 4;fi
+exec 7<>"$node"
+flock -n 7
+stty 115200 cs8 -cstopb -parenb -crtscts clocal raw -echo min 1 time 0 <&7
+printf 'ssh-key %s %s\r' "$type" "$blob" >&7
+printf 'Check both lines of the fingerprint on the tablet before approving.\n%s\n' "$fingerprint"
+reply=$(timeout 5s dd bs=512 count=8 status=none <&7 | LC_ALL=C tr -cd '\12\15\40-\176' || test "$?" = 124)
+[[ $reply == *"Confirm in Connections > SSH within 2 minutes: $fingerprint"* ]] || { echo 'No matching acknowledgement. Check serial and retry.'; exit 1; }
+echo 'Open Connections > SSH. Choose Session only or Save.'

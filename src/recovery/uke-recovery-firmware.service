@@ -1,0 +1,10 @@
+[Unit]
+Description=Install the staged Uke firmware RPM
+ConditionPathExists=/var/lib/uke-recovery/firmware-request
+After=local-fs.target systemd-user-sessions.service uke-usb-protection.service
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/uke-recovery/recovery --firmware-apply
+StandardOutput=journal+console
+TimeoutStartSec=infinity
+UMask=0077
