@@ -357,6 +357,15 @@ bool usbPress(int id) {
             notice(L("ADB için önce ağ oturumunu durdurun.", "Stop networking before starting ADB."),Usb);
             return true;
         }
+        // A local tap still authorizes this one mode. Keep the active login.
+        if (netFd<0 && login && authenticated()) {
+            error=action(b,mode==80?105:106,nullptr,nullptr);
+            if(error){returnTo=Usb;go(Notice);return true;}
+            if(mode==82) serialLive=true;
+            else {sessionLive=false;forgetFiles();}
+            go(Sharing);
+            return true;
+        }
         if(netFd<0) endSession();
         if (b) {
             action(b, 50, nullptr, nullptr);

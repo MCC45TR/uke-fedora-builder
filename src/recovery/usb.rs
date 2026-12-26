@@ -805,10 +805,16 @@ fn staged(expected: Option<&str>) -> io::Result<String> {
     Ok(listing)
 }
 
+pub(super) fn serial_peer(b:&Backend,pid:u32)->bool{
+    owner(b).is_some() && b.serial.as_ref().is_some_and(|s|
+        s.workers.len()==1 && s.workers[0].id()==pid)
+}
 pub(super) fn owner(b:&Backend)->Option<u32>{
     b.serial.as_ref()?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
 }
 fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
+    if op==15{return Ok(crate::restart::check(b,expected))}
+    if op==16{crate::restart::commit(b,expected);return Ok("error: restart failed".into())}
     if op==12{return crate::control::receive(b)}
     if op==13{return crate::control::respond(b,expected)}
     if op==14 && (owner(b).is_some()||b.network_owner.is_some()){

@@ -72,7 +72,7 @@ string dispatchService(const vector<string>& v){
     if(group=="services" && (sub.empty()||sub=="status"))return serviceStatus();
     if(group=="services" && sub=="stop" && v.size()==2){
         if(netBusy||jobRunning()||serviceFiles||zipBusy)return "error: busy";
-        if(netFd>=0){endSession();go(Home);}
+        if(netFd>=0){stopNetwork();go(Home);}
         return "stopped";
     }
     if((group=="cpu" && sub=="status") || (v.size()==1 &&
@@ -236,6 +236,32 @@ void pollService(){
     auto line=usbQuery(12);
     if(line.empty())return;
     auto v=fields(line,'\t');
+    if(!v.empty() && v[0]=="reboot"){
+        if(v.size()==2 && (v[1]=="targets"||v[1]=="help")){
+            usbQuery(13,"system linux android A B recovery fastboot bootloader rescue poweroff\nUse reboot check TARGET. fastboot opens the bootloader.");
+            return;
+        }
+        const bool check=v.size()>=2 && v[1]=="check";
+        const size_t i=check?2:1;
+        if(v.size()>i+1 || (v.size()>i && v[i].empty())){
+            usbQuery(13,"error: reboot [check] [TARGET]");return;
+        }
+        const auto target=v.size()==i?string("system"):v[i];
+        if(!serialLive||page==LockedScreen||jobLocked||page==Auth||page==Confirm||
+           page==Planner||page==Transfer||page==Terminal||jobRunning()||checkingFirmware()||
+           zipBusy||netBusy||serviceFiles||fsState==2||netFd>=0){
+            usbQuery(13,"error: unlock and stop active jobs and network services first");return;
+        }
+        auto result=usbQuery(15,target);
+        if(result=="!")result="error: reboot check failed";
+        if(check||!result.starts_with("ready: ")){usbQuery(13,result);return;}
+        lights.stop();
+        if(usbQuery(13,"restarting: "+target)=="ok"){
+            usbQuery(16,target);
+            screenLock();
+        }
+        return;
+    }
     auto result=dispatchService(v);
     for(auto &a:v)explicit_bzero(a.data(),a.size());
     explicit_bzero(line.data(),line.size());

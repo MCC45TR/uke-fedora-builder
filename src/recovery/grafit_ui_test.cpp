@@ -29,6 +29,12 @@ extern "C" int status(Backend *b, int i) {
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+    if(i==105 || i==106) {
+        assert(b->auth && b->touched && !pass);
+        b->op=i==105?80:82;
+        if(i==105)b->auth=false;
+        return 0;
+    }
     if(i==97){assert(b->guest && b->touched);return 0;}
     if (i == 95) { b->op=i; return 0; }
     if (i == 50)
@@ -363,9 +369,8 @@ int main() {
             click(636, false);
             assert(ui.page == Usb);
             click(636);
-            assert(ui.page == Auth && ui.request == 80 + k && !b.auth);
-            ui.append("demo");
-            click(Unlock);
+            assert(ui.page == Sharing && ui.request == 80+k);
+            if(k==2)assert(b.auth && ui.sessionLive && ui.serialLive);
         }
         assert(ui.page == Sharing && b.op == 80 + k && !ui.len);
         if (k==2) {

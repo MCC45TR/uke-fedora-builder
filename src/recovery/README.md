@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.5.0
+# Uke Linux Recovery 3.6.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -214,7 +214,18 @@ The exchange backend requires a separately provisioned exchangeable root.
 A bare mounted userdata root has no such activation path. The development
 archive omits the signing trust anchor and live activation profile.
 
-Normal reboot is available. In the standalone image A/B and rescue requests require a trusted
+The locally authorized serial shell accepts `reboot`, `reboot targets` and
+`reboot check TARGET`. The USB PC companion uses `ukerec reboot TARGET`.
+Use `ukerec services stop` to close network and file sessions first. SSH
+cannot request a restart. Active transfers, maintenance, locks and interactive
+confirmation screens block the command.
+
+The normal target is `system`. Use `linux` or `fedora` for a verified
+userdata installation. The `fastboot` alias enters the bootloader like
+`bootloader`. It does not start fastbootd. Both bootloader and `recovery`
+require the board's bound reboot-mode driver. Use `poweroff` for shutdown.
+The current slot can be named `A` or `B`. Switching slots, booting Android
+from mixed layouts, and rescue requests require a trusted
 offline adapter for the existing guarded deployment workflow. This image
 does not include one. The ordinary updater checks the running Fedora
 kernel, selected boot slot, installed bundle and approved rollback state.

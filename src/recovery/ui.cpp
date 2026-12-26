@@ -371,6 +371,13 @@ struct UI {
     }
     bool guest() const {return b && status(b,21)==1;}
     bool serialLive = false;
+    void stopNetwork() {
+        if(login && b && !action(b,77,nullptr,nullptr)) {
+            netClear();
+            forgetFiles();
+            sessionLive=true;
+        } else endSession();
+    }
     void checkSerial() {
         if(serialLive && b && !status(b,19)) {
             serialLive=false;
@@ -824,7 +831,7 @@ struct UI {
             return;
         }
         if (id==637 && !serviceFiles && page==Network && touchPress && !netBusy) {
-            endSession();
+            stopNetwork();
             go(Usb);
             return;
         }

@@ -12,6 +12,8 @@ use std::{
     time::Duration,
 };
 pub const HELP:&str = "ukerec status | ps | jobs | result | version
+ukerec reboot [check] [system|linux|android|A|B|recovery|fastboot|bootloader|rescue|poweroff]
+Serial only. Use reboot targets and reboot check TARGET before switching.
 ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
 ukerec ssh status | password [guest-passphrase] | keys | off
 ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3
@@ -36,7 +38,7 @@ fn invalid() -> io::Error {
 fn address() -> io::Result<SocketAddr> {
     SocketAddr::from_abstract_name(b"uke.recovery.control.v1")
 }
-fn peer(s: &UnixStream) -> io::Result<u32> {
+fn credentials(s: &UnixStream) -> io::Result<[u32;3]> {
     unsafe extern "C" {
         fn getsockopt(fd: i32, level: i32, opt: i32, buf: *mut u32, len: *mut u32) -> i32;
     }
@@ -45,7 +47,10 @@ fn peer(s: &UnixStream) -> io::Result<u32> {
     if unsafe { getsockopt(s.as_raw_fd(), 1, 17, creds.as_mut_ptr(), &mut len) } != 0 || len != 12 {
         return Err(invalid());
     }
-    Ok(creds[1])
+    Ok(creds)
+}
+fn peer(s:&UnixStream)->io::Result<u32>{
+    Ok(credentials(s)?[1])
 }
 fn valid(s: &str) -> bool {
     !s.is_empty()
@@ -89,6 +94,10 @@ pub fn receive(b: &mut Backend) -> io::Result<String> {
     let mut raw = String::new();
     (&mut stream).take(513).read_to_string(&mut raw)?;
     if !valid(&raw) {
+        return Err(invalid());
+    }
+    if raw.split('\t').next()==Some("reboot") && !crate::usb::serial_peer(b,credentials(&stream)?[0]){
+        stream.write_all(b"error: reboot requires the locally authorized serial console")?;
         return Err(invalid());
     }
     b.control.client = Some(stream);
@@ -189,14 +198,14 @@ fn authorized_control_socket() {
         fn waitpid(pid: i32, status: *mut i32, flags: i32) -> i32;
         fn _exit(code: i32) -> !;
     }
-    for uid in [1001, 1000] {
+    for (uid, reboot) in [(1001,false),(1000,false),(1000,true)] {
         let pid = unsafe { fork() };
         if pid == 0 {
             if unsafe { setuid(uid) } != 0 {
                 unsafe { _exit(2) }
             }
-            let result = request(&["wifi", "list"]);
-            let ok = if uid == 1000 {
+            let result = request(if reboot {&["reboot","linux"]} else {&["wifi","list"]});
+            let ok = if uid == 1000 && !reboot {
                 result.as_deref().ok() == Some("connected")
             } else {
                 result.is_err()
@@ -211,7 +220,7 @@ fn authorized_control_socket() {
                     std::thread::sleep(Duration::from_millis(10))
                 }
                 Err(e) => {
-                    assert_eq!(uid, 1001);
+                    assert!(uid == 1001 || reboot);
                     assert_eq!(e.kind(), io::ErrorKind::InvalidInput);
                     accepted = true;
                     break;

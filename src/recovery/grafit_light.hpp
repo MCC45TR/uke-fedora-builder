@@ -155,10 +155,12 @@ inline int openTorch(const string &root) {
     const auto dt =
         sys + "/firmware/devicetree/base/soc/qcom,spmi@c42d000/qcom,pmxr2230@1/led-controller@ee00";
     const auto node = dt + "/led-0";
+    const auto compat = readFile(dt + "/compatible");
     if (!led.starts_with(sys + "/devices/") || !led.ends_with("/leds/uke:white:torch") ||
         canonical(led + "/device/of_node") != dt ||
         canonical(led + "/device/driver") != sys + "/bus/platform/drivers/leds-qcom-flash" ||
-        readFile(dt + "/compatible") != "qcom,spmi-flash-led\0"s ||
+        (compat != "qcom,spmi-flash-led\0"s &&
+         compat != "qcom,pm8350c-flash-led\0qcom,spmi-flash-led\0"s) ||
         readFile(dt + "/reg") != "\0\0\xee\0"s ||
         readFile(node + "/label") != "uke:white:torch\0"s ||
         readFile(node + "/led-sources") != "\0\0\0\1\0\0\0\4"s ||

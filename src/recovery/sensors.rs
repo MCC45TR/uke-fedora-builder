@@ -113,7 +113,7 @@ fn elf(name: &str) -> io::Result<()> {
     fs::write(&dst, bytes)?;
     fs::set_permissions(dst, Permissions::from_mode(0o500))
 }
-fn prepare() -> io::Result<()> {
+fn prepare(stage: &mut i32) -> io::Result<()> {
     mount(
         "tmpfs",
         "/run",
@@ -169,6 +169,7 @@ fn prepare() -> io::Result<()> {
     // PID 1 can now switch the Fedora mount without racing this namespace.
     io::stdout().write_all(b"R")?;
     io::stdout().flush()?;
+    *stage = 10;
     for f in [
         "hw_platform",
         "platform_subtype",
@@ -185,6 +186,7 @@ fn prepare() -> io::Result<()> {
     }
     // Copy only the registry. No journal replay, no writable persist mount,
     // no path to the original data from the listener's chroot.
+    *stage = 11;
     let dev = crate::recovery_log::persist_device(Path::new("/sys/class/block"))
         .ok_or(io::ErrorKind::NotFound)?;
     let reg = "/run/ssc/persist/sensors/registry";
@@ -196,13 +198,18 @@ fn prepare() -> io::Result<()> {
         "mode=0700,size=12m,noswap",
     )?;
     fs::create_dir("/run/source")?;
+    *stage = 12;
     mount(&dev, "/run/source", "ext4", 1 | 2 | 4 | 8, "noload")?;
+    *stage = 13;
     let source = Path::new("/run/source/sensors/registry");
     require(source.canonicalize()? == source && source.is_dir())?;
     data_copy(source, Path::new(reg), 0)?;
     require(fs::read_dir(reg)?.next().is_some())?;
+    *stage = 14;
     detach("/run/source")?;
+    *stage = 15;
     for name in ["null", "zero", "urandom", "dma_heap/system", "fastrpc-adsp"] {
+        *stage += 1;
         let dev = format!("/dev/{name}");
         require(fs::symlink_metadata(&dev)?.file_type().is_char_device())?;
         let dst = format!("{BASE}{dev}");
@@ -286,8 +293,9 @@ pub fn supervise() -> i32 {
     {
         return 1;
     }
-    if prepare().is_err() {
-        return 2;
+    let mut stage = 2;
+    if prepare(&mut stage).is_err() {
+        return stage;
     }
     let Ok(mut root) = start("root") else {
         return 3;

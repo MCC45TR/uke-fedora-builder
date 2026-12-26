@@ -18,6 +18,7 @@ tr FROM TO | sed s/old/new/g | rev tac nl join
 diff cmp sha256sum base64 [-d] hex strings od du df find tree date +%s id whoami
 diag wifi power cpu usb log ps uname uptime free lsmod lsblk ip link sensors lsusb
 ssh-key ssh-ed25519 PUBLIC_BLOB   (confirm fingerprint on tablet)
+reboot [check] [system|linux|android|A|B|recovery|fastboot|bootloader|rescue|poweroff]
 help ukerec | which type clear reset who groups hostname arch nproc uname -a
 column expand xxd awk '{print $1}' fold -w N paste basename dirname
 upper lower trim sum min max avg count dos2unix comm file readlink
@@ -194,6 +195,11 @@ impl Shell<'_> {
             return Ok(match self.ipc {Some(sock)=>diag::query(sock,code)?,None=>diag::report(code).ok_or_else(bad)?} + "\n");
         }
         match cmd {
+            "reboot" => {
+                let mut args=vec!["reboot"];
+                args.extend_from_slice(a);
+                row(&mut out,&crate::control::request(&args)?)?
+            }
             "ukerec" => row(&mut out, &crate::control::request(a)?)?,
             "jobs" => row(&mut out,&crate::control::request(&["ps"])?)?,
             "help" if a==["ukerec"]=>row(&mut out,crate::control::HELP)?,

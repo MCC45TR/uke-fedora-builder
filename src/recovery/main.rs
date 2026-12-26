@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 mod adsp;
 mod sensors;
+mod restart;
 mod auth;
 mod counter;
 mod governor;
@@ -126,7 +127,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.5.0";
+const VERSION: &str = "3.6.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -691,7 +692,14 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 9};
         if b.file_rw || b.file_usb {return 4}
         b.media_requested=true;
-        return repair::start_mode(b,Some(&user),id==104)
+        let local=b.file_user.as_deref()==Some(user.as_str()) && b.authenticated();
+        let rc=repair::start_mode(b,Some(&user),id==104);
+        if local && rc==0 {
+            if let Some((owner,gid))=b.network_owner.filter(|p|p.0==uid) {
+                b.resume_user=Some((user,owner,gid));
+            }
+        }
+        return rc;
     }
     if id==102 {
         let Some(link)=b.network_files.as_mut() else {return 4};
@@ -740,6 +748,19 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         return 0;
     }
     if id==97 && b.touched && b.standalone(){return repair::guest(b)}
+    // One touchscreen consent, consumed immediately. No stored password and
+    // no reusable USB permission when returning to an already unlocked menu.
+    if matches!(id,105|106) {
+        if !b.touched || b.serial.is_some() || b.provision_media || !b.authenticated()
+            || b.device.is_none() || b.device!=partition() || files::mode(b,false)!=0 {return 9;}
+        let Some(name)=b.file_user.clone() else{return 9};
+        let Ok(who)=fedora::account_at(&name,Path::new(ROOT)) else{return 9};
+        let mode=if id==105 {80} else {82};
+        b.usb_intent=Some((mode,Instant::now()));
+        let rc=usb::open(b,mode,&name);
+        if rc==0 && mode==80 {b.resume_user=Some((name,who.uid,who.gid));}
+        return rc;
+    }
     if id==88 && b.touched && b.standalone(){return usb::background(b,1000,1000)}
     if id==88 && b.serial.is_none() && b.network_active && b.touched && b.sharing && b.session.is_none() {
         // A private network session already holds a fresh local administrator login.
@@ -1347,7 +1368,7 @@ mod tests {
     fn network_requires_local_touch_valid_install_and_new_login() {
         let mut b = Backend::default();
         let call = |b: &mut Backend, id| action(b, id, std::ptr::null(), std::ptr::null());
-        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88] {
+        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88, 105, 106] {
             assert_eq!(call(&mut b, id), 9)
         }
         assert_eq!(call(&mut b, 50), 0);

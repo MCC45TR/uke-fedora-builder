@@ -119,6 +119,9 @@ int main() {
     put(led + "/flash_timeout", "10000");
     put(dt + "/led-0/flash-max-microamp", "\0\7\xa1\x20"s);
     put(dt + "/led-0/flash-max-timeout-us", "\0\4\x93\xe0"s);
+    put(dt + "/compatible", "qcom,other\0qcom,spmi-flash-led\0"s);
+    assert(!light.torch(true, false));
+    put(dt + "/compatible", "qcom,pm8350c-flash-led\0qcom,spmi-flash-led\0"s);
     {
         grafit::Lights scoped(root);
         assert(scoped.torch(true, false));

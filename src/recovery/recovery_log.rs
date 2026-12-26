@@ -147,7 +147,7 @@ pub(crate) fn diagnostics() -> String {
     let state = LOG.lock().unwrap_or_else(|e|e.into_inner());
     let Some(log)=state.as_ref() else {return String::new()};
     let mut rows=log.events.iter().rev().filter(|e|
-        ["modules:", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
+        ["modules:", "SSC ", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
             .iter().any(|p| e.text.starts_with(p))).take(24)
         .map(|e|format!("+{}ms {}",e.at,e.text)).collect::<Vec<_>>();
     rows.reverse();
