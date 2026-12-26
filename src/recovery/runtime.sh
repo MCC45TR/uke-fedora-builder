@@ -37,6 +37,8 @@ bundle(){
  done < <(readelf -d "$root/$path"|awk '/NEEDED/{gsub(/[][]/,"",$5); print $5}')
 }
 bundle init "$app"
+guest_machine=AArch64
+source "$here/guest-runtime.sh"
 bundle lib/ld-linux-aarch64.so.1 "$sys/usr/lib/ld-linux-aarch64.so.1"
 for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd cryptsetup;do
  if [[ $cmd == cryptsetup && -n ${UKE_RUNTIME_CRYPTSETUP:-} ]]; then bundle bin/cryptsetup "$UKE_RUNTIME_CRYPTSETUP"

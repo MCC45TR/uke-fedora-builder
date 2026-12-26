@@ -119,6 +119,8 @@ void inputDraw() {
     heading(page == WifiKey     ? L("Wi-Fi bağlantısı", "Join Wi-Fi")
             : term              ? string(t("System terminal"))
             : edit              ? editTitle()
+            : request==100 ? L("Tüm verileri sil ve kur","Erase all data and install")
+            : request==98 ? L("SSH için parola ata","Set an SSH password")
             : request == Repair ? L("Onarım için kimliğinizi doğrulayın", "Authenticate for repair")
             : request == Decrypt ? string(t("Unlock encrypted storage"))
                                  : string(t("Administrator authentication")));
@@ -159,7 +161,11 @@ void inputDraw() {
             return;
         auto &ap = aps[netSelected];
         label(part(0), ap[1] + "   ·   " + freqBand(ap[2]) + "   ·   " + ap[4], 20, fg, 1);
-    } else if (edit)
+    } else if (!edit && request==100)
+        label(part(0),L("Onay için yazın · ERASE USERDATA","Type to confirm · ERASE USERDATA"),19,red,1);
+    else if (!edit && request==98)
+        label(part(0), L("recovery · Yalnızca RAM · 5 dakika","recovery · RAM only · 5 minutes"),18,mint,1);
+    else if (edit)
         label(part(0), folder, 18, muted);
     else
         chip(part(0), request == Decrypt ? 0 : User,
@@ -190,11 +196,22 @@ void inputDraw() {
                                           : string_view(mask),
           20, len ? fg : muted);
     if (page == WifiKey) {
-        chip(part(2), NetSave,
+        if(guest()) label(part(2),L("Yalnızca RAM","RAM only"),17,muted,1);
+        else chip(part(2), NetSave,
              netSave ? L("Ağı kaydet   ·   Açık", "Save network   ·   On")
                      : L("Ağı kaydet   ·   Kapalı", "Save network   ·   Off"),
              netSave);
         chip(part(3), Unlock, L("Bağlan", "Connect"), true);
+        return;
+    }
+    if(!edit && request==100){
+        chip(part(2),Unlock,L("Sil ve kur","Erase and install"),true);
+        label(part(3),error?L("Onay eşleşmedi","Confirmation mismatch"):L("Geri alınamaz · Etkin yuva","Irreversible · Active slot"),18,red,1);
+        return;
+    }
+    if(!edit && request==98){
+        chip(part(2),Unlock,L("Parola ata ve SSH’ı aç","Set password and start SSH"),true);
+        label(part(3),L("En az 12 karakter · Yalnızca güvenilir ağda kullanın","At least 12 characters · Trusted Wi-Fi only"),16,error?red:muted,1);
         return;
     }
     chip(part(2), Unlock,

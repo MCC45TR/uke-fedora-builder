@@ -126,7 +126,7 @@ fn parse(text: &str) -> Result<Vec<Stage>> {
 struct Shell<'a> {
     root: &'a Path,
     dir: &'a mut String,
-    ipc: &'a UnixDatagram,
+    ipc: Option<&'a UnixDatagram>,
 }
 impl Shell<'_> {
     fn path(&self, s: &str) -> Result<PathBuf> {
@@ -186,7 +186,7 @@ impl Shell<'_> {
         let mut out = String::new();
         if let Some(code) = diag::command(cmd) {
             check(a.is_empty() || matches!((cmd, a), ("ip", ["link"]) | ("uname", ["-a"])))?;
-            return Ok(diag::query(self.ipc, code)? + "\n");
+            return Ok(match self.ipc {Some(sock)=>diag::query(sock,code)?,None=>diag::report(code).ok_or_else(bad)?} + "\n");
         }
         match cmd {
             "help" => row(&mut out, HELP)?,
@@ -222,9 +222,9 @@ impl Shell<'_> {
             "ssh-key" => {
                 let line = a.join(" ");
                 crate::remote::pairing::fingerprint(&line).ok_or_else(bad)?;
-                self.ipc.send(format!("K{line}").as_bytes())?;
+                self.ipc.ok_or_else(bad)?.send(format!("K{line}").as_bytes())?;
                 let mut buf = [0; 256];
-                let n = self.ipc.recv(&mut buf)?;
+                let n = self.ipc.ok_or_else(bad)?.recv(&mut buf)?;
                 row(&mut out, std::str::from_utf8(&buf[..n]).map_err(|_| bad())?)?;
             }
             "cd" => {
@@ -732,7 +732,7 @@ pub(super) fn run(_root: &File, dir: &mut String, text: &str, ipc: &UnixDatagram
     let mut shell = Shell {
         root: Path::new("/"),
         dir,
-        ipc,
+        ipc:Some(ipc),
     };
     let s = shell.eval(text).unwrap_or_else(|e| e.to_string());
     s.trim_end_matches('\n')
@@ -748,7 +748,7 @@ fn private_ram_shell() {
     let mut sh = Shell {
         root: &tmp,
         dir: &mut String::new(),
-        ipc: &a,
+        ipc: Some(&a),
     };
     assert_eq!(sh.eval("mkdir work && cd work && pwd").unwrap(), "/work\n");
     assert_eq!(sh.eval("printf '%s\\n' beta alpha beta > 'a b'; echo delta >> 'a b'; sort -u < 'a b' | head -n 2 | tr a-z A-Z").unwrap(),"ALPHA\nBETA\n");
@@ -781,4 +781,27 @@ fn private_ram_shell() {
         assert!(parse(s).is_err());
     }
     fs::remove_dir_all(tmp).unwrap();
+}
+
+pub(crate) fn guest(args:&[String])->Result<()>{
+    use std::io::BufRead;
+    unsafe extern "C"{fn getuid()->u32;}
+    let root=Path::new("/home/recovery");
+    check(unsafe{getuid()}==1000&&root.symlink_metadata()?.uid()==1000&&Path::new("/usr/bin/uke-guest-shell").is_file())?;
+    let mut shell=Shell{root,dir:&mut String::new(),ipc:None};
+    if let [flag,line]=args{
+        check(flag=="-c")?;
+        print!("{}",shell.eval(line)?);
+        return Ok(())
+    }
+    check(args.is_empty())?;
+    println!("Uke Recovery | temporary RAM shell | help");
+    let mut input=io::stdin().lock();
+    loop{
+        print!("$ ");io::stdout().flush()?;
+        let mut line=String::new();
+        if input.by_ref().take(514).read_line(&mut line)?==0 || line.trim()=="exit"{return Ok(())}
+        check(line.len()<=513)?;
+        println!("{}",shell.eval(line.trim_end()).unwrap_or_else(|e|e.to_string()).trim_end_matches('\n'));
+    }
 }

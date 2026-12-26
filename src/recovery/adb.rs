@@ -390,7 +390,10 @@ impl<R: Read, W: Write> Link<R, W> {
     }
     fn stage(&mut self, ipc: &UnixDatagram, temp: &mut File, p: &str) -> io::Result<()> {
         let (size, block) = parameters(p)?;
-        space(temp, size)?;
+        // A separate tmpfs holds one pinned fastboot archive. The parent
+        // reserved at least 2 GiB of free RAM in addition to this allocation.
+        let ram=super::ram_stage(temp)?;
+        if ram{check(size==super::LENGTH)?;}else{space(temp,size)?;}
         let mut done = 0u64;
         let mut progress = 0;
         while done < size {
@@ -402,8 +405,8 @@ impl<R: Read, W: Write> Link<R, W> {
             }
             temp.write_all(&data)?;
             done += n;
-            if done >= progress {
-                space(temp, size - done)?;
+            if done >= progress || done == size {
+                if !ram {space(temp, size - done)?;}
                 ipc.send(&[b'%', (done * 100 / size) as u8])?;
                 progress = done + (16 << 20);
             }

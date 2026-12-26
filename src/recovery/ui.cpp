@@ -3,6 +3,7 @@
 #include "grafit_install.hpp"
 #include "grafit_light.hpp"
 #include "grafit_sizes.hpp"
+#include "grafit_fastboot.hpp"
 #include "i18n.hpp"
 #include "panel.hpp"
 #include "grafit_symbols.hpp"
@@ -351,6 +352,7 @@ struct UI {
         wipe();
         planReset();
     }
+    bool guest() const {return b && status(b,21)==1;}
     bool serialLive = false;
     void checkSerial() {
         if(serialLive && b && !status(b,19)) {
@@ -360,6 +362,14 @@ struct UI {
         dirty=true;
     }
     void leave() {
+        if(page==Sharing && request==96){
+            endSession();
+            usbTab=4;
+            zipVerified=false;
+            zipStatus.clear();
+            go(Usb);
+            return;
+        }
         showingAuth = false;
         if (netFd >= 0 && !jobRunning()) {
             if (page == WifiKey) wipe();
@@ -465,6 +475,10 @@ struct UI {
         }
     }
     void begin(int op, Page next) {
+        if (guest() && op!=Online && op!=Decrypt){
+            notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
+            return;
+        }
         if (netFd>=0 && op!=Online) {
             notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
             return;
@@ -521,7 +535,7 @@ struct UI {
         go(error ? Notice : Auth);
     }
     void wake(bool touch) {
-        if (login) {
+        if (login && !guest()) {
             touchPress = touch;
             if (touch && b)
                 action(b, 50, nullptr, nullptr);
@@ -603,6 +617,9 @@ struct UI {
                 go(qrBack);
             break;
         case Auth:
+            if(request==100){go(Usb);break;}
+            if(request==98 && netFd>=0){go(Network);break;}
+            [[fallthrough]];
         case Disk:
             showingAuth = false;
             leave();
@@ -628,6 +645,22 @@ struct UI {
         }
         if (page == EditName) {
             fileCommit();
+            return;
+        }
+        if(page==Auth && request==100){
+            if(!touchPress||!zipVerified||string_view(pass.data(),len)!="ERASE USERDATA"){
+                wipe();error=1;dirty=true;return;
+            }
+            error=action(b,100,nullptr,pass.data());
+            wipe();
+            if(error){notice(L("Kurulum engellendi. Oturum ve diski denetleyin.","Installation blocked. Check session and disk."),Usb);return;}
+            zipCheck(true);
+            return;
+        }
+        if(page==Auth && request==98 && guest()){
+            if(!touchPress || len<12 || len>128){error=1;dirty=true;return;}
+            netSend(19,{},true);
+            if(netFd>=0) go(Network);
             return;
         }
         if (page != Auth || !b || wait)
@@ -736,6 +769,12 @@ struct UI {
         }
         if (id >= CodeFirst && id < CodeFirst + 5) {
             showQR(id - CodeFirst, page);
+            return;
+        }
+        if (id==733 && page==Network && netTab==3 && touchPress && !netBusy && remoteInfo.empty()) {
+            if(guest()){request=98;error=0;go(Auth);return;}
+            netChoice=19;
+            go(NetConfirm);
             return;
         }
         if (id>=730 && id<=732 && page==Network && netTab==3 && !netBusy && touchPress && serialLive && sshPair.starts_with("SHA256:")) {
@@ -1067,7 +1106,7 @@ struct UI {
         S = u(21);
         theme();
         fill(p.pixels.begin(), p.pixels.end(), bg);
-        if (page == Sharing && !jobLocked && (request == 80 || request == 81))
+        if (page == Sharing && !jobLocked && (request == 80 || request == 81 || request==96))
             adbState = usbQuery(1);
         else
             adbState.clear();
@@ -1208,8 +1247,8 @@ static int run(UI &ui) {
     int mx = p.w / 2, my = p.h / 2;
     ui.preferences(false);
     ui.installation = grafit::installation(false);
-    if (ui.login)
-        ui.screenLock();
+    if (ui.guest()) ui.login=false;
+    if (ui.login) ui.screenLock();
     int oldY = -1;
     auto jobTick = Clock::now();
     auto tick = Clock::now(), refresh = tick;

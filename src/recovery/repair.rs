@@ -327,6 +327,13 @@ pub(super) fn finish(b: &mut Backend) {
             let _ = child.wait();
         }
     }
+    if b.guest_active {
+        b.guest_active=false;
+        b.network_owner=None;
+        b.network_active=false;
+        b.repair_active=false;
+        return;
+    }
     b.network_owner=None;
     b.network_active = false;
     b.repair_active = false;
@@ -504,4 +511,25 @@ pub(super) fn network_broker(dev: &str, user: &str) -> io::Result<()> {
         ensure(crate::run("/bin/modprobe", &[module]))?;
     }
     crate::ramnet::run(unsafe { UnixStream::from_raw_fd(0) }, user, dev)
+}
+
+pub(super) fn guest(b:&mut Backend)->i32 {
+    if !b.standalone() || !b.touched || b.sharing {return 9;}
+    b.logout();
+    let Ok((a,c))=UnixStream::pair() else{return 4};
+    let Ok(child)=Command::new("/init").env_clear().arg("--ram-network")
+        .stdin(Stdio::from(OwnedFd::from(c))).stdout(Stdio::null()).stderr(Stdio::null()).spawn() else{return 4};
+    b.offline_child=Some(child);
+    b.guest_active=true;
+    b.repair_active=true;
+    b.network_active=true;
+    b.network_owner=Some((1000,1000));
+    b.link=Some(fedora::Link(a));
+    b.sharing=true;
+    0
+}
+pub(super) fn guest_broker()->io::Result<()>{
+    ensure(local_allowed() && fs::read_link("/proc/1/exe")?==Path::new("/init") && std::env::current_exe()?==Path::new("/init"))?;
+    for module in fs::read_to_string("/network-modules")?.lines(){ensure(crate::run("/bin/modprobe",&[module]))?;}
+    crate::ramnet::standalone(unsafe{UnixStream::from_raw_fd(0)})
 }

@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.0.0
+Version:        3.1.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -13,7 +13,10 @@ BuildRequires:  cmake gcc-c++ ninja-build openssl-devel zlib-devel xz-devel libz
 BuildRequires:  bash coreutils diffutils findutils gawk grep jq sed tar xz
 BuildRequires:  rust gcc libdrm-devel freetype-devel libxcrypt-devel google-noto-sans-fonts
 # Tools bundled into the kernel-independent Recovery runtime archive.
+# Standalone networking uses stock Fedora tools in a private tmpfs root.
 BuildRequires:  binutils cpio cryptsetup e2fsprogs kmod openssl rsync util-linux zstd
+BuildRequires:  NetworkManager NetworkManager-wifi wpa_supplicant dbus-daemon iproute
+BuildRequires:  openssh openssh-server openssh-clients crypto-policies pam
 Requires:       google-noto-sans-fonts
 Requires:       /usr/bin/sha256sum
 Requires:       /usr/bin/jq /usr/bin/systemctl /usr/bin/rpm
@@ -64,9 +67,9 @@ recovery-out/install-test
 recovery-out/ui-test
 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.0.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.1.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
-for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules; do
+for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
 done
 if grep -q '^lib/modules/' runtime-out/files; then exit 1; fi
@@ -113,6 +116,10 @@ esac
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.1.0-1
+- Offer a touchscreen-approved five-minute Fedora password login and a switch to SSH key-only access
+- Add independent RAM networking, temporary SSH credentials and verified USB or ADB installation of the 24 December Stable fastboot ZIP.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.0.0-1
 - Run serial and networking in the background, add a Rust RAM shell and touchscreen SSH pairing
 

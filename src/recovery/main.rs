@@ -124,7 +124,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.0.0";
+const VERSION: &str = "3.1.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -310,6 +310,7 @@ struct Backend {
     media_requested: bool,
     fs_job: Option<(std::process::Child, std::thread::JoinHandle<bool>)>,
     network_active: bool,
+    guest_active:bool,
     provision_media: bool,
     provision_local: bool,
     repair_ready: bool,
@@ -335,6 +336,12 @@ struct Backend {
     slot: i32,
 }
 impl Backend {
+    fn standalone(&self)->bool{
+        self.users.is_empty() && !self.layout_frozen && self.encrypted.is_none() &&
+        self.detached.is_none() && !self.provision_media && !self.repair_active &&
+        self.session.is_none() && std::process::id()==1 && repair::local_allowed() &&
+        Path::new("/guest/usr/bin/uke-guest-shell").is_file()
+    }
     fn planner_authorized(&self) -> bool {
         self.provision_media
             && self.touched
@@ -628,6 +635,8 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             i32::from(b.serial.is_some())
         }
         20 => i32::from(b.network_active),
+        21=>i32::from(b.guest_active||b.standalone()),
+        22=>i32::from(!usb::qualified()),
         2 | 3 if b.device.is_some() => unsafe {
             let all = storage(0);
             let bytes = if i == 2 {
@@ -668,6 +677,29 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         recovery_log::note(&format!("Wi-Fi scan={result}"));
         return 0;
     }
+    if matches!(id,96|99|100|101){
+        if !b.touched||std::process::id()!=1||!repair::local_allowed()||b.serial.is_some()||
+            b.session.is_some()||b.sharing||b.provision_media||b.repair_active||b.file_rw||b.file_usb{return 9;}
+        if id==101{return if usb::clear_upload(b).is_ok(){0}else{4}}
+        if id!=100{return if usb::receive(b,id==96).is_ok(){0}else{4}}
+        if pass.is_null()||unsafe{CStr::from_ptr(pass)}.to_bytes()!=b"ERASE USERDATA"||b.encrypted.is_some()||!matches!(b.slot,1|2){return 9;}
+        // A malformed policy, missing clock or disabled login is never an
+        // account-free installation. Never unlock or mount encrypted storage.
+        let empty=b.standalone()&&(b.device.is_none()||
+            (auth::admins(Path::new(ROOT),None).is_some_and(|list|list.is_empty())&&
+             std::fs::read_to_string("/system/etc/passwd").is_ok_and(|s|s.lines().all(|l|l.split(':').nth(2).and_then(|x|x.parse::<u32>().ok()).is_some_and(|id|id<1000||id==65534)))));
+        if !empty && !b.authenticated(){return 9;}
+        b.logout();
+        if let Some(dev)=b.device.as_deref(){
+            if !repair::correct_root(dev)||unsafe{umount(c"/system".as_ptr())}!=0{return 4;}
+        }
+        b.layout_frozen=true;
+        b.device=None;b.users.clear();
+        recovery_log::note("Fastboot ZIP erase confirmation accepted locally");
+        return 0;
+    }
+    if id==97 && b.touched && b.standalone(){return repair::guest(b)}
+    if id==88 && b.touched && b.standalone(){return usb::background(b,1000,1000)}
     if id==88 && b.serial.is_none() && b.network_active && b.touched && b.sharing && b.session.is_none() {
         // A private network session already holds a fresh local administrator login.
         let Some((uid,gid))=b.network_owner else{return 9};
@@ -1129,6 +1161,7 @@ fn main() {
         }
     }
     let args: Vec<_> = std::env::args().collect();
+    if args.first().is_some_and(|s|matches!(s.rsplit('/').next(),Some("uke-guest-shell"|"-uke-guest-shell"))) {std::process::exit(i32::from(usb::tools::guest(&args[1..]).is_err()));}
     match args.get(1).map(String::as_str) {
         #[cfg(not(test))]
         Some("--installation") if args.len() == 2 => {
@@ -1141,6 +1174,9 @@ fn main() {
             if repair::offline_broker(&args[2]).is_err() {
                 std::process::exit(1);
             }
+        }
+        Some("--ram-network") if args.len()==2 && unsafe{getppid()}==1=>{
+            if repair::guest_broker().is_err(){std::process::exit(1)}
         }
         Some("--network-offline" | "--network-usb")
             if args.len() == 4 && unsafe { getppid() } == 1 =>

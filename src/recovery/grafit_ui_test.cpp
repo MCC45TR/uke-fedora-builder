@@ -3,7 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
-    bool touched = false, auth = false;
+    bool touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
     string a, c;
 };
@@ -24,9 +24,11 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==21)return b->guest;
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+    if(i==97){assert(b->guest && b->touched);return 0;}
     if (i == 95) { b->op=i; return 0; }
     if (i == 50)
         b->touched = true;
@@ -147,6 +149,41 @@ int main() {
         fprintf(stderr, "No target %d in %d\n", id, ui.page);
         abort();
     };
+    {
+        int pair[2];
+        assert(socketpair(AF_UNIX,SOCK_STREAM,0,pair)==0);
+        b.fd=pair[0];
+        b.guest=true;
+        click(ToolFirst+1);
+        click(735);
+        assert(ui.usbTab==4 && ui.page==Usb);
+        ui.draw();
+        click(737,false);
+        assert(ui.page==Usb);
+        click(Back);
+        click(ToolFirst+1);
+        click(OpenSsh);
+        assert(ui.page==Network && ui.netBusy==-1);
+        assert(write(pair[1],"\0",1)==1);
+        ui.netRead();
+        click(733);
+        assert(ui.page==Auth && ui.request==98);
+        ui.append("short");
+        click(Unlock);
+        assert(ui.error==1 && ui.netBusy==0);
+        ui.wipe();
+        ui.append("test-only-demo");
+        click(Unlock);
+        assert(ui.page==Network && ui.len==0 && ui.netBusy==19);
+        char frame[24];
+        assert(read(pair[1],frame,sizeof(frame))==17 && frame[0]==19);
+        assert(write(pair[1],"\1\7\0offline",10)==10);
+        ui.netRead();
+        ui.endSession();
+        close(pair[0]);close(pair[1]);
+        b.fd=-1;b.guest=false;
+        ui.go(Home);
+    }
     auto signin = [&] {
         assert(ui.page == Auth);
         ui.append("demo");
@@ -402,6 +439,34 @@ int main() {
     click(622);
     click(Stop);
     assert(!ui.serialLive && ui.netFd==server[0]);
+    click(OpenSsh);
+    click(733,false);
+    assert(ui.page==Network && !ui.netBusy);
+    click(733);
+    assert(ui.page==NetConfirm && ui.netChoice==19);
+    click(NetApply,false);
+    assert(!ui.netBusy);
+    click(NetApply);
+    auto sshReply=[&](int op,string data){
+        assert(ui.netBusy==op && read(server[1],message,3)==3 && message[0]==op);
+        string bytes{char(0),char(data.size()),char(0)};
+        bytes+=data;
+        assert(write(server[1],bytes.data(),bytes.size())==ssize_t(bytes.size()));
+        ui.netRead();
+        assert(!ui.netBusy);
+    };
+    sshReply(19,"1\tdemo\t192.0.2.1\t22\tSHA256:test");
+    assert(ui.remoteInfo.size()==5 && ui.remoteInfo[0]=="1");
+    click(NetSsh);
+    assert(ui.netChoice==6);
+    click(NetApply);
+    sshReply(6,"0\tdemo\t192.0.2.1\t22\tSHA256:test");
+    assert(ui.remoteInfo.size()==5 && ui.remoteInfo[0]=="0");
+    click(NetStop);
+    sshReply(7,"");
+    assert(ui.remoteInfo.empty());
+    click(Back);
+    click(ToolFirst+1);
     ui.netExample();
     click(OpenNetwork);
     assert(ui.page==Network && ui.netTab==0 && !ui.netBusy);

@@ -150,7 +150,7 @@ fn fingerprint() -> Result<String> {
         .ok_or_else(|| Error::other("Invalid SSH host key"))
 }
 
-fn options(user: &str, addr: &str, key: &str) -> Vec<String> {
+fn options(user: &str, addr: &str, key: &str, password: bool) -> Vec<String> {
     // Use the installed host key and crypto policy. Ignore any configured
     // Match blocks, alternative key sources and additional listen addresses.
     [
@@ -159,7 +159,7 @@ fn options(user: &str, addr: &str, key: &str) -> Vec<String> {
         "/usr/bin/timeout",
         "-k",
         "1",
-        "900",
+        if password { "300" } else { "900" },
         "/usr/sbin/sshd",
         "-D",
         "-e",
@@ -174,9 +174,11 @@ fn options(user: &str, addr: &str, key: &str) -> Vec<String> {
         &format!("-oAllowUsers={user}"),
         "-oPermitRootLogin=no",
         "-oUsePAM=yes",
-        "-oAuthenticationMethods=publickey",
+        if password {"-oAuthenticationMethods=publickey password"} else {"-oAuthenticationMethods=publickey"},
         "-oPubkeyAuthentication=yes",
-        "-oPasswordAuthentication=no",
+        if password {"-oPasswordAuthentication=yes"} else {"-oPasswordAuthentication=no"},
+        "-oPermitEmptyPasswords=no",
+        "-oMaxStartups=3:50:6",
         "-oKbdInteractiveAuthentication=no",
         &format!("-oAuthorizedKeysFile={key}"),
         "-oSubsystem=sftp internal-sftp",
@@ -251,20 +253,43 @@ impl Drop for Remote {
     }
 }
 
-pub fn start(user: &str, addr: &str) -> io::Result<Remote> {
+pub fn start(user: &str, addr: &str, password: bool, temporary:&str) -> io::Result<Remote> {
+    let guest=user.is_empty();
+    let user=if guest {
+        if !Path::new("/usr/bin/uke-guest-shell").is_file(){return Err(io::ErrorKind::PermissionDenied.into())}
+        if password {temporary_shadow(temporary)?;}
+        if !Path::new(HOST).try_exists()?{
+            run("/usr/bin/ssh-keygen",&["-q","-t","ed25519","-N","","-f",HOST])?;
+        }
+        "recovery"
+    }else{user};
     let passwd = fs::read_to_string("/etc/passwd")?;
     let (uid, home) = account(&passwd, user)?;
-    let key = if Path::new(pairing::VOLATILE).try_exists()? { pairing::VOLATILE } else { check_keys(uid, home)? };
+    let key = if Path::new(pairing::VOLATILE).try_exists()? {
+        pairing::VOLATILE
+    } else {
+        match check_keys(uid, home) {
+            Ok(key)=>key,
+            // Missing public keys are expected during initial enrollment.
+            Err(e) if password && e.kind()==io::ErrorKind::NotFound => "none",
+            Err(e)=>return Err(e)
+        }
+    };
     let device = wireless(addr)?;
     let public = fs::read_to_string(PUBLIC)?;
     let fingerprint = fingerprint()?;
     // Never adopt a pre-existing listener, even one using this host key.
     drop(TcpListener::bind((addr, 22))?);
+    let mut args=options(user,addr,key,password);
+    if guest {
+        args.retain(|v| !v.starts_with("-oSubsystem="));
+        args.push("-oPermitUserRC=no".into());
+    }
     let mut session = Remote {
-        child: guarded(&options(user, addr, key)).spawn()?,
+        child: guarded(&args).spawn()?,
         device,
         addr: addr.to_owned(),
-        details: format!("0\t{user}\t{addr}\t22\t{fingerprint}"),
+        details: format!("{}\t{user}\t{addr}\t22\t{fingerprint}",u8::from(password)),
     };
     for _ in 0..10 {
         std::thread::sleep(Duration::from_millis(100));
@@ -324,7 +349,7 @@ mod tests {
 
     #[test]
     fn restrict_new_listener_to_authenticated_session() {
-        let args = options("alice", "192.0.2.1", ".ssh/authorized_keys");
+        let args = options("alice", "192.0.2.1", ".ssh/authorized_keys",false);
         for rule in [
             "-oAllowUsers=alice",
             "-oListenAddress=192.0.2.1",
@@ -353,6 +378,18 @@ mod tests {
             1
         );
         assert!(!args.iter().any(|arg| arg.contains("sshd_config")));
+    }
+
+    #[test]
+    fn temporary_password_requires_local_opt_in(){
+        let args=options("alice","192.0.2.1","none",true);
+        for rule in ["300","-oAllowUsers=alice","-oAuthenticationMethods=publickey password",
+            "-oPermitRootLogin=no","-oPasswordAuthentication=yes","-oPermitEmptyPasswords=no",
+            "-oAuthorizedKeysFile=none","-oKbdInteractiveAuthentication=no","-oDisableForwarding=yes",
+            "-oMaxAuthTries=3","-oUsePAM=yes"]{
+            assert!(args.iter().any(|v|v==rule),"{rule}");
+        }
+        assert!(!args.iter().any(|v|v=="900"||v=="-oPasswordAuthentication=no"));
     }
 
     #[test]
@@ -405,7 +442,7 @@ mod tests {
         fs::set_permissions(&dedicated, fs::Permissions::from_mode(0o600)).unwrap();
         let key = check_keys(uid, home).unwrap();
         assert_eq!(key, ".ssh/uke_recovery_keys");
-        let opts = options("alice", "192.0.2.1", key);
+        let opts = options("alice", "192.0.2.1", key,false);
         assert!(opts.contains(&"-oAuthorizedKeysFile=.ssh/uke_recovery_keys".into()));
         assert!(opts.contains(&"-oSubsystem=sftp internal-sftp".into()));
         assert!(!opts.iter().any(|s| s.contains("authorized_keys")));
@@ -426,7 +463,7 @@ mod tests {
         use std::io::Read;
         use std::sync::mpsc::channel;
         for expire in [false, true] {
-            let mut args = options("alice", "192.0.2.1", ".ssh/authorized_keys");
+            let mut args = options("alice", "192.0.2.1", ".ssh/authorized_keys",false);
             args.truncate(args.iter().position(|s| s == "/usr/sbin/sshd").unwrap());
             if expire {
                 *args.last_mut().unwrap() = "1".to_owned();
@@ -463,4 +500,32 @@ mod tests {
             assert_eq!(rx.recv_timeout(Duration::from_secs(2)).unwrap(), 0);
         }
     }
+}
+
+// Called inside the disposable RAM root only. libxcrypt selects fresh entropy.
+fn temporary_shadow(pass:&str)->io::Result<()> {
+    use std::{ffi::{c_char,CStr,CString},os::unix::fs::OpenOptionsExt,io::Write};
+    #[link(name="crypt")]
+    unsafe extern "C"{
+        fn crypt_gensalt_rn(prefix:*const c_char,count:usize,salt:*const c_char,n:i32,out:*mut c_char,len:i32)->*mut c_char;
+        fn crypt_ra(pass:*const c_char,setting:*const c_char,data:*mut *mut std::ffi::c_void,size:*mut i32)->*mut c_char;
+        fn explicit_bzero(p:*mut std::ffi::c_void,n:usize);
+        fn free(p:*mut std::ffi::c_void);
+    }
+    if pass.chars().count()<12||pass.len()>128||pass.chars().any(char::is_control){return Err(io::ErrorKind::InvalidInput.into());}
+    let mut salt=[0i8;192];
+    let mut buf=std::ptr::null_mut();let mut size=0;
+    let mut key=CString::new(pass)?.into_bytes_with_nul();
+    let hash=unsafe{
+        let setting=crypt_gensalt_rn(c"$y$".as_ptr(),0,std::ptr::null(),0,salt.as_mut_ptr(),192);
+        let raw=if setting.is_null(){std::ptr::null_mut()}else{crypt_ra(key.as_ptr().cast(),setting,&mut buf,&mut size)};
+        explicit_bzero(key.as_mut_ptr().cast(),key.len());
+        let value=if raw.is_null(){Vec::new()}else{CStr::from_ptr(raw).to_bytes().to_owned()};
+        if !buf.is_null(){explicit_bzero(buf,size.max(0) as usize);free(buf)}
+        value
+    };
+    if !hash.starts_with(b"$y$"){return Err(Error::other("temporary password unavailable"))}
+    let mut f=fs::OpenOptions::new().create(true).write(true).truncate(true).mode(0o600).open("/etc/shadow")?;
+    writeln!(f,"recovery:{}:::::::",std::str::from_utf8(&hash).map_err(Error::other)?)?;
+    Ok(())
 }

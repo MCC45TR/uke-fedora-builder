@@ -193,7 +193,7 @@ void netRead() {
                 netMessage=data=="exists"?L("Anahtar mevcut. Oturumluk ekleyin.","Key exists. Use session only."):L("Anahtar eklenemedi.","Key installation failed.");
                 continue;
             }
-            if (op == 6 || op == 8)
+            if (op == 6 || op == 8 || op == 19)
                 remoteInfo.clear();
             netMessage =
                 data == "no-key" ? L("SSH açık anahtarı eksik.", "Missing SSH public key.")
@@ -206,8 +206,8 @@ void netRead() {
                 : data == "space" ? L("Pil veya boş alan yetersiz.", "Check charge and free space.")
                 : op == 3         ? L("Bağlanamadı. Parolayı kontrol edin.",
                                       "Connection failed. Check the password.")
-                : op == 6 || op == 8
-                    ? L("Wi-Fi ve SSH anahtarını kontrol edin.", "Check Wi-Fi and your SSH key.")
+                : op == 6 || op == 8 || op == 19
+                    ? L("SSH başlatılamadı. Wi-Fi ve anahtar izinlerini denetleyin.", "Check Wi-Fi and your SSH key.")
                 : op == 4 || op == 5 ? L("GitHub bağlantısı veya doğrulama başarısız.",
                                          "GitHub access or verification failed.")
                                      : L("İşlem tamamlanamadı.", "Operation failed.");
@@ -226,7 +226,7 @@ void netRead() {
         } else if (op == 5) {
             netMessage = L("SHA-256 doğrulandı", "SHA-256 verified");
             netLog = {data};
-        } else if (op == 6 || op == 8) {
+        } else if (op == 6 || op == 8 || op == 19) {
             remoteInfo = fields(data, '\t');
             if (remoteInfo.size() != 5)
                 remoteInfo.clear();
@@ -250,6 +250,10 @@ void netOpen(int tab) {
         (page != Home && page != Chroot && page != Backup && page != Health && page != Usb &&
          page != SectionMenu && page != Manager))
         return;
+    if(guest() && tab!=0 && tab!=3){
+        notice(L("Kurulum yok. Wi-Fi ve SSH geçici olarak kullanılabilir.","Without Fedora, Wi-Fi and SSH run in RAM."),Home);
+        return;
+    }
     if (netFd>=0) {
         if(netBusy && netBusy!=1 && netBusy!=2 && netBusy!=-1) return;
         netTab=tab;
@@ -269,6 +273,11 @@ void netOpen(int tab) {
     netTab = tab;
     if (b)
         action(b, 50, nullptr, nullptr);
+    if (guest()){
+        error=action(b,97,nullptr,nullptr);
+        if(error) {returnTo=Home;go(Notice);}else netStart();
+        return;
+    }
     begin(Online, Network);
 }
 void netStart() {
@@ -309,13 +318,14 @@ void netAction(int id) {
         go(Network);
         if (op == 5 && netSelected < int(assets.size()))
             netSend(op, assets[netSelected][0]);
-        else if (op == 6 || op == 11 || op == 12)
+        else if (op == 6 || op == 19 || op == 11 || op == 12)
             netSend(op);
         return;
     }
     if (page != Network)
         return;
     if (id >= NetTab && id < NetTab + 6) {
+        if(guest() && id!=NetTab && id!=NetTab+3)return;
         netTab = id - NetTab;
         section = array{1, 6, 5, 1, 2, 5}[netTab];
         netOffset = 0;
@@ -376,11 +386,12 @@ void netDraw() {
                                : netTab == 4 ? L("Yedekleme", "Backup") : netTab == 1 ? L("Sistem arşivleri", "System archives") : (netTab == 2 || netTab == 5) ? L("Onarım", "Repair") : L("Bağlantılar", "Connections"));
     int gap = u(10);
     if (page == NetConfirm) {
-        bool file = netChoice == 5, ssh = netChoice == 6, update = netChoice == 11;
+        bool password = netChoice == 19, file = netChoice == 5, ssh = netChoice == 6 || password, update = netChoice == 11;
         if (file && netSelected >= int(assets.size()))
             return;
         string title = file     ? L("Sistem arşivini indir", "Download system archive")
-                       : ssh    ? L("PC’den SSH erişimi", "SSH access from a PC")
+                       : password ? L("Parolayla SSH", "SSH with password")
+                       : ssh    ? L("Yalnızca SSH anahtarı", "SSH key only")
                        : update ? L("Fedora’yı güncelle", "Update Fedora")
                                 : L("Temel paketleri onar", "Repair core packages");
         card(band(2, 21), 0, title,
@@ -396,6 +407,10 @@ void netDraw() {
                                    L("SHA-256 doğrulanır. Kurulum yapılmaz.",
                                      "SHA-256 is checked. No installation.") +
                                    "\n/var/lib/uke-recovery/downloads/"
+                        : password ? L("Yalnızca güvendiğiniz Wi-Fi ağında açın. Seçili Fedora kullanıcısı 5 dakika boyunca parolayla veya kayıtlı anahtarla bağlanabilir. PC’de sunucu parmak izini doğrulayın.",
+                                       "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC.")
+                        : ssh && !remoteInfo.empty() ? L("Önce anahtarınızı ekleyin. Mevcut SSH bağlantıları kesilir ve parola girişi kapanır. Anahtar bulunamazsa SSH kapalı kalır.",
+                            "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available.")
                         : ssh ? L("Kayıtlı SSH anahtarınızla en fazla 15 dakika bağlanabilirsiniz. "
                                   "Kilitleyince veya ağı durdurunca erişim kapanır.",
                                   "Use a registered SSH key for up to 15 minutes. Locking or stopping "
@@ -417,7 +432,8 @@ void netDraw() {
         chip(band(82, 15).cell(0, 0, 2, 1, gap), Back, L("Vazgeç", "Cancel"));
         chip(band(82, 15).cell(1, 0, 2, 1, gap), NetApply,
              file  ? L("İndir", "Download")
-             : ssh ? L("SSH’ı aç", "Start SSH")
+             : password ? L("5 dk. aç", "Enable 5 min")
+             : ssh ? L("Anahtarla aç", "Use key only")
                    : L("Başlat", "Start"),
              true);
         return;
@@ -425,7 +441,7 @@ void netDraw() {
     string tabs[] = {"Wi-Fi", L("Kurulum", "Setup"), "DNF",
                      "SSH",   L("Yedek", "Backup"),  L("Onar", "Repair")};
     for (int i = 0; i < 6; ++i)
-        chip(band(0, 11).cell(i, 0, 6, 1, u(5)), netBusy ? 0 : NetTab + i, tabs[i],
+        chip(band(0, 11).cell(i, 0, 6, 1, u(5)), netBusy || (guest() && i!=0 && i!=3) ? 0 : NetTab + i, tabs[i],
              netTab == i || (i == 0 && netTab == 6));
     if (netTab == 1 && netBusy != 5 && netBusy != -1) {
         wizardDraw();
@@ -451,7 +467,7 @@ void netDraw() {
                       : netBusy == 5 ? (downloadSize && downloaded == downloadSize
                                             ? L("SHA-256 doğrulanıyor…", "Verifying SHA-256…")
                                             : L("Sistem indiriliyor…", "Downloading system…"))
-                      : netBusy <= 8 ? L("SSH denetleniyor…", "Checking SSH…")
+                      : netBusy <= 8 || (netBusy >= 17 && netBusy <= 19) ? L("SSH denetleniyor…", "Checking SSH…")
                                      : L("DNF işlemi sürüyor…", "DNF job running…");
         label(band(28, 14), task, 26, fg, 1);
         if (netBusy == 5) {
@@ -557,17 +573,22 @@ void netDraw() {
         Rect r=band(75,18);
         chip(r.cell(0,0,3,1,gap),730,L("Reddet","Reject"));
         chip(r.cell(1,0,3,1,gap),731,L("Bu oturum","Session only"),true);
-        chip(r.cell(2,0,3,1,gap),732,L("Kaydet","Save"));
+        if(!guest())chip(r.cell(2,0,3,1,gap),732,L("Kaydet","Save"));
     } else if (remoteInfo.size() == 5) {
         auto &a = remoteInfo;
-        summary = L("Geçici erişim   ·   En fazla 15 dk.", "Temporary access   ·   Up to 15 min");
+        const bool password = a[0]=="1";
+        summary = password ? L("Parola ve anahtar · 5 dk.", "Password and key · 5 min")
+                           : L("Yalnızca anahtar · 15 dk.", "Keys only · 15 min");
         card(band(24, 20), 0, "ssh -p " + a[3] + " " + a[1] + "@" + a[2],
              "TCP " + a[3] + "   ·   Ed25519", artwork::ssh, true);
         paragraphs(band(48, 27),
                    L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.") +
                        "\n" + a[4],
                    17, fg);
-        chip(band(82, 15).cell(0, 0, 2, 1, gap), NetRefresh, L("Denetle", "Check"));
+        if (password)
+            chip(band(82,15).cell(0,0,2,1,gap),NetSsh,L("Yalnızca anahtar","Keys only"));
+        else
+            chip(band(82, 15).cell(0, 0, 2, 1, gap), NetRefresh, L("Denetle", "Check"));
         chip(band(82, 15).cell(1, 0, 2, 1, gap), NetStop, L("SSH’ı kapat", "Stop SSH"), true);
     } else {
         if (summary.empty())
@@ -575,14 +596,16 @@ void netDraw() {
         card(band(26, 24), 0, L("PC’den bağlan", "Connect from PC"),
              L("Wi-Fi üzerinden SSH", "SSH over Wi-Fi"), artwork::ssh);
         paragraphs(band(55, 22),
-                   L("Anahtar eklemek için seri kabuktan ssh-key ve Ed25519 açık anahtarını gönderin. Parmak izini burada doğrulayın.",
-                     "Send ssh-key and an Ed25519 public key over serial. Confirm the fingerprint here."),
+                   guest()?L("Geçici recovery hesabına parola atayın. Dosyalar ve anahtarlar ağ durunca silinir.","Set a password for recovery. Files and keys disappear when networking stops."):
+                   L("Fedora parolanızla bağlanın veya seri kabuktan ssh-key ile Ed25519 açık anahtarı ekleyin.",
+                     "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."),
                    18, muted);
-        chip(band(82, 15), NetSsh, L("SSH bağlantısı", "SSH connection"), true);
+        chip(band(82,15).cell(0,0,2,1,gap),733,guest()?L("SSH parolası ata","Set SSH password"):L("Parola · 5 dk.","Password · 5 min"));
+        chip(band(82,15).cell(1,0,2,1,gap),NetSsh,L("Yalnızca anahtar","Keys only"),true);
     }
     if (netTab == 0)
         chip(band(12, 10).cell(1,0,3,1,u(6)),637,L("Ağı durdur","Stop network"));
-    if (netTab == 0)
+    if (netTab == 0 && !guest())
         chip(band(12, 10).cell(2, 0, 3, 1), 640, L("Gelişmiş", "Advanced"));
     label(netTab == 0 ? band(12, 10).cell(0, 0, 3, 1) : band(12, 10), summary, 17,
           netFailed ? red : mint, 1);

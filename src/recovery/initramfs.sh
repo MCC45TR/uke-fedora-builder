@@ -52,6 +52,8 @@ bundle(){
  done < <(readelf -d "root/$path"|awk '/NEEDED/{gsub(/[][]/,"",$5); print $5}')
 }
 bundle init "$app"
+test -x "$sdk/guest/usr/bin/uke-guest-shell"
+cp -a "$sdk/guest" root/guest
 bundle lib/ld-linux-aarch64.so.1 "$sdk/usr/lib/ld-linux-aarch64.so.1"
 for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd;do bundle bin/$cmd "$sdk/usr/bin/$cmd";done
 bundle bin/cryptsetup "${CRYPTSETUP_ARM64:-$sdk/usr/bin/cryptsetup}"
@@ -120,6 +122,7 @@ libcomposite
 usb_f_fs
 usb_f_mass_storage
 usb_f_acm
+uas
 vfat
 exfat
 MODULES

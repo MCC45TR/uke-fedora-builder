@@ -55,6 +55,46 @@ fn check(q: bool) -> io::Result<()> {
         Err(denied())
     }
 }
+const RAM:&str="/run/uke-upload";
+const PAYLOAD:&str="/run/uke-upload/payload.zip";
+const LENGTH:u64=2293004063;
+fn available()->u64{
+    crate::read("/proc/meminfo").lines().find_map(|s|s.strip_prefix("MemAvailable:")?.split_whitespace().next()?.parse::<u64>().ok()).unwrap_or(0)*1024
+}
+fn ram_dir()->io::Result<()>{
+    check(available()>=LENGTH+(2<<30))?;
+    if !Path::new(RAM).exists(){fs::DirBuilder::new().mode(0o700).create(RAM)?;}
+    if !crate::read("/proc/self/mountinfo").lines().any(|s|s.split_whitespace().nth(4)==Some(RAM)&&s.contains(" - tmpfs ")){
+        check(mount_fs("tmpfs",RAM,"tmpfs",14,"mode=0700,size=2300m,nr_inodes=16"))?;
+    }
+    check(!Path::new(PAYLOAD).try_exists()?)
+}
+pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
+    check(local_transport()&&b.touched && b.serial.is_none() && b.session.is_none() && !b.sharing && !b.provision_media && !b.layout_frozen && !b.file_usb)?;
+    ram_dir()?;
+    if adb {
+        b.session=Some(Session::start("",96,"1000:1000",true)?);
+        return Ok(())
+    }
+    let dev=crate::reset::media().ok_or_else(denied)?;
+    check(crate::repair::external_device(&dev))?;
+    check(["exfat","vfat","ext4"].iter().any(|f|mount_fs(&dev,"/usb",f,15,if *f=="ext4"{"noload"}else{""})))?;
+    let result=(||{
+        let mut files=fs::read_dir("/usb")?.filter_map(Result::ok).filter(|e|e.file_type().is_ok_and(|f|f.is_file())&&e.file_name().as_encoded_bytes().ends_with(b".zip") && e.metadata().is_ok_and(|m|m.len()==LENGTH));
+        let path=files.next().ok_or_else(denied)?.path();
+        check(files.next().is_none())?;
+        let mut source=File::options().read(true).custom_flags(0x20000).open(path)?.take(LENGTH);
+        let mut target=temporary(Path::new(RAM))?;
+        check(io::copy(&mut source,&mut target)?==LENGTH)?;
+        publish(&target,&File::open(RAM)?,"payload.zip")
+    })();
+    check(unsafe{umount(c"/usb".as_ptr())}==0)?;
+    result
+}
+pub fn clear_upload(b:&Backend)->io::Result<()>{
+    check(local_transport()&&b.touched&&b.session.is_none())?;
+    fs::remove_file(PAYLOAD)
+}
 fn space(f: &File, needed: u64) -> io::Result<()> {
     unsafe extern "C" {
         fn fstatvfs(fd: i32, buf: *mut u64) -> i32;
@@ -160,7 +200,7 @@ fn remember(uid: u32, k: &adb::Key) -> io::Result<()> {
 pub fn background(b:&mut Backend,uid:u32,gid:u32)->i32 {
     if !b.touched || b.session.is_some() || b.serial.is_some() || b.layout_frozen
         || b.provision_media || !(1000..65534).contains(&uid) || gid==0 {return 9;}
-    let Some(dev)=b.device.as_deref() else{return 4};
+    let dev=b.device.as_deref().unwrap_or("");
     match Session::start(dev,82,&format!("{uid}:{gid}"),true) {
         Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 configured");0}
         Err(e)=>{crate::recovery_log::note(&format!("USB mode=82 failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
@@ -266,7 +306,10 @@ impl Channel {
                     } else {
                         ("sideload.zip.asc", 65536)
                     };
-                    let dir = Path::new(DATA).join("downloads");
+                    let (dir,name)=if self.uid==0{
+                        check(self.sideload&&len==LENGTH)?;
+                        (Path::new(RAM).to_owned(),"payload.zip")
+                    }else{(Path::new(DATA).join("downloads"),name)};
                     if (1..=max).contains(&len) && publish(&stage, &File::open(dir)?, name).is_ok()
                     {
                         self.status = "staged".into();
@@ -290,6 +333,7 @@ impl Channel {
         let k = self.pending.as_ref().ok_or_else(denied)?;
         check(expected.len() == 64 && adb::fingerprint(k) == expected)?;
         if op == 3 {
+            check(self.uid!=0)?;
             remember(self.uid, k)?
         }
         self.ipc.send(if op == 4 { b"N" } else { b"Y" })?;
@@ -307,13 +351,13 @@ pub struct Session {
 }
 impl Session {
     fn start(device: &str, id: i32, name: &str, approved: bool) -> io::Result<Self> {
-        let trusted = if matches!(id, 80 | 82) {approved && local_transport()} else {qualified()};
+        let trusted = if matches!(id, 80 | 82 | 96) {approved && local_transport()} else {qualified()};
         check(
             trusted
-                && super::partition().as_deref() == Some(device)
-                && matches!(id, 12 | 13 | 59 | 80..=84),
+                && (matches!(id,82|96) || super::partition().as_deref() == Some(device))
+                && matches!(id, 12 | 13 | 59 | 80..=84 | 96),
         )?;
-        check(id==82 ||
+        check(matches!(id,82|96) ||
             fs::read_to_string("/proc/self/mountinfo")?
                 .lines()
                 .all(|line| line.split_whitespace().nth(4) != Some("/system")),
@@ -349,10 +393,13 @@ impl Session {
         } else {
             if id != 82 {
                 let ro = matches!(id, 12 | 83);
-                check(crate::volume::mount(device, if ro { 15 } else { 14 }))?;
-                session.mounted = true;
-                let account = fedora::account_at(name, Path::new(ROOT))?;
-                let adb = matches!(id, 80 | 81);
+                let ram=id==96;
+                let uid=if ram {0} else {
+                    check(crate::volume::mount(device, if ro { 15 } else { 14 }))?;
+                    session.mounted=true;
+                    fedora::account_at(name,Path::new(ROOT))?.uid
+                };
+                let adb=matches!(id,80|81|96);
                 let function = if adb { "adb" } else { "mtp" };
                 let dir = if adb { "/dev/adb" } else { "/dev/mtp" };
                 let f = g.join(format!("functions/ffs.{function}"));
@@ -364,16 +411,15 @@ impl Session {
                 let mut cmd = Command::new("/init");
                 cmd.env_clear();
                 if adb {
-                    let sideload = id == 81;
-                    vault(true)?;
-                    let folder = Path::new(DATA).join("downloads");
+                    let sideload = id == 81||ram;
+                    let folder=if ram{Path::new(RAM).to_owned()}else{vault(true)?;Path::new(DATA).join("downloads")};
                     private(&folder, true)?;
                     let stage = temporary(&folder)?;
                     let (ipc, child) = UnixDatagram::pair()?;
                     ipc.set_nonblocking(true)?;
                     cmd.args([
                         "--usb-worker",
-                        if sideload { "sideload" } else { "adb" },
+                        if ram{"ram-sideload"} else if sideload { "sideload" } else { "adb" },
                         name,
                     ])
                     .stdin(Stdio::from(OwnedFd::from(child)))
@@ -381,7 +427,7 @@ impl Session {
                     session.channel = Some(Channel {
                         serial: false, pair:None,
                         ipc,
-                        uid: account.uid,
+                        uid,
                         pending: None,
                         status: "waiting".into(),
                         stage: Some(stage),
@@ -478,7 +524,7 @@ impl Drop for Session {
 }
 
 #[path="shell.rs"]
-mod tools;
+pub(crate) mod tools;
 
 fn workspace(user:&str)->io::Result<fedora::Identity>{
     let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
@@ -549,14 +595,14 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
     let mut credentials = [0; 3]; // struct ucred (pid, uid, gid)
     let mut len = 12;
     check(
-        (qualified() || (matches!(mode, "adb" | "serial") && local_transport()))
+        (qualified() || (matches!(mode, "adb" | "serial" | "ram-sideload") && local_transport()))
             && unsafe { super::getppid() } == 1
             && unsafe { getsockopt(0, 1, 17, credentials.as_mut_ptr(), &mut len) } == 0
             && len == 12
             && credentials[..2] == [1, 0]
-            && matches!(mode, "adb" | "sideload" | "serial" | "composite"),
+            && matches!(mode, "adb" | "sideload" | "serial" | "composite" | "ram-sideload"),
     )?;
-    let id = if mode=="serial" {workspace(user)?} else {fedora::account_at(user, Path::new(ROOT))?};
+    let id = if matches!(mode,"serial"|"ram-sideload") {workspace(user)?} else {fedora::account_at(user, Path::new(ROOT))?};
     if matches!(mode,"serial"|"composite") {
         let peer = unsafe { UnixDatagram::from_raw_fd(0) };
         peer.set_read_timeout(Some(Duration::from_secs(4)))?;
@@ -595,7 +641,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
             }
         }
     }
-    let keys = keyring(id.uid)?.into_iter().map(|(_, k)| k).collect();
+    let keys = if mode=="ram-sideload" {vec![]}else{keyring(id.uid)?.into_iter().map(|(_, k)| k).collect()};
     let mut ep = File::options()
         .read(true)
         .write(true)
@@ -629,7 +675,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
         }
         std::process::exit(1)
     });
-    adb::run(input, output, ipc, keys, mode == "sideload", stage, root)
+    adb::run(input, output, ipc, keys, matches!(mode,"sideload"|"ram-sideload"), stage, root)
 }
 
 fn properties() -> String {
@@ -930,4 +976,10 @@ impl Drop for Receiver {
         let _ = fs::remove_dir(g.join("strings/0x409"));
         let _ = fs::remove_dir(g);
     }
+}
+fn ram_stage(f:&File)->io::Result<bool>{
+    unsafe extern "C"{fn fstatfs(fd:i32,buf:*mut u64)->i32;}
+    let mut st=[0u64;32];
+    check(unsafe{fstatfs(f.as_raw_fd(),st.as_mut_ptr())}==0)?;
+    Ok(st[0]==0x01021994)
 }

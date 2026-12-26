@@ -44,7 +44,7 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
         17 | 18 if remote::pairing::fingerprint(v).is_some()=>Ok(v),
         20..=39 if b.len() <= 480 => Ok(v),
         40..=59 | 65..=69 if b.len() <= 512 => Ok(v),
-        1 | 2 | 4 | 6..=16 if v.is_empty() => Ok(v),
+        1 | 2 | 4 | 6..=16 | 19 if v.is_empty() => Ok(v),
         _ => Err(invalid()),
     }
 }
@@ -67,7 +67,14 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
             .get_mut(..u16::from_le_bytes([lo, hi]) as usize)
             .ok_or_else(invalid)?;
         socket.read_exact(b)?;
-        let arg = decode(op, b)?;
+        let guest=user.is_empty();
+        if guest && !matches!(op,1..=3|6..=8|17|19) {
+            reply(&mut socket,1,"denied")?;
+            continue
+        }
+        let arg=if guest && op==19 {
+            std::str::from_utf8(b).map_err(|_|invalid())?
+        }else{decode(op,b)?};
         let value = (|| -> io::Result<String> {
             match op {
                 1 => wifi::scan(false),
@@ -75,16 +82,18 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                 2 => wifi::scan(true),
                 3 => {
                     ssh = None;
-                    wifi::connect(&arg[1..18], &arg[18..], arg.starts_with('1'))?;
+                    wifi::connect(&arg[1..18], &arg[18..], !guest && arg.starts_with('1'))?;
                     wifi::scan(false)
                 }
                 4 => images::catalog(),
                 5 => images::download(arg, |done, total| {
                     reply(&mut socket, 2, &format!("{done} {total}"))
                 }),
-                6 | 8 => {
-                    if op == 6 && ssh.is_none() {
-                        ssh = Some(remote::start(user, &wifi::address()?)?);
+                6 | 8 | 19 => {
+                    if op != 8 {
+                        // A policy change terminates children of the old listener first.
+                        drop(ssh.take());
+                        ssh = Some(remote::start(user, &wifi::address()?, op==19,arg)?);
                     }
                     let result = ssh.as_mut().ok_or_else(invalid)?.info();
                     if result.is_err() {
@@ -105,7 +114,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     ssh = None;
                     crate::care::request(op)
                 }
-                17 | 18 => {ssh=None;remote::pairing::install(user,arg,op==18)}
+                17 | 18 => {ssh=None;remote::pairing::install(if guest{"recovery"}else{user},arg,op==18)}
                 20..=39 => {
                     ssh = None;
                     images::request(op, arg)
@@ -183,6 +192,7 @@ mod tests {
     fn fixed_protocol() {
         assert!(decode(3, b"1AB:cd:ef:09:18:ff secret ").is_ok());
         assert!(decode(5, b"42").is_ok());
+        assert!(decode(19, b"").is_ok());
         assert!(decode(20, b"").is_ok() && decode(40, b"").is_ok());
         assert!(decode(20, &[b'1'; 481]).is_err());
         for (op, v) in [
@@ -192,7 +202,7 @@ mod tests {
             (5, "-1"),
             (5, "http://test"),
             (11, "--no-gpgchecks"),
-            (19, ""),
+            (19, "password"),
             (20, "a\nb"),
             (65, "bad\tkey"),
         ] {

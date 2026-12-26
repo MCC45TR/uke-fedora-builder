@@ -497,3 +497,32 @@ mod tests {
         assert!(BUS.contains("<auth>EXTERNAL</auth>"));
     }
 }
+
+// Build an empty installation in a private namespace. Never mount a tablet
+// partition for a guest, even when a broken or locked installation exists.
+pub fn standalone(socket:UnixStream)->io::Result<()> {
+    check(unsafe{unshare(0x20000)})?;
+    mount("","/","",0x40000|0x4000,"")?;
+    mount("tmpfs",ROOT,"tmpfs",SAFE,"mode=0755,size=16m")?;
+    for d in ["usr","home/recovery","etc/ssh","etc/pam.d","etc/NetworkManager/system-connections","etc/crypto-policies/back-ends","dev","sys","proc","tmp","run","var/lib/NetworkManager","var/log","var/empty/sshd"]{
+        fs::create_dir_all(Path::new(ROOT).join(d))?;
+    }
+    mount("/guest/usr","/system/usr","",BIND,"")?;
+    mount("","/system/usr","",BIND|32|2|4|1,"")?;
+    for d in ["bin","lib64","lib"]{symlink(format!("usr/{d}"),Path::new(ROOT).join(d))?;}
+    symlink("usr/bin","/system/sbin")?;
+    symlink("../run","/system/var/run")?;
+    symlink("../run/NetworkManager/resolv.conf","/system/etc/resolv.conf")?;
+    mount("tmpfs","/system/home/recovery","tmpfs",SAFE,"mode=0700,size=32m,nr_inodes=2048,uid=1000,gid=1000")?;
+    fs::copy("/guest/usr/share/recovery-sshd.conf","/system/etc/crypto-policies/back-ends/opensshserver.config")?;
+    let id=fs::read_to_string("/proc/sys/kernel/random/uuid")?.replace('-', "");
+    fs::write("/system/etc/machine-id",id)?;
+    fs::write("/system/etc/passwd","root:x:0:0::/root:/bin/false\ndbus:x:81:81::/:/bin/false\nsshd:x:74:74::/usr/share/empty.sshd:/bin/false\nrecovery:x:1000:1000::/home/recovery:/usr/bin/uke-guest-shell\n")?;
+    fs::write("/system/etc/group","root:x:0:\ndbus:x:81:\nsshd:x:74:\nrecovery:x:1000:\n")?;
+    fs::write("/system/etc/nsswitch.conf","passwd: files\ngroup: files\nshadow: files\nhosts: files dns\n")?;
+    fs::write("/system/etc/hosts","127.0.0.1 localhost\n")?;
+    fs::write("/system/etc/shells","/usr/bin/uke-guest-shell\n")?;
+    fs::write("/system/etc/pam.d/sshd","auth required pam_unix.so\naccount required pam_unix.so\nsession required pam_unix.so\npassword required pam_deny.so\n")?;
+    // Empty login is an internal sentinel and cannot be a Fedora username.
+    supervise(socket,"")
+}

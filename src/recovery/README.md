@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.0.0
+# Uke Linux Recovery 3.1.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -115,7 +115,7 @@ Use SSH for installed Fedora files, scripts, expansions and external programs.
     ps && free
 
 ADB and MTP + Serial keep their account-home inspection commands.
-Disk, sideload and composite profiles require release acceptance.
+Disk, account-backed sideload and composite profiles require release acceptance.
 
 Approve the ADB computer fingerprint on the tablet. Choose once or remember
 for this account. Use **Trusted computers** to forget a PC or clear a received pair.
@@ -123,6 +123,29 @@ ADB supports file transfer under /sdcard with overwrite protection. To send
 an image, use ADB to push its detached signature to /sideload.zip.asc,
 switch to sideload and run `adb sideload image.zip`. Review the resulting
 archive in **Setup → Local ZIP**. Sideload itself only receives the file.
+
+### Clean installation from a fastboot ZIP
+
+**A clean install erases user data and replaces super, userdata and the active
+dtbo and boot partitions.** Back up personal files and verify that an independent
+recovery path works first. The other boot slot shares the erased filesystem.
+This release recognizes the original 24 December Stable Rawhide KDE Plasma
+Bash ext4 single-boot archive (241226-2139). Its trusted SHA-256 is
+`bcf6b73e32db3ec831e4def995f527a871c6861005cb35a96d3b5540a9edecd3`.
+
+1. Stop network and USB sharing. Open **Connections → Fastboot ZIP**.
+2. Place a single matching .zip at the root of an ext4, FAT32 or exFAT USB
+   partition and select Read USB drive, or choose ADB sideload and run
+   `adb sideload fedora-rawhide-kde-plasma-bash-ext4-singb-241226-2139.zip`.
+   Compare the ADB fingerprint and approve once. Stop sharing after transfer.
+3. Verify ZIP. Recovery checks the entire file in RAM, decompresses the four
+   pinned members and verifies their hashes. Scripts inside the ZIP never run.
+   Discard the RAM copy to leave the installation unchanged.
+4. To proceed, acknowledge your backup, authenticate where applicable and
+   type the exact erase phrase shown on the tablet. Installation requires
+   an unlocked Uke, stock GPT geometry, idle Android OTA state, adequate
+   charge and exclusive access. Each write is synced and read back.
+   Keep power connected. Only reboot into Fedora after all four checks pass.
 
 Connect a single ext4 or exFAT USB partition before opening
 **USB → Connection → USB tools** or **USB setup**. The mount is private
@@ -235,7 +258,13 @@ touchscreen. The UI stays in RAM. Recovery loads the signed wireless
 driver stack and runs D-Bus, wpa_supplicant and NetworkManager in a private
 view of the installed Fedora root. This requires a supported writable Fedora
 installation with working tools, account files, CA certificates and clock.
-A missing or damaged installation can prevent network operations.
+If no usable administrator or installation is found, Recovery can instead
+start Wi-Fi and a temporary SSH account in an isolated RAM root. The menus
+skip Fedora login in this mode. Disk repair and installed-user operations
+remain unavailable. On the SSH page set a temporary password of at least 12
+characters and connect as recovery. This host has a new key on each network
+session. Compare the full fingerprint before trusting it. The account gets
+the limited Rust shell, without SFTP or access to installed user data.
 The worker uses its own /run and DNS configuration and exits with the session.
 No display manager or regular Fedora service manager starts.
 
@@ -274,9 +303,11 @@ No display manager or regular Fedora service manager starts.
   preen mode. Keep a current backup before repairing a filesystem.
 - **SSH** shows the connection command and Ed25519 host fingerprint.
   Use a trusted Wi-Fi network and compare the fingerprint on the PC.
-  The temporary listener accepts a registered public key for the selected
-  user on the current Wi-Fi IPv4 address. Stopping networking, locking, changing
-  networks or reaching the 15-minute limit ends temporary access.
+  Select Password for five minutes to allow the selected Fedora user
+  to log in with a password or registered key. Keys only allows 15 minutes
+  of access on the current Wi-Fi IPv4 address. Switching closes existing
+  connections first. Without a usable key the listener stays off. Locking
+  or stopping networking ends temporary access.
   On the Linux PC run `./uke-recovery-pair create` once, then
   `./uke-recovery-pair send` with standalone serial active. To use a preexisting
   Ed25519 public key specify its .pub file after send. Only the public key
@@ -287,7 +318,7 @@ No display manager or regular Fedora service manager starts.
   Session keys take priority until networking stops. To revoke a saved key,
   edit the dedicated file in Fedora.
   Without a session key, Recovery uses the dedicated file if present or
-  ~/.ssh/authorized_keys. No password, root login or forwarding is enabled.
+  ~/.ssh/authorized_keys. Root login and forwarding stay disabled.
   Use sftp or scp for file transfers with the same login.
 
 Run `uke-recovery-info --help` in the SSH shell for the available groups.
