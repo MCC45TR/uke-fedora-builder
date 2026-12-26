@@ -2,6 +2,7 @@
 // Offline PC fixture. No physical device or real account can enter this worker.
 use std::{ffi::CString, os::unix::net::UnixStream, path::Path};
 const ROOT: &str = "/system";
+mod rescue { pub fn worker(_: u8) -> std::io::Result<String> { Err(std::io::ErrorKind::PermissionDenied.into()) } }
 fn partition() -> Option<String> {
     None
 }
@@ -45,10 +46,7 @@ mod repair {
     }
 }
 mod fedora {
-    pub struct Identity {
-        pub uid: u32,
-        pub gid: u32,
-    }
+    pub struct Identity;
     pub fn account_at(_: &str, _: &std::path::Path) -> std::io::Result<Identity> {
         Err(std::io::ErrorKind::PermissionDenied.into())
     }
@@ -63,8 +61,13 @@ pub mod maintenance;
 pub mod network;
 #[path = "../remote.rs"]
 pub mod remote;
-#[path = "../vault.rs"]
-pub mod vault;
+// The diskless fixture deliberately denies every account. Keep the vault at
+// that boundary too so this network-only binary never links a file writer.
+mod vault {
+    pub fn request(_: u8, _: &str, _: &str) -> std::io::Result<String> {
+        Err(std::io::ErrorKind::PermissionDenied.into())
+    }
+}
 #[path = "../volume.rs"]
 pub mod volume;
 #[path = "../wifi.rs"]
@@ -95,7 +98,7 @@ fn main() {
         let mut ack = [1];
         b.read_exact(&mut ack).unwrap();
         assert_eq!(ack, [0]);
-        for op in [70u8, 1, 2, 6, 10, 9, 11, 12, 71, 70, 71] {
+        for op in [70u8, 1, 2, 6, 10, 9, 11, 12, 53, 71, 70, 71] {
             b.write_all(&[op, 0, 0]).unwrap();
             let mut header = [0; 3];
             b.read_exact(&mut header).unwrap();
@@ -111,6 +114,10 @@ fn main() {
                     .take(82)
                     .collect::<String>()
             );
+            if op == 53 {
+                assert_eq!(header[0], 1);
+                assert_eq!(msg, b"denied");
+            }
             if op == 2 {
                 assert_eq!(header[0], 1);
                 assert_eq!(msg, b"no-radio");

@@ -353,6 +353,14 @@ void legacyDraw() {
     }
     if (page == Confirm) {
         heading(t("Confirm"));
+        if(request==ToolReview){
+            label(band(1,12), L("Depolama veya sistem değişikliği", "Storage or system change"),20,red,1);
+            paragraphs(band(14,31),reviewText,19,fg);
+            label(band(45,10),L("Veri kaybı riski. Hedefi denetleyin.","Risk of data loss. Check the target."),17,red,1);
+            chip(band(59,13),Accept,L("Cihazda onayla","Confirm on device"),true);
+            chip(band(76,13),Back,L("Vazgeç","Cancel"));
+            return;
+        }
         string_view msg =
             request == KeepFiles    ? t("Reinstall Fedora and retain accounts and /home?")
             : request == KeepSystem ? t("Delete accounts, personal data and added apps?")
@@ -370,7 +378,7 @@ void legacyDraw() {
         auto r = band(1, 74);
         int side = min(r.w, r.h);
         p.picture(8, {r.x + (r.w - side) / 2, r.y, side, side});
-        label(band(79, 14), "Uke Recovery    3.6.0", 24, fg, 1);
+        label(band(79, 14), "Uke Recovery    3.7.0", 24, fg, 1);
         return;
     }
     heading("Uke Recovery");

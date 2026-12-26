@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Runs only in the authenticated Fedora mount namespace. No user-supplied
 // command, device, filesystem path, or passphrase is passed to a shell.
+#[path = "vault_read.rs"]
+mod vault_read;
 use crate::fedora::{account_at, Identity};
 use std::{
     ffi::{c_char, c_void, CStr, CString},
@@ -352,13 +354,7 @@ fn copy_ciphertext(mut input: impl Read, mut output: &File, mut limit: u64) -> i
     ensure(check.status.success())?;
     Ok(hash_line(std::str::from_utf8(&check.stdout).map_err(|_| invalid())?)?.to_owned())
 }
-fn encrypt(
-    tar: &mut Command,
-    key: &str,
-    output: &File,
-    home: &Path,
-    limit: u64,
-) -> io::Result<String> {
+fn gpg_pipe(key: &str, home: &Path) -> io::Result<(Command, io::PipeReader)> {
     let (rx, mut tx) = io::pipe()?;
     tx.write_all(key.as_bytes())?;
     tx.write_all(b"\n")?;
@@ -378,17 +374,7 @@ fn encrypt(
             "loopback",
             "--passphrase-fd",
         ])
-        .arg(fd.to_string())
-        .args([
-            "--cipher-algo",
-            "AES256",
-            "--compress-algo",
-            "none",
-            "--output",
-            "-",
-            "--symmetric",
-        ])
-        .stdout(Stdio::piped());
+        .arg(fd.to_string());
     unsafe {
         gpg.pre_exec(move || {
             unsafe extern "C" {
@@ -400,6 +386,26 @@ fn encrypt(
             Ok(())
         });
     }
+    Ok((gpg, rx))
+}
+fn encrypt(
+    tar: &mut Command,
+    key: &str,
+    output: &File,
+    home: &Path,
+    limit: u64,
+) -> io::Result<String> {
+    let (mut gpg, rx) = gpg_pipe(key, home)?;
+    gpg.args([
+        "--cipher-algo",
+        "AES256",
+        "--compress-algo",
+        "none",
+        "--output",
+        "-",
+        "--symmetric",
+    ])
+    .stdout(Stdio::piped());
     let mut src = tar.stdout(Stdio::piped()).spawn()?;
     let result = gpg.stdin(src.stdout.take().unwrap()).spawn();
     drop(gpg);
@@ -665,6 +671,14 @@ impl Drop for Reader {
     }
 }
 fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
+    scan(file.as_raw_fd(), dest, limit, None)
+}
+fn scan(
+    fd: i32,
+    dest: Option<&Path>,
+    limit: u64,
+    mut vault: Option<&mut vault_read::Inventory>,
+) -> io::Result<String> {
     unsafe {
         let handle = dlopen(c"/usr/lib64/libarchive.so.13".as_ptr(), 2);
         ensure(!handle.is_null())?;
@@ -682,15 +696,19 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
         let r = sym!("archive_read_new", unsafe extern "C" fn() -> Ptr)();
         ensure(!r.is_null())?;
         let _guard = Reader(r, release);
-        for enable in [
-            sym!("archive_read_support_filter_gzip", Init),
-            sym!("archive_read_support_filter_xz", Init),
-            sym!("archive_read_support_filter_zstd", Init),
-            sym!("archive_read_support_format_zip", Init),
-            sym!("archive_read_support_format_tar", Init),
-            sym!("archive_read_support_format_7zip", Init),
-        ] {
-            ensure(enable(r) == 0)?;
+        if vault.is_some() {
+            ensure(sym!("archive_read_support_format_tar", Init)(r) == 0)?;
+        } else {
+            for enable in [
+                sym!("archive_read_support_filter_gzip", Init),
+                sym!("archive_read_support_filter_xz", Init),
+                sym!("archive_read_support_filter_zstd", Init),
+                sym!("archive_read_support_format_zip", Init),
+                sym!("archive_read_support_format_tar", Init),
+                sym!("archive_read_support_format_7zip", Init),
+            ] {
+                ensure(enable(r) == 0)?;
+            }
         }
         let open = sym!(
             "archive_read_open_fd",
@@ -709,7 +727,7 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
             "archive_read_data",
             unsafe extern "C" fn(Ptr, *mut c_void, usize) -> isize
         );
-        ensure(open(r, file.as_raw_fd(), 65536) == 0)?;
+        ensure(open(r, fd, 65536) == 0)?;
         let mut e = std::ptr::null_mut();
         let mut count = 0;
         let mut total = 0u64;
@@ -721,8 +739,21 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
                 break;
             }
             count += 1;
-            ensure(rc == 0 && !e.is_null() && count <= 10000)?;
+            ensure(
+                rc == 0 && !e.is_null() && count <= if vault.is_some() { 1_000_000 } else { 10000 },
+            )?;
             let raw = name(e);
+            if let Some(ref mut inv) = vault {
+                ensure(!raw.is_null())?;
+                if kind(e) == 0o100000 && symlink(e).is_null() && hardlink(e).is_null() {
+                    if let Ok(path) = CStr::from_ptr(raw).to_str() {
+                        inv.visit(path, size(e), |buf| {
+                            read(r, buf.as_mut_ptr().cast(), buf.len())
+                        })?;
+                    }
+                }
+                continue;
+            }
             ensure(!raw.is_null() && symlink(e).is_null() && hardlink(e).is_null())?;
             let path = entry(CStr::from_ptr(raw).to_str().map_err(|_| invalid())?)?;
             let folder = kind(e) == 0o040000;
@@ -884,6 +915,7 @@ pub fn request(op: u8, arg: &str, user: &str) -> io::Result<String> {
         }
         50 | 51 if arg.is_empty() => snapshots(op, arg),
         52 if key_id(arg) => snapshots(op, arg),
+        53..=59 => vault_read::request(op, arg, user, &who),
         _ => Err(invalid()),
     }
 }

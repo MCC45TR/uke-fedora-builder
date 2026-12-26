@@ -288,6 +288,12 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        colorTest=-1;
+        if(!reviewCommand.empty()){
+            reviewCommand.clear();
+            reviewText.clear();
+            lastServiceResult="cancelled";
+        }
         statusOpen = false;
         if (next == Home || next == LockedScreen || next == Usb) origin = -1;
         wipe();
@@ -736,6 +742,17 @@ struct UI {
     void press(int id, string_view put = {}) {
         if (jobLocked)
             return;
+        if(page==Confirm && request==ToolReview){
+            if(id==ScreenLock){screenLock();return;}
+            if(id==Back){go(Home);return;}
+            if(id!=Accept||!touchPress||Clock::now()<reviewAfter||reviewCommand.empty())return;
+            string cmd=reviewCommand;
+            go(Home);
+            auto result=toolBusy()?string("error: busy"):toolReply(cmd,true);
+            if(!result.starts_with("queued"))lastServiceResult=result;
+            notice(result,Home);
+            return;
+        }
         if (id == ScreenLock && jobRunning()) {
             screenLock();
             return;
@@ -1153,6 +1170,12 @@ struct UI {
         S = u(21);
         theme();
         fill(p.pixels.begin(), p.pixels.end(), bg);
+        if(colorTest>=0 && page==Home && !jobLocked){
+            static constexpr Color patterns[]={0xff0000,0x00ff00,0x0000ff,0xffffff,0x000000};
+            fill(p.pixels.begin(),p.pixels.end(),patterns[colorTest]);
+            buttons.clear();
+            return;
+        }
         if (page == Sharing && !jobLocked && (request == 80 || request == 81 || request==96))
             adbState = usbQuery(1);
         else
@@ -1510,6 +1533,12 @@ static int run(UI &ui) {
                 ui.repeat = {};
                 continue;
             }
+#ifndef GRAFIT_UI_TEST
+            if(ui.page!=Auth && ui.page!=LockedScreen && ui.page!=WifiKey && !ui.jobLocked && ui.page!=Terminal){
+                extern void recovery_sample(int,int,int) asm("recovery_sample");
+                recovery_sample(e.type,e.code,e.value);
+            }
+#endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
                 d.dropped = true;
                 d.inRange = false;

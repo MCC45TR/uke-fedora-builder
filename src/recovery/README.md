@@ -1,4 +1,8 @@
-# Uke Linux Recovery 3.6.0
+# Uke Linux Recovery 3.7.0
+
+See [Recovery commands](COMMANDS.md) for inspection, USB partitioning,
+PC transfers and backup commands. [Offline Fedora tools](RESCUE.md) covers
+journal access, package checks, local unlock and guarded repair.
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.

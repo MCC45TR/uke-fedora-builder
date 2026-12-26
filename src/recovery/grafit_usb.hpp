@@ -69,7 +69,7 @@ string usbQuery(int op, const string &key = {}) {
 #ifndef GRAFIT_UI_TEST
     extern int usb_command(Backend *, int, const char *, char *, size_t) asm("usb_command");
     if (b) {
-        char out[8192] = {};
+        char out[32769] = {};
         if (usb_command(b, op, key.c_str(), out, sizeof(out)))
             return "!";
         return out;

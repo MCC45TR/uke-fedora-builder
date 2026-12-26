@@ -46,7 +46,7 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
         17 | 18 if remote::pairing::fingerprint(v).is_some()=>Ok(v),
         20..=39 if b.len() <= 480 => Ok(v),
         40..=59 | 65..=69 if b.len() <= 512 => Ok(v),
-        1 | 2 | 4 | 6..=16 | 19 | 70 | 71 if v.is_empty() => Ok(v),
+        1 | 2 | 4 | 6..=16 | 19 | 70 | 71 | 80..=95 if v.is_empty() => Ok(v),
         _ => Err(invalid()),
     }
 }
@@ -123,8 +123,12 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     images::request(op, arg)
                 }
                 40..=59 => {
-                    if !matches!(op,40..=46|50){ssh = None;}
+                    if !matches!(op,40..=46|50|53..=59){ssh = None;}
                     crate::vault::request(op, arg, user)
+                }
+                80..=95 => {
+                    if op >= 92 { ssh = None; }
+                    crate::rescue::worker(op)
                 }
                 72 => {
                     maintenance::resources()?;

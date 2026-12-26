@@ -268,7 +268,7 @@ fn local_transport() -> bool {
 }
 
 #[path="usb_diag.rs"]
-mod diag;
+pub(crate) mod diag;
 struct Channel {
     serial: bool,
     pair:Option<(String,String,Instant)>,
@@ -668,16 +668,19 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
         let root = enter(&id)?;
         let mut dir = String::new();
         let mut input = Vec::new();
+        let mut editor=crate::client::Editor::default();
         tty.write_all(if mode=="serial" {b"Uke Recovery Rust shell | RAM only | help\r\n$ "} else {b"Uke Recovery - help\r\n$ "})?;
         loop {
             let mut byte = [0];
             tty.read_exact(&mut byte)?;
+            if mode=="serial" && editor.key(byte[0],&mut input,&mut tty)? {continue}
             if let Some(s) = edit(&mut input, byte[0])? {
                 if s == "exit" {
                     return Ok(());
                 }
                 let answer=if mode=="serial" {
                     if s.trim().is_empty(){ continue }
+                    editor.save(&s);
                     tools::run(&root,&mut dir,&s,&peer).replace('\n',"\r\n")+"\r\n"
                 }else{line(&root,&mut dir,&s,None)};
                 tty.write_all(answer.as_bytes())?;
@@ -813,6 +816,7 @@ pub(super) fn owner(b:&Backend)->Option<u32>{
     b.serial.as_ref()?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
 }
 fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
+    if matches!(op,17|18){return Ok(crate::toolbox::command(b,expected,op==18))}
     if op==15{return Ok(crate::restart::check(b,expected))}
     if op==16{crate::restart::commit(b,expected);return Ok("error: restart failed".into())}
     if op==12{return crate::control::receive(b)}

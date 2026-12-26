@@ -432,6 +432,18 @@ int main() {
     click(636);
     assert(ui.page==Sharing && ui.serialLive && ui.netFd==server[0]);
     assert(ui.dispatchService({"status"}).find("serial")!=string::npos);
+    assert(ui.dispatchService({"status","--json"}).starts_with("{\"serial\":true"));
+    assert(ui.dispatchService({"test","display"}).starts_with("tap"));
+    ui.tap(100,100,true,false);assert(ui.colorTest==0);
+    for(int i=0;i<5;i++){assert(ui.colorTest==i);ui.tap(100,100,true,true);}
+    assert(ui.colorTest==-1);
+    ui.go(Confirm);ui.request=UI::ToolReview;ui.reviewCommand="repair\tdesktop\tCONFIRM";
+    ui.reviewAfter=Clock::now()+seconds(2);
+    assert(ui.dispatchService({"partition","list"}).starts_with("error:"));
+    ui.touchPress=true;ui.press(Accept);assert(ui.page==Confirm);
+    ui.reviewAfter={};ui.touchPress=false;ui.press(Accept);assert(ui.page==Confirm);
+    ui.press(Back);assert(ui.page==Home && ui.reviewCommand.empty());
+    ui.request=82;ui.go(Sharing);
     assert(ui.dispatchService({"display","rotate","90"})=="ok" && ui.pendingRotation==1);
     assert(ui.dispatchService({"display","rotate","auto"})=="ok" && !ui.locked);
     assert(ui.dispatchService({"display","scale","2.5"})=="ok" && ui.scale==10);
@@ -473,6 +485,11 @@ int main() {
     assert(write(server[1],"\0\2\0OK",5)==5); ui.netRead();
     assert(ui.dispatchService({"result"})=="completed: OK");
     b.parallel=b.touched=b.auth=true;
+    assert(ui.dispatchService({"files","hash","home/Test"}).starts_with("queued") && b.op==13);
+    assert(ui.dispatchService({"job","files"}).starts_with("done"));
+    assert(ui.dispatchService({"files","find","home","Test"}).starts_with("queued") && b.op==12);
+    assert(ui.dispatchService({"job","files"}).starts_with("done"));
+    assert(ui.dispatchService({"backup","restore-file","ID","x|q","home/file","CONFIRM","key"}).starts_with("error:"));
     ui.go(Home);ui.touchPress=true;ui.begin(FileAuth,Manager);
     assert(ui.page==Manager && ui.netFd==server[0] && ui.serialLive);
     b.parallel=b.auth=false;

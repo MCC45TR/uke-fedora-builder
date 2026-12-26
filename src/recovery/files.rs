@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+#[path = "files_exchange.rs"]
+pub(crate) mod exchange_tools;
 // A short-lived file broker. All filesystem requests run with the authenticated
 // user's credentials and no supplementary groups. Neither root is a UI path.
 use std::{
@@ -165,6 +167,7 @@ struct Manager {
     gid: u32,
     seen: Seen,
     job: Option<Job>,
+    wire: Option<exchange_tools::Wire>,
 }
 impl Manager {
     fn new(home: File, usb: Option<File>, gid: u32) -> Self {
@@ -174,6 +177,7 @@ impl Manager {
             gid,
             seen: Seen::new(),
             job: None,
+            wire: None,
         }
     }
     fn resolve(&self, path: &str) -> io::Result<(&File, String)> {
@@ -248,6 +252,9 @@ impl Manager {
                 if let Some(e) = state.failure {
                     return Err(error(e));
                 }
+                if let Some(ref result) = state.result {
+                    return Ok(format!("done\n{result}"));
+                }
                 return Ok(format!(
                     "{}\t{}\t{}",
                     state.phase, state.progress, state.total
@@ -263,6 +270,8 @@ impl Manager {
         }
         match op {
             0 => return self.list(src),
+            12 | 13 => self.inspect(op, src, dst)?,
+            14 | 15 => return self.chunk(op, src, dst),
             1 | 7 => {
                 let (target, q) = self.resolve(dst)?;
                 if q.is_empty() || op == 7 && !dst.starts_with("usb/") {
@@ -362,6 +371,7 @@ struct State {
     progress: u64,
     total: u64,
     failure: Option<i32>,
+    result: Option<String>,
     cancel: bool,
 }
 type Job = Arc<Mutex<State>>;
@@ -531,6 +541,7 @@ fn start(input: Vec<Input>, dest: File, leaf: CString, backup: bool) -> io::Resu
         progress: 0,
         total: 0,
         failure: None,
+        result: None,
         cancel: false,
     }));
     let worker = job.clone();
@@ -599,7 +610,7 @@ extern "C" fn files(
     if !concurrent && b.authorized.is_none() {
         return 13;
     };
-    if !(0..=11).contains(&op) || !b.touched || (b.sharing && !concurrent) {
+    if !(0..=15).contains(&op) || !b.touched || (b.sharing && !concurrent) {
         return 13;
     }
     let read = |p: *const c_char| {
@@ -615,6 +626,12 @@ extern "C" fn files(
     let (Some(a), Some(c)) = (read(src), read(dst)) else {
         return BAD_INPUT;
     };
+    if op == 15 && (c.starts_with("start:") || c == "finish")
+        && (crate::battery() < 40
+            || crate::read("/sys/class/power_supply/qcom-battmgr-bat/health") != "Good")
+    {
+        return 11;
+    }
     if b.file_rw && !b.file_usb && (a == "usb" || a.starts_with("usb/") || c.starts_with("usb/")) {
         if !attach(b) {
             return NO_MEDIA;
@@ -757,7 +774,7 @@ mod tests {
     fn finish(m: &mut Manager) -> io::Result<String> {
         for _ in 0..1000 {
             let p = m.execute(9, "", "")?;
-            if p.starts_with("done\t") {
+            if p.starts_with("done") {
                 return Ok(p);
             }
             std::thread::sleep(Duration::from_millis(5));
@@ -787,6 +804,36 @@ mod tests {
         m.usb = None;
         assert!(m.execute(8, "usb", "").is_err());
         assert!(m.execute(7, "home/Documents", "usb/other").is_err());
+    }
+    #[test]
+    fn search_hash_and_wire() {
+        let fixture = Fixture::new("wire");
+        let mut m = fixture.manager();
+        let src = "home/Documents/a";
+        let target = "home/new";
+        let sha = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+        fs::write(fixture.0.join("home/Documents/a"), b"abc").unwrap();
+        symlink("/etc", fixture.0.join("home/bad")).unwrap();
+        m.execute(12, "home", "A").unwrap();
+        assert_eq!(finish(&mut m).unwrap(), "done\nhome/Documents/a\n");
+        m.execute(13, src, "").unwrap();
+        assert_eq!(finish(&mut m).unwrap(), format!("done\n{sha}"));
+        assert!(m.execute(14, "home/bad/passwd", "start").is_err());
+        assert_eq!(m.execute(14, src, "start").unwrap(), "ready:3");
+        assert_eq!(m.execute(14, src, "0:").unwrap(), "3:616263");
+        assert_eq!(m.execute(14, src, "finish").unwrap(), format!("done:{sha}"));
+        let start = format!("start:3:{sha}");
+        m.execute(15, target, &start).unwrap();
+        assert!(m.execute(15, target, "1:6122").is_err());
+        m.execute(15, target, &start).unwrap();
+        m.execute(15, target, "0:616264").unwrap();
+        assert!(m.execute(15, target, "finish").is_err());
+        assert!(!fixture.0.join("home/new").exists());
+        m.execute(15, target, &start).unwrap();
+        m.execute(15, target, "0:616263").unwrap();
+        m.execute(15, target, "finish").unwrap();
+        assert_eq!(fs::read(fixture.0.join("home/new")).unwrap(), b"abc");
+        assert!(m.execute(15, target, &start).is_err());
     }
     #[test]
     fn cancelled_and_unsafe_backups_stay_unpublished() {

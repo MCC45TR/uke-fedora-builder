@@ -38,7 +38,7 @@ fn invalid() -> io::Error {
 fn address() -> io::Result<SocketAddr> {
     SocketAddr::from_abstract_name(b"uke.recovery.control.v1")
 }
-fn credentials(s: &UnixStream) -> io::Result<[u32;3]> {
+fn credentials(s: &UnixStream) -> io::Result<[u32; 3]> {
     unsafe extern "C" {
         fn getsockopt(fd: i32, level: i32, opt: i32, buf: *mut u32, len: *mut u32) -> i32;
     }
@@ -49,7 +49,7 @@ fn credentials(s: &UnixStream) -> io::Result<[u32;3]> {
     }
     Ok(creds)
 }
-fn peer(s:&UnixStream)->io::Result<u32>{
+fn peer(s: &UnixStream) -> io::Result<u32> {
     Ok(credentials(s)?[1])
 }
 fn valid(s: &str) -> bool {
@@ -60,6 +60,7 @@ fn valid(s: &str) -> bool {
 }
 #[derive(Default)]
 pub struct Port {
+    pub(crate) tools: crate::toolbox::State,
     socket: Option<UnixListener>,
     client: Option<UnixStream>,
 }
@@ -96,7 +97,9 @@ pub fn receive(b: &mut Backend) -> io::Result<String> {
     if !valid(&raw) {
         return Err(invalid());
     }
-    if raw.split('\t').next()==Some("reboot") && !crate::usb::serial_peer(b,credentials(&stream)?[0]){
+    if (raw.split('\t').next() == Some("reboot") || raw.starts_with("boot\trollback"))
+        && !crate::usb::serial_peer(b, credentials(&stream)?[0])
+    {
         stream.write_all(b"error: reboot requires the locally authorized serial console")?;
         return Err(invalid());
     }
@@ -115,7 +118,43 @@ pub fn respond(b: &mut Backend, text: &str) -> io::Result<String> {
 }
 pub fn request(a: &[&str]) -> io::Result<String> {
     if a.is_empty() || matches!(a, ["help" | "-h" | "--help"]) {
-        return Ok(HELP.into());
+        return Ok([
+            HELP,
+            crate::toolbox::HELP,
+            crate::partition::HELP,
+            crate::rescue::HELP,
+        ]
+        .join("\n"));
+    }
+    if let ["help", group] = a {
+        let full = request(&["help"])?;
+        let items = full
+            .lines()
+            .filter(|l| {
+                l.split(|c: char| !c.is_ascii_alphanumeric())
+                    .any(|w| w == *group)
+            })
+            .collect::<Vec<_>>();
+        return if *group == "partition" {
+            Ok(crate::partition::HELP.into())
+        } else if items.is_empty() {
+            Err(invalid())
+        } else {
+            Ok(items.join("\n"))
+        };
+    }
+    let mut output = String::new();
+    if crate::client::foreground(a, request, |s| {
+        if output.len() + s.len() + 1 > 32768 {
+            return Err(io::Error::other("output limit; use fewer samples"));
+        }
+        if !output.is_empty() {
+            output.push('\n')
+        }
+        output.push_str(s);
+        Ok(())
+    })? {
+        return Ok(output);
     }
     if a == ["version"] || a == ["--version"] {
         return Ok(crate::VERSION.into());
@@ -145,12 +184,22 @@ pub fn request(a: &[&str]) -> io::Result<String> {
     Ok(msg)
 }
 pub fn cli(mut a: Vec<String>) -> io::Result<()> {
+    let args = a.iter().map(String::as_str).collect::<Vec<_>>();
+    if crate::client::secret(&args) && args.last() != Some(&"--stdin") {
+        return Err(io::Error::other("provide the secret via --stdin"));
+    }
+    if crate::client::foreground(&args, request, |s| writeln!(io::stdout().lock(), "{s}"))? {
+        return Ok(());
+    }
     if a.last().is_some_and(|v| v == "--stdin") {
         let mut line = String::new();
         use std::io::BufRead;
         io::stdin().lock().take(514).read_line(&mut line)?;
         if line.ends_with('\n') {
             line.pop();
+        }
+        if line.is_empty() || line.len() > 512 {
+            return Err(invalid());
         }
         *a.last_mut().unwrap() = line;
     }
@@ -179,6 +228,22 @@ fn control_frames_and_identity() {
     assert_eq!(peer(&a).unwrap(), unsafe { getuid() });
     assert!(request(&["help"]).unwrap().contains("backup"));
     assert!(request(&["wifi\toff"]).is_err());
+    for group in [
+        "boot",
+        "partition",
+        "repair",
+        "test",
+        "luks",
+        "backup",
+        "rpm",
+        "watch",
+        "kernel",
+        "jobs",
+        "disk",
+        "report",
+    ] {
+        assert!(!request(&["help", group]).unwrap().is_empty());
+    }
     assert_eq!(fd(&mut Backend::default()), -1);
 }
 
@@ -198,13 +263,17 @@ fn authorized_control_socket() {
         fn waitpid(pid: i32, status: *mut i32, flags: i32) -> i32;
         fn _exit(code: i32) -> !;
     }
-    for (uid, reboot) in [(1001,false),(1000,false),(1000,true)] {
+    for (uid, reboot) in [(1001, false), (1000, false), (1000, true)] {
         let pid = unsafe { fork() };
         if pid == 0 {
             if unsafe { setuid(uid) } != 0 {
                 unsafe { _exit(2) }
             }
-            let result = request(if reboot {&["reboot","linux"]} else {&["wifi","list"]});
+            let result = request(if reboot {
+                &["reboot", "linux"]
+            } else {
+                &["wifi", "list"]
+            });
             let ok = if uid == 1000 && !reboot {
                 result.as_deref().ok() == Some("connected")
             } else {

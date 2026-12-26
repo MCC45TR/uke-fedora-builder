@@ -25,6 +25,11 @@ mod repair;
 mod reset;
 mod usb;
 mod control;
+mod toolbox;
+mod probes;
+mod partition;
+mod rescue;
+mod client;
 mod vault;
 mod volume;
 mod wifi;
@@ -127,7 +132,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.6.0";
+const VERSION: &str = "3.7.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]

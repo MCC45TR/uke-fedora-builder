@@ -224,6 +224,10 @@ void inputDraw() {
               18, red, 1);
 }
 void tap(int x, int y, bool down, bool touch) {
+    if(colorTest>=0 && page==Home && !jobLocked && !backlightOff){
+        if(touch && down){if(++colorTest>=5)colorTest=-1;dirty=true;}
+        return;
+    }
     if (jobLocked || backlightOff) {
         if (down) { gesture=-1; repeat={}; sleepPanel(false); }
         return;

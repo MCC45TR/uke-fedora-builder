@@ -39,7 +39,7 @@ const COMMANDS: [&str; 35] = [
     "routes",
     "sockets",
 ];
-pub(super) fn command(text: &str) -> Option<u8> {
+pub(crate) fn command(text: &str) -> Option<u8> {
     COMMANDS
         .iter()
         .position(|&name| name == text)
@@ -83,7 +83,7 @@ fn devices(rows: &mut Vec<String>, dir: &str, prefix: &str, names: &[&str]) {
     }
     rows.push(format!("{dir} count={count}"));
 }
-pub(super) fn report(code: u8) -> Option<String> {
+pub(crate) fn report(code: u8) -> Option<String> {
     let name = COMMANDS.get(code as usize)?;
     let mut rows = vec![format!("Uke Recovery {} {name}", crate::VERSION)];
     if matches!(code, 0 | 1) {

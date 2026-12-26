@@ -1,0 +1,145 @@
+# Recovery 3.7.0 command guide
+
+Authorize the serial connection on the tablet or sign in over SSH with
+your installed Fedora account. Run `ukerec help`, `ukerec help partition`
+or `ukerec capabilities` first. On a Linux PC, compile the companion in
+this directory with `rustc --edition=2021 -O ukerec.rs` and use
+`./ukerec` while the ACM port is free. The companion requires client.rs
+and pc_transfer.rs at build time. The installed Fedora client uses the
+Recovery socket and reports its own version outside Recovery.
+
+## Inspect a failed boot
+
+```sh
+ukerec status --json
+ukerec doctor
+ukerec boot status
+ukerec boot verify
+ukerec wait tools
+ukerec boot timeline
+ukerec boot history
+ukerec boot reason
+ukerec boot panic
+```
+
+The current slot comes from boot parameters and the next slot from the UFS
+boot LUN. List both Android boot headers and detected Linux banners with
+`boot list` or `kernel compare`. The Recovery header version describes
+the carrier. `boot verify` additionally checks the kernel's Recovery
+digest, DTBO structure and current module observations. It cannot prove
+that Fedora will boot. `doctor --deep` adds storage log events to these
+checks. Each of these scans queues one read-only job. Read it with
+`ukerec wait tools`. Recovery history uses prior records already available
+at log initialization. The live timeline starts at Recovery entry.
+See [Offline Fedora tools](RESCUE.md) for Fedora boot logs and repairs.
+
+Only a serial session can request `boot rollback --dry-run`. It requires
+a known current slot and a verified alternate target from the offline
+boot helper. Stop network services first. `boot rollback CONFIRM` also
+requires physical approval and rechecks the target before switching.
+If the helper is absent or rejects the target, rollback is unavailable.
+
+## Storage and partitioning
+
+```sh
+ukerec disk list
+ukerec disk health
+ukerec disk errors
+ukerec disk gpt verify
+ukerec partition list
+ukerec partition map /dev/sdX
+ukerec partition free /dev/sdX
+ukerec partition verify /dev/sdX
+```
+
+Use the whole disk reported by the tablet. To plan changes inside the
+original userdata region, `ukerec partition internal` opens the existing
+local [partition planner](README.md#installed-layout-and-physical-partitions)
+after serial login with network services closed. It cannot apply a plan.
+Use the touchscreen for backup verification, authorization and execution.
+
+**Changing partition metadata can make data inaccessible.** Keep an
+independent backup. For an existing removable USB GPT disk, start Wi-Fi
+and SSH first, then attach the disk. Leave the disk unmounted. Use only
+free space reported by the map. START and SIZE are positive integers in
+MiB. These templates are previews.
+
+```text
+ukerec partition create DISK START SIZE --dry-run
+ukerec partition delete DISK NUMBER --dry-run
+```
+
+After reviewing the exact disk and range, replace the final flag with
+`CONFIRM` within 120 seconds. Read the tablet prompt, then approve it on
+the touchscreen within 45 seconds. Check `ukerec result` and verify the
+GPT again. Recovery requires a healthy battery at 40% or higher and checks
+disk identity, activity, kernel partitions and both GPT copies again.
+Delete only undoes the last untouched creation from the same session.
+If a write or rescan fails, stop and inspect both copies before reuse.
+There is no implicit format, file migration, filesystem resize or erase.
+
+## Files and backups
+
+Start `ukerec files on` offline, or use an authenticated network session.
+Use `ukerec wait network` to check startup. Examples follow.
+
+```sh
+ukerec files find home notes
+ukerec wait files
+ukerec files hash home/notes.txt
+ukerec wait files
+ukerec backup estimate
+ukerec wait network
+ukerec backup generations
+ukerec wait network
+ukerec backup verify
+ukerec wait network
+```
+
+Use the PC companion for `files pull home/notes.txt notes-copy.txt` and
+`files push notes.txt home/notes-copy.txt`. Files are capped at 64 MiB.
+The destination must support anonymous temporary files. The final file
+appears only after digest verification and existing names are preserved.
+
+For backups, attach the USB drive before starting the backup service.
+Use an existing generation ID. Supply one passphrase through a private
+pipe ending in `--stdin` on SSH or the PC companion. Keep it out of shell
+history and command arguments. Wait for each job before starting another.
+
+```text
+ukerec backup verify ID
+ukerec backup browse ID --stdin
+ukerec backup diff ID OTHER_ID --stdin
+ukerec backup restore-file ID Documents/file.txt home/restored.txt CONFIRM --stdin
+ukerec backup resume --stdin
+```
+
+Verification compares the locally recorded chain, manifest and encrypted
+file hashes. Browse, compare and restore operate on regular home files in
+the selected generation of the current USB chain. Incremental generations
+contain changes only. Restore creates a new file. Resume verifies the
+committed chain and starts a new incremental from its saved inventory.
+
+## Hardware and logs
+
+Run `ukerec test all` for observations or select touch, buttons, pen,
+keyboard, display, sensors, rotation, usb or charging. For input, run the
+command, exercise the device and repeat within 15 seconds. Only event
+counts and peak slot/pressure values are retained. Zero events are
+inconclusive. The display test uses taps to advance through five colors.
+Test all leaves the screen usable and does not launch the color sequence.
+
+`ukerec dmesg`, `pstore`, `modules failed`, `drivers missing`,
+`firmware missing`, `dt info` and `kernel config` read bounded observations
+when available. Driver and firmware results depend on retained kernel
+messages. Keep raw diagnostics private. Use `ukerec report export` to
+capture selected aggregate fields, then `ukerec report diff` to compare.
+The PC companion accepts `./ukerec report export report.tar` to create
+a private archive with a single summary.txt member.
+
+`watch thermal`, `watch power`, `watch jobs` and `dmesg --follow` accept
+a sample count from 1 to 12, default 5. The wait IDs are files, network,
+firmware and tools. Wait again if the result is still running.
+`cancel files` requests cancellation of the current file job.
+The serial console supports Tab after `ukerec ` and arrow history for
+a small allowlist of non-sensitive commands. History ends with the session.

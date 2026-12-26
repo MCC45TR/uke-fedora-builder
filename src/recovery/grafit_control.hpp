@@ -2,6 +2,47 @@
 // The command surface shares the same network, file and governor implementations
 // as the panel. There is no command interpreter in the privileged process.
 string lastServiceResult="idle";
+// Only validated requests are ever displayed. Leaving the page cancels consent.
+static constexpr int ToolReview=1197;
+string reviewCommand, reviewText;
+int colorTest=-1;
+Clock::time_point reviewAfter{};
+bool toolBusy() const {
+    return jobRunning()||checkingFirmware()||zipBusy||netBusy||serviceFiles;
+}
+string toolReply(const string &line,bool approved=false){
+    auto result=usbQuery(approved?18:17,line);
+    if(result=="!")return "error: tool unavailable";
+    if(!approved && result.starts_with("@confirm ")){
+        if(toolBusy()||page==Auth||page==Confirm||page==Planner||page==Terminal||jobLocked)
+            return "error: busy";
+        go(Confirm);
+        reviewCommand=line;
+        reviewText=result.substr(9);
+        reviewAfter=Clock::now()+seconds(2);
+        request=ToolReview;
+        lastServiceResult="waiting for local confirmation";
+        return "approve on tablet within 45s; use ukerec result";
+    }
+    if(result=="LOCAL_LUKS_UNLOCK" && line=="luks\tunlock"){
+        if(toolBusy())return "error: busy";
+        press(Decrypt);
+        return "enter passphrase on tablet";
+    }
+    if(result.starts_with("@worker ") && (line.starts_with("repair\t")||line.starts_with("journal\t")||
+       line.starts_with("rpm\t")||line.starts_with("disk\t"))){
+        if(toolBusy()||netFd<0||guest())return "error: Fedora service not ready";
+        for(int i=80;i<=95;i++)if(result=="@worker "+to_string(i) && (i<92||approved)){
+            netSend(i);
+            if(netBusy!=i)return "error: unavailable";
+            shellOperation=i;
+            lastServiceResult="running";
+            return "queued; use ukerec wait network";
+        }
+        return "error: invalid operation";
+    }
+    return result;
+}
 int shellOperation=0, pendingRotation=-1;
 bool serviceFiles=false, offlineFiles=false;
 shared_future<string> firmwareCheck;
@@ -11,7 +52,7 @@ bool checkingFirmware() const {
 string fileResult="idle";
 void pollCopy(){
     if(!serviceFiles || !b)return;
-    char reply[256]={};
+    char reply[32769]={};
     int rc=files(b,9,"","",reply,sizeof(reply));
     fileResult=rc?"error: file errno "+to_string(rc):string(reply);
     if(rc || fileResult.starts_with("done")){
@@ -21,7 +62,7 @@ void pollCopy(){
 }
 bool backgroundSafe() const {
     return netBusy==5 || netBusy==10 || netBusy==13 || netBusy==14 ||
-           (netBusy>=40 && netBusy<=46) || netBusy==50 || netBusy>=65;
+           (netBusy>=40 && netBusy<=46) || netBusy==50 || (netBusy>=53 && netBusy<=59 && netBusy!=56 && netBusy!=58) || (netBusy>=65 && netBusy<=91);
 }
 string taskName() const {
     switch(netBusy){
@@ -35,7 +76,7 @@ string taskName() const {
     case 11:case 12:return "dnf";
     case 72:return "firmware";
     case 70:case 71:return "network";
-    default:return netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
+    default:return netBusy>=92?"repair":netBusy>=80?"inspection":netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
     }
 }
 string serviceStatus(){
@@ -53,7 +94,53 @@ string dispatchService(const vector<string>& v){
     auto at=[&](size_t n){return n<v.size()?v[n]:string();};
     const auto &group=v[0];
     const auto sub=at(1);
-    if(group=="ps"||group=="jobs"||group=="status")return serviceStatus();
+    if(page==Confirm && request==ToolReview && group!="result" && group!="status" && group!="jobs")
+        return "error: pending local confirmation";
+    if(group=="status" && v.size()==2 && sub=="--json"){
+        return string("{\"serial\":")+(serialLive?"true":"false")+
+            ",\"wifi\":"+(netFd>=0&&!offlineFiles?"true":"false")+
+            ",\"files_busy\":"+(serviceFiles?"true":"false")+
+            ",\"firmware_busy\":"+(checkingFirmware()?"true":"false")+
+            ",\"battery\":"+to_string(health.capacity)+",\"slot\":"+to_string(slot)+
+            ",\"task\":\""+taskName()+"\"}";
+    }
+    if(group=="job" && v.size()==2){
+        if(sub=="network")return netBusy?"running":lastServiceResult;
+        if(sub=="firmware")return dispatchService({"firmware","status"});
+        if(sub=="files"){pollCopy();return serviceFiles?"running":fileResult;}
+        if(sub=="tools")return toolReply("job\ttools");
+        return "error: files|network|firmware|tools";
+    }
+    if(group=="cancel"&&v.size()==2){
+        if(sub=="files")return dispatchService({"files","cancel"});
+        return "error: only the active file job supports cancellation";
+    }
+    if(group=="boot" || group=="doctor" || group=="partition" || group=="disk" ||
+       group=="test" || group=="capabilities" || group=="report" || group=="luks" ||
+       group=="journal" || group=="repair" || group=="rpm" || group=="dmesg" ||
+       group=="pstore" || group=="kernel" || group=="modules" || group=="drivers" ||
+       group=="dt" || (group=="firmware" && sub=="missing")){
+        if(page==Auth||page==Confirm||page==Planner||page==Terminal || page==NetConfirm)
+            return "error: finish current dialog first";
+        if((group=="partition"||group=="repair"||group=="boot"||group=="test"||group=="luks")&&toolBusy())
+            return "error: busy";
+        string frame;
+        for(auto &x:v){if(x.empty())return "error: invalid arguments";if(!frame.empty())frame+='\t';frame+=x;}
+        if(frame=="partition\tinternal"){
+            if(netFd>=0||!serialLive||guest())return "error: local serial login required; stop network services first";
+            if(!authenticated())return "error: authenticate on the tablet first";
+            begin(FileAuth,Planner);
+            return "review the data partition layout on the tablet; no remote apply";
+        }
+        if(frame=="test\tdisplay"){
+            go(Home);
+            colorTest=0;
+            return "tap screen for red, green, blue, white, black and exit";
+        }
+        return toolReply(frame);
+    }
+    if(group=="jobs")return serviceStatus()+"\nWait IDs: files, network, firmware, tools\ntools: "+(usbQuery(17,"job\ttools")=="running"?"running":"idle");
+    if(group=="ps"||group=="status")return serviceStatus();
     if(group=="firmware" && sub!="stage"){
         if(v.size()!=2)return "error: firmware list|verify|audit|status";
         if(sub=="list")return grafit::oem::catalog();
@@ -154,10 +241,20 @@ string dispatchService(const vector<string>& v){
         if((sub=="status"||sub=="cancel") && v.size()==2){
             if(!serviceFiles)return fileResult;
             auto s=call(sub=="cancel"?10:9);
-            if(s.starts_with("done")||s.starts_with("error:"))serviceFiles=false;
+            if(s.starts_with("done")||s.starts_with("error:")){serviceFiles=false;fileResult=s;}
             return s;
         }
-        if(sub!="ls" && (serviceFiles || (netBusy>=9 && netBusy<=64 && netBusy!=19)))return "error: files busy";
+        if(sub!="ls" && (serviceFiles || (netBusy>=9 && netBusy!=19)))return "error: files busy";
+        if((sub=="find"&&v.size()==4)||(sub=="hash"&&v.size()==3)){
+            auto result=call(sub=="find"?12:13,v[2],at(3));
+            if(result=="ok"){serviceFiles=true;fileResult="queued";return "queued; use ukerec wait files";}
+            return result;
+        }
+        if((sub=="pull"||sub=="push")&&v.size()==4){
+            if(sub=="push" && v[3]!="abort" && (v[3].starts_with("start")||v[3].starts_with("finish")) &&
+                (health.capacity<40||health.cpuHot))return "error: check battery and temperature";
+            return call(sub=="pull"?14:15,v[2],v[3]);
+        }
         if(sub=="ls")return call(0,v.size()>2?v[2]:"home");
         if(sub=="mkdir"&&v.size()==3)return call(4,v[2]);
         if((sub=="cp"||sub=="mv"||sub=="chmod")&&v.size()==4){
@@ -212,6 +309,16 @@ string dispatchService(const vector<string>& v){
         return "error: unsupported release";
     }
     if(group=="backup"){
+        if(sub=="verify"&&(v.size()==2||v.size()==3))return queue(53,at(2));
+        if(sub=="diff"&&v.size()==5&&v[2].find('|')==string::npos&&v[3].find('|')==string::npos)
+            return queue(54,v[2]+"|"+v[3]+"|"+v[4]);
+        if(sub=="browse"&&v.size()==4&&v[2].find('|')==string::npos)return queue(55,v[2]+"|"+v[3]);
+        if(sub=="restore-file"&&v.size()==7&&v[5]=="CONFIRM"&&v[2].find('|')==string::npos&&
+           v[3].find('|')==string::npos&&v[4].find('|')==string::npos)
+            return queue(56,v[2]+"|"+v[3]+"|"+v[4]+"|"+v[6]);
+        if(sub=="estimate"&&v.size()==2)return queue(57);
+        if(sub=="resume"&&v.size()==3)return queue(58,"|"+v[2]);
+        if(sub=="generations"&&v.size()==2)return queue(59);
         if(sub=="status")return queue(40);
         if(sub=="list")return queue(45);
         if(sub=="snapshots")return queue(50);
