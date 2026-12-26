@@ -110,3 +110,24 @@ for profile in normal unstable el2-require; do
 done
 if public_root_exclusions invalid; then exit 1; fi
 echo 'Original desktop, firmware, shell and channel selections retained; invalid inputs leave the selection unchanged.'
+
+pair_fixture() {
+    [[ $1 == repoquery ]] || return 1
+    printf '%s\n' "uke-control-$control-1.fc46.aarch64" "uke-control-gui-qt-$qt-1.fc46.aarch64"
+}
+fixture_dnf=(pair_fixture)
+for pair in 3.116.0/1.104.2 3.117.0/1.104.2 3.116.0/1.105.0; do
+    control=${pair%/*} qt=${pair#*/}
+    packages=(uke-control uke-control-gui-qt plasma-setup)
+    public_plasma_control_pair packages fixture_dnf
+    if [[ $pair == 3.116.0/1.104.2 ]]; then
+        contains uke-control-gui-qt-1.103.1-1.fc46.aarch64
+        if contains uke-control-gui-qt; then exit 1; fi
+    else
+        contains uke-control-gui-qt
+    fi
+    contains uke-control
+    contains plasma-setup
+done
+fixture_dnf=(false)
+if public_plasma_control_pair packages fixture_dnf; then exit 1; fi

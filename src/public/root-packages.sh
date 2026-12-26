@@ -100,3 +100,22 @@ public_root_exclusions() {
     fi
     printf '%s\n' "$excluded"
 }
+
+# Only this Dev snapshot published the dim-light UI before its Control provider.
+# Keep best-candidate and signature checks for the entire transaction.
+public_plasma_control_pair() {
+    local -n selected_packages=$1 resolver=$2
+    local versions index
+    versions=$("${resolver[@]}" repoquery --latest-limit=1 --arch=aarch64 \
+        --qf '%{name}-%{version}-%{release}.%{arch}\n' uke-control uke-control-gui-qt) || return 1
+    grep -Fxq 'uke-control-3.116.0-1.fc46.aarch64' <<<"$versions" || return 0
+    grep -Fxq 'uke-control-gui-qt-1.104.2-1.fc46.aarch64' <<<"$versions" || return 0
+    for index in "${!selected_packages[@]}"; do
+        if [[ ${selected_packages[index]} == uke-control-gui-qt ]]; then
+            echo 'Dev Control 3.116.0 lacks face-unlock-fill-v1. Using Qt 1.103.1 with Plasma Setup encryption and standard face unlock.' >&2
+            selected_packages[index]=uke-control-gui-qt-1.103.1-1.fc46.aarch64
+            return 0
+        fi
+    done
+    return 1
+}
