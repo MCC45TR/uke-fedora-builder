@@ -431,6 +431,9 @@ fi
 # shellcheck source=root-transaction.sh
 # shellcheck disable=SC1091
 source /builder/src/public/root-transaction.sh
+if [[ $channel == dev && $desktop == kde && $repository_mode == public && $fedora_release == rawhide ]]; then
+    public_plasma_control_pair packages dnf || die 'Unable to resolve the Plasma Setup Control packages'
+fi
 public_root_transaction "$root" /job/root-install.log dnf local_rpms packages
 # The loop variable expands in the target's Bash, after chroot.
 # shellcheck disable=SC2016
