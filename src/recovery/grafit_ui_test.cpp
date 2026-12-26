@@ -1051,6 +1051,21 @@ int main() {
             };
             lab.go(PartitionMap);lab.drives={"/dev/sdz"};
             assert(lab.parseDrive("268435456 512 1 7\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data\n"));check();
+            lab.go(PartitionMap);lab.drives={"/dev/sdz"};
+            assert(lab.parseDrive("268435456 512 1 7 1\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data 1 191 1\n0 262144 524254 128 127 -\n"));
+            assert(lab.extent==1&&lab.diskUndo==1&&lab.extents[1].canFormat);check();
+            lab.press(3137);assert(lab.plannedMiB==65);
+            lab.diskSize(4096);assert(lab.plannedMiB==191);check();
+            lab.press(UI::DiskFormat);lab.press(UI::DiskRemove);lab.press(UI::DiskUndo);assert(lab.diskPending.empty());
+            lab.press(UI::DiskRename);lab.press(UI::DiskShift);lab.press(UI::DiskLetter);assert(lab.diskName=="A");check();
+            lab.press(UI::DiskErase);assert(lab.diskName.empty());lab.press(Back);assert(!lab.diskNaming);
+            lab.press(UI::DiskTools);check();lab.press(Back);
+            lab.press(3134);lab.press(UI::DiskStart);lab.diskSize(15);assert(lab.plannedStart==15&&lab.plannedMiB==49);check();
+            lab.diskPending="ext4 /dev/sdz 1";lab.diskMessage="Format test";check();
+            lab.press(3141);assert(!lab.diskPending.empty());lab.press(Back);
+            lab.diskMessage="a\nb\nc\nd\ne\nf";check();lab.press(UI::DiskNext);assert(lab.diskOffset==5);check();
+            lab.go(Monitor);lab.press(3126);check();lab.press(3245);assert(lab.memCodec==1);lab.memoryPending=3246;check();
+            lab.press(3251);lab.ram[9]=1;check();lab.ram[9]=2;check();
             lab.go(Monitor);for(int i=0;i<3;i++){lab.press(3120+i);check();}
             lab.go(Network);lab.netTab=5;
             for(int i=0;i<3;i++){lab.checkGroup=i;check();}
@@ -1060,6 +1075,16 @@ int main() {
         }
         printf("PASS %d monitor, partition, repair and keyboard views\n",count);
         p.rotate(0);
+    }
+    {
+        UI dir(p,nullptr);dir.go(Home);
+        for(auto code:{"en","ar","he","fa","ug","tr"}){
+            assert(dir.setLocale(code));dir.draw();
+            auto x=[&](int id){for(auto &v:dir.buttons)if(v.id==id)return v.x;return -1;};
+            assert(x(ToolFirst)>=0&&x(ToolFirst+1)>=0);
+            assert((x(ToolFirst)>x(ToolFirst+1))==dir.rightToLeft());
+            assert((x(Reboot)<x(ScreenLock))==dir.rightToLeft());
+        }
     }
     ui.netExample();
     ui.plan.selected = 10;
@@ -1093,6 +1118,7 @@ int main() {
                 }
             }
         }
+#include "grafit_raw_test.hpp"
     printf("PASS %d native views, authentication, lock, copy, mode, backup, "
            "keyboard, touch guards\n",
            views);

@@ -66,10 +66,21 @@ for lib in libwebp.so.7 libsharpyuv.so.0 libturbojpeg.so.0;do
 done
 chmod 0711 root/lib64
 bundle lib/ld-linux-aarch64.so.1 "$sdk/usr/lib/ld-linux-aarch64.so.1"
-for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd;do bundle bin/$cmd "$sdk/usr/bin/$cmd";done
+for cmd in e2fsck mke2fs mkswap kmod hwclock stty openssl rsync sha256sum tar zstd;do bundle bin/$cmd "$sdk/usr/bin/$cmd";done
 bundle bin/cryptsetup "${CRYPTSETUP_ARM64:-$sdk/usr/bin/cryptsetup}"
+install -m0644 "$sdk/etc/mke2fs.conf" root/etc/mke2fs.conf
 ln -s kmod root/bin/modprobe
 ln -s bin root/sbin
+# The guest sees /usr through a read-only bind. Share only byte-identical
+# stock libraries, never mutable data, executables or credentials. Keep the
+# original guest mode for unprivileged users. newc carries the inode links.
+for lib in root/lib64/*.so.*;do
+  peer="root/guest/usr/lib64/${lib##*/}"
+  if [[ -f $lib && ! -L $lib && -f $peer && ! -L $peer ]] &&
+     [[ $(stat -c %a "$peer") == 755 ]] && cmp -s -- "$lib" "$peer";then
+    ln -f -- "$peer" "$lib"
+  fi
+done
 cp "$font" root/font.ttf
 for vendor in csot tm;do
  path=qcom/uke/touch/$vendor/normal.bin
@@ -140,6 +151,7 @@ usb_f_acm
 uas
 vfat
 exfat
+zram
 MODULES
 printf "%s\n" qrtr-smd qcom_q6v5_pas ath11k_ahb >root/network-modules
 while read -r mod;do
@@ -167,6 +179,6 @@ find . -exec touch -h -d "@${SOURCE_DATE_EPOCH:-0}" {} +
     "$gen" -t 0 "$work/console.list"
   fi
   find . -print0 | LC_ALL=C sort -z | cpio --reproducible --null -o -H newc --owner=0:0
-} | zstd -T1 -14 --zstd=wlog=21 -q -o "$work/output"
+} | zstd -T1 -19 --zstd=wlog=21 -q -o "$work/output"
 mv -n "$work/output" "$out"
 sha256sum "$out"

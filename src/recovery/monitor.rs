@@ -66,7 +66,7 @@ extern "C" fn recovery_metrics(out: &mut [u64; 40]) {
         &read("/proc/stat"),
         &read("/proc/meminfo"),
         &read("/proc/diskstats"),
-        &read("/sys/block/zram0/mm_stat"),
+        &crate::memory::stat(),
     );
     let mut bytes = 0u64;
     for line in read("/proc/net/dev").lines() {

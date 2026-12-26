@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.10.1
+Version:        3.11.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -59,6 +59,9 @@ ln -s ../uke-recovery-firmware.service %{buildroot}%{_prefix}/lib/systemd/system
 ln -s ../libexec/uke-recovery/recovery %{buildroot}%{_bindir}/ukerec
 
 %check
+(cd linux-recovery && g++ -std=c++20 -Wall -Wextra -Werror po/check.cpp -o ../recovery-out/catalog-test)
+recovery-out/catalog-test
+grep -Fxq zram runtime-out/modules
 bash -n linux-recovery/uke-recovery-info
 bash linux-recovery/uke-recovery-info --help | grep -F "display input wifi"
 if bash linux-recovery/uke-recovery-info bad-option; then exit 1; fi
@@ -70,13 +73,13 @@ recovery-out/install-test
 recovery-out/ui-test
 UKE_REQUIRE_CODECS=1 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.10.1"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.11.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for lib in libturbojpeg.so.0 libwebp.so.7; do
     grep -Fxq "lib64/$lib" runtime-out/files
     grep -Fxq "guest/usr/lib64/$lib" runtime-out/files
 done
-for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
+for f in init dev/console bin/kmod bin/e2fsck bin/mke2fs bin/mkswap etc/mke2fs.conf bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
 done
 if grep -q '^lib/modules/' runtime-out/files; then exit 1; fi
@@ -119,11 +122,14 @@ esac
 %{_prefix}/lib/systemd/system/uke-recovery-firmware.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
 %license %{control_dir}/LICENSE-APACHE vendor/jsoncpp/LICENSE
-%doc SOURCE-REVISIONS linux-recovery/COMMANDS.md linux-recovery/RESCUE.md linux-recovery/SHELL.md linux-recovery/DIAGNOSTICS.md linux-recovery/FILETOOLS.md
+%doc SOURCE-REVISIONS linux-recovery/COMMANDS.md linux-recovery/RESCUE.md linux-recovery/SHELL.md linux-recovery/DIAGNOSTICS.md linux-recovery/FILETOOLS.md linux-recovery/DISKS.md linux-recovery/RAW.md linux-recovery/MEMORY.md
 %{_bindir}/uke-recoveryctl
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.11.0-1
+- Add memory controls, USB partition tools, raw image backups and more localizations.
+
 * Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.10.1-1
 - Isolate temporary network state while retaining saved Wi-Fi profiles.
 

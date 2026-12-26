@@ -626,17 +626,14 @@ fn serial_releases_inherited_mount() {
 }
 
 // tmpfs size is a ceiling. It allocates no pages until writes arrive.
-fn workspace_size(free:u64)->Option<u64>{
-    let size=free.saturating_sub((free/8).max(1<<30)) & !4095;
-    (size>=16<<20).then_some(size)
-}
+fn workspace_size(free:u64)->Option<u64>{crate::memory::ceiling(free,0)}
 #[test]
 fn workspace_keeps_recovery_alive(){
     assert_eq!(workspace_size(8<<30),Some(7<<30));
     assert_eq!(workspace_size(2<<30),Some(1<<30));
     assert_eq!(workspace_size(700<<20),None);
 }
-fn workspace(user:&str)->io::Result<fedora::Identity>{
+fn workspace(user:&str,profile:u32)->io::Result<fedora::Identity>{
     let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
     let uid=uid.parse::<u32>().map_err(|_|denied())?;
     let gid=gid.parse::<u32>().map_err(|_|denied())?;
@@ -646,7 +643,7 @@ fn workspace(user:&str)->io::Result<fedora::Identity>{
     // New private mount for each connection. It dies with the worker.
     unsafe extern "C" {fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
     isolate_workspace(c"/system")?;
-    let budget=workspace_size(available()).ok_or_else(denied)?;
+    let budget=(if profile==0{workspace_size(available())}else{crate::memory::ceiling(available(),profile)}).ok_or_else(denied)?;
     check(mount_fs("tmpfs",base,"tmpfs",14,&format!("mode=0700,size={budget},nr_inodes=32768,noswap")))?;
     let home=CString::new(base).unwrap();
     check(unsafe{chown(home.as_ptr(),uid,gid)}==0)?;
@@ -713,7 +710,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
             && credentials[..2] == [1, 0]
             && matches!(mode, "adb" | "sideload" | "serial" | "composite" | "ram-sideload"),
     )?;
-    let id = if matches!(mode,"serial"|"ram-sideload") {workspace(user)?} else {fedora::account_at(user, Path::new(ROOT))?};
+    let id = if matches!(mode,"serial"|"ram-sideload") {workspace(user,0)?} else {fedora::account_at(user, Path::new(ROOT))?};
     if matches!(mode,"serial"|"composite") {
         let peer = unsafe { UnixDatagram::from_raw_fd(0) };
         peer.set_read_timeout(Some(Duration::from_secs(4)))?;

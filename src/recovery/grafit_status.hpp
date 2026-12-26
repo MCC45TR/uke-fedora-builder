@@ -457,7 +457,7 @@ void banner() {
     hit({end, 0, u(50), bar}, Language);
     if (end - start >= u(159))
         label({start, 0, end - start - u(4), bar}, "Uke Recovery", end - start >= u(201) ? 26 : 21,
-              fg);
+              fg,rightToLeft()?2:0);
     p.box(left, bar - 1, W - 2 * left, 1, rule);
 }
 bool canCapture() const {

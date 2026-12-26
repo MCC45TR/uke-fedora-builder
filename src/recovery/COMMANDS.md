@@ -1,4 +1,6 @@
-# Recovery 3.10.1 command guide
+# Recovery 3.11.0 command guide
+
+The local display also provides [USB partition editing](DISKS.md), [encrypted raw backups](RAW.md) and [memory controls](MEMORY.md). These controls do not add remote commands.
 
 Authorize the serial connection on the tablet or sign in over SSH with
 your installed Fedora account. Run `ukerec help`, `ukerec help partition`

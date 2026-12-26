@@ -46,11 +46,12 @@ for codec in libturbojpeg.so.0 libwebp.so.7;do
     guest_bundle "usr/lib64/$codec" "$sys/usr/lib64/$codec"
 done
 bundle lib/ld-linux-aarch64.so.1 "$sys/usr/lib/ld-linux-aarch64.so.1"
-for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd cryptsetup;do
+for cmd in e2fsck mke2fs mkswap kmod hwclock stty openssl rsync sha256sum tar zstd cryptsetup;do
  if [[ $cmd == cryptsetup && -n ${UKE_RUNTIME_CRYPTSETUP:-} ]]; then bundle bin/cryptsetup "$UKE_RUNTIME_CRYPTSETUP"
  elif [[ -n $sys ]]; then bundle "bin/$cmd" "$sys/usr/bin/$cmd"
  else bundle "bin/$cmd" "$(command -v "$cmd")";fi
 done
+install -m0644 "$sys/etc/mke2fs.conf" "$root/etc/mke2fs.conf"
 ln -s kmod "$root/bin/modprobe"
 ln -s bin "$root/sbin"
 cp "$font" "$root/font.ttf"

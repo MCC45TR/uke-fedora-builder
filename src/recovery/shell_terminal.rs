@@ -45,6 +45,7 @@ pub(crate) fn open(b: &mut Backend, user: &str) -> i32 {
         let child = Command::new("/init")
             .env_clear()
             .args(["--offline-terminal", user])
+            .env("UKE_LOCAL_WORKSPACE",crate::memory::limit().to_string())
             .stdin(Stdio::from(OwnedFd::from(input)))
             .stdout(Stdio::from(OwnedFd::from(worker)))
             .stderr(Stdio::null())
@@ -92,7 +93,8 @@ pub(crate) fn worker(user: &str) -> Result<()> {
     display.set_write_timeout(Some(Duration::from_secs(4)))?;
     reports.set_read_timeout(Some(Duration::from_secs(8)))?;
     reports.set_write_timeout(Some(Duration::from_secs(4)))?;
-    let ram = super::super::workspace(&format!("{}:{}", id.uid, id.gid))?;
+    let profile=match std::env::var("UKE_LOCAL_WORKSPACE").as_deref() {Ok("1")=>1,Ok("2")=>2,_=>0};
+    let ram = super::super::workspace(&format!("{}:{}", id.uid, id.gid),profile)?;
     // No abstract control socket access, inherited device handles, or
     // installed filesystem in this worker.
     check(unsafe { close_range(3, u32::MAX, 0) == 0 && unshare(0x40000000) == 0 })?;

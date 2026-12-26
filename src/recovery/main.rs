@@ -29,6 +29,7 @@ mod toolbox;
 mod probes;
 mod partition;
 mod monitor;
+mod memory;
 mod rescue;
 mod client;
 mod vault;
@@ -133,7 +134,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.10.1";
+const VERSION: &str = "3.11.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1155,6 +1156,8 @@ fn boot() {
     let modules_started = Instant::now();
     let (mut loaded, mut failed, mut early) = (0, 0, false);
     for name in read("/modules").lines() {
+        // Keep the signed ZRAM dependency set available for local, explicit activation only.
+        if name == "zram" { continue; }
         // Record the boot before the display stack loads, so a hang there
         // still leaves the earlier steps on persist.
         if !early && EARLY_FLUSH_BEFORE.contains(&name) {

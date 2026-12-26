@@ -34,6 +34,7 @@ void pushSample(const Counters &s, Clock::time_point at){
     samples.push_back({ram,max(0,cpuBusy[0]),swap});
     dirty=true;
 }
+#include "grafit_memory.hpp"
 void monitorTick(){
     if(page!=Monitor||pauseMonitor||statusOpen||backlightOff)return;
     auto now=Clock::now();
@@ -42,11 +43,15 @@ void monitorTick(){
     if(b && recovery_metrics)recovery_metrics(next.data());
     else if(!b)next={8388608,5623100,941000,2097152,1835520,4,268435456,70000000,88000000,0,0,8};
     pushSample(next,now);
+    if(monitorTab==3)refreshMemory();
 }
 void monitorDraw(){
     heading(L("Performans","Performance"));
     auto a=content();auto line=[&](int i,int h){return Rect{a.x,a.y+i*a.h/100,a.w,h*a.h/100};};
-    choices(line(0,11),3120,{"RAM","CPU",L("Disk ve ağ","Disk & network")},monitorTab);
+    auto top=line(0,11);
+    const array<string,4> tabs={"RAM","CPU",L("Disk ve ağ","Disk & network"),L("Bellek ayarları","Memory settings")};
+    for(int i=0;i<4;i++)chip(top.cell(i,0,4,1,u(7)),i==3?3126:3120+i,tabs[i],monitorTab==i);
+    if(monitorTab==3){memoryDraw();return;}
     const auto &s=counters;
     auto cardAt=[&](int i,string key,string value){
         auto r=line(14,19).cell(i,0,3,1,u(9));panel(r,cell);
@@ -94,8 +99,11 @@ void monitorDraw(){
 }
 bool monitorPress(int id){
     if(id==3110 && (page==Home||page==SectionMenu)){
+        monitorTab=0;
         samples.clear();pauseMonitor=false;section=3;go(Monitor);monitorTick();return true;
     }
+    if(page==Monitor&&memoryPress(id))return true;
+    if(page==Monitor&&id>=3120&&id<=3122)memoryPending=0;
     if(page!=Monitor||id<3120||id>3125)return false;
     if(id<=3122)monitorTab=id-3120;
     else if(id==3123){pauseMonitor=!pauseMonitor;if(!pauseMonitor)samples.clear();}

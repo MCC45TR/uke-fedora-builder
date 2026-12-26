@@ -72,7 +72,7 @@ void sectionDraw() {
     area.h = min(area.h, rows * u(vertical ? 155 : 148));
     for (int i = 0; i < int(links.size()); ++i) {
         const auto &link = links[i];
-        card(area.cell(i % columns, i / columns, columns, rows, u(15)), link.id,
+        card(area.cell(readingColumn(i%columns,columns), i / columns, columns, rows, u(15)), link.id,
              link.title, link.detail, link.image);
     }
 }

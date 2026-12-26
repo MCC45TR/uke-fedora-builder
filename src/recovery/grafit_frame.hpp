@@ -50,9 +50,11 @@ void hit(Rect r, int id, string value = {}) {
     }
     buttons.push_back({r.x, r.y, r.w, r.h, id, std::move(value)});
 }
+bool rightToLeft() const { return i18n::rtl(localeCode()); }
+int readingColumn(int i,int n) const { return rightToLeft()?n-1-i:i; }
 void label(Rect r, string_view str, int dp, Color c, int align = 0) {
     if (r.w > 0 && r.h > 0 && !str.empty())
-        p.text(str, r.x, r.y + r.h / 2, min(u(dp), r.h * 9 / 10), c, r.w, align, dp >= 20);
+        p.text(str, r.x, r.y + r.h / 2, min(u(dp), r.h * 9 / 10), c, r.w, rightToLeft() ? 2-align : align, dp >= 20);
 }
 void panel(Rect r, Color c) { p.rounded(r, u(14), c); }
 void chip(Rect r, int id, string_view title, bool active = false) {
@@ -71,12 +73,13 @@ void card(Rect r, int id, string_view title, string_view sub = "", int icon = -1
     if (icon >= 0) {
         int width = min({a.h * 4 / 3, a.w / 3, u(106)});
         int gap = min(u(14), a.w / 20);
-        p.picture(icon, {a.x, a.y, width, a.h});
-        a.x += width + gap;
+        p.picture(icon, {rightToLeft()?a.x+a.w-width:a.x, a.y, width, a.h});
+        if(!rightToLeft())a.x += width + gap;
         a.w -= width + gap;
     }
     if (id) {
-        p.text("›", a.x + a.w - u(16), a.y + a.h / 2, u(27), blue, u(16));
+        p.text(rightToLeft()?"‹":"›", rightToLeft()?a.x:a.x + a.w - u(16), a.y + a.h / 2, u(27), blue, u(16));
+        if(rightToLeft())a.x+=u(21);
         a.w -= u(21);
     }
     int h = min(a.h, u(69));
@@ -110,20 +113,21 @@ void illustratedTile(Rect r, int id, string_view title, string_view sub, int ico
     Rect cap{body.x + pad, art.y + art.h + caption / 14, body.w - pad * 2, caption * 6 / 7};
     label(cap.cell(0, 0, 1, 2), title, 21, fg);
     label(cap.cell(0, 1, 1, 2), sub, 17, muted);
-    p.text("›", art.x + art.w - pad * 2, art.y + pad * 3 / 2, u(25), blue, pad * 2, 1);
+    p.text(rightToLeft()?"‹":"›", rightToLeft()?art.x:art.x + art.w - pad * 2, art.y + pad * 3 / 2, u(25), blue, pad * 2, 1);
     hit(r, id);
 }
 void rowInfo(Rect r, string_view key, string_view value) {
-    label(r.cell(0, 0, 2, 1), key, 18, muted);
-    label(r.cell(1, 0, 2, 1), value, 19, fg, 2);
+    label(r.cell(readingColumn(0,2), 0, 2, 1), key, 18, muted);
+    label(r.cell(readingColumn(1,2), 0, 2, 1), value, 19, fg, 2);
     p.box(r.x, r.y + r.h - 1, r.w, 1, rule);
 }
 void heading(string_view title) {
     int h = min(u(82), H / 10);
-    Rect back{left, bar, u(52), h};
-    p.icon(left + u(16), bar + h / 2, u(12), 8, blue);
+    Rect back{rightToLeft()?W-left-u(52):left, bar, u(52), h};
+    if(rightToLeft())p.text("›",back.x,bar+h/2,u(34),blue,back.w,1);
+    else p.icon(left + u(16), bar + h / 2, u(12), 8, blue);
     hit(back, Back);
-    label({left + back.w, bar, W - left * 2 - back.w, h}, title, 34, fg);
+    label({rightToLeft()?left:left + back.w, bar, W - left * 2 - back.w, h}, title, 34, fg);
     pageArea = {left, bar + h, W - left * 2, bottom - bar - h - u(16)};
 }
 Rect content() const { return pageArea; }
@@ -141,10 +145,10 @@ void home() {
     Rect dash{left, top, W - left * 2, dh};
     auto stat = [&](int i, const string &key, const string &value) {
         int n = vertical ? 2 : 4;
-        Rect a = dash.cell(i % n, i / n, n, 4 / n, vertical ? u(11) : 0);
-        if (i % n)
+        Rect a = dash.cell(readingColumn(i%n,n), i / n, n, 4 / n, vertical ? u(11) : 0);
+        if (readingColumn(i%n,n))
             p.box(a.x, a.y, max(1, u(1)), a.h, rule);
-        if (i % n) {
+        if (readingColumn(i%n,n)) {
             int d = min(a.w / 12, u(22));
             a.x += d;
             a.w -= d;
@@ -187,7 +191,7 @@ void home() {
     Rect area{left, start, W - 2 * left, bottom - start - u(22)};
     int n = vertical ? 2 : 4;
     for (int i = 0; i < 8; i++) {
-        Rect a = area.cell(i % n, i / n, n, 8 / n, u(15));
+        Rect a = area.cell(readingColumn(i%n,n), i / n, n, 8 / n, u(15));
         int caption = min(u(86), a.h * 42 / 100);
         Rect art{a.x, a.y, a.w, a.h - caption};
         Color tint = mix(cell, accent[i], light ? 60 : 23);
@@ -201,9 +205,9 @@ void home() {
         int corner = min(u(27), a.w / 10);
         Color c = light ? mix(accent[i], 0, 110) : accent[i];
         if ((i != 0 && i != 4) || sessionLive)
-            p.text("›", a.x + a.w - corner * 3 / 2, a.y + corner, corner, c, corner, 1);
+            p.text(rightToLeft()?"‹":"›", rightToLeft()?a.x+corner/2:a.x + a.w - corner * 3 / 2, a.y + corner, corner, c, corner, 1);
         else
-            p.icon(a.x + a.w - corner, a.y + corner, corner / 3, 5, c);
+            p.icon(rightToLeft()?a.x+corner:a.x + a.w - corner, a.y + corner, corner / 3, 5, c);
         int pad = min(u(21), a.w / 14);
         Rect cap{a.x + pad, a.y + art.h + caption / 10, a.w - pad * 2, caption * 8 / 10};
         label(cap.cell(0, 0, 1, 2), titles[i], 23, fg);
@@ -211,7 +215,7 @@ void home() {
         hit(a, ToolFirst + i);
     }
     for (int i = 0; i < 4; ++i)
-        hit(dash.cell(i % n, i / n, n, 4 / n, vertical ? u(11) : 0),
+        hit(dash.cell(readingColumn(i%n,n), i / n, n, 4 / n, vertical ? u(11) : 0),
             array{int(SettingsFirst + 7), int(KernelInfo), int(HealthStorage), int(HealthThermal)}[i]);
 }
 void foot() {
@@ -219,22 +223,23 @@ void foot() {
     p.box(left, bottom, W - left * 2, max(1, u(1)), rule);
     auto button = [&](int id, string title, bool active = false) {
         int w = min(W * 37 / 100, u(301)), height = min(h * 76 / 100, u(58));
-        chip({W - left - w, bottom + (h - height) / 2, w, height}, id, title, active);
+        chip({rightToLeft()?left:W - left - w, bottom + (h - height) / 2, w, height}, id, title, active);
     };
-    Rect a{left, bottom, W / 2, h};
+    Rect a{rightToLeft()?W-W/2-left:left, bottom, W / 2, h};
     if (page == Home) {
         int n = encrypted ? 4 : 3;
-        Rect l{left, bottom, W * 54 / 100, h};
+        Rect l{rightToLeft()?W-W*54/100-left:left, bottom, W * 54 / 100, h};
         auto shortcut = [&](int i, int id, int icon, string title) {
-            Rect r = l.cell(i, 0, n, 1, u(8));
+            Rect r = l.cell(readingColumn(i,n), 0, n, 1, u(8));
             int side = min(u(36), r.w / 4);
+            int iconX=rightToLeft()?r.x+r.w-side:r.x;
             if (id == ScreenLock)
-                grafit::symbol(p, {r.x, r.y + (r.h - side * 2 / 3) / 2, side * 2 / 3, side * 2 / 3},
+                grafit::symbol(p, {iconX, r.y + (r.h - side * 2 / 3) / 2, side * 2 / 3, side * 2 / 3},
                                G::Lock, muted, bg);
             else
-                p.icon(r.x + side / 3, r.y + r.h / 2, side / 4, icon, muted);
+                p.icon(iconX + side / 3, r.y + r.h / 2, side / 4, icon, muted);
             hit(r, id);
-            r.x += side;
+            if(!rightToLeft())r.x += side;
             r.w -= side;
             label(r, title, 18, muted);
         };
@@ -257,7 +262,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.10.1",
+                      : "Uke Recovery   ·   3.11.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

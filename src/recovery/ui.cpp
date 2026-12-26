@@ -56,6 +56,8 @@ extern "C" int report_install() {
 struct Backend;
 extern "C" bool recovery_capture(Backend*,const uint32_t*,size_t,size_t) __attribute__((weak));
 extern "C" void recovery_metrics(uint64_t*) __attribute__((weak));
+extern "C" void recovery_ram_info(uint64_t*) __attribute__((weak));
+extern "C" int recovery_ram_apply(Backend*,unsigned,unsigned,unsigned) __attribute__((weak));
 extern "C" int recovery_disk_panel(Backend*,const char*,bool,char*,size_t) __attribute__((weak));
 struct RecoveryPrefs { int value[16]; char language[24]; };
 static_assert(sizeof(RecoveryPrefs)==88);
@@ -277,6 +279,7 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        if(page==Monitor){memoryPending=0;memoryStatus.clear();}
         if(page==PartitionMap) clearDisk();
         keyboardCollapsed=false;
         cancelSlide();

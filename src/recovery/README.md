@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.10.1
+# Uke Linux Recovery 3.11.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -545,6 +545,19 @@ refer to temporary RAM. USB backup needs a supported drive when starting
 the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
+
+
+### Recovery 3.11.0
+
+- [Manage USB partitions](DISKS.md) from the disk map. Review the physical
+  drive and sector range before confirming any write.
+- [Back up an A/B boot image](RAW.md) to encrypted storage, verify the
+  saved data or export a new unencrypted file.
+- [Adjust the RAM terminal and ZRAM](MEMORY.md) for this boot. The
+  performance panel includes memory pressure and swap controls.
+- Localized main tiles include their descriptions. The Arabic, Hebrew,
+  Persian and Uyghur interfaces use right-to-left navigation on the home
+  screen and section cards. Missing messages fall back to English.
 
 ### Recovery 3.10.1
 
