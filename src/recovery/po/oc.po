@@ -2,11 +2,23 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: oc\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Repertòri nòu"
+
+msgid "Actions"
+msgstr "Accions"
+
 msgid "Add"
 msgstr "Apondre"
 
 msgid "Advanced"
 msgstr "A_vançat"
+
+msgid "All"
+msgstr "Totes"
+
+msgid "Available"
+msgstr "Disponible"
 
 msgid "Back"
 msgstr "Precedent"
@@ -14,8 +26,29 @@ msgstr "Precedent"
 msgid "Backup"
 msgstr "Salvagarda"
 
+msgid "Battery, thermals and storage"
+msgstr "Bateria, temperatura e emmagazinatge"
+
+msgid "Blocked"
+msgstr "Blocat"
+
+msgid "Boot"
+msgstr "Aviada"
+
+msgid "Boot and error logs"
+msgstr "Jornals d’aviada e d’errors"
+
+msgid "Cancel"
+msgstr "Anullar"
+
 msgid "Close"
 msgstr "Tampar"
+
+msgid "Connecting"
+msgstr "Connection"
+
+msgid "Connecting…"
+msgstr "Connection…"
 
 msgid "Connections"
 msgstr "Connexions"
@@ -26,8 +59,23 @@ msgstr "Contunhar"
 msgid "Copy"
 msgstr "Copiar"
 
+msgid "Copy here"
+msgstr "Copiar aicí"
+
+msgid "Copying"
+msgstr "Còpia"
+
+msgid "Create folder"
+msgstr "Crear un repertòri"
+
+msgid "Cut"
+msgstr "Talhar"
+
 msgid "Delete"
 msgstr "Suprimir"
+
+msgid "Desktop"
+msgstr "Burèu"
 
 msgid "Details"
 msgstr "Detalhs"
@@ -35,20 +83,47 @@ msgstr "Detalhs"
 msgid "Device"
 msgstr "Periferic"
 
+msgid "Devices"
+msgstr "Periferics"
+
 msgid "Diagnostics"
 msgstr "Diagnostic"
 
 msgid "Disabled"
 msgstr "Desactivat"
 
+msgid "Display, security and input"
+msgstr "Ecran, seguretat e entrada"
+
+msgid "Done"
+msgstr "Acabat"
+
+msgid "Downloading"
+msgstr "Telecargament"
+
 msgid "Edit"
 msgstr "Edicion"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disc e terminal"
 
 msgid "File system"
 msgstr "Sistèma de fichièrs"
 
 msgid "Files"
 msgstr "Fichièrs"
+
+msgid "Filesystem"
+msgstr "Sistèma de fichièrs"
+
+msgid "Folders and permissions"
+msgstr "Dorsièrs e permissions"
+
+msgid "Group"
+msgstr "Grop"
 
 msgid "Help"
 msgstr "Ajuda"
@@ -59,14 +134,38 @@ msgstr "Repertòri personal"
 msgid "Information"
 msgstr "Entresenhas"
 
+msgid "Installation and partitioning"
+msgstr "Installacion e particionament"
+
+msgid "Installed"
+msgstr "Installat"
+
+msgid "Language"
+msgstr "Lenga"
+
 msgid "Language name"
 msgstr "Occitan"
+
+msgid "Lock"
+msgstr "Verrolhar"
 
 msgid "Move"
 msgstr "Desplaçar"
 
+msgid "Moving"
+msgstr "Desplaçament"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "New"
+msgstr "Novèl"
+
 msgid "New folder"
 msgstr "Repertòri nòu"
+
+msgid "Next"
+msgstr "Seguent"
 
 msgid "Off"
 msgstr "Inactiu"
@@ -77,11 +176,17 @@ msgstr "Dobrir"
 msgid "Owner"
 msgstr "Propietari"
 
+msgid "Password"
+msgstr "Senhal"
+
 msgid "Paste"
 msgstr "Pegar"
 
 msgid "Permissions"
 msgstr "Permissions"
+
+msgid "Previous"
+msgstr "Precedent"
 
 msgid "Properties"
 msgstr "Propietats"
@@ -101,11 +206,17 @@ msgstr "Reparacion"
 msgid "Reset"
 msgstr "Reinicializar"
 
+msgid "Restart"
+msgstr "Reaviar"
+
 msgid "Save"
 msgstr "Enregistrar"
 
 msgid "Search"
 msgstr "Recercar"
+
+msgid "Select all"
+msgstr "Tot seleccionar"
 
 msgid "Settings"
 msgstr "Paramètres"
@@ -116,8 +227,17 @@ msgstr "Talha"
 msgid "Sorting"
 msgstr "A s'ordenar"
 
+msgid "Starting"
+msgstr "Aviada"
+
+msgid "Status"
+msgstr "Estat"
+
 msgid "Stop"
 msgstr "Arrestar"
+
+msgid "Summary"
+msgstr "Resumit"
 
 msgid "System and disk"
 msgstr "Sistèma e disc"
@@ -125,8 +245,26 @@ msgstr "Sistèma e disc"
 msgid "System health"
 msgstr "Estat del sistèma"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB e instantanèus"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi e SSH"
+
 msgid "Unknown"
 msgstr "Desconegut"
 
+msgid "Unlock"
+msgstr "Desverrolhar"
+
+msgid "Updating"
+msgstr "Mesa a jorn"
+
 msgid "Warning"
 msgstr "Alèrta"
+
+msgid "‹  Back"
+msgstr "‹  Precedent"

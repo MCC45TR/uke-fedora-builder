@@ -2,26 +2,290 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ta\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   இணைந்துள்ளது"
+
+msgid "+ Folder"
+msgstr "+ அடைவு"
+
+msgid "+ New folder"
+msgstr "+ புதிய அடைவு"
+
+msgid "About"
+msgstr "பற்றி"
+
+msgid "Actions"
+msgstr "செயல்கள்"
+
+msgid "Add"
+msgstr "சேர்"
+
+msgid "Advanced"
+msgstr "மேம்பட்டவை"
+
+msgid "Alignment"
+msgstr "சீரமைப்பு"
+
+msgid "All"
+msgstr "அனைத்தும்"
+
+msgid "Archives"
+msgstr "பெட்டகங்கள்"
+
+msgid "Authentication"
+msgstr "உறுதிப்பாடு"
+
+msgid "Available"
+msgstr "கிடைக்கின்றவை"
+
 msgid "Back"
 msgstr "பின்னே"
 
 msgid "Backup"
 msgstr "காப்புப் பிரதி"
 
+msgid "Battery"
+msgstr "மின்கலம்"
+
+msgid "Battery health"
+msgstr "மின்கல ஆரோக்கியம்"
+
+msgid "Battery, thermals and storage"
+msgstr "மின்கலம், வெப்பநிலை, சேமிப்பகம்"
+
+msgid "Blocked"
+msgstr "தடுக்கப்பட்டது"
+
+msgid "Boot"
+msgstr "துவக்கம்"
+
+msgid "Boot and error logs"
+msgstr "துவக்க மற்றும் பிழைப் பதிவுகள்"
+
+msgid "Brightness"
+msgstr "பிரகாசம்"
+
+msgid "Browse files"
+msgstr "கோப்புகளை உலாவு"
+
 msgid "Cancel"
 msgstr "ரத்து செய்"
+
+msgid "Capacity"
+msgstr "கொள்ளளவு"
+
+msgid "Cleanup"
+msgstr "சுத்தம் செய்தல்"
+
+msgid "Clear history"
+msgstr "வரலாற்றை காலியாக்கு"
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "Close terminal"
+msgstr "முனையத்தை மூடும்"
+
+msgid "Compare"
+msgstr "ஒப்பிடு"
+
+msgid "Confirm"
+msgstr "உறுதிசெய்"
+
+msgid "Connect"
+msgstr "இணை"
+
+msgid "Connected"
+msgstr "இணைந்துள்ளது"
+
+msgid "Connecting"
+msgstr "இணைக்கிறது"
+
+msgid "Connecting…"
+msgstr "இணைக்கிறது…"
+
+msgid "Connection details"
+msgstr "இணைப்பு விவரங்கள்"
+
+msgid "Connection failed"
+msgstr "இணைப்பு தோல்வியடைந்தது"
 
 msgid "Connections"
 msgstr "இணைப்புகள்"
 
+msgid "Continue"
+msgstr "தொடர்"
+
+msgid "Copy"
+msgstr "நகலெடு"
+
+msgid "Copy here"
+msgstr "இங்கு நகலெடு"
+
+msgid "Copying"
+msgstr "நகலெடுத்தல்"
+
+msgid "Create"
+msgstr "உருவாக்கு"
+
+msgid "Create folder"
+msgstr "அடைவை உருவாக்கு"
+
+msgid "Create…"
+msgstr "உருவாக்கு…"
+
+msgid "Cut"
+msgstr "வெட்டு"
+
+msgid "Dark"
+msgstr "கருமையானது"
+
+msgid "Delete"
+msgstr "நீக்கு"
+
+msgid "Delete files"
+msgstr "கோப்புகளை நீக்கு"
+
+msgid "Deny"
+msgstr "மறு"
+
+msgid "Desktop"
+msgstr "பணிமேடை"
+
+msgid "Details"
+msgstr "விவரங்கள்"
+
+msgid "Device"
+msgstr "சாதனம்"
+
+msgid "Device status"
+msgstr "சாதன நிலை"
+
+msgid "Devices"
+msgstr "சாதனங்கள்"
+
 msgid "Diagnostics"
 msgstr "பிழை கண்டறிதல்"
+
+msgid "Disabled"
+msgstr "முடக்கு"
+
+msgid "Disconnect"
+msgstr "இணைப்பை துண்டி"
+
+msgid "Disconnected"
+msgstr "இணைக்கப்படவில்லை"
+
+msgid "Disk"
+msgstr "வட்டு"
+
+msgid "Display"
+msgstr "திரை"
+
+msgid "Display, security and input"
+msgstr "திரை, பாதுகாப்பு, உள்ளீடு"
 
 msgid "Done"
 msgstr "முடிந்தது"
 
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "Downloading"
+msgstr "பதிவிறக்குகிறது"
+
+msgid "Edit"
+msgstr "திருத்து"
+
+msgid "Enabled"
+msgstr "இயக்கு"
+
+msgid "Encryption"
+msgstr "மறையாக்கம்"
+
+msgid "Errors"
+msgstr "பிழைகள்"
+
+msgid "Expired"
+msgstr "காலாவதியானது"
+
+msgid "Export"
+msgstr "ஏற்றுமதி"
+
+msgid "Extract"
+msgstr "பிரித்தெடு"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, வட்டு, முனையம்"
+
+msgid "File name"
+msgstr "கோப்புப்பெயர்"
+
+msgid "File system"
+msgstr "கோப்பு முறைமை"
+
 msgid "Files"
 msgstr "கோப்புகள்"
+
+msgid "Filesystem"
+msgstr "கோப்பு முறைமை"
+
+msgid "Filters"
+msgstr "வடிகட்டிகள்"
+
+msgid "Folder"
+msgstr "அடைவு"
+
+msgid "Folders and permissions"
+msgstr "அடைவுகளும் அனுமதிகளும்"
+
+msgid "Forget"
+msgstr "மறந்துவிடு"
+
+msgid "Go back"
+msgstr "பின்னே செல்"
+
+msgid "Graphics"
+msgstr "வரைகலை"
+
+msgid "Grid"
+msgstr "கிரிடாக"
+
+msgid "Group"
+msgstr "குழு"
+
+msgid "Help"
+msgstr "உதவி"
+
+msgid "Hidden"
+msgstr "மறைந்தது"
+
+msgid "Hide"
+msgstr "மறை"
+
+msgid "History"
+msgstr "வரலாறு"
+
+msgid "Home"
+msgstr "முகப்பு"
+
+msgid "Home folder"
+msgstr "முகப்பு அடைவு"
+
+msgid "Information"
+msgstr "விவரங்கள்"
+
+msgid "Installation and partitioning"
+msgstr "நிறுவலும் வட்டுப் பிரிப்பும்"
+
+msgid "Installed"
+msgstr "நிறுவியுள்ளவை"
+
+msgid "Kernel"
+msgstr "வித்து"
+
+msgid "Keyboard"
+msgstr "விசைப்பலகை"
 
 msgid "Language"
 msgstr "மொழி"
@@ -29,20 +293,200 @@ msgstr "மொழி"
 msgid "Language name"
 msgstr "தமிழ்"
 
+msgid "Light"
+msgstr "வெளிர்ந்தது"
+
+msgid "List"
+msgstr "பட்டியலாக"
+
 msgid "Lock"
 msgstr "பூட்டு"
+
+msgid "Memory"
+msgstr "நினைவு"
+
+msgid "Mode"
+msgstr "பயன்முறை"
+
+msgid "Mount"
+msgstr "ஏற்று"
+
+msgid "Mouse"
+msgstr "சுட்டி"
+
+msgid "Move"
+msgstr "நகர்த்து"
+
+msgid "Moving"
+msgstr "நகர்த்தல்"
+
+msgid "Name"
+msgstr "பெயர்"
+
+msgid "Network"
+msgstr "பிணையம்"
+
+msgid "New"
+msgstr "புதியது"
+
+msgid "New folder"
+msgstr "புதிய அடைவு"
+
+msgid "Next"
+msgstr "அடுத்தது"
+
+msgid "No battery"
+msgstr "மின்கலம் இல்லை"
+
+msgid "No matches"
+msgstr "பொருத்தங்கள் இல்லை"
+
+msgid "Normal"
+msgstr "சாதாரணம்"
+
+msgid "OK"
+msgstr "சரி"
+
+msgid "Off"
+msgstr "முடக்கத்தில்"
+
+msgid "Offline"
+msgstr "கணினியை நிறுத்தும்போது"
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Open folder"
+msgstr "அடைவை திற"
+
+msgid "Other"
+msgstr "மற்றவை"
+
+msgid "Overview"
+msgstr "மேலோட்டம்"
+
+msgid "Owner"
+msgstr "உரிமையாளர்"
+
+msgid "Ownership"
+msgstr "உரிமை"
 
 msgid "Password"
 msgstr "கடவுச்சொல்"
 
+msgid "Paste"
+msgstr "ஒட்டு"
+
+msgid "Pause"
+msgstr "பொறு"
+
+msgid "Performance"
+msgstr "அதிவேகம்"
+
+msgid "Permissions"
+msgstr "அனுமதிகள்"
+
+msgid "Preview"
+msgstr "முன்தோற்றம்"
+
+msgid "Previous"
+msgstr "முந்தையது"
+
+msgid "Privacy"
+msgstr "தனியுரிமை"
+
+msgid "Processor"
+msgstr "கணிப்பி"
+
+msgid "Properties"
+msgstr "பண்புகள்"
+
+msgid "Refresh"
+msgstr "புதுப்பி"
+
+msgid "Reject"
+msgstr "மறு"
+
+msgid "Remove"
+msgstr "நீக்கு"
+
+msgid "Rename"
+msgstr "மறுபெயரிடு"
+
 msgid "Repair"
 msgstr "பழுதுபார்ப்பு"
+
+msgid "Reset"
+msgstr "மீட்டமை"
 
 msgid "Restart"
 msgstr "மீள்துவக்கு"
 
+msgid "Restore"
+msgstr "மீட்டெடு"
+
+msgid "Resume"
+msgstr "தொடர்"
+
+msgid "Retry"
+msgstr "மீண்டும் முயற்சி"
+
+msgid "Rotation"
+msgstr "சுழற்சி"
+
+msgid "Save"
+msgstr "சேமி"
+
+msgid "Screenshot"
+msgstr "திரைப்பிடிப்பு"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "Select"
+msgstr "தேர்ந்தெடு"
+
+msgid "Select all"
+msgstr "அனைத்தையும் தேர்ந்தெடு"
+
+msgid "Session"
+msgstr "அமர்வு"
+
 msgid "Settings"
 msgstr "அமைப்புகள்"
+
+msgid "Show"
+msgstr "காட்டு"
+
+msgid "Size"
+msgstr "அளவு"
+
+msgid "Sorting"
+msgstr "வரிசைப்படுத்துகிறது"
+
+msgid "Source"
+msgstr "மூலம்"
+
+msgid "Start"
+msgstr "துவக்கு"
+
+msgid "Starting"
+msgstr "துவங்குகிறது"
+
+msgid "Status"
+msgstr "நிலை"
+
+msgid "Stop"
+msgstr "நிறுத்து"
+
+msgid "Stopping"
+msgstr "நிறுத்தப்படுகிறது"
+
+msgid "Summary"
+msgstr "சுருக்கம்"
+
+msgid "Suspended"
+msgstr "முடக்கப்பட்டுள்ளது"
 
 msgid "System and disk"
 msgstr "கணினியும் வட்டும்"
@@ -50,8 +494,50 @@ msgstr "கணினியும் வட்டும்"
 msgid "System health"
 msgstr "கணினி நிலை"
 
+msgid "Task"
+msgstr "பணி"
+
+msgid "Temperature"
+msgstr "வெப்பநிலை"
+
 msgid "Terminal"
 msgstr "முனையம்"
 
+msgid "USB and snapshots"
+msgstr "USB மற்றும் நிலைப்படங்கள்"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, வைஃபை மற்றும் SSH"
+
+msgid "Unavailable"
+msgstr "பயன்படுத்த முடியாது"
+
+msgid "Unknown"
+msgstr "தெரியாதது"
+
 msgid "Unlock"
 msgstr "திற"
+
+msgid "Unmount"
+msgstr "இறக்கு"
+
+msgid "Update"
+msgstr "புதுப்பி"
+
+msgid "Updating"
+msgstr "மேம்படுத்துகிறது"
+
+msgid "View log"
+msgstr "பதிவுகளை காட்டு"
+
+msgid "View logs"
+msgstr "பதிவுகளை காட்டு"
+
+msgid "Warning"
+msgstr "எச்சரிக்கை"
+
+msgid "Wi-Fi password"
+msgstr "அருகலை கடவுச்சொல்"
+
+msgid "‹  Back"
+msgstr "‹  பின்னே"

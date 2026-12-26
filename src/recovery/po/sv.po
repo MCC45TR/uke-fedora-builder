@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sv\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Ansluten"
+
+msgid "+ Folder"
+msgstr "+ Katalog"
+
+msgid "+ New folder"
+msgstr "+ Ny katalog"
+
 msgid "About"
 msgstr "Om"
 
@@ -14,11 +23,23 @@ msgstr "Lägg till"
 msgid "Advanced"
 msgstr "Avancerat"
 
+msgid "Alignment"
+msgstr "Justera"
+
+msgid "All"
+msgstr "Alla"
+
 msgid "Archives"
 msgstr "Arkiv"
 
 msgid "Authentication"
 msgstr "Behörighetskontroll"
+
+msgid "Auto"
+msgstr "Automatisk"
+
+msgid "Available"
+msgstr "Tillgängligt"
 
 msgid "Back"
 msgstr "Bakåt"
@@ -29,14 +50,50 @@ msgstr "Säkerhetskopia"
 msgid "Battery"
 msgstr "Batteri"
 
+msgid "Battery health"
+msgstr "Batterikapacitet"
+
+msgid "Battery, thermals and storage"
+msgstr "Batteri, temperatur och lagring"
+
+msgid "Blocked"
+msgstr "Blockerad"
+
+msgid "Boot"
+msgstr "start"
+
+msgid "Boot and error logs"
+msgstr "Start- och felloggar"
+
 msgid "Brightness"
 msgstr "Ljusstyrka"
+
+msgid "Browse files"
+msgstr "Bläddra bland filer"
 
 msgid "Cancel"
 msgstr "Avbryt"
 
+msgid "Capacity"
+msgstr "Kapacitet"
+
+msgid "Cleanup"
+msgstr "Uppstädning"
+
+msgid "Clear history"
+msgstr "Rensa historik"
+
 msgid "Close"
 msgstr "Stäng"
+
+msgid "Close terminal"
+msgstr "Stäng terminal"
+
+msgid "Columns"
+msgstr "Kolumner"
+
+msgid "Compare"
+msgstr "Jämför"
 
 msgid "Confirm"
 msgstr "Bekräfta"
@@ -47,6 +104,18 @@ msgstr "Anslut"
 msgid "Connected"
 msgstr "Ansluten"
 
+msgid "Connecting"
+msgstr "Ansluter"
+
+msgid "Connecting…"
+msgstr "Ansluter…"
+
+msgid "Connection details"
+msgstr "Anslutningsinformation"
+
+msgid "Connection failed"
+msgstr "Anslutning misslyckades"
+
 msgid "Connections"
 msgstr "Anslutningar"
 
@@ -56,17 +125,53 @@ msgstr "Fortsätt"
 msgid "Copy"
 msgstr "Kopiera"
 
+msgid "Copy here"
+msgstr "Kopiera hit"
+
+msgid "Copying"
+msgstr "Kopierar"
+
 msgid "Create"
 msgstr "Skapa"
 
+msgid "Create folder"
+msgstr "Skapa katalog"
+
+msgid "Create…"
+msgstr "Skapa…"
+
+msgid "Critical"
+msgstr "Kritiska fel"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Dark"
+msgstr "Mörkt"
+
 msgid "Delete"
 msgstr "Ta bort"
+
+msgid "Delete files"
+msgstr "Ta bort filer"
+
+msgid "Deny"
+msgstr "Neka"
+
+msgid "Desktop"
+msgstr "Skrivbord"
 
 msgid "Details"
 msgstr "Detaljinformation"
 
 msgid "Device"
 msgstr "Enhet"
+
+msgid "Device status"
+msgstr "Enhetsstatus"
+
+msgid "Devices"
+msgstr "Enheter"
 
 msgid "Diagnostics"
 msgstr "Diagnostik"
@@ -77,11 +182,26 @@ msgstr "Inaktiverad"
 msgid "Disconnect"
 msgstr "Koppla ner"
 
+msgid "Disconnected"
+msgstr "Nerkopplad"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Visning"
+
+msgid "Display, security and input"
+msgstr "Skärm, säkerhet och inmatning"
+
 msgid "Done"
 msgstr "Klar"
+
+msgid "Download"
+msgstr "Ladda ner"
+
+msgid "Downloading"
+msgstr "Hämtar"
 
 msgid "Edit"
 msgstr "Redigera"
@@ -92,8 +212,23 @@ msgstr "Aktiverad"
 msgid "Encryption"
 msgstr "Kryptering"
 
+msgid "Errors"
+msgstr "Fel"
+
+msgid "Expired"
+msgstr "Utgången"
+
+msgid "Export"
+msgstr "Exportera"
+
 msgid "Extract"
 msgstr "Packa upp"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk och terminal"
+
+msgid "File name"
+msgstr "Filnamn"
 
 msgid "File system"
 msgstr "Filsystem"
@@ -101,11 +236,44 @@ msgstr "Filsystem"
 msgid "Files"
 msgstr "Filer"
 
+msgid "Filesystem"
+msgstr "Filsystem"
+
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Folder"
 msgstr "Katalog"
 
+msgid "Folders and permissions"
+msgstr "Mappar och behörigheter"
+
+msgid "Forget"
+msgstr "Glöm"
+
+msgid "Gateway"
+msgstr "Förmedlingsnod"
+
+msgid "Go back"
+msgstr "Gå tillbaka"
+
+msgid "Good"
+msgstr "bra"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Grid"
+msgstr "Rutnät"
+
+msgid "Group"
+msgstr "Grupp"
+
 msgid "Help"
 msgstr "Hjälp"
+
+msgid "Hidden"
+msgstr "Dold"
 
 msgid "Hide"
 msgstr "Dölj"
@@ -113,14 +281,29 @@ msgstr "Dölj"
 msgid "History"
 msgstr "Historik"
 
+msgid "Home"
+msgstr "Hem"
+
 msgid "Home folder"
 msgstr "Hemkatalog"
+
+msgid "Idle"
+msgstr "Overksam"
 
 msgid "Information"
 msgstr "Information"
 
+msgid "Installation and partitioning"
+msgstr "Installation och partitionering"
+
+msgid "Installed"
+msgstr "Installerat"
+
 msgid "Kernel"
 msgstr "Kärna"
+
+msgid "Keyboard"
+msgstr "Tangentbord"
 
 msgid "Language"
 msgstr "Språk"
@@ -128,8 +311,20 @@ msgstr "Språk"
 msgid "Language name"
 msgstr "Svenska"
 
+msgid "Light"
+msgstr "Ljus"
+
+msgid "List"
+msgstr "Lista"
+
 msgid "Lock"
 msgstr "Lås"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Mode"
+msgstr "Läge"
 
 msgid "Mount"
 msgstr "Montera"
@@ -140,14 +335,32 @@ msgstr "Mus"
 msgid "Move"
 msgstr "Flytta"
 
+msgid "Moving"
+msgstr "Flyttar"
+
+msgid "Name"
+msgstr "Namn"
+
 msgid "Network"
 msgstr "Nätverk"
+
+msgid "New"
+msgstr "Ny"
 
 msgid "New folder"
 msgstr "Ny katalog"
 
 msgid "Next"
 msgstr "Nästa"
+
+msgid "No battery"
+msgstr "Inget batteri"
+
+msgid "No matches"
+msgstr "Inga träffar"
+
+msgid "Normal"
+msgstr "Normalt"
 
 msgid "OK"
 msgstr "Ok"
@@ -161,10 +374,25 @@ msgstr "Nerkopplad"
 msgid "On"
 msgstr "På"
 
+msgid "On-screen keyboard"
+msgstr "Skärmtangentbord"
+
 msgid "Open"
 msgstr "Öppna"
 
+msgid "Open folder"
+msgstr "Öppna katalog"
+
+msgid "Other"
+msgstr "Annan"
+
+msgid "Overview"
+msgstr "Översikt"
+
 msgid "Owner"
+msgstr "Ägare"
+
+msgid "Ownership"
 msgstr "Ägare"
 
 msgid "Password"
@@ -172,6 +400,15 @@ msgstr "Lösenord"
 
 msgid "Paste"
 msgstr "Klistra in"
+
+msgid "Pause"
+msgstr "Paus"
+
+msgid "Pending"
+msgstr "Väntande"
+
+msgid "Performance"
+msgstr "Prestanda"
 
 msgid "Permissions"
 msgstr "Skydd"
@@ -188,8 +425,17 @@ msgstr "Integritet"
 msgid "Properties"
 msgstr "Egenskaper"
 
+msgid "Queue"
+msgstr "Kö"
+
+msgid "Read only"
+msgstr "Skrivskyddad"
+
 msgid "Refresh"
 msgstr "Uppdatera"
+
+msgid "Reject"
+msgstr "Neka"
 
 msgid "Remove"
 msgstr "Ta bort"
@@ -200,6 +446,9 @@ msgstr "Byt namn"
 msgid "Repair"
 msgstr "Reparation"
 
+msgid "Repair system"
+msgstr "Reparera systemet"
+
 msgid "Reset"
 msgstr "Återställ"
 
@@ -209,14 +458,35 @@ msgstr "Starta om"
 msgid "Restore"
 msgstr "Återställ"
 
+msgid "Resume"
+msgstr "Återuppta"
+
+msgid "Retry"
+msgstr "Försök igen"
+
 msgid "Save"
 msgstr "Spara"
+
+msgid "Saved networks"
+msgstr "Sparade nätverk"
+
+msgid "Scanning"
+msgstr "Söker"
+
+msgid "Scanning…"
+msgstr "Söker…"
+
+msgid "Screenshot"
+msgstr "Skärmbild"
 
 msgid "Search"
 msgstr "Sök"
 
 msgid "Select"
 msgstr "Markera"
+
+msgid "Select all"
+msgstr "Markera alla"
 
 msgid "Session"
 msgstr "Session"
@@ -233,8 +503,14 @@ msgstr "Storlek"
 msgid "Sorting"
 msgstr "Sortering"
 
+msgid "Source"
+msgstr "Källa"
+
 msgid "Start"
 msgstr "Starta"
+
+msgid "Starting"
+msgstr "Startar"
 
 msgid "Status"
 msgstr "Status"
@@ -242,14 +518,44 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Stoppa"
 
+msgid "Stopping"
+msgstr "Stoppar"
+
+msgid "Summary"
+msgstr "Sammandrag"
+
+msgid "Suspended"
+msgstr "Tillfälligt stoppad"
+
 msgid "System and disk"
 msgstr "System och disk"
 
 msgid "System health"
 msgstr "Systemstatus"
 
+msgid "Task"
+msgstr "Aktivitet"
+
+msgid "Temperature"
+msgstr "Temperatur"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "USB and snapshots"
+msgstr "USB och ögonblicksbilder"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi och SSH"
+
+msgid "Unallocated"
+msgstr "inte tilldelad"
+
+msgid "Unavailable"
+msgstr "Inte tillgänglig"
 
 msgid "Unknown"
 msgstr "Okänd"
@@ -263,5 +569,23 @@ msgstr "Avmontera"
 msgid "Update"
 msgstr "Uppdatera"
 
+msgid "Updating"
+msgstr "Uppdaterar"
+
+msgid "Uptime"
+msgstr "Upptid"
+
+msgid "View log"
+msgstr "Visa logg"
+
+msgid "View logs"
+msgstr "Visa logg"
+
 msgid "Warning"
 msgstr "Varning"
+
+msgid "Wi-Fi password"
+msgstr "WIFI-lösenord"
+
+msgid "‹  Back"
+msgstr "‹  Bakåt"

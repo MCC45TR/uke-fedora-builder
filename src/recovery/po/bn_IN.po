@@ -2,35 +2,215 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: bn_IN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Add"
+msgstr "যোগ করুন"
+
+msgid "Advanced"
+msgstr "উন্নত বৈশিষ্ট্য"
+
+msgid "All"
+msgstr "সমগ্র"
+
+msgid "Available"
+msgstr "উপলব্ধ"
+
 msgid "Back"
 msgstr "পূর্ববর্তী"
 
 msgid "Backup"
 msgstr "ব্যাকআপ"
 
+msgid "Battery, thermals and storage"
+msgstr "ব্যাটারি, তাপমাত্রা ও স্টোরেজ"
+
+msgid "Blocked"
+msgstr "ব্লক করা"
+
+msgid "Boot"
+msgstr "বুট"
+
+msgid "Boot and error logs"
+msgstr "বুট ও ত্রুটির লগ"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+msgid "Columns"
+msgstr "কলাম"
+
+msgid "Connecting"
+msgstr "সংযোগ স্থাপন করা হচ্ছে"
+
+msgid "Connecting…"
+msgstr "সংযোগ স্থাপন করা হচ্ছে…"
+
 msgid "Connections"
 msgstr "সংযোগ"
+
+msgid "Copy"
+msgstr "কপি"
+
+msgid "Cut"
+msgstr "কাট"
+
+msgid "Delete"
+msgstr "মুছে ফেলুন"
+
+msgid "Desktop"
+msgstr "ডেস্কটপ"
+
+msgid "Details"
+msgstr "বিস্তারিত বর্নণা"
+
+msgid "Devices"
+msgstr "ডিভাইস"
 
 msgid "Diagnostics"
 msgstr "রোগনির্ণয়"
 
+msgid "Disabled"
+msgstr "নিষ্ক্রিয়"
+
+msgid "Display, security and input"
+msgstr "পর্দা, নিরাপত্তা ও ইনপুট"
+
+msgid "Done"
+msgstr "সম্পন্ন"
+
+msgid "Downloading"
+msgstr "ডাউনলোড করা হচ্ছে"
+
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+msgid "Enabled"
+msgstr "সক্রিয়"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ডিস্ক ও টার্মিনাল"
+
 msgid "Files"
 msgstr "ফাইল"
+
+msgid "Folders and permissions"
+msgstr "ফোল্ডার ও অনুমতি"
+
+msgid "Group"
+msgstr "দল"
+
+msgid "Help"
+msgstr "সাহায্য"
+
+msgid "Home"
+msgstr "প্রথম পৃষ্ঠা"
+
+msgid "Installation and partitioning"
+msgstr "ইনস্টলেশন ও পার্টিশন"
+
+msgid "Installed"
+msgstr "ইনস্টল করা হয়েছে"
+
+msgid "Kernel"
+msgstr "কার্নেল"
+
+msgid "Language"
+msgstr "ভাষা"
 
 msgid "Language name"
 msgstr "বাংলা (ভারত)"
 
+msgid "Lock"
+msgstr "লক করুন"
+
+msgid "Move"
+msgstr "স্থানান্তরণ"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "New"
+msgstr "নতুন"
+
+msgid "Normal"
+msgstr "সাধারণ"
+
+msgid "Open"
+msgstr "খুলুন"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Paste"
+msgstr "পেস্ট করুন"
+
+msgid "Preview"
+msgstr "প্রাকদর্শন"
+
+msgid "Properties"
+msgstr "বৈশিষ্ট্যাবলী"
+
+msgid "Remove"
+msgstr "মুছে ফেলুন"
+
 msgid "Repair"
 msgstr "মেরামত"
+
+msgid "Reset"
+msgstr "রি-সেট করুন"
 
 msgid "Restart"
 msgstr "পুনরারম্ভ"
 
+msgid "Save"
+msgstr "সংরক্ষণ করুন"
+
+msgid "Search"
+msgstr "অনুসন্ধান"
+
+msgid "Select all"
+msgstr "সমগ্র নির্বাচন করুন"
+
 msgid "Settings"
 msgstr "বিবিধ বৈশিষ্ট্য"
+
+msgid "Starting"
+msgstr "আরম্ভ করা হচ্ছে"
+
+msgid "Status"
+msgstr "অবস্থা"
+
+msgid "Stop"
+msgstr "বন্ধ করুন"
+
+msgid "Summary"
+msgstr "সার-সংক্ষেপ"
 
 msgid "System and disk"
 msgstr "সিস্টেম ও ডিস্ক"
 
 msgid "System health"
 msgstr "সিস্টেমের অবস্থা"
+
+msgid "Terminal"
+msgstr "টার্মিনাল"
+
+msgid "USB and snapshots"
+msgstr "USB ও স্ন্যাপশট"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ও SSH"
+
+msgid "Unknown"
+msgstr "অজানা"
+
+msgid "Unlock"
+msgstr "আনলক করুন"
+
+msgid "Updating"
+msgstr "আপডেট করা হচ্ছে"
+
+msgid "‹  Back"
+msgstr "‹  পূর্ববর্তী"

@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: be@latin\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ Folder"
+msgstr "+ Kataloh"
+
+msgid "+ New folder"
+msgstr "+ Novy kataloh"
+
 msgid "About"
 msgstr "Pra prahramu"
 
@@ -14,17 +20,41 @@ msgstr "Dadać"
 msgid "Advanced"
 msgstr "Dadatkovyja nalady"
 
+msgid "All"
+msgstr "Usiudy"
+
 msgid "Back"
 msgstr "Nazad"
 
 msgid "Backup"
 msgstr "Rezervovaja kopija"
 
+msgid "Battery, thermals and storage"
+msgstr "Batareja, temperatura i schovišča"
+
+msgid "Boot"
+msgstr "Zahruzka"
+
+msgid "Boot and error logs"
+msgstr "Žurnaly zahruzki i pamylak"
+
 msgid "Cancel"
 msgstr "Skasavać"
 
+msgid "Cleanup"
+msgstr "Ačyscić"
+
 msgid "Close"
 msgstr "Zakryć"
+
+msgid "Close terminal"
+msgstr "Zakryć terminal"
+
+msgid "Connecting"
+msgstr "Spałučeńnie"
+
+msgid "Connecting…"
+msgstr "Spałučeńnie…"
 
 msgid "Connections"
 msgstr "Złučenni"
@@ -35,8 +65,26 @@ msgstr "Praciahnuć"
 msgid "Copy"
 msgstr "Kapijavać"
 
+msgid "Copy here"
+msgstr "Skapijavać siudy"
+
+msgid "Copying"
+msgstr "Kapijavannie"
+
+msgid "Create"
+msgstr "Stvaryć"
+
+msgid "Create…"
+msgstr "Stvaryć…"
+
+msgid "Cut"
+msgstr "Vyrazać"
+
 msgid "Delete"
 msgstr "Vydalić"
+
+msgid "Desktop"
+msgstr "Pracoŭny stol"
 
 msgid "Details"
 msgstr "Padrabiaznasci"
@@ -44,8 +92,17 @@ msgstr "Padrabiaznasci"
 msgid "Device"
 msgstr "Prylada"
 
+msgid "Devices"
+msgstr "Pryłady"
+
 msgid "Diagnostics"
 msgstr "Dyjahnostyka"
+
+msgid "Display, security and input"
+msgstr "Ekran, biaśpieka i ŭvod"
+
+msgid "Done"
+msgstr "Hatova"
 
 msgid "Edit"
 msgstr "Redahavannie"
@@ -56,20 +113,41 @@ msgstr "Ukliučana"
 msgid "Encryption"
 msgstr "Šyfravannie"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, dysk i terminal"
+
 msgid "File system"
 msgstr "Fajlavaja sistema"
 
 msgid "Files"
 msgstr "Fajły"
 
+msgid "Filesystem"
+msgstr "Fajlavaja sistema"
+
 msgid "Folder"
 msgstr "Kataloh"
+
+msgid "Folders and permissions"
+msgstr "Papki i pravy dostupu"
+
+msgid "Go back"
+msgstr "Nazad"
+
+msgid "Group"
+msgstr "Hrupa"
 
 msgid "Help"
 msgstr "Daviedka"
 
+msgid "Hidden"
+msgstr "Schavany"
+
 msgid "Hide"
 msgstr "Schavać"
+
+msgid "Home"
+msgstr "Chatni kataloh"
 
 msgid "Home folder"
 msgstr "Chatni kataloh"
@@ -77,11 +155,23 @@ msgstr "Chatni kataloh"
 msgid "Information"
 msgstr "Zviestki"
 
+msgid "Installation and partitioning"
+msgstr "Ustalavańnie i razmietka dyska"
+
 msgid "Kernel"
 msgstr "Jadro"
 
+msgid "Keyboard"
+msgstr "Klavijatura"
+
+msgid "Language"
+msgstr "Mova"
+
 msgid "Language name"
 msgstr "Bielaruskaja (lacinka)"
+
+msgid "Lock"
+msgstr "Zablakavać"
 
 msgid "Mount"
 msgstr "Prymantavać"
@@ -92,8 +182,17 @@ msgstr "Myš"
 msgid "Move"
 msgstr "Pierasuń"
 
+msgid "Moving"
+msgstr "Pieramiaščennie"
+
+msgid "Name"
+msgstr "Nazva"
+
 msgid "Network"
 msgstr "Sietka"
+
+msgid "New"
+msgstr "Novy"
 
 msgid "New folder"
 msgstr "Novy kataloh"
@@ -104,11 +203,23 @@ msgstr "Daliej"
 msgid "Open"
 msgstr "Adkryć"
 
+msgid "Other"
+msgstr "Inšaje"
+
 msgid "Owner"
 msgstr "Ulasnik"
 
+msgid "Ownership"
+msgstr "Valodannie"
+
+msgid "Password"
+msgstr "Parol"
+
 msgid "Paste"
 msgstr "Ustavić"
+
+msgid "Pause"
+msgstr "prypynić"
 
 msgid "Permissions"
 msgstr "Pravy dostupu"
@@ -140,6 +251,12 @@ msgstr "Skinuć"
 msgid "Restart"
 msgstr "Perazapuscić"
 
+msgid "Resume"
+msgstr "Uznavić"
+
+msgid "Retry"
+msgstr "Paŭtaryć"
+
 msgid "Save"
 msgstr "Zachavać"
 
@@ -148,6 +265,9 @@ msgstr "Pošuk"
 
 msgid "Select"
 msgstr "Abrać"
+
+msgid "Select all"
+msgstr "Abrać usio"
 
 msgid "Settings"
 msgstr "Nalady"
@@ -161,6 +281,12 @@ msgstr "Pamier"
 msgid "Sorting"
 msgstr "Sartavannie"
 
+msgid "Source"
+msgstr "Krynica"
+
+msgid "Status"
+msgstr "Stanovišča"
+
 msgid "Stop"
 msgstr "Spynić"
 
@@ -173,8 +299,17 @@ msgstr "Stan sistemy"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB i zdymki"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi i SSH"
+
 msgid "Unknown"
 msgstr "Nieviadoma"
+
+msgid "Unlock"
+msgstr "Razblakavać"
 
 msgid "Unmount"
 msgstr "Admantavać"
@@ -184,3 +319,6 @@ msgstr "Abnavić"
 
 msgid "Warning"
 msgstr "Uvaha"
+
+msgid "‹  Back"
+msgstr "‹  Nazad"

@@ -2,47 +2,611 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ko\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   연결됨"
+
+msgid " GB free"
+msgstr " GB 여유"
+
+msgid "+ Folder"
+msgstr "+ 폴더"
+
+msgid "+ New folder"
+msgstr "+ 새 폴더"
+
+msgid "About"
+msgstr "정보"
+
+msgid "Actions"
+msgstr "동작"
+
+msgid "Add"
+msgstr "추가"
+
+msgid "Administrator authentication"
+msgstr "관리자 인증"
+
+msgid "Advanced"
+msgstr "고급"
+
+msgid "Alignment"
+msgstr "정렬"
+
+msgid "All"
+msgstr "모두"
+
+msgid "Archives"
+msgstr "압축 파일"
+
+msgid "Authentication"
+msgstr "인증"
+
+msgid "Authentication failed"
+msgstr "인증 실패"
+
+msgid "Auto"
+msgstr "자동"
+
+msgid "Available"
+msgstr "사용 가능"
+
 msgid "Back"
 msgstr "뒤로"
 
 msgid "Backup"
 msgstr "백업"
 
+msgid "Battery"
+msgstr "배터리"
+
+msgid "Battery health"
+msgstr "배터리 수명"
+
+msgid "Battery, thermals and storage"
+msgstr "배터리, 온도 및 저장 공간"
+
+msgid "Blocked"
+msgstr "차단됨"
+
+msgid "Boot"
+msgstr "부팅"
+
+msgid "Boot and error logs"
+msgstr "부팅 및 오류 로그"
+
+msgid "Boot and slots"
+msgstr "부팅 및 슬롯"
+
+msgid "Boot logs"
+msgstr "부팅 로그"
+
+msgid "Brightness"
+msgstr "밝기"
+
+msgid "Browse files"
+msgstr "파일 탐색"
+
+msgid "Cache"
+msgstr "캐시"
+
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Capacity"
+msgstr "용량"
+
+msgid "Cleanup"
+msgstr "청소"
+
+msgid "Clear history"
+msgstr "과거 기록 비우기"
+
+msgid "Close"
+msgstr "닫기"
+
+msgid "Close terminal"
+msgstr "터미널 닫기"
+
+msgid "Columns"
+msgstr "열"
+
+msgid "Compare"
+msgstr "비교"
+
+msgid "Completed"
+msgstr "완료됨"
+
+msgid "Confirm"
+msgstr "확인"
+
+msgid "Connect"
+msgstr "연결"
+
+msgid "Connected"
+msgstr "연결됨"
+
+msgid "Connecting"
+msgstr "연결 중"
+
+msgid "Connecting…"
+msgstr "연결 중…"
+
+msgid "Connection details"
+msgstr "연결 정보"
+
+msgid "Connection failed"
+msgstr "연결 실패"
 
 msgid "Connections"
 msgstr "연결"
 
+msgid "Continue"
+msgstr "계속"
+
+msgid "Copy"
+msgstr "복사"
+
+msgid "Copy files to USB"
+msgstr "USB로 파일 복사"
+
+msgid "Copy here"
+msgstr "여기에 복사"
+
+msgid "Copying"
+msgstr "복사 중"
+
+msgid "Create"
+msgstr "만들기"
+
+msgid "Create folder"
+msgstr "폴더 만들기"
+
+msgid "Create…"
+msgstr "만들기…"
+
+msgid "Critical"
+msgstr "치명적"
+
+msgid "Cut"
+msgstr "잘라내기"
+
+msgid "Dark"
+msgstr "어두움"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete files"
+msgstr "파일 삭제"
+
+msgid "Deny"
+msgstr "거부"
+
+msgid "Desktop"
+msgstr "바탕 화면"
+
+msgid "Details"
+msgstr "자세히"
+
+msgid "Device"
+msgstr "장치"
+
+msgid "Device status"
+msgstr "장치 상태"
+
+msgid "Devices"
+msgstr "장치"
+
 msgid "Diagnostics"
 msgstr "진단"
+
+msgid "Disabled"
+msgstr "사용 안 함"
+
+msgid "Disconnect"
+msgstr "연결 끊기"
+
+msgid "Disconnected"
+msgstr "연결 끊김"
+
+msgid "Disk"
+msgstr "디스크"
+
+msgid "Display"
+msgstr "디스플레이"
+
+msgid "Display and appearance"
+msgstr "화면 및 모양"
+
+msgid "Display, security and input"
+msgstr "화면, 보안 및 입력"
 
 msgid "Done"
 msgstr "완료"
 
+msgid "Download"
+msgstr "다운로드"
+
+msgid "Downloading"
+msgstr "다운로드 중"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Enabled"
+msgstr "사용함"
+
+msgid "Encryption"
+msgstr "암호화"
+
+msgid "Errors"
+msgstr "오류"
+
+msgid "Expired"
+msgstr "만료됨"
+
+msgid "Export"
+msgstr "내보내기"
+
+msgid "Extract"
+msgstr "압축 풀기"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, 디스크 및 터미널"
+
+msgid "File name"
+msgstr "파일 이름"
+
+msgid "File system"
+msgstr "파일 시스템"
+
 msgid "Files"
 msgstr "파일"
+
+msgid "Filesystem"
+msgstr "파일 시스템"
+
+msgid "Filters"
+msgstr "필터"
+
+msgid "Folder"
+msgstr "폴더"
+
+msgid "Folders and permissions"
+msgstr "폴더와 권한"
+
+msgid "Forget"
+msgstr "삭제"
+
+msgid "Full backup"
+msgstr "전체 백업"
+
+msgid "Gateway"
+msgstr "게이트웨이"
+
+msgid "Go back"
+msgstr "뒤로 이동"
+
+msgid "Good"
+msgstr "양호"
+
+msgid "Graphics"
+msgstr "그래픽"
+
+msgid "Grid"
+msgstr "격자"
+
+msgid "Group"
+msgstr "그룹"
+
+msgid "Help"
+msgstr "도움말"
+
+msgid "Hidden"
+msgstr "숨겨짐"
+
+msgid "Hide"
+msgstr "숨기기"
+
+msgid "Hide keyboard"
+msgstr "키보드 숨기기"
+
+msgid "History"
+msgstr "과거 기록"
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Home folder"
+msgstr "홈 폴더"
+
+msgid "Idle"
+msgstr "대기"
+
+msgid "Information"
+msgstr "정보"
+
+msgid "Installation and partitioning"
+msgstr "설치 및 파티션 설정"
+
+msgid "Installed"
+msgstr "설치됨"
+
+msgid "Interface language"
+msgstr "인터페이스 언어"
+
+msgid "Kernel"
+msgstr "커널"
+
+msgid "Keyboard"
+msgstr "키보드"
+
+msgid "Keyboard layout"
+msgstr "키보드 배열"
 
 msgid "Language"
 msgstr "언어"
 
+msgid "Language and input"
+msgstr "언어 및 입력"
+
 msgid "Language name"
 msgstr "한국어"
+
+msgid "Light"
+msgstr "밝음"
+
+msgid "List"
+msgstr "목록"
+
+msgid "Local "
+msgstr "로컬 "
 
 msgid "Lock"
 msgstr "잠금"
 
+msgid "Memory"
+msgstr "메모리"
+
+msgid "Mode"
+msgstr "모드"
+
+msgid "Mount"
+msgstr "마운트"
+
+msgid "Mouse"
+msgstr "마우스"
+
+msgid "Move"
+msgstr "이동"
+
+msgid "Moving"
+msgstr "이동 중"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Network"
+msgstr "네트워크"
+
+msgid "New"
+msgstr "새로 만들기"
+
+msgid "New folder"
+msgstr "새 폴더"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "No battery"
+msgstr "배터리 없음"
+
+msgid "No matches"
+msgstr "검색 결과 없음"
+
+msgid "Normal"
+msgstr "일반"
+
+msgid "OK"
+msgstr "확인"
+
+msgid "Off"
+msgstr "끔"
+
+msgid "Offline"
+msgstr "오프라인"
+
+msgid "On"
+msgstr "켜짐"
+
+msgid "On-screen keyboard"
+msgstr "온스크린 키보드"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Open folder"
+msgstr "폴더 열기"
+
+msgid "Other"
+msgstr "기타"
+
+msgid "Overview"
+msgstr "한눈에 보기"
+
+msgid "Owner"
+msgstr "소유자"
+
+msgid "Ownership"
+msgstr "소유권"
+
 msgid "Password"
 msgstr "암호"
+
+msgid "Password required"
+msgstr "암호 필요"
+
+msgid "Paste"
+msgstr "붙여넣기"
+
+msgid "Pause"
+msgstr "일시 정지"
+
+msgid "Pending"
+msgstr "대기 중"
+
+msgid "Performance"
+msgstr "성능"
+
+msgid "Permissions"
+msgstr "권한"
+
+msgid "Power button · Turn off display"
+msgstr "전원 버튼 · 화면 끄기"
+
+msgid "Preview"
+msgstr "미리 보기"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Privacy"
+msgstr "프라이버시"
+
+msgid "Processor"
+msgstr "프로세서"
+
+msgid "Properties"
+msgstr "속성"
+
+msgid "Queue"
+msgstr "대기열"
+
+msgid "Read only"
+msgstr "읽기 전용"
+
+msgid "Refresh"
+msgstr "새로 고침"
+
+msgid "Reject"
+msgstr "거부"
+
+msgid "Release to unlock"
+msgstr "손을 떼어 잠금 해제"
+
+msgid "Remove"
+msgstr "삭제"
+
+msgid "Rename"
+msgstr "이름 바꾸기"
 
 msgid "Repair"
 msgstr "복구"
 
+msgid "Repair system"
+msgstr "시스템 복구"
+
+msgid "Reset"
+msgstr "초기화"
+
 msgid "Restart"
 msgstr "다시 시작"
 
+msgid "Restart now?"
+msgstr "지금 다시 시작할까요?"
+
+msgid "Restore"
+msgstr "복원"
+
+msgid "Resume"
+msgstr "다시 시작"
+
+msgid "Retry"
+msgstr "다시 시도"
+
+msgid "Rotation"
+msgstr "회전"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Saved networks"
+msgstr "저장된 네트워크"
+
+msgid "Scanning"
+msgstr "검색 중"
+
+msgid "Scanning…"
+msgstr "검색 중…"
+
+msgid "Screenshot"
+msgstr "스크린샷"
+
+msgid "Search"
+msgstr "검색"
+
+msgid "Security and privacy"
+msgstr "보안 및 개인 정보"
+
+msgid "Select"
+msgstr "선택"
+
+msgid "Select all"
+msgstr "모두 선택"
+
+msgid "Session"
+msgstr "세션"
+
 msgid "Settings"
 msgstr "설정"
+
+msgid "Show"
+msgstr "표시"
+
+msgid "Since install "
+msgstr "설치 후 "
+
+msgid "Size"
+msgstr "크기"
+
+msgid "Slot"
+msgstr "슬롯"
+
+msgid "Slot "
+msgstr "슬롯 "
+
+msgid "Sorting"
+msgstr "정렬"
+
+msgid "Source"
+msgstr "원본"
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Starting"
+msgstr "시작 중"
+
+msgid "Status"
+msgstr "상태"
+
+msgid "Stop"
+msgstr "정지"
+
+msgid "Stopping"
+msgstr "정지 중"
+
+msgid "Storage —"
+msgstr "저장 공간 —"
+
+msgid "Summary"
+msgstr "요약"
+
+msgid "Suspended"
+msgstr "일시 정지됨"
+
+msgid "Swipe up to unlock"
+msgstr "위로 밀어 잠금 해제"
 
 msgid "System and disk"
 msgstr "시스템 및 디스크"
@@ -50,8 +614,62 @@ msgstr "시스템 및 디스크"
 msgid "System health"
 msgstr "시스템 상태"
 
+msgid "System repair"
+msgstr "시스템 복구"
+
+msgid "Task"
+msgstr "작업"
+
+msgid "Temperature"
+msgstr "온도"
+
 msgid "Terminal"
 msgstr "터미널"
 
+msgid "Total"
+msgstr "합계"
+
+msgid "USB and snapshots"
+msgstr "USB 및 스냅샷"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi 및 SSH"
+
+msgid "Unallocated"
+msgstr "할당되지 않음"
+
+msgid "Unavailable"
+msgstr "사용할 수 없음"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
 msgid "Unlock"
 msgstr "잠금 해제"
+
+msgid "Unmount"
+msgstr "마운트 해제"
+
+msgid "Update"
+msgstr "업데이트"
+
+msgid "Updating"
+msgstr "갱신 중"
+
+msgid "Uptime"
+msgstr "켜진 시간"
+
+msgid "View log"
+msgstr "기록 보기"
+
+msgid "View logs"
+msgstr "로그 보기"
+
+msgid "Warning"
+msgstr "경고"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 암호"
+
+msgid "‹  Back"
+msgstr "‹  뒤로"

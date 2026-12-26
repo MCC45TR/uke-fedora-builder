@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: gl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Conectado"
+
+msgid "+ Folder"
+msgstr "+ Cartafol"
+
+msgid "+ New folder"
+msgstr "+ Novo cartafol"
+
 msgid "About"
 msgstr "Sobre"
 
@@ -14,11 +23,23 @@ msgstr "Engadir"
 msgid "Advanced"
 msgstr "Avanzado"
 
+msgid "Alignment"
+msgstr "Aliñamento"
+
+msgid "All"
+msgstr "Todas"
+
 msgid "Archives"
 msgstr "Arquivos"
 
 msgid "Authentication"
 msgstr "Autenticación"
+
+msgid "Auto"
+msgstr "Automático"
+
+msgid "Available"
+msgstr "Dispoñíbel"
 
 msgid "Back"
 msgstr "Atrás"
@@ -29,20 +50,71 @@ msgstr "Copia de seguridade"
 msgid "Battery"
 msgstr "Batería"
 
+msgid "Battery health"
+msgstr "Capacidade da batería"
+
+msgid "Battery, thermals and storage"
+msgstr "Batería, temperatura e almacenamento"
+
+msgid "Blocked"
+msgstr "Bloqueado"
+
+msgid "Boot"
+msgstr "arranque"
+
+msgid "Boot and error logs"
+msgstr "Rexistros de arranque e erros"
+
 msgid "Brightness"
 msgstr "Brillo"
+
+msgid "Browse files"
+msgstr "Explorar os ficheiros"
+
+msgid "Cache"
+msgstr "Caché"
 
 msgid "Cancel"
 msgstr "Cancelar"
 
+msgid "Capacity"
+msgstr "Capacidade"
+
+msgid "Cleanup"
+msgstr "Limpeza"
+
+msgid "Clear history"
+msgstr "Borrar o historial"
+
 msgid "Close"
 msgstr "Pechar"
+
+msgid "Close terminal"
+msgstr "Pechar o terminal."
+
+msgid "Columns"
+msgstr "Columnas"
+
+msgid "Compare"
+msgstr "Comparar"
 
 msgid "Connect"
 msgstr "Conectar"
 
 msgid "Connected"
 msgstr "Conectado"
+
+msgid "Connecting"
+msgstr "Conectando"
+
+msgid "Connecting…"
+msgstr "Conectando…"
+
+msgid "Connection details"
+msgstr "Detalles da conexión"
+
+msgid "Connection failed"
+msgstr "A conexión fallou."
 
 msgid "Connections"
 msgstr "Conexións"
@@ -53,17 +125,50 @@ msgstr "Continuar"
 msgid "Copy"
 msgstr "Copiar"
 
+msgid "Copy here"
+msgstr "Copiar aquí"
+
+msgid "Copying"
+msgstr "Copiando"
+
 msgid "Create"
 msgstr "Crear"
 
+msgid "Create folder"
+msgstr "Crear un cartafol"
+
+msgid "Create…"
+msgstr "Crear…"
+
+msgid "Critical"
+msgstr "Crítico"
+
+msgid "Cut"
+msgstr "Cortar"
+
 msgid "Delete"
 msgstr "Eliminar"
+
+msgid "Delete files"
+msgstr "Eliminar os ficheiros"
+
+msgid "Deny"
+msgstr "Denegar"
+
+msgid "Desktop"
+msgstr "Escritorio"
 
 msgid "Details"
 msgstr "Detalles"
 
 msgid "Device"
 msgstr "Dispositivo"
+
+msgid "Device status"
+msgstr "Estado do dispositivo"
+
+msgid "Devices"
+msgstr "Dispositivos"
 
 msgid "Diagnostics"
 msgstr "Diagnóstico"
@@ -74,11 +179,26 @@ msgstr "Desactivado"
 msgid "Disconnect"
 msgstr "Desconectar"
 
+msgid "Disconnected"
+msgstr "Desconectado"
+
 msgid "Disk"
 msgstr "Disco"
 
+msgid "Display"
+msgstr "Titulación"
+
+msgid "Display, security and input"
+msgstr "Pantalla, seguridade e entrada"
+
 msgid "Done"
 msgstr "Feito"
+
+msgid "Download"
+msgstr "Descargar"
+
+msgid "Downloading"
+msgstr "Descargando"
 
 msgid "Edit"
 msgstr "Editar"
@@ -89,8 +209,23 @@ msgstr "Activado"
 msgid "Encryption"
 msgstr "Cifrado"
 
+msgid "Errors"
+msgstr "Erros"
+
+msgid "Expired"
+msgstr "Caducado"
+
+msgid "Export"
+msgstr "Exportar"
+
 msgid "Extract"
 msgstr "Extraer"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disco e terminal"
+
+msgid "File name"
+msgstr "Nome do ficheiro"
 
 msgid "File system"
 msgstr "Sistema de ficheiros"
@@ -98,11 +233,44 @@ msgstr "Sistema de ficheiros"
 msgid "Files"
 msgstr "Ficheiros"
 
+msgid "Filesystem"
+msgstr "Sistema de ficheiros"
+
+msgid "Filters"
+msgstr "Filtros"
+
 msgid "Folder"
 msgstr "Cartafol"
 
+msgid "Folders and permissions"
+msgstr "Cartafoles e permisos"
+
+msgid "Forget"
+msgstr "Esquecer"
+
+msgid "Gateway"
+msgstr "Pasarela"
+
+msgid "Go back"
+msgstr "Retroceder"
+
+msgid "Good"
+msgstr "Bo"
+
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgid "Grid"
+msgstr "Grade"
+
+msgid "Group"
+msgstr "Grupo"
+
 msgid "Help"
 msgstr "Axuda"
+
+msgid "Hidden"
+msgstr "agochada"
 
 msgid "Hide"
 msgstr "Agochar"
@@ -110,14 +278,29 @@ msgstr "Agochar"
 msgid "History"
 msgstr "Historial"
 
+msgid "Home"
+msgstr "Inicio"
+
 msgid "Home folder"
 msgstr "Cartafol persoal"
+
+msgid "Idle"
+msgstr "Inactivo"
 
 msgid "Information"
 msgstr "Información"
 
+msgid "Installation and partitioning"
+msgstr "Instalación e particionamento"
+
+msgid "Installed"
+msgstr "Instalado"
+
 msgid "Kernel"
 msgstr "Núcleo"
+
+msgid "Keyboard"
+msgstr "Teclado"
 
 msgid "Language"
 msgstr "Idioma"
@@ -125,8 +308,20 @@ msgstr "Idioma"
 msgid "Language name"
 msgstr "Galego"
 
+msgid "Light"
+msgstr "Lixeira"
+
+msgid "List"
+msgstr "Lista"
+
 msgid "Lock"
 msgstr "Bloquear"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Mode"
+msgstr "Modo"
 
 msgid "Mount"
 msgstr "Montar"
@@ -137,14 +332,29 @@ msgstr "Rato"
 msgid "Move"
 msgstr "Mover"
 
+msgid "Moving"
+msgstr "Movendo"
+
+msgid "Name"
+msgstr "Nome"
+
 msgid "Network"
 msgstr "Rede"
+
+msgid "New"
+msgstr "Novo"
 
 msgid "New folder"
 msgstr "Novo cartafol"
 
 msgid "Next"
 msgstr "Seguinte"
+
+msgid "No battery"
+msgstr "Non hai batería"
+
+msgid "No matches"
+msgstr "Non hai coincidencias"
 
 msgid "OK"
 msgstr "Aceptar"
@@ -161,14 +371,35 @@ msgstr "Acendida"
 msgid "Open"
 msgstr "Abrir"
 
+msgid "Open folder"
+msgstr "Abrir o cartafol"
+
+msgid "Other"
+msgstr "Outros"
+
+msgid "Overview"
+msgstr "Resumo"
+
 msgid "Owner"
 msgstr "Dona"
+
+msgid "Ownership"
+msgstr "Pertenza"
 
 msgid "Password"
 msgstr "Contrasinal"
 
 msgid "Paste"
 msgstr "Pegar"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Pending"
+msgstr "Pendente"
+
+msgid "Performance"
+msgstr "Rendemento"
 
 msgid "Permissions"
 msgstr "Permisos"
@@ -182,11 +413,23 @@ msgstr "Anterior"
 msgid "Privacy"
 msgstr "Privacidade"
 
+msgid "Processor"
+msgstr "Procesador"
+
 msgid "Properties"
 msgstr "Propiedades"
 
+msgid "Queue"
+msgstr "Cola"
+
+msgid "Read only"
+msgstr "Só lectura"
+
 msgid "Refresh"
 msgstr "Actualizar"
+
+msgid "Reject"
+msgstr "Rexeitar"
 
 msgid "Remove"
 msgstr "Retirar"
@@ -197,6 +440,9 @@ msgstr "Renomear"
 msgid "Repair"
 msgstr "Reparación"
 
+msgid "Repair system"
+msgstr "Reparar o sistema"
+
 msgid "Reset"
 msgstr "Restabelecer"
 
@@ -206,14 +452,38 @@ msgstr "Reiniciar"
 msgid "Restore"
 msgstr "Restaurar"
 
+msgid "Resume"
+msgstr "Continuar"
+
+msgid "Retry"
+msgstr "Intentar de novo"
+
+msgid "Rotation"
+msgstr "Rotación"
+
 msgid "Save"
 msgstr "Gardar"
+
+msgid "Saved networks"
+msgstr "Redes gardadas"
+
+msgid "Scanning"
+msgstr "Examinando"
+
+msgid "Scanning…"
+msgstr "Examinando…"
+
+msgid "Screenshot"
+msgstr "Captura de pantalla"
 
 msgid "Search"
 msgstr "Buscar"
 
 msgid "Select"
 msgstr "Seleccionar"
+
+msgid "Select all"
+msgstr "Escoller todo"
 
 msgid "Session"
 msgstr "Sesión"
@@ -230,8 +500,14 @@ msgstr "Tamaño"
 msgid "Sorting"
 msgstr "Ordenación"
 
+msgid "Source"
+msgstr "Orixe"
+
 msgid "Start"
 msgstr "Comezar"
+
+msgid "Starting"
+msgstr "Comezando"
 
 msgid "Status"
 msgstr "Estado"
@@ -239,14 +515,41 @@ msgstr "Estado"
 msgid "Stop"
 msgstr "Deter"
 
+msgid "Stopping"
+msgstr "Deténdose"
+
+msgid "Summary"
+msgstr "Resumo"
+
+msgid "Suspended"
+msgstr "Suspendido"
+
 msgid "System and disk"
 msgstr "Sistema e disco"
 
 msgid "System health"
 msgstr "Estado do sistema"
 
+msgid "Task"
+msgstr "Tarefa"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB e instantáneas"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi e SSH"
+
+msgid "Unallocated"
+msgstr "sen asignar"
+
+msgid "Unavailable"
+msgstr "Non dispoñíbel"
 
 msgid "Unknown"
 msgstr "Descoñecido"
@@ -260,5 +563,17 @@ msgstr "Desmontar"
 msgid "Update"
 msgstr "Actualizar"
 
+msgid "Updating"
+msgstr "Actualizando"
+
+msgid "View log"
+msgstr "Ver o rexistro."
+
+msgid "View logs"
+msgstr "Ver o rexistro."
+
 msgid "Warning"
 msgstr "Aviso"
+
+msgid "‹  Back"
+msgstr "‹  Atrás"

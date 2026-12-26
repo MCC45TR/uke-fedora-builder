@@ -2,35 +2,188 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: te\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Add"
+msgstr "కలుపు"
+
+msgid "Advanced"
+msgstr "ఆధునాతన"
+
+msgid "All"
+msgstr "అన్ని"
+
+msgid "Available"
+msgstr "అందుబాటులోవుంది"
+
 msgid "Back"
 msgstr "వెనుకకు"
 
 msgid "Backup"
 msgstr "బ్యాకప్"
 
+msgid "Battery, thermals and storage"
+msgstr "బ్యాటరీ, ఉష్ణోగ్రత మరియు నిల్వ"
+
+msgid "Blocked"
+msgstr "బ్లాక్‌డ్"
+
+msgid "Boot"
+msgstr "బూట్"
+
+msgid "Boot and error logs"
+msgstr "బూట్ మరియు దోష చిట్టాలు"
+
 msgid "Cancel"
 msgstr "రద్దుచేయి"
+
+msgid "Close"
+msgstr "మూయి"
+
+msgid "Connecting"
+msgstr "అనుసంధానించబడుతున్నది"
+
+msgid "Connecting…"
+msgstr "అనుసంధానించబడుతున్నది…"
 
 msgid "Connections"
 msgstr "అనుసంధానాలు"
 
+msgid "Copy"
+msgstr "నకలుతీయి"
+
+msgid "Cut"
+msgstr "కత్తిరించు"
+
+msgid "Delete"
+msgstr "తొలగించుము"
+
+msgid "Desktop"
+msgstr "రంగస్ఠలం"
+
+msgid "Details"
+msgstr "వివరాలు"
+
+msgid "Devices"
+msgstr "పరికరాలు"
+
 msgid "Diagnostics"
 msgstr "లోప నిర్ధారణ"
+
+msgid "Disabled"
+msgstr "అచేతనపరచిన"
+
+msgid "Display, security and input"
+msgstr "తెర, భద్రత మరియు ఇన్‌పుట్"
+
+msgid "Done"
+msgstr "పూర్తయింది"
+
+msgid "Downloading"
+msgstr "డౌనులోడు చేయుచున్నది"
+
+msgid "Edit"
+msgstr "సరికూర్చు"
+
+msgid "Enabled"
+msgstr "చేతనపరచిన"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, డిస్క్ మరియు టెర్మినల్"
 
 msgid "Files"
 msgstr "ఫైళ్లు"
 
+msgid "Folders and permissions"
+msgstr "సంచికలు మరియు అనుమతులు"
+
+msgid "Go back"
+msgstr "వెనక్కి"
+
+msgid "Group"
+msgstr "సమూహము"
+
+msgid "Help"
+msgstr "సహాయం"
+
+msgid "Home"
+msgstr "గృహము"
+
+msgid "Information"
+msgstr "సమాచారం"
+
+msgid "Installation and partitioning"
+msgstr "స్థాపన మరియు విభజన"
+
+msgid "Installed"
+msgstr "సంస్థాపించిన"
+
+msgid "Language"
+msgstr "భాష"
+
 msgid "Language name"
 msgstr "తెలుగు"
+
+msgid "Lock"
+msgstr "తాళం వేయి"
+
+msgid "Move"
+msgstr "జరుపు"
+
+msgid "Name"
+msgstr "పేరు"
+
+msgid "New"
+msgstr "కొత్త"
+
+msgid "Normal"
+msgstr "సాధారణ"
+
+msgid "Password"
+msgstr "సంకేతపదం"
+
+msgid "Paste"
+msgstr "అతికించండి"
+
+msgid "Properties"
+msgstr "గుణాలు"
+
+msgid "Remove"
+msgstr "తొలగించు"
 
 msgid "Repair"
 msgstr "మరమ్మతు"
 
+msgid "Reset"
+msgstr "పునః అమర్పు"
+
 msgid "Restart"
 msgstr "మరల మొదలుపెట్టు"
 
+msgid "Save"
+msgstr "దాచు"
+
+msgid "Search"
+msgstr "అన్వెషణ"
+
+msgid "Select all"
+msgstr "అన్ని ఎంచుకొనుము"
+
 msgid "Settings"
 msgstr "అమరికలు"
+
+msgid "Sorting"
+msgstr "వరుసక్రమము"
+
+msgid "Starting"
+msgstr "ప్రారంభించుచున్నది"
+
+msgid "Status"
+msgstr "స్థితి"
+
+msgid "Stop"
+msgstr "ఆపుము"
+
+msgid "Summary"
+msgstr "సంక్షిప్త సమాచారము"
 
 msgid "System and disk"
 msgstr "వ్యవస్థ మరియు డిస్క్"
@@ -40,3 +193,21 @@ msgstr "వ్యవస్థ స్థితి"
 
 msgid "Terminal"
 msgstr "టెర్మినల్"
+
+msgid "USB and snapshots"
+msgstr "USB మరియు స్నాప్‌షాట్లు"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, వైఫై మరియు SSH"
+
+msgid "Unknown"
+msgstr "తెలియని"
+
+msgid "Unlock"
+msgstr "తాళం తీసివేయి"
+
+msgid "Updating"
+msgstr "నవీకరించుచున్నది"
+
+msgid "‹  Back"
+msgstr "‹  వెనుకకు"

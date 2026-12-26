@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: bg\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Свързан"
+
+msgid "+ Folder"
+msgstr "+ Папка"
+
+msgid "+ New folder"
+msgstr "+ Нова папка"
+
 msgid "About"
 msgstr "Относно"
 
@@ -14,11 +23,23 @@ msgstr "Добавяне"
 msgid "Advanced"
 msgstr "Разширени"
 
+msgid "Alignment"
+msgstr "Подравняване"
+
+msgid "All"
+msgstr "Всички"
+
 msgid "Archives"
 msgstr "Архиви"
 
 msgid "Authentication"
 msgstr "Идентификация"
+
+msgid "Auto"
+msgstr "Автоматично"
+
+msgid "Available"
+msgstr "Налични"
 
 msgid "Back"
 msgstr "Назад"
@@ -29,14 +50,56 @@ msgstr "Резервно копие"
 msgid "Battery"
 msgstr "Батерия"
 
+msgid "Battery health"
+msgstr "Техническо състояние на батерията"
+
+msgid "Battery, thermals and storage"
+msgstr "Батерия, температура и памет"
+
+msgid "Blocked"
+msgstr "Блокирано"
+
+msgid "Boot"
+msgstr "Зареждане"
+
+msgid "Boot and error logs"
+msgstr "Дневници на зареждането и грешките"
+
 msgid "Brightness"
 msgstr "Яркост"
+
+msgid "Browse files"
+msgstr "Преглед на файлове"
+
+msgid "Cache"
+msgstr "Кеш"
 
 msgid "Cancel"
 msgstr "Отказ"
 
+msgid "Capacity"
+msgstr "Размер"
+
+msgid "Cleanup"
+msgstr "Почистване"
+
+msgid "Clear history"
+msgstr "Изчистване на историята"
+
 msgid "Close"
 msgstr "Затваряне"
+
+msgid "Close terminal"
+msgstr "Затваряне на терминала"
+
+msgid "Columns"
+msgstr "Колони"
+
+msgid "Compare"
+msgstr "Сравняване"
+
+msgid "Completed"
+msgstr "Завършени"
 
 msgid "Confirm"
 msgstr "Потвърждаване"
@@ -47,6 +110,18 @@ msgstr "Свързване"
 msgid "Connected"
 msgstr "Свързан"
 
+msgid "Connecting"
+msgstr "Свързване"
+
+msgid "Connecting…"
+msgstr "Свързване…"
+
+msgid "Connection details"
+msgstr "Данни за връзката"
+
+msgid "Connection failed"
+msgstr "Връзката е неуспешна"
+
 msgid "Connections"
 msgstr "Връзки"
 
@@ -56,17 +131,50 @@ msgstr "Продължение"
 msgid "Copy"
 msgstr "Копиране"
 
+msgid "Copy here"
+msgstr "Копиране тук"
+
+msgid "Copying"
+msgstr "Копиране"
+
 msgid "Create"
 msgstr "Създаване"
 
+msgid "Create folder"
+msgstr "Създаване на папка"
+
+msgid "Create…"
+msgstr "Създаване…"
+
+msgid "Cut"
+msgstr "Изрязване"
+
+msgid "Dark"
+msgstr "Тъмна"
+
 msgid "Delete"
 msgstr "Изтриване"
+
+msgid "Delete files"
+msgstr "Изтриване на файлове"
+
+msgid "Deny"
+msgstr "Забраняване"
+
+msgid "Desktop"
+msgstr "Работен плот"
 
 msgid "Details"
 msgstr "Подробности"
 
 msgid "Device"
 msgstr "Устройство"
+
+msgid "Device status"
+msgstr "Статус на устройство"
+
+msgid "Devices"
+msgstr "Устройства"
 
 msgid "Diagnostics"
 msgstr "Диагностика"
@@ -77,11 +185,26 @@ msgstr "Деактивиран"
 msgid "Disconnect"
 msgstr "Прекъсване на връзката"
 
+msgid "Disconnected"
+msgstr "Прекъснат"
+
 msgid "Disk"
 msgstr "Диск"
 
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Display, security and input"
+msgstr "Екран, сигурност и въвеждане"
+
 msgid "Done"
 msgstr "Завършен"
+
+msgid "Download"
+msgstr "Изтегляне"
+
+msgid "Downloading"
+msgstr "Изтегляне"
 
 msgid "Edit"
 msgstr "Редактиране"
@@ -92,8 +215,23 @@ msgstr "Активирано"
 msgid "Encryption"
 msgstr "Шифроване"
 
+msgid "Errors"
+msgstr "Грешки"
+
+msgid "Expired"
+msgstr "Изтекъл"
+
+msgid "Export"
+msgstr "Експортиране"
+
 msgid "Extract"
 msgstr "Извличане"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск и терминал"
+
+msgid "File name"
+msgstr "Име на файл"
 
 msgid "File system"
 msgstr "Файлова система"
@@ -101,11 +239,44 @@ msgstr "Файлова система"
 msgid "Files"
 msgstr "Файлове"
 
+msgid "Filesystem"
+msgstr "Файлова система"
+
+msgid "Filters"
+msgstr "Филтри"
+
 msgid "Folder"
 msgstr "Папка"
 
+msgid "Folders and permissions"
+msgstr "Папки и права"
+
+msgid "Forget"
+msgstr "Забравяне"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Go back"
+msgstr "Назад"
+
+msgid "Good"
+msgstr "добро"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "Решетка"
+
+msgid "Group"
+msgstr "Група"
+
 msgid "Help"
 msgstr "Помощ"
+
+msgid "Hidden"
+msgstr "Скрита"
 
 msgid "Hide"
 msgstr "Скриване"
@@ -113,14 +284,29 @@ msgstr "Скриване"
 msgid "History"
 msgstr "История"
 
+msgid "Home"
+msgstr "Домашна папка"
+
 msgid "Home folder"
 msgstr "Домашна папка"
+
+msgid "Idle"
+msgstr "Неактивен"
 
 msgid "Information"
 msgstr "Информация"
 
+msgid "Installation and partitioning"
+msgstr "Инсталиране и разделяне на диска"
+
+msgid "Installed"
+msgstr "Инсталирани"
+
 msgid "Kernel"
 msgstr "Ядро"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
 
 msgid "Language"
 msgstr "Език"
@@ -128,8 +314,20 @@ msgstr "Език"
 msgid "Language name"
 msgstr "Български"
 
+msgid "Light"
+msgstr "Светла"
+
+msgid "List"
+msgstr "В списък"
+
 msgid "Lock"
 msgstr "Заключване"
+
+msgid "Memory"
+msgstr "Памет"
+
+msgid "Mode"
+msgstr "Режим"
 
 msgid "Mount"
 msgstr "Монтиране"
@@ -140,14 +338,32 @@ msgstr "Мишка"
 msgid "Move"
 msgstr "Преместване"
 
+msgid "Moving"
+msgstr "Преместване"
+
+msgid "Name"
+msgstr "Име"
+
 msgid "Network"
 msgstr "Мрежа"
+
+msgid "New"
+msgstr "Нов"
 
 msgid "New folder"
 msgstr "Нова папка"
 
 msgid "Next"
 msgstr "Следващ"
+
+msgid "No battery"
+msgstr "Няма батерия"
+
+msgid "No matches"
+msgstr "Няма съвпадения"
+
+msgid "Normal"
+msgstr "Нормално"
 
 msgid "OK"
 msgstr "Добре"
@@ -161,17 +377,41 @@ msgstr "Офлайн"
 msgid "On"
 msgstr "Вкл"
 
+msgid "On-screen keyboard"
+msgstr "Екранна клавиатура"
+
 msgid "Open"
 msgstr "Отваряне"
 
+msgid "Open folder"
+msgstr "Отваряне на папка"
+
+msgid "Other"
+msgstr "Други"
+
+msgid "Overview"
+msgstr "Преглед"
+
 msgid "Owner"
 msgstr "Собственик"
+
+msgid "Ownership"
+msgstr "Принадлежност"
 
 msgid "Password"
 msgstr "Парола"
 
 msgid "Paste"
 msgstr "Поставяне"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Pending"
+msgstr "изчакване"
+
+msgid "Performance"
+msgstr "Производителност"
 
 msgid "Permissions"
 msgstr "Права"
@@ -185,11 +425,23 @@ msgstr "Предишен"
 msgid "Privacy"
 msgstr "Поверителност"
 
+msgid "Processor"
+msgstr "Процесор"
+
 msgid "Properties"
 msgstr "Информация"
 
+msgid "Queue"
+msgstr "Опашка"
+
+msgid "Read only"
+msgstr "Само за четене"
+
 msgid "Refresh"
 msgstr "Обновяване"
+
+msgid "Reject"
+msgstr "Отхвърляне"
 
 msgid "Remove"
 msgstr "Премахване"
@@ -200,6 +452,9 @@ msgstr "Преименуване"
 msgid "Repair"
 msgstr "Поправка"
 
+msgid "Repair system"
+msgstr "Поправяне на системата"
+
 msgid "Reset"
 msgstr "Нулиране"
 
@@ -209,14 +464,38 @@ msgstr "Рестартиране"
 msgid "Restore"
 msgstr "Възстановяване"
 
+msgid "Resume"
+msgstr "Възобновяване"
+
+msgid "Retry"
+msgstr "Повторен опит"
+
+msgid "Rotation"
+msgstr "Завъртане"
+
 msgid "Save"
 msgstr "Запазване"
+
+msgid "Saved networks"
+msgstr "Запомнени мрежи"
+
+msgid "Scanning"
+msgstr "Сканиране"
+
+msgid "Scanning…"
+msgstr "Сканиране…"
+
+msgid "Screenshot"
+msgstr "Снимка на екрана"
 
 msgid "Search"
 msgstr "Търсене"
 
 msgid "Select"
 msgstr "Избор"
+
+msgid "Select all"
+msgstr "Избиране Всички"
 
 msgid "Session"
 msgstr "Сесия"
@@ -233,8 +512,14 @@ msgstr "Размер"
 msgid "Sorting"
 msgstr "Сортиране"
 
+msgid "Source"
+msgstr "Източник"
+
 msgid "Start"
 msgstr "Старт"
+
+msgid "Starting"
+msgstr "Стартиране"
 
 msgid "Status"
 msgstr "Състояние"
@@ -242,14 +527,44 @@ msgstr "Състояние"
 msgid "Stop"
 msgstr "Стоп"
 
+msgid "Stopping"
+msgstr "Спиране"
+
+msgid "Summary"
+msgstr "Обобщение"
+
+msgid "Suspended"
+msgstr "Спряно"
+
 msgid "System and disk"
 msgstr "Система и диск"
 
 msgid "System health"
 msgstr "Състояние на системата"
 
+msgid "Task"
+msgstr "Задача"
+
+msgid "Temperature"
+msgstr "Температура"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "Total"
+msgstr "Общо"
+
+msgid "USB and snapshots"
+msgstr "USB и моментни снимки"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi и SSH"
+
+msgid "Unallocated"
+msgstr "свободно пространство"
+
+msgid "Unavailable"
+msgstr "Недостъпен"
 
 msgid "Unknown"
 msgstr "Неизвестно"
@@ -263,5 +578,20 @@ msgstr "Демонтиране"
 msgid "Update"
 msgstr "Актуализиране"
 
+msgid "Updating"
+msgstr "Обновяване"
+
+msgid "View log"
+msgstr "Преглед на дневника"
+
+msgid "View logs"
+msgstr "Преглед на дневника"
+
 msgid "Warning"
 msgstr "Предупреждение"
+
+msgid "Wi-Fi password"
+msgstr "Парола на Wi-Fi"
+
+msgid "‹  Back"
+msgstr "‹  Назад"

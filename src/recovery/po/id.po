@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: id\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Terkoneksi"
+
+msgid "+ Folder"
+msgstr "+ Folder"
+
+msgid "+ New folder"
+msgstr "+ Folder Baru"
+
 msgid "About"
 msgstr "Tentang"
 
@@ -14,11 +23,17 @@ msgstr "Tambah"
 msgid "Advanced"
 msgstr "Tingkat-lanjut"
 
+msgid "All"
+msgstr "Semua"
+
 msgid "Archives"
 msgstr "Arsip"
 
 msgid "Authentication"
 msgstr "Autentikasi"
+
+msgid "Available"
+msgstr "Tersedia"
 
 msgid "Back"
 msgstr "Mundur"
@@ -29,17 +44,65 @@ msgstr "Cadangan"
 msgid "Battery"
 msgstr "Baterai"
 
+msgid "Battery health"
+msgstr "Kesehatan Baterai"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterai, suhu, dan penyimpanan"
+
+msgid "Blocked"
+msgstr "Diblok"
+
+msgid "Boot"
+msgstr "Mulai sistem"
+
+msgid "Boot and error logs"
+msgstr "Log boot dan galat"
+
+msgid "Brightness"
+msgstr "Kecerahan"
+
+msgid "Browse files"
+msgstr "Telusuri File"
+
 msgid "Cancel"
 msgstr "Batal"
 
+msgid "Capacity"
+msgstr "Kapasitas"
+
+msgid "Cleanup"
+msgstr "Pembersihan"
+
+msgid "Clear history"
+msgstr "Bersihkan Histori"
+
 msgid "Close"
 msgstr "Tutup"
+
+msgid "Close terminal"
+msgstr "Tutup terminal"
+
+msgid "Columns"
+msgstr "Kolom"
+
+msgid "Compare"
+msgstr "Bandingkan"
 
 msgid "Connect"
 msgstr "Koneksikan"
 
 msgid "Connected"
 msgstr "Terkoneksi"
+
+msgid "Connecting"
+msgstr "Mengonek"
+
+msgid "Connecting…"
+msgstr "Mengonek…"
+
+msgid "Connection failed"
+msgstr "Koneksi Gagal"
 
 msgid "Connections"
 msgstr "Koneksi"
@@ -50,16 +113,43 @@ msgstr "Teruskan"
 msgid "Copy"
 msgstr "Salin"
 
+msgid "Copy here"
+msgstr "Salin Sini"
+
+msgid "Copying"
+msgstr "Menyalin"
+
 msgid "Create"
 msgstr "Ciptakan"
 
+msgid "Create folder"
+msgstr "Ciptakan Folder"
+
+msgid "Create…"
+msgstr "Buat…"
+
+msgid "Cut"
+msgstr "Potong"
+
 msgid "Delete"
 msgstr "Hapus"
+
+msgid "Delete files"
+msgstr "Hapus file"
+
+msgid "Deny"
+msgstr "Tolak"
 
 msgid "Details"
 msgstr "Perincian"
 
 msgid "Device"
+msgstr "Peranti"
+
+msgid "Device status"
+msgstr "Status Peranti"
+
+msgid "Devices"
 msgstr "Peranti"
 
 msgid "Diagnostics"
@@ -71,11 +161,26 @@ msgstr "Dinonfungsikan"
 msgid "Disconnect"
 msgstr "Diskoneksikan"
 
+msgid "Disconnected"
+msgstr "Terdiskoneksi"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Displai"
+
+msgid "Display, security and input"
+msgstr "Layar, keamanan, dan masukan"
+
 msgid "Done"
 msgstr "Selesai"
+
+msgid "Download"
+msgstr "Unduh"
+
+msgid "Downloading"
+msgstr "Mengunduh"
 
 msgid "Edit"
 msgstr "Edit"
@@ -86,8 +191,20 @@ msgstr "Fungsikan"
 msgid "Encryption"
 msgstr "Enkripsi"
 
+msgid "Expired"
+msgstr "Kadaluarsa"
+
+msgid "Export"
+msgstr "Ekspor"
+
 msgid "Extract"
 msgstr "Ekstrak"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk, dan terminal"
+
+msgid "File name"
+msgstr "Nama file"
 
 msgid "File system"
 msgstr "Sistem File"
@@ -95,11 +212,41 @@ msgstr "Sistem File"
 msgid "Files"
 msgstr "Berkas"
 
+msgid "Filesystem"
+msgstr "Sistem File"
+
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Folder"
 msgstr "Folder"
 
+msgid "Folders and permissions"
+msgstr "Folder dan izin"
+
+msgid "Gateway"
+msgstr "Gerbang"
+
+msgid "Go back"
+msgstr "Mundur"
+
+msgid "Good"
+msgstr "Baik"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Grid"
+msgstr "Kisi"
+
+msgid "Group"
+msgstr "Grup"
+
 msgid "Help"
 msgstr "Bantuan"
+
+msgid "Hidden"
+msgstr "Tersembunyi"
 
 msgid "Hide"
 msgstr "Sembunyikan"
@@ -107,11 +254,20 @@ msgstr "Sembunyikan"
 msgid "History"
 msgstr "Histori"
 
+msgid "Home"
+msgstr "Beranda"
+
 msgid "Home folder"
 msgstr "Folder Beranda"
 
 msgid "Information"
 msgstr "Informasi"
+
+msgid "Installation and partitioning"
+msgstr "Instalasi dan partisi"
+
+msgid "Installed"
+msgstr "Terinstal"
 
 msgid "Kernel"
 msgstr "Kernel"
@@ -122,8 +278,14 @@ msgstr "Bahasa"
 msgid "Language name"
 msgstr "Bahasa Indonesia"
 
+msgid "List"
+msgstr "Daftar"
+
 msgid "Lock"
 msgstr "Kunci"
+
+msgid "Memory"
+msgstr "Memori"
 
 msgid "Mount"
 msgstr "Kaitkan"
@@ -134,14 +296,29 @@ msgstr "Mouse"
 msgid "Move"
 msgstr "Pindah"
 
+msgid "Moving"
+msgstr "Memindah"
+
+msgid "Name"
+msgstr "Nama"
+
 msgid "Network"
 msgstr "Jaringan"
+
+msgid "New"
+msgstr "Baru"
 
 msgid "New folder"
 msgstr "Folder Baru"
 
 msgid "Next"
 msgstr "Selanjutnya"
+
+msgid "No battery"
+msgstr "Tanpa Baterai"
+
+msgid "No matches"
+msgstr "Tidak ada yang cocok"
 
 msgid "OK"
 msgstr "Oke"
@@ -158,14 +335,35 @@ msgstr "Nyala"
 msgid "Open"
 msgstr "Buka"
 
+msgid "Open folder"
+msgstr "Buka Folder"
+
+msgid "Other"
+msgstr "Lainnya"
+
+msgid "Overview"
+msgstr "Ikhtisar"
+
 msgid "Owner"
 msgstr "Pemilik"
+
+msgid "Ownership"
+msgstr "Kepemilikan"
 
 msgid "Password"
 msgstr "Sandi"
 
 msgid "Paste"
 msgstr "Tempel"
+
+msgid "Pause"
+msgstr "Jeda"
+
+msgid "Pending"
+msgstr "Tertunda"
+
+msgid "Performance"
+msgstr "Kinerja"
 
 msgid "Permissions"
 msgstr "Perizinan"
@@ -179,11 +377,20 @@ msgstr "Sebelumnya"
 msgid "Privacy"
 msgstr "Privasi"
 
+msgid "Processor"
+msgstr "Prosesor"
+
 msgid "Properties"
 msgstr "Properti"
 
+msgid "Read only"
+msgstr "Hanya Baca"
+
 msgid "Refresh"
 msgstr "Segarkan"
+
+msgid "Reject"
+msgstr "Apkir"
 
 msgid "Remove"
 msgstr "Hapus"
@@ -194,6 +401,9 @@ msgstr "Ubah Nama"
 msgid "Repair"
 msgstr "Perbaikan"
 
+msgid "Repair system"
+msgstr "Perbaiki Sistem"
+
 msgid "Reset"
 msgstr "Set ulang"
 
@@ -203,14 +413,35 @@ msgstr "Nyalakan Ulang"
 msgid "Restore"
 msgstr "Kembalikan"
 
+msgid "Resume"
+msgstr "Lanjutkan"
+
+msgid "Retry"
+msgstr "Coba lagi"
+
+msgid "Rotation"
+msgstr "Perotasian"
+
 msgid "Save"
 msgstr "Simpan"
+
+msgid "Scanning"
+msgstr "Memindai"
+
+msgid "Scanning…"
+msgstr "Memindai…"
+
+msgid "Screenshot"
+msgstr "Jepretan Layar"
 
 msgid "Search"
 msgstr "Cari"
 
 msgid "Select"
 msgstr "Pilih"
+
+msgid "Select all"
+msgstr "Pilih Semua"
 
 msgid "Session"
 msgstr "Sesi"
@@ -227,8 +458,14 @@ msgstr "Ukuran"
 msgid "Sorting"
 msgstr "Pengurutan"
 
+msgid "Source"
+msgstr "Sumber"
+
 msgid "Start"
 msgstr "Mulai"
+
+msgid "Starting"
+msgstr "Memulai"
 
 msgid "Status"
 msgstr "Status"
@@ -236,14 +473,41 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Hentikan"
 
+msgid "Stopping"
+msgstr "Berhenti"
+
+msgid "Summary"
+msgstr "Ringkasan"
+
+msgid "Suspended"
+msgstr "Disuspensi"
+
 msgid "System and disk"
 msgstr "Sistem dan disk"
 
 msgid "System health"
 msgstr "Kondisi sistem"
 
+msgid "Task"
+msgstr "Tugas"
+
+msgid "Temperature"
+msgstr "Suhu"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB dan snapshot"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi, dan SSH"
+
+msgid "Unallocated"
+msgstr "tidak teralokasi"
+
+msgid "Unavailable"
+msgstr "Tidak tersedia"
 
 msgid "Unknown"
 msgstr "Tak diketahui"
@@ -257,5 +521,17 @@ msgstr "Lepaskan"
 msgid "Update"
 msgstr "Perbarui"
 
+msgid "Updating"
+msgstr "Memperbarui"
+
+msgid "View log"
+msgstr "Tampilan Log"
+
+msgid "View logs"
+msgstr "Tampilan Log"
+
 msgid "Warning"
 msgstr "Peringatan"
+
+msgid "‹  Back"
+msgstr "‹  Mundur"

@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sq\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ Folder"
+msgstr "+ Skedar"
+
+msgid "+ New folder"
+msgstr "+ Dosje e Re"
+
 msgid "About"
 msgstr "Rreth"
 
@@ -14,6 +20,12 @@ msgstr "Shto"
 msgid "Advanced"
 msgstr "Të Avancuara"
 
+msgid "All"
+msgstr "Të Gjitha"
+
+msgid "Available"
+msgstr "Të gatshme"
+
 msgid "Back"
 msgstr "Mbrapsht"
 
@@ -23,11 +35,32 @@ msgstr "Kopje rezervë"
 msgid "Battery"
 msgstr "Bateri"
 
+msgid "Battery, thermals and storage"
+msgstr "Bateria, temperatura dhe hapësira"
+
+msgid "Blocked"
+msgstr "Të bllokuara"
+
+msgid "Boot"
+msgstr "Nisja"
+
+msgid "Boot and error logs"
+msgstr "Regjistrat e nisjes dhe gabimeve"
+
 msgid "Cancel"
 msgstr "Anuloje"
 
 msgid "Close"
 msgstr "Mbylle"
+
+msgid "Columns"
+msgstr "Shtyllat"
+
+msgid "Connecting"
+msgstr "Duke u lidhur..."
+
+msgid "Connecting…"
+msgstr "Duke u lidhur...…"
 
 msgid "Connections"
 msgstr "Lidhjet"
@@ -38,8 +71,29 @@ msgstr "Vazhdo"
 msgid "Copy"
 msgstr "Kopjo"
 
+msgid "Copy here"
+msgstr "Kopjoje Këtu"
+
+msgid "Copying"
+msgstr "Po kopjohet"
+
+msgid "Create"
+msgstr "Krijoni"
+
+msgid "Create folder"
+msgstr "Krijo Dosje"
+
+msgid "Create…"
+msgstr "Krijoni…"
+
+msgid "Cut"
+msgstr "Prije"
+
 msgid "Delete"
 msgstr "Fshije"
+
+msgid "Desktop"
+msgstr "Desktopi"
 
 msgid "Details"
 msgstr "Detajet"
@@ -47,11 +101,23 @@ msgstr "Detajet"
 msgid "Device"
 msgstr "Pajisja"
 
+msgid "Devices"
+msgstr "Pajisje"
+
 msgid "Diagnostics"
 msgstr "Diagnostikim"
 
 msgid "Disabled"
 msgstr "Çaktivizuar"
+
+msgid "Display, security and input"
+msgstr "Ekrani, siguria dhe hyrja"
+
+msgid "Done"
+msgstr "U krye"
+
+msgid "Downloading"
+msgstr "Po shkarkohet"
 
 msgid "Edit"
 msgstr "Modifiko"
@@ -65,14 +131,41 @@ msgstr "Fshehtëzim"
 msgid "Extract"
 msgstr "Shpaketo"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disku dhe terminali"
+
 msgid "File system"
 msgstr "Sistemi i Skedave"
 
 msgid "Files"
 msgstr "Skedarët"
 
+msgid "Filesystem"
+msgstr "Sistemi i Skedave"
+
+msgid "Filters"
+msgstr "Filtra"
+
 msgid "Folder"
 msgstr "Skedar"
+
+msgid "Folders and permissions"
+msgstr "Dosje dhe leje"
+
+msgid "Go back"
+msgstr "Shko mbrapa"
+
+msgid "Good"
+msgstr "E Mirë"
+
+msgid "Graphics"
+msgstr "Grafikët"
+
+msgid "Grid"
+msgstr "Matricë"
+
+msgid "Group"
+msgstr "Grup"
 
 msgid "Help"
 msgstr "Ndihmë"
@@ -80,14 +173,29 @@ msgstr "Ndihmë"
 msgid "Hide"
 msgstr "Fshihe"
 
+msgid "History"
+msgstr "Historia"
+
+msgid "Home"
+msgstr "Shtëpi"
+
 msgid "Home folder"
 msgstr "Dosja Shtëpi"
 
 msgid "Information"
 msgstr "Informacion"
 
+msgid "Installation and partitioning"
+msgstr "Instalimi dhe ndarja e diskut"
+
+msgid "Installed"
+msgstr "Të instaluara"
+
 msgid "Kernel"
 msgstr "Kerneli"
+
+msgid "Keyboard"
+msgstr "Tastierë"
 
 msgid "Language"
 msgstr "Gjuha"
@@ -95,8 +203,20 @@ msgstr "Gjuha"
 msgid "Language name"
 msgstr "Shqip"
 
+msgid "Light"
+msgstr "I Lehtë"
+
+msgid "List"
+msgstr "Listë"
+
 msgid "Lock"
 msgstr "Blloko"
+
+msgid "Memory"
+msgstr "Kujtesa"
+
+msgid "Mode"
+msgstr "Mënyra"
 
 msgid "Mount"
 msgstr "Montoje"
@@ -107,26 +227,56 @@ msgstr "Miu"
 msgid "Move"
 msgstr "Lëviz"
 
+msgid "Moving"
+msgstr "Po lëvizet"
+
+msgid "Name"
+msgstr "Emri"
+
 msgid "Network"
 msgstr "Rrjet"
+
+msgid "New"
+msgstr "I Ri"
 
 msgid "New folder"
 msgstr "Dosje e Re"
 
+msgid "Next"
+msgstr "Tjetra"
+
+msgid "Normal"
+msgstr "Normale"
+
 msgid "Open"
 msgstr "Hape"
+
+msgid "Other"
+msgstr "Të tjera"
 
 msgid "Owner"
 msgstr "Zotërues"
 
+msgid "Ownership"
+msgstr "Pronësi"
+
+msgid "Password"
+msgstr "Fjalëkalimi"
+
 msgid "Paste"
 msgstr "Ngjit"
+
+msgid "Pause"
+msgstr "pusho"
 
 msgid "Permissions"
 msgstr "Leje"
 
 msgid "Preview"
 msgstr "Parapamja"
+
+msgid "Previous"
+msgstr "E mëparshmja"
 
 msgid "Properties"
 msgstr "Parametrat"
@@ -143,11 +293,20 @@ msgstr "Riemërto"
 msgid "Repair"
 msgstr "Riparim"
 
+msgid "Repair system"
+msgstr "Ndreqe Sistemin"
+
 msgid "Reset"
 msgstr "Riktheji te parazgjedhjet"
 
 msgid "Restart"
 msgstr "Rinis"
+
+msgid "Resume"
+msgstr "Rimerre"
+
+msgid "Retry"
+msgstr "Riprovoni"
 
 msgid "Save"
 msgstr "Ruaje"
@@ -157,6 +316,9 @@ msgstr "Kërko"
 
 msgid "Select"
 msgstr "Përzgjidh"
+
+msgid "Select all"
+msgstr "Zgjidhi të Gjitha"
 
 msgid "Settings"
 msgstr "Parametrat"
@@ -170,8 +332,20 @@ msgstr "Madhësi"
 msgid "Sorting"
 msgstr "Renditja"
 
+msgid "Source"
+msgstr "Burim"
+
+msgid "Starting"
+msgstr "Po niset"
+
+msgid "Status"
+msgstr "Gjendje"
+
 msgid "Stop"
 msgstr "Ndalo"
+
+msgid "Summary"
+msgstr "Përmbledhje"
 
 msgid "System and disk"
 msgstr "Sistemi dhe disku"
@@ -182,11 +356,26 @@ msgstr "Gjendja e sistemit"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB dhe kopje të çastit"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi dhe SSH"
+
 msgid "Unknown"
 msgstr "I Panjohur"
+
+msgid "Unlock"
+msgstr "Shkyç"
 
 msgid "Unmount"
 msgstr "Çmontoje"
 
+msgid "Updating"
+msgstr "Po përditësohet"
+
 msgid "Warning"
 msgstr "Kujdes"
+
+msgid "‹  Back"
+msgstr "‹  Mbrapsht"

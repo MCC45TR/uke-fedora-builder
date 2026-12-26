@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: it\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Connesso"
+
+msgid "+ Folder"
+msgstr "+ Cartella"
+
+msgid "+ New folder"
+msgstr "+ Nuova cartella"
+
 msgid "About"
 msgstr "Informazioni"
 
@@ -14,11 +23,23 @@ msgstr "Aggiungi"
 msgid "Advanced"
 msgstr "Avanzate"
 
+msgid "Alignment"
+msgstr "Allineamento"
+
+msgid "All"
+msgstr "Tutto"
+
 msgid "Archives"
 msgstr "Archivi"
 
 msgid "Authentication"
 msgstr "Autenticazione"
+
+msgid "Auto"
+msgstr "Automatico"
+
+msgid "Available"
+msgstr "Disponibile"
 
 msgid "Back"
 msgstr "Indietro"
@@ -29,14 +50,53 @@ msgstr "Backup"
 msgid "Battery"
 msgstr "Batteria"
 
+msgid "Battery health"
+msgstr "Salute della batteria"
+
+msgid "Battery, thermals and storage"
+msgstr "Batteria, temperature e spazio"
+
+msgid "Blocked"
+msgstr "Bloccato"
+
+msgid "Boot"
+msgstr "Avvio"
+
+msgid "Boot and error logs"
+msgstr "Registri di avvio e degli errori"
+
 msgid "Brightness"
 msgstr "Luminosità"
+
+msgid "Browse files"
+msgstr "Sfoglia file"
 
 msgid "Cancel"
 msgstr "Annulla"
 
+msgid "Capacity"
+msgstr "Capacità"
+
+msgid "Cleanup"
+msgstr "Pulizia"
+
+msgid "Clear history"
+msgstr "Cancella la cronologia"
+
 msgid "Close"
 msgstr "Chiudi"
+
+msgid "Close terminal"
+msgstr "Chiudi terminale"
+
+msgid "Columns"
+msgstr "Colonne"
+
+msgid "Compare"
+msgstr "Confronta"
+
+msgid "Completed"
+msgstr "Completata"
 
 msgid "Confirm"
 msgstr "Conferma"
@@ -47,6 +107,18 @@ msgstr "Connetti"
 msgid "Connected"
 msgstr "Connesso"
 
+msgid "Connecting"
+msgstr "Connessione"
+
+msgid "Connecting…"
+msgstr "Connessione…"
+
+msgid "Connection details"
+msgstr "Dettagli della connessione"
+
+msgid "Connection failed"
+msgstr "Connessione non riuscita"
+
 msgid "Connections"
 msgstr "Connessioni"
 
@@ -56,17 +128,50 @@ msgstr "Continua"
 msgid "Copy"
 msgstr "Copia"
 
+msgid "Copy here"
+msgstr "Copia qui"
+
+msgid "Copying"
+msgstr "Copia in corso"
+
 msgid "Create"
 msgstr "Crea"
 
+msgid "Create folder"
+msgstr "Crea cartella"
+
+msgid "Create…"
+msgstr "Crea…"
+
+msgid "Critical"
+msgstr "Critico"
+
+msgid "Cut"
+msgstr "Taglia"
+
+msgid "Dark"
+msgstr "Scuro"
+
 msgid "Delete"
 msgstr "Elimina"
+
+msgid "Delete files"
+msgstr "Elimina i file"
+
+msgid "Deny"
+msgstr "Nega"
 
 msgid "Details"
 msgstr "Dettagli"
 
 msgid "Device"
 msgstr "Dispositivo"
+
+msgid "Device status"
+msgstr "Stato dei dispositivi"
+
+msgid "Devices"
+msgstr "Dispositivi"
 
 msgid "Diagnostics"
 msgstr "Diagnostica"
@@ -77,11 +182,26 @@ msgstr "Disabilitato"
 msgid "Disconnect"
 msgstr "Disconnetti"
 
+msgid "Disconnected"
+msgstr "Disconnesso"
+
 msgid "Disk"
 msgstr "Disco"
 
+msgid "Display"
+msgstr "Visualizza"
+
+msgid "Display, security and input"
+msgstr "Schermo, sicurezza e input"
+
 msgid "Done"
 msgstr "Fatto"
+
+msgid "Download"
+msgstr "Scarica"
+
+msgid "Downloading"
+msgstr "Scaricamento"
 
 msgid "Edit"
 msgstr "Modifica"
@@ -92,8 +212,23 @@ msgstr "Abilitato"
 msgid "Encryption"
 msgstr "Cifratura"
 
+msgid "Errors"
+msgstr "Errori"
+
+msgid "Expired"
+msgstr "Scaduto"
+
+msgid "Export"
+msgstr "Esporta"
+
 msgid "Extract"
 msgstr "Estrai"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disco e terminale"
+
+msgid "File name"
+msgstr "Nome del file"
 
 msgid "File system"
 msgstr "File system"
@@ -101,11 +236,41 @@ msgstr "File system"
 msgid "Files"
 msgstr "File"
 
+msgid "Filesystem"
+msgstr "File system"
+
+msgid "Filters"
+msgstr "Filtri"
+
 msgid "Folder"
 msgstr "Cartella"
 
+msgid "Folders and permissions"
+msgstr "Cartelle e permessi"
+
+msgid "Forget"
+msgstr "Dimentica"
+
+msgid "Go back"
+msgstr "Vai indietro"
+
+msgid "Good"
+msgstr "buono"
+
+msgid "Graphics"
+msgstr "Grafica"
+
+msgid "Grid"
+msgstr "Griglia"
+
+msgid "Group"
+msgstr "Gruppo"
+
 msgid "Help"
 msgstr "Aiuto"
+
+msgid "Hidden"
+msgstr "Nascosta"
 
 msgid "Hide"
 msgstr "Nascondi"
@@ -113,14 +278,29 @@ msgstr "Nascondi"
 msgid "History"
 msgstr "Cronologia"
 
+msgid "Home"
+msgstr "Pagina iniziale"
+
 msgid "Home folder"
 msgstr "Cartella Home"
+
+msgid "Idle"
+msgstr "Inattivo"
 
 msgid "Information"
 msgstr "Informazioni"
 
+msgid "Installation and partitioning"
+msgstr "Installazione e partizionamento"
+
+msgid "Installed"
+msgstr "Installati"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Tastiera"
 
 msgid "Language"
 msgstr "Lingua"
@@ -128,8 +308,20 @@ msgstr "Lingua"
 msgid "Language name"
 msgstr "Italiano"
 
+msgid "Light"
+msgstr "Chiaro"
+
+msgid "List"
+msgstr "Elenco"
+
 msgid "Lock"
 msgstr "Blocca"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Mode"
+msgstr "Modalità"
 
 msgid "Mount"
 msgstr "Monta"
@@ -140,14 +332,32 @@ msgstr "Mouse"
 msgid "Move"
 msgstr "Sposta"
 
+msgid "Moving"
+msgstr "Spostamento in corso"
+
+msgid "Name"
+msgstr "Nome"
+
 msgid "Network"
 msgstr "Rete"
+
+msgid "New"
+msgstr "Nuovo"
 
 msgid "New folder"
 msgstr "Nuova cartella"
 
 msgid "Next"
 msgstr "Successivo"
+
+msgid "No battery"
+msgstr "Nessuna batteria"
+
+msgid "No matches"
+msgstr "Nessuna corrispondenza"
+
+msgid "Normal"
+msgstr "Normale"
 
 msgid "OK"
 msgstr "OK"
@@ -161,17 +371,41 @@ msgstr "Non in linea"
 msgid "On"
 msgstr "Spento"
 
+msgid "On-screen keyboard"
+msgstr "Tastiera su schermo"
+
 msgid "Open"
 msgstr "Apri"
 
+msgid "Open folder"
+msgstr "Apri cartella"
+
+msgid "Other"
+msgstr "Altro"
+
+msgid "Overview"
+msgstr "Panoramica"
+
 msgid "Owner"
 msgstr "Proprietario"
+
+msgid "Ownership"
+msgstr "1Proprietà"
 
 msgid "Password"
 msgstr "Password"
 
 msgid "Paste"
 msgstr "Incolla"
+
+msgid "Pause"
+msgstr "Metti in pausa"
+
+msgid "Pending"
+msgstr "In attesa"
+
+msgid "Performance"
+msgstr "Prestazioni"
 
 msgid "Permissions"
 msgstr "Permessi"
@@ -185,11 +419,23 @@ msgstr "Precedente"
 msgid "Privacy"
 msgstr "Riservatezza"
 
+msgid "Processor"
+msgstr "Processore"
+
 msgid "Properties"
 msgstr "Proprietà"
 
+msgid "Queue"
+msgstr "Coda"
+
+msgid "Read only"
+msgstr "Sola lettura"
+
 msgid "Refresh"
 msgstr "Aggiorna"
+
+msgid "Reject"
+msgstr "Rifiuta"
 
 msgid "Remove"
 msgstr "Rimuovi"
@@ -200,6 +446,9 @@ msgstr "Rinomina"
 msgid "Repair"
 msgstr "Riparazione"
 
+msgid "Repair system"
+msgstr "Ripara sistema"
+
 msgid "Reset"
 msgstr "Ripristina"
 
@@ -209,14 +458,38 @@ msgstr "Riavvia"
 msgid "Restore"
 msgstr "Ripristina"
 
+msgid "Resume"
+msgstr "Riprendi"
+
+msgid "Retry"
+msgstr "Riprova"
+
+msgid "Rotation"
+msgstr "Rotazione"
+
 msgid "Save"
 msgstr "Salva"
+
+msgid "Saved networks"
+msgstr "Reti salvate"
+
+msgid "Scanning"
+msgstr "Scansione"
+
+msgid "Scanning…"
+msgstr "Scansione…"
+
+msgid "Screenshot"
+msgstr "Schermata"
 
 msgid "Search"
 msgstr "Cerca"
 
 msgid "Select"
 msgstr "Seleziona"
+
+msgid "Select all"
+msgstr "Seleziona tutto"
 
 msgid "Session"
 msgstr "Sessione"
@@ -233,8 +506,14 @@ msgstr "Dimensione"
 msgid "Sorting"
 msgstr "Ordinamento"
 
+msgid "Source"
+msgstr "Origine"
+
 msgid "Start"
 msgstr "Avvia"
+
+msgid "Starting"
+msgstr "Avvio"
 
 msgid "Status"
 msgstr "Stato"
@@ -242,14 +521,44 @@ msgstr "Stato"
 msgid "Stop"
 msgstr "Ferma"
 
+msgid "Stopping"
+msgstr "In fase di interruzione"
+
+msgid "Summary"
+msgstr "Sommario"
+
+msgid "Suspended"
+msgstr "In sospeso"
+
 msgid "System and disk"
 msgstr "Sistema e disco"
 
 msgid "System health"
 msgstr "Stato del sistema"
 
+msgid "Task"
+msgstr "Attività"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Terminal"
 msgstr "Terminale"
+
+msgid "Total"
+msgstr "Totale"
+
+msgid "USB and snapshots"
+msgstr "USB e istantanee"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi e SSH"
+
+msgid "Unallocated"
+msgstr "non allocata"
+
+msgid "Unavailable"
+msgstr "Non disponibile"
 
 msgid "Unknown"
 msgstr "Sconosciuto"
@@ -263,5 +572,23 @@ msgstr "Smonta"
 msgid "Update"
 msgstr "Aggiorna"
 
+msgid "Updating"
+msgstr "Aggiornamento"
+
+msgid "Uptime"
+msgstr "Tempo in attività"
+
+msgid "View log"
+msgstr "Visualizza registro"
+
+msgid "View logs"
+msgstr "Visualizza registro"
+
 msgid "Warning"
 msgstr "Avviso"
+
+msgid "Wi-Fi password"
+msgstr "Password Wi-Fi"
+
+msgid "‹  Back"
+msgstr "‹  Indietro"

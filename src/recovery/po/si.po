@@ -2,35 +2,266 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: si\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ නව බහලුම"
+
+msgid "Add"
+msgstr "එක් කරන්න"
+
+msgid "Advanced"
+msgstr "උසස්"
+
+msgid "All"
+msgstr "සියලු"
+
+msgid "Available"
+msgstr "පවතින"
+
 msgid "Back"
 msgstr "පසුපසට"
 
 msgid "Backup"
 msgstr "උපස්ථය"
 
+msgid "Battery"
+msgstr "බැටරිය"
+
+msgid "Battery, thermals and storage"
+msgstr "බැටරිය, උෂ්ණත්වය සහ ආචයනය"
+
+msgid "Blocked"
+msgstr "අවහිර කර ඇත"
+
+msgid "Boot"
+msgstr "ඇරඹුම"
+
+msgid "Boot and error logs"
+msgstr "ඇරඹුම් සහ දෝෂ සටහන්"
+
 msgid "Cancel"
 msgstr "අවලංගු කරන්න"
+
+msgid "Capacity"
+msgstr "ධාරිතාව"
+
+msgid "Close"
+msgstr "වසන්න"
+
+msgid "Columns"
+msgstr "තීරු"
+
+msgid "Connecting"
+msgstr "සම්බන්ධ වෙමින්"
+
+msgid "Connecting…"
+msgstr "සම්බන්ධ වෙමින්…"
 
 msgid "Connections"
 msgstr "සම්බන්ධතා"
 
+msgid "Copy"
+msgstr "පිටපත් කරන්න"
+
+msgid "Cut"
+msgstr "කපන්න"
+
+msgid "Delete"
+msgstr "මකන්න"
+
+msgid "Desktop"
+msgstr "වැඩතලය"
+
+msgid "Details"
+msgstr "විස්තර"
+
+msgid "Device"
+msgstr "උපාංගය"
+
+msgid "Devices"
+msgstr "උපකරණ"
+
 msgid "Diagnostics"
 msgstr "දෝෂ හඳුනාගැනීම"
+
+msgid "Disabled"
+msgstr "ආබාධිතයි"
+
+msgid "Display, security and input"
+msgstr "තිරය, ආරක්‍ෂාව සහ ආදානය"
+
+msgid "Done"
+msgstr "අවසන්"
+
+msgid "Downloading"
+msgstr "බාගත කිරීම"
+
+msgid "Edit"
+msgstr "සකසන්න"
+
+msgid "Enabled"
+msgstr "සබල කර ඇත"
+
+msgid "Expired"
+msgstr "කල් ඉකුත් වූ"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, තැටිය සහ අග්‍රය"
+
+msgid "File system"
+msgstr "ගොනු පද්ධතිය"
 
 msgid "Files"
 msgstr "ගොනු"
 
+msgid "Filesystem"
+msgstr "ගොනු පද්ධතිය"
+
+msgid "Folders and permissions"
+msgstr "බහාලුම් සහ අවසර"
+
+msgid "Go back"
+msgstr "ආපසු යන්න"
+
+msgid "Good"
+msgstr "හොඳ"
+
+msgid "Group"
+msgstr "සමූහය"
+
+msgid "Help"
+msgstr "උදව්"
+
+msgid "Home"
+msgstr "නිවස"
+
+msgid "Information"
+msgstr "තොරතුරු"
+
+msgid "Installation and partitioning"
+msgstr "ස්ථාපනය සහ කොටස් කිරීම"
+
+msgid "Installed"
+msgstr "ස්ථාපනය කර ඇත"
+
+msgid "Kernel"
+msgstr "කර්නලය"
+
+msgid "Language"
+msgstr "භාෂාව"
+
 msgid "Language name"
 msgstr "සිංහල"
+
+msgid "Lock"
+msgstr "අගුළු දමන්න"
+
+msgid "Mode"
+msgstr "ආකාරය (~M)"
+
+msgid "Move"
+msgstr "ගෙනයන්න"
+
+msgid "Name"
+msgstr "නම"
+
+msgid "New"
+msgstr "නව"
+
+msgid "New folder"
+msgstr "නව බහලුම"
+
+msgid "Next"
+msgstr "ඊලඟ"
+
+msgid "Normal"
+msgstr "සාමාන්‍යය"
+
+msgid "Off"
+msgstr "අක්‍රීය (~O)"
+
+msgid "Open"
+msgstr "විවෘත කරන්න"
+
+msgid "Other"
+msgstr "වෙනත්"
+
+msgid "Owner"
+msgstr "හිමිකරු"
+
+msgid "Password"
+msgstr "මුරපදය"
+
+msgid "Paste"
+msgstr "අලවන්න"
+
+msgid "Pause"
+msgstr "නවතන්න"
+
+msgid "Performance"
+msgstr "ක්‍රියාකාරීත්වය"
+
+msgid "Permissions"
+msgstr "අවසර"
+
+msgid "Preview"
+msgstr "පූර්‍වදසුන"
+
+msgid "Previous"
+msgstr "පෙර"
+
+msgid "Processor"
+msgstr "සකසනය"
+
+msgid "Properties"
+msgstr "වත්කම්"
+
+msgid "Remove"
+msgstr "ඉවත් කරන්න"
+
+msgid "Rename"
+msgstr "නම වෙනස් කරන්න"
 
 msgid "Repair"
 msgstr "අලුත්වැඩියා"
 
+msgid "Repair system"
+msgstr "අලුත්වැඩියා පද්ධතිය"
+
 msgid "Restart"
 msgstr "යළි ඇරඹුම"
 
+msgid "Save"
+msgstr "සුරකින්න S"
+
+msgid "Search"
+msgstr "සොයන්න"
+
+msgid "Select"
+msgstr "තෝරන්න"
+
+msgid "Select all"
+msgstr "සියල්ල තෝරන්න"
+
 msgid "Settings"
 msgstr "සැකසුම්"
+
+msgid "Size"
+msgstr "ප්‍රමාණය"
+
+msgid "Sorting"
+msgstr "තේරීම"
+
+msgid "Starting"
+msgstr "පටන් ගන්නවා"
+
+msgid "Status"
+msgstr "තත්ත්වය"
+
+msgid "Stop"
+msgstr "නවතන්න"
+
+msgid "Summary"
+msgstr "සාරාංශය"
 
 msgid "System and disk"
 msgstr "පද්ධතිය සහ තැටිය"
@@ -38,5 +269,32 @@ msgstr "පද්ධතිය සහ තැටිය"
 msgid "System health"
 msgstr "පද්ධති තත්ත්වය"
 
+msgid "Temperature"
+msgstr "උෂ්ණත්වය"
+
 msgid "Terminal"
 msgstr "ටර්මිනලය"
+
+msgid "USB and snapshots"
+msgstr "USB සහ සැණරූ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi සහ SSH"
+
+msgid "Unavailable"
+msgstr "ලබා ගත නොහැක"
+
+msgid "Unknown"
+msgstr "නොදන්නා"
+
+msgid "Unlock"
+msgstr "අගුළු හරින්න"
+
+msgid "Updating"
+msgstr "යාවත්කාලීන කිරීම"
+
+msgid "Warning"
+msgstr "අවවාදය"
+
+msgid "‹  Back"
+msgstr "‹  පසුපසට"

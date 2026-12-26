@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: mk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Нова папка"
+
 msgid "Actions"
 msgstr "Дејства"
 
@@ -11,17 +14,38 @@ msgstr "Додај"
 msgid "Advanced"
 msgstr "Напредно"
 
+msgid "All"
+msgstr "Сите"
+
 msgid "Back"
 msgstr "Назад"
 
 msgid "Backup"
 msgstr "Резервна копија"
 
+msgid "Battery, thermals and storage"
+msgstr "Батерија, температура и простор"
+
+msgid "Boot"
+msgstr "Подигање"
+
+msgid "Boot and error logs"
+msgstr "Дневници за подигање и грешки"
+
 msgid "Cancel"
 msgstr "Откажи"
 
 msgid "Close"
 msgstr "Затвори"
+
+msgid "Columns"
+msgstr "Колони"
+
+msgid "Connecting"
+msgstr "Се поврзувам"
+
+msgid "Connecting…"
+msgstr "Се поврзувам…"
 
 msgid "Connections"
 msgstr "Врски"
@@ -32,8 +56,17 @@ msgstr "Продолжи"
 msgid "Copy"
 msgstr "Копирај"
 
+msgid "Copying"
+msgstr "Копирам"
+
+msgid "Cut"
+msgstr "Исечи"
+
 msgid "Delete"
 msgstr "Избриши"
+
+msgid "Desktop"
+msgstr "Работна површина"
 
 msgid "Details"
 msgstr "Детали"
@@ -41,11 +74,20 @@ msgstr "Детали"
 msgid "Device"
 msgstr "Уред"
 
+msgid "Devices"
+msgstr "Уреди"
+
 msgid "Diagnostics"
 msgstr "Дијагностика"
 
 msgid "Disabled"
 msgstr "Оневозможено"
+
+msgid "Display, security and input"
+msgstr "Екран, безбедност и внес"
+
+msgid "Done"
+msgstr "Готово"
 
 msgid "Edit"
 msgstr "Уреди"
@@ -53,14 +95,32 @@ msgstr "Уреди"
 msgid "Encryption"
 msgstr "Криптирање"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск и терминал"
+
 msgid "File system"
 msgstr "Датотечен систем"
 
 msgid "Files"
 msgstr "Датотеки"
 
+msgid "Filesystem"
+msgstr "Датотечен систем"
+
+msgid "Folders and permissions"
+msgstr "Папки и дозволи"
+
+msgid "Go back"
+msgstr "Оди назад"
+
+msgid "Group"
+msgstr "Група"
+
 msgid "Help"
 msgstr "Помош"
+
+msgid "Home"
+msgstr "Дома"
 
 msgid "Home folder"
 msgstr "Домашна папка"
@@ -68,8 +128,14 @@ msgstr "Домашна папка"
 msgid "Information"
 msgstr "Информација"
 
+msgid "Installation and partitioning"
+msgstr "Инсталација и поделба на дискот"
+
 msgid "Kernel"
 msgstr "Кернел"
+
+msgid "Language"
+msgstr "Јазик"
 
 msgid "Language name"
 msgstr "Македонски"
@@ -77,14 +143,32 @@ msgstr "Македонски"
 msgid "Lock"
 msgstr "Заклучи"
 
+msgid "Memory"
+msgstr "Меморија"
+
+msgid "Mode"
+msgstr "Режим"
+
 msgid "Move"
 msgstr "Премести"
+
+msgid "Moving"
+msgstr "Преместувам"
+
+msgid "Name"
+msgstr "Име"
 
 msgid "Network"
 msgstr "Мрежа"
 
+msgid "New"
+msgstr "Нов"
+
 msgid "New folder"
 msgstr "Нова папка"
+
+msgid "Normal"
+msgstr "Нормално"
 
 msgid "Off"
 msgstr "Исклучено"
@@ -92,11 +176,23 @@ msgstr "Исклучено"
 msgid "Open"
 msgstr "Отвори"
 
+msgid "Other"
+msgstr "Други"
+
 msgid "Owner"
 msgstr "Сопственик"
 
+msgid "Ownership"
+msgstr "Сопственост"
+
+msgid "Password"
+msgstr "Лозинка"
+
 msgid "Paste"
 msgstr "Вметни"
+
+msgid "Performance"
+msgstr "Перформанси"
 
 msgid "Permissions"
 msgstr "Дозволи"
@@ -125,6 +221,9 @@ msgstr "Ресетирај"
 msgid "Restart"
 msgstr "Рестартирај"
 
+msgid "Resume"
+msgstr "Продолжи"
+
 msgid "Save"
 msgstr "Зачувај"
 
@@ -134,6 +233,9 @@ msgstr "Барај"
 msgid "Select"
 msgstr "Избирање"
 
+msgid "Select all"
+msgstr "Избери ги сите"
+
 msgid "Settings"
 msgstr "Поставувања"
 
@@ -142,6 +244,12 @@ msgstr "Големина"
 
 msgid "Sorting"
 msgstr "Подредување"
+
+msgid "Source"
+msgstr "Извор"
+
+msgid "Status"
+msgstr "Статус"
 
 msgid "Stop"
 msgstr "Стоп"
@@ -155,8 +263,20 @@ msgstr "Состојба на системот"
 msgid "Terminal"
 msgstr "Терминал"
 
+msgid "USB and snapshots"
+msgstr "USB и снимки на состојбата"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi и SSH"
+
 msgid "Unknown"
 msgstr "Непознат"
 
+msgid "Unlock"
+msgstr "Отклучи"
+
 msgid "Warning"
 msgstr "Предупредување"
+
+msgid "‹  Back"
+msgstr "‹  Назад"

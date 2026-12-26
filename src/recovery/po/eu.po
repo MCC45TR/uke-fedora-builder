@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: eu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Konektatuta"
+
+msgid "+ Folder"
+msgstr "+ Karpeta"
+
+msgid "+ New folder"
+msgstr "+ Karpeta berria"
+
 msgid "About"
 msgstr "Honi buruz"
 
@@ -14,11 +23,23 @@ msgstr "Gehitu"
 msgid "Advanced"
 msgstr "Aurreratua"
 
+msgid "Alignment"
+msgstr "Lerrokatzea"
+
+msgid "All"
+msgstr "Guztiak"
+
 msgid "Archives"
 msgstr "Artxiboak"
 
 msgid "Authentication"
 msgstr "Autentifikazioa"
+
+msgid "Auto"
+msgstr "Automatikoa"
+
+msgid "Available"
+msgstr "Erabilgarri"
 
 msgid "Back"
 msgstr "Atzera"
@@ -29,14 +50,56 @@ msgstr "Babeskopia"
 msgid "Battery"
 msgstr "Bateria"
 
+msgid "Battery health"
+msgstr "Bateriaren osasuna"
+
+msgid "Battery, thermals and storage"
+msgstr "Bateria, tenperatura eta biltegiratzea"
+
+msgid "Blocked"
+msgstr "Blokeatua"
+
+msgid "Boot"
+msgstr "abio"
+
+msgid "Boot and error logs"
+msgstr "Abioko eta erroreetako egunkariak"
+
 msgid "Brightness"
 msgstr "Distira"
+
+msgid "Browse files"
+msgstr "Arakatu fitxategiak"
+
+msgid "Cache"
+msgstr "Cachea"
 
 msgid "Cancel"
 msgstr "Utzi"
 
+msgid "Capacity"
+msgstr "Edukiera"
+
+msgid "Cleanup"
+msgstr "Garbitu"
+
+msgid "Clear history"
+msgstr "Garbitu historia"
+
 msgid "Close"
 msgstr "Itxi"
+
+msgid "Close terminal"
+msgstr "Itxi terminala"
+
+msgid "Columns"
+msgstr "Zutabeak"
+
+msgid "Compare"
+msgstr "Konparatu"
+
+msgid "Completed"
+msgstr "Osatutakoak"
 
 msgid "Confirm"
 msgstr "Baieztatu"
@@ -47,6 +110,18 @@ msgstr "Konektatu"
 msgid "Connected"
 msgstr "Konektatuta"
 
+msgid "Connecting"
+msgstr "Konektatzen"
+
+msgid "Connecting…"
+msgstr "Konektatzen…"
+
+msgid "Connection details"
+msgstr "Konexioaren xehetasunak"
+
+msgid "Connection failed"
+msgstr "Konexioak huts egin du"
+
 msgid "Connections"
 msgstr "Konexioak"
 
@@ -56,17 +131,53 @@ msgstr "Jarraitu"
 msgid "Copy"
 msgstr "Kopiatu"
 
+msgid "Copy here"
+msgstr "Kopiatu hemen"
+
+msgid "Copying"
+msgstr "Kopiatzen"
+
 msgid "Create"
 msgstr "Sortu"
 
+msgid "Create folder"
+msgstr "Sortu karpeta"
+
+msgid "Create…"
+msgstr "Sortu…"
+
+msgid "Critical"
+msgstr "Kritikoa"
+
+msgid "Cut"
+msgstr "Ebaki"
+
+msgid "Dark"
+msgstr "Iluna"
+
 msgid "Delete"
 msgstr "Ezabatu"
+
+msgid "Delete files"
+msgstr "Ezabatu fitxategiak"
+
+msgid "Deny"
+msgstr "Ukatu"
+
+msgid "Desktop"
+msgstr "Mahaigaina"
 
 msgid "Details"
 msgstr "Xehetasunak"
 
 msgid "Device"
 msgstr "Gailua"
+
+msgid "Device status"
+msgstr "Gailuaren egoera"
+
+msgid "Devices"
+msgstr "Gailuak"
 
 msgid "Diagnostics"
 msgstr "Diagnostikoa"
@@ -77,11 +188,26 @@ msgstr "Desgaituta"
 msgid "Disconnect"
 msgstr "Deskonektatu"
 
+msgid "Disconnected"
+msgstr "Deskonektatuta"
+
 msgid "Disk"
 msgstr "Diskoa"
 
+msgid "Display"
+msgstr "Pantaila"
+
+msgid "Display, security and input"
+msgstr "Pantaila, segurtasuna eta sarrera"
+
 msgid "Done"
 msgstr "Eginda"
+
+msgid "Download"
+msgstr "Zama-jaitsi"
+
+msgid "Downloading"
+msgstr "Deskargatzen"
 
 msgid "Edit"
 msgstr "Editatu"
@@ -92,8 +218,23 @@ msgstr "Gaituta"
 msgid "Encryption"
 msgstr "Zifratzea"
 
+msgid "Errors"
+msgstr "Erroreak"
+
+msgid "Expired"
+msgstr "Iraungitua"
+
+msgid "Export"
+msgstr "Esportatu"
+
 msgid "Extract"
 msgstr "Erauzi"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, diskoa eta terminala"
+
+msgid "File name"
+msgstr "Fitxategi izena"
 
 msgid "File system"
 msgstr "Fitxategi-sistema"
@@ -101,11 +242,44 @@ msgstr "Fitxategi-sistema"
 msgid "Files"
 msgstr "Fitxategiak"
 
+msgid "Filesystem"
+msgstr "Fitxategi-sistema"
+
+msgid "Filters"
+msgstr "Iragazkiak"
+
 msgid "Folder"
 msgstr "Karpeta"
 
+msgid "Folders and permissions"
+msgstr "Karpetak eta baimenak"
+
+msgid "Forget"
+msgstr "Ahaztu"
+
+msgid "Gateway"
+msgstr "Atebidea"
+
+msgid "Go back"
+msgstr "Joan atzera"
+
+msgid "Good"
+msgstr "Ona"
+
+msgid "Graphics"
+msgstr "Grafikoak"
+
+msgid "Grid"
+msgstr "Sareta"
+
+msgid "Group"
+msgstr "Taldea"
+
 msgid "Help"
 msgstr "Laguntza"
+
+msgid "Hidden"
+msgstr "Ezkutuan"
 
 msgid "Hide"
 msgstr "Ezkutatu"
@@ -113,14 +287,29 @@ msgstr "Ezkutatu"
 msgid "History"
 msgstr "Historia"
 
+msgid "Home"
+msgstr "Hasiera"
+
 msgid "Home folder"
 msgstr "Etxeko karpeta"
+
+msgid "Idle"
+msgstr "Ez aktibo"
 
 msgid "Information"
 msgstr "Informazioa"
 
+msgid "Installation and partitioning"
+msgstr "Instalazioa eta partizioak"
+
+msgid "Installed"
+msgstr "Instalatuta"
+
 msgid "Kernel"
 msgstr "Muina"
+
+msgid "Keyboard"
+msgstr "Teklatua"
 
 msgid "Language"
 msgstr "Hizkuntza"
@@ -128,8 +317,20 @@ msgstr "Hizkuntza"
 msgid "Language name"
 msgstr "Euskara"
 
+msgid "Light"
+msgstr "Argia"
+
+msgid "List"
+msgstr "Zerrenda"
+
 msgid "Lock"
 msgstr "Giltzatu"
+
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Mode"
+msgstr "Modua"
 
 msgid "Mount"
 msgstr "Muntatu"
@@ -140,14 +341,32 @@ msgstr "Sagua"
 msgid "Move"
 msgstr "Mugitu"
 
+msgid "Moving"
+msgstr "Lekuz aldatzen"
+
+msgid "Name"
+msgstr "Izena"
+
 msgid "Network"
 msgstr "Sarea"
+
+msgid "New"
+msgstr "Berria"
 
 msgid "New folder"
 msgstr "Karpeta berria"
 
 msgid "Next"
 msgstr "Hurrengoa"
+
+msgid "No battery"
+msgstr "Bateria gabe"
+
+msgid "No matches"
+msgstr "Ez dago bat datorrenik"
+
+msgid "Normal"
+msgstr "Arrunta"
 
 msgid "OK"
 msgstr "Ados"
@@ -161,17 +380,41 @@ msgstr "Lerroz kanpo"
 msgid "On"
 msgstr "Piztuta"
 
+msgid "On-screen keyboard"
+msgstr "Pantailako teklatua"
+
 msgid "Open"
 msgstr "Ireki"
 
+msgid "Open folder"
+msgstr "Ireki karpeta"
+
+msgid "Other"
+msgstr "Bestelakoa"
+
+msgid "Overview"
+msgstr "Ikuspegi orokorra"
+
 msgid "Owner"
 msgstr "Jabea"
+
+msgid "Ownership"
+msgstr "Jabetza"
 
 msgid "Password"
 msgstr "Pasahitza"
 
 msgid "Paste"
 msgstr "Itsatsi"
+
+msgid "Pause"
+msgstr "Eten"
+
+msgid "Pending"
+msgstr "Egiteko"
+
+msgid "Performance"
+msgstr "Errendimendua"
 
 msgid "Permissions"
 msgstr "Baimenak"
@@ -185,11 +428,23 @@ msgstr "Aurrekoa"
 msgid "Privacy"
 msgstr "Pribatutasuna"
 
+msgid "Processor"
+msgstr "Prozesatzailea"
+
 msgid "Properties"
 msgstr "Propietateak"
 
+msgid "Queue"
+msgstr "Ilara"
+
+msgid "Read only"
+msgstr "Irakurtzeko soilik"
+
 msgid "Refresh"
 msgstr "Berritu"
+
+msgid "Reject"
+msgstr "Errefusatu"
 
 msgid "Remove"
 msgstr "Kendu"
@@ -200,6 +455,9 @@ msgstr "Berrizendatu"
 msgid "Repair"
 msgstr "Konpondu"
 
+msgid "Repair system"
+msgstr "Konpondu sistema"
+
 msgid "Reset"
 msgstr "Berrezarri"
 
@@ -209,14 +467,38 @@ msgstr "Berrabiarazi"
 msgid "Restore"
 msgstr "Lehengoratu"
 
+msgid "Resume"
+msgstr "Berrekin"
+
+msgid "Retry"
+msgstr "Berriz saiatu"
+
+msgid "Rotation"
+msgstr "Errotazioa"
+
 msgid "Save"
 msgstr "Gorde"
+
+msgid "Saved networks"
+msgstr "Gordetako sareak"
+
+msgid "Scanning"
+msgstr "Aztertzen"
+
+msgid "Scanning…"
+msgstr "Aztertzen…"
+
+msgid "Screenshot"
+msgstr "Pantaila-argazkia"
 
 msgid "Search"
 msgstr "Bilatu"
 
 msgid "Select"
 msgstr "Hautatu"
+
+msgid "Select all"
+msgstr "Hautatu denak"
 
 msgid "Session"
 msgstr "Saioa"
@@ -233,8 +515,14 @@ msgstr "Neurria"
 msgid "Sorting"
 msgstr "Sailkatzea"
 
+msgid "Source"
+msgstr "Iturburua"
+
 msgid "Start"
 msgstr "Hasi"
+
+msgid "Starting"
+msgstr "Abiarazten"
 
 msgid "Status"
 msgstr "Egoera"
@@ -242,14 +530,44 @@ msgstr "Egoera"
 msgid "Stop"
 msgstr "Gelditu"
 
+msgid "Stopping"
+msgstr "Geldiarazten"
+
+msgid "Summary"
+msgstr "Laburpena"
+
+msgid "Suspended"
+msgstr "Esekita"
+
 msgid "System and disk"
 msgstr "Sistema eta diskoa"
 
 msgid "System health"
 msgstr "Sistemaren egoera"
 
+msgid "Task"
+msgstr "Ataza"
+
+msgid "Temperature"
+msgstr "Tenperatura"
+
 msgid "Terminal"
 msgstr "Terminala"
+
+msgid "Total"
+msgstr "Guztira"
+
+msgid "USB and snapshots"
+msgstr "USB eta bat-bateko argazkiak"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi eta SSH"
+
+msgid "Unallocated"
+msgstr "alokatu gabea"
+
+msgid "Unavailable"
+msgstr "Eskuraezina"
 
 msgid "Unknown"
 msgstr "Ezezaguna"
@@ -263,5 +581,23 @@ msgstr "Desmuntatu"
 msgid "Update"
 msgstr "Eguneratu"
 
+msgid "Updating"
+msgstr "Eguneratzen"
+
+msgid "Uptime"
+msgstr "Jardun-denbora"
+
+msgid "View log"
+msgstr "Ikusi egunkaria"
+
+msgid "View logs"
+msgstr "Ikusi egunkaria"
+
 msgid "Warning"
 msgstr "Abisua"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi pasahitza"
+
+msgid "‹  Back"
+msgstr "‹  Atzera"

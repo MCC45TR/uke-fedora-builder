@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: tr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Tam"
+
+msgid "   Incremental"
+msgstr "   Artımlı"
+
+msgid "   Path too long"
+msgstr "   Yol çok uzun"
+
 msgid "   ·   Connected"
 msgstr "   ·   Bağlı"
 
@@ -19,6 +28,9 @@ msgstr " öğe   ·   "
 
 msgid " free"
 msgstr " boş"
+
+msgid " items"
+msgstr " öğe"
 
 msgid " min"
 msgstr " dk"
@@ -59,6 +71,9 @@ msgstr "/boot · En az 512 MB"
 msgid "1 MiB alignment · super stays with Android."
 msgstr "Hizalama 1 MiB · super Android'e ayrılır."
 
+msgid "18 checks · Review the report first"
+msgstr "18 denetim · Önce raporu inceleyin"
+
 msgid "32 MiB RAM · Back keeps the shell running"
 msgstr "RAM · 32 MiB · Geri tuşu oturumu açık tutar"
 
@@ -86,6 +101,9 @@ msgstr "ADB anahtarları"
 msgid "About"
 msgstr "Hakkında"
 
+msgid "Accent"
+msgstr "Vurgu"
+
 msgid "Actions"
 msgstr "İşlemler"
 
@@ -97,6 +115,9 @@ msgstr "Etkin yuva  "
 
 msgid "Active · Manage"
 msgstr "Açık · Yönet"
+
+msgid "Add"
+msgstr "Ekle"
 
 msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
 msgstr "Önce anahtarınızı ekleyin. Mevcut SSH bağlantıları kesilir ve parola girişi kapanır. Anahtar bulunamazsa SSH kapalı kalır."
@@ -121,6 +142,12 @@ msgstr "Gelişmiş roller"
 
 msgid "After · Android + Fedora"
 msgstr "Sonra · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Hizalama"
+
+msgid "All"
+msgstr "Tümü"
 
 msgid "All partitions"
 msgstr "Tüm bölümler"
@@ -148,6 +175,9 @@ msgstr "Ortam ışığı sensörüne erişilemedi."
 
 msgid "An administrator password is required."
 msgstr "Yönetici parolası gereklidir."
+
+msgid "Analyze"
+msgstr "Analiz"
 
 msgid "Android and OTA"
 msgstr "Android ve OTA"
@@ -220,6 +250,9 @@ msgstr "Otomatik parlaklık"
 
 msgid "Automatic diagnosis"
 msgstr "Otomatik tanılama"
+
+msgid "Available"
+msgstr "Kullanılabilir"
 
 msgid "Back"
 msgstr "Geri"
@@ -320,6 +353,12 @@ msgstr "Parlaklık denetimine erişilemiyor."
 msgid "Browse archives"
 msgstr "Arşivleri incele"
 
+msgid "Browse files"
+msgstr "Dosyalara dön"
+
+msgid "Browse members"
+msgstr "İçeriği aç"
+
 msgid "Btrfs   ·   Select to clone"
 msgstr "Btrfs   ·   Kopyalamak için seçin"
 
@@ -374,8 +413,14 @@ msgstr "Kapasite"
 msgid "Capacity unknown"
 msgstr "Kapasite bilinmiyor"
 
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Kayıt başarısız. Oturumu, pili ve USB bağlantısını denetleyin."
+
 msgid "Change GPT"
 msgstr "GPT'yi değiştir"
+
+msgid "Changed"
+msgstr "Değişti"
 
 msgid "Check"
 msgstr "Denetle"
@@ -422,6 +467,9 @@ msgstr "Sistemi denetle"
 msgid "Check system health"
 msgstr "Sistem sağlığını kontrol edin"
 
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB zincirini, parolayı, boş alanı ve hedef adını kontrol edin. Var olan dosyaların üzerine yazılmaz."
+
 msgid "Check your input."
 msgstr "Girdiyi kontrol edin."
 
@@ -440,6 +488,12 @@ msgstr "İmza ve içerik denetleniyor…"
 msgid "Checking system…"
 msgstr "Sistem denetleniyor…"
 
+msgid "Choose a home file to restore"
+msgstr "Geri yüklemek için bir ev dosyası seçin"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Mevcut klasörde yeni bir ad seçin."
+
 msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
 msgstr "Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın."
 
@@ -452,6 +506,9 @@ msgstr "Temizleme"
 msgid "Clear"
 msgstr "Temizle"
 
+msgid "Clear history"
+msgstr "Geçmişi temizle"
+
 msgid "Clear package cache"
 msgstr "Paket önbelleğini temizle"
 
@@ -461,11 +518,23 @@ msgstr "Sideload dosyalarını temizle"
 msgid "Close"
 msgstr "Kapat"
 
+msgid "Close connections first"
+msgstr "Önce bağlantıları kapatın"
+
 msgid "Close terminal"
 msgstr "Oturumu kapat"
 
+msgid "Close transfers and use a local administrator session."
+msgstr "Yerel yönetici oturumu gerekli. Aktarımları kapatın."
+
 msgid "Columns"
 msgstr "Sütun"
+
+msgid "Compare"
+msgstr "Karşılaştır"
+
+msgid "Compare home files in two archives"
+msgstr "İki arşivin ev dosyalarını karşılaştır"
 
 msgid "Compare the ADB key · SHA-256"
 msgstr "ADB anahtarını karşılaştırın · SHA-256"
@@ -499,6 +568,9 @@ msgstr "Onaylandı"
 
 msgid "Connect"
 msgstr "Bağlan"
+
+msgid "Connect a USB data cable"
+msgstr "USB veri kablosunu bağlayın"
 
 msgid "Connect a USB data cable for MTP."
 msgstr "MTP için USB veri kablosu bağlayın."
@@ -548,11 +620,20 @@ msgstr "Kopyalandı ve doğrulandı"
 msgid "Copy"
 msgstr "Kopyala"
 
+msgid "Copy and verify"
+msgstr "Kopyala ve doğrula"
+
 msgid "Copy files to USB"
 msgstr "USB’ye dosya kopyala"
 
 msgid "Copy first when moving across disks."
 msgstr "Ayrı diske taşımak için önce kopyala."
+
+msgid "Copy here"
+msgstr "Buraya kopyala"
+
+msgid "Copy queue"
+msgstr "Kopyalama kuyruğu"
 
 msgid "Copy to"
 msgstr "Şuraya kopyala"
@@ -574,6 +655,9 @@ msgstr "Oluştur veya yazılabilir kopya al"
 
 msgid "Create folder"
 msgstr "Klasör oluştur"
+
+msgid "Create…"
+msgstr "Oluştur…"
 
 msgid "Critical"
 msgstr "Kritik"
@@ -668,6 +752,9 @@ msgstr "Bağımlılıklar ve temel dosyalar"
 msgid "Desktop"
 msgstr "Masaüstü"
 
+msgid "Details"
+msgstr "Ayrıntılar"
+
 msgid "Detected"
 msgstr "Algılanan"
 
@@ -695,14 +782,35 @@ msgstr "Tanılama"
 msgid "Diagnostics and RPM integrity"
 msgstr "Otomatik tanılama ve RPM bütünlüğü"
 
+msgid "Disabled"
+msgstr "Devre dışı"
+
 msgid "Discard RAM copy"
 msgstr "RAM kopyasını sil"
+
+msgid "Disconnect"
+msgstr "Bağlantıyı kes"
 
 msgid "Disconnected"
 msgstr "Bağlı değil"
 
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk & network"
+msgstr "Disk ve ağ"
+
 msgid "Disk passphrase"
 msgstr "Disk parolası"
+
+msgid "Disk report"
+msgstr "Disk raporu"
+
+msgid "Disk response unavailable"
+msgstr "Disk yanıtı okunamadı"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB   /   Ağ · Yerel döngü hariç"
 
 msgid "Display"
 msgstr "Ekran"
@@ -730,6 +838,12 @@ msgstr "Sistem indiriliyor…"
 
 msgid "Downloads and ADB sideload"
 msgstr "İndirilenler ve ADB sideload"
+
+msgid "Dual"
+msgstr "Çift"
+
+msgid "Duplicate files"
+msgstr "Yinelenen dosyalar"
 
 msgid "Each account has its own trusted computers."
 msgstr "Her hesabın ayrı bir güven listesi vardır."
@@ -764,6 +878,9 @@ msgstr "Şifreli USB yedeği"
 msgid "Encrypted remote backup"
 msgstr "Şifreli uzak yedek"
 
+msgid "Encryption"
+msgstr "Şifreleme"
+
 msgid "Enter"
 msgstr "Giriş"
 
@@ -794,6 +911,15 @@ msgstr "Hatalar düzeltildi."
 msgid "Errors detected. Back up before trying automatic repair."
 msgstr "Hatalar bulundu. Yedek aldıktan sonra otomatik onarımı deneyin."
 
+msgid "Estimate"
+msgstr "Boyut tahmini"
+
+msgid "Estimate includes excluded files."
+msgstr "Tahmin, hariç tutulan dosyaları da sayar."
+
+msgid "Estimate unavailable"
+msgstr "Tahmin yok"
+
 msgid "Estimated full in · "
 msgstr "Tahmini dolum süresi · "
 
@@ -802,6 +928,9 @@ msgstr "Tahmini aşınma · A"
 
 msgid "Estimated wear · B"
 msgstr "Tahmini aşınma · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Önyükleme, bellenim, bilinen anahtarlar ve önbellekler hariç."
 
 msgid "Excludes extras · 0 – 100%"
 msgstr "Ek bölümler hariç · %0 – 100"
@@ -812,8 +941,14 @@ msgstr "Çalıştır"
 msgid "Existing dual boot"
 msgstr "Mevcut çift açılış"
 
+msgid "Existing files are preserved."
+msgstr "Var olan dosyalar korunur."
+
 msgid "Existing partitions cannot be counted twice."
 msgstr "Mevcut bölümler ikinci kez ayrılamaz."
+
+msgid "Expired"
+msgstr "Süre doldu"
 
 msgid "Export"
 msgstr "Dışa aktar"
@@ -853,6 +988,9 @@ msgstr "Yalnızca Fedora"
 
 msgid "Fedora packages"
 msgstr "Fedora paketleri"
+
+msgid "Fedora repair center"
+msgstr "Fedora onarım merkezi"
 
 msgid "Fedora root"
 msgstr "Fedora kökü"
@@ -905,6 +1043,9 @@ msgstr "Dosya adı"
 msgid "File operation in progress."
 msgstr "Dosyalar kullanılıyor."
 
+msgid "File restored"
+msgstr "Dosya geri yüklendi"
+
 msgid "File service stopped. Networking is still active."
 msgstr "Dosya hizmeti kapandı. Ağ çalışmaya devam ediyor."
 
@@ -913,6 +1054,9 @@ msgstr "Dosya paylaşımı ve terminal için yönetici parolası gerekir."
 
 msgid "File system"
 msgstr "Dosya sistemi"
+
+msgid "File transfer · Back to SSH"
+msgstr "Dosya aktarımı · SSH’a dön"
 
 msgid "Files"
 msgstr "Dosyalar"
@@ -937,6 +1081,9 @@ msgstr "Filtre"
 
 msgid "First install"
 msgstr "İlk kurulum"
+
+msgid "First only"
+msgstr "Yalnızca ilk"
 
 msgid "Flashlight"
 msgstr "Flaş"
@@ -971,6 +1118,12 @@ msgstr "Biçim doğrulanmadı"
 msgid "Free space and cache"
 msgstr "Boş alan ve önbellek"
 
+msgid "Full + reserve"
+msgstr "Tam yedek + pay"
+
+msgid "Full backup"
+msgstr "Tam yedek"
+
 msgid "Full file backup"
 msgstr "Tam dosya yedeği"
 
@@ -980,17 +1133,26 @@ msgstr "Tam veya artımlı"
 msgid "GPT and rollback"
 msgstr "GPT ve geri dönüş"
 
+msgid "GPT change · Data loss risk"
+msgstr "GPT değişikliği · Veri kaybı riski"
+
 msgid "GPT changes can erase data. Filesystems are not moved."
 msgstr "GPT değişikliği verileri silebilir. Dosya sistemleri taşınmaz."
 
 msgid "GPT does not restore files. A personal backup is required."
 msgstr "GPT dosyaları kurtarmaz. Kişisel yedek gerekir."
 
+msgid "GPT map and USB edits"
+msgstr "GPT haritası ve USB düzenleme"
+
 msgid "GPT verified. Install system images before boot."
 msgstr "GPT doğrulandı. Açılıştan önce sistem imajlarını kurun."
 
 msgid "Gateway"
 msgstr "Ağ geçidi"
+
+msgid "Generations"
+msgstr "Yedekler"
 
 msgid "GitHub access or verification failed."
 msgstr "GitHub bağlantısı veya doğrulama başarısız."
@@ -1000,6 +1162,9 @@ msgstr "GitHub, yerel ZIP ve USB"
 
 msgid "Go back"
 msgstr "Geri dön"
+
+msgid "Go to path · home / usb"
+msgstr "Adrese git · home / usb"
 
 msgid "Good"
 msgstr "İyi"
@@ -1012,6 +1177,9 @@ msgstr "Izgara"
 
 msgid "Group"
 msgstr "Grup"
+
+msgid "Help"
+msgstr "Yardım"
 
 msgid "Hidden"
 msgstr "Gizli"
@@ -1028,8 +1196,20 @@ msgstr "Gizle"
 msgid "Hide hidden files"
 msgstr "Gizli dosyaları sakla"
 
+msgid "Hide keyboard"
+msgstr "Klavyeyi gizle"
+
+msgid "History"
+msgstr "Geçmiş"
+
 msgid "Home"
 msgstr "Ana ekran"
+
+msgid "Home files"
+msgstr "Ev dosyaları"
+
+msgid "Home files differing between the selected archives"
+msgstr "Seçilen arşivlerde farklı olan ev dosyaları"
 
 msgid "Home folder"
 msgstr "Ev klasörü"
@@ -1055,8 +1235,17 @@ msgstr "İmaj"
 msgid "Image · Read only"
 msgstr "İmaj · Salt okunur"
 
+msgid "Incremental"
+msgstr "Artımlı yedek"
+
 msgid "Incremental backup"
 msgstr "Artımlı yedek"
+
+msgid "Information"
+msgstr "Bilgi"
+
+msgid "Input"
+msgstr "Giriş"
 
 msgid "Inspect or repair in writable chroot"
 msgstr "Salt okunur inceleme veya yazılabilir chroot"
@@ -1093,6 +1282,9 @@ msgstr "Arayüz dili"
 
 msgid "Interface scale"
 msgstr "Arayüz ölçeği"
+
+msgid "Internal layout"
+msgstr "İç düzen"
 
 msgid "Interrupted downloads resume automatically"
 msgstr "İndirmeler kaldığı yerden sürer"
@@ -1175,6 +1367,9 @@ msgstr "Yalnızca anahtar · 15 dk."
 msgid "LUKS2   ·   Read only"
 msgstr "LUKS2   ·   Salt okunur"
 
+msgid "Language"
+msgstr "Dil"
+
 msgid "Language and input"
 msgstr "Dil ve giriş"
 
@@ -1220,6 +1415,9 @@ msgstr "LinuxOnly · Ek bölümler"
 msgid "List"
 msgstr "Liste"
 
+msgid "List truncated"
+msgstr "Liste kısaltıldı"
+
 msgid "Local "
 msgstr "Yerelde "
 
@@ -1243,6 +1441,9 @@ msgstr "Yönü kilitle"
 
 msgid "Lock when idle at home"
 msgstr "Ana ekranda boşta kalınca kilitle"
+
+msgid "Locking cancels the paused queue."
+msgstr "Ekran kilitlenirse sıra iptal edilir."
 
 msgid "Locking ends authorization."
 msgstr "Kilitlenince yetkiler kapanır."
@@ -1295,8 +1496,14 @@ msgstr "SSH açık anahtarı eksik."
 msgid "Missing signature"
 msgstr "İmza eksik"
 
+msgid "Mode"
+msgstr "İzinler"
+
 msgid "More actions  ›"
 msgstr "Diğer işlemler  ›"
+
+msgid "Mount"
+msgstr "Bağla"
 
 msgid "Mount read-only"
 msgstr "Salt okunur bağla"
@@ -1325,6 +1532,9 @@ msgstr "Bu ad zaten var. Başka bir ad seç."
 msgid "Name ↑"
 msgstr "Ad ↑"
 
+msgid "Network"
+msgstr "Ağ"
+
 msgid "Network active"
 msgstr "Ağ açık"
 
@@ -1343,8 +1553,17 @@ msgstr "Ağ oturumu kapandı."
 msgid "Network task"
 msgstr "Ağ işlemi"
 
+msgid "Network · RX + TX"
+msgstr "Ağ · RX + TX"
+
 msgid "New"
 msgstr "Yeni"
+
+msgid "New file path"
+msgstr "Yeni dosya yolu"
+
+msgid "New folder"
+msgstr "Yeni klasör"
 
 msgid "Next"
 msgstr "Sonraki"
@@ -1361,8 +1580,17 @@ msgstr "Android verisi ve çoklu açılış kaydı ayrılmaz."
 msgid "No IPv4"
 msgstr "IPv4 yok"
 
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Bu seçim için yerel USB yedek kaydı yok. Önce tam yedek alın."
+
 msgid "No battery"
 msgstr "Pil yok"
+
+msgid "No differences in these home files."
+msgstr "Ev dosyalarında fark yok."
+
+msgid "No disks"
+msgstr "Disk bulunamadı"
 
 msgid "No eligible administrator"
 msgstr "Uygun yönetici yok"
@@ -1391,11 +1619,17 @@ msgstr "Bu görünümde bölüm yok."
 msgid "No password required"
 msgstr "Parola gerekmiyor"
 
+msgid "No records"
+msgstr "Kayıt yok"
+
 msgid "No records available."
 msgstr "Erişilebilir kayıt yok."
 
 msgid "No records to export."
 msgstr "Aktarılacak kayıt yok."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Bilgisayar yanıt vermedi. USB veri kablosunu kontrol edip yeniden deneyin."
 
 msgid "No saved computers"
 msgstr "Kayıtlı bilgisayar yok"
@@ -1520,6 +1754,9 @@ msgstr "Kullanıcı kimliği korunur."
 msgid "Ownership"
 msgstr "Sahiplik"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG ev klasörüne kaydedildi."
+
 msgid "Package installation"
 msgstr "Paket kurulumu"
 
@@ -1528,6 +1765,9 @@ msgstr "Bölüm ayrıntıları"
 
 msgid "Partition disk"
 msgstr "Fiziksel bölümleme"
+
+msgid "Partition manager"
+msgstr "Bölüm yöneticisi"
 
 msgid "Partition plan · 1 MiB alignment"
 msgstr "Bölüm planı · 1 MiB hizalama"
@@ -1565,14 +1805,26 @@ msgstr "Parola, bekleme kilidi ve paylaşım"
 msgid "Paste"
 msgstr "Yapıştır"
 
+msgid "Pause"
+msgstr "Duraklat"
+
+msgid "Paused"
+msgstr "Duraklatıldı"
+
 msgid "Pending"
 msgstr "Bekliyor"
 
 msgid "Per action"
 msgstr "İşlem başına"
 
+msgid "Performance"
+msgstr "Performans"
+
 msgid "Permanently delete this item? This cannot be undone."
 msgstr "Kalıcı olarak silinecek. Bu işlem geri alınamaz."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Bağlantı 20 saniye içinde kurulmazsa izin iptal edilir. Tekrar deneyebilirsiniz."
 
 msgid "Permissions"
 msgstr "İzinler"
@@ -1634,11 +1886,20 @@ msgstr "Önceki"
 msgid "Previous boot"
 msgstr "Önceki açılış"
 
+msgid "Privacy"
+msgstr "Gizlilik"
+
+msgid "Processes"
+msgstr "Süreç"
+
 msgid "Processing"
 msgstr "İşleniyor"
 
 msgid "Processor"
 msgstr "İşlemci"
+
+msgid "Properties"
+msgstr "Özellikler"
 
 msgid "Proposed layout"
 msgstr "Tasarım aşamasında"
@@ -1648,6 +1909,9 @@ msgstr "Korumalı"
 
 msgid "Protected partition · Cannot edit"
 msgstr "Korumalı bölüm · Düzenlenemez"
+
+msgid "Queue"
+msgstr "Kuyruk"
 
 msgid "RAM only"
 msgstr "Yalnızca RAM"
@@ -1666,6 +1930,9 @@ msgstr "Salt okunur"
 
 msgid "Read only · Existing files remain unchanged."
 msgstr "Salt okunur · Mevcut dosyalar değişmez."
+
+msgid "Read only · GPT"
+msgstr "Salt okunur · GPT"
 
 msgid "Read-only MTP"
 msgstr "Salt okunur MTP"
@@ -1727,6 +1994,12 @@ msgstr "Reddedildi · "
 msgid "Release"
 msgstr "Sürüm"
 
+msgid "Release to unlock"
+msgstr "Açmak için bırak"
+
+msgid "Remove"
+msgstr "Kaldır"
+
 msgid "Removes extra Linux partitions."
 msgstr "Ek Linux bölümleri kaldırılır."
 
@@ -1744,6 +2017,9 @@ msgstr "Sistem onarımı"
 
 msgid "Repair with DNF"
 msgstr "DNF ile onar"
+
+msgid "Repair…"
+msgstr "Onar…"
 
 msgid "Report"
 msgstr "Rapor"
@@ -1790,8 +2066,14 @@ msgstr "Yeniden başlatılsın mı?"
 msgid "Restore"
 msgstr "Geri yükle"
 
+msgid "Restore a file from this archive"
+msgstr "Seçilen arşivden bir dosya geri yükle"
+
 msgid "Restore local kernel"
 msgstr "Yerel çekirdeği geri yükle"
+
+msgid "Restore one file"
+msgstr "Tek dosyayı geri yükle"
 
 msgid "Restore stock"
 msgstr "Stok düzene dön"
@@ -1804,6 +2086,12 @@ msgstr "Grubu kendi birincil grubuna döndür"
 
 msgid "Restores the Android data partition."
 msgstr "Android veri bölümü geri gelir."
+
+msgid "Resume"
+msgstr "Sürdür"
+
+msgid "Resume chain"
+msgstr "Zinciri sürdür"
 
 msgid "Retry"
 msgstr "Yeniden dene"
@@ -1840,6 +2128,12 @@ msgstr "Döndürme"
 
 msgid "Running kernel"
 msgstr "Çalışan çekirdek"
+
+msgid "Rust shell"
+msgstr "Rust kabuğu"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust kabuğu veya Fedora chroot"
 
 msgid "SHA-256 is checked. No installation."
 msgstr "SHA-256 doğrulanır. Kurulum yapılmaz."
@@ -1882,6 +2176,9 @@ msgstr "Yalnızca örnek yazı. Parola girmeyin."
 
 msgid "Save"
 msgstr "Kaydet"
+
+msgid "Save GPT"
+msgstr "GPT yedekle"
 
 msgid "Save GPT to USB and check"
 msgstr "GPT’yi USB’ye yedekle ve denetle"
@@ -1928,14 +2225,23 @@ msgstr "Ağlar aranıyor…"
 msgid "Screen off"
 msgstr "Ekranı kapat"
 
+msgid "Screenshot"
+msgstr "Ekranı kaydet"
+
 msgid "Search"
 msgstr "Ara"
 
 msgid "Search folder"
 msgstr "Klasörde ara"
 
+msgid "Second only"
+msgstr "Yalnızca ikinci"
+
 msgid "Security and privacy"
 msgstr "Güvenlik ve gizlilik"
+
+msgid "Select"
+msgstr "Seç"
 
 msgid "Select USB data partition"
 msgstr "USB veri bölümünü seç"
@@ -1951,6 +2257,9 @@ msgstr "Dosya seç"
 
 msgid "Select files and verify the copy"
 msgstr "Öğeleri seç ve kopyayı doğrula"
+
+msgid "Select second archive"
+msgstr "İkinci arşivi seçin"
 
 msgid "Select the other slot to verify it."
 msgstr "Diğer yuvayı seçip doğrulayın."
@@ -2008,6 +2317,9 @@ msgstr "Boyut gir"
 
 msgid "Settings"
 msgstr "Ayarlar"
+
+msgid "Settings · Could not save"
+msgstr "Ayarlar · Kaydedilemedi"
 
 msgid "Setup"
 msgstr "Kurulum"
@@ -2078,6 +2390,9 @@ msgstr "Anlık görüntü"
 msgid "Snapshots"
 msgstr "Anlık görüntü"
 
+msgid "Sorting"
+msgstr "Sıralama"
+
 msgid "Source"
 msgstr "Kaynak"
 
@@ -2129,6 +2444,9 @@ msgstr "ADB başlatılıyor…"
 msgid "Starting network services…"
 msgstr "Ağ hizmetleri başlatılıyor…"
 
+msgid "Status"
+msgstr "Durum"
+
 msgid "Stock images required"
 msgstr "Stok imajı gerekli"
 
@@ -2168,6 +2486,9 @@ msgstr "Önce Wi-Fi sayfasından ağ oturumunu durdurun."
 msgid "Stopping"
 msgstr "Durduruluyor"
 
+msgid "Stops on error. Completed copies are retained."
+msgstr "Hata olursa sıra durur. Biten kopyalar korunur."
+
 msgid "Storage"
 msgstr "Depolama"
 
@@ -2176,6 +2497,9 @@ msgstr "Depolama denetimi"
 
 msgid "Storage or system change"
 msgstr "Depolama veya sistem değişikliği"
+
+msgid "Storage usage"
+msgstr "Alan kullanımı"
 
 msgid "Storage —"
 msgstr "Depolama —"
@@ -2231,6 +2555,9 @@ msgstr "Sistem özeti"
 msgid "System terminal"
 msgstr "Sistem terminali"
 
+msgid "Tap for SFTP and resume"
+msgstr "SFTP ve devam ettirme için dokunun"
+
 msgid "Tap to change a filter"
 msgstr "Değiştirmek için dokunun"
 
@@ -2246,8 +2573,17 @@ msgstr "İşlem"
 msgid "Task session"
 msgstr "İşlem oturumu"
 
+msgid "Temperature"
+msgstr "Sıcaklık"
+
 msgid "Temporary RAM session"
 msgstr "Geçici RAM oturumu"
+
+msgid "Temporary files · RAM"
+msgstr "Geçici dosyalar · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
 
 msgid "The original GPT cannot restore files."
 msgstr "Özgün GPT dosyaları kurtarmaz."
@@ -2257,6 +2593,9 @@ msgstr "Sıcaklıklar"
 
 msgid "These roles cannot be added to Android + Fedora."
 msgstr "Bu roller Android + Fedora'ya eklenemez."
+
+msgid "This backup excludes home files."
+msgstr "Ev dizini bu yedeğe dahil değil."
 
 msgid "This control requires an active desktop session."
 msgstr "Bu denetim için etkin masaüstü oturumu gerekiyor."
@@ -2272,6 +2611,9 @@ msgstr "Toplam"
 
 msgid "Total DNF cache "
 msgstr "DNF önbelleğinin tamamı "
+
+msgid "Touch to apply"
+msgstr "Dokunarak uygula"
 
 msgid "Transfer cancelled."
 msgstr "Aktarım iptal edildi."
@@ -2321,6 +2663,9 @@ msgstr "UFS bölümleri"
 msgid "UFS · Spare blocks"
 msgstr "UFS · Yedek blok durumu"
 
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Her seçimin ayrı yedek zinciri vardır"
+
 msgid "USB + network"
 msgstr "USB + ağ"
 
@@ -2338,6 +2683,12 @@ msgstr "USB ve anlık görüntüler"
 
 msgid "USB backup"
 msgstr "USB yedeği"
+
+msgid "USB backups"
+msgstr "USB yedekleri"
+
+msgid "USB chain verified"
+msgstr "USB zinciri doğrulandı"
 
 msgid "USB configured"
 msgstr "USB yapılandırıldı"
@@ -2396,8 +2747,20 @@ msgstr "USB kullanılamıyor. Paylaşım kapalı."
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi ve SSH"
 
+msgid "Unallocated"
+msgstr "Boş alan"
+
 msgid "Unavailable"
 msgstr "Desteklenmiyor"
+
+msgid "Undo only the last unused creation"
+msgstr "Yalnız son kullanılmamış bölümü geri alabilirsiniz"
+
+msgid "Undo…"
+msgstr "Geri al…"
+
+msgid "Unknown"
+msgstr "Bilinmiyor"
 
 msgid "Unlock"
 msgstr "Kilidi aç"
@@ -2462,8 +2825,14 @@ msgstr "Aynı hedefteki zinciri doğrula ve devam et"
 msgid "Verify and stage"
 msgstr "Doğrula ve hazırla"
 
+msgid "Verify chain"
+msgstr "Zinciri doğrula"
+
 msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
 msgstr "Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i yalnızca denetlenir. Bölümlere yazılmaz."
+
+msgid "Verify host key · reget / reput"
+msgstr "Anahtarı doğrulayın · reget / reput"
 
 msgid "Verify installer…"
 msgstr "Kurulumu denetle…"
@@ -2499,6 +2868,12 @@ msgid "Waiting for PC"
 msgstr "PC bekleniyor"
 
 msgid "Waiting for a computer"
+msgstr "Bilgisayar bekleniyor"
+
+msgid "Waiting for host"
+msgstr "Bağlantı bekleniyor"
+
+msgid "Waiting for the computer"
 msgstr "Bilgisayar bekleniyor"
 
 msgid "Warning"
@@ -2578,6 +2953,9 @@ msgstr "ham"
 
 msgid "recovery · RAM only · 5 minutes"
 msgstr "recovery · Yalnızca RAM · 5 dakika"
+
+msgid "root · Writable"
+msgstr "root · Yazılabilir"
 
 msgid "‹  Back"
 msgstr "‹  Geri"

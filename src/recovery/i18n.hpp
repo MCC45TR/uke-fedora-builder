@@ -5,6 +5,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include "i18n_direction.hpp"
 
 namespace i18n {
 // Catalogs are part of the signed executable. Never open locale-dependent paths
@@ -42,6 +43,7 @@ struct Locale {
 struct Mask {
     std::string_view text;
     unsigned width, height, offset, size;
+    bool rightToLeft = false;
 };
 #include "i18n_data.hpp"
 
@@ -67,5 +69,46 @@ inline const Locale *installed(std::string code) {
     if (language == "zh")
         return find(code == "zh_HK" || code == "zh_MO" ? "zh_TW" : "zh_CN");
     return find(language);
+}
+
+// Only split known phrases with a bounded ASCII measurement or slot. Never
+// interpret a file path, a command or bidi control characters as a metric.
+struct MetricLabel {
+    const Mask *label = nullptr;
+    std::string_view metric{};
+    bool metricFirst = false;
+};
+inline MetricLabel metricLabel(std::string_view s) {
+    if (s.empty() || s.size() > 384) return {};
+    auto metric = [](std::string_view v) {
+        if (v == "A" || v == "B") return true;
+        if (v.empty() || v.size() > 40 || v.front() < '0' || v.front() > '9') return false;
+        auto split = v.find(" / ");
+        if (split != v.npos) {
+            if (v.substr(0, split).find_first_not_of("0123456789") != v.npos) return false;
+            v.remove_prefix(split + 3);
+            if (v.empty() || v.front() < '0' || v.front() > '9') return false;
+        }
+        return v.find_first_not_of("0123456789.,: %+-dhmsKMGTiB") == v.npos;
+    };
+    auto phrase = [](std::string_view label, std::string_view value, bool first) {
+        const auto *m = mask(label);
+        if (!m) return MetricLabel{};
+        return MetricLabel{m, value, first != m->rightToLeft};
+    };
+    if (s.front() >= '0' && s.front() <= '9') {
+        for (auto pos = s.find(' '); pos < 41; pos = s.find(' ', pos + 1)) {
+            auto before = s.substr(0, pos);
+            if (!metric(before)) continue;
+            auto end = phrase(s.substr(pos), before, true);
+            if (!end.label) end = phrase(s.substr(pos + 1), before, true);
+            if (end.label) return end;
+        }
+    }
+    auto pos = s.rfind(' ');
+    if (pos == s.npos || !metric(s.substr(pos + 1))) return {};
+    auto start = phrase(s.substr(0, pos + 1), s.substr(pos + 1), false);
+    if (!start.label) start = phrase(s.substr(0, pos), s.substr(pos + 1), false);
+    return start;
 }
 } // namespace i18n

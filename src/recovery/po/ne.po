@@ -2,32 +2,236 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ne\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ नयाँ फोल्डर"
+
+msgid "Actions"
+msgstr "कार्य"
+
+msgid "Add"
+msgstr "थप्नुहोस्"
+
+msgid "All"
+msgstr "सबै"
+
 msgid "Back"
 msgstr "पछाडि"
 
 msgid "Backup"
 msgstr "ब्याकअप"
 
+msgid "Battery, thermals and storage"
+msgstr "ब्याट्री, तापक्रम र भण्डारण"
+
+msgid "Boot"
+msgstr "बुट"
+
+msgid "Boot and error logs"
+msgstr "बुट र त्रुटि लगहरू"
+
+msgid "Cancel"
+msgstr "रद्द गर्नुहोस्"
+
+msgid "Close"
+msgstr "बन्द गर्नुहोस्"
+
+msgid "Connecting"
+msgstr "जडान गर्दैछ"
+
+msgid "Connecting…"
+msgstr "जडान गर्दैछ…"
+
 msgid "Connections"
 msgstr "जडानहरू"
+
+msgid "Continue"
+msgstr "जारी राख्नुहोस्"
+
+msgid "Cut"
+msgstr "काट्नुहोस्"
+
+msgid "Delete"
+msgstr "मेट्नुहोस्"
+
+msgid "Desktop"
+msgstr "डेस्कटप"
+
+msgid "Details"
+msgstr "विवरण"
+
+msgid "Device"
+msgstr "यन्त्र"
+
+msgid "Devices"
+msgstr "यन्त्र"
 
 msgid "Diagnostics"
 msgstr "निदान"
 
+msgid "Disabled"
+msgstr "अक्षम पारिएको"
+
+msgid "Display, security and input"
+msgstr "पर्दा, सुरक्षा र आगत"
+
+msgid "Done"
+msgstr "सम्पन्न"
+
+msgid "Edit"
+msgstr "सम्पादन"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, डिस्क र टर्मिनल"
+
+msgid "File system"
+msgstr "फाइल प्रणाली"
+
 msgid "Files"
 msgstr "फाइलहरू"
+
+msgid "Filesystem"
+msgstr "फाइल प्रणाली"
+
+msgid "Folders and permissions"
+msgstr "फोल्डर र अनुमतिहरू"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Help"
+msgstr "मद्दत"
+
+msgid "Home"
+msgstr "गृह"
+
+msgid "Home folder"
+msgstr "गृह फोल्डर"
+
+msgid "Information"
+msgstr "जानकारी"
+
+msgid "Installation and partitioning"
+msgstr "स्थापना र विभाजन"
+
+msgid "Kernel"
+msgstr "कर्नेल"
+
+msgid "Language"
+msgstr "भाषा"
 
 msgid "Language name"
 msgstr "नेपाली"
 
+msgid "Lock"
+msgstr "ताल्चा लगाउनुहोस्"
+
+msgid "Memory"
+msgstr "स्मृति"
+
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Move"
+msgstr "सार्नुहोस्"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "New"
+msgstr "नयाँ"
+
+msgid "New folder"
+msgstr "नयाँ फोल्डर"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Open"
+msgstr "खोल्नुहोस्"
+
+msgid "Owner"
+msgstr "मालिक"
+
+msgid "Ownership"
+msgstr "स्वामित्व"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Paste"
+msgstr "टाँस्नुहोस्"
+
+msgid "Performance"
+msgstr "कार्य"
+
+msgid "Permissions"
+msgstr "अनुमति"
+
+msgid "Properties"
+msgstr "गुण"
+
+msgid "Refresh"
+msgstr "ताजा पार्नुहोस्"
+
+msgid "Remove"
+msgstr "हटाउनुहोस्"
+
 msgid "Repair"
 msgstr "मर्मत"
 
+msgid "Reset"
+msgstr "फेरि सेट गर्नुहोस्"
+
+msgid "Restart"
+msgstr "फेरि सुरु गर्नुहोस्"
+
+msgid "Save"
+msgstr "बचत गर्नुहोस्"
+
+msgid "Search"
+msgstr "खोजी गर्नुहोस्"
+
+msgid "Select all"
+msgstr "सबै चयन गर्नुहोस्"
+
 msgid "Settings"
 msgstr "सेटिङ"
+
+msgid "Size"
+msgstr "साइज"
+
+msgid "Sorting"
+msgstr "क्रमबद्ध गर्दै"
+
+msgid "Status"
+msgstr "वस्तुस्थिति"
+
+msgid "Stop"
+msgstr "रोक्नुहोस्"
 
 msgid "System and disk"
 msgstr "प्रणाली र डिस्क"
 
 msgid "System health"
 msgstr "प्रणालीको अवस्था"
+
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+msgid "USB and snapshots"
+msgstr "USB र स्न्यापसटहरू"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, वाइफाइ र SSH"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
+msgid "Unlock"
+msgstr "ताल्चा खोल्नुहोस्"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "‹  Back"
+msgstr "‹  पछाडि"

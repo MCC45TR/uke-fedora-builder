@@ -2,26 +2,314 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ka\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   დაკავშირებულია"
+
+msgid "+ Folder"
+msgstr "+ საქაღალდე"
+
+msgid "+ New folder"
+msgstr "+ ახალი საქაღალდე"
+
+msgid "About"
+msgstr "შესახებ"
+
+msgid "Actions"
+msgstr "ქმედებები"
+
+msgid "Add"
+msgstr "დამატება"
+
+msgid "Advanced"
+msgstr "დამატებით"
+
+msgid "Alignment"
+msgstr "სწორება"
+
+msgid "All"
+msgstr "ყველა"
+
+msgid "Archives"
+msgstr "არქივები"
+
+msgid "Authentication"
+msgstr "ავთენტიფიკაცია"
+
+msgid "Auto"
+msgstr "ავტომატური"
+
+msgid "Available"
+msgstr "ხელმისაწვდომია"
+
 msgid "Back"
 msgstr "უკან"
 
 msgid "Backup"
 msgstr "სარეზერვო ასლი"
 
+msgid "Battery"
+msgstr "კვების ელემენტი"
+
+msgid "Battery health"
+msgstr "ელემენტის ჯანმრთელობა"
+
+msgid "Battery, thermals and storage"
+msgstr "ბატარეა, ტემპერატურა და საცავი"
+
+msgid "Blocked"
+msgstr "დაბლოკილია"
+
+msgid "Boot"
+msgstr "ჩატვირთვა"
+
+msgid "Boot and error logs"
+msgstr "ჩატვირთვისა და შეცდომების ჟურნალები"
+
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
+msgid "Browse files"
+msgstr "ფაილის არჩევა"
+
+msgid "Cache"
+msgstr "კეში"
+
 msgid "Cancel"
 msgstr "გაუქმება"
+
+msgid "Capacity"
+msgstr "მოცულობა"
+
+msgid "Cleanup"
+msgstr "გაწმენდა"
+
+msgid "Clear history"
+msgstr "ისტორიის გასუფთავება"
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "Close terminal"
+msgstr "ტერმინალის დახურვა"
+
+msgid "Columns"
+msgstr "სვეტები"
+
+msgid "Compare"
+msgstr "შედარება"
+
+msgid "Completed"
+msgstr "დასრულებულია"
+
+msgid "Confirm"
+msgstr "დადასტურება"
+
+msgid "Connect"
+msgstr "დაკავშირება"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Connecting"
+msgstr "დაკავშირება"
+
+msgid "Connecting…"
+msgstr "დაკავშირება…"
+
+msgid "Connection details"
+msgstr "კავშირის დეტალები"
+
+msgid "Connection failed"
+msgstr "მიერთება ჩავარდა"
 
 msgid "Connections"
 msgstr "კავშირები"
 
+msgid "Continue"
+msgstr "გაგრძელება"
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Copy here"
+msgstr "აქ ჩაკოპირება"
+
+msgid "Copying"
+msgstr "კოპირება"
+
+msgid "Create"
+msgstr "შექმნა"
+
+msgid "Create folder"
+msgstr "საქაღალდის შექმნა"
+
+msgid "Create…"
+msgstr "შექმნა...…"
+
+msgid "Critical"
+msgstr "კრიტიკული"
+
+msgid "Cut"
+msgstr "ამოჭრა"
+
+msgid "Dark"
+msgstr "მუქი"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Delete files"
+msgstr "ფაილების წაშლა"
+
+msgid "Deny"
+msgstr "უარყოფა"
+
+msgid "Desktop"
+msgstr "სამუშაო მაგიდა"
+
+msgid "Details"
+msgstr "დეტალები"
+
+msgid "Device"
+msgstr "მოწყობილობა"
+
+msgid "Device status"
+msgstr "მოწყობილობის სტატუსი"
+
+msgid "Devices"
+msgstr "მოწყობილობები"
+
 msgid "Diagnostics"
 msgstr "დიაგნოსტიკა"
+
+msgid "Disabled"
+msgstr "გამორთულია"
+
+msgid "Disconnect"
+msgstr "გათიშვა"
+
+msgid "Disconnected"
+msgstr "გათიშულია"
+
+msgid "Disk"
+msgstr "დისკი"
+
+msgid "Display"
+msgstr "ეკრანი"
+
+msgid "Display, security and input"
+msgstr "ეკრანი, უსაფრთხოება და შეყვანა"
 
 msgid "Done"
 msgstr "დასრულებულია"
 
+msgid "Download"
+msgstr "გადმოწერა"
+
+msgid "Downloading"
+msgstr "გადმოწერა"
+
+msgid "Edit"
+msgstr "ჩასწორება"
+
+msgid "Enabled"
+msgstr "ჩართულია"
+
+msgid "Encryption"
+msgstr "შიფრაცია"
+
+msgid "Errors"
+msgstr "შედომები"
+
+msgid "Expired"
+msgstr "ვადაგასული"
+
+msgid "Export"
+msgstr "გატანა"
+
+msgid "Extract"
+msgstr "გაშლა"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, დისკი და ტერმინალი"
+
+msgid "File name"
+msgstr "ფაილის სახელი"
+
+msgid "File system"
+msgstr "ფაილური სისტემა"
+
 msgid "Files"
 msgstr "ფაილები"
+
+msgid "Filesystem"
+msgstr "ფაილური სისტემა"
+
+msgid "Filters"
+msgstr "ფილტრები"
+
+msgid "Folder"
+msgstr "საქაღალდე"
+
+msgid "Folders and permissions"
+msgstr "საქაღალდეები და უფლებები"
+
+msgid "Forget"
+msgstr "დავიწყება"
+
+msgid "Gateway"
+msgstr "ნაგულისხმევი რაუტერი"
+
+msgid "Go back"
+msgstr "უკან დაბრუნება"
+
+msgid "Good"
+msgstr "კარგი"
+
+msgid "Graphics"
+msgstr "გრაფიკა"
+
+msgid "Grid"
+msgstr "ბადე"
+
+msgid "Group"
+msgstr "ჯგუფი"
+
+msgid "Help"
+msgstr "დახმარება"
+
+msgid "Hidden"
+msgstr "დამალული"
+
+msgid "Hide"
+msgstr "დამალვა"
+
+msgid "History"
+msgstr "ისტორია"
+
+msgid "Home"
+msgstr "სახლი"
+
+msgid "Home folder"
+msgstr "საწყისი საქაღალდე"
+
+msgid "Idle"
+msgstr "უმოქმედო"
+
+msgid "Information"
+msgstr "ინფორმაცია"
+
+msgid "Installation and partitioning"
+msgstr "დაყენება და დისკის დაყოფა"
+
+msgid "Installed"
+msgstr "დაყენებულია"
+
+msgid "Kernel"
+msgstr "ბირთვი"
+
+msgid "Keyboard"
+msgstr "კლავიატურა"
 
 msgid "Language"
 msgstr "ენა"
@@ -29,20 +317,227 @@ msgstr "ენა"
 msgid "Language name"
 msgstr "ქართული"
 
+msgid "Light"
+msgstr "ღია"
+
+msgid "List"
+msgstr "სია"
+
 msgid "Lock"
 msgstr "დაბლოკვა"
+
+msgid "Memory"
+msgstr "მეხსიერება"
+
+msgid "Mode"
+msgstr "რეჟიმი"
+
+msgid "Mount"
+msgstr "მიმაგრება"
+
+msgid "Mouse"
+msgstr "თაგუნა"
+
+msgid "Move"
+msgstr "გადატანა"
+
+msgid "Moving"
+msgstr "გადატანა"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Network"
+msgstr "ქსელი"
+
+msgid "New"
+msgstr "ახალი"
+
+msgid "New folder"
+msgstr "ახალი საქაღალდე"
+
+msgid "Next"
+msgstr "შემდეგი"
+
+msgid "No battery"
+msgstr "ელემენტის გარეშე"
+
+msgid "No matches"
+msgstr "დათხვევა არ არსებობს"
+
+msgid "Normal"
+msgstr "ნორმალური"
+
+msgid "OK"
+msgstr "დიახ"
+
+msgid "Off"
+msgstr "გამორთული"
+
+msgid "Offline"
+msgstr "გათიშული"
+
+msgid "On"
+msgstr "ჩართულია"
+
+msgid "On-screen keyboard"
+msgstr "ეკრანის კლავიატურა"
+
+msgid "Open"
+msgstr "გახსნა"
+
+msgid "Open folder"
+msgstr "საქაღალდის გახსნა"
+
+msgid "Other"
+msgstr "სხვა"
+
+msgid "Overview"
+msgstr "მიმოხილვა"
+
+msgid "Owner"
+msgstr "მფლობელი"
+
+msgid "Ownership"
+msgstr "მფლობელობა"
 
 msgid "Password"
 msgstr "პაროლი"
 
+msgid "Paste"
+msgstr "ჩასმა"
+
+msgid "Pause"
+msgstr "შეჩერება"
+
+msgid "Pending"
+msgstr "დარჩენილი"
+
+msgid "Performance"
+msgstr "წარმადობა"
+
+msgid "Permissions"
+msgstr "წვდომები"
+
+msgid "Preview"
+msgstr "გადახედვა"
+
+msgid "Previous"
+msgstr "წინა"
+
+msgid "Privacy"
+msgstr "პირადულბა"
+
+msgid "Processor"
+msgstr "პროცესორი"
+
+msgid "Properties"
+msgstr "თვისებები"
+
+msgid "Queue"
+msgstr "რიგი"
+
+msgid "Read only"
+msgstr "მხოლოდ კითხვისთვის"
+
+msgid "Refresh"
+msgstr "განახლება"
+
+msgid "Reject"
+msgstr "უარყოფა"
+
+msgid "Remove"
+msgstr "წაშლა"
+
+msgid "Rename"
+msgstr "სახელის გადარქმევა"
+
 msgid "Repair"
 msgstr "შეკეთება"
+
+msgid "Repair system"
+msgstr "სისტემის შეკეთება"
+
+msgid "Reset"
+msgstr "ჩამოყრა"
 
 msgid "Restart"
 msgstr "გადატვირთვა"
 
+msgid "Restore"
+msgstr "აღდგენა"
+
+msgid "Resume"
+msgstr "გაგრძელება"
+
+msgid "Retry"
+msgstr "გამეორება"
+
+msgid "Rotation"
+msgstr "შემობრუნება"
+
+msgid "Save"
+msgstr "შენახვა"
+
+msgid "Saved networks"
+msgstr "შენახული ქსელები"
+
+msgid "Scanning"
+msgstr "სკანირება"
+
+msgid "Scanning…"
+msgstr "სკანირება…"
+
+msgid "Screenshot"
+msgstr "ეკრანის ანაბეჭდი"
+
+msgid "Search"
+msgstr "ძებნა"
+
+msgid "Select"
+msgstr "აირჩიეთ"
+
+msgid "Select all"
+msgstr "ყველას მონიშვნა"
+
+msgid "Session"
+msgstr "სესია"
+
 msgid "Settings"
 msgstr "მორგება"
+
+msgid "Show"
+msgstr "ჩვენება"
+
+msgid "Size"
+msgstr "ზომა"
+
+msgid "Sorting"
+msgstr "დალაგება"
+
+msgid "Source"
+msgstr "წყარო"
+
+msgid "Start"
+msgstr "გაშვება"
+
+msgid "Starting"
+msgstr "გაშვება"
+
+msgid "Status"
+msgstr "სტატუსი"
+
+msgid "Stop"
+msgstr "შეჩერება"
+
+msgid "Stopping"
+msgstr "გაჩერება"
+
+msgid "Summary"
+msgstr "შეჯამება"
+
+msgid "Suspended"
+msgstr "გაჩერებულია"
 
 msgid "System and disk"
 msgstr "სისტემა და დისკი"
@@ -50,8 +545,59 @@ msgstr "სისტემა და დისკი"
 msgid "System health"
 msgstr "სისტემის მდგომარეობა"
 
+msgid "Task"
+msgstr "ამოცანა"
+
+msgid "Temperature"
+msgstr "ტემპერატურა"
+
 msgid "Terminal"
 msgstr "ტერმინალი"
 
+msgid "Total"
+msgstr "ჯამში"
+
+msgid "USB and snapshots"
+msgstr "USB და მყისიერი ასლები"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi და SSH"
+
+msgid "Unallocated"
+msgstr "გამოუყოფელი"
+
+msgid "Unavailable"
+msgstr "ხელმიუწვდომელია"
+
+msgid "Unknown"
+msgstr "უცნობი"
+
 msgid "Unlock"
 msgstr "განბლოკვა"
+
+msgid "Unmount"
+msgstr "მოხსნა"
+
+msgid "Update"
+msgstr "განახლება"
+
+msgid "Updating"
+msgstr "განახლება"
+
+msgid "Uptime"
+msgstr "ჩართულია"
+
+msgid "View log"
+msgstr "ლოგის ნახვა"
+
+msgid "View logs"
+msgstr "ლოგის ნახვა"
+
+msgid "Warning"
+msgstr "გაფრთხილება"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-ის პაროლი"
+
+msgid "‹  Back"
+msgstr "‹  უკან"

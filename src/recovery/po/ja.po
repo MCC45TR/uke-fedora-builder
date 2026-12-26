@@ -2,47 +2,575 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   接続済み"
+
+msgid " GB free"
+msgstr " GB 空き"
+
+msgid "+ Folder"
+msgstr "+ フォルダ"
+
+msgid "+ New folder"
+msgstr "+ 新しいフォルダ"
+
+msgid "About"
+msgstr "情報"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Administrator authentication"
+msgstr "管理者認証"
+
+msgid "Advanced"
+msgstr "高度な設定"
+
+msgid "Alignment"
+msgstr "配置"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Authentication"
+msgstr "認証"
+
+msgid "Authentication failed"
+msgstr "認証に失敗しました"
+
+msgid "Available"
+msgstr "利用可能"
+
 msgid "Back"
 msgstr "戻る"
 
 msgid "Backup"
 msgstr "バックアップ"
 
+msgid "Battery"
+msgstr "バッテリ"
+
+msgid "Battery health"
+msgstr "バッテリの充電能力"
+
+msgid "Battery, thermals and storage"
+msgstr "バッテリー、温度、ストレージ"
+
+msgid "Blocked"
+msgstr "ブロックされています"
+
+msgid "Boot"
+msgstr "起動"
+
+msgid "Boot and error logs"
+msgstr "起動ログとエラーログ"
+
+msgid "Boot and slots"
+msgstr "起動とスロット"
+
+msgid "Boot logs"
+msgstr "起動ログ"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Browse files"
+msgstr "ファイルをブラウズ"
+
 msgid "Cancel"
 msgstr "キャンセル"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Cleanup"
+msgstr "整理"
+
+msgid "Clear history"
+msgstr "履歴をクリア"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close terminal"
+msgstr "ターミナルを閉じる"
+
+msgid "Columns"
+msgstr "カラム"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Connection failed"
+msgstr "接続に失敗"
 
 msgid "Connections"
 msgstr "接続"
 
+msgid "Continue"
+msgstr "続行"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copy files to USB"
+msgstr "USB にファイルをコピー"
+
+msgid "Copy here"
+msgstr "ここにコピー"
+
+msgid "Copying"
+msgstr "コピー"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Create folder"
+msgstr "フォルダを作成"
+
+msgid "Create…"
+msgstr "作成…"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete files"
+msgstr "ファイルを削除"
+
+msgid "Deny"
+msgstr "拒否"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Device status"
+msgstr "デバイスの状態"
+
+msgid "Devices"
+msgstr "デバイス"
+
 msgid "Diagnostics"
 msgstr "診断"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Disconnected"
+msgstr "切断済み"
+
+msgid "Disk"
+msgstr "ディスク"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Display and appearance"
+msgstr "画面と外観"
+
+msgid "Display, security and input"
+msgstr "画面、セキュリティ、入力"
 
 msgid "Done"
 msgstr "完了"
 
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Encryption"
+msgstr "暗号化"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Extract"
+msgstr "展開"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora、ディスク、端末"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "File system"
+msgstr "ファイルシステム"
+
 msgid "Files"
 msgstr "ファイル"
+
+msgid "Filesystem"
+msgstr "ファイルシステム"
+
+msgid "Filters"
+msgstr "フィルタ"
+
+msgid "Folder"
+msgstr "フォルダ"
+
+msgid "Folders and permissions"
+msgstr "フォルダーと権限"
+
+msgid "Forget"
+msgstr "削除"
+
+msgid "Full backup"
+msgstr "完全バックアップ"
+
+msgid "Gateway"
+msgstr "ゲートウェイ"
+
+msgid "Go back"
+msgstr "戻る"
+
+msgid "Good"
+msgstr "良好"
+
+msgid "Graphics"
+msgstr "グラフィックス"
+
+msgid "Grid"
+msgstr "グリッド"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Hide keyboard"
+msgstr "キーボードを隠す"
+
+msgid "History"
+msgstr "履歴"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Home folder"
+msgstr "ホームフォルダ"
+
+msgid "Idle"
+msgstr "アイドル"
+
+msgid "Information"
+msgstr "情報"
+
+msgid "Installation and partitioning"
+msgstr "インストールとパーティション設定"
+
+msgid "Installed"
+msgstr "インストール済"
+
+msgid "Interface language"
+msgstr "表示言語"
+
+msgid "Kernel"
+msgstr "カーネル"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+msgid "Keyboard layout"
+msgstr "キーボード配列"
 
 msgid "Language"
 msgstr "言語"
 
+msgid "Language and input"
+msgstr "言語と入力"
+
 msgid "Language name"
 msgstr "日本語"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Local "
+msgstr "ローカル "
 
 msgid "Lock"
 msgstr "ロック"
 
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Mount"
+msgstr "マウント"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Moving"
+msgstr "移動"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "New"
+msgstr "新規"
+
+msgid "New folder"
+msgstr "新しいフォルダ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "No matches"
+msgstr "一致なし"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Off"
+msgstr "表示しない"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open folder"
+msgstr "フォルダを開く"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Overview"
+msgstr "オーバービュー"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Ownership"
+msgstr "所有者"
+
 msgid "Password"
 msgstr "パスワード"
+
+msgid "Password required"
+msgstr "パスワードが必要です"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Pending"
+msgstr "保留中"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Permissions"
+msgstr "パーミッション"
+
+msgid "Power button · Turn off display"
+msgstr "電源ボタン · 画面を消す"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Queue"
+msgstr "キュー"
+
+msgid "Refresh"
+msgstr "再読み込み"
+
+msgid "Reject"
+msgstr "拒否"
+
+msgid "Release to unlock"
+msgstr "指を離してロック解除"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Rename"
+msgstr "名前変更"
 
 msgid "Repair"
 msgstr "修復"
 
+msgid "Repair system"
+msgstr "システムの復旧"
+
+msgid "Reset"
+msgstr "リセット"
+
 msgid "Restart"
 msgstr "再起動"
 
+msgid "Restart now?"
+msgstr "今すぐ再起動しますか？"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Rotation"
+msgstr "回転"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Scanning"
+msgstr "スキャンしています"
+
+msgid "Scanning…"
+msgstr "スキャンしています…"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Security and privacy"
+msgstr "セキュリティとプライバシー"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Session"
+msgstr "セッション"
+
 msgid "Settings"
 msgstr "設定"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Since install "
+msgstr "インストールから "
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Slot"
+msgstr "スロット"
+
+msgid "Slot "
+msgstr "スロット "
+
+msgid "Sorting"
+msgstr "ソート"
+
+msgid "Source"
+msgstr "転送元"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Starting"
+msgstr "開始中"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stopping"
+msgstr "停止時"
+
+msgid "Storage —"
+msgstr "ストレージ —"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Suspended"
+msgstr "停止中"
+
+msgid "Swipe up to unlock"
+msgstr "上にスワイプしてロック解除"
 
 msgid "System and disk"
 msgstr "システムとディスク"
@@ -50,8 +578,56 @@ msgstr "システムとディスク"
 msgid "System health"
 msgstr "システムの状態"
 
+msgid "System repair"
+msgstr "システム修復"
+
+msgid "Task"
+msgstr "タスク"
+
+msgid "Temperature"
+msgstr "温度"
+
 msgid "Terminal"
 msgstr "ターミナル"
 
+msgid "Total"
+msgstr "合計"
+
+msgid "USB and snapshots"
+msgstr "USB とスナップショット"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB、Wi-Fi、SSH"
+
+msgid "Unallocated"
+msgstr "未割り当て"
+
+msgid "Unavailable"
+msgstr "利用できません"
+
+msgid "Unknown"
+msgstr "不明"
+
 msgid "Unlock"
 msgstr "ロック解除"
+
+msgid "Unmount"
+msgstr "アンマウント"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Updating"
+msgstr "更新中"
+
+msgid "View logs"
+msgstr "ログを表示"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi パスワード"
+
+msgid "‹  Back"
+msgstr "‹  戻る"

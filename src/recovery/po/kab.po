@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: kab\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Akaram amaynut"
+
 msgid "About"
 msgstr "Ɣef"
 
@@ -11,8 +14,23 @@ msgstr "Tigawin"
 msgid "Add"
 msgstr "Rnu"
 
+msgid "Available"
+msgstr "Yella"
+
+msgid "Back"
+msgstr "Ɣer deffir"
+
 msgid "Backup"
 msgstr "Aḥraz"
+
+msgid "Battery, thermals and storage"
+msgstr "Abaṭri, tafesna n useḥmu d usekles"
+
+msgid "Boot"
+msgstr "Asenker"
+
+msgid "Boot and error logs"
+msgstr "Iɣmisen n usenker d tuccḍiwin"
 
 msgid "Cancel"
 msgstr "Sefsex"
@@ -26,8 +44,23 @@ msgstr "Ddu"
 msgid "Copy"
 msgstr "Nɣel"
 
+msgid "Copy here"
+msgstr "Nɣel ɣer da"
+
+msgid "Copying"
+msgstr "Anɣal"
+
+msgid "Create"
+msgstr "Snulfu"
+
+msgid "Create…"
+msgstr "Snulfu…"
+
 msgid "Delete"
 msgstr "Kkes"
+
+msgid "Desktop"
+msgstr "Tanarit"
 
 msgid "Details"
 msgstr "Talqayt"
@@ -35,17 +68,47 @@ msgstr "Talqayt"
 msgid "Device"
 msgstr "Ibenk"
 
+msgid "Devices"
+msgstr "Ibenkan"
+
 msgid "Diagnostics"
 msgstr "Tifin n wuguren"
+
+msgid "Disabled"
+msgstr "D arurmid"
+
+msgid "Display, security and input"
+msgstr "Agdil, taɣellist d unekcum"
+
+msgid "Done"
+msgstr "Yemmed"
+
+msgid "Downloading"
+msgstr "Azdam"
 
 msgid "Edit"
 msgstr "Ẓreg"
 
+msgid "Enabled"
+msgstr "D urmid"
+
 msgid "Encryption"
 msgstr "Awgelhen"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, aḍebsi d tdiwent"
+
 msgid "Files"
 msgstr "Ifuyla"
+
+msgid "Folders and permissions"
+msgstr "Ikaramen d tsirag"
+
+msgid "Go back"
+msgstr "Uɣal ɣer deffir"
+
+msgid "Group"
+msgstr "Agraw"
 
 msgid "Help"
 msgstr "Tallelt"
@@ -53,14 +116,29 @@ msgstr "Tallelt"
 msgid "Hide"
 msgstr "Seggelmes"
 
+msgid "Home"
+msgstr "Akaram amatu"
+
 msgid "Home folder"
 msgstr "Akaram agejdan"
 
 msgid "Information"
 msgstr "Talɣut"
 
+msgid "Installation and partitioning"
+msgstr "Asebded d beṭṭu n uḍebsi"
+
+msgid "Installed"
+msgstr "Yebded"
+
+msgid "Language"
+msgstr "Tutlayt"
+
 msgid "Language name"
 msgstr "Taqbaylit"
+
+msgid "Lock"
+msgstr "Sekkeṛ"
 
 msgid "Mount"
 msgstr "Serkeb"
@@ -68,8 +146,17 @@ msgstr "Serkeb"
 msgid "Move"
 msgstr "Senkez"
 
+msgid "Moving"
+msgstr "Asenkez"
+
+msgid "Name"
+msgstr "Isem"
+
 msgid "Network"
 msgstr "Aẓeṭṭa"
+
+msgid "New"
+msgstr "Amaynut"
 
 msgid "New folder"
 msgstr "Akaram amaynut"
@@ -77,8 +164,17 @@ msgstr "Akaram amaynut"
 msgid "Open"
 msgstr "Ldi"
 
+msgid "Other"
+msgstr "Wayeḍ"
+
 msgid "Owner"
 msgstr "Bab-is"
+
+msgid "Ownership"
+msgstr "Bab"
+
+msgid "Password"
+msgstr "Awal uffir"
 
 msgid "Paste"
 msgstr "Senṭeḍ"
@@ -101,8 +197,20 @@ msgstr "Snifel isem"
 msgid "Repair"
 msgstr "Aseggem"
 
+msgid "Repair system"
+msgstr "Seggem anagraw"
+
 msgid "Reset"
 msgstr "Ales"
+
+msgid "Restart"
+msgstr "Allus n usekker"
+
+msgid "Resume"
+msgstr "Agzul"
+
+msgid "Retry"
+msgstr "Ales aneεruḍ"
 
 msgid "Settings"
 msgstr "Iɣewwaṛen"
@@ -113,8 +221,20 @@ msgstr "Tiddi"
 msgid "Sorting"
 msgstr "Asmizwer"
 
+msgid "Source"
+msgstr "Aɣbalu"
+
+msgid "Starting"
+msgstr "Asekker"
+
+msgid "Status"
+msgstr "Addad"
+
 msgid "Stop"
 msgstr "Seḥbes"
+
+msgid "Summary"
+msgstr "Agzul"
 
 msgid "System and disk"
 msgstr "Anagraw d uḍebsi"
@@ -125,11 +245,23 @@ msgstr "Addad n unagraw"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB d tewlafin n waddad"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi d SSH"
+
 msgid "Unknown"
 msgstr "D arussin"
+
+msgid "Unlock"
+msgstr "Kkes asekkeṛ"
 
 msgid "Unmount"
 msgstr "Kkes aserkeb"
 
 msgid "Warning"
 msgstr "Ḥader"
+
+msgid "‹  Back"
+msgstr "‹  Ɣer deffir"

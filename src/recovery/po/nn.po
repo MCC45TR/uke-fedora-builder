@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: nn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Kopla til"
+
+msgid "+ Folder"
+msgstr "+ Mappe"
+
+msgid "+ New folder"
+msgstr "+ Ny mappe"
+
 msgid "About"
 msgstr "Om"
 
@@ -14,11 +23,20 @@ msgstr "Legg til"
 msgid "Advanced"
 msgstr "Avansert"
 
+msgid "Alignment"
+msgstr "Justering"
+
+msgid "All"
+msgstr "Alle"
+
 msgid "Archives"
 msgstr "Arkiv"
 
 msgid "Authentication"
 msgstr "Autentisering"
+
+msgid "Available"
+msgstr "Tilgjengeleg"
 
 msgid "Back"
 msgstr "Tilbake"
@@ -29,14 +47,56 @@ msgstr "Tryggleikskopi"
 msgid "Battery"
 msgstr "Batteri"
 
+msgid "Battery health"
+msgstr "Batterihelse"
+
+msgid "Battery, thermals and storage"
+msgstr "Batteri, temperatur og lagring"
+
+msgid "Blocked"
+msgstr "Blokkert"
+
+msgid "Boot"
+msgstr "Oppstart"
+
+msgid "Boot and error logs"
+msgstr "Oppstarts- og feilloggar"
+
 msgid "Brightness"
 msgstr "Lysstyrke"
+
+msgid "Browse files"
+msgstr "Bla gjennom filer"
+
+msgid "Cache"
+msgstr "Snøggminne"
 
 msgid "Cancel"
 msgstr "Avbryt"
 
+msgid "Capacity"
+msgstr "Kapasitet"
+
+msgid "Cleanup"
+msgstr "Rydd opp"
+
+msgid "Clear history"
+msgstr "Tøm loggen"
+
 msgid "Close"
 msgstr "Lukk"
+
+msgid "Close terminal"
+msgstr "Lukk terminal"
+
+msgid "Columns"
+msgstr "Kolonnar"
+
+msgid "Compare"
+msgstr "Samanlikna"
+
+msgid "Completed"
+msgstr "Fullførte"
 
 msgid "Confirm"
 msgstr "Stadfest"
@@ -47,6 +107,18 @@ msgstr "Kopla til"
 msgid "Connected"
 msgstr "Kopla til"
 
+msgid "Connecting"
+msgstr "Koplar til"
+
+msgid "Connecting…"
+msgstr "Koplar til…"
+
+msgid "Connection details"
+msgstr "Tilkoplingsdetaljar"
+
+msgid "Connection failed"
+msgstr "Feil ved tilkopling"
+
 msgid "Connections"
 msgstr "Tilkoplingar"
 
@@ -56,17 +128,53 @@ msgstr "Hald fram"
 msgid "Copy"
 msgstr "Kopier"
 
+msgid "Copy here"
+msgstr "Kopier hit"
+
+msgid "Copying"
+msgstr "Kopierer"
+
 msgid "Create"
 msgstr "Lag"
 
+msgid "Create folder"
+msgstr "Ny mappe"
+
+msgid "Create…"
+msgstr "Lag ny…"
+
+msgid "Critical"
+msgstr "Kritisk"
+
+msgid "Cut"
+msgstr "Klipp ut"
+
+msgid "Dark"
+msgstr "Mørkt"
+
 msgid "Delete"
 msgstr "Slett"
+
+msgid "Delete files"
+msgstr "Slett filer"
+
+msgid "Deny"
+msgstr "Avvis"
+
+msgid "Desktop"
+msgstr "Skrivebord"
 
 msgid "Details"
 msgstr "Detaljar"
 
 msgid "Device"
 msgstr "Eining"
+
+msgid "Device status"
+msgstr "Einingsstatus"
+
+msgid "Devices"
+msgstr "Einingar"
 
 msgid "Diagnostics"
 msgstr "Diagnostikk"
@@ -77,11 +185,26 @@ msgstr "Slått av"
 msgid "Disconnect"
 msgstr "Kopla frå"
 
+msgid "Disconnected"
+msgstr "Fråkopla"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Vising"
+
+msgid "Display, security and input"
+msgstr "Skjerm, tryggleik og inndata"
+
 msgid "Done"
 msgstr "Fullført"
+
+msgid "Download"
+msgstr "Last ned"
+
+msgid "Downloading"
+msgstr "Lastar ned"
 
 msgid "Edit"
 msgstr "Rediger"
@@ -92,8 +215,23 @@ msgstr "Slått på"
 msgid "Encryption"
 msgstr "Kryptering"
 
+msgid "Errors"
+msgstr "Feil"
+
+msgid "Expired"
+msgstr "Utgått"
+
+msgid "Export"
+msgstr "Eksporter"
+
 msgid "Extract"
 msgstr "Pakk ut"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk og terminal"
+
+msgid "File name"
+msgstr "Filnamn"
 
 msgid "File system"
 msgstr "Filsystem"
@@ -101,11 +239,44 @@ msgstr "Filsystem"
 msgid "Files"
 msgstr "Filer"
 
+msgid "Filesystem"
+msgstr "Filsystem"
+
+msgid "Filters"
+msgstr "Filter"
+
 msgid "Folder"
 msgstr "Mappe"
 
+msgid "Folders and permissions"
+msgstr "Mapper og løyve"
+
+msgid "Forget"
+msgstr "Gløym"
+
+msgid "Gateway"
+msgstr "Portnar"
+
+msgid "Go back"
+msgstr "Gå tilbake"
+
+msgid "Good"
+msgstr "god"
+
+msgid "Graphics"
+msgstr "Bilete"
+
+msgid "Grid"
+msgstr "Rutenett"
+
+msgid "Group"
+msgstr "Gruppe"
+
 msgid "Help"
 msgstr "Hjelp"
+
+msgid "Hidden"
+msgstr "Gøymd"
 
 msgid "Hide"
 msgstr "Gøym"
@@ -113,14 +284,29 @@ msgstr "Gøym"
 msgid "History"
 msgstr "Logg"
 
+msgid "Home"
+msgstr "Heim"
+
 msgid "Home folder"
 msgstr "Heimemappa"
+
+msgid "Idle"
+msgstr "Inaktiv"
 
 msgid "Information"
 msgstr "Informasjon"
 
+msgid "Installation and partitioning"
+msgstr "Installasjon og partisjonering"
+
+msgid "Installed"
+msgstr "Installerte"
+
 msgid "Kernel"
 msgstr "Kjerne"
+
+msgid "Keyboard"
+msgstr "Tastatur"
 
 msgid "Language"
 msgstr "Språk"
@@ -128,8 +314,20 @@ msgstr "Språk"
 msgid "Language name"
 msgstr "Norsk (nynorsk)"
 
+msgid "Light"
+msgstr "Lyst"
+
+msgid "List"
+msgstr "Liste"
+
 msgid "Lock"
 msgstr "Lås"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "Mode"
+msgstr "Modus"
 
 msgid "Mount"
 msgstr "Monter"
@@ -140,14 +338,32 @@ msgstr "Mus"
 msgid "Move"
 msgstr "Flytt"
 
+msgid "Moving"
+msgstr "Flyttar"
+
+msgid "Name"
+msgstr "Namn"
+
 msgid "Network"
 msgstr "Nettverk"
+
+msgid "New"
+msgstr "Ny"
 
 msgid "New folder"
 msgstr "Ny mappe"
 
 msgid "Next"
 msgstr "Neste"
+
+msgid "No battery"
+msgstr "Manglar batteri"
+
+msgid "No matches"
+msgstr "Ingen treff"
+
+msgid "Normal"
+msgstr "Vanleg"
 
 msgid "OK"
 msgstr "OK"
@@ -161,17 +377,38 @@ msgstr "Fråkopla"
 msgid "On"
 msgstr "På"
 
+msgid "On-screen keyboard"
+msgstr "Skjermtastatur"
+
 msgid "Open"
 msgstr "Opna"
 
+msgid "Open folder"
+msgstr "Opna mappe"
+
+msgid "Other"
+msgstr "Anna"
+
+msgid "Overview"
+msgstr "Oversikt"
+
 msgid "Owner"
 msgstr "Eigar"
+
+msgid "Ownership"
+msgstr "Eigarskap"
 
 msgid "Password"
 msgstr "Passord"
 
 msgid "Paste"
 msgstr "Lim inn"
+
+msgid "Pause"
+msgstr "Set på vent"
+
+msgid "Performance"
+msgstr "Yting"
 
 msgid "Permissions"
 msgstr "Løyve"
@@ -185,11 +422,23 @@ msgstr "Førre"
 msgid "Privacy"
 msgstr "Personvern"
 
+msgid "Processor"
+msgstr "Prosessor"
+
 msgid "Properties"
 msgstr "Eigenskapar"
 
+msgid "Queue"
+msgstr "Kø"
+
+msgid "Read only"
+msgstr "Skriveverna"
+
 msgid "Refresh"
 msgstr "Oppdater"
+
+msgid "Reject"
+msgstr "Avvis"
 
 msgid "Remove"
 msgstr "Fjern"
@@ -200,6 +449,9 @@ msgstr "Endra namn"
 msgid "Repair"
 msgstr "Reparasjon"
 
+msgid "Repair system"
+msgstr "Reparer systemet"
+
 msgid "Reset"
 msgstr "Tilbakestill"
 
@@ -209,14 +461,38 @@ msgstr "Start på nytt"
 msgid "Restore"
 msgstr "Gjenopprett"
 
+msgid "Resume"
+msgstr "Hald fram"
+
+msgid "Retry"
+msgstr "Prøv på nytt"
+
+msgid "Rotation"
+msgstr "Dreiing"
+
 msgid "Save"
 msgstr "Lagra"
+
+msgid "Saved networks"
+msgstr "Lagra nettverk"
+
+msgid "Scanning"
+msgstr "Skannar"
+
+msgid "Scanning…"
+msgstr "Skannar…"
+
+msgid "Screenshot"
+msgstr "Skjermbilete"
 
 msgid "Search"
 msgstr "Søk"
 
 msgid "Select"
 msgstr "Vel"
+
+msgid "Select all"
+msgstr "Merk alle"
 
 msgid "Session"
 msgstr "Økt"
@@ -233,8 +509,14 @@ msgstr "Storleik"
 msgid "Sorting"
 msgstr "Sortering"
 
+msgid "Source"
+msgstr "Kjelde"
+
 msgid "Start"
 msgstr "Start"
+
+msgid "Starting"
+msgstr "Startar"
 
 msgid "Status"
 msgstr "Status"
@@ -242,14 +524,41 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Stopp"
 
+msgid "Stopping"
+msgstr "Stoppar"
+
+msgid "Summary"
+msgstr "Samandrag"
+
+msgid "Suspended"
+msgstr "På pause"
+
 msgid "System and disk"
 msgstr "System og disk"
 
 msgid "System health"
 msgstr "Systemtilstand"
 
+msgid "Task"
+msgstr "Oppgåve"
+
+msgid "Temperature"
+msgstr "Temperatur"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "USB and snapshots"
+msgstr "USB og augeblikksbilete"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi og SSH"
+
+msgid "Unavailable"
+msgstr "Ikkje tilgjengeleg"
 
 msgid "Unknown"
 msgstr "Ukjend"
@@ -263,5 +572,23 @@ msgstr "Avmonter"
 msgid "Update"
 msgstr "Oppdater"
 
+msgid "Updating"
+msgstr "Oppdaterer"
+
+msgid "Uptime"
+msgstr "Oppetid"
+
+msgid "View log"
+msgstr "Vis logg"
+
+msgid "View logs"
+msgstr "Vis logg"
+
 msgid "Warning"
 msgstr "Åtvaring"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-passord"
+
+msgid "‹  Back"
+msgstr "‹  Tilbake"

@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: af\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Nuwe gids"
+
 msgid "About"
 msgstr "Aangaande"
 
@@ -11,17 +14,38 @@ msgstr "Aksies"
 msgid "Add"
 msgstr "Voeg by"
 
+msgid "Available"
+msgstr "Beskikbaar"
+
 msgid "Back"
 msgstr "Terug"
 
 msgid "Backup"
 msgstr "Rugsteun"
 
+msgid "Battery, thermals and storage"
+msgstr "Battery, hitte en berging"
+
+msgid "Blocked"
+msgstr "Geblokkeer"
+
+msgid "Boot"
+msgstr "Selflaai"
+
+msgid "Boot and error logs"
+msgstr "Selflaai- en foutlogboeke"
+
 msgid "Cancel"
 msgstr "Kanselleer"
 
 msgid "Close"
 msgstr "Maak toe"
+
+msgid "Connecting"
+msgstr "Besig om te koppel"
+
+msgid "Connecting…"
+msgstr "Besig om te koppel…"
 
 msgid "Connections"
 msgstr "Verbindings"
@@ -32,8 +56,26 @@ msgstr "Gaan voort"
 msgid "Copy"
 msgstr "Kopieer"
 
+msgid "Copy here"
+msgstr "Kopieer hierheen"
+
+msgid "Copying"
+msgstr "Besig om te kopieer"
+
+msgid "Create"
+msgstr "Skep"
+
+msgid "Create…"
+msgstr "Skep…"
+
+msgid "Cut"
+msgstr "Knip"
+
 msgid "Delete"
 msgstr "Skrap"
+
+msgid "Desktop"
+msgstr "Werkskerm"
 
 msgid "Details"
 msgstr "Details"
@@ -41,17 +83,35 @@ msgstr "Details"
 msgid "Device"
 msgstr "Toestel"
 
+msgid "Devices"
+msgstr "Toestelle"
+
 msgid "Diagnostics"
 msgstr "Diagnostiek"
 
 msgid "Disabled"
 msgstr "Deaktiveer"
 
+msgid "Display, security and input"
+msgstr "Skerm, sekuriteit en invoer"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Downloading"
+msgstr "Laai tans af"
+
 msgid "Edit"
 msgstr "Redigeer"
 
+msgid "Enabled"
+msgstr "Geaktiveer"
+
 msgid "Encryption"
 msgstr "Enkripsie"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, skyf en terminaal"
 
 msgid "File system"
 msgstr "Lêer stelsel"
@@ -59,11 +119,26 @@ msgstr "Lêer stelsel"
 msgid "Files"
 msgstr "Lêers"
 
+msgid "Filesystem"
+msgstr "Lêer stelsel"
+
+msgid "Folders and permissions"
+msgstr "Gidse en regte"
+
+msgid "Go back"
+msgstr "Gaan terug"
+
+msgid "Group"
+msgstr "Groep"
+
 msgid "Help"
 msgstr "Hulp"
 
 msgid "Hide"
 msgstr "Versteek"
+
+msgid "Home"
+msgstr "Tuis"
 
 msgid "Home folder"
 msgstr "Tuisgids"
@@ -71,11 +146,26 @@ msgstr "Tuisgids"
 msgid "Information"
 msgstr "Inligting"
 
+msgid "Installation and partitioning"
+msgstr "Installasie en partisionering"
+
+msgid "Installed"
+msgstr "Geïnstalleer"
+
 msgid "Kernel"
 msgstr "Kernel"
 
+msgid "Language"
+msgstr "Taal"
+
 msgid "Language name"
 msgstr "Afrikaans"
+
+msgid "Lock"
+msgstr "Sluit"
+
+msgid "Memory"
+msgstr "Geheue"
 
 msgid "Mount"
 msgstr "Heg"
@@ -83,11 +173,23 @@ msgstr "Heg"
 msgid "Move"
 msgstr "Beweeg"
 
+msgid "Moving"
+msgstr "Besig om te skuif"
+
+msgid "Name"
+msgstr "Naam"
+
 msgid "Network"
 msgstr "Netwerk"
 
+msgid "New"
+msgstr "Nuwe"
+
 msgid "New folder"
 msgstr "Nuwe gids"
+
+msgid "Normal"
+msgstr "Normaal"
 
 msgid "Off"
 msgstr "Af"
@@ -95,8 +197,17 @@ msgstr "Af"
 msgid "Open"
 msgstr "Open"
 
+msgid "Other"
+msgstr "Ander"
+
 msgid "Owner"
 msgstr "Eienaar"
+
+msgid "Ownership"
+msgstr "Eienaarskap"
+
+msgid "Password"
+msgstr "Wagwoord"
 
 msgid "Paste"
 msgstr "Plak"
@@ -122,14 +233,29 @@ msgstr "Herbenoem"
 msgid "Repair"
 msgstr "Herstel"
 
+msgid "Repair system"
+msgstr "Herstel stelsel"
+
 msgid "Reset"
 msgstr "Herstel"
+
+msgid "Restart"
+msgstr "Herbegin"
+
+msgid "Resume"
+msgstr "Hervat"
+
+msgid "Retry"
+msgstr "Probeer weer"
 
 msgid "Save"
 msgstr "Stoor"
 
 msgid "Search"
 msgstr "Soek"
+
+msgid "Select all"
+msgstr "Kies alle"
 
 msgid "Settings"
 msgstr "Instellings"
@@ -140,8 +266,17 @@ msgstr "Grootte"
 msgid "Sorting"
 msgstr "Sortering"
 
+msgid "Source"
+msgstr "Bron"
+
+msgid "Starting"
+msgstr "Begin tans"
+
 msgid "Stop"
 msgstr "Stop"
+
+msgid "Summary"
+msgstr "Opsomming"
 
 msgid "System and disk"
 msgstr "Stelsel en skyf"
@@ -152,11 +287,29 @@ msgstr "Stelselstatus"
 msgid "Terminal"
 msgstr "Terminaal"
 
+msgid "USB and snapshots"
+msgstr "USB en momentopnames"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi en SSH"
+
+msgid "Unavailable"
+msgstr "Nie beskikbaar nie"
+
 msgid "Unknown"
 msgstr "Onbekend"
+
+msgid "Unlock"
+msgstr "Ontsluit"
 
 msgid "Unmount"
 msgstr "Ontkoppel"
 
+msgid "Updating"
+msgstr "Werk tans by"
+
 msgid "Warning"
 msgstr "Waarskuwing"
+
+msgid "‹  Back"
+msgstr "‹  Terug"

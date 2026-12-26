@@ -2,23 +2,152 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: mai\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Actions"
+msgstr "क्रियासभ"
+
+msgid "Add"
+msgstr "जोडू"
+
+msgid "Advanced"
+msgstr "उन्नत"
+
+msgid "All"
+msgstr "सभ"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
 msgid "Back"
 msgstr "पाछाँ"
 
 msgid "Backup"
 msgstr "बैकअप"
 
+msgid "Battery"
+msgstr "बैटरी"
+
+msgid "Battery, thermals and storage"
+msgstr "बैटरी, तापमान आ भंडारण"
+
+msgid "Boot"
+msgstr "बूट"
+
+msgid "Boot and error logs"
+msgstr "बूट आ त्रुटिक लॉग"
+
 msgid "Cancel"
 msgstr "रद्द करू"
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Close"
+msgstr "बन्न करू"
+
+msgid "Columns"
+msgstr "कालम"
+
+msgid "Connecting"
+msgstr "कनेक्ट कए रहल अछि."
+
+msgid "Connecting…"
+msgstr "कनेक्ट कए रहल अछि.…"
 
 msgid "Connections"
 msgstr "कनेक्शन"
 
+msgid "Continue"
+msgstr "जारी राखू"
+
+msgid "Copy"
+msgstr "कापी करू"
+
+msgid "Copying"
+msgstr "कापी कए रहल अछि"
+
+msgid "Create"
+msgstr "बनाबू"
+
+msgid "Cut"
+msgstr "काटू"
+
+msgid "Delete"
+msgstr "मेटाबू"
+
+msgid "Desktop"
+msgstr "डेस्कटाप"
+
+msgid "Details"
+msgstr "विवरण"
+
+msgid "Device"
+msgstr "डिवाइस"
+
+msgid "Devices"
+msgstr "डिवाइस"
+
 msgid "Diagnostics"
 msgstr "निदान"
 
+msgid "Disabled"
+msgstr "अक्षम"
+
+msgid "Display, security and input"
+msgstr "स्क्रीन, सुरक्षा आ इनपुट"
+
+msgid "Done"
+msgstr "सम्पन्न"
+
+msgid "Edit"
+msgstr "सँपादित करू"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, डिस्क आ टर्मिनल"
+
+msgid "File system"
+msgstr "फाइल सिस्टमः"
+
 msgid "Files"
 msgstr "फाइलसभ"
+
+msgid "Filesystem"
+msgstr "फाइल सिस्टमः"
+
+msgid "Folders and permissions"
+msgstr "फोल्डर आ अनुमति"
+
+msgid "Go back"
+msgstr "पाछाँ जाउ"
+
+msgid "Good"
+msgstr "अच्छा"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Help"
+msgstr "मद्दति"
+
+msgid "Hidden"
+msgstr "नुकाएल"
+
+msgid "Home"
+msgstr "घर"
+
+msgid "Home folder"
+msgstr "घर फोल्डर"
+
+msgid "Information"
+msgstr "सूचना"
+
+msgid "Installation and partitioning"
+msgstr "संस्थापन आ विभाजन"
+
+msgid "Kernel"
+msgstr "कर्नेल"
+
+msgid "Language"
+msgstr "भाषा"
 
 msgid "Language name"
 msgstr "मैथिली"
@@ -26,14 +155,125 @@ msgstr "मैथिली"
 msgid "Lock"
 msgstr "लाक करू"
 
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Mount"
+msgstr "माउन्ट"
+
+msgid "Move"
+msgstr "घसकाबू"
+
+msgid "Moving"
+msgstr "घसकाए रहल अछि"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "New"
+msgstr "नवीन"
+
+msgid "Next"
+msgstr "अगिला"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Off"
+msgstr "बन्न"
+
+msgid "Offline"
+msgstr "आफलाइन"
+
+msgid "Open"
+msgstr "खोलू"
+
+msgid "Other"
+msgstr "आन"
+
+msgid "Owner"
+msgstr "मालिक"
+
+msgid "Ownership"
+msgstr "स्वामित्व"
+
+msgid "Password"
+msgstr "कूटशब्द"
+
+msgid "Paste"
+msgstr "साटू"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Permissions"
+msgstr "अनुमतिसभ"
+
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+msgid "Previous"
+msgstr "पछिला"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Properties"
+msgstr "गुण"
+
+msgid "Refresh"
+msgstr "ताजा करू"
+
+msgid "Remove"
+msgstr "हटाबू"
+
+msgid "Rename"
+msgstr "नाम बदलू"
+
 msgid "Repair"
 msgstr "मरम्मति"
+
+msgid "Reset"
+msgstr "रिसेट करू"
 
 msgid "Restart"
 msgstr "पुनः प्रारंभ करू"
 
+msgid "Restore"
+msgstr "पूर्व अवस्थामे पहुँचाबू"
+
+msgid "Resume"
+msgstr "पुनरारंभ"
+
+msgid "Save"
+msgstr "सहेजू"
+
+msgid "Search"
+msgstr "खोज"
+
+msgid "Select"
+msgstr "चुनू"
+
+msgid "Select all"
+msgstr "सभटाकेँ चुनू"
+
 msgid "Settings"
 msgstr "जमावट"
+
+msgid "Size"
+msgstr "आकार"
+
+msgid "Sorting"
+msgstr "छाँटल जाए रहल अछि"
+
+msgid "Source"
+msgstr "श्रोत"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Stop"
+msgstr "रोकू"
 
 msgid "System and disk"
 msgstr "सिस्टम आ डिस्क"
@@ -41,5 +281,32 @@ msgstr "सिस्टम आ डिस्क"
 msgid "System health"
 msgstr "सिस्टमक स्थिति"
 
+msgid "Temperature"
+msgstr "तापक्रम"
+
 msgid "Terminal"
 msgstr "टर्मिनल"
+
+msgid "USB and snapshots"
+msgstr "USB आ स्नैपशॉट"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, वाइ-फाइ आ SSH"
+
+msgid "Unallocated"
+msgstr "असंभाजित"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
+msgid "Unlock"
+msgstr "ताला खोलू"
+
+msgid "Unmount"
+msgstr "अनारोहित करू"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "‹  Back"
+msgstr "‹  पाछाँ"

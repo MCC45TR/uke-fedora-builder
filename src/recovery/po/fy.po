@@ -2,11 +2,17 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Actions"
+msgstr "Aksjes"
+
 msgid "Add"
 msgstr "Taheakje"
 
 msgid "Advanced"
 msgstr "Avansearre"
+
+msgid "All"
+msgstr "Alles"
 
 msgid "Back"
 msgstr "Werom"
@@ -14,8 +20,29 @@ msgstr "Werom"
 msgid "Backup"
 msgstr "Reservekopy"
 
+msgid "Battery, thermals and storage"
+msgstr "Batterij, temperatuer en opslach"
+
+msgid "Boot"
+msgstr "Opstarte"
+
+msgid "Boot and error logs"
+msgstr "Opstart- en flaterlogs"
+
+msgid "Cancel"
+msgstr "Ofbrekke"
+
 msgid "Close"
 msgstr "Slúte"
+
+msgid "Columns"
+msgstr "Kolommen"
+
+msgid "Connecting"
+msgstr "Dwaande mei ferbine"
+
+msgid "Connecting…"
+msgstr "Dwaande mei ferbine…"
 
 msgid "Connections"
 msgstr "Ferbiningen"
@@ -26,8 +53,17 @@ msgstr "Trochgean"
 msgid "Copy"
 msgstr "Kopiearje"
 
+msgid "Copying"
+msgstr "Dwaande mei kopiearjen"
+
+msgid "Cut"
+msgstr "Knippe"
+
 msgid "Delete"
 msgstr "Wiskje"
+
+msgid "Desktop"
+msgstr "Buroblêd"
 
 msgid "Details"
 msgstr "Details"
@@ -35,14 +71,29 @@ msgstr "Details"
 msgid "Device"
 msgstr "Apparaat"
 
+msgid "Devices"
+msgstr "Apparaten"
+
 msgid "Diagnostics"
 msgstr "Diagnostyk"
 
 msgid "Disabled"
 msgstr "Utskeakele"
 
+msgid "Display, security and input"
+msgstr "Skerm, feiligens en ynfier"
+
+msgid "Done"
+msgstr "Klear"
+
 msgid "Edit"
 msgstr "Bewurkje"
+
+msgid "Expired"
+msgstr "Ferrûn"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, skiif en terminal"
 
 msgid "File system"
 msgstr "Triemsysteem"
@@ -50,8 +101,23 @@ msgstr "Triemsysteem"
 msgid "Files"
 msgstr "Bestannen"
 
+msgid "Filesystem"
+msgstr "Triemsysteem"
+
+msgid "Folders and permissions"
+msgstr "Mappen en tastimmingen"
+
+msgid "Go back"
+msgstr "Gean tebek"
+
+msgid "Group"
+msgstr "Groep"
+
 msgid "Help"
 msgstr "Help"
+
+msgid "Home"
+msgstr "Thús"
 
 msgid "Home folder"
 msgstr "Thúsmap"
@@ -59,14 +125,38 @@ msgstr "Thúsmap"
 msgid "Information"
 msgstr "Ynformaasje"
 
+msgid "Installation and partitioning"
+msgstr "Ynstallaasje en yndieling fan de skiif"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Language"
+msgstr "Taal"
 
 msgid "Language name"
 msgstr "Frysk"
 
+msgid "Light"
+msgstr "Ljocht"
+
+msgid "Lock"
+msgstr "Beskoattelje"
+
+msgid "Mode"
+msgstr "Modus"
+
 msgid "Move"
 msgstr "Ferpleatse"
+
+msgid "Name"
+msgstr "Namme"
+
+msgid "New"
+msgstr "Nij"
+
+msgid "Normal"
+msgstr "Normaal"
 
 msgid "Off"
 msgstr "Ut"
@@ -74,11 +164,23 @@ msgstr "Ut"
 msgid "Open"
 msgstr "Iepenje"
 
+msgid "Other"
+msgstr "Oaren"
+
 msgid "Owner"
 msgstr "Eigner"
 
+msgid "Ownership"
+msgstr "Eigendom"
+
+msgid "Password"
+msgstr "Wachtwurd"
+
 msgid "Paste"
 msgstr "Plakke"
+
+msgid "Performance"
+msgstr "Prestaasje"
 
 msgid "Permissions"
 msgstr "Tagongsrjochten"
@@ -107,6 +209,9 @@ msgstr "Op 'e nij"
 msgid "Restart"
 msgstr "Op'e nij starte"
 
+msgid "Resume"
+msgstr "Ferfetsje"
+
 msgid "Save"
 msgstr "Bewarje"
 
@@ -116,6 +221,9 @@ msgstr "Sykje"
 msgid "Select"
 msgstr "Selektearje"
 
+msgid "Select all"
+msgstr "Alles selektearje"
+
 msgid "Settings"
 msgstr "Ynstellings"
 
@@ -124,6 +232,12 @@ msgstr "Grutte"
 
 msgid "Sorting"
 msgstr "Sortearje"
+
+msgid "Source"
+msgstr "Boarne"
+
+msgid "Status"
+msgstr "Tastân"
 
 msgid "Stop"
 msgstr "Stopje"
@@ -137,8 +251,20 @@ msgstr "Systeemstatus"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB en momintopnamen"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi en SSH"
+
 msgid "Unknown"
 msgstr "Unbekend"
 
+msgid "Unlock"
+msgstr "Untskoattelje"
+
 msgid "Warning"
 msgstr "Warskôging"
+
+msgid "‹  Back"
+msgstr "‹  Werom"

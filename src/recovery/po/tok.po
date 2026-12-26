@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: tok\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ poki sin"
+
 msgid "About"
 msgstr "sona"
 
@@ -17,8 +20,20 @@ msgstr "o lukin e ijo weka"
 msgid "Backup"
 msgstr "lipu awen"
 
+msgid "Battery, thermals and storage"
+msgstr "poki wawa en seli en poki sona"
+
+msgid "Boot"
+msgstr "open ilo"
+
+msgid "Boot and error logs"
+msgstr "lipu open en lipu pakala"
+
 msgid "Cancel"
 msgstr "o pini"
+
+msgid "Cleanup"
+msgstr "weka jaki"
 
 msgid "Close"
 msgstr "o weka"
@@ -32,8 +47,20 @@ msgstr "o awen"
 msgid "Copy"
 msgstr "o tu e lipu tawa lipu jo"
 
+msgid "Copy here"
+msgstr "o pana e ijo sama lon ni"
+
+msgid "Cut"
+msgstr "o lanpan"
+
 msgid "Delete"
 msgstr "o weka"
+
+msgid "Delete files"
+msgstr "o weka e lipu"
+
+msgid "Desktop"
+msgstr "supa pali"
 
 msgid "Details"
 msgstr "sona namako"
@@ -41,11 +68,20 @@ msgstr "sona namako"
 msgid "Device"
 msgstr "ilo"
 
+msgid "Devices"
+msgstr "ilo ale"
+
 msgid "Diagnostics"
 msgstr "alasa pakala"
 
 msgid "Disabled"
 msgstr "kepeken ala"
+
+msgid "Display, security and input"
+msgstr "supa sitelen en awen en pana sona"
+
+msgid "Done"
+msgstr "pini"
 
 msgid "Edit"
 msgstr "ante"
@@ -53,8 +89,23 @@ msgstr "ante"
 msgid "Encryption"
 msgstr "nasin len"
 
+msgid "Fedora, disk and terminal"
+msgstr "ilo Fedora en poki sona en ilo toki"
+
 msgid "Files"
 msgstr "lipu"
+
+msgid "Folders and permissions"
+msgstr "poki lipu en ken kepeken"
+
+msgid "Go back"
+msgstr "o tawa tenpo pini"
+
+msgid "Good"
+msgstr "ken lukin pona"
+
+msgid "Group"
+msgstr "kulupu"
 
 msgid "Help"
 msgstr "lipu sona"
@@ -65,14 +116,26 @@ msgstr "o len e ni"
 msgid "History"
 msgstr "ma pi tenpo pini"
 
+msgid "Home"
+msgstr "tomo"
+
 msgid "Home folder"
 msgstr "poki tomo"
 
 msgid "Information"
 msgstr "sona pona"
 
+msgid "Installation and partitioning"
+msgstr "pana ilo en kipisi poki sona"
+
+msgid "Language"
+msgstr "toki"
+
 msgid "Language name"
 msgstr "toki pona"
+
+msgid "Lock"
+msgstr "o pini e open"
 
 msgid "Mount"
 msgstr "o kama insa e ilo"
@@ -80,17 +143,38 @@ msgstr "o kama insa e ilo"
 msgid "Move"
 msgstr "tawa musi"
 
+msgid "Moving"
+msgstr "ilo li tawa e ijo"
+
+msgid "Name"
+msgstr "nimi"
+
 msgid "Network"
 msgstr "ilo kulupu"
+
+msgid "New"
+msgstr "sin"
 
 msgid "New folder"
 msgstr "poki sin"
 
+msgid "No matches"
+msgstr "mi alasa e ijo ala"
+
+msgid "Normal"
+msgstr "meso"
+
 msgid "Open"
 msgstr "o open"
 
+msgid "Other"
+msgstr "ijo ante"
+
 msgid "Owner"
 msgstr "jan lawa"
+
+msgid "Ownership"
+msgstr "jo"
 
 msgid "Password"
 msgstr "nimi len"
@@ -119,11 +203,23 @@ msgstr "pona e ilo"
 msgid "Reset"
 msgstr "ni o sin sama open"
 
+msgid "Restart"
+msgstr "o open sin"
+
+msgid "Resume"
+msgstr "o $awen pali"
+
+msgid "Retry"
+msgstr "o pali sin"
+
 msgid "Save"
 msgstr "o awen sona"
 
 msgid "Search"
 msgstr "alasa"
+
+msgid "Select all"
+msgstr "o wile ale"
 
 msgid "Settings"
 msgstr "nasin ilo"
@@ -134,14 +230,23 @@ msgstr "suli"
 msgid "Sorting"
 msgstr "nasin pana"
 
+msgid "Source"
+msgstr "tan ijo"
+
 msgid "Start"
 msgstr "o open"
+
+msgid "Starting"
+msgstr "kama open"
 
 msgid "Status"
 msgstr "pilin"
 
 msgid "Stop"
 msgstr "o pini"
+
+msgid "Stopping"
+msgstr "kama pini"
 
 msgid "System and disk"
 msgstr "ilo en poki sona"
@@ -152,11 +257,23 @@ msgstr "pona ilo"
 msgid "Terminal"
 msgstr "ilo pi toki taso"
 
+msgid "USB and snapshots"
+msgstr "ilo USB en sitelen tenpo"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "ilo USB en linja Wi-Fi en SSH"
+
 msgid "Unknown"
 msgstr "kule pi sona ala"
+
+msgid "Unlock"
+msgstr "o weka e pini"
 
 msgid "Unmount"
 msgstr "o weka e ilo"
 
 msgid "Warning"
 msgstr "o lukin"
+
+msgid "‹  Back"
+msgstr "‹  o lukin e ijo weka"

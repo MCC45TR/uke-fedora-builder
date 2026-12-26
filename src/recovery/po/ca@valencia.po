@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ca@valencia\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Connectat"
+
+msgid "+ Folder"
+msgstr "+ Carpeta"
+
+msgid "+ New folder"
+msgstr "+ Carpeta nova"
+
 msgid "About"
 msgstr "Quant a"
 
@@ -14,11 +23,23 @@ msgstr "Afig"
 msgid "Advanced"
 msgstr "Avançat"
 
+msgid "Alignment"
+msgstr "Alineació"
+
+msgid "All"
+msgstr "Tot"
+
 msgid "Archives"
 msgstr "Arxius"
 
 msgid "Authentication"
 msgstr "Autenticació"
+
+msgid "Auto"
+msgstr "Automàtica"
+
+msgid "Available"
+msgstr "Disponible"
 
 msgid "Back"
 msgstr "Arrere"
@@ -29,14 +50,56 @@ msgstr "Còpia de seguretat"
 msgid "Battery"
 msgstr "Bateria"
 
+msgid "Battery health"
+msgstr "Estat de la bateria"
+
+msgid "Battery, thermals and storage"
+msgstr "Bateria, temperatura i emmagatzematge"
+
+msgid "Blocked"
+msgstr "Blocat"
+
+msgid "Boot"
+msgstr "Arrancada"
+
+msgid "Boot and error logs"
+msgstr "Registres d’arrencada i d’errors"
+
 msgid "Brightness"
 msgstr "Brillantor"
+
+msgid "Browse files"
+msgstr "Navega pels fitxers"
+
+msgid "Cache"
+msgstr "Memòria cau"
 
 msgid "Cancel"
 msgstr "Cancel·la"
 
+msgid "Capacity"
+msgstr "Capacitat"
+
+msgid "Cleanup"
+msgstr "Neteja"
+
+msgid "Clear history"
+msgstr "Neteja l'historial"
+
 msgid "Close"
 msgstr "Tanca"
+
+msgid "Close terminal"
+msgstr "Tanca el terminal"
+
+msgid "Columns"
+msgstr "Columnes"
+
+msgid "Compare"
+msgstr "Compara"
+
+msgid "Completed"
+msgstr "Completada"
 
 msgid "Confirm"
 msgstr "Confirmeu"
@@ -47,6 +110,18 @@ msgstr "Connecta"
 msgid "Connected"
 msgstr "Connectat"
 
+msgid "Connecting"
+msgstr "S'està connectant"
+
+msgid "Connecting…"
+msgstr "S'està connectant…"
+
+msgid "Connection details"
+msgstr "Detalls de la connexió"
+
+msgid "Connection failed"
+msgstr "No s'ha pogut connectar"
+
 msgid "Connections"
 msgstr "Connexions"
 
@@ -56,17 +131,53 @@ msgstr "Continua"
 msgid "Copy"
 msgstr "Copia"
 
+msgid "Copy here"
+msgstr "Copia ací"
+
+msgid "Copying"
+msgstr "S'està copiant"
+
 msgid "Create"
 msgstr "Crea"
 
+msgid "Create folder"
+msgstr "Crea una carpeta"
+
+msgid "Create…"
+msgstr "Crea…"
+
+msgid "Critical"
+msgstr "Crítica"
+
+msgid "Cut"
+msgstr "Retalla"
+
+msgid "Dark"
+msgstr "Fosc"
+
 msgid "Delete"
 msgstr "Suprimix"
+
+msgid "Delete files"
+msgstr "Suprimix els fitxers"
+
+msgid "Deny"
+msgstr "Denega"
+
+msgid "Desktop"
+msgstr "Escriptori"
 
 msgid "Details"
 msgstr "Detalls"
 
 msgid "Device"
 msgstr "Dispositiu"
+
+msgid "Device status"
+msgstr "Estat del dispositiu"
+
+msgid "Devices"
+msgstr "Dispositius"
 
 msgid "Diagnostics"
 msgstr "Diagnòstic"
@@ -77,11 +188,23 @@ msgstr "Desactivat"
 msgid "Disconnect"
 msgstr "Desconnecta"
 
+msgid "Disconnected"
+msgstr "Desconnectat"
+
 msgid "Disk"
 msgstr "Disc"
 
+msgid "Display"
+msgstr "Visualització"
+
+msgid "Display, security and input"
+msgstr "Pantalla, seguretat i entrada"
+
 msgid "Done"
 msgstr "Fet"
+
+msgid "Download"
+msgstr "Baixada"
 
 msgid "Edit"
 msgstr "Edita"
@@ -92,8 +215,20 @@ msgstr "Activat"
 msgid "Encryption"
 msgstr "Encriptació"
 
+msgid "Expired"
+msgstr "Caducat"
+
+msgid "Export"
+msgstr "Exporta"
+
 msgid "Extract"
 msgstr "Extrau"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disc i terminal"
+
+msgid "File name"
+msgstr "Nom del fitxer"
 
 msgid "File system"
 msgstr "Sistema de fitxers"
@@ -101,11 +236,44 @@ msgstr "Sistema de fitxers"
 msgid "Files"
 msgstr "Fitxers"
 
+msgid "Filesystem"
+msgstr "Sistema de fitxers"
+
+msgid "Filters"
+msgstr "Filtres"
+
 msgid "Folder"
 msgstr "Carpeta"
 
+msgid "Folders and permissions"
+msgstr "Carpetes i permisos"
+
+msgid "Forget"
+msgstr "Oblida"
+
+msgid "Gateway"
+msgstr "Passarel·la"
+
+msgid "Go back"
+msgstr "Retrocedix"
+
+msgid "Good"
+msgstr "Bona"
+
+msgid "Graphics"
+msgstr "Gràfics"
+
+msgid "Grid"
+msgstr "Quadrícula"
+
+msgid "Group"
+msgstr "Grup"
+
 msgid "Help"
 msgstr "Ajuda"
+
+msgid "Hidden"
+msgstr "Oculta"
 
 msgid "Hide"
 msgstr "Oculta"
@@ -113,14 +281,29 @@ msgstr "Oculta"
 msgid "History"
 msgstr "Historial"
 
+msgid "Home"
+msgstr "Inici"
+
 msgid "Home folder"
 msgstr "Carpeta d'inici"
+
+msgid "Idle"
+msgstr "En espera"
 
 msgid "Information"
 msgstr "Informació"
 
+msgid "Installation and partitioning"
+msgstr "Instal·lació i particionament"
+
+msgid "Installed"
+msgstr "Instal·lat"
+
 msgid "Kernel"
 msgstr "Nucli"
+
+msgid "Keyboard"
+msgstr "Teclat"
 
 msgid "Language"
 msgstr "Idioma"
@@ -128,8 +311,17 @@ msgstr "Idioma"
 msgid "Language name"
 msgstr "Català (Valencià)"
 
+msgid "Light"
+msgstr "Clar"
+
+msgid "List"
+msgstr "Llista"
+
 msgid "Lock"
 msgstr "Bloqueja"
+
+msgid "Memory"
+msgstr "Memòria"
 
 msgid "Mount"
 msgstr "Munta"
@@ -140,14 +332,29 @@ msgstr "Ratolí"
 msgid "Move"
 msgstr "Mou"
 
+msgid "Moving"
+msgstr "S'està movent"
+
+msgid "Name"
+msgstr "Nom"
+
 msgid "Network"
 msgstr "Xarxa"
+
+msgid "New"
+msgstr "Nou"
 
 msgid "New folder"
 msgstr "Carpeta nova"
 
 msgid "Next"
 msgstr "Següent"
+
+msgid "No battery"
+msgstr "Sense bateria"
+
+msgid "No matches"
+msgstr "Sense coincidències"
 
 msgid "OK"
 msgstr "D'acord"
@@ -161,17 +368,41 @@ msgstr "Desconnectat"
 msgid "On"
 msgstr "Activa"
 
+msgid "On-screen keyboard"
+msgstr "Teclat en pantalla"
+
 msgid "Open"
 msgstr "Obri"
 
+msgid "Open folder"
+msgstr "Obri una carpeta"
+
+msgid "Other"
+msgstr "Altres"
+
+msgid "Overview"
+msgstr "Vista general"
+
 msgid "Owner"
 msgstr "Propietari"
+
+msgid "Ownership"
+msgstr "Propietat"
 
 msgid "Password"
 msgstr "Contrasenya"
 
 msgid "Paste"
 msgstr "Apega"
+
+msgid "Pause"
+msgstr "Pausa"
+
+msgid "Pending"
+msgstr "Pendent"
+
+msgid "Performance"
+msgstr "Rendiment"
 
 msgid "Permissions"
 msgstr "Permisos"
@@ -185,11 +416,23 @@ msgstr "Anterior"
 msgid "Privacy"
 msgstr "Privadesa"
 
+msgid "Processor"
+msgstr "Processador"
+
 msgid "Properties"
 msgstr "Propietats"
 
+msgid "Queue"
+msgstr "Cua"
+
+msgid "Read only"
+msgstr "Només lectura"
+
 msgid "Refresh"
 msgstr "Actualitza"
+
+msgid "Reject"
+msgstr "Rebutja"
 
 msgid "Remove"
 msgstr "Elimina"
@@ -209,14 +452,38 @@ msgstr "Reinicia"
 msgid "Restore"
 msgstr "Restaura"
 
+msgid "Resume"
+msgstr "Reprén"
+
+msgid "Retry"
+msgstr "Reintenta"
+
+msgid "Rotation"
+msgstr "Rotació"
+
 msgid "Save"
 msgstr "Guarda"
+
+msgid "Saved networks"
+msgstr "Xarxes guardades"
+
+msgid "Scanning"
+msgstr "S'està explorant"
+
+msgid "Scanning…"
+msgstr "S'està explorant…"
+
+msgid "Screenshot"
+msgstr "Captura de pantalla"
 
 msgid "Search"
 msgstr "Busca"
 
 msgid "Select"
 msgstr "Tria"
+
+msgid "Select all"
+msgstr "Selecciona-ho tot"
 
 msgid "Session"
 msgstr "Sessió"
@@ -233,8 +500,14 @@ msgstr "Mida"
 msgid "Sorting"
 msgstr "Ordenació"
 
+msgid "Source"
+msgstr "Origen"
+
 msgid "Start"
 msgstr "Inicia"
+
+msgid "Starting"
+msgstr "S'està iniciant"
 
 msgid "Status"
 msgstr "Estat"
@@ -242,14 +515,38 @@ msgstr "Estat"
 msgid "Stop"
 msgstr "Para"
 
+msgid "Stopping"
+msgstr "S'està parant"
+
+msgid "Suspended"
+msgstr "Suspesa"
+
 msgid "System and disk"
 msgstr "Sistema i disc"
 
 msgid "System health"
 msgstr "Estat del sistema"
 
+msgid "Task"
+msgstr "Tasca"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB i instantànies"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi i SSH"
+
+msgid "Unallocated"
+msgstr "no assignada"
+
+msgid "Unavailable"
+msgstr "No disponible"
 
 msgid "Unknown"
 msgstr "Desconegut"
@@ -263,5 +560,20 @@ msgstr "Desmunta"
 msgid "Update"
 msgstr "Actualitza"
 
+msgid "Uptime"
+msgstr "En funcionament"
+
+msgid "View log"
+msgstr "Mostra el registre"
+
+msgid "View logs"
+msgstr "Mostra el registre"
+
 msgid "Warning"
 msgstr "Avís"
+
+msgid "Wi-Fi password"
+msgstr "Contrasenya Wi-Fi"
+
+msgid "‹  Back"
+msgstr "‹  Arrere"

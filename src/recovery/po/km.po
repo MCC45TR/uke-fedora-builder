@@ -2,35 +2,311 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: km\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ ថត​ថ្មី"
+
+msgid "Actions"
+msgstr "អំពើ"
+
+msgid "Add"
+msgstr "បន្ថែម"
+
+msgid "Advanced"
+msgstr "កម្រិត​ខ្ពស់"
+
+msgid "All"
+msgstr "ទាំង​អស់"
+
 msgid "Back"
 msgstr "ថយ​ក្រោយ"
 
 msgid "Backup"
 msgstr "បម្រុងទុក"
 
+msgid "Battery"
+msgstr "ថាមពល"
+
+msgid "Battery, thermals and storage"
+msgstr "ថ្ម សីតុណ្ហភាព និង​ទំហំ​ផ្ទុក"
+
+msgid "Boot"
+msgstr "ចាប់ផ្ដើម"
+
+msgid "Boot and error logs"
+msgstr "កំណត់ហេតុ​ចាប់ផ្ដើម និង​កំហុស"
+
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Capacity"
+msgstr "សមត្ថភាព​ផ្ទុក"
+
+msgid "Close"
+msgstr "បិទ"
+
+msgid "Connect"
+msgstr "តភ្ជាប់​​"
+
+msgid "Connecting"
+msgstr "កំពុង​តភ្ជាប់"
+
+msgid "Connecting…"
+msgstr "កំពុង​តភ្ជាប់…"
+
 msgid "Connections"
 msgstr "ការតភ្ជាប់"
+
+msgid "Continue"
+msgstr "បន្ត"
+
+msgid "Copy"
+msgstr "ចម្លង"
+
+msgid "Copy here"
+msgstr "ចម្លង​នៅ​ទីនេះ"
+
+msgid "Copying"
+msgstr "ចម្លង"
+
+msgid "Create folder"
+msgstr "បង្កើត​ថត"
+
+msgid "Cut"
+msgstr "កាត់"
+
+msgid "Delete"
+msgstr "លុប"
+
+msgid "Desktop"
+msgstr "ផ្ទៃ​តុ"
+
+msgid "Details"
+msgstr "សេចក្ដី​លម្អិត"
+
+msgid "Device"
+msgstr "ឧបករណ៍"
+
+msgid "Devices"
+msgstr "ឧបករណ៍"
 
 msgid "Diagnostics"
 msgstr "វិនិច្ឆ័យ"
 
+msgid "Disabled"
+msgstr "បិទ"
+
+msgid "Display, security and input"
+msgstr "អេក្រង់ សុវត្ថិភាព និង​ការ​បញ្ចូល"
+
+msgid "Done"
+msgstr "រួចរាល់"
+
+msgid "Edit"
+msgstr "កែសម្រួល"
+
+msgid "Encryption"
+msgstr "ការ​អ៊ិនគ្រីប ៖"
+
+msgid "Expired"
+msgstr "ផុត​កំណត់"
+
+msgid "Extract"
+msgstr "ស្រង់​ចេញ"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora ថាស និង​ស្ថានីយ"
+
+msgid "File name"
+msgstr "ឈ្មោះ​ឯកសារ"
+
+msgid "File system"
+msgstr "ប្រព័ន្ធ​ឯកសារ ៖"
+
 msgid "Files"
 msgstr "ឯកសារ"
+
+msgid "Filesystem"
+msgstr "ប្រព័ន្ធ​ឯកសារ ៖"
+
+msgid "Folders and permissions"
+msgstr "ថត និង​សិទ្ធិ"
+
+msgid "Go back"
+msgstr "ថយក្រោយ"
+
+msgid "Good"
+msgstr "ល្អ"
+
+msgid "Group"
+msgstr "ក្រុម ៖"
+
+msgid "Help"
+msgstr "ជំនួយ"
+
+msgid "History"
+msgstr "ប្រវត្តិ ៖"
+
+msgid "Home"
+msgstr "ដើម"
+
+msgid "Home folder"
+msgstr "ថត​ផ្ទះ"
+
+msgid "Information"
+msgstr "ព័ត៌មាន"
+
+msgid "Installation and partitioning"
+msgstr "ដំឡើង និង​ចែក​ភាគ​ថាស"
+
+msgid "Kernel"
+msgstr "ខឺណែល"
+
+msgid "Keyboard"
+msgstr "ក្ដារចុច"
+
+msgid "Language"
+msgstr "ភាសា"
 
 msgid "Language name"
 msgstr "ខ្មែរ"
 
+msgid "Light"
+msgstr "ភ្លឺ"
+
 msgid "Lock"
 msgstr "ចាក់សោ"
+
+msgid "Memory"
+msgstr "សតិ ៖"
+
+msgid "Mode"
+msgstr "របៀប"
+
+msgid "Mouse"
+msgstr "កណ្ដុរ"
+
+msgid "Move"
+msgstr "ផ្លាស់ទី"
+
+msgid "Moving"
+msgstr "ផ្លាស់ទី"
+
+msgid "Name"
+msgstr "ឈ្មោះ"
+
+msgid "Network"
+msgstr "បណ្តាញ"
+
+msgid "New"
+msgstr "ថ្មី"
+
+msgid "New folder"
+msgstr "ថត​ថ្មី"
+
+msgid "Next"
+msgstr "បន្ទាប់"
+
+msgid "Normal"
+msgstr "ធម្មតា"
+
+msgid "Off"
+msgstr "បិទ"
+
+msgid "Open"
+msgstr "បើក"
+
+msgid "Other"
+msgstr "ផ្សេងទៀត"
+
+msgid "Owner"
+msgstr "ម្ចាស់"
+
+msgid "Ownership"
+msgstr "ភាពជា​ម្ចាស់"
+
+msgid "Password"
+msgstr "ពាក្យសម្ងាត់"
+
+msgid "Paste"
+msgstr "បិទភ្ជាប់"
+
+msgid "Pause"
+msgstr "ផ្អាក"
+
+msgid "Performance"
+msgstr "ដំណើរការ"
+
+msgid "Permissions"
+msgstr "សិទ្ធិ"
+
+msgid "Preview"
+msgstr "មើល​ជា​​​មុន"
+
+msgid "Previous"
+msgstr "មុន"
+
+msgid "Processor"
+msgstr "កម្មវិធី​ដំណើរ​ការ"
+
+msgid "Properties"
+msgstr "លក្ខណៈ​សម្បត្តិ"
+
+msgid "Refresh"
+msgstr "ធ្វើ​ឲ្យ​ស្រស់"
+
+msgid "Remove"
+msgstr "យក​ចេញ​"
+
+msgid "Rename"
+msgstr "ប្តូរឈ្មោះ"
 
 msgid "Repair"
 msgstr "ជួសជុល"
 
+msgid "Reset"
+msgstr "កំណត់​ឡើង​វិញ"
+
 msgid "Restart"
 msgstr "ចាប់ផ្ដើម​ឡើង​វិញ"
 
+msgid "Restore"
+msgstr "ស្ដារ"
+
+msgid "Resume"
+msgstr "ធ្វើ​បន្ត"
+
+msgid "Retry"
+msgstr "ព្យាយាម​ម្ដង​ទៀត"
+
+msgid "Save"
+msgstr "រក្សាទុក"
+
+msgid "Search"
+msgstr "ស្វែង​រក"
+
+msgid "Select"
+msgstr "ជ្រើស"
+
+msgid "Select all"
+msgstr "ជ្រើស​ទាំងអស់"
+
 msgid "Settings"
 msgstr "ការ​កំណត់"
+
+msgid "Size"
+msgstr "ទំហំ"
+
+msgid "Sorting"
+msgstr "ការ​តម្រៀប ៖"
+
+msgid "Source"
+msgstr "ប្រភព"
+
+msgid "Status"
+msgstr "ស្ថាន​ភាព"
+
+msgid "Stop"
+msgstr "បញ្ឈប់"
 
 msgid "System and disk"
 msgstr "ប្រព័ន្ធ និងថាស"
@@ -38,5 +314,26 @@ msgstr "ប្រព័ន្ធ និងថាស"
 msgid "System health"
 msgstr "ស្ថានភាពប្រព័ន្ធ"
 
+msgid "Temperature"
+msgstr "សីតុណ្ហភាព"
+
 msgid "Terminal"
 msgstr "ស្ថានីយ"
+
+msgid "USB and snapshots"
+msgstr "USB និង​រូបថត​ស្ថានភាព"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi និង SSH"
+
+msgid "Unknown"
+msgstr "មិន​ស្គាល់"
+
+msgid "Unlock"
+msgstr "ដោះសោ"
+
+msgid "Warning"
+msgstr "ការ​ព្រមាន ៖"
+
+msgid "‹  Back"
+msgstr "‹  ថយ​ក្រោយ"

@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: uz\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Yangi jild"
+
 msgid "About"
 msgstr "Haqida"
 
@@ -17,11 +20,29 @@ msgstr "Orqaga"
 msgid "Backup"
 msgstr "Zaxira nusxa"
 
+msgid "Battery, thermals and storage"
+msgstr "Batareya, harorat va xotira"
+
+msgid "Boot"
+msgstr "Yuklash"
+
+msgid "Boot and error logs"
+msgstr "Yuklash va xatolar jurnallari"
+
 msgid "Cancel"
 msgstr "Bekor qiliş"
 
 msgid "Close"
 msgstr "Yopiş"
+
+msgid "Columns"
+msgstr "Ustunlar"
+
+msgid "Connecting"
+msgstr "Aloqa oʻrnatilmoqda"
+
+msgid "Connecting…"
+msgstr "Aloqa oʻrnatilmoqda…"
 
 msgid "Connections"
 msgstr "Ulanishlar"
@@ -32,8 +53,29 @@ msgstr "Davom etiş"
 msgid "Copy"
 msgstr "Nusxalaş"
 
+msgid "Copy here"
+msgstr "Bu yerga nusxalaş"
+
+msgid "Copying"
+msgstr "Nusxalanmoqda"
+
+msgid "Create"
+msgstr "Yaratiş"
+
+msgid "Create folder"
+msgstr "Jild yaratiş"
+
+msgid "Create…"
+msgstr "Yaratiş…"
+
+msgid "Cut"
+msgstr "Kesiş"
+
 msgid "Delete"
 msgstr "Öçiriş"
+
+msgid "Desktop"
+msgstr "Ish stoli"
 
 msgid "Details"
 msgstr "Tafsilotlar"
@@ -41,11 +83,20 @@ msgstr "Tafsilotlar"
 msgid "Device"
 msgstr "Uskuna"
 
+msgid "Devices"
+msgstr "Uskunalar"
+
 msgid "Diagnostics"
 msgstr "Tashxis"
 
 msgid "Disabled"
 msgstr "Öçirilgan"
+
+msgid "Display, security and input"
+msgstr "Ekran, xavfsizlik va kiritish"
+
+msgid "Done"
+msgstr "Tayyor"
 
 msgid "Edit"
 msgstr "Tahrirlaş"
@@ -53,17 +104,38 @@ msgstr "Tahrirlaş"
 msgid "Encryption"
 msgstr "Şifrlaş"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk va terminal"
+
 msgid "File system"
 msgstr "Fayl tizimi"
 
 msgid "Files"
 msgstr "Fayllar"
 
+msgid "Filesystem"
+msgstr "Fayl tizimi"
+
+msgid "Folders and permissions"
+msgstr "Jildlar va ruxsatlar"
+
+msgid "Go back"
+msgstr "Orqaga qaytiş"
+
+msgid "Group"
+msgstr "Guruh"
+
 msgid "Help"
 msgstr "Yordam"
 
+msgid "Hidden"
+msgstr "yarişirilgan"
+
 msgid "Hide"
 msgstr "Yaşiriş"
+
+msgid "Home"
+msgstr "Uy"
 
 msgid "Home folder"
 msgstr "Uy jildi"
@@ -71,11 +143,23 @@ msgstr "Uy jildi"
 msgid "Information"
 msgstr "Malumot"
 
+msgid "Installation and partitioning"
+msgstr "Oʻrnatish va diskni boʻlish"
+
 msgid "Kernel"
 msgstr "Kernel"
 
+msgid "Language"
+msgstr "Til"
+
 msgid "Language name"
 msgstr "Oʻzbekcha"
+
+msgid "Lock"
+msgstr "Qulflash"
+
+msgid "Memory"
+msgstr "Xotira"
 
 msgid "Mount"
 msgstr "Ulaş"
@@ -83,11 +167,23 @@ msgstr "Ulaş"
 msgid "Move"
 msgstr "Koʻchirish"
 
+msgid "Moving"
+msgstr "Köçirilmoqda"
+
+msgid "Name"
+msgstr "Nomi"
+
 msgid "Network"
 msgstr "Tarmoq"
 
+msgid "New"
+msgstr "Yangi"
+
 msgid "New folder"
 msgstr "Yangi jild"
+
+msgid "Normal"
+msgstr "Oddiy"
 
 msgid "Off"
 msgstr "Oʻchirilgan"
@@ -95,11 +191,23 @@ msgstr "Oʻchirilgan"
 msgid "Open"
 msgstr "Oçiş"
 
+msgid "Other"
+msgstr "Boşqa"
+
 msgid "Owner"
 msgstr "Egasi"
 
+msgid "Ownership"
+msgstr "Egalik"
+
+msgid "Password"
+msgstr "Parol"
+
 msgid "Paste"
 msgstr "Qöyiş"
+
+msgid "Pause"
+msgstr "vaqtinça töxtatiş"
 
 msgid "Permissions"
 msgstr "Ruxsatlar"
@@ -125,6 +233,15 @@ msgstr "Tuzatish"
 msgid "Reset"
 msgstr "Tiklaş"
 
+msgid "Restart"
+msgstr "Qayta ishga tushirish"
+
+msgid "Resume"
+msgstr "Davom ettiriş"
+
+msgid "Retry"
+msgstr "Qayta uriniş"
+
 msgid "Save"
 msgstr "Saqlash"
 
@@ -134,6 +251,9 @@ msgstr "Qidiriş"
 msgid "Select"
 msgstr "Tanlang"
 
+msgid "Select all"
+msgstr "Hammasini tanlash"
+
 msgid "Settings"
 msgstr "Moslamalar"
 
@@ -142,6 +262,12 @@ msgstr "Ölçami"
 
 msgid "Sorting"
 msgstr "Saralaş"
+
+msgid "Source"
+msgstr "Manba"
+
+msgid "Status"
+msgstr "Holat"
 
 msgid "Stop"
 msgstr "Töxtatiş"
@@ -155,11 +281,23 @@ msgstr "Tizim holati"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB va holat nusxalari"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi va SSH"
+
 msgid "Unknown"
 msgstr "Nomaʼlum"
+
+msgid "Unlock"
+msgstr "Qulfni ochish"
 
 msgid "Unmount"
 msgstr "Uziş"
 
 msgid "Warning"
 msgstr "Ogohlantiriş"
+
+msgid "‹  Back"
+msgstr "‹  Orqaga"

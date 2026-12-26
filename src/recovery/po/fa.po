@@ -2,35 +2,359 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid " GB free"
+msgstr " گیگابایت آزاد"
+
+msgid "+ New folder"
+msgstr "+ پوشهٔ جدید"
+
+msgid "About"
+msgstr "درباره‌"
+
+msgid "Actions"
+msgstr "کنشها"
+
+msgid "Add"
+msgstr "افزودن"
+
+msgid "Administrator authentication"
+msgstr "احراز هویت مدیر"
+
+msgid "Advanced"
+msgstr "پیشرفته"
+
+msgid "All"
+msgstr "همه"
+
+msgid "Authentication failed"
+msgstr "احراز هویت ناموفق بود"
+
 msgid "Back"
 msgstr "پس‌سو‌"
 
 msgid "Backup"
 msgstr "پشتیبان‌گیری"
 
+msgid "Battery, thermals and storage"
+msgstr "باتری، دما و فضای ذخیره‌سازی"
+
+msgid "Boot"
+msgstr "راه‌اندازی"
+
+msgid "Boot and error logs"
+msgstr "گزارش‌های راه‌اندازی و خطا"
+
+msgid "Boot and slots"
+msgstr "راه‌اندازی و شیارها"
+
+msgid "Boot logs"
+msgstr "گزارش‌های راه‌اندازی"
+
 msgid "Cancel"
 msgstr "لغو"
+
+msgid "Close"
+msgstr "بستن"
+
+msgid "Columns"
+msgstr "‌ستون‌ها"
+
+msgid "Connect"
+msgstr "اتصال"
+
+msgid "Connecting"
+msgstr "اتصال"
+
+msgid "Connecting…"
+msgstr "اتصال…"
 
 msgid "Connections"
 msgstr "اتصال‌ها"
 
+msgid "Continue"
+msgstr "ادامه‌"
+
+msgid "Copy"
+msgstr "رونوشت"
+
+msgid "Copy files to USB"
+msgstr "رونوشت پرونده‌ها در یواس‌بی"
+
+msgid "Copy here"
+msgstr "رونوشت به این‌جا"
+
+msgid "Copying"
+msgstr "رونوشت"
+
+msgid "Create"
+msgstr "ایجاد"
+
+msgid "Create…"
+msgstr "ایجاد…"
+
+msgid "Cut"
+msgstr "برش"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Desktop"
+msgstr "رومیزی"
+
+msgid "Details"
+msgstr "جزئیات"
+
+msgid "Device"
+msgstr "دستگاه"
+
+msgid "Devices"
+msgstr "دستگاهها"
+
 msgid "Diagnostics"
 msgstr "عیب‌یابی"
+
+msgid "Disabled"
+msgstr "غیرفعال"
+
+msgid "Display and appearance"
+msgstr "نمایشگر و ظاهر"
+
+msgid "Display, security and input"
+msgstr "نمایشگر، امنیت و ورودی"
+
+msgid "Done"
+msgstr "انجام شد"
+
+msgid "Edit"
+msgstr "ویرایش‌"
+
+msgid "Encryption"
+msgstr "رمزنگاری"
+
+msgid "Fedora, disk and terminal"
+msgstr "فدورا، دیسک و پایانه"
+
+msgid "File system"
+msgstr "سیستم پرونده"
 
 msgid "Files"
 msgstr "پرونده‌ها"
 
+msgid "Filesystem"
+msgstr "سیستم پرونده"
+
+msgid "Folders and permissions"
+msgstr "پوشه‌ها و مجوزها"
+
+msgid "Full backup"
+msgstr "پشتیبان کامل"
+
+msgid "Go back"
+msgstr "پس برو"
+
+msgid "Group"
+msgstr "گروه"
+
+msgid "Help"
+msgstr "کمک‌"
+
+msgid "Hidden"
+msgstr "مخفی"
+
+msgid "Hide"
+msgstr "نهفتن"
+
+msgid "Hide keyboard"
+msgstr "پنهان کردن صفحه‌کلید"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "Home folder"
+msgstr "پوشهٔ خانه"
+
+msgid "Information"
+msgstr "اطلاعات"
+
+msgid "Installation and partitioning"
+msgstr "نصب و پارتیشن‌بندی"
+
+msgid "Installed"
+msgstr "نصب‌شده"
+
+msgid "Interface language"
+msgstr "زبان رابط"
+
+msgid "Kernel"
+msgstr "هسته"
+
+msgid "Keyboard layout"
+msgstr "چیدمان صفحه‌کلید"
+
+msgid "Language"
+msgstr "زبان"
+
+msgid "Language and input"
+msgstr "زبان و ورودی"
+
 msgid "Language name"
 msgstr "فارسی"
+
+msgid "Local "
+msgstr "محلی "
+
+msgid "Lock"
+msgstr "قفل کردن"
+
+msgid "Mode"
+msgstr "حالت"
+
+msgid "Mount"
+msgstr "سوار کردن"
+
+msgid "Move"
+msgstr "حرکت‌"
+
+msgid "Moving"
+msgstr "انتقال"
+
+msgid "Name"
+msgstr "نام"
+
+msgid "Network"
+msgstr "شبکه"
+
+msgid "New"
+msgstr "جدید‌"
+
+msgid "New folder"
+msgstr "پوشهٔ جدید"
+
+msgid "Normal"
+msgstr "عادی"
+
+msgid "Off"
+msgstr "خاموش‌"
+
+msgid "Offline"
+msgstr "نابرخط"
+
+msgid "Open"
+msgstr "باز کردن‌"
+
+msgid "Other"
+msgstr "دیگر"
+
+msgid "Owner"
+msgstr "مالک"
+
+msgid "Ownership"
+msgstr "مالکیت"
+
+msgid "Password"
+msgstr "گذرواژه"
+
+msgid "Password required"
+msgstr "گذرواژه لازم است"
+
+msgid "Paste"
+msgstr "جایگذاری"
+
+msgid "Pause"
+msgstr "مکث"
+
+msgid "Performance"
+msgstr "کارایی"
+
+msgid "Permissions"
+msgstr "مجوزها"
+
+msgid "Power button · Turn off display"
+msgstr "دکمهٔ روشن و خاموش · خاموش کردن نمایشگر"
+
+msgid "Preview"
+msgstr "پیش‌نمایش‌"
+
+msgid "Properties"
+msgstr "ویژگیها"
+
+msgid "Refresh"
+msgstr "بازآوری"
+
+msgid "Release to unlock"
+msgstr "برای باز کردن قفل رها کنید"
+
+msgid "Remove"
+msgstr "حذف"
+
+msgid "Rename"
+msgstr "تغییر نام‌"
 
 msgid "Repair"
 msgstr "تعمیر"
 
+msgid "Reset"
+msgstr "بازنشانی"
+
 msgid "Restart"
 msgstr "بازآغازی"
 
+msgid "Restart now?"
+msgstr "اکنون راه‌اندازی دوباره شود؟"
+
+msgid "Resume"
+msgstr "از سرگرفتن‌"
+
+msgid "Retry"
+msgstr "تلاش دوباره"
+
+msgid "Save"
+msgstr "ذخیره"
+
+msgid "Search"
+msgstr "جستجو"
+
+msgid "Security and privacy"
+msgstr "امنیت و حریم خصوصی"
+
+msgid "Select"
+msgstr "انتخاب"
+
+msgid "Select all"
+msgstr "برگزیدن همه‌"
+
 msgid "Settings"
 msgstr "تنظیمات‌"
+
+msgid "Since install "
+msgstr "از زمان نصب "
+
+msgid "Size"
+msgstr "اندازه"
+
+msgid "Slot"
+msgstr "شیار"
+
+msgid "Slot "
+msgstr "شیار "
+
+msgid "Sorting"
+msgstr "مرتب کردن"
+
+msgid "Source"
+msgstr "مبدأ"
+
+msgid "Status"
+msgstr "وضعیت"
+
+msgid "Stop"
+msgstr "ایست"
+
+msgid "Storage —"
+msgstr "ذخیره‌سازی —"
+
+msgid "Swipe up to unlock"
+msgstr "برای باز کردن قفل به بالا بکشید"
 
 msgid "System and disk"
 msgstr "سیستم و دیسک"
@@ -38,5 +362,35 @@ msgstr "سیستم و دیسک"
 msgid "System health"
 msgstr "سلامت سیستم"
 
+msgid "System repair"
+msgstr "تعمیر سامانه"
+
 msgid "Terminal"
 msgstr "پایانه"
+
+msgid "USB and snapshots"
+msgstr "یواس‌بی و تصویرهای لحظه‌ای"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "یواس‌بی، وای‌فای و SSH"
+
+msgid "Unknown"
+msgstr "ناشناخته"
+
+msgid "Unlock"
+msgstr "باز کردن قفل"
+
+msgid "Unmount"
+msgstr "پیاده کردن"
+
+msgid "Update"
+msgstr "به‌روزرسانی"
+
+msgid "View logs"
+msgstr "نمایش گزارش‌ها"
+
+msgid "Warning"
+msgstr "هشدار"
+
+msgid "‹  Back"
+msgstr "‹  پس‌سو‌"

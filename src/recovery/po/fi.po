@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Yhdistetty"
+
+msgid "+ Folder"
+msgstr "+ Kansio"
+
+msgid "+ New folder"
+msgstr "+ Uusi kansio"
+
 msgid "About"
 msgstr "Tietoa"
 
@@ -14,11 +23,23 @@ msgstr "Lisää"
 msgid "Advanced"
 msgstr "Lisäasetukset"
 
+msgid "Alignment"
+msgstr "Tasaus"
+
+msgid "All"
+msgstr "Kaikki"
+
 msgid "Archives"
 msgstr "Arkistot"
 
 msgid "Authentication"
 msgstr "Todennus"
+
+msgid "Auto"
+msgstr "Automaattinen"
+
+msgid "Available"
+msgstr "Saatavilla"
 
 msgid "Back"
 msgstr "Takaisin"
@@ -29,14 +50,56 @@ msgstr "Varmuuskopiointi"
 msgid "Battery"
 msgstr "Akku"
 
+msgid "Battery health"
+msgstr "Akun terveys"
+
+msgid "Battery, thermals and storage"
+msgstr "Akku, lämpötilat ja tallennustila"
+
+msgid "Blocked"
+msgstr "Estetty"
+
+msgid "Boot"
+msgstr "käynnistys"
+
+msgid "Boot and error logs"
+msgstr "Käynnistys- ja virhelokit"
+
 msgid "Brightness"
 msgstr "Kirkkaus"
+
+msgid "Browse files"
+msgstr "Selaa tiedostoja"
+
+msgid "Cache"
+msgstr "Välimuisti"
 
 msgid "Cancel"
 msgstr "Peru"
 
+msgid "Capacity"
+msgstr "Kapasiteetti"
+
+msgid "Cleanup"
+msgstr "Siivous"
+
+msgid "Clear history"
+msgstr "Tyhjennä historia"
+
 msgid "Close"
 msgstr "Sulje"
+
+msgid "Close terminal"
+msgstr "Sulje pääte"
+
+msgid "Columns"
+msgstr "Sarakkeet"
+
+msgid "Compare"
+msgstr "Vertaa"
+
+msgid "Completed"
+msgstr "Valmiit"
 
 msgid "Confirm"
 msgstr "Vahvista"
@@ -47,6 +110,18 @@ msgstr "Yhdistä"
 msgid "Connected"
 msgstr "Yhdistetty"
 
+msgid "Connecting"
+msgstr "Yhdistetään"
+
+msgid "Connecting…"
+msgstr "Yhdistetään…"
+
+msgid "Connection details"
+msgstr "Yhteyden tiedot"
+
+msgid "Connection failed"
+msgstr "Yhteydenotto epäonnistui"
+
 msgid "Connections"
 msgstr "Yhteydet"
 
@@ -56,17 +131,53 @@ msgstr "Jatka"
 msgid "Copy"
 msgstr "Kopioi"
 
+msgid "Copy here"
+msgstr "Kopioi tähän"
+
+msgid "Copying"
+msgstr "Kopioidaan"
+
 msgid "Create"
 msgstr "Luo"
 
+msgid "Create folder"
+msgstr "Luo kansio"
+
+msgid "Create…"
+msgstr "Luo…"
+
+msgid "Critical"
+msgstr "Kriittinen"
+
+msgid "Cut"
+msgstr "Leikkaa"
+
+msgid "Dark"
+msgstr "Tumma"
+
 msgid "Delete"
 msgstr "Poista"
+
+msgid "Delete files"
+msgstr "Poista tiedostot"
+
+msgid "Deny"
+msgstr "Kiellä"
+
+msgid "Desktop"
+msgstr "Työpöytä"
 
 msgid "Details"
 msgstr "Yksityiskohdat"
 
 msgid "Device"
 msgstr "Laite"
+
+msgid "Device status"
+msgstr "Laitteen tila"
+
+msgid "Devices"
+msgstr "Laitteet"
 
 msgid "Diagnostics"
 msgstr "Diagnostiikka"
@@ -77,11 +188,26 @@ msgstr "Ei käytössä"
 msgid "Disconnect"
 msgstr "Katkaise yhteys"
 
+msgid "Disconnected"
+msgstr "Ei yhteyttä"
+
 msgid "Disk"
 msgstr "Levy"
 
+msgid "Display"
+msgstr "Näyttö"
+
+msgid "Display, security and input"
+msgstr "Näyttö, tietoturva ja syöttö"
+
 msgid "Done"
 msgstr "Valmis"
+
+msgid "Download"
+msgstr "Lataus"
+
+msgid "Downloading"
+msgstr "Ladataan"
 
 msgid "Edit"
 msgstr "Muokkaa"
@@ -92,8 +218,23 @@ msgstr "Käytössä"
 msgid "Encryption"
 msgstr "Salaus"
 
+msgid "Errors"
+msgstr "Virheet"
+
+msgid "Expired"
+msgstr "Vanhentunut"
+
+msgid "Export"
+msgstr "Vie"
+
 msgid "Extract"
 msgstr "Pura"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, levy ja pääte"
+
+msgid "File name"
+msgstr "Tiedostonimi"
 
 msgid "File system"
 msgstr "Tiedostojärjestelmä"
@@ -101,11 +242,44 @@ msgstr "Tiedostojärjestelmä"
 msgid "Files"
 msgstr "Tiedostot"
 
+msgid "Filesystem"
+msgstr "Tiedostojärjestelmä"
+
+msgid "Filters"
+msgstr "Suodattimet"
+
 msgid "Folder"
 msgstr "Kansio"
 
+msgid "Folders and permissions"
+msgstr "Kansiot ja oikeudet"
+
+msgid "Forget"
+msgstr "Unohda"
+
+msgid "Gateway"
+msgstr "Yhdyskäytävä"
+
+msgid "Go back"
+msgstr "Siirry taaksepäin"
+
+msgid "Good"
+msgstr "hyvä"
+
+msgid "Graphics"
+msgstr "Grafiikka"
+
+msgid "Grid"
+msgstr "Ruudukko"
+
+msgid "Group"
+msgstr "Ryhmä"
+
 msgid "Help"
 msgstr "Ohje"
+
+msgid "Hidden"
+msgstr "piilotettu"
 
 msgid "Hide"
 msgstr "Piilota"
@@ -113,14 +287,29 @@ msgstr "Piilota"
 msgid "History"
 msgstr "Historia"
 
+msgid "Home"
+msgstr "Koti"
+
 msgid "Home folder"
 msgstr "Kotikansio"
+
+msgid "Idle"
+msgstr "Jouten"
 
 msgid "Information"
 msgstr "Tietoa"
 
+msgid "Installation and partitioning"
+msgstr "Asennus ja osiointi"
+
+msgid "Installed"
+msgstr "Asennetut"
+
 msgid "Kernel"
 msgstr "Ydin"
+
+msgid "Keyboard"
+msgstr "Näppäimistö"
 
 msgid "Language"
 msgstr "Kieli"
@@ -128,8 +317,20 @@ msgstr "Kieli"
 msgid "Language name"
 msgstr "Suomi"
 
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "List"
+msgstr "Luettelo"
+
 msgid "Lock"
 msgstr "Lukitse"
+
+msgid "Memory"
+msgstr "Muisti"
+
+msgid "Mode"
+msgstr "Tila"
 
 msgid "Mount"
 msgstr "Liitä"
@@ -140,14 +341,32 @@ msgstr "Hiiri"
 msgid "Move"
 msgstr "Siirrä"
 
+msgid "Moving"
+msgstr "Siirretään"
+
+msgid "Name"
+msgstr "Nimi"
+
 msgid "Network"
 msgstr "Verkko"
+
+msgid "New"
+msgstr "Uusi"
 
 msgid "New folder"
 msgstr "Uusi kansio"
 
 msgid "Next"
 msgstr "Seuraava"
+
+msgid "No battery"
+msgstr "Ei akkua"
+
+msgid "No matches"
+msgstr "Ei osumia"
+
+msgid "Normal"
+msgstr "Tavallinen"
 
 msgid "OK"
 msgstr "OK"
@@ -161,17 +380,41 @@ msgstr "Ei verkossa"
 msgid "On"
 msgstr "Käytössä"
 
+msgid "On-screen keyboard"
+msgstr "Näyttönäppäimistö"
+
 msgid "Open"
 msgstr "Avaa"
 
+msgid "Open folder"
+msgstr "Avaa kansio"
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Overview"
+msgstr "Yleiskuva"
+
 msgid "Owner"
 msgstr "Omistaja"
+
+msgid "Ownership"
+msgstr "Omistajuus"
 
 msgid "Password"
 msgstr "Salasana"
 
 msgid "Paste"
 msgstr "Liitä"
+
+msgid "Pause"
+msgstr "Tauko"
+
+msgid "Pending"
+msgstr "Jonossa"
+
+msgid "Performance"
+msgstr "Suorituskykyinen"
 
 msgid "Permissions"
 msgstr "Oikeudet"
@@ -185,11 +428,23 @@ msgstr "Edellinen"
 msgid "Privacy"
 msgstr "Yksityisyys"
 
+msgid "Processor"
+msgstr "Suoritin"
+
 msgid "Properties"
 msgstr "Ominaisuudet"
 
+msgid "Queue"
+msgstr "Jono"
+
+msgid "Read only"
+msgstr "Vain luku"
+
 msgid "Refresh"
 msgstr "Virkistä"
+
+msgid "Reject"
+msgstr "Hylkää"
 
 msgid "Remove"
 msgstr "Poista"
@@ -200,6 +455,9 @@ msgstr "Muuta nimeä"
 msgid "Repair"
 msgstr "Korjaus"
 
+msgid "Repair system"
+msgstr "Korjaa järjestelmä"
+
 msgid "Reset"
 msgstr "Palauta"
 
@@ -209,14 +467,38 @@ msgstr "Käynnistä uudelleen"
 msgid "Restore"
 msgstr "Palauta"
 
+msgid "Resume"
+msgstr "Jatka"
+
+msgid "Retry"
+msgstr "Yritä uudelleen"
+
+msgid "Rotation"
+msgstr "Kierto"
+
 msgid "Save"
 msgstr "Tallenna"
+
+msgid "Saved networks"
+msgstr "Tallennetut verkot"
+
+msgid "Scanning"
+msgstr "Etsitään"
+
+msgid "Scanning…"
+msgstr "Etsitään…"
+
+msgid "Screenshot"
+msgstr "Kuvakaappaus"
 
 msgid "Search"
 msgstr "Etsi"
 
 msgid "Select"
 msgstr "Valitse"
+
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 msgid "Session"
 msgstr "Istunto"
@@ -233,8 +515,14 @@ msgstr "Koko"
 msgid "Sorting"
 msgstr "Lajittelu"
 
+msgid "Source"
+msgstr "Lähde"
+
 msgid "Start"
 msgstr "Käynnistä"
+
+msgid "Starting"
+msgstr "Käynnistetään"
 
 msgid "Status"
 msgstr "Tila"
@@ -242,14 +530,44 @@ msgstr "Tila"
 msgid "Stop"
 msgstr "Pysäytä"
 
+msgid "Stopping"
+msgstr "Pysähtyy"
+
+msgid "Summary"
+msgstr "Yhteenveto"
+
+msgid "Suspended"
+msgstr "Keskeytetty"
+
 msgid "System and disk"
 msgstr "Järjestelmä ja levy"
 
 msgid "System health"
 msgstr "Järjestelmän tila"
 
+msgid "Task"
+msgstr "Tehtävä"
+
+msgid "Temperature"
+msgstr "Lämpötila"
+
 msgid "Terminal"
 msgstr "Pääte"
+
+msgid "Total"
+msgstr "yhteensä"
+
+msgid "USB and snapshots"
+msgstr "USB ja tilannevedokset"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ja SSH"
+
+msgid "Unallocated"
+msgstr "varaamaton"
+
+msgid "Unavailable"
+msgstr "Ei käytettävissä"
 
 msgid "Unknown"
 msgstr "Tuntematon"
@@ -263,5 +581,23 @@ msgstr "Irrota"
 msgid "Update"
 msgstr "Päivitä"
 
+msgid "Updating"
+msgstr "Päivitetään"
+
+msgid "Uptime"
+msgstr "Käynnissäoloaika"
+
+msgid "View log"
+msgstr "Näytä loki"
+
+msgid "View logs"
+msgstr "Näytä loki"
+
 msgid "Warning"
 msgstr "Varoitus"
+
+msgid "Wi-Fi password"
+msgstr "Langattoman verkon salasana"
+
+msgid "‹  Back"
+msgstr "‹  Takaisin"

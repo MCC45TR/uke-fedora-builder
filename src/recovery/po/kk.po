@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: kk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Жаңа қапшық"
+
 msgid "Actions"
 msgstr "Әрекеттер"
 
@@ -10,6 +13,12 @@ msgstr "Қосу"
 
 msgid "Advanced"
 msgstr "Қосымша"
+
+msgid "All"
+msgstr "Барлығын"
+
+msgid "Available"
+msgstr "Қолжетімді"
 
 msgid "Back"
 msgstr "Шегіну"
@@ -20,11 +29,35 @@ msgstr "Сақтық көшірме"
 msgid "Battery"
 msgstr "Батарея"
 
+msgid "Battery, thermals and storage"
+msgstr "Батарея, температура және қойма"
+
+msgid "Blocked"
+msgstr "Блокталған"
+
+msgid "Boot"
+msgstr "Жүктеу"
+
+msgid "Boot and error logs"
+msgstr "Жүктелу және қате журналдары"
+
 msgid "Cancel"
 msgstr "Қайту"
 
+msgid "Capacity"
+msgstr "Сыйымдылғы"
+
 msgid "Close"
 msgstr "Жабу"
+
+msgid "Columns"
+msgstr "Бағандар"
+
+msgid "Connecting"
+msgstr "Байланысты құру"
+
+msgid "Connecting…"
+msgstr "Байланысты құру…"
 
 msgid "Connections"
 msgstr "Қосылымдар"
@@ -35,8 +68,23 @@ msgstr "Жалғастыру"
 msgid "Copy"
 msgstr "Көшіріп алу"
 
+msgid "Copy here"
+msgstr "Осында көшірмелеу"
+
+msgid "Copying"
+msgstr "Көшірмелеу"
+
+msgid "Create folder"
+msgstr "Қапшықты құру"
+
+msgid "Cut"
+msgstr "Қиып алу"
+
 msgid "Delete"
 msgstr "Өшіру"
+
+msgid "Desktop"
+msgstr "Үстел"
 
 msgid "Details"
 msgstr "Егжей-тегжейлері"
@@ -44,20 +92,44 @@ msgstr "Егжей-тегжейлері"
 msgid "Device"
 msgstr "Құрылғы"
 
+msgid "Devices"
+msgstr "Құрлығылар"
+
 msgid "Diagnostics"
 msgstr "Диагностика"
 
 msgid "Disabled"
 msgstr "Бұғатталған"
 
+msgid "Display, security and input"
+msgstr "Экран, қауіпсіздік және енгізу"
+
+msgid "Done"
+msgstr "Дайын"
+
+msgid "Downloading"
+msgstr "Жүктеп алу"
+
 msgid "Edit"
 msgstr "Өңдеу"
+
+msgid "Enabled"
+msgstr "Іске қосылған"
 
 msgid "Encryption"
 msgstr "Шифрлауы"
 
+msgid "Expired"
+msgstr "Ескірген"
+
 msgid "Extract"
 msgstr "Тарқату"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск және терминал"
+
+msgid "File name"
+msgstr "Файл атауы"
 
 msgid "File system"
 msgstr "Файл жүйесі"
@@ -65,8 +137,32 @@ msgstr "Файл жүйесі"
 msgid "Files"
 msgstr "Файлдар"
 
+msgid "Filesystem"
+msgstr "Файл жүйесі"
+
+msgid "Filters"
+msgstr "Сүзгілер"
+
+msgid "Folders and permissions"
+msgstr "Бумалар мен рұқсаттар"
+
+msgid "Go back"
+msgstr "Артқа қарай"
+
+msgid "Good"
+msgstr "Жақсы"
+
+msgid "Group"
+msgstr "Тобы"
+
 msgid "Help"
 msgstr "Анықтама"
+
+msgid "History"
+msgstr "Журналы"
+
+msgid "Home"
+msgstr "Басына"
 
 msgid "Home folder"
 msgstr "Мекен қапшығы"
@@ -74,8 +170,20 @@ msgstr "Мекен қапшығы"
 msgid "Information"
 msgstr "Мәліметі"
 
+msgid "Installation and partitioning"
+msgstr "Орнату және дискіні бөлу"
+
+msgid "Installed"
+msgstr "Орнатылған"
+
 msgid "Kernel"
 msgstr "Өзегі"
+
+msgid "Keyboard"
+msgstr "Пернетақта"
+
+msgid "Language"
+msgstr "Тіл"
 
 msgid "Language name"
 msgstr "Қазақша"
@@ -83,14 +191,29 @@ msgstr "Қазақша"
 msgid "Lock"
 msgstr "Бұғаттау"
 
+msgid "Memory"
+msgstr "Жадының"
+
+msgid "Mode"
+msgstr "Рұқсаттары"
+
 msgid "Mouse"
 msgstr "Тышқан"
 
 msgid "Move"
 msgstr "Жылжыту"
 
+msgid "Moving"
+msgstr "Жылжыту"
+
+msgid "Name"
+msgstr "Атауы"
+
 msgid "Network"
 msgstr "Желі"
+
+msgid "New"
+msgstr "Жаңа"
 
 msgid "New folder"
 msgstr "Жаңа қапшық"
@@ -98,17 +221,35 @@ msgstr "Жаңа қапшық"
 msgid "Next"
 msgstr "Келесі"
 
+msgid "Normal"
+msgstr "Кәдімгі"
+
 msgid "Off"
 msgstr "Жоқ"
 
 msgid "Open"
 msgstr "Ашу"
 
+msgid "Other"
+msgstr "Басқа"
+
 msgid "Owner"
 msgstr "Иесі"
 
+msgid "Ownership"
+msgstr "Иелігі"
+
+msgid "Password"
+msgstr "Құпиясөз"
+
 msgid "Paste"
 msgstr "Орналастыру"
+
+msgid "Pause"
+msgstr "Аялдау"
+
+msgid "Performance"
+msgstr "Жылдамдығы"
 
 msgid "Permissions"
 msgstr "Рұқсаттар"
@@ -118,6 +259,9 @@ msgstr "Қарау"
 
 msgid "Previous"
 msgstr "Алдыңғы"
+
+msgid "Processor"
+msgstr "Процессоры"
 
 msgid "Properties"
 msgstr "Қасиеттері"
@@ -134,11 +278,23 @@ msgstr "Қайта атау"
 msgid "Repair"
 msgstr "Жөндеу"
 
+msgid "Repair system"
+msgstr "Жүйені жөндеу"
+
 msgid "Reset"
 msgstr "Ысыру"
 
 msgid "Restart"
 msgstr "Қайта бастау"
+
+msgid "Restore"
+msgstr "Қалпына қайтару"
+
+msgid "Resume"
+msgstr "Істей беру"
+
+msgid "Retry"
+msgstr "Қайталап көру"
 
 msgid "Save"
 msgstr "Сақтау"
@@ -149,6 +305,9 @@ msgstr "Іздеу"
 msgid "Select"
 msgstr "Таңдау"
 
+msgid "Select all"
+msgstr "Бүкілін таңдау"
+
 msgid "Settings"
 msgstr "Баптау"
 
@@ -158,8 +317,20 @@ msgstr "Өлшемі"
 msgid "Sorting"
 msgstr "Реттеу"
 
+msgid "Source"
+msgstr "Неден"
+
+msgid "Starting"
+msgstr "Іске қосылуда"
+
+msgid "Status"
+msgstr "Күйі"
+
 msgid "Stop"
 msgstr "Тоқтату"
+
+msgid "Summary"
+msgstr "Жиынтық"
 
 msgid "System and disk"
 msgstr "Жүйе және диск"
@@ -167,8 +338,20 @@ msgstr "Жүйе және диск"
 msgid "System health"
 msgstr "Жүйе күйі"
 
+msgid "Temperature"
+msgstr "Температура"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "USB and snapshots"
+msgstr "USB және күй көшірмелері"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi және SSH"
+
+msgid "Unavailable"
+msgstr "Қолжетімді емес"
 
 msgid "Unknown"
 msgstr "Беймәлім"
@@ -176,5 +359,11 @@ msgstr "Беймәлім"
 msgid "Unlock"
 msgstr "Бұғатын шешу"
 
+msgid "Updating"
+msgstr "Жаңарту"
+
 msgid "Warning"
 msgstr "Ескерту"
+
+msgid "‹  Back"
+msgstr "‹  Шегіну"

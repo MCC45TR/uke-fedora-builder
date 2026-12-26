@@ -10,18 +10,20 @@ with these sources, run these commands from the recovery source directory.
 printf '%s\n' po/*.po | sed 's|^po/||;s/\.po$//' | LC_ALL=C sort
 ```
 
-The original Turkish UI remains available throughout Recovery. All catalogs
-supply a native language name and the eight main tile titles. Other languages
-have partial navigation, settings and file labels. Missing messages use
-English. The interface follows Fedora LANG at startup when available.
+Every catalog supplies a native language name, the eight Home tile titles
+and descriptions, and ten common navigation and sign-in labels. Coverage
+varies for other screens. Missing messages use English. The Turkish UI
+retains its original in-source text. The interface follows Fedora LANG at startup when available.
 The language button on Home changes the session language. Settings offers
 the same picker and saves the choice under the normal authorization rules.
 The keyboard layout has its own setting.
 
 Grafit draws complete shaped labels for scripts outside the boot font.
-These include the Arabic, Indic and East Asian labels. This coverage applies
-to the catalog phrases. It does not add general text shaping, a mirrored
-layout or additional input methods.
+Arabic, Persian, Hebrew and Uyghur use right-to-left paragraphs even when
+a label starts with an acronym. Slot letters and numeric values stay in
+left-to-right order next to the shaped phrase. General text shaping for
+arbitrary filenames, terminal output and other free text is outside the
+catalog renderer.
 
 ## Maintaining translations
 
@@ -36,6 +38,8 @@ export LC_ALL=C
 g++ -std=c++20 -Wall -Wextra -Werror po/pack.cpp -o /tmp/uke-pack-catalogs \
     $(pkg-config --cflags --libs pangocairo zlib)
 /tmp/uke-pack-catalogs po/*.po
+g++ -std=c++20 -Wall -Wextra -Werror po/check.cpp -o /tmp/uke-check-catalogs
+/tmp/uke-check-catalogs
 ```
 
 Keep the regenerated GNU MO files, labels.bin and i18n_data.hpp together.
@@ -49,8 +53,9 @@ and decodes each label mask.
 The language inventory and native language names follow the KDE Plasma and
 KDE Frameworks translation teams' locale metadata, including plasma-workspace
 6.8.4 and KF6 6.33.0. Common UI terms follow the corresponding language teams'
-terminology in Fedora's Plasma, KDE Frameworks, Dolphin, Konsole, Ark and KDE
-utilities catalogs. Recovery's Turkish translations come from Grafit.
+translations in Fedora's Plasma and KDE Frameworks catalogs, including
+KIO, Kirigami, KWin, Dolphin, Konsole, Ark, KDE Partition Manager, KDE
+Connect, Discover, Okular, Gwenview, Kate and other KDE utilities. Recovery's Turkish translations come from Grafit.
 Language variants share some translations. Community review of new entries
 is welcome. The shaped labels are text rendered with Pango and the installed
 Noto fonts.

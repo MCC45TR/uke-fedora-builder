@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: xh\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Actions"
+msgstr "Iintshukumo"
+
 msgid "Add"
 msgstr "Yongeza"
 
@@ -10,6 +13,18 @@ msgstr "Umva"
 
 msgid "Backup"
 msgstr "Ugcino"
+
+msgid "Battery, thermals and storage"
+msgstr "Ibhetri, ubushushu nogcino"
+
+msgid "Boot"
+msgstr "Qalisa"
+
+msgid "Boot and error logs"
+msgstr "Iilog zokuqalisa neempazamo"
+
+msgid "Cancel"
+msgstr "Rhoxisa"
 
 msgid "Close"
 msgstr "Vala"
@@ -23,6 +38,9 @@ msgstr "Qhubekeka"
 msgid "Copy"
 msgstr "Khuphela"
 
+msgid "Cut"
+msgstr "Sika"
+
 msgid "Delete"
 msgstr "Cima"
 
@@ -32,32 +50,74 @@ msgstr "Iinkcukacha"
 msgid "Device"
 msgstr "Icebo"
 
+msgid "Devices"
+msgstr "Amacebo"
+
 msgid "Diagnostics"
 msgstr "Uxilongo"
+
+msgid "Display, security and input"
+msgstr "Isikrini, ukhuseleko negalelo"
+
+msgid "Done"
+msgstr "Kugqityiwe"
 
 msgid "Edit"
 msgstr "Hlela"
 
+msgid "Fedora, disk and terminal"
+msgstr "I-Fedora, idiski netheminali"
+
 msgid "Files"
 msgstr "Iifayile"
+
+msgid "Folders and permissions"
+msgstr "Iifolda neemvume"
+
+msgid "Group"
+msgstr "Iqela"
 
 msgid "Help"
 msgstr "Uncedo"
 
+msgid "Installation and partitioning"
+msgstr "Ufakelo nokwahlula idiski"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Language"
+msgstr "Ulwimi"
 
 msgid "Language name"
 msgstr "isixhosa"
 
+msgid "Lock"
+msgstr "Tshixa"
+
+msgid "Memory"
+msgstr "Inkumbulo"
+
 msgid "Move"
 msgstr "Shukuma"
+
+msgid "Name"
+msgstr "Igama"
+
+msgid "New"
+msgstr "Entsha"
 
 msgid "Open"
 msgstr "Vula"
 
 msgid "Owner"
 msgstr "Umniniyo"
+
+msgid "Ownership"
+msgstr "Ubunini"
+
+msgid "Password"
+msgstr "Igama lokugqitha"
 
 msgid "Paste"
 msgstr "Cola"
@@ -80,8 +140,20 @@ msgstr "Lungisa"
 msgid "Reset"
 msgstr "Cwangcisa kwakhona"
 
+msgid "Restart"
+msgstr "Qalisa kwakhona"
+
+msgid "Resume"
+msgstr "Phindisela"
+
+msgid "Retry"
+msgstr "Zama kwakhona"
+
 msgid "Save"
 msgstr "Gcina"
+
+msgid "Select all"
+msgstr "Khetha Konke"
 
 msgid "Settings"
 msgstr "Izicwangciso"
@@ -98,5 +170,20 @@ msgstr "Inkqubo nediski"
 msgid "System health"
 msgstr "Imeko yenkqubo"
 
+msgid "Terminal"
+msgstr "Itheminali"
+
+msgid "USB and snapshots"
+msgstr "I-USB neekopi zemeko"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "I-USB, i-Wi-Fi ne-SSH"
+
 msgid "Unknown"
 msgstr "Engaziwayo"
+
+msgid "Unlock"
+msgstr "Vula isitshixo"
+
+msgid "‹  Back"
+msgstr "‹  Umva"

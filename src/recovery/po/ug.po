@@ -2,47 +2,578 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ug\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   باغلاندى"
+
+msgid " GB free"
+msgstr " GB بوش"
+
+msgid "+ Folder"
+msgstr "+ قىسقۇچ"
+
+msgid "+ New folder"
+msgstr "+ يېڭى قىسقۇچ"
+
+msgid "About"
+msgstr "ھەققىدە"
+
+msgid "Actions"
+msgstr "مەشغۇلات"
+
+msgid "Add"
+msgstr "قوش"
+
+msgid "Administrator authentication"
+msgstr "باشقۇرغۇچى سالاھىيىتىنى دەلىللەش"
+
+msgid "Advanced"
+msgstr "ئالىي"
+
+msgid "Alignment"
+msgstr "توغرىلاش"
+
+msgid "All"
+msgstr "ھەممىسى"
+
+msgid "Archives"
+msgstr "ئارخىپلار"
+
+msgid "Authentication"
+msgstr "كىملىك دەلىللەش"
+
+msgid "Authentication failed"
+msgstr "سالاھىيەت دەلىللەش مەغلۇپ بولدى"
+
+msgid "Auto"
+msgstr "ئاپتوماتىك"
+
+msgid "Available"
+msgstr "ئىشلەتكىلى بولىدۇ"
+
 msgid "Back"
 msgstr "قايت"
 
 msgid "Backup"
 msgstr "زاپاسلاش"
 
+msgid "Battery"
+msgstr "توكدان"
+
+msgid "Battery health"
+msgstr "توكدان ساغلاملىق ئەھۋالى"
+
+msgid "Battery, thermals and storage"
+msgstr "توكدان، تېمپېراتۇرا ۋە ساقلاش بوشلۇقى"
+
+msgid "Blocked"
+msgstr "توسۇلدى"
+
+msgid "Boot"
+msgstr "قوزغىتىش رايونى"
+
+msgid "Boot and error logs"
+msgstr "قوزغىتىش ۋە خاتالىق خاتىرىلىرى"
+
+msgid "Boot and slots"
+msgstr "قوزغىتىش ۋە ئورۇنلار"
+
+msgid "Boot logs"
+msgstr "قوزغىتىش خاتىرىلىرى"
+
+msgid "Brightness"
+msgstr "يورۇقلۇق"
+
+msgid "Cache"
+msgstr "غەملەك"
+
 msgid "Cancel"
 msgstr "ۋاز كەچ"
+
+msgid "Capacity"
+msgstr "سىغىمى"
+
+msgid "Cleanup"
+msgstr "تازىلا"
+
+msgid "Clear history"
+msgstr "تارىخنى تازىلا"
+
+msgid "Close"
+msgstr "ياپ"
+
+msgid "Close terminal"
+msgstr "تېرمىنالنى ياپىدۇ"
+
+msgid "Columns"
+msgstr "ئىستونلار"
+
+msgid "Compare"
+msgstr "سېلىشتۇر"
+
+msgid "Completed"
+msgstr "تاماملاندى"
+
+msgid "Confirm"
+msgstr "جەزملە"
+
+msgid "Connect"
+msgstr "باغلان"
+
+msgid "Connected"
+msgstr "باغلاندى"
+
+msgid "Connecting"
+msgstr "باغلىنىۋاتىدۇ"
+
+msgid "Connecting…"
+msgstr "باغلىنىۋاتىدۇ…"
+
+msgid "Connection details"
+msgstr "باغلىنىش تەپسىلاتى"
+
+msgid "Connection failed"
+msgstr "باغلىنالمىدى"
 
 msgid "Connections"
 msgstr "ئۇلىنىشلار"
 
+msgid "Continue"
+msgstr "داۋاملاشتۇر"
+
+msgid "Copy"
+msgstr "كۆچۈر"
+
+msgid "Copy files to USB"
+msgstr "ھۆججەتلەرنى USB غا كۆچۈرۈش"
+
+msgid "Copy here"
+msgstr "بۇ جايغا كۆچۈر"
+
+msgid "Copying"
+msgstr "كۆچۈرۈۋاتىدۇ"
+
+msgid "Create"
+msgstr "ياسا"
+
+msgid "Create folder"
+msgstr "قىسقۇچ قۇر"
+
+msgid "Create…"
+msgstr "قۇر…"
+
+msgid "Critical"
+msgstr "ئاچقۇچلۇق"
+
+msgid "Cut"
+msgstr "كەس"
+
+msgid "Dark"
+msgstr "قاراڭغۇ"
+
+msgid "Delete"
+msgstr "ئۆچۈر"
+
+msgid "Deny"
+msgstr "رەت قىل"
+
+msgid "Desktop"
+msgstr "ئۈستەلئۈستى"
+
+msgid "Details"
+msgstr "تەپسىلاتى"
+
+msgid "Device"
+msgstr "ئۈسكۈنە"
+
+msgid "Device status"
+msgstr "ئۈسكۈنە ھالىتى"
+
+msgid "Devices"
+msgstr "ئۈسكۈنە"
+
 msgid "Diagnostics"
 msgstr "دىياگنوز"
+
+msgid "Disabled"
+msgstr "چەكلەنگەن"
+
+msgid "Disconnect"
+msgstr "ئۈز"
+
+msgid "Disconnected"
+msgstr "ئۈزۈلدى"
+
+msgid "Disk"
+msgstr "دىسكا"
+
+msgid "Display"
+msgstr "كۆرسەتكۈچ"
+
+msgid "Display and appearance"
+msgstr "ئېكران ۋە كۆرۈنۈش"
+
+msgid "Display, security and input"
+msgstr "ئېكران، بىخەتەرلىك ۋە كىرگۈزۈش"
 
 msgid "Done"
 msgstr "تامام"
 
+msgid "Download"
+msgstr "چۈشۈرۈش"
+
+msgid "Edit"
+msgstr "تەھرىر"
+
+msgid "Enabled"
+msgstr "قوزغىتىلغان"
+
+msgid "Encryption"
+msgstr "شىفىرلاش"
+
+msgid "Errors"
+msgstr "خاتالىق"
+
+msgid "Expired"
+msgstr "ۋاقتى ئوتكەن"
+
+msgid "Export"
+msgstr "چىقار"
+
+msgid "Extract"
+msgstr "ئايرىش"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora، دىسكا ۋە تېرمىنال"
+
+msgid "File name"
+msgstr "ھۆججەت ئىسمى"
+
+msgid "File system"
+msgstr "ھۆججەت سىستېمىسى"
+
 msgid "Files"
 msgstr "ھۆججەتلەر"
+
+msgid "Filesystem"
+msgstr "ھۆججەت سىستېمىسى"
+
+msgid "Filters"
+msgstr "سۈزگۈچ"
+
+msgid "Folder"
+msgstr "قىسقۇچ"
+
+msgid "Folders and permissions"
+msgstr "قىسقۇچ ۋە ئىجازەتلەر"
+
+msgid "Full backup"
+msgstr "تولۇق زاپاسلاش"
+
+msgid "Gateway"
+msgstr "تور ئۆتكىلى"
+
+msgid "Go back"
+msgstr "كەينىگە"
+
+msgid "Good"
+msgstr "ياخشى"
+
+msgid "Graphics"
+msgstr "گىرافىك"
+
+msgid "Grid"
+msgstr "شادا"
+
+msgid "Group"
+msgstr "گۇرۇپپا"
+
+msgid "Help"
+msgstr "ياردەم"
+
+msgid "Hidden"
+msgstr "يوشۇرۇن"
+
+msgid "Hide"
+msgstr "يوشۇر"
+
+msgid "Hide keyboard"
+msgstr "ھەرپتاختىنى يوشۇرۇش"
+
+msgid "History"
+msgstr "تارىخ"
+
+msgid "Home"
+msgstr "باش بەت"
+
+msgid "Home folder"
+msgstr "باش قىسقۇچ"
+
+msgid "Idle"
+msgstr "بىكار"
+
+msgid "Information"
+msgstr "ئۇچۇر"
+
+msgid "Installation and partitioning"
+msgstr "ئورنىتىش ۋە دىسكىنى رايونغا ئايرىش"
+
+msgid "Installed"
+msgstr "ئورنىتىلغان"
+
+msgid "Interface language"
+msgstr "كۆرۈنمە يۈزى تىلى"
+
+msgid "Kernel"
+msgstr "يادرو"
+
+msgid "Keyboard"
+msgstr "ھەرپتاختا"
+
+msgid "Keyboard layout"
+msgstr "ھەرپتاختا ئورۇنلاشتۇرۇلۇشى"
 
 msgid "Language"
 msgstr "تىل"
 
+msgid "Language and input"
+msgstr "تىل ۋە كىرگۈزۈش"
+
 msgid "Language name"
 msgstr "ئۇيغۇرچە"
+
+msgid "Light"
+msgstr "ئاق"
+
+msgid "List"
+msgstr "تىزىم"
+
+msgid "Local "
+msgstr "يەرلىك "
 
 msgid "Lock"
 msgstr "قۇلۇپلا"
 
+msgid "Memory"
+msgstr "ئەسلەك"
+
+msgid "Mode"
+msgstr "ھالىتى"
+
+msgid "Mount"
+msgstr "ئېگەرلە"
+
+msgid "Mouse"
+msgstr "چاشقىنەك"
+
+msgid "Move"
+msgstr "يۆتكە"
+
+msgid "Moving"
+msgstr "يۆتكەۋاتىدۇ"
+
+msgid "Name"
+msgstr "ئاتى"
+
+msgid "Network"
+msgstr "تور"
+
+msgid "New"
+msgstr "يېڭى"
+
+msgid "New folder"
+msgstr "يېڭى قىسقۇچ"
+
+msgid "Next"
+msgstr "كېيىنكى"
+
+msgid "No matches"
+msgstr "ماس كەلگىنى يوق"
+
+msgid "Normal"
+msgstr "ئادەتتىكى"
+
+msgid "OK"
+msgstr "جەزملە"
+
+msgid "Off"
+msgstr "تاقاق"
+
+msgid "Offline"
+msgstr "تورسىز"
+
+msgid "On"
+msgstr "ئوچۇق"
+
+msgid "Open"
+msgstr "ئاچ"
+
+msgid "Open folder"
+msgstr "قىسقۇچ ئاچ"
+
+msgid "Other"
+msgstr "باشقا"
+
+msgid "Overview"
+msgstr "ئىخچام كۆرۈنۈش"
+
+msgid "Owner"
+msgstr "ئىگىدار"
+
+msgid "Ownership"
+msgstr "ئىگىدارلىق"
+
 msgid "Password"
 msgstr "ئىم"
+
+msgid "Password required"
+msgstr "ئىم زۆرۈر"
+
+msgid "Paste"
+msgstr "چاپلا"
+
+msgid "Pause"
+msgstr "ۋاقىتلىق توختا"
+
+msgid "Pending"
+msgstr "كۈتۈۋاتىدۇ"
+
+msgid "Performance"
+msgstr "ئۈنۈم"
+
+msgid "Permissions"
+msgstr "ئىجازەت"
+
+msgid "Power button · Turn off display"
+msgstr "توك كۇنۇپكىسى · ئېكراننى تاقاش"
+
+msgid "Preview"
+msgstr "ئالدىن كۆزەت"
+
+msgid "Previous"
+msgstr "ئالدىنقى"
+
+msgid "Privacy"
+msgstr "شەخسىيەت"
+
+msgid "Processor"
+msgstr "بىر تەرەپ قىلغۇچ"
+
+msgid "Properties"
+msgstr "خاسلىق"
+
+msgid "Read only"
+msgstr "ئوقۇشقىلا بولىدىغان"
+
+msgid "Refresh"
+msgstr "يېڭىلا"
+
+msgid "Reject"
+msgstr "رەت قىل"
+
+msgid "Release to unlock"
+msgstr "قۇلۇپنى ئېچىش ئۈچۈن قويۇۋېتىڭ"
+
+msgid "Remove"
+msgstr "چىقىرىۋەت"
+
+msgid "Rename"
+msgstr "ئات ئۆزگەرت"
 
 msgid "Repair"
 msgstr "ئوڭشاش"
 
+msgid "Reset"
+msgstr "ئەسلىگە قايتۇر"
+
 msgid "Restart"
 msgstr "قايتا قوزغات"
 
+msgid "Restart now?"
+msgstr "ھازىر قايتا قوزغىتامسىز؟"
+
+msgid "Restore"
+msgstr "ئەسلىگە كەلتۈر"
+
+msgid "Resume"
+msgstr "داۋاملاشتۇر"
+
+msgid "Retry"
+msgstr "قايتا سىنا"
+
+msgid "Rotation"
+msgstr "ئايلاندۇر"
+
+msgid "Save"
+msgstr "ساقلا"
+
+msgid "Saved networks"
+msgstr "ساقلانغان تور"
+
+msgid "Screenshot"
+msgstr "ئېكران كۆرۈنۈشى"
+
+msgid "Search"
+msgstr "ئىزدە"
+
+msgid "Security and privacy"
+msgstr "بىخەتەرلىك ۋە شەخسىيەت"
+
+msgid "Select"
+msgstr "تاللا"
+
+msgid "Select all"
+msgstr "ھەممىنى تاللا"
+
+msgid "Session"
+msgstr "جەريانچاق"
+
 msgid "Settings"
 msgstr "تەڭشەك"
+
+msgid "Show"
+msgstr "كۆرسەت"
+
+msgid "Since install "
+msgstr "ئورناتقاندىن بۇيان "
+
+msgid "Size"
+msgstr "چوڭلۇقى"
+
+msgid "Slot"
+msgstr "ئورۇن"
+
+msgid "Slot "
+msgstr "ئورۇن "
+
+msgid "Sorting"
+msgstr "تەرتىپلەش"
+
+msgid "Source"
+msgstr "مەنبە"
+
+msgid "Start"
+msgstr "باشلا"
+
+msgid "Starting"
+msgstr "باشلاۋاتىدۇ"
+
+msgid "Status"
+msgstr "ھالىتى"
+
+msgid "Stop"
+msgstr "توختا"
+
+msgid "Stopping"
+msgstr "توختىتىۋاتىدۇ"
+
+msgid "Storage —"
+msgstr "ساقلاش —"
+
+msgid "Suspended"
+msgstr "ئېسىپ قويۇلدى"
+
+msgid "Swipe up to unlock"
+msgstr "قۇلۇپنى ئېچىش ئۈچۈن يۇقىرىغا سىيرىڭ"
 
 msgid "System and disk"
 msgstr "سىستېما ۋە دىسكا"
@@ -50,8 +581,56 @@ msgstr "سىستېما ۋە دىسكا"
 msgid "System health"
 msgstr "سىستېما ھالىتى"
 
+msgid "System repair"
+msgstr "سىستېمىنى ئوڭشاش"
+
+msgid "Task"
+msgstr "ۋەزىپە"
+
+msgid "Temperature"
+msgstr "تېمپېراتۇرا"
+
 msgid "Terminal"
 msgstr "تېرمىنال"
 
+msgid "Total"
+msgstr "جەمئىي"
+
+msgid "USB and snapshots"
+msgstr "USB ۋە ھالەت نۇسخىسى"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB، Wi-Fi ۋە SSH"
+
+msgid "Unallocated"
+msgstr "تەقسىملەنمىگەن"
+
+msgid "Unavailable"
+msgstr "ئىشلەتكىلى بولمايدۇ"
+
+msgid "Unknown"
+msgstr "يوچۇن"
+
 msgid "Unlock"
 msgstr "قۇلۇپ ئاچ"
+
+msgid "Unmount"
+msgstr "ئېگەرسىزلە"
+
+msgid "Update"
+msgstr "يېڭىلا"
+
+msgid "View log"
+msgstr "خاتىرىنى كۆرسەت"
+
+msgid "View logs"
+msgstr "خاتىرىلەرنى كۆرۈش"
+
+msgid "Warning"
+msgstr "ئاگاھلاندۇرۇش"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi ئىم"
+
+msgid "‹  Back"
+msgstr "‹  قايت"

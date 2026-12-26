@@ -2,26 +2,302 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: pa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   ਕਨੈਕਟ ਹੈ"
+
+msgid "+ Folder"
+msgstr "+ ਫੋਲਡਰ"
+
+msgid "+ New folder"
+msgstr "+ ਨਵਾਂ ਫੋਲਡਰ"
+
+msgid "About"
+msgstr "ਇਸ ਬਾਰੇ"
+
+msgid "Actions"
+msgstr "ਐਕਸ਼ਨ"
+
+msgid "Add"
+msgstr "ਜੋੜੋ"
+
+msgid "Advanced"
+msgstr "ਤਕਨੀਕੀ"
+
+msgid "Alignment"
+msgstr "ਸਫ਼ਬੰਦੀ"
+
+msgid "All"
+msgstr "ਸਭ"
+
+msgid "Archives"
+msgstr "ਅਕਾਇਵ"
+
+msgid "Authentication"
+msgstr "ਪਰਮਾਣਕਿਤਾ"
+
+msgid "Auto"
+msgstr "ਆਟੋ"
+
+msgid "Available"
+msgstr "ਮੌਜੂਦ"
+
 msgid "Back"
 msgstr "ਪਿੱਛੇ"
 
 msgid "Backup"
 msgstr "ਬੈਕਅੱਪ"
 
+msgid "Battery"
+msgstr "ਬੈਟਰੀ"
+
+msgid "Battery health"
+msgstr "ਬੈਟਰੀ ਦੀ ਹਾਲਤ"
+
+msgid "Battery, thermals and storage"
+msgstr "ਬੈਟਰੀ, ਤਾਪਮਾਨ ਅਤੇ ਸਟੋਰੇਜ਼"
+
+msgid "Blocked"
+msgstr "ਬਲਾਕ ਕੀਤੇ"
+
+msgid "Boot"
+msgstr "ਬੂਟ"
+
+msgid "Boot and error logs"
+msgstr "ਬੂਟ ਅਤੇ ਗਲਤੀ ਲਾਗ"
+
+msgid "Brightness"
+msgstr "ਚਮਕ"
+
+msgid "Browse files"
+msgstr "ਫਾਇਲਾਂ ਦੀ ਝਲਕ ਵੇਖੋ"
+
+msgid "Cache"
+msgstr "ਕੈਸ਼"
+
 msgid "Cancel"
 msgstr "ਰੱਦ ਕਰੋ"
+
+msgid "Capacity"
+msgstr "ਸਮਰੱਥਾ"
+
+msgid "Cleanup"
+msgstr "ਸਫ਼ਾਈ"
+
+msgid "Clear history"
+msgstr "ਅਤੀਤ ਨੂੰ ਮਿਟਾਓ"
+
+msgid "Close"
+msgstr "ਬੰਦ ਕਰੋ"
+
+msgid "Close terminal"
+msgstr "ਟਰਮੀਨਲ ਬੰਦ ਕਰੋ"
+
+msgid "Columns"
+msgstr "ਕਾਲਮ"
+
+msgid "Compare"
+msgstr "ਤੁਲਨਾ ਕਰੋ"
+
+msgid "Connect"
+msgstr "ਕਨੈਕਟ"
+
+msgid "Connected"
+msgstr "ਕਨੈਕਟ ਹੈ"
+
+msgid "Connecting"
+msgstr "...ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "Connecting…"
+msgstr "...ਕਨੈਕਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
+
+msgid "Connection details"
+msgstr "ਕਨੈਕਸ਼ਨ ਦੇ ਵੇਰਵੇ"
+
+msgid "Connection failed"
+msgstr "ਕਨੈਕਸ਼ਨ ਫੇਲ੍ਹ ਹੈ"
 
 msgid "Connections"
 msgstr "ਕਨੈਕਸ਼ਨ"
 
+msgid "Continue"
+msgstr "ਜਾਰੀ ਰੱਖੋ"
+
+msgid "Copy"
+msgstr "ਕਾਪੀ ਕਰੋ"
+
+msgid "Copy here"
+msgstr "ਇੱਥੇ ਕਾਪੀ ਕਰੋ"
+
+msgid "Copying"
+msgstr "ਕਾਪੀ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "Create"
+msgstr "ਬਣਾਓ"
+
+msgid "Create folder"
+msgstr "…ਫੋਲਡਰ ਬਣਾਓ"
+
+msgid "Create…"
+msgstr "…ਬਣਾਓ…"
+
+msgid "Cut"
+msgstr "ਕੱਟੋ"
+
+msgid "Dark"
+msgstr "ਗੂੜ੍ਹਾ"
+
+msgid "Delete"
+msgstr "ਹਟਾਓ"
+
+msgid "Delete files"
+msgstr "ਫ਼ਾਇਲਾਂ ਨੂੰ ਹਟਾਓ"
+
+msgid "Deny"
+msgstr "ਇਨਕਾਰ"
+
+msgid "Desktop"
+msgstr "ਡੈਸਕਟਾਪ"
+
+msgid "Details"
+msgstr "ਵੇਰਵੇ"
+
+msgid "Device"
+msgstr "ਡਿਵਾਈਸ"
+
+msgid "Device status"
+msgstr "ਡਿਵਾਈਸ ਦੀ ਸਥਿਤੀ"
+
+msgid "Devices"
+msgstr "ਡਿਵਾਈਸ"
+
 msgid "Diagnostics"
 msgstr "ਜਾਂਚ"
+
+msgid "Disabled"
+msgstr "ਅਸਮਰੱਥ ਹੈ"
+
+msgid "Disconnect"
+msgstr "ਡਿਸ-ਕਨੈਕਟ"
+
+msgid "Disconnected"
+msgstr "ਡਿਸ-ਕਨੈਕਟ ਹੈ"
+
+msgid "Disk"
+msgstr "ਡਿਸਕ"
+
+msgid "Display"
+msgstr "ਡਿਸਪਲੇਅ"
+
+msgid "Display, security and input"
+msgstr "ਸਕਰੀਨ, ਸੁਰੱਖਿਆ ਅਤੇ ਇਨਪੁੱਟ"
 
 msgid "Done"
 msgstr "ਮੁਕੰਮਲ"
 
+msgid "Download"
+msgstr "ਡਾਊਨਲੋਡ"
+
+msgid "Downloading"
+msgstr "ਡਾਊਨਲੋਡ ਜਾਰੀ"
+
+msgid "Edit"
+msgstr "ਸੋਧ"
+
+msgid "Enabled"
+msgstr "ਸਮਰੱਥ ਹੈ"
+
+msgid "Encryption"
+msgstr "ਇੰਕ੍ਰਿਪਸ਼ਨ"
+
+msgid "Errors"
+msgstr "ਗਲਤੀਆਂ"
+
+msgid "Expired"
+msgstr "ਮਿਆਦ ਖਤਮ"
+
+msgid "Export"
+msgstr "…ਐਕਸਪੋਰਟ"
+
+msgid "Extract"
+msgstr "ਖਿਲਾਰੋ"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ਡਿਸਕ ਅਤੇ ਟਰਮੀਨਲ"
+
+msgid "File name"
+msgstr "ਫਾਇਲ ਨਾਂ"
+
+msgid "File system"
+msgstr "ਫਾਇਲ ਸਿਸਟਮ"
+
 msgid "Files"
 msgstr "ਫਾਇਲਾਂ"
+
+msgid "Filesystem"
+msgstr "ਫਾਇਲ ਸਿਸਟਮ"
+
+msgid "Filters"
+msgstr "ਫ਼ਿਲਟਰ"
+
+msgid "Folder"
+msgstr "ਫੋਲਡਰ"
+
+msgid "Folders and permissions"
+msgstr "ਫੋਲਡਰ ਅਤੇ ਇਜਾਜ਼ਤਾਂ"
+
+msgid "Gateway"
+msgstr "ਗੇਟਵੇ"
+
+msgid "Go back"
+msgstr "ਪਿੱਛੇ ਜਾਓ"
+
+msgid "Good"
+msgstr "ਵਧੀਆ"
+
+msgid "Graphics"
+msgstr "ਗਰਾਫਿਕਸ"
+
+msgid "Grid"
+msgstr "ਗਰਿੱਡ"
+
+msgid "Group"
+msgstr "ਗਰੁੱਪ"
+
+msgid "Help"
+msgstr "ਮਦਦ"
+
+msgid "Hidden"
+msgstr "ਲੁਕਵਾਂ"
+
+msgid "Hide"
+msgstr "ਓਹਲੇ"
+
+msgid "History"
+msgstr "ਅਤੀਤ"
+
+msgid "Home"
+msgstr "ਘਰ"
+
+msgid "Home folder"
+msgstr "ਘਰ ਫੋਲਡਰ"
+
+msgid "Idle"
+msgstr "ਵੇਹਲਾ"
+
+msgid "Information"
+msgstr "ਜਾਣਕਾਰੀ"
+
+msgid "Installation and partitioning"
+msgstr "ਇੰਸਟਾਲੇਸ਼ਨ ਅਤੇ ਪਾਰਟੀਸ਼ਨ"
+
+msgid "Installed"
+msgstr "ਇੰਸਟਾਲ ਕੀਤੇ"
+
+msgid "Kernel"
+msgstr "ਕਰਨਲ"
+
+msgid "Keyboard"
+msgstr "ਕੀਬੋਰਡ"
 
 msgid "Language"
 msgstr "ਭਾਸ਼ਾ"
@@ -29,20 +305,218 @@ msgstr "ਭਾਸ਼ਾ"
 msgid "Language name"
 msgstr "ਪੰਜਾਬੀ"
 
+msgid "Light"
+msgstr "ਹਲਕਾ"
+
+msgid "List"
+msgstr "ਸੂਚੀ"
+
 msgid "Lock"
 msgstr "ਲਾਕ"
+
+msgid "Memory"
+msgstr "ਮੈਮੋਰੀ"
+
+msgid "Mode"
+msgstr "ਮੋਡ"
+
+msgid "Mount"
+msgstr "ਮਾਊਂਟ"
+
+msgid "Mouse"
+msgstr "ਮਾਊਸ"
+
+msgid "Move"
+msgstr "ਭੇਜੋ"
+
+msgid "Moving"
+msgstr "ਭੇਜਿਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "Name"
+msgstr "ਨਾਂ"
+
+msgid "Network"
+msgstr "ਨੈੱਟਵਰਕ"
+
+msgid "New"
+msgstr "ਨਵਾਂ"
+
+msgid "New folder"
+msgstr "ਨਵਾਂ ਫੋਲਡਰ"
+
+msgid "Next"
+msgstr "ਅੱਗੇ"
+
+msgid "No battery"
+msgstr "ਕੋਈ ਬੈਟਰੀ ਨਹੀਂ ਹੈ"
+
+msgid "No matches"
+msgstr "ਕੋਈ ਮੇਲ ਨਹੀਂ"
+
+msgid "Normal"
+msgstr "ਸਧਾਰਨ"
+
+msgid "OK"
+msgstr "ਠੀਕ ਹੈ"
+
+msgid "Off"
+msgstr "ਬੰਦ"
+
+msgid "Offline"
+msgstr "ਆਫਲਾਈਨ"
+
+msgid "On"
+msgstr "ਚਾਲੂ"
+
+msgid "Open"
+msgstr "ਖੋਲ੍ਹੋ"
+
+msgid "Open folder"
+msgstr "ਫੋਲਡਰ ਨੂੰ ਖੋਲ੍ਹੋ"
+
+msgid "Other"
+msgstr "ਹੋਰ"
+
+msgid "Overview"
+msgstr "ਸਾਰ"
+
+msgid "Owner"
+msgstr "ਓਨਰ"
+
+msgid "Ownership"
+msgstr "ਓਨਰਸ਼ਿਪ"
 
 msgid "Password"
 msgstr "ਪਾਸਵਰਡ"
 
+msgid "Paste"
+msgstr "ਚੇਪੋ"
+
+msgid "Pause"
+msgstr "ਵਿਰਾਮ"
+
+msgid "Pending"
+msgstr "ਬਾਕੀ"
+
+msgid "Performance"
+msgstr "ਕਾਰਗੁਜ਼ਾਰੀ"
+
+msgid "Permissions"
+msgstr "ਅਧਿਕਾਰ"
+
+msgid "Preview"
+msgstr "ਝਲਕ"
+
+msgid "Previous"
+msgstr "ਪਿੱਛੇ"
+
+msgid "Privacy"
+msgstr "ਪਰਦੇਦਾਰੀ"
+
+msgid "Processor"
+msgstr "ਪਰੋਸੈਸਰ"
+
+msgid "Properties"
+msgstr "ਵਿਸ਼ੇਸ਼ਤਾ"
+
+msgid "Refresh"
+msgstr "ਤਾਜ਼ਾ ਕਰੋ"
+
+msgid "Reject"
+msgstr "ਇਨਕਾਰ"
+
+msgid "Remove"
+msgstr "ਹਟਾਓ"
+
+msgid "Rename"
+msgstr "ਨਾਂ ਬਦਲੋ"
+
 msgid "Repair"
 msgstr "ਮੁਰੰਮਤ"
+
+msgid "Repair system"
+msgstr "ਸਿਸਟਮ ਨੂੰ ਰਿਪੇਅਰ ਕਰੋ"
+
+msgid "Reset"
+msgstr "ਮੁੜ-ਸੈੱਟ"
 
 msgid "Restart"
 msgstr "ਮੁੜ-ਚਾਲੂ ਕਰੋ"
 
+msgid "Restore"
+msgstr "ਬਹਾਲ ਕਰੋ"
+
+msgid "Resume"
+msgstr "ਬਹਾਲ"
+
+msgid "Retry"
+msgstr "ਮੁੜ-ਕੋਸ਼ਿਸ਼"
+
+msgid "Rotation"
+msgstr "ਘੁੰਮਾਓ"
+
+msgid "Save"
+msgstr "ਸੰਭਾਲੋ"
+
+msgid "Saved networks"
+msgstr "ਸੰਭਾਲੇ ਹੋਏ ਨੈੱਟਵਰਕ"
+
+msgid "Scanning"
+msgstr "…ਸਕੈਨ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "Scanning…"
+msgstr "…ਸਕੈਨ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…"
+
+msgid "Screenshot"
+msgstr "ਸਕਰੀਨਸ਼ਾਟ"
+
+msgid "Search"
+msgstr "ਖੋਜੋ"
+
+msgid "Select"
+msgstr "ਚੁਣੋ"
+
+msgid "Select all"
+msgstr "ਸਭ ਚੁਣੋ"
+
+msgid "Session"
+msgstr "ਸ਼ੈਸ਼ਨ"
+
 msgid "Settings"
 msgstr "ਸੈਟਿੰਗਾਂ"
+
+msgid "Show"
+msgstr "ਵੇਖਾਓ"
+
+msgid "Size"
+msgstr "ਆਕਾਰ"
+
+msgid "Sorting"
+msgstr "ਲੜੀਬੱਧ"
+
+msgid "Source"
+msgstr "ਸਰੋਤ"
+
+msgid "Start"
+msgstr "ਸ਼ੁਰੂ"
+
+msgid "Starting"
+msgstr "ਸ਼ੁਰੂ ਹੋ ਰਿਹਾ ਹੈ"
+
+msgid "Status"
+msgstr "ਹਾਲਤ"
+
+msgid "Stop"
+msgstr "ਰੋਕੋ"
+
+msgid "Stopping"
+msgstr "ਰੋਕਿਆ ਜਾ ਰਿਹਾ ਹੈ"
+
+msgid "Summary"
+msgstr "ਸੰਖੇਪ"
+
+msgid "Suspended"
+msgstr "ਸਸਪੈਂਡ ਹੈ"
 
 msgid "System and disk"
 msgstr "ਸਿਸਟਮ ਅਤੇ ਡਿਸਕ"
@@ -50,8 +524,56 @@ msgstr "ਸਿਸਟਮ ਅਤੇ ਡਿਸਕ"
 msgid "System health"
 msgstr "ਸਿਸਟਮ ਦੀ ਹਾਲਤ"
 
+msgid "Task"
+msgstr "ਕੰਮ"
+
+msgid "Temperature"
+msgstr "ਤਾਪਮਾਨ"
+
 msgid "Terminal"
 msgstr "ਟਰਮੀਨਲ"
 
+msgid "Total"
+msgstr "ਕੁੱਲ"
+
+msgid "USB and snapshots"
+msgstr "USB ਅਤੇ ਸਨੈਪਸ਼ਾਟ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, ਵਾਈ-ਫਾਈ ਅਤੇ SSH"
+
+msgid "Unallocated"
+msgstr "ਨਾ-ਜਾਰੀ"
+
+msgid "Unavailable"
+msgstr "ਗ਼ੈਰ-ਮੌਜੂਦ"
+
+msgid "Unknown"
+msgstr "ਅਣਪਛਾਤਾ"
+
 msgid "Unlock"
 msgstr "ਅਣ-ਲਾਕ"
+
+msgid "Unmount"
+msgstr "ਅਣ-ਮਾਊਂਟ"
+
+msgid "Update"
+msgstr "ਅੱਪਡੇਟ"
+
+msgid "Updating"
+msgstr "ਅੱਪਡੇਟ ਕਰਨਾ ਜਾਰੀ ਹੈ"
+
+msgid "Uptime"
+msgstr "ਅੱਪ-ਟਾਈਪ"
+
+msgid "View log"
+msgstr "ਲਾਗ ਨੂੰ ਵੇਖੋ"
+
+msgid "View logs"
+msgstr "ਲਾਗ ਨੂੰ ਵੇਖੋ"
+
+msgid "Warning"
+msgstr "ਚੇਤਾਵਨੀ"
+
+msgid "‹  Back"
+msgstr "‹  ਪਿੱਛੇ"

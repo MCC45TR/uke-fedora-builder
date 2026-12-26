@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Povezano"
+
+msgid "+ Folder"
+msgstr "+ Mapa"
+
+msgid "+ New folder"
+msgstr "+ Nova mapa"
+
 msgid "About"
 msgstr "O programu"
 
@@ -14,11 +23,23 @@ msgstr "Dodaj"
 msgid "Advanced"
 msgstr "Napredno"
 
+msgid "Alignment"
+msgstr "Poravnava"
+
+msgid "All"
+msgstr "Vse"
+
 msgid "Archives"
 msgstr "Arhivi"
 
 msgid "Authentication"
 msgstr "Overitev"
+
+msgid "Auto"
+msgstr "Avto"
+
+msgid "Available"
+msgstr "Na voljo"
 
 msgid "Back"
 msgstr "Nazaj"
@@ -29,14 +50,56 @@ msgstr "Varnostna kopija"
 msgid "Battery"
 msgstr "Baterija"
 
+msgid "Battery health"
+msgstr "Zmogljivost baterije"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterija, temperatura in shramba"
+
+msgid "Blocked"
+msgstr "Blokirana"
+
+msgid "Boot"
+msgstr "zagonski"
+
+msgid "Boot and error logs"
+msgstr "Dnevniki zagona in napak"
+
 msgid "Brightness"
 msgstr "Svetlost"
+
+msgid "Browse files"
+msgstr "Brskanje po datotekah"
+
+msgid "Cache"
+msgstr "Predpomnilnik"
 
 msgid "Cancel"
 msgstr "Prekliči"
 
+msgid "Capacity"
+msgstr "Velikost"
+
+msgid "Cleanup"
+msgstr "Čiščenje"
+
+msgid "Clear history"
+msgstr "Počisti zgodovino"
+
 msgid "Close"
 msgstr "Zapri"
+
+msgid "Close terminal"
+msgstr "Zapri terminal"
+
+msgid "Columns"
+msgstr "Stolpci"
+
+msgid "Compare"
+msgstr "Primerjaj"
+
+msgid "Completed"
+msgstr "Dokončana"
 
 msgid "Confirm"
 msgstr "Potrdi"
@@ -47,6 +110,18 @@ msgstr "Poveži se"
 msgid "Connected"
 msgstr "Povezano"
 
+msgid "Connecting"
+msgstr "Povezovanje"
+
+msgid "Connecting…"
+msgstr "Povezovanje…"
+
+msgid "Connection details"
+msgstr "Podrobnosti povezave"
+
+msgid "Connection failed"
+msgstr "Povezava ni uspela"
+
 msgid "Connections"
 msgstr "Povezave"
 
@@ -56,17 +131,53 @@ msgstr "Nadaljuj"
 msgid "Copy"
 msgstr "Kopiraj"
 
+msgid "Copy here"
+msgstr "Kopiraj sem"
+
+msgid "Copying"
+msgstr "Kopiranje"
+
 msgid "Create"
 msgstr "Ustvari"
 
+msgid "Create folder"
+msgstr "Ustvari mapo"
+
+msgid "Create…"
+msgstr "Ustvari…"
+
+msgid "Critical"
+msgstr "Kritično"
+
+msgid "Cut"
+msgstr "Izreži"
+
+msgid "Dark"
+msgstr "Temno"
+
 msgid "Delete"
 msgstr "Izbriši"
+
+msgid "Delete files"
+msgstr "Zbriši datoteke"
+
+msgid "Deny"
+msgstr "Zavrni"
+
+msgid "Desktop"
+msgstr "Namizje"
 
 msgid "Details"
 msgstr "Podrobnosti"
 
 msgid "Device"
 msgstr "Naprava"
+
+msgid "Device status"
+msgstr "Stanje naprave"
+
+msgid "Devices"
+msgstr "Naprave"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -77,11 +188,26 @@ msgstr "Onemogočeno"
 msgid "Disconnect"
 msgstr "Odklopi"
 
+msgid "Disconnected"
+msgstr "Odklopljeno"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Zaslon"
+
+msgid "Display, security and input"
+msgstr "Zaslon, varnost in vnos"
+
 msgid "Done"
 msgstr "Narejeno"
+
+msgid "Download"
+msgstr "Prenesi sem"
+
+msgid "Downloading"
+msgstr "Prejemanje"
 
 msgid "Edit"
 msgstr "Uredi"
@@ -92,8 +218,23 @@ msgstr "Omogočeno"
 msgid "Encryption"
 msgstr "Šifriranje"
 
+msgid "Errors"
+msgstr "Napake"
+
+msgid "Expired"
+msgstr "Zapadlo"
+
+msgid "Export"
+msgstr "Izvozi"
+
 msgid "Extract"
 msgstr "Razširi"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk in terminal"
+
+msgid "File name"
+msgstr "Ime datoteke"
 
 msgid "File system"
 msgstr "Datotečni sistem"
@@ -101,11 +242,44 @@ msgstr "Datotečni sistem"
 msgid "Files"
 msgstr "Datoteke"
 
+msgid "Filesystem"
+msgstr "Datotečni sistem"
+
+msgid "Filters"
+msgstr "Filtri"
+
 msgid "Folder"
 msgstr "Mapa"
 
+msgid "Folders and permissions"
+msgstr "Mape in dovoljenja"
+
+msgid "Forget"
+msgstr "Pozabi"
+
+msgid "Gateway"
+msgstr "Prehod"
+
+msgid "Go back"
+msgstr "Pojdi nazaj"
+
+msgid "Good"
+msgstr "dobro"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Mreža"
+
+msgid "Group"
+msgstr "Skupina"
+
 msgid "Help"
 msgstr "Pomoč"
+
+msgid "Hidden"
+msgstr "Skrit"
 
 msgid "Hide"
 msgstr "Skrij"
@@ -113,14 +287,29 @@ msgstr "Skrij"
 msgid "History"
 msgstr "Zgodovina"
 
+msgid "Home"
+msgstr "Dom"
+
 msgid "Home folder"
 msgstr "Domača mapa"
+
+msgid "Idle"
+msgstr "Nedejaven"
 
 msgid "Information"
 msgstr "Informacije"
 
+msgid "Installation and partitioning"
+msgstr "Namestitev in razdelitev diska"
+
+msgid "Installed"
+msgstr "Nameščeno"
+
 msgid "Kernel"
 msgstr "Jedro"
+
+msgid "Keyboard"
+msgstr "Tipkovnica"
 
 msgid "Language"
 msgstr "Jezik"
@@ -128,8 +317,20 @@ msgstr "Jezik"
 msgid "Language name"
 msgstr "Slovenščina"
 
+msgid "Light"
+msgstr "Svetlo"
+
+msgid "List"
+msgstr "Seznam"
+
 msgid "Lock"
 msgstr "Zakleni"
+
+msgid "Memory"
+msgstr "Pomnilnik"
+
+msgid "Mode"
+msgstr "Način"
 
 msgid "Mount"
 msgstr "Priklopi"
@@ -140,14 +341,32 @@ msgstr "Miška"
 msgid "Move"
 msgstr "Premakni"
 
+msgid "Moving"
+msgstr "Premikanje"
+
+msgid "Name"
+msgstr "Ime"
+
 msgid "Network"
 msgstr "Omrežje"
+
+msgid "New"
+msgstr "Nova"
 
 msgid "New folder"
 msgstr "Nova mapa"
 
 msgid "Next"
 msgstr "Naprej"
+
+msgid "No battery"
+msgstr "Ni baterije"
+
+msgid "No matches"
+msgstr "Ni zadetkov"
+
+msgid "Normal"
+msgstr "Običajno"
 
 msgid "OK"
 msgstr "V redu"
@@ -161,17 +380,41 @@ msgstr "Offline"
 msgid "On"
 msgstr "Vklopljeno"
 
+msgid "On-screen keyboard"
+msgstr "Zaslonska tipkovnica"
+
 msgid "Open"
 msgstr "Odpri"
 
+msgid "Open folder"
+msgstr "Odpri mapo"
+
+msgid "Other"
+msgstr "Drugo"
+
+msgid "Overview"
+msgstr "Pregled"
+
 msgid "Owner"
 msgstr "Lastnik"
+
+msgid "Ownership"
+msgstr "Lastništvo"
 
 msgid "Password"
 msgstr "Geslo"
 
 msgid "Paste"
 msgstr "Prilepi"
+
+msgid "Pause"
+msgstr "Premor"
+
+msgid "Pending"
+msgstr "Na čakanju"
+
+msgid "Performance"
+msgstr "Zmogljivost"
 
 msgid "Permissions"
 msgstr "Dovoljenja"
@@ -185,11 +428,23 @@ msgstr "Nazaj"
 msgid "Privacy"
 msgstr "Zasebnost"
 
+msgid "Processor"
+msgstr "Procesor"
+
 msgid "Properties"
 msgstr "Lastnosti"
 
+msgid "Queue"
+msgstr "Čakalna vrsta"
+
+msgid "Read only"
+msgstr "Samo za branje"
+
 msgid "Refresh"
 msgstr "Osveži"
+
+msgid "Reject"
+msgstr "Zavrni"
 
 msgid "Remove"
 msgstr "Odstrani"
@@ -200,6 +455,9 @@ msgstr "Preimenuj"
 msgid "Repair"
 msgstr "Popravilo"
 
+msgid "Repair system"
+msgstr "Popravi sistem"
+
 msgid "Reset"
 msgstr "Ponastavi"
 
@@ -209,14 +467,38 @@ msgstr "Ponovni zagon"
 msgid "Restore"
 msgstr "Obnovi"
 
+msgid "Resume"
+msgstr "Nadaljuj"
+
+msgid "Retry"
+msgstr "Poskusi znova"
+
+msgid "Rotation"
+msgstr "Vrtenje"
+
 msgid "Save"
 msgstr "Shrani"
+
+msgid "Saved networks"
+msgstr "Shranjena omrežja"
+
+msgid "Scanning"
+msgstr "Preiskovanje"
+
+msgid "Scanning…"
+msgstr "Preiskovanje…"
+
+msgid "Screenshot"
+msgstr "Zaslonska slika"
 
 msgid "Search"
 msgstr "Išči"
 
 msgid "Select"
 msgstr "Izberi"
+
+msgid "Select all"
+msgstr "Izberi vse"
 
 msgid "Session"
 msgstr "Seja"
@@ -233,8 +515,14 @@ msgstr "Velikost"
 msgid "Sorting"
 msgstr "Razvrščanje"
 
+msgid "Source"
+msgstr "Vir"
+
 msgid "Start"
 msgstr "Začni"
+
+msgid "Starting"
+msgstr "Začenjanje"
 
 msgid "Status"
 msgstr "Stanje"
@@ -242,14 +530,44 @@ msgstr "Stanje"
 msgid "Stop"
 msgstr "Zaustavi"
 
+msgid "Stopping"
+msgstr "Ustavljanje"
+
+msgid "Summary"
+msgstr "Povzetek"
+
+msgid "Suspended"
+msgstr "Suspendiran"
+
 msgid "System and disk"
 msgstr "Sistem in disk"
 
 msgid "System health"
 msgstr "Stanje sistema"
 
+msgid "Task"
+msgstr "Opravilo"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Skupaj"
+
+msgid "USB and snapshots"
+msgstr "USB in posnetki stanja"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi in SSH"
+
+msgid "Unallocated"
+msgstr "ni dodeljen"
+
+msgid "Unavailable"
+msgstr "Ni na voljo"
 
 msgid "Unknown"
 msgstr "Neznano"
@@ -263,5 +581,20 @@ msgstr "Odklopi"
 msgid "Update"
 msgstr "Posodobi"
 
+msgid "Updating"
+msgstr "Posodabljanje"
+
+msgid "View log"
+msgstr "Ogled dnevnika"
+
+msgid "View logs"
+msgstr "Ogled dnevnika"
+
 msgid "Warning"
 msgstr "Opozorilo"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi geslo"
+
+msgid "‹  Back"
+msgstr "‹  Nazaj"

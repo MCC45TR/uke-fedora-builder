@@ -2,8 +2,14 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ms\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Foder Baru"
+
 msgid "About"
 msgstr "Perihal"
+
+msgid "Actions"
+msgstr "Aksi"
 
 msgid "Add"
 msgstr "Tambah"
@@ -11,14 +17,38 @@ msgstr "Tambah"
 msgid "Advanced"
 msgstr "Lanjutan"
 
+msgid "All"
+msgstr "Semua"
+
 msgid "Back"
 msgstr "Kembali"
 
 msgid "Backup"
 msgstr "Sandaran"
 
+msgid "Battery, thermals and storage"
+msgstr "Bateri, suhu dan storan"
+
+msgid "Boot"
+msgstr "But"
+
+msgid "Boot and error logs"
+msgstr "Log but dan ralat"
+
+msgid "Cancel"
+msgstr "Batal"
+
 msgid "Close"
 msgstr "Tutup"
+
+msgid "Columns"
+msgstr "Lajur"
+
+msgid "Connecting"
+msgstr "Menghubungkan"
+
+msgid "Connecting…"
+msgstr "Menghubungkan…"
 
 msgid "Connections"
 msgstr "Sambungan"
@@ -29,6 +59,12 @@ msgstr "Sambung"
 msgid "Copy"
 msgstr "Salin"
 
+msgid "Copying"
+msgstr "Menyalin"
+
+msgid "Cut"
+msgstr "Potong"
+
 msgid "Delete"
 msgstr "Padam"
 
@@ -38,14 +74,26 @@ msgstr "Terperinci"
 msgid "Device"
 msgstr "Peranti"
 
+msgid "Devices"
+msgstr "Peranti"
+
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
 msgid "Disabled"
 msgstr "Dimatikan"
 
+msgid "Display, security and input"
+msgstr "Paparan, keselamatan dan input"
+
+msgid "Done"
+msgstr "Selesai"
+
 msgid "Edit"
 msgstr "Sunting"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, cakera dan terminal"
 
 msgid "File system"
 msgstr "Sistem fail"
@@ -53,8 +101,23 @@ msgstr "Sistem fail"
 msgid "Files"
 msgstr "Fail"
 
+msgid "Filesystem"
+msgstr "Sistem fail"
+
+msgid "Folders and permissions"
+msgstr "Folder dan keizinan"
+
+msgid "Good"
+msgstr "Bagus"
+
+msgid "Group"
+msgstr "Kumpulan"
+
 msgid "Help"
 msgstr "Bantuan"
+
+msgid "Home"
+msgstr "Rumah"
 
 msgid "Home folder"
 msgstr "Folder Laman Utama"
@@ -62,8 +125,14 @@ msgstr "Folder Laman Utama"
 msgid "Information"
 msgstr "Maklumat"
 
+msgid "Installation and partitioning"
+msgstr "Pemasangan dan pembahagian cakera"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Language"
+msgstr "Bahasa"
 
 msgid "Language name"
 msgstr "Bahasa Melayu"
@@ -71,8 +140,20 @@ msgstr "Bahasa Melayu"
 msgid "Lock"
 msgstr "Kunci"
 
+msgid "Memory"
+msgstr "Ingatan"
+
 msgid "Move"
 msgstr "Pindah"
+
+msgid "Moving"
+msgstr "Mengalih"
+
+msgid "Name"
+msgstr "Nama"
+
+msgid "New"
+msgstr "Baru"
 
 msgid "New folder"
 msgstr "Foder Baru"
@@ -86,14 +167,26 @@ msgstr "Buka"
 msgid "Owner"
 msgstr "Pemilik"
 
+msgid "Ownership"
+msgstr "Pemilikan"
+
+msgid "Password"
+msgstr "Kata laluan"
+
 msgid "Paste"
 msgstr "Tepek"
+
+msgid "Performance"
+msgstr "Prestasi"
 
 msgid "Permissions"
 msgstr "Keizinan"
 
 msgid "Preview"
 msgstr "Pralihat"
+
+msgid "Processor"
+msgstr "Pemproses"
 
 msgid "Properties"
 msgstr "Ciri-ciri"
@@ -116,11 +209,17 @@ msgstr "Set semula"
 msgid "Restart"
 msgstr "Ulangmula"
 
+msgid "Resume"
+msgstr "Sambung"
+
 msgid "Save"
 msgstr "Simpan"
 
 msgid "Search"
 msgstr "Cari"
+
+msgid "Select all"
+msgstr "Pilih Semua"
 
 msgid "Settings"
 msgstr "Tetapan"
@@ -131,6 +230,9 @@ msgstr "Saiz"
 msgid "Sorting"
 msgstr "Isihan"
 
+msgid "Source"
+msgstr "Sumber"
+
 msgid "Stop"
 msgstr "Henti"
 
@@ -140,5 +242,20 @@ msgstr "Sistem dan cakera"
 msgid "System health"
 msgstr "Keadaan sistem"
 
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB dan petikan keadaan"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi dan SSH"
+
 msgid "Unknown"
 msgstr "Tak Diketahui"
+
+msgid "Unlock"
+msgstr "Buka kunci"
+
+msgid "‹  Back"
+msgstr "‹  Kembali"

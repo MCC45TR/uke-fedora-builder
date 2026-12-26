@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: et\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Ühendatud"
+
+msgid "+ Folder"
+msgstr "+ Kataloog"
+
+msgid "+ New folder"
+msgstr "+ Uus sahtel"
+
 msgid "About"
 msgstr "Teave"
 
@@ -14,8 +23,17 @@ msgstr "Lisa"
 msgid "Advanced"
 msgstr "Muu"
 
+msgid "All"
+msgstr "Kõik"
+
 msgid "Authentication"
 msgstr "Autentimine"
+
+msgid "Auto"
+msgstr "Automaatne"
+
+msgid "Available"
+msgstr "Saadaval"
 
 msgid "Back"
 msgstr "Tagasi"
@@ -26,17 +44,62 @@ msgstr "Varukoopia"
 msgid "Battery"
 msgstr "Aku"
 
+msgid "Battery health"
+msgstr "Aku korrasolek"
+
+msgid "Battery, thermals and storage"
+msgstr "Aku, temperatuur ja salvestusruum"
+
+msgid "Blocked"
+msgstr "Blokeeritud"
+
+msgid "Boot"
+msgstr "Käivitamine"
+
+msgid "Boot and error logs"
+msgstr "Käivitus- ja vealogid"
+
+msgid "Browse files"
+msgstr "Sirvi faile"
+
 msgid "Cancel"
 msgstr "Loobu"
 
+msgid "Capacity"
+msgstr "Maht"
+
+msgid "Cleanup"
+msgstr "Puhastamine"
+
+msgid "Clear history"
+msgstr "Ajaloo puhastamine"
+
 msgid "Close"
 msgstr "Sulge"
+
+msgid "Close terminal"
+msgstr "Terminali sulgemine"
+
+msgid "Columns"
+msgstr "Veerud"
+
+msgid "Compare"
+msgstr "Võrdle"
 
 msgid "Connect"
 msgstr "Ühenda"
 
 msgid "Connected"
 msgstr "Ühendatud"
+
+msgid "Connecting"
+msgstr "Ühendamine"
+
+msgid "Connecting…"
+msgstr "Ühendamine…"
+
+msgid "Connection failed"
+msgstr "Ühendus nurjus"
 
 msgid "Connections"
 msgstr "Ühendused"
@@ -47,17 +110,47 @@ msgstr "Jätka"
 msgid "Copy"
 msgstr "Kopeeri"
 
+msgid "Copy here"
+msgstr "Kopeeri siia"
+
+msgid "Copying"
+msgstr "Kopeerimine"
+
 msgid "Create"
 msgstr "Loo"
 
+msgid "Create folder"
+msgstr "Loo kataloog"
+
+msgid "Create…"
+msgstr "Loo…"
+
+msgid "Critical"
+msgstr "Kriitiline"
+
+msgid "Cut"
+msgstr "Lõika"
+
 msgid "Delete"
 msgstr "Kustuta"
+
+msgid "Delete files"
+msgstr "Kustuta failid"
+
+msgid "Deny"
+msgstr "Keeldu"
+
+msgid "Desktop"
+msgstr "Töölaud"
 
 msgid "Details"
 msgstr "Üksikasjad"
 
 msgid "Device"
 msgstr "Seade"
+
+msgid "Devices"
+msgstr "Seadmed"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -68,6 +161,24 @@ msgstr "Keelatud"
 msgid "Disconnect"
 msgstr "Katkesta ühendus"
 
+msgid "Disconnected"
+msgstr "Lahutatud"
+
+msgid "Display"
+msgstr "Näitamine"
+
+msgid "Display, security and input"
+msgstr "Ekraan, turvalisus ja sisend"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Download"
+msgstr "Allalaadimine"
+
+msgid "Downloading"
+msgstr "Allalaadimisel"
+
 msgid "Edit"
 msgstr "Redigeerimine"
 
@@ -77,8 +188,20 @@ msgstr "Lubatud"
 msgid "Encryption"
 msgstr "Krüptimine"
 
+msgid "Expired"
+msgstr "Aegunud"
+
+msgid "Export"
+msgstr "Ekspordi"
+
 msgid "Extract"
 msgstr "Lahtipakkimine"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ketas ja terminal"
+
+msgid "File name"
+msgstr "Failinimi"
 
 msgid "File system"
 msgstr "Failisüsteem"
@@ -86,23 +209,65 @@ msgstr "Failisüsteem"
 msgid "Files"
 msgstr "Failid"
 
+msgid "Filesystem"
+msgstr "Failisüsteem"
+
+msgid "Filters"
+msgstr "Filtrid"
+
 msgid "Folder"
 msgstr "Kataloog"
+
+msgid "Folders and permissions"
+msgstr "Kaustad ja õigused"
+
+msgid "Gateway"
+msgstr "Lüüs"
+
+msgid "Go back"
+msgstr "Liigu tagasi"
+
+msgid "Good"
+msgstr "hea"
+
+msgid "Group"
+msgstr "Grupp"
 
 msgid "Help"
 msgstr "Abi"
 
+msgid "Hidden"
+msgstr "Peidetud"
+
 msgid "Hide"
 msgstr "Peida"
+
+msgid "History"
+msgstr "Ajalugu"
+
+msgid "Home"
+msgstr "Kodu"
 
 msgid "Home folder"
 msgstr "Kodukataloog"
 
+msgid "Idle"
+msgstr "jõude"
+
 msgid "Information"
 msgstr "Teave"
 
+msgid "Installation and partitioning"
+msgstr "Paigaldamine ja ketta jaotamine"
+
+msgid "Installed"
+msgstr "Paigaldatud"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Klaviatuur"
 
 msgid "Language"
 msgstr "Keel"
@@ -113,6 +278,12 @@ msgstr "Eesti"
 msgid "Lock"
 msgstr "Lukusta"
 
+msgid "Memory"
+msgstr "Mälu"
+
+msgid "Mode"
+msgstr "Režiim"
+
 msgid "Mount"
 msgstr "Ühenda"
 
@@ -122,14 +293,29 @@ msgstr "Hiir"
 msgid "Move"
 msgstr "Liiguta"
 
+msgid "Moving"
+msgstr "Liigutamine"
+
+msgid "Name"
+msgstr "Nimi"
+
 msgid "Network"
 msgstr "Võrk"
+
+msgid "New"
+msgstr "Uus"
 
 msgid "New folder"
 msgstr "Uus sahtel"
 
 msgid "Next"
 msgstr "Järgmine"
+
+msgid "No battery"
+msgstr "Aku puudub"
+
+msgid "Normal"
+msgstr "Tavaline"
 
 msgid "Off"
 msgstr "Väljas"
@@ -143,14 +329,32 @@ msgstr "Sees"
 msgid "Open"
 msgstr "Ava"
 
+msgid "Other"
+msgstr "Muu"
+
+msgid "Overview"
+msgstr "Ülevaade"
+
 msgid "Owner"
 msgstr "Omanik"
+
+msgid "Ownership"
+msgstr "Omandus"
 
 msgid "Password"
 msgstr "Parool"
 
 msgid "Paste"
 msgstr "Aseta"
+
+msgid "Pause"
+msgstr "Paus"
+
+msgid "Pending"
+msgstr "Ootel"
+
+msgid "Performance"
+msgstr "Jõudlus"
 
 msgid "Permissions"
 msgstr "Õigused"
@@ -164,11 +368,17 @@ msgstr "Eelmine"
 msgid "Privacy"
 msgstr "Privaatsus"
 
+msgid "Processor"
+msgstr "Protsessor"
+
 msgid "Properties"
 msgstr "Omadused"
 
 msgid "Refresh"
 msgstr "Värskenda"
+
+msgid "Reject"
+msgstr "Lükka tagasi"
 
 msgid "Remove"
 msgstr "Eemalda"
@@ -188,6 +398,15 @@ msgstr "Taaskäivita"
 msgid "Restore"
 msgstr "Taasta"
 
+msgid "Resume"
+msgstr "Jätka"
+
+msgid "Retry"
+msgstr "Proovi uuesti"
+
+msgid "Rotation"
+msgstr "Pööramine"
+
 msgid "Save"
 msgstr "Salvesta"
 
@@ -196,6 +415,9 @@ msgstr "Otsing"
 
 msgid "Select"
 msgstr "Valimine"
+
+msgid "Select all"
+msgstr "Vali kõik"
 
 msgid "Session"
 msgstr "Seanss"
@@ -212,8 +434,14 @@ msgstr "Suurus"
 msgid "Sorting"
 msgstr "Sortimine"
 
+msgid "Source"
+msgstr "Lähtefail"
+
 msgid "Start"
 msgstr "Käivita"
+
+msgid "Starting"
+msgstr "Käivitamisel"
 
 msgid "Status"
 msgstr "Olek"
@@ -221,14 +449,38 @@ msgstr "Olek"
 msgid "Stop"
 msgstr "Peata"
 
+msgid "Summary"
+msgstr "Kokkuvõte"
+
 msgid "System and disk"
 msgstr "Süsteem ja ketas"
 
 msgid "System health"
 msgstr "Süsteemi seisund"
 
+msgid "Task"
+msgstr "Ülesanne"
+
+msgid "Temperature"
+msgstr "Temperatuur"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "USB and snapshots"
+msgstr "USB ja hetktõmmised"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ja SSH"
+
+msgid "Unallocated"
+msgstr "tühi ruum"
+
+msgid "Unavailable"
+msgstr "Pole saadaval"
 
 msgid "Unknown"
 msgstr "Tundmatu"
@@ -239,5 +491,17 @@ msgstr "Eemalda lukustus"
 msgid "Unmount"
 msgstr "Lahuta"
 
+msgid "Updating"
+msgstr "Uuendamisel"
+
+msgid "View log"
+msgstr "Logi näitamine"
+
+msgid "View logs"
+msgstr "Logi näitamine"
+
 msgid "Warning"
 msgstr "Hoiatus"
+
+msgid "‹  Back"
+msgstr "‹  Tagasi"

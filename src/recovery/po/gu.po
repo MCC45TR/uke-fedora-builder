@@ -2,23 +2,179 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: gu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ નવું ફોલ્ડર"
+
+msgid "About"
+msgstr "વિશે"
+
+msgid "Actions"
+msgstr "ક્રિયાઓ"
+
+msgid "Add"
+msgstr "ઉમેરો"
+
+msgid "Advanced"
+msgstr "ઉચ્ચ"
+
+msgid "All"
+msgstr "બધા"
+
+msgid "Available"
+msgstr "ઉપલ્બધ"
+
 msgid "Back"
 msgstr "પાછળ"
 
 msgid "Backup"
 msgstr "બેકઅપ"
 
+msgid "Battery"
+msgstr "બેટરી"
+
+msgid "Battery, thermals and storage"
+msgstr "બૅટરી, તાપમાન અને સંગ્રહ"
+
+msgid "Blocked"
+msgstr "બ્લોક થયેલ"
+
+msgid "Boot"
+msgstr "બૂટ"
+
+msgid "Boot and error logs"
+msgstr "બૂટ અને ભૂલના લૉગ"
+
 msgid "Cancel"
 msgstr "રદ કરો"
+
+msgid "Capacity"
+msgstr "ક્ષમતા"
+
+msgid "Close"
+msgstr "બંધ"
+
+msgid "Columns"
+msgstr "સ્થંભો"
+
+msgid "Connecting"
+msgstr "જોડાઇ રહ્યા છે"
+
+msgid "Connecting…"
+msgstr "જોડાઇ રહ્યા છે…"
 
 msgid "Connections"
 msgstr "જોડાણો"
 
+msgid "Continue"
+msgstr "ચાલુ રાખો"
+
+msgid "Copy"
+msgstr "નકલ"
+
+msgid "Copy here"
+msgstr "અહીં નકલ કરો"
+
+msgid "Copying"
+msgstr "નકલ કરે છે"
+
+msgid "Create"
+msgstr "બનાવો"
+
+msgid "Create…"
+msgstr "બનાવો…"
+
+msgid "Cut"
+msgstr "કાપો"
+
+msgid "Delete"
+msgstr "દૂર કરો"
+
+msgid "Desktop"
+msgstr "ડેસ્કટોપ"
+
+msgid "Details"
+msgstr "વિગતો"
+
+msgid "Device"
+msgstr "ઉપકરણ"
+
+msgid "Devices"
+msgstr "ઉપકરણો"
+
 msgid "Diagnostics"
 msgstr "નિદાન"
 
+msgid "Disabled"
+msgstr "નિષ્ક્રિય થયેલ"
+
+msgid "Display, security and input"
+msgstr "સ્ક્રીન, સુરક્ષા અને ઇનપુટ"
+
+msgid "Done"
+msgstr "પૂર્ણ"
+
+msgid "Downloading"
+msgstr "ડાઉનલોડ કરી રહ્યા છીએ"
+
+msgid "Edit"
+msgstr "ફેરફાર"
+
+msgid "Enabled"
+msgstr "સક્રિય થયેલ છે"
+
+msgid "Encryption"
+msgstr "એન્ક્રિપ્શન"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ડિસ્ક અને ટર્મિનલ"
+
+msgid "File system"
+msgstr "ફાઇલ સિસ્ટમ"
+
 msgid "Files"
 msgstr "ફાઇલો"
+
+msgid "Filesystem"
+msgstr "ફાઇલ સિસ્ટમ"
+
+msgid "Folders and permissions"
+msgstr "ફોલ્ડર અને પરવાનગીઓ"
+
+msgid "Go back"
+msgstr "પાછળ જાવ"
+
+msgid "Good"
+msgstr "સારી"
+
+msgid "Group"
+msgstr "સમૂહ"
+
+msgid "Help"
+msgstr "મદદ"
+
+msgid "Hide"
+msgstr "છુપાવો"
+
+msgid "Home"
+msgstr "ઘર"
+
+msgid "Home folder"
+msgstr "હોમ ફોલ્ડર"
+
+msgid "Information"
+msgstr "માહિતી"
+
+msgid "Installation and partitioning"
+msgstr "સ્થાપન અને પાર્ટિશન"
+
+msgid "Installed"
+msgstr "સ્થાપિત થયેલ"
+
+msgid "Kernel"
+msgstr "કર્નલ"
+
+msgid "Language"
+msgstr "ભાષા"
 
 msgid "Language name"
 msgstr "ગુજરાતી"
@@ -26,14 +182,131 @@ msgstr "ગુજરાતી"
 msgid "Lock"
 msgstr "તાળુ મારો"
 
+msgid "Mode"
+msgstr "સ્થિતિ"
+
+msgid "Mount"
+msgstr "માઉન્ટ"
+
+msgid "Move"
+msgstr "ખસેડો"
+
+msgid "Moving"
+msgstr "ખસેડે છે"
+
+msgid "Name"
+msgstr "નામ"
+
+msgid "Network"
+msgstr "નેટવર્ક"
+
+msgid "New"
+msgstr "નવું"
+
+msgid "New folder"
+msgstr "નવું ફોલ્ડર"
+
+msgid "Next"
+msgstr "આગળ"
+
+msgid "Normal"
+msgstr "સામાન્ય"
+
+msgid "Off"
+msgstr "બંધ"
+
+msgid "Open"
+msgstr "ખોલો"
+
+msgid "Other"
+msgstr "બીજું"
+
+msgid "Owner"
+msgstr "માલિક"
+
+msgid "Ownership"
+msgstr "માલિકી"
+
+msgid "Password"
+msgstr "પાસવર્ડ"
+
+msgid "Paste"
+msgstr "મૂકો"
+
+msgid "Permissions"
+msgstr "પરવાનગીઓ"
+
+msgid "Preview"
+msgstr "પૂર્વદર્શન"
+
+msgid "Previous"
+msgstr "પાછળ"
+
+msgid "Processor"
+msgstr "પ્રોસેસર"
+
+msgid "Properties"
+msgstr "ગુણધર્મો"
+
+msgid "Refresh"
+msgstr "તાજું કરો"
+
+msgid "Remove"
+msgstr "દૂર કરો"
+
+msgid "Rename"
+msgstr "નામ બદલો"
+
 msgid "Repair"
 msgstr "સમારકામ"
+
+msgid "Reset"
+msgstr "ફરી ગોઠવો"
 
 msgid "Restart"
 msgstr "ફરી શરુ કરો"
 
+msgid "Resume"
+msgstr "ફરી શરૂ કરો"
+
+msgid "Retry"
+msgstr "ફરીથી પ્રયાસ કરો"
+
+msgid "Save"
+msgstr "સંગ્રહો"
+
+msgid "Search"
+msgstr "શોધ"
+
+msgid "Select"
+msgstr "શોધ"
+
+msgid "Select all"
+msgstr "બધું પસંદ કરો"
+
 msgid "Settings"
 msgstr "ગોઠવણીઓ"
+
+msgid "Size"
+msgstr "કદ"
+
+msgid "Sorting"
+msgstr "ગોઠવણી"
+
+msgid "Source"
+msgstr "સ્ત્રોત"
+
+msgid "Starting"
+msgstr "શરૂ કરી રહ્યા છે"
+
+msgid "Status"
+msgstr "સ્થિતિ"
+
+msgid "Stop"
+msgstr "બંધ કરો"
+
+msgid "Summary"
+msgstr "સારાંશ"
 
 msgid "System and disk"
 msgstr "સિસ્ટમ અને ડિસ્ક"
@@ -41,5 +314,32 @@ msgstr "સિસ્ટમ અને ડિસ્ક"
 msgid "System health"
 msgstr "સિસ્ટમની સ્થિતિ"
 
+msgid "Temperature"
+msgstr "તાપમાન"
+
 msgid "Terminal"
 msgstr "ટર્મિનલ"
+
+msgid "USB and snapshots"
+msgstr "USB અને સ્નૅપશૉટ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi અને SSH"
+
+msgid "Unknown"
+msgstr "અજાણ્યું"
+
+msgid "Unlock"
+msgstr "તાળું ખોલો"
+
+msgid "Unmount"
+msgstr "અનમાઉન્ટ"
+
+msgid "Updating"
+msgstr "સુધારી રહ્યા છે"
+
+msgid "Warning"
+msgstr "ચેતવણી"
+
+msgid "‹  Back"
+msgstr "‹  પાછળ"

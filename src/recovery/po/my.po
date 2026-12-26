@@ -2,29 +2,263 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: my\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ ဖိုင်တွဲအသစ်"
+
+msgid "About"
+msgstr "အကြောင်း"
+
+msgid "Actions"
+msgstr "Aလုပ်ဆောင်ချက်များ"
+
+msgid "Add"
+msgstr "ထည့်"
+
+msgid "All"
+msgstr "အားလုံး"
+
+msgid "Back"
+msgstr "နောက်သို့"
+
 msgid "Backup"
 msgstr "အရန်သိမ်းခြင်း"
+
+msgid "Battery, thermals and storage"
+msgstr "ဘက်ထရီ၊ အပူချိန်နှင့် သိုလှောင်မှု"
+
+msgid "Boot"
+msgstr "စက်ဖွင့်ရန်"
+
+msgid "Boot and error logs"
+msgstr "စက်ဖွင့်မှုနှင့် အမှားမှတ်တမ်းများ"
 
 msgid "Cancel"
 msgstr "ပယ်ဖျက်"
 
+msgid "Cleanup"
+msgstr "ရှင်းလင်းရေး -"
+
+msgid "Close"
+msgstr "ပိတ်မည်"
+
+msgid "Compare"
+msgstr "နှိုင်းယှဉ်"
+
 msgid "Connections"
 msgstr "ချိတ်ဆက်မှုများ"
+
+msgid "Continue"
+msgstr "oဆက်ရန်"
+
+msgid "Copy"
+msgstr "ကူးယူ"
+
+msgid "Copy here"
+msgstr "Cဤနေရာသို့ကူးယူရန်"
+
+msgid "Copying"
+msgstr "ကူးယူနေသည်"
+
+msgid "Create"
+msgstr "ဖန်တီးမည်"
+
+msgid "Create…"
+msgstr "ဖန်တီးမည်…"
+
+msgid "Cut"
+msgstr "ဖြတ်ယူ"
+
+msgid "Delete"
+msgstr "ဖျက်မည်"
+
+msgid "Desktop"
+msgstr "ဒက်စ်တော့ပ်"
+
+msgid "Details"
+msgstr "အသေးစိတ်"
+
+msgid "Device"
+msgstr "စက်"
+
+msgid "Devices"
+msgstr "စက်များ"
 
 msgid "Diagnostics"
 msgstr "စစ်ဆေးခြင်း"
 
+msgid "Display, security and input"
+msgstr "မျက်နှာပြင်၊ လုံခြုံရေးနှင့် ထည့်သွင်းမှု"
+
+msgid "Done"
+msgstr "ပြီးပါပြီ"
+
+msgid "Edit"
+msgstr "Eတည်းဖြတ်"
+
+msgid "Encryption"
+msgstr "ဝှက်စာဖွက်ခြင်း -"
+
+msgid "Errors"
+msgstr "အမှား"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora၊ ဒစ်နှင့် တာမီနယ်"
+
 msgid "Files"
 msgstr "ဖိုင်များ"
+
+msgid "Folders and permissions"
+msgstr "ဖိုင်တွဲနှင့် ခွင့်ပြုချက်များ"
+
+msgid "Go back"
+msgstr "ပြန်လှည့်ရန်"
+
+msgid "Group"
+msgstr "အုပ်စု"
+
+msgid "Help"
+msgstr "အကူအညီ"
+
+msgid "Hidden"
+msgstr "ဖွက်ထား"
+
+msgid "Hide"
+msgstr "Hဖွက်မည်"
+
+msgid "Home"
+msgstr "အိမ်"
+
+msgid "Home folder"
+msgstr "အိမ်ဖိုင်တွဲ"
+
+msgid "Information"
+msgstr "သတင်းအချက်အလက်"
+
+msgid "Installation and partitioning"
+msgstr "ထည့်သွင်းခြင်းနှင့် ဒစ်ခွဲခြင်း"
+
+msgid "Installed"
+msgstr "Iတပ်ဆင်ပြီး"
+
+msgid "Language"
+msgstr "ဘာသာစကား"
 
 msgid "Language name"
 msgstr "မြန်မာ"
 
+msgid "Lock"
+msgstr "သော့ခတ်ရန်"
+
+msgid "Mount"
+msgstr "တပ်ဆင်"
+
+msgid "Mouse"
+msgstr "မောက်"
+
+msgid "Move"
+msgstr "Mရွေ့"
+
+msgid "Moving"
+msgstr "ရွေ့နေသည်"
+
+msgid "Name"
+msgstr "အမည်"
+
+msgid "Network"
+msgstr "ကွန်ရက်"
+
+msgid "New folder"
+msgstr "ဖိုင်တွဲအသစ်"
+
+msgid "Offline"
+msgstr "အော့ဖ်လိုင်း"
+
+msgid "Open"
+msgstr "ဖွင့်"
+
+msgid "Open folder"
+msgstr "ဖိုင်တွဲဖွင့်"
+
+msgid "Other"
+msgstr "အခြား"
+
+msgid "Owner"
+msgstr "ပိုင်ရှင်"
+
+msgid "Ownership"
+msgstr "ပိုင်ဆိုင်မှု"
+
+msgid "Password"
+msgstr "စကားဝှက်"
+
+msgid "Paste"
+msgstr "ပွား"
+
+msgid "Pause"
+msgstr "ခေတ္တရပ်မည်"
+
+msgid "Permissions"
+msgstr "ခွင့်ပြုချက်များ"
+
+msgid "Preview"
+msgstr "အကြိုမြင်ကွင်း"
+
+msgid "Properties"
+msgstr "ကိုယ်ပိုင်လက္ခဏာများ"
+
+msgid "Refresh"
+msgstr "အသစ်တင်မည်"
+
+msgid "Remove"
+msgstr "ဖယ်ရှား"
+
+msgid "Rename"
+msgstr "အမည်ပြောင်း"
+
 msgid "Repair"
 msgstr "ပြုပြင်ရန်"
 
+msgid "Reset"
+msgstr "ရီဆက်"
+
+msgid "Restart"
+msgstr "ပြန်စရန်"
+
+msgid "Restore"
+msgstr "မူလအတိုင်း"
+
+msgid "Resume"
+msgstr "Rပြန်၍စတင်မည်"
+
+msgid "Retry"
+msgstr "ပြန်ကြိုးစား"
+
+msgid "Search"
+msgstr "ရှာရန်"
+
+msgid "Select"
+msgstr "ရွေးချယ်မည်"
+
+msgid "Select all"
+msgstr "အားလုံးရွေး"
+
+msgid "Session"
+msgstr "ဆက်ရှင်"
+
 msgid "Settings"
 msgstr "ဆက်တင်"
+
+msgid "Size"
+msgstr "အရွယ်အစား"
+
+msgid "Sorting"
+msgstr "စီသည် -"
+
+msgid "Source"
+msgstr "မူလဇစ်မြစ်"
+
+msgid "Stop"
+msgstr "ရပ်မည်"
 
 msgid "System and disk"
 msgstr "စနစ်နှင့် ဒစ်"
@@ -34,3 +268,24 @@ msgstr "စနစ်အခြေအနေ"
 
 msgid "Terminal"
 msgstr "တာမီနယ်"
+
+msgid "USB and snapshots"
+msgstr "USB နှင့် အခြေအနေမိတ္တူများ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB၊ Wi-Fi နှင့် SSH"
+
+msgid "Unknown"
+msgstr "မသိ"
+
+msgid "Unlock"
+msgstr "သော့ဖွင့်ရန်"
+
+msgid "Unmount"
+msgstr "Uဖြုတ်ရန်"
+
+msgid "Warning"
+msgstr "သတိ"
+
+msgid "‹  Back"
+msgstr "‹  နောက်သို့"

@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ast\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ Folder"
+msgstr "+ Carpeta"
+
+msgid "+ New folder"
+msgstr "+ Carpeta nueva"
+
 msgid "Actions"
 msgstr "Aiciones"
 
@@ -20,8 +26,29 @@ msgstr "Copia de seguridá"
 msgid "Battery"
 msgstr "Batería"
 
+msgid "Battery health"
+msgstr "Vída últil"
+
+msgid "Battery, thermals and storage"
+msgstr "Batería, temperatura y almacenamientu"
+
+msgid "Boot"
+msgstr "Aniciu"
+
+msgid "Boot and error logs"
+msgstr "Rexistros d'aniciu y fallos"
+
 msgid "Cancel"
 msgstr "Encaboxar"
+
+msgid "Capacity"
+msgstr "Capacidá"
+
+msgid "Cleanup"
+msgstr "Llimpieza"
+
+msgid "Clear history"
+msgstr "Borrar l'historial"
 
 msgid "Close"
 msgstr "Zarrar"
@@ -35,17 +62,35 @@ msgstr "Conexones"
 msgid "Copy"
 msgstr "Copiar"
 
+msgid "Copying"
+msgstr "Copia"
+
 msgid "Create"
 msgstr "Crear"
 
+msgid "Create…"
+msgstr "Crear…"
+
+msgid "Cut"
+msgstr "Cortar"
+
 msgid "Delete"
 msgstr "Desaniciar"
+
+msgid "Deny"
+msgstr "Negar"
+
+msgid "Desktop"
+msgstr "Escritoriu"
 
 msgid "Details"
 msgstr "Detalles"
 
 msgid "Device"
 msgstr "Preséu"
+
+msgid "Devices"
+msgstr "Preseos"
 
 msgid "Diagnostics"
 msgstr "Diagnósticu"
@@ -56,14 +101,26 @@ msgstr "Desconectar"
 msgid "Disk"
 msgstr "Discu"
 
+msgid "Display, security and input"
+msgstr "Pantalla, seguridá y entrada"
+
+msgid "Done"
+msgstr "Fecho"
+
 msgid "Edit"
 msgstr "Editar"
 
 msgid "Encryption"
 msgstr "Cifráu"
 
+msgid "Export"
+msgstr "Esportar"
+
 msgid "Extract"
 msgstr "Estraición"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, discu y terminal"
 
 msgid "Files"
 msgstr "Ficheros"
@@ -71,17 +128,44 @@ msgstr "Ficheros"
 msgid "Folder"
 msgstr "Carpeta"
 
+msgid "Folders and permissions"
+msgstr "Carpetes y permisos"
+
+msgid "Gateway"
+msgstr "Pasera"
+
+msgid "Go back"
+msgstr "Dir p'atrás"
+
+msgid "Graphics"
+msgstr "Gráficos"
+
+msgid "Group"
+msgstr "Grupu"
+
 msgid "Help"
 msgstr "Ayuda"
 
 msgid "History"
 msgstr "Historial"
 
+msgid "Home"
+msgstr "Aniciu"
+
 msgid "Information"
 msgstr "Información"
 
+msgid "Installation and partitioning"
+msgstr "Instalación y particionáu"
+
+msgid "Installed"
+msgstr "Lo instalao"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Tecláu"
 
 msgid "Language"
 msgstr "Llingua"
@@ -92,6 +176,12 @@ msgstr "Asturianu"
 msgid "Lock"
 msgstr "Bloquiar"
 
+msgid "Memory"
+msgstr "Memoria"
+
+msgid "Mode"
+msgstr "Mou"
+
 msgid "Mount"
 msgstr "Montar"
 
@@ -101,6 +191,9 @@ msgstr "Mur"
 msgid "Move"
 msgstr "Mover"
 
+msgid "Name"
+msgstr "Nome"
+
 msgid "Network"
 msgstr "Rede"
 
@@ -109,6 +202,9 @@ msgstr "Carpeta nueva"
 
 msgid "Next"
 msgstr "Siguiente"
+
+msgid "No matches"
+msgstr "Nun hai nenguna coincidencia"
 
 msgid "Open"
 msgstr "Abrir"
@@ -122,6 +218,12 @@ msgstr "Contraseña"
 msgid "Paste"
 msgstr "Apegar"
 
+msgid "Pause"
+msgstr "Posar"
+
+msgid "Performance"
+msgstr "Rindimientu"
+
 msgid "Permissions"
 msgstr "Permisos"
 
@@ -130,6 +232,9 @@ msgstr "Previsualizar"
 
 msgid "Privacy"
 msgstr "Privacidá"
+
+msgid "Processor"
+msgstr "Procesador"
 
 msgid "Properties"
 msgstr "Propiedaes"
@@ -149,11 +254,26 @@ msgstr "Reaniciar"
 msgid "Restore"
 msgstr "Restaurar"
 
+msgid "Resume"
+msgstr "Siguir"
+
+msgid "Retry"
+msgstr "Retentar"
+
 msgid "Save"
 msgstr "Guardar"
 
+msgid "Scanning"
+msgstr "Buscando"
+
+msgid "Scanning…"
+msgstr "Buscando…"
+
 msgid "Search"
 msgstr "Buscar"
+
+msgid "Select all"
+msgstr "Seleicionar too"
 
 msgid "Settings"
 msgstr "Configuración"
@@ -164,6 +284,9 @@ msgstr "Amosar"
 msgid "Size"
 msgstr "Tamañu"
 
+msgid "Source"
+msgstr "Orixe"
+
 msgid "Start"
 msgstr "Aniciar"
 
@@ -173,14 +296,38 @@ msgstr "Estáu"
 msgid "Stop"
 msgstr "Parar"
 
+msgid "Summary"
+msgstr "Sumariu"
+
 msgid "System and disk"
 msgstr "Sistema y discu"
 
 msgid "System health"
 msgstr "Estáu del sistema"
 
+msgid "Task"
+msgstr "Xera"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB ya instantánees"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi y SSH"
+
+msgid "Unavailable"
+msgstr "Nun ta disponible"
+
+msgid "Unlock"
+msgstr "Desbloquiar"
+
 msgid "Update"
 msgstr "Anovar"
+
+msgid "‹  Back"
+msgstr "‹  Atrás"

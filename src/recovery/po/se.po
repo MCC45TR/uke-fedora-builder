@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: se\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Ođđa máhppa"
+
 msgid "About"
 msgstr "Dieđut"
 
@@ -14,17 +17,38 @@ msgstr "Lasit"
 msgid "Advanced"
 msgstr "Erenoamáš"
 
+msgid "All"
+msgstr "Buot"
+
 msgid "Back"
 msgstr "Maŋos"
 
 msgid "Backup"
 msgstr "Sihkkarastin"
 
+msgid "Battery, thermals and storage"
+msgstr "Báhtter, temperatuvra ja vurken"
+
+msgid "Boot"
+msgstr "Álggaheapmi"
+
+msgid "Boot and error logs"
+msgstr "Álggaheapmi- ja meattáhusloggat"
+
 msgid "Cancel"
 msgstr "Gaskkalduhte"
 
 msgid "Close"
 msgstr "Gidde"
+
+msgid "Columns"
+msgstr "Čuolddat"
+
+msgid "Connecting"
+msgstr "Váldimin oktavuođa"
+
+msgid "Connecting…"
+msgstr "Váldimin oktavuođa…"
 
 msgid "Connections"
 msgstr "Oktavuođat"
@@ -35,8 +59,17 @@ msgstr "Joatkke"
 msgid "Copy"
 msgstr "Máŋge"
 
+msgid "Copying"
+msgstr "Máŋgemin"
+
+msgid "Cut"
+msgstr "Čuohpa"
+
 msgid "Delete"
 msgstr "Sihko"
+
+msgid "Desktop"
+msgstr "Čállinbeavdi"
 
 msgid "Details"
 msgstr "Bienat"
@@ -44,11 +77,20 @@ msgstr "Bienat"
 msgid "Device"
 msgstr "Ovttadat"
 
+msgid "Devices"
+msgstr "Ovttadagat"
+
 msgid "Diagnostics"
 msgstr "Diagnostihkka"
 
 msgid "Disabled"
 msgstr "Eret"
+
+msgid "Display, security and input"
+msgstr "Šearbma, sihkarvuohta ja sisafállu"
+
+msgid "Done"
+msgstr "Geargan"
 
 msgid "Edit"
 msgstr "Doaimmat"
@@ -56,11 +98,23 @@ msgstr "Doaimmat"
 msgid "Encryption"
 msgstr "Krypteren"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, skearru ja terminála"
+
 msgid "Files"
 msgstr "Fiillat"
 
+msgid "Folders and permissions"
+msgstr "Máhpat ja vuoigatvuođat"
+
+msgid "Group"
+msgstr "Joavku"
+
 msgid "Help"
 msgstr "Veahkki"
+
+msgid "Home"
+msgstr "Ruoktut"
 
 msgid "Home folder"
 msgstr "Ruovttomáhppa"
@@ -68,8 +122,14 @@ msgstr "Ruovttomáhppa"
 msgid "Information"
 msgstr "Diehtu"
 
+msgid "Installation and partitioning"
+msgstr "Sajáiduhttin ja juohkin"
+
 msgid "Kernel"
 msgstr "Čoahkku"
+
+msgid "Keyboard"
+msgstr "Boallobeavdi"
 
 msgid "Language"
 msgstr "Giella"
@@ -77,17 +137,35 @@ msgstr "Giella"
 msgid "Language name"
 msgstr "Davvisámegiella"
 
+msgid "Lock"
+msgstr "Lohkkadit"
+
+msgid "Mode"
+msgstr "Modus"
+
 msgid "Mouse"
 msgstr "Sáhpán"
 
 msgid "Move"
 msgstr "Sirdde"
 
+msgid "Moving"
+msgstr "Sirdimin"
+
+msgid "Name"
+msgstr "Namma"
+
 msgid "Network"
 msgstr "Fierbmi"
 
+msgid "New"
+msgstr "Ođđa"
+
 msgid "New folder"
 msgstr "Ođđa máhppa"
+
+msgid "Normal"
+msgstr "Dábálaš"
 
 msgid "Off"
 msgstr "Eret"
@@ -95,8 +173,17 @@ msgstr "Eret"
 msgid "Open"
 msgstr "Raba"
 
+msgid "Other"
+msgstr "Eará"
+
 msgid "Owner"
 msgstr "Eaiggát"
+
+msgid "Ownership"
+msgstr "Eiggát"
+
+msgid "Password"
+msgstr "Čoavddasátni"
 
 msgid "Paste"
 msgstr "Liibme"
@@ -125,11 +212,20 @@ msgstr "Máhcat"
 msgid "Restart"
 msgstr "Álggat ođđasit"
 
+msgid "Resume"
+msgstr "Joatkke"
+
+msgid "Retry"
+msgstr "Geahččal ođđasit"
+
 msgid "Save"
 msgstr "Vurke"
 
 msgid "Search"
 msgstr "Oza"
+
+msgid "Select all"
+msgstr "Vállje visot"
 
 msgid "Settings"
 msgstr "Heivehusat"
@@ -139,6 +235,12 @@ msgstr "Sturrodat"
 
 msgid "Sorting"
 msgstr "Sorteren"
+
+msgid "Source"
+msgstr "Gáldu"
+
+msgid "Status"
+msgstr "Stáhtus"
 
 msgid "Stop"
 msgstr "Bisset"
@@ -152,8 +254,20 @@ msgstr "Vuogádatdilli"
 msgid "Terminal"
 msgstr "Terminála"
 
+msgid "USB and snapshots"
+msgstr "USB ja dálá dili govvát"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ja SSH"
+
 msgid "Unknown"
 msgstr "Amas"
 
+msgid "Unlock"
+msgstr "Rahpat"
+
 msgid "Warning"
 msgstr "Váruhus"
+
+msgid "‹  Back"
+msgstr "‹  Maŋos"

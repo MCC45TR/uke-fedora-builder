@@ -2,47 +2,602 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   متّصل"
+
+msgid " GB free"
+msgstr " غيغابايت متاحة"
+
+msgid "+ Folder"
+msgstr "+ المجلد"
+
+msgid "+ New folder"
+msgstr "+ مجلّد جديد"
+
+msgid "About"
+msgstr "عن"
+
+msgid "Actions"
+msgstr "الإجراءات"
+
+msgid "Add"
+msgstr "أضف"
+
+msgid "Administrator authentication"
+msgstr "مصادقة المسؤول"
+
+msgid "Advanced"
+msgstr "متقدّم"
+
+msgid "Alignment"
+msgstr "المحاذاة"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "Archives"
+msgstr "الأرشيفات"
+
+msgid "Authentication"
+msgstr "الاستيثاق"
+
+msgid "Authentication failed"
+msgstr "فشلت المصادقة"
+
+msgid "Auto"
+msgstr "آليّ"
+
+msgid "Available"
+msgstr "متوفّرة"
+
 msgid "Back"
 msgstr "عُد"
 
 msgid "Backup"
 msgstr "نسخة احتياطية"
 
+msgid "Battery"
+msgstr "البطارية"
+
+msgid "Battery health"
+msgstr "صحة البطارية"
+
+msgid "Battery, thermals and storage"
+msgstr "البطارية والحرارة والتخزين"
+
+msgid "Blocked"
+msgstr "حظر"
+
+msgid "Boot"
+msgstr "إقلاع"
+
+msgid "Boot and error logs"
+msgstr "سجلات الإقلاع والأخطاء"
+
+msgid "Boot and slots"
+msgstr "الإقلاع والفتحات"
+
+msgid "Boot logs"
+msgstr "سجلات الإقلاع"
+
+msgid "Brightness"
+msgstr "السّطوع"
+
+msgid "Browse files"
+msgstr "تصفّح الملفّات"
+
+msgid "Cache"
+msgstr "الخبيئة"
+
 msgid "Cancel"
 msgstr "ألغِ"
+
+msgid "Capacity"
+msgstr "السعة"
+
+msgid "Cleanup"
+msgstr "نظف"
+
+msgid "Clear history"
+msgstr "امحُ التاريخ"
+
+msgid "Close"
+msgstr "أغلق"
+
+msgid "Close terminal"
+msgstr "أغلق الطرفية"
+
+msgid "Columns"
+msgstr "الأعمدة"
+
+msgid "Compare"
+msgstr "قارن"
+
+msgid "Completed"
+msgstr "مكتملة"
+
+msgid "Confirm"
+msgstr "أكّد"
+
+msgid "Connect"
+msgstr "اتّصل"
+
+msgid "Connected"
+msgstr "متّصل"
+
+msgid "Connecting"
+msgstr "يتصل"
+
+msgid "Connecting…"
+msgstr "يتصل…"
+
+msgid "Connection details"
+msgstr "تفاصيل الاتصال"
+
+msgid "Connection failed"
+msgstr "فشل الاتّصال"
 
 msgid "Connections"
 msgstr "الاتصالات"
 
+msgid "Continue"
+msgstr "تابع"
+
+msgid "Copy"
+msgstr "انسخ"
+
+msgid "Copy files to USB"
+msgstr "نسخ الملفات إلى USB"
+
+msgid "Copy here"
+msgstr "انسخ هنا"
+
+msgid "Copying"
+msgstr "ينسخ"
+
+msgid "Create"
+msgstr "أنشئ"
+
+msgid "Create folder"
+msgstr "أنشئ مجلدًا"
+
+msgid "Create…"
+msgstr "أنشئ…"
+
+msgid "Critical"
+msgstr "الحرج"
+
+msgid "Cut"
+msgstr "قصّ"
+
+msgid "Dark"
+msgstr "مظلم"
+
+msgid "Delete"
+msgstr "احذف"
+
+msgid "Delete files"
+msgstr "احذف الملفات"
+
+msgid "Deny"
+msgstr "امنع"
+
+msgid "Desktop"
+msgstr "سطح المكتب"
+
+msgid "Details"
+msgstr "التّفاصيل"
+
+msgid "Device"
+msgstr "الجهاز"
+
+msgid "Device status"
+msgstr "حالة الأجهزة"
+
+msgid "Devices"
+msgstr "الأجهزة"
+
 msgid "Diagnostics"
 msgstr "التشخيص"
+
+msgid "Disabled"
+msgstr "معطّل"
+
+msgid "Disconnect"
+msgstr "اقطع الاتصال"
+
+msgid "Disconnected"
+msgstr "قطع الاتصال"
+
+msgid "Disk"
+msgstr "القرص"
+
+msgid "Display"
+msgstr "العرض"
+
+msgid "Display and appearance"
+msgstr "الشاشة والمظهر"
+
+msgid "Display, security and input"
+msgstr "الشاشة والأمان والإدخال"
 
 msgid "Done"
 msgstr "تمّ"
 
+msgid "Download"
+msgstr "التنزيل"
+
+msgid "Edit"
+msgstr "حرّر"
+
+msgid "Enabled"
+msgstr "ممكّن"
+
+msgid "Encryption"
+msgstr "التّعمية"
+
+msgid "Errors"
+msgstr "الأخطاء"
+
+msgid "Expired"
+msgstr "منتهي"
+
+msgid "Export"
+msgstr "صدّر"
+
+msgid "Extract"
+msgstr "استخراج"
+
+msgid "Fedora, disk and terminal"
+msgstr "فيدورا والقرص والطرفية"
+
+msgid "File name"
+msgstr "اسم الملفّ"
+
+msgid "File system"
+msgstr "نظام الملفات"
+
 msgid "Files"
 msgstr "الملفات"
+
+msgid "Filesystem"
+msgstr "نظام الملفات"
+
+msgid "Filters"
+msgstr "المرشّحات"
+
+msgid "Folder"
+msgstr "المجلد"
+
+msgid "Folders and permissions"
+msgstr "المجلدات والأذونات"
+
+msgid "Forget"
+msgstr "انسَه"
+
+msgid "Full backup"
+msgstr "نسخة احتياطية كاملة"
+
+msgid "Gateway"
+msgstr "البوّابة"
+
+msgid "Go back"
+msgstr "عُد"
+
+msgid "Good"
+msgstr "جيّد"
+
+msgid "Graphics"
+msgstr "الرسوميات"
+
+msgid "Grid"
+msgstr "شبكة"
+
+msgid "Group"
+msgstr "المجموعة"
+
+msgid "Help"
+msgstr "مساعدة"
+
+msgid "Hidden"
+msgstr "مخفي"
+
+msgid "Hide"
+msgstr "أخفِ"
+
+msgid "Hide keyboard"
+msgstr "إخفاء لوحة المفاتيح"
+
+msgid "History"
+msgstr "التاريخ"
+
+msgid "Home"
+msgstr "المنزل"
+
+msgid "Home folder"
+msgstr "مجلّد المنزل"
+
+msgid "Idle"
+msgstr "خامل"
+
+msgid "Information"
+msgstr "معلومات"
+
+msgid "Installation and partitioning"
+msgstr "التثبيت وتقسيم القرص"
+
+msgid "Installed"
+msgstr "المثبّتة"
+
+msgid "Interface language"
+msgstr "لغة الواجهة"
+
+msgid "Kernel"
+msgstr "النواة"
+
+msgid "Keyboard"
+msgstr "لوحة المفاتيح"
+
+msgid "Keyboard layout"
+msgstr "تخطيط لوحة المفاتيح"
 
 msgid "Language"
 msgstr "اللغة"
 
+msgid "Language and input"
+msgstr "اللغة والإدخال"
+
 msgid "Language name"
 msgstr "العربيّة"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "List"
+msgstr "قائمة"
+
+msgid "Local "
+msgstr "محلي "
 
 msgid "Lock"
 msgstr "اقفل"
 
+msgid "Memory"
+msgstr "الذاكرة"
+
+msgid "Mode"
+msgstr "الوضع"
+
+msgid "Mount"
+msgstr "صِل"
+
+msgid "Mouse"
+msgstr "الفأرة"
+
+msgid "Move"
+msgstr "انقل"
+
+msgid "Moving"
+msgstr "ينقل"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Network"
+msgstr "الشبكة"
+
+msgid "New"
+msgstr "جديد"
+
+msgid "New folder"
+msgstr "مجلّد جديد"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No battery"
+msgstr "بلا بطارية"
+
+msgid "No matches"
+msgstr "لا يوجد متطابقات"
+
+msgid "Normal"
+msgstr "عادي"
+
+msgid "OK"
+msgstr "حسنًا"
+
+msgid "Off"
+msgstr "مغلق"
+
+msgid "Offline"
+msgstr "غير متّصل"
+
+msgid "On"
+msgstr "يعمل"
+
+msgid "On-screen keyboard"
+msgstr "لوحة مفاتيح على الشاشة"
+
+msgid "Open"
+msgstr "افتح"
+
+msgid "Open folder"
+msgstr "افتح مجلّدًا"
+
+msgid "Other"
+msgstr "أخرى"
+
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgid "Owner"
+msgstr "المالك"
+
+msgid "Ownership"
+msgstr "الملكيّة"
+
 msgid "Password"
 msgstr "كلمة السر"
+
+msgid "Password required"
+msgstr "كلمة السر مطلوبة"
+
+msgid "Paste"
+msgstr "ألصق"
+
+msgid "Pause"
+msgstr "ألبث"
+
+msgid "Pending"
+msgstr "ينتظر"
+
+msgid "Performance"
+msgstr "الأداء"
+
+msgid "Permissions"
+msgstr "الأذون"
+
+msgid "Power button · Turn off display"
+msgstr "زر التشغيل · إطفاء الشاشة"
+
+msgid "Preview"
+msgstr "عاين"
+
+msgid "Previous"
+msgstr "السابق"
+
+msgid "Privacy"
+msgstr "الخصوصية"
+
+msgid "Processor"
+msgstr "المعالج"
+
+msgid "Properties"
+msgstr "خصائص"
+
+msgid "Queue"
+msgstr "الطابور"
+
+msgid "Read only"
+msgstr "للقراءة فقط"
+
+msgid "Refresh"
+msgstr "حدّث"
+
+msgid "Reject"
+msgstr "ارفض"
+
+msgid "Release to unlock"
+msgstr "اترك الشاشة لفتح القفل"
+
+msgid "Remove"
+msgstr "أزل"
+
+msgid "Rename"
+msgstr "غيّر الاسم"
 
 msgid "Repair"
 msgstr "إصلاح"
 
+msgid "Reset"
+msgstr "صفّر"
+
 msgid "Restart"
 msgstr "أعد التّشغيل"
 
+msgid "Restart now?"
+msgstr "هل تريد إعادة التشغيل الآن؟"
+
+msgid "Restore"
+msgstr "استعد"
+
+msgid "Resume"
+msgstr "استكمل"
+
+msgid "Retry"
+msgstr "أعِد المحاولة"
+
+msgid "Rotation"
+msgstr "التّدوير"
+
+msgid "Save"
+msgstr "احفظ"
+
+msgid "Saved networks"
+msgstr "الشبكات المحفوظة"
+
+msgid "Scanning"
+msgstr "يكتشف"
+
+msgid "Scanning…"
+msgstr "يكتشف…"
+
+msgid "Screenshot"
+msgstr "لقطة شاشة"
+
+msgid "Search"
+msgstr "ابحث"
+
+msgid "Security and privacy"
+msgstr "الأمان والخصوصية"
+
+msgid "Select"
+msgstr "اختر"
+
+msgid "Select all"
+msgstr "حدّد الكلّ"
+
+msgid "Session"
+msgstr "الجلسة"
+
 msgid "Settings"
 msgstr "إعدادات"
+
+msgid "Show"
+msgstr "أظهر"
+
+msgid "Since install "
+msgstr "منذ التثبيت "
+
+msgid "Size"
+msgstr "الحجم"
+
+msgid "Slot"
+msgstr "الفتحة"
+
+msgid "Slot "
+msgstr "الفتحة "
+
+msgid "Sorting"
+msgstr "الفرز"
+
+msgid "Source"
+msgstr "المصدر"
+
+msgid "Start"
+msgstr "ابدأ"
+
+msgid "Starting"
+msgstr "يبدأ"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Stop"
+msgstr "أوقف"
+
+msgid "Stopping"
+msgstr "جارٍ الإيقاف"
+
+msgid "Storage —"
+msgstr "التخزين —"
+
+msgid "Suspended"
+msgstr "مُعلَّق"
+
+msgid "Swipe up to unlock"
+msgstr "اسحب لأعلى لفتح القفل"
 
 msgid "System and disk"
 msgstr "النظام والقرص"
@@ -50,8 +605,59 @@ msgstr "النظام والقرص"
 msgid "System health"
 msgstr "حالة النظام"
 
+msgid "System repair"
+msgstr "إصلاح النظام"
+
+msgid "Task"
+msgstr "المهمّة"
+
+msgid "Temperature"
+msgstr "درجة الحرارة"
+
 msgid "Terminal"
 msgstr "الطرفية"
 
+msgid "Total"
+msgstr "المجموع"
+
+msgid "USB and snapshots"
+msgstr "USB واللقطات"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB وواي فاي وSSH"
+
+msgid "Unallocated"
+msgstr "غير مخصّص"
+
+msgid "Unavailable"
+msgstr "غير متوفّر"
+
+msgid "Unknown"
+msgstr "مجهول"
+
 msgid "Unlock"
 msgstr "فكّ القفل"
+
+msgid "Unmount"
+msgstr "أزل الوصل"
+
+msgid "Update"
+msgstr "حدّث"
+
+msgid "Uptime"
+msgstr "زمن التشغيل"
+
+msgid "View log"
+msgstr "اعرض السجلّ"
+
+msgid "View logs"
+msgstr "عرض السجلات"
+
+msgid "Warning"
+msgstr "تحذير"
+
+msgid "Wi-Fi password"
+msgstr "كلمة سر واي-فاي"
+
+msgid "‹  Back"
+msgstr "‹  عُد"

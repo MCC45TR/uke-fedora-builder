@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: lv\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Savienots"
+
+msgid "+ Folder"
+msgstr "+ Mape"
+
+msgid "+ New folder"
+msgstr "+ Jauna mape"
+
 msgid "About"
 msgstr "Par"
 
@@ -14,11 +23,23 @@ msgstr "Pievienot"
 msgid "Advanced"
 msgstr "Papildu"
 
+msgid "Alignment"
+msgstr "Līdzinājums"
+
+msgid "All"
+msgstr "Visas"
+
 msgid "Archives"
 msgstr "Arhīvi"
 
 msgid "Authentication"
 msgstr "Autentifikācija"
+
+msgid "Auto"
+msgstr "Automātiski"
+
+msgid "Available"
+msgstr "Pieejams"
 
 msgid "Back"
 msgstr "Atpakaļ"
@@ -29,14 +50,50 @@ msgstr "Rezerves kopija"
 msgid "Battery"
 msgstr "Baterija"
 
+msgid "Battery health"
+msgstr "Baterijas veselība"
+
+msgid "Battery, thermals and storage"
+msgstr "Akumulators, temperatūra un krātuve"
+
+msgid "Blocked"
+msgstr "Bloķēta"
+
+msgid "Boot"
+msgstr "Sāknēšana"
+
+msgid "Boot and error logs"
+msgstr "Sāknēšanas un kļūdu žurnāli"
+
 msgid "Brightness"
 msgstr "Gaišums"
+
+msgid "Browse files"
+msgstr "Pārlūkot datnes"
 
 msgid "Cancel"
 msgstr "Atcelt"
 
+msgid "Capacity"
+msgstr "Ietilpība"
+
+msgid "Cleanup"
+msgstr "Sakopšana"
+
+msgid "Clear history"
+msgstr "Dzēst vēsturi"
+
 msgid "Close"
 msgstr "Aizvērt"
+
+msgid "Close terminal"
+msgstr "Aizvērt termināli"
+
+msgid "Columns"
+msgstr "Kolonnas"
+
+msgid "Compare"
+msgstr "Salīdzināt"
 
 msgid "Confirm"
 msgstr "Apstiprināt"
@@ -47,6 +104,18 @@ msgstr "Savienoties"
 msgid "Connected"
 msgstr "Savienots"
 
+msgid "Connecting"
+msgstr "Pieslēdzas"
+
+msgid "Connecting…"
+msgstr "Pieslēdzas…"
+
+msgid "Connection details"
+msgstr "Savienojuma informācija"
+
+msgid "Connection failed"
+msgstr "Savienojums nav izdevies"
+
 msgid "Connections"
 msgstr "Savienojumi"
 
@@ -56,17 +125,50 @@ msgstr "Turpināt"
 msgid "Copy"
 msgstr "Kopēt"
 
+msgid "Copy here"
+msgstr "Kopēt šeit"
+
+msgid "Copying"
+msgstr "Kopēšana"
+
 msgid "Create"
 msgstr "Izveidot"
 
+msgid "Create folder"
+msgstr "Izveidot mapi"
+
+msgid "Create…"
+msgstr "Izveidot…"
+
+msgid "Cut"
+msgstr "Izgriezt"
+
+msgid "Dark"
+msgstr "Tumšais"
+
 msgid "Delete"
 msgstr "Dzēst"
+
+msgid "Delete files"
+msgstr "Dzēst datnes"
+
+msgid "Deny"
+msgstr "Liegt"
+
+msgid "Desktop"
+msgstr "Darbvirsma"
 
 msgid "Details"
 msgstr "Informācija"
 
 msgid "Device"
 msgstr "Ierīce"
+
+msgid "Device status"
+msgstr "Ierīces statuss"
+
+msgid "Devices"
+msgstr "Ierīces"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -77,11 +179,26 @@ msgstr "Izslēgts"
 msgid "Disconnect"
 msgstr "Atvienoties"
 
+msgid "Disconnected"
+msgstr "Atvienota"
+
 msgid "Disk"
 msgstr "Disks"
 
+msgid "Display"
+msgstr "Izstādīšanai"
+
+msgid "Display, security and input"
+msgstr "Ekrāns, drošība un ievade"
+
 msgid "Done"
 msgstr "Gatavs"
+
+msgid "Download"
+msgstr "Lejupielādēt"
+
+msgid "Downloading"
+msgstr "Lejupielādē"
 
 msgid "Edit"
 msgstr "Rediģēt"
@@ -92,8 +209,23 @@ msgstr "Ieslēgts"
 msgid "Encryption"
 msgstr "Šifrēšana"
 
+msgid "Errors"
+msgstr "Kļūdas"
+
+msgid "Expired"
+msgstr "Izbeidzies"
+
+msgid "Export"
+msgstr "Eksportēt"
+
 msgid "Extract"
 msgstr "Atspiest"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disks un terminālis"
+
+msgid "File name"
+msgstr "Datnes nosaukums"
 
 msgid "File system"
 msgstr "Datņu sistēma"
@@ -101,11 +233,44 @@ msgstr "Datņu sistēma"
 msgid "Files"
 msgstr "Datnes"
 
+msgid "Filesystem"
+msgstr "Datņu sistēma"
+
+msgid "Filters"
+msgstr "Filtri"
+
 msgid "Folder"
 msgstr "Mape"
 
+msgid "Folders and permissions"
+msgstr "Mapes un atļaujas"
+
+msgid "Forget"
+msgstr "Aizmirst"
+
+msgid "Gateway"
+msgstr "Vārteja"
+
+msgid "Go back"
+msgstr "Iet atpakaļ"
+
+msgid "Good"
+msgstr "Laba"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Režģis"
+
+msgid "Group"
+msgstr "Grupa"
+
 msgid "Help"
 msgstr "Palīdzība"
+
+msgid "Hidden"
+msgstr "paslēpts"
 
 msgid "Hide"
 msgstr "Slēpt"
@@ -113,14 +278,29 @@ msgstr "Slēpt"
 msgid "History"
 msgstr "Vēsture"
 
+msgid "Home"
+msgstr "Mājas"
+
 msgid "Home folder"
 msgstr "Mājas mape"
+
+msgid "Idle"
+msgstr "Dīkstāvē"
 
 msgid "Information"
 msgstr "Informācija"
 
+msgid "Installation and partitioning"
+msgstr "Instalēšana un diska dalīšana"
+
+msgid "Installed"
+msgstr "Instalēta"
+
 msgid "Kernel"
 msgstr "Kodols"
+
+msgid "Keyboard"
+msgstr "Tastatūra"
 
 msgid "Language"
 msgstr "Valoda"
@@ -128,8 +308,20 @@ msgstr "Valoda"
 msgid "Language name"
 msgstr "Latviešu"
 
+msgid "Light"
+msgstr "Gaišais"
+
+msgid "List"
+msgstr "Saraksts"
+
 msgid "Lock"
 msgstr "Slēgt"
+
+msgid "Memory"
+msgstr "Atmiņa"
+
+msgid "Mode"
+msgstr "Režīms"
 
 msgid "Mount"
 msgstr "Piemontēt"
@@ -140,14 +332,32 @@ msgstr "Pele"
 msgid "Move"
 msgstr "Pārvietot"
 
+msgid "Moving"
+msgstr "Pārvietošana"
+
+msgid "Name"
+msgstr "Nosaukums"
+
 msgid "Network"
 msgstr "Tīkls"
+
+msgid "New"
+msgstr "Jauns"
 
 msgid "New folder"
 msgstr "Jauna mape"
 
 msgid "Next"
 msgstr "Tālāk"
+
+msgid "No battery"
+msgstr "Nav baterijas"
+
+msgid "No matches"
+msgstr "Nav atbilstību"
+
+msgid "Normal"
+msgstr "Normāls"
 
 msgid "OK"
 msgstr "Labi"
@@ -164,14 +374,35 @@ msgstr "Ieslēgta"
 msgid "Open"
 msgstr "Atvērt"
 
+msgid "Open folder"
+msgstr "Atvērt mapi"
+
+msgid "Other"
+msgstr "Citi"
+
+msgid "Overview"
+msgstr "Pārskats"
+
 msgid "Owner"
 msgstr "Īpašnieks"
+
+msgid "Ownership"
+msgstr "Īpašnieka tiesības"
 
 msgid "Password"
 msgstr "Parole"
 
 msgid "Paste"
 msgstr "Ielīmēt"
+
+msgid "Pause"
+msgstr "Pauze"
+
+msgid "Pending"
+msgstr "Gaida"
+
+msgid "Performance"
+msgstr "Veiktspēja"
 
 msgid "Permissions"
 msgstr "Atļaujas"
@@ -185,11 +416,23 @@ msgstr "Atpakaļ"
 msgid "Privacy"
 msgstr "Privātums"
 
+msgid "Processor"
+msgstr "Procesors"
+
 msgid "Properties"
 msgstr "Īpašības"
 
+msgid "Queue"
+msgstr "Rinda"
+
+msgid "Read only"
+msgstr "Tikai lasāms"
+
 msgid "Refresh"
 msgstr "Pārlādēt"
+
+msgid "Reject"
+msgstr "Noraidīt"
 
 msgid "Remove"
 msgstr "Noņemt"
@@ -200,6 +443,9 @@ msgstr "Pārdēvēt"
 msgid "Repair"
 msgstr "Labot"
 
+msgid "Repair system"
+msgstr "Salabot sistēmu"
+
 msgid "Reset"
 msgstr "Atiestatīt"
 
@@ -209,14 +455,38 @@ msgstr "Pārstartēt"
 msgid "Restore"
 msgstr "Atjaunot"
 
+msgid "Resume"
+msgstr "Turpināt"
+
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
+
+msgid "Rotation"
+msgstr "Rotācija"
+
 msgid "Save"
 msgstr "Saglabāt"
+
+msgid "Saved networks"
+msgstr "Saglabātie tīkli"
+
+msgid "Scanning"
+msgstr "Skenē"
+
+msgid "Scanning…"
+msgstr "Skenē…"
+
+msgid "Screenshot"
+msgstr "Ekrānattēls"
 
 msgid "Search"
 msgstr "Meklēt"
 
 msgid "Select"
 msgstr "Atlasīt"
+
+msgid "Select all"
+msgstr "Atlasīt visu"
 
 msgid "Session"
 msgstr "Sesija"
@@ -233,8 +503,14 @@ msgstr "Izmērs"
 msgid "Sorting"
 msgstr "Kārtošana"
 
+msgid "Source"
+msgstr "Avots"
+
 msgid "Start"
 msgstr "Sākt"
+
+msgid "Starting"
+msgstr "Startējas"
 
 msgid "Status"
 msgstr "Statuss"
@@ -242,14 +518,41 @@ msgstr "Statuss"
 msgid "Stop"
 msgstr "Apturēt"
 
+msgid "Stopping"
+msgstr "Notiek apturēšana"
+
+msgid "Summary"
+msgstr "Kopsavilkums"
+
+msgid "Suspended"
+msgstr "Iesnaudināts"
+
 msgid "System and disk"
 msgstr "Sistēma un disks"
 
 msgid "System health"
 msgstr "Sistēmas stāvoklis"
 
+msgid "Task"
+msgstr "Uzdevums"
+
+msgid "Temperature"
+msgstr "Temperatūra"
+
 msgid "Terminal"
 msgstr "Terminālis"
+
+msgid "USB and snapshots"
+msgstr "USB un momentuzņēmumi"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi un SSH"
+
+msgid "Unallocated"
+msgstr "nepiešķirts"
+
+msgid "Unavailable"
+msgstr "Nav pieejams"
 
 msgid "Unknown"
 msgstr "Nezināms"
@@ -263,5 +566,20 @@ msgstr "Atmontēt"
 msgid "Update"
 msgstr "Atjaunināt"
 
+msgid "Updating"
+msgstr "Atjaunina"
+
+msgid "View log"
+msgstr "Skatīt žurnālu"
+
+msgid "View logs"
+msgstr "Skatīt žurnālu"
+
 msgid "Warning"
 msgstr "Brīdinājums"
+
+msgid "Wi-Fi password"
+msgstr "„Wi-Fi“ parole"
+
+msgid "‹  Back"
+msgstr "‹  Atpakaļ"

@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ga\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Ceangailte"
+
+msgid "+ Folder"
+msgstr "+ Fillteán"
+
+msgid "+ New folder"
+msgstr "+ Fillteán Nua"
+
 msgid "About"
 msgstr "Maidir"
 
@@ -14,6 +23,15 @@ msgstr "Cuir Leis"
 msgid "Advanced"
 msgstr "Casta"
 
+msgid "Alignment"
+msgstr "Ailíniú"
+
+msgid "All"
+msgstr "Gach"
+
+msgid "Available"
+msgstr "Ar fáil"
+
 msgid "Back"
 msgstr "Ar Ais"
 
@@ -23,20 +41,53 @@ msgstr "Cúltaca"
 msgid "Battery"
 msgstr "Cadhnra"
 
+msgid "Battery health"
+msgstr "Riocht an Chadhnra"
+
+msgid "Battery, thermals and storage"
+msgstr "Ceallra, teocht agus stóras"
+
+msgid "Boot"
+msgstr "Tosú"
+
+msgid "Boot and error logs"
+msgstr "Logaí tosaithe agus earráidí"
+
 msgid "Brightness"
 msgstr "Gile"
 
 msgid "Cancel"
 msgstr "Cealaigh"
 
+msgid "Capacity"
+msgstr "Toilleadh"
+
+msgid "Clear history"
+msgstr "Glan an Stair"
+
 msgid "Close"
 msgstr "Dún"
+
+msgid "Close terminal"
+msgstr "Dún teirminéal"
+
+msgid "Columns"
+msgstr "Colúin"
+
+msgid "Compare"
+msgstr "Déan comparáid"
 
 msgid "Connect"
 msgstr "Ceangail"
 
 msgid "Connected"
 msgstr "Ceangailte"
+
+msgid "Connecting"
+msgstr "Ag ceangal"
+
+msgid "Connecting…"
+msgstr "Ag ceangal…"
 
 msgid "Connections"
 msgstr "Naisc"
@@ -47,11 +98,35 @@ msgstr "Lean ar Aghaidh"
 msgid "Copy"
 msgstr "Cóipeáil"
 
+msgid "Copy here"
+msgstr "Cóipeáil Anseo"
+
+msgid "Copying"
+msgstr "Á Chóipeáil"
+
 msgid "Create"
 msgstr "Cruthaigh"
 
+msgid "Create folder"
+msgstr "Cruthaigh Fillteán"
+
+msgid "Create…"
+msgstr "Cruthaigh…"
+
+msgid "Cut"
+msgstr "Gearr"
+
+msgid "Dark"
+msgstr "Dorcha"
+
 msgid "Delete"
 msgstr "Scrios"
+
+msgid "Delete files"
+msgstr "Scrios comhaid"
+
+msgid "Desktop"
+msgstr "Deasc"
 
 msgid "Details"
 msgstr "Mionsonraí"
@@ -59,11 +134,23 @@ msgstr "Mionsonraí"
 msgid "Device"
 msgstr "Gléas"
 
+msgid "Devices"
+msgstr "Gléasanna"
+
 msgid "Diagnostics"
 msgstr "Diagnóisic"
 
 msgid "Disabled"
 msgstr "Díchumasaithe"
+
+msgid "Disconnected"
+msgstr "Dícheangailte"
+
+msgid "Display"
+msgstr "Taispeáin"
+
+msgid "Display, security and input"
+msgstr "Scáileán, slándáil agus ionchur"
 
 msgid "Done"
 msgstr "Críochnaithe"
@@ -77,8 +164,23 @@ msgstr "Cumasaithe"
 msgid "Encryption"
 msgstr "Criptiú"
 
+msgid "Errors"
+msgstr "Earráidí"
+
+msgid "Expired"
+msgstr "As Dáta"
+
+msgid "Export"
+msgstr "Easpórtáil"
+
 msgid "Extract"
 msgstr "Bain Amach"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, diosca agus teirminéal"
+
+msgid "File name"
+msgstr "Ainm Comhaid"
 
 msgid "File system"
 msgstr "Córas Comhad"
@@ -86,11 +188,38 @@ msgstr "Córas Comhad"
 msgid "Files"
 msgstr "Comhaid"
 
+msgid "Filesystem"
+msgstr "Córas Comhad"
+
+msgid "Filters"
+msgstr "Scagairí"
+
 msgid "Folder"
 msgstr "Fillteán"
 
+msgid "Folders and permissions"
+msgstr "Fillteáin agus ceadanna"
+
+msgid "Go back"
+msgstr "Siar"
+
+msgid "Good"
+msgstr "Maith"
+
+msgid "Graphics"
+msgstr "Grafaicí"
+
+msgid "Grid"
+msgstr "Eangach"
+
+msgid "Group"
+msgstr "Grúpa"
+
 msgid "Help"
 msgstr "Cabhair"
+
+msgid "Hidden"
+msgstr "I bhfolach"
 
 msgid "Hide"
 msgstr "Folaigh"
@@ -98,14 +227,26 @@ msgstr "Folaigh"
 msgid "History"
 msgstr "Stair"
 
+msgid "Home"
+msgstr "Baile"
+
 msgid "Home folder"
 msgstr "Fillteán Baile"
 
 msgid "Information"
 msgstr "Eolas"
 
+msgid "Installation and partitioning"
+msgstr "Suiteáil agus deighilt diosca"
+
+msgid "Installed"
+msgstr "Suiteáilte"
+
 msgid "Kernel"
 msgstr "Eithne"
+
+msgid "Keyboard"
+msgstr "Méarchlár"
 
 msgid "Language"
 msgstr "Teanga"
@@ -113,8 +254,20 @@ msgstr "Teanga"
 msgid "Language name"
 msgstr "Gaeilge"
 
+msgid "Light"
+msgstr "Solas"
+
+msgid "List"
+msgstr "Liosta"
+
 msgid "Lock"
 msgstr "Glasáil"
+
+msgid "Memory"
+msgstr "Cuimhne"
+
+msgid "Mode"
+msgstr "Mód"
 
 msgid "Mount"
 msgstr "Feistigh"
@@ -125,14 +278,32 @@ msgstr "Luch"
 msgid "Move"
 msgstr "Bog"
 
+msgid "Moving"
+msgstr "Bogadh"
+
+msgid "Name"
+msgstr "Ainm"
+
 msgid "Network"
 msgstr "Líonra"
+
+msgid "New"
+msgstr "Nua"
 
 msgid "New folder"
 msgstr "Fillteán Nua"
 
 msgid "Next"
 msgstr "Ar Aghaidh"
+
+msgid "No battery"
+msgstr "Gan Ceallraí"
+
+msgid "No matches"
+msgstr "Gan aon mheaitseálacha"
+
+msgid "Normal"
+msgstr "Gnách"
 
 msgid "OK"
 msgstr "OK"
@@ -149,14 +320,32 @@ msgstr "Air"
 msgid "Open"
 msgstr "Oscail"
 
+msgid "Open folder"
+msgstr "Oscail Fillteán"
+
+msgid "Other"
+msgstr "Eile"
+
+msgid "Overview"
+msgstr "Forbhreathnú"
+
 msgid "Owner"
 msgstr "Úinéir"
+
+msgid "Ownership"
+msgstr "Úinéireacht"
 
 msgid "Password"
 msgstr "Focal Faire"
 
 msgid "Paste"
 msgstr "Greamaigh"
+
+msgid "Pause"
+msgstr "Sos"
+
+msgid "Performance"
+msgstr "Feidhmíocht"
 
 msgid "Permissions"
 msgstr "Ceadanna"
@@ -167,11 +356,17 @@ msgstr "Réamhamharc"
 msgid "Previous"
 msgstr "Roimhe Seo"
 
+msgid "Processor"
+msgstr "Próiseálaí"
+
 msgid "Properties"
 msgstr "Airíonna"
 
 msgid "Refresh"
 msgstr "Athnuaigh"
+
+msgid "Reject"
+msgstr "Diúltaigh"
 
 msgid "Remove"
 msgstr "Bain"
@@ -191,6 +386,12 @@ msgstr "Atosaigh"
 msgid "Restore"
 msgstr "Athchóirigh"
 
+msgid "Resume"
+msgstr "Lean ar aghaidh"
+
+msgid "Retry"
+msgstr "Atriail"
+
 msgid "Save"
 msgstr "Sábháil"
 
@@ -199,6 +400,9 @@ msgstr "Cuardaigh"
 
 msgid "Select"
 msgstr "Roghnaigh"
+
+msgid "Select all"
+msgstr "Roghnaigh Uile"
 
 msgid "Session"
 msgstr "Seisiún"
@@ -215,8 +419,14 @@ msgstr "Méid"
 msgid "Sorting"
 msgstr "Sórtáil"
 
+msgid "Source"
+msgstr "Comhad Foinse"
+
 msgid "Start"
 msgstr "Tosaigh"
+
+msgid "Starting"
+msgstr "Á Thosú"
 
 msgid "Status"
 msgstr "Stádas"
@@ -224,14 +434,35 @@ msgstr "Stádas"
 msgid "Stop"
 msgstr "Stad"
 
+msgid "Stopping"
+msgstr "Á Stad"
+
+msgid "Suspended"
+msgstr "Curtha ar fionraí"
+
 msgid "System and disk"
 msgstr "Córas agus diosca"
 
 msgid "System health"
 msgstr "Sláinte an chórais"
 
+msgid "Task"
+msgstr "Tasc"
+
+msgid "Temperature"
+msgstr "Teocht"
+
 msgid "Terminal"
 msgstr "Teirminéal"
+
+msgid "USB and snapshots"
+msgstr "USB agus seatanna"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi agus SSH"
+
+msgid "Unavailable"
+msgstr "Níl ar fáil"
 
 msgid "Unknown"
 msgstr "Anaithnid"
@@ -247,3 +478,6 @@ msgstr "Nuashonrú"
 
 msgid "Warning"
 msgstr "Rabhadh"
+
+msgid "‹  Back"
+msgstr "‹  Ar Ais"

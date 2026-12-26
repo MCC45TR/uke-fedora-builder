@@ -8,17 +8,35 @@ msgstr "Têxe"
 msgid "Advanced"
 msgstr "Pêşketî"
 
+msgid "All"
+msgstr "Hemû"
+
 msgid "Back"
 msgstr "Paşve"
 
 msgid "Backup"
 msgstr "Piştgirî"
 
+msgid "Battery, thermals and storage"
+msgstr "Pîl, germahî û cihê hilanînê"
+
+msgid "Boot"
+msgstr "Bootkirin"
+
+msgid "Boot and error logs"
+msgstr "Tomarên boot û çewtiyan"
+
 msgid "Cancel"
 msgstr "Betalkirin"
 
 msgid "Close"
 msgstr "Dadan"
+
+msgid "Connecting"
+msgstr "Tê girêdan"
+
+msgid "Connecting…"
+msgstr "Tê girêdan…"
 
 msgid "Connections"
 msgstr "Girêdan"
@@ -29,13 +47,28 @@ msgstr "Berdewam"
 msgid "Copy"
 msgstr "Jibergirtin"
 
+msgid "Copy here"
+msgstr "Ji Ber Bigire Li Vir"
+
+msgid "Create folder"
+msgstr "Peldank Biafirîne"
+
+msgid "Cut"
+msgstr "Jêkirin"
+
 msgid "Delete"
 msgstr "Jê bibe"
+
+msgid "Desktop"
+msgstr "Sermase"
 
 msgid "Details"
 msgstr "Kîtekît"
 
 msgid "Device"
+msgstr "Cîhaz"
+
+msgid "Devices"
 msgstr "Cîhaz"
 
 msgid "Diagnostics"
@@ -44,8 +77,17 @@ msgstr "Teşxîs"
 msgid "Disabled"
 msgstr "Neçalak"
 
+msgid "Display, security and input"
+msgstr "Ekran, ewlehî û têketin"
+
+msgid "Done"
+msgstr "Qediya"
+
 msgid "Edit"
 msgstr "Sererastkirin"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, dîsk û termînal"
 
 msgid "File system"
 msgstr "Pergala pelan"
@@ -53,8 +95,20 @@ msgstr "Pergala pelan"
 msgid "Files"
 msgstr "Pel"
 
+msgid "Filesystem"
+msgstr "Pergala pelan"
+
+msgid "Folders and permissions"
+msgstr "Peldank û destûr"
+
+msgid "Group"
+msgstr "Kom"
+
 msgid "Help"
 msgstr "Alîkarî"
+
+msgid "Home"
+msgstr "Mal"
 
 msgid "Home folder"
 msgstr "Peldanka Malê"
@@ -62,14 +116,38 @@ msgstr "Peldanka Malê"
 msgid "Information"
 msgstr "Agahî"
 
+msgid "Installation and partitioning"
+msgstr "Sazkirin û dabeşkirina dîskê"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Language"
+msgstr "Ziman"
 
 msgid "Language name"
 msgstr "Kurdî"
 
+msgid "Lock"
+msgstr "Kilît bike"
+
 msgid "Move"
 msgstr "Guhestin"
+
+msgid "Moving"
+msgstr "Tê guhestin"
+
+msgid "Name"
+msgstr "Nav"
+
+msgid "New"
+msgstr "Nû"
+
+msgid "Next"
+msgstr "Pêş"
+
+msgid "Normal"
+msgstr "Asayî"
 
 msgid "Off"
 msgstr "Girtî"
@@ -80,14 +158,26 @@ msgstr "Veke"
 msgid "Owner"
 msgstr "Xwedî"
 
+msgid "Ownership"
+msgstr "Xwedî"
+
+msgid "Password"
+msgstr "Şîfre"
+
 msgid "Paste"
 msgstr "Pêvekirin"
+
+msgid "Performance"
+msgstr "Performans"
 
 msgid "Permissions"
 msgstr "Destûr"
 
 msgid "Preview"
 msgstr "Pêşdîtin"
+
+msgid "Previous"
+msgstr "Paş"
 
 msgid "Properties"
 msgstr "Taybetmendî"
@@ -107,11 +197,17 @@ msgstr "Vesazkirin"
 msgid "Restart"
 msgstr "Ji Nû Ve Bide Destpêkirin"
 
+msgid "Resume"
+msgstr "Domandin"
+
 msgid "Save"
 msgstr "Tomar bike"
 
 msgid "Search"
 msgstr "Lêgerîn"
+
+msgid "Select all"
+msgstr "Tevî Hilbijêre"
 
 msgid "Settings"
 msgstr "Mîheng"
@@ -134,5 +230,17 @@ msgstr "Rewşa pergalê"
 msgid "Terminal"
 msgstr "Termînal"
 
+msgid "USB and snapshots"
+msgstr "USB û wêneyên gavê"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi û SSH"
+
 msgid "Unknown"
 msgstr "Nenas"
+
+msgid "Unlock"
+msgstr "Kilîtê veke"
+
+msgid "‹  Back"
+msgstr "‹  Paşve"

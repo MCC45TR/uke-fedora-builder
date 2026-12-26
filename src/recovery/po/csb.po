@@ -11,17 +11,38 @@ msgstr "Dodôj"
 msgid "Advanced"
 msgstr "Awansowóné"
 
+msgid "All"
+msgstr "Wszëtkò"
+
 msgid "Back"
 msgstr "Nazôd"
 
 msgid "Backup"
 msgstr "Zapasnô kòpijô"
 
+msgid "Battery, thermals and storage"
+msgstr "Baterijô, temperatura i pamiãc"
+
+msgid "Boot"
+msgstr "Zrëszanié"
+
+msgid "Boot and error logs"
+msgstr "Dniowniczi zrëszaniô i felów"
+
 msgid "Cancel"
 msgstr "Anulëjë"
 
 msgid "Close"
 msgstr "Zamkni"
+
+msgid "Columns"
+msgstr "Kòlumnë"
+
+msgid "Connecting"
+msgstr "Sparłãczenié"
+
+msgid "Connecting…"
+msgstr "Sparłãczenié…"
 
 msgid "Connections"
 msgstr "Pòłączenia"
@@ -32,6 +53,12 @@ msgstr "Biéj dali"
 msgid "Copy"
 msgstr "Kòpérëjë"
 
+msgid "Copying"
+msgstr "Kòpérowanié"
+
+msgid "Cut"
+msgstr "Wëtni"
+
 msgid "Delete"
 msgstr "Rëmôj"
 
@@ -41,17 +68,44 @@ msgstr "Detale"
 msgid "Device"
 msgstr "Ùrzãdzenie"
 
+msgid "Devices"
+msgstr "Ùrządzenia"
+
 msgid "Diagnostics"
 msgstr "Diagnòstika"
+
+msgid "Display, security and input"
+msgstr "Ekran, bezpiek i wéńdzenié"
+
+msgid "Done"
+msgstr "Gotowé"
 
 msgid "Edit"
 msgstr "Editëjë"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk i terminal"
+
 msgid "Files"
 msgstr "Lopczi"
 
+msgid "Folders and permissions"
+msgstr "Katalogë i prawa"
+
+msgid "Go back"
+msgstr "Biéj nazôd"
+
+msgid "Good"
+msgstr "Dobrze"
+
+msgid "Group"
+msgstr "Karno"
+
 msgid "Help"
 msgstr "Pòmòc"
+
+msgid "Home"
+msgstr "Domôcô starna"
 
 msgid "Home folder"
 msgstr "Domôcy katalog"
@@ -59,17 +113,41 @@ msgstr "Domôcy katalog"
 msgid "Information"
 msgstr "Wëdowiédzô"
 
+msgid "Installation and partitioning"
+msgstr "Instalacëjô i dzélënk disku"
+
 msgid "Kernel"
 msgstr "Jądro"
+
+msgid "Language"
+msgstr "Jãzëk"
 
 msgid "Language name"
 msgstr "Kaszëbsczi"
 
+msgid "Lock"
+msgstr "Zablokùjë"
+
 msgid "Move"
 msgstr "Przeniesë"
 
+msgid "Moving"
+msgstr "Przenoszenié"
+
+msgid "Name"
+msgstr "Miono"
+
+msgid "New"
+msgstr "Nowi"
+
+msgid "Normal"
+msgstr "zwëczajno"
+
 msgid "Open"
 msgstr "Òtemkni"
+
+msgid "Password"
+msgstr "Parola"
 
 msgid "Paste"
 msgstr "Wlepi"
@@ -95,6 +173,9 @@ msgstr "Doprowôdzë nazôd"
 msgid "Restart"
 msgstr "Zrëszë znowa"
 
+msgid "Resume"
+msgstr "Znowi"
+
 msgid "Save"
 msgstr "Zapiszë"
 
@@ -104,11 +185,17 @@ msgstr "Szëkba"
 msgid "Select"
 msgstr "Wëbierzë"
 
+msgid "Select all"
+msgstr "Wëbierzë wszëtkò"
+
 msgid "Settings"
 msgstr "Nastôwë"
 
 msgid "Sorting"
 msgstr "Zortowanié"
+
+msgid "Source"
+msgstr "Zdrój"
 
 msgid "Stop"
 msgstr "Stop"
@@ -122,5 +209,17 @@ msgstr "Stón systemë"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB i òbrôzczi stónu"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi i SSH"
+
 msgid "Unknown"
 msgstr "NIeznóny"
+
+msgid "Unlock"
+msgstr "Òdblokùjë"
+
+msgid "‹  Back"
+msgstr "‹  Nazôd"

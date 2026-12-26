@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: tg\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Пайваст шуд"
+
+msgid "+ Folder"
+msgstr "+ Ҷузвадон"
+
+msgid "+ New folder"
+msgstr "+ Феҳристи Нав"
+
 msgid "About"
 msgstr "Дар бораи барнома"
 
@@ -13,6 +22,9 @@ msgstr "Илова кардан"
 
 msgid "Advanced"
 msgstr "Ботафсил"
+
+msgid "All"
+msgstr "Ҳама"
 
 msgid "Authentication"
 msgstr "Санҷиши ҳаққоният"
@@ -26,14 +38,38 @@ msgstr "Нусхаи эҳтиётӣ"
 msgid "Battery"
 msgstr "Батарея"
 
+msgid "Battery, thermals and storage"
+msgstr "Батарея, ҳарорат ва захирагоҳ"
+
+msgid "Boot"
+msgstr "Боркунӣ"
+
+msgid "Boot and error logs"
+msgstr "Сабтҳои боркунӣ ва хатоҳо"
+
+msgid "Browse files"
+msgstr "Тамошо кардани файлҳо"
+
 msgid "Cancel"
 msgstr "Бекор кардан"
 
 msgid "Close"
 msgstr "Пӯшидан"
 
+msgid "Columns"
+msgstr "Сутунҳо"
+
+msgid "Compare"
+msgstr "Муқоиса"
+
 msgid "Connected"
 msgstr "Пайваст шуд"
+
+msgid "Connecting"
+msgstr "Пайвастшавӣ"
+
+msgid "Connecting…"
+msgstr "Пайвастшавӣ…"
 
 msgid "Connections"
 msgstr "Пайвастҳо"
@@ -44,8 +80,26 @@ msgstr "Идома"
 msgid "Copy"
 msgstr "Нусха бардоштан"
 
+msgid "Copy here"
+msgstr "Ба ин ҷо нусха бардоштан"
+
+msgid "Copying"
+msgstr "Дар ҳоли нусхабардорӣ"
+
+msgid "Cut"
+msgstr "Буридан"
+
 msgid "Delete"
 msgstr "Нест кардан"
+
+msgid "Delete files"
+msgstr "Файлҳо нест карда шаванд"
+
+msgid "Deny"
+msgstr "Рад кардан"
+
+msgid "Desktop"
+msgstr "Мизи корӣ"
 
 msgid "Details"
 msgstr "Тафсилот"
@@ -53,11 +107,23 @@ msgstr "Тафсилот"
 msgid "Device"
 msgstr "Дастгоҳ"
 
+msgid "Devices"
+msgstr "Дастгоҳҳо"
+
 msgid "Diagnostics"
 msgstr "Ташхис"
 
 msgid "Disabled"
 msgstr "Ғайрифаъол"
+
+msgid "Disconnected"
+msgstr "Пайваст ҷудо шуд"
+
+msgid "Display, security and input"
+msgstr "Экран, амният ва вуруд"
+
+msgid "Done"
+msgstr "Тайёр"
 
 msgid "Edit"
 msgstr "Таҳрир кардан"
@@ -68,23 +134,50 @@ msgstr "Фаъол"
 msgid "Encryption"
 msgstr "Рамзгузорӣ"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск ва терминал"
+
 msgid "Files"
 msgstr "Файлҳо"
 
 msgid "Folder"
 msgstr "Ҷузвадон"
 
+msgid "Folders and permissions"
+msgstr "Ҷузвдонҳо ва иҷозатҳо"
+
+msgid "Gateway"
+msgstr "Нишонии шабакаи дарича"
+
+msgid "Go back"
+msgstr "Ба ақиб"
+
+msgid "Group"
+msgstr "Гурӯҳ"
+
 msgid "Help"
 msgstr "Кумак"
 
+msgid "Hidden"
+msgstr "ноаён"
+
 msgid "History"
 msgstr "Таърих"
+
+msgid "Home"
+msgstr "Асосӣ"
 
 msgid "Home folder"
 msgstr "Ҷузвадони хонагӣ"
 
 msgid "Information"
 msgstr "Иттилоот"
+
+msgid "Installation and partitioning"
+msgstr "Насб ва тақсимоти диск"
+
+msgid "Installed"
+msgstr "Насбшуда"
 
 msgid "Kernel"
 msgstr "Кернел"
@@ -98,20 +191,35 @@ msgstr "Тоҷикӣ"
 msgid "Lock"
 msgstr "Қулф кардани низом"
 
+msgid "Memory"
+msgstr "Хотира"
+
 msgid "Mount"
 msgstr "Васл кардан"
 
 msgid "Move"
 msgstr "Таҳвил"
 
+msgid "Moving"
+msgstr "Дар ҳоли интиқолдиҳӣ"
+
+msgid "Name"
+msgstr "Ном"
+
 msgid "Network"
 msgstr "Шабака"
+
+msgid "New"
+msgstr "Нав"
 
 msgid "New folder"
 msgstr "Феҳристи Нав"
 
 msgid "Next"
 msgstr "Навбатӣ"
+
+msgid "Normal"
+msgstr "Муқаррар"
 
 msgid "Off"
 msgstr "Ғайри фаъол"
@@ -122,14 +230,23 @@ msgstr "Дар алоқа нест"
 msgid "Open"
 msgstr "Кушодан"
 
+msgid "Other"
+msgstr "Дигар"
+
 msgid "Owner"
 msgstr "Соҳиб"
+
+msgid "Ownership"
+msgstr "Соҳиб ва гурӯҳ"
 
 msgid "Password"
 msgstr "Ниҳонвожа"
 
 msgid "Paste"
 msgstr "Гузоштан"
+
+msgid "Pause"
+msgstr "Таваққуф кардан"
 
 msgid "Permissions"
 msgstr "Дастрасӣ"
@@ -142,6 +259,9 @@ msgstr "Хусусиятҳо"
 
 msgid "Refresh"
 msgstr "Нав кардан"
+
+msgid "Reject"
+msgstr "Рад кардан"
 
 msgid "Remove"
 msgstr "Тоза кардан"
@@ -161,11 +281,17 @@ msgstr "Аз нав оғоз кардан"
 msgid "Restore"
 msgstr "Барқарор кардан"
 
+msgid "Resume"
+msgstr "Идома додан"
+
 msgid "Save"
 msgstr "Нигоҳ доштан"
 
 msgid "Search"
 msgstr "Ҷустуҷӯ"
+
+msgid "Select all"
+msgstr "Ҳамаро интихоб кардан"
 
 msgid "Settings"
 msgstr "Танзимот"
@@ -179,6 +305,12 @@ msgstr "Андоза"
 msgid "Sorting"
 msgstr "Тартибдиҳӣ"
 
+msgid "Source"
+msgstr "Манбаъ"
+
+msgid "Status"
+msgstr "Вазъият"
+
 msgid "Stop"
 msgstr "Истодан"
 
@@ -188,11 +320,29 @@ msgstr "Система ва диск"
 msgid "System health"
 msgstr "Ҳолати система"
 
+msgid "Task"
+msgstr "Вазифа"
+
+msgid "Temperature"
+msgstr "Ҳарорат"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "USB and snapshots"
+msgstr "USB ва нусхаҳои лаҳзавӣ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ва SSH"
 
 msgid "Unknown"
 msgstr "Номаълум"
 
+msgid "Unlock"
+msgstr "Кушодани қулф"
+
 msgid "Warning"
 msgstr "Огоҳӣ"
+
+msgid "‹  Back"
+msgstr "‹  Ба қафо"

@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: lt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Prisijungta"
+
+msgid "+ Folder"
+msgstr "+ Aplankas"
+
+msgid "+ New folder"
+msgstr "+ Naujas aplankas"
+
 msgid "About"
 msgstr "Apie"
 
@@ -14,11 +23,23 @@ msgstr "Pridėti"
 msgid "Advanced"
 msgstr "Išplėstiniai"
 
+msgid "Alignment"
+msgstr "Lygiavimas"
+
+msgid "All"
+msgstr "Visi"
+
 msgid "Archives"
 msgstr "Archyvai"
 
 msgid "Authentication"
 msgstr "Tapatybės nustatymas"
+
+msgid "Auto"
+msgstr "Automatiškai"
+
+msgid "Available"
+msgstr "Prieinamas"
 
 msgid "Back"
 msgstr "Atgal"
@@ -29,14 +50,50 @@ msgstr "Atsarginė kopija"
 msgid "Battery"
 msgstr "Akumuliatorius"
 
+msgid "Battery health"
+msgstr "Akumuliatoriaus naudingumas"
+
+msgid "Battery, thermals and storage"
+msgstr "Akumuliatorius, temperatūra ir saugykla"
+
+msgid "Blocked"
+msgstr "Užblokuotas"
+
+msgid "Boot"
+msgstr "Paleidimas"
+
+msgid "Boot and error logs"
+msgstr "Paleidimo ir klaidų žurnalai"
+
 msgid "Brightness"
 msgstr "Ryškumas"
+
+msgid "Browse files"
+msgstr "Naršyti failus"
+
+msgid "Cache"
+msgstr "Podėlis"
 
 msgid "Cancel"
 msgstr "Atsisakyti"
 
+msgid "Capacity"
+msgstr "Talpa"
+
+msgid "Cleanup"
+msgstr "Išvalyti"
+
+msgid "Clear history"
+msgstr "Išvalyti istoriją"
+
 msgid "Close"
 msgstr "Užverti"
+
+msgid "Columns"
+msgstr "Stulpeliai"
+
+msgid "Completed"
+msgstr "Užbaigti"
 
 msgid "Confirm"
 msgstr "Patvirtinti"
@@ -47,6 +104,18 @@ msgstr "Prisijungti"
 msgid "Connected"
 msgstr "Prisijungta"
 
+msgid "Connecting"
+msgstr "Jungiamasi"
+
+msgid "Connecting…"
+msgstr "Jungiamasi…"
+
+msgid "Connection details"
+msgstr "Išsamiau apie ryšį"
+
+msgid "Connection failed"
+msgstr "Ryšys patyrė nesėkmę"
+
 msgid "Connections"
 msgstr "Ryšiai"
 
@@ -56,17 +125,50 @@ msgstr "Tęsti"
 msgid "Copy"
 msgstr "Kopijuoti"
 
+msgid "Copy here"
+msgstr "Kopijuoti čia"
+
+msgid "Copying"
+msgstr "Kopijuojama"
+
 msgid "Create"
 msgstr "Sukurti"
 
+msgid "Create folder"
+msgstr "Sukurti aplanką"
+
+msgid "Create…"
+msgstr "Sukurti…"
+
+msgid "Cut"
+msgstr "Iškirpti"
+
+msgid "Dark"
+msgstr "Tamsus"
+
 msgid "Delete"
 msgstr "Ištrinti"
+
+msgid "Delete files"
+msgstr "Ištrinti failus"
+
+msgid "Deny"
+msgstr "Drausti"
+
+msgid "Desktop"
+msgstr "Darbalaukis"
 
 msgid "Details"
 msgstr "Išsamiau"
 
 msgid "Device"
 msgstr "Įrenginys"
+
+msgid "Device status"
+msgstr "Įrenginio būsena"
+
+msgid "Devices"
+msgstr "Įrenginiai"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -77,11 +179,26 @@ msgstr "Išjungta"
 msgid "Disconnect"
 msgstr "Atsijungti"
 
+msgid "Disconnected"
+msgstr "Atsijungta"
+
 msgid "Disk"
 msgstr "Diskas"
 
+msgid "Display"
+msgstr "Rodyti"
+
+msgid "Display, security and input"
+msgstr "Ekranas, saugumas ir įvestis"
+
 msgid "Done"
 msgstr "Atlikta"
+
+msgid "Download"
+msgstr "Atsiuntimas"
+
+msgid "Downloading"
+msgstr "Atsiunčiamas"
 
 msgid "Edit"
 msgstr "Taisyti"
@@ -92,8 +209,20 @@ msgstr "Įjungtas"
 msgid "Encryption"
 msgstr "Šifravimas"
 
+msgid "Expired"
+msgstr "Nebegaliojantis"
+
+msgid "Export"
+msgstr "Eksportuoti"
+
 msgid "Extract"
 msgstr "Išpakuoti"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, diskas ir terminalas"
+
+msgid "File name"
+msgstr "Failo pavadinimas"
 
 msgid "File system"
 msgstr "Failų sistema"
@@ -101,11 +230,44 @@ msgstr "Failų sistema"
 msgid "Files"
 msgstr "Failai"
 
+msgid "Filesystem"
+msgstr "Failų sistema"
+
+msgid "Filters"
+msgstr "Filtrai"
+
 msgid "Folder"
 msgstr "Aplankas"
 
+msgid "Folders and permissions"
+msgstr "Aplankai ir leidimai"
+
+msgid "Forget"
+msgstr "Pamiršti"
+
+msgid "Gateway"
+msgstr "Tinklų sietuvas"
+
+msgid "Go back"
+msgstr "Grįžti"
+
+msgid "Good"
+msgstr "Geras"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Tinklelis"
+
+msgid "Group"
+msgstr "Grupė"
+
 msgid "Help"
 msgstr "Pagalba"
+
+msgid "Hidden"
+msgstr "paslėpta"
 
 msgid "Hide"
 msgstr "Slėpti"
@@ -113,14 +275,29 @@ msgstr "Slėpti"
 msgid "History"
 msgstr "Istorija"
 
+msgid "Home"
+msgstr "Pradžia"
+
 msgid "Home folder"
 msgstr "Namų aplankas"
+
+msgid "Idle"
+msgstr "Neveiklus"
 
 msgid "Information"
 msgstr "Informacija"
 
+msgid "Installation and partitioning"
+msgstr "Diegimas ir disko skaidymas"
+
+msgid "Installed"
+msgstr "Įdiegta"
+
 msgid "Kernel"
 msgstr "Branduolys"
+
+msgid "Keyboard"
+msgstr "Klaviatūra"
 
 msgid "Language"
 msgstr "Kalba"
@@ -128,8 +305,20 @@ msgstr "Kalba"
 msgid "Language name"
 msgstr "Lietuvių"
 
+msgid "Light"
+msgstr "Šviesus"
+
+msgid "List"
+msgstr "Sąrašas"
+
 msgid "Lock"
 msgstr "Užrakinti"
+
+msgid "Memory"
+msgstr "Atmintis"
+
+msgid "Mode"
+msgstr "Veiksena"
 
 msgid "Mount"
 msgstr "Prijungti"
@@ -140,14 +329,32 @@ msgstr "Pelė"
 msgid "Move"
 msgstr "Perkelti"
 
+msgid "Moving"
+msgstr "Perkeliama"
+
+msgid "Name"
+msgstr "Pavadinimas"
+
 msgid "Network"
 msgstr "Tinklas"
+
+msgid "New"
+msgstr "Naujas"
 
 msgid "New folder"
 msgstr "Naujas aplankas"
 
 msgid "Next"
 msgstr "Kitas"
+
+msgid "No battery"
+msgstr "Nėra akumuliatoriaus"
+
+msgid "No matches"
+msgstr "Nėra atitikmenų"
+
+msgid "Normal"
+msgstr "Normalus"
 
 msgid "OK"
 msgstr "Gerai"
@@ -161,17 +368,41 @@ msgstr "Atjungtas"
 msgid "On"
 msgstr "Įjungta"
 
+msgid "On-screen keyboard"
+msgstr "Ekraninė klaviatūra"
+
 msgid "Open"
 msgstr "Atverti"
 
+msgid "Open folder"
+msgstr "Atverti aplanką"
+
+msgid "Other"
+msgstr "Kita"
+
+msgid "Overview"
+msgstr "Apžvalga"
+
 msgid "Owner"
 msgstr "Savininkas"
+
+msgid "Ownership"
+msgstr "Nuosavybė"
 
 msgid "Password"
 msgstr "Slaptažodis"
 
 msgid "Paste"
 msgstr "Įdėti"
+
+msgid "Pause"
+msgstr "Pristabdyti"
+
+msgid "Pending"
+msgstr "Laukia"
+
+msgid "Performance"
+msgstr "Našumas"
 
 msgid "Permissions"
 msgstr "Leidimai"
@@ -185,11 +416,23 @@ msgstr "Ankstesnis"
 msgid "Privacy"
 msgstr "Privatumas"
 
+msgid "Processor"
+msgstr "Procesorius"
+
 msgid "Properties"
 msgstr "Savybės"
 
+msgid "Queue"
+msgstr "Eilė"
+
+msgid "Read only"
+msgstr "Tik skaityti"
+
 msgid "Refresh"
 msgstr "Įkelti iš naujo"
+
+msgid "Reject"
+msgstr "Atmesti"
 
 msgid "Remove"
 msgstr "Šalinti"
@@ -200,6 +443,9 @@ msgstr "Pervadinti"
 msgid "Repair"
 msgstr "Taisymas"
 
+msgid "Repair system"
+msgstr "Taisyti sistemą"
+
 msgid "Reset"
 msgstr "Atstatyti"
 
@@ -209,14 +455,38 @@ msgstr "Paleisti iš naujo"
 msgid "Restore"
 msgstr "Atkurti"
 
+msgid "Resume"
+msgstr "Pratęsti"
+
+msgid "Retry"
+msgstr "Bandyti dar kartą"
+
+msgid "Rotation"
+msgstr "Pasukimas"
+
 msgid "Save"
 msgstr "Įrašyti"
+
+msgid "Saved networks"
+msgstr "Įrašyti tinklai"
+
+msgid "Scanning"
+msgstr "Ieškoma"
+
+msgid "Scanning…"
+msgstr "Ieškoma…"
+
+msgid "Screenshot"
+msgstr "Ekrano kopija"
 
 msgid "Search"
 msgstr "Ieškoti"
 
 msgid "Select"
 msgstr "Pasirinkti"
+
+msgid "Select all"
+msgstr "Žymėti viską"
 
 msgid "Session"
 msgstr "Seansas"
@@ -233,8 +503,14 @@ msgstr "Dydis"
 msgid "Sorting"
 msgstr "Rikiavimas"
 
+msgid "Source"
+msgstr "Šaltinis"
+
 msgid "Start"
 msgstr "Paleisti"
+
+msgid "Starting"
+msgstr "Paleidžiama"
 
 msgid "Status"
 msgstr "Būsena"
@@ -242,14 +518,44 @@ msgstr "Būsena"
 msgid "Stop"
 msgstr "Stabdyti"
 
+msgid "Stopping"
+msgstr "Stabdoma"
+
+msgid "Summary"
+msgstr "Santrauka"
+
+msgid "Suspended"
+msgstr "Pristabdyta"
+
 msgid "System and disk"
 msgstr "Sistema ir diskas"
 
 msgid "System health"
 msgstr "Sistemos būklė"
 
+msgid "Task"
+msgstr "Užduotis"
+
+msgid "Temperature"
+msgstr "Temperatūra"
+
 msgid "Terminal"
 msgstr "Terminalas"
+
+msgid "Total"
+msgstr "Iš viso"
+
+msgid "USB and snapshots"
+msgstr "USB ir momentinės kopijos"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ir SSH"
+
+msgid "Unallocated"
+msgstr "nepriskirta"
+
+msgid "Unavailable"
+msgstr "Neprieinamas"
 
 msgid "Unknown"
 msgstr "Nežinoma"
@@ -263,5 +569,20 @@ msgstr "Atjungti"
 msgid "Update"
 msgstr "Atnaujinti"
 
+msgid "Updating"
+msgstr "Atnaujinamas"
+
+msgid "View log"
+msgstr "Rodyti žurnalą"
+
+msgid "View logs"
+msgstr "Rodyti žurnalą"
+
 msgid "Warning"
 msgstr "Dėmesio"
+
+msgid "Wi-Fi password"
+msgstr "Belaidžio tinklo (Wi-Fi) slaptažodis"
+
+msgid "‹  Back"
+msgstr "‹  Atgal"

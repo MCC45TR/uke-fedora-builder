@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: nds\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Tokoppelt"
+
+msgid "+ New folder"
+msgstr "+ Nieg Orner"
+
 msgid "Actions"
 msgstr "Akschonen"
 
@@ -14,6 +20,9 @@ msgstr "Verwiedert"
 msgid "Authentication"
 msgstr "Identiteetprööv"
 
+msgid "Available"
+msgstr "Verföögbor"
+
 msgid "Back"
 msgstr "Torüch"
 
@@ -23,17 +32,41 @@ msgstr "Sekerheitkopie"
 msgid "Battery"
 msgstr "Batterie"
 
+msgid "Battery, thermals and storage"
+msgstr "Batterie, Temperatur un Spieker"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Boot and error logs"
+msgstr "Start- un Fehlerlogböker"
+
 msgid "Cancel"
 msgstr "Afbreken"
 
+msgid "Capacity"
+msgstr "Grött"
+
 msgid "Close"
 msgstr "Tomaken"
+
+msgid "Columns"
+msgstr "Striepen"
 
 msgid "Connect"
 msgstr "Tokoppeln"
 
 msgid "Connected"
 msgstr "Tokoppelt"
+
+msgid "Connecting"
+msgstr "An't Tokoppeln"
+
+msgid "Connecting…"
+msgstr "An't Tokoppeln…"
+
+msgid "Connection failed"
+msgstr "Tokoppeln fehlslaan"
 
 msgid "Connections"
 msgstr "Verbinnen"
@@ -44,17 +77,35 @@ msgstr "Wiedermaken"
 msgid "Copy"
 msgstr "Koperen"
 
+msgid "Copy here"
+msgstr "Hierhen koperen"
+
+msgid "Copying"
+msgstr "Bi to koperen"
+
 msgid "Create"
 msgstr "Opstellen"
 
+msgid "Create folder"
+msgstr "Orner opstellen"
+
+msgid "Cut"
+msgstr "Knippen"
+
 msgid "Delete"
 msgstr "Wegdoon"
+
+msgid "Desktop"
+msgstr "Schriefdisch"
 
 msgid "Details"
 msgstr "Enkelheiten"
 
 msgid "Device"
 msgstr "Reedschap"
+
+msgid "Devices"
+msgstr "Reedschappen"
 
 msgid "Diagnostics"
 msgstr "Diagnostik"
@@ -65,14 +116,32 @@ msgstr "Utmaakt"
 msgid "Disconnect"
 msgstr "Afkoppeln"
 
+msgid "Disconnected"
+msgstr "Afkoppelt"
+
+msgid "Display, security and input"
+msgstr "Schirm, Sekerheit un Ingaav"
+
+msgid "Done"
+msgstr "Fardig"
+
 msgid "Edit"
 msgstr "Bewerken"
 
 msgid "Encryption"
 msgstr "Verslöteln"
 
+msgid "Expired"
+msgstr "Aflopen"
+
 msgid "Extract"
 msgstr "Utpacken"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, Plaat un Terminal"
+
+msgid "File name"
+msgstr "Dateinaam"
 
 msgid "File system"
 msgstr "Dateisysteem"
@@ -80,17 +149,59 @@ msgstr "Dateisysteem"
 msgid "Files"
 msgstr "Dateien"
 
+msgid "Filesystem"
+msgstr "Dateisysteem"
+
+msgid "Filters"
+msgstr "Filtern"
+
+msgid "Folders and permissions"
+msgstr "Ornern un Verlöven"
+
+msgid "Gateway"
+msgstr "Döörreekner"
+
+msgid "Go back"
+msgstr "Torüch gahn"
+
+msgid "Good"
+msgstr "Goot"
+
+msgid "Group"
+msgstr "Koppel"
+
 msgid "Help"
 msgstr "Hülp"
+
+msgid "Hidden"
+msgstr "versteken"
+
+msgid "History"
+msgstr "Vörgeschicht"
+
+msgid "Home"
+msgstr "Tohuus"
 
 msgid "Home folder"
 msgstr "Tohuusorner"
 
+msgid "Idle"
+msgstr "töövt"
+
 msgid "Information"
 msgstr "Informatschonen"
 
+msgid "Installation and partitioning"
+msgstr "Installeren un Opdelen"
+
+msgid "Installed"
+msgstr "Installeert"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Tastatuur"
 
 msgid "Language"
 msgstr "Spraak"
@@ -101,6 +212,12 @@ msgstr "Plattdüütsch"
 msgid "Lock"
 msgstr "Afsluten"
 
+msgid "Memory"
+msgstr "Spieker"
+
+msgid "Mode"
+msgstr "Verlöven"
+
 msgid "Mount"
 msgstr "Inhangen"
 
@@ -110,14 +227,26 @@ msgstr "Muus"
 msgid "Move"
 msgstr "Verschuven"
 
+msgid "Moving"
+msgstr "Bi to verschuven"
+
+msgid "Name"
+msgstr "Naam"
+
 msgid "Network"
 msgstr "Nettwark"
+
+msgid "New"
+msgstr "Nieg"
 
 msgid "New folder"
 msgstr "Nieg Orner"
 
 msgid "Next"
 msgstr "Nakamen"
+
+msgid "Normal"
+msgstr "Normaal"
 
 msgid "Off"
 msgstr "Ut"
@@ -128,7 +257,13 @@ msgstr "Afkoppelt"
 msgid "Open"
 msgstr "Opmaken"
 
+msgid "Other"
+msgstr "Anner"
+
 msgid "Owner"
+msgstr "Eegner"
+
+msgid "Ownership"
 msgstr "Eegner"
 
 msgid "Password"
@@ -136,6 +271,15 @@ msgstr "Passwoort"
 
 msgid "Paste"
 msgstr "Infögen"
+
+msgid "Pause"
+msgstr "Anhollen"
+
+msgid "Pending"
+msgstr "Utstahn"
+
+msgid "Performance"
+msgstr "Leisten"
 
 msgid "Permissions"
 msgstr "Verlöven"
@@ -148,6 +292,9 @@ msgstr "Verleden"
 
 msgid "Privacy"
 msgstr "Privaatrebeet"
+
+msgid "Processor"
+msgstr "Perzesser"
 
 msgid "Properties"
 msgstr "Egenschappen"
@@ -173,6 +320,12 @@ msgstr "Nieg opropen"
 msgid "Restore"
 msgstr "Wedderherstellen"
 
+msgid "Resume"
+msgstr "Wiedermaken"
+
+msgid "Retry"
+msgstr "Nochmaal versöken"
+
 msgid "Save"
 msgstr "Sekern"
 
@@ -182,6 +335,9 @@ msgstr "Söken"
 msgid "Select"
 msgstr "Utsöken"
 
+msgid "Select all"
+msgstr "All utsöken"
+
 msgid "Settings"
 msgstr "Instellen"
 
@@ -190,6 +346,9 @@ msgstr "Grött"
 
 msgid "Sorting"
 msgstr "Sorteren"
+
+msgid "Source"
+msgstr "Born"
 
 msgid "Status"
 msgstr "Status"
@@ -203,8 +362,23 @@ msgstr "Systeem un Plaat"
 msgid "System health"
 msgstr "Systeemtostand"
 
+msgid "Temperature"
+msgstr "Temperatuur"
+
 msgid "Terminal"
 msgstr "Konsool"
+
+msgid "USB and snapshots"
+msgstr "USB un Snappschöten"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, WLAN un SSH"
+
+msgid "Unallocated"
+msgstr "nich towiest"
+
+msgid "Unavailable"
+msgstr "Nich verföögbor"
 
 msgid "Unknown"
 msgstr "Nich begäng"
@@ -212,5 +386,17 @@ msgstr "Nich begäng"
 msgid "Unlock"
 msgstr "Opsluten"
 
+msgid "Unmount"
+msgstr "Afhangen"
+
+msgid "View log"
+msgstr "Logbook ankieken"
+
+msgid "View logs"
+msgstr "Logbook ankieken"
+
 msgid "Warning"
 msgstr "Wohrschoen"
+
+msgid "‹  Back"
+msgstr "‹  Torüch"

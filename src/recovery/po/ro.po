@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ro\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Conectat"
+
+msgid "+ Folder"
+msgstr "+ Dosar"
+
+msgid "+ New folder"
+msgstr "+ Dosar nou"
+
 msgid "About"
 msgstr "Despre"
 
@@ -14,11 +23,23 @@ msgstr "Adaugă"
 msgid "Advanced"
 msgstr "Avansate"
 
+msgid "Alignment"
+msgstr "Aliniere"
+
+msgid "All"
+msgstr "Toate"
+
 msgid "Archives"
 msgstr "Arhive"
 
 msgid "Authentication"
 msgstr "Autentificare"
+
+msgid "Auto"
+msgstr "Automat"
+
+msgid "Available"
+msgstr "Disponibil"
 
 msgid "Back"
 msgstr "Înapoi"
@@ -29,14 +50,53 @@ msgstr "Copie de siguranță"
 msgid "Battery"
 msgstr "Acumulator"
 
+msgid "Battery health"
+msgstr "Sănătate acumulator"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterie, temperatură și stocare"
+
+msgid "Blocked"
+msgstr "Blocată"
+
+msgid "Boot"
+msgstr "demarare"
+
+msgid "Boot and error logs"
+msgstr "Jurnale de pornire și erori"
+
 msgid "Brightness"
 msgstr "Luminozitate"
+
+msgid "Browse files"
+msgstr "Răsfoiește fișiere"
 
 msgid "Cancel"
 msgstr "Renunță"
 
+msgid "Capacity"
+msgstr "Capacitate"
+
+msgid "Cleanup"
+msgstr "Curățare"
+
+msgid "Clear history"
+msgstr "Curăță istoricul"
+
 msgid "Close"
 msgstr "Închide"
+
+msgid "Close terminal"
+msgstr "Închide terminalul"
+
+msgid "Columns"
+msgstr "Coloane"
+
+msgid "Compare"
+msgstr "Compară"
+
+msgid "Completed"
+msgstr "Încheiate"
 
 msgid "Confirm"
 msgstr "Confirmă"
@@ -47,6 +107,18 @@ msgstr "Conectează"
 msgid "Connected"
 msgstr "Conectat"
 
+msgid "Connecting"
+msgstr "Se conectează"
+
+msgid "Connecting…"
+msgstr "Se conectează…"
+
+msgid "Connection details"
+msgstr "Detaliile conexiunii"
+
+msgid "Connection failed"
+msgstr "Conexiunea a eșuat"
+
 msgid "Connections"
 msgstr "Conexiuni"
 
@@ -56,17 +128,53 @@ msgstr "Continuă"
 msgid "Copy"
 msgstr "Copiază"
 
+msgid "Copy here"
+msgstr "Copiază aici"
+
+msgid "Copying"
+msgstr "Copiere"
+
 msgid "Create"
 msgstr "Creează"
 
+msgid "Create folder"
+msgstr "Creează dosar"
+
+msgid "Create…"
+msgstr "Creează…"
+
+msgid "Critical"
+msgstr "Critic"
+
+msgid "Cut"
+msgstr "Decupează"
+
+msgid "Dark"
+msgstr "Întunecat"
+
 msgid "Delete"
 msgstr "Șterge"
+
+msgid "Delete files"
+msgstr "Șterge fișierele"
+
+msgid "Deny"
+msgstr "Refuză"
+
+msgid "Desktop"
+msgstr "Birou"
 
 msgid "Details"
 msgstr "Detalii"
 
 msgid "Device"
 msgstr "Dispozitiv"
+
+msgid "Device status"
+msgstr "Stare dispozitiv"
+
+msgid "Devices"
+msgstr "Dispozitive"
 
 msgid "Diagnostics"
 msgstr "Diagnosticare"
@@ -77,11 +185,26 @@ msgstr "Dezactivat"
 msgid "Disconnect"
 msgstr "Deconectează"
 
+msgid "Disconnected"
+msgstr "Deconectat"
+
 msgid "Disk"
 msgstr "Disc"
 
+msgid "Display"
+msgstr "Afișare"
+
+msgid "Display, security and input"
+msgstr "Ecran, securitate și introducere"
+
 msgid "Done"
 msgstr "Gata"
+
+msgid "Download"
+msgstr "Descarcă"
+
+msgid "Downloading"
+msgstr "Se descarcă"
 
 msgid "Edit"
 msgstr "Modifică"
@@ -92,8 +215,23 @@ msgstr "Activat"
 msgid "Encryption"
 msgstr "Criptare"
 
+msgid "Errors"
+msgstr "Erori"
+
+msgid "Expired"
+msgstr "Expirat"
+
+msgid "Export"
+msgstr "Exportă"
+
 msgid "Extract"
 msgstr "Extrage"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disc și terminal"
+
+msgid "File name"
+msgstr "Denumire fișier"
 
 msgid "File system"
 msgstr "Sistem de fișiere"
@@ -101,11 +239,44 @@ msgstr "Sistem de fișiere"
 msgid "Files"
 msgstr "Fișiere"
 
+msgid "Filesystem"
+msgstr "Sistem de fișiere"
+
+msgid "Filters"
+msgstr "Filtre"
+
 msgid "Folder"
 msgstr "Dosar"
 
+msgid "Folders and permissions"
+msgstr "Dosare și permisiuni"
+
+msgid "Forget"
+msgstr "Uită"
+
+msgid "Gateway"
+msgstr "Poartă"
+
+msgid "Go back"
+msgstr "Mergi înapoi"
+
+msgid "Good"
+msgstr "bună"
+
+msgid "Graphics"
+msgstr "Grafică"
+
+msgid "Grid"
+msgstr "Grilă"
+
+msgid "Group"
+msgstr "Grup"
+
 msgid "Help"
 msgstr "Ajutor"
+
+msgid "Hidden"
+msgstr "ascuns"
 
 msgid "Hide"
 msgstr "Ascunde"
@@ -113,14 +284,29 @@ msgstr "Ascunde"
 msgid "History"
 msgstr "Istoric"
 
+msgid "Home"
+msgstr "Acasă"
+
 msgid "Home folder"
 msgstr "Dosar Acasă"
+
+msgid "Idle"
+msgstr "Inactiv"
 
 msgid "Information"
 msgstr "Informație"
 
+msgid "Installation and partitioning"
+msgstr "Instalare și partiționare"
+
+msgid "Installed"
+msgstr "Instalat"
+
 msgid "Kernel"
 msgstr "Nucleu"
+
+msgid "Keyboard"
+msgstr "Tastatură"
 
 msgid "Language"
 msgstr "Limbă"
@@ -128,8 +314,20 @@ msgstr "Limbă"
 msgid "Language name"
 msgstr "Română"
 
+msgid "Light"
+msgstr "Luminos"
+
+msgid "List"
+msgstr "Listă"
+
 msgid "Lock"
 msgstr "Blochează"
+
+msgid "Memory"
+msgstr "Memorie"
+
+msgid "Mode"
+msgstr "Regim"
 
 msgid "Mount"
 msgstr "Montează"
@@ -140,14 +338,32 @@ msgstr "Maus"
 msgid "Move"
 msgstr "Mută"
 
+msgid "Moving"
+msgstr "Mutare"
+
+msgid "Name"
+msgstr "Denumire"
+
 msgid "Network"
 msgstr "Rețea"
+
+msgid "New"
+msgstr "Nou"
 
 msgid "New folder"
 msgstr "Dosar nou"
 
 msgid "Next"
 msgstr "Următor"
+
+msgid "No battery"
+msgstr "Fără acumulator"
+
+msgid "No matches"
+msgstr "Nicio potrivire"
+
+msgid "Normal"
+msgstr "Normală"
 
 msgid "OK"
 msgstr "Bine"
@@ -164,14 +380,35 @@ msgstr "Activă"
 msgid "Open"
 msgstr "Deschide"
 
+msgid "Open folder"
+msgstr "Deschide dosarul"
+
+msgid "Other"
+msgstr "Altele"
+
+msgid "Overview"
+msgstr "Privire generală"
+
 msgid "Owner"
 msgstr "Proprietar"
+
+msgid "Ownership"
+msgstr "Proprietate"
 
 msgid "Password"
 msgstr "Parolă"
 
 msgid "Paste"
 msgstr "Lipește"
+
+msgid "Pause"
+msgstr "Întrerupe"
+
+msgid "Pending"
+msgstr "În așteptare"
+
+msgid "Performance"
+msgstr "Performanță"
 
 msgid "Permissions"
 msgstr "Permisiuni"
@@ -185,11 +422,23 @@ msgstr "Precedent"
 msgid "Privacy"
 msgstr "Intimitate"
 
+msgid "Processor"
+msgstr "Procesor"
+
 msgid "Properties"
 msgstr "Proprietăți"
 
+msgid "Queue"
+msgstr "Coadă"
+
+msgid "Read only"
+msgstr "Numai citire"
+
 msgid "Refresh"
 msgstr "Reîmprospătează"
+
+msgid "Reject"
+msgstr "Refuză"
 
 msgid "Remove"
 msgstr "Elimină"
@@ -200,6 +449,9 @@ msgstr "Redenumește"
 msgid "Repair"
 msgstr "Reparare"
 
+msgid "Repair system"
+msgstr "Repară sistemul"
+
 msgid "Reset"
 msgstr "Reinițializează"
 
@@ -209,14 +461,38 @@ msgstr "Repornește"
 msgid "Restore"
 msgstr "Restabilește"
 
+msgid "Resume"
+msgstr "Reia"
+
+msgid "Retry"
+msgstr "Reîncearcă"
+
+msgid "Rotation"
+msgstr "Rotire"
+
 msgid "Save"
 msgstr "Salvează"
+
+msgid "Saved networks"
+msgstr "Rețele salvate"
+
+msgid "Scanning"
+msgstr "Se scanează"
+
+msgid "Scanning…"
+msgstr "Se scanează…"
+
+msgid "Screenshot"
+msgstr "Captură de ecran"
 
 msgid "Search"
 msgstr "Caută"
 
 msgid "Select"
 msgstr "Alege"
+
+msgid "Select all"
+msgstr "Selectează tot"
 
 msgid "Session"
 msgstr "Sesiune"
@@ -233,8 +509,14 @@ msgstr "Dimensiune"
 msgid "Sorting"
 msgstr "Sortare"
 
+msgid "Source"
+msgstr "Sursă"
+
 msgid "Start"
 msgstr "Pornește"
+
+msgid "Starting"
+msgstr "Se pornește"
 
 msgid "Status"
 msgstr "Stare"
@@ -242,14 +524,44 @@ msgstr "Stare"
 msgid "Stop"
 msgstr "Oprește"
 
+msgid "Stopping"
+msgstr "Se oprește"
+
+msgid "Summary"
+msgstr "Sumar"
+
+msgid "Suspended"
+msgstr "Suspendată"
+
 msgid "System and disk"
 msgstr "Sistem și disc"
 
 msgid "System health"
 msgstr "Starea sistemului"
 
+msgid "Task"
+msgstr "Sarcină"
+
+msgid "Temperature"
+msgstr "Temperatură"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Totală"
+
+msgid "USB and snapshots"
+msgstr "USB și instantanee"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi și SSH"
+
+msgid "Unallocated"
+msgstr "nealocat"
+
+msgid "Unavailable"
+msgstr "Indisponibil"
 
 msgid "Unknown"
 msgstr "Necunoscut"
@@ -263,5 +575,20 @@ msgstr "Demontează"
 msgid "Update"
 msgstr "Actualizează"
 
+msgid "Updating"
+msgstr "Se actualizează"
+
+msgid "Uptime"
+msgstr "Durată pornire"
+
+msgid "View log"
+msgstr "Vezi jurnalul"
+
+msgid "View logs"
+msgstr "Vezi jurnalul"
+
 msgid "Warning"
 msgstr "Avertisment"
+
+msgid "‹  Back"
+msgstr "‹  Înapoi"

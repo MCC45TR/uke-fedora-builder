@@ -526,11 +526,12 @@ struct Panel {
         }
         return true;
     }
+#include "i18n_panel.hpp"
     void text(string_view str, int x, int y, int size, Color ink, int space, int align = 0,
               bool bold = false) {
         if (space <= 0)
             return;
-        if (shapedLabel(str, x, y, size, ink, space, align)) return;
+        if (catalogText(str, x, y, size, ink, space, align, bold)) return;
         int clipLeft = x, clipRight = x + space;
         auto paint = [&](bool draw) {
             auto s = str;

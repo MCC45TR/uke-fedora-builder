@@ -2,23 +2,188 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: th\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ Folder"
+msgstr "+ โฟลเดอร์"
+
+msgid "+ New folder"
+msgstr "+ โฟลเดอร์ใหม่"
+
+msgid "About"
+msgstr "เกี่ยวกับ"
+
+msgid "Actions"
+msgstr "การกระทำ"
+
+msgid "Add"
+msgstr "เพิ่ม"
+
+msgid "Advanced"
+msgstr "ขั้นสูง"
+
+msgid "All"
+msgstr "ทั้งหมด"
+
+msgid "Available"
+msgstr "คงเหลืออยู่"
+
 msgid "Back"
 msgstr "ย้อนกลับ"
 
 msgid "Backup"
 msgstr "สำรองข้อมูล"
 
+msgid "Battery"
+msgstr "แบตเตอรี"
+
+msgid "Battery, thermals and storage"
+msgstr "แบตเตอรี่ อุณหภูมิ และพื้นที่จัดเก็บ"
+
+msgid "Boot"
+msgstr "บูต"
+
+msgid "Boot and error logs"
+msgstr "บันทึกการบูตและข้อผิดพลาด"
+
 msgid "Cancel"
 msgstr "ยกเลิก"
+
+msgid "Capacity"
+msgstr "ความจุ"
+
+msgid "Clear history"
+msgstr "ล้างประวัติ"
+
+msgid "Close"
+msgstr "ปิด"
+
+msgid "Columns"
+msgstr "คอลัมน์"
+
+msgid "Connecting"
+msgstr "กำลังเชื่อมต่อ"
+
+msgid "Connecting…"
+msgstr "กำลังเชื่อมต่อ…"
 
 msgid "Connections"
 msgstr "การเชื่อมต่อ"
 
+msgid "Continue"
+msgstr "ทำต่อไป"
+
+msgid "Copy"
+msgstr "คัดลอก"
+
+msgid "Copy here"
+msgstr "คัดลอกที่นี่"
+
+msgid "Copying"
+msgstr "ทำสำเนา"
+
+msgid "Create"
+msgstr "สร้าง"
+
+msgid "Create folder"
+msgstr "สร้างโฟลเดอร์"
+
+msgid "Create…"
+msgstr "สร้าง…"
+
+msgid "Cut"
+msgstr "ตัด"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Desktop"
+msgstr "พื้นที่ทำงาน"
+
+msgid "Details"
+msgstr "รายละเอียด"
+
+msgid "Device"
+msgstr "อุปกรณ์"
+
+msgid "Devices"
+msgstr "อุปกรณ์"
+
 msgid "Diagnostics"
 msgstr "การวินิจฉัย"
 
+msgid "Disabled"
+msgstr "ปิดการใช้งาน"
+
+msgid "Display, security and input"
+msgstr "หน้าจอ ความปลอดภัย และการป้อนข้อมูล"
+
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Encryption"
+msgstr "การเข้ารหัส"
+
+msgid "Expired"
+msgstr "หมดอายุ"
+
+msgid "Extract"
+msgstr "แตกไฟล์"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora ดิสก์ และเทอร์มินัล"
+
+msgid "File system"
+msgstr "ระบบแฟ้ม"
+
 msgid "Files"
 msgstr "ไฟล์"
+
+msgid "Filesystem"
+msgstr "ระบบแฟ้ม"
+
+msgid "Folder"
+msgstr "โฟลเดอร์"
+
+msgid "Folders and permissions"
+msgstr "โฟลเดอร์และสิทธิ์"
+
+msgid "Go back"
+msgstr "ย้อนกลับ"
+
+msgid "Good"
+msgstr "ดี"
+
+msgid "Group"
+msgstr "กลุ่ม"
+
+msgid "Help"
+msgstr "ช่วยเหลือ"
+
+msgid "Hide"
+msgstr "ซ่อน"
+
+msgid "History"
+msgstr "ประวัติ"
+
+msgid "Home"
+msgstr "หน้าหลัก"
+
+msgid "Home folder"
+msgstr "โฟลเดอร์หลักของผู้ใช้"
+
+msgid "Idle"
+msgstr "ว่าง"
+
+msgid "Information"
+msgstr "ข้อมูลรายละเอียด"
+
+msgid "Installation and partitioning"
+msgstr "การติดตั้งและแบ่งพาร์ทิชัน"
+
+msgid "Kernel"
+msgstr "เคอร์เนล"
 
 msgid "Language"
 msgstr "ภาษา"
@@ -29,14 +194,149 @@ msgstr "ภาษาไทย"
 msgid "Lock"
 msgstr "ล็อค"
 
+msgid "Memory"
+msgstr "ความจำ"
+
+msgid "Mode"
+msgstr "โหมด"
+
+msgid "Mount"
+msgstr "เมานท์"
+
+msgid "Move"
+msgstr "ย้าย"
+
+msgid "Moving"
+msgstr "ทำการย้าย"
+
+msgid "Name"
+msgstr "ชื่อ"
+
+msgid "Network"
+msgstr "เครือข่าย"
+
+msgid "New"
+msgstr "สร้างใหม่"
+
+msgid "New folder"
+msgstr "โฟลเดอร์ใหม่"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Normal"
+msgstr "ปกติ"
+
+msgid "Off"
+msgstr "ปิด"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Other"
+msgstr "อื่น ๆ"
+
+msgid "Owner"
+msgstr "เจ้าของ"
+
+msgid "Ownership"
+msgstr "ความเป็นเจ้าของ"
+
+msgid "Password"
+msgstr "รหัสผ่าน"
+
+msgid "Paste"
+msgstr "วาง"
+
+msgid "Pause"
+msgstr "หยุดชั่วคราว"
+
+msgid "Pending"
+msgstr "ถูกพักอยู่"
+
+msgid "Performance"
+msgstr "ประสิทธิภาพ"
+
+msgid "Permissions"
+msgstr "สิทธิ์ที่อนุญาต"
+
+msgid "Preview"
+msgstr "แสดงตัวอย่าง"
+
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+msgid "Processor"
+msgstr "ตัวประมวลผล"
+
+msgid "Properties"
+msgstr "คุณสมบัติ"
+
+msgid "Refresh"
+msgstr "โหลดใหม่"
+
+msgid "Remove"
+msgstr "เอาออก"
+
+msgid "Rename"
+msgstr "เปลี่ยนชื่อ"
+
 msgid "Repair"
 msgstr "ซ่อมแซม"
+
+msgid "Reset"
+msgstr "ปรับกลับค่าเดิม"
 
 msgid "Restart"
 msgstr "เริ่มใหม่"
 
+msgid "Restore"
+msgstr "เรียกคืน"
+
+msgid "Resume"
+msgstr "ทำงานที่ค้างไว้"
+
+msgid "Retry"
+msgstr "ลองอีกครั้ง"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Search"
+msgstr "ค้นหา"
+
+msgid "Select"
+msgstr "เลือก"
+
+msgid "Select all"
+msgstr "เลือกทั้งหมด"
+
 msgid "Settings"
 msgstr "ตั้งค่า"
+
+msgid "Size"
+msgstr "ขนาด"
+
+msgid "Sorting"
+msgstr "การเรียงลำดับ"
+
+msgid "Source"
+msgstr "ต้นทาง"
+
+msgid "Start"
+msgstr "เริ่ม"
+
+msgid "Starting"
+msgstr "กำลังเริ่ม"
+
+msgid "Status"
+msgstr "สถานะ"
+
+msgid "Stop"
+msgstr "หยุด"
+
+msgid "Stopping"
+msgstr "กำลังหยุด"
 
 msgid "System and disk"
 msgstr "ระบบและดิสก์"
@@ -44,5 +344,35 @@ msgstr "ระบบและดิสก์"
 msgid "System health"
 msgstr "สถานะระบบ"
 
+msgid "Temperature"
+msgstr "อุณหภูมิ"
+
 msgid "Terminal"
 msgstr "เทอร์มินัล"
+
+msgid "USB and snapshots"
+msgstr "USB และสแนปช็อต"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi และ SSH"
+
+msgid "Unallocated"
+msgstr "ยังไม่มีการใช้"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
+msgid "Unlock"
+msgstr "ปลดล็อก"
+
+msgid "Unmount"
+msgstr "หยุดเมานท์"
+
+msgid "Update"
+msgstr "อัพเดท"
+
+msgid "Warning"
+msgstr "คำเตือน"
+
+msgid "‹  Back"
+msgstr "‹  ย้อนกลับ"

@@ -2,8 +2,17 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: uz@cyrillic\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Янги жилд"
+
+msgid "Actions"
+msgstr "Амаллар"
+
 msgid "Add"
 msgstr "Қўшиш"
+
+msgid "All"
+msgstr "Ҳаммаси"
 
 msgid "Back"
 msgstr "Орқага"
@@ -11,11 +20,29 @@ msgstr "Орқага"
 msgid "Backup"
 msgstr "Захира нусха"
 
+msgid "Battery, thermals and storage"
+msgstr "Батарея, ҳарорат ва хотира"
+
+msgid "Boot"
+msgstr "Юклаш"
+
+msgid "Boot and error logs"
+msgstr "Юклаш ва хатолар журналлари"
+
 msgid "Cancel"
 msgstr "Бекор қилиш"
 
 msgid "Close"
 msgstr "Ёпиш"
+
+msgid "Columns"
+msgstr "Устунлар"
+
+msgid "Connecting"
+msgstr "Алоқа ўрнатилмоқда"
+
+msgid "Connecting…"
+msgstr "Алоқа ўрнатилмоқда…"
 
 msgid "Connections"
 msgstr "Уланишлар"
@@ -26,8 +53,17 @@ msgstr "Давом этиш"
 msgid "Copy"
 msgstr "Нусха олиш"
 
+msgid "Copying"
+msgstr "Нусха олинмоқда"
+
+msgid "Cut"
+msgstr "Кесиш"
+
 msgid "Delete"
 msgstr "Ўчириш"
+
+msgid "Desktop"
+msgstr "Иш столи"
 
 msgid "Details"
 msgstr "Тафсилотлар"
@@ -35,14 +71,26 @@ msgstr "Тафсилотлар"
 msgid "Device"
 msgstr "Ускуна"
 
+msgid "Devices"
+msgstr "Ускуналар"
+
 msgid "Diagnostics"
 msgstr "Ташхис"
 
 msgid "Disabled"
 msgstr "Ўчирилган"
 
+msgid "Display, security and input"
+msgstr "Экран, хавфсизлик ва киритиш"
+
+msgid "Done"
+msgstr "Тайёр"
+
 msgid "Edit"
 msgstr "Таҳрирлаш"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск ва терминал"
 
 msgid "File system"
 msgstr "Файл тизими"
@@ -50,8 +98,20 @@ msgstr "Файл тизими"
 msgid "Files"
 msgstr "Файллар"
 
+msgid "Filesystem"
+msgstr "Файл тизими"
+
+msgid "Folders and permissions"
+msgstr "Жилдлар ва рухсатлар"
+
+msgid "Group"
+msgstr "Гуруҳ"
+
 msgid "Help"
 msgstr "Ёрдам"
+
+msgid "Home"
+msgstr "Уй"
 
 msgid "Home folder"
 msgstr "Уй жилди"
@@ -59,20 +119,44 @@ msgstr "Уй жилди"
 msgid "Information"
 msgstr "Маълумот"
 
+msgid "Installation and partitioning"
+msgstr "Ўрнатиш ва дискни бўлиш"
+
 msgid "Kernel"
 msgstr "Кернел"
+
+msgid "Language"
+msgstr "Тил"
 
 msgid "Language name"
 msgstr "Ўзбекча (кирил)"
 
+msgid "Lock"
+msgstr "Қулфлаш"
+
+msgid "Memory"
+msgstr "Хотира"
+
 msgid "Move"
 msgstr "Кўчириш"
+
+msgid "Moving"
+msgstr "Кўчирилмоқда"
+
+msgid "Name"
+msgstr "Номи"
 
 msgid "Network"
 msgstr "Тармоқ"
 
+msgid "New"
+msgstr "Янги"
+
 msgid "New folder"
 msgstr "Янги жилд"
+
+msgid "Normal"
+msgstr "Оддий"
 
 msgid "Off"
 msgstr "Ўчирилган"
@@ -82,6 +166,12 @@ msgstr "Очиш"
 
 msgid "Owner"
 msgstr "Эгаси"
+
+msgid "Ownership"
+msgstr "Эгалик"
+
+msgid "Password"
+msgstr "Парол"
 
 msgid "Paste"
 msgstr "Қўйиш"
@@ -113,11 +203,20 @@ msgstr "Тиклаш"
 msgid "Restart"
 msgstr "Қайта ишга тушириш"
 
+msgid "Resume"
+msgstr "Давом этиш"
+
+msgid "Retry"
+msgstr "Қайтадан уриниш"
+
 msgid "Save"
 msgstr "Сақлаш"
 
 msgid "Search"
 msgstr "Қидириш"
+
+msgid "Select all"
+msgstr "Ҳаммасини танлаш"
 
 msgid "Settings"
 msgstr "Мосламалар"
@@ -127,6 +226,9 @@ msgstr "Ҳажми"
 
 msgid "Sorting"
 msgstr "Саралаш"
+
+msgid "Status"
+msgstr "Ҳолат"
 
 msgid "Stop"
 msgstr "Тўхтатиш"
@@ -140,5 +242,17 @@ msgstr "Тизим ҳолати"
 msgid "Terminal"
 msgstr "Терминал"
 
+msgid "USB and snapshots"
+msgstr "USB ва ҳолат нусхалари"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ва SSH"
+
 msgid "Unknown"
 msgstr "Номаълум"
+
+msgid "Unlock"
+msgstr "Қулфни очиш"
+
+msgid "‹  Back"
+msgstr "‹  Орқага"

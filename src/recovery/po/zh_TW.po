@@ -2,47 +2,611 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   已連線"
+
+msgid " GB free"
+msgstr " GB 可用"
+
+msgid "+ Folder"
+msgstr "+ 資料夾"
+
+msgid "+ New folder"
+msgstr "+ 新資料夾"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Actions"
+msgstr "動作"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Administrator authentication"
+msgstr "管理員身分驗證"
+
+msgid "Advanced"
+msgstr "進階"
+
+msgid "Alignment"
+msgstr "對齊"
+
+msgid "All"
+msgstr "全部"
+
+msgid "Archives"
+msgstr "封存"
+
+msgid "Authentication"
+msgstr "認證"
+
+msgid "Authentication failed"
+msgstr "驗證失敗"
+
+msgid "Auto"
+msgstr "自動調整"
+
+msgid "Available"
+msgstr "可用"
+
 msgid "Back"
 msgstr "返回"
 
 msgid "Backup"
 msgstr "備份"
 
+msgid "Battery"
+msgstr "電池"
+
+msgid "Battery health"
+msgstr "電池健康情況："
+
+msgid "Battery, thermals and storage"
+msgstr "電池、溫度與儲存空間"
+
+msgid "Blocked"
+msgstr "已封鎖"
+
+msgid "Boot"
+msgstr "開機"
+
+msgid "Boot and error logs"
+msgstr "開機與錯誤紀錄"
+
+msgid "Boot and slots"
+msgstr "開機與槽位"
+
+msgid "Boot logs"
+msgstr "開機紀錄"
+
+msgid "Brightness"
+msgstr "亮度："
+
+msgid "Browse files"
+msgstr "瀏覽檔案"
+
+msgid "Cache"
+msgstr "快取"
+
 msgid "Cancel"
 msgstr "取消"
+
+msgid "Capacity"
+msgstr "空間："
+
+msgid "Cleanup"
+msgstr "清理："
+
+msgid "Clear history"
+msgstr "清除歷史"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close terminal"
+msgstr "關閉終端機"
+
+msgid "Columns"
+msgstr "欄位模式"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Connect"
+msgstr "連線"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Connecting"
+msgstr "連線中"
+
+msgid "Connecting…"
+msgstr "連線中…"
+
+msgid "Connection details"
+msgstr "連線詳情"
+
+msgid "Connection failed"
+msgstr "連線失敗"
 
 msgid "Connections"
 msgstr "連線"
 
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Copy files to USB"
+msgstr "複製檔案到 USB"
+
+msgid "Copy here"
+msgstr "複製到這裡"
+
+msgid "Copying"
+msgstr "複製中"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Create folder"
+msgstr "建立資料夾"
+
+msgid "Create…"
+msgstr "建立…"
+
+msgid "Critical"
+msgstr "嚴重錯誤"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "Dark"
+msgstr "暗色"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Delete files"
+msgstr "刪除檔案"
+
+msgid "Deny"
+msgstr "拒絕"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Details"
+msgstr "詳細資料"
+
+msgid "Device"
+msgstr "裝置："
+
+msgid "Device status"
+msgstr "裝置狀態"
+
+msgid "Devices"
+msgstr "裝置"
+
 msgid "Diagnostics"
 msgstr "診斷"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Disconnect"
+msgstr "斷線"
+
+msgid "Disconnected"
+msgstr "已斷線"
+
+msgid "Disk"
+msgstr "硬碟"
+
+msgid "Display"
+msgstr "顯示："
+
+msgid "Display and appearance"
+msgstr "顯示與外觀"
+
+msgid "Display, security and input"
+msgstr "顯示、安全與輸入"
 
 msgid "Done"
 msgstr "完成"
 
+msgid "Download"
+msgstr "下載"
+
+msgid "Downloading"
+msgstr "正在下載"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Encryption"
+msgstr "加密："
+
+msgid "Errors"
+msgstr "錯誤"
+
+msgid "Expired"
+msgstr "已過期"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "Extract"
+msgstr "解開"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora、磁碟與終端機"
+
+msgid "File name"
+msgstr "檔案名稱"
+
+msgid "File system"
+msgstr "檔案系統："
+
 msgid "Files"
 msgstr "檔案"
+
+msgid "Filesystem"
+msgstr "檔案系統："
+
+msgid "Filters"
+msgstr "篩選條件："
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Folders and permissions"
+msgstr "資料夾與權限"
+
+msgid "Forget"
+msgstr "忘記"
+
+msgid "Full backup"
+msgstr "完整備份"
+
+msgid "Gateway"
+msgstr "閘道："
+
+msgid "Go back"
+msgstr "返回"
+
+msgid "Good"
+msgstr "好"
+
+msgid "Graphics"
+msgstr "圖形"
+
+msgid "Grid"
+msgstr "格線"
+
+msgid "Group"
+msgstr "群組"
+
+msgid "Help"
+msgstr "說明"
+
+msgid "Hidden"
+msgstr "隱藏"
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Hide keyboard"
+msgstr "隱藏鍵盤"
+
+msgid "History"
+msgstr "歷史紀錄："
+
+msgid "Home"
+msgstr "首頁"
+
+msgid "Home folder"
+msgstr "家目錄"
+
+msgid "Idle"
+msgstr "閒置"
+
+msgid "Information"
+msgstr "資訊"
+
+msgid "Installation and partitioning"
+msgstr "安裝與分割磁碟"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Interface language"
+msgstr "介面語言"
+
+msgid "Kernel"
+msgstr "核心"
+
+msgid "Keyboard"
+msgstr "鍵盤"
+
+msgid "Keyboard layout"
+msgstr "鍵盤配置"
 
 msgid "Language"
 msgstr "語言"
 
+msgid "Language and input"
+msgstr "語言與輸入"
+
 msgid "Language name"
 msgstr "正體中文"
+
+msgid "Light"
+msgstr "亮色"
+
+msgid "List"
+msgstr "列表"
+
+msgid "Local "
+msgstr "本機 "
 
 msgid "Lock"
 msgstr "鎖定"
 
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Mode"
+msgstr "模式："
+
+msgid "Mount"
+msgstr "掛載"
+
+msgid "Mouse"
+msgstr "滑鼠"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Moving"
+msgstr "移動中"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "New"
+msgstr "新增"
+
+msgid "New folder"
+msgstr "新資料夾"
+
+msgid "Next"
+msgstr "下一個"
+
+msgid "No battery"
+msgstr "沒有電池"
+
+msgid "No matches"
+msgstr "無相符項目"
+
+msgid "Normal"
+msgstr "一般"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "Off"
+msgstr "關閉"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "On"
+msgstr "開啟"
+
+msgid "On-screen keyboard"
+msgstr "螢幕上的虛擬鍵盤"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Overview"
+msgstr "總覽"
+
+msgid "Owner"
+msgstr "擁有者"
+
+msgid "Ownership"
+msgstr "擁有權"
+
 msgid "Password"
 msgstr "密碼"
+
+msgid "Password required"
+msgstr "需要密碼"
+
+msgid "Paste"
+msgstr "貼上"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Pending"
+msgstr "暫停"
+
+msgid "Performance"
+msgstr "效能"
+
+msgid "Permissions"
+msgstr "權限"
+
+msgid "Power button · Turn off display"
+msgstr "電源鍵 · 關閉螢幕"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Previous"
+msgstr "前一個"
+
+msgid "Privacy"
+msgstr "隱私："
+
+msgid "Processor"
+msgstr "處理器"
+
+msgid "Properties"
+msgstr "屬性"
+
+msgid "Queue"
+msgstr "佇列："
+
+msgid "Read only"
+msgstr "唯讀"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Reject"
+msgstr "拒絕"
+
+msgid "Release to unlock"
+msgstr "放開即可解鎖"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Rename"
+msgstr "重新命名"
 
 msgid "Repair"
 msgstr "修復"
 
+msgid "Repair system"
+msgstr "修復系統"
+
+msgid "Reset"
+msgstr "重設"
+
 msgid "Restart"
 msgstr "重新啟動"
 
+msgid "Restart now?"
+msgstr "現在重新啟動嗎？"
+
+msgid "Restore"
+msgstr "回復"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Rotation"
+msgstr "旋轉"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Saved networks"
+msgstr "已儲存的網路"
+
+msgid "Scanning"
+msgstr "掃描中"
+
+msgid "Scanning…"
+msgstr "掃描中…"
+
+msgid "Screenshot"
+msgstr "截圖"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Security and privacy"
+msgstr "安全性與隱私"
+
+msgid "Select"
+msgstr "選取"
+
+msgid "Select all"
+msgstr "全部選取"
+
+msgid "Session"
+msgstr "工作階段"
+
 msgid "Settings"
 msgstr "設定"
+
+msgid "Show"
+msgstr "顯示："
+
+msgid "Since install "
+msgstr "安裝至今 "
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Slot"
+msgstr "槽位"
+
+msgid "Slot "
+msgstr "槽位 "
+
+msgid "Sorting"
+msgstr "排序"
+
+msgid "Source"
+msgstr "來源"
+
+msgid "Start"
+msgstr "啟動"
+
+msgid "Starting"
+msgstr "啟動中"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stopping"
+msgstr "停止中"
+
+msgid "Storage —"
+msgstr "儲存空間 —"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "Suspended"
+msgstr "已暫停"
+
+msgid "Swipe up to unlock"
+msgstr "向上滑動解鎖"
 
 msgid "System and disk"
 msgstr "系統與磁碟"
@@ -50,8 +614,62 @@ msgstr "系統與磁碟"
 msgid "System health"
 msgstr "系統狀態"
 
+msgid "System repair"
+msgstr "系統修復"
+
+msgid "Task"
+msgstr "工作"
+
+msgid "Temperature"
+msgstr "溫度"
+
 msgid "Terminal"
 msgstr "終端"
 
+msgid "Total"
+msgstr "總計"
+
+msgid "USB and snapshots"
+msgstr "USB 與快照"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB、Wi-Fi 與 SSH"
+
+msgid "Unallocated"
+msgstr "未配置"
+
+msgid "Unavailable"
+msgstr "無法使用"
+
+msgid "Unknown"
+msgstr "未知"
+
 msgid "Unlock"
 msgstr "解除鎖定"
+
+msgid "Unmount"
+msgstr "卸載"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Updating"
+msgstr "正在更新"
+
+msgid "Uptime"
+msgstr "上線時間"
+
+msgid "View log"
+msgstr "檢視紀錄"
+
+msgid "View logs"
+msgstr "檢視紀錄"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 密碼："
+
+msgid "‹  Back"
+msgstr "‹  返回"

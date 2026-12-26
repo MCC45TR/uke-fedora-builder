@@ -2,47 +2,611 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: he\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   מחובר"
+
+msgid " GB free"
+msgstr " ג״ב פנויים"
+
+msgid "+ Folder"
+msgstr "+ תיקייה"
+
+msgid "+ New folder"
+msgstr "+ תיקייה חדשה"
+
+msgid "About"
+msgstr "על אודות"
+
+msgid "Actions"
+msgstr "פעולות"
+
+msgid "Add"
+msgstr "הוספה"
+
+msgid "Administrator authentication"
+msgstr "אימות מנהל מערכת"
+
+msgid "Advanced"
+msgstr "מתקדם"
+
+msgid "Alignment"
+msgstr "יישור"
+
+msgid "All"
+msgstr "הכול"
+
+msgid "Archives"
+msgstr "ארכיונים"
+
+msgid "Authentication"
+msgstr "אימות"
+
+msgid "Authentication failed"
+msgstr "האימות נכשל"
+
+msgid "Auto"
+msgstr "אוטו׳"
+
+msgid "Available"
+msgstr "זמין"
+
 msgid "Back"
 msgstr "חזרה"
 
 msgid "Backup"
 msgstr "גיבוי"
 
+msgid "Battery"
+msgstr "סוללה"
+
+msgid "Battery health"
+msgstr "בריאות הסוללה"
+
+msgid "Battery, thermals and storage"
+msgstr "סוללה, טמפרטורה ואחסון"
+
+msgid "Blocked"
+msgstr "חסום"
+
+msgid "Boot"
+msgstr "אתחול"
+
+msgid "Boot and error logs"
+msgstr "יומני אתחול ושגיאות"
+
+msgid "Boot and slots"
+msgstr "אתחול וחריצים"
+
+msgid "Boot logs"
+msgstr "יומני אתחול"
+
+msgid "Brightness"
+msgstr "בהירות"
+
+msgid "Browse files"
+msgstr "עיון בקבצים"
+
+msgid "Cache"
+msgstr "מטמון"
+
 msgid "Cancel"
 msgstr "ביטול"
+
+msgid "Capacity"
+msgstr "נפח"
+
+msgid "Cleanup"
+msgstr "ניקיון"
+
+msgid "Clear history"
+msgstr "פינוי ההיסטוריה"
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Close terminal"
+msgstr "סגירת מסוף"
+
+msgid "Columns"
+msgstr "עמודות"
+
+msgid "Compare"
+msgstr "השוואה"
+
+msgid "Completed"
+msgstr "הושלמה"
+
+msgid "Confirm"
+msgstr "אישור"
+
+msgid "Connect"
+msgstr "התחברות"
+
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Connecting"
+msgstr "מתבצעת התחברות"
+
+msgid "Connecting…"
+msgstr "מתבצעת התחברות…"
+
+msgid "Connection details"
+msgstr "פרטי חיבור"
+
+msgid "Connection failed"
+msgstr "החיבור נכשל"
 
 msgid "Connections"
 msgstr "חיבורים"
 
+msgid "Continue"
+msgstr "המשך"
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Copy files to USB"
+msgstr "העתקת קבצים לכונן USB"
+
+msgid "Copy here"
+msgstr "העתקה לכאן"
+
+msgid "Copying"
+msgstr "העתקה"
+
+msgid "Create"
+msgstr "יצירה"
+
+msgid "Create folder"
+msgstr "יצירת תיקייה"
+
+msgid "Create…"
+msgstr "יצירה…"
+
+msgid "Critical"
+msgstr "משמעותי"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "Dark"
+msgstr "כהה"
+
+msgid "Delete"
+msgstr "מחיקה"
+
+msgid "Delete files"
+msgstr "מחיקת קבצים"
+
+msgid "Deny"
+msgstr "לדחות"
+
+msgid "Desktop"
+msgstr "שולחן עבודה"
+
+msgid "Details"
+msgstr "פרטים"
+
+msgid "Device"
+msgstr "התקן"
+
+msgid "Device status"
+msgstr "מצב מכשיר"
+
+msgid "Devices"
+msgstr "התקנים"
+
 msgid "Diagnostics"
 msgstr "אבחון"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "Disconnect"
+msgstr "ניתוק"
+
+msgid "Disconnected"
+msgstr "מנותק"
+
+msgid "Disk"
+msgstr "כונן"
+
+msgid "Display"
+msgstr "תצוגה"
+
+msgid "Display and appearance"
+msgstr "תצוגה ומראה"
+
+msgid "Display, security and input"
+msgstr "תצוגה, אבטחה וקלט"
 
 msgid "Done"
 msgstr "בוצע"
 
+msgid "Download"
+msgstr "הורדה"
+
+msgid "Downloading"
+msgstr "יורדת מהאינטרנט"
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Enabled"
+msgstr "פעיל"
+
+msgid "Encryption"
+msgstr "הצפנה"
+
+msgid "Errors"
+msgstr "שגיאות"
+
+msgid "Expired"
+msgstr "פג תוקף"
+
+msgid "Export"
+msgstr "ייצוא"
+
+msgid "Extract"
+msgstr "חילוץ"
+
+msgid "Fedora, disk and terminal"
+msgstr "פדורה, כונן ומסוף"
+
+msgid "File name"
+msgstr "שם קובץ"
+
+msgid "File system"
+msgstr "מערכת קבצים"
+
 msgid "Files"
 msgstr "קבצים"
+
+msgid "Filesystem"
+msgstr "מערכת קבצים"
+
+msgid "Filters"
+msgstr "מסננים"
+
+msgid "Folder"
+msgstr "תיקייה"
+
+msgid "Folders and permissions"
+msgstr "תיקיות והרשאות"
+
+msgid "Forget"
+msgstr "לשכוח"
+
+msgid "Full backup"
+msgstr "גיבוי מלא"
+
+msgid "Gateway"
+msgstr "שער גישה"
+
+msgid "Go back"
+msgstr "חזרה"
+
+msgid "Good"
+msgstr "טובה"
+
+msgid "Graphics"
+msgstr "גרפיקה"
+
+msgid "Grid"
+msgstr "רשת"
+
+msgid "Group"
+msgstr "קבוצה"
+
+msgid "Help"
+msgstr "עזרה"
+
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgid "Hide"
+msgstr "הסתרה"
+
+msgid "Hide keyboard"
+msgstr "הסתרת המקלדת"
+
+msgid "History"
+msgstr "היסטוריה"
+
+msgid "Home"
+msgstr "בית"
+
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+msgid "Idle"
+msgstr "בהמתנה"
+
+msgid "Information"
+msgstr "פרטים"
+
+msgid "Installation and partitioning"
+msgstr "התקנה וחלוקה למחיצות"
+
+msgid "Installed"
+msgstr "מותקן"
+
+msgid "Interface language"
+msgstr "שפת הממשק"
+
+msgid "Kernel"
+msgstr "ליבה"
+
+msgid "Keyboard"
+msgstr "מקלדת"
+
+msgid "Keyboard layout"
+msgstr "פריסת מקלדת"
 
 msgid "Language"
 msgstr "שפה"
 
+msgid "Language and input"
+msgstr "שפה וקלט"
+
 msgid "Language name"
 msgstr "עברית"
+
+msgid "Light"
+msgstr "בהיר"
+
+msgid "List"
+msgstr "רשימה"
+
+msgid "Local "
+msgstr "מקומי "
 
 msgid "Lock"
 msgstr "נעילה"
 
+msgid "Memory"
+msgstr "זיכרון"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "Mount"
+msgstr "עיגון"
+
+msgid "Mouse"
+msgstr "עכבר"
+
+msgid "Move"
+msgstr "העברה"
+
+msgid "Moving"
+msgstr "העברה"
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Network"
+msgstr "רשת"
+
+msgid "New"
+msgstr "חדש"
+
+msgid "New folder"
+msgstr "תיקייה חדשה"
+
+msgid "Next"
+msgstr "הבא"
+
+msgid "No battery"
+msgstr "אין סוללה"
+
+msgid "No matches"
+msgstr "אין התאמות"
+
+msgid "Normal"
+msgstr "רגיל"
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "Off"
+msgstr "כבוי"
+
+msgid "Offline"
+msgstr "לא מקוון"
+
+msgid "On"
+msgstr "פעיל"
+
+msgid "On-screen keyboard"
+msgstr "מקלדת על המסך"
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Open folder"
+msgstr "פתיחת תיקייה"
+
+msgid "Other"
+msgstr "אחר"
+
+msgid "Overview"
+msgstr "סקירה"
+
+msgid "Owner"
+msgstr "בעלים"
+
+msgid "Ownership"
+msgstr "בעלות"
+
 msgid "Password"
 msgstr "סיסמה"
+
+msgid "Password required"
+msgstr "נדרשת סיסמה"
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Pending"
+msgstr "בהמתנה"
+
+msgid "Performance"
+msgstr "ביצועים"
+
+msgid "Permissions"
+msgstr "הרשאות"
+
+msgid "Power button · Turn off display"
+msgstr "לחצן הפעלה · כיבוי המסך"
+
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+msgid "Previous"
+msgstr "הקודם"
+
+msgid "Privacy"
+msgstr "פרטיות"
+
+msgid "Processor"
+msgstr "מעבד"
+
+msgid "Properties"
+msgstr "מאפיינים"
+
+msgid "Queue"
+msgstr "תור"
+
+msgid "Read only"
+msgstr "לקריאה בלבד"
+
+msgid "Refresh"
+msgstr "ריענון"
+
+msgid "Reject"
+msgstr "דחייה"
+
+msgid "Release to unlock"
+msgstr "יש לשחרר לפתיחת הנעילה"
+
+msgid "Remove"
+msgstr "הסרה"
+
+msgid "Rename"
+msgstr "שינוי שם"
 
 msgid "Repair"
 msgstr "תיקון"
 
+msgid "Repair system"
+msgstr "תיקון המערכת"
+
+msgid "Reset"
+msgstr "איפוס"
+
 msgid "Restart"
 msgstr "הפעלה מחדש"
 
+msgid "Restart now?"
+msgstr "להפעיל מחדש כעת?"
+
+msgid "Restore"
+msgstr "שחזור"
+
+msgid "Resume"
+msgstr "המשך"
+
+msgid "Retry"
+msgstr "לנסות שוב"
+
+msgid "Rotation"
+msgstr "סיבוב"
+
+msgid "Save"
+msgstr "שמירה"
+
+msgid "Saved networks"
+msgstr "רשתות שמורות"
+
+msgid "Scanning"
+msgstr "מתבצעת סריקה"
+
+msgid "Scanning…"
+msgstr "מתבצעת סריקה…"
+
+msgid "Screenshot"
+msgstr "צילום מסך"
+
+msgid "Search"
+msgstr "חיפוש"
+
+msgid "Security and privacy"
+msgstr "אבטחה ופרטיות"
+
+msgid "Select"
+msgstr "בחירה"
+
+msgid "Select all"
+msgstr "בחירה בהכול"
+
+msgid "Session"
+msgstr "הפעלה"
+
 msgid "Settings"
 msgstr "הגדרות"
+
+msgid "Show"
+msgstr "הצגה"
+
+msgid "Since install "
+msgstr "מאז ההתקנה "
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Slot"
+msgstr "חריץ"
+
+msgid "Slot "
+msgstr "חריץ "
+
+msgid "Sorting"
+msgstr "מיון"
+
+msgid "Source"
+msgstr "מקור"
+
+msgid "Start"
+msgstr "הפעלה"
+
+msgid "Starting"
+msgstr "מתחיל"
+
+msgid "Status"
+msgstr "מצב"
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Stopping"
+msgstr "נעצר"
+
+msgid "Storage —"
+msgstr "אחסון —"
+
+msgid "Summary"
+msgstr "תיאור"
+
+msgid "Suspended"
+msgstr "מושהה"
+
+msgid "Swipe up to unlock"
+msgstr "יש להחליק מעלה לפתיחת הנעילה"
 
 msgid "System and disk"
 msgstr "מערכת וכונן"
@@ -50,8 +614,62 @@ msgstr "מערכת וכונן"
 msgid "System health"
 msgstr "מצב המערכת"
 
+msgid "System repair"
+msgstr "תיקון המערכת"
+
+msgid "Task"
+msgstr "משימה"
+
+msgid "Temperature"
+msgstr "טמפרטורה"
+
 msgid "Terminal"
 msgstr "מסוף"
 
+msgid "Total"
+msgstr "סך הכול"
+
+msgid "USB and snapshots"
+msgstr "USB ותמונות מצב"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, רשת אלחוטית ו־SSH"
+
+msgid "Unallocated"
+msgstr "לא מוקצה"
+
+msgid "Unavailable"
+msgstr "לא זמין"
+
+msgid "Unknown"
+msgstr "לא ידוע"
+
 msgid "Unlock"
 msgstr "שחרור נעילה"
+
+msgid "Unmount"
+msgstr "ניתוק"
+
+msgid "Update"
+msgstr "עדכון"
+
+msgid "Updating"
+msgstr "מעדכן"
+
+msgid "Uptime"
+msgstr "זמן פעילות"
+
+msgid "View log"
+msgstr "הצגת יומן"
+
+msgid "View logs"
+msgstr "הצגת יומנים"
+
+msgid "Warning"
+msgstr "אזהרה"
+
+msgid "Wi-Fi password"
+msgstr "סיסמת רשת אלחוטית"
+
+msgid "‹  Back"
+msgstr "‹  חזרה"

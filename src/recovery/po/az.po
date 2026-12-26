@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: az\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Qoşuldu"
+
+msgid "+ Folder"
+msgstr "+ Qovluq"
+
+msgid "+ New folder"
+msgstr "+ Yeni Qovluq"
+
 msgid "About"
 msgstr "Haqqında"
 
@@ -14,11 +23,20 @@ msgstr "Əlavə etmək"
 msgid "Advanced"
 msgstr "Əlavə"
 
+msgid "All"
+msgstr "Hamısı"
+
 msgid "Archives"
 msgstr "Arxivlər"
 
 msgid "Authentication"
 msgstr "Kimlik doğrulaması"
+
+msgid "Auto"
+msgstr "Avtomatik"
+
+msgid "Available"
+msgstr "Mövcud"
 
 msgid "Back"
 msgstr "Geriyə"
@@ -29,20 +47,65 @@ msgstr "Ehtiyat nüsxə"
 msgid "Battery"
 msgstr "Batareya"
 
+msgid "Battery health"
+msgstr "Batareyanın vəziyyəti"
+
+msgid "Battery, thermals and storage"
+msgstr "Batareya, temperatur və yaddaş"
+
+msgid "Blocked"
+msgstr "Kilidli"
+
+msgid "Boot"
+msgstr "Yükləmə"
+
+msgid "Boot and error logs"
+msgstr "Açılış və xəta jurnalları"
+
 msgid "Brightness"
 msgstr "Parlaqlıq"
+
+msgid "Browse files"
+msgstr "Fayllara baxmaq"
+
+msgid "Cache"
+msgstr "Keş"
 
 msgid "Cancel"
 msgstr "İmtina"
 
+msgid "Capacity"
+msgstr "Tutumu"
+
+msgid "Cleanup"
+msgstr "Təmizlik"
+
+msgid "Clear history"
+msgstr "Jurnalı təmizləyin"
+
 msgid "Close"
 msgstr "Bağlamaq"
+
+msgid "Close terminal"
+msgstr "Terminalı bağlamaq"
+
+msgid "Columns"
+msgstr "Sütunlar"
+
+msgid "Compare"
+msgstr "Tutuşdurmaq"
 
 msgid "Connect"
 msgstr "Qoşmaq"
 
 msgid "Connected"
 msgstr "Qoşuldu"
+
+msgid "Connection details"
+msgstr "Qoşulma təfərrüatları"
+
+msgid "Connection failed"
+msgstr "Bağlantı baş tutmadı"
 
 msgid "Connections"
 msgstr "Bağlantılar"
@@ -53,17 +116,50 @@ msgstr "Davam et"
 msgid "Copy"
 msgstr "Kopyalamaq"
 
+msgid "Copy here"
+msgstr "Bura kopyalayın"
+
+msgid "Copying"
+msgstr "Kopyalanır"
+
 msgid "Create"
 msgstr "Yaratmaq"
 
+msgid "Create folder"
+msgstr "Qovluq yaradın"
+
+msgid "Create…"
+msgstr "Yaradın…"
+
+msgid "Critical"
+msgstr "Kritik"
+
+msgid "Cut"
+msgstr "Kəs"
+
 msgid "Delete"
 msgstr "Silmək"
+
+msgid "Delete files"
+msgstr "Faylları Silmək"
+
+msgid "Deny"
+msgstr "Qadağan etmək"
+
+msgid "Desktop"
+msgstr "İş masası"
 
 msgid "Details"
 msgstr "Təfərrüatlar"
 
 msgid "Device"
 msgstr "Cihaz"
+
+msgid "Device status"
+msgstr "Cihazın vəziyyəti"
+
+msgid "Devices"
+msgstr "Cihazlar"
 
 msgid "Diagnostics"
 msgstr "Diaqnostika"
@@ -74,11 +170,23 @@ msgstr "Söndürülüb"
 msgid "Disconnect"
 msgstr "Ayırmaq"
 
+msgid "Disconnected"
+msgstr "Ayrılmış"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Dekorativ"
+
+msgid "Display, security and input"
+msgstr "Ekran, təhlükəsizlik və daxiletmə"
+
 msgid "Done"
 msgstr "Hazırdır"
+
+msgid "Download"
+msgstr "Yükləmə"
 
 msgid "Edit"
 msgstr "Düzəliş etmək"
@@ -89,8 +197,23 @@ msgstr "Aktivdir"
 msgid "Encryption"
 msgstr "Şifrələmə"
 
+msgid "Errors"
+msgstr "Xətalar"
+
+msgid "Expired"
+msgstr "Vaxtı bitdi"
+
+msgid "Export"
+msgstr "İxrac"
+
 msgid "Extract"
 msgstr "Çıxartmaq"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk və terminal"
+
+msgid "File name"
+msgstr "Fayl adı"
 
 msgid "File system"
 msgstr "Fayl sistemi"
@@ -98,11 +221,41 @@ msgstr "Fayl sistemi"
 msgid "Files"
 msgstr "Fayllar"
 
+msgid "Filesystem"
+msgstr "Fayl sistemi"
+
+msgid "Filters"
+msgstr "Süzgəclər"
+
 msgid "Folder"
 msgstr "Qovluq"
 
+msgid "Folders and permissions"
+msgstr "Qovluqlar və icazələr"
+
+msgid "Gateway"
+msgstr "Şəbəkə keçidi"
+
+msgid "Go back"
+msgstr "Geriyə"
+
+msgid "Good"
+msgstr "Yaxşı"
+
+msgid "Graphics"
+msgstr "Qrafika"
+
+msgid "Grid"
+msgstr "Tor"
+
+msgid "Group"
+msgstr "Qrup"
+
 msgid "Help"
 msgstr "Kömək"
+
+msgid "Hidden"
+msgstr "Gizli"
 
 msgid "Hide"
 msgstr "Gizlətmək"
@@ -110,14 +263,29 @@ msgstr "Gizlətmək"
 msgid "History"
 msgstr "Tarixçə"
 
+msgid "Home"
+msgstr "Bütün kataloq"
+
 msgid "Home folder"
 msgstr "Ev Qovluğu"
+
+msgid "Idle"
+msgstr "Boşdayanma"
 
 msgid "Information"
 msgstr "Məlumat"
 
+msgid "Installation and partitioning"
+msgstr "Quraşdırma və diskin bölünməsi"
+
+msgid "Installed"
+msgstr "Quraşdırılan"
+
 msgid "Kernel"
 msgstr "Nüvə"
+
+msgid "Keyboard"
+msgstr "Klaviatura"
 
 msgid "Language"
 msgstr "Dil"
@@ -125,8 +293,17 @@ msgstr "Dil"
 msgid "Language name"
 msgstr "Azərbaycanca"
 
+msgid "List"
+msgstr "Siyahı"
+
 msgid "Lock"
 msgstr "Kilidləmək"
+
+msgid "Memory"
+msgstr "Yaddaş"
+
+msgid "Mode"
+msgstr "Rejim"
 
 msgid "Mount"
 msgstr "Qoşmaq"
@@ -137,14 +314,32 @@ msgstr "Siçan"
 msgid "Move"
 msgstr "Köçürmək"
 
+msgid "Moving"
+msgstr "Köcürmə"
+
+msgid "Name"
+msgstr "Adı"
+
 msgid "Network"
 msgstr "Şəbəkə"
+
+msgid "New"
+msgstr "Yeni"
 
 msgid "New folder"
 msgstr "Yeni Qovluq"
 
 msgid "Next"
 msgstr "İrəli"
+
+msgid "No battery"
+msgstr "Batareya yoxdur"
+
+msgid "No matches"
+msgstr "Uyğun gələn yoxdur"
+
+msgid "Normal"
+msgstr "Adi mətn"
 
 msgid "OK"
 msgstr "Ok"
@@ -161,14 +356,32 @@ msgstr "Açıq"
 msgid "Open"
 msgstr "Açmaq"
 
+msgid "Open folder"
+msgstr "Qovluğu açın"
+
+msgid "Other"
+msgstr "Digər"
+
+msgid "Overview"
+msgstr "Ümumi baxış"
+
 msgid "Owner"
 msgstr "Sahibi"
+
+msgid "Ownership"
+msgstr "Sahibi və qrupu"
 
 msgid "Password"
 msgstr "Şifrə"
 
 msgid "Paste"
 msgstr "Yerləşdirmək"
+
+msgid "Pause"
+msgstr "Fasilə"
+
+msgid "Performance"
+msgstr "Məhsuldar"
 
 msgid "Permissions"
 msgstr "İcazələr"
@@ -182,11 +395,23 @@ msgstr "Əvvəlki"
 msgid "Privacy"
 msgstr "Məxfilik"
 
+msgid "Processor"
+msgstr "Prosessor"
+
 msgid "Properties"
 msgstr "Xüsusiyyətlər"
 
+msgid "Queue"
+msgstr "Növbə"
+
+msgid "Read only"
+msgstr "Yalnız oxumaq"
+
 msgid "Refresh"
 msgstr "Yeniləmək"
+
+msgid "Reject"
+msgstr "Ayırmaq"
 
 msgid "Remove"
 msgstr "Silmək"
@@ -206,14 +431,38 @@ msgstr "Yenidən başlat"
 msgid "Restore"
 msgstr "Bərpa etmək"
 
+msgid "Resume"
+msgstr "Davam etmək"
+
+msgid "Retry"
+msgstr "Təkrarlamaq"
+
+msgid "Rotation"
+msgstr "Dönmə"
+
 msgid "Save"
 msgstr "Saxlayın"
+
+msgid "Saved networks"
+msgstr "Saxlanılmış şəbəkələr"
+
+msgid "Scanning"
+msgstr "Axtarılır"
+
+msgid "Scanning…"
+msgstr "Axtarılır…"
+
+msgid "Screenshot"
+msgstr "Ekran şəkli"
 
 msgid "Search"
 msgstr "Axtarış"
 
 msgid "Select"
 msgstr "Seçim"
+
+msgid "Select all"
+msgstr "Hamısını seçmək"
 
 msgid "Session"
 msgstr "Sesiya"
@@ -230,8 +479,14 @@ msgstr "Ölçüsü"
 msgid "Sorting"
 msgstr "Çeşidlə"
 
+msgid "Source"
+msgstr "Mənbə"
+
 msgid "Start"
 msgstr "Başlamaq"
+
+msgid "Starting"
+msgstr "Başladılır"
 
 msgid "Status"
 msgstr "Vəziyyət"
@@ -239,14 +494,38 @@ msgstr "Vəziyyət"
 msgid "Stop"
 msgstr "Dayandırmaq"
 
+msgid "Stopping"
+msgstr "Dayandırılır"
+
+msgid "Suspended"
+msgstr "Dayandırılıb"
+
 msgid "System and disk"
 msgstr "Sistem və disk"
 
 msgid "System health"
 msgstr "Sistemin vəziyyəti"
 
+msgid "Task"
+msgstr "Tapşırıq"
+
+msgid "Temperature"
+msgstr "Temperatur"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Ümumi"
+
+msgid "USB and snapshots"
+msgstr "USB və anlıq surətlər"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi və SSH"
+
+msgid "Unavailable"
+msgstr "Əlçatmaz"
 
 msgid "Unknown"
 msgstr "Naməlum"
@@ -260,5 +539,17 @@ msgstr "Ayırmaq"
 msgid "Update"
 msgstr "Yenilə"
 
+msgid "Uptime"
+msgstr "İş müddəti"
+
+msgid "View log"
+msgstr "Jurnala baxış"
+
+msgid "View logs"
+msgstr "Jurnala baxış"
+
 msgid "Warning"
 msgstr "Xəbərdarlıq"
+
+msgid "‹  Back"
+msgstr "‹  Geriyə"

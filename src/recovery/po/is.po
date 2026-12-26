@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: is\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Tengt"
+
+msgid "+ Folder"
+msgstr "+ Mappa"
+
+msgid "+ New folder"
+msgstr "+ Ný mappa"
+
 msgid "About"
 msgstr "Um hugbúnaðinn"
 
@@ -14,11 +23,23 @@ msgstr "Bæta við"
 msgid "Advanced"
 msgstr "Ítarlegt"
 
+msgid "Alignment"
+msgstr "Jöfnun"
+
+msgid "All"
+msgstr "Allt"
+
 msgid "Archives"
 msgstr "Safnskrár"
 
 msgid "Authentication"
 msgstr "Auðkenning"
+
+msgid "Auto"
+msgstr "Sjálfvirkt"
+
+msgid "Available"
+msgstr "Tiltækt"
 
 msgid "Back"
 msgstr "Til baka"
@@ -29,14 +50,53 @@ msgstr "Öryggisafrit"
 msgid "Battery"
 msgstr "Rafhlaða"
 
+msgid "Battery health"
+msgstr "Ástand rafhlöðu"
+
+msgid "Battery, thermals and storage"
+msgstr "Rafhlaða, hiti og geymsla"
+
+msgid "Blocked"
+msgstr "Útilokað"
+
+msgid "Boot"
+msgstr "Ræsing"
+
+msgid "Boot and error logs"
+msgstr "Ræsi- og villuskrár"
+
 msgid "Brightness"
 msgstr "Birtustig"
+
+msgid "Browse files"
+msgstr "Fletta í skrám"
+
+msgid "Cache"
+msgstr "Biðminni"
 
 msgid "Cancel"
 msgstr "Hætta við"
 
+msgid "Capacity"
+msgstr "Rýmd"
+
+msgid "Cleanup"
+msgstr "Tiltekt"
+
+msgid "Clear history"
+msgstr "Hreinsa feril"
+
 msgid "Close"
 msgstr "Loka"
+
+msgid "Close terminal"
+msgstr "Loka skjáhermi"
+
+msgid "Columns"
+msgstr "Dálkar"
+
+msgid "Compare"
+msgstr "Bera saman"
 
 msgid "Confirm"
 msgstr "Staðfesta"
@@ -47,6 +107,18 @@ msgstr "Tengjast"
 msgid "Connected"
 msgstr "Tengt"
 
+msgid "Connecting"
+msgstr "Tengist"
+
+msgid "Connecting…"
+msgstr "Tengist…"
+
+msgid "Connection details"
+msgstr "Upplýsingar um tengingu"
+
+msgid "Connection failed"
+msgstr "Tenging mistókst"
+
 msgid "Connections"
 msgstr "Tengingar"
 
@@ -56,16 +128,49 @@ msgstr "Áfram"
 msgid "Copy"
 msgstr "Afrita"
 
+msgid "Copy here"
+msgstr "Afrita hingað"
+
+msgid "Copying"
+msgstr "Afrita"
+
 msgid "Create"
 msgstr "Búa til"
 
+msgid "Create folder"
+msgstr "Búa til möppu"
+
+msgid "Create…"
+msgstr "Búa til…"
+
+msgid "Cut"
+msgstr "Klippa"
+
+msgid "Dark"
+msgstr "Dökkt"
+
 msgid "Delete"
 msgstr "Eyða"
+
+msgid "Delete files"
+msgstr "Eyða skrám"
+
+msgid "Deny"
+msgstr "Hafna"
+
+msgid "Desktop"
+msgstr "Skjáborð"
 
 msgid "Details"
 msgstr "Nánar"
 
 msgid "Device"
+msgstr "Tæki"
+
+msgid "Device status"
+msgstr "Staða tækis"
+
+msgid "Devices"
 msgstr "Tæki"
 
 msgid "Diagnostics"
@@ -77,11 +182,23 @@ msgstr "Óvirkt"
 msgid "Disconnect"
 msgstr "Aftengjast"
 
+msgid "Disconnected"
+msgstr "Aftengt"
+
 msgid "Disk"
 msgstr "Diskur"
 
+msgid "Display"
+msgstr "Skrautletur"
+
+msgid "Display, security and input"
+msgstr "Skjár, öryggi og inntak"
+
 msgid "Done"
 msgstr "Lokið"
+
+msgid "Download"
+msgstr "Sækja"
 
 msgid "Edit"
 msgstr "Breyta"
@@ -92,8 +209,23 @@ msgstr "Virkt"
 msgid "Encryption"
 msgstr "Dulritun"
 
+msgid "Errors"
+msgstr "Villur"
+
+msgid "Expired"
+msgstr "Útrunnið"
+
+msgid "Export"
+msgstr "Flytja út"
+
 msgid "Extract"
 msgstr "Afþjappa"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, diskur og skjáhermir"
+
+msgid "File name"
+msgstr "Skráarheiti"
 
 msgid "File system"
 msgstr "Skráakerfi"
@@ -101,11 +233,44 @@ msgstr "Skráakerfi"
 msgid "Files"
 msgstr "Skrár"
 
+msgid "Filesystem"
+msgstr "Skráakerfi"
+
+msgid "Filters"
+msgstr "Síur"
+
 msgid "Folder"
 msgstr "Mappa"
 
+msgid "Folders and permissions"
+msgstr "Möppur og heimildir"
+
+msgid "Forget"
+msgstr "Gleyma"
+
+msgid "Gateway"
+msgstr "Netgátt"
+
+msgid "Go back"
+msgstr "Fara til baka"
+
+msgid "Good"
+msgstr "Gott"
+
+msgid "Graphics"
+msgstr "Myndvinnsla"
+
+msgid "Grid"
+msgstr "Reitir"
+
+msgid "Group"
+msgstr "Hópur"
+
 msgid "Help"
 msgstr "Hjálp"
+
+msgid "Hidden"
+msgstr "falið"
 
 msgid "Hide"
 msgstr "Fela"
@@ -113,14 +278,29 @@ msgstr "Fela"
 msgid "History"
 msgstr "Ferill"
 
+msgid "Home"
+msgstr "Heim"
+
 msgid "Home folder"
 msgstr "Heimamappa"
+
+msgid "Idle"
+msgstr "Aðgerðalaus"
 
 msgid "Information"
 msgstr "Upplýsingar"
 
+msgid "Installation and partitioning"
+msgstr "Uppsetning og diskskipting"
+
+msgid "Installed"
+msgstr "Uppsett"
+
 msgid "Kernel"
 msgstr "Kjarni"
+
+msgid "Keyboard"
+msgstr "Lyklaborð"
 
 msgid "Language"
 msgstr "Tungumál"
@@ -128,8 +308,20 @@ msgstr "Tungumál"
 msgid "Language name"
 msgstr "Íslenska"
 
+msgid "Light"
+msgstr "Ljóst"
+
+msgid "List"
+msgstr "Listi"
+
 msgid "Lock"
 msgstr "Læsa"
+
+msgid "Memory"
+msgstr "Minni"
+
+msgid "Mode"
+msgstr "Snið"
 
 msgid "Mount"
 msgstr "Tengja í skráakerfið"
@@ -140,14 +332,32 @@ msgstr "Mús"
 msgid "Move"
 msgstr "Færa"
 
+msgid "Moving"
+msgstr "Færi"
+
+msgid "Name"
+msgstr "Heiti"
+
 msgid "Network"
 msgstr "Netkerfi"
+
+msgid "New"
+msgstr "Nýtt"
 
 msgid "New folder"
 msgstr "Ný mappa"
 
 msgid "Next"
 msgstr "Næsta"
+
+msgid "No battery"
+msgstr "Engin rafhlaða"
+
+msgid "No matches"
+msgstr "Engar samsvaranir"
+
+msgid "Normal"
+msgstr "Venjulegt"
 
 msgid "OK"
 msgstr "Í lagi"
@@ -164,14 +374,32 @@ msgstr "Kveikt"
 msgid "Open"
 msgstr "Opna"
 
+msgid "Open folder"
+msgstr "Opna möppu"
+
+msgid "Other"
+msgstr "Annað"
+
+msgid "Overview"
+msgstr "Yfirlit"
+
 msgid "Owner"
 msgstr "Eigandi"
+
+msgid "Ownership"
+msgstr "Eignarhald"
 
 msgid "Password"
 msgstr "Lykilorð"
 
 msgid "Paste"
 msgstr "Líma"
+
+msgid "Pause"
+msgstr "Á pásu"
+
+msgid "Performance"
+msgstr "Afköst"
 
 msgid "Permissions"
 msgstr "Heimildir"
@@ -185,11 +413,23 @@ msgstr "Fyrra"
 msgid "Privacy"
 msgstr "Gagnaleynd"
 
+msgid "Processor"
+msgstr "Örgjörvi"
+
 msgid "Properties"
 msgstr "Eiginleikar"
 
+msgid "Queue"
+msgstr "Prentröð"
+
+msgid "Read only"
+msgstr "Skrifvarið"
+
 msgid "Refresh"
 msgstr "Endurhlaða"
+
+msgid "Reject"
+msgstr "Hafna"
 
 msgid "Remove"
 msgstr "Fjarlægja"
@@ -209,14 +449,38 @@ msgstr "Endurræsa"
 msgid "Restore"
 msgstr "Endurheimta"
 
+msgid "Resume"
+msgstr "Halda áfram"
+
+msgid "Retry"
+msgstr "Reyna aftur"
+
+msgid "Rotation"
+msgstr "Snúningur"
+
 msgid "Save"
 msgstr "Vista"
+
+msgid "Saved networks"
+msgstr "Vistuð net"
+
+msgid "Scanning"
+msgstr "Skanna"
+
+msgid "Scanning…"
+msgstr "Skanna…"
+
+msgid "Screenshot"
+msgstr "Skjámynd"
 
 msgid "Search"
 msgstr "Leita"
 
 msgid "Select"
 msgstr "Velja"
+
+msgid "Select all"
+msgstr "Velja allt"
 
 msgid "Session"
 msgstr "Seta"
@@ -233,8 +497,14 @@ msgstr "Stærð"
 msgid "Sorting"
 msgstr "Röðun"
 
+msgid "Source"
+msgstr "Uppruni"
+
 msgid "Start"
 msgstr "Ræsa"
+
+msgid "Starting"
+msgstr "Ræsi"
 
 msgid "Status"
 msgstr "Staða"
@@ -242,14 +512,38 @@ msgstr "Staða"
 msgid "Stop"
 msgstr "Stöðva"
 
+msgid "Stopping"
+msgstr "Stöðva"
+
+msgid "Suspended"
+msgstr "Stöðvað"
+
 msgid "System and disk"
 msgstr "Kerfi og diskur"
 
 msgid "System health"
 msgstr "Ástand kerfis"
 
+msgid "Task"
+msgstr "Verk"
+
+msgid "Temperature"
+msgstr "Hitastig"
+
 msgid "Terminal"
 msgstr "Skjáhermir"
+
+msgid "Total"
+msgstr "Alls"
+
+msgid "USB and snapshots"
+msgstr "USB og skyndimyndir"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi og SSH"
+
+msgid "Unavailable"
+msgstr "Ekki tiltækt"
 
 msgid "Unknown"
 msgstr "Óþekkt"
@@ -263,5 +557,20 @@ msgstr "Aftengja skráakerfinu"
 msgid "Update"
 msgstr "Uppfæra"
 
+msgid "Uptime"
+msgstr "Uppitími"
+
+msgid "View log"
+msgstr "Skoða annál"
+
+msgid "View logs"
+msgstr "Skoða annál"
+
 msgid "Warning"
 msgstr "Viðvörun"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi lykilorð"
+
+msgid "‹  Back"
+msgstr "‹  Til baka"

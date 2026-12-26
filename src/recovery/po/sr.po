@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   повезано"
+
+msgid "+ Folder"
+msgstr "+ Фасцикла"
+
+msgid "+ New folder"
+msgstr "+ Нова фасцикла"
+
 msgid "About"
 msgstr "О програму"
 
@@ -14,11 +23,23 @@ msgstr "Додај"
 msgid "Advanced"
 msgstr "Напредно"
 
+msgid "Alignment"
+msgstr "Поравнање"
+
+msgid "All"
+msgstr "све"
+
 msgid "Archives"
 msgstr "Архиве"
 
 msgid "Authentication"
 msgstr "Аутентификација"
+
+msgid "Auto"
+msgstr "Аутоматски"
+
+msgid "Available"
+msgstr "Доступни"
 
 msgid "Back"
 msgstr "Назад"
@@ -29,14 +50,56 @@ msgstr "Резервна копија"
 msgid "Battery"
 msgstr "Батерија"
 
+msgid "Battery health"
+msgstr "Здравље батерије"
+
+msgid "Battery, thermals and storage"
+msgstr "Батерија, температура и складиште"
+
+msgid "Blocked"
+msgstr "Блокирано"
+
+msgid "Boot"
+msgstr "подизна"
+
+msgid "Boot and error logs"
+msgstr "Дневници покретања и грешака"
+
 msgid "Brightness"
 msgstr "Осветљај"
+
+msgid "Browse files"
+msgstr "Прегледање фајлова"
+
+msgid "Cache"
+msgstr "Кеш"
 
 msgid "Cancel"
 msgstr "Одустани"
 
+msgid "Capacity"
+msgstr "Капацитет"
+
+msgid "Cleanup"
+msgstr "Чишћење"
+
+msgid "Clear history"
+msgstr "Очисти историјат"
+
 msgid "Close"
 msgstr "Затвори"
+
+msgid "Close terminal"
+msgstr "Затвори терминал"
+
+msgid "Columns"
+msgstr "Колоне"
+
+msgid "Compare"
+msgstr "Упореди"
+
+msgid "Completed"
+msgstr "Завршени"
 
 msgid "Confirm"
 msgstr "Потврди"
@@ -47,6 +110,18 @@ msgstr "Повежи се"
 msgid "Connected"
 msgstr "повезано"
 
+msgid "Connecting"
+msgstr "Повезујем се"
+
+msgid "Connecting…"
+msgstr "Повезујем се…"
+
+msgid "Connection details"
+msgstr "Детаљи о вези"
+
+msgid "Connection failed"
+msgstr "Повезивање пропало"
+
 msgid "Connections"
 msgstr "Везе"
 
@@ -56,17 +131,53 @@ msgstr "Настави"
 msgid "Copy"
 msgstr "Копирај"
 
+msgid "Copy here"
+msgstr "Копирај овде"
+
+msgid "Copying"
+msgstr "Копирање"
+
 msgid "Create"
 msgstr "Направи"
 
+msgid "Create folder"
+msgstr "Направи фасциклу"
+
+msgid "Create…"
+msgstr "Направи…"
+
+msgid "Critical"
+msgstr "критично"
+
+msgid "Cut"
+msgstr "Исеци"
+
+msgid "Dark"
+msgstr "Тамна"
+
 msgid "Delete"
 msgstr "Обриши"
+
+msgid "Delete files"
+msgstr "Обриши фајлове"
+
+msgid "Deny"
+msgstr "Одбиј"
+
+msgid "Desktop"
+msgstr "Површ"
 
 msgid "Details"
 msgstr "Детаљи"
 
 msgid "Device"
 msgstr "Уређај"
+
+msgid "Device status"
+msgstr "Стање уређаја"
+
+msgid "Devices"
+msgstr "Уређаји"
 
 msgid "Diagnostics"
 msgstr "Дијагностика"
@@ -77,11 +188,26 @@ msgstr "искључено"
 msgid "Disconnect"
 msgstr "Прекини везу"
 
+msgid "Disconnected"
+msgstr "Неповезано"
+
 msgid "Disk"
 msgstr "Диск"
 
+msgid "Display"
+msgstr "Приказ"
+
+msgid "Display, security and input"
+msgstr "Екран, безбедност и унос"
+
 msgid "Done"
 msgstr "Готово"
+
+msgid "Download"
+msgstr "Преузимање"
+
+msgid "Downloading"
+msgstr "Преузимам"
 
 msgid "Edit"
 msgstr "Уреди"
@@ -92,8 +218,23 @@ msgstr "Укључен"
 msgid "Encryption"
 msgstr "Шифровање"
 
+msgid "Errors"
+msgstr "Грешке"
+
+msgid "Expired"
+msgstr "истекло"
+
+msgid "Export"
+msgstr "Извези"
+
 msgid "Extract"
 msgstr "Распакуј"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск и терминал"
+
+msgid "File name"
+msgstr "Име фајла"
 
 msgid "File system"
 msgstr "Фајл систем"
@@ -101,11 +242,44 @@ msgstr "Фајл систем"
 msgid "Files"
 msgstr "Датотеке"
 
+msgid "Filesystem"
+msgstr "Фајл систем"
+
+msgid "Filters"
+msgstr "Филтери"
+
 msgid "Folder"
 msgstr "Фасцикла"
 
+msgid "Folders and permissions"
+msgstr "Фасцикле и дозволе"
+
+msgid "Forget"
+msgstr "Заборави"
+
+msgid "Gateway"
+msgstr "Мрежни излаз"
+
+msgid "Go back"
+msgstr "Иди назад"
+
+msgid "Good"
+msgstr "добар"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "мрежа"
+
+msgid "Group"
+msgstr "Група"
+
 msgid "Help"
 msgstr "Помоћ"
+
+msgid "Hidden"
+msgstr "скривена"
 
 msgid "Hide"
 msgstr "Сакриј"
@@ -113,14 +287,29 @@ msgstr "Сакриј"
 msgid "History"
 msgstr "Историјат"
 
+msgid "Home"
+msgstr "Домаће"
+
 msgid "Home folder"
 msgstr "Домаћа фасцикла"
+
+msgid "Idle"
+msgstr "Мирује"
 
 msgid "Information"
 msgstr "Подаци"
 
+msgid "Installation and partitioning"
+msgstr "Инсталација и подела диска"
+
+msgid "Installed"
+msgstr "Инсталирано"
+
 msgid "Kernel"
 msgstr "Језгро"
+
+msgid "Keyboard"
+msgstr "Тастатура"
 
 msgid "Language"
 msgstr "Језик"
@@ -128,8 +317,20 @@ msgstr "Језик"
 msgid "Language name"
 msgstr "српски"
 
+msgid "Light"
+msgstr "Светла"
+
+msgid "List"
+msgstr "списак"
+
 msgid "Lock"
 msgstr "Закључај"
+
+msgid "Memory"
+msgstr "Меморија"
+
+msgid "Mode"
+msgstr "Режим"
 
 msgid "Mount"
 msgstr "Монтирај"
@@ -140,14 +341,32 @@ msgstr "Миш"
 msgid "Move"
 msgstr "Помери"
 
+msgid "Moving"
+msgstr "Премештање"
+
+msgid "Name"
+msgstr "Име"
+
 msgid "Network"
 msgstr "Мрежа"
+
+msgid "New"
+msgstr "Нови"
 
 msgid "New folder"
 msgstr "Нова фасцикла"
 
 msgid "Next"
 msgstr "Следеће"
+
+msgid "No battery"
+msgstr "Нема батерије"
+
+msgid "No matches"
+msgstr "Нема поклапања"
+
+msgid "Normal"
+msgstr "обичан"
 
 msgid "OK"
 msgstr "У реду"
@@ -161,17 +380,41 @@ msgstr "Ван везе"
 msgid "On"
 msgstr "Укључено"
 
+msgid "On-screen keyboard"
+msgstr "Тастатура на екрану"
+
 msgid "Open"
 msgstr "Отвори"
 
+msgid "Open folder"
+msgstr "Отвори фасциклу"
+
+msgid "Other"
+msgstr "Друго"
+
+msgid "Overview"
+msgstr "Преглед"
+
 msgid "Owner"
 msgstr "Власник"
+
+msgid "Ownership"
+msgstr "Власништво"
 
 msgid "Password"
 msgstr "Лозинка"
 
 msgid "Paste"
 msgstr "Налепи"
+
+msgid "Pause"
+msgstr "Паузирај"
+
+msgid "Pending"
+msgstr "наступа"
+
+msgid "Performance"
+msgstr "Перформансе"
 
 msgid "Permissions"
 msgstr "Дозволе"
@@ -185,11 +428,20 @@ msgstr "Претходно"
 msgid "Privacy"
 msgstr "Приватност"
 
+msgid "Processor"
+msgstr "процесор"
+
 msgid "Properties"
 msgstr "Својства"
 
+msgid "Queue"
+msgstr "Ред"
+
 msgid "Refresh"
 msgstr "Освежи"
+
+msgid "Reject"
+msgstr "Одбаци"
 
 msgid "Remove"
 msgstr "Уклони"
@@ -200,6 +452,9 @@ msgstr "Преименуј"
 msgid "Repair"
 msgstr "Поправка"
 
+msgid "Repair system"
+msgstr "Поправи систем"
+
 msgid "Reset"
 msgstr "Ресетуј"
 
@@ -209,14 +464,38 @@ msgstr "Поново покрени"
 msgid "Restore"
 msgstr "Обнови"
 
+msgid "Resume"
+msgstr "Настави"
+
+msgid "Retry"
+msgstr "Покушај поново"
+
+msgid "Rotation"
+msgstr "ротација"
+
 msgid "Save"
 msgstr "Сачувај"
+
+msgid "Saved networks"
+msgstr "Сачуване мреже"
+
+msgid "Scanning"
+msgstr "Скенирам"
+
+msgid "Scanning…"
+msgstr "Скенирам…"
+
+msgid "Screenshot"
+msgstr "Снимак екрана"
 
 msgid "Search"
 msgstr "Тражи"
 
 msgid "Select"
 msgstr "Изабери"
+
+msgid "Select all"
+msgstr "Изабери све"
 
 msgid "Session"
 msgstr "Сесија"
@@ -233,8 +512,14 @@ msgstr "Величина"
 msgid "Sorting"
 msgstr "Ређање"
 
+msgid "Source"
+msgstr "Извор"
+
 msgid "Start"
 msgstr "Покрени"
+
+msgid "Starting"
+msgstr "Покреће се"
 
 msgid "Status"
 msgstr "Стање"
@@ -242,14 +527,44 @@ msgstr "Стање"
 msgid "Stop"
 msgstr "Заустави"
 
+msgid "Stopping"
+msgstr "Зауставља се"
+
+msgid "Summary"
+msgstr "Сажетак"
+
+msgid "Suspended"
+msgstr "Суспендован"
+
 msgid "System and disk"
 msgstr "Систем и диск"
 
 msgid "System health"
 msgstr "Стање система"
 
+msgid "Task"
+msgstr "задатак"
+
+msgid "Temperature"
+msgstr "Температура"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "Total"
+msgstr "Укупно"
+
+msgid "USB and snapshots"
+msgstr "USB и снимци стања"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi и SSH"
+
+msgid "Unallocated"
+msgstr "неискоришћено"
+
+msgid "Unavailable"
+msgstr "Недоступно"
 
 msgid "Unknown"
 msgstr "Непознато"
@@ -263,5 +578,23 @@ msgstr "Демонтирај"
 msgid "Update"
 msgstr "Ажурирај"
 
+msgid "Updating"
+msgstr "Ажурирам"
+
+msgid "Uptime"
+msgstr "Ход"
+
+msgid "View log"
+msgstr "Прикажи дневник"
+
+msgid "View logs"
+msgstr "Прикажи дневник"
+
 msgid "Warning"
 msgstr "Упозорење"
+
+msgid "Wi-Fi password"
+msgstr "Лозинка вај‑фај мреже"
+
+msgid "‹  Back"
+msgstr "‹  Назад"

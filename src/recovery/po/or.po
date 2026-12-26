@@ -2,35 +2,176 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: or\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "All"
+msgstr "ସମସ୍ତ"
+
+msgid "Available"
+msgstr "ଉପଲବ୍ଧ"
+
 msgid "Back"
 msgstr "ପଛକୁ"
 
 msgid "Backup"
 msgstr "ବ୍ୟାକଅପ୍"
 
+msgid "Battery, thermals and storage"
+msgstr "ବ୍ୟାଟେରୀ, ତାପମାତ୍ରା ଓ ସଂରକ୍ଷଣ"
+
+msgid "Blocked"
+msgstr "ଅବରୋଧିତ"
+
+msgid "Boot"
+msgstr "ବୁଟ"
+
+msgid "Boot and error logs"
+msgstr "ବୁଟ ଓ ତ୍ରୁଟି ଲଗ"
+
+msgid "Cancel"
+msgstr "ବାତିଲ"
+
+msgid "Close"
+msgstr "ବନ୍ଦ କରନ୍ତୁ"
+
 msgid "Connections"
 msgstr "ସଂଯୋଗ"
+
+msgid "Copy"
+msgstr "ନକଲ କରନ୍ତୁ"
+
+msgid "Cut"
+msgstr "କାଟନ୍ତୁ"
+
+msgid "Delete"
+msgstr "ଅପସାରଣ କରନ୍ତୁ"
+
+msgid "Details"
+msgstr "ବିବରଣୀ"
 
 msgid "Diagnostics"
 msgstr "ନିଦାନ"
 
+msgid "Disabled"
+msgstr "ନିଷ୍କ୍ରିୟ"
+
+msgid "Display, security and input"
+msgstr "ପରଦା, ସୁରକ୍ଷା ଓ ନିବେଶ"
+
+msgid "Done"
+msgstr "ସମାପ୍ତ"
+
+msgid "Downloading"
+msgstr "ଆହରଣ କରୁଅଛି"
+
+msgid "Edit"
+msgstr "ସମ୍ପାଦନ କରନ୍ତୁ"
+
+msgid "Enabled"
+msgstr "ସକ୍ରିୟ"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ଡିସ୍କ ଓ ଟର୍ମିନାଲ"
+
 msgid "Files"
 msgstr "ଫାଇଲଗୁଡ଼ିକ"
+
+msgid "Folders and permissions"
+msgstr "ଫୋଲ୍ଡର ଓ ଅନୁମତି"
+
+msgid "Help"
+msgstr "ସହାୟତା"
+
+msgid "Home"
+msgstr "ମୂଳ ସ୍ଥାନ"
+
+msgid "Installation and partitioning"
+msgstr "ସ୍ଥାପନ ଓ ବିଭାଜନ"
+
+msgid "Installed"
+msgstr "ସ୍ଥାପିତ"
+
+msgid "Language"
+msgstr "ଭାଷା"
 
 msgid "Language name"
 msgstr "ଓଡ଼ିଆ"
 
+msgid "Lock"
+msgstr "ତାଲା ପକାନ୍ତୁ"
+
+msgid "Move"
+msgstr "ଗତି କରନ୍ତୁ"
+
+msgid "Name"
+msgstr "ନାମ"
+
+msgid "New"
+msgstr "ନୂତନ"
+
+msgid "Normal"
+msgstr "ସାଧାରଣ"
+
+msgid "Password"
+msgstr "ପ୍ରବେଶ ସଙ୍କେତ"
+
+msgid "Paste"
+msgstr "ଲଗାନ୍ତୁ"
+
+msgid "Properties"
+msgstr "ଗୁଣଧର୍ମ"
+
 msgid "Repair"
 msgstr "ମରାମତି"
+
+msgid "Reset"
+msgstr "ପୁନଃସ୍ଥାପନ କରନ୍ତୁ"
 
 msgid "Restart"
 msgstr "ପୁନଃପ୍ରାରମ୍ଭ କରନ୍ତୁ"
 
+msgid "Save"
+msgstr "ସଂରକ୍ଷଣ କରନ୍ତୁ"
+
+msgid "Search"
+msgstr "ଖୋଜନ୍ତୁ"
+
+msgid "Select all"
+msgstr "ସମସ୍ତଙ୍କୁ ଚୟନ କରନ୍ତୁ"
+
 msgid "Settings"
 msgstr "ବିନ୍ୟାସ"
+
+msgid "Starting"
+msgstr "ଆରମ୍ଭ କରୁଅଛି"
+
+msgid "Status"
+msgstr "ଅବସ୍ଥିତି"
+
+msgid "Stop"
+msgstr "ବିରାମ କରନ୍ତୁ"
+
+msgid "Summary"
+msgstr "ସାରାଂଶ"
 
 msgid "System and disk"
 msgstr "ସିଷ୍ଟମ ଏବଂ ଡିସ୍କ"
 
 msgid "System health"
 msgstr "ସିଷ୍ଟମ ସ୍ଥିତି"
+
+msgid "Terminal"
+msgstr "ଟର୍ମିନାଲ"
+
+msgid "USB and snapshots"
+msgstr "USB ଓ ସ୍ନାପସଟ୍"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, ୱାଇଫାଇ ଓ SSH"
+
+msgid "Unlock"
+msgstr "ତାଲା ଖୋଲନ୍ତୁ"
+
+msgid "Updating"
+msgstr "ଅଦ୍ୟତନ କରୁଅଛି"
+
+msgid "‹  Back"
+msgstr "‹  ପଛକୁ"

@@ -2,23 +2,131 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: kn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Add"
+msgstr "ಸೇರಿಸು"
+
+msgid "Advanced"
+msgstr "ಪ್ರೌಢ"
+
+msgid "All"
+msgstr "ಎಲ್ಲವೂ"
+
+msgid "Available"
+msgstr "ಲಭ್ಯ"
+
 msgid "Back"
 msgstr "ಹಿಂದಕ್ಕೆ"
 
 msgid "Backup"
 msgstr "ಬ್ಯಾಕಪ್"
 
+msgid "Battery, thermals and storage"
+msgstr "ಬ್ಯಾಟರಿ, ತಾಪಮಾನ ಮತ್ತು ಸಂಗ್ರಹಣೆ"
+
+msgid "Blocked"
+msgstr "ನಿರ್ಬಂಧಿಸಲಾದ"
+
+msgid "Boot"
+msgstr "ಬೂಟ್"
+
+msgid "Boot and error logs"
+msgstr "ಬೂಟ್ ಮತ್ತು ದೋಷದ ದಾಖಲೆಗಳು"
+
 msgid "Cancel"
 msgstr "ರದ್ದು ಮಾಡು"
+
+msgid "Close"
+msgstr "ಮುಚ್ಚು"
+
+msgid "Columns"
+msgstr "ಲಂಬಸಾಲುಗಳು"
+
+msgid "Connecting"
+msgstr "ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತಿದೆ"
+
+msgid "Connecting…"
+msgstr "ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತಿದೆ…"
 
 msgid "Connections"
 msgstr "ಸಂಪರ್ಕಗಳು"
 
+msgid "Copy"
+msgstr "ನಕಲಿಸು"
+
+msgid "Cut"
+msgstr "ಕತ್ತರಿಸು"
+
+msgid "Delete"
+msgstr "ಅಳಿಸಿಹಾಕು"
+
+msgid "Desktop"
+msgstr "ಗಣಕತೆರೆ"
+
+msgid "Details"
+msgstr "ವಿವರಗಳು"
+
+msgid "Devices"
+msgstr "ಸಾಧನಗಳು"
+
 msgid "Diagnostics"
 msgstr "ದೋಷ ಪತ್ತೆ"
 
+msgid "Disabled"
+msgstr "ಅಶಕ್ತಗೊಂಡ"
+
+msgid "Display, security and input"
+msgstr "ತೆರೆ, ಭದ್ರತೆ ಮತ್ತು ಇನ್‌ಪುಟ್"
+
+msgid "Done"
+msgstr "ಮುಗಿದಿದೆ"
+
+msgid "Downloading"
+msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Edit"
+msgstr "ಸಂಪಾದಿಸು"
+
+msgid "Enabled"
+msgstr "ಸಕ್ರಿಯಗೊಂಡ"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ಡಿಸ್ಕ್ ಮತ್ತು ಟರ್ಮಿನಲ್"
+
 msgid "Files"
 msgstr "ಕಡತಗಳು"
+
+msgid "Folders and permissions"
+msgstr "ಫೋಲ್ಡರ್‌ಗಳು ಮತ್ತು ಅನುಮತಿಗಳು"
+
+msgid "Go back"
+msgstr "ಹಿಂದಕ್ಕೆ ತೆರಳು"
+
+msgid "Good"
+msgstr "ಉತ್ತಮ"
+
+msgid "Group"
+msgstr "ಬಳಗ"
+
+msgid "Help"
+msgstr "ಸಹಾಯ"
+
+msgid "Home"
+msgstr "ನೆಲೆ"
+
+msgid "Information"
+msgstr "ಮಾಹಿತಿ"
+
+msgid "Installation and partitioning"
+msgstr "ಸ್ಥಾಪನೆ ಮತ್ತು ವಿಭಜನೆ"
+
+msgid "Installed"
+msgstr "ಅನುಸ್ಥಾಪಿಸಲಾದ"
+
+msgid "Kernel"
+msgstr "ತಿರುಳು (Kernel)"
+
+msgid "Language"
+msgstr "ಭಾಷೆ"
 
 msgid "Language name"
 msgstr "ಕನ್ನಡ"
@@ -26,14 +134,86 @@ msgstr "ಕನ್ನಡ"
 msgid "Lock"
 msgstr "ಲಾಕ್ ಮಾಡು"
 
+msgid "Move"
+msgstr "ಜರುಗಿಸು"
+
+msgid "Name"
+msgstr "ಹೆಸರು"
+
+msgid "New"
+msgstr "ಹೊಸ"
+
+msgid "Next"
+msgstr "ಮುಂದಕ್ಕೆ"
+
+msgid "Normal"
+msgstr "ಸಾಮಾನ್ಯ"
+
+msgid "Open"
+msgstr "(ತ)ತೆರೆ"
+
+msgid "Owner"
+msgstr "ಮಾಲೀಕ"
+
+msgid "Password"
+msgstr "ಗುಪ್ತಪದ"
+
+msgid "Paste"
+msgstr "ಅಂಟಿಸು"
+
+msgid "Permissions"
+msgstr "ಅನುಮತಿಗಳು"
+
+msgid "Preview"
+msgstr "ಮುನ್ನೋಟ"
+
+msgid "Previous"
+msgstr "ಹಿಂದಕ್ಕೆ"
+
+msgid "Properties"
+msgstr "ಗುಣಗಳು"
+
+msgid "Remove"
+msgstr "ತೆಗೆದುಹಾಕು"
+
 msgid "Repair"
 msgstr "ದುರಸ್ತಿ"
 
 msgid "Restart"
 msgstr "ಪುನರಾರಂಭಿಸು"
 
+msgid "Save"
+msgstr "ಉಳಿಸು"
+
+msgid "Search"
+msgstr "ಹುಡುಕು"
+
+msgid "Select"
+msgstr "ಆರಿಸು"
+
+msgid "Select all"
+msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡು"
+
 msgid "Settings"
 msgstr "ಸಂಯೋಜನೆಗಳು"
+
+msgid "Size"
+msgstr "ಗಾತ್ರ"
+
+msgid "Sorting"
+msgstr "ವಿಂಗಡಣೆ"
+
+msgid "Starting"
+msgstr "ಆರಂಭಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Status"
+msgstr "ಸ್ಥಿತಿ"
+
+msgid "Stop"
+msgstr "ನಿಲ್ಲಿಸು"
+
+msgid "Summary"
+msgstr "ಸಾರಾಂಶ"
 
 msgid "System and disk"
 msgstr "ವ್ಯವಸ್ಥೆ ಮತ್ತು ಡಿಸ್ಕ್"
@@ -43,3 +223,24 @@ msgstr "ವ್ಯವಸ್ಥೆಯ ಸ್ಥಿತಿ"
 
 msgid "Terminal"
 msgstr "ಟರ್ಮಿನಲ್"
+
+msgid "USB and snapshots"
+msgstr "USB ಮತ್ತು ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳು"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, ವೈ-ಫೈ ಮತ್ತು SSH"
+
+msgid "Unknown"
+msgstr "ಗೊತ್ತಿಲ್ಲದ"
+
+msgid "Unlock"
+msgstr "ಲಾಕ್ ತೆರೆಯಿರಿ"
+
+msgid "Updating"
+msgstr "ಅಪ್‌ಡೇಟ್‌ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Warning"
+msgstr "ಎಚ್ಚರಿಕೆ"
+
+msgid "‹  Back"
+msgstr "‹  ಹಿಂದಕ್ಕೆ"

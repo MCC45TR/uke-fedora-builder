@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: br\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Renkell nevez"
+
+msgid "Actions"
+msgstr "Oberoù"
+
 msgid "Add"
 msgstr "Ouzhpennañ"
 
@@ -11,8 +17,26 @@ msgstr "War-gil"
 msgid "Backup"
 msgstr "Gwarediñ"
 
+msgid "Battery, thermals and storage"
+msgstr "Batiri, gwrezverk ha kadaviñ"
+
+msgid "Boot"
+msgstr "Loc'hañ"
+
+msgid "Boot and error logs"
+msgstr "Kerzhlevrioù loc'hañ ha fazioù"
+
+msgid "Cancel"
+msgstr "Nullañ"
+
 msgid "Close"
 msgstr "Serriñ"
+
+msgid "Connecting"
+msgstr "Emaon o kevreañ ouzh"
+
+msgid "Connecting…"
+msgstr "Emaon o kevreañ ouzh…"
 
 msgid "Connections"
 msgstr "Kennaskoù"
@@ -23,8 +47,14 @@ msgstr "Kenderc'hel"
 msgid "Copy"
 msgstr "Eilañ"
 
+msgid "Cut"
+msgstr "Troc'hañ"
+
 msgid "Delete"
 msgstr "Distruj"
+
+msgid "Desktop"
+msgstr "Burev"
 
 msgid "Details"
 msgstr "Munudoù"
@@ -32,20 +62,47 @@ msgstr "Munudoù"
 msgid "Device"
 msgstr "Trobarzhell"
 
+msgid "Devices"
+msgstr "Trobarzhelloù"
+
 msgid "Diagnostics"
 msgstr "Dezarn"
 
 msgid "Disabled"
 msgstr "Marv"
 
+msgid "Display, security and input"
+msgstr "Skramm, surentez hag enankad"
+
+msgid "Done"
+msgstr "Graet"
+
 msgid "Edit"
 msgstr "Aozañ"
+
+msgid "Enabled"
+msgstr "Bevaet"
+
+msgid "Expired"
+msgstr "Kabac'het"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, pladenn ha termenell"
 
 msgid "File system"
 msgstr "Reizhiad restroù"
 
 msgid "Files"
 msgstr "Restroù"
+
+msgid "Filesystem"
+msgstr "Reizhiad restroù"
+
+msgid "Folders and permissions"
+msgstr "Teuliadoù hag aotreoù"
+
+msgid "Group"
+msgstr "Strollad"
 
 msgid "Help"
 msgstr "Skoazell"
@@ -56,17 +113,41 @@ msgstr "Renkell ar gêr"
 msgid "Information"
 msgstr "Titouroù"
 
+msgid "Installation and partitioning"
+msgstr "Staliañ ha rannañ ar bladenn"
+
+msgid "Installed"
+msgstr "Staliet"
+
 msgid "Kernel"
 msgstr "Kalon"
+
+msgid "Language"
+msgstr "Yezh"
 
 msgid "Language name"
 msgstr "Brezhoneg"
 
+msgid "Lock"
+msgstr "Prennañ"
+
+msgid "Memory"
+msgstr "Memor"
+
 msgid "Move"
 msgstr "Fiñval"
 
+msgid "Name"
+msgstr "Anv"
+
+msgid "New"
+msgstr "Nevez"
+
 msgid "New folder"
 msgstr "Renkell nevez"
+
+msgid "Normal"
+msgstr "Boas"
 
 msgid "Off"
 msgstr "Ebet"
@@ -76,6 +157,12 @@ msgstr "Digeriñ"
 
 msgid "Owner"
 msgstr "Perc'henn"
+
+msgid "Ownership"
+msgstr "Perc'henniezh"
+
+msgid "Password"
+msgstr "Ger-tremen"
 
 msgid "Paste"
 msgstr "Pegañ"
@@ -98,14 +185,29 @@ msgstr "Adenvel"
 msgid "Repair"
 msgstr "Dresañ"
 
+msgid "Repair system"
+msgstr "Pareañ ar reizhiad"
+
 msgid "Reset"
 msgstr "Adkorañ"
+
+msgid "Restart"
+msgstr "Adloc'hañ"
+
+msgid "Resume"
+msgstr "Kenderc'hel"
+
+msgid "Retry"
+msgstr "Klask adarre"
 
 msgid "Save"
 msgstr "Enrollañ"
 
 msgid "Search"
 msgstr "Klask"
+
+msgid "Select all"
+msgstr "Dibabit an holl re"
 
 msgid "Settings"
 msgstr "Kefluniadur"
@@ -116,8 +218,14 @@ msgstr "Ment"
 msgid "Sorting"
 msgstr "Emaon o rummañ"
 
+msgid "Status"
+msgstr "Stad"
+
 msgid "Stop"
 msgstr "Paouez"
+
+msgid "Summary"
+msgstr "Diverradenn"
 
 msgid "System and disk"
 msgstr "Reizhiad ha kantenn"
@@ -125,8 +233,26 @@ msgstr "Reizhiad ha kantenn"
 msgid "System health"
 msgstr "Stad ar reizhiad"
 
+msgid "Terminal"
+msgstr "Termenell"
+
+msgid "USB and snapshots"
+msgstr "USB ha luc'hskeudennoù"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ha SSH"
+
 msgid "Unknown"
 msgstr "Dianav"
 
+msgid "Unlock"
+msgstr "Dibrennañ"
+
+msgid "Updating"
+msgstr "O bremanaat"
+
 msgid "Warning"
 msgstr "Diwallit"
+
+msgid "‹  Back"
+msgstr "‹  War-gil"

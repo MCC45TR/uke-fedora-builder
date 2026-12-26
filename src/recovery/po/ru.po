@@ -2,6 +2,18 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Подключено"
+
+msgid " GB free"
+msgstr " ГБ свободно"
+
+msgid "+ Folder"
+msgstr "+ Папка"
+
+msgid "+ New folder"
+msgstr "+ Новая папка"
+
 msgid "About"
 msgstr "О программе"
 
@@ -11,14 +23,32 @@ msgstr "Действия"
 msgid "Add"
 msgstr "Добавить"
 
+msgid "Administrator authentication"
+msgstr "Вход администратора"
+
 msgid "Advanced"
 msgstr "Дополнительно"
+
+msgid "Alignment"
+msgstr "Выравнивание"
+
+msgid "All"
+msgstr "Все"
 
 msgid "Archives"
 msgstr "Архивы"
 
 msgid "Authentication"
 msgstr "Проверка подлинности"
+
+msgid "Authentication failed"
+msgstr "Ошибка аутентификации"
+
+msgid "Auto"
+msgstr "Автоматически"
+
+msgid "Available"
+msgstr "Доступно"
 
 msgid "Back"
 msgstr "Назад"
@@ -29,14 +59,62 @@ msgstr "Резервная копия"
 msgid "Battery"
 msgstr "Батарея"
 
+msgid "Battery health"
+msgstr "Состояние батареи"
+
+msgid "Battery, thermals and storage"
+msgstr "Батарея, температура и хранилище"
+
+msgid "Blocked"
+msgstr "Заблокированное"
+
+msgid "Boot"
+msgstr "Загрузочный"
+
+msgid "Boot and error logs"
+msgstr "Журналы загрузки и ошибок"
+
+msgid "Boot and slots"
+msgstr "Загрузка и слоты"
+
+msgid "Boot logs"
+msgstr "Журналы загрузки"
+
 msgid "Brightness"
 msgstr "Яркость"
+
+msgid "Browse files"
+msgstr "Обзор файлов"
+
+msgid "Cache"
+msgstr "Кэш"
 
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Capacity"
+msgstr "Ёмкость"
+
+msgid "Cleanup"
+msgstr "Автоматическая очистка"
+
+msgid "Clear history"
+msgstr "Очистить журнал"
+
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Close terminal"
+msgstr "Закрыть терминал"
+
+msgid "Columns"
+msgstr "Столбцы"
+
+msgid "Compare"
+msgstr "Сравнить"
+
+msgid "Completed"
+msgstr "Завершённые"
 
 msgid "Confirm"
 msgstr "Подтвердить"
@@ -47,6 +125,18 @@ msgstr "Подключить"
 msgid "Connected"
 msgstr "Подключено"
 
+msgid "Connecting"
+msgstr "Соединение"
+
+msgid "Connecting…"
+msgstr "Соединение…"
+
+msgid "Connection details"
+msgstr "Подробные сведения"
+
+msgid "Connection failed"
+msgstr "Ошибка подключения"
+
 msgid "Connections"
 msgstr "Подключения"
 
@@ -56,17 +146,56 @@ msgstr "Продолжить"
 msgid "Copy"
 msgstr "Копировать"
 
+msgid "Copy files to USB"
+msgstr "Скопировать файлы на USB"
+
+msgid "Copy here"
+msgstr "Копировать сюда"
+
+msgid "Copying"
+msgstr "Копирование"
+
 msgid "Create"
 msgstr "Создать"
 
+msgid "Create folder"
+msgstr "Создать папку"
+
+msgid "Create…"
+msgstr "Создать…"
+
+msgid "Critical"
+msgstr "Критические сообщения"
+
+msgid "Cut"
+msgstr "Вырезать"
+
+msgid "Dark"
+msgstr "Тёмное"
+
 msgid "Delete"
 msgstr "Удалить"
+
+msgid "Delete files"
+msgstr "Удалить файлы"
+
+msgid "Deny"
+msgstr "Запретить"
+
+msgid "Desktop"
+msgstr "Рабочий стол"
 
 msgid "Details"
 msgstr "Подробности"
 
 msgid "Device"
 msgstr "Устройство"
+
+msgid "Device status"
+msgstr "Состояние устройства"
+
+msgid "Devices"
+msgstr "Устройства"
 
 msgid "Diagnostics"
 msgstr "Диагностика"
@@ -77,11 +206,29 @@ msgstr "Отключено"
 msgid "Disconnect"
 msgstr "Отключить"
 
+msgid "Disconnected"
+msgstr "Отключено"
+
 msgid "Disk"
 msgstr "Диск"
 
+msgid "Display"
+msgstr "Экран"
+
+msgid "Display and appearance"
+msgstr "Экран и оформление"
+
+msgid "Display, security and input"
+msgstr "Экран, безопасность и ввод"
+
 msgid "Done"
 msgstr "Готово"
+
+msgid "Download"
+msgstr "Загрузить"
+
+msgid "Downloading"
+msgstr "Загрузка"
 
 msgid "Edit"
 msgstr "Изменить"
@@ -92,8 +239,23 @@ msgstr "Включено"
 msgid "Encryption"
 msgstr "Шифрование"
 
+msgid "Errors"
+msgstr "Ошибки"
+
+msgid "Expired"
+msgstr "Срок действия истёк"
+
+msgid "Export"
+msgstr "Экспорт"
+
 msgid "Extract"
 msgstr "Распаковать"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск и терминал"
+
+msgid "File name"
+msgstr "Имя файла"
 
 msgid "File system"
 msgstr "Файловая система"
@@ -101,35 +263,113 @@ msgstr "Файловая система"
 msgid "Files"
 msgstr "Файлы"
 
+msgid "Filesystem"
+msgstr "Файловая система"
+
+msgid "Filters"
+msgstr "Фильтры"
+
 msgid "Folder"
 msgstr "Папка"
+
+msgid "Folders and permissions"
+msgstr "Папки и права доступа"
+
+msgid "Forget"
+msgstr "Удалить"
+
+msgid "Full backup"
+msgstr "Полная резервная копия"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Go back"
+msgstr "Назад"
+
+msgid "Good"
+msgstr "хорошая"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "Group"
+msgstr "Группа"
 
 msgid "Help"
 msgstr "Справка"
 
+msgid "Hidden"
+msgstr "Скрытый"
+
 msgid "Hide"
 msgstr "Скрыть"
+
+msgid "Hide keyboard"
+msgstr "Скрыть клавиатуру"
 
 msgid "History"
 msgstr "История"
 
+msgid "Home"
+msgstr "Весь каталог"
+
 msgid "Home folder"
 msgstr "Домашняя папка"
+
+msgid "Idle"
+msgstr "Бездействие"
 
 msgid "Information"
 msgstr "Сведения"
 
+msgid "Installation and partitioning"
+msgstr "Установка и разметка диска"
+
+msgid "Installed"
+msgstr "Установленные"
+
+msgid "Interface language"
+msgstr "Язык интерфейса"
+
 msgid "Kernel"
 msgstr "Ядро"
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Keyboard layout"
+msgstr "Раскладка клавиатуры"
 
 msgid "Language"
 msgstr "Язык"
 
+msgid "Language and input"
+msgstr "Язык и ввод"
+
 msgid "Language name"
 msgstr "Русский"
 
+msgid "Light"
+msgstr "Светлое"
+
+msgid "List"
+msgstr "Список"
+
+msgid "Local "
+msgstr "Локально "
+
 msgid "Lock"
 msgstr "Заблокировать"
+
+msgid "Memory"
+msgstr "Память"
+
+msgid "Mode"
+msgstr "Режим"
 
 msgid "Mount"
 msgstr "Подключить"
@@ -140,14 +380,32 @@ msgstr "Мышь"
 msgid "Move"
 msgstr "Переместить"
 
+msgid "Moving"
+msgstr "Перемещение"
+
+msgid "Name"
+msgstr "Имя"
+
 msgid "Network"
 msgstr "Сеть"
+
+msgid "New"
+msgstr "Создать"
 
 msgid "New folder"
 msgstr "Новая папка"
 
 msgid "Next"
 msgstr "Далее"
+
+msgid "No battery"
+msgstr "Батарея отсутствует"
+
+msgid "No matches"
+msgstr "Совпадений не найдено"
+
+msgid "Normal"
+msgstr "Обычный"
 
 msgid "OK"
 msgstr "ОК"
@@ -161,20 +419,50 @@ msgstr "Не в сети"
 msgid "On"
 msgstr "Включена"
 
+msgid "On-screen keyboard"
+msgstr "Экранная клавиатура"
+
 msgid "Open"
 msgstr "Открыть"
+
+msgid "Open folder"
+msgstr "Открыть папку"
+
+msgid "Other"
+msgstr "Другое"
+
+msgid "Overview"
+msgstr "Обзор"
 
 msgid "Owner"
 msgstr "Владелец"
 
+msgid "Ownership"
+msgstr "Владение"
+
 msgid "Password"
 msgstr "Пароль"
+
+msgid "Password required"
+msgstr "Требуется пароль"
 
 msgid "Paste"
 msgstr "Вставить"
 
+msgid "Pause"
+msgstr "Приостановить"
+
+msgid "Pending"
+msgstr "Ожидание"
+
+msgid "Performance"
+msgstr "Производительный"
+
 msgid "Permissions"
 msgstr "Права доступа"
+
+msgid "Power button · Turn off display"
+msgstr "Кнопка питания · Выключить экран"
 
 msgid "Preview"
 msgstr "Просмотр"
@@ -185,11 +473,26 @@ msgstr "Назад"
 msgid "Privacy"
 msgstr "Конфиденциальность"
 
+msgid "Processor"
+msgstr "Процессор"
+
 msgid "Properties"
 msgstr "Свойства"
 
+msgid "Queue"
+msgstr "Очередь"
+
+msgid "Read only"
+msgstr "Только чтение"
+
 msgid "Refresh"
 msgstr "Обновить"
+
+msgid "Reject"
+msgstr "Отклонить"
+
+msgid "Release to unlock"
+msgstr "Отпустите для разблокировки"
 
 msgid "Remove"
 msgstr "Удалить"
@@ -200,23 +503,56 @@ msgstr "Переименовать"
 msgid "Repair"
 msgstr "Восстановление"
 
+msgid "Repair system"
+msgstr "Восстановить систему"
+
 msgid "Reset"
 msgstr "Сброс"
 
 msgid "Restart"
 msgstr "Перезагрузить"
 
+msgid "Restart now?"
+msgstr "Перезагрузить сейчас?"
+
 msgid "Restore"
 msgstr "Восстановить"
+
+msgid "Resume"
+msgstr "Возобновить"
+
+msgid "Retry"
+msgstr "Повторить"
+
+msgid "Rotation"
+msgstr "Поворот"
 
 msgid "Save"
 msgstr "Сохранить"
 
+msgid "Saved networks"
+msgstr "Сохранённые сети"
+
+msgid "Scanning"
+msgstr "Сканирование"
+
+msgid "Scanning…"
+msgstr "Сканирование…"
+
+msgid "Screenshot"
+msgstr "Снимок экрана"
+
 msgid "Search"
 msgstr "Поиск"
 
+msgid "Security and privacy"
+msgstr "Безопасность и конфиденциальность"
+
 msgid "Select"
 msgstr "Выбрать"
+
+msgid "Select all"
+msgstr "Выбрать все"
 
 msgid "Session"
 msgstr "Управление сеансами"
@@ -227,14 +563,29 @@ msgstr "Настройка"
 msgid "Show"
 msgstr "Показывать"
 
+msgid "Since install "
+msgstr "После установки "
+
 msgid "Size"
 msgstr "Размер"
+
+msgid "Slot"
+msgstr "Слот"
+
+msgid "Slot "
+msgstr "Слот "
 
 msgid "Sorting"
 msgstr "Сортировка"
 
+msgid "Source"
+msgstr "Источник"
+
 msgid "Start"
 msgstr "Запустить"
+
+msgid "Starting"
+msgstr "Запуск"
 
 msgid "Status"
 msgstr "Состояние"
@@ -242,14 +593,53 @@ msgstr "Состояние"
 msgid "Stop"
 msgstr "Остановить"
 
+msgid "Stopping"
+msgstr "Останавливается"
+
+msgid "Storage —"
+msgstr "Хранилище —"
+
+msgid "Summary"
+msgstr "Сводка"
+
+msgid "Suspended"
+msgstr "Приостановлена"
+
+msgid "Swipe up to unlock"
+msgstr "Проведите вверх, чтобы разблокировать"
+
 msgid "System and disk"
 msgstr "Система и диск"
 
 msgid "System health"
 msgstr "Состояние системы"
 
+msgid "System repair"
+msgstr "Восстановление системы"
+
+msgid "Task"
+msgstr "Задача"
+
+msgid "Temperature"
+msgstr "Температура"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "Total"
+msgstr "Всего"
+
+msgid "USB and snapshots"
+msgstr "USB и снимки"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi и SSH"
+
+msgid "Unallocated"
+msgstr "не размечено"
+
+msgid "Unavailable"
+msgstr "Недоступно"
 
 msgid "Unknown"
 msgstr "Неизвестно"
@@ -263,5 +653,23 @@ msgstr "Размонтировать"
 msgid "Update"
 msgstr "Обновить"
 
+msgid "Updating"
+msgstr "Обновление"
+
+msgid "Uptime"
+msgstr "Время работы"
+
+msgid "View log"
+msgstr "Просмотреть журнал"
+
+msgid "View logs"
+msgstr "Просмотреть журналы"
+
 msgid "Warning"
 msgstr "Предупреждение"
+
+msgid "Wi-Fi password"
+msgstr "Пароль Wi-Fi"
+
+msgid "‹  Back"
+msgstr "‹  Назад"

@@ -2,6 +2,9 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: cy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ Plygell Newydd"
+
 msgid "About"
 msgstr "Ynghylch"
 
@@ -17,11 +20,29 @@ msgstr "Yn ôl"
 msgid "Backup"
 msgstr "Copi wrth gefn"
 
+msgid "Battery, thermals and storage"
+msgstr "Batri, tymheredd a storfa"
+
+msgid "Boot"
+msgstr "Cychwyn"
+
+msgid "Boot and error logs"
+msgstr "Cofnodion cychwyn a gwallau"
+
 msgid "Cancel"
 msgstr "Diddymu"
 
+msgid "Cleanup"
+msgstr "Glanháu"
+
 msgid "Close"
 msgstr "Cau"
+
+msgid "Connecting"
+msgstr "Yn cysylltu"
+
+msgid "Connecting…"
+msgstr "Yn cysylltu…"
 
 msgid "Connections"
 msgstr "Cysylltiadau"
@@ -32,8 +53,20 @@ msgstr "Parhau"
 msgid "Copy"
 msgstr "Copio"
 
+msgid "Copy here"
+msgstr "Copïo Fan Yma"
+
+msgid "Copying"
+msgstr "Yn Copïo"
+
+msgid "Cut"
+msgstr "Torri"
+
 msgid "Delete"
 msgstr "Dileu"
+
+msgid "Desktop"
+msgstr "Penbwrdd"
 
 msgid "Details"
 msgstr "Manylion"
@@ -41,11 +74,20 @@ msgstr "Manylion"
 msgid "Device"
 msgstr "Dyfais"
 
+msgid "Devices"
+msgstr "Dyfeisiau"
+
 msgid "Diagnostics"
 msgstr "Diagnosteg"
 
 msgid "Disabled"
 msgstr "Analluogir"
+
+msgid "Display, security and input"
+msgstr "Sgrin, diogelwch a mewnbwn"
+
+msgid "Done"
+msgstr "Wedi gorffen"
 
 msgid "Edit"
 msgstr "Golygu"
@@ -53,11 +95,26 @@ msgstr "Golygu"
 msgid "Encryption"
 msgstr "Amgrytiad"
 
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disg a therfynell"
+
 msgid "Files"
 msgstr "Ffeiliau"
 
+msgid "Folders and permissions"
+msgstr "Ffolderi a chaniatadau"
+
+msgid "Go back"
+msgstr "Mynd yn ôl"
+
+msgid "Group"
+msgstr "Grŵp"
+
 msgid "Help"
 msgstr "Cymorth"
+
+msgid "Home"
+msgstr "Cartref"
 
 msgid "Home folder"
 msgstr "Plygell Cartref"
@@ -65,11 +122,23 @@ msgstr "Plygell Cartref"
 msgid "Information"
 msgstr "Gwybodaeth"
 
+msgid "Installation and partitioning"
+msgstr "Gosod a rhannu’r ddisg"
+
 msgid "Kernel"
 msgstr "Cnewyllyn"
 
+msgid "Language"
+msgstr "Iaith"
+
 msgid "Language name"
 msgstr "Cymraeg"
+
+msgid "Lock"
+msgstr "Cloi"
+
+msgid "Memory"
+msgstr "Cof"
 
 msgid "Mount"
 msgstr "Amdringo"
@@ -77,11 +146,23 @@ msgstr "Amdringo"
 msgid "Move"
 msgstr "Symud"
 
+msgid "Moving"
+msgstr "Yn Symud"
+
+msgid "Name"
+msgstr "Enw"
+
 msgid "Network"
 msgstr "Rhwydwaith"
 
+msgid "New"
+msgstr "Newydd"
+
 msgid "New folder"
 msgstr "Plygell Newydd"
+
+msgid "Normal"
+msgstr "Arferol"
 
 msgid "Off"
 msgstr "I ffwrdd"
@@ -89,11 +170,23 @@ msgstr "I ffwrdd"
 msgid "Open"
 msgstr "Agor"
 
+msgid "Other"
+msgstr "Eraill"
+
 msgid "Owner"
 msgstr "Perchennog"
 
+msgid "Ownership"
+msgstr "Perchenogaeth"
+
+msgid "Password"
+msgstr "Cyfrinair"
+
 msgid "Paste"
 msgstr "Gludo"
+
+msgid "Performance"
+msgstr "Perfformiad"
 
 msgid "Permissions"
 msgstr "Caniatadau"
@@ -116,11 +209,23 @@ msgstr "Trwsio"
 msgid "Reset"
 msgstr "Ail-osod"
 
+msgid "Restart"
+msgstr "Ailgychwyn"
+
+msgid "Resume"
+msgstr "Ail-ddechrau"
+
+msgid "Retry"
+msgstr "Ail-geisio"
+
 msgid "Save"
 msgstr "Cadw"
 
 msgid "Search"
 msgstr "Chwilio"
+
+msgid "Select all"
+msgstr "Dewis Popeth"
 
 msgid "Settings"
 msgstr "Gosodiadau"
@@ -130,6 +235,9 @@ msgstr "Maint"
 
 msgid "Sorting"
 msgstr "Didoli"
+
+msgid "Source"
+msgstr "Tarddiad"
 
 msgid "Stop"
 msgstr "Atal"
@@ -143,11 +251,23 @@ msgstr "Cyflwr y system"
 msgid "Terminal"
 msgstr "Terfynell"
 
+msgid "USB and snapshots"
+msgstr "USB a chipluniau"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ac SSH"
+
 msgid "Unknown"
 msgstr "Anhysbys"
+
+msgid "Unlock"
+msgstr "Datgloi"
 
 msgid "Unmount"
 msgstr "Datosod"
 
 msgid "Warning"
 msgstr "Rhybudd"
+
+msgid "‹  Back"
+msgstr "‹  Yn ôl"

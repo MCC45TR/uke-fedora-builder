@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hsb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Zwisk"
+
+msgid "+ Folder"
+msgstr "+ Zapisk"
+
 msgid "Actions"
 msgstr "Akcije"
 
@@ -17,8 +23,23 @@ msgstr "Wróćo"
 msgid "Backup"
 msgstr "Zawěsćenje"
 
+msgid "Battery, thermals and storage"
+msgstr "Baterija, temperatura a składowak"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Boot and error logs"
+msgstr "Protokole starta a zmylkow"
+
+msgid "Browse files"
+msgstr "W datajach čušlić"
+
 msgid "Cancel"
 msgstr "Přetorhnyć"
+
+msgid "Clear history"
+msgstr "Předchadne wobsahi zabyć"
 
 msgid "Close"
 msgstr "Začinić"
@@ -29,6 +50,15 @@ msgstr "Zwjazać"
 msgid "Connected"
 msgstr "Zwisk"
 
+msgid "Connecting"
+msgstr "Nawjazuju kontakt"
+
+msgid "Connecting…"
+msgstr "Nawjazuju kontakt…"
+
+msgid "Connection failed"
+msgstr "Zwisk je so zwrěšćił"
+
 msgid "Connections"
 msgstr "Zwiski"
 
@@ -38,14 +68,32 @@ msgstr "Pokročować"
 msgid "Copy"
 msgstr "Kopěrować"
 
+msgid "Copy here"
+msgstr "Sem kopěrować"
+
+msgid "Copying"
+msgstr "Kopěruju"
+
+msgid "Cut"
+msgstr "Wutřihać"
+
 msgid "Delete"
 msgstr "Zničić"
+
+msgid "Deny"
+msgstr "Wotpokazać"
+
+msgid "Desktop"
+msgstr "Dźěłowy powjerch"
 
 msgid "Details"
 msgstr "Nadrobnosće"
 
 msgid "Device"
 msgstr "Grat"
+
+msgid "Devices"
+msgstr "Graty"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -56,11 +104,26 @@ msgstr "Njesteji k dispoziciji"
 msgid "Disconnect"
 msgstr "Wotwjazać"
 
+msgid "Disconnected"
+msgstr "Žadyn zwisk"
+
+msgid "Display, security and input"
+msgstr "Wobrazowka, wěstota a zapodaće"
+
+msgid "Done"
+msgstr "Hotowo"
+
 msgid "Edit"
 msgstr "Wobdźěłać"
 
 msgid "Enabled"
 msgstr "Zaswěćene"
+
+msgid "Expired"
+msgstr "hižo njepłaći"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, tačel a terminal"
 
 msgid "File system"
 msgstr "Datajowy system"
@@ -68,23 +131,59 @@ msgstr "Datajowy system"
 msgid "Files"
 msgstr "Dataje"
 
+msgid "Filesystem"
+msgstr "Datajowy system"
+
 msgid "Folder"
 msgstr "Zapisk"
+
+msgid "Folders and permissions"
+msgstr "Rjadowaki a prawa"
+
+msgid "Go back"
+msgstr "Wróćo"
+
+msgid "Group"
+msgstr "Skupina"
 
 msgid "Help"
 msgstr "Pomoc"
 
+msgid "Hidden"
+msgstr "chowane"
+
+msgid "Hide"
+msgstr "Schować"
+
 msgid "History"
 msgstr "Předchadne"
 
+msgid "Home"
+msgstr "Domjacy zapisk"
+
 msgid "Information"
 msgstr "Informacija"
+
+msgid "Installation and partitioning"
+msgstr "Instalacija a rozdźělenje tačele"
+
+msgid "Installed"
+msgstr "Instalowane"
+
+msgid "Keyboard"
+msgstr "Tastatura"
+
+msgid "Language"
+msgstr "Rěč"
 
 msgid "Language name"
 msgstr "Hornjoserbsce"
 
 msgid "Lock"
 msgstr "Zamknyć"
+
+msgid "Mode"
+msgstr "Modus"
 
 msgid "Mount"
 msgstr "Zapójsnyć"
@@ -95,8 +194,17 @@ msgstr "Myš"
 msgid "Move"
 msgstr "Sunyć"
 
+msgid "Moving"
+msgstr "Přesuwam"
+
+msgid "Name"
+msgstr "Mjeno"
+
 msgid "Network"
 msgstr "Syć"
+
+msgid "New"
+msgstr "Stworić"
 
 msgid "Next"
 msgstr "Přichodna namakanka"
@@ -110,8 +218,17 @@ msgstr "Offline"
 msgid "Open"
 msgstr "Wočinić"
 
+msgid "Other"
+msgstr "Druhe"
+
+msgid "Overview"
+msgstr "Přehlad"
+
 msgid "Owner"
 msgstr "Wobsydnik"
+
+msgid "Ownership"
+msgstr "Wobsydstwo"
 
 msgid "Password"
 msgstr "Hesło"
@@ -119,11 +236,20 @@ msgstr "Hesło"
 msgid "Paste"
 msgstr "Zasunyć"
 
+msgid "Pause"
+msgstr "Pozastajić"
+
+msgid "Performance"
+msgstr "Spěšnosć"
+
 msgid "Permissions"
 msgstr "Prawa"
 
 msgid "Preview"
 msgstr "Přehladka"
+
+msgid "Previous"
+msgstr "Předchadny"
 
 msgid "Properties"
 msgstr "Swójstwa"
@@ -143,8 +269,17 @@ msgstr "Porjedźić"
 msgid "Reset"
 msgstr "Stary staw"
 
+msgid "Restart"
+msgstr "Znowa startować"
+
 msgid "Restore"
 msgstr "Stary staw"
+
+msgid "Resume"
+msgstr "Pokročować"
+
+msgid "Retry"
+msgstr "Znowa spytać"
 
 msgid "Save"
 msgstr "Zawěsćić"
@@ -155,6 +290,9 @@ msgstr "Pytać"
 msgid "Select"
 msgstr "Wuzwolić"
 
+msgid "Select all"
+msgstr "Wšitko wubrać"
+
 msgid "Settings"
 msgstr "Nastajenja"
 
@@ -163,6 +301,9 @@ msgstr "Wulkosć"
 
 msgid "Sorting"
 msgstr "Rjadowanje"
+
+msgid "Source"
+msgstr "Žórło"
 
 msgid "Stop"
 msgstr "Zastajić"
@@ -176,5 +317,20 @@ msgstr "Staw systema"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB a wokomikne wobrazy"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi a SSH"
+
+msgid "Unavailable"
+msgstr "Njepřistupny"
+
 msgid "Unknown"
 msgstr "Njeznaty"
+
+msgid "Unlock"
+msgstr "Wotewrěć"
+
+msgid "‹  Back"
+msgstr "‹  Wróćo"

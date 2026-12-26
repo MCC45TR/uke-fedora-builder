@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: el\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Συνδέθηκε"
+
+msgid "+ Folder"
+msgstr "+ Φάκελος"
+
+msgid "+ New folder"
+msgstr "+ Νέος φάκελος"
+
 msgid "About"
 msgstr "Σχετικά"
 
@@ -14,11 +23,23 @@ msgstr "Προσθήκη"
 msgid "Advanced"
 msgstr "Για προχωρημένους"
 
+msgid "Alignment"
+msgstr "Ευθυγράμμιση"
+
+msgid "All"
+msgstr "Όλα"
+
 msgid "Archives"
 msgstr "Αρχεία"
 
 msgid "Authentication"
 msgstr "Ταυτοποίηση"
+
+msgid "Auto"
+msgstr "Αυτόματο"
+
+msgid "Available"
+msgstr "Διαθέσιμα"
 
 msgid "Back"
 msgstr "Πίσω"
@@ -29,11 +50,44 @@ msgstr "Αντίγραφα ασφαλείας"
 msgid "Battery"
 msgstr "Μπαταρία"
 
+msgid "Battery, thermals and storage"
+msgstr "Μπαταρία, θερμοκρασίες και χώρος"
+
+msgid "Blocked"
+msgstr "Φραγμένη"
+
+msgid "Boot"
+msgstr "εκκίνηση"
+
+msgid "Boot and error logs"
+msgstr "Καταγραφές εκκίνησης και σφαλμάτων"
+
+msgid "Brightness"
+msgstr "Λαμπρότητα"
+
+msgid "Browse files"
+msgstr "Περιήγηση στα αρχεία"
+
 msgid "Cancel"
 msgstr "Ακύρωση"
 
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+msgid "Clear history"
+msgstr "Καθαρισμός ιστορικού"
+
 msgid "Close"
 msgstr "Κλείσιμο"
+
+msgid "Close terminal"
+msgstr "Κλείσιμο τερματικού"
+
+msgid "Columns"
+msgstr "Στήλες"
+
+msgid "Compare"
+msgstr "Σύγκριση"
 
 msgid "Confirm"
 msgstr "Επιβεβαίωση"
@@ -44,6 +98,18 @@ msgstr "Σύνδεση"
 msgid "Connected"
 msgstr "Συνδέθηκε"
 
+msgid "Connecting"
+msgstr "Σύνδεση"
+
+msgid "Connecting…"
+msgstr "Σύνδεση…"
+
+msgid "Connection details"
+msgstr "Λεπτομέρειες σύνδεσης"
+
+msgid "Connection failed"
+msgstr "Η σύνδεση απέτυχε"
+
 msgid "Connections"
 msgstr "Συνδέσεις"
 
@@ -53,17 +119,53 @@ msgstr "Συνέχεια"
 msgid "Copy"
 msgstr "Αντιγραφή"
 
+msgid "Copy here"
+msgstr "Αντιγραφή εδώ"
+
+msgid "Copying"
+msgstr "Αντιγράφεται"
+
 msgid "Create"
 msgstr "Δημιουργία"
 
+msgid "Create folder"
+msgstr "Δημιουργία φακέλου"
+
+msgid "Create…"
+msgstr "Δημιουργία…"
+
+msgid "Critical"
+msgstr "Κρίσιμη"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "Dark"
+msgstr "Σκοτεινό"
+
 msgid "Delete"
 msgstr "Διαγραφή"
+
+msgid "Delete files"
+msgstr "Διαγραφή αρχείων"
+
+msgid "Deny"
+msgstr "Άρνηση"
+
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
 
 msgid "Details"
 msgstr "Λεπτομέρειες"
 
 msgid "Device"
 msgstr "Συσκευή"
+
+msgid "Device status"
+msgstr "Κατάσταση συσκευής"
+
+msgid "Devices"
+msgstr "Συσκευές"
 
 msgid "Diagnostics"
 msgstr "Διαγνωστικά"
@@ -74,8 +176,23 @@ msgstr "Ανενεργή"
 msgid "Disconnect"
 msgstr "Αποσύνδεση"
 
+msgid "Disconnected"
+msgstr "Χωρίς σύνδεση"
+
+msgid "Display"
+msgstr "Προβολή"
+
+msgid "Display, security and input"
+msgstr "Οθόνη, ασφάλεια και είσοδος"
+
 msgid "Done"
 msgstr "Έγινε"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Downloading"
+msgstr "Γίνεται λήψη"
 
 msgid "Edit"
 msgstr "Επεξεργασία"
@@ -86,8 +203,23 @@ msgstr "Ενεργή"
 msgid "Encryption"
 msgstr "Κρυπτογράφηση"
 
+msgid "Errors"
+msgstr "Σφάλματα"
+
+msgid "Expired"
+msgstr "Έληξε"
+
+msgid "Export"
+msgstr "Εξαγωγή"
+
 msgid "Extract"
 msgstr "Εξαγωγή"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, δίσκος και τερματικό"
+
+msgid "File name"
+msgstr "Όνομα αρχείου"
 
 msgid "File system"
 msgstr "Σύστημα αρχείων"
@@ -95,11 +227,44 @@ msgstr "Σύστημα αρχείων"
 msgid "Files"
 msgstr "Αρχεία"
 
+msgid "Filesystem"
+msgstr "Σύστημα αρχείων"
+
+msgid "Filters"
+msgstr "Φίλτρα"
+
 msgid "Folder"
 msgstr "Φάκελος"
 
+msgid "Folders and permissions"
+msgstr "Φάκελοι και δικαιώματα"
+
+msgid "Forget"
+msgstr "Αγνόηση"
+
+msgid "Gateway"
+msgstr "Δικτυακή πύλη"
+
+msgid "Go back"
+msgstr "Μετάβαση πίσω"
+
+msgid "Good"
+msgstr "Καλή"
+
+msgid "Graphics"
+msgstr "Γραφικά"
+
+msgid "Grid"
+msgstr "Πλέγμα"
+
+msgid "Group"
+msgstr "Ομάδα"
+
 msgid "Help"
 msgstr "Βοήθεια"
+
+msgid "Hidden"
+msgstr "κρυφό"
 
 msgid "Hide"
 msgstr "Απόκρυψη"
@@ -107,14 +272,29 @@ msgstr "Απόκρυψη"
 msgid "History"
 msgstr "Ιστορικό"
 
+msgid "Home"
+msgstr "Αρχική σελίδα"
+
 msgid "Home folder"
 msgstr "Προσωπικός φάκελος"
+
+msgid "Idle"
+msgstr "Αδρανές"
 
 msgid "Information"
 msgstr "Πληροφορίες"
 
+msgid "Installation and partitioning"
+msgstr "Εγκατάσταση και κατάτμηση"
+
+msgid "Installed"
+msgstr "Εγκατεστημένο"
+
 msgid "Kernel"
 msgstr "Πυρήνας"
+
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
 
 msgid "Language"
 msgstr "Γλώσσα"
@@ -122,8 +302,20 @@ msgstr "Γλώσσα"
 msgid "Language name"
 msgstr "Ελληνικά"
 
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "List"
+msgstr "Λίστα"
+
 msgid "Lock"
 msgstr "Κλείδωμα"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Mode"
+msgstr "Λειτουργία"
 
 msgid "Mount"
 msgstr "Προσάρτηση"
@@ -134,14 +326,32 @@ msgstr "Ποντίκι"
 msgid "Move"
 msgstr "Μετακίνηση"
 
+msgid "Moving"
+msgstr "Μετακινείται"
+
+msgid "Name"
+msgstr "Όνομα"
+
 msgid "Network"
 msgstr "Δίκτυο"
+
+msgid "New"
+msgstr "Νέο"
 
 msgid "New folder"
 msgstr "Νέος φάκελος"
 
 msgid "Next"
 msgstr "Επόμενο"
+
+msgid "No battery"
+msgstr "Δεν υπάρχει μπαταρία"
+
+msgid "No matches"
+msgstr "Δεν υπάρχουν αντιστοιχίες"
+
+msgid "Normal"
+msgstr "Κανονικό"
 
 msgid "OK"
 msgstr "Εντάξει"
@@ -155,17 +365,41 @@ msgstr "Εκτός σύνδεσης"
 msgid "On"
 msgstr "Ενεργό"
 
+msgid "On-screen keyboard"
+msgstr "Εικονικό πληκτρολόγιο"
+
 msgid "Open"
 msgstr "Άνοιγμα"
 
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "Other"
+msgstr "Άλλο"
+
+msgid "Overview"
+msgstr "Επισκόπηση"
+
 msgid "Owner"
 msgstr "Ιδιοκτήτης"
+
+msgid "Ownership"
+msgstr "Ιδιοκτησία"
 
 msgid "Password"
 msgstr "Κωδικός πρόσβασης"
 
 msgid "Paste"
 msgstr "Επικόλληση"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Pending"
+msgstr "Σε αναμονή"
+
+msgid "Performance"
+msgstr "Επιδόσεις"
 
 msgid "Permissions"
 msgstr "Δικαιώματα"
@@ -179,11 +413,20 @@ msgstr "Προηγούμενο"
 msgid "Privacy"
 msgstr "Ιδιωτικότητα"
 
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
 msgid "Properties"
 msgstr "Ιδιότητες"
 
+msgid "Read only"
+msgstr "Για ανάγνωση μόνο"
+
 msgid "Refresh"
 msgstr "Ανανέωση"
+
+msgid "Reject"
+msgstr "Απόρριψη"
 
 msgid "Remove"
 msgstr "Αφαίρεση"
@@ -194,6 +437,9 @@ msgstr "Μετονομασία"
 msgid "Repair"
 msgstr "Επισκευή"
 
+msgid "Repair system"
+msgstr "Επιδιόρθωση συστήματος"
+
 msgid "Reset"
 msgstr "Επαναφορά"
 
@@ -203,14 +449,35 @@ msgstr "Επανεκκίνηση"
 msgid "Restore"
 msgstr "Επαναφορά"
 
+msgid "Resume"
+msgstr "Συνέχιση"
+
+msgid "Retry"
+msgstr "Επανάληψη"
+
+msgid "Rotation"
+msgstr "Περιστροφή"
+
 msgid "Save"
 msgstr "Αποθήκευση"
+
+msgid "Saved networks"
+msgstr "Αποθηκευμένα δίκτυα"
+
+msgid "Scanning"
+msgstr "Σάρωση"
+
+msgid "Scanning…"
+msgstr "Σάρωση…"
 
 msgid "Search"
 msgstr "Αναζήτηση"
 
 msgid "Select"
 msgstr "Επιλογή"
+
+msgid "Select all"
+msgstr "Επιλογή όλων"
 
 msgid "Session"
 msgstr "Συνεδρία"
@@ -227,8 +494,14 @@ msgstr "Μέγεθος"
 msgid "Sorting"
 msgstr "Ταξινόμηση"
 
+msgid "Source"
+msgstr "Πηγή"
+
 msgid "Start"
 msgstr "Έναρξη"
+
+msgid "Starting"
+msgstr "Γίνεται εκκίνηση"
 
 msgid "Status"
 msgstr "Κατάσταση"
@@ -236,14 +509,41 @@ msgstr "Κατάσταση"
 msgid "Stop"
 msgstr "Διακοπή"
 
+msgid "Stopping"
+msgstr "Διακόπτεται"
+
+msgid "Summary"
+msgstr "Περίληψη"
+
+msgid "Suspended"
+msgstr "Σε αναστολή"
+
 msgid "System and disk"
 msgstr "Σύστημα και δίσκος"
 
 msgid "System health"
 msgstr "Κατάσταση συστήματος"
 
+msgid "Task"
+msgstr "Εργασία"
+
+msgid "Temperature"
+msgstr "Θερμοκρασία"
+
 msgid "Terminal"
 msgstr "Τερματικό"
+
+msgid "USB and snapshots"
+msgstr "USB και στιγμιότυπα"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi και SSH"
+
+msgid "Unallocated"
+msgstr "αδέσμευτο"
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
 
 msgid "Unknown"
 msgstr "Άγνωστο"
@@ -257,5 +557,17 @@ msgstr "Αποπροσάρτηση"
 msgid "Update"
 msgstr "Ενημέρωση"
 
+msgid "Updating"
+msgstr "Γίνεται ενημέρωση"
+
+msgid "View log"
+msgstr "Προβολή ημερολογίου"
+
+msgid "View logs"
+msgstr "Προβολή ημερολογίου"
+
 msgid "Warning"
 msgstr "Προειδοποίηση"
+
+msgid "‹  Back"
+msgstr "‹  Πίσω"

@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ie\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Conexet"
+
+msgid "+ Folder"
+msgstr "+ Fólder"
+
+msgid "+ New folder"
+msgstr "+ Nov fólder"
+
 msgid "About"
 msgstr "Pri"
 
@@ -17,23 +26,56 @@ msgstr "Avansat"
 msgid "Archives"
 msgstr "Archives"
 
+msgid "Available"
+msgstr "Disponibil"
+
+msgid "Back"
+msgstr "Retro"
+
 msgid "Backup"
 msgstr "Copie de securitá"
 
 msgid "Battery"
 msgstr "Batterie"
 
+msgid "Battery, thermals and storage"
+msgstr "Batterie, temperatura e magasination"
+
+msgid "Blocked"
+msgstr "Blocat"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Boot and error logs"
+msgstr "Protocolls de start e errores"
+
+msgid "Browse files"
+msgstr "Examinar li files"
+
 msgid "Cancel"
 msgstr "Anullar"
 
+msgid "Cleanup"
+msgstr "Nettation"
+
 msgid "Close"
 msgstr "Cluder"
+
+msgid "Close terminal"
+msgstr "Cluder li terminal"
+
+msgid "Compare"
+msgstr "Comparar"
 
 msgid "Connect"
 msgstr "Connexer"
 
 msgid "Connected"
 msgstr "Conexet"
+
+msgid "Connection failed"
+msgstr "Conexion ne successat"
 
 msgid "Connections"
 msgstr "Conexiones"
@@ -44,8 +86,32 @@ msgstr "Continuar"
 msgid "Copy"
 msgstr "Copiar"
 
+msgid "Copy here"
+msgstr "Copiar ad ci"
+
+msgid "Copying"
+msgstr "Copiation"
+
+msgid "Create"
+msgstr "Crear"
+
+msgid "Create folder"
+msgstr "Crear un fólder"
+
+msgid "Create…"
+msgstr "Crear…"
+
+msgid "Cut"
+msgstr "Exciser"
+
 msgid "Delete"
 msgstr "Remover"
+
+msgid "Deny"
+msgstr "Refusar"
+
+msgid "Desktop"
+msgstr "Pupitre"
 
 msgid "Details"
 msgstr "Detallies"
@@ -53,11 +119,20 @@ msgstr "Detallies"
 msgid "Device"
 msgstr "Aparate"
 
+msgid "Devices"
+msgstr "Aparates"
+
 msgid "Diagnostics"
 msgstr "Diagnostica"
 
 msgid "Disconnect"
 msgstr "Deconexer"
+
+msgid "Display, security and input"
+msgstr "Ecran, securitá e intrada"
+
+msgid "Done"
+msgstr "Finit"
 
 msgid "Edit"
 msgstr "Redacter"
@@ -68,8 +143,17 @@ msgstr "Activ"
 msgid "Encryption"
 msgstr "Ciffration"
 
+msgid "Expired"
+msgstr "Expirat"
+
 msgid "Extract"
 msgstr "Extraer"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disco e terminal"
+
+msgid "File name"
+msgstr "Nómine de file"
 
 msgid "Files"
 msgstr "Files"
@@ -77,17 +161,44 @@ msgstr "Files"
 msgid "Folder"
 msgstr "Fólder"
 
+msgid "Folders and permissions"
+msgstr "Fólderes e permissiones"
+
+msgid "Forget"
+msgstr "Obliviar"
+
+msgid "Go back"
+msgstr "Ear retro"
+
+msgid "Group"
+msgstr "Gruppe"
+
 msgid "Help"
 msgstr "Auxilie"
 
+msgid "Hidden"
+msgstr "Celat"
+
 msgid "Hide"
 msgstr "Celar"
+
+msgid "History"
+msgstr "Diarium"
+
+msgid "Home"
+msgstr "Hem"
 
 msgid "Home folder"
 msgstr "Hem fólder"
 
 msgid "Information"
 msgstr "Information"
+
+msgid "Installation and partitioning"
+msgstr "Installation e partitionament"
+
+msgid "Keyboard"
+msgstr "Tastatura"
 
 msgid "Language"
 msgstr "Lingue"
@@ -98,6 +209,9 @@ msgstr "Interlingue"
 msgid "Lock"
 msgstr "Serrar"
 
+msgid "Memory"
+msgstr "Memorie"
+
 msgid "Mount"
 msgstr "Monter"
 
@@ -107,8 +221,17 @@ msgstr "Mus"
 msgid "Move"
 msgstr "Mover"
 
+msgid "Moving"
+msgstr "Motion"
+
+msgid "Name"
+msgstr "Nómine"
+
 msgid "Network"
 msgstr "Rete"
+
+msgid "New"
+msgstr "Nov"
 
 msgid "New folder"
 msgstr "Nov fólder"
@@ -116,17 +239,41 @@ msgstr "Nov fólder"
 msgid "Next"
 msgstr "Seq"
 
+msgid "No battery"
+msgstr "Sin batterie"
+
 msgid "Offline"
 msgstr "Ajornat"
 
 msgid "Open"
 msgstr "Aperter"
 
+msgid "Open folder"
+msgstr "Aperter un fólder"
+
+msgid "Other"
+msgstr "Altri"
+
+msgid "Overview"
+msgstr "Compendie"
+
 msgid "Owner"
 msgstr "Possessor"
 
+msgid "Ownership"
+msgstr "Possessor"
+
+msgid "Password"
+msgstr "Contrasigne"
+
 msgid "Paste"
 msgstr "Collar"
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Performance"
+msgstr "Productivitá"
 
 msgid "Permissions"
 msgstr "Permissiones"
@@ -143,6 +290,9 @@ msgstr "Proprietás"
 msgid "Refresh"
 msgstr "Refriscar"
 
+msgid "Reject"
+msgstr "Rejecter"
+
 msgid "Remove"
 msgstr "Remover"
 
@@ -155,17 +305,32 @@ msgstr "Reparation"
 msgid "Reset"
 msgstr "Reverter"
 
+msgid "Restart"
+msgstr "Restartar"
+
 msgid "Restore"
 msgstr "Restituer"
 
+msgid "Resume"
+msgstr "Reprender"
+
+msgid "Retry"
+msgstr "Repenar"
+
 msgid "Save"
 msgstr "Gardar"
+
+msgid "Screenshot"
+msgstr "Captura del ecran"
 
 msgid "Search"
 msgstr "Serchar"
 
 msgid "Select"
 msgstr "Selecter"
+
+msgid "Select all"
+msgstr "Selecter omnicos"
 
 msgid "Session"
 msgstr "Session"
@@ -182,6 +347,9 @@ msgstr "Grandore"
 msgid "Sorting"
 msgstr "Órdine"
 
+msgid "Source"
+msgstr "Orígin"
+
 msgid "Stop"
 msgstr "Stoppar"
 
@@ -193,6 +361,12 @@ msgstr "Statu del sistema"
 
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "USB and snapshots"
+msgstr "USB e instantanés"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi e SSH"
 
 msgid "Unknown"
 msgstr "Ínconosset"
@@ -208,3 +382,6 @@ msgstr "Actualisar"
 
 msgid "Warning"
 msgstr "Avise"
+
+msgid "‹  Back"
+msgstr "‹  Retro"

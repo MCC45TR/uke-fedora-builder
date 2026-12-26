@@ -9,6 +9,7 @@
 #include <stdexcept>
 #include <filesystem>
 #include <vector>
+#include "../i18n_direction.hpp"
 using namespace std;
 using Messages = map<string, string>;
 
@@ -68,6 +69,10 @@ static void masks(const map<string,string> &labels, ostream &header) {
     output.exceptions(ios::badbit | ios::failbit);
     header << "inline constexpr Mask masks[]={\n";
     for (auto &[s,code] : labels) {
+        // Keep leading acronyms such as USB from choosing an LTR paragraph.
+        auto direction = i18n::rtl(code) ? PANGO_DIRECTION_RTL : PANGO_DIRECTION_LTR;
+        pango_layout_set_auto_dir(layout, false);
+        pango_context_set_base_dir(pango_layout_get_context(layout), direction);
         pango_context_set_language(pango_layout_get_context(layout), pango_language_from_string(code.c_str()));
         pango_layout_context_changed(layout);
         pango_layout_set_text(layout, s.data(), s.size());
@@ -89,7 +94,8 @@ static void masks(const map<string,string> &labels, ostream &header) {
         auto size = compressBound(raw.size());
         vector<unsigned char> data(size);
         if (compress2(data.data(),&size,raw.data(),raw.size(),9)!=Z_OK) throw runtime_error(s);
-        header << "{\"" << s << "\"," << r.width << ',' << r.height << ',' << output.tellp() << ',' << size << "},\n";
+        header << "{\"" << s << "\"," << r.width << ',' << r.height << ',' << output.tellp() << ',' << size
+               << (i18n::rtl(code) ? ",true" : "") << "},\n";
         output.write(reinterpret_cast<char*>(data.data()),size);
     }
     output.close();

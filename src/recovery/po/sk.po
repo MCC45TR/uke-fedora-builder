@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Pripojené"
+
+msgid "+ Folder"
+msgstr "+ Priečinok"
+
+msgid "+ New folder"
+msgstr "+ Nový priečinok"
+
 msgid "About"
 msgstr "O aplikácii"
 
@@ -14,11 +23,20 @@ msgstr "Pridať"
 msgid "Advanced"
 msgstr "Pokročilé"
 
+msgid "Alignment"
+msgstr "Zarovnanie"
+
+msgid "All"
+msgstr "Všetky"
+
 msgid "Archives"
 msgstr "Archívy"
 
 msgid "Authentication"
 msgstr "Overenie totožnosti"
+
+msgid "Available"
+msgstr "Dostupné"
 
 msgid "Back"
 msgstr "Späť"
@@ -29,14 +47,56 @@ msgstr "Záloha"
 msgid "Battery"
 msgstr "Batéria"
 
+msgid "Battery health"
+msgstr "Zdravie batérie"
+
+msgid "Battery, thermals and storage"
+msgstr "Batéria, teplota a úložisko"
+
+msgid "Blocked"
+msgstr "Zablokovaná"
+
+msgid "Boot"
+msgstr "Zavedenie systému"
+
+msgid "Boot and error logs"
+msgstr "Záznamy o spustení a chybách"
+
 msgid "Brightness"
 msgstr "Jas"
+
+msgid "Browse files"
+msgstr "Prehliadať súbory"
+
+msgid "Cache"
+msgstr "Vyrovnávacia pamäť"
 
 msgid "Cancel"
 msgstr "Zrušiť"
 
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Cleanup"
+msgstr "Čistenie"
+
+msgid "Clear history"
+msgstr "Vyčistiť históriu"
+
 msgid "Close"
 msgstr "Zavrieť"
+
+msgid "Close terminal"
+msgstr "Zatvoriť terminál"
+
+msgid "Columns"
+msgstr "Stĺpce"
+
+msgid "Compare"
+msgstr "Porovnať"
+
+msgid "Completed"
+msgstr "Dokončené"
 
 msgid "Confirm"
 msgstr "Potvrdiť"
@@ -47,6 +107,18 @@ msgstr "Pripojiť"
 msgid "Connected"
 msgstr "Pripojené"
 
+msgid "Connecting"
+msgstr "Pripájanie"
+
+msgid "Connecting…"
+msgstr "Pripájanie…"
+
+msgid "Connection details"
+msgstr "Podrobnosti pripojenia"
+
+msgid "Connection failed"
+msgstr "Spojenie zlyhalo"
+
 msgid "Connections"
 msgstr "Pripojenia"
 
@@ -56,17 +128,53 @@ msgstr "Pokračovať"
 msgid "Copy"
 msgstr "Kopírovať"
 
+msgid "Copy here"
+msgstr "Kopírovať sem"
+
+msgid "Copying"
+msgstr "Kopírovanie"
+
 msgid "Create"
 msgstr "Vytvoriť"
 
+msgid "Create folder"
+msgstr "Vytvoriť priečinok"
+
+msgid "Create…"
+msgstr "Vytvoriť…"
+
+msgid "Critical"
+msgstr "Kritické"
+
+msgid "Cut"
+msgstr "Vystrihnúť"
+
+msgid "Dark"
+msgstr "Tmavá"
+
 msgid "Delete"
 msgstr "Odstrániť"
+
+msgid "Delete files"
+msgstr "Vymazať súbory"
+
+msgid "Deny"
+msgstr "Odmietnuť"
+
+msgid "Desktop"
+msgstr "Plocha"
 
 msgid "Details"
 msgstr "Podrobnosti"
 
 msgid "Device"
 msgstr "Zariadenie"
+
+msgid "Device status"
+msgstr "Stav zariadení"
+
+msgid "Devices"
+msgstr "Zariadenia"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
@@ -77,11 +185,26 @@ msgstr "Zakázané"
 msgid "Disconnect"
 msgstr "Odpojiť"
 
+msgid "Disconnected"
+msgstr "Odpojené"
+
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display"
+msgstr "Obrazovka"
+
+msgid "Display, security and input"
+msgstr "Obrazovka, zabezpečenie a vstup"
+
 msgid "Done"
 msgstr "Hotovo"
+
+msgid "Download"
+msgstr "Sťahovanie"
+
+msgid "Downloading"
+msgstr "Sťahuje sa"
 
 msgid "Edit"
 msgstr "Upraviť"
@@ -92,8 +215,23 @@ msgstr "Povolené"
 msgid "Encryption"
 msgstr "Šifrovanie"
 
+msgid "Errors"
+msgstr "Chyby"
+
+msgid "Expired"
+msgstr "Expirované"
+
+msgid "Export"
+msgstr "Exportovať"
+
 msgid "Extract"
 msgstr "Rozbaliť"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk a terminál"
+
+msgid "File name"
+msgstr "Názov súboru"
 
 msgid "File system"
 msgstr "Súborový systém"
@@ -101,11 +239,44 @@ msgstr "Súborový systém"
 msgid "Files"
 msgstr "Súbory"
 
+msgid "Filesystem"
+msgstr "Súborový systém"
+
+msgid "Filters"
+msgstr "Filtre"
+
 msgid "Folder"
 msgstr "Priečinok"
 
+msgid "Folders and permissions"
+msgstr "Priečinky a oprávnenia"
+
+msgid "Forget"
+msgstr "Zabudnúť"
+
+msgid "Gateway"
+msgstr "Brána"
+
+msgid "Go back"
+msgstr "Prejsť späť"
+
+msgid "Good"
+msgstr "dobre"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Mriežka"
+
+msgid "Group"
+msgstr "Skupina"
+
 msgid "Help"
 msgstr "Pomocník"
+
+msgid "Hidden"
+msgstr "Skrytý"
 
 msgid "Hide"
 msgstr "Skryť"
@@ -113,14 +284,29 @@ msgstr "Skryť"
 msgid "History"
 msgstr "História"
 
+msgid "Home"
+msgstr "Domov"
+
 msgid "Home folder"
 msgstr "Domovský priečinok"
+
+msgid "Idle"
+msgstr "Nečinný"
 
 msgid "Information"
 msgstr "Informácia"
 
+msgid "Installation and partitioning"
+msgstr "Inštalácia a rozdelenie disku"
+
+msgid "Installed"
+msgstr "Nainštalované"
+
 msgid "Kernel"
 msgstr "Jadro"
+
+msgid "Keyboard"
+msgstr "Klávesnica"
 
 msgid "Language"
 msgstr "Jazyk"
@@ -128,8 +314,20 @@ msgstr "Jazyk"
 msgid "Language name"
 msgstr "Slovenčina"
 
+msgid "Light"
+msgstr "Svetlá"
+
+msgid "List"
+msgstr "Zoznam"
+
 msgid "Lock"
 msgstr "Zamknúť"
+
+msgid "Memory"
+msgstr "Pamäť"
+
+msgid "Mode"
+msgstr "Režim"
 
 msgid "Mount"
 msgstr "Pripojiť"
@@ -140,14 +338,32 @@ msgstr "Myš"
 msgid "Move"
 msgstr "Presunúť"
 
+msgid "Moving"
+msgstr "Presúvanie"
+
+msgid "Name"
+msgstr "Názov"
+
 msgid "Network"
 msgstr "Sieť"
+
+msgid "New"
+msgstr "Nový"
 
 msgid "New folder"
 msgstr "Nový priečinok"
 
 msgid "Next"
 msgstr "Ďalej"
+
+msgid "No battery"
+msgstr "Žiadna batéria"
+
+msgid "No matches"
+msgstr "Žiadne zhody"
+
+msgid "Normal"
+msgstr "Normálne"
 
 msgid "OK"
 msgstr "OK"
@@ -161,17 +377,41 @@ msgstr "Offline"
 msgid "On"
 msgstr "Zapnuté"
 
+msgid "On-screen keyboard"
+msgstr "Klávesnica na obrazovke"
+
 msgid "Open"
 msgstr "Otvoriť"
 
+msgid "Open folder"
+msgstr "Otvoriť priečinok"
+
+msgid "Other"
+msgstr "Iné"
+
+msgid "Overview"
+msgstr "Prehľad"
+
 msgid "Owner"
 msgstr "Vlastník"
+
+msgid "Ownership"
+msgstr "Vlastníctvo"
 
 msgid "Password"
 msgstr "Heslo"
 
 msgid "Paste"
 msgstr "Vložiť"
+
+msgid "Pause"
+msgstr "Pozastaviť"
+
+msgid "Pending"
+msgstr "Pripravená"
+
+msgid "Performance"
+msgstr "Vysoký výkon"
 
 msgid "Permissions"
 msgstr "Práva"
@@ -185,11 +425,23 @@ msgstr "Predchádzajúci"
 msgid "Privacy"
 msgstr "Súkromie"
 
+msgid "Processor"
+msgstr "Procesor"
+
 msgid "Properties"
 msgstr "Vlastnosti"
 
+msgid "Queue"
+msgstr "Poradie"
+
+msgid "Read only"
+msgstr "Iba na čítanie"
+
 msgid "Refresh"
 msgstr "Obnoviť"
+
+msgid "Reject"
+msgstr "Odmietnuť"
 
 msgid "Remove"
 msgstr "Odstrániť"
@@ -200,6 +452,9 @@ msgstr "Premenovať"
 msgid "Repair"
 msgstr "Oprava"
 
+msgid "Repair system"
+msgstr "Opraviť systém"
+
 msgid "Reset"
 msgstr "Obnoviť"
 
@@ -209,14 +464,38 @@ msgstr "Reštartovať"
 msgid "Restore"
 msgstr "Obnoviť"
 
+msgid "Resume"
+msgstr "Pokračovať"
+
+msgid "Retry"
+msgstr "Znovu"
+
+msgid "Rotation"
+msgstr "Otočenie"
+
 msgid "Save"
 msgstr "Uložiť"
+
+msgid "Saved networks"
+msgstr "Uložené siete"
+
+msgid "Scanning"
+msgstr "Prehľadáva sa"
+
+msgid "Scanning…"
+msgstr "Prehľadáva sa…"
+
+msgid "Screenshot"
+msgstr "Snímka obrazovky"
 
 msgid "Search"
 msgstr "Hľadať"
 
 msgid "Select"
 msgstr "Vybrať"
+
+msgid "Select all"
+msgstr "Vybrať všetko"
 
 msgid "Session"
 msgstr "Sedenie"
@@ -233,8 +512,14 @@ msgstr "Veľkosť"
 msgid "Sorting"
 msgstr "Zoraďovanie"
 
+msgid "Source"
+msgstr "Zdroj"
+
 msgid "Start"
 msgstr "Spustiť"
+
+msgid "Starting"
+msgstr "Spúšťa sa"
 
 msgid "Status"
 msgstr "Stav"
@@ -242,14 +527,44 @@ msgstr "Stav"
 msgid "Stop"
 msgstr "Zastaviť"
 
+msgid "Stopping"
+msgstr "Zastavuje"
+
+msgid "Summary"
+msgstr "Zhrnutie"
+
+msgid "Suspended"
+msgstr "Pozastavené"
+
 msgid "System and disk"
 msgstr "Systém a disk"
 
 msgid "System health"
 msgstr "Stav systému"
 
+msgid "Task"
+msgstr "Úloha"
+
+msgid "Temperature"
+msgstr "Teplota"
+
 msgid "Terminal"
 msgstr "Terminál"
+
+msgid "Total"
+msgstr "Celkovo"
+
+msgid "USB and snapshots"
+msgstr "USB a snímky"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi a SSH"
+
+msgid "Unallocated"
+msgstr "nevyhradené"
+
+msgid "Unavailable"
+msgstr "Nedostupné"
 
 msgid "Unknown"
 msgstr "Neznáme"
@@ -263,5 +578,23 @@ msgstr "Odpojiť"
 msgid "Update"
 msgstr "Aktualizovať"
 
+msgid "Updating"
+msgstr "Aktualizuje sa"
+
+msgid "Uptime"
+msgstr "Doba prevádzky"
+
+msgid "View log"
+msgstr "Zobraziť záznam"
+
+msgid "View logs"
+msgstr "Zobraziť záznam"
+
 msgid "Warning"
 msgstr "Upozornenie"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi heslo"
+
+msgid "‹  Back"
+msgstr "‹  Späť"

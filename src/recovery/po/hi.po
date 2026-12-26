@@ -2,26 +2,251 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   जुड़े हुए"
+
+msgid "+ New folder"
+msgstr "+ नया फ़ोल्डर"
+
+msgid "About"
+msgstr "परिचय"
+
+msgid "Actions"
+msgstr "क्रियाएं"
+
+msgid "Add"
+msgstr "जोड़ना"
+
+msgid "Advanced"
+msgstr "विकसित"
+
+msgid "All"
+msgstr "सभी"
+
+msgid "Authentication"
+msgstr "प्रमाणीकरण"
+
+msgid "Auto"
+msgstr "ऑटो"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
 msgid "Back"
 msgstr "पीछे"
 
 msgid "Backup"
 msgstr "बैकअप"
 
+msgid "Battery"
+msgstr "बैटरी"
+
+msgid "Battery health"
+msgstr "बैटरी स्वास्थ्य"
+
+msgid "Battery, thermals and storage"
+msgstr "बैटरी, तापमान और संग्रहण"
+
+msgid "Blocked"
+msgstr "अवरुद्ध"
+
+msgid "Boot"
+msgstr "गाड़ी की डिक्की"
+
+msgid "Boot and error logs"
+msgstr "बूट और त्रुटि लॉग"
+
+msgid "Brightness"
+msgstr "चमक"
+
+msgid "Browse files"
+msgstr "फ़ाइलों को ब्राउज़ करें"
+
+msgid "Cache"
+msgstr "कैश"
+
 msgid "Cancel"
 msgstr "रद्द करना"
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Clear history"
+msgstr "इतिहास साफ करें"
+
+msgid "Close"
+msgstr "बंद करें"
+
+msgid "Columns"
+msgstr "स्तम्भ"
+
+msgid "Connect"
+msgstr "जोड़ना"
+
+msgid "Connected"
+msgstr "जुड़े हुए"
+
+msgid "Connecting"
+msgstr "जुड़ रहा है"
+
+msgid "Connecting…"
+msgstr "जुड़ रहा है…"
+
+msgid "Connection failed"
+msgstr "कनेक्शन विफल"
 
 msgid "Connections"
 msgstr "कनेक्शन"
 
+msgid "Continue"
+msgstr "जारी रखें"
+
+msgid "Copy"
+msgstr "नक़ल"
+
+msgid "Copy here"
+msgstr "यहाँ नक़ल करें"
+
+msgid "Copying"
+msgstr "नक़ल किया जा रहा है"
+
+msgid "Create"
+msgstr "बनाएं"
+
+msgid "Critical"
+msgstr "गंभीर"
+
+msgid "Cut"
+msgstr "काटें"
+
+msgid "Delete"
+msgstr "मिटाएँ"
+
+msgid "Delete files"
+msgstr "फ़ाइलें मिटाएँ"
+
+msgid "Deny"
+msgstr "अस्वीकार करना"
+
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+msgid "Details"
+msgstr "विवरण"
+
+msgid "Device"
+msgstr "उपकरण"
+
+msgid "Devices"
+msgstr "उपकरण"
+
 msgid "Diagnostics"
 msgstr "निदान"
+
+msgid "Disabled"
+msgstr "अक्षम"
+
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट"
+
+msgid "Disconnected"
+msgstr "डिस्कनेक्ट किया गया"
+
+msgid "Disk"
+msgstr "डिस्क"
+
+msgid "Display, security and input"
+msgstr "स्क्रीन, सुरक्षा और इनपुट"
 
 msgid "Done"
 msgstr "सम्पन्न"
 
+msgid "Download"
+msgstr "डाउनलोड करना"
+
+msgid "Downloading"
+msgstr "डाउनलोड किया जा रहा है"
+
+msgid "Edit"
+msgstr "संपादन"
+
+msgid "Enabled"
+msgstr "सक्षम"
+
+msgid "Expired"
+msgstr "मियाद ख़त्म"
+
+msgid "Export"
+msgstr "निर्यात"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, डिस्क और टर्मिनल"
+
+msgid "File system"
+msgstr "फाइल सिस्टम"
+
 msgid "Files"
 msgstr "फ़ाइलें"
+
+msgid "Filesystem"
+msgstr "फाइल सिस्टम"
+
+msgid "Filters"
+msgstr "फ़िल्टर्स"
+
+msgid "Folders and permissions"
+msgstr "फ़ोल्डर और अनुमतियाँ"
+
+msgid "Forget"
+msgstr "भूल जाओ"
+
+msgid "Gateway"
+msgstr "गेटवे"
+
+msgid "Go back"
+msgstr "पीछे जाएँ"
+
+msgid "Good"
+msgstr "अच्छा"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Help"
+msgstr "मदद"
+
+msgid "Hidden"
+msgstr "छिपा हुआ"
+
+msgid "Hide"
+msgstr "छिपाना"
+
+msgid "History"
+msgstr "इतिहास"
+
+msgid "Home"
+msgstr "घर"
+
+msgid "Home folder"
+msgstr "घर फ़ोल्डर"
+
+msgid "Idle"
+msgstr "निठल्ला"
+
+msgid "Information"
+msgstr "जानकारी"
+
+msgid "Installation and partitioning"
+msgstr "स्थापना और विभाजन"
+
+msgid "Installed"
+msgstr "स्थापित"
+
+msgid "Kernel"
+msgstr "गुठली"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
 
 msgid "Language"
 msgstr "भाषा"
@@ -32,17 +257,191 @@ msgstr "हिन्दी"
 msgid "Lock"
 msgstr "तालाबंद"
 
+msgid "Memory"
+msgstr "याद"
+
+msgid "Mode"
+msgstr "तरीका"
+
+msgid "Mount"
+msgstr "पर्वत"
+
+msgid "Mouse"
+msgstr "चूहा"
+
+msgid "Move"
+msgstr "खिसकाएँ"
+
+msgid "Moving"
+msgstr "खिसकाते हुए"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Network"
+msgstr "नेटवर्क"
+
+msgid "New"
+msgstr "नया"
+
+msgid "New folder"
+msgstr "नया फ़ोल्डर"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "No battery"
+msgstr "बैटरी नहीं है"
+
+msgid "No matches"
+msgstr "कोई मेल नहीं"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "OK"
+msgstr "ठीक है"
+
+msgid "Off"
+msgstr "बंद"
+
+msgid "Offline"
+msgstr "ऑफलाइन"
+
+msgid "On"
+msgstr "पर"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Other"
+msgstr "अन्य"
+
+msgid "Overview"
+msgstr "अवलोकन"
+
+msgid "Owner"
+msgstr "मालिक"
+
+msgid "Ownership"
+msgstr "स्वामित्व"
+
 msgid "Password"
 msgstr "पासवर्ड"
+
+msgid "Paste"
+msgstr "चिपकाएँ"
+
+msgid "Pause"
+msgstr "विराम"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Performance"
+msgstr "परफार्मेंस"
+
+msgid "Permissions"
+msgstr "अनुमतियाँ"
+
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Properties"
+msgstr "गुण"
+
+msgid "Queue"
+msgstr "कतार"
+
+msgid "Refresh"
+msgstr "ताज़ा करें"
+
+msgid "Reject"
+msgstr "अस्वीकार करें"
+
+msgid "Remove"
+msgstr "निकालना"
+
+msgid "Rename"
+msgstr "नाम बदलें"
 
 msgid "Repair"
 msgstr "मरम्मत"
 
+msgid "Repair system"
+msgstr "सिस्टम सुधारें"
+
+msgid "Reset"
+msgstr "रीसेट करें"
+
 msgid "Restart"
 msgstr "पुनः प्रारंभ करें"
 
+msgid "Restore"
+msgstr "बहाल करें"
+
+msgid "Resume"
+msgstr "फिर शुरू करना"
+
+msgid "Retry"
+msgstr "फिर कोशिश करें"
+
+msgid "Save"
+msgstr "बचाना"
+
+msgid "Scanning"
+msgstr "स्कैनिंग"
+
+msgid "Scanning…"
+msgstr "स्कैनिंग…"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Search"
+msgstr "खोजना"
+
+msgid "Select"
+msgstr "चुनना"
+
+msgid "Select all"
+msgstr "सभी चुनें"
+
 msgid "Settings"
 msgstr "विन्यास"
+
+msgid "Size"
+msgstr "आकार"
+
+msgid "Sorting"
+msgstr "छांटा जा रहा है"
+
+msgid "Source"
+msgstr "स्रोत"
+
+msgid "Starting"
+msgstr "आरंभ कर रहा है"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Stop"
+msgstr "रूकें"
+
+msgid "Summary"
+msgstr "सारांश"
+
+msgid "Suspended"
+msgstr "निलंबित"
 
 msgid "System and disk"
 msgstr "सिस्टम और डिस्क"
@@ -50,8 +449,50 @@ msgstr "सिस्टम और डिस्क"
 msgid "System health"
 msgstr "सिस्टम की स्थिति"
 
+msgid "Temperature"
+msgstr "तापमान"
+
 msgid "Terminal"
 msgstr "टर्मिनल"
 
+msgid "Total"
+msgstr "कुल"
+
+msgid "USB and snapshots"
+msgstr "USB और स्नैपशॉट"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, वाई-फ़ाई और SSH"
+
+msgid "Unallocated"
+msgstr "आवंटित नहीं की गई"
+
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
 msgid "Unlock"
 msgstr "अनलॉक"
+
+msgid "Unmount"
+msgstr "अनमाउंट"
+
+msgid "Updating"
+msgstr "अद्यतन कर रहे हैं"
+
+msgid "Uptime"
+msgstr "अपटाइम"
+
+msgid "View log"
+msgstr "देखें प्रवेश"
+
+msgid "View logs"
+msgstr "देखें प्रवेश"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "‹  Back"
+msgstr "‹  पीछे"

@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: nl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Verbonden"
+
+msgid "+ Folder"
+msgstr "+ Map"
+
+msgid "+ New folder"
+msgstr "+ Nieuwe map"
+
 msgid "About"
 msgstr "Info over"
 
@@ -14,11 +23,23 @@ msgstr "Toevoegen"
 msgid "Advanced"
 msgstr "Geavanceerd"
 
+msgid "Alignment"
+msgstr "Uitlijning"
+
+msgid "All"
+msgstr "Alles"
+
 msgid "Archives"
 msgstr "Archieven"
 
 msgid "Authentication"
 msgstr "Authenticatie"
+
+msgid "Auto"
+msgstr "Automatisch"
+
+msgid "Available"
+msgstr "Beschikbaar"
 
 msgid "Back"
 msgstr "Terug"
@@ -29,14 +50,53 @@ msgstr "Reservekopie"
 msgid "Battery"
 msgstr "Batterij"
 
+msgid "Battery health"
+msgstr "Gezondheid van batterij"
+
+msgid "Battery, thermals and storage"
+msgstr "Accu, temperatuur en opslag"
+
+msgid "Blocked"
+msgstr "Geblokkeerd"
+
+msgid "Boot"
+msgstr "Opstarten"
+
+msgid "Boot and error logs"
+msgstr "Opstart- en foutlogboeken"
+
 msgid "Brightness"
 msgstr "Helderheid"
+
+msgid "Browse files"
+msgstr "Door bestanden bladeren"
 
 msgid "Cancel"
 msgstr "Annuleren"
 
+msgid "Capacity"
+msgstr "Capaciteit"
+
+msgid "Cleanup"
+msgstr "Opruimen"
+
+msgid "Clear history"
+msgstr "Geschiedenis wissen"
+
 msgid "Close"
 msgstr "Sluiten"
+
+msgid "Close terminal"
+msgstr "Terminal sluiten"
+
+msgid "Columns"
+msgstr "Kolommen"
+
+msgid "Compare"
+msgstr "Vergelijken"
+
+msgid "Completed"
+msgstr "Voltooid"
 
 msgid "Confirm"
 msgstr "Bevestigen"
@@ -47,6 +107,18 @@ msgstr "Verbinden"
 msgid "Connected"
 msgstr "Verbonden"
 
+msgid "Connecting"
+msgstr "Verbinden"
+
+msgid "Connecting…"
+msgstr "Verbinden…"
+
+msgid "Connection details"
+msgstr "Verbindingsdetails"
+
+msgid "Connection failed"
+msgstr "Verbinding is mislukt"
+
 msgid "Connections"
 msgstr "Verbindingen"
 
@@ -56,17 +128,53 @@ msgstr "Doorgaan"
 msgid "Copy"
 msgstr "Kopiëren"
 
+msgid "Copy here"
+msgstr "Hierheen kopiëren"
+
+msgid "Copying"
+msgstr "Kopiëren"
+
 msgid "Create"
 msgstr "Aanmaken"
 
+msgid "Create folder"
+msgstr "Map aanmaken"
+
+msgid "Create…"
+msgstr "Aanmaken…"
+
+msgid "Critical"
+msgstr "Kritiek"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "Dark"
+msgstr "Donker"
+
 msgid "Delete"
 msgstr "Verwijderen"
+
+msgid "Delete files"
+msgstr "Bestanden verwijderen"
+
+msgid "Deny"
+msgstr "Weigeren"
+
+msgid "Desktop"
+msgstr "Bureaublad"
 
 msgid "Details"
 msgstr "Details"
 
 msgid "Device"
 msgstr "Apparaat"
+
+msgid "Device status"
+msgstr "Apparaatstatus"
+
+msgid "Devices"
+msgstr "Apparaten"
 
 msgid "Diagnostics"
 msgstr "Diagnostiek"
@@ -77,11 +185,26 @@ msgstr "Uitgeschakeld"
 msgid "Disconnect"
 msgstr "Verbinding verbreken"
 
+msgid "Disconnected"
+msgstr "Verbinding verbroken"
+
 msgid "Disk"
 msgstr "Schijf"
 
+msgid "Display"
+msgstr "Beeldscherm"
+
+msgid "Display, security and input"
+msgstr "Scherm, beveiliging en invoer"
+
 msgid "Done"
 msgstr "Gereed"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Downloading"
+msgstr "Downloaden"
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -92,8 +215,23 @@ msgstr "Ingeschakeld"
 msgid "Encryption"
 msgstr "Versleuteling"
 
+msgid "Errors"
+msgstr "Fouten"
+
+msgid "Expired"
+msgstr "Verlopen"
+
+msgid "Export"
+msgstr "Exporteren"
+
 msgid "Extract"
 msgstr "Uitpakken"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, schijf en terminal"
+
+msgid "File name"
+msgstr "Bestandsnaam"
 
 msgid "File system"
 msgstr "Bestandssysteem"
@@ -101,11 +239,38 @@ msgstr "Bestandssysteem"
 msgid "Files"
 msgstr "Bestanden"
 
+msgid "Filesystem"
+msgstr "Bestandssysteem"
+
 msgid "Folder"
 msgstr "Map"
 
+msgid "Folders and permissions"
+msgstr "Mappen en rechten"
+
+msgid "Forget"
+msgstr "Vergeten"
+
+msgid "Go back"
+msgstr "Ga terug"
+
+msgid "Good"
+msgstr "goed"
+
+msgid "Graphics"
+msgstr "Illustraties"
+
+msgid "Grid"
+msgstr "Raster"
+
+msgid "Group"
+msgstr "Groep"
+
 msgid "Help"
 msgstr "Help"
+
+msgid "Hidden"
+msgstr "Verborgen"
 
 msgid "Hide"
 msgstr "Verbergen"
@@ -113,14 +278,29 @@ msgstr "Verbergen"
 msgid "History"
 msgstr "Geschiedenis"
 
+msgid "Home"
+msgstr "Startpagina"
+
 msgid "Home folder"
 msgstr "Persoonlijke map"
+
+msgid "Idle"
+msgstr "Inactief"
 
 msgid "Information"
 msgstr "Informatie"
 
+msgid "Installation and partitioning"
+msgstr "Installatie en partitionering"
+
+msgid "Installed"
+msgstr "Geïnstalleerd"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Toetsenbord"
 
 msgid "Language"
 msgstr "Taal"
@@ -128,8 +308,20 @@ msgstr "Taal"
 msgid "Language name"
 msgstr "Nederlands"
 
+msgid "Light"
+msgstr "Licht"
+
+msgid "List"
+msgstr "Lijst"
+
 msgid "Lock"
 msgstr "Vergrendelen"
+
+msgid "Memory"
+msgstr "Geheugen"
+
+msgid "Mode"
+msgstr "Modus"
 
 msgid "Mount"
 msgstr "Aankoppelen"
@@ -140,14 +332,32 @@ msgstr "Muis"
 msgid "Move"
 msgstr "Verplaatsen"
 
+msgid "Moving"
+msgstr "Verplaatsen"
+
+msgid "Name"
+msgstr "Naam"
+
 msgid "Network"
 msgstr "Netwerk"
+
+msgid "New"
+msgstr "Nieuw"
 
 msgid "New folder"
 msgstr "Nieuwe map"
 
 msgid "Next"
 msgstr "Volgende"
+
+msgid "No battery"
+msgstr "Geen batterij"
+
+msgid "No matches"
+msgstr "Geen overeenkomsten"
+
+msgid "Normal"
+msgstr "Normaal"
 
 msgid "OK"
 msgstr "OK"
@@ -161,17 +371,41 @@ msgstr "Offline"
 msgid "On"
 msgstr "Aan"
 
+msgid "On-screen keyboard"
+msgstr "Schermtoetsenbord"
+
 msgid "Open"
 msgstr "Openen"
 
+msgid "Open folder"
+msgstr "Map openen"
+
+msgid "Other"
+msgstr "Overig"
+
+msgid "Overview"
+msgstr "Overzicht"
+
 msgid "Owner"
 msgstr "Eigenaar"
+
+msgid "Ownership"
+msgstr "Eigendom"
 
 msgid "Password"
 msgstr "Wachtwoord"
 
 msgid "Paste"
 msgstr "Plakken"
+
+msgid "Pause"
+msgstr "Pauzeren"
+
+msgid "Pending"
+msgstr "In behandeling"
+
+msgid "Performance"
+msgstr "Prestatie"
 
 msgid "Permissions"
 msgstr "Toegangsrechten"
@@ -188,8 +422,17 @@ msgstr "Privacy"
 msgid "Properties"
 msgstr "Eigenschappen"
 
+msgid "Queue"
+msgstr "Wachtrij"
+
+msgid "Read only"
+msgstr "Alleen-lezen"
+
 msgid "Refresh"
 msgstr "Vernieuwen"
+
+msgid "Reject"
+msgstr "Afwijzen"
 
 msgid "Remove"
 msgstr "Verwijderen"
@@ -200,6 +443,9 @@ msgstr "Hernoemen"
 msgid "Repair"
 msgstr "Reparatie"
 
+msgid "Repair system"
+msgstr "Repareer Systeem"
+
 msgid "Reset"
 msgstr "Reset"
 
@@ -209,14 +455,38 @@ msgstr "Herstarten"
 msgid "Restore"
 msgstr "Herstellen"
 
+msgid "Resume"
+msgstr "Hervatten"
+
+msgid "Retry"
+msgstr "Opnieuw proberen"
+
+msgid "Rotation"
+msgstr "Rotatie"
+
 msgid "Save"
 msgstr "Opslaan"
+
+msgid "Saved networks"
+msgstr "Opgeslagen netwerken"
+
+msgid "Scanning"
+msgstr "Scannen"
+
+msgid "Scanning…"
+msgstr "Scannen…"
+
+msgid "Screenshot"
+msgstr "Schermafdruk"
 
 msgid "Search"
 msgstr "Zoeken"
 
 msgid "Select"
 msgstr "Selecteren"
+
+msgid "Select all"
+msgstr "Alles selecteren"
 
 msgid "Session"
 msgstr "Sessie"
@@ -233,8 +503,14 @@ msgstr "Grootte"
 msgid "Sorting"
 msgstr "Sorteren"
 
+msgid "Source"
+msgstr "Bron"
+
 msgid "Start"
 msgstr "Starten"
+
+msgid "Starting"
+msgstr "Bezig met starten"
 
 msgid "Status"
 msgstr "Status"
@@ -242,14 +518,44 @@ msgstr "Status"
 msgid "Stop"
 msgstr "Stoppen"
 
+msgid "Stopping"
+msgstr "Bezig met stoppen"
+
+msgid "Summary"
+msgstr "Samenvatting"
+
+msgid "Suspended"
+msgstr "Onderbroken"
+
 msgid "System and disk"
 msgstr "Systeem en schijf"
 
 msgid "System health"
 msgstr "Systeemstatus"
 
+msgid "Task"
+msgstr "Taak"
+
+msgid "Temperature"
+msgstr "Temperatuur"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Total"
+msgstr "Totaal"
+
+msgid "USB and snapshots"
+msgstr "USB en momentopnamen"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, wifi en SSH"
+
+msgid "Unallocated"
+msgstr "ongebruikt"
+
+msgid "Unavailable"
+msgstr "Niet beschikbaar"
 
 msgid "Unknown"
 msgstr "Onbekend"
@@ -263,5 +569,23 @@ msgstr "Afkoppelen"
 msgid "Update"
 msgstr "Bijwerken"
 
+msgid "Updating"
+msgstr "Vernieuwen"
+
+msgid "Uptime"
+msgstr "Tijd in bedrijf"
+
+msgid "View log"
+msgstr "Log bekijken"
+
+msgid "View logs"
+msgstr "Log bekijken"
+
 msgid "Warning"
 msgstr "Waarschuwing"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-wachtwoord"
+
+msgid "‹  Back"
+msgstr "‹  Terug"

@@ -2,35 +2,230 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: bn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Actions"
+msgstr "কাজ"
+
+msgid "Add"
+msgstr "যোগ করো"
+
+msgid "Advanced"
+msgstr "অগ্রসর"
+
+msgid "All"
+msgstr "সব"
+
 msgid "Back"
 msgstr "ফিরে যাও"
 
 msgid "Backup"
 msgstr "ব্যাকআপ"
 
+msgid "Battery, thermals and storage"
+msgstr "ব্যাটারি, তাপমাত্রা ও স্টোরেজ"
+
+msgid "Boot"
+msgstr "বুট"
+
+msgid "Boot and error logs"
+msgstr "বুট ও ত্রুটির লগ"
+
 msgid "Cancel"
 msgstr "বাতিল করো"
+
+msgid "Close"
+msgstr "বন্ধ করো"
+
+msgid "Columns"
+msgstr "কলাম"
+
+msgid "Connecting"
+msgstr "সংযোগ স্থাপন করা হচ্ছে"
+
+msgid "Connecting…"
+msgstr "সংযোগ স্থাপন করা হচ্ছে…"
 
 msgid "Connections"
 msgstr "সংযোগ"
 
+msgid "Continue"
+msgstr "চালিয়ে যাও"
+
+msgid "Copy"
+msgstr "কপি করো"
+
+msgid "Copy here"
+msgstr "এখানে কপি করো"
+
+msgid "Create folder"
+msgstr "ফোল্ডার তৈরি করো"
+
+msgid "Cut"
+msgstr "কাট করো"
+
+msgid "Delete"
+msgstr "মুছে ফেলো"
+
+msgid "Details"
+msgstr "বিস্তারিত"
+
+msgid "Devices"
+msgstr "ডিভাইস"
+
 msgid "Diagnostics"
 msgstr "রোগনির্ণয়"
+
+msgid "Display, security and input"
+msgstr "পর্দা, নিরাপত্তা ও ইনপুট"
+
+msgid "Done"
+msgstr "সম্পন্ন"
+
+msgid "Edit"
+msgstr "সম্পাদনা"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ডিস্ক ও টার্মিনাল"
+
+msgid "File system"
+msgstr "ফাইল সিস্টেম"
 
 msgid "Files"
 msgstr "ফাইল"
 
+msgid "Filesystem"
+msgstr "ফাইল সিস্টেম"
+
+msgid "Folders and permissions"
+msgstr "ফোল্ডার ও অনুমতি"
+
+msgid "Go back"
+msgstr "ফিরে যাও"
+
+msgid "Good"
+msgstr "ভাল"
+
+msgid "Group"
+msgstr "গ্রুপ"
+
+msgid "Help"
+msgstr "সহায়তা"
+
+msgid "History"
+msgstr "ইতিহাস"
+
+msgid "Home"
+msgstr "হোম"
+
+msgid "Home folder"
+msgstr "ব্যক্তিগত ফোল্ডার"
+
+msgid "Information"
+msgstr "তথ্য"
+
+msgid "Installation and partitioning"
+msgstr "ইনস্টলেশন ও পার্টিশন"
+
+msgid "Kernel"
+msgstr "কার্ণেল"
+
+msgid "Language"
+msgstr "ভাষা"
+
 msgid "Language name"
 msgstr "বাংলা"
+
+msgid "Lock"
+msgstr "লক করুন"
+
+msgid "Move"
+msgstr "সরাও"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "New"
+msgstr "নতুন"
+
+msgid "Next"
+msgstr "পরবর্তী"
+
+msgid "Off"
+msgstr "বন্ধ"
+
+msgid "Open"
+msgstr "খোলো (খ)"
+
+msgid "Owner"
+msgstr "মালিক"
+
+msgid "Ownership"
+msgstr "মালিকানা"
+
+msgid "Password"
+msgstr "পাসওয়ার্ড"
+
+msgid "Paste"
+msgstr "পেস্ট"
+
+msgid "Permissions"
+msgstr "অনুমতি"
+
+msgid "Preview"
+msgstr "প্রাকদর্শন"
+
+msgid "Previous"
+msgstr "পূর্ববর্তী"
+
+msgid "Properties"
+msgstr "বৈশিষ্ট্যাবলী"
+
+msgid "Remove"
+msgstr "সরাও"
+
+msgid "Rename"
+msgstr "নাম পাল্টাও"
 
 msgid "Repair"
 msgstr "মেরামত"
 
+msgid "Reset"
+msgstr "রিসেট"
+
 msgid "Restart"
 msgstr "নতুন করে শুরু করো"
 
+msgid "Restore"
+msgstr "পুনঃস্থাপন করো"
+
+msgid "Resume"
+msgstr "আবার চালু করো"
+
+msgid "Retry"
+msgstr "আবার চেষ্টা করো"
+
+msgid "Save"
+msgstr "সংরক্ষণ করো"
+
+msgid "Search"
+msgstr "সন্ধান"
+
+msgid "Select"
+msgstr "নির্বাচন করো"
+
+msgid "Select all"
+msgstr "সব নির্বাচন করো"
+
 msgid "Settings"
 msgstr "পছন্দ"
+
+msgid "Size"
+msgstr "মাপ"
+
+msgid "Sorting"
+msgstr "সাজানো"
+
+msgid "Stop"
+msgstr "থামাও"
 
 msgid "System and disk"
 msgstr "সিস্টেম ও ডিস্ক"
@@ -40,3 +235,18 @@ msgstr "সিস্টেমের অবস্থা"
 
 msgid "Terminal"
 msgstr "টার্মিনাল"
+
+msgid "USB and snapshots"
+msgstr "USB ও স্ন্যাপশট"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ও SSH"
+
+msgid "Unlock"
+msgstr "আনলক করুন"
+
+msgid "Warning"
+msgstr "সতর্কবার্তা"
+
+msgid "‹  Back"
+msgstr "‹  ফিরে যাও"

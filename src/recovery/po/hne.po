@@ -2,32 +2,212 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hne\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ New folder"
+msgstr "+ नवा फोल्डर"
+
+msgid "Add"
+msgstr "जोड़व"
+
+msgid "Advanced"
+msgstr "विस्तृत"
+
+msgid "All"
+msgstr "सब्बो"
+
 msgid "Back"
 msgstr "पीछू"
 
 msgid "Backup"
 msgstr "बैकअप"
 
+msgid "Battery, thermals and storage"
+msgstr "बैटरी, तापमान अउ भंडार"
+
+msgid "Boot"
+msgstr "बूट"
+
+msgid "Boot and error logs"
+msgstr "बूट अउ गलती के लॉग"
+
 msgid "Cancel"
 msgstr "खारिज"
+
+msgid "Close"
+msgstr "बंद करव"
+
+msgid "Columns"
+msgstr "खंभा"
+
+msgid "Connecting"
+msgstr "जुड़त हे"
+
+msgid "Connecting…"
+msgstr "जुड़त हे…"
 
 msgid "Connections"
 msgstr "कनेक्शन"
 
+msgid "Copy"
+msgstr "नकल"
+
+msgid "Copy here"
+msgstr "नकल इहां करव"
+
+msgid "Create folder"
+msgstr "फोल्डर बनाव"
+
+msgid "Cut"
+msgstr "काटव"
+
+msgid "Delete"
+msgstr "मेटाव"
+
+msgid "Desktop"
+msgstr "डेस्कटाप"
+
+msgid "Details"
+msgstr "विवरन"
+
+msgid "Devices"
+msgstr "औजार"
+
 msgid "Diagnostics"
 msgstr "निदान"
+
+msgid "Display, security and input"
+msgstr "स्क्रीन, सुरक्षा अउ इनपुट"
+
+msgid "Done"
+msgstr "पूरा"
+
+msgid "Edit"
+msgstr "संपादन"
+
+msgid "Expired"
+msgstr "मियाद खतम"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, डिस्क अउ टर्मिनल"
 
 msgid "Files"
 msgstr "फाइल मन"
 
+msgid "Folders and permissions"
+msgstr "फोल्डर अउ अनुमति"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Help"
+msgstr "मदद"
+
+msgid "Home"
+msgstr "घर"
+
+msgid "Information"
+msgstr "जानकारी"
+
+msgid "Installation and partitioning"
+msgstr "स्थापना अउ विभाजन"
+
+msgid "Kernel"
+msgstr "कर्नेल"
+
+msgid "Language"
+msgstr "भाखा"
+
 msgid "Language name"
 msgstr "छत्तीसगढ़ी"
+
+msgid "Lock"
+msgstr "ताला लगाव"
+
+msgid "Memory"
+msgstr "मेमोरीः"
+
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Move"
+msgstr "खिसकाव"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "New"
+msgstr "नवा"
+
+msgid "New folder"
+msgstr "नवा फोल्डर"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Open"
+msgstr "खोलव"
+
+msgid "Owner"
+msgstr "मालिक"
+
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgid "Paste"
+msgstr "चिपकाव"
+
+msgid "Pause"
+msgstr "ठहरव"
+
+msgid "Performance"
+msgstr "परफार्मेंस"
+
+msgid "Preview"
+msgstr "प्रिव्यू"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Properties"
+msgstr "गुन"
+
+msgid "Remove"
+msgstr "हटाव"
+
+msgid "Rename"
+msgstr "नाम बदलव"
 
 msgid "Repair"
 msgstr "मरम्मत"
 
+msgid "Reset"
+msgstr "रीसेट"
+
+msgid "Restart"
+msgstr "फेर चालू करव"
+
+msgid "Save"
+msgstr "सहेजव"
+
+msgid "Search"
+msgstr "खोजव"
+
+msgid "Select all"
+msgstr "सब्बो चुनव"
+
 msgid "Settings"
 msgstr "सेटिंग"
+
+msgid "Size"
+msgstr "आकार"
+
+msgid "Sorting"
+msgstr "छांटत हे"
+
+msgid "Stop"
+msgstr "रुकव"
 
 msgid "System and disk"
 msgstr "सिस्टम अउ डिस्क"
@@ -37,3 +217,18 @@ msgstr "सिस्टम के हालत"
 
 msgid "Terminal"
 msgstr "टर्मिनल"
+
+msgid "USB and snapshots"
+msgstr "USB अउ स्नैपशॉट"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, वाई-फाई अउ SSH"
+
+msgid "Unknown"
+msgstr "अग्यात"
+
+msgid "Unlock"
+msgstr "ताला खोलव"
+
+msgid "‹  Back"
+msgstr "‹  पीछू"

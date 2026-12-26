@@ -2,6 +2,12 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: vi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "+ Folder"
+msgstr "+ Thư mục"
+
+msgid "+ New folder"
+msgstr "+ Thư mục mới"
+
 msgid "About"
 msgstr "Thông tin"
 
@@ -14,6 +20,9 @@ msgstr "Thêm"
 msgid "Advanced"
 msgstr "Nâng cao"
 
+msgid "All"
+msgstr "Tất cả"
+
 msgid "Back"
 msgstr "Lùi"
 
@@ -23,11 +32,44 @@ msgstr "Sao lưu"
 msgid "Battery"
 msgstr "Pin"
 
+msgid "Battery health"
+msgstr "Sức chứa của pin"
+
+msgid "Battery, thermals and storage"
+msgstr "Pin, nhiệt độ và lưu trữ"
+
+msgid "Boot"
+msgstr "Khởi động"
+
+msgid "Boot and error logs"
+msgstr "Nhật ký khởi động và lỗi"
+
+msgid "Cache"
+msgstr "Sẵn"
+
 msgid "Cancel"
 msgstr "Huỷ"
 
+msgid "Capacity"
+msgstr "Dung lượng"
+
+msgid "Cleanup"
+msgstr "Dọn dẹp"
+
+msgid "Clear history"
+msgstr "Xoá lịch sử"
+
 msgid "Close"
 msgstr "Đóng"
+
+msgid "Compare"
+msgstr "So sánh"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
 
 msgid "Connections"
 msgstr "Kết nối"
@@ -38,13 +80,37 @@ msgstr "Tiếp tục"
 msgid "Copy"
 msgstr "Chép"
 
+msgid "Copy here"
+msgstr "Chép vào đây"
+
+msgid "Copying"
+msgstr "Chép"
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "Create…"
+msgstr "Tạo…"
+
+msgid "Cut"
+msgstr "Cắt"
+
 msgid "Delete"
 msgstr "Xoá"
+
+msgid "Delete files"
+msgstr "Xoá tệp"
+
+msgid "Desktop"
+msgstr "Bàn làm việc"
 
 msgid "Details"
 msgstr "Chi tiết"
 
 msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Devices"
 msgstr "Thiết bị"
 
 msgid "Diagnostics"
@@ -53,8 +119,17 @@ msgstr "Chẩn đoán"
 msgid "Disabled"
 msgstr "Tắt"
 
+msgid "Display"
+msgstr "Hiển thị"
+
+msgid "Display, security and input"
+msgstr "Màn hình, bảo mật và nhập liệu"
+
 msgid "Done"
 msgstr "Xong"
+
+msgid "Download"
+msgstr "Tải về"
 
 msgid "Edit"
 msgstr "Sửa"
@@ -62,14 +137,44 @@ msgstr "Sửa"
 msgid "Encryption"
 msgstr "Mật mã hoá"
 
+msgid "Expired"
+msgstr "Quá hạn"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, đĩa và dòng lệnh"
+
+msgid "File name"
+msgstr "Tên tệp"
+
 msgid "File system"
 msgstr "Hệ thống tệp"
 
 msgid "Files"
 msgstr "Tệp"
 
+msgid "Filesystem"
+msgstr "Hệ thống tệp"
+
+msgid "Filters"
+msgstr "Bộ lọc"
+
 msgid "Folder"
 msgstr "Thư mục"
+
+msgid "Folders and permissions"
+msgstr "Thư mục và quyền"
+
+msgid "Go back"
+msgstr "Đi lùi"
+
+msgid "Good"
+msgstr "Tốt"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "Group"
+msgstr "Nhóm"
 
 msgid "Help"
 msgstr "Trợ giúp"
@@ -80,14 +185,26 @@ msgstr "Ẩn"
 msgid "History"
 msgstr "Lịch sử"
 
+msgid "Home"
+msgstr "Nhà"
+
 msgid "Home folder"
 msgstr "Thư mục Nhà"
 
 msgid "Information"
 msgstr "Thông tin"
 
+msgid "Installation and partitioning"
+msgstr "Cài đặt và phân vùng"
+
+msgid "Installed"
+msgstr "Đã cài"
+
 msgid "Kernel"
 msgstr "Nhân"
+
+msgid "Keyboard"
+msgstr "Bàn phím"
 
 msgid "Language"
 msgstr "Ngôn ngữ"
@@ -95,8 +212,17 @@ msgstr "Ngôn ngữ"
 msgid "Language name"
 msgstr "Tiếng Việt"
 
+msgid "List"
+msgstr "Danh sách"
+
 msgid "Lock"
 msgstr "Khoá"
+
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Mode"
+msgstr "Chế độ"
 
 msgid "Mount"
 msgstr "Gắn kết"
@@ -107,11 +233,26 @@ msgstr "Chuột"
 msgid "Move"
 msgstr "Di chuyển"
 
+msgid "Moving"
+msgstr "Chuyển"
+
+msgid "Name"
+msgstr "Tên"
+
 msgid "Network"
 msgstr "Mạng"
 
+msgid "New"
+msgstr "Mới"
+
 msgid "New folder"
 msgstr "Thư mục mới"
+
+msgid "No matches"
+msgstr "Không mục nào khớp"
+
+msgid "Normal"
+msgstr "Thường"
 
 msgid "Off"
 msgstr "Tắt"
@@ -122,8 +263,17 @@ msgstr "Bật"
 msgid "Open"
 msgstr "Mở"
 
+msgid "Open folder"
+msgstr "Mở thư mục"
+
+msgid "Other"
+msgstr "Khác"
+
 msgid "Owner"
 msgstr "Chủ sở hữu"
+
+msgid "Ownership"
+msgstr "Quyền sở hữu"
 
 msgid "Password"
 msgstr "Mật khẩu"
@@ -131,11 +281,20 @@ msgstr "Mật khẩu"
 msgid "Paste"
 msgstr "Dán"
 
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Performance"
+msgstr "Hiệu năng"
+
 msgid "Permissions"
 msgstr "Quyền"
 
 msgid "Preview"
 msgstr "Xem thử"
+
+msgid "Processor"
+msgstr "Bộ xử lí"
 
 msgid "Properties"
 msgstr "Thuộc tính"
@@ -161,6 +320,15 @@ msgstr "Bắt đầu lại"
 msgid "Restore"
 msgstr "Khôi phục"
 
+msgid "Resume"
+msgstr "Tiếp tục trở lại"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Rotation"
+msgstr "Xoay"
+
 msgid "Save"
 msgstr "Lưu"
 
@@ -169,6 +337,9 @@ msgstr "Tìm kiếm"
 
 msgid "Select"
 msgstr "Chọn"
+
+msgid "Select all"
+msgstr "Chọn tất cả"
 
 msgid "Session"
 msgstr "Phiên"
@@ -185,8 +356,14 @@ msgstr "Kích thước"
 msgid "Sorting"
 msgstr "Sắp xếp"
 
+msgid "Source"
+msgstr "Nguồn"
+
 msgid "Start"
 msgstr "Bắt đầu"
+
+msgid "Status"
+msgstr "Trạng thái"
 
 msgid "Stop"
 msgstr "Dừng"
@@ -197,14 +374,41 @@ msgstr "Hệ thống và ổ đĩa"
 msgid "System health"
 msgstr "Tình trạng hệ thống"
 
+msgid "Task"
+msgstr "Tác vụ"
+
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
 msgid "Terminal"
 msgstr "Dòng lệnh"
+
+msgid "Total"
+msgstr "Tổng"
+
+msgid "USB and snapshots"
+msgstr "USB và ảnh chụp nhanh"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi và SSH"
+
+msgid "Unavailable"
+msgstr "Không có"
 
 msgid "Unknown"
 msgstr "Không rõ"
 
+msgid "Unlock"
+msgstr "Mở khóa"
+
 msgid "Unmount"
 msgstr "Bỏ gắn kết"
 
+msgid "Uptime"
+msgstr "Thời gian vận hành"
+
 msgid "Warning"
 msgstr "Cảnh báo"
+
+msgid "‹  Back"
+msgstr "‹  Lùi"

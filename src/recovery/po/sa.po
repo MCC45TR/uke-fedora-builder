@@ -2,26 +2,296 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: sa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   संबद्धः"
+
+msgid "+ Folder"
+msgstr "+ समुच्चय"
+
+msgid "+ New folder"
+msgstr "+ नूतनं पुटम्"
+
+msgid "About"
+msgstr "विषये"
+
+msgid "Actions"
+msgstr "कर्माणि"
+
+msgid "Add"
+msgstr "संयोजयति"
+
+msgid "Advanced"
+msgstr "उन्नतं"
+
+msgid "All"
+msgstr "सर्वे"
+
+msgid "Archives"
+msgstr "अभिलेखागारः"
+
+msgid "Authentication"
+msgstr "प्रमाणीकरणम्"
+
+msgid "Auto"
+msgstr "ऑटो"
+
+msgid "Available"
+msgstr "उपलब्धः"
+
 msgid "Back"
 msgstr "पृष्ठभागः"
 
 msgid "Backup"
 msgstr "प्रतिलिपिः"
 
+msgid "Battery"
+msgstr "विद्युत्कोष"
+
+msgid "Battery health"
+msgstr "बैटरी स्वास्थ्यः"
+
+msgid "Battery, thermals and storage"
+msgstr "विद्युत्कोषः, तापमानं, भण्डारणं च"
+
+msgid "Blocked"
+msgstr "अवरुद्धम्"
+
+msgid "Boot"
+msgstr "पादत्राण"
+
+msgid "Boot and error logs"
+msgstr "आरम्भस्य त्रुटीनां च अभिलेखाः"
+
+msgid "Brightness"
+msgstr "कान्तिः"
+
+msgid "Browse files"
+msgstr "सञ्चिकाः ब्राउज् कुर्वन्तु"
+
+msgid "Cache"
+msgstr "संग्रहणम्"
+
 msgid "Cancel"
 msgstr "निरसयतु"
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Cleanup"
+msgstr "स्वच्छता"
+
+msgid "Clear history"
+msgstr "इतिहासं स्पष्टं कुरुत"
+
+msgid "Close"
+msgstr "पिधानं करोतु"
+
+msgid "Close terminal"
+msgstr "टर्मिनल् बन्दं कुर्वन्तु"
+
+msgid "Columns"
+msgstr "स्तम्भाः"
+
+msgid "Compare"
+msgstr "तूल"
+
+msgid "Connect"
+msgstr "संयुज्"
+
+msgid "Connected"
+msgstr "संबद्धः"
+
+msgid "Connecting"
+msgstr "संयोजयन्"
+
+msgid "Connecting…"
+msgstr "संयोजयन्…"
+
+msgid "Connection failed"
+msgstr "संयोजनं विफलम् अभवत्"
 
 msgid "Connections"
 msgstr "संयोगाः"
 
+msgid "Continue"
+msgstr "अनुवर्तते"
+
+msgid "Copy"
+msgstr "प्रतिलिपि"
+
+msgid "Copy here"
+msgstr "अत्र प्रतिलिख्यताम्"
+
+msgid "Copying"
+msgstr "प्रतिलिपिकरणम्"
+
+msgid "Create"
+msgstr "निर्मियताम्"
+
+msgid "Create folder"
+msgstr "समुच्चय रचयन्तु"
+
+msgid "Create…"
+msgstr "सृष्टा…"
+
+msgid "Critical"
+msgstr "गंभीरः"
+
+msgid "Cut"
+msgstr "छिन्न"
+
+msgid "Delete"
+msgstr "लुप्"
+
+msgid "Delete files"
+msgstr "सञ्चिकाः विलोपयन्तु"
+
+msgid "Deny"
+msgstr "अपह्नुते"
+
+msgid "Desktop"
+msgstr "डेस्कटॉप"
+
+msgid "Details"
+msgstr "वर्णन"
+
+msgid "Device"
+msgstr "उपकरणम्‌"
+
+msgid "Device status"
+msgstr "यन्त्रस्य स्थितिः"
+
+msgid "Devices"
+msgstr "यन्त्राणि"
+
 msgid "Diagnostics"
 msgstr "निदानम्"
+
+msgid "Disabled"
+msgstr "अक्षमित"
+
+msgid "Disconnect"
+msgstr "विच्छेदं कुर्वन्तु"
+
+msgid "Disconnected"
+msgstr "विच्छिन्नः"
+
+msgid "Disk"
+msgstr "भण्डारणम्"
+
+msgid "Display"
+msgstr "प्रदर्शनम्"
+
+msgid "Display, security and input"
+msgstr "पटलं, सुरक्षा, निवेशश्च"
 
 msgid "Done"
 msgstr "कृतम्‌"
 
+msgid "Download"
+msgstr "अवाहरन"
+
+msgid "Edit"
+msgstr "सम्पादन"
+
+msgid "Enabled"
+msgstr "सक्षमम्"
+
+msgid "Encryption"
+msgstr "गुप्तीकरण (Encryption)"
+
+msgid "Errors"
+msgstr "दोषाः"
+
+msgid "Expired"
+msgstr "परीत"
+
+msgid "Export"
+msgstr "निर्यात"
+
+msgid "Extract"
+msgstr "निष्कर्शन"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, चक्रिका, टर्मिनल् च"
+
+msgid "File name"
+msgstr "सञ्चिकानाम"
+
+msgid "File system"
+msgstr "सञ्चिकातन्त्रम्"
+
 msgid "Files"
 msgstr "सञ्चिकाः"
+
+msgid "Filesystem"
+msgstr "सञ्चिकातन्त्रम्"
+
+msgid "Filters"
+msgstr "फ़िल्टर"
+
+msgid "Folder"
+msgstr "समुच्चय"
+
+msgid "Folders and permissions"
+msgstr "सञ्चयिकाः अनुमतयश्च"
+
+msgid "Forget"
+msgstr "विस्मृत"
+
+msgid "Gateway"
+msgstr "प्रवेशद्वारः"
+
+msgid "Go back"
+msgstr "पुनः गच्छतु"
+
+msgid "Good"
+msgstr "शोभन"
+
+msgid "Graphics"
+msgstr "ग्राफिक्स"
+
+msgid "Grid"
+msgstr "गृध्र"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Help"
+msgstr "साहाय्यम्‌"
+
+msgid "Hidden"
+msgstr "अदृष्ट"
+
+msgid "Hide"
+msgstr "गोपयतु"
+
+msgid "History"
+msgstr "इतिहास"
+
+msgid "Home"
+msgstr "गृहम्‌"
+
+msgid "Home folder"
+msgstr "गृहपुटम्"
+
+msgid "Idle"
+msgstr "आलम"
+
+msgid "Information"
+msgstr "सूचना"
+
+msgid "Installation and partitioning"
+msgstr "संस्थापनं विभाजनं च"
+
+msgid "Installed"
+msgstr "स्थापित्"
+
+msgid "Kernel"
+msgstr "कर्नेल"
+
+msgid "Keyboard"
+msgstr "कीबोर्ड"
 
 msgid "Language"
 msgstr "भाषा"
@@ -29,20 +299,218 @@ msgstr "भाषा"
 msgid "Language name"
 msgstr "संस्कृतम्"
 
+msgid "Light"
+msgstr "प्रकाशः"
+
+msgid "List"
+msgstr "सूची"
+
 msgid "Lock"
 msgstr "ताल"
+
+msgid "Memory"
+msgstr "स्मृति"
+
+msgid "Mode"
+msgstr "मोडः"
+
+msgid "Mount"
+msgstr "माउण्ट्"
+
+msgid "Mouse"
+msgstr "मूषकः"
+
+msgid "Move"
+msgstr "चलनम्"
+
+msgid "Moving"
+msgstr "स्थापनम्"
+
+msgid "Name"
+msgstr "नामः"
+
+msgid "Network"
+msgstr "जालकृति"
+
+msgid "New"
+msgstr "नूतनम्‌"
+
+msgid "New folder"
+msgstr "नूतनं पुटम्"
+
+msgid "Next"
+msgstr "अग्रिम"
+
+msgid "No battery"
+msgstr "बैटरी नास्ति"
+
+msgid "No matches"
+msgstr "न मेलनं"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "OK"
+msgstr "अस्तु"
+
+msgid "Off"
+msgstr "दूरे"
+
+msgid "Offline"
+msgstr "अफलाइन"
+
+msgid "On"
+msgstr "इत्युपरि"
+
+msgid "Open"
+msgstr "उद्घाटित"
+
+msgid "Open folder"
+msgstr "पुटं उद्घाटयन्तु"
+
+msgid "Other"
+msgstr "इतर"
+
+msgid "Overview"
+msgstr "अवलोकनम्"
+
+msgid "Owner"
+msgstr "स्वामी"
+
+msgid "Ownership"
+msgstr "स्वामित्वम्"
 
 msgid "Password"
 msgstr "समाभाष्"
 
+msgid "Paste"
+msgstr "चिनोतु"
+
+msgid "Pause"
+msgstr "विराम"
+
+msgid "Pending"
+msgstr "विचाराधीनः"
+
+msgid "Performance"
+msgstr "प्रदर्शनम्‌"
+
+msgid "Permissions"
+msgstr "अनुमतिः"
+
+msgid "Preview"
+msgstr "पूर्वावलोकनम्"
+
+msgid "Previous"
+msgstr "पूर्वतनम्‌"
+
+msgid "Privacy"
+msgstr "निजता"
+
+msgid "Processor"
+msgstr "संसाधकः"
+
+msgid "Properties"
+msgstr "गुणाः"
+
+msgid "Queue"
+msgstr "पङ्क्ति"
+
+msgid "Read only"
+msgstr "केवलं पठनीयम्"
+
+msgid "Refresh"
+msgstr "ताजगी"
+
+msgid "Reject"
+msgstr "अस्वीकार"
+
+msgid "Remove"
+msgstr "अपाकरोति"
+
+msgid "Rename"
+msgstr "पुनर्नाम"
+
 msgid "Repair"
 msgstr "संस्कारः"
+
+msgid "Reset"
+msgstr "पुनः सेट् करें"
 
 msgid "Restart"
 msgstr "पुनः आरभत"
 
+msgid "Restore"
+msgstr "निर्यत्"
+
+msgid "Resume"
+msgstr "पुनर्प्रारम्भय"
+
+msgid "Retry"
+msgstr "पुनः प्रयतस्व"
+
+msgid "Rotation"
+msgstr "परिभ्रमणम्"
+
+msgid "Save"
+msgstr "रक्ष्"
+
+msgid "Saved networks"
+msgstr "रक्षितजालम्"
+
+msgid "Scanning"
+msgstr "स्कैनिङ्ग"
+
+msgid "Scanning…"
+msgstr "स्कैनिङ्ग…"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Search"
+msgstr "अन्वेषण"
+
+msgid "Select"
+msgstr "विचि"
+
+msgid "Select all"
+msgstr "सर्वं चिनोतु"
+
+msgid "Session"
+msgstr "सत्र"
+
 msgid "Settings"
 msgstr "सेटिंग्स्"
+
+msgid "Show"
+msgstr "दर्शयतु"
+
+msgid "Size"
+msgstr "आकृति"
+
+msgid "Sorting"
+msgstr "क्रमाङ्कनम्"
+
+msgid "Source"
+msgstr "स्रोतः"
+
+msgid "Start"
+msgstr "प्रारंभः"
+
+msgid "Starting"
+msgstr "आरभ्यते"
+
+msgid "Status"
+msgstr "स्थितिः"
+
+msgid "Stop"
+msgstr "विरमतु"
+
+msgid "Stopping"
+msgstr "स्थगितम्"
+
+msgid "Suspended"
+msgstr "निलंबित"
 
 msgid "System and disk"
 msgstr "प्रणाली च चक्रम्"
@@ -50,8 +518,53 @@ msgstr "प्रणाली च चक्रम्"
 msgid "System health"
 msgstr "प्रणाल्याः स्थितिः"
 
+msgid "Task"
+msgstr "कार्य"
+
+msgid "Temperature"
+msgstr "तापमान"
+
 msgid "Terminal"
 msgstr "टर्मिनल्"
 
+msgid "Total"
+msgstr "कुल"
+
+msgid "USB and snapshots"
+msgstr "USB स्थितिचित्राणि च"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi, SSH च"
+
+msgid "Unallocated"
+msgstr "अनावंटित"
+
+msgid "Unavailable"
+msgstr "अनुपलब्धम्"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
 msgid "Unlock"
 msgstr "अनलॉक"
+
+msgid "Unmount"
+msgstr "असंचादयति"
+
+msgid "Update"
+msgstr "अद्यतन"
+
+msgid "Uptime"
+msgstr "अपटाइम"
+
+msgid "View log"
+msgstr "लॉगं पश्यन्तु"
+
+msgid "View logs"
+msgstr "लॉगं पश्यन्तु"
+
+msgid "Warning"
+msgstr "चेतवानी"
+
+msgid "‹  Back"
+msgstr "‹  पृष्ठभागः"

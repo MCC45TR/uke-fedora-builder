@@ -2,35 +2,140 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "All"
+msgstr "Բոլորը"
+
 msgid "Back"
 msgstr "Հետ"
 
 msgid "Backup"
 msgstr "Պահուստային պատճեն"
 
+msgid "Battery, thermals and storage"
+msgstr "Մարտկոց, ջերմաստիճան և պահեստ"
+
+msgid "Boot"
+msgstr "Բեռնում"
+
+msgid "Boot and error logs"
+msgstr "Բեռնման և սխալների մատյաններ"
+
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+msgid "Close"
+msgstr "Փակել"
+
+msgid "Connecting"
+msgstr "Կապի հաստատում"
+
+msgid "Connecting…"
+msgstr "Կապի հաստատում…"
+
 msgid "Connections"
 msgstr "Կապեր"
+
+msgid "Copy"
+msgstr "Կրկնօրինակել"
+
+msgid "Cut"
+msgstr "Կտրել"
+
+msgid "Delete"
+msgstr "Ջնջել"
 
 msgid "Diagnostics"
 msgstr "Ախտորոշում"
 
+msgid "Display, security and input"
+msgstr "Էկրան, անվտանգություն և մուտք"
+
+msgid "Done"
+msgstr "Պատրաստ է"
+
+msgid "Edit"
+msgstr "Տեղեկություն"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, սկավառակ և տերմինալ"
+
 msgid "Files"
 msgstr "Ֆայլեր"
+
+msgid "Folders and permissions"
+msgstr "Պանակներ և թույլտվություններ"
+
+msgid "Help"
+msgstr "Օգնություն"
+
+msgid "Home"
+msgstr "Տուն"
+
+msgid "Installation and partitioning"
+msgstr "Տեղադրում և սկավառակի բաժանում"
+
+msgid "Language"
+msgstr "Լեզու"
 
 msgid "Language name"
 msgstr "Հայերեն"
 
+msgid "Lock"
+msgstr "Կողպել"
+
+msgid "Move"
+msgstr "Քայլ"
+
+msgid "New"
+msgstr "Նոր"
+
+msgid "Password"
+msgstr "Գաղտնաբառ"
+
+msgid "Paste"
+msgstr "Տեղադրել"
+
 msgid "Repair"
 msgstr "Վերանորոգում"
+
+msgid "Reset"
+msgstr "Վերականգնել"
 
 msgid "Restart"
 msgstr "Վերագործարկել"
 
+msgid "Save"
+msgstr "Պահպանել"
+
+msgid "Search"
+msgstr "Որոնում"
+
+msgid "Select all"
+msgstr "Նշել ամբողջը"
+
 msgid "Settings"
 msgstr "Կարգավորում"
+
+msgid "Stop"
+msgstr "Վերջացնել"
 
 msgid "System and disk"
 msgstr "Համակարգ և սկավառակ"
 
 msgid "System health"
 msgstr "Համակարգի վիճակ"
+
+msgid "Terminal"
+msgstr "Տերմինալ"
+
+msgid "USB and snapshots"
+msgstr "USB և ակնթարթային պատճեններ"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi և SSH"
+
+msgid "Unlock"
+msgstr "Ապակողպել"
+
+msgid "‹  Back"
+msgstr "‹  Հետ"

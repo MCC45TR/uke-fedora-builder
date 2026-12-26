@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: en_GB\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Connected"
+
+msgid "+ Folder"
+msgstr "+ Folder"
+
+msgid "+ New folder"
+msgstr "+ New folder"
+
 msgid "About"
 msgstr "About"
 
@@ -13,6 +22,9 @@ msgstr "Add"
 
 msgid "Advanced"
 msgstr "Advanced"
+
+msgid "Analyze"
+msgstr "Analyse"
 
 msgid "Archives"
 msgstr "Archives"
@@ -28,6 +40,15 @@ msgstr "Backup"
 
 msgid "Battery"
 msgstr "Battery"
+
+msgid "Battery, thermals and storage"
+msgstr "Battery, thermals and storage"
+
+msgid "Boot"
+msgstr "Boot"
+
+msgid "Boot and error logs"
+msgstr "Boot and error logs"
 
 msgid "Brightness"
 msgstr "Brightness"
@@ -80,6 +101,9 @@ msgstr "Disconnect"
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Display, security and input"
+msgstr "Display, security and input"
+
 msgid "Done"
 msgstr "Done"
 
@@ -95,14 +119,26 @@ msgstr "Encryption"
 msgid "Extract"
 msgstr "Extract"
 
+msgid "Fedora repair center"
+msgstr "Fedora repair centre"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk and terminal"
+
 msgid "File system"
 msgstr "File system"
 
 msgid "Files"
 msgstr "Files"
 
+msgid "Filesystem"
+msgstr "File system"
+
 msgid "Folder"
 msgstr "Folder"
+
+msgid "Folders and permissions"
+msgstr "Folders and permissions"
 
 msgid "Help"
 msgstr "Help"
@@ -125,6 +161,9 @@ msgstr "Input"
 msgid "Installation"
 msgstr "Installation"
 
+msgid "Installation and partitioning"
+msgstr "Installation and partitioning"
+
 msgid "Kernel"
 msgstr "Kernel"
 
@@ -136,6 +175,9 @@ msgstr "British English"
 
 msgid "Lock"
 msgstr "Lock"
+
+msgid "Locking ends authorization."
+msgstr "Locking ends authorisation."
 
 msgid "Mount"
 msgstr "Mount"
@@ -166,6 +208,9 @@ msgstr "Offline"
 
 msgid "On"
 msgstr "On"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Only anonymised summaries are written to USB."
 
 msgid "Open"
 msgstr "Open"
@@ -260,6 +305,12 @@ msgstr "System health"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "USB and snapshots"
+msgstr "USB and snapshots"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi and SSH"
+
 msgid "Unknown"
 msgstr "Unknown"
 
@@ -274,3 +325,6 @@ msgstr "Update"
 
 msgid "Warning"
 msgstr "Warning"
+
+msgid "‹  Back"
+msgstr "‹  Back"

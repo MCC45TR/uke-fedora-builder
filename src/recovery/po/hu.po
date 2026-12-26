@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Kapcsolódva"
+
+msgid "+ Folder"
+msgstr "+ Mappa"
+
+msgid "+ New folder"
+msgstr "+ Új mappa"
+
 msgid "About"
 msgstr "Névjegy"
 
@@ -14,11 +23,23 @@ msgstr "Hozzáadás"
 msgid "Advanced"
 msgstr "Speciális"
 
+msgid "Alignment"
+msgstr "Igazítás"
+
+msgid "All"
+msgstr "Mind"
+
 msgid "Archives"
 msgstr "Archívumok"
 
 msgid "Authentication"
 msgstr "Hitelesítés"
+
+msgid "Auto"
+msgstr "Automatikus"
+
+msgid "Available"
+msgstr "Elérhető"
 
 msgid "Back"
 msgstr "Vissza"
@@ -29,14 +50,56 @@ msgstr "Biztonsági mentés"
 msgid "Battery"
 msgstr "Akkumulátor"
 
+msgid "Battery health"
+msgstr "Akkumulátor állapota"
+
+msgid "Battery, thermals and storage"
+msgstr "Akkumulátor, hőmérséklet és tárhely"
+
+msgid "Blocked"
+msgstr "Blokkolt"
+
+msgid "Boot"
+msgstr "Rendszerindítás"
+
+msgid "Boot and error logs"
+msgstr "Indítási és hibanaplók"
+
 msgid "Brightness"
 msgstr "Fényerő"
+
+msgid "Browse files"
+msgstr "Fájlok böngészése"
+
+msgid "Cache"
+msgstr "Gyorsítótár"
 
 msgid "Cancel"
 msgstr "Mégse"
 
+msgid "Capacity"
+msgstr "Kapacitás"
+
+msgid "Cleanup"
+msgstr "Takarítás"
+
+msgid "Clear history"
+msgstr "Előzmények törlése"
+
 msgid "Close"
 msgstr "Bezárás"
+
+msgid "Close terminal"
+msgstr "Bezárja a terminált"
+
+msgid "Columns"
+msgstr "Oszlopok"
+
+msgid "Compare"
+msgstr "Összehasonlítás"
+
+msgid "Completed"
+msgstr "Befejezett"
 
 msgid "Confirm"
 msgstr "Megerősít"
@@ -47,6 +110,18 @@ msgstr "Kapcsolódás"
 msgid "Connected"
 msgstr "Kapcsolódva"
 
+msgid "Connecting"
+msgstr "Csatlakozás"
+
+msgid "Connecting…"
+msgstr "Csatlakozás…"
+
+msgid "Connection details"
+msgstr "Kapcsolat részletei"
+
+msgid "Connection failed"
+msgstr "Kapcsolódás sikertelen"
+
 msgid "Connections"
 msgstr "Kapcsolatok"
 
@@ -56,17 +131,53 @@ msgstr "Folytatás"
 msgid "Copy"
 msgstr "Másolás"
 
+msgid "Copy here"
+msgstr "Másolás ide"
+
+msgid "Copying"
+msgstr "Másolás"
+
 msgid "Create"
 msgstr "Létrehozás"
 
+msgid "Create folder"
+msgstr "Új mappa"
+
+msgid "Create…"
+msgstr "Létrehozás…"
+
+msgid "Critical"
+msgstr "Kritikus"
+
+msgid "Cut"
+msgstr "Kivágás"
+
+msgid "Dark"
+msgstr "Sötét"
+
 msgid "Delete"
 msgstr "Törlés"
+
+msgid "Delete files"
+msgstr "Fájlok törlése"
+
+msgid "Deny"
+msgstr "Tiltás"
+
+msgid "Desktop"
+msgstr "Asztal"
 
 msgid "Details"
 msgstr "Részletek"
 
 msgid "Device"
 msgstr "Eszköz"
+
+msgid "Device status"
+msgstr "Eszközállapot"
+
+msgid "Devices"
+msgstr "Eszközök"
 
 msgid "Diagnostics"
 msgstr "Diagnosztika"
@@ -77,11 +188,26 @@ msgstr "Letiltva"
 msgid "Disconnect"
 msgstr "Kapcsolat bontása"
 
+msgid "Disconnected"
+msgstr "Szétkapcsolva"
+
 msgid "Disk"
 msgstr "Lemez"
 
+msgid "Display"
+msgstr "Díszbetűtípus"
+
+msgid "Display, security and input"
+msgstr "Kijelző, biztonság és bevitel"
+
 msgid "Done"
 msgstr "Kész"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Downloading"
+msgstr "Letöltés"
 
 msgid "Edit"
 msgstr "Szerkesztés"
@@ -92,8 +218,23 @@ msgstr "Bekapcsolva"
 msgid "Encryption"
 msgstr "Titkosítás"
 
+msgid "Errors"
+msgstr "Hibák"
+
+msgid "Expired"
+msgstr "Lejárt"
+
+msgid "Export"
+msgstr "Exportálás"
+
 msgid "Extract"
 msgstr "Kibontás"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, lemez és terminál"
+
+msgid "File name"
+msgstr "Fájlnév"
 
 msgid "File system"
 msgstr "Fájlrendszer"
@@ -101,11 +242,44 @@ msgstr "Fájlrendszer"
 msgid "Files"
 msgstr "Fájlok"
 
+msgid "Filesystem"
+msgstr "Fájlrendszer"
+
+msgid "Filters"
+msgstr "Szűrők"
+
 msgid "Folder"
 msgstr "Mappa"
 
+msgid "Folders and permissions"
+msgstr "Mappák és jogosultságok"
+
+msgid "Forget"
+msgstr "Elfelejtés"
+
+msgid "Gateway"
+msgstr "Átjáró"
+
+msgid "Go back"
+msgstr "Vissza"
+
+msgid "Good"
+msgstr "jó"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Rács"
+
+msgid "Group"
+msgstr "Csoport"
+
 msgid "Help"
 msgstr "Súgó"
+
+msgid "Hidden"
+msgstr "Rejtett"
 
 msgid "Hide"
 msgstr "Elrejtés"
@@ -113,14 +287,29 @@ msgstr "Elrejtés"
 msgid "History"
 msgstr "Előzmények"
 
+msgid "Home"
+msgstr "Saját mappa"
+
 msgid "Home folder"
 msgstr "Saját mappa"
+
+msgid "Idle"
+msgstr "Inaktív"
 
 msgid "Information"
 msgstr "Információ"
 
+msgid "Installation and partitioning"
+msgstr "Telepítés és particionálás"
+
+msgid "Installed"
+msgstr "Telepített"
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Keyboard"
+msgstr "Billentyűzet"
 
 msgid "Language"
 msgstr "Nyelv"
@@ -128,8 +317,20 @@ msgstr "Nyelv"
 msgid "Language name"
 msgstr "Magyar"
 
+msgid "Light"
+msgstr "Világos"
+
+msgid "List"
+msgstr "Lista"
+
 msgid "Lock"
 msgstr "Zárolás"
+
+msgid "Memory"
+msgstr "Memória"
+
+msgid "Mode"
+msgstr "Mód"
 
 msgid "Mount"
 msgstr "Csatlakoztatás"
@@ -140,14 +341,32 @@ msgstr "Egér"
 msgid "Move"
 msgstr "Mozgatás"
 
+msgid "Moving"
+msgstr "Áthelyezés"
+
+msgid "Name"
+msgstr "Név"
+
 msgid "Network"
 msgstr "Hálózat"
+
+msgid "New"
+msgstr "Új"
 
 msgid "New folder"
 msgstr "Új mappa"
 
 msgid "Next"
 msgstr "Tovább"
+
+msgid "No battery"
+msgstr "Nincs akku"
+
+msgid "No matches"
+msgstr "Nincs találat"
+
+msgid "Normal"
+msgstr "Normál"
 
 msgid "OK"
 msgstr "OK"
@@ -164,14 +383,35 @@ msgstr "Be"
 msgid "Open"
 msgstr "Megnyitás"
 
+msgid "Open folder"
+msgstr "Mappa megnyitása"
+
+msgid "Other"
+msgstr "Egyéb"
+
+msgid "Overview"
+msgstr "Áttekintés"
+
 msgid "Owner"
 msgstr "Tulajdonos"
+
+msgid "Ownership"
+msgstr "Tulajdonjog"
 
 msgid "Password"
 msgstr "Jelszó"
 
 msgid "Paste"
 msgstr "Beillesztés"
+
+msgid "Pause"
+msgstr "Szünet"
+
+msgid "Pending"
+msgstr "Folyamatban"
+
+msgid "Performance"
+msgstr "Teljesítmény"
 
 msgid "Permissions"
 msgstr "Jogosultságok"
@@ -185,11 +425,23 @@ msgstr "Előző"
 msgid "Privacy"
 msgstr "Adatvédelem"
 
+msgid "Processor"
+msgstr "Processzor"
+
 msgid "Properties"
 msgstr "Tulajdonságok"
 
+msgid "Queue"
+msgstr "Nyomtatási sor"
+
+msgid "Read only"
+msgstr "Csak olvasható"
+
 msgid "Refresh"
 msgstr "Frissítés"
+
+msgid "Reject"
+msgstr "Elutasítás"
 
 msgid "Remove"
 msgstr "Eltávolítás"
@@ -200,6 +452,9 @@ msgstr "Átnevezés"
 msgid "Repair"
 msgstr "Javítás"
 
+msgid "Repair system"
+msgstr "Rendszer javítása"
+
 msgid "Reset"
 msgstr "Visszaállítás"
 
@@ -209,14 +464,38 @@ msgstr "Újraindítás"
 msgid "Restore"
 msgstr "Visszaállítás"
 
+msgid "Resume"
+msgstr "Folytatás"
+
+msgid "Retry"
+msgstr "Újra"
+
+msgid "Rotation"
+msgstr "Forgás"
+
 msgid "Save"
 msgstr "Mentés"
+
+msgid "Saved networks"
+msgstr "Mentett hálózatok"
+
+msgid "Scanning"
+msgstr "Keresés"
+
+msgid "Scanning…"
+msgstr "Keresés…"
+
+msgid "Screenshot"
+msgstr "Képernyőkép"
 
 msgid "Search"
 msgstr "Keresés"
 
 msgid "Select"
 msgstr "Kiválasztás"
+
+msgid "Select all"
+msgstr "Összes kijelölése"
 
 msgid "Session"
 msgstr "Munkamenet"
@@ -233,7 +512,13 @@ msgstr "Méret"
 msgid "Sorting"
 msgstr "Rendezés"
 
+msgid "Source"
+msgstr "Forrás"
+
 msgid "Start"
+msgstr "Indítás"
+
+msgid "Starting"
 msgstr "Indítás"
 
 msgid "Status"
@@ -242,14 +527,44 @@ msgstr "Állapot"
 msgid "Stop"
 msgstr "Leállítás"
 
+msgid "Stopping"
+msgstr "Leállítás"
+
+msgid "Summary"
+msgstr "Összegzés"
+
+msgid "Suspended"
+msgstr "Felfüggesztve"
+
 msgid "System and disk"
 msgstr "Rendszer és lemez"
 
 msgid "System health"
 msgstr "Rendszerállapot"
 
+msgid "Task"
+msgstr "Feladat"
+
+msgid "Temperature"
+msgstr "Hőmérséklet"
+
 msgid "Terminal"
 msgstr "Terminál"
+
+msgid "Total"
+msgstr "Teljes"
+
+msgid "USB and snapshots"
+msgstr "USB és pillanatképek"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi és SSH"
+
+msgid "Unallocated"
+msgstr "nem lefoglalt"
+
+msgid "Unavailable"
+msgstr "Nem érhető el"
 
 msgid "Unknown"
 msgstr "Ismeretlen"
@@ -263,5 +578,23 @@ msgstr "Leválasztás"
 msgid "Update"
 msgstr "Frissítés"
 
+msgid "Updating"
+msgstr "Frissítés"
+
+msgid "Uptime"
+msgstr "Működési idő"
+
+msgid "View log"
+msgstr "Napló megtekintése"
+
+msgid "View logs"
+msgstr "Napló megtekintése"
+
 msgid "Warning"
 msgstr "Figyelmeztetés"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi jelszó"
+
+msgid "‹  Back"
+msgstr "‹  Vissza"

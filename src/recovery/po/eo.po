@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: eo\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Konektis"
+
+msgid "+ Folder"
+msgstr "+ Dosierujo"
+
+msgid "+ New folder"
+msgstr "+ Nova dosierujo"
+
 msgid "About"
 msgstr "Pri"
 
@@ -14,11 +23,20 @@ msgstr "Aldoni"
 msgid "Advanced"
 msgstr "Altnivela"
 
+msgid "All"
+msgstr "Ĉiuj"
+
 msgid "Archives"
 msgstr "Arkivoj"
 
 msgid "Authentication"
 msgstr "Aŭtentikigo"
+
+msgid "Auto"
+msgstr "Aŭtomata"
+
+msgid "Available"
+msgstr "Disponebla"
 
 msgid "Back"
 msgstr "Reen"
@@ -29,20 +47,71 @@ msgstr "Sekurkopio"
 msgid "Battery"
 msgstr "Baterio"
 
+msgid "Battery health"
+msgstr "Bateria Sano"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterio, temperaturo kaj konservejo"
+
+msgid "Blocked"
+msgstr "Blokita"
+
+msgid "Boot"
+msgstr "praŝarga"
+
+msgid "Boot and error logs"
+msgstr "Protokoloj de starto kaj eraroj"
+
 msgid "Brightness"
 msgstr "Brileco"
+
+msgid "Browse files"
+msgstr "Foliumi Dosieroj"
+
+msgid "Cache"
+msgstr "Kaŝaĵo"
 
 msgid "Cancel"
 msgstr "Nuligi"
 
+msgid "Capacity"
+msgstr "Kapacito"
+
+msgid "Cleanup"
+msgstr "Purigado"
+
+msgid "Clear history"
+msgstr "Forviŝi Historion"
+
 msgid "Close"
 msgstr "Fermi"
+
+msgid "Close terminal"
+msgstr "Fermi terminalon"
+
+msgid "Columns"
+msgstr "Kolumnoj"
+
+msgid "Compare"
+msgstr "Kompari"
 
 msgid "Connect"
 msgstr "Konekti"
 
 msgid "Connected"
 msgstr "Konektis"
+
+msgid "Connecting"
+msgstr "Konektanta"
+
+msgid "Connecting…"
+msgstr "Konektanta…"
+
+msgid "Connection details"
+msgstr "Detaloj de Konekto"
+
+msgid "Connection failed"
+msgstr "Konekto malsukcesis"
 
 msgid "Connections"
 msgstr "Konektoj"
@@ -53,17 +122,50 @@ msgstr "Daŭrigi"
 msgid "Copy"
 msgstr "Kopii"
 
+msgid "Copy here"
+msgstr "Kopii tie"
+
+msgid "Copying"
+msgstr "Kopiado"
+
 msgid "Create"
 msgstr "Krei"
 
+msgid "Create folder"
+msgstr "Krei dosierujon"
+
+msgid "Create…"
+msgstr "Krei…"
+
+msgid "Critical"
+msgstr "Kritikaj"
+
+msgid "Cut"
+msgstr "Tondi"
+
 msgid "Delete"
 msgstr "Forigi"
+
+msgid "Delete files"
+msgstr "Forigi dosierojn"
+
+msgid "Deny"
+msgstr "Nei"
+
+msgid "Desktop"
+msgstr "Labortablo"
 
 msgid "Details"
 msgstr "Detaloj"
 
 msgid "Device"
 msgstr "Aparato"
+
+msgid "Device status"
+msgstr "Aparata Statuso"
+
+msgid "Devices"
+msgstr "Aparatoj"
 
 msgid "Diagnostics"
 msgstr "Diagnozo"
@@ -74,11 +176,26 @@ msgstr "Malebligita"
 msgid "Disconnect"
 msgstr "Malkonekti"
 
+msgid "Disconnected"
+msgstr "Malkonektita"
+
 msgid "Disk"
 msgstr "Disko"
 
+msgid "Display"
+msgstr "Ekrano"
+
+msgid "Display, security and input"
+msgstr "Ekrano, sekureco kaj enigo"
+
 msgid "Done"
 msgstr "Farita"
+
+msgid "Download"
+msgstr "Elŝuti"
+
+msgid "Downloading"
+msgstr "Elŝutante"
 
 msgid "Edit"
 msgstr "Redakti"
@@ -89,8 +206,23 @@ msgstr "Ebligita"
 msgid "Encryption"
 msgstr "Ĉifrado"
 
+msgid "Errors"
+msgstr "Eraroj"
+
+msgid "Expired"
+msgstr "Forpasinta"
+
+msgid "Export"
+msgstr "Eksporti"
+
 msgid "Extract"
 msgstr "Ekstrakti"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disko kaj terminalo"
+
+msgid "File name"
+msgstr "Dosiernomo"
 
 msgid "File system"
 msgstr "Dosiersistemo"
@@ -98,11 +230,44 @@ msgstr "Dosiersistemo"
 msgid "Files"
 msgstr "Dosieroj"
 
+msgid "Filesystem"
+msgstr "Dosiersistemo"
+
+msgid "Filters"
+msgstr "Filtriloj"
+
 msgid "Folder"
 msgstr "Dosierujo"
 
+msgid "Folders and permissions"
+msgstr "Dosierujoj kaj permesoj"
+
+msgid "Forget"
+msgstr "Forgesi"
+
+msgid "Gateway"
+msgstr "Enirejo"
+
+msgid "Go back"
+msgstr "Reiri"
+
+msgid "Good"
+msgstr "bona"
+
+msgid "Graphics"
+msgstr "Grafikaĵoj"
+
+msgid "Grid"
+msgstr "Krado"
+
+msgid "Group"
+msgstr "Grupo"
+
 msgid "Help"
 msgstr "Helpo"
+
+msgid "Hidden"
+msgstr "Kaŝita"
 
 msgid "Hide"
 msgstr "Kaŝi"
@@ -110,14 +275,29 @@ msgstr "Kaŝi"
 msgid "History"
 msgstr "Historio"
 
+msgid "Home"
+msgstr "Hejmo"
+
 msgid "Home folder"
 msgstr "Hejma Dosierujo"
+
+msgid "Idle"
+msgstr "Senlabore"
 
 msgid "Information"
 msgstr "Informoj"
 
+msgid "Installation and partitioning"
+msgstr "Instalo kaj subdiskigo"
+
+msgid "Installed"
+msgstr "Instalita"
+
 msgid "Kernel"
 msgstr "Kerno"
+
+msgid "Keyboard"
+msgstr "Klavaro"
 
 msgid "Language"
 msgstr "Lingvo"
@@ -125,8 +305,20 @@ msgstr "Lingvo"
 msgid "Language name"
 msgstr "Esperanto"
 
+msgid "Light"
+msgstr "Lumo"
+
+msgid "List"
+msgstr "Listo"
+
 msgid "Lock"
 msgstr "Ŝlosi"
+
+msgid "Memory"
+msgstr "Memoro"
+
+msgid "Mode"
+msgstr "Reĝimo"
 
 msgid "Mount"
 msgstr "Munti"
@@ -137,14 +329,32 @@ msgstr "Muso"
 msgid "Move"
 msgstr "Movi"
 
+msgid "Moving"
+msgstr "Movanta"
+
+msgid "Name"
+msgstr "Nomo"
+
 msgid "Network"
 msgstr "Reto"
+
+msgid "New"
+msgstr "Nova"
 
 msgid "New folder"
 msgstr "Nova dosierujo"
 
 msgid "Next"
 msgstr "Sekva"
+
+msgid "No battery"
+msgstr "Neniu Baterio"
+
+msgid "No matches"
+msgstr "Neniuj alumetoj"
+
+msgid "Normal"
+msgstr "Normala"
 
 msgid "OK"
 msgstr "Bone"
@@ -161,14 +371,35 @@ msgstr "Ŝaltita"
 msgid "Open"
 msgstr "Malfermi"
 
+msgid "Open folder"
+msgstr "Malfermi Dosierujon"
+
+msgid "Other"
+msgstr "Alia"
+
+msgid "Overview"
+msgstr "Superrigardo"
+
 msgid "Owner"
 msgstr "Posedanto"
+
+msgid "Ownership"
+msgstr "Posedo"
 
 msgid "Password"
 msgstr "Pasvorto"
 
 msgid "Paste"
 msgstr "Alglui"
+
+msgid "Pause"
+msgstr "Paŭzo"
+
+msgid "Pending"
+msgstr "Traktota"
+
+msgid "Performance"
+msgstr "Rendimento"
 
 msgid "Permissions"
 msgstr "Permesoj"
@@ -182,11 +413,23 @@ msgstr "Antaŭa"
 msgid "Privacy"
 msgstr "Privateco"
 
+msgid "Processor"
+msgstr "Procesoro"
+
 msgid "Properties"
 msgstr "Ecoj"
 
+msgid "Queue"
+msgstr "Vostovico"
+
+msgid "Read only"
+msgstr "Nurlege"
+
 msgid "Refresh"
 msgstr "Refreŝigi"
+
+msgid "Reject"
+msgstr "Malakcepti"
 
 msgid "Remove"
 msgstr "Forigi"
@@ -197,6 +440,9 @@ msgstr "Renomi"
 msgid "Repair"
 msgstr "Riparo"
 
+msgid "Repair system"
+msgstr "Ripari sistemon"
+
 msgid "Reset"
 msgstr "Restarigi"
 
@@ -206,14 +452,38 @@ msgstr "Restartigi"
 msgid "Restore"
 msgstr "Restaŭri"
 
+msgid "Resume"
+msgstr "Rekomenci"
+
+msgid "Retry"
+msgstr "Reprovi"
+
+msgid "Rotation"
+msgstr "Rotacio"
+
 msgid "Save"
 msgstr "Konservi"
+
+msgid "Saved networks"
+msgstr "Konservitaj Retoj"
+
+msgid "Scanning"
+msgstr "Skanante"
+
+msgid "Scanning…"
+msgstr "Skanante…"
+
+msgid "Screenshot"
+msgstr "Ekrankopio"
 
 msgid "Search"
 msgstr "Serĉi"
 
 msgid "Select"
 msgstr "Elekti"
+
+msgid "Select all"
+msgstr "Elekti ĉiujn"
 
 msgid "Session"
 msgstr "Seanco"
@@ -230,8 +500,14 @@ msgstr "Grandeco"
 msgid "Sorting"
 msgstr "Ordigo"
 
+msgid "Source"
+msgstr "Fonto"
+
 msgid "Start"
 msgstr "Komenci"
+
+msgid "Starting"
+msgstr "Komencante"
 
 msgid "Status"
 msgstr "Statuso"
@@ -239,14 +515,44 @@ msgstr "Statuso"
 msgid "Stop"
 msgstr "Halti"
 
+msgid "Stopping"
+msgstr "Haltante"
+
+msgid "Summary"
+msgstr "Resumo"
+
+msgid "Suspended"
+msgstr "Suspendita"
+
 msgid "System and disk"
 msgstr "Sistemo kaj disko"
 
 msgid "System health"
 msgstr "Sistema stato"
 
+msgid "Task"
+msgstr "Tasko"
+
+msgid "Temperature"
+msgstr "Temperaturo"
+
 msgid "Terminal"
 msgstr "Terminalo"
+
+msgid "Total"
+msgstr "Entute"
+
+msgid "USB and snapshots"
+msgstr "USB kaj momentfotoj"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi kaj SSH"
+
+msgid "Unallocated"
+msgstr "neasignita"
+
+msgid "Unavailable"
+msgstr "Nedisponebla"
 
 msgid "Unknown"
 msgstr "Nekonata"
@@ -260,5 +566,20 @@ msgstr "Malmunti"
 msgid "Update"
 msgstr "Ĝisdatigo"
 
+msgid "Updating"
+msgstr "Ĝisdatigante"
+
+msgid "Uptime"
+msgstr "Aktivtempo"
+
+msgid "View log"
+msgstr "Vidi Protokolo"
+
+msgid "View logs"
+msgstr "Vidi Protokolo"
+
 msgid "Warning"
 msgstr "Averto"
+
+msgid "‹  Back"
+msgstr "‹  Reen"

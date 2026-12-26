@@ -2,11 +2,17 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: wa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "Actions"
+msgstr "Accions"
+
 msgid "Add"
 msgstr "Radjouter"
 
 msgid "Advanced"
 msgstr "Sipepieus"
+
+msgid "All"
+msgstr "Totafwait"
 
 msgid "Back"
 msgstr "En erî"
@@ -17,11 +23,32 @@ msgstr "Copeye di såvrité"
 msgid "Battery"
 msgstr "Batreye"
 
+msgid "Battery, thermals and storage"
+msgstr "Batireye, tinme et stocaedje"
+
+msgid "Boot"
+msgstr "Enondaedje"
+
+msgid "Boot and error logs"
+msgstr "Djournås d’ enondaedje et d’ arokes"
+
 msgid "Cancel"
 msgstr "Rinoncî"
 
+msgid "Capacity"
+msgstr "Capacité"
+
 msgid "Close"
 msgstr "Clôre"
+
+msgid "Columns"
+msgstr "Colones"
+
+msgid "Connecting"
+msgstr "Raloyaedje"
+
+msgid "Connecting…"
+msgstr "Raloyaedje…"
 
 msgid "Connections"
 msgstr "Raloyaedjes"
@@ -32,8 +59,23 @@ msgstr "Continouwer"
 msgid "Copy"
 msgstr "Copyî"
 
+msgid "Copy here"
+msgstr "Copyî chal"
+
+msgid "Copying"
+msgstr "Dji copeye"
+
+msgid "Create folder"
+msgstr "Ahiver ridant"
+
+msgid "Cut"
+msgstr "Côper"
+
 msgid "Delete"
 msgstr "Disfacer"
+
+msgid "Desktop"
+msgstr "Sicribanne"
 
 msgid "Details"
 msgstr "Detays"
@@ -41,11 +83,20 @@ msgstr "Detays"
 msgid "Device"
 msgstr "Éndjin"
 
+msgid "Devices"
+msgstr "Éndjins"
+
 msgid "Diagnostics"
 msgstr "Diagnostike"
 
 msgid "Disabled"
 msgstr "Essocté"
+
+msgid "Display, security and input"
+msgstr "Waitroûle, såvrité et intrêye"
+
+msgid "Done"
+msgstr "Tot fwait"
 
 msgid "Edit"
 msgstr "Candjî"
@@ -53,14 +104,41 @@ msgstr "Candjî"
 msgid "Encryption"
 msgstr "Ecriptaedje"
 
+msgid "Expired"
+msgstr "Espiré"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, deure plake et terminå"
+
 msgid "File system"
 msgstr "Sistinme di fitchî"
 
 msgid "Files"
 msgstr "Fitchîs"
 
+msgid "Filesystem"
+msgstr "Sistinme di fitchî"
+
+msgid "Folders and permissions"
+msgstr "Ridants et permissions"
+
+msgid "Go back"
+msgstr "Rivni en erî"
+
+msgid "Good"
+msgstr "Boune"
+
+msgid "Group"
+msgstr "Groupe"
+
 msgid "Help"
 msgstr "Aidance"
+
+msgid "History"
+msgstr "Istwere"
+
+msgid "Home"
+msgstr "Måjhon"
 
 msgid "Home folder"
 msgstr "Ridant måjhon"
@@ -68,8 +146,14 @@ msgstr "Ridant måjhon"
 msgid "Information"
 msgstr "Infôrmåcion"
 
+msgid "Installation and partitioning"
+msgstr "Astalaedje et pårticionaedje"
+
 msgid "Kernel"
 msgstr "Nawea"
+
+msgid "Language"
+msgstr "Lingaedje"
 
 msgid "Language name"
 msgstr "Walon"
@@ -77,8 +161,29 @@ msgstr "Walon"
 msgid "Lock"
 msgstr "Eclawer"
 
+msgid "Memory"
+msgstr "Memwere"
+
+msgid "Mode"
+msgstr "Môde"
+
 msgid "Move"
 msgstr "Bodjî"
+
+msgid "Moving"
+msgstr "Dji bodje"
+
+msgid "Name"
+msgstr "No"
+
+msgid "New"
+msgstr "Novea"
+
+msgid "Next"
+msgstr "Shuvante"
+
+msgid "Normal"
+msgstr "Normåle"
 
 msgid "Off"
 msgstr "Dismetou"
@@ -86,17 +191,38 @@ msgstr "Dismetou"
 msgid "Open"
 msgstr "Drovi"
 
+msgid "Other"
+msgstr "Ôte"
+
 msgid "Owner"
 msgstr "Prôpietaire"
 
+msgid "Ownership"
+msgstr "Prôpieté"
+
+msgid "Password"
+msgstr "Sicret"
+
 msgid "Paste"
 msgstr "Aclaper"
+
+msgid "Pause"
+msgstr "Djoker"
+
+msgid "Performance"
+msgstr "Performances"
 
 msgid "Permissions"
 msgstr "Droets"
 
 msgid "Preview"
 msgstr "Prévoeyaedje"
+
+msgid "Previous"
+msgstr "Di dvant"
+
+msgid "Processor"
+msgstr "Processeu"
 
 msgid "Properties"
 msgstr "Prôpietés"
@@ -119,6 +245,9 @@ msgstr "Rimete a zero"
 msgid "Restart"
 msgstr "Renonder"
 
+msgid "Resume"
+msgstr "Rataker"
+
 msgid "Save"
 msgstr "Schaper"
 
@@ -127,6 +256,9 @@ msgstr "Cweri"
 
 msgid "Select"
 msgstr "Tchoezi"
+
+msgid "Select all"
+msgstr "Tchoezi totafwait"
 
 msgid "Settings"
 msgstr "Apontiaedjes"
@@ -137,6 +269,9 @@ msgstr "Grandeu"
 msgid "Sorting"
 msgstr "Relére"
 
+msgid "Status"
+msgstr "Estat"
+
 msgid "Stop"
 msgstr "Arester"
 
@@ -146,8 +281,17 @@ msgstr "Sistinme et deure plake"
 msgid "System health"
 msgstr "Estat do sistinme"
 
+msgid "Temperature"
+msgstr "Tchåleur"
+
 msgid "Terminal"
 msgstr "Terminå"
+
+msgid "USB and snapshots"
+msgstr "USB et instantanêyes"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi et SSH"
 
 msgid "Unknown"
 msgstr "Nén cnoxhou"
@@ -157,3 +301,6 @@ msgstr "Dizeclawer"
 
 msgid "Warning"
 msgstr "Adviertixhmint"
+
+msgid "‹  Back"
+msgstr "‹  En erî"

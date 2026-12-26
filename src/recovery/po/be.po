@@ -2,6 +2,15 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: be\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   ·   Connected"
+msgstr "   ·   Падлучана"
+
+msgid "+ Folder"
+msgstr "+ Каталог"
+
+msgid "+ New folder"
+msgstr "+ Новы каталог"
+
 msgid "About"
 msgstr "Пра праграму"
 
@@ -14,11 +23,17 @@ msgstr "Дадаць"
 msgid "Advanced"
 msgstr "Дадатковыя"
 
+msgid "All"
+msgstr "Усе"
+
 msgid "Archives"
 msgstr "Архівы"
 
 msgid "Authentication"
 msgstr "Аўтэнтыфікацыя"
+
+msgid "Available"
+msgstr "Даступны"
 
 msgid "Back"
 msgstr "Назад"
@@ -29,20 +44,59 @@ msgstr "Рэзервовая копія"
 msgid "Battery"
 msgstr "Батарэя"
 
+msgid "Battery health"
+msgstr "Узровень зараду батарэі"
+
+msgid "Battery, thermals and storage"
+msgstr "Батарэя, тэмпература і сховішча"
+
+msgid "Blocked"
+msgstr "Заблакіраванае"
+
+msgid "Boot"
+msgstr "Загрузка"
+
+msgid "Boot and error logs"
+msgstr "Журналы загрузкі і памылак"
+
 msgid "Brightness"
 msgstr "Яркасць"
 
 msgid "Cancel"
 msgstr "Скасаваць"
 
+msgid "Capacity"
+msgstr "Ёмістасць"
+
+msgid "Cleanup"
+msgstr "Ачысціць"
+
+msgid "Clear history"
+msgstr "Ачысціць гісторыю"
+
 msgid "Close"
 msgstr "Закрыць"
+
+msgid "Close terminal"
+msgstr "Закрыць тэрмінал"
+
+msgid "Compare"
+msgstr "Параўнаць"
 
 msgid "Connect"
 msgstr "Падлучыцца"
 
 msgid "Connected"
 msgstr "Падлучана"
+
+msgid "Connecting"
+msgstr "Злучэнне"
+
+msgid "Connecting…"
+msgstr "Злучэнне…"
+
+msgid "Connection failed"
+msgstr "Не ўдалося падлучыцца"
 
 msgid "Connections"
 msgstr "Злучэнні"
@@ -53,17 +107,47 @@ msgstr "Працягнуць"
 msgid "Copy"
 msgstr "Скапіяваць"
 
+msgid "Copy here"
+msgstr "Скапіяваць сюды"
+
+msgid "Copying"
+msgstr "Капіяванне"
+
 msgid "Create"
 msgstr "Стварыць"
 
+msgid "Create folder"
+msgstr "Стварыць каталог"
+
+msgid "Create…"
+msgstr "Стварыць…"
+
+msgid "Cut"
+msgstr "Выразаць"
+
 msgid "Delete"
 msgstr "Выдаліць"
+
+msgid "Delete files"
+msgstr "Выдаліць файлы"
+
+msgid "Deny"
+msgstr "Адхіліць"
+
+msgid "Desktop"
+msgstr "Працоўны стол"
 
 msgid "Details"
 msgstr "Падрабязнасці"
 
 msgid "Device"
 msgstr "Прылада"
+
+msgid "Device status"
+msgstr "Стан прылады"
+
+msgid "Devices"
+msgstr "Прылады"
 
 msgid "Diagnostics"
 msgstr "Дыягностыка"
@@ -74,11 +158,20 @@ msgstr "Адключана"
 msgid "Disconnect"
 msgstr "Адлучыцца"
 
+msgid "Disconnected"
+msgstr "Адлучана"
+
 msgid "Disk"
 msgstr "Дыск"
 
+msgid "Display, security and input"
+msgstr "Экран, бяспека і ўвод"
+
 msgid "Done"
 msgstr "Завершана"
+
+msgid "Downloading"
+msgstr "Спампоўванне"
 
 msgid "Edit"
 msgstr "Рэдагаванне"
@@ -89,8 +182,20 @@ msgstr "Уключана"
 msgid "Encryption"
 msgstr "Шыфраванне"
 
+msgid "Errors"
+msgstr "Памылкі"
+
+msgid "Expired"
+msgstr "Састарэла"
+
+msgid "Export"
+msgstr "Экспартаванне"
+
 msgid "Extract"
 msgstr "Распакаваць"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, дыск і тэрмінал"
 
 msgid "File system"
 msgstr "Файлавая сістэма"
@@ -98,11 +203,41 @@ msgstr "Файлавая сістэма"
 msgid "Files"
 msgstr "Файлы"
 
+msgid "Filesystem"
+msgstr "Файлавая сістэма"
+
+msgid "Filters"
+msgstr "Фільтры"
+
 msgid "Folder"
 msgstr "Каталог"
 
+msgid "Folders and permissions"
+msgstr "Папкі і правы доступу"
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Go back"
+msgstr "Назад"
+
+msgid "Good"
+msgstr "Добрая"
+
+msgid "Graphics"
+msgstr "Графіка"
+
+msgid "Grid"
+msgstr "Сетка"
+
+msgid "Group"
+msgstr "Група"
+
 msgid "Help"
 msgstr "Даведка"
+
+msgid "Hidden"
+msgstr "Схаваны"
 
 msgid "Hide"
 msgstr "Схаваць"
@@ -110,14 +245,29 @@ msgstr "Схаваць"
 msgid "History"
 msgstr "Гісторыя"
 
+msgid "Home"
+msgstr "Хатняя старонка"
+
 msgid "Home folder"
 msgstr "Хатні каталог"
+
+msgid "Idle"
+msgstr "Бяздзейнічае"
 
 msgid "Information"
 msgstr "Інфармацыя"
 
+msgid "Installation and partitioning"
+msgstr "Усталяванне і разметка дыска"
+
+msgid "Installed"
+msgstr "Усталявана"
+
 msgid "Kernel"
 msgstr "Ядро"
+
+msgid "Keyboard"
+msgstr "Клавіятура"
 
 msgid "Language"
 msgstr "Мова"
@@ -125,8 +275,20 @@ msgstr "Мова"
 msgid "Language name"
 msgstr "Беларуская"
 
+msgid "Light"
+msgstr "Светлы"
+
+msgid "List"
+msgstr "Спіс"
+
 msgid "Lock"
 msgstr "Заблакаваць"
+
+msgid "Memory"
+msgstr "Памяць"
+
+msgid "Mode"
+msgstr "Рэжым"
 
 msgid "Mount"
 msgstr "Прымантаваць"
@@ -137,14 +299,29 @@ msgstr "Мыш"
 msgid "Move"
 msgstr "Перамясціць"
 
+msgid "Moving"
+msgstr "Перамяшчэнне"
+
+msgid "Name"
+msgstr "Назва"
+
 msgid "Network"
 msgstr "Сетка"
+
+msgid "New"
+msgstr "Стварыць"
 
 msgid "New folder"
 msgstr "Новы каталог"
 
 msgid "Next"
 msgstr "Далей"
+
+msgid "No matches"
+msgstr "Няма супадзенняў"
+
+msgid "Normal"
+msgstr "Звычайны"
 
 msgid "OK"
 msgstr "Добра"
@@ -161,14 +338,32 @@ msgstr "Уключана"
 msgid "Open"
 msgstr "Адкрыць"
 
+msgid "Open folder"
+msgstr "Адкрыць каталог"
+
+msgid "Other"
+msgstr "Іншае"
+
+msgid "Overview"
+msgstr "Агляд"
+
 msgid "Owner"
 msgstr "Уласнік"
+
+msgid "Ownership"
+msgstr "Валоданне"
 
 msgid "Password"
 msgstr "Пароль"
 
 msgid "Paste"
 msgstr "Уставіць"
+
+msgid "Pause"
+msgstr "Прыпыніць"
+
+msgid "Performance"
+msgstr "Прадукцыйны"
 
 msgid "Permissions"
 msgstr "Правы доступу"
@@ -182,8 +377,17 @@ msgstr "Назад"
 msgid "Privacy"
 msgstr "Прыватнасць"
 
+msgid "Processor"
+msgstr "Працэсар"
+
 msgid "Properties"
 msgstr "Уласцівасці"
+
+msgid "Queue"
+msgstr "Чарга"
+
+msgid "Read only"
+msgstr "Толькі чытанне"
 
 msgid "Refresh"
 msgstr "Абнавіць"
@@ -197,6 +401,9 @@ msgstr "Змяніць назву"
 msgid "Repair"
 msgstr "Рамонт"
 
+msgid "Repair system"
+msgstr "Выправіць сістэму"
+
 msgid "Reset"
 msgstr "Скінуць"
 
@@ -206,6 +413,15 @@ msgstr "Перазапусціць"
 msgid "Restore"
 msgstr "Аднавіць"
 
+msgid "Resume"
+msgstr "Узнавіць"
+
+msgid "Retry"
+msgstr "Паўтарыць"
+
+msgid "Rotation"
+msgstr "Паварочванне"
+
 msgid "Save"
 msgstr "Захаваць"
 
@@ -214,6 +430,9 @@ msgstr "Пошук"
 
 msgid "Select"
 msgstr "Абраць"
+
+msgid "Select all"
+msgstr "Абраць усё"
 
 msgid "Session"
 msgstr "Сеанс"
@@ -230,8 +449,14 @@ msgstr "Памер"
 msgid "Sorting"
 msgstr "Сартаванне"
 
+msgid "Source"
+msgstr "Зыходны элемент"
+
 msgid "Start"
 msgstr "Запусціць"
+
+msgid "Starting"
+msgstr "Запуск"
 
 msgid "Status"
 msgstr "Стан"
@@ -239,17 +464,44 @@ msgstr "Стан"
 msgid "Stop"
 msgstr "Спыніць"
 
+msgid "Stopping"
+msgstr "Спыненне"
+
+msgid "Summary"
+msgstr "Зводка"
+
+msgid "Suspended"
+msgstr "Прыпынена"
+
 msgid "System and disk"
 msgstr "Сістэма і дыск"
 
 msgid "System health"
 msgstr "Стан сістэмы"
 
+msgid "Task"
+msgstr "Задача"
+
+msgid "Temperature"
+msgstr "Тэмпература"
+
 msgid "Terminal"
 msgstr "Тэрмінал"
 
+msgid "USB and snapshots"
+msgstr "USB і здымкі"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi і SSH"
+
+msgid "Unavailable"
+msgstr "Недаступна"
+
 msgid "Unknown"
 msgstr "Невядома"
+
+msgid "Unlock"
+msgstr "Разблакіраваць"
 
 msgid "Unmount"
 msgstr "Адмантаваць"
@@ -257,5 +509,17 @@ msgstr "Адмантаваць"
 msgid "Update"
 msgstr "Абнавіць"
 
+msgid "Updating"
+msgstr "Абнаўленне"
+
+msgid "View log"
+msgstr "Праглядзець журнал"
+
+msgid "View logs"
+msgstr "Праглядзець журнал"
+
 msgid "Warning"
 msgstr "Увага"
+
+msgid "‹  Back"
+msgstr "‹  Назад"
