@@ -243,7 +243,15 @@ fn missing_modules() -> String {
 }
 fn safe_line(s: &str) -> bool {
     let l = s.to_ascii_lowercase();
-    !crate::recovery_log::SENSITIVE.iter().any(|t| l.contains(t))
+    !s.as_bytes().windows(17).any(|w| {
+        w.iter().enumerate().all(|(i, b)| {
+            if i % 3 == 2 {
+                matches!(b, b':' | b'-')
+            } else {
+                b.is_ascii_hexdigit()
+            }
+        })
+    }) && !crate::recovery_log::SENSITIVE.iter().any(|t| l.contains(t))
         && ![
             "passphrase",
             "authorization",
@@ -315,15 +323,22 @@ fn filtered(raw: &[u8], kind: &str) -> String {
     }
 }
 fn klog(kind: &str) -> String {
+    kernel_sample().map_or_else(
+        || "kernel log unavailable".into(),
+        |raw| filtered(&raw, kind),
+    )
+}
+fn kernel_sample() -> Option<Vec<u8>> {
     unsafe extern "C" {
         fn klogctl(action: i32, buffer: *mut u8, len: i32) -> i32;
     }
     let mut data = vec![0; 262144];
     let len = unsafe { klogctl(3, data.as_mut_ptr(), data.len() as i32) };
     if len <= 0 {
-        return "kernel log unavailable".into();
+        return None;
     }
-    filtered(&data[..len as usize], kind)
+    data.truncate(len as usize);
+    Some(data)
 }
 fn pstore() -> String {
     let mut data = Vec::new();
@@ -531,7 +546,9 @@ pub fn run(slot: i32, a: &[&str]) -> io::Result<String> {
         ["firmware", "missing"] => klog("firmware"),
         ["dt", "info"] => device_tree(),
         ["kernel", "config"] => kernel_config()?,
-        ["dmesg"] => klog("all"),
+        ["dmesg", args @ ..] => dmesg(args)?,
+        ["partition", "scan"] => crate::partition::inspection::run(a, &mut None)?,
+        ["inspect", args @ ..] => linux::inspect(args)?,
         ["report", "export"] => {
             let data = snapshot(slot);
             let text = data.join("\n");
@@ -578,7 +595,7 @@ pub fn run(slot: i32, a: &[&str]) -> io::Result<String> {
             }
             s
         }
-        _ => return Err(io::Error::other("unknown command; see ukerec help")),
+        _ => linux::probe(a)?,
     })
 }
 #[test]
@@ -674,4 +691,153 @@ fn input_summary(topic: &str) -> String {
         "{text} ({}s). Exercise the device and repeat within 15s. Zero events are inconclusive.",
         elapsed.min(15)
     )
+}
+
+#[path = "diag_linux.rs"]
+mod linux;
+pub(crate) fn inspect_command(cmd: &str, args: &[&str]) -> bool {
+    linux::supports(cmd, args)
+}
+pub(crate) fn valid_inspection(a: &[&str]) -> bool {
+    matches!(
+        a,
+        ["lsmod" | "vmstat" | "sensors" | "ps" | "free" | "ip" | "lsblk"]
+    ) || a
+        .split_first()
+        .is_some_and(|(cmd, args)| linux::supports(cmd, args))
+}
+
+fn log_mask(levels: &str) -> io::Result<u8> {
+    let mut mask = 0;
+    for level in levels.split(',') {
+        let n = match level {
+            "emerg" | "0" => 0,
+            "alert" | "1" => 1,
+            "crit" | "2" => 2,
+            "err" | "error" | "3" => 3,
+            "warn" | "warning" | "4" => 4,
+            "notice" | "5" => 5,
+            "info" | "6" => 6,
+            "debug" | "7" => 7,
+            _ => return Err(io::Error::other("invalid dmesg level")),
+        };
+        mask |= 1 << n;
+    }
+    Ok(mask)
+}
+fn wall_time(epoch: i64) -> Option<String> {
+    // Linux glibc struct tm on both supported 64-bit targets.
+    #[repr(C)]
+    struct Tm {
+        fields: [i32; 9],
+        offset: std::ffi::c_long,
+        zone: *const std::ffi::c_char,
+    }
+    unsafe extern "C" {
+        fn gmtime_r(time: *const i64, out: *mut Tm) -> *mut Tm;
+    }
+    let mut t = Tm {
+        fields: [0; 9],
+        offset: 0,
+        zone: std::ptr::null(),
+    };
+    if unsafe { gmtime_r(&epoch, &mut t) }.is_null() {
+        return None;
+    }
+    let [s, m, h, d, mo, y, ..] = t.fields;
+    Some(format!(
+        "{:04}-{:02}-{d:02} {h:02}:{m:02}:{s:02} UTC",
+        y.checked_add(1900)?,
+        mo + 1
+    ))
+}
+fn log_view(data: &[u8], mask: u8, boot: Option<i64>) -> String {
+    let text = String::from_utf8_lossy(data);
+    let mut lines = Vec::new();
+    let mut bytes = 0;
+    for line in text.lines().rev() {
+        if line.is_empty() || line.len() > 500 || !safe_line(line) {
+            continue;
+        }
+        let prefix = line
+            .strip_prefix('<')
+            .and_then(|s| s.split_once('>'))
+            .and_then(|(n, rest)| Some((n.parse::<u32>().ok()? & 7, rest)));
+        if mask != 255 && prefix.is_none_or(|(prio, _)| mask & (1 << prio) == 0) {
+            continue;
+        }
+        let row = boot
+            .and_then(|b| {
+                let (_, rest) = prefix?;
+                let (stamp, message) = rest.trim_start().strip_prefix('[')?.split_once(']')?;
+                let secs = stamp.trim().split('.').next()?.parse::<u32>().ok()?;
+                let date = wall_time(b.checked_add(i64::from(secs))?)?;
+                Some(format!("[{date}]{message}"))
+            })
+            .unwrap_or_else(|| line.into());
+        bytes += row.len() + 1;
+        if bytes > 6200 {
+            break;
+        }
+        lines.push(row);
+    }
+    lines.reverse();
+    if lines.is_empty() {
+        "no matching events in retained sample".into()
+    } else {
+        lines.join("\n")
+    }
+}
+fn dmesg(args: &[&str]) -> io::Result<String> {
+    let mut mask = None;
+    let mut time = false;
+    let mut iter = args.iter().copied();
+    while let Some(arg) = iter.next() {
+        match arg {
+            "-T" if !time => time = true,
+            "--level" if mask.is_none() => mask = Some(log_mask(iter.next().unwrap_or(""))?),
+            v if v.starts_with("--level=") && mask.is_none() => mask = Some(log_mask(&v[8..])?),
+            _ => {
+                return Err(io::Error::other(
+                    "use dmesg [-T] [--level err,warn] or dmesg -w [COUNT]",
+                ))
+            }
+        }
+    }
+    let btime = if time {
+        Some(
+            read("/proc/stat")
+                .lines()
+                .find_map(|s| s.strip_prefix("btime ")?.parse::<i64>().ok())
+                .ok_or_else(|| io::Error::other("boot time unavailable"))?,
+        )
+    } else {
+        None
+    };
+    Ok(kernel_sample().map_or_else(
+        || "kernel log unavailable".into(),
+        |raw| log_view(&raw, mask.unwrap_or(255), btime),
+    ))
+}
+
+#[test]
+fn diagnostic_log_priorities_and_time() {
+    let data=b"<6>[    2.000000] info\n<3>[    3.500000] failed\n<4>[4.0] warn\n<3>[5] ssid=private\n<3>[6] aa:bb:cc:dd:ee:ff";
+    let mask = log_mask("err,warn").unwrap();
+    assert_eq!(
+        log_view(data, mask, Some(0)),
+        "[1970-01-01 00:00:03 UTC] failed\n[1970-01-01 00:00:04 UTC] warn"
+    );
+    assert_eq!(
+        log_view(data, log_mask("6").unwrap(), None),
+        "<6>[    2.000000] info"
+    );
+    for args in [
+        &["-C"][..],
+        &["--level="],
+        &["--level", "warn,invalid"],
+        &["-T", "-T"],
+    ] {
+        assert!(dmesg(args).is_err())
+    }
 }

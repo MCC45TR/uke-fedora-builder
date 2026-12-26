@@ -8,7 +8,15 @@ use std::{
 pub const HELP: &str =
     "ukerec doctor [--deep] | boot status|list|reason|verify|panic|timeline|history|rollback
 ukerec disk list|health|errors | kernel config|compare | modules failed | drivers missing
-ukerec firmware missing | dt info | pstore | dmesg [--follow [COUNT]]
+ukerec firmware missing | dt info | pstore | dmesg [-T] [--level err,warn] | dmesg -w|--follow [COUNT]
+ukerec cpu cores|frequencies|governor | gpu status|frequencies | ram status | ufs health|gear
+ukerec battery health|cycles|temperature | charging protocol | display panel|refresh-rate | touch firmware
+ukerec audio status | bluetooth status | dsp status | wifi firmware|signal|diagnostics | network test
+ukerec regulators list | clocks list | thermal zones
+ukerec inspect top|htop|ps aux|pstree|pgrep NAME|pidof NAME|lsof [-p PID]|fuser /dev/NAME|free -h
+ukerec inspect vmstat|iostat|mpstat|pidstat|lsmod|modinfo NAME|lscpu|lsusb -t|lspci|lsinput|evtest|sensors|rfkill
+ukerec inspect ip addr|route|neigh | inspect ss|netstat | inspect lsblk -f|blkid|findmnt|fdisk -l
+ukerec inspect parted [DISK] print | inspect blockdev --getsize64 DISK
 ukerec test touch|buttons|display|sensors|rotation|pen|keyboard|usb|charging|all
 ukerec report export|diff | capabilities | status --json | help GROUP
 ukerec files find ROOT QUERY | hash PATH | pull HOME LOCAL | push LOCAL HOME (PC)
@@ -20,6 +28,7 @@ COUNT is 1..12 at one-second intervals. Use wait tools for scans.";
 #[derive(Default)]
 pub struct State {
     scan: Option<thread::JoinHandle<io::Result<String>>>,
+    gpt: Option<partition::inspection::Backup>,
     result: Option<String>,
     pending: Option<(String, Instant)>,
 }
@@ -191,6 +200,16 @@ fn dispatch(b: &mut Backend, line: &str, confirmed: bool) -> io::Result<String> 
             })
         }
         ["disk", "list"] => partition::run(&["partition", "list"], false),
+        ["partition", "backup-gpt" | "compare" | "restore-gpt" | "import" | "resize" | "format"
+        | "align-check" | "scan" | "visualize" | "export", ..] => {
+            if b.guest_active || b.users.is_empty() || confirmed {
+                return Err(denied());
+            }
+            if a == ["partition", "scan"] {
+                return b.control.tools.launch(b.slot, a);
+            }
+            partition::inspection::run(a, &mut b.control.tools.gpt)
+        }
         ["partition", ..] | ["disk", "gpt", ..] => {
             if matches!(a, ["partition", "create" | "delete", ..]) && !can_partition(b) {
                 return Err(denied());
@@ -198,15 +217,28 @@ fn dispatch(b: &mut Backend, line: &str, confirmed: bool) -> io::Result<String> 
             partition::run(a, confirmed)
         }
         ["luks", ..] => rescue::run(b, a, confirmed),
-        ["journal" | "rpm" | "repair", ..] | ["disk", "usage" | "check" | "cleanup", ..] => {
+        ["journal" | "systemctl" | "dnf" | "rpm" | "repair", ..]
+        | ["disk", "usage" | "check" | "cleanup", ..] => {
             if b.guest_active || b.network_files.is_none() {
                 return Err(io::Error::other("use files on first"));
             }
             Ok(format!("@worker {}", rescue::op(a, confirmed)?))
         }
-        ["dmesg" | "pstore"] | ["boot", "panic"] if b.guest_active || b.users.is_empty() => {
+        ["dmesg", ..] | ["pstore"] | ["boot", "panic"] if b.guest_active || b.users.is_empty() => {
             Err(denied())
         }
+        ["inspect", args @ ..] if !probes::valid_inspection(args) => {
+            Err(io::ErrorKind::InvalidInput.into())
+        }
+        ["inspect", "evtest"] if b.guest_active || b.users.is_empty() => Err(denied()),
+        ["inspect", "ps" | "pidof" | "pgrep" | "top" | "htop" | "pidstat" | "pstree" | "lsof" | "fuser"
+        | "lsblk" | "blkid" | "fdisk" | "parted" | "lsusb", ..]
+        | ["regulators" | "clocks", "list"]
+        | ["thermal", "zones"]
+        | ["battery", "health" | "cycles" | "temperature"]
+        | ["charging", "protocol"]
+        | ["ufs", "health" | "gear"]
+        | ["touch", "firmware"] => b.control.tools.launch(b.slot, a),
         _ => probes::run(b.slot, a),
     }
 }

@@ -17,6 +17,7 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
                  "D\tDocs\t4096\t755\t1000\t1000\t1\nF\tNot."
                  "txt\t123\t640\t1000\t1000\t2\nF\t."
                  "secret\t1\t600\t1000\t1000\t3\n");
+    if (op == 16)snprintf(out,cap,"first line\nsecond line");
     if (op == 8)
         snprintf(out, cap, "100000000");
     if (op == 9)
@@ -75,6 +76,14 @@ extern "C" int action(Backend *b, int i, const char *, const char *pass) {
         b->op = i;
     } else
         assert(false);
+    return 0;
+}
+extern "C" int local_media(Backend *b,int op,const char *path,size_t index,char *out,size_t cap) {
+    assert(b && b->auth && b->touched && index==0 && string_view(path)=="home/test.img");
+    b->op=op+200;
+    if(op==1||op==2)snprintf(out,cap,"fixture #2, 16 MiB");
+    else if(op==4)snprintf(out,cap,"done sha256");
+    else assert(op==3);
     return 0;
 }
 extern "C" const char *product_name() { return "POCO Pad X1"; }
@@ -222,10 +231,59 @@ int main() {
     signin();
     assert(ui.page == Manager && ui.items.size() == 2);
     click(EntryFirst + 1);
+    assert(ui.page==Manager&&ui.overlay==UI::Overlay::Preview&&ui.previewData.starts_with("first"));
+    click(UI::CloseMenu);
+    assert(ui.overlay==UI::Overlay::None);
+    click(UI::FirstMenu+1);
+    click(UI::SwitchMenu);
+    click(UI::EncryptFile);
+    ui.append("short");click(Unlock);
+    assert(ui.page==EditName&&ui.error&&!ui.len);
+    ui.append("test only phrase");click(Unlock);
+    assert(ui.page==Transfer&&b.op==17&&b.c=="home/Not.txt.ukeenc\ntest only phrase"&&!ui.len);
+    ui.progress();
+    assert(ui.page==Manager);
+    ui.items[1].name="test.img";
+    click(UI::FirstMenu+1);click(UI::SwitchMenu);
+    click(UI::WriteImage,false);
+    assert(ui.overlay==UI::Overlay::More);
+    click(UI::WriteImage);click(UI::FirstTarget);
+    assert(ui.overlay==UI::Overlay::Image);
+    click(UI::ConfirmImage);
+    assert(ui.page==EditName&&ui.reviewRange.find("fixture")!=string::npos);
+    ui.append("WRITE");click(Unlock);
+    assert(ui.page==EditName&&!ui.len&&b.op==202);
+    ui.writeAfter=Clock::time_point{};
+    ui.append("WRITE");click(Unlock,false);
+    assert(ui.page==EditName&&!ui.len&&b.op==202);
+    ui.append("WRITE");click(Unlock);
+    assert(ui.page==Transfer&&b.op==203);
+    ui.progress();
+    assert(ui.page==Notice);click(Back);
+    assert(ui.page==Manager);
+    click(UI::ReloadFiles);
+    click(UI::ViewGrid);
+    assert(ui.viewMode==1);
+    ui.draw();
+    for(auto hit:ui.buttons)if(hit.id==EntryFirst+1){
+        int x=hit.x+hit.w/2,y=hit.y+hit.h/2;
+        ui.tap(x,y,true,true);
+        ui.fileHeld(Clock::now()+milliseconds(510));
+        ui.tap(x,y,false,true);break;
+    }
+    assert(ui.page==Manager&&ui.overlay==UI::Overlay::Context);
+    ui.draw();
+    assert(ui.floating.w<ui.W && ui.floating.h<ui.H);
+    ui.tap(0,0,true,true);ui.tap(0,0,false,true);
+    assert(ui.overlay==UI::Overlay::None);
+    click(UI::ViewColumns);
+    click(EntryFirst+1);
+    assert(ui.overlay==UI::Overlay::None&&!ui.previewData.empty());
+    click(UI::MoreActions);
     click(DetailFirst);
     assert(ui.clip == "home/Not.txt");
     click(EntryFirst);
-    click(FileEnter);
+    assert(ui.page==Manager&&ui.folder=="home/Docs");
     click(FilePaste);
     click(FileApply);
     assert(ui.page == Transfer && b.op == 1 && b.a == "home/Not.txt" && b.c == "home/Docs/Not.txt");
@@ -240,7 +298,9 @@ int main() {
     signin();
     assert(ui.page == Home && b.actions == 3);
     click(ToolFirst);
-    click(EntryFirst + 1);
+    click(UI::ViewList);
+    click(UI::FirstMenu+1);
+    click(UI::SwitchMenu);
     click(DetailFirst + 3);
     assert(ui.octal() == "640");
     click(ModeFirst + 2);

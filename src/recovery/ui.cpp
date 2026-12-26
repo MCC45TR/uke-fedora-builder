@@ -54,6 +54,7 @@ extern "C" int report_install() {
 }
 
 struct Backend;
+extern "C" int local_media(Backend*,int,const char*,size_t,char*,size_t) __attribute__((weak));
 extern "C" {
 int files(Backend *, int, const char *, const char *, char *, size_t);
 const char *product_name();
@@ -288,6 +289,7 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        closeMenu();
         colorTest=-1;
         if(!reviewCommand.empty()){
             reviewCommand.clear();
@@ -646,7 +648,7 @@ struct UI {
         case FileConfirm:
         case Modes:
         case EditName:
-            go(operation == 1 || operation == 8 || operation == 4 ? Manager : Details);
+            go(Manager);
             break;
         case IconPage:
             go(Settings);
@@ -757,6 +759,7 @@ struct UI {
             screenLock();
             return;
         }
+        if(page==Manager && overlay!=Overlay::None && id==Back){closeMenu();return;}
         if (page != LockedScreen && (statusOpen || id == StatusToggle)) {
             statusPress(id);
             return;
@@ -1251,6 +1254,7 @@ struct UI {
                 break;
             }
             foot();
+            menuDraw();
         }
         p.flush();
     }
@@ -1447,6 +1451,7 @@ static int run(UI &ui) {
             ui.erase();
             ui.repeat = now + milliseconds(80);
         }
+        ui.fileHeld(now);
         if (ui.dirty && !ui.backlightOff) {
             ui.draw();
             oldY = -1;
@@ -1490,7 +1495,7 @@ static int run(UI &ui) {
             due = min(due, activity + seconds(limit));
         if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
             due=min(due,activity+seconds(ui.screenSeconds));
-        for (auto t : {ui.reveal, ui.repeat})
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1544,6 +1549,7 @@ static int run(UI &ui) {
                 d.inRange = false;
                 d.x = d.y = -1;
                 d.was = d.down = false;
+                ui.heldUntil={};ui.heldId=-1;
                 ui.repeat = {};
             }
             if (d.dropped) {
@@ -1580,17 +1586,23 @@ static int run(UI &ui) {
                 if (e.code == REL_Y)
                     my = clamp(my + e.value, 0, p.logicalH - 1);
 
+            } else if(e.type==EV_KEY && e.code==BTN_RIGHT && e.value==1 && ui.page==Manager &&
+                     !ui.backlightOff&&!ui.jobLocked&&!ui.statusOpen&&ui.overlay==UI::Overlay::None){
+                for(auto &btn:ui.buttons)if(btn.hit(mx,my) && btn.id>=EntryFirst && btn.id<EntryFirst+12){
+                    ui.contextAt(ui.fileOffset+btn.id-EntryFirst,mx,my);break;
+                }
             } else if (e.type == EV_KEY && e.code == BTN_LEFT) {
                 ui.tap(mx, my, e.value == 1, false);
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && d.down != d.was && d.x >= 0 && d.y >= 0) {
+                if (d.mt && (d.down != d.was || (d.down&&ui.heldId>=0)) && d.x >= 0 && d.y >= 0) {
                     auto scale = [](int v, input_absinfo a, int n) {
                         return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
                     };
                     auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
-                    ui.tap(u, v, d.down, true);
+                    if(d.down==d.was)ui.fileMotion(u,v);
+                    else ui.tap(u, v, d.down, true);
                     d.was = d.down;
                 }
             }

@@ -30,9 +30,10 @@ string toolReply(const string &line,bool approved=false){
         return "enter passphrase on tablet";
     }
     if(result.starts_with("@worker ") && (line.starts_with("repair\t")||line.starts_with("journal\t")||
+       line.starts_with("systemctl\t")||line.starts_with("dnf\t")||
        line.starts_with("rpm\t")||line.starts_with("disk\t"))){
         if(toolBusy()||netFd<0||guest())return "error: Fedora service not ready";
-        for(int i=80;i<=95;i++)if(result=="@worker "+to_string(i) && (i<92||approved)){
+        for(int i=80;i<=108;i++)if(result=="@worker "+to_string(i) && (i<92||(i>=96&&i<=107)||approved)){
             netSend(i);
             if(netBusy!=i)return "error: unavailable";
             shellOperation=i;
@@ -62,7 +63,7 @@ void pollCopy(){
 }
 bool backgroundSafe() const {
     return netBusy==5 || netBusy==10 || netBusy==13 || netBusy==14 ||
-           (netBusy>=40 && netBusy<=46) || netBusy==50 || (netBusy>=53 && netBusy<=59 && netBusy!=56 && netBusy!=58) || (netBusy>=65 && netBusy<=91);
+           (netBusy>=40 && netBusy<=46) || netBusy==50 || (netBusy>=53 && netBusy<=59 && netBusy!=56 && netBusy!=58) || (netBusy>=65 && netBusy<=91) || (netBusy>=96 && netBusy<=107);
 }
 string taskName() const {
     switch(netBusy){
@@ -76,7 +77,7 @@ string taskName() const {
     case 11:case 12:return "dnf";
     case 72:return "firmware";
     case 70:case 71:return "network";
-    default:return netBusy>=92?"repair":netBusy>=80?"inspection":netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
+    default:return ((netBusy>=92&&netBusy<=95)||netBusy==108)?"repair":netBusy>=80?"inspection":netBusy>=65?"profiles":netBusy>=40?"backup":"installation";
     }
 }
 string serviceStatus(){
@@ -99,6 +100,7 @@ string dispatchService(const vector<string>& v){
     if(group=="status" && v.size()==2 && sub=="--json"){
         return string("{\"serial\":")+(serialLive?"true":"false")+
             ",\"wifi\":"+(netFd>=0&&!offlineFiles?"true":"false")+
+            ",\"fedora_user\":"+(netFd>=0&&!guest()&&b&&status(b,23)?"true":"false")+
             ",\"files_busy\":"+(serviceFiles?"true":"false")+
             ",\"firmware_busy\":"+(checkingFirmware()?"true":"false")+
             ",\"battery\":"+to_string(health.capacity)+",\"slot\":"+to_string(slot)+
@@ -115,9 +117,19 @@ string dispatchService(const vector<string>& v){
         if(sub=="files")return dispatchService({"files","cancel"});
         return "error: only the active file job supports cancellation";
     }
-    if(group=="boot" || group=="doctor" || group=="partition" || group=="disk" ||
+    if(group=="display" && sub=="refresh-rate" && v.size()==2)
+        return p.fd>=0 && p.mode.vrefresh ? "Recovery DRM mode "+to_string(p.mode.hdisplay)+"x"+
+            to_string(p.mode.vdisplay)+" @ "+to_string(p.mode.vrefresh)+" Hz" : "DRM mode unavailable";
+    if(group=="inspect" || group=="gpu" || group=="ram" || group=="ufs" || group=="battery" ||
+       group=="charging" || group=="audio" || group=="bluetooth" || group=="dsp" ||
+       group=="touch" || group=="regulators" || group=="clocks" || (group=="network" && sub!="reset") ||
+       (group=="thermal" && sub=="zones") || (group=="display" && sub=="panel") ||
+       (group=="cpu" && (sub=="cores" || sub=="frequencies" || sub=="governor")) ||
+       (group=="wifi" && (sub=="firmware" || sub=="signal" || sub=="diagnostics")) ||
+       group=="boot" || group=="doctor" || group=="partition" || group=="disk" ||
        group=="test" || group=="capabilities" || group=="report" || group=="luks" ||
-       group=="journal" || group=="repair" || group=="rpm" || group=="dmesg" ||
+       group=="journal" || group=="systemctl" || group=="dnf" ||
+       group=="repair" || group=="rpm" || group=="dmesg" ||
        group=="pstore" || group=="kernel" || group=="modules" || group=="drivers" ||
        group=="dt" || (group=="firmware" && sub=="missing")){
         if(page==Auth||page==Confirm||page==Planner||page==Terminal || page==NetConfirm)
@@ -283,10 +295,15 @@ string dispatchService(const vector<string>& v){
         if(netBusy!=op)return "error: unavailable";
         shellOperation=op;lastServiceResult="running";return "queued; use ukerec result";
     };
+    if(group=="network"&&sub=="reset"&&v.size()==3&&at(2)=="CONFIRM"&&serialLive&&!offlineFiles&&remoteInfo.empty())return queue(109);
     if(group=="wifi"){
         if(sub=="on")return offlineFiles?queue(70):"already running";
         if(sub=="off"&&v.size()==2)return offlineFiles?"already off":queue(71);
         if(sub=="profiles" && v.size()==2)return queue(65);
+        if(sub=="reconnect"&&v.size()==3){
+            for(size_t i=0;i<aps.size();++i)if(v[2]==to_string(i+1)&&aps[i][6]=="1")return queue(3,"0"+aps[i][0]);
+            return "error: select saved index from wifi list";
+        }
         if((sub=="hidden"||sub=="hidden-save") && v.size()==4 && !v[2].empty() && v[2].size()<=32)
             return queue(66,string(sub=="hidden"?"0":"1")+(v[2].size()<10?"0":"")+to_string(v[2].size())+v[2]+v[3]);
         if((sub=="dhcp"||sub=="forget") && v.size()==4 && v[3]=="CONFIRM" && v[2].size()==36)

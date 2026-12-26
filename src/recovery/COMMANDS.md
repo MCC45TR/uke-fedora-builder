@@ -1,4 +1,4 @@
-# Recovery 3.7.1 command guide
+# Recovery 3.8.0 command guide
 
 Authorize the serial connection on the tablet or sign in over SSH with
 your installed Fedora account. Run `ukerec help`, `ukerec help partition`
@@ -97,7 +97,7 @@ ukerec wait network
 ```
 
 Use the PC companion for `files pull home/notes.txt notes-copy.txt` and
-`files push notes.txt home/notes-copy.txt`. Files are capped at 64 MiB.
+`files push notes.txt home/notes-copy.txt`. Transfers stream in chunks and are capped at 32 GiB per file. Prefer SSH for large images.
 The destination must support anonymous temporary files. The final file
 appears only after digest verification and existing names are preserved.
 
@@ -143,3 +143,26 @@ firmware and tools. Wait again if the result is still running.
 `cancel files` requests cancellation of the current file job.
 The serial console supports Tab after `ukerec ` and arrow history for
 a small allowlist of non-sensitive commands. History ends with the session.
+
+## Additional tools in 3.8.0
+
+See [the Rust shell](SHELL.md), [hardware and storage diagnostics](DIAGNOSTICS.md),
+[local file tools](FILETOOLS.md) and [offline Fedora maintenance](RESCUE.md).
+The authenticated serial workspace uses available memory on demand. It
+reserves the greater of 1 GiB and one eighth of available RAM when opened.
+Check actual capacity with df -h. The limited guest environment is separate.
+
+In an installed Fedora account over Recovery SSH, run `ukerec linux list`
+to check the tools installed on this system. For example, `ukerec linux htop`
+or `ukerec linux tar -tf backup.tar` runs the installed utility as your user.
+This client drops the ability to gain privileges on exec. Missing binaries
+remain unavailable. Filesystem and device permissions still apply.
+
+`ukerec network dns-test HOST` uses the Fedora resolver. To measure download
+speed over HTTPS, supply your own trusted small file URL to
+`ukerec network speedtest URL`. The request is explicit, discards content
+and is limited to 16 MiB and 25 seconds. No periodic probes are scheduled.
+Use `ukerec wifi reconnect INDEX` with a saved entry from `ukerec wifi list`.
+For a network reset, close SSH, keep the authorized serial session and use
+`ukerec network reset CONFIRM`. The reset cycles networking and preserves
+saved profiles. Check the result with `ukerec wait network`.

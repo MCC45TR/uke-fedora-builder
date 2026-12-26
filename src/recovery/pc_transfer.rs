@@ -10,7 +10,7 @@ use std::{
     path::Path,
     process::{Command, Stdio},
 };
-const MAX: u64 = 64 << 20;
+const MAX: u64 = 32 << 30;
 fn invalid() -> io::Error {
     err("Aktarım doğrulanamadı.")
 }

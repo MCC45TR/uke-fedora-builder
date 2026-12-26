@@ -166,7 +166,7 @@ void inputDraw() {
     else if (!edit && request==98)
         label(part(0), L("recovery · Yalnızca RAM · 5 dakika","recovery · RAM only · 5 minutes"),18,mint,1);
     else if (edit)
-        label(part(0), folder, 18, muted);
+        label(part(0), operation==23?reviewRange:filePassword()?chosen.name:folder, 18, muted);
     else
         chip(part(0), request == Decrypt ? 0 : User,
              request == Decrypt ? t("LUKS2   ·   Read only")
@@ -190,9 +190,9 @@ void inputDraw() {
                  : aps[netSelected][4] == "OPEN" || aps[netSelected][4] == "OWE"
                      ? L("Parola gerekmiyor", "No password required")
                      : L("Wi-Fi parolası", "Wi-Fi password"))
-          : !len                          ? (edit ? L("Ad", "Name")
+          : !len                          ? (edit ? operation==23?L("Onay için WRITE yaz","Type WRITE to confirm"):filePassword()?L("Parola · 8–128 bayt","Passphrase · 8–128 bytes"):operation==16?L("Dosya adı","File name"):L("Ad", "Name")
                                                   : string(request == Decrypt ? t("Disk passphrase") : t("Password")))
-          : edit || Clock::now() < reveal ? string_view(pass.data(), len)
+          : (edit&&!filePassword()) || Clock::now() < reveal ? string_view(pass.data(), len)
                                           : string_view(mask),
           20, len ? fg : muted);
     if (page == WifiKey) {
@@ -215,12 +215,12 @@ void inputDraw() {
         return;
     }
     chip(part(2), Unlock,
-         edit   ? L("Kaydet", "Save")
+         edit   ? operation==23?L("Verileri sil ve yaz","Overwrite data"):operation==16?L("Ara","Search"):L("Kaydet", "Save")
          : wait ? to_string(wait) + " s"
                 : string(t("Unlock")),
          true);
     if (error)
-        label(part(3), edit ? L("Geçersiz ad", "Invalid name") : string(t("Authentication failed")),
+        label(part(3), edit ? operation==23?L("Onay eşleşmedi","Confirmation mismatch"):filePassword()?L("Parola uzunluğunu kontrol et","Check password length"):L("Geçersiz ad", "Invalid name") : string(t("Authentication failed")),
               18, red, 1);
 }
 void tap(int x, int y, bool down, bool touch) {
@@ -242,6 +242,19 @@ void tap(int x, int y, bool down, bool touch) {
             gesture = -1;
         return;
     }
+    if(page==Manager && overlay!=Overlay::None && down &&
+       (x<floating.x||x>=floating.x+floating.w||y<floating.y||y>=floating.y+floating.h)){
+        closeMenu();return;
+    }
+    if(!down&&heldId>=0){
+        fileMotion(x,y);
+        int id=heldId;
+        heldUntil={};heldId=-1;
+        if(id>=0&&page==Manager&&!statusOpen&&overlay==Overlay::None){
+            touchPress=touch;press(id);touchPress=false;
+        }
+        return;
+    }
     if (!down) {
         repeat = {};
         return;
@@ -253,6 +266,12 @@ void tap(int x, int y, bool down, bool touch) {
                 touched = true;
                 if (b)
                     action(b, 50, nullptr, nullptr);
+            }
+            if(page==Manager&&overlay==Overlay::None&&!statusOpen){
+                holdX=x;holdY=y;
+                if(btn.id>=EntryFirst && btn.id<EntryFirst+12){
+                    heldId=btn.id;heldUntil=Clock::now()+milliseconds(480);dirty=true;return;
+                }
             }
             if (btn.id == Erase)
                 repeat = Clock::now() + milliseconds(480);

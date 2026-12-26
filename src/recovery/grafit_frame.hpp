@@ -252,7 +252,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.7.1",
+                      : "Uke Recovery   ·   3.8.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -262,8 +262,9 @@ void foot() {
             button(Stop, string(t("Stop sharing")), true);
         else if (page == Auth || page == EditName || page == WifiKey)
             button(Back, L("Vazgeç", "Cancel"));
-        else if (page == Transfer)
-            button(CancelCopy, L("Durdur", "Stop"));
+        else if (page == Transfer) {
+            if(operation<23)button(CancelCopy,L("Durdur","Stop"));
+        }
         else
             button(ToHome, L("Ana ekran", "Home"));
     }

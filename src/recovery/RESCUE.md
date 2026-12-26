@@ -11,8 +11,17 @@ Fedora tools in the isolated worker. A guest session cannot access them.
 | `ukerec journal last` | Up to 24 entries from the latest boot stored in the persistent Fedora journal. |
 | `ukerec journal errors` | Entries from that boot at error priority or higher. |
 | `ukerec journal failed` | System manager start failures and failed units, selected by systemd message IDs. |
+| `ukerec journal boot -1` | The boot immediately before the latest stored Fedora boot. |
+| `ukerec journal kernel` | Kernel messages from the latest stored boot. |
+| `ukerec journal priority error` | Same priority filter as `journal errors`. |
+| `ukerec systemctl failed` | The latest stored failures from `journal failed`. |
+| `ukerec systemctl status` | Read the default boot target from installed unit files. |
+| `ukerec systemctl list-units` | Installed service files and their enablement states, limited to the last 24 rows. Live service state is unavailable offline. |
 | `ukerec rpm history` | Up to 24 DNF transactions with time, status, package count and actions. Command lines are omitted. |
 | `ukerec rpm broken` | Run DNF's installed package check with plug-ins and repositories disabled. |
+| `ukerec dnf history`, `ukerec dnf check` | The same offline history and dependency reports as `rpm history` and `rpm broken`. |
+| `ukerec rpm list` | Query installed RPM versions and display the last 24 lines. |
+| `ukerec rpm verify` | Verify installed files with package scripts, plug-ins and dependency checks disabled. Report the last 24 lines. A 90-second limit applies to both RPM reports. A timeout leaves verification incomplete. |
 | `ukerec disk usage` | Free space and standard top-level directory sizes, largest first. |
 | `ukerec disk check` | Read the mounted filesystem's ext4 or single-device Btrfs error counters. Use the Disk screen for an unmounted ext4 check. |
 | `ukerec disk cleanup --dry-run` | Estimate DNF cache size, including metadata. No files are removed. |
@@ -42,6 +51,22 @@ until the result appears.
 - `desktop` recreates missing display manager and graphical target links
   when one supported display manager is installed. It preserves existing
   masks and refuses conflicting links.
+- `permissions` restricts root-owned NetworkManager `.nmconnection` files
+  with modes 0644, 0640 or 0604 to 0600. Networking must be disabled.
+  Recovery refuses links, group or public write access and unexpected
+  modes. The report omits profile names and contents. Changes apply per
+  file. After an interruption, repeat the inspection before continuing.
+
+The following repairs support `--dry-run` only. Recovery rejects `CONFIRM`
+for these plans.
+
+| Name | Inspection |
+| --- | --- |
+| `systemd` | Show invalid and masked units for review. Masks may be intentional. |
+| `network` | Check installed network service files and their enablement. |
+| `packages` | Run the offline DNF dependency check. No install or removal takes place. |
+| `initramfs` | Check installed kernel and module metadata for the running release. Use the verified signed kernel and Recovery pairing procedure for any replacement. |
+| `bootloader` | Report the slot hint and internal boot and Recovery partition label counts from sysfs. This cannot establish image integrity. Bootloader, slot selection and partitions remain untouched. |
 
 ## Encrypted storage
 

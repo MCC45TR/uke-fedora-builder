@@ -378,7 +378,7 @@ pub(crate) fn report(code: u8) -> Option<String> {
             for line in crate::read("/proc/net/arp").lines().skip(1) {
                 let f: Vec<_> = line.split_whitespace().collect();
                 if f.len() == 6 && f[5].starts_with("wl") {
-                    rows.push(format!("arp {} state={}", f[0], f[2]));
+                    rows.push(format!("arp {} state={}", f[5], f[2]));
                 }
             }
         }
@@ -439,7 +439,7 @@ pub(crate) fn report(code: u8) -> Option<String> {
             "",
             &["state", "current_speed", "maximum_speed"],
         ),
-        "df" => rows.push("Serial tmpfs capacity 32 MiB, 2048 inodes; du / for file bytes".into()),
+        "df" => rows.push("Use df -h in the local RAM shell for live filesystem capacity".into()),
         _ => {}
     }
     Some(rows.join("\n").chars().take(7500).collect())
@@ -470,4 +470,30 @@ fn fixed_diagnostic_requests() {
         });
         assert_eq!(query(&child, 1).unwrap(), "ok");
     });
+}
+
+// Parameterized requests use the session-authenticated control socket.
+// Never add untrusted bytes to the two-byte PID 1 diagnostic protocol.
+pub(super) fn extended(cmd: &str, args: &[&str], live: bool) -> Option<io::Result<String>> {
+    if cmd == "dmesg" {
+        let mut query = vec!["dmesg"];
+        query.extend_from_slice(args);
+        return Some(crate::control::request(&query));
+    }
+    let mut query = vec!["inspect", cmd];
+    query.extend_from_slice(args);
+    if !crate::probes::inspect_command(cmd, args) {
+        return None;
+    }
+    Some(if live {
+        crate::control::request(&query).and_then(|s| {
+            if s == "queued; use ukerec wait tools" {
+                crate::control::request(&["wait", "tools", "5"])
+            } else {
+                Ok(s)
+            }
+        })
+    } else {
+        crate::probes::run(0, &query)
+    })
 }

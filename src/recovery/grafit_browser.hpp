@@ -1,0 +1,392 @@
+// SPDX-License-Identifier: MIT
+// Grafit adapter for the authenticated Rust file worker.
+enum BrowserAction {
+    ViewList=1200,ViewGrid,ViewColumns,OrderFiles,FindFile,ToggleDot,ReloadFiles,
+    MoreActions,OpenPreview,CompressFile,ExtractFile,InspectZip,InstallFile,EncryptFile,
+    DecryptFile,WriteImage,UnmountDrive,PreviewUp,PreviewDown,SwitchMenu,CloseMenu,
+    SelectTarget,ConfirmImage,MountImage,FirstTarget=1300,FirstPeer=1500,FirstMenu=1600
+};
+enum class Overlay { None, Context, Preview, More, Targets, Image };
+Overlay overlay=Overlay::None;
+Clock::time_point heldUntil{},writeAfter{};
+int heldId=-1,holdX=0,holdY=0,anchorX=0,anchorY=0;
+int viewMode=0,sortMode=0,capacity=9,previewLine=0,targetRow=0,targetOffset=0;
+Rect floating{};
+bool imageMount=false;
+string previewData,query,reviewRange;
+vector<string> targets,peers;
+vector<Item> unfiltered;
+bool filePassword() const {return operation==17||operation==18;}
+string fileType(const Item &item) const {
+    if(item.dir)return "DIR";
+    auto at=item.name.rfind('.');
+    if(at==string::npos||!at||at+1==item.name.size())return "FILE";
+    string ext=item.name.substr(at+1);
+    for(char &c:ext)c=toupper((unsigned char)c);
+    return ext;
+}
+void clearPreview(){
+    explicit_bzero(previewData.data(),previewData.size());
+    previewData.clear();
+    previewLine=0;
+}
+void closeMenu(){
+    overlay=Overlay::None;
+    heldUntil={};heldId=-1;
+    targets.clear();reviewRange.clear();
+    clearPreview();focus=false;selection=0;dirty=true;
+}
+void arrange(){
+    items.clear();fileOffset=0;
+    auto lower=[](string s){for(char &c:s)c=tolower((unsigned char)c);return s;};
+    string needle=lower(query);
+    for(auto &item:unfiltered)
+        if((!hidden||item.name.front()!='.') && (needle.empty()||lower(item.name).find(needle)!=string::npos))
+            items.push_back(item);
+    stable_sort(items.begin(),items.end(),[&](const Item &a,const Item &b){
+        if(a.dir!=b.dir)return a.dir;
+        auto x=strtoull(a.bytes.c_str(),nullptr,10), y=strtoull(b.bytes.c_str(),nullptr,10);
+        if(sortMode==1 && x!=y)return x>y;
+        if(sortMode==2 && a.modified!=b.modified)return a.modified>b.modified;
+        return lower(a.name)<lower(b.name);
+    });
+}
+string itemMeta(const Item &item) {
+    return item.dir?L("Klasör","Folder"):quantity(strtoull(item.bytes.c_str(),nullptr,10));
+}
+string dateText(const Item &item){
+    time_t when=item.modified;
+    tm stamp{}; char buffer[32]{};
+    if(when>0 && gmtime_r(&when,&stamp))strftime(buffer,sizeof buffer,"%d.%m.%Y   %H:%M",&stamp);
+    return buffer;
+}
+void glyph(Rect r,const Item &item){
+    const string ext=fileType(item);
+    int w=min(r.w*8/10,r.h*9/10), x=r.x+(r.w-w)/2,y=r.y+(r.h-w)/2;
+    if(item.dir){
+        Color gold=light?0xd68922:0xf0b557;
+        p.rounded({x,y+w/7,w/2,w/3},w/12,gold);
+        p.rounded({x,y+w/4,w,w*2/3},w/10,gold);
+        p.rounded({x,y+3*w/8,w,w*13/24},w/10,mix(gold,0xffffff,48));
+        return;
+    }
+    Color tint=ext=="IMG"?0xa599ef:ext=="ZIP"?0xd89648:ext=="UKEENC"?0x61b6a9:
+               ext=="PNG"||ext=="JPG"?0xd57495:0x619bda;
+    p.rounded({x+w/9,y,w*7/9,w},w/10,mix(tint,0xffffff,165));
+    p.rounded({x,y+w*2/5,w,w/2},w/14,tint);
+    if(w>=u(38))label({x,y+w*2/5,w,w/2},ext=="UKEENC"?"ENC":ext.substr(0,4),14,0x161820,1);
+    else p.box(x+w/4,y+w*3/5,w/2,max(1,w/14),0xffffff);
+}
+void previewDraw(Rect area){
+    if(previewData.starts_with("RGB\t")){
+        auto pos=previewData.find('\n');
+        int w=0,h=0;
+        if(pos==string::npos||sscanf(previewData.c_str(),"RGB\t%d\t%d",&w,&h)!=2||
+           w<=0||h<=0||w>192||h>192||previewData.size()-pos-1<size_t(w*h*6))return;
+        auto digit=[](char c){return c<='9'?c-'0':tolower((unsigned char)c)-'a'+10;};
+        double f=min(double(area.w)/w,double(area.h)/h);
+        int l=area.x+(area.w-int(w*f))/2,t=area.y+(area.h-int(h*f))/2;
+        for(int y=0;y<h;y++)for(int x=0;x<w;x++){
+            Color rgb=0;
+            for(int k=0;k<6;k++)rgb=rgb*16+digit(previewData[pos+1+(y*w+x)*6+k]);
+            p.box(l+int(x*f),t+int(y*f),int((x+1)*f)-int(x*f),int((y+1)*f)-int(y*f),rgb);
+        }
+        return;
+    }
+    if(previewData.empty()){
+        glyph(area.cell(0,0,1,2),chosen);
+        label(area.cell(0,1,1,2),itemMeta(chosen),18,muted,1);return;
+    }
+    istringstream stream(previewData);
+    int n=0,lineHeight=u(26);
+    for(string s;getline(stream,s);){
+        if(n++<previewLine)continue;
+        if(area.h<lineHeight)break;
+        label({area.x,area.y,area.w,lineHeight},s,17,fg);
+        area.y+=lineHeight;area.h-=lineHeight;
+    }
+}
+void browserDraw(){
+    heading(L("Dosyalar","Files"));
+    Rect a=content();
+    int h=min(u(52),a.h/9),gap=u(8);
+    auto tool=[&](int i){return Rect{a.x+a.w*4/10,a.y-h-gap,a.w*6/10,h}.cell(i,0,4,1,gap);};
+    for(int i=0;i<3;i++)chip(tool(i),ViewList+i,
+        i==0?L("Liste","List"):i==1?L("Izgara","Grid"):L("Sütun","Columns"),viewMode==i);
+    chip(tool(3),FindFile,query.empty()?L("Ara","Search"):L("Temizle","Clear"),!query.empty());
+    auto nav=[&](int i){return Rect{a.x,a.y,a.w,h}.cell(i,0,6,1,gap);};
+    chip(nav(0),FileHome,L("Ev","Home"),folder.starts_with("home"));
+    chip(nav(1),FileUsb,imageMount?L("İmaj","Image"):"USB",folder.starts_with("usb"));
+    chip(nav(2),FileNew,L("+ Klasör","+ Folder"));
+    chip(nav(3),OrderFiles,sortMode==0?L("Ad ↑","Name ↑"):sortMode==1?L("Boyut ↓","Size ↓"):L("Tarih ↓","Date ↓"));
+    chip(nav(4),ToggleDot,L("Gizli","Hidden"),!hidden);
+    chip(nav(5),ReloadFiles,L("Yenile","Refresh"));
+    Rect path{a.x,a.y+h+gap,a.w,h};
+    panel(path,cell);
+    auto parent=folder.rfind('/');
+    label(path.pad(u(15),0),string(parent==string::npos?"":"↑    ")+(imageMount&&folder.starts_with("usb")?L("İmaj · Salt okunur","Image · Read only")+folder.substr(3):folder)+
+        (query.empty()?"":"    ·    "+query),19,fg);
+    hit(path,FileParent);
+    Rect body{a.x,path.y+h+gap,a.w,a.h-3*h-3*gap};
+    panel(body,cell);
+    int rows=clamp(body.h/u(56),3,12),cols=1;
+    Rect listing=body.pad(u(9),u(5));
+    if(viewMode==1){
+        cols=vertical?3:4;rows=vertical?4:3;
+    }else if(viewMode==2){
+        auto col=[&](int i){return listing.cell(i,0,3,1,gap);};
+        Rect first=col(0),right=col(2);
+        p.box(first.x+first.w+gap/2,first.y,u(1),first.h,rule);
+        p.box(right.x-gap/2,right.y,u(1),right.h,rule);
+        if(parent==string::npos){
+            chip(first.cell(0,0,1,rows,gap),FileHome,L("Ev klasörü","Home folder"),folder=="home");
+            chip(first.cell(0,1,1,rows,gap),FileUsb,imageMount?L("İmaj","Image"):"USB",folder=="usb");
+        }else{
+            chip(first.cell(0,0,1,rows,gap),FileParent,"↑  "+folder.substr(0,parent));
+            for(int i=0;i<min(rows-1,int(peers.size()));i++)
+                chip(first.cell(0,i+1,1,rows,gap),FirstPeer+i,peers[i],folder.substr(parent+1)==peers[i]);
+        }
+        if(chosen.name.empty()){
+            label(right,L("Önizleme için seç","Select to preview"),17,muted,1);
+        }else{
+            auto header=right.cell(0,0,1,rows);
+            label(header,chosen.name,18,fg,1);
+            previewDraw({right.x+gap,right.y+header.h,right.w-2*gap,right.h-2*header.h});
+            chip(right.cell(0,rows-1,1,rows,gap),MoreActions,L("İşlemler","Actions"));
+        }
+        listing=col(1);
+    }
+    capacity=cols*rows;
+    for(int i=0;i<capacity&&fileOffset+i<int(items.size());i++){
+        auto &it=items[fileOffset+i];
+        auto r=listing.cell(i%cols,i/cols,cols,rows);
+        bool selected=it.name==chosen.name||heldId==EntryFirst+i;
+        if(selected)panel(r,mix(cell,blue,45));
+        if(viewMode==1){
+            int line=min(r.h/4,u(28));
+            glyph({r.x,r.y,r.w,r.h-line*2},it);
+            label({r.x,r.y+r.h-line*2,r.w,line},it.name,18,fg,1);
+            label({r.x,r.y+r.h-line,r.w,line},itemMeta(it),15,muted,1);
+            hit(r,EntryFirst+i);
+        }else{
+            int side=min(r.h,u(48)),right=r.x+r.w;
+            glyph({r.x,r.y,side,r.h},it);
+            Rect name{r.x+side+gap,r.y,r.w-side*2-gap,r.h};
+            if(viewMode==0){
+                name.w=r.w*46/100-side-gap;
+                label({r.x+r.w*47/100,r.y,r.w*18/100,r.h},itemMeta(it),16,muted);
+                label({r.x+r.w*66/100,r.y,r.w*34/100-side,r.h},dateText(it),16,muted);
+            }
+            label(name,it.name,18,fg);
+            Rect dots{right-side,r.y,side,r.h};
+            label(dots,it.dir&&viewMode==2?"›":"•••",17,muted,1);
+            hit(dots,FirstMenu+i);
+            hit({r.x,r.y,r.w-side,r.h},EntryFirst+i);
+            if(i+1<rows)p.box(r.x+side,r.y+r.h-1,r.w-side,1,rule);
+        }
+    }
+    if(items.empty())label(listing,query.empty()?L("Klasör boş","Empty folder"):L("Eşleşme yok","No matches"),18,muted,1);
+    Rect footbar{a.x,a.y+a.h-h,a.w,h};
+    auto fb=[&](int i){return footbar.cell(i,0,6,1,gap);};
+    if(fileOffset)chip(fb(0),FilePrev,"‹");
+    label({fb(1).x,fb(1).y,fb(2).x+fb(2).w-fb(1).x,h},items.empty()?"0":
+        to_string(fileOffset+1)+"–"+to_string(min(int(items.size()),fileOffset+capacity))+" / "+to_string(items.size()),17,muted,1);
+    if(fileOffset+capacity<int(items.size()))chip(fb(3),FileNext,"›");
+    if(!clip.empty())chip(fb(4),FilePaste,L("Yapıştır","Paste"),true);
+    else chip(fb(4),VaultArchives,L("Arşivler","Archives"));
+    if(folder.starts_with("usb") && netFd<0)chip(fb(5),UnmountDrive,L("Ayır","Unmount"));
+    else chip(fb(5),ToolFirst+2,L("Yedekle","Backup"));
+}
+void menuDraw(){
+    if(overlay==Overlay::None||page!=Manager)return;
+    buttons.clear();
+    bool menu=overlay==Overlay::Context||overlay==Overlay::More;
+    bool image=overlay==Overlay::Image;
+    vector<pair<int,string>> options;
+    if(overlay==Overlay::Context){
+        options={{FileEnter,chosen.dir?L("Aç","Open"):L("Önizle","Preview")},
+        {DetailFirst,L("Kopyala","Copy")},{DetailFirst+1,L("Kes","Cut")},
+        {DetailFirst+2,L("Yeniden adlandır","Rename")},
+        {SwitchMenu,L("Diğer işlemler  ›","More actions  ›")},{DetailFirst+5,L("Sil","Delete")}};
+    }else if(overlay==Overlay::More){
+        auto ext=fileType(chosen);
+        if(ext=="IMG")options.emplace_back(MountImage,L("Salt okunur bağla","Mount read-only"));
+        if(ext=="IMG")options.emplace_back(WriteImage,L("Bölüme yaz…","Write to partition…"));
+        if(ext=="ZIP"){
+            options.emplace_back(InspectZip,L("İçeriği göster","View contents"));
+            options.emplace_back(ExtractFile,L("Klasöre çıkar","Extract to folder"));
+            options.emplace_back(InstallFile,L("Kurulumu denetle…","Verify installer…"));
+        }else options.emplace_back(CompressFile,L("ZIP oluştur","Create ZIP"));
+        if(!chosen.dir)options.emplace_back(ext=="UKEENC"?DecryptFile:EncryptFile,
+            ext=="UKEENC"?L("Şifreyi çöz","Decrypt"):L("Şifrele","Encrypt"));
+        options.emplace_back(DetailFirst+3,L("İzinler","Permissions"));
+        options.emplace_back(DetailFirst+4,L("Sahiplik","Ownership"));
+        options.emplace_back(SwitchMenu,L("‹  Geri","‹  Back"));
+    }
+    int gap=u(9),line=min(u(49),H/12),w=menu?min(W*7/10,u(348)):min(W*86/100,u(770));
+    int h=menu?line*int(options.size()+1)+gap*2:image?min(H*72/100,u(412)):H*68/100;
+    int x=menu?clamp(anchorX-u(32),gap,W-w-gap):(W-w)/2;
+    int y=menu?clamp(anchorY-line/2,gap,H-h-gap):(H-h)/2;
+    floating={x,y,w,h};
+    // Keep the folder visible beneath the menu. Its buttons stay disabled.
+    p.rounded({x+u(3),y+u(6),w,h},u(17),mix(bg,0,40));
+    panel(floating,rule);
+    panel(floating.pad(u(1),u(1)),light?cell:0x303237);
+    auto inside=floating.pad(gap,gap);
+    Rect title{inside.x,inside.y,inside.w-line,line};
+    label(title.pad(gap,0),chosen.name,19,fg);
+    chip({title.x+title.w,title.y,line,line-gap},CloseMenu,"×");
+    p.box(inside.x,inside.y+line-1,inside.w,1,rule);
+    if(menu){
+        int i=0;
+        for(auto &[id,text]:options){
+            Rect row{inside.x,inside.y+line*++i,inside.w,line};
+            label(row.pad(u(14),0),text,18,id==DetailFirst+5?red:fg);
+            hit(row,id);
+        }
+        return;
+    }
+    Rect body{inside.x+gap,inside.y+line+gap,inside.w-2*gap,inside.h-line*2-gap*2};
+    auto tail=[&](int i){return Rect{inside.x,inside.y+inside.h-line,inside.w,line}.cell(i,0,3,1,gap);};
+    if(overlay==Overlay::Preview){
+        int bh=min(u(39),body.h/5);
+        label({body.x,body.y,body.w,bh},itemMeta(chosen)+"   ·   "+chosen.mode+"   ·   "+dateText(chosen),16,muted);
+        previewDraw({body.x,body.y+bh,body.w,body.h-bh});
+        if(previewLine)chip(tail(0),PreviewUp,"↑");
+        if(!previewData.starts_with("RGB\t") && count(previewData.begin(),previewData.end(),'\n')>previewLine+1)
+            chip(tail(1),PreviewDown,"↓");
+        chip(tail(2),MoreActions,L("İşlemler","Actions"),true);
+    }else if(image){
+        label(body.cell(0,0,1,4),reviewRange,19,fg,1);
+        label(body.cell(0,1,1,4),itemMeta(chosen),18,muted,1);
+        paragraphs({body.x,body.y+body.h/2,body.w,body.h/2},
+            L("Hedef bölümdeki veriler kaybolabilir. Yedeğini ve bölüm numarasını kontrol et. Yazma işlemi kesilemez.",
+            "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."),18,red);
+        chip(tail(0),CloseMenu,L("Vazgeç","Cancel"));
+        chip(tail(2),ConfirmImage,L("Yaz…","Write…"));
+    }else{
+        label(body.cell(0,0,1,6),L("USB veri bölümünü seç","Select USB data partition"),19,muted);
+        for(int i=0;i<5&&i+targetOffset<int(targets.size());i++)
+            chip(body.cell(0,i+1,1,6,gap),FirstTarget+i,targets[targetOffset+i]);
+        if(targetOffset)chip(tail(0),PreviewUp,"↑");
+        if(targetOffset+5<int(targets.size()))chip(tail(1),PreviewDown,"↓");
+        chip(tail(2),CloseMenu,L("Vazgeç","Cancel"));
+    }
+}
+bool fileMedia(int op,string &out){
+    array<char,32768> buf{};
+    int rc=b && local_media?local_media(b,op,pathName().c_str(),targetRow,buf.data(),buf.size()):13;
+    out=buf.data();
+    if(rc){
+        string msg=L("İşlem durdu. ","Operation stopped. ")+out;
+        if(op==4&&operation==23)msg=L("Yazma doğrulanamadı. Diski kontrol et. ","Write not verified. Check disk. ")+out;
+        notice(msg,Manager);
+    }
+    return !rc;
+}
+void launchFile(int op,const string &target){
+    if(!fileOp(op,pathName(),target))return;
+    operation=op;
+    phase="work";jobPath=pathName();doneBytes=allBytes=0;cancelling=false;
+    go(Transfer);
+}
+void showFile(){
+    if(chosen.dir){
+        loadDir(pathName());return;
+    }
+    clearPreview();
+    if(!fileOp(16,pathName(),"",&previewData))return;
+    overlay=viewMode==2?Overlay::None:Overlay::Preview;
+    dirty=true;
+}
+void contextAt(int index,int x,int y){
+    if(index<0||index>=int(items.size())||page!=Manager)return;
+    clearPreview();
+    chosen=items[index];operation=0;
+    overlay=Overlay::Context;
+    anchorX=x;anchorY=y;focus=false;selection=0;dirty=true;
+}
+void fileHeld(Clock::time_point now){
+    if(heldId<0||now<heldUntil)return;
+    if(page==Manager&&!jobLocked&&!backlightOff&&!statusOpen)
+        contextAt(heldId-EntryFirst+fileOffset,holdX,holdY);
+    heldId=-1;heldUntil={};
+}
+void fileMotion(int x,int y){
+    if(heldId<0)return;
+    if(abs(y-holdY)>u(18)||abs(x-holdX)>u(18)){
+        heldUntil={};heldId=-1;
+        if(abs(y-holdY)>abs(x-holdX))filePress(y<holdY?FileNext:FilePrev);
+        dirty=true;
+    }
+}
+bool browserPress(int id){
+    if(page!=Manager)return false;
+    if(id>=FirstMenu&&id<FirstMenu+16){
+        contextAt(id-FirstMenu+fileOffset,tapX<0?W/2:tapX,holdY);return true;
+    }
+    if(id>=FirstPeer&&id<FirstPeer+int(peers.size())){
+        loadDir(folder.substr(0,folder.rfind('/')+1)+peers[id-FirstPeer]);return true;
+    }
+    if(id>=FirstTarget&&id<FirstTarget+5 && overlay==Overlay::Targets){
+        if(!touchPress)return true;
+        targetRow=id-FirstTarget+targetOffset;
+        if(fileMedia(2,reviewRange)){
+            overlay=Overlay::Image;
+            writeAfter=Clock::now()+seconds(2);
+        }
+        return true;
+    }
+    if(id>=ViewList&&id<=ViewColumns){viewMode=id-ViewList;fileOffset=0;return true;}
+    if(id>=DetailFirst&&id<DetailFirst+6)closeMenu();
+    switch(id){
+    case CloseMenu:closeMenu();break;
+    case SwitchMenu:overlay=overlay==Overlay::Context?Overlay::More:Overlay::Context;selection=0;break;
+    case MoreActions:anchorX=W*2/3;anchorY=H/3;overlay=Overlay::Context;break;
+    case FileEnter:closeMenu();showFile();break;
+    case ReloadFiles:loadDir(folder);break;
+    case OrderFiles:sortMode=(sortMode+1)%3;arrange();break;
+    case ToggleDot:hidden=!hidden;arrange();break;
+    case FindFile:
+        if(!query.empty()){query.clear();arrange();}
+        else{operation=16;go(EditName);}
+        break;
+    case PreviewUp:case PreviewDown:{
+        int d=id==PreviewUp?-1:1;
+        if(overlay==Overlay::Targets)targetOffset=clamp(targetOffset+d*5,0,max(0,int(targets.size())-1));
+        else previewLine=clamp(previewLine+d*max(1,(floating.h-2*u(56)-u(70))/u(26)),0,max(0,int(count(previewData.begin(),previewData.end(),'\n'))-1));
+        break;}
+    case EncryptFile:case DecryptFile:
+        operation=id==EncryptFile?17:18;go(EditName);break;
+    case CompressFile:case ExtractFile:
+        operation=id==CompressFile?21:20;go(EditName);
+        append(chosen.name+(operation==21?".zip":".files"));break;
+    case InspectZip:launchFile(19,"");break;
+    case MountImage:{
+        string text;
+        if(touchPress&&fileMedia(8,text)){imageMount=true;loadDir("usb");}
+        break;}
+    case UnmountDrive:{
+        string text;
+        if(touchPress && fileMedia(6,text)){clip.clear();imageMount=false;loadDir("home");}
+        break;}
+    case InstallFile:{
+        string text;
+        if(touchPress && fileMedia(5,text)){
+            operation=24;jobPath=chosen.name;phase="copy";doneBytes=allBytes=0;go(Transfer);
+        }break;}
+    case WriteImage:{
+        string text;
+        if(touchPress && fileMedia(1,text)){
+            targets.clear();targetOffset=0;
+            istringstream data(text);
+            for(string s;getline(data,s);)targets.push_back(s);
+            overlay=Overlay::Targets;
+        }break;}
+    case ConfirmImage:
+        if(touchPress && overlay==Overlay::Image){auto range=reviewRange;operation=23;go(EditName);reviewRange=range;}
+        break;
+    default:return false;
+    }
+    return true;
+}

@@ -132,7 +132,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.7.1";
+const VERSION: &str = "3.8.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -346,6 +346,7 @@ struct Backend {
     resume_user: Option<(String, u32, u32)>,
     file_rw: bool,
     file_usb: bool,
+    file_media: partition::media::State,
     offline_child: Option<std::process::Child>,
     sharing: bool,
     users: Vec<CString>,
@@ -471,6 +472,7 @@ impl Backend {
         self.close_files();
     }
     fn close_files(&mut self) {
+        self.file_media.reset_selection();
         self.authorized = None;
         if let Some(mut child) = self.offline_child.take() {
             let _ = child.kill();

@@ -1,8 +1,7 @@
-# Uke Linux Recovery 3.7.1
+# Uke Linux Recovery 3.8.0
 
-See [Recovery commands](COMMANDS.md) for inspection, USB partitioning,
-PC transfers and backup commands. [Offline Fedora tools](RESCUE.md) covers
-journal access, package checks, local unlock and guarded repair.
+See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
+
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -106,7 +105,7 @@ Serial can also use the active network administrator after a fresh tap.
 Back keeps standalone serial and networking running. Reopen the corresponding
 page to stop each service. Locking ends both. USB disconnect ends serial.
 
-Use CDC ACM at 115200 8N1. Standalone serial has a private 32 MiB RAM
+Use CDC ACM at 115200 8N1. Standalone serial has a private dynamically sized RAM
 workspace, cleared on exit. Run `help` for the Rust commands. The interpreter
 supports quoting, escapes, pipelines, redirects and conditional lists. It
 handles UTF-8 text up to 64 KiB per stage and 512 bytes per command line.

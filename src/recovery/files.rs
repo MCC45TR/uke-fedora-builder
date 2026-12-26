@@ -1,6 +1,18 @@
 // SPDX-License-Identifier: MIT
 #[path = "files_exchange.rs"]
 pub(crate) mod exchange_tools;
+#[path = "files_crypto.rs"]
+mod crypto;
+#[path = "files_preview.rs"]
+mod preview;
+#[path = "files_source.rs"]
+mod source;
+#[path = "files_tools.rs"]
+mod tools;
+#[path = "files_zip.rs"]
+mod zip;
+pub(crate) use source::image_source;
+pub(crate) use zip::gzip;
 // A short-lived file broker. All filesystem requests run with the authenticated
 // user's credentials and no supplementary groups. Neither root is a UI path.
 use std::{
@@ -253,6 +265,9 @@ impl Manager {
                     return Err(error(e));
                 }
                 if let Some(ref result) = state.result {
+                    if state.phase == "listed" {
+                        return Ok(format!("done\t0\t0\n{result}"));
+                    }
                     return Ok(format!("done\n{result}"));
                 }
                 return Ok(format!(
@@ -264,7 +279,7 @@ impl Manager {
                 state.cancel = true;
                 return Ok(String::new());
             }
-            if state.phase != "done" && state.failure.is_none() {
+            if !matches!(state.phase, "done" | "listed") && state.failure.is_none() {
                 return Err(error(16));
             }
         }
@@ -272,6 +287,8 @@ impl Manager {
             0 => return self.list(src),
             12 | 13 => self.inspect(op, src, dst)?,
             14 | 15 => return self.chunk(op, src, dst),
+            16 => return preview::show(self, src, dst),
+            17..=21 => self.tool(op, src, dst)?,
             1 | 7 => {
                 let (target, q) = self.resolve(dst)?;
                 if q.is_empty() || op == 7 && !dst.starts_with("usb/") {
@@ -610,7 +627,11 @@ extern "C" fn files(
     if !concurrent && b.authorized.is_none() {
         return 13;
     };
-    if !(0..=15).contains(&op) || !b.touched || (b.sharing && !concurrent) {
+    if !(0..=21).contains(&op) || !b.touched || (b.sharing && !concurrent) {
+        return 13;
+    }
+    if op >= 16 && (concurrent || b.guest_active || b.layout_frozen
+        || (!b.file_rw && matches!(op, 17 | 18 | 20 | 21))) {
         return 13;
     }
     let read = |p: *const c_char| {
@@ -684,11 +705,18 @@ pub fn session(mut socket: UnixStream, id: Identity) -> io::Result<()> {
             return Ok(());
         }
         let src = packet(&mut socket)?;
-        let dst = packet(&mut socket)?;
+        let mut dst = packet(&mut socket)?;
         if m.usb.is_none() && (src.starts_with("usb") || dst.starts_with("usb/")) {
             m.usb = external();
         }
+        if op[0] == source::OPEN {
+            source::serve(&mut socket, &m, &src)?;
+            continue;
+        }
         let response = m.execute(op[0], &src, &dst);
+        if matches!(op[0], 17 | 18) {
+            crypto::wipe(unsafe { dst.as_bytes_mut() });
+        }
         let (errno, text) = match response {
             Ok(t) => (0, t),
             Err(e) => (code(e), String::new()),
@@ -701,6 +729,7 @@ pub fn session(mut socket: UnixStream, id: Identity) -> io::Result<()> {
 mod tests {
     use super::*;
     use std::os::unix::fs::symlink;
+    include!("files_tests.rs");
     struct Fixture(std::path::PathBuf);
     impl Fixture {
         fn new(name: &str) -> Self {
@@ -1061,6 +1090,12 @@ fn external() -> Option<File> {
         return None;
     }
     let dev = Path::new("/sys/dev/block").join(f[2]).canonicalize().ok()?;
+    if dev.parent()==Some(Path::new("/sys/devices/virtual/block"))
+        && dev.file_name()?.to_str()?.strip_prefix("loop")?.parse::<u32>().is_ok()
+        && f[5].split(',').any(|flag|flag=="ro") && fs::read_to_string(dev.join("ro")).ok()?.trim()=="1"
+        && row.split_once(" - ").is_some_and(|(_,fs)|fs.starts_with("ext4 ")||fs.starts_with("squashfs ")) {
+        return Some(dir);
+    }
     dev.ancestors()
         .any(|p| {
             p.join("subsystem")

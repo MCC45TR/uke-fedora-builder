@@ -16,11 +16,17 @@ use std::{
 
 pub const HELP: &str = "ukerec partition list | internal (local planner) | map DISK | free DISK | verify DISK
 ukerec disk gpt verify DISK
+ukerec partition scan [DISK] | align-check DISK | visualize DISK | export DISK
+ukerec partition backup-gpt DISK | compare DISK
+ukerec partition restore-gpt DISK --dry-run | import DISK --dry-run
+ukerec partition resize DISK NUMBER SIZE_MiB --dry-run | format DISK NUMBER ext4|btrfs --dry-run
+These previews never apply changes. One checked GPT snapshot stays in Recovery RAM.
+Export is a redacted text report. Import previews use the RAM snapshot only.
 ukerec partition create DISK START_MiB SIZE_MiB --dry-run
 ukerec partition delete DISK NUMBER --dry-run
 DISK is /dev/sdX. UFS is read-only. Changes require an idle removable USB GPT disk.
 For SSH, attach USB after starting Wi-Fi. Close file sharing before editing the GPT.
-Repeat with CONFIRM instead of --dry-run within 120 seconds and approve on the tablet.
+For create/delete only, repeat with CONFIRM within 120 seconds and approve on the tablet.
 Delete can only undo the latest unused partition created here. No formatting or wiping.";
 
 const MIB: u64 = 1 << 20;
@@ -819,7 +825,7 @@ mod tests {
     use super::*;
 
     // These fixtures use unlinked sparse files, never the block-device opener.
-    fn image(sector: u64) -> (File, Disk, Gpt) {
+    pub(super) fn image(sector: u64) -> (File, Disk, Gpt) {
         let disk = Disk {
             node: "fixture".into(),
             sys: "fixture".into(),
@@ -873,7 +879,7 @@ mod tests {
         save(&f, &disk, &g);
         (f, disk, g)
     }
-    fn save(f: &File, d: &Disk, g: &Gpt) {
+    pub(super) fn save(f: &File, d: &Disk, g: &Gpt) {
         for (at, bytes) in [
             (0, &g.mbr),
             (1, &g.primary),
@@ -1074,3 +1080,9 @@ mod tests {
         assert!(Edit::parse(&["partition", "create", "fixture", "1", "-1"]).is_err());
     }
 }
+
+#[path="file_media.rs"]
+pub(crate) mod media;
+
+#[path = "partition_inspect.rs"]
+pub(crate) mod inspection;

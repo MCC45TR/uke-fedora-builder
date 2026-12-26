@@ -31,6 +31,9 @@ ukerec backup snapshot CONFIRM | backup clone ID CONFIRM | check packages|system
 ukerec log | ukerec mfetch | ukerec power | ukerec rotation | ukerec thermal
 Start offline with files on or use wifi on. wifi off keeps files active.
 Use result after queued work. services stop closes Wi-Fi, SSH and files.
+ukerec linux list | linux TOOL [ARGS] (installed Fedora SSH tools, user privileges)
+ukerec network dns-test HOST | speedtest HTTPS_URL (Fedora SSH)
+ukerec network reset CONFIRM (serial only, close SSH) | wifi reconnect INDEX
 Via SSH use --stdin instead of a secret (read one line from stdin).";
 fn invalid() -> io::Error {
     io::ErrorKind::InvalidInput.into()
@@ -183,8 +186,13 @@ pub fn request(a: &[&str]) -> io::Result<String> {
     }
     Ok(msg)
 }
+#[path="linux_user.rs"]
+mod linux_user;
 pub fn cli(mut a: Vec<String>) -> io::Result<()> {
     let args = a.iter().map(String::as_str).collect::<Vec<_>>();
+    if matches!(args.as_slice(),["linux",..]|["network","speedtest"|"dns-test",..]) {
+        return linux_user::run(&args);
+    }
     if crate::client::secret(&args) && args.last() != Some(&"--stdin") {
         return Err(io::Error::other("provide the secret via --stdin"));
     }

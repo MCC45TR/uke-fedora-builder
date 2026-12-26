@@ -73,6 +73,15 @@ fn ram_dir()->io::Result<()>{
     }
     check(!Path::new(PAYLOAD).try_exists()?)
 }
+pub(crate) fn stage_local(mut input: File)->io::Result<()> {
+    let n=input.metadata()?.len();
+    check(accepted_size(n) && local_transport())?;
+    ram_dir()?;
+    check(available()>=n+(2<<30))?;
+    let mut tmp=temporary(Path::new(RAM))?;
+    check(io::copy(&mut input,&mut tmp)?==n)?;
+    publish(&tmp,&File::open(RAM)?,"payload.zip")
+}
 pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
     check(local_transport()&&b.touched && b.serial.is_none() && b.session.is_none() && !b.sharing && !b.provision_media && !b.layout_frozen && !b.file_usb)?;
     ram_dir()?;
@@ -570,6 +579,17 @@ fn serial_releases_inherited_mount() {
     fs::remove_dir(path).unwrap();
 }
 
+// tmpfs size is a ceiling. It allocates no pages until writes arrive.
+fn workspace_size(free:u64)->Option<u64>{
+    let size=free.saturating_sub((free/8).max(1<<30)) & !4095;
+    (size>=16<<20).then_some(size)
+}
+#[test]
+fn workspace_keeps_recovery_alive(){
+    assert_eq!(workspace_size(8<<30),Some(7<<30));
+    assert_eq!(workspace_size(2<<30),Some(1<<30));
+    assert_eq!(workspace_size(700<<20),None);
+}
 fn workspace(user:&str)->io::Result<fedora::Identity>{
     let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
     let uid=uid.parse::<u32>().map_err(|_|denied())?;
@@ -580,7 +600,8 @@ fn workspace(user:&str)->io::Result<fedora::Identity>{
     // New private mount for each connection. It dies with the worker.
     unsafe extern "C" {fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
     isolate_workspace(c"/system")?;
-    check(mount_fs("tmpfs",base,"tmpfs",14,"mode=0700,size=32m,nr_inodes=2048"))?;
+    let budget=workspace_size(available()).ok_or_else(denied)?;
+    check(mount_fs("tmpfs",base,"tmpfs",14,&format!("mode=0700,size={budget},nr_inodes=32768,noswap")))?;
     let home=CString::new(base).unwrap();
     check(unsafe{chown(home.as_ptr(),uid,gid)}==0)?;
     Ok(fedora::Identity{uid,gid,home})
@@ -668,6 +689,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
         let root = enter(&id)?;
         let mut dir = String::new();
         let mut input = Vec::new();
+        let mut session=tools::Session::default();
         let mut editor=crate::client::Editor::default();
         tty.write_all(if mode=="serial" {b"Uke Recovery Rust shell | RAM only | help\r\n$ "} else {b"Uke Recovery - help\r\n$ "})?;
         loop {
@@ -681,7 +703,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
                 let answer=if mode=="serial" {
                     if s.trim().is_empty(){ continue }
                     editor.save(&s);
-                    tools::run(&root,&mut dir,&s,&peer).replace('\n',"\r\n")+"\r\n"
+                    tools::run(&root,&mut dir,&s,&peer,&mut session).replace('\n',"\r\n")+"\r\n"
                 }else{line(&root,&mut dir,&s,None)};
                 tty.write_all(answer.as_bytes())?;
                 tty.write_all(b"$ ")?;

@@ -9,8 +9,11 @@ use std::{
     path::Path,
     process::{Command, Stdio},
 };
-pub const HELP: &str = "ukerec journal last|errors|failed | rpm history|broken
+pub const HELP: &str = "ukerec journal last|errors|failed|kernel|boot -1|priority error
+ukerec systemctl failed|status|list-units | dnf history|check | rpm history|broken|verify|list
 ukerec repair rpmdb|selinux|fstab|desktop --dry-run|CONFIRM
+ukerec repair systemd|network|packages|initramfs|bootloader --dry-run
+ukerec repair permissions --dry-run|CONFIRM
 ukerec disk usage|check | disk cleanup --dry-run | luks status|unlock
 Use files on for offline Fedora. Unlock only on the tablet. Repairs require a local confirmation.";
 fn deny() -> io::Error {
@@ -29,10 +32,24 @@ fn invalid() -> io::Error {
 pub fn op(args: &[&str], confirmed: bool) -> io::Result<u8> {
     match args {
         ["journal", "last"] => Ok(80),
-        ["journal", "errors"] => Ok(81),
-        ["journal", "failed"] => Ok(82),
-        ["rpm", "history"] => Ok(83),
-        ["rpm", "broken"] => Ok(84),
+        ["journal", "errors"] | ["journal", "priority", "error"] => Ok(81),
+        ["journal" | "systemctl", "failed"] => Ok(82),
+        ["rpm" | "dnf", "history"] => Ok(83),
+        ["rpm", "broken"] | ["dnf", "check"] => Ok(84),
+        ["systemctl", "status"] => Ok(96),
+        ["systemctl", "list-units"] => Ok(97),
+        ["journal", "boot", "-1"] => Ok(98),
+        ["journal", "kernel"] => Ok(99),
+        ["rpm", "verify"] => Ok(100),
+        ["rpm", "list"] => Ok(101),
+        ["repair", "systemd", "--dry-run"] => Ok(102),
+        ["repair", "network", "--dry-run"] => Ok(103),
+        ["repair", "permissions", "--dry-run"] => Ok(104),
+        ["repair", "packages", "--dry-run"] => Ok(105),
+        ["repair", "initramfs", "--dry-run"] => Ok(106),
+        ["repair", "bootloader", "--dry-run"] => Ok(107),
+        ["repair", "permissions", "CONFIRM"] if confirmed => Ok(108),
+        ["repair", "permissions", "CONFIRM"] => Err(deny()),
         ["disk", "usage"] => Ok(85),
         ["disk", "cleanup", "--dry-run"] => Ok(86),
         ["disk", "check"] => Ok(87),
@@ -138,7 +155,7 @@ fn journal(id: u8) -> io::Result<String> {
     cmd.args([
         "--directory",
         &log,
-        "--boot=0",
+        if id == 98 { "--boot=-1" } else { "--boot=0" },
         "--no-pager",
         "--quiet",
         "--lines=24",
@@ -146,6 +163,9 @@ fn journal(id: u8) -> io::Result<String> {
         "--no-hostname",
     ]);
     match id {
+        99 => {
+            cmd.arg("_TRANSPORT=kernel");
+        }
         81 => {
             cmd.arg("--priority=err");
         }
@@ -162,7 +182,7 @@ fn journal(id: u8) -> io::Result<String> {
     Ok(if !s.is_empty() && ok {
         s
     } else if ok {
-        "No matching records in the last stored boot".into()
+        "No matching records in the selected stored boot".into()
     } else {
         return Err(io::Error::other("journal unavailable"));
     })
@@ -602,8 +622,209 @@ fn rpmdb(apply: bool) -> io::Result<String> {
         before.len()
     ))
 }
+// Read installed configuration from disk. The isolated worker has no running
+// Fedora system manager. Never direct systemctl to Recovery's private bus.
+fn units(id: u8) -> io::Result<String> {
+    let mut cmd = tool("/usr/bin/systemctl")?;
+    cmd.args(["--root=/", "--no-pager", "--plain", "--no-legend"]);
+    let label = match id {
+        96 => {
+            cmd.arg("get-default");
+            "Offline default boot target"
+        }
+        97 => {
+            cmd.args(["list-unit-files", "--type=service"]);
+            "Installed service files, last 24 rows. Runtime state unavailable offline"
+        }
+        102 => {
+            cmd.args(["list-unit-files", "--state=bad,masked,masked-runtime"]);
+            "Review invalid or masked units, last 24 rows. Preserve intentional masks"
+        }
+        103 => {
+            cmd.args([
+                "list-unit-files",
+                "NetworkManager.service",
+                "wpa_supplicant.service",
+                "systemd-resolved.service",
+                "iwd.service",
+            ]);
+            "Offline network service configuration. No profiles or links changed"
+        }
+        _ => return Err(invalid()),
+    };
+    let (ok, rows) = collect(&mut cmd)?;
+    ensure(ok)?;
+    let rows = if rows.is_empty() {
+        "No matching entries"
+    } else {
+        &rows
+    };
+    Ok(format!("{label}\n{rows}"))
+}
+
+fn rpm_report(id: u8) -> io::Result<String> {
+    // Allow a time limit only for the read-only query and verifier. Never
+    // interrupt an RPM transaction. Disable package verification scriptlets.
+    tool("/usr/bin/rpm")?;
+    let mut cmd = tool("/usr/bin/timeout")?;
+    cmd.args(["--kill-after=3s", "90s", "/usr/bin/rpm", "--noplugins"]);
+    let label = match id {
+        100 => {
+            cmd.args(["--verify", "--all", "--noscript", "--nodeps"]);
+            "Installed file verification"
+        }
+        101 => {
+            cmd.args(["--query", "--all", "--queryformat", "%{NEVRA}\\n"]);
+            "Installed packages"
+        }
+        _ => return Err(invalid()),
+    };
+    let mut child = cmd.stdout(Stdio::piped()).spawn()?;
+    let rows = tail(child.stdout.take().ok_or_else(invalid)?);
+    let status = child.wait()?;
+    let summary = match status.code() {
+        Some(0) => "completed",
+        Some(124 | 137) => "incomplete after time limit",
+        _ if id == 100 => "differences found or verification failed",
+        _ => return Err(io::Error::other("RPM inventory failed")),
+    };
+    Ok(format!(
+        "{label} {summary}. Last 24 output lines\n{}",
+        rows?
+    ))
+}
+
+fn keyfile_mode(mode: u32) -> io::Result<bool> {
+    // Only remove read access. A previously writable or executable profile
+    // needs manual review before NetworkManager may be allowed to load it.
+    match mode & 0o7777 {
+        0o600 | 0o400 => Ok(false),
+        0o640 | 0o604 | 0o644 => Ok(true),
+        _ => Err(deny()),
+    }
+}
+fn permissions(apply: bool) -> io::Result<String> {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = Path::new("/etc/NetworkManager/system-connections");
+    directory(dir)?;
+    let mut files = Vec::new();
+    for (index, item) in fs::read_dir(dir)?.enumerate() {
+        ensure(index < 256)?;
+        let path = item?.path();
+        if path.extension().is_none_or(|s| s != "nmconnection") {
+            continue;
+        }
+        let meta = regular(&path)?;
+        ensure(meta.nlink() == 1 && meta.dev() == dir.metadata()?.dev())?;
+        if !keyfile_mode(meta.mode())? {
+            continue;
+        }
+        let file = File::open(&path)?;
+        let current = file.metadata()?;
+        ensure(
+            current.ino() == meta.ino()
+                && current.dev() == meta.dev()
+                && current.mode() == meta.mode(),
+        )?;
+        files.push((file, meta));
+    }
+    if apply {
+        // The user can turn the radio back on after starting an offline
+        // session. Recheck live NetworkManager policy before any change.
+        let (ok, state) = collect(tool("/usr/bin/nmcli")?.args(["-w", "3", "-t", "networking"]))?;
+        ensure(ok && state.trim() == "disabled")?;
+        for (file, meta) in &files {
+            let current = file.metadata()?;
+            ensure(
+                current.uid() == 0
+                    && current.nlink() == 1
+                    && current.mode() == meta.mode()
+                    && current.ctime() == meta.ctime()
+                    && current.ctime_nsec() == meta.ctime_nsec(),
+            )?;
+            file.set_permissions(fs::Permissions::from_mode(0o600))?;
+            file.sync_all()?;
+            ensure(file.metadata()?.mode() & 0o7777 == 0o600)?;
+        }
+    }
+    Ok(format!(
+        "{} {} root-owned NetworkManager profiles to 0600. Contents unchanged",
+        if apply {
+            "Restricted"
+        } else {
+            "Would restrict"
+        },
+        files.len()
+    ))
+}
+
+fn initramfs_plan() -> io::Result<String> {
+    let release = crate::read("/proc/sys/kernel/osrelease");
+    ensure(
+        !release.is_empty()
+            && release.len() <= 128
+            && release.starts_with(|c: char| c.is_ascii_digit())
+            && release
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || b".+-_".contains(&c)),
+    )?;
+    let path = Path::new("/usr/lib/modules").join(&release);
+    let mut report = format!("Running kernel {release}");
+    for file in ["vmlinuz", "modules.dep", "modules.alias", "modules.builtin"] {
+        let p = path.join(file);
+        let size = if absent(p.to_str().ok_or_else(invalid)?)? {
+            "missing".to_owned()
+        } else {
+            format!("{} bytes", regular(&p)?.len())
+        };
+        report.push_str(&format!("\n{file} {size}"));
+    }
+    report.push_str("\nVerify the signed kernel and matching Recovery pair in Fedora. Embedded initramfs remains unchanged.");
+    Ok(report)
+}
+
+fn bootloader_plan() -> io::Result<String> {
+    let slot = match crate::observed(
+        &crate::read("/proc/cmdline"),
+        &crate::read("/proc/bootconfig"),
+    ) {
+        1 => "A",
+        2 => "B",
+        _ => "unknown",
+    };
+    let mut labels = [
+        ("boot_a", 0),
+        ("boot_b", 0),
+        ("recovery_a", 0),
+        ("recovery_b", 0),
+    ];
+    let ufs = Path::new("/sys/devices/platform/soc/1d84000.ufshc");
+    for (i, item) in fs::read_dir("/sys/class/block")?.enumerate() {
+        ensure(i < 1024)?;
+        let path = item?.path().canonicalize()?;
+        if !path.starts_with(ufs) || !path.join("partition").is_file() {
+            continue;
+        }
+        let event = fs::read_to_string(path.join("uevent"))?;
+        for (name, count) in &mut labels {
+            if event
+                .lines()
+                .any(|s| s.strip_prefix("PARTNAME=") == Some(*name))
+            {
+                *count += 1;
+            }
+        }
+    }
+    let mut report = format!("Boot slot hint {slot}. Internal partition label counts");
+    for (name, count) in labels {
+        report.push_str(&format!("\n{name} {count}"));
+    }
+    report.push_str("\nVerify both slots and rollback in Fedora. Bootloader, boot images and active slot remain unchanged.");
+    Ok(report)
+}
+
 pub fn worker(id: u8) -> io::Result<String> {
-    ensure((80..=95).contains(&id) && std::process::id() == 1)?;
+    ensure((80..=108).contains(&id) && std::process::id() == 1)?;
     let table = fs::read_to_string("/proc/self/mountinfo")?;
     let (kind, dev) = root_info(&table)?;
     let info = fs::read_to_string(format!("/sys/class/block/{dev}/uevent"))?;
@@ -611,7 +832,7 @@ pub fn worker(id: u8) -> io::Result<String> {
         info.lines()
             .any(|s| matches!(s, "PARTNAME=linux" | "PARTNAME=userdata")),
     )?;
-    let apply = id >= 92;
+    let apply = matches!(id, 92..=95 | 108);
     if apply {
         ensure(
             absent("/system-update")?
@@ -623,7 +844,7 @@ pub fn worker(id: u8) -> io::Result<String> {
         maintenance::resources()?;
     }
     match id {
-        80..=82 => journal(id),
+        80..=82 | 98 | 99 => journal(id),
         83 => history(),
         84 => {
             tool("/usr/bin/dnf5")?;
@@ -635,6 +856,16 @@ pub fn worker(id: u8) -> io::Result<String> {
         89 | 93 => selinux(apply),
         90 | 94 => fstab(apply, kind, dev),
         91 | 95 => desktop(apply),
+        96 | 97 | 102 | 103 => units(id),
+        100 | 101 => rpm_report(id),
+        104 | 108 => permissions(apply),
+        105 => {
+            tool("/usr/bin/dnf5")?;
+            let check = maintenance::launch(10)?;
+            Ok(format!("Offline dependency check. No packages changed. Review any failures in Fedora before a signed DNF transaction.\n{check}"))
+        }
+        106 => initramfs_plan(),
+        107 => bootloader_plan(),
         _ => Err(invalid()),
     }
 }
@@ -642,6 +873,60 @@ pub fn worker(id: u8) -> io::Result<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn rescue_reports_are_fixed_commands() {
+        for (cmd, expected) in [
+            ("systemctl failed", 82),
+            ("systemctl status", 96),
+            ("systemctl list-units", 97),
+            ("journal boot -1", 98),
+            ("journal kernel", 99),
+            ("journal priority error", 81),
+            ("dnf history", 83),
+            ("dnf check", 84),
+            ("rpm verify", 100),
+            ("rpm list", 101),
+            ("repair systemd --dry-run", 102),
+            ("repair network --dry-run", 103),
+            ("repair permissions --dry-run", 104),
+            ("repair packages --dry-run", 105),
+            ("repair initramfs --dry-run", 106),
+            ("repair bootloader --dry-run", 107),
+        ] {
+            let mut args = cmd.split_ascii_whitespace().collect::<Vec<_>>();
+            assert_eq!(op(&args, false).unwrap(), expected);
+            args.push("--root=/other");
+            assert!(op(&args, true).is_err());
+        }
+        for name in ["systemd", "network", "packages", "initramfs", "bootloader"] {
+            assert!(op(&["repair", name, "CONFIRM"], true).is_err());
+        }
+        let chmod = ["repair", "permissions", "CONFIRM"];
+        assert!(op(&chmod, false).is_err());
+        assert_eq!(op(&chmod, true).unwrap(), 108);
+        for forbidden in [
+            "systemctl start",
+            "journal boot 4",
+            "dnf install",
+            "rpm erase",
+        ] {
+            assert!(op(
+                &forbidden.split_ascii_whitespace().collect::<Vec<_>>(),
+                true
+            )
+            .is_err());
+        }
+    }
+    #[test]
+    fn network_profile_repairs_only_tighten_read_access() {
+        for mode in 0..=0o7777 {
+            match mode {
+                0o600 | 0o400 => assert!(!keyfile_mode(mode).unwrap()),
+                0o640 | 0o604 | 0o644 => assert!(keyfile_mode(mode).unwrap()),
+                _ => assert!(keyfile_mode(mode).is_err()),
+            }
+        }
+    }
     #[test]
     fn only_confirmed_fixed_repairs_write() {
         for (i, name) in ["rpmdb", "selinux", "fstab", "desktop"].iter().enumerate() {

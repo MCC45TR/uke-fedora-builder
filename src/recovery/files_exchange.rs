@@ -194,7 +194,7 @@ pub(super) struct Wire {
     offset: u64,
     size: u64,
 }
-const MAX: u64 = 64 << 20;
+const MAX: u64 = 32 << 30;
 fn number(s: &str) -> io::Result<u64> {
     s.parse().map_err(|_| error(BAD_INPUT))
 }
