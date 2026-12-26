@@ -125,6 +125,7 @@ pub static MEDIA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool:
 fn view() -> io::Result<()> {
     for dir in [
         "dev", "proc", "sys", "run", "tmp", "etc", "usr", "usr/lib", "usr/bin",
+        "var", "var/lib", "var/lib/NetworkManager",
     ] {
         let m = fs::symlink_metadata(format!("{ROOT}/{dir}"))?;
         ensure(m.is_dir() && m.uid() == 0 && (dir == "tmp" || m.mode() & 0o022 == 0))?;
@@ -140,6 +141,16 @@ fn view() -> io::Result<()> {
     }
     devices()?;
     mount("tmpfs", "/system/run", "tmpfs", SAFE, "size=64m,mode=0755")?;
+    // --state-file only redirects the radio settings. Leases, timestamps,
+    // observed access points and the machine secret use a separate directory.
+    // Keep them in this namespace without hiding the saved profiles in /etc.
+    mount(
+        "tmpfs",
+        "/system/var/lib/NetworkManager",
+        "tmpfs",
+        SAFE,
+        "size=4m,nr_inodes=1024,mode=0700",
+    )?;
     // Pin this session's RAM upload read-only. Never expose the upload directory.
     let zip = "/run/uke-upload/payload.zip";
     if let Ok(meta) = fs::symlink_metadata(zip) {

@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.10.0
+# Uke Linux Recovery 3.10.1
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -331,7 +331,8 @@ remain unavailable. On the SSH page set a temporary password of at least 12
 characters and connect as recovery. This host has a new key on each network
 session. Compare the full fingerprint before trusting it. The account gets
 the limited Rust shell, without SFTP or access to installed user data.
-The worker uses its own /run and DNS configuration and exits with the session.
+The worker keeps DNS, DHCP leases, connection timestamps, and observed access
+points in session memory. Saved connection profiles in /etc remain available.
 No display manager or regular Fedora service manager starts.
 
 - **Wi-Fi** lists signal strength, security, band and saved profiles.
@@ -544,6 +545,10 @@ refer to temporary RAM. USB backup needs a supported drive when starting
 the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
+
+### Recovery 3.10.1
+
+- Keep temporary NetworkManager state separate from the installed Fedora system.
 
 ### Recovery 3.10.0
 

@@ -74,6 +74,52 @@ pub mod volume;
 pub mod wifi;
 pub mod ramnet {
     include!("../ramnet.rs");
+    pub fn reject_redirected_state() -> io::Result<()> {
+        let path = Path::new("/system/var/lib/NetworkManager");
+        let saved = path.with_file_name("saved-state");
+        fs::rename(path, &saved)?;
+        symlink("saved-state", path)?;
+        let pid = check(unsafe { fork() })?;
+        if pid == 0 {
+            check(unsafe { unshare(0x20000) })?;
+            let rejected = matches!(view(), Err(e) if e.kind() == io::ErrorKind::PermissionDenied);
+            unsafe { _exit(i32::from(!rejected)) }
+        }
+        wait(pid)?;
+        fs::remove_file(path)?;
+        fs::rename(saved, path)
+    }
+
+    // Exercise the private view without needing a radio. A write from the
+    // broker must disappear on exit, while profiles remain accessible.
+    pub fn check_state_mount() -> io::Result<()> {
+        let state = Path::new("/var/lib/NetworkManager");
+        let underlying = fs::metadata("/system/var/lib/NetworkManager")?.dev();
+        let pid = check(unsafe { fork() })?;
+        if pid == 0 {
+            check(unsafe { unshare(0x20000) })?;
+            view()?;
+            let meta = fs::metadata(state)?;
+            assert_ne!(meta.dev(), underlying);
+            assert_eq!(meta.mode() & 0o777, 0o700);
+            assert_eq!(fs::read_dir(state)?.count(), 0);
+            let mounts = fs::read_to_string("/proc/self/mountinfo")?;
+            let mount = mounts.lines().find(|line| {
+                line.split_whitespace().nth(4) == state.to_str()
+            }).expect("private NetworkManager state mount");
+            assert!(mount.contains(" - tmpfs "));
+            let flags = mount.split_whitespace().nth(5).unwrap();
+            for flag in ["rw", "nosuid", "nodev", "noexec"] {
+                assert!(flags.split(',').any(|entry| entry == flag));
+            }
+            for name in ["timestamps", "seen-bssids", "internal-test.lease", "secret_key"] {
+                fs::write(state.join(name), b"temporary")?;
+            }
+            assert_eq!(fs::read("/etc/NetworkManager/system-connections/profile-marker")?, b"saved");
+            unsafe { _exit(0) }
+        }
+        wait(pid)
+    }
     pub fn exercise(s: UnixStream) -> io::Result<()> {
         supervise(s, "demo")
     }
@@ -90,6 +136,15 @@ fn main() {
     }
     std::env::set_current_dir(std::env::args().nth(1).unwrap()).unwrap();
     assert_eq!(unsafe { chroot(c".".as_ptr()) }, 0);
+    let state = Path::new("/system/var/lib/NetworkManager");
+    let profiles = Path::new("/system/etc/NetworkManager/system-connections");
+    let sentinels = ["timestamps", "seen-bssids", "internal-test.lease", "secret_key"];
+    for name in sentinels {
+        std::fs::write(state.join(name), b"installed").unwrap();
+    }
+    std::fs::write(profiles.join("profile-marker"), b"saved").unwrap();
+    ramnet::reject_redirected_state().unwrap();
+    ramnet::check_state_mount().unwrap();
     let (a, mut b) = UnixStream::pair().unwrap();
     let pid = unsafe { fork() };
     assert!(pid >= 0);
@@ -147,6 +202,12 @@ fn main() {
     assert_eq!(unsafe { waitpid(pid, &mut status, 0) }, pid);
     assert_eq!(status, 0);
     assert_eq!(std::fs::read_dir("/system/dev").unwrap().count(), 0);
+    assert_eq!(std::fs::read_dir(state).unwrap().count(), sentinels.len());
+    for name in sentinels {
+        assert_eq!(std::fs::read(state.join(name)).unwrap(), b"installed");
+    }
+    assert_eq!(std::fs::read(profiles.join("profile-marker")).unwrap(), b"saved");
+    println!("PASS private network state and retained profiles");
     println!("PASS offline IPC");
 }
 
