@@ -285,7 +285,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.2.0", 23, fg);
+        label(r, "Uke Recovery    3.2.1", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

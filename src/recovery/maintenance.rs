@@ -156,6 +156,8 @@ pub fn launch(id: u8) -> io::Result<String> {
         .stdout(writer.try_clone()?)
         .stderr(writer)
         .spawn()?;
+    // Command owns the redirected descriptors. Close both parent copies before draining.
+    drop(command);
     // Wait even if reading the diagnostic stream failed. No timeout or UI
     // cancellation may terminate an RPM transaction partway through.
     let output = tail(reader);

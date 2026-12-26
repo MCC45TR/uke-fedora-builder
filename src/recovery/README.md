@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.2.0
+# Uke Linux Recovery 3.2.1
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
