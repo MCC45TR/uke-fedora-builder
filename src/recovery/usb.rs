@@ -555,7 +555,7 @@ fn properties() -> String {
     };
     let udc = "/sys/class/udc";
     let role = first("/sys/class/usb_role", "role");
-    let power = "/sys/class/power_supply/usb";
+    let power = "/sys/class/power_supply/qcom-battmgr-usb";
     let mut kind = read(format!("{power}/usb_type"));
     if let Some(active) = kind
         .split_once('[')

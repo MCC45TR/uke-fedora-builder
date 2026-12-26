@@ -122,6 +122,8 @@ enum Id {
     ToggleTorch,
     RepairReview,
     RepairStart,
+    CpuFirst,
+    CpuLast,
     ToolFirst = 200,
     ScreenLock = 210,
     SlotMenu,
@@ -489,6 +491,8 @@ struct UI {
                                : op == Mtp || op == WriteMtp ? 54
                                                              : 55,
                                nullptr, nullptr);
+            if (error == 4)
+                error = status(b, 15);
             sessionLive = false;
         }
         go(error ? Notice : Auth);
@@ -801,6 +805,16 @@ struct UI {
                     notice(L("Ortam ışığı sensörüne erişilemedi.",
                              "Ambient light sensor unavailable."),
                            Settings);
+                return;
+            case CpuFirst:
+            case CpuLast:
+                if (b) {
+                    error = touchPress ? action(b, 85 + id - CpuFirst, nullptr, nullptr) : 9;
+                    if (error) {
+                        returnTo = Settings;
+                        go(Notice);
+                    }
+                }
                 return;
             case ToggleTorch:
                 if (b && !lights.torch(!lights.torch(), false))

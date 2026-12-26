@@ -1,5 +1,8 @@
 // SPDX-License-Identifier: MIT
+mod adsp;
 mod auth;
+mod counter;
+mod governor;
 mod care;
 mod compose;
 mod console;
@@ -121,7 +124,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.6.0";
+const VERSION: &str = "2.7.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -299,6 +302,7 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 }
 #[derive(Default)]
 struct Backend {
+    startup_attempted: bool,
     network_ready: bool,
     media_requested: bool,
     fs_job: Option<(std::process::Child, std::thread::JoinHandle<bool>)>,
@@ -560,6 +564,14 @@ impl Backend {
                 }
             }
         }
+        if self.device.is_some() && !self.startup_attempted {
+            self.startup_attempted = true;
+            adsp::start(Path::new(ROOT));
+            if !date_ready() {
+                let ok = counter::restore(Path::new(ROOT)).is_some();
+                recovery_log::note(&format!("PMIC counter time restored={ok}"));
+            }
+        }
         if self.device.is_some() && date_ready() {
             self.users = auth::admins(Path::new(ROOT), None)
                 .unwrap_or_default()
@@ -596,6 +608,12 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             battery()
         }
         1 => b.slot,
+        15 if b.encrypted.is_some() => 10,
+        15 if b.device.is_none() => 11,
+        15 if !date_ready() => 12,
+        15 if b.users.is_empty() => 13,
+        15 => 4,
+        16 => governor::mode(),
         2 | 3 if b.device.is_some() => unsafe {
             let all = storage(0);
             let bytes = if i == 2 {
@@ -629,6 +647,9 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
     }
     if (b.detached.is_some() || b.layout_frozen) && !matches!(id, 8 | 50 | 51 | 53) {
         return 4;
+    }
+    if matches!(id, 85 | 86) {
+        return if !b.touched { 9 } else if governor::set((id - 85) as usize) { 0 } else { 14 };
     }
     if id == 53 {
         b.sharing = false;
@@ -799,6 +820,10 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             }) {
                 return 1;
             }
+            if b.touched {
+                recovery_log::note("local administrator authenticated via touchscreen");
+                hardware_status();
+            }
             b.disk_confirmed = false;
             if matches!(id, 66 | 70) {
                 b.repair_ready = false;
@@ -883,6 +908,18 @@ fn on_panel_failure(rc: i32, restart: impl FnOnce()) {
 #[no_mangle]
 extern "C" fn recovery_log_ready() {
     recovery_log::ready();
+}
+fn hardware_status() {
+    let running = |name: &str| fs::read_dir("/sys/class/remoteproc").is_ok_and(|d| {
+        d.flatten().any(|e| read(e.path().join("name")) == name
+            && read(e.path().join("state")) == "running")
+    });
+    recovery_log::note(&format!(
+        "adsp={} wpss={} battery={}% usb_online={} udc={} cpu_mode={}",
+        running("adsp"), running("wpss"), battery(),
+        read("/sys/class/power_supply/qcom-battmgr-usb/online"),
+        fs::read_dir("/sys/class/udc").is_ok_and(|mut d| d.next().is_some()), governor::mode()
+    ));
 }
 fn boot_note(note: &str) {
     use std::io::Write;
@@ -1008,6 +1045,10 @@ fn boot() {
     };
     recovery_log::stage("finding installations");
     backend.discover();
+    recovery_log::note(&format!("partition={} mounted={} locked={} clock={} eligible_admin={} usb_qualified={}",
+        partition().is_some(), backend.device.is_some(), backend.encrypted.is_some(), date_ready(),
+        !backend.users.is_empty(), usb::qualified()));
+    hardware_status();
     recovery_log::stage("starting the display");
     let rc = unsafe {
         display(
@@ -1016,6 +1057,7 @@ fn boot() {
             -1,
         )
     };
+    hardware_status();
     backend.logout();
     if rc != 1 {
         recovery_log::note(&format!("interface ended, rc={rc}"));
@@ -1162,11 +1204,12 @@ mod tests {
     fn network_requires_local_touch_valid_install_and_new_login() {
         let mut b = Backend::default();
         let call = |b: &mut Backend, id| action(b, id, std::ptr::null(), std::ptr::null());
-        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76] {
+        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 85, 86] {
             assert_eq!(call(&mut b, id), 9)
         }
         assert_eq!(call(&mut b, 50), 0);
         assert_eq!(call(&mut b, 71), 4);
+        assert_eq!(status(&mut b, 15), 11);
         assert_eq!(call(&mut b, 70), 9);
         b.resume_user = Some(("demo".into(), 1000, 1000));
         b.network_ready = true;

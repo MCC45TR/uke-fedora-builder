@@ -1,4 +1,11 @@
-# Uke Linux Recovery 2.6.0
+# Uke Linux Recovery 2.7.0
+
+Recovery reads the private clock anchor from the read-only Fedora installation
+and verifies the complete regional ADSP firmware set in RAM before loading it.
+The PMIC clock and charging limits stay under firmware control.
+Under Settings → Display and CPU, choose CPU auto (schedutil) or CPU saver
+(powersave) for this boot. Neither option changes frequency limits.
+
 
 This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
 C++20 interface on the internal DSI connector. It uses libdrm, FreeType and

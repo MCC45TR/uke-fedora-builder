@@ -370,7 +370,7 @@ void legacyDraw() {
         auto r = band(1, 74);
         int side = min(r.w, r.h);
         p.picture(8, {r.x + (r.w - side) / 2, r.y, side, side});
-        label(band(79, 14), "Uke Recovery    2.6.0", 24, fg, 1);
+        label(band(79, 14), "Uke Recovery    2.7.0", 24, fg, 1);
         return;
     }
     heading("Uke Recovery");
@@ -381,6 +381,11 @@ void legacyDraw() {
                       : error == 9 ? t("Use the built-in touchscreen.")
                       : error == 2 ? t("USB sharing awaits device verification.")
                       : error == 3 ? t("No verified reset image available.")
+                      : error == 10 ? (tr ? "Önce şifreli diskin kilidini açın." : "Unlock the encrypted disk first.")
+                      : error == 11 ? (tr ? "Fedora bölümü bulunamadı veya bağlanamadı." : "Cannot find or mount Fedora.")
+                      : error == 12 ? (tr ? "Sistem saati doğrulanamadı. Fedora’da saati eşitleyin." : "Clock unavailable. Sync time in Fedora.")
+                      : error == 13 ? (tr ? "Girişe uygun Fedora yöneticisi bulunamadı." : "No eligible Fedora administrator.")
+                      : error == 14 ? (tr ? "CPU modu tüm kümelerde uygulanamadı." : "Could not apply CPU mode to all clusters.")
                       : error      ? t("Operation unavailable. Check boot prerequisites.")
                                    : string_view(info);
     paragraphs(band(17, 38), msg, 22, fg);

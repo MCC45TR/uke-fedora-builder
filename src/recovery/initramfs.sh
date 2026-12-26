@@ -79,6 +79,7 @@ qcom_rng
 qcom-pbs
 qcom-cpucp-mbox
 qrtr
+qrtr-smd
 qcom_pd_mapper
 qcom-smp2p-switch
 icc-osm-l3

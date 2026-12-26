@@ -129,9 +129,9 @@ void choices(Rect r, int first, const vector<string> &labels, int chosen) {
         chip(r.cell(i, 0, labels.size(), 1, u(7)), first + i, labels[i], int(i) == chosen);
 }
 string settingsName(int i) const {
-    const char *trNames[] = {"Ekran",         "Güvenlik", "Gizlilik",  "Dil ve giriş",
+    const char *trNames[] = {"Ekran ve CPU",         "Güvenlik", "Gizlilik",  "Dil ve giriş",
                              "USB aygıtları", "Açılış ve yuvalar", "Günlükler", "Hakkında"};
-    const char *enNames[] = {"Display",     "Lock and session", "Privacy", "Language and input",
+    const char *enNames[] = {"Display and CPU",     "Lock and session", "Privacy", "Language and input",
                              "USB devices", "System slots",     "Logs",    "About"};
     return tr ? trNames[i] : enNames[i];
 }
@@ -178,7 +178,7 @@ void settings() {
         label(line(2), L("Arayüz ölçeği", "Interface scale"), 21, fg);
         choices(line(14), ScaleFirst, {"1.5×", "1.75×", "2×", "2.25×", "2.5×", "2.75×", "3×"},
                 scale - 6);
-        panel(band(30, 54), cell);
+        panel(band(30, 56), cell);
         auto r = line(30);
         rowInfo(r, L("Ekran parlaklığı", "Brightness"),
                 health.brightness < 0 ? "—" : to_string(health.brightness) + "%");
@@ -196,7 +196,10 @@ void settings() {
                lights.automatic());
         toggle(line(60), ToggleTorch, L("El feneri · 60 sn", "Flashlight · 60 s"), lights.torch());
         toggle(line(71), Lock, L("Otomatik döndürme", "Auto rotation"), !locked);
-        choices(line(87), ThemeFirst, {L("Koyu", "Dark"), L("Açık", "Light")}, light);
+        Rect bottom = line(87);
+        choices(bottom.cell(0, 0, 2, 1, u(10)), ThemeFirst, {L("Koyu", "Dark"), L("Açık", "Light")}, light);
+        choices(bottom.cell(1, 0, 2, 1, u(10)), CpuFirst,
+                {L("CPU otomatik", "CPU auto"), L("CPU tasarruf", "CPU saver")}, b ? status(b, 16) : 0);
     } else if (settingsTab == 1) {
         panel(band(0, 27), cell);
         label(line(2), L("Ana ekranda boşta kalınca kilitle", "Lock when idle at home"), 21, fg);
@@ -279,7 +282,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    2.6.0", 23, fg);
+        label(r, "Uke Recovery    2.7.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

@@ -306,7 +306,9 @@ pub(super) fn finish(b: &mut Backend) {
     b.sharing = false;
     if let Some(mut child) = b.offline_child.take() {
         if b.network_active {
-            let _ = child.wait();
+            let ok = child.wait().is_ok_and(|s| s.success());
+            crate::recovery_log::note(&format!("network session exit success={ok}"));
+            crate::hardware_status();
         } else {
             for _ in 0..100 {
                 if matches!(child.try_wait(), Ok(Some(_))) {
