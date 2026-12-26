@@ -57,6 +57,14 @@ bundle(){
 bundle init "$app"
 test -x "$sdk/guest/usr/bin/uke-guest-shell"
 cp -a "$sdk/guest" root/guest
+# Move the signed preview codecs into the file worker's runtime, without
+# a second copy in the RAM guest. Keep private directories non-traversable.
+for lib in libwebp.so.7 libsharpyuv.so.0 libturbojpeg.so.0;do
+    if [[ -e root/guest/usr/lib64/$lib ]];then
+        mv "root/guest/usr/lib64/$lib" "root/lib64/$lib"
+    fi
+done
+chmod 0711 root/lib64
 bundle lib/ld-linux-aarch64.so.1 "$sdk/usr/lib/ld-linux-aarch64.so.1"
 for cmd in e2fsck kmod hwclock stty openssl rsync sha256sum tar zstd;do bundle bin/$cmd "$sdk/usr/bin/$cmd";done
 bundle bin/cryptsetup "${CRYPTSETUP_ARM64:-$sdk/usr/bin/cryptsetup}"
@@ -159,6 +167,6 @@ find . -exec touch -h -d "@${SOURCE_DATE_EPOCH:-0}" {} +
     "$gen" -t 0 "$work/console.list"
   fi
   find . -print0 | LC_ALL=C sort -z | cpio --reproducible --null -o -H newc --owner=0:0
-} | zstd -5 -q -o "$work/output"
+} | zstd -T1 -14 --zstd=wlog=21 -q -o "$work/output"
 mv -n "$work/output" "$out"
 sha256sum "$out"

@@ -1,0 +1,162 @@
+# Uke Recovery, mk. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: mk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Дејства"
+
+msgid "Add"
+msgstr "Додај"
+
+msgid "Advanced"
+msgstr "Напредно"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Backup"
+msgstr "Резервна копија"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Connections"
+msgstr "Врски"
+
+msgid "Continue"
+msgstr "Продолжи"
+
+msgid "Copy"
+msgstr "Копирај"
+
+msgid "Delete"
+msgstr "Избриши"
+
+msgid "Details"
+msgstr "Детали"
+
+msgid "Device"
+msgstr "Уред"
+
+msgid "Diagnostics"
+msgstr "Дијагностика"
+
+msgid "Disabled"
+msgstr "Оневозможено"
+
+msgid "Edit"
+msgstr "Уреди"
+
+msgid "Encryption"
+msgstr "Криптирање"
+
+msgid "File system"
+msgstr "Датотечен систем"
+
+msgid "Files"
+msgstr "Датотеки"
+
+msgid "Help"
+msgstr "Помош"
+
+msgid "Home folder"
+msgstr "Домашна папка"
+
+msgid "Information"
+msgstr "Информација"
+
+msgid "Kernel"
+msgstr "Кернел"
+
+msgid "Language name"
+msgstr "Македонски"
+
+msgid "Lock"
+msgstr "Заклучи"
+
+msgid "Move"
+msgstr "Премести"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "New folder"
+msgstr "Нова папка"
+
+msgid "Off"
+msgstr "Исклучено"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Owner"
+msgstr "Сопственик"
+
+msgid "Paste"
+msgstr "Вметни"
+
+msgid "Permissions"
+msgstr "Дозволи"
+
+msgid "Preview"
+msgstr "Преглед"
+
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Refresh"
+msgstr "Освежи"
+
+msgid "Remove"
+msgstr "Отстрани"
+
+msgid "Rename"
+msgstr "Преименувај"
+
+msgid "Repair"
+msgstr "Поправка"
+
+msgid "Reset"
+msgstr "Ресетирај"
+
+msgid "Restart"
+msgstr "Рестартирај"
+
+msgid "Save"
+msgstr "Зачувај"
+
+msgid "Search"
+msgstr "Барај"
+
+msgid "Select"
+msgstr "Избирање"
+
+msgid "Settings"
+msgstr "Поставувања"
+
+msgid "Size"
+msgstr "Големина"
+
+msgid "Sorting"
+msgstr "Подредување"
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "System and disk"
+msgstr "Систем и диск"
+
+msgid "System health"
+msgstr "Состојба на системот"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Непознат"
+
+msgid "Warning"
+msgstr "Предупредување"

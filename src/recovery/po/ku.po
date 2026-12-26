@@ -1,0 +1,138 @@
+# Uke Recovery, ku. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ku\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Têxe"
+
+msgid "Advanced"
+msgstr "Pêşketî"
+
+msgid "Back"
+msgstr "Paşve"
+
+msgid "Backup"
+msgstr "Piştgirî"
+
+msgid "Cancel"
+msgstr "Betalkirin"
+
+msgid "Close"
+msgstr "Dadan"
+
+msgid "Connections"
+msgstr "Girêdan"
+
+msgid "Continue"
+msgstr "Berdewam"
+
+msgid "Copy"
+msgstr "Jibergirtin"
+
+msgid "Delete"
+msgstr "Jê bibe"
+
+msgid "Details"
+msgstr "Kîtekît"
+
+msgid "Device"
+msgstr "Cîhaz"
+
+msgid "Diagnostics"
+msgstr "Teşxîs"
+
+msgid "Disabled"
+msgstr "Neçalak"
+
+msgid "Edit"
+msgstr "Sererastkirin"
+
+msgid "File system"
+msgstr "Pergala pelan"
+
+msgid "Files"
+msgstr "Pel"
+
+msgid "Help"
+msgstr "Alîkarî"
+
+msgid "Home folder"
+msgstr "Peldanka Malê"
+
+msgid "Information"
+msgstr "Agahî"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "Kurdî"
+
+msgid "Move"
+msgstr "Guhestin"
+
+msgid "Off"
+msgstr "Girtî"
+
+msgid "Open"
+msgstr "Veke"
+
+msgid "Owner"
+msgstr "Xwedî"
+
+msgid "Paste"
+msgstr "Pêvekirin"
+
+msgid "Permissions"
+msgstr "Destûr"
+
+msgid "Preview"
+msgstr "Pêşdîtin"
+
+msgid "Properties"
+msgstr "Taybetmendî"
+
+msgid "Remove"
+msgstr "Rakirin"
+
+msgid "Rename"
+msgstr "Nav biguhere"
+
+msgid "Repair"
+msgstr "Tamîr"
+
+msgid "Reset"
+msgstr "Vesazkirin"
+
+msgid "Restart"
+msgstr "Ji Nû Ve Bide Destpêkirin"
+
+msgid "Save"
+msgstr "Tomar bike"
+
+msgid "Search"
+msgstr "Lêgerîn"
+
+msgid "Settings"
+msgstr "Mîheng"
+
+msgid "Size"
+msgstr "Mezinahî"
+
+msgid "Sorting"
+msgstr "Rêzkirin"
+
+msgid "Stop"
+msgstr "Sekinandin"
+
+msgid "System and disk"
+msgstr "Pergal û dîsk"
+
+msgid "System health"
+msgstr "Rewşa pergalê"
+
+msgid "Terminal"
+msgstr "Termînal"
+
+msgid "Unknown"
+msgstr "Nenas"

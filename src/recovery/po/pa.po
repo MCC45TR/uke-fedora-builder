@@ -1,0 +1,57 @@
+# Uke Recovery, pa. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: pa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "ਪਿੱਛੇ"
+
+msgid "Backup"
+msgstr "ਬੈਕਅੱਪ"
+
+msgid "Cancel"
+msgstr "ਰੱਦ ਕਰੋ"
+
+msgid "Connections"
+msgstr "ਕਨੈਕਸ਼ਨ"
+
+msgid "Diagnostics"
+msgstr "ਜਾਂਚ"
+
+msgid "Done"
+msgstr "ਮੁਕੰਮਲ"
+
+msgid "Files"
+msgstr "ਫਾਇਲਾਂ"
+
+msgid "Language"
+msgstr "ਭਾਸ਼ਾ"
+
+msgid "Language name"
+msgstr "ਪੰਜਾਬੀ"
+
+msgid "Lock"
+msgstr "ਲਾਕ"
+
+msgid "Password"
+msgstr "ਪਾਸਵਰਡ"
+
+msgid "Repair"
+msgstr "ਮੁਰੰਮਤ"
+
+msgid "Restart"
+msgstr "ਮੁੜ-ਚਾਲੂ ਕਰੋ"
+
+msgid "Settings"
+msgstr "ਸੈਟਿੰਗਾਂ"
+
+msgid "System and disk"
+msgstr "ਸਿਸਟਮ ਅਤੇ ਡਿਸਕ"
+
+msgid "System health"
+msgstr "ਸਿਸਟਮ ਦੀ ਹਾਲਤ"
+
+msgid "Terminal"
+msgstr "ਟਰਮੀਨਲ"
+
+msgid "Unlock"
+msgstr "ਅਣ-ਲਾਕ"

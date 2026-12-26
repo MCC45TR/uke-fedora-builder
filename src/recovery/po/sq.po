@@ -1,0 +1,192 @@
+# Uke Recovery, sq. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sq\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Rreth"
+
+msgid "Actions"
+msgstr "Veprime"
+
+msgid "Add"
+msgstr "Shto"
+
+msgid "Advanced"
+msgstr "Të Avancuara"
+
+msgid "Back"
+msgstr "Mbrapsht"
+
+msgid "Backup"
+msgstr "Kopje rezervë"
+
+msgid "Battery"
+msgstr "Bateri"
+
+msgid "Cancel"
+msgstr "Anuloje"
+
+msgid "Close"
+msgstr "Mbylle"
+
+msgid "Connections"
+msgstr "Lidhjet"
+
+msgid "Continue"
+msgstr "Vazhdo"
+
+msgid "Copy"
+msgstr "Kopjo"
+
+msgid "Delete"
+msgstr "Fshije"
+
+msgid "Details"
+msgstr "Detajet"
+
+msgid "Device"
+msgstr "Pajisja"
+
+msgid "Diagnostics"
+msgstr "Diagnostikim"
+
+msgid "Disabled"
+msgstr "Çaktivizuar"
+
+msgid "Edit"
+msgstr "Modifiko"
+
+msgid "Enabled"
+msgstr "I Aktivizuar"
+
+msgid "Encryption"
+msgstr "Fshehtëzim"
+
+msgid "Extract"
+msgstr "Shpaketo"
+
+msgid "File system"
+msgstr "Sistemi i Skedave"
+
+msgid "Files"
+msgstr "Skedarët"
+
+msgid "Folder"
+msgstr "Skedar"
+
+msgid "Help"
+msgstr "Ndihmë"
+
+msgid "Hide"
+msgstr "Fshihe"
+
+msgid "Home folder"
+msgstr "Dosja Shtëpi"
+
+msgid "Information"
+msgstr "Informacion"
+
+msgid "Kernel"
+msgstr "Kerneli"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "Language name"
+msgstr "Shqip"
+
+msgid "Lock"
+msgstr "Blloko"
+
+msgid "Mount"
+msgstr "Montoje"
+
+msgid "Mouse"
+msgstr "Miu"
+
+msgid "Move"
+msgstr "Lëviz"
+
+msgid "Network"
+msgstr "Rrjet"
+
+msgid "New folder"
+msgstr "Dosje e Re"
+
+msgid "Open"
+msgstr "Hape"
+
+msgid "Owner"
+msgstr "Zotërues"
+
+msgid "Paste"
+msgstr "Ngjit"
+
+msgid "Permissions"
+msgstr "Leje"
+
+msgid "Preview"
+msgstr "Parapamja"
+
+msgid "Properties"
+msgstr "Parametrat"
+
+msgid "Refresh"
+msgstr "Rifreskoje"
+
+msgid "Remove"
+msgstr "Hiqe"
+
+msgid "Rename"
+msgstr "Riemërto"
+
+msgid "Repair"
+msgstr "Riparim"
+
+msgid "Reset"
+msgstr "Riktheji te parazgjedhjet"
+
+msgid "Restart"
+msgstr "Rinis"
+
+msgid "Save"
+msgstr "Ruaje"
+
+msgid "Search"
+msgstr "Kërko"
+
+msgid "Select"
+msgstr "Përzgjidh"
+
+msgid "Settings"
+msgstr "Parametrat"
+
+msgid "Show"
+msgstr "Shfaq"
+
+msgid "Size"
+msgstr "Madhësi"
+
+msgid "Sorting"
+msgstr "Renditja"
+
+msgid "Stop"
+msgstr "Ndalo"
+
+msgid "System and disk"
+msgstr "Sistemi dhe disku"
+
+msgid "System health"
+msgstr "Gjendja e sistemit"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "I Panjohur"
+
+msgid "Unmount"
+msgstr "Çmontoje"
+
+msgid "Warning"
+msgstr "Kujdes"

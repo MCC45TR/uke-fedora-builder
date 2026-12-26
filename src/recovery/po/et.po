@@ -1,0 +1,243 @@
+# Uke Recovery, et. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: et\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Teave"
+
+msgid "Actions"
+msgstr "Toimingud"
+
+msgid "Add"
+msgstr "Lisa"
+
+msgid "Advanced"
+msgstr "Muu"
+
+msgid "Authentication"
+msgstr "Autentimine"
+
+msgid "Back"
+msgstr "Tagasi"
+
+msgid "Backup"
+msgstr "Varukoopia"
+
+msgid "Battery"
+msgstr "Aku"
+
+msgid "Cancel"
+msgstr "Loobu"
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Connect"
+msgstr "Ühenda"
+
+msgid "Connected"
+msgstr "Ühendatud"
+
+msgid "Connections"
+msgstr "Ühendused"
+
+msgid "Continue"
+msgstr "Jätka"
+
+msgid "Copy"
+msgstr "Kopeeri"
+
+msgid "Create"
+msgstr "Loo"
+
+msgid "Delete"
+msgstr "Kustuta"
+
+msgid "Details"
+msgstr "Üksikasjad"
+
+msgid "Device"
+msgstr "Seade"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Disconnect"
+msgstr "Katkesta ühendus"
+
+msgid "Edit"
+msgstr "Redigeerimine"
+
+msgid "Enabled"
+msgstr "Lubatud"
+
+msgid "Encryption"
+msgstr "Krüptimine"
+
+msgid "Extract"
+msgstr "Lahtipakkimine"
+
+msgid "File system"
+msgstr "Failisüsteem"
+
+msgid "Files"
+msgstr "Failid"
+
+msgid "Folder"
+msgstr "Kataloog"
+
+msgid "Help"
+msgstr "Abi"
+
+msgid "Hide"
+msgstr "Peida"
+
+msgid "Home folder"
+msgstr "Kodukataloog"
+
+msgid "Information"
+msgstr "Teave"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Keel"
+
+msgid "Language name"
+msgstr "Eesti"
+
+msgid "Lock"
+msgstr "Lukusta"
+
+msgid "Mount"
+msgstr "Ühenda"
+
+msgid "Mouse"
+msgstr "Hiir"
+
+msgid "Move"
+msgstr "Liiguta"
+
+msgid "Network"
+msgstr "Võrk"
+
+msgid "New folder"
+msgstr "Uus sahtel"
+
+msgid "Next"
+msgstr "Järgmine"
+
+msgid "Off"
+msgstr "Väljas"
+
+msgid "Offline"
+msgstr "Pole võrgus"
+
+msgid "On"
+msgstr "Sees"
+
+msgid "Open"
+msgstr "Ava"
+
+msgid "Owner"
+msgstr "Omanik"
+
+msgid "Password"
+msgstr "Parool"
+
+msgid "Paste"
+msgstr "Aseta"
+
+msgid "Permissions"
+msgstr "Õigused"
+
+msgid "Preview"
+msgstr "Eelvaatlus"
+
+msgid "Previous"
+msgstr "Eelmine"
+
+msgid "Privacy"
+msgstr "Privaatsus"
+
+msgid "Properties"
+msgstr "Omadused"
+
+msgid "Refresh"
+msgstr "Värskenda"
+
+msgid "Remove"
+msgstr "Eemalda"
+
+msgid "Rename"
+msgstr "Muuda nime"
+
+msgid "Repair"
+msgstr "Parandus"
+
+msgid "Reset"
+msgstr "Lähtesta"
+
+msgid "Restart"
+msgstr "Taaskäivita"
+
+msgid "Restore"
+msgstr "Taasta"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Search"
+msgstr "Otsing"
+
+msgid "Select"
+msgstr "Valimine"
+
+msgid "Session"
+msgstr "Seanss"
+
+msgid "Settings"
+msgstr "Seadistused"
+
+msgid "Show"
+msgstr "Näitamine"
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Sorting"
+msgstr "Sortimine"
+
+msgid "Start"
+msgstr "Käivita"
+
+msgid "Status"
+msgstr "Olek"
+
+msgid "Stop"
+msgstr "Peata"
+
+msgid "System and disk"
+msgstr "Süsteem ja ketas"
+
+msgid "System health"
+msgstr "Süsteemi seisund"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
+msgid "Unlock"
+msgstr "Eemalda lukustus"
+
+msgid "Unmount"
+msgstr "Lahuta"
+
+msgid "Warning"
+msgstr "Hoiatus"

@@ -43,7 +43,9 @@ static string freqBand(const string &mhz) {
 }
 static bool netPage(Page p) { return p == Network || p == WifiKey || p == NetConfirm; }
 bool netMedia = false;
+bool transferInfo=false;
 void netClear() {
+    transferInfo=false;
     vaultClear();
     wizardClear();
     careClear();
@@ -185,6 +187,7 @@ void netRead() {
             continue;
         }
         if(shellOperation==op){
+            if(checkOp==op)checkReply(code!=0,data);
             if((op>=10 && op<=14) && !(data=="OK"||data.starts_with("OK\n")))code=1;
             shellOperation=0;
             lastServiceResult=string(code?"failed: ":"completed: ")+(op==3||op==19||op==6 ? (code?data:"ok") : data.substr(0,16000));
@@ -601,10 +604,12 @@ void netDraw() {
         const bool password = a[0]=="1";
         summary = password ? L("Parola ve anahtar · 5 dk.", "Password and key · 5 min")
                            : L("Yalnızca anahtar · 15 dk.", "Keys only · 15 min");
-        card(band(24, 20), 0, "ssh -p " + a[3] + " " + a[1] + "@" + a[2],
-             "TCP " + a[3] + "   ·   Ed25519", artwork::ssh, true);
+        bool lan=transferInfo&&!guest();
+        card(band(24,20),guest()?0:3171,(lan?"sftp -P ":"ssh -p ")+a[3]+" "+a[1]+"@"+a[2],
+             guest()?string("TCP 22 · Ed25519"):lan?L("Dosya aktarımı · SSH’a dön","File transfer · Back to SSH"):
+             L("SFTP ve devam ettirme için dokunun","Tap for SFTP and resume"),artwork::ssh,true);
         paragraphs(band(48, 27),
-                   L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.") +
+                   (lan?L("Anahtarı doğrulayın · reget / reput","Verify host key · reget / reput"):L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.")) +
                        "\n" + a[4],
                    17, fg);
         if (password)

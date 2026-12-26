@@ -64,7 +64,7 @@ fn attr(path: &Path, key: &str) -> Result<String> {
     Ok(fs::read_to_string(path.join(key))?.trim().to_owned())
 }
 
-fn checksum(data: &[u8]) -> u32 {
+pub(crate) fn checksum(data: &[u8]) -> u32 {
     // Inputs are bounded to one GPT sector or the 16 KiB entry array.
     unsafe { crc32(0, data.as_ptr(), data.len() as u32) as u32 }
 }
@@ -1086,3 +1086,6 @@ pub(crate) mod media;
 
 #[path = "partition_inspect.rs"]
 pub(crate) mod inspection;
+
+#[path = "partition_panel.rs"]
+mod panel;

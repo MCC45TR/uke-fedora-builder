@@ -4,6 +4,8 @@ Color bg, fg, blue, red, muted, rule, cell, alt, ink, mint;
 static constexpr Color accent[] = {0x83dfaa, 0x8ec8ff, 0xffce7d, 0xff9eaa,
                                    0x84deeb, 0xaebcff, 0xffad7d, 0xcca8ff};
 int section = -1, scale = 10, tapX = -1, gesture = -1, idle = 60, privateIdle = 90;
+bool keyboardCollapsed=false;
+int accentChoice=0;
 int screenSeconds = 60, manualBrightness = -1;
 bool light = false, mouse = false, hardwareKeyboard = false, focus = false, login = true,
      hidden = true, readOnly = true;
@@ -20,7 +22,7 @@ int recordMask = 11;
 bool showingAuth = false;
 Rect pageArea{};
 int u(int dp) const { return max(1, int((int64_t(dp) * min(W, H) * scale + 4270) / 8540)); }
-string L(string_view tur, string_view eng) const { return string(tr ? tur : eng); }
+string L(string_view tur, string_view eng) const { return string(tr ? tur : locale->lookup(eng)); }
 void theme() {
     bg = light ? 0xf1f1f2 : 0x191a1c;
     fg = light ? 0x1c1c1f : 0xf4f4f6;
@@ -34,6 +36,7 @@ void theme() {
     blue = section >= 0 ? accent[section] : 0xe1e3e9;
     if (light)
         blue = section >= 0 ? mix(blue, 0, 122) : 0x35363b;
+    if(accentChoice) blue=light?mix(accent[accentChoice-1],0,122):accent[accentChoice-1];
 }
 void hit(Rect r, int id, string value = {}) {
     if (id <= 0)
@@ -236,13 +239,15 @@ void foot() {
             label(r, title, 18, muted);
         };
         shortcut(0, ScreenLock, 5, L("Kilitle", "Lock"));
-        shortcut(1, ChrootPage, 21, "Terminal");
+        shortcut(1, ChrootPage, 21, L("Terminal", "Terminal"));
         shortcut(2, SlotMenu, 12, L("Açılış", "Boot"));
         if (encrypted)
             shortcut(3, Decrypt, 1, L("Kilidi aç", "Unlock"));
         button(Reboot, L("Yeniden başlat", "Restart"), true);
     } else {
-        if (jobRunning())
+        if(entryPage())
+            chip(a.cell(0,0,2,1).pad(0,u(6)),3100,keyboardVisible()?L("Klavyeyi gizle","Hide keyboard"):L("Klavye","Keyboard"));
+        else if (jobRunning())
             chip(a.cell(0, 0, 2, 1), ScreenLock, L("İlerlemeyi kilitle", "Lock and monitor"));
         else
             label(a,
@@ -252,7 +257,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.8.0",
+                      : "Uke Recovery   ·   3.9.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));

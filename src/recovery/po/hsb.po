@@ -1,0 +1,180 @@
+# Uke Recovery, hsb. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hsb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Akcije"
+
+msgid "Add"
+msgstr "Dodać"
+
+msgid "Advanced"
+msgstr "Pokročeny"
+
+msgid "Back"
+msgstr "Wróćo"
+
+msgid "Backup"
+msgstr "Zawěsćenje"
+
+msgid "Cancel"
+msgstr "Přetorhnyć"
+
+msgid "Close"
+msgstr "Začinić"
+
+msgid "Connect"
+msgstr "Zwjazać"
+
+msgid "Connected"
+msgstr "Zwisk"
+
+msgid "Connections"
+msgstr "Zwiski"
+
+msgid "Continue"
+msgstr "Pokročować"
+
+msgid "Copy"
+msgstr "Kopěrować"
+
+msgid "Delete"
+msgstr "Zničić"
+
+msgid "Details"
+msgstr "Nadrobnosće"
+
+msgid "Device"
+msgstr "Grat"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Disabled"
+msgstr "Njesteji k dispoziciji"
+
+msgid "Disconnect"
+msgstr "Wotwjazać"
+
+msgid "Edit"
+msgstr "Wobdźěłać"
+
+msgid "Enabled"
+msgstr "Zaswěćene"
+
+msgid "File system"
+msgstr "Datajowy system"
+
+msgid "Files"
+msgstr "Dataje"
+
+msgid "Folder"
+msgstr "Zapisk"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "History"
+msgstr "Předchadne"
+
+msgid "Information"
+msgstr "Informacija"
+
+msgid "Language name"
+msgstr "Hornjoserbsce"
+
+msgid "Lock"
+msgstr "Zamknyć"
+
+msgid "Mount"
+msgstr "Zapójsnyć"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Sunyć"
+
+msgid "Network"
+msgstr "Syć"
+
+msgid "Next"
+msgstr "Přichodna namakanka"
+
+msgid "Off"
+msgstr "Hasnjene"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Open"
+msgstr "Wočinić"
+
+msgid "Owner"
+msgstr "Wobsydnik"
+
+msgid "Password"
+msgstr "Hesło"
+
+msgid "Paste"
+msgstr "Zasunyć"
+
+msgid "Permissions"
+msgstr "Prawa"
+
+msgid "Preview"
+msgstr "Přehladka"
+
+msgid "Properties"
+msgstr "Swójstwa"
+
+msgid "Refresh"
+msgstr "Ponowić"
+
+msgid "Remove"
+msgstr "Wumazać"
+
+msgid "Rename"
+msgstr "Hinak pomjenować"
+
+msgid "Repair"
+msgstr "Porjedźić"
+
+msgid "Reset"
+msgstr "Stary staw"
+
+msgid "Restore"
+msgstr "Stary staw"
+
+msgid "Save"
+msgstr "Zawěsćić"
+
+msgid "Search"
+msgstr "Pytać"
+
+msgid "Select"
+msgstr "Wuzwolić"
+
+msgid "Settings"
+msgstr "Nastajenja"
+
+msgid "Size"
+msgstr "Wulkosć"
+
+msgid "Sorting"
+msgstr "Rjadowanje"
+
+msgid "Stop"
+msgstr "Zastajić"
+
+msgid "System and disk"
+msgstr "System a tačel"
+
+msgid "System health"
+msgstr "Staw systema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Njeznaty"

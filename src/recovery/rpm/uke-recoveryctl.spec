@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.8.0
+Version:        3.9.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -15,6 +15,7 @@ BuildRequires:  rust gcc libdrm-devel freetype-devel libxcrypt-devel google-noto
 # Tools bundled into the kernel-independent Recovery runtime archive.
 # Standalone networking uses stock Fedora tools in a private tmpfs root.
 BuildRequires:  binutils cpio cryptsetup e2fsprogs kmod openssl rsync util-linux zstd
+BuildRequires:  libturbojpeg.so.0()(64bit) libwebp.so.7()(64bit)
 BuildRequires:  NetworkManager NetworkManager-wifi wpa_supplicant dbus-daemon iproute
 BuildRequires:  openssh openssh-server openssh-clients crypto-policies pam
 Requires:       google-noto-sans-fonts
@@ -67,10 +68,14 @@ recovery-out/light-test
 recovery-out/disk-test
 recovery-out/install-test
 recovery-out/ui-test
-recovery-out/tests --test-threads=1
+UKE_REQUIRE_CODECS=1 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.8.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.9.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
+for lib in libturbojpeg.so.0 libwebp.so.7; do
+    grep -Fxq "lib64/$lib" runtime-out/files
+    grep -Fxq "guest/usr/lib64/$lib" runtime-out/files
+done
 for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
 done
@@ -119,6 +124,9 @@ esac
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.9.0-1
+- Store UI preferences, add local monitoring, disk and repair views, and expand the file manager, terminal and translations.
+
 * Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.8.0-1
 - Expand the Rust console, system inspection and authenticated file manager.
 - Add local previews, encrypted files, ZIP operations and reviewed USB image writes.

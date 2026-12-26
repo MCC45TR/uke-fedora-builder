@@ -1,0 +1,198 @@
+# Uke Recovery, hr. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Actions"
+msgstr "Radnje"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Advanced"
+msgstr "Napredno"
+
+msgid "Back"
+msgstr "Nazad"
+
+msgid "Backup"
+msgstr "Sigurnosna kopija"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Cancel"
+msgstr "Otkaži"
+
+msgid "Close"
+msgstr "Zatvori"
+
+msgid "Connections"
+msgstr "Veze"
+
+msgid "Continue"
+msgstr "Nastavi"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "Create"
+msgstr "Stvoriti"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Details"
+msgstr "Detalji"
+
+msgid "Device"
+msgstr "Uređaj"
+
+msgid "Diagnostics"
+msgstr "Dijagnostika"
+
+msgid "Disabled"
+msgstr "Onemogućeno"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Encryption"
+msgstr "Šifriranje"
+
+msgid "Extract"
+msgstr "Otpakiraj"
+
+msgid "File system"
+msgstr "Datotečni sustav"
+
+msgid "Files"
+msgstr "Datoteke"
+
+msgid "Help"
+msgstr "Pomoć"
+
+msgid "Hide"
+msgstr "Sakrij"
+
+msgid "Home folder"
+msgstr "Osobna mapa"
+
+msgid "Information"
+msgstr "Informacije"
+
+msgid "Kernel"
+msgstr "Jezgra"
+
+msgid "Language name"
+msgstr "Hrvatski"
+
+msgid "Lock"
+msgstr "Zaključaj"
+
+msgid "Mount"
+msgstr "Monitraj"
+
+msgid "Move"
+msgstr "Premjesti"
+
+msgid "Network"
+msgstr "Mreža"
+
+msgid "New folder"
+msgstr "Nova mapa"
+
+msgid "Next"
+msgstr "Sljedeće"
+
+msgid "Off"
+msgstr "Isključi"
+
+msgid "On"
+msgstr "Uključeno"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Owner"
+msgstr "Vlasnik"
+
+msgid "Paste"
+msgstr "Zalijepi"
+
+msgid "Permissions"
+msgstr "Dozvole"
+
+msgid "Preview"
+msgstr "Pregled"
+
+msgid "Previous"
+msgstr "Prethodno"
+
+msgid "Properties"
+msgstr "Svojstva"
+
+msgid "Refresh"
+msgstr "Osvježi"
+
+msgid "Remove"
+msgstr "Ukloni"
+
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgid "Repair"
+msgstr "Popravak"
+
+msgid "Reset"
+msgstr "Vrati izvorno"
+
+msgid "Restart"
+msgstr "Ponovno pokreni"
+
+msgid "Restore"
+msgstr "Vrati"
+
+msgid "Save"
+msgstr "Spremi"
+
+msgid "Search"
+msgstr "Traži"
+
+msgid "Select"
+msgstr "Odaberi"
+
+msgid "Settings"
+msgstr "Postavke"
+
+msgid "Size"
+msgstr "Veličina"
+
+msgid "Sorting"
+msgstr "Sortiraj"
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Stop"
+msgstr "Stani"
+
+msgid "System and disk"
+msgstr "Sustav i disk"
+
+msgid "System health"
+msgstr "Stanje sustava"
+
+msgid "Terminal"
+msgstr "Konzola"
+
+msgid "Unknown"
+msgstr "Nepoznato"
+
+msgid "Unmount"
+msgstr "Demonitraj"
+
+msgid "Warning"
+msgstr "Upozoranje"

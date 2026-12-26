@@ -1,0 +1,210 @@
+# Uke Recovery, vi. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: vi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Thông tin"
+
+msgid "Actions"
+msgstr "Hành động"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Back"
+msgstr "Lùi"
+
+msgid "Backup"
+msgstr "Sao lưu"
+
+msgid "Battery"
+msgstr "Pin"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Connections"
+msgstr "Kết nối"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Diagnostics"
+msgstr "Chẩn đoán"
+
+msgid "Disabled"
+msgstr "Tắt"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Encryption"
+msgstr "Mật mã hoá"
+
+msgid "File system"
+msgstr "Hệ thống tệp"
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Hide"
+msgstr "Ẩn"
+
+msgid "History"
+msgstr "Lịch sử"
+
+msgid "Home folder"
+msgstr "Thư mục Nhà"
+
+msgid "Information"
+msgstr "Thông tin"
+
+msgid "Kernel"
+msgstr "Nhân"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Language name"
+msgstr "Tiếng Việt"
+
+msgid "Lock"
+msgstr "Khoá"
+
+msgid "Mount"
+msgstr "Gắn kết"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "Move"
+msgstr "Di chuyển"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "New folder"
+msgstr "Thư mục mới"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Permissions"
+msgstr "Quyền"
+
+msgid "Preview"
+msgstr "Xem thử"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Refresh"
+msgstr "Cập nhật"
+
+msgid "Remove"
+msgstr "Xoá"
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Repair"
+msgstr "Sửa chữa"
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Restart"
+msgstr "Bắt đầu lại"
+
+msgid "Restore"
+msgstr "Khôi phục"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Session"
+msgstr "Phiên"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Show"
+msgstr "Hiện"
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Sorting"
+msgstr "Sắp xếp"
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "System and disk"
+msgstr "Hệ thống và ổ đĩa"
+
+msgid "System health"
+msgstr "Tình trạng hệ thống"
+
+msgid "Terminal"
+msgstr "Dòng lệnh"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unmount"
+msgstr "Bỏ gắn kết"
+
+msgid "Warning"
+msgstr "Cảnh báo"

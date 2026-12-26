@@ -1,0 +1,261 @@
+# Uke Recovery, el. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: el\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Actions"
+msgstr "Ενέργειες"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+msgid "Archives"
+msgstr "Αρχεία"
+
+msgid "Authentication"
+msgstr "Ταυτοποίηση"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Backup"
+msgstr "Αντίγραφα ασφαλείας"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Confirm"
+msgstr "Επιβεβαίωση"
+
+msgid "Connect"
+msgstr "Σύνδεση"
+
+msgid "Connected"
+msgstr "Συνδέθηκε"
+
+msgid "Connections"
+msgstr "Συνδέσεις"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Create"
+msgstr "Δημιουργία"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+msgid "Device"
+msgstr "Συσκευή"
+
+msgid "Diagnostics"
+msgstr "Διαγνωστικά"
+
+msgid "Disabled"
+msgstr "Ανενεργή"
+
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+msgid "Done"
+msgstr "Έγινε"
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Enabled"
+msgstr "Ενεργή"
+
+msgid "Encryption"
+msgstr "Κρυπτογράφηση"
+
+msgid "Extract"
+msgstr "Εξαγωγή"
+
+msgid "File system"
+msgstr "Σύστημα αρχείων"
+
+msgid "Files"
+msgstr "Αρχεία"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "History"
+msgstr "Ιστορικό"
+
+msgid "Home folder"
+msgstr "Προσωπικός φάκελος"
+
+msgid "Information"
+msgstr "Πληροφορίες"
+
+msgid "Kernel"
+msgstr "Πυρήνας"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Language name"
+msgstr "Ελληνικά"
+
+msgid "Lock"
+msgstr "Κλείδωμα"
+
+msgid "Mount"
+msgstr "Προσάρτηση"
+
+msgid "Mouse"
+msgstr "Ποντίκι"
+
+msgid "Move"
+msgstr "Μετακίνηση"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "New folder"
+msgstr "Νέος φάκελος"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "OK"
+msgstr "Εντάξει"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Offline"
+msgstr "Εκτός σύνδεσης"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Owner"
+msgstr "Ιδιοκτήτης"
+
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "Paste"
+msgstr "Επικόλληση"
+
+msgid "Permissions"
+msgstr "Δικαιώματα"
+
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Privacy"
+msgstr "Ιδιωτικότητα"
+
+msgid "Properties"
+msgstr "Ιδιότητες"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Repair"
+msgstr "Επισκευή"
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Restart"
+msgstr "Επανεκκίνηση"
+
+msgid "Restore"
+msgstr "Επαναφορά"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "Select"
+msgstr "Επιλογή"
+
+msgid "Session"
+msgstr "Συνεδρία"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Sorting"
+msgstr "Ταξινόμηση"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "System and disk"
+msgstr "Σύστημα και δίσκος"
+
+msgid "System health"
+msgstr "Κατάσταση συστήματος"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+msgid "Unmount"
+msgstr "Αποπροσάρτηση"
+
+msgid "Update"
+msgstr "Ενημέρωση"
+
+msgid "Warning"
+msgstr "Προειδοποίηση"

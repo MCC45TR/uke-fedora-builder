@@ -1,0 +1,57 @@
+# Uke Recovery, ka. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ka\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "უკან"
+
+msgid "Backup"
+msgstr "სარეზერვო ასლი"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Connections"
+msgstr "კავშირები"
+
+msgid "Diagnostics"
+msgstr "დიაგნოსტიკა"
+
+msgid "Done"
+msgstr "დასრულებულია"
+
+msgid "Files"
+msgstr "ფაილები"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Language name"
+msgstr "ქართული"
+
+msgid "Lock"
+msgstr "დაბლოკვა"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Repair"
+msgstr "შეკეთება"
+
+msgid "Restart"
+msgstr "გადატვირთვა"
+
+msgid "Settings"
+msgstr "მორგება"
+
+msgid "System and disk"
+msgstr "სისტემა და დისკი"
+
+msgid "System health"
+msgstr "სისტემის მდგომარეობა"
+
+msgid "Terminal"
+msgstr "ტერმინალი"
+
+msgid "Unlock"
+msgstr "განბლოკვა"

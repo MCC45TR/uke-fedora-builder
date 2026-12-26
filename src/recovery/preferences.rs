@@ -28,24 +28,53 @@ extern "C" fn product_name() -> *const std::ffi::c_char {
         _ => c"Uke Recovery".as_ptr(),
     }
 }
-#[no_mangle]
-extern "C" fn use_turkish() -> bool {
-    if std::process::id() == 1
-        && Path::new("/system/etc/locale.conf")
-            .symlink_metadata()
-            .is_ok_and(|m| m.is_file() && m.len() < 4096)
-    {
-        let installed = read("/system/etc/locale.conf");
-        return installed.lines().any(|l| {
-            l.strip_prefix("LANG=")
-                .is_some_and(|v| v.trim_matches('"').starts_with("tr_"))
-        });
-    }
-    false
-}
 #[test]
 fn identity() {
     assert_eq!(select_model("ukepgl", "Xiaomi Pad 7"), "POCO Pad X1");
     assert_eq!(select_model("", "Xiaomi Pad 7"), "Xiaomi Pad 7");
     assert_eq!(select_model("", "private"), "Uke Recovery");
+}
+
+fn locale_value(source: &str) -> &str {
+    source
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("LANG="))
+        .map(|value| value.trim().trim_matches(['"', '\'']))
+        .filter(|value| {
+            !value.is_empty()
+                && value.len() <= 64
+                && value
+                    .bytes()
+                    .all(|c| c.is_ascii_alphanumeric() || b"._@-".contains(&c))
+        })
+        .unwrap_or("en")
+}
+
+#[no_mangle]
+extern "C" fn system_locale() -> *const std::ffi::c_char {
+    static LANG: std::sync::OnceLock<std::ffi::CString> = std::sync::OnceLock::new();
+    LANG.get_or_init(|| {
+        let path = "/system/etc/locale.conf";
+        let source = if std::process::id() == 1
+            && Path::new(path)
+                .symlink_metadata()
+                .is_ok_and(|m| m.is_file() && m.len() < 4096)
+        {
+            read(path)
+        } else {
+            String::new()
+        };
+        std::ffi::CString::new(locale_value(&source)).unwrap()
+    })
+    .as_ptr()
+}
+
+#[test]
+fn locale_syntax() {
+    assert_eq!(
+        locale_value("#LANG=fr\nLANG=\"sr_RS.UTF-8@latin\""),
+        "sr_RS.UTF-8@latin"
+    );
+    assert_eq!(locale_value("LANG=../foo"), "en");
+    assert_eq!(locale_value("LANG=de\0junk"), "en");
 }

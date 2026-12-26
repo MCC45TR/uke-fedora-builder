@@ -1,0 +1,210 @@
+# Uke Recovery, ie. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ie\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Pri"
+
+msgid "Actions"
+msgstr "Actiones"
+
+msgid "Add"
+msgstr "Adjunter"
+
+msgid "Advanced"
+msgstr "Avansat"
+
+msgid "Archives"
+msgstr "Archives"
+
+msgid "Backup"
+msgstr "Copie de securitá"
+
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Cancel"
+msgstr "Anullar"
+
+msgid "Close"
+msgstr "Cluder"
+
+msgid "Connect"
+msgstr "Connexer"
+
+msgid "Connected"
+msgstr "Conexet"
+
+msgid "Connections"
+msgstr "Conexiones"
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Delete"
+msgstr "Remover"
+
+msgid "Details"
+msgstr "Detallies"
+
+msgid "Device"
+msgstr "Aparate"
+
+msgid "Diagnostics"
+msgstr "Diagnostica"
+
+msgid "Disconnect"
+msgstr "Deconexer"
+
+msgid "Edit"
+msgstr "Redacter"
+
+msgid "Enabled"
+msgstr "Activ"
+
+msgid "Encryption"
+msgstr "Ciffration"
+
+msgid "Extract"
+msgstr "Extraer"
+
+msgid "Files"
+msgstr "Files"
+
+msgid "Folder"
+msgstr "Fólder"
+
+msgid "Help"
+msgstr "Auxilie"
+
+msgid "Hide"
+msgstr "Celar"
+
+msgid "Home folder"
+msgstr "Hem fólder"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Language"
+msgstr "Lingue"
+
+msgid "Language name"
+msgstr "Interlingue"
+
+msgid "Lock"
+msgstr "Serrar"
+
+msgid "Mount"
+msgstr "Monter"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Network"
+msgstr "Rete"
+
+msgid "New folder"
+msgstr "Nov fólder"
+
+msgid "Next"
+msgstr "Seq"
+
+msgid "Offline"
+msgstr "Ajornat"
+
+msgid "Open"
+msgstr "Aperter"
+
+msgid "Owner"
+msgstr "Possessor"
+
+msgid "Paste"
+msgstr "Collar"
+
+msgid "Permissions"
+msgstr "Permissiones"
+
+msgid "Preview"
+msgstr "Previder"
+
+msgid "Previous"
+msgstr "Prec"
+
+msgid "Properties"
+msgstr "Proprietás"
+
+msgid "Refresh"
+msgstr "Refriscar"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Rename"
+msgstr "Renominar"
+
+msgid "Repair"
+msgstr "Reparation"
+
+msgid "Reset"
+msgstr "Reverter"
+
+msgid "Restore"
+msgstr "Restituer"
+
+msgid "Save"
+msgstr "Gardar"
+
+msgid "Search"
+msgstr "Serchar"
+
+msgid "Select"
+msgstr "Selecter"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Settings"
+msgstr "Parametres"
+
+msgid "Show"
+msgstr "Monstrar"
+
+msgid "Size"
+msgstr "Grandore"
+
+msgid "Sorting"
+msgstr "Órdine"
+
+msgid "Stop"
+msgstr "Stoppar"
+
+msgid "System and disk"
+msgstr "Sistema e disc"
+
+msgid "System health"
+msgstr "Statu del sistema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Ínconosset"
+
+msgid "Unlock"
+msgstr "Desserrar"
+
+msgid "Unmount"
+msgstr "Desmonter"
+
+msgid "Update"
+msgstr "Actualisar"
+
+msgid "Warning"
+msgstr "Avise"

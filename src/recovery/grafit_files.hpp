@@ -27,6 +27,7 @@ string quantity(uint64_t n) {
 string pathName() { return folder + "/" + chosen.name; }
 #include "grafit_browser.hpp"
 void forgetFiles() {
+    resetPanes();fileQueue=false;paused=false;queueName.clear();
     closeMenu();imageMount=false;unfiltered.clear();peers.clear();query.clear();
     items.clear();
     picked.clear();
@@ -97,7 +98,7 @@ bool fileOp(int op, const string &src, const string &dst = "", string *data = nu
         showQR(3, Home);
         return false;
     }
-    notice(why, op == 11 ? Diagnostics : Home);
+    notice(why, fileQueue&&op!=9?Manager:op == 11 ? Diagnostics : Home);
     return false;
 }
 void loadDir(string path, bool backup = false) {
@@ -120,6 +121,7 @@ void loadDir(string path, bool backup = false) {
         }
     }
     folder = std::move(path);
+    selecting=false;marked.clear();
     query.clear();chosen={};closeMenu();
     items.clear();
     while (getline(input, line)) {
@@ -203,6 +205,11 @@ void fileDraw() {
     }
 }
 string editTitle() {
+    if(operation==25)return L("Alan kullanımı","Storage usage");
+    if(operation==26)return L("Yinelenen dosyalar","Duplicate files");
+    if(operation==27)return "SHA-256";
+    if(operation==28)return L("Adrese git · home / usb","Go to path · home / usb");
+    if(operation==29)return L("Özellikler","Properties");
     if(operation==16)return L("Klasörde ara","Search folder");
     if(operation==17)return L("Dosyayı şifrele","Encrypt file");
     if(operation==18)return L("Şifreyi çöz","Decrypt file");
@@ -227,10 +234,10 @@ void detailsDraw() {
     auto a = content();
     auto band = [&](int y, int h) { return Rect{a.x, a.y + a.h * y / 100, a.w, a.h * h / 100}; };
     card(band(0, 16), 0,
-         page == Target                     ? jobPath
+         operation==30 ? to_string(taskCount)+L(" öğe"," items") : page == Target ? jobPath
          : operation == 1 || operation == 8 ? clip
                                             : chosen.name,
-         page == Target ? info : folder);
+         operation==30?batch.substr(0,batch.find('\n')):page == Target ? info : folder);
     if (page == Details) {
         int nx = vertical ? 2 : 3;
         for (int i = 0; i < 6; i++) {
@@ -266,6 +273,7 @@ void detailsDraw() {
         chip(band(80, 12), FileApply, L("İzinleri kaydet", "Save permissions"), true);
     } else {
         string warning =
+            operation==30 ? L("Kopyala ve doğrula","Copy and verify")+"   →   "+jobPath :
             page == Target ? L("Seçilen dosyalar USB’ye kopyalanıp doğrulanacak.",
                                "Selected files will be copied to USB and verified.")
             : operation == 6
@@ -277,6 +285,7 @@ void detailsDraw() {
                 : (cutting ? L("Şuraya taşı", "Move to") : L("Şuraya kopyala", "Copy to")) +
                       "   ·   " + folder;
         label(band(24, 18), warning, 20, operation == 3 ? red : fg, 1);
+        if(operation==30)label(band(40,12),L("Hata olursa sıra durur. Biten kopyalar korunur.","Stops on error. Completed copies are retained."),17,muted,1);
         if (operation == 6)
             label(band(40, 10), L("Kullanıcı kimliği korunur.", "Owner ID is preserved."), 17,
                   muted, 1);
@@ -286,21 +295,31 @@ void detailsDraw() {
     }
 }
 void progressDraw() {
-    heading(operation==23?L("İmaj yazılıyor","Writing image"):operation==24?L("Kurulum hazırlanıyor","Preparing installation"):
+    heading(fileQueue?L("Kopyalama kuyruğu","Copy queue")+"   "+to_string(finished)+" / "+to_string(taskCount):
+            operation==23?L("İmaj yazılıyor","Writing image"):operation==24?L("Kurulum hazırlanıyor","Preparing installation"):
             operation>=16?editTitle():operation == 7 ? L("USB yedekleme", "USB backup") : L("Dosya kopyalama", "File copy"));
     auto a = content();
     card(a.cell(0, 0, 1, 3), 0,
          cancelling          ? L("Durduruluyor", "Stopping")
-         : operation>=16 && operation<=21 ? L("İşleniyor","Processing")
+         : paused ? L("Duraklatıldı","Paused")
+         : !fileQueue&&operation>=16 ? L("İşleniyor","Processing")
          : phase == "verify" ? L("Doğrulanıyor", "Verifying")
                              : L("Kopyalanıyor", "Copying"),
-         jobPath, operation == 7 ? artwork::usbBackup : artwork::copyFiles);
+         fileQueue&&!queueName.empty()?queueName:jobPath, operation == 7 ? artwork::usbBackup : artwork::copyFiles);
     auto t = a.cell(0, 1, 1, 3);
     label(t, quantity(doneBytes) + " / " + quantity(allBytes), 24, fg, 1);
     int y = t.y + t.h * 4 / 5;
     p.rounded({a.x, y, a.w, u(9)}, u(4), rule);
     if (allBytes)
         p.rounded({a.x, y, int(a.w * min(1., double(doneBytes) / allBytes)), u(9)}, u(4), blue);
+    if(fileQueue){
+        auto r=a.cell(0,2,1,3);
+        label(r.cell(0,0,1,2),paused?L("Ekran kilitlenirse sıra iptal edilir.","Locking cancels the paused queue."):jobPath,17,muted,1);
+        chip(r.cell(0,1,2,2,u(8)),QueuePause,paused?L("Sürdür","Resume"):L("Duraklat","Pause"));
+        chip(r.cell(1,1,2,2,u(8)),QueueBackground,L("Dosyalara dön","Browse files"));
+    }
+    if(operation==30)chip({a.x+a.w*3/4,a.y+a.h/3,a.w/4,a.h/7},CancelCopy,L("Durdur","Stop"));
+    if(operation>=25&&operation<=27)chip(a.cell(0,5,1,6),CancelCopy,L("Durdur","Stop"));
 }
 void progress() {
     string result;
@@ -321,19 +340,39 @@ void progress() {
         }
         return;
     }
-    if (!fileOp(9, "", "", &result))
+    if (!fileOp(9, "", "", &result)){
+        fileQueue=false;paused=false;
         return;
+    }
     istringstream input(result);
     if (!(input >> phase >> doneBytes >> allBytes)) {
+        fileQueue=false;paused=false;
         notice(L("Aktarım durumu alınamadı.", "Transfer state unavailable."));
         return;
     }
     dirty = true;
+    if(fileQueue){
+        if(input>>finished>>taskCount){
+            string ignored;getline(input,ignored);
+            getline(input,queueName);
+        }
+        if(phase!="done")return;
+        fileQueue=false;paused=false;batch.clear();queueName.clear();clip.clear();
+        if(operation==30||page!=Transfer){
+            auto current=folder;
+            if(viewMode==3&&otherPath==jobPath){
+                activatePane();current=folder;
+            }
+            loadDir(current);
+            if(page==Manager)notice(L("Kopyalandı ve doğrulandı","Copied and verified")+"   ·   "+to_string(taskCount),Manager);
+            return;
+        }
+    }
     if (phase == "done") {
-        if(operation==19){
+        if(operation==19||operation>=25){
             go(Manager);
             previewData=result.substr(result.find('\n')+1);
-            previewLine=0;overlay=Overlay::Preview;return;
+            previewLine=0;overlay=operation==19?Overlay::Preview:Overlay::Report;return;
         }
         if(operation>=17){loadDir(folder);return;}
         clip.clear();
@@ -363,7 +402,14 @@ void fileCommit() {
             explicit_bzero(dest.data(),dest.size());return;
         }
         string name(pass.data(), len);
-        if(operation==16){query=name;arrange();go(Manager);return;}
+        if(operation==28){
+            if(name.ends_with("/"))name.pop_back();
+            if(name!="home"&&name!="usb"&&!name.starts_with("home/")&&!name.starts_with("usb/")){
+                error=1;dirty=true;return;
+            }
+            loadDir(name);return;
+        }
+        if(operation==16){marked.clear();query=name;arrange();go(Manager);return;}
         if (name.empty() || name == "." || name == ".." || name.find('/') != string::npos) {
             error = 1;
             dirty = true;
@@ -373,14 +419,17 @@ void fileCommit() {
         if(operation==20||operation==21){launchFile(operation,path);return;}
         if (!fileOp(operation, operation == 4 ? path : pathName(), operation == 4 ? "" : path))
             return;
-    } else if (operation == 7 || operation == 1) {
-        string input = clip;
+    } else if (operation == 7 || operation == 1 || operation==30) {
+        string input = operation==30?batch:clip;
         if (operation == 7) {
             input.clear();
             for (auto &k : picked)
                 input += (input.empty() ? "" : "\n") + string("home/") + k;
         }
         if (fileOp(operation, input, jobPath)) {
+            fileQueue=(operation==1||operation==30)&&netFd<0;
+            if(operation==1)taskCount=1;
+            queueName.clear();finished=0;paused=false;
             doneBytes = allBytes = 0;
             phase = "copy";
             cancelling = false;
@@ -407,14 +456,17 @@ void filePress(int id) {
         if (i >= int(items.size()))
             return;
         chosen = items[i];
-        operation = 0;
+        if(!fileQueue)operation = 0;
         if (page == Backup) {
             if (!picked.erase(chosen.name))
                 picked.insert(chosen.name);
+        } else if(selecting){
+            if(!marked.erase(chosen.name)&&marked.size()<128)marked.insert(chosen.name);
         } else showFile();
     } else if (id >= DetailFirst && id < DetailFirst + 6) {
         operation = array{1, 8, 2, 5, 6, 3}[id - DetailFirst];
         if (operation == 1 || operation == 8) {
+            batch.clear();
             clip = pathName();
             cutting = operation == 8;
             go(Manager);
@@ -456,6 +508,7 @@ void filePress(int id) {
                 fileOffset += page==Backup?(vertical?8:9):capacity;
             break;
         case FilePaste:
+            if(!batch.empty()){confirmBatch(folder);break;}
             operation = cutting ? 8 : 1;
             jobPath = folder + clip.substr(clip.rfind('/'));
             go(FileConfirm);
@@ -481,8 +534,9 @@ void filePress(int id) {
             fileCommit();
             break;
         case CancelCopy:
-            if (operation<23 && fileOp(10, ""))
-                cancelling = true;
+            if (operation!=23&&operation!=24&&fileOp(10, "")){
+                cancelling = true;paused=false;
+            }
             break;
         }
 }

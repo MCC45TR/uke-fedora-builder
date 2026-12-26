@@ -208,13 +208,19 @@ fn restore(who: &Identity, mut f: File, path: &str, expected: &str) -> io::Resul
 }
 
 pub(super) fn request(op: u8, arg: &str, user: &str, who: &Identity) -> io::Result<String> {
+    let (scope, arg) = if op == 58 {
+        (spec(42, arg)?.0, arg)
+    } else if arg.starts_with('@') {
+        arg.split_once(':').ok_or_else(invalid)?
+    } else {
+        ("", arg)
+    };
+    let mask = scope_mask(scope)?;
     if op == 57 && arg.is_empty() {
-        let home = format!("/home/{user}");
-        let mut paths = vec!["/etc", "/usr", "/var/lib", &home];
-        if Path::new("/opt").try_exists()? {
-            paths.push("/opt")
-        }
-        let bytes = used(&paths)?;
+        let home = format!("home/{user}");
+        let roots = backup_roots(&home, mask, Path::new("/opt").try_exists()?)?;
+        let paths: Vec<_> = roots.iter().map(|s| format!("/{s}")).collect();
+        let bytes = used(&paths.iter().map(String::as_str).collect::<Vec<_>>())?;
         let need = bytes
             .saturating_add(bytes / 8)
             .saturating_add(RESERVE + (128 << 20));
@@ -224,7 +230,10 @@ pub(super) fn request(op: u8, arg: &str, user: &str, who: &Identity) -> io::Resu
         ));
     }
     let state = store("vault")?;
-    let chain = small(File::open(state.join(format!("{user}~.head")))?, 16000)?;
+    let chain = small(
+        File::open(state.join(format!("{user}~{scope}.head")))?,
+        16000,
+    )?;
     manifest(&chain)?;
     if op == 59 && arg.is_empty() {
         return Ok(chain
@@ -248,7 +257,6 @@ pub(super) fn request(op: u8, arg: &str, user: &str, who: &Identity) -> io::Resu
         ));
     }
     if op == 58 {
-        spec(42, arg)?;
         check_chain(&dir, &chain)?;
         return backup(user, who, 42, arg);
     }
@@ -272,7 +280,7 @@ pub(super) fn request(op: u8, arg: &str, user: &str, who: &Identity) -> io::Resu
         }
         _ => return Err(invalid()),
     };
-    spec(41, &format!("|{key}"))?;
+    validate_key(key)?;
     let home = Path::new("/run").join(format!("uke-gpg-{}", uuid()?));
     fs::DirBuilder::new().mode(0o700).create(&home)?;
     let gp = Staged(home);

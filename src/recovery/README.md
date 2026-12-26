@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.8.0
+# Uke Linux Recovery 3.9.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -293,7 +293,7 @@ for sensor availability. Settings remain accessible while Wi-Fi runs.
 Boot slot changes require ending active services first.
 
 An authenticated administrator session lasts until lock. Passwords are never saved. Persistent settings require an authenticated
-session and a writable installation. The file manager opens the identified
+session and a healthy persist volume. The file manager opens the identified
 Fedora root for writing only after authentication. The worker drops privileges
 to the selected user. It confines operations to the user's home and one
 eligible USB volume. Backups and copies verify bytes before publication.
@@ -434,8 +434,8 @@ Lock rotation to freeze the current angle.
 
 ### Language and encrypted storage
 
-Recovery reads the installed system locale when available. The Turkish and
-English interface settings are independent of the keyboard layout.
+Recovery reads the installed system locale when available. The [catalogs](po/README.md)
+cover 99 locale choices with English fallback. The keyboard layout is independent.
 
 The independent development initramfs can request a LUKS2 passphrase for
 an identified Linux partition and inspect the unlocked ext4 root read-only.
@@ -482,8 +482,8 @@ partition is left to the installer, which verifies its own readback.
 
 Recovery keeps its own log on the `persist` partition in
 `uke-linux-recovery/logs/recovery.log`. It creates the two directories
-(mode 0700) and the file (mode 0600, exactly 1 MiB) on first use and never
-touches anything else on `persist`. The file holds eight 128 KiB slots, one
+(mode 0700) and the file (mode 0600, exactly 1 MiB) on first use. Only the Recovery directory
+is used on `persist`. The file holds eight 128 KiB slots, one
 per Recovery boot; a new boot replaces only the oldest slot.
 
 Events are kept in memory and written at a few points only: before
@@ -540,3 +540,42 @@ refer to temporary RAM. USB backup needs a supported drive when starting
 the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
+
+### Recovery 3.9.0
+
+The Grafit panel retains its navigation and touch confirmation flow. Open
+System and disk for the new disk map and performance charts. The map separates
+free regions and existing GPT extents. Use the arrows for very small regions.
+The internal layout opens the dedicated provisioning planner. For idle
+removable USB disks, select a free region, set the size in MiB and review
+the exact operation. Only creating a Linux data entry and undoing the most
+recent unused creation can write the table. Check the selected device
+before confirming. A GPT snapshot in RAM is lost when Recovery exits.
+
+The performance view samples the kernel's RAM, swap, ZRAM, processor,
+disk and network counters every one, two or five seconds while visible.
+The first sample establishes the reference. Disk rates cover whole sd
+devices. Network rates combine receive and transmit traffic except loopback.
+
+In Repair, open Check system and Fedora repair center. Select one of
+18 reports. The RPM database, SELinux, fstab, desktop and permissions
+tools offer an additional explicit review before applying a repair.
+Service, network, package and boot chain reports are diagnostic.
+Use Fedora packages for signed DNF transactions. A terminal session,
+including writable chroot access, requires local authorization. See
+[Shell](SHELL.md) for available commands and their execution environments.
+
+On supported pages open the status panel and select Screenshot to save
+a PNG in the authenticated user's home folder. This requires an idle
+session with networking, serial and USB storage disconnected, a healthy
+battery and at least 40 percent charge. Input pages and terminals are
+excluded. Check the screen for personal data before saving.
+
+Display preferences, scale, rotation, theme, accent, language, keyboard
+layout and lock choices use a validated 96-byte record in
+`persist/uke-linux-recovery/settings.bin`. Only the local authenticated
+administrator can save these choices. The Recovery log and preferences
+share an exclusive mount interval and release the filesystem after use.
+Unsafe links, unsupported values, insufficient space and invalid checksums
+are rejected. The legacy Fedora file is read only as a fallback. No
+passwords, server addresses, selected files or live grants are saved.

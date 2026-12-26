@@ -1,0 +1,144 @@
+# Uke Recovery, ms. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ms\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Perihal"
+
+msgid "Add"
+msgstr "Tambah"
+
+msgid "Advanced"
+msgstr "Lanjutan"
+
+msgid "Back"
+msgstr "Kembali"
+
+msgid "Backup"
+msgstr "Sandaran"
+
+msgid "Close"
+msgstr "Tutup"
+
+msgid "Connections"
+msgstr "Sambungan"
+
+msgid "Continue"
+msgstr "Sambung"
+
+msgid "Copy"
+msgstr "Salin"
+
+msgid "Delete"
+msgstr "Padam"
+
+msgid "Details"
+msgstr "Terperinci"
+
+msgid "Device"
+msgstr "Peranti"
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Disabled"
+msgstr "Dimatikan"
+
+msgid "Edit"
+msgstr "Sunting"
+
+msgid "File system"
+msgstr "Sistem fail"
+
+msgid "Files"
+msgstr "Fail"
+
+msgid "Help"
+msgstr "Bantuan"
+
+msgid "Home folder"
+msgstr "Folder Laman Utama"
+
+msgid "Information"
+msgstr "Maklumat"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "Bahasa Melayu"
+
+msgid "Lock"
+msgstr "Kunci"
+
+msgid "Move"
+msgstr "Pindah"
+
+msgid "New folder"
+msgstr "Foder Baru"
+
+msgid "Off"
+msgstr "Tutup"
+
+msgid "Open"
+msgstr "Buka"
+
+msgid "Owner"
+msgstr "Pemilik"
+
+msgid "Paste"
+msgstr "Tepek"
+
+msgid "Permissions"
+msgstr "Keizinan"
+
+msgid "Preview"
+msgstr "Pralihat"
+
+msgid "Properties"
+msgstr "Ciri-ciri"
+
+msgid "Refresh"
+msgstr "Muat Semula"
+
+msgid "Remove"
+msgstr "Buang"
+
+msgid "Rename"
+msgstr "Namakan Semula"
+
+msgid "Repair"
+msgstr "Baiki"
+
+msgid "Reset"
+msgstr "Set semula"
+
+msgid "Restart"
+msgstr "Ulangmula"
+
+msgid "Save"
+msgstr "Simpan"
+
+msgid "Search"
+msgstr "Cari"
+
+msgid "Settings"
+msgstr "Tetapan"
+
+msgid "Size"
+msgstr "Saiz"
+
+msgid "Sorting"
+msgstr "Isihan"
+
+msgid "Stop"
+msgstr "Henti"
+
+msgid "System and disk"
+msgstr "Sistem dan cakera"
+
+msgid "System health"
+msgstr "Keadaan sistem"
+
+msgid "Unknown"
+msgstr "Tak Diketahui"

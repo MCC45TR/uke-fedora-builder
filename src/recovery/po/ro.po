@@ -1,0 +1,267 @@
+# Uke Recovery, ro. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ro\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Despre"
+
+msgid "Actions"
+msgstr "Acțiuni"
+
+msgid "Add"
+msgstr "Adaugă"
+
+msgid "Advanced"
+msgstr "Avansate"
+
+msgid "Archives"
+msgstr "Arhive"
+
+msgid "Authentication"
+msgstr "Autentificare"
+
+msgid "Back"
+msgstr "Înapoi"
+
+msgid "Backup"
+msgstr "Copie de siguranță"
+
+msgid "Battery"
+msgstr "Acumulator"
+
+msgid "Brightness"
+msgstr "Luminozitate"
+
+msgid "Cancel"
+msgstr "Renunță"
+
+msgid "Close"
+msgstr "Închide"
+
+msgid "Confirm"
+msgstr "Confirmă"
+
+msgid "Connect"
+msgstr "Conectează"
+
+msgid "Connected"
+msgstr "Conectat"
+
+msgid "Connections"
+msgstr "Conexiuni"
+
+msgid "Continue"
+msgstr "Continuă"
+
+msgid "Copy"
+msgstr "Copiază"
+
+msgid "Create"
+msgstr "Creează"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Details"
+msgstr "Detalii"
+
+msgid "Device"
+msgstr "Dispozitiv"
+
+msgid "Diagnostics"
+msgstr "Diagnosticare"
+
+msgid "Disabled"
+msgstr "Dezactivat"
+
+msgid "Disconnect"
+msgstr "Deconectează"
+
+msgid "Disk"
+msgstr "Disc"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "Edit"
+msgstr "Modifică"
+
+msgid "Enabled"
+msgstr "Activat"
+
+msgid "Encryption"
+msgstr "Criptare"
+
+msgid "Extract"
+msgstr "Extrage"
+
+msgid "File system"
+msgstr "Sistem de fișiere"
+
+msgid "Files"
+msgstr "Fișiere"
+
+msgid "Folder"
+msgstr "Dosar"
+
+msgid "Help"
+msgstr "Ajutor"
+
+msgid "Hide"
+msgstr "Ascunde"
+
+msgid "History"
+msgstr "Istoric"
+
+msgid "Home folder"
+msgstr "Dosar Acasă"
+
+msgid "Information"
+msgstr "Informație"
+
+msgid "Kernel"
+msgstr "Nucleu"
+
+msgid "Language"
+msgstr "Limbă"
+
+msgid "Language name"
+msgstr "Română"
+
+msgid "Lock"
+msgstr "Blochează"
+
+msgid "Mount"
+msgstr "Montează"
+
+msgid "Mouse"
+msgstr "Maus"
+
+msgid "Move"
+msgstr "Mută"
+
+msgid "Network"
+msgstr "Rețea"
+
+msgid "New folder"
+msgstr "Dosar nou"
+
+msgid "Next"
+msgstr "Următor"
+
+msgid "OK"
+msgstr "Bine"
+
+msgid "Off"
+msgstr "Oprit"
+
+msgid "Offline"
+msgstr "Deconectat"
+
+msgid "On"
+msgstr "Activă"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Owner"
+msgstr "Proprietar"
+
+msgid "Password"
+msgstr "Parolă"
+
+msgid "Paste"
+msgstr "Lipește"
+
+msgid "Permissions"
+msgstr "Permisiuni"
+
+msgid "Preview"
+msgstr "Previzualizează"
+
+msgid "Previous"
+msgstr "Precedent"
+
+msgid "Privacy"
+msgstr "Intimitate"
+
+msgid "Properties"
+msgstr "Proprietăți"
+
+msgid "Refresh"
+msgstr "Reîmprospătează"
+
+msgid "Remove"
+msgstr "Elimină"
+
+msgid "Rename"
+msgstr "Redenumește"
+
+msgid "Repair"
+msgstr "Reparare"
+
+msgid "Reset"
+msgstr "Reinițializează"
+
+msgid "Restart"
+msgstr "Repornește"
+
+msgid "Restore"
+msgstr "Restabilește"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Search"
+msgstr "Caută"
+
+msgid "Select"
+msgstr "Alege"
+
+msgid "Session"
+msgstr "Sesiune"
+
+msgid "Settings"
+msgstr "Configurări"
+
+msgid "Show"
+msgstr "Arată"
+
+msgid "Size"
+msgstr "Dimensiune"
+
+msgid "Sorting"
+msgstr "Sortare"
+
+msgid "Start"
+msgstr "Pornește"
+
+msgid "Status"
+msgstr "Stare"
+
+msgid "Stop"
+msgstr "Oprește"
+
+msgid "System and disk"
+msgstr "Sistem și disc"
+
+msgid "System health"
+msgstr "Starea sistemului"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Necunoscut"
+
+msgid "Unlock"
+msgstr "Deblochează"
+
+msgid "Unmount"
+msgstr "Demontează"
+
+msgid "Update"
+msgstr "Actualizează"
+
+msgid "Warning"
+msgstr "Avertisment"

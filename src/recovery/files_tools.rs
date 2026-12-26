@@ -114,6 +114,7 @@ impl Manager {
             failure: None,
             result: None,
             cancel: false,
+            ..Default::default()
         }));
         let worker = job.clone();
         std::thread::Builder::new().spawn(move || {

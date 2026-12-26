@@ -1,0 +1,249 @@
+# Uke Recovery, ga. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ga\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Maidir"
+
+msgid "Actions"
+msgstr "Gníomhartha"
+
+msgid "Add"
+msgstr "Cuir Leis"
+
+msgid "Advanced"
+msgstr "Casta"
+
+msgid "Back"
+msgstr "Ar Ais"
+
+msgid "Backup"
+msgstr "Cúltaca"
+
+msgid "Battery"
+msgstr "Cadhnra"
+
+msgid "Brightness"
+msgstr "Gile"
+
+msgid "Cancel"
+msgstr "Cealaigh"
+
+msgid "Close"
+msgstr "Dún"
+
+msgid "Connect"
+msgstr "Ceangail"
+
+msgid "Connected"
+msgstr "Ceangailte"
+
+msgid "Connections"
+msgstr "Naisc"
+
+msgid "Continue"
+msgstr "Lean ar Aghaidh"
+
+msgid "Copy"
+msgstr "Cóipeáil"
+
+msgid "Create"
+msgstr "Cruthaigh"
+
+msgid "Delete"
+msgstr "Scrios"
+
+msgid "Details"
+msgstr "Mionsonraí"
+
+msgid "Device"
+msgstr "Gléas"
+
+msgid "Diagnostics"
+msgstr "Diagnóisic"
+
+msgid "Disabled"
+msgstr "Díchumasaithe"
+
+msgid "Done"
+msgstr "Críochnaithe"
+
+msgid "Edit"
+msgstr "Eagar"
+
+msgid "Enabled"
+msgstr "Cumasaithe"
+
+msgid "Encryption"
+msgstr "Criptiú"
+
+msgid "Extract"
+msgstr "Bain Amach"
+
+msgid "File system"
+msgstr "Córas Comhad"
+
+msgid "Files"
+msgstr "Comhaid"
+
+msgid "Folder"
+msgstr "Fillteán"
+
+msgid "Help"
+msgstr "Cabhair"
+
+msgid "Hide"
+msgstr "Folaigh"
+
+msgid "History"
+msgstr "Stair"
+
+msgid "Home folder"
+msgstr "Fillteán Baile"
+
+msgid "Information"
+msgstr "Eolas"
+
+msgid "Kernel"
+msgstr "Eithne"
+
+msgid "Language"
+msgstr "Teanga"
+
+msgid "Language name"
+msgstr "Gaeilge"
+
+msgid "Lock"
+msgstr "Glasáil"
+
+msgid "Mount"
+msgstr "Feistigh"
+
+msgid "Mouse"
+msgstr "Luch"
+
+msgid "Move"
+msgstr "Bog"
+
+msgid "Network"
+msgstr "Líonra"
+
+msgid "New folder"
+msgstr "Fillteán Nua"
+
+msgid "Next"
+msgstr "Ar Aghaidh"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "As"
+
+msgid "Offline"
+msgstr "As líne"
+
+msgid "On"
+msgstr "Air"
+
+msgid "Open"
+msgstr "Oscail"
+
+msgid "Owner"
+msgstr "Úinéir"
+
+msgid "Password"
+msgstr "Focal Faire"
+
+msgid "Paste"
+msgstr "Greamaigh"
+
+msgid "Permissions"
+msgstr "Ceadanna"
+
+msgid "Preview"
+msgstr "Réamhamharc"
+
+msgid "Previous"
+msgstr "Roimhe Seo"
+
+msgid "Properties"
+msgstr "Airíonna"
+
+msgid "Refresh"
+msgstr "Athnuaigh"
+
+msgid "Remove"
+msgstr "Bain"
+
+msgid "Rename"
+msgstr "Athainmnigh"
+
+msgid "Repair"
+msgstr "Deisiú"
+
+msgid "Reset"
+msgstr "Athshocraigh"
+
+msgid "Restart"
+msgstr "Atosaigh"
+
+msgid "Restore"
+msgstr "Athchóirigh"
+
+msgid "Save"
+msgstr "Sábháil"
+
+msgid "Search"
+msgstr "Cuardaigh"
+
+msgid "Select"
+msgstr "Roghnaigh"
+
+msgid "Session"
+msgstr "Seisiún"
+
+msgid "Settings"
+msgstr "Socruithe"
+
+msgid "Show"
+msgstr "Taispeáin"
+
+msgid "Size"
+msgstr "Méid"
+
+msgid "Sorting"
+msgstr "Sórtáil"
+
+msgid "Start"
+msgstr "Tosaigh"
+
+msgid "Status"
+msgstr "Stádas"
+
+msgid "Stop"
+msgstr "Stad"
+
+msgid "System and disk"
+msgstr "Córas agus diosca"
+
+msgid "System health"
+msgstr "Sláinte an chórais"
+
+msgid "Terminal"
+msgstr "Teirminéal"
+
+msgid "Unknown"
+msgstr "Anaithnid"
+
+msgid "Unlock"
+msgstr "Díghlasáil"
+
+msgid "Unmount"
+msgstr "Dífheistigh"
+
+msgid "Update"
+msgstr "Nuashonrú"
+
+msgid "Warning"
+msgstr "Rabhadh"

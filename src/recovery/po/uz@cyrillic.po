@@ -1,0 +1,144 @@
+# Uke Recovery, uz@cyrillic. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: uz@cyrillic\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Қўшиш"
+
+msgid "Back"
+msgstr "Орқага"
+
+msgid "Backup"
+msgstr "Захира нусха"
+
+msgid "Cancel"
+msgstr "Бекор қилиш"
+
+msgid "Close"
+msgstr "Ёпиш"
+
+msgid "Connections"
+msgstr "Уланишлар"
+
+msgid "Continue"
+msgstr "Давом этиш"
+
+msgid "Copy"
+msgstr "Нусха олиш"
+
+msgid "Delete"
+msgstr "Ўчириш"
+
+msgid "Details"
+msgstr "Тафсилотлар"
+
+msgid "Device"
+msgstr "Ускуна"
+
+msgid "Diagnostics"
+msgstr "Ташхис"
+
+msgid "Disabled"
+msgstr "Ўчирилган"
+
+msgid "Edit"
+msgstr "Таҳрирлаш"
+
+msgid "File system"
+msgstr "Файл тизими"
+
+msgid "Files"
+msgstr "Файллар"
+
+msgid "Help"
+msgstr "Ёрдам"
+
+msgid "Home folder"
+msgstr "Уй жилди"
+
+msgid "Information"
+msgstr "Маълумот"
+
+msgid "Kernel"
+msgstr "Кернел"
+
+msgid "Language name"
+msgstr "Ўзбекча (кирил)"
+
+msgid "Move"
+msgstr "Кўчириш"
+
+msgid "Network"
+msgstr "Тармоқ"
+
+msgid "New folder"
+msgstr "Янги жилд"
+
+msgid "Off"
+msgstr "Ўчирилган"
+
+msgid "Open"
+msgstr "Очиш"
+
+msgid "Owner"
+msgstr "Эгаси"
+
+msgid "Paste"
+msgstr "Қўйиш"
+
+msgid "Permissions"
+msgstr "Ҳуқуқлар"
+
+msgid "Preview"
+msgstr "Кўриб чиқиш"
+
+msgid "Properties"
+msgstr "Хоссалари"
+
+msgid "Refresh"
+msgstr "Янгилаш"
+
+msgid "Remove"
+msgstr "Олиб ташлаш"
+
+msgid "Rename"
+msgstr "Номини ўзгартириш"
+
+msgid "Repair"
+msgstr "Тузатиш"
+
+msgid "Reset"
+msgstr "Тиклаш"
+
+msgid "Restart"
+msgstr "Қайта ишга тушириш"
+
+msgid "Save"
+msgstr "Сақлаш"
+
+msgid "Search"
+msgstr "Қидириш"
+
+msgid "Settings"
+msgstr "Мосламалар"
+
+msgid "Size"
+msgstr "Ҳажми"
+
+msgid "Sorting"
+msgstr "Саралаш"
+
+msgid "Stop"
+msgstr "Тўхтатиш"
+
+msgid "System and disk"
+msgstr "Тизим ва диск"
+
+msgid "System health"
+msgstr "Тизим ҳолати"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Номаълум"

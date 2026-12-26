@@ -28,6 +28,7 @@ mod control;
 mod toolbox;
 mod probes;
 mod partition;
+mod monitor;
 mod rescue;
 mod client;
 mod vault;
@@ -132,7 +133,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.8.0";
+const VERSION: &str = "3.9.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -838,7 +839,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.media_requested = true;
         return 0;
     }
-    if matches!(id, 12 | 13 | 59 | 60 | 66 | 70 | 80..=84)
+    if matches!(id, 12 | 13 | 56 | 59 | 60 | 66 | 70 | 80..=84)
         && user.is_null()
         && pass.is_null()
         && b.touched
@@ -859,6 +860,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             return 4;
         }
         let result = match id {
+            56 => usb::tools::local::open(b, &name),
             60 => {
                 b.logout();
                 files::offline(b, &name, true)
@@ -883,7 +885,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
     if !matches!(id, 50 | 51 | 66) {
         b.repair_ready = false;
     }
-    if matches!(id, 58 | 60 | 65 | 71) && !b.touched {
+    if matches!(id, 56 | 58 | 60 | 65 | 71) && !b.touched {
         return 9;
     }
     if id==8 {
@@ -957,7 +959,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.disk_confirmed = false;
     }
     match id {
-        12 | 13 | 58 | 59 | 60 | 66 | 70 | 80..=84 => {
+        12 | 13 | 56 | 58 | 59 | 60 | 66 | 70 | 80..=84 => {
             if user.is_null() || pass.is_null() || b.device.is_none() {
                 return 1;
             }
@@ -986,6 +988,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
                 b.repair_ready = false;
                 return repair::start(b, (id == 70).then_some(name));
             }
+            if id == 56 { return usb::tools::local::open(b, name); }
             if matches!(id, 58 | 60) {
                 b.logout();
                 return files::offline(b, name, id == 60);
@@ -1279,6 +1282,9 @@ fn main() {
                 std::process::exit(1)
             }
         }
+        Some("--offline-terminal") if args.len() == 3 && unsafe { getppid() } == 1 => {
+            if usb::tools::local::worker(&args[2]).is_err() { std::process::exit(1) }
+        }
         Some("--offline-files" | "--offline-chroot")
             if args.len() == 3 && unsafe { getppid() } == 1 =>
         {
@@ -1382,7 +1388,7 @@ mod tests {
     fn network_requires_local_touch_valid_install_and_new_login() {
         let mut b = Backend::default();
         let call = |b: &mut Backend, id| action(b, id, std::ptr::null(), std::ptr::null());
-        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88, 105, 106] {
+        for id in [54, 56, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88, 105, 106] {
             assert_eq!(call(&mut b, id), 9)
         }
         assert_eq!(call(&mut b, 50), 0);

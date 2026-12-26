@@ -71,7 +71,7 @@ extern "C" int action(Backend *b, int i, const char *, const char *pass) {
     } else if (i == 87 || i == 88) {
         assert(b->touched && !b->auth);
     } else if (i == 51 || i == 72 || i == 73) {
-    } else if (i == 70 || i == 60 || i == 66) {
+    } else if (i == 70 || i == 60 || i == 66 || i == Shell) {
         assert(i != 66 || b->op == 65);
         assert(b->touched);
         if (string(pass) != "demo")
@@ -91,7 +91,7 @@ extern "C" int local_media(Backend *b,int op,const char *path,size_t index,char 
 }
 extern "C" const char *product_name() { return "POCO Pad X1"; }
 extern "C" const char *admin(Backend *, size_t i) { return i ? nullptr : "demo"; }
-extern "C" bool use_turkish() { return true; }
+extern "C" const char *system_locale() { return "tr_TR.UTF-8"; }
 int main() {
     assert(EBADMSG == 74);
     Panel p;
@@ -101,6 +101,48 @@ int main() {
     assert(ui.login && ui.screenSeconds==60);
     ui.login=false; // Also exercise the explicitly opted-out and guest flows.
     ui.tr = true;
+    {
+        UI demo(p, nullptr);
+        assert(i18n::installed("tr_TR.UTF-8")->code == "tr");
+        assert(i18n::installed("sr_RS.UTF-8@latin")->code == "sr@latin");
+        assert(i18n::installed("pt_BR.UTF-8")->code == "pt_BR");
+        assert(i18n::installed("zh_HK")->code == "zh_TW");
+        assert(!i18n::installed("xx_XX"));
+        assert(demo.setLocale("tr") && demo.t("Lock rotation") == "Yönü kilitle");
+        assert(demo.setLocale("de") && demo.L("Ayarlar", "Settings") == "Einstellungen");
+        assert(!demo.setLocale("../tr") && demo.localeCode() == "de");
+        assert(demo.setLocale("en") && demo.L("Ayarlar", "Settings") == "Settings");
+        demo.press(Language);
+        assert(demo.languageOpen);
+        for (int i=0; i<UI::languagePages; ++i) {
+            demo.draw();
+            demo.press(LangFirst+UI::perPage+1);
+        }
+        demo.press(Back);
+        assert(!demo.languageOpen && demo.page==Home);
+        demo.go(Settings);
+        demo.settingsTab = 3;
+        demo.languagePage = 0;
+        for (size_t i=0;i<size(i18n::locales);++i) {
+            if (i%UI::perPage == 0) {
+                if (i) demo.press(LangFirst+UI::perPage+1);
+                demo.draw();
+            }
+            demo.press(LangFirst+i%UI::perPage);
+            const auto &l = i18n::locales[i];
+            assert(demo.localeCode() == l.code);
+            assert(l.lookup("Language name") != "Language name");
+            assert(demo.t("untranslated") == "untranslated");
+            assert(l.lookup("Settings") != "Settings" || l.code.starts_with("en"));
+            assert(!demo.turkish);
+        }
+        assert(demo.setLocale("ja") && demo.L("Dosyalar", "Files") == "ファイル");
+        for (auto &m : i18n::masks) {
+            assert(i18n::mask(m.text) == &m);
+            assert(p.shapedLabel(m.text, 20, 50, 32, 0xffffff, 400, 0));
+        }
+        printf("PASS %zu Recovery locales and %zu shaped labels\n", size(i18n::locales), size(i18n::masks));
+    }
     {
         UI demo(p, nullptr);
         using G = UI::G;
@@ -233,6 +275,44 @@ int main() {
     assert(ui.page == Auth && !ui.len && !ui.pass[0] && !b.auth);
     signin();
     assert(ui.page == Manager && ui.items.size() == 2);
+    click(UI::FirstMenu+1);click(UI::Properties);
+    assert(ui.overlay==UI::Overlay::Report&&ui.previewData.find("UID  1000")!=string::npos);
+    click(UI::Checksum);assert(b.op==27&&b.a=="home/Not.txt");
+    ui.progress();click(UI::CloseMenu);
+    for(int mode:{UI::DiskUsage,UI::Duplicates}){
+        click(UI::Analyze);click(mode);
+        assert(ui.page==Transfer&&b.op==(mode==UI::DiskUsage?25:26)&&b.a=="home");
+        ui.progress();assert(ui.overlay==UI::Overlay::Report);
+        click(UI::CloseMenu);
+    }
+    click(UI::AddressBar);
+    ui.wipe();ui.append("/etc");click(Unlock);
+    assert(ui.page==EditName&&ui.error);
+    ui.wipe();ui.append("home/Docs/");click(Unlock);
+    assert(ui.page==Manager&&ui.folder=="home/Docs");
+    click(FileParent);
+    click(UI::DualPane);click(UI::OtherPane);click(FileUsb);click(UI::OtherPane);
+    assert(ui.viewMode==3&&ui.otherPath=="usb"&&ui.folder=="home");
+    click(UI::SelectFiles);click(EntryFirst);click(EntryFirst+1);
+    assert(ui.marked.size()==2);
+    ui.draw();
+    for(auto btn:ui.buttons)if(btn.id==EntryFirst+1){
+        auto zone=ui.dropZone;
+        int x=zone.x+zone.w/2,y=zone.y+zone.h/2;
+        ui.tap(btn.x+btn.w/2,btn.y+btn.h/2,true,true);
+        ui.fileMotion(x,y);
+        assert(ui.dragging);
+        ui.tap(x,y,false,true);break;
+    }
+    assert(ui.page==FileConfirm&&ui.taskCount==2&&ui.jobPath=="usb");
+    click(FileApply);assert(ui.page==Transfer&&ui.fileQueue&&b.op==30&&b.a=="home/Docs\nhome/Not.txt");
+    click(UI::QueuePause);assert(b.op==23&&ui.paused);
+    click(UI::QueueBackground);assert(ui.page==Manager&&ui.jobRunning());
+    click(EntryFirst+1);assert(b.op==16&&ui.operation==30);click(UI::CloseMenu);
+    click(UI::QueuePause);assert(b.op==24&&!ui.paused);
+    click(UI::QueueOpen);assert(ui.page==Transfer);
+    ui.progress();assert(!ui.fileQueue&&ui.page==Notice);click(Back);
+    click(FileHome);click(UI::ViewList);
     click(EntryFirst + 1);
     assert(ui.page==Manager&&ui.overlay==UI::Overlay::Preview&&ui.previewData.starts_with("first"));
     click(UI::CloseMenu);
@@ -404,6 +484,45 @@ int main() {
         assert(ui.page == Home && !b.auth);
     }
     // An unconfirmed plan cannot write. Footer reads and display changes
+    {
+        int fds[2];
+        assert(socketpair(AF_UNIX,SOCK_STREAM,0,fds)==0);
+        b.fd=fds[0];
+        click(ChrootPage);
+        click(RamStart,false);
+        assert(ui.page==Chroot);
+        click(RamStart);
+        assert(ui.page==Auth);
+        ui.append("demo");
+        click(Unlock);
+        assert(ui.page==Terminal&&b.op==Shell&&ui.terminalFd==fds[0]);
+        ui.output("\033[3");
+        ui.output("2mçalış\033[0m\n\033[38;2;11;22;33mörnek\033[0m");
+        assert(ui.lines[0]=="çalış"&&ui.termInks[0].front()==0x8edb9f);
+        assert(ui.termInks[1][0]==0x0b1621);
+        ui.draw();
+        int x=ui.termArea.x,y=ui.termArea.y;
+        ui.tap(x,y,true,true);ui.tap(x+3*ui.termWidth,y,false,true);
+        click(UI::TermCopy);
+        assert(ui.termClip=="çal");
+        click(UI::TermPaste);
+        char bytes[16];
+        int n=read(fds[1],bytes,sizeof(bytes));
+        assert(n==4&&string_view(bytes,n)=="çal");
+        ui.output("\n\033]52;c;discard\007");
+        assert(ui.lines.back().empty());
+        ui.output("\033[2J\033[H");
+        assert(ui.lines.size()==1&&ui.termClip.empty());
+        for(int i=0;i<400;++i)ui.output("on\n");
+        assert(ui.lines.size()<=256&&ui.termInks.size()==ui.lines.size());
+        click(UI::TermOlder);
+        assert(ui.termScroll>0);
+        click(UI::TermNewer);
+        click(Back);
+        assert(ui.termClip.empty()&&ui.lines.size()==1&&ui.terminalFd<0);
+        close(fds[0]);close(fds[1]);
+        b.fd=-1;
+    }
     // do not count as touch confirmation.
     click(ToolFirst + 6);
     click(OpenPlanner);
@@ -854,6 +973,41 @@ int main() {
                     sent(41, "|fake entry key");
                     reply("abc 123\n");
                     click(UI::VDone);
+                    // Partial selections use independent heads. Legacy all-files frames stay unchanged.
+                    click(UI::VUsb);click(UI::VRoot+1);
+                    click(UI::VEstimate);sent(57,"@13:");
+                    reply("source_bytes=100 full_with_reserve_estimate=150 usb_free=200");
+                    assert(ui.vaultView==UI::VEstimateView&&ui.vaultRows[0]=="100 B");
+                    click(UI::VDone);click(UI::VFull);
+                    ui.append("example secret");click(Unlock);
+                    sent(41,"@13|example secret");reply("abc 123\n");click(UI::VDone);
+                    auto history=[&]{
+                        click(UI::VUsb);click(UI::VRoot+1);click(UI::VGenerations);sent(59,"@13:");
+                        reply("bfe2d94d-9729-4a41-b1c4-3c55eabbc8f7\n0448d56c-0a4c-4b7f-9eaa-0ee503860f3e");
+                        click(UI::VRow);
+                        assert(ui.vaultId=="0448d56c-0a4c-4b7f-9eaa-0ee503860f3e");
+                    };
+                    history();click(UI::VVerify);sent(53,"@13:"+ui.vaultId);reply("verified");click(UI::VDone);
+                    history();click(UI::VDifference);click(UI::VRow+1);
+                    ui.append("example secret");click(Unlock);
+                    sent(54,"@13:"+ui.vaultId+"|bfe2d94d-9729-4a41-b1c4-3c55eabbc8f7|example secret");
+                    reply("Regular home files\nchanged\t10\tfile\n");
+                    assert(ui.vaultView==UI::VDiff&&ui.vaultRows.size()==1);
+                    ui.vaultClear();
+                    history();click(UI::VBrowse);
+                    ui.append("example secret");click(Unlock);
+                    sent(55,"@13:"+ui.vaultId+"|example secret");
+                    reply("Regular home files\nfile\t10\tDocuments/test\n");click(UI::VRow);
+                    assert(ui.vaultPathInput);
+                    ui.wipe();ui.append("home/../bad");click(Unlock);assert(ui.error&&ui.vaultPathInput);
+                    ui.wipe();ui.append("home/test");click(Unlock);assert(ui.vaultView==UI::VConfirm);
+                    click(UI::VApply,false);assert(ui.page==Network&&!ui.netBusy);
+                    click(UI::VApply);ui.append("example secret");click(Unlock);
+                    sent(56,"@13:"+ui.vaultId+"|Documents/test|home/test|example secret");
+                    reply("Restored home/test SHA256 abc");click(UI::VDone);
+                    click(UI::VUsb);click(UI::VRoot+1);click(UI::VResume);
+                    ui.append("example secret");click(Unlock);
+                    sent(58,"@13|example secret");reply("abc 123\n");click(UI::VDone);
                 }
 
         close(fds[0]);
@@ -862,6 +1016,49 @@ int main() {
         ui.touchPress = false;
         ui.tr = true;
         ui.scale = 10;
+        p.rotate(0);
+    }
+    {
+        UI lab(p,nullptr);
+        lab.tr=true;
+        lab.go(Monitor);
+        UI::Counters s{};
+        auto t=Clock::now();
+        s[0]=8192;s[1]=2048;s[9]=4096;s[12]=100;s[13]=20;
+        lab.pushSample(s,t);
+        assert(lab.cpuBusy[0]==-1 && lab.samples.back()[0]==75);
+        s[12]+=200;s[13]+=80;s[9]+=1024;
+        lab.pushSample(s,t+seconds(2));
+        assert(lab.cpuBusy[0]==40 && lab.readRate==512);
+        lab.press(3123);assert(lab.pauseMonitor);
+        lab.go(PartitionMap);
+        lab.drives={"/dev/sdz"};
+        assert(lab.parseDrive("268435456 512 1 7\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data\n"));
+        lab.press(3136);assert(lab.plannedMiB==62);
+        lab.press(3135);assert(lab.extent==1);
+        lab.press(3146);assert(lab.diskPending.empty());
+        lab.diskPending="delete /dev/sdz 1";lab.diskMessage="Test";
+        lab.press(3141);assert(!lab.diskPending.empty());
+        lab.press(Back);assert(lab.diskPending.empty());
+        int count=0;
+        for(int rotation=0;rotation<4;rotation++)for(int zoom=6;zoom<=12;zoom++){
+            p.rotate(rotation);lab.scale=zoom;
+            auto check=[&]{
+                lab.draw();
+                for(auto &k:lab.buttons)assert(k.x>=0&&k.y>=0&&k.w>0&&k.h>0&&
+                    k.x+k.w<=lab.W&&k.y+k.h<=lab.H);
+                ++count;
+            };
+            lab.go(PartitionMap);lab.drives={"/dev/sdz"};
+            assert(lab.parseDrive("268435456 512 1 7\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data\n"));check();
+            lab.go(Monitor);for(int i=0;i<3;i++){lab.press(3120+i);check();}
+            lab.go(Network);lab.netTab=5;
+            for(int i=0;i<3;i++){lab.checkGroup=i;check();}
+            lab.go(Terminal);lab.request=Shell;check();
+            assert(lab.keyboardVisible());lab.press(3100);check();assert(!lab.keyboardVisible());
+            lab.go(Auth);assert(lab.keyboardVisible());check();
+        }
+        printf("PASS %d monitor, partition, repair and keyboard views\n",count);
         p.rotate(0);
     }
     ui.netExample();

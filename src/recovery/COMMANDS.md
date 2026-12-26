@@ -1,4 +1,4 @@
-# Recovery 3.8.0 command guide
+# Recovery 3.9.0 command guide
 
 Authorize the serial connection on the tablet or sign in over SSH with
 your installed Fedora account. Run `ukerec help`, `ukerec help partition`
@@ -166,3 +166,25 @@ Use `ukerec wifi reconnect INDEX` with a saved entry from `ukerec wifi list`.
 For a network reset, close SSH, keep the authorized serial session and use
 `ukerec network reset CONFIRM`. The reset cycles networking and preserves
 saved profiles. Check the result with `ukerec wait network`.
+
+## Wireless transfers from the Linux PC
+
+Open Connections and allow SSH for the installed Fedora account. Tap the
+connection card to reveal the SFTP example. The guest account has no SFTP.
+Use the following PC companion commands without a serial connection.
+
+```sh
+ukerec lan help
+ukerec lan sftp user@192.168.1.25
+ukerec lan pull user@192.168.1.25 Downloads/file.zip .
+ukerec lan push user@192.168.1.25 ./file.zip Downloads
+ukerec lan mount smb://nas/Shared
+ukerec lan unmount smb://nas/Shared
+```
+
+Compare the SSH fingerprint with the tablet before admitting a new host.
+Use reget or reput in SFTP to resume a known partial file. Pull and push
+use rsync, require a known host, retain partial data and skip existing
+files. Relative remote paths refer to the account's home. Mount and
+unmount use the PC's installed GIO backends for SMB, DAV over TLS and NFS.
+Passwords are entered into the system client. No web control is provided.

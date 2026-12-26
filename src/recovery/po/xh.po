@@ -1,0 +1,102 @@
+# Uke Recovery, xh. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: xh\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Yongeza"
+
+msgid "Back"
+msgstr "Umva"
+
+msgid "Backup"
+msgstr "Ugcino"
+
+msgid "Close"
+msgstr "Vala"
+
+msgid "Connections"
+msgstr "Uqhagamshelo"
+
+msgid "Continue"
+msgstr "Qhubekeka"
+
+msgid "Copy"
+msgstr "Khuphela"
+
+msgid "Delete"
+msgstr "Cima"
+
+msgid "Details"
+msgstr "Iinkcukacha"
+
+msgid "Device"
+msgstr "Icebo"
+
+msgid "Diagnostics"
+msgstr "Uxilongo"
+
+msgid "Edit"
+msgstr "Hlela"
+
+msgid "Files"
+msgstr "Iifayile"
+
+msgid "Help"
+msgstr "Uncedo"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "isixhosa"
+
+msgid "Move"
+msgstr "Shukuma"
+
+msgid "Open"
+msgstr "Vula"
+
+msgid "Owner"
+msgstr "Umniniyo"
+
+msgid "Paste"
+msgstr "Cola"
+
+msgid "Permissions"
+msgstr "Iimvume"
+
+msgid "Properties"
+msgstr "Izinto zobunini"
+
+msgid "Refresh"
+msgstr "Hlaziya"
+
+msgid "Rename"
+msgstr "Yinike igama kwakhona"
+
+msgid "Repair"
+msgstr "Lungisa"
+
+msgid "Reset"
+msgstr "Cwangcisa kwakhona"
+
+msgid "Save"
+msgstr "Gcina"
+
+msgid "Settings"
+msgstr "Izicwangciso"
+
+msgid "Size"
+msgstr "Ubungakanani"
+
+msgid "Sorting"
+msgstr "Ubeko kakuhle"
+
+msgid "System and disk"
+msgstr "Inkqubo nediski"
+
+msgid "System health"
+msgstr "Imeko yenkqubo"
+
+msgid "Unknown"
+msgstr "Engaziwayo"

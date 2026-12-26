@@ -1,0 +1,216 @@
+# Uke Recovery, nds. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: nds\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Akschonen"
+
+msgid "Add"
+msgstr "Tofögen"
+
+msgid "Advanced"
+msgstr "Verwiedert"
+
+msgid "Authentication"
+msgstr "Identiteetprööv"
+
+msgid "Back"
+msgstr "Torüch"
+
+msgid "Backup"
+msgstr "Sekerheitkopie"
+
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Cancel"
+msgstr "Afbreken"
+
+msgid "Close"
+msgstr "Tomaken"
+
+msgid "Connect"
+msgstr "Tokoppeln"
+
+msgid "Connected"
+msgstr "Tokoppelt"
+
+msgid "Connections"
+msgstr "Verbinnen"
+
+msgid "Continue"
+msgstr "Wiedermaken"
+
+msgid "Copy"
+msgstr "Koperen"
+
+msgid "Create"
+msgstr "Opstellen"
+
+msgid "Delete"
+msgstr "Wegdoon"
+
+msgid "Details"
+msgstr "Enkelheiten"
+
+msgid "Device"
+msgstr "Reedschap"
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Disabled"
+msgstr "Utmaakt"
+
+msgid "Disconnect"
+msgstr "Afkoppeln"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Encryption"
+msgstr "Verslöteln"
+
+msgid "Extract"
+msgstr "Utpacken"
+
+msgid "File system"
+msgstr "Dateisysteem"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Help"
+msgstr "Hülp"
+
+msgid "Home folder"
+msgstr "Tohuusorner"
+
+msgid "Information"
+msgstr "Informatschonen"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Spraak"
+
+msgid "Language name"
+msgstr "Plattdüütsch"
+
+msgid "Lock"
+msgstr "Afsluten"
+
+msgid "Mount"
+msgstr "Inhangen"
+
+msgid "Mouse"
+msgstr "Muus"
+
+msgid "Move"
+msgstr "Verschuven"
+
+msgid "Network"
+msgstr "Nettwark"
+
+msgid "New folder"
+msgstr "Nieg Orner"
+
+msgid "Next"
+msgstr "Nakamen"
+
+msgid "Off"
+msgstr "Ut"
+
+msgid "Offline"
+msgstr "Afkoppelt"
+
+msgid "Open"
+msgstr "Opmaken"
+
+msgid "Owner"
+msgstr "Eegner"
+
+msgid "Password"
+msgstr "Passwoort"
+
+msgid "Paste"
+msgstr "Infögen"
+
+msgid "Permissions"
+msgstr "Verlöven"
+
+msgid "Preview"
+msgstr "Ankieken"
+
+msgid "Previous"
+msgstr "Verleden"
+
+msgid "Privacy"
+msgstr "Privaatrebeet"
+
+msgid "Properties"
+msgstr "Egenschappen"
+
+msgid "Refresh"
+msgstr "Opfrischen"
+
+msgid "Remove"
+msgstr "Wegmaken"
+
+msgid "Rename"
+msgstr "Ümnömen"
+
+msgid "Repair"
+msgstr "Repareren"
+
+msgid "Reset"
+msgstr "Torüchsetten"
+
+msgid "Restart"
+msgstr "Nieg opropen"
+
+msgid "Restore"
+msgstr "Wedderherstellen"
+
+msgid "Save"
+msgstr "Sekern"
+
+msgid "Search"
+msgstr "Söken"
+
+msgid "Select"
+msgstr "Utsöken"
+
+msgid "Settings"
+msgstr "Instellen"
+
+msgid "Size"
+msgstr "Grött"
+
+msgid "Sorting"
+msgstr "Sorteren"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Anhollen"
+
+msgid "System and disk"
+msgstr "Systeem un Plaat"
+
+msgid "System health"
+msgstr "Systeemtostand"
+
+msgid "Terminal"
+msgstr "Konsool"
+
+msgid "Unknown"
+msgstr "Nich begäng"
+
+msgid "Unlock"
+msgstr "Opsluten"
+
+msgid "Warning"
+msgstr "Wohrschoen"

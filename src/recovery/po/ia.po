@@ -1,0 +1,267 @@
+# Uke Recovery, ia. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ia\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "A proposito"
+
+msgid "Actions"
+msgstr "Actiones"
+
+msgid "Add"
+msgstr "Adde"
+
+msgid "Advanced"
+msgstr "Avantiate"
+
+msgid "Archives"
+msgstr "Archivos"
+
+msgid "Authentication"
+msgstr "Authentication"
+
+msgid "Back"
+msgstr "Retro"
+
+msgid "Backup"
+msgstr "Retrocopia"
+
+msgid "Battery"
+msgstr "Batteria"
+
+msgid "Brightness"
+msgstr "Brillantia"
+
+msgid "Cancel"
+msgstr "Cancella"
+
+msgid "Close"
+msgstr "Claude"
+
+msgid "Confirm"
+msgstr "Confirma"
+
+msgid "Connect"
+msgstr "Connecte"
+
+msgid "Connected"
+msgstr "Connectite"
+
+msgid "Connections"
+msgstr "Connexiones"
+
+msgid "Continue"
+msgstr "Continua"
+
+msgid "Copy"
+msgstr "Copia"
+
+msgid "Create"
+msgstr "Crea"
+
+msgid "Delete"
+msgstr "Dele"
+
+msgid "Details"
+msgstr "Detalios"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Diagnostics"
+msgstr "Diagnostica"
+
+msgid "Disabled"
+msgstr "Dishabilitate"
+
+msgid "Disconnect"
+msgstr "Disconnecte"
+
+msgid "Disk"
+msgstr "Disco"
+
+msgid "Done"
+msgstr "Facite"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Enabled"
+msgstr "Habilitate"
+
+msgid "Encryption"
+msgstr "Cryptation"
+
+msgid "Extract"
+msgstr "Extrahe"
+
+msgid "File system"
+msgstr "Systema de file"
+
+msgid "Files"
+msgstr "Files"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Help"
+msgstr "Adjuta"
+
+msgid "Hide"
+msgstr "Cela"
+
+msgid "History"
+msgstr "Chronologia o historia"
+
+msgid "Home folder"
+msgstr "Dossier Domo"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Linguage"
+
+msgid "Language name"
+msgstr "Interlingua"
+
+msgid "Lock"
+msgstr "Bloca"
+
+msgid "Mount"
+msgstr "Monta"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "Move"
+msgstr "Move"
+
+msgid "Network"
+msgstr "Rete"
+
+msgid "New folder"
+msgstr "Nove dossier"
+
+msgid "Next"
+msgstr "Proxime"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "De-Activate (Off)"
+
+msgid "Offline"
+msgstr "Foras de linea"
+
+msgid "On"
+msgstr "Activate (On)"
+
+msgid "Open"
+msgstr "Aperi"
+
+msgid "Owner"
+msgstr "Proprietario"
+
+msgid "Password"
+msgstr "Contrasigno"
+
+msgid "Paste"
+msgstr "Colla"
+
+msgid "Permissions"
+msgstr "Permissiones"
+
+msgid "Preview"
+msgstr "Vista preliminar"
+
+msgid "Previous"
+msgstr "Previe"
+
+msgid "Privacy"
+msgstr "confidentialitate"
+
+msgid "Properties"
+msgstr "Proprietates"
+
+msgid "Refresh"
+msgstr "Refresca"
+
+msgid "Remove"
+msgstr "Remove"
+
+msgid "Rename"
+msgstr "Renomina"
+
+msgid "Repair"
+msgstr "Reparation"
+
+msgid "Reset"
+msgstr "Reinitialisa"
+
+msgid "Restart"
+msgstr "Re-Initia"
+
+msgid "Restore"
+msgstr "Restabili"
+
+msgid "Save"
+msgstr "Salveguarda"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Select"
+msgstr "Selige"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Settings"
+msgstr "Preferentias"
+
+msgid "Show"
+msgstr "Monstra"
+
+msgid "Size"
+msgstr "Dimension"
+
+msgid "Sorting"
+msgstr "Ordinar"
+
+msgid "Start"
+msgstr "Initia"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "System and disk"
+msgstr "Systema e disco"
+
+msgid "System health"
+msgstr "Stato del systema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Incognite"
+
+msgid "Unlock"
+msgstr "Disbloca"
+
+msgid "Unmount"
+msgstr "Dismonta"
+
+msgid "Update"
+msgstr "Actualisa"
+
+msgid "Warning"
+msgstr "Aviso"

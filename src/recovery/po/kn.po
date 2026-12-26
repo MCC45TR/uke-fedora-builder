@@ -1,0 +1,45 @@
+# Uke Recovery, kn. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: kn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "ಹಿಂದಕ್ಕೆ"
+
+msgid "Backup"
+msgstr "ಬ್ಯಾಕಪ್"
+
+msgid "Cancel"
+msgstr "ರದ್ದು ಮಾಡು"
+
+msgid "Connections"
+msgstr "ಸಂಪರ್ಕಗಳು"
+
+msgid "Diagnostics"
+msgstr "ದೋಷ ಪತ್ತೆ"
+
+msgid "Files"
+msgstr "ಕಡತಗಳು"
+
+msgid "Language name"
+msgstr "ಕನ್ನಡ"
+
+msgid "Lock"
+msgstr "ಲಾಕ್ ಮಾಡು"
+
+msgid "Repair"
+msgstr "ದುರಸ್ತಿ"
+
+msgid "Restart"
+msgstr "ಪುನರಾರಂಭಿಸು"
+
+msgid "Settings"
+msgstr "ಸಂಯೋಜನೆಗಳು"
+
+msgid "System and disk"
+msgstr "ವ್ಯವಸ್ಥೆ ಮತ್ತು ಡಿಸ್ಕ್"
+
+msgid "System health"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಸ್ಥಿತಿ"
+
+msgid "Terminal"
+msgstr "ಟರ್ಮಿನಲ್"

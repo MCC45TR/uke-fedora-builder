@@ -1,0 +1,264 @@
+# Uke Recovery, eo. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: eo\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Pri"
+
+msgid "Actions"
+msgstr "Agoj"
+
+msgid "Add"
+msgstr "Aldoni"
+
+msgid "Advanced"
+msgstr "Altnivela"
+
+msgid "Archives"
+msgstr "Arkivoj"
+
+msgid "Authentication"
+msgstr "Aŭtentikigo"
+
+msgid "Back"
+msgstr "Reen"
+
+msgid "Backup"
+msgstr "Sekurkopio"
+
+msgid "Battery"
+msgstr "Baterio"
+
+msgid "Brightness"
+msgstr "Brileco"
+
+msgid "Cancel"
+msgstr "Nuligi"
+
+msgid "Close"
+msgstr "Fermi"
+
+msgid "Connect"
+msgstr "Konekti"
+
+msgid "Connected"
+msgstr "Konektis"
+
+msgid "Connections"
+msgstr "Konektoj"
+
+msgid "Continue"
+msgstr "Daŭrigi"
+
+msgid "Copy"
+msgstr "Kopii"
+
+msgid "Create"
+msgstr "Krei"
+
+msgid "Delete"
+msgstr "Forigi"
+
+msgid "Details"
+msgstr "Detaloj"
+
+msgid "Device"
+msgstr "Aparato"
+
+msgid "Diagnostics"
+msgstr "Diagnozo"
+
+msgid "Disabled"
+msgstr "Malebligita"
+
+msgid "Disconnect"
+msgstr "Malkonekti"
+
+msgid "Disk"
+msgstr "Disko"
+
+msgid "Done"
+msgstr "Farita"
+
+msgid "Edit"
+msgstr "Redakti"
+
+msgid "Enabled"
+msgstr "Ebligita"
+
+msgid "Encryption"
+msgstr "Ĉifrado"
+
+msgid "Extract"
+msgstr "Ekstrakti"
+
+msgid "File system"
+msgstr "Dosiersistemo"
+
+msgid "Files"
+msgstr "Dosieroj"
+
+msgid "Folder"
+msgstr "Dosierujo"
+
+msgid "Help"
+msgstr "Helpo"
+
+msgid "Hide"
+msgstr "Kaŝi"
+
+msgid "History"
+msgstr "Historio"
+
+msgid "Home folder"
+msgstr "Hejma Dosierujo"
+
+msgid "Information"
+msgstr "Informoj"
+
+msgid "Kernel"
+msgstr "Kerno"
+
+msgid "Language"
+msgstr "Lingvo"
+
+msgid "Language name"
+msgstr "Esperanto"
+
+msgid "Lock"
+msgstr "Ŝlosi"
+
+msgid "Mount"
+msgstr "Munti"
+
+msgid "Mouse"
+msgstr "Muso"
+
+msgid "Move"
+msgstr "Movi"
+
+msgid "Network"
+msgstr "Reto"
+
+msgid "New folder"
+msgstr "Nova dosierujo"
+
+msgid "Next"
+msgstr "Sekva"
+
+msgid "OK"
+msgstr "Bone"
+
+msgid "Off"
+msgstr "Malŝaltita"
+
+msgid "Offline"
+msgstr "Senrete"
+
+msgid "On"
+msgstr "Ŝaltita"
+
+msgid "Open"
+msgstr "Malfermi"
+
+msgid "Owner"
+msgstr "Posedanto"
+
+msgid "Password"
+msgstr "Pasvorto"
+
+msgid "Paste"
+msgstr "Alglui"
+
+msgid "Permissions"
+msgstr "Permesoj"
+
+msgid "Preview"
+msgstr "Antaŭrigardo"
+
+msgid "Previous"
+msgstr "Antaŭa"
+
+msgid "Privacy"
+msgstr "Privateco"
+
+msgid "Properties"
+msgstr "Ecoj"
+
+msgid "Refresh"
+msgstr "Refreŝigi"
+
+msgid "Remove"
+msgstr "Forigi"
+
+msgid "Rename"
+msgstr "Renomi"
+
+msgid "Repair"
+msgstr "Riparo"
+
+msgid "Reset"
+msgstr "Restarigi"
+
+msgid "Restart"
+msgstr "Restartigi"
+
+msgid "Restore"
+msgstr "Restaŭri"
+
+msgid "Save"
+msgstr "Konservi"
+
+msgid "Search"
+msgstr "Serĉi"
+
+msgid "Select"
+msgstr "Elekti"
+
+msgid "Session"
+msgstr "Seanco"
+
+msgid "Settings"
+msgstr "Agordoj"
+
+msgid "Show"
+msgstr "Montri"
+
+msgid "Size"
+msgstr "Grandeco"
+
+msgid "Sorting"
+msgstr "Ordigo"
+
+msgid "Start"
+msgstr "Komenci"
+
+msgid "Status"
+msgstr "Statuso"
+
+msgid "Stop"
+msgstr "Halti"
+
+msgid "System and disk"
+msgstr "Sistemo kaj disko"
+
+msgid "System health"
+msgstr "Sistema stato"
+
+msgid "Terminal"
+msgstr "Terminalo"
+
+msgid "Unknown"
+msgstr "Nekonata"
+
+msgid "Unlock"
+msgstr "Malŝlosi"
+
+msgid "Unmount"
+msgstr "Malmunti"
+
+msgid "Update"
+msgstr "Ĝisdatigo"
+
+msgid "Warning"
+msgstr "Averto"

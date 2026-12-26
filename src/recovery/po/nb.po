@@ -1,0 +1,261 @@
+# Uke Recovery, nb. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: nb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Actions"
+msgstr "Handlinger"
+
+msgid "Add"
+msgstr "Legg til"
+
+msgid "Advanced"
+msgstr "Avansert"
+
+msgid "Archives"
+msgstr "Arkiver"
+
+msgid "Authentication"
+msgstr "Autentisering"
+
+msgid "Back"
+msgstr "Tilbake"
+
+msgid "Backup"
+msgstr "Sikkerhetskopi"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Brightness"
+msgstr "Lysstyrke"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Close"
+msgstr "Lukk"
+
+msgid "Confirm"
+msgstr "Bekreft"
+
+msgid "Connect"
+msgstr "Koble til"
+
+msgid "Connected"
+msgstr "Tilkoblet"
+
+msgid "Connections"
+msgstr "Tilkoblinger"
+
+msgid "Continue"
+msgstr "Fortsett"
+
+msgid "Copy"
+msgstr "Kopier"
+
+msgid "Create"
+msgstr "Opprett"
+
+msgid "Delete"
+msgstr "Slett"
+
+msgid "Details"
+msgstr "Detaljer"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Diagnostics"
+msgstr "Diagnostikk"
+
+msgid "Disabled"
+msgstr "Slått av"
+
+msgid "Disconnect"
+msgstr "Koble fra"
+
+msgid "Done"
+msgstr "Fullført"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "Enabled"
+msgstr "Slått på"
+
+msgid "Encryption"
+msgstr "Kryptering"
+
+msgid "Extract"
+msgstr "Pakk ut"
+
+msgid "File system"
+msgstr "Filsystem"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Folder"
+msgstr "Mappe"
+
+msgid "Help"
+msgstr "Hjelp"
+
+msgid "Hide"
+msgstr "Skjul"
+
+msgid "History"
+msgstr "Historikk"
+
+msgid "Home folder"
+msgstr "Hjemmemappe"
+
+msgid "Information"
+msgstr "Informasjon"
+
+msgid "Kernel"
+msgstr "Kjerne"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Language name"
+msgstr "Norsk (bokmål)"
+
+msgid "Lock"
+msgstr "Lås"
+
+msgid "Mount"
+msgstr "Monter"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "Move"
+msgstr "Flytt"
+
+msgid "Network"
+msgstr "Nettverk"
+
+msgid "New folder"
+msgstr "Ny mappe"
+
+msgid "Next"
+msgstr "Neste"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Offline"
+msgstr "Frakoblet"
+
+msgid "On"
+msgstr "På"
+
+msgid "Open"
+msgstr "Åpne"
+
+msgid "Owner"
+msgstr "Eier"
+
+msgid "Password"
+msgstr "Passord"
+
+msgid "Paste"
+msgstr "Lim inn"
+
+msgid "Permissions"
+msgstr "Rettigheter"
+
+msgid "Preview"
+msgstr "Forhåndsvisning"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Privacy"
+msgstr "Personvern"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Refresh"
+msgstr "Oppdater"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Rename"
+msgstr "Endre navn"
+
+msgid "Repair"
+msgstr "Reparasjon"
+
+msgid "Reset"
+msgstr "Tilbakestill"
+
+msgid "Restart"
+msgstr "Start på nytt"
+
+msgid "Restore"
+msgstr "Gjenopprett"
+
+msgid "Save"
+msgstr "Lagre"
+
+msgid "Search"
+msgstr "Søk"
+
+msgid "Select"
+msgstr "Velg"
+
+msgid "Session"
+msgstr "Økt"
+
+msgid "Settings"
+msgstr "Innstillinger"
+
+msgid "Show"
+msgstr "Vis"
+
+msgid "Size"
+msgstr "Størrelse"
+
+msgid "Sorting"
+msgstr "Sortering"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Stopp"
+
+msgid "System and disk"
+msgstr "System og disk"
+
+msgid "System health"
+msgstr "Systemtilstand"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Ukjent"
+
+msgid "Unlock"
+msgstr "Lås opp"
+
+msgid "Unmount"
+msgstr "Avmonter"
+
+msgid "Warning"
+msgstr "Advarsel"

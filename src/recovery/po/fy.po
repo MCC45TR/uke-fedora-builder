@@ -1,0 +1,144 @@
+# Uke Recovery, fy. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: fy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Add"
+msgstr "Taheakje"
+
+msgid "Advanced"
+msgstr "Avansearre"
+
+msgid "Back"
+msgstr "Werom"
+
+msgid "Backup"
+msgstr "Reservekopy"
+
+msgid "Close"
+msgstr "Slúte"
+
+msgid "Connections"
+msgstr "Ferbiningen"
+
+msgid "Continue"
+msgstr "Trochgean"
+
+msgid "Copy"
+msgstr "Kopiearje"
+
+msgid "Delete"
+msgstr "Wiskje"
+
+msgid "Details"
+msgstr "Details"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Diagnostics"
+msgstr "Diagnostyk"
+
+msgid "Disabled"
+msgstr "Utskeakele"
+
+msgid "Edit"
+msgstr "Bewurkje"
+
+msgid "File system"
+msgstr "Triemsysteem"
+
+msgid "Files"
+msgstr "Bestannen"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Home folder"
+msgstr "Thúsmap"
+
+msgid "Information"
+msgstr "Ynformaasje"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language name"
+msgstr "Frysk"
+
+msgid "Move"
+msgstr "Ferpleatse"
+
+msgid "Off"
+msgstr "Ut"
+
+msgid "Open"
+msgstr "Iepenje"
+
+msgid "Owner"
+msgstr "Eigner"
+
+msgid "Paste"
+msgstr "Plakke"
+
+msgid "Permissions"
+msgstr "Tagongsrjochten"
+
+msgid "Preview"
+msgstr "Foarbyld"
+
+msgid "Properties"
+msgstr "Eigenskippen"
+
+msgid "Refresh"
+msgstr "Ferfarskje"
+
+msgid "Remove"
+msgstr "Fuortsmite"
+
+msgid "Rename"
+msgstr "Omneame"
+
+msgid "Repair"
+msgstr "Reparearje"
+
+msgid "Reset"
+msgstr "Op 'e nij"
+
+msgid "Restart"
+msgstr "Op'e nij starte"
+
+msgid "Save"
+msgstr "Bewarje"
+
+msgid "Search"
+msgstr "Sykje"
+
+msgid "Select"
+msgstr "Selektearje"
+
+msgid "Settings"
+msgstr "Ynstellings"
+
+msgid "Size"
+msgstr "Grutte"
+
+msgid "Sorting"
+msgstr "Sortearje"
+
+msgid "Stop"
+msgstr "Stopje"
+
+msgid "System and disk"
+msgstr "Systeem en skiif"
+
+msgid "System health"
+msgstr "Systeemstatus"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Unbekend"
+
+msgid "Warning"
+msgstr "Warskôging"

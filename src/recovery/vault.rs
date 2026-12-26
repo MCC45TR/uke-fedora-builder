@@ -188,14 +188,50 @@ fn remote(host: &str) -> io::Result<()> {
             }),
     )
 }
+// Empty selector retains the existing all-files chain. Partial USB backups
+// get separate local heads and incremental inventories per set of roots.
+fn scope_mask(scope: &str) -> io::Result<u8> {
+    if scope.is_empty() {
+        return Ok(15);
+    }
+    let n = scope
+        .strip_prefix('@')
+        .and_then(|s| s.parse::<u8>().ok())
+        .ok_or_else(invalid)?;
+    ensure((1..15).contains(&n) && scope == format!("@{n}"))?;
+    Ok(n)
+}
+fn backup_roots(home: &str, mask: u8, has_opt: bool) -> io::Result<Vec<&str>> {
+    ensure((1..=15).contains(&mask))?;
+    let mut roots = Vec::new();
+    if mask & 2 != 0 {
+        roots.push("etc")
+    }
+    if mask & 4 != 0 {
+        roots.push("usr")
+    }
+    if mask & 8 != 0 {
+        roots.push("var/lib")
+    }
+    if mask & 1 != 0 {
+        roots.push(home)
+    }
+    if mask & 4 != 0 && has_opt {
+        roots.push("opt")
+    }
+    Ok(roots)
+}
+fn validate_key(key: &str) -> io::Result<()> {
+    ensure(key.chars().count() >= 12 && key.len() <= 256 && !key.chars().any(char::is_control))
+}
 fn spec(op: u8, arg: &str) -> io::Result<(&str, &str)> {
     let (host, key) = arg.split_once('|').ok_or_else(invalid)?;
     if matches!(op, 43 | 44) {
         remote(host)?;
     } else {
-        ensure(host.is_empty())?;
+        scope_mask(host)?;
     }
-    ensure(key.chars().count() >= 12 && key.len() <= 256 && !key.chars().any(char::is_control))?;
+    validate_key(key)?;
     Ok((host, key))
 }
 fn ssh(
@@ -436,7 +472,12 @@ fn digest(path: &Path) -> io::Result<String> {
     Ok(hash_line(&out(tool("sha256sum").stdin(f))?)?.to_owned())
 }
 fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
-    let (host, key) = spec(op, arg)?;
+    let (selector, key) = spec(op, arg)?;
+    let (host, mask) = if matches!(op, 43 | 44) {
+        (selector, 15)
+    } else {
+        ("", scope_mask(selector)?)
+    };
     crate::maintenance::resources()?;
     let state = store("vault")?;
     let dest = if host.is_empty() { usb()? } else { &state };
@@ -459,7 +500,7 @@ fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
         kb.saturating_mul(1024).saturating_sub(RESERVE)
     };
     let id = uuid()?;
-    let head = state.join(format!("{user}~{host}.head"));
+    let head = state.join(format!("{user}~{selector}.head"));
     let inv = state.join(format!("{id}.snar"));
     let tmp = state.join(format!(".{id}.tmp"));
     create(&tmp)?;
@@ -499,10 +540,7 @@ fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
         fs::copy(state.join(format!("{base}.snar")), &staged.0)?;
     }
     let home = format!("home/{user}");
-    let mut roots = vec!["etc", "usr", "var/lib", &home];
-    if Path::new("/opt").try_exists()? {
-        roots.push("opt");
-    }
+    let roots = backup_roots(&home, mask, Path::new("/opt").try_exists()?)?;
     for root in &roots {
         let path = Path::new("/").join(root);
         ensure(path.canonicalize()? == path && path.is_dir())?;
@@ -936,6 +974,31 @@ mod tests {
         assert!(manifest(&format!("../{base} {a}")).is_err());
         assert!(manifest(&format!("{base} {a} extra")).is_err());
         assert!(manifest(&format!("{base} invalid")).is_err());
+    }
+    #[test]
+    fn scoped_usb_backups_are_canonical_and_separate() {
+        for bad in ["@0", "@15", "@01", "@+1", "@-1", "@../../a", "host", "@1:"] {
+            assert!(scope_mask(bad).is_err());
+        }
+        assert_eq!(scope_mask("").unwrap(), 15);
+        assert!(spec(41, "@1|secret secret").is_ok());
+        assert!(spec(43, "@1|secret secret").is_err());
+        assert_eq!(
+            backup_roots("home/test", 1, true).unwrap(),
+            vec!["home/test"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 4, true).unwrap(),
+            vec!["usr", "opt"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 10, false).unwrap(),
+            vec!["etc", "var/lib"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 15, true).unwrap(),
+            vec!["etc", "usr", "var/lib", "home/test", "opt"]
+        );
     }
     #[test]
     fn destinations_and_secrets() {

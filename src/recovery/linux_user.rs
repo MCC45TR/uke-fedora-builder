@@ -6,7 +6,30 @@ use std::{
     os::unix::{fs::MetadataExt, process::CommandExt},
     process::Command,
 };
-const UTILS:&str="grep awk sed less more jq xargs split shuf comm diff find ls du df tree realpath readlink chmod chown ln truncate mktemp file stat sync lsblk blkid findmnt fdisk parted blockdev fsck dumpe2fs tune2fs btrfs cryptsetup mount umount top htop ps pstree pgrep pidof lsof fuser watch timeout time nice renice uptime free vmstat iostat mpstat pidstat dmesg lsmod modinfo lscpu lsusb lspci lsinput evtest sensors rfkill udevadm ping ip ss netstat traceroute nslookup dig hostname curl wget scp sftp rsync tar gzip gunzip zstd unzstd xz unxz zip unzip sha256sum sha512sum b2sum hexdump nano man apropos";
+const UTILS: &str = "\
+7z 7zz adb age apropos awk b2sum badblocks blkid blockdev btrfs chgrp
+chmod chown column comm cpio cryptsetup curl cut ddrescue debugfs df diff
+dig dmesg du dumpe2fs evtest fastboot fd fdisk file find findmnt fmt
+fold free fsck fuser getfacl grep gunzip gzip hexdump hostname htop hwinfo
+img2simg iostat iotop iotop-c ip journalctl jq less ln locate losetup lpdump
+ls lsattr lsblk lscpu lshw lsinput lsmod lsof lspci lsusb lz4 man
+micro mkfs mktemp modinfo more mount mpstat nano netstat nice nmcli nslookup
+openssl parted paste pgrep photorec pidof pidstat ping ps pstree readlink realpath
+rename renice resize2fs rev rfkill rg rsync scp screen sed sensors setfacl
+sfdisk sftp sgdisk sha256sum sha512sum shred shuf simg2img sort split ss ssh
+sshfs stat strings sync systemctl tar testdisk time timeout tmux top tr
+traceroute tree truncate tune2fs udevadm umount uname uniq unrar unxz unzip unzstd
+uptime vim vmstat watch wget whereis which wipefs xargs xfs_repair xz zip
+zstd";
+// Do not launch script wrappers (in particular Python iotop or which).
+fn native(path: &str) -> bool {
+    use std::io::Read;
+    let mut magic = [0; 4];
+    std::fs::File::open(path)
+        .and_then(|mut f| f.read_exact(&mut magic))
+        .is_ok()
+        && magic == *b"\x7fELF"
+}
 fn locate(tool: &str) -> Option<String> {
     if !UTILS.split_whitespace().any(|n| n == tool) {
         return None;
@@ -16,7 +39,11 @@ fn locate(tool: &str) -> Option<String> {
         .map(|bin| format!("/usr/{bin}/{tool}"))
         .find(|p| {
             std::fs::metadata(p).is_ok_and(|m| {
-                m.is_file() && m.uid() == 0 && m.mode() & 0o6022 == 0 && m.mode() & 0o111 != 0
+                m.is_file()
+                    && m.uid() == 0
+                    && m.mode() & 0o6022 == 0
+                    && m.mode() & 0o111 != 0
+                    && native(p)
             })
         })
 }

@@ -1,0 +1,57 @@
+# Uke Recovery, sa. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "पृष्ठभागः"
+
+msgid "Backup"
+msgstr "प्रतिलिपिः"
+
+msgid "Cancel"
+msgstr "निरसयतु"
+
+msgid "Connections"
+msgstr "संयोगाः"
+
+msgid "Diagnostics"
+msgstr "निदानम्"
+
+msgid "Done"
+msgstr "कृतम्‌"
+
+msgid "Files"
+msgstr "सञ्चिकाः"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Language name"
+msgstr "संस्कृतम्"
+
+msgid "Lock"
+msgstr "ताल"
+
+msgid "Password"
+msgstr "समाभाष्"
+
+msgid "Repair"
+msgstr "संस्कारः"
+
+msgid "Restart"
+msgstr "पुनः आरभत"
+
+msgid "Settings"
+msgstr "सेटिंग्स्"
+
+msgid "System and disk"
+msgstr "प्रणाली च चक्रम्"
+
+msgid "System health"
+msgstr "प्रणाल्याः स्थितिः"
+
+msgid "Terminal"
+msgstr "टर्मिनल्"
+
+msgid "Unlock"
+msgstr "अनलॉक"

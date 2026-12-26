@@ -59,6 +59,9 @@ fn thumbnail(bytes: &[u8]) -> io::Result<String> {
     {
         return Err(error(74));
     }
+    Ok(rgba(w, h, &pixels))
+}
+pub(super) fn rgba(w: usize, h: usize, pixels: &[u8]) -> String {
     let scale = w.max(h).max(192);
     let (tw, th) = ((w * 192 / scale).max(1), (h * 192 / scale).max(1));
     let mut result = format!("RGB\t{tw}\t{th}\n");
@@ -73,9 +76,9 @@ fn thumbnail(bytes: &[u8]) -> io::Result<String> {
             }
         }
     }
-    Ok(result)
+    result
 }
-fn sample(bytes: &[u8], size: u64) -> String {
+pub(super) fn sample(bytes: &[u8], size: u64) -> String {
     let mut sample = std::str::from_utf8(bytes);
     if let Err(err) = sample {
         if err.error_len().is_none() && size > bytes.len() as u64 {
@@ -132,14 +135,157 @@ pub(super) fn show(m: &Manager, src: &str, dst: &str) -> io::Result<String> {
     let (mut f, stamp) = m.source_file(src)?;
     let mut bytes = vec![0; stamp.size.min(24 * 1024) as usize];
     f.read_exact(&mut bytes)?;
-    let result = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") && stamp.size <= 12 << 20 {
-        let start = bytes.len();
-        bytes.resize(stamp.size as usize, 0);
-        f.read_exact(&mut bytes[start..])?;
-        thumbnail(&bytes).unwrap_or_else(|_| sample(&bytes, stamp.size))
-    } else {
-        sample(&bytes, stamp.size)
-    };
+    let kind = formats::image(&bytes);
+    let result =
+        if (bytes.starts_with(b"\x89PNG\r\n\x1a\n") || kind.is_some()) && stamp.size <= 12 << 20 {
+            let start = bytes.len();
+            bytes.resize(stamp.size as usize, 0);
+            f.read_exact(&mut bytes[start..])?;
+            if let Some(kind) = kind {
+                formats::decode(kind, &bytes)
+                    .or_else(|| formats::describe(&bytes[..start], stamp.size))
+                    .unwrap_or_else(|| sample(&bytes[..start], stamp.size))
+            } else {
+                thumbnail(&bytes).unwrap_or_else(|_| sample(&bytes[..start], stamp.size))
+            }
+        } else {
+            formats::describe(&bytes, stamp.size).unwrap_or_else(|| sample(&bytes, stamp.size))
+        };
     stamp.verify(&f)?;
     Ok(result)
+}
+
+unsafe extern "C" {
+    fn png_image_write_to_memory(
+        p: *mut Png,
+        dst: *mut u8,
+        len: *mut usize,
+        convert: i32,
+        pixels: *const u8,
+        stride: i32,
+        map: *const u8,
+    ) -> i32;
+}
+fn encode_screen(pixels: &[u32], width: usize, height: usize) -> io::Result<Vec<u8>> {
+    if width == 0
+        || height == 0
+        || width > 4096
+        || height > 4096
+        || pixels.len() != width * height
+        || pixels.len() > 8_388_608
+    {
+        return Err(error(22));
+    }
+    let mut image = Png {
+        version: 1,
+        width: width as u32,
+        height: height as u32,
+        format: 2,
+        ..Default::default()
+    };
+    let mut rgb = Vec::with_capacity(pixels.len() * 3);
+    for color in pixels {
+        rgb.extend_from_slice(&color.to_be_bytes()[1..]);
+    }
+    let mut bytes = vec![0; 2 << 20];
+    let mut n = bytes.len();
+    if unsafe {
+        png_image_write_to_memory(
+            &mut image,
+            bytes.as_mut_ptr(),
+            &mut n,
+            0,
+            rgb.as_ptr(),
+            0,
+            std::ptr::null(),
+        )
+    } == 0
+        || n > bytes.len()
+    {
+        return Err(error(27));
+    }
+    bytes.truncate(n);
+    Ok(bytes)
+}
+fn store_screen(b: &mut Backend, bytes: &[u8]) -> io::Result<()> {
+    use exchange_tools::Digest;
+    let stamp = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(|_| error(22))?
+        .as_millis();
+    let path = format!("home/Uke-Recovery-{stamp}.png");
+    let mut digest = Digest::new()?;
+    digest.update(bytes)?;
+    let sha = digest.finish()?;
+    let socket = &mut b.authorized.as_mut().ok_or_else(|| error(13))?.0;
+    let mut call = |cmd: &str, expected: &str| -> io::Result<()> {
+        let (code, msg) = exchange(socket, 15, &path, cmd)?;
+        if code != 0 || msg != expected {
+            return Err(error(5));
+        }
+        Ok(())
+    };
+    let n = bytes.len();
+    let upload = (|| {
+        call(&format!("start:{n}:{sha}"), &format!("ready:{n}"))?;
+        let mut pos = 0;
+        for data in bytes.chunks(240) {
+            call(
+                &format!("{pos}:{}", exchange_tools::hex(data)),
+                &format!("wrote:{}", pos + data.len()),
+            )?;
+            pos += data.len();
+        }
+        call("finish", &format!("done:{sha}"))
+    })();
+    if upload.is_err() {
+        let _ = call("abort", "aborted");
+    }
+    upload
+}
+#[no_mangle]
+extern "C" fn recovery_capture(
+    b: &mut Backend,
+    pixels: *const u32,
+    width: usize,
+    height: usize,
+) -> bool {
+    if pixels.is_null()
+        || width == 0
+        || height == 0
+        || width > 4096
+        || height > 4096
+        || width * height > 8_388_608
+        || std::process::id() != 1
+        || !b.touched
+        || b.guest_active
+        || b.file_usb
+        || b.serial.is_some()
+        || b.network_active
+        || b.layout_frozen
+        || !b.authenticated()
+        || crate::battery() < 40
+        || crate::read("/sys/class/power_supply/qcom-battmgr-bat/health") != "Good"
+    {
+        return false;
+    }
+    let Ok(data) = encode_screen(
+        unsafe { std::slice::from_raw_parts(pixels, width * height) },
+        width,
+        height,
+    ) else {
+        return false;
+    };
+    let rw = b.file_rw;
+    if mode(b, true) != 0 {
+        return false;
+    }
+    let ok = store_screen(b, &data).is_ok();
+    (rw || mode(b, false) == 0) && ok
+}
+#[test]
+fn screenshot_png_is_bounded_and_decodable() {
+    let bytes = encode_screen(&[0x123456; 64], 8, 8).unwrap();
+    assert!(thumbnail(&bytes).is_ok());
+    assert!(encode_screen(&[0], 9999, 300).is_err());
 }

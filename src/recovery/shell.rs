@@ -4,8 +4,12 @@
 use super::diag;
 #[path = "shell_binary.rs"]
 mod binary;
+#[path = "shell_extra.rs"]
+mod extra;
 #[path = "shell_files.rs"]
 mod files;
+#[path = "shell_terminal.rs"]
+pub(crate) mod local;
 #[path = "shell_pattern.rs"]
 mod pattern;
 #[path = "shell_session.rs"]
@@ -39,7 +43,8 @@ diag wifi power cpu usb log ps uname uptime free lsmod lsblk ip link sensors lsu
 ssh-key ssh-ed25519 PUBLIC_BLOB   (confirm fingerprint on tablet)
 reboot [check] [system|linux|android|A|B|recovery|fastboot|bootloader|rescue|poweroff]
 help ukerec | which type clear reset who groups hostname arch nproc uname -a
-column expand xxd awk '{print $1}' fold -w N paste basename dirname
+rg [-inF] PATTERN [PATH] | fd PATTERN [PATH] | locate TEXT | whereis NAME
+fmt [-w N] | rename FROM TO FILE | column expand xxd awk '{print $1}' fold -w N paste basename dirname
 upper lower trim sum min max avg count dos2unix comm file readlink
 top htop ps aux pstree pgrep pidof lsof fuser free -h vmstat iostat mpstat pidstat
 dmesg -T -w --level lsmod modinfo lscpu lsusb -t lspci lsinput evtest sensors rfkill
@@ -224,6 +229,9 @@ impl Shell<'_> {
         if matches!(cmd, "ls" | "du" | "df" | "find" | "tree" | "stat") {
             return self.list(cmd, a);
         }
+        if let Some(result) = self.local_report(cmd, a) {
+            return result;
+        }
         if let Some(result) = diag::extended(cmd, a, self.ipc.is_some()) {
             return Ok(result? + "\n");
         }
@@ -235,6 +243,9 @@ impl Shell<'_> {
             } + "\n");
         }
         match cmd {
+            "fmt" | "fd" | "locate" | "rg" | "rename" | "strings" => {
+                return self.extra(cmd, a, stdin)
+            }
             "sha256sum" | "sha512sum" | "b2sum" | "hexdump" | "gzip" | "gunzip" | "tar" => {
                 return self.binary(cmd, a, stdin)
             }
@@ -272,7 +283,7 @@ impl Shell<'_> {
                 row(&mut out, entry)?;
             }
             "help" | "man" => row(&mut out, HELP)?,
-            "type" | "which" => {
+            "type" | "which" | "whereis" => {
                 for name in a {
                     check(
                         diag::command(name).is_some()
@@ -413,6 +424,7 @@ impl Shell<'_> {
                             '\\' => out.push(match f.next() {
                                 Some('n') => '\n',
                                 Some('t') => '\t',
+                                Some('e') if self.session.reports.is_some() => '\x1b',
                                 Some('\\') => '\\',
                                 _ => return Err(bad()),
                             }),
@@ -577,7 +589,7 @@ impl Shell<'_> {
             | "xxd" | "column" | "expand" => ("", ""),
             "tr" | "cut" => (arg()?, arg()?),
             "cat" | "sort" | "uniq" | "wc" | "rev" | "tac" | "nl" | "join" | "hex" | "od"
-            | "base64" | "strings" => ("", ""),
+            | "base64" => ("", ""),
             _ => return Err(io::Error::other("unknown command (help)")),
         };
         let data = self.source(a, stdin)?;
@@ -724,11 +736,6 @@ impl Shell<'_> {
                 }
             }
             "join" => row(&mut out, &lines().collect::<Vec<_>>().join(" "))?,
-            "strings" => {
-                for s in data.split(char::is_control).filter(|x| x.len() >= 4) {
-                    row(&mut out, s)?
-                }
-            }
             "xxd" | "hex" | "od" => {
                 for chunk in data.as_bytes().chunks(16) {
                     for c in chunk {
@@ -968,6 +975,28 @@ mod extensions {
             ipc: None,
         };
         test(&mut shell)
+    }
+    #[test]
+    fn bounded_text_search_and_rename() {
+        with_ram("extended", |sh| {
+            fs::write(sh.root.join("dump"), b"abc\x80text\0hello\xff").unwrap();
+            assert_eq!(sh.eval("strings dump").unwrap(), "text\nhello\n");
+            assert_eq!(
+                sh.eval("echo 'one two three' | fmt -w 8").unwrap(),
+                "one two\nthree\n"
+            );
+            assert_eq!(
+                sh.eval("echo hello > a; rename a b a; fd '^b$'").unwrap(),
+                "/b\n"
+            );
+            assert_eq!(sh.eval("locate /b").unwrap(), "/b\n");
+            assert_eq!(sh.eval("rg -i 'HE..O' b").unwrap(), "/b:hello\n");
+            for dest in ["dump", "..", "/dev/disk", ""] {
+                assert!(sh.execute("rename", &["b", dest, "b"], "").is_err());
+            }
+            assert_eq!(sh.eval("cat b").unwrap(), "hello\n");
+            assert_eq!(sh.eval("whereis rg").unwrap(), "rg: Rust builtin\n");
+        });
     }
     #[test]
     fn grep_context_and_limits() {

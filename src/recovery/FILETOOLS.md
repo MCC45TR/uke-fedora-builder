@@ -99,3 +99,29 @@ kernel map and battery before writing. The worker streams the image, syncs,
 compares the destination SHA-256 with the written data and checks both GPT
 copies again. Any unused tail remains unchanged. This operation has no undo.
 If verification fails, stop using the target until independently checked.
+
+## Working in two panes
+
+Choose the split view and tap a pane to activate it. Tap the address bar
+to navigate within the authenticated roots. Select multiple entries or
+drag an item to the other pane to prepare a copy. The queue accepts up to
+128 entries and supports progress, pause, resume and cancellation. A
+paused transfer is cancelled on lock. Closing the session discards the
+queue. Review the destination after any interrupted transfer.
+
+Use the folder tools for disk usage and duplicate searches. Duplicate
+candidates are nonempty files, with a limit of 50,000 entries and 32 GiB
+of candidate content. Review results before removing files. Properties
+can compute a SHA-256 hash. The signed runtime includes JPEG and WebP
+codecs for the user worker. SVG source, selected PDF text, WAV samples and
+media headers are inspected without active scripts or a playback engine.
+
+## Encrypted USB backup sets
+
+Select Home, /etc, /usr with /opt, and /var/lib individually. Each selection
+has its own incremental history. Check free space, create a full backup
+before an incremental one, and verify the chain on the original USB medium.
+Browse and compare regular home files in individual generations. To restore
+a file choose a new name under an existing folder in home and confirm
+locally. SSH backups use the full selection. Keep a separate backup of
+important data. A scoped archive does not include raw boot partitions.

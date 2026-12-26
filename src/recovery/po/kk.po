@@ -1,0 +1,180 @@
+# Uke Recovery, kk. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: kk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Әрекеттер"
+
+msgid "Add"
+msgstr "Қосу"
+
+msgid "Advanced"
+msgstr "Қосымша"
+
+msgid "Back"
+msgstr "Шегіну"
+
+msgid "Backup"
+msgstr "Сақтық көшірме"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Cancel"
+msgstr "Қайту"
+
+msgid "Close"
+msgstr "Жабу"
+
+msgid "Connections"
+msgstr "Қосылымдар"
+
+msgid "Continue"
+msgstr "Жалғастыру"
+
+msgid "Copy"
+msgstr "Көшіріп алу"
+
+msgid "Delete"
+msgstr "Өшіру"
+
+msgid "Details"
+msgstr "Егжей-тегжейлері"
+
+msgid "Device"
+msgstr "Құрылғы"
+
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+msgid "Disabled"
+msgstr "Бұғатталған"
+
+msgid "Edit"
+msgstr "Өңдеу"
+
+msgid "Encryption"
+msgstr "Шифрлауы"
+
+msgid "Extract"
+msgstr "Тарқату"
+
+msgid "File system"
+msgstr "Файл жүйесі"
+
+msgid "Files"
+msgstr "Файлдар"
+
+msgid "Help"
+msgstr "Анықтама"
+
+msgid "Home folder"
+msgstr "Мекен қапшығы"
+
+msgid "Information"
+msgstr "Мәліметі"
+
+msgid "Kernel"
+msgstr "Өзегі"
+
+msgid "Language name"
+msgstr "Қазақша"
+
+msgid "Lock"
+msgstr "Бұғаттау"
+
+msgid "Mouse"
+msgstr "Тышқан"
+
+msgid "Move"
+msgstr "Жылжыту"
+
+msgid "Network"
+msgstr "Желі"
+
+msgid "New folder"
+msgstr "Жаңа қапшық"
+
+msgid "Next"
+msgstr "Келесі"
+
+msgid "Off"
+msgstr "Жоқ"
+
+msgid "Open"
+msgstr "Ашу"
+
+msgid "Owner"
+msgstr "Иесі"
+
+msgid "Paste"
+msgstr "Орналастыру"
+
+msgid "Permissions"
+msgstr "Рұқсаттар"
+
+msgid "Preview"
+msgstr "Қарау"
+
+msgid "Previous"
+msgstr "Алдыңғы"
+
+msgid "Properties"
+msgstr "Қасиеттері"
+
+msgid "Refresh"
+msgstr "Жаңарту"
+
+msgid "Remove"
+msgstr "Өшіру"
+
+msgid "Rename"
+msgstr "Қайта атау"
+
+msgid "Repair"
+msgstr "Жөндеу"
+
+msgid "Reset"
+msgstr "Ысыру"
+
+msgid "Restart"
+msgstr "Қайта бастау"
+
+msgid "Save"
+msgstr "Сақтау"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "Select"
+msgstr "Таңдау"
+
+msgid "Settings"
+msgstr "Баптау"
+
+msgid "Size"
+msgstr "Өлшемі"
+
+msgid "Sorting"
+msgstr "Реттеу"
+
+msgid "Stop"
+msgstr "Тоқтату"
+
+msgid "System and disk"
+msgstr "Жүйе және диск"
+
+msgid "System health"
+msgstr "Жүйе күйі"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Беймәлім"
+
+msgid "Unlock"
+msgstr "Бұғатын шешу"
+
+msgid "Warning"
+msgstr "Ескерту"

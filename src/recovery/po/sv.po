@@ -1,0 +1,267 @@
+# Uke Recovery, sv. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sv\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Om"
+
+msgid "Actions"
+msgstr "Åtgärder"
+
+msgid "Add"
+msgstr "Lägg till"
+
+msgid "Advanced"
+msgstr "Avancerat"
+
+msgid "Archives"
+msgstr "Arkiv"
+
+msgid "Authentication"
+msgstr "Behörighetskontroll"
+
+msgid "Back"
+msgstr "Bakåt"
+
+msgid "Backup"
+msgstr "Säkerhetskopia"
+
+msgid "Battery"
+msgstr "Batteri"
+
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "Confirm"
+msgstr "Bekräfta"
+
+msgid "Connect"
+msgstr "Anslut"
+
+msgid "Connected"
+msgstr "Ansluten"
+
+msgid "Connections"
+msgstr "Anslutningar"
+
+msgid "Continue"
+msgstr "Fortsätt"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Create"
+msgstr "Skapa"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Details"
+msgstr "Detaljinformation"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+msgid "Disconnect"
+msgstr "Koppla ner"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Done"
+msgstr "Klar"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Enabled"
+msgstr "Aktiverad"
+
+msgid "Encryption"
+msgstr "Kryptering"
+
+msgid "Extract"
+msgstr "Packa upp"
+
+msgid "File system"
+msgstr "Filsystem"
+
+msgid "Files"
+msgstr "Filer"
+
+msgid "Folder"
+msgstr "Katalog"
+
+msgid "Help"
+msgstr "Hjälp"
+
+msgid "Hide"
+msgstr "Dölj"
+
+msgid "History"
+msgstr "Historik"
+
+msgid "Home folder"
+msgstr "Hemkatalog"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Kernel"
+msgstr "Kärna"
+
+msgid "Language"
+msgstr "Språk"
+
+msgid "Language name"
+msgstr "Svenska"
+
+msgid "Lock"
+msgstr "Lås"
+
+msgid "Mount"
+msgstr "Montera"
+
+msgid "Mouse"
+msgstr "Mus"
+
+msgid "Move"
+msgstr "Flytta"
+
+msgid "Network"
+msgstr "Nätverk"
+
+msgid "New folder"
+msgstr "Ny katalog"
+
+msgid "Next"
+msgstr "Nästa"
+
+msgid "OK"
+msgstr "Ok"
+
+msgid "Off"
+msgstr "Av"
+
+msgid "Offline"
+msgstr "Nerkopplad"
+
+msgid "On"
+msgstr "På"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Owner"
+msgstr "Ägare"
+
+msgid "Password"
+msgstr "Lösenord"
+
+msgid "Paste"
+msgstr "Klistra in"
+
+msgid "Permissions"
+msgstr "Skydd"
+
+msgid "Preview"
+msgstr "Förhandsgranskning"
+
+msgid "Previous"
+msgstr "Föregående"
+
+msgid "Privacy"
+msgstr "Integritet"
+
+msgid "Properties"
+msgstr "Egenskaper"
+
+msgid "Refresh"
+msgstr "Uppdatera"
+
+msgid "Remove"
+msgstr "Ta bort"
+
+msgid "Rename"
+msgstr "Byt namn"
+
+msgid "Repair"
+msgstr "Reparation"
+
+msgid "Reset"
+msgstr "Återställ"
+
+msgid "Restart"
+msgstr "Starta om"
+
+msgid "Restore"
+msgstr "Återställ"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Search"
+msgstr "Sök"
+
+msgid "Select"
+msgstr "Markera"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Show"
+msgstr "Visa"
+
+msgid "Size"
+msgstr "Storlek"
+
+msgid "Sorting"
+msgstr "Sortering"
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stop"
+msgstr "Stoppa"
+
+msgid "System and disk"
+msgstr "System och disk"
+
+msgid "System health"
+msgstr "Systemstatus"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Unknown"
+msgstr "Okänd"
+
+msgid "Unlock"
+msgstr "Lås upp"
+
+msgid "Unmount"
+msgstr "Avmontera"
+
+msgid "Update"
+msgstr "Uppdatera"
+
+msgid "Warning"
+msgstr "Varning"

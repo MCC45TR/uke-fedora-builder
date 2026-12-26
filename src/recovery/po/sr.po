@@ -1,0 +1,267 @@
+# Uke Recovery, sr. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "О програму"
+
+msgid "Actions"
+msgstr "Радње"
+
+msgid "Add"
+msgstr "Додај"
+
+msgid "Advanced"
+msgstr "Напредно"
+
+msgid "Archives"
+msgstr "Архиве"
+
+msgid "Authentication"
+msgstr "Аутентификација"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Backup"
+msgstr "Резервна копија"
+
+msgid "Battery"
+msgstr "Батерија"
+
+msgid "Brightness"
+msgstr "Осветљај"
+
+msgid "Cancel"
+msgstr "Одустани"
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Confirm"
+msgstr "Потврди"
+
+msgid "Connect"
+msgstr "Повежи се"
+
+msgid "Connected"
+msgstr "повезано"
+
+msgid "Connections"
+msgstr "Везе"
+
+msgid "Continue"
+msgstr "Настави"
+
+msgid "Copy"
+msgstr "Копирај"
+
+msgid "Create"
+msgstr "Направи"
+
+msgid "Delete"
+msgstr "Обриши"
+
+msgid "Details"
+msgstr "Детаљи"
+
+msgid "Device"
+msgstr "Уређај"
+
+msgid "Diagnostics"
+msgstr "Дијагностика"
+
+msgid "Disabled"
+msgstr "искључено"
+
+msgid "Disconnect"
+msgstr "Прекини везу"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Edit"
+msgstr "Уреди"
+
+msgid "Enabled"
+msgstr "Укључен"
+
+msgid "Encryption"
+msgstr "Шифровање"
+
+msgid "Extract"
+msgstr "Распакуј"
+
+msgid "File system"
+msgstr "Фајл систем"
+
+msgid "Files"
+msgstr "Датотеке"
+
+msgid "Folder"
+msgstr "Фасцикла"
+
+msgid "Help"
+msgstr "Помоћ"
+
+msgid "Hide"
+msgstr "Сакриј"
+
+msgid "History"
+msgstr "Историјат"
+
+msgid "Home folder"
+msgstr "Домаћа фасцикла"
+
+msgid "Information"
+msgstr "Подаци"
+
+msgid "Kernel"
+msgstr "Језгро"
+
+msgid "Language"
+msgstr "Језик"
+
+msgid "Language name"
+msgstr "српски"
+
+msgid "Lock"
+msgstr "Закључај"
+
+msgid "Mount"
+msgstr "Монтирај"
+
+msgid "Mouse"
+msgstr "Миш"
+
+msgid "Move"
+msgstr "Помери"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "New folder"
+msgstr "Нова фасцикла"
+
+msgid "Next"
+msgstr "Следеће"
+
+msgid "OK"
+msgstr "У реду"
+
+msgid "Off"
+msgstr "искључени"
+
+msgid "Offline"
+msgstr "Ван везе"
+
+msgid "On"
+msgstr "Укључено"
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Owner"
+msgstr "Власник"
+
+msgid "Password"
+msgstr "Лозинка"
+
+msgid "Paste"
+msgstr "Налепи"
+
+msgid "Permissions"
+msgstr "Дозволе"
+
+msgid "Preview"
+msgstr "Преглед"
+
+msgid "Previous"
+msgstr "Претходно"
+
+msgid "Privacy"
+msgstr "Приватност"
+
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Refresh"
+msgstr "Освежи"
+
+msgid "Remove"
+msgstr "Уклони"
+
+msgid "Rename"
+msgstr "Преименуј"
+
+msgid "Repair"
+msgstr "Поправка"
+
+msgid "Reset"
+msgstr "Ресетуј"
+
+msgid "Restart"
+msgstr "Поново покрени"
+
+msgid "Restore"
+msgstr "Обнови"
+
+msgid "Save"
+msgstr "Сачувај"
+
+msgid "Search"
+msgstr "Тражи"
+
+msgid "Select"
+msgstr "Изабери"
+
+msgid "Session"
+msgstr "Сесија"
+
+msgid "Settings"
+msgstr "Поставке"
+
+msgid "Show"
+msgstr "Прикажи"
+
+msgid "Size"
+msgstr "Величина"
+
+msgid "Sorting"
+msgstr "Ређање"
+
+msgid "Start"
+msgstr "Покрени"
+
+msgid "Status"
+msgstr "Стање"
+
+msgid "Stop"
+msgstr "Заустави"
+
+msgid "System and disk"
+msgstr "Систем и диск"
+
+msgid "System health"
+msgstr "Стање система"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Непознато"
+
+msgid "Unlock"
+msgstr "Откључај"
+
+msgid "Unmount"
+msgstr "Демонтирај"
+
+msgid "Update"
+msgstr "Ажурирај"
+
+msgid "Warning"
+msgstr "Упозорење"

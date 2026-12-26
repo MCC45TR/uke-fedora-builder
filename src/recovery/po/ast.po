@@ -1,0 +1,186 @@
+# Uke Recovery, ast. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ast\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Actions"
+msgstr "Aiciones"
+
+msgid "Add"
+msgstr "Amestar"
+
+msgid "Authentication"
+msgstr "Autenticación"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgid "Backup"
+msgstr "Copia de seguridá"
+
+msgid "Battery"
+msgstr "Batería"
+
+msgid "Cancel"
+msgstr "Encaboxar"
+
+msgid "Close"
+msgstr "Zarrar"
+
+msgid "Connect"
+msgstr "Conectar"
+
+msgid "Connections"
+msgstr "Conexones"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Create"
+msgstr "Crear"
+
+msgid "Delete"
+msgstr "Desaniciar"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Device"
+msgstr "Preséu"
+
+msgid "Diagnostics"
+msgstr "Diagnósticu"
+
+msgid "Disconnect"
+msgstr "Desconectar"
+
+msgid "Disk"
+msgstr "Discu"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Encryption"
+msgstr "Cifráu"
+
+msgid "Extract"
+msgstr "Estraición"
+
+msgid "Files"
+msgstr "Ficheros"
+
+msgid "Folder"
+msgstr "Carpeta"
+
+msgid "Help"
+msgstr "Ayuda"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "Information"
+msgstr "Información"
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Language"
+msgstr "Llingua"
+
+msgid "Language name"
+msgstr "Asturianu"
+
+msgid "Lock"
+msgstr "Bloquiar"
+
+msgid "Mount"
+msgstr "Montar"
+
+msgid "Mouse"
+msgstr "Mur"
+
+msgid "Move"
+msgstr "Mover"
+
+msgid "Network"
+msgstr "Rede"
+
+msgid "New folder"
+msgstr "Carpeta nueva"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Owner"
+msgstr "Propietariu"
+
+msgid "Password"
+msgstr "Contraseña"
+
+msgid "Paste"
+msgstr "Apegar"
+
+msgid "Permissions"
+msgstr "Permisos"
+
+msgid "Preview"
+msgstr "Previsualizar"
+
+msgid "Privacy"
+msgstr "Privacidá"
+
+msgid "Properties"
+msgstr "Propiedaes"
+
+msgid "Refresh"
+msgstr "Anovar"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Repair"
+msgstr "Iguar"
+
+msgid "Restart"
+msgstr "Reaniciar"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Show"
+msgstr "Amosar"
+
+msgid "Size"
+msgstr "Tamañu"
+
+msgid "Start"
+msgstr "Aniciar"
+
+msgid "Status"
+msgstr "Estáu"
+
+msgid "Stop"
+msgstr "Parar"
+
+msgid "System and disk"
+msgstr "Sistema y discu"
+
+msgid "System health"
+msgstr "Estáu del sistema"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Update"
+msgstr "Anovar"

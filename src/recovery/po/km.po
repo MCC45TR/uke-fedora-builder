@@ -1,0 +1,42 @@
+# Uke Recovery, km. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: km\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "ថយ​ក្រោយ"
+
+msgid "Backup"
+msgstr "បម្រុងទុក"
+
+msgid "Connections"
+msgstr "ការតភ្ជាប់"
+
+msgid "Diagnostics"
+msgstr "វិនិច្ឆ័យ"
+
+msgid "Files"
+msgstr "ឯកសារ"
+
+msgid "Language name"
+msgstr "ខ្មែរ"
+
+msgid "Lock"
+msgstr "ចាក់សោ"
+
+msgid "Repair"
+msgstr "ជួសជុល"
+
+msgid "Restart"
+msgstr "ចាប់ផ្ដើម​ឡើង​វិញ"
+
+msgid "Settings"
+msgstr "ការ​កំណត់"
+
+msgid "System and disk"
+msgstr "ប្រព័ន្ធ និងថាស"
+
+msgid "System health"
+msgstr "ស្ថានភាពប្រព័ន្ធ"
+
+msgid "Terminal"
+msgstr "ស្ថានីយ"

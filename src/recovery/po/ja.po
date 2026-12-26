@@ -1,0 +1,57 @@
+# Uke Recovery, ja. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Connections"
+msgstr "接続"
+
+msgid "Diagnostics"
+msgstr "診断"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Language name"
+msgstr "日本語"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Repair"
+msgstr "修復"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "System and disk"
+msgstr "システムとディスク"
+
+msgid "System health"
+msgstr "システムの状態"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "Unlock"
+msgstr "ロック解除"

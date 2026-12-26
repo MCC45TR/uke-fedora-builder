@@ -1,0 +1,198 @@
+# Uke Recovery, tg. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: tg\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "About"
+msgstr "Дар бораи барнома"
+
+msgid "Actions"
+msgstr "Амалиётҳо"
+
+msgid "Add"
+msgstr "Илова кардан"
+
+msgid "Advanced"
+msgstr "Ботафсил"
+
+msgid "Authentication"
+msgstr "Санҷиши ҳаққоният"
+
+msgid "Back"
+msgstr "Ба қафо"
+
+msgid "Backup"
+msgstr "Нусхаи эҳтиётӣ"
+
+msgid "Battery"
+msgstr "Батарея"
+
+msgid "Cancel"
+msgstr "Бекор кардан"
+
+msgid "Close"
+msgstr "Пӯшидан"
+
+msgid "Connected"
+msgstr "Пайваст шуд"
+
+msgid "Connections"
+msgstr "Пайвастҳо"
+
+msgid "Continue"
+msgstr "Идома"
+
+msgid "Copy"
+msgstr "Нусха бардоштан"
+
+msgid "Delete"
+msgstr "Нест кардан"
+
+msgid "Details"
+msgstr "Тафсилот"
+
+msgid "Device"
+msgstr "Дастгоҳ"
+
+msgid "Diagnostics"
+msgstr "Ташхис"
+
+msgid "Disabled"
+msgstr "Ғайрифаъол"
+
+msgid "Edit"
+msgstr "Таҳрир кардан"
+
+msgid "Enabled"
+msgstr "Фаъол"
+
+msgid "Encryption"
+msgstr "Рамзгузорӣ"
+
+msgid "Files"
+msgstr "Файлҳо"
+
+msgid "Folder"
+msgstr "Ҷузвадон"
+
+msgid "Help"
+msgstr "Кумак"
+
+msgid "History"
+msgstr "Таърих"
+
+msgid "Home folder"
+msgstr "Ҷузвадони хонагӣ"
+
+msgid "Information"
+msgstr "Иттилоот"
+
+msgid "Kernel"
+msgstr "Кернел"
+
+msgid "Language"
+msgstr "Забон"
+
+msgid "Language name"
+msgstr "Тоҷикӣ"
+
+msgid "Lock"
+msgstr "Қулф кардани низом"
+
+msgid "Mount"
+msgstr "Васл кардан"
+
+msgid "Move"
+msgstr "Таҳвил"
+
+msgid "Network"
+msgstr "Шабака"
+
+msgid "New folder"
+msgstr "Феҳристи Нав"
+
+msgid "Next"
+msgstr "Навбатӣ"
+
+msgid "Off"
+msgstr "Ғайри фаъол"
+
+msgid "Offline"
+msgstr "Дар алоқа нест"
+
+msgid "Open"
+msgstr "Кушодан"
+
+msgid "Owner"
+msgstr "Соҳиб"
+
+msgid "Password"
+msgstr "Ниҳонвожа"
+
+msgid "Paste"
+msgstr "Гузоштан"
+
+msgid "Permissions"
+msgstr "Дастрасӣ"
+
+msgid "Preview"
+msgstr "Пешнамоиш"
+
+msgid "Properties"
+msgstr "Хусусиятҳо"
+
+msgid "Refresh"
+msgstr "Нав кардан"
+
+msgid "Remove"
+msgstr "Тоза кардан"
+
+msgid "Rename"
+msgstr "Номро иваз кардан"
+
+msgid "Repair"
+msgstr "Таъмир"
+
+msgid "Reset"
+msgstr "Бозсозӣ кардан"
+
+msgid "Restart"
+msgstr "Аз нав оғоз кардан"
+
+msgid "Restore"
+msgstr "Барқарор кардан"
+
+msgid "Save"
+msgstr "Нигоҳ доштан"
+
+msgid "Search"
+msgstr "Ҷустуҷӯ"
+
+msgid "Settings"
+msgstr "Танзимот"
+
+msgid "Show"
+msgstr "Намоиш додан"
+
+msgid "Size"
+msgstr "Андоза"
+
+msgid "Sorting"
+msgstr "Тартибдиҳӣ"
+
+msgid "Stop"
+msgstr "Истодан"
+
+msgid "System and disk"
+msgstr "Система ва диск"
+
+msgid "System health"
+msgstr "Ҳолати система"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Unknown"
+msgstr "Номаълум"
+
+msgid "Warning"
+msgstr "Огоҳӣ"

@@ -28,7 +28,7 @@ COUNT is 1..12 at one-second intervals. Use wait tools for scans.";
 #[derive(Default)]
 pub struct State {
     scan: Option<thread::JoinHandle<io::Result<String>>>,
-    gpt: Option<partition::inspection::Backup>,
+    pub(crate) gpt: Option<partition::inspection::Backup>,
     result: Option<String>,
     pending: Option<(String, Instant)>,
 }

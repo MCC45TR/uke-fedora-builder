@@ -1,6 +1,6 @@
 # Recovery RAM shell
 
-The locally authorized serial console and the temporary Recovery SSH account
+The touchscreen terminal, authorized serial console and temporary SSH account
 use a small Rust shell. Paths refer to private RAM. Use `df -h` to inspect its
 current capacity and `df -i` to check free file slots. Save important data
 elsewhere before ending the service. The installed Fedora environment has a
@@ -11,6 +11,71 @@ Run `help`, `man grep` or `apropos disk` to find command syntax. Use
 those services can request changes outside the workspace. The RAM shell
 cannot launch programs, run scripts, change owners or create links. It
 rejects symbolic links, hard-linked files and special files.
+
+## On the touchscreen
+
+Open **Terminal → Rust shell** and authenticate with the installed Fedora
+administrator account. Close active serial and network sessions first.
+The shell runs as the unprivileged user in a private RAM filesystem with
+execution and device nodes disabled. It can request built-in read-only
+reports such as `uptime`, `lscpu`, `free -h`, `lsblk -f` and `ip route`.
+It has no Recovery control socket. Use the separately authorized serial
+console for service requests and `dmesg`. The read-only Fedora inspector,
+writable repair chroot and DNF recovery remain separate menu actions.
+
+Use Tab to complete commands and the up/down keys or Ctrl+R to recall
+allowed commands. Typed input is visible. Do not enter secrets. Scroll
+with the toolbar arrows or Page Up and Page Down. Tap a line or drag over
+text, then use Copy and Paste or Ctrl+Shift+C and Ctrl+Shift+V. The private
+clipboard holds up to 512 bytes. Paste is limited to the Rust shell, joins
+selected lines with spaces and requires Enter to submit. Check the command
+first. Output supports ANSI foreground colours, including indexed and RGB
+colours. Try `printf '\e[32mOK\e[0m\n'`. The display keeps up to 256 lines.
+Closing the terminal, locking, or 180 seconds without input ends the
+worker and discards its workspace, history, clipboard and jobs.
+
+Append `&` to a read-only RAM command or pipeline. Up to four jobs may be
+outstanding. Each starts in the current directory with separate shell
+state. Output stays in memory until collected. Jobs cannot write files,
+redirect output, start other jobs, use aliases or access the probe channel.
+
+```sh
+seq 100 | sort -nr | head -n 5 &
+jobs
+wait 1
+```
+
+## Searching and preparing text
+
+* `rg -in 'error|warn' logs` uses the built-in extended grep engine and
+  bounded recursive walk. It accepts `-i -n -F -v -w -l -c -o`. With no
+  path and no nonempty piped input it searches the current directory.
+* `fd 'log$' logs` matches entry names with the same extended pattern
+  syntax. `locate boot` scans full RAM paths for a literal substring.
+  Both include hidden files. There is no persistent index or ignore file.
+* `fmt -w 60 report` reflows paragraphs at word boundaries. `strings FILE`
+  finds runs of four or more printable ASCII bytes or tabs in binary data.
+  `whereis rg` reports the built-in command.
+* `rename .old .txt notes.old` replaces the first occurrence in a single
+  filename. It refuses directories, invalid names and existing destinations.
+
+## Installed Fedora utilities
+
+From the installed account over Recovery SSH, run `ukerec linux list`
+to see the path or availability of each command. Use `ukerec linux TOOL
+ARGS` to run a supported installed utility under that account. For example,
+`ukerec linux rg -n warning report.txt`. This checks root ownership and
+permissions, requires a native ELF program, and disables privilege gains on
+exec. Script front ends, including Python versions of iotop, are skipped.
+Check for `iotop-c` or `7zz` if the regular name is unavailable.
+
+The list includes text, ACL, archive, disk image, hardware, networking,
+terminal, Android, encryption and recovery tools. A listed program may
+still require additional packages, a terminal, kernel support or services.
+There is no package installation, privilege grant or new block-device
+access. Commands such as mkfs, wipefs, shred, debugfs and partition tools
+can destroy data in writable files. Keep original images read-only and
+use copies for repairs.
 
 ## Inspect a report
 

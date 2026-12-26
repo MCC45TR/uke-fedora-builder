@@ -50,7 +50,7 @@ impl Digest {
         Ok(hex(&out))
     }
 }
-fn hex(data: &[u8]) -> String {
+pub(super) fn hex(data: &[u8]) -> String {
     use std::fmt::Write;
     let mut out = String::with_capacity(data.len() * 2);
     for byte in data {
@@ -58,7 +58,7 @@ fn hex(data: &[u8]) -> String {
     }
     out
 }
-fn hash(mut f: File, size: u64, job: Option<&Job>) -> io::Result<String> {
+pub(super) fn hash(mut f: File, size: u64, job: Option<&Job>) -> io::Result<String> {
     let mut digest = Digest::new()?;
     let mut buf = vec![0; 256 << 10];
     let mut left = size;
@@ -136,6 +136,7 @@ impl Manager {
             failure: None,
             result: None,
             cancel: false,
+            ..Default::default()
         }));
         let worker = job.clone();
         std::thread::Builder::new().spawn(move || {
