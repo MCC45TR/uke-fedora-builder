@@ -156,8 +156,11 @@ fn remember(uid: u32, k: &adb::Key) -> io::Result<()> {
 }
 
 pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
+    let interactive = matches!(id, 80 | 82);
+    let approved = consent(b.usb_intent.take(), id, Instant::now());
     if !b.touched
-        || !qualified()
+        || (interactive && !approved)
+        || (!interactive && !qualified())
         || b.session.is_some()
         || b.layout_frozen
         || b.provision_media
@@ -178,15 +181,33 @@ pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
     }
     let dev = b.device.take().unwrap();
     b.users.clear();
-    b.session = Session::start(&dev, id, name).ok();
-    if b.session.is_none() {
-        b.discover();
-        return 2;
+    match Session::start(&dev, id, name, approved) {
+        Ok(session) => b.session = Some(session),
+        Err(e) => {
+            crate::recovery_log::note(&format!("USB mode={id} failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
+            b.discover();
+            return if e.kind()==io::ErrorKind::NotConnected {7} else {8};
+        }
     }
+    crate::recovery_log::note(&format!("USB mode={id} configured"));
     0
 }
 
+use std::time::{Instant, Duration};
+fn consent(intent: Option<(i32, Instant)>, id: i32, now: Instant) -> bool {
+    matches!(id, 80 | 82) && intent.is_some_and(|(selected, at)|
+        selected == id && now.checked_duration_since(at).is_some_and(|age| age < Duration::from_secs(120)))
+}
+fn local_transport() -> bool {
+    crate::repair::local_allowed() &&
+        fs::read_link("/proc/1/exe").is_ok_and(|p|p==Path::new("/init")) &&
+        std::env::current_exe().is_ok_and(|p|p==Path::new("/init"))
+}
+
+#[path="usb_diag.rs"]
+mod diag;
 struct Channel {
+    serial: bool,
     ipc: UnixDatagram,
     uid: u32,
     pending: Option<adb::Key>,
@@ -202,6 +223,13 @@ impl Channel {
                 Err(e) if e.kind() == io::ErrorKind::WouldBlock => break,
                 r => r?,
             };
+            if let [b'?', code] = buf[..n] {
+                check(!self.sideload && self.pending.is_none())?;
+                let answer = diag::report(code).ok_or_else(denied)?;
+                self.ipc.send(answer.as_bytes())?;
+                continue;
+            }
+            check(!self.serial)?;
             match &buf[..n] {
                 b"A" => self.status = "ready".into(),
                 [b'%', percent] if *percent <= 100 => self.status = format!("{percent}%"),
@@ -253,9 +281,10 @@ pub struct Session {
     channel: Option<Channel>,
 }
 impl Session {
-    fn start(device: &str, id: i32, name: &str) -> io::Result<Self> {
+    fn start(device: &str, id: i32, name: &str, approved: bool) -> io::Result<Self> {
+        let trusted = if matches!(id, 80 | 82) {approved && local_transport()} else {qualified()};
         check(
-            qualified()
+            trusted
                 && super::partition().as_deref() == Some(device)
                 && matches!(id, 12 | 13 | 59 | 80..=84),
         )?;
@@ -265,6 +294,7 @@ impl Session {
                 .all(|line| line.split_whitespace().nth(4) != Some("/system")),
         )?;
         let devices = fs::read_dir("/sys/class/udc")?.collect::<Result<Vec<_>, _>>()?;
+        if devices.is_empty() {return Err(io::ErrorKind::NotConnected.into())}
         check(devices.len() == 1)?;
         let controller = devices[0].file_name().into_string().map_err(|_| denied())?;
         let g = Path::new(BASE);
@@ -324,6 +354,7 @@ impl Session {
                     .stdin(Stdio::from(OwnedFd::from(child)))
                     .stdout(stage.try_clone()?);
                     session.channel = Some(Channel {
+                        serial: false,
                         ipc,
                         uid: account.uid,
                         pending: None,
@@ -352,16 +383,20 @@ impl Session {
         }
         fs::write(g.join("UDC"), &controller)?;
         if serial {
-            let (_parent, child) = UnixDatagram::pair()?;
+            let (ipc, child) = UnixDatagram::pair()?;
+            ipc.set_nonblocking(true)?;
+            if id == 82 {
+                session.channel=Some(Channel {serial:true,ipc,uid:0,pending:None,status:String::new(),stage:None,sideload:false});
+            }
             session.workers.push(
                 Command::new("/init")
                     .env_clear()
                     .stdin(Stdio::from(OwnedFd::from(child)))
-                    .args(["--usb-worker", "serial", name])
+                    .args(["--usb-worker", if id==82 {"serial"} else {"composite"}, name])
                     .spawn()?,
             );
         }
-        for _ in 0..100 {
+        for _ in 0..200 {
             if session.connected() {
                 return Ok(session);
             }
@@ -451,9 +486,14 @@ fn edit(input: &mut Vec<u8>, c: u8) -> io::Result<Option<String>> {
     }
     Ok(None)
 }
-fn line(home: &File, dir: &mut String, command: &str) -> String {
-    let out = crate::console::builtin(home, dir, command.trim())
-        .unwrap_or_else(|_| "Denied. Type help.".into());
+fn line(home: &File, dir: &mut String, command: &str, peer: Option<&UnixDatagram>) -> String {
+    let text=command.trim();
+    let mut out=if let Some((ipc,code))=peer.zip(diag::command(text)) {
+        diag::query(ipc,code).unwrap_or_else(|_|"Diagnostics timed out".into())
+    } else {
+        crate::console::builtin(home, dir, text).unwrap_or_else(|_| "Denied. Type help.".into())
+    };
+    if text=="help" && peer.is_some(){out.push_str("\nRead only: diag  wifi  power  cpu  usb  log");}
     format!("{}\r\n", out.replace('\n', "\r\n"))
 }
 pub fn worker(mode: &str, user: &str) -> io::Result<()> {
@@ -465,15 +505,17 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
     let mut credentials = [0; 3]; // struct ucred (pid, uid, gid)
     let mut len = 12;
     check(
-        qualified()
+        (qualified() || (matches!(mode, "adb" | "serial") && local_transport()))
             && unsafe { super::getppid() } == 1
             && unsafe { getsockopt(0, 1, 17, credentials.as_mut_ptr(), &mut len) } == 0
             && len == 12
             && credentials[..2] == [1, 0]
-            && matches!(mode, "adb" | "sideload" | "serial"),
+            && matches!(mode, "adb" | "sideload" | "serial" | "composite"),
     )?;
     let id = fedora::account_at(user, Path::new(ROOT))?;
-    if mode == "serial" {
+    if matches!(mode,"serial"|"composite") {
+        let peer = unsafe { UnixDatagram::from_raw_fd(0) };
+        peer.set_read_timeout(Some(Duration::from_secs(4)))?;
         check(super::run(
             "/bin/stty",
             &[
@@ -500,7 +542,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
                 if s == "exit" {
                     return Ok(());
                 }
-                tty.write_all(line(&root, &mut dir, &s).as_bytes())?;
+                tty.write_all(line(&root, &mut dir, &s, (mode == "serial").then_some(&peer)).as_bytes())?;
                 tty.write_all(b"$ ")?;
             }
         }
@@ -719,10 +761,21 @@ extern "C" fn usb_command(
 mod tests {
     use super::*;
     #[test]
+    fn usb_consent_is_short_lived_and_mode_specific() {
+        let now = Instant::now();
+        let mut ticket = Some((82,now));
+        assert!(!consent(ticket,80,now));
+        assert!(!consent(ticket,82,now+Duration::from_secs(120)));
+        assert!(consent(ticket.take(),82,now));
+        assert!(!consent(ticket.take(),82,now));
+        for mode in [12,13,59,81,83,84] {assert!(!consent(Some((mode,now)),mode,now));}
+        assert!(!local_transport());
+    }
+    #[test]
     fn blocked() {
         assert!(!qualified());
         for mode in [12, 13, 59, 80, 81, 82, 83, 84] {
-            assert!(Session::start("/dev/null", mode, "a").is_err());
+            assert!(Session::start("/dev/null", mode, "a", false).is_err());
         }
         let mut b = Backend::default();
         for op in 1..=8 {
@@ -734,6 +787,7 @@ mod tests {
         let (ipc, peer) = UnixDatagram::pair().unwrap();
         ipc.set_nonblocking(true).unwrap();
         let mut ch = Channel {
+            serial: false,
             ipc,
             uid: 1000,
             pending: None,

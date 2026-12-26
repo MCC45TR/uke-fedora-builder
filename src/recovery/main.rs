@@ -124,7 +124,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "2.7.0";
+const VERSION: &str = "2.8.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -303,6 +303,7 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 #[derive(Default)]
 struct Backend {
     startup_attempted: bool,
+    usb_intent: Option<(i32, Instant)>,
     network_ready: bool,
     media_requested: bool,
     fs_job: Option<(std::process::Child, std::thread::JoinHandle<bool>)>,
@@ -424,6 +425,7 @@ impl Backend {
         0
     }
     fn logout(&mut self) {
+        self.usb_intent = None;
         self.resume_user = None;
         self.repair_ready = false;
         self.network_ready = false;
@@ -447,7 +449,7 @@ impl Backend {
     }
     fn authenticated(&mut self) -> bool {
         // A status query during a fresh repair login must not discard its challenge.
-        if self.sharing || self.session.is_some() || self.repair_ready || self.network_ready {
+        if self.sharing || self.session.is_some() || self.repair_ready || self.network_ready || self.usb_intent.is_some() {
             return false;
         }
         if self.authorized.as_ref().is_some_and(|l| files::alive(&l.0)) {
@@ -648,6 +650,25 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
     if (b.detached.is_some() || b.layout_frozen) && !matches!(id, 8 | 50 | 51 | 53) {
         return 4;
     }
+    if (89..=94).contains(&id) && b.network_active {
+        let result = ["empty","results","no-interface","unmanaged","unavailable","request-failed"][(id-89) as usize];
+        recovery_log::note(&format!("Wi-Fi scan={result}"));
+        return 0;
+    }
+    if matches!(id, 87 | 88) {
+        b.usb_intent = None;
+        if !b.touched || b.session.is_some() || b.sharing || b.provision_media || b.repair_active {
+            return 9;
+        }
+        if b.device.is_none() || b.users.is_empty() {
+            return status(b, 15);
+        }
+        b.usb_intent = Some((if id == 87 { 80 } else { 82 }, Instant::now()));
+        return 0;
+    }
+    if matches!(id, 80 | 82) && (user.is_null() || pass.is_null() || !b.touched) {
+        return 9;
+    }
     if matches!(id, 85 | 86) {
         return if !b.touched { 9 } else if governor::set((id - 85) as usize) { 0 } else { 14 };
     }
@@ -833,7 +854,6 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
                 b.logout();
                 return files::offline(b, name, id == 60);
             }
-            b.logout();
             usb::open(b, id, name)
         }
         14 | 15 => {
@@ -1120,7 +1140,7 @@ fn main() {
             }
         }
         Some("--usb-worker")
-            if args.len() == 4 && unsafe { getppid() } == 1 && usb::qualified() =>
+            if args.len() == 4 && unsafe { getppid() } == 1 =>
         {
             if usb::worker(&args[2], &args[3]).is_err() {
                 std::process::exit(1)
@@ -1201,10 +1221,21 @@ mod tests {
         }
     }
     #[test]
+    fn usb_prompt_survives_footer_but_not_lock() {
+        let mut b = Backend { touched:true, device:Some("/dev/null".into()), users:vec![CString::new("demo").unwrap()], ..Default::default() };
+        let call = |b: &mut Backend, id| action(b,id,std::ptr::null(),std::ptr::null());
+        assert_eq!(call(&mut b,88),0);
+        assert_eq!(status(&mut b,12),0);
+        assert_eq!(b.usb_intent.map(|v|v.0),Some(82));
+        assert_eq!(call(&mut b,82),9);
+        assert_eq!(call(&mut b,53),0);
+        assert!(b.usb_intent.is_none());
+    }
+    #[test]
     fn network_requires_local_touch_valid_install_and_new_login() {
         let mut b = Backend::default();
         let call = |b: &mut Backend, id| action(b, id, std::ptr::null(), std::ptr::null());
-        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 85, 86] {
+        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88] {
             assert_eq!(call(&mut b, id), 9)
         }
         assert_eq!(call(&mut b, 50), 0);

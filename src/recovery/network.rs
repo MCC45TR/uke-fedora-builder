@@ -123,6 +123,9 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                 &mut socket,
                 1,
                 match e.kind() {
+                    io::ErrorKind::NotFound if op==2 => "no-radio",
+                    io::ErrorKind::Unsupported if op==2 => "unmanaged",
+                    io::ErrorKind::WouldBlock if op==2 => "not-ready",
                     io::ErrorKind::StorageFull => "space",
                     io::ErrorKind::NotConnected => "offline",
                     io::ErrorKind::AlreadyExists => "exists",

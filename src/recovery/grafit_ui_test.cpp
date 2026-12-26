@@ -51,6 +51,10 @@ extern "C" int action(Backend *b, int i, const char *, const char *pass) {
     } else if (i == 77) {
         assert(b->touched);
         b->auth = true;
+    } else if (i >= 89 && i <= 94) {
+        assert(b->fd >= 0);
+    } else if (i == 87 || i == 88) {
+        assert(b->touched && !b->auth);
     } else if (i == 51 || i == 72 || i == 73) {
     } else if (i == 70 || i == 60 || i == 66) {
         assert(i != 66 || b->op == 65);
@@ -313,6 +317,15 @@ int main() {
         click(620 + k, false);
         assert(ui.page == Usb);
         click(620 + k);
+        if (k == 0 || k == 2) {
+            assert(ui.page == Usb && ui.usbTab == 3);
+            click(636, false);
+            assert(ui.page == Usb);
+            click(636);
+            assert(ui.page == Auth && ui.request == 80 + k && !b.auth);
+            ui.append("demo");
+            click(Unlock);
+        }
         assert(ui.page == Sharing && b.op == 80 + k && !ui.len);
         click(Stop);
         assert(ui.sessionLive && ui.page == Home && b.auth);
@@ -323,6 +336,10 @@ int main() {
     ui.wake(true);
     ui.go(Usb);
     click(622);
+    click(UsbTab);
+    assert(ui.page == Usb && ui.usbTab == 0);
+    click(622);
+    click(636);
     assert(ui.page == Auth && ui.request == 82);
     click(Back);
     ui.plan.selected = 10;
@@ -344,7 +361,7 @@ int main() {
     assert(write(server[1], "\0", 1) == 1);
     ui.netRead();
     char message[256];
-    assert(read(server[1], message, 3) == 3 && message[0] == 1);
+    assert(read(server[1], message, 3) == 3 && message[0] == 2);
     assert(write(server[1], "\0\0\0", 3) == 3);
     ui.netRead();
     assert(ui.netBusy == 0);

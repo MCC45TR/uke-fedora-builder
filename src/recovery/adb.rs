@@ -413,10 +413,10 @@ impl<R: Read, W: Write> Link<R, W> {
         consent(ipc)?;
         self.write(b"DONEDONE")
     }
-    fn shell(&mut self, home: &File, command: &str) -> io::Result<()> {
+    fn shell(&mut self, home: &File, command: &str, ipc: &UnixDatagram) -> io::Result<()> {
         let mut dir = String::new();
         if !command.is_empty() {
-            let out = super::line(home, &mut dir, command);
+            let out = super::line(home, &mut dir, command, Some(ipc));
             return self.write(out.as_bytes());
         }
         let mut input = vec![];
@@ -429,7 +429,7 @@ impl<R: Read, W: Write> Link<R, W> {
                     if s == "exit" {
                         return Ok(());
                     }
-                    let out = super::line(home, &mut dir, &s);
+                    let out = super::line(home, &mut dir, &s, Some(ipc));
                     self.write(out.as_bytes())?;
                     self.write(b"$ ")?;
                 }
@@ -527,7 +527,7 @@ pub(super) fn run(
                 }
             }
         } else if let Some(command) = command {
-            if link.shell(&home, command).is_err() && !link.closed {
+            if link.shell(&home, command, &ipc).is_err() && !link.closed {
                 return Err(denied());
             }
         } else if link.sync(&ipc, &mut temp, &home).is_err() && !link.closed {

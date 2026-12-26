@@ -43,6 +43,23 @@ void usbFingerprint(const string &hash, int y) {
 }
 void usbDraw() {
     heading(L("Bağlantılar", "Connections"));
+    if (usbTab == 3) {
+        const bool serial = request == 82;
+        card(band(4, 24), 0, serial ? L("Seri kabuğa izin verilsin mi?", "Allow serial shell?")
+                                  : L("ADB erişimine izin verilsin mi?", "Allow ADB access?"),
+             serial ? "USB · CDC ACM · 115200 8N1" : "USB · ADB",
+             serial ? artwork::serial : artwork::adb, true);
+        paragraphs(band(32, 34), serial
+            ? L("Bağlı bilgisayar ev klasörünü ve cihaz tanılarını okuyabilir. Yalnızca güvendiğiniz bir bilgisayara izin verin. Bağlantı kesilince izin sona erer.",
+                "The connected computer can read your home folder and diagnostics. Only allow a trusted computer. Disconnecting ends access.")
+            : L("ADB, ev klasöründe dosya aktarımına ve tanılara erişir. Yeni bilgisayarın anahtarını ayrıca doğrulayın. Bağlantı kesilince oturum biter.",
+                "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."), 20, fg);
+        label(band(68, 10), L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
+        auto row = band(82, 15);
+        chip(row.cell(0,0,2,1,u(10)), UsbTab, L("Vazgeç","Cancel"));
+        chip(row.cell(1,0,2,1,u(10)), 636, L("Bir kez izin ver","Allow once"), true);
+        return;
+    }
     if (usbTab != 2)
         usbCleanup.clear();
     if (usbTab == 0) {
@@ -163,7 +180,7 @@ bool usbSharingDraw() {
               L("Kendi ev klasörünüz · Salt okunur komutlar",
                 "Your home folder · Read-only commands"),
               20, fg, 1);
-        label(band(53, 12), "help    pwd    id    ls    cd    stat    cat    exit", 18, muted, 1);
+        label(band(53, 12), "help    diag    wifi    power    cpu    usb    log    exit", 18, muted, 1);
         if (request > 82)
             chip(band(72, 15), 0,
                  request == 83 ? L("MTP · Salt okunur", "MTP · Read only")
@@ -219,12 +236,30 @@ bool usbSharingDraw() {
     return true;
 }
 bool usbPress(int id) {
-    if (id < 620 || id > 635)
+    if (id < 620 || id > 636)
         return false;
     if (!touchPress)
         return true;
     usbError = false;
-    if (page == Usb && usbTab == 0 && id <= 623) {
+    if (page == Usb && usbTab == 3 && id == 636 && (request == 80 || request == 82)) {
+        const int mode = request;
+        usbTab = 0;
+        endSession();
+        if (b) {
+            action(b, 50, nullptr, nullptr);
+            error = action(b, mode == 80 ? 87 : 88, nullptr, nullptr);
+            if (error) {
+                returnTo = Usb;
+                go(Notice);
+                return true;
+            }
+        }
+        begin(mode, Sharing);
+    } else if (page == Usb && usbTab == 0 && (id == 620 || id == 622)) {
+        usbPending.clear();
+        request = 80 + id - 620;
+        usbTab = 3;
+    } else if (page == Usb && usbTab == 0 && id <= 623) {
         usbPending.clear();
         begin(id == 623 && !readOnly ? 84 : 80 + id - 620, Sharing);
     } else if (page == Usb && usbTab == 1) {

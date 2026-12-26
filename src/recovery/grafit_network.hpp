@@ -128,7 +128,7 @@ void netRead() {
         netBusy = 0;
         dirty = true;
         if (!netTab)
-            netSend(1);
+            netSend(2);
         if (netTab == 4)
             vaultClear();
         const int shortcut = vaultShortcut;
@@ -165,6 +165,10 @@ void netRead() {
         }
         netBusy = 0;
         netFailed = code;
+        if (op == 2 && b)
+            action(b, !code ? (data.empty() ? 89 : 90) :
+                   data == "no-radio" ? 91 : data == "unmanaged" ? 92 :
+                   data == "not-ready" ? 93 : 94, nullptr, nullptr);
         if (op == 3 || op == 66)
             wifiFailed = code != 0;
         if (op >= 20 && op <= 39) {
@@ -187,7 +191,10 @@ void netRead() {
             if (op == 6 || op == 8)
                 remoteInfo.clear();
             netMessage =
-                data == "exists"  ? L("Bu arşiv zaten var.", "Archive already exists.")
+                data == "no-radio" ? L("Wi-Fi arayüzü bulunamadı.", "Wi-Fi interface missing.")
+                : data == "unmanaged" ? L("NetworkManager Wi-Fi aygıtını yönetmiyor.", "Wi-Fi device unmanaged.")
+                : data == "not-ready" ? L("Wi-Fi aygıtı hazır değil.", "Wi-Fi device unavailable.")
+                : data == "exists"  ? L("Bu arşiv zaten var.", "Archive already exists.")
                 : data == "space" ? L("Pil veya boş alan yetersiz.", "Check charge and free space.")
                 : op == 3         ? L("Bağlanamadı. Parolayı kontrol edin.",
                                       "Connection failed. Check the password.")
@@ -296,7 +303,7 @@ void netAction(int id) {
         netFailed = false;
         netLog.clear();
         if (netTab == 0 && aps.empty())
-            netSend(1);
+            netSend(2);
         if (netTab == 4)
             vaultClear();
         if (netTab == 1 && wizardSource == 0 && assets.empty())

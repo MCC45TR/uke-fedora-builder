@@ -106,7 +106,11 @@ fn main() {
                     .take(82)
                     .collect::<String>()
             );
-            if op == 1 || op == 2 || op == 10 || op == 9 {
+            if op == 2 {
+                assert_eq!(header[0], 1);
+                assert_eq!(msg, b"no-radio");
+            }
+            if op == 1 || op == 10 || op == 9 {
                 assert_eq!(header[0], 0);
             }
             if op == 6 || op >= 11 {

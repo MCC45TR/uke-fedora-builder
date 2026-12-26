@@ -1,4 +1,4 @@
-# Uke Linux Recovery 2.7.0
+# Uke Linux Recovery 2.8.0
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -96,10 +96,13 @@ in this interface provides no disk encryption.
 
 ### USB access
 
-Choose **Connections → USB** on the tablet. Serial and ADB use the signed-in
-user or prompt for a password. MTP + Serial is the only combined profile.
+Choose **Connections → USB** on the tablet. Serial and ADB require one-time confirmation on the touchscreen and a new
+password check within two minutes. MTP + Serial is the only combined profile.
 Serial uses CDC ACM at 115200 8N1. Both inspection shells provide help, pwd,
-id, ls, cd, stat, cat and exit inside the account home directory. Use the
+id, ls, cd, stat, cat and exit inside the account home directory. Use diag, wifi,
+power, cpu, usb and log for bounded read-only reports. Disconnecting the
+cable ends the grant. Disk, sideload and composite profiles retain the
+release acceptance requirement. Use the
 touchscreen CHROOT workflow for unrestricted system repair.
 
 Approve the ADB computer fingerprint on the tablet. Choose once or remember

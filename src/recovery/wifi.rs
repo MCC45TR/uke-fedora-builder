@@ -248,9 +248,51 @@ fn networks(rescan: bool) -> io::Result<String> {
         None,
     )
 }
+fn radio_ready(rows:&str)->io::Result<()> {
+    let mut reason=io::ErrorKind::NotFound;
+    for row in rows.lines() {
+        let Some(state)=row.strip_prefix("wifi:") else { continue };
+        reason=match state {
+            "unmanaged"=>io::ErrorKind::Unsupported,
+            "unavailable"|"unknown"|""=>io::ErrorKind::WouldBlock,
+            _=>return Ok(())
+        };
+    }
+    Err(reason.into())
+}
+fn initial_scan()->io::Result<String> {
+    // NetworkManager starts with a new cache. Firmware and wpa_supplicant
+    // can register the interface after the system bus reports NM is up.
+    let until=std::time::Instant::now()+std::time::Duration::from_secs(10);
+    loop {
+        let state=nm(&["-f","TYPE,STATE","device","status"],None)?;
+        match radio_ready(&state){
+            Ok(())=>break,
+            Err(e) if std::time::Instant::now()>=until=>return Err(e),
+            _=>std::thread::sleep(std::time::Duration::from_millis(400)),
+        }
+    }
+    let mut rows=networks(true)?;
+    if rows.is_empty(){
+        for _ in 0..6 {
+            std::thread::sleep(std::time::Duration::from_millis(500));
+            rows=networks(false)?;
+            if !rows.is_empty(){break;}
+        }
+    }
+    Ok(rows)
+}
+#[test]
+fn wait_for_real_wifi_device(){
+    assert!(radio_ready("wifi-p2p:disconnected\nethernet:connected").is_err());
+    assert!(radio_ready("wifi:unmanaged").is_err());
+    assert!(radio_ready("wifi:unavailable").is_err());
+    assert!(radio_ready("wifi:disconnected").is_ok());
+    assert!(radio_ready("wifi:connected").is_ok());
+}
 pub fn scan(rescan: bool) -> io::Result<String> {
-    let data = networks(rescan)?;
-    let stored = profiles()?;
+    let data = if rescan {initial_scan()?} else {networks(false)?};
+    let stored = profiles().unwrap_or_default();
     Ok(scan_rows(&data, &stored))
 }
 

@@ -142,6 +142,18 @@ static READY: AtomicBool = AtomicBool::new(false);
 static STAGE: Mutex<String> = Mutex::new(String::new());
 static MOUNT_ERRNO: AtomicI32 = AtomicI32::new(0);
 
+// Only fixed, non-identifying boot and radio status events reach USB.
+pub(crate) fn diagnostics() -> String {
+    let state = LOG.lock().unwrap_or_else(|e|e.into_inner());
+    let Some(log)=state.as_ref() else {return String::new()};
+    let mut rows=log.events.iter().rev().filter(|e|
+        ["modules:", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
+            .iter().any(|p| e.text.starts_with(p))).take(24)
+        .map(|e|format!("+{}ms {}",e.at,e.text)).collect::<Vec<_>>();
+    rows.reverse();
+    rows.join("\n")
+}
+
 /// Live kernel log only; never touches the Recovery log or its lock.
 pub(crate) fn kmsg(text: &str) {
     use std::io::Write;
