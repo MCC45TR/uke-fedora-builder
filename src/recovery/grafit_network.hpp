@@ -1,0 +1,553 @@
+// SPDX-License-Identifier: MIT
+// Broker replies are length framed. Never put a Wi-Fi secret into a Button.
+using NetworkRows = vector<vector<string>>;
+NetworkRows aps, assets;
+vector<string> remoteInfo, netLog;
+int netFd = -1, netBusy = 0, netTab = 0, netOffset = 0, netSelected = 0, netChoice = 0,
+    netLogOffset = 0;
+bool wifiFailed = false;
+bool netSave = false, netFailed = false;
+string netWire, netMessage;
+uint64_t downloaded = 0, downloadSize = 0;
+static vector<string> fields(const string &line, char delim) {
+    vector<string> result;
+    size_t begin = 0;
+    for (;;) {
+        auto pos = line.find(delim, begin);
+        result.push_back(line.substr(begin, pos - begin));
+        if (pos == string::npos)
+            return result;
+        begin = pos + 1;
+    }
+}
+static NetworkRows parseRows(const string &data, size_t count) {
+    NetworkRows result;
+    for (auto &line : fields(data, '\n')) {
+        if (line.empty())
+            continue;
+        auto row = fields(line, '\t');
+        if (row.size() == count && result.size() < 64)
+            result.push_back(std::move(row));
+    }
+    return result;
+}
+static string freqBand(const string &mhz) {
+    int v = atoi(mhz.c_str());
+    if (v >= 2400 && v < 2500)
+        return "2,4 GHz";
+    if (v >= 4900 && v < 5925)
+        return "5 GHz";
+    if (v >= 5925 && v <= 7125)
+        return "6 GHz";
+    return mhz + " MHz";
+}
+static bool netPage(Page p) { return p == Network || p == WifiKey || p == NetConfirm; }
+bool netMedia = false;
+void netClear() {
+    vaultClear();
+    wizardClear();
+    careClear();
+    wifiClear();
+    vaultShortcut = 0;
+    netMedia = false;
+    netFd = -1;
+    netBusy = netOffset = netSelected = netChoice = netLogOffset = 0;
+    wifiFailed = netSave = netFailed = false;
+    downloaded = downloadSize = 0;
+    aps.clear();
+    assets.clear();
+    remoteInfo.clear();
+    netLog.clear();
+    netMessage.clear();
+    netWire.clear();
+}
+void netExample() {
+    aps = parseRows("00:00:00:00:00:01\tStudio\t5180\t94\tWPA2 "
+                    "WPA3\t0\t0\n00:00:00:00:00:02\tUke "
+                    "Lab\t2437\t82\tWPA2\t1\t1\n00:00:00:00:00:"
+                    "03\tAtlas\t5200\t69\tWPA3\t0\t1\n00:00:00:00:00:"
+                    "04\tMisafir\t2442\t46\tOPEN\t0\t0",
+                    7);
+    assets = parseRows("1\tfedora45-kde-plasma-bash-ext4-singb-241226-1100."
+                       "zip\t1752790016\tStable\n2\tfedora-rawhide-gnome-zsh-"
+                       "ext4-singb-241226-1100.zip\t1949044480\tDev",
+                       4);
+    netSelected = netBusy = netOffset = 0;
+}
+void netClosed() {
+    endSession();
+    notice(L("Ağ oturumu kapandı.", "Network session ended."));
+}
+void netSend(int op, string_view arg = {}, bool withKey = false) {
+    if (netBusy || netFd < 0)
+        return;
+    size_t size = arg.size() + (withKey ? len : 0);
+    if (size > 512)
+        return;
+    array<unsigned char, 515> frame{};
+    frame[0] = op;
+    frame[1] = size % 256;
+    frame[2] = size / 256;
+    if (!arg.empty())
+        memcpy(frame.data() + 3, arg.data(), arg.size());
+    if (withKey)
+        memcpy(frame.data() + 3 + arg.size(), pass.data(), len);
+    auto written = send(netFd, frame.data(), size + 3, MSG_NOSIGNAL | MSG_DONTWAIT);
+    explicit_bzero(frame.data(), frame.size());
+    if (withKey)
+        wipe();
+    if (written != ssize_t(size + 3)) {
+        netClosed();
+        return;
+    }
+    // Mirror the broker's session teardown as soon as the operation starts.
+    if (op == 3 || op == 7 || op >= 10)
+        remoteInfo.clear();
+    if (op == 3 || op == 66)
+        wifiFailed = false;
+    netBusy = op;
+    netFailed = false;
+    netMessage.clear();
+    downloaded = downloadSize = 0;
+    dirty = true;
+}
+void netRead() {
+    char buf[8192];
+    auto got = recv(netFd, buf, sizeof(buf), MSG_DONTWAIT);
+    if (got < 0 && (errno == EAGAIN || errno == EINTR))
+        return;
+    if (got <= 0) {
+        netClosed();
+        return;
+    }
+    if (netBusy == -1) {
+        if (got != 1 || buf[0] != 0) {
+            netClosed();
+            return;
+        }
+        netBusy = 0;
+        dirty = true;
+        if (!netTab)
+            netSend(1);
+        if (netTab == 4)
+            vaultClear();
+        const int shortcut = vaultShortcut;
+        vaultShortcut = 0;
+        if (netTab == 4 && shortcut)
+            vaultAction(shortcut);
+        if (netTab == 5 && shortcut == 682) {
+            netChoice = 15;
+            netSend(15);
+        }
+        if (netTab == 1) {
+            wizardSource = 2;
+            netSend(21);
+        }
+        return;
+    }
+    netWire.append(buf, got);
+    while (netWire.size() >= 3) {
+        size_t count = uint8_t(netWire[1]) + 256u * uint8_t(netWire[2]);
+        if (netWire.size() < count + 3)
+            return;
+        int code = uint8_t(netWire[0]), op = netBusy;
+        auto data = netWire.substr(3, count);
+        netWire.erase(0, count + 3);
+        dirty = true;
+        if (code == 2 && op == 5) {
+            istringstream stream(data);
+            stream >> downloaded >> downloadSize;
+            continue;
+        }
+        if (code > 1 || !op) {
+            netClosed();
+            return;
+        }
+        netBusy = 0;
+        netFailed = code;
+        if (op == 3 || op == 66)
+            wifiFailed = code != 0;
+        if (op >= 20 && op <= 39) {
+            wizardReply(op, code, data);
+            continue;
+        }
+        if (op >= 40 && op <= 59) {
+            vaultReply(op, code, data);
+            continue;
+        }
+        if (op >= 65 && op <= 69) {
+            wifiReply(op, code, data);
+            continue;
+        }
+        if (op >= 13 && op <= 16) {
+            careReply(code, data);
+            continue;
+        }
+        if (code) {
+            if (op == 6 || op == 8)
+                remoteInfo.clear();
+            netMessage =
+                data == "exists"  ? L("Bu arşiv zaten var.", "Archive already exists.")
+                : data == "space" ? L("Pil veya boş alan yetersiz.", "Check charge and free space.")
+                : op == 3         ? L("Bağlanamadı. Parolayı kontrol edin.",
+                                      "Connection failed. Check the password.")
+                : op == 6 || op == 8
+                    ? L("Wi-Fi ve SSH anahtarını kontrol edin.", "Check Wi-Fi and your SSH key.")
+                : op == 4 || op == 5 ? L("GitHub bağlantısı veya doğrulama başarısız.",
+                                         "GitHub access or verification failed.")
+                                     : L("İşlem tamamlanamadı.", "Operation failed.");
+            continue;
+        }
+        if (op <= 3) {
+            aps = parseRows(data, 7);
+            netOffset = 0;
+            if (op == 3)
+                netMessage = L("Bağlandı", "Connected");
+        } else if (op == 4) {
+            assets = parseRows(data, 4);
+            netOffset = 0;
+        } else if (op == 5) {
+            netMessage = L("SHA-256 doğrulandı", "SHA-256 verified");
+            netLog = {data};
+        } else if (op == 6 || op == 8) {
+            remoteInfo = fields(data, '\t');
+            if (remoteInfo.size() != 5)
+                remoteInfo.clear();
+        } else if (op == 7)
+            remoteInfo.clear();
+        else {
+            netLog = fields(data, '\n');
+            if (op >= 10) {
+                netFailed = netLog.empty() || netLog.front() != "OK";
+                netMessage = netFailed ? L("DNF hata bildirdi.", "DNF reported an error.")
+                                       : L("DNF tamamlandı.", "DNF completed.");
+                if (!netLog.empty())
+                    netLog.erase(netLog.begin());
+            }
+            netLogOffset = max(0, int(netLog.size()) - 4);
+        }
+    }
+}
+void netOpen(int tab) {
+    if (!touchPress ||
+        (page != Home && page != Chroot && page != Backup && page != Health && page != Usb &&
+         page != SectionMenu && page != Manager))
+        return;
+    if (login && authenticated())
+        netClear();
+    else
+        endSession();
+    netMedia = tab == 1 || tab == 4;
+    section = array{1, 6, 5, 1, 2, 5}[tab];
+    netTab = tab;
+    if (b)
+        action(b, 50, nullptr, nullptr);
+    begin(Online, Network);
+}
+void netStart() {
+    go(Network);
+    netFd = status(b, 8);
+    if (netFd < 0) {
+        netClosed();
+        return;
+    }
+    // PID 1 receives the ready byte through the event loop, after service startup.
+    netBusy = -1;
+}
+void netJoin() {
+    if (page != WifiKey || netSelected >= int(aps.size()))
+        return;
+    auto &ap = aps[netSelected];
+    if (!len && ap[6] != "1" && ap[4] != "OPEN" && ap[4] != "OWE") {
+        error = 1;
+        dirty = true;
+        return;
+    }
+    remoteInfo.clear();
+    netSend(3, string(netSave ? "1" : "0") + ap[0], true);
+    if (netFd >= 0)
+        go(Network);
+}
+void netAction(int id) {
+    if (!netPage(page) || netBusy)
+        return;
+    if (id == NetSave && page == WifiKey) {
+        netSave = !netSave;
+        return;
+    }
+    if (page == NetConfirm) {
+        if (id != NetApply || !touchPress)
+            return;
+        int op = netChoice;
+        go(Network);
+        if (op == 5 && netSelected < int(assets.size()))
+            netSend(op, assets[netSelected][0]);
+        else if (op == 6 || op == 11 || op == 12)
+            netSend(op);
+        return;
+    }
+    if (page != Network)
+        return;
+    if (id >= NetTab && id < NetTab + 6) {
+        netTab = id - NetTab;
+        section = array{1, 6, 5, 1, 2, 5}[netTab];
+        netOffset = 0;
+        netMessage.clear();
+        netFailed = false;
+        netLog.clear();
+        if (netTab == 0 && aps.empty())
+            netSend(1);
+        if (netTab == 4)
+            vaultClear();
+        if (netTab == 1 && wizardSource == 0 && assets.empty())
+            netSend(4);
+        if (netTab == 3 && !remoteInfo.empty())
+            netSend(8);
+        return;
+    }
+    int count = netTab == 0 ? aps.size() : assets.size();
+    if (id == NetPrev || id == NetNext) {
+        int &pos = netTab == 2 ? netLogOffset : netOffset;
+        int end = netTab == 2 ? max(0, int(netLog.size()) - 4) : max(0, (count - 1) / 4 * 4);
+        pos = clamp(pos + (id == NetPrev ? -4 : 4), 0, end);
+        return;
+    }
+    if (id == NetRefresh) {
+        netSend(netTab == 0 ? 2 : netTab == 1 ? 4 : netTab == 2 ? 9 : 8);
+        return;
+    }
+    if (netTab <= 1 && id >= NetRow && id < NetRow + 4) {
+        netSelected = netOffset + id - NetRow;
+        if (netSelected >= count)
+            return;
+        if (!netTab) {
+            netSave = false;
+            error = 0;
+            go(WifiKey);
+            return;
+        }
+        netChoice = 5;
+    } else if (netTab == 2 && id == NetCheck) {
+        netSend(10);
+        return;
+    } else if (netTab == 2 && id == NetUpgrade)
+        netChoice = 11;
+    else if (netTab == 2 && id == NetReinstall)
+        netChoice = 12;
+    else if (netTab == 3 && id == NetSsh)
+        netChoice = 6;
+    else if (netTab == 3 && id == NetStop) {
+        netSend(7);
+        return;
+    } else
+        return;
+    go(NetConfirm);
+}
+
+void netDraw() {
+    heading(page == NetConfirm ? L("İşlemi onayla", "Confirm action")
+                               : netTab == 4 ? L("Yedekleme", "Backup") : netTab == 1 ? L("Sistem arşivleri", "System archives") : (netTab == 2 || netTab == 5) ? L("Onarım", "Repair") : L("Bağlantılar", "Connections"));
+    int gap = u(10);
+    if (page == NetConfirm) {
+        bool file = netChoice == 5, ssh = netChoice == 6, update = netChoice == 11;
+        if (file && netSelected >= int(assets.size()))
+            return;
+        string title = file     ? L("Sistem arşivini indir", "Download system archive")
+                       : ssh    ? L("PC’den SSH erişimi", "SSH access from a PC")
+                       : update ? L("Fedora’yı güncelle", "Update Fedora")
+                                : L("Temel paketleri onar", "Repair core packages");
+        card(band(2, 21), 0, title,
+             file ? assets[netSelected][3] + " · " +
+                        readableSize(strtoull(assets[netSelected][2].c_str(), nullptr, 10))
+             : ssh ? "OpenSSH · TCP 22"
+                   : "Fedora /   ·   CHROOT   ·   DNF5",
+             file  ? artwork::imageZip
+             : ssh ? artwork::ssh
+                   : artwork::dnf,
+             true);
+        string detail = file ? assets[netSelected][1] + "\n" +
+                                   L("SHA-256 doğrulanır. Kurulum yapılmaz.",
+                                     "SHA-256 is checked. No installation.") +
+                                   "\n/var/lib/uke-recovery/downloads/"
+                        : ssh ? L("Kayıtlı SSH anahtarınızla en fazla 15 dakika bağlanabilirsiniz. "
+                                  "Ağ ekranından çıktığınızda erişim kapanır.",
+                                  "Use a registered SSH key for up to 15 minutes. Leaving the "
+                                  "network screen ends access.")
+                        : update
+                            ? L("DNF, Fedora kullanıcı alanını günceller. Çekirdek, Recovery "
+                                "ve önyükleme paketleri hariç tutulur. İşlem bitene kadar "
+                                "cihazı kapatmayın.",
+                                "DNF updates Fedora userspace. Kernel, Recovery and boot "
+                                "packages are excluded. Keep power on until the job completes.")
+                            : L("DNF, bash, coreutils, rpm ve dnf5 paketlerini yeniden kurar. "
+                                "İşlem bitene kadar cihazı kapatmayın.",
+                                "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on "
+                                "until the job completes.");
+        paragraphs(band(28, 43), detail, 19, fg);
+        label(band(70, 9),
+              L("Onay için cihazın ekranına dokunun.", "Confirm on the built-in touchscreen."), 17,
+              muted, 1);
+        chip(band(82, 15).cell(0, 0, 2, 1, gap), Back, L("Vazgeç", "Cancel"));
+        chip(band(82, 15).cell(1, 0, 2, 1, gap), NetApply,
+             file  ? L("İndir", "Download")
+             : ssh ? L("Erişimi denetle", "Check access")
+                   : L("Başlat", "Start"),
+             true);
+        return;
+    }
+    string tabs[] = {"Wi-Fi", L("Kurulum", "Setup"), "DNF",
+                     "SSH",   L("Yedek", "Backup"),  L("Onar", "Repair")};
+    for (int i = 0; i < 6; ++i)
+        chip(band(0, 11).cell(i, 0, 6, 1, u(5)), netBusy ? 0 : NetTab + i, tabs[i],
+             netTab == i || (i == 0 && netTab == 6));
+    if (netTab == 1 && netBusy != 5 && netBusy != -1) {
+        wizardDraw();
+        return;
+    }
+    if (netTab == 4 && netBusy != -1) {
+        vaultDraw();
+        return;
+    }
+    if (netTab == 5 && netBusy != -1) {
+        careDraw();
+        return;
+    }
+    if (netTab == 6) {
+        wifiDraw();
+        return;
+    }
+    if (netBusy) {
+        string task = netBusy == -1 ? L("Ağ hizmetleri başlatılıyor…", "Starting network services…")
+                      : netBusy == 3 ? L("Bağlanılıyor…", "Connecting…")
+                      : netBusy <= 2 ? L("Ağlar aranıyor…", "Scanning…")
+                      : netBusy == 4 ? L("Sürümler alınıyor…", "Fetching releases…")
+                      : netBusy == 5 ? (downloadSize && downloaded == downloadSize
+                                            ? L("SHA-256 doğrulanıyor…", "Verifying SHA-256…")
+                                            : L("Sistem indiriliyor…", "Downloading system…"))
+                      : netBusy <= 8 ? L("SSH denetleniyor…", "Checking SSH…")
+                                     : L("DNF işlemi sürüyor…", "DNF job running…");
+        label(band(28, 14), task, 26, fg, 1);
+        if (netBusy == 5) {
+            Rect track = band(49, 2);
+            panel(track, rule);
+            if (downloadSize) {
+                track.w = int(double(track.w) * min(1., double(downloaded) / downloadSize));
+                if (track.w)
+                    panel(track, blue);
+            }
+            label(band(55, 12), readableSize(downloaded) + " / " + readableSize(downloadSize), 18,
+                  muted, 1);
+            label(band(76, 10), L("Çıkarsanız indirme durur.", "Leaving cancels the download."), 17,
+                  muted, 1);
+        }
+        if (netBusy >= 10)
+            label(band(58, 14),
+                  L("İşlem bitene kadar gücü kesmeyin.", "Keep power on until the job completes."),
+                  18, red, 1);
+        return;
+    }
+    auto nav = [&](int total) {
+        int offset = netTab == 2 ? netLogOffset : netOffset;
+        auto area = band(87, 12);
+        chip(area.cell(0, 0, 3, 1, gap), offset ? NetPrev : 0, L("Önceki", "Previous"));
+        chip(area.cell(1, 0, 3, 1, gap), NetRefresh,
+             netTab ? L("Yenile", "Refresh") : L("Tara", "Scan"), true);
+        chip(area.cell(2, 0, 3, 1, gap), offset + 4 < total ? NetNext : 0, L("Sonraki", "Next"));
+    };
+    string summary = netMessage;
+    if (netTab <= 1) {
+        auto &rows = netTab ? assets : aps;
+        if (summary.empty())
+            summary = netTab ? "MCC45TR / uke-linux   ·   SHA-256"
+                             : to_string(rows.size()) + L(" ağ   ·   Bağlanmak için bir ağ seçin",
+                                                          " networks   ·   Select an access point");
+        if (rows.empty())
+            label(band(35, 16),
+                  netTab ? L("Uygun arşiv bulunamadı.", "No eligible archives.")
+                         : L("Ağ bulunamadı. Yeniden tarayın.", "No networks found. Scan again."),
+                  19, muted, 1);
+        for (int i = 0; i < 4 && netOffset + i < int(rows.size()); i++) {
+            auto &a = rows[netOffset + i];
+            auto r = band(23, 61).cell(0, i, 1, 4, gap);
+            if (netTab)
+                card(r, NetRow + i, a[1],
+                     readableSize(strtoull(a[2].c_str(), nullptr, 10)) + "   ·   " + a[3],
+                     artwork::imageZip);
+            else {
+                bool active = a[5] == "1";
+                panel(r, active ? mix(cell, blue, 28) : cell);
+                auto row = r.pad(u(16), r.h / 8);
+                int side = min(row.h, u(46)), strength = atoi(a[3].c_str());
+                for (int j = 0; j < 4; j++) {
+                    int h = side * (j + 1) / 5;
+                    p.box(row.x + j * side / 5, row.y + (row.h + side) / 2 - h, max(1, side / 7), h,
+                          strength > j * 25 ? blue : rule);
+                }
+                row.x += side + u(10);
+                row.w -= side + u(10);
+                Rect main = row;
+                main.w = row.w * 71 / 100;
+                label(main.cell(0, 0, 1, 2), a[1], 21, active ? blue : fg);
+                label(main.cell(0, 1, 1, 2),
+                      a[4] + (active        ? L("   ·   Bağlı", "   ·   Connected")
+                              : a[6] == "1" ? L("   ·   Kayıtlı", "   ·   Saved")
+                                            : ""),
+                      17, active ? mint : muted);
+                Rect sideBar{main.x + main.w, row.y, row.w - main.w, row.h};
+                label(sideBar.cell(0, 0, 1, 2), freqBand(a[2]), 19, fg, 2);
+                label(sideBar.cell(0, 1, 1, 2), a[3] + "%", 17, muted, 2);
+                hit(r, NetRow + i);
+            }
+        }
+        if (netTab && netMessage.size() && !netFailed && !netLog.empty())
+            summary += "   ·   " + netLog[0];
+        nav(rows.size());
+    } else if (netTab == 2) {
+        if (summary.empty())
+            summary = L("Fedora   /   ·   Yazılabilir CHROOT", "Fedora   /   ·   Writable CHROOT");
+        string actions[] = {L("Denetle", "Check"), L("Güncelle", "Update"), L("Onar", "Repair")};
+        for (int i = 0; i < 3; i++)
+            chip(band(24, 13).cell(i, 0, 3, 1, gap), NetCheck + i, actions[i], i == 1);
+        auto a = band(40, 44);
+        panel(a, cell);
+        a = a.pad(u(16), u(8));
+        if (netLog.empty())
+            paragraphs(a,
+                       L("Paket veritabanını denetleyin, Fedora’yı güncelleyin veya temel "
+                         "paketleri yeniden kurun. Son DNF günlüğü için Yenile’ye dokunun.",
+                         "Check the package database, update Fedora or reinstall core "
+                         "packages. Refresh to view the latest DNF log."),
+                       18, muted);
+        else
+            for (int i = 0; i < 4 && i + netLogOffset < int(netLog.size()); i++)
+                label(a.cell(0, i, 1, 4), netLog[i + netLogOffset], 16, fg);
+        nav(netLog.size());
+    } else if (remoteInfo.size() == 5) {
+        auto &a = remoteInfo;
+        summary = L("Geçici erişim   ·   En fazla 15 dk.", "Temporary access   ·   Up to 15 min");
+        card(band(24, 20), 0, "ssh -p " + a[3] + " " + a[1] + "@" + a[2],
+             "TCP " + a[3] + "   ·   Ed25519", artwork::ssh, true);
+        paragraphs(band(48, 27),
+                   L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.") +
+                       "\n" + a[4],
+                   17, fg);
+        chip(band(82, 15).cell(0, 0, 2, 1, gap), NetRefresh, L("Denetle", "Check"));
+        chip(band(82, 15).cell(1, 0, 2, 1, gap), NetStop, L("SSH’ı kapat", "Stop SSH"), true);
+    } else {
+        if (summary.empty())
+            summary = L("Yerel ağ   ·   OpenSSH", "Local network   ·   OpenSSH");
+        card(band(26, 24), 0, L("PC’den bağlan", "Connect from PC"),
+             L("Wi-Fi üzerinden SSH", "SSH over Wi-Fi"), artwork::ssh);
+        paragraphs(band(55, 22),
+                   L("PC ve tableti aynı güvenilir ağa bağlayın. Geçici erişim "
+                     "için kayıtlı bir SSH anahtarı gerekir.",
+                     "Use the same trusted Wi-Fi network. Temporary access "
+                     "requires a registered SSH key."),
+                   18, muted);
+        chip(band(82, 15), NetSsh, L("SSH bağlantısı", "SSH connection"), true);
+    }
+    if (netTab == 0)
+        chip(band(12, 10).cell(2, 0, 3, 1), 640, L("Gelişmiş", "Advanced"));
+    label(netTab == 0 ? band(12, 10).cell(0, 0, 3, 1) : band(12, 10), summary, 17,
+          netFailed ? red : mint, 1);
+}

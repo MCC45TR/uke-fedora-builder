@@ -1,0 +1,208 @@
+// SPDX-License-Identifier: MIT
+use crate::{images, maintenance, remote, wifi};
+use std::{
+    io::{self, Read, Write},
+    os::unix::net::UnixStream,
+    time::Duration,
+};
+
+struct Input([u8; 512]);
+impl Drop for Input {
+    fn drop(&mut self) {
+        for v in &mut self.0 {
+            unsafe { std::ptr::write_volatile(v, 0) }
+        }
+    }
+}
+fn invalid() -> io::Error {
+    io::ErrorKind::InvalidInput.into()
+}
+fn reply(s: &mut UnixStream, kind: u8, value: &str) -> io::Result<()> {
+    let [lo, hi] = u16::try_from(value.len())
+        .map_err(|_| invalid())?
+        .to_le_bytes();
+    s.write_all(&[kind, lo, hi])?;
+    s.write_all(value.as_bytes())
+}
+fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
+    let v = std::str::from_utf8(b).map_err(|_| invalid())?;
+    if v.chars().any(char::is_control) {
+        return Err(invalid());
+    }
+    match op {
+        3 if v.len() >= 18
+            && matches!(b[0], b'0' | b'1')
+            && v.get(1..18).is_some_and(|s| {
+                s.split(':').count() == 6
+                    && s.split(':')
+                        .all(|p| p.len() == 2 && p.bytes().all(|n| n.is_ascii_hexdigit()))
+            }) =>
+        {
+            Ok(v)
+        }
+        5 if !v.is_empty() && v.len() <= 20 && v.bytes().all(|c| c.is_ascii_digit()) => Ok(v),
+        20..=39 if b.len() <= 480 => Ok(v),
+        40..=59 | 65..=69 if b.len() <= 512 => Ok(v),
+        1 | 2 | 4 | 6..=16 if v.is_empty() => Ok(v),
+        _ => Err(invalid()),
+    }
+}
+pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
+    socket.set_read_timeout(Some(Duration::from_secs(240)))?;
+    socket.set_write_timeout(Some(Duration::from_secs(5)))?;
+    socket.write_all(&[0])?;
+    let mut ssh: Option<remote::Remote> = None;
+    loop {
+        let mut header = [0u8; 3];
+        if socket.read(&mut header[..1])? == 0 {
+            return Ok(());
+        }
+        socket.read_exact(&mut header[1..])?;
+        let [op, lo, hi] = header;
+        let mut input = Input([0; 512]);
+        let b = input
+            .0
+            .get_mut(..u16::from_le_bytes([lo, hi]) as usize)
+            .ok_or_else(invalid)?;
+        socket.read_exact(b)?;
+        let arg = decode(op, b)?;
+        let value = (|| -> io::Result<String> {
+            match op {
+                1 | 2 => wifi::scan(op == 2),
+                3 => {
+                    ssh = None;
+                    wifi::connect(&arg[1..18], &arg[18..], arg.starts_with('1'))?;
+                    wifi::scan(false)
+                }
+                4 => images::catalog(),
+                5 => images::download(arg, |done, total| {
+                    reply(&mut socket, 2, &format!("{done} {total}"))
+                }),
+                6 | 8 => {
+                    if op == 6 && ssh.is_none() {
+                        ssh = Some(remote::start(user, &wifi::address()?)?);
+                    }
+                    let result = ssh.as_mut().ok_or_else(invalid)?.info();
+                    if result.is_err() {
+                        ssh = None
+                    }
+                    result
+                }
+                7 => {
+                    ssh = None;
+                    Ok(String::new())
+                }
+                9 => maintenance::logs(),
+                10..=12 => {
+                    ssh = None;
+                    maintenance::launch(op)
+                }
+                13..=16 => {
+                    ssh = None;
+                    crate::care::request(op)
+                }
+                20..=39 => {
+                    ssh = None;
+                    images::request(op, arg)
+                }
+                40..=59 => {
+                    ssh = None;
+                    crate::vault::request(op, arg, user)
+                }
+                65..=69 => {
+                    ssh = None;
+                    wifi::advanced(op, arg)
+                }
+                _ => Err(invalid()),
+            }
+        })();
+        drop(input);
+        match value {
+            Ok(v) => reply(&mut socket, 0, &v)?,
+            Err(e) => reply(
+                &mut socket,
+                1,
+                match e.kind() {
+                    io::ErrorKind::StorageFull => "space",
+                    io::ErrorKind::NotConnected => "offline",
+                    io::ErrorKind::AlreadyExists => "exists",
+                    io::ErrorKind::PermissionDenied => "denied",
+                    _ => "failed",
+                },
+            )?,
+        }
+    }
+}
+pub fn report(option: &str) -> io::Result<()> {
+    unsafe extern "C" {
+        fn geteuid() -> u32;
+    }
+    if unsafe { geteuid() } != 0 {
+        return Err(io::ErrorKind::PermissionDenied.into());
+    }
+    if option == "--image-status" {
+        let rows = images::catalog()?;
+        println!("assets={}", rows.lines().count());
+        return Ok(());
+    }
+    let rows = wifi::scan(option == "--network-scan")?;
+    let addr = wifi::address().ok();
+    let saved = rows.lines().filter(|r| r.ends_with("\t1")).count();
+    let mut bands = [0; 3];
+    for row in rows.lines() {
+        if let Some(freq) = row.split('\t').nth(2).and_then(|s| s.parse::<u32>().ok()) {
+            bands[match freq {
+                2400..=2500 => 0,
+                4900..=5900 => 1,
+                _ => 2,
+            }] += 1;
+        }
+    }
+    println!(
+        "wifi_24={} wifi_5={} other={} ipv4={} saved={saved}",
+        bands[0],
+        bands[1],
+        bands[2],
+        addr.is_some()
+    );
+    Ok(())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn fixed_protocol() {
+        assert!(decode(3, b"1AB:cd:ef:09:18:ff secret ").is_ok());
+        assert!(decode(5, b"42").is_ok());
+        assert!(decode(20, b"").is_ok() && decode(40, b"").is_ok());
+        assert!(decode(20, &[b'1'; 481]).is_err());
+        for (op, v) in [
+            (3, "1invalid"),
+            (3, "1AB:cd:ef:09:18:ffsecret\n"),
+            (3, "0AB:cd:ef:09:18:ü"),
+            (5, "-1"),
+            (5, "http://test"),
+            (11, "--no-gpgchecks"),
+            (19, ""),
+            (20, "a\nb"),
+            (65, "bad\tkey"),
+        ] {
+            assert!(decode(op, v.as_bytes()).is_err());
+        }
+    }
+    #[test]
+    fn partial_frame_and_drop() {
+        let (mut a, b) = UnixStream::pair().unwrap();
+        let t = std::thread::spawn(|| serve(b, "demo"));
+        let mut r = [9];
+        a.read_exact(&mut r).unwrap();
+        assert_eq!(r, [0]);
+        a.write_all(&[7]).unwrap();
+        a.write_all(&[0, 0]).unwrap();
+        let mut f = [1; 3];
+        a.read_exact(&mut f).unwrap();
+        assert_eq!(f, [0; 3]);
+        drop(a);
+        t.join().unwrap().unwrap();
+    }
+}

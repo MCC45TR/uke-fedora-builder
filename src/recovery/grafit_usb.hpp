@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: MIT
+// Included inside UI. All authorization decisions originate on the physical panel.
+string usbPending, usbCleanup, adbState;
+int usbSelected = 0;
+bool usbError = false;
+string usbQuery(int op, const string &key = {}) {
+#ifndef GRAFIT_UI_TEST
+    extern int usb_command(Backend *, int, const char *, char *, size_t) asm("usb_command");
+    if (b) {
+        char out[1024] = {};
+        if (usb_command(b, op, key.c_str(), out, sizeof(out)))
+            return "!";
+        return out;
+    }
+#else
+    (void)key;
+#endif
+    if (op == 0)
+        return "device\nconfigured\nhigh-speed\nsuper-speed\nPD\n9.0 V · 1.8 A · 16.2 W\n—";
+    if (op == 1)
+        return request == 81 ? "42%"
+                             : "218EA2903FEC2754A3717B8DA964B44FEB529953EE55501C18BD80A7784017AA";
+    if (op == 5)
+        return "218EA2903FEC2754A3717B8DA964B44FEB529953EE55501C18BD80A7784017AA";
+    if (op == 7)
+        return "sideload.zip · 409600 B\t1:2:3\n";
+    return "ok";
+}
+vector<string> usbLines(int op) {
+    vector<string> result;
+    istringstream input(usbQuery(op));
+    for (string s; getline(input, s);)
+        result.push_back(s);
+    return result;
+}
+void usbFingerprint(const string &hash, int y) {
+    for (int i = 0; i < 2; ++i) {
+        string value;
+        for (int n = 0; n < 4; ++n)
+            value += (n ? "  " : "") + hash.substr(i * 32 + n * 8, 8);
+        label(band(y + i * 9, 9), value, 20, fg, 1);
+    }
+}
+void usbDraw() {
+    heading(L("Bağlantılar", "Connections"));
+    if (usbTab != 2)
+        usbCleanup.clear();
+    if (usbTab == 0) {
+        auto nav = [&](int i) { return band(0, 11).cell(i, 0, 4, 1, u(8)); };
+        chip(nav(0), UsbTab, "USB", true);
+        chip(nav(1), OpenNetwork, "Wi-Fi");
+        chip(nav(2), OpenSsh, "SSH");
+        chip(nav(3), DeviceInfo, L("Aygıtlar", "Devices"));
+    } else {
+        choices(band(0, 11), UsbTab, {"USB", L("Bağlantı bilgileri", "Connection details"),
+                 L("Güvenilen bilgisayarlar", "Trusted computers")}, usbTab);
+    }
+    if (usbTab == 0) {
+        auto tile = [&](int i) {
+            int cols = 2;
+            return band(14, 71).cell(i % cols, i / cols, cols, 8 / cols, u(10));
+        };
+        card(tile(0), Mtp, "MTP", L("Ev klasörü", "Home folder"), artwork::mtp);
+        card(tile(1), Raw, L("Linux bölümünü paylaş", "Share Linux volume"),
+                        L("Ham disk erişimi", "Raw disk access"), artwork::shareDisk);
+        card(tile(2), 620, "ADB", L("Kabuk ve dosya", "Shell and files"), artwork::adb);
+        card(tile(3), 621, "ADB sideload", L("ZIP al", "Receive ZIP"),
+                        artwork::sideload);
+        card(tile(4), 622, L("Seri kabuk", "Serial shell"), "USB · CDC ACM",
+                        artwork::serial);
+        card(tile(5), 623, L("MTP + seri kabuk", "MTP + serial shell"), L("Dosya ve kabuk", "Files and shell"),
+                        artwork::composite);
+        card(tile(6), UsbTab + 1, L("Bağlantı bilgileri", "Connection details"),
+             L("Rol, hız ve güç", "Role, speed and power"), artwork::usbSetup);
+        card(tile(7), UsbTab + 2, L("Güvenilen bilgisayarlar", "Trusted computers"),
+             L("ADB anahtarları", "ADB keys"), artwork::trustedPc);
+        toggle(band(87, 12), ReadToggle, L("Salt okunur MTP", "Read-only MTP"), readOnly);
+        return;
+    }
+    if (usbTab == 1) {
+        auto fields = usbLines(0);
+        fields.resize(7, "—");
+        auto line = [&](int i) { return band(14, 54).cell(0, i, 1, 5); };
+        rowInfo(line(0), L("Rol ve durum", "Role and state"), fields[0] + " · " + fields[1]);
+        rowInfo(line(1), L("Hız / azami", "Speed / maximum"), fields[2] + " / " + fields[3]);
+        rowInfo(line(2), L("Güç kaynağı", "Power source"), fields[4]);
+        rowInfo(line(3), L("Ölçülen güç", "Measured power"), fields[5]);
+        rowInfo(line(4), L("Harici bölüm", "External volume"), fields[6]);
+        auto actions = band(72, 23);
+        auto part = [&](int i) { return actions.cell(i, 0, 3, 1, u(10)); };
+        illustratedTile(part(0), 624, L("USB yedek", "USB backup"), L("Dosya seç", "Select files"),
+                        artwork::usbBackup);
+        illustratedTile(part(1), 625, L("USB araçları", "USB tools"),
+                        L("Arşiv ve kasa", "Archive and vault"), artwork::usbTools);
+        illustratedTile(part(2), 549, L("USB kurulumu", "USB setup"), "ZIP + .asc",
+                        artwork::usbSetup);
+        return;
+    }
+    if (b && !authenticated()) {
+        usbPending.clear();
+        usbCleanup.clear();
+        card(band(22, 32), 626, L("Anahtarları yönet", "Manage keys"),
+             L("Yönetici hesabıyla açın", "Sign in as an administrator"), artwork::trustedPc, true);
+        label(band(61, 15),
+              L("Her hesabın ayrı bir güven listesi vardır.",
+                "Each account has its own trusted computers."),
+              18, muted, 1);
+        return;
+    }
+    if (!usbCleanup.empty()) {
+        label(band(18, 14), L("Aktarılan dosyalar silinsin mi?", "Delete staged files?"), 22, red,
+              1);
+        istringstream input(usbCleanup);
+        int y = 35;
+        for (string s; getline(input, s); y += 10)
+            label(band(y, 10), s.substr(0, s.find('\t')), 19, fg, 1);
+        auto row = band(66, 15);
+        chip(row.cell(0, 0, 2, 1, u(10)), 634, L("Vazgeç", "Cancel"), true);
+        chip(row.cell(1, 0, 2, 1, u(10)), 635, L("Dosyaları sil", "Delete files"));
+        return;
+    }
+    if (usbError)
+        label(band(85, 12), L("İşlem başarısız. Yeniden deneyin.", "Operation failed. Try again."),
+              18, red, 1);
+    else
+        chip(band(85, 12), 633, L("Sideload dosyalarını temizle", "Clear sideload files"));
+    auto keys = usbLines(5);
+    if (keys.empty() || keys.front().size() != 64) {
+        card(band(22, 32), 0,
+             keys.empty() ? L("Kayıtlı bilgisayar yok", "No saved computers")
+                          : L("Anahtarlar okunamadı", "Cannot read keys"),
+             L("Yeni bilgisayarı ADB ekranından onaylayın.",
+               "Approve a new computer on the ADB screen."),
+             artwork::trustedPc);
+        usbPending.clear();
+        return;
+    }
+    usbSelected = clamp(usbSelected, 0, int(keys.size()) - 1);
+    usbPending = keys[usbSelected];
+    auto nav = band(18, 13);
+    chip(nav.cell(0, 0, 3, 1, u(8)), usbSelected ? 627 : 0, L("Önceki", "Previous"));
+    label(nav.cell(1, 0, 3, 1), to_string(usbSelected + 1) + " / " + to_string(keys.size()), 19, fg,
+          1);
+    chip(nav.cell(2, 0, 3, 1, u(8)), usbSelected + 1 < int(keys.size()) ? 628 : 0,
+         L("Sonraki", "Next"));
+    label(band(35, 10), L("Güvenilen bilgisayar · SHA-256", "Trusted computer · SHA-256"), 19, blue,
+          1);
+    usbFingerprint(usbPending, 46);
+    chip(band(71, 13), 629, L("Bu bilgisayarı unut", "Forget this computer"));
+}
+bool usbSharingDraw() {
+    if (request < 80 || request > 84)
+        return false;
+    heading(request == 80   ? "ADB"
+            : request == 81 ? "ADB sideload"
+            : request == 82 ? "USB Serial"
+                            : "MTP + Serial");
+    if (request >= 82) {
+        card(band(4, 30), 0, L("Seri kabuk açık", "Serial shell active"),
+             "/dev/ttyACM*   ·   115200   ·   8N1",
+             request == 82 ? artwork::serial : artwork::composite, true);
+        label(band(39, 13),
+              L("Kendi ev klasörünüz · Salt okunur komutlar",
+                "Your home folder · Read-only commands"),
+              20, fg, 1);
+        label(band(53, 12), "help    pwd    id    ls    cd    stat    cat    exit", 18, muted, 1);
+        if (request > 82)
+            chip(band(72, 15), 0,
+                 request == 83 ? L("MTP · Salt okunur", "MTP · Read only")
+                               : L("MTP · Yazılabilir", "MTP · Read and write"));
+        return true;
+    }
+    const auto &state = adbState;
+    if (state.size() == 64) {
+        usbPending = state;
+        label(band(1, 13), L("Bu bilgisayara izin verilsin mi?", "Allow this computer?"), 25, fg,
+              1);
+        label(band(16, 10),
+              L("ADB anahtarını karşılaştırın · SHA-256", "Compare the ADB key · SHA-256"), 18,
+              muted, 1);
+        usbFingerprint(state, 27);
+        auto actions = band(51, 15);
+        chip(actions.cell(0, 0, 2, 1, u(10)), 630, L("Bir kez izin ver", "Allow once"), true);
+        chip(actions.cell(1, 0, 2, 1, u(10)), 631, L("Güven ve kaydet", "Always allow"));
+        chip(band(70, 13), 632, L("Reddet", "Deny"));
+        if (usbError)
+            label(band(84, 11),
+                  L("Kaydedilemedi. Bir anahtar silin.", "Could not save. Remove a key."), 18, red,
+                  1);
+        return true;
+    }
+    usbPending.clear();
+    bool stage = request == 81;
+    string statusText = state == "waiting"  ? L("Bilgisayar bekleniyor", "Waiting for a computer")
+                        : state == "ready"  ? L("Bağlandı", "Connected")
+                        : state == "staged" ? L("Aktarım tamamlandı", "Transfer complete")
+                        : state == "failed" || state == "!"
+                            ? L("Dosya kaydedilemedi", "File could not be saved")
+                            : state;
+    card(band(3, 28), 0, statusText, stage ? "adb sideload system.zip" : "adb shell help",
+         stage ? artwork::sideload : artwork::adb, true);
+    if (stage) {
+        label(band(36, 14), "downloads/sideload.zip", 21, fg, 1);
+        label(band(52, 13),
+              L("Sadece aktarım · Kurulum için imza gerekir",
+                "Transfer only · Installation requires signature"),
+              18, muted, 1);
+        label(band(69, 13), L("İmzayı ADB modunda gönderin.", "Send the signature in ADB mode."),
+              18, blue, 1);
+    } else {
+        label(band(34, 13),
+              L("Ev klasörü · Tek dosya · En fazla 1 GiB",
+                "Home folder · Single file · 1 GiB maximum"),
+              18, muted, 1);
+        label(band(49, 11), "adb push report.txt /sdcard/report.txt", 18, fg, 1);
+        label(band(62, 11), "adb pull /sdcard/report.txt", 18, fg, 1);
+        label(band(75, 11), "adb push system.zip.asc /sideload.zip.asc", 18, fg, 1);
+    }
+    return true;
+}
+bool usbPress(int id) {
+    if (id < 620 || id > 635)
+        return false;
+    if (!touchPress)
+        return true;
+    usbError = false;
+    if (page == Usb && usbTab == 0 && id <= 623) {
+        usbPending.clear();
+        begin(id == 623 && !readOnly ? 84 : 80 + id - 620, Sharing);
+    } else if (page == Usb && usbTab == 1) {
+        if (id == 624)
+            begin(FileAuth, Backup);
+        if (id == 625)
+            netOpen(4);
+    } else if (page == Usb && usbTab == 2) {
+        if (id == 633) {
+            usbCleanup = usbQuery(7);
+            if (usbCleanup.empty() || usbCleanup == "!") {
+                notice(usbCleanup.empty() ? L("Sideload dosyası yok.", "No sideload files.")
+                                          : L("Dosyalar okunamadı.", "Cannot inspect files."),
+                       Usb);
+                usbCleanup.clear();
+            }
+        } else if (id == 634 || id == 635) {
+            if (id == 635 && !usbCleanup.empty())
+                usbError = usbQuery(8, usbCleanup) != "ok";
+            usbCleanup.clear();
+        } else if (id == 626)
+            begin(FileAuth, Usb);
+        else if (id == 627 || id == 628)
+            usbSelected += id == 627 ? -1 : 1;
+        else if (id == 629 && usbPending.size() == 64) {
+            usbError = usbQuery(6, usbPending) != "ok";
+            usbPending.clear();
+        }
+    } else if (page == Sharing && (request == 80 || request == 81) && id >= 630 &&
+               usbPending.size() == 64) {
+        usbError = usbQuery(id - 628, usbPending) != "ok";
+        usbPending.clear();
+        if (id == 632)
+            leave();
+    }
+    dirty = true;
+    return true;
+}

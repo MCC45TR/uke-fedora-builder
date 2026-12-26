@@ -1,0 +1,328 @@
+# Uke Linux Recovery 2.2.2
+
+This development target combines a Senemos ARM64 kernel, a Rust PID 1 and a
+C++20 interface on the internal DSI connector. It uses libdrm, FreeType and
+evdev directly. Only the independent initramfs starts the Recovery interface.
+The development carrier is unsigned. **Do not flash it.**
+
+The home screen groups files, connections, backups, health, diagnostics, repairs,
+system storage and settings. Use the footer to lock the screen, open the terminal,
+select a boot target or restart. Tap the status area for device details.
+Preview 910–913 shows the backup, repair, system and settings menus. Use
+810–813 for their portrait layouts.
+
+## Build and preview
+
+Use the Fedora builder toolchain with Rust, C++20, libxcrypt, libdrm and
+FreeType and zlib headers, Noto Sans, OpenSSL with development headers, rsync, GNU tar, zstd and user namespaces.
+Run these commands from this directory with a private output directory.
+
+```bash
+out=$(mktemp -d)
+./test.sh "$out"
+"$out/host/recovery" --version
+"$out/host/recovery" --preview 0 /usr/share/fonts/google-noto/NotoSans-Regular.ttf > "$out/home.ppm"
+"$out/host/recovery" --preview 12 /usr/share/fonts/google-noto/NotoSans-Regular.ttf > "$out/auth.ppm"
+```
+
+Preview mode uses synthetic statistics. The last digit chooses home, USB,
+authentication, disk warning, reset, confirmation, sharing or status (0–7).
+The tens digit selects the quarter turn.
+The extended native gallery uses 100 for home, 101 for USB, 102 for
+authentication, 108 for the terminal, 111 for the lock screen, 112 for
+health, 113 for local kernel channels, 117 for files, 125 for the terminal menu,
+126 for the repair warning and 186 for a writable CHROOT. Network and recovery examples use 187–195. Views 500–519 show USB, battery, UFS, filesystem checks, recovery, advanced networking, archives, setup and progress. Settings use
+130–137, layout planning and physical partitions 140–154, diagnostics 160–164 and error QR codes
+170–174. Add 100 for portrait. These examples do not open a device.
+Preview 99 runs navigation and layout assertions without printing an image.
+
+Offline partition operations require PID 1 and a matching POCO Pad X1 device tree.
+
+For a cross-build, supply the existing Senemos host toolchain, matching
+Fedora ARM64 sysroot and Rust standard library, QEMU user and system paths.
+Set `DRM` and `FT` to the include directories when using extracted headers.
+The kernel configuration transformation retains the Uke boot argument
+selector and enables a separate initramfs for this target only. Set `CRYPTSETUP_ARM64` to the verified Fedora ARM64 cryptsetup binary when the sysroot only contains its libraries.
+
+```bash
+./test.sh "$out" arm64
+./kernel-config.sh "$seed" > "$out/arm64.config"
+./check-handoff.sh "$prepared_linux" "$out/arm64.config"
+# Use the isolated recovery output directory for the existing Senemos launcher.
+(cd "$launcher_dir" && SENEMOS_SOURCE="$prepared_linux" SENEMOS_CONFIG="$out/arm64.config" SENEMOS_INCREMENTAL=0 ./senemos-derle.sh --image-only)
+k="$launcher_dir/.senemos-arm64/latest"
+./initramfs.sh "$k" "$out/arm/recovery" "$FONT" "$verified_firmware" "$out/recovery.cpio.zst"
+./qemu.sh "$k" "$out/recovery.cpio.zst"
+```
+
+On a Fedora development PC with the required utilities and subordinate UID
+and GID ranges, run `bash tests/network-session.sh` to check the private
+bus, scan requests, DNF check and refusal paths without a real network.
+
+The firmware tree must contain verified Uke CSOT and TM touch images,
+QCA6750 WPSS files and WCN6750 hw1.0 board and regulatory files.
+The packer checks kernel output digests, module ABI, signature metadata and
+dependency resolution. QEMU runs the initramfs with no guest disk or network.
+Its headless test does not qualify DSI, physical keys, IIO, touch or USB.
+
+## Controls and access
+
+Volume keys move focus. A short power press selects. Hold power for 750 ms
+and release to go back. The header switches language and locks or unlocks
+automatic orientation. Keyboard layouts are independent of
+the screen language. Show reveals the password for three seconds.
+
+Recovery opens ext4 and single-device Btrfs roots read-only with journal or log replay disabled. Btrfs requires Fedora on the default subvolume and an unambiguous device match. The local account rules extend the Fedora rescue policy in
+`../image/rescue-admin-policy.sh`. Only the supported unambiguous Fedora
+wheel rule is accepted. Complex sudoers configurations, drop-ins, locked
+or expired accounts, unsupported hashes and invalid clocks fail closed.
+Five failed attempts impose a 30-second monotonic cooldown.
+
+In the standalone image, USB storage requires physical acceptance bound to the recovery executable,
+a touchscreen interaction and an authenticated local administrator. The
+development archive contains no acceptance record. MTP exposes only the
+home tree. It rejects links, path components and special files. USB Disk
+requires a separate warning acknowledgement and exclusive access to the
+identified Linux partition. Disconnect and exit tear down the gadget.
+The unlocked bootloader remains a separate access path. Authentication
+in this interface provides no disk encryption.
+
+### USB access
+
+Choose **Connections → USB** on the tablet. Serial and ADB use the signed-in
+user or prompt for a password. MTP + Serial is the only combined profile.
+Serial uses CDC ACM at 115200 8N1. Both inspection shells provide help, pwd,
+id, ls, cd, stat, cat and exit inside the account home directory. Use the
+touchscreen CHROOT workflow for unrestricted system repair.
+
+Approve the ADB computer fingerprint on the tablet. Choose once or remember
+for this account. Use **Trusted computers** to forget a PC or clear a received pair.
+ADB supports file transfer under /sdcard with overwrite protection. To send
+an image, use ADB to push its detached signature to /sideload.zip.asc,
+switch to sideload and run `adb sideload image.zip`. Review the resulting
+archive in **Setup → Local ZIP**. Sideload itself only receives the file.
+
+Connect a single ext4 or exFAT USB partition before opening
+**USB → Connection → USB tools** or **USB setup**. The mount is private
+to that session. Use Backup for full and incremental GnuPG-encrypted archives
+of system directories and the selected home, with credential exclusions.
+Keep all parts and their ordered SHA-256 manifests. There is no automated
+chain restore. SSH backups need an existing known host and noninteractive
+Ed25519 user key. The destination is ~/UkeRecovery on the remote computer.
+The archive manager inspects and extracts regular ZIP, 7z and tar entries
+to a fresh directory. Cache cleanup targets downloaded DNF packages.
+Btrfs snapshots require a compatible Btrfs installation and utilities.
+
+## Reset and boot boundaries
+
+`reset-bundle.sh` signs a prepared clean Fedora root for either `keep-files`
+or `keep-system`. Both require the matching 64-digit hexadecimal baseline
+in `usr/lib/uke/reset-baseline`. The clean snapshot supplies Fedora, Uke and
+updates without personal accounts or additional applications. The first
+mode restores local account files and home data. The second retains the
+clean system. The test exercises directory exchange and reverse exchange.
+
+The receiver accepts a signed bundle over ACM using `send-image.sh` or
+scans a single removable FAT, exFAT or ext4 partition for
+`/uke-linux/keep-files.uke` and `/uke-linux/keep-system.uke`. The offline
+transaction requires a trusted key, a matching system baseline, at least
+36% reported charge and room for the bundle and staged root plus reserve.
+The exchange backend requires a separately provisioned exchangeable root.
+A bare mounted userdata root has no such activation path. The development
+archive omits the signing trust anchor and live activation profile.
+
+Normal reboot is available. In the standalone image A/B and rescue requests require a trusted
+offline adapter for the existing guarded deployment workflow. This image
+does not include one. The ordinary updater checks the running Fedora
+kernel, selected boot slot, installed bundle and approved rollback state.
+Recovery must preserve all those checks.
+
+The host carrier utility accepts only a validated, ramdisk-only v4 header
+page and a compressed initramfs. It creates a new unsigned regular file,
+without copying Android version claims, signatures or AVB metadata. It
+cannot change how the device selects a kernel. A forced built-in initramfs
+prevents a ramdisk-only installation from launching this target. Preserve
+both recovery backups and the verified rescue path. A signed boot path,
+first-slot boot, authentication, touch, USB and return-to-Fedora checks
+must precede deployment to the other slot.
+
+### Kernel-selected recovery on A/B devices
+
+The paired Linux 7.4 development path uses the normal forced kernel
+configuration. Pass Linux's host `gen_init_cpio` executable as argument
+six of `initramfs.sh` to include a console node in the standalone root.
+The matching kernel patch and the diskless test launcher are documented
+in the Senemos kernel repository under `patches/boot`. The development
+kernel uses a test program for normal boot and is unsuitable for a tablet.
+
+The independent interface runs as PID 1. Reboot system requests a hardware
+restart. The Fedora RPM supplies the CLI and application for packaging.
+Updating the RPM removes the old graphical startup units, key listener,
+reboot intercept and service sockets. It does not modify boot or recovery
+partitions. Old application copies in the private state directory are inert.
+
+Use `sudo uke-recoveryctl recovery-status` to check the current pair.
+`sudo uke-recoveryctl reboot recovery` requires an approved running image,
+a matching hash pin in that kernel and the matching recovery ramdisk in
+the selected slot. A mismatch cancels the request without scheduling an
+alternative boot. The kernel rechecks the ramdisk before selecting /init.
+Check `boot_pair_reason` if the pair is unverified. A missing selector requires
+a kernel built with the standalone archive. A mismatched ramdisk requires the
+matching Recovery image for that slot.
+
+For a production build tree, `standalone-pair.sh prepare` verifies the
+application digest and matching module signatures and prepares the archive
+and pin before the final Image link. Its verify step checks the final
+Image, normal Fedora boot root and pin. The generated carrier still needs
+the project's signed deployment and physical acceptance workflow.
+
+### Grafit controls
+
+Choose a scale from 1.5× to 3×, a theme, language and keyboard layout.
+A physical keyboard hides the on-screen keyboard and a mouse enables the
+pointer. The terminal sends Ctrl, Alt, Esc, Tab and navigation sequences.
+Automatic brightness uses the dual light sensor. Moving the slider disables
+automatic control. The flashlight switches off at lock, exit or after 60 seconds.
+
+Enable startup authentication to reuse a local administrator session until
+lock. Passwords are never saved. Persistent settings require an authenticated
+session and a writable installation. The file manager opens the identified
+Fedora root for writing only after authentication. The worker drops privileges
+to the selected user. It confines operations to the user's home and one
+eligible USB volume. Backups and copies verify bytes before publication.
+Move requires a shared filesystem. Only empty directories can be deleted.
+Group changes restore the primary group. Leaving restores read-only inspection.
+
+Choose Repair → Terminal → System repair for a writable Bash shell as
+root. Review the warning on the built-in touchscreen and authenticate
+with a local Fedora administrator account or use the unlocked startup session. Changes to system
+files take effect on disk. Use `exit` to close the shell. Recovery
+opens the identified Fedora root privately for writing, then returns to
+read-only inspection when the session closes. A read-only encrypted
+mapping cannot enter offline repair.
+
+The repair shell has file management capabilities. Boot files, user
+homes, raw disks, kernel interfaces and network access are isolated.
+Use Read-only inspection to browse /system. The built-in commands are
+help, pwd, id, ls, cd, stat, cat and exit.
+
+### Wi-Fi, system downloads, package repair and SSH
+
+Tap **Network** on the home screen and authenticate on the built-in
+touchscreen. The UI stays in RAM. Recovery loads the signed wireless
+driver stack and runs D-Bus, wpa_supplicant and NetworkManager in a private
+view of the installed Fedora root. This requires a supported writable Fedora
+installation with working tools, account files, CA certificates and clock.
+A missing or damaged installation can prevent network operations.
+The worker uses its own /run and DNS configuration and exits with the session.
+No display manager or regular Fedora service manager starts.
+
+- **Wi-Fi** lists signal strength, security, band and saved profiles.
+  Tap Scan to refresh. Select the access point, then enter its password
+  with either keyboard. Leave the password empty to use a matching saved
+  connection. Save network promotes a successful new connection to a
+  persistent NetworkManager profile with autoconnect. Otherwise a new
+  connection stays in memory. Advanced supports hidden WPA2 networks, saved profile removal, static IPv4, gateway, DNS and DHCP reset. New enterprise profiles are unsupported.
+- **GitHub** lists supported system archives in MCC45TR/uke-linux releases.
+  Confirm the selected file and size. Recovery verifies the byte count and
+  GitHub SHA-256 digest before publishing the file under
+  `/var/lib/uke-recovery/downloads/`. Select the same asset to resume a
+  partial download. Setup filters release, desktop, shell, filesystem and layout.
+  For local ZIP and USB, staging requires a matching .asc signature, an
+  independently installed trusted /etc/uke-recovery/images.gpg keyring
+  and valid Uke manifest and payload hashes. Verified files are prepared in
+  a digest-named directory for host fastboot. Staging does not flash or boot.
+- **DNF** is also available under Terminal → CHROOT → DNF recovery.
+  Check runs `dnf5 check`. Update upgrades Fedora userspace with package
+  signature checks. Repair reinstalls bash, coreutils, rpm and dnf5.
+  Both write operations require touchscreen confirmation, a healthy
+  battery at 40% or higher and at least 8 GiB available. The service
+  runs fixed commands in the isolated root. Kernel, Recovery and boot
+  packages are excluded. The interactive shell remains isolated from the
+  network. Leave power connected. Locking a long-running job hides names and controls.
+  The power key toggles the panel during a locked job. Touch wakes it.
+  On completion the session closes if the job was locked.
+- **Repair** combines dependency checks and RPM verification of four core
+  packages. Kernel recovery checks the running release against the installed
+  RPM database and restores vmlinuz from the matching verified linux.img
+  after confirmation. A/B boot partitions are untouched.
+- **System health** shows measured electrical data, estimated time to full
+  during charging and UFS lifetime bands. Run offline e2fsck from here
+  on eligible ext4 roots. Repairs require explicit confirmation and use
+  preen mode. Keep a current backup before repairing a filesystem.
+- **SSH** shows the connection command and Ed25519 host fingerprint.
+  Use a trusted Wi-Fi network and compare the fingerprint on the PC.
+  The temporary listener accepts a registered public key for the selected
+  user on the current Wi-Fi IPv4 address. Leaving Network, locking, changing
+  networks or reaching the 15-minute limit ends temporary access.
+
+Root-only diagnostics on the installed Recovery binary include
+`--network-status` for cached counts, `--network-scan` for a fresh scan
+and `--image-status` for the available system archive count. They do
+not print network names, credentials, addresses or SSH fingerprints.
+
+### Installed layout and physical partitions
+
+Open System and disk → Partitioning, or run
+`sudo /usr/libexec/uke-recovery/recovery --installation`. Recovery
+compares the UFS partition labels and sizes with the mounted Fedora
+root. Boot A/B slots alone cannot identify two Linux installations.
+When the evidence is incomplete, check the reported status before
+planning. Physical partitions lists the device, extent and size of
+each entry. The planner uses the detected data area. LinuxOnly keeps
+userdata intact when no extra partitions are selected.
+
+To change the GPT,
+boot independent Uke Recovery from RAM and authenticate against a
+supported unencrypted Fedora installation. Use a separate personal
+backup and a working external recovery path. Connect one writable ext4
+USB volume. The safety check saves and verifies the original partition
+table there. Keep that volume for restoring the original layout.
+Review the proposed allocation, enter the displayed phrase and confirm
+on the built-in touchscreen. Recovery checks power, device identity,
+exclusive access, saved metadata and the current partition table again.
+Changes are confined to the original userdata area. The signed
+Senemos provision-write-v1 installer uses a separate authorization path.
+
+**Changing the GPT can destroy access to all data in the affected area.**
+The operation only updates partition metadata. It does not migrate files,
+resize filesystems, format partitions or install operating systems.
+Restoring the GPT cannot recover overwritten files.
+
+Health reports local package metadata by channel and shows the system
+setup completion time if recorded. Unknown readings stay blank or show a
+dash. Diagnostics display and export a bounded, sanitized summary of
+journal errors and pstore records. The QR codes contain static help text
+and no device identifiers.
+
+The initramfs uses the IIO mount matrix and acceleration directly.
+Lock rotation to freeze the current angle.
+
+### Language and encrypted storage
+
+Recovery reads the installed system locale when available. The Turkish and
+English interface settings are independent of the keyboard layout.
+
+The independent development initramfs can request a LUKS2 passphrase for
+an identified Linux partition and inspect the unlocked ext4 root read-only.
+It does not convert, rekey or export an encrypted disk. A separate account
+password is still required for administrator operations.
+
+### Firmware
+
+`sudo uke-recoveryctl firmware-audit` compares the image-length prefixes
+of both sets of 22 Uke firmware partitions against the Global 3.0.304.0
+reference. It is read-only. Differences do not indicate which version is
+newer. The reference is not an authorization to flash an image.
+
+Save work before using `sudo uke-recoveryctl firmware-update`. This explicit
+command asks DNF to download a newer uke-firmware-303040 package. It checks
+the Uke signature, device state, available space and single-package plan.
+If an upgrade is ready it requests a reboot. The firmware service consumes
+the request on boot, checks the same package and transaction again,
+installs through DNF without repositories, verifies the installed RPM and
+requests a second reboot on success. Ordinary DNF downloads do not request
+a restart. A failed attempt leaves evidence in /var/lib/uke-recovery and
+does not automatically retry. Inspect the service journal before retrying.
+This workflow updates Fedora files. It does not execute third-party
+installers or overwrite Xiaomi bootloader, modem or trust firmware.
