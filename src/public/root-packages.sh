@@ -48,7 +48,7 @@ public_root_packages() {
             kde|plasma-mobile|nextkde|gnome)
                 selection+=(uke-plasma-camera cryptsetup dracut device-mapper)
                 if [[ $desktop == gnome ]]; then
-                    selection+=(uke-gnome-meta)
+                    selection+=(uke-gnome-meta uke-gnome-keyboard-rs-1.2.0-1.fc46.aarch64 hunspell-tr)
                 else
                     selection+=(plasma-keyboard uke-plasma-keyboard-rs)
                 fi;;

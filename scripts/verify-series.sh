@@ -20,6 +20,7 @@ esac
 shopt -s nullglob
 desktops=(kde-plasma gnome)
 if [[ $3 == dev && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(kde-plasma kde-mobile gnome); fi
+if [[ ${IMAGE_DESKTOP:-} == gnome && $3 == dev && ${IMAGE_LAYOUTS:-all} == singb ]]; then desktops=(gnome); fi
 for desktop in "${desktops[@]}"; do
     for boot in "${layouts[@]}"; do
         image_profile "$2" "$desktop" "$login_shell" ext4 "$boot" "$3"

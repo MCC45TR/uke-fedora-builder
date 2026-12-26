@@ -9,7 +9,7 @@ mode=multiboot
 if [[ ${IMAGE_LAYOUTS:-all} == singb ]]; then mode=singleboot; fi
 export UKE_CONTAINER_ENGINE=docker UKE_SHARED_CORE_PHASE=export
 "$root/ukelinux.sh" --build image --mode "$mode" --filesystem ext4 \
-    --release "${IMAGE_RELEASE:-rawhide}" --desktop kde-plasma --shell "${IMAGE_SHELL:-bash}" --channel "${IMAGE_CHANNEL:-stable}" \
+    --release "${IMAGE_RELEASE:-rawhide}" --desktop "${IMAGE_DESKTOP:-kde-plasma}" --shell "${IMAGE_SHELL:-bash}" --channel "${IMAGE_CHANNEL:-stable}" \
     --kernel-rpm "${IMAGE_KERNEL_RPM:-latest}" --linux-size "${IMAGE_SIZE_MIB:-8192}" \
     --out "$RUNNER_TEMP/uke-build" --yes
 shopt -s nullglob

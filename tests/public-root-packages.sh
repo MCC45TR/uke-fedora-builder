@@ -58,6 +58,7 @@ for channel in stable dev; do
                 if contains gdm; then exit 1; fi
             elif [[ $desktop == gnome ]]; then
                 contains gnome-initial-setup
+                if [[ $channel == dev ]]; then contains uke-gnome-keyboard-rs-1.2.0-1.fc46.aarch64; contains hunspell-tr; fi
                 if contains plasma-setup || contains uke-plasma-keyboard-rs; then exit 1; fi
             elif [[ $desktop == cutefish ]]; then
                 contains cutefish-desktop

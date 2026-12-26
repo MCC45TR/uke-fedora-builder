@@ -223,6 +223,10 @@ if [[ $channel == dev ]]; then
     support=(/usr/bin/{cryptsetup,dmsetup,uke-control,pkexec} /usr/lib/dracut/dracut-install
         /usr/libexec/senemos-uke/"$release"/{root-setup,root-policy,root-convert,root-shutdown,uke-hwkm-luks})
     if [[ $desktop_profile == gnome ]]; then
+        support+=(/usr/bin/uke-gnome-keyboard-rs /usr/share/gnome-shell/extensions/uke-keyboard@senemos.org/slide.js
+            /usr/share/glib-2.0/schemas/99_uke-gnome-keyboard.gschema.override)
+        debugfs -R "cat /usr/share/glib-2.0/schemas/99_uke-gnome-keyboard.gschema.override" "$work/userdata.raw" |
+            grep -F "uke-keyboard@senemos.org"
         support+=(/usr/bin/uke-control-gtk /usr/share/applications/org.uke.Control.Gtk.desktop
             /usr/libexec/uke-control-gtk/root-encryption /usr/lib/pam.d/uke-gtk-root-encryption
             /usr/share/polkit-1/actions/org.senemos.uke.gtk-root-encryption.policy)
@@ -337,6 +341,8 @@ jq --slurpfile images "$work/images.jsonl" --slurpfile super "$seed/super-compos
          replaces_existing_userdata:true,rescue_boot_hardware_tested:false,
          xiaomi_pad_7_128gb_hardware_tested:false,xiaomi_pad_7_256gb_hardware_tested:false} |
     if $channel=="dev" then . + {root_encryption:$encryption} else . end |
+    if $channel=="dev" and .desktop=="gnome" then
+        . + {keyboard_package:"uke-gnome-keyboard-rs-1.2.0-1.fc46.aarch64",keyboard_extension:"uke-keyboard@senemos.org"} else . end |
     if $boot_avb then . + {boot_avb:{partition_name:"boot",partition_size:100663296,algorithm:"SHA256_RSA4096",
         signing_key:"AOSP RSA4096 test key",rollback_index:0,requires_unlocked_bootloader:true,
         source_sha256:{"boot.img":$boot_source,"rescue-boot.img":$rescue_source}}} else . end

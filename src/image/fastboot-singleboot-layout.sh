@@ -17,8 +17,11 @@ fastboot_rescue_kernel() {
          (.kernel_profile=="unstable" and
           .kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
           .kernel_repository=="mcc45tr/uke-linux-dev" and .rpm_dist==".fc46" and
-          (.rpm_version_release|test("^7[.]3[.][0-9]+-[1-9][0-9]*$")) and
-          .kernel_release==(.rpm_version_release+"-unstable")))
+          (((.rpm_version_release|test("^7[.]3[.][0-9]+-[1-9][0-9]*$")) and
+            .kernel_release==(.rpm_version_release+"-unstable")) or
+           (.kernel_key_fingerprint=="67F63EFD4602A9FC1D506C9F323C18871901F98C" and
+            .rpm_version_release=="7.4.0-20" and .kernel_release=="7.4.0-20-senemos-development" and
+            .kernel_source_commit=="d76c1b289d67cc50b73664da5d658d125360eaab"))))
     ' "$1" >/dev/null
 }
 

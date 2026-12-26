@@ -7,6 +7,10 @@ source "$(dirname -- "${BASH_SOURCE[0]}")/ext4-filesystem.sh"
 # Keep the workflow, rescue producer and ZIP packager on the same signed tuple.
 cohort_fastboot_profile() {
     local evr=$1 release=$2 channel=$3 abi
+    if [[ $channel == dev && $evr == 7.4.0-20.fc46 && $release == 7.4.0-20-senemos-development ]]; then
+        printf 'unstable\n'
+        return 0
+    fi
     [[ $evr =~ ^7[.]3[.][0-9]+-[1-9][0-9]*[.]fc46$ ]] || return 1
     case $channel in stable|dev) ;; *) return 1;; esac
     abi=${evr%.fc46}
@@ -40,6 +44,11 @@ cohort_identity() {
          $k.kernel_release == $k.rpm_version_release or
          (($k.rpm_version_release | startswith($k.kernel_release + ".")) and
           ($k.rpm_version_release | ltrimstr($k.kernel_release + ".") | test("^[1-9][0-9]*$"))))) or
+       ($k.kernel_release=="7.4.0-20-senemos-development" and $k.rpm_version_release=="7.4.0-20" and
+        $k.rpm_dist==".fc46" and $k.kernel_profile=="unstable" and
+        $k.kernel_repository=="mcc45tr/uke-linux-dev" and $r.channel=="dev" and
+        $r.fedora_release=="rawhide" and $k.kernel_family=="senemos-uke-linux-kernel-mainline-dev" and
+        $k.kernel_source_commit=="d76c1b289d67cc50b73664da5d658d125360eaab") or
        (($k.kernel_release | rtrimstr("-unstable")) as $abi |
         $k.kernel_profile == "unstable" and $r.channel == "dev" and
         $r.fedora_release == "rawhide" and
@@ -75,7 +84,7 @@ cohort_identity() {
 cohort_repository_release() (
     set -Eeuo pipefail
     local root=$1 rpm_release=$2 profile=${3:-normal} abi base_abi source composition bundle published=false
-    [[ $rpm_release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?$ ]] || return 1
+    [[ $rpm_release == 7.4.0-20 || $rpm_release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?$ ]] || return 1
     abi=$(find "$root/usr/lib/modules" -mindepth 1 -maxdepth 1 -printf '%f\n') || return 1
     case $profile in
         normal)
@@ -88,7 +97,13 @@ cohort_repository_release() (
                 base_abi=$abi
             fi
             ;;
-        unstable) [[ $abi =~ ^7[.]3[.][0-9]+-[1-9][0-9]*-unstable$ ]] || return 1; base_abi=${abi%-unstable};;
+        unstable)
+            if [[ $rpm_release == 7.4.0-20 && $abi == 7.4.0-20-senemos-development ]]; then
+                base_abi=$rpm_release
+            else
+                [[ $abi =~ ^7[.]3[.][0-9]+-[1-9][0-9]*-unstable$ ]] || return 1
+                base_abi=${abi%-unstable}
+            fi;;
         *) return 1;;
     esac
     [[ -d $root/usr/lib/modules/$abi && ! -L $root/usr/lib/modules/$abi ]] || return 1
@@ -103,6 +118,9 @@ cohort_repository_release() (
         composition=$root/usr/share/senemos/uke/$abi/source-composition.json
         [[ -f $source && ! -L $source && -f $composition && ! -L $composition ]] || return 1
         [[ $(< "$source") =~ ^[0-9a-f]{40}$ ]] || return 1
+        if [[ $abi == 7.4.0-20-senemos-development ]]; then
+            [[ $(< "$source") == d76c1b289d67cc50b73664da5d658d125360eaab ]] || return 1
+        fi
         jq -e --argjson published "$published" --arg abi "$abi" --arg evr "$rpm_release" --arg source "$(< "$source")" '
           .kernel_release==$abi and .source_commit==$source and
           .upstream_version==($evr|split("-")[0]) and

@@ -38,7 +38,10 @@ public_desktop_isolation() {
     esac
     case $channel in stable|dev) ;; *) return 1;; esac
     case $desktop in
-        gnome) required+=(uke-control-gui-gtk); forbidden+=(uke-control-gui-qt uke-control-qt);;
+        gnome)
+            required+=(uke-control-gui-gtk)
+            forbidden+=(uke-control-gui-qt uke-control-qt uke-plasma-keyboard-rs plasma-keyboard)
+            if [[ $channel == dev ]]; then required+=(uke-gnome-keyboard-rs hunspell-tr); fi;;
         kde|plasma-mobile|nextkde)
             required+=(uke-control-gui-qt)
             forbidden+=(uke-control-gui-gtk uke-control-gtk)

@@ -6,6 +6,9 @@ repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 # shellcheck disable=SC1091
 source "$repo/src/public/cohort.sh"
 [[ $(cohort_fastboot_profile 7.3.8-31.fc46 7.3.8-31-unstable dev) == unstable ]]
+[[ $(cohort_fastboot_profile 7.4.0-20.fc46 7.4.0-20-senemos-development dev) == unstable ]]
+if cohort_fastboot_profile 7.4.0-20.fc46 7.4.0-20-senemos-development stable; then exit 1; fi
+if cohort_fastboot_profile 7.4.0-20.fc46 7.4.0-19-senemos-development dev; then exit 1; fi
 [[ $(cohort_fastboot_profile 7.3.6-2.fc46 7.3.6-2 stable) == normal ]]
 [[ $(cohort_fastboot_profile 7.3.5-55.fc46 7.4.5-senemos stable) == normal ]]
 for channel in stable testing; do

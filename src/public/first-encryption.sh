@@ -4,7 +4,7 @@ public_first_encryption() {
     local root=$1 desktop=$2 channel=$3 fs=$4 release=$5 path dest wants
     case $desktop in kde|plasma-mobile|nextkde|gnome) ;; *) return 0 ;; esac
     [[ $channel == dev && $fs == ext4 ]] || return 0
-    [[ $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+-unstable$ ]] || return 1
+    [[ $release == 7.4.0-20-senemos-development || $release =~ ^[0-9]+[.][0-9]+[.][0-9]+-[0-9]+-unstable$ ]] || return 1
     [[ -d $root && ! -L $root && $(realpath -e "$root") != / ]] || return 1
     # Check the native frontend separately from the shared kernel tools.
     local frontend=qt pam=uke-root-encryption policy=org.senemos.uke.root-encryption app=org.uke.ControlQt

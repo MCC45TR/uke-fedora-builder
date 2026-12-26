@@ -100,6 +100,21 @@ AUTOSTART
             printf '{"account_setup":"plasma-setup","credentials_included":false}\n' > "$receipt";;
         gnome)
             rpm --root "$root" -q gdm gnome-initial-setup gnome-shell >/dev/null
+            if [[ ${4:-stable} == dev ]]; then
+                local schemas=$root/usr/share/glib-2.0/schemas ext=uke-keyboard@senemos.org defaults
+                rpm --root "$root" -q uke-gnome-keyboard-rs-1.2.0-1.fc46.aarch64 hunspell-tr
+                [[ -f $root/usr/share/gnome-shell/extensions/$ext/slide.js ]] || return 1
+                defaults=$(GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR="$schemas" gsettings get org.gnome.shell enabled-extensions)
+                case $defaults in
+                    '@as []'|'[]') defaults="['$ext']";;
+                    *"'$ext'"*) ;;
+                    \[*\]) defaults="${defaults%]} , '$ext']";;
+                    *) return 1;;
+                esac
+                printf '[org.gnome.shell]\nenabled-extensions=%s\n' "$defaults" > "$schemas/99_uke-gnome-keyboard.gschema.override"
+                glib-compile-schemas "$schemas"
+                GSETTINGS_BACKEND=memory GSETTINGS_SCHEMA_DIR="$schemas" gsettings get org.gnome.shell enabled-extensions | grep -F "'$ext'"
+            fi
             mkdir -p "$root/etc/gdm"
             printf '[daemon]\nInitialSetupEnable=true\n' > "$root/etc/gdm/custom.conf"
             systemctl --root="$root" enable gdm.service

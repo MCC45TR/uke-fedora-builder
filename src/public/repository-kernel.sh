@@ -58,7 +58,7 @@ release=$(jq -er .kernel_rpm_request /job/request.json)
 if [[ $release == latest ]]; then
     release=$("${dnf[@]}" repoquery --latest-limit=1 --arch=aarch64 --qf '%{version}-%{release}\n' "$base-core")
 fi
-[[ $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
+[[ ( $profile == unstable && $channel == dev && $release == 7.4.0-20.fc46 ) || $release =~ ^7[.]3[.][0-9]+-[1-9][0-9]*([.][1-9][0-9]*)?[.]fc46$ ]]
 inventory=/job/repository-kernel.available
 cohort_kernel_inventory "$base" "${dnf[@]}" > "$inventory"
 layout=$(cohort_kernel_package_layout "$inventory" "$base" "$release")
