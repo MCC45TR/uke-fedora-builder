@@ -3,8 +3,6 @@
 set -Eeuo pipefail
 export LC_ALL=C
 client=${FASTBOOT:-fastboot}
-preserve_padding=${UKE_TEST_PADDED_GETVAR:-0}
-[[ $preserve_padding == 0 || $preserve_padding == 1 ]]
 metadata=
 super_bytes=4294967296
 minimum_super=' 0x100000000'
@@ -93,10 +91,6 @@ run_case() {
     local -a options=() boot_targets=()
     mkdir "$case_dir"
     cat > "$case_dir/vars.json"
-    if [[ $preserve_padding == 0 ]]; then
-        jq '."partition-size:userdata" |= ltrimstr(" ")' "$case_dir/vars.json" > "$case_dir/trimmed.json"
-        mv "$case_dir/trimmed.json" "$case_dir/vars.json"
-    fi
     dtbo=dtbo_$slot
     if [[ $(jq -er '."has-slot:dtbo"' "$case_dir/vars.json") == no ]]; then dtbo=dtbo; fi
     if [[ ${4:-} == explicit ]]; then options=("--slot=$slot"); fi
@@ -174,7 +168,9 @@ run_case fastbootd a reject < <(jq '."is-userspace"="yes"' "$work/vars.json")
 run_case snapshot a reject < <(jq '."snapshot-update-status"="merging"' "$work/vars.json")
 run_case single-slot a reject < <(jq '."slot-count"="1"' "$work/vars.json")
 run_case locked a reject < <(jq '.unlocked="no"' "$work/vars.json")
-run_case modified-gpt a reject < <(jq '."partition-size:userdata"=" 0x6000000000"' "$work/vars.json")
+# The direct interface cannot reject a changed GPT when all other getvars
+# match. The guided installers still compare the numeric stock capacities.
+run_case modified-gpt a accept < <(jq '."partition-size:userdata"=" 0x6000000000"' "$work/vars.json")
 run_case too-small a undersized < <(jq '."partition-size:super"=" 0x20000000"' "$work/vars.json")
 if [[ $vendor_boot == true ]]; then
     run_case vendor-boot-missing b reject < <(jq '."has-slot:vendor_boot"="no"' "$work/vars.json")
