@@ -264,7 +264,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.19.0",
+                      : "Uke Recovery   ·   3.20.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -320,7 +320,7 @@ void dropLayer(){
     vector<Color>().swap(plane);
 }
 Layer wantedLayer()const{
-    if(!p.scan || jobLocked || backlightOff || statusOpen || mouse || len || colorTest>=0)
+    if(!p.scan || jobLocked || backlightOff || (statusOpen&&!shadeClosing) || mouse || len || colorTest>=0)
         return Layer::None;
     if(page==LockedScreen && lockLift>0)return Layer::Lock;
     if(page==Home && unlockStart!=Clock::time_point{})return Layer::Open;
@@ -346,7 +346,8 @@ bool presentLayer(bool make){
         buttons=std::move(keys);
     }
     if(layer==Layer::Shade){
-        int extent=clamp(shadePull,0,H);
+        int extent=shadeExtent();
+        if(shadeClosing && edge==0)p.flush(extent,H);
         if(extent>edge)p.blit(plane.data()+size_t(edge)*W,edge,extent);
         else if(extent<edge)p.flush(extent,edge);
         edge=extent;
@@ -369,10 +370,10 @@ bool presentLayer(bool make){
     return true;
 }
 void composeMotion(){
-    if(jobLocked || backlightOff || page==LockedScreen || statusOpen)return;
+    if(jobLocked || backlightOff || page==LockedScreen || (statusOpen&&!shadeClosing))return;
     if(shadePull>0){
         // Keep only the rows covered by the pull-down panel.
-        int extent=min(shadePull,H);
+        int extent=shadeExtent();
         auto keys=std::move(buttons);
         vector<Color> under(p.pixels.begin()+size_t(W)*extent,p.pixels.end());
         fill(p.pixels.begin(),p.pixels.end(),bg);

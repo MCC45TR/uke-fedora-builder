@@ -14,24 +14,35 @@ use std::{
     time::Duration,
 };
 
-pub(crate) fn open(b: &mut Backend, user: &str) -> i32 {
+// The terminal has no installed-volume handles. In particular it must not
+// replace the network broker's child or its framed control stream.
+pub(crate) struct Terminal {
+    pub(crate) link: fedora::Link,
+    child: std::process::Child,
+}
+impl Drop for Terminal {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+pub(crate) fn open(b: &mut Backend, uid: u32, gid: u32) -> i32 {
     if std::process::id() != 1
         || !b.touched
-        || b.sharing
-        || b.serial.is_some()
-        || b.session.is_some()
+        || b.terminal.is_some()
+        || b.guest_active
+        || b.fs_job.is_some()
+        || b.detached.is_some()
         || b.provision_media
-        || b.file_usb
         || b.layout_frozen
-        || b.device.is_none()
-        || b.device != crate::partition()
+        || !(1000..65534).contains(&uid) || gid == 0
         || !crate::repair::local_allowed()
     {
         return 9;
     }
-    b.logout();
-    let mut start = || -> Result<_> {
-        let (mut display, input) = UnixStream::pair()?;
+    let start = || -> Result<_> {
+        let (display, input) = UnixStream::pair()?;
         let (server, worker) = UnixStream::pair()?;
         display.set_read_timeout(Some(Duration::from_secs(8)))?;
         server.set_write_timeout(Some(Duration::from_secs(4)))?;
@@ -44,26 +55,26 @@ pub(crate) fn open(b: &mut Backend, user: &str) -> i32 {
             })?;
         let child = Command::new("/init")
             .env_clear()
-            .args(["--offline-terminal", user])
+            .args(["--offline-terminal", &format!("{uid}:{gid}")])
             .env("UKE_LOCAL_WORKSPACE",crate::memory::limit().to_string())
             .stdin(Stdio::from(OwnedFd::from(input)))
             .stdout(Stdio::from(OwnedFd::from(worker)))
             .stderr(Stdio::null())
             .spawn()?;
-        b.offline_child = Some(child);
+        let mut terminal = Terminal { link: fedora::Link(display), child };
         let mut ready = [1];
-        display.read_exact(&mut ready)?;
+        terminal.link.0.read_exact(&mut ready)?;
         check(ready == [0])?;
-        Ok(display)
+        Ok(terminal)
     };
     match start() {
-        Ok(sock) => {
-            b.link = Some(fedora::Link(sock));
-            b.sharing = true;
+        Ok(terminal) => {
+            b.terminal = Some(terminal);
+            crate::recovery_log::note("RAM terminal ready");
             0
         }
-        Err(_) => {
-            b.logout();
+        Err(err) => {
+            crate::recovery_log::note(&format!("RAM terminal unavailable: {:?}",err.kind()));
             4
         }
     }
@@ -86,7 +97,6 @@ pub(crate) fn worker(user: &str) -> Result<()> {
                 && cred[..2] == [1, 0],
         )?;
     }
-    let id = fedora::account_at(user, Path::new(crate::ROOT))?;
     let display = unsafe { UnixStream::from_raw_fd(0) };
     let reports = unsafe { UnixStream::from_raw_fd(1) };
     display.set_read_timeout(Some(Duration::from_secs(180)))?;
@@ -94,14 +104,16 @@ pub(crate) fn worker(user: &str) -> Result<()> {
     reports.set_read_timeout(Some(Duration::from_secs(8)))?;
     reports.set_write_timeout(Some(Duration::from_secs(4)))?;
     let profile=match std::env::var("UKE_LOCAL_WORKSPACE").as_deref() {Ok("1")=>1,Ok("2")=>2,_=>0};
-    let ram = super::super::workspace(&format!("{}:{}", id.uid, id.gid),profile)?;
+    // PID 1 has already checked the local owner. /system may now be
+    // visible only inside the private network or ADB mount namespace.
+    let ram = super::super::workspace(user,profile)?;
     // No abstract control socket access, inherited device handles, or
     // installed filesystem in this worker.
     check(unsafe { close_range(3, u32::MAX, 0) == 0 && unshare(0x40000000) == 0 })?;
     let _root = super::super::enter(&ram)?;
     check(unsafe {
-        getuid() == id.uid
-            && geteuid() == id.uid
+        getuid() == ram.uid
+            && geteuid() == ram.uid
             && crate::prctl(4, 0usize, 0usize, 0usize, 0usize) == 0
     })?;
     interact(display, reports, Path::new("/"))
@@ -403,7 +415,7 @@ mod tests {
         ] {
             assert!(report(&words).is_err());
         }
-        assert_eq!(open(&mut Backend::default(), "test"), 9);
+        assert_eq!(open(&mut Backend::default(), 1000, 1000), 9);
         let (server, mut caller) = UnixStream::pair().unwrap();
         let reader = thread::spawn(move || serve(server));
         assert!(query(&mut caller, "free", &["\treboot"]).is_err());

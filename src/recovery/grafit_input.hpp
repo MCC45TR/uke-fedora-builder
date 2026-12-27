@@ -347,10 +347,18 @@ void tap(int x, int y, bool down, bool touch) {
         return;
     }
     if(unlockStart!=Clock::time_point{})return;
-    if(!down && shadeStart>=0){finishShade(y);return;}
+    if(!down && shadeStart>=0){finishShade(x,y);return;}
+    if(down && touch && statusOpen && quickOpen){
+        resetShade();
+        shadeStart=y;shadeX=x;shadeClosing=true;
+        // Defer taps until release, including the bottom Close button.
+        // A vertical swipe across a toggle or the slider cannot change it.
+        for(const auto &btn:buttons)if(btn.hit(x,y)){shadeButton=btn.id;break;}
+        return;
+    }
     if(down && touch && !statusOpen && y<bar && page!=LockedScreen &&
        !entryPage() && overlay==Overlay::None && !languageOpen && page!=Confirm){
-        shadeStart=y;shadeX=x;shadePull=0;return;
+        resetShade();shadeStart=y;shadeX=x;return;
     }
     if (page == LockedScreen) {
         if(openingLock)return;

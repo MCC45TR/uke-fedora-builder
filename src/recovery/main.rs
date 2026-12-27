@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.19.0";
+const VERSION: &str = "3.20.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -350,6 +350,7 @@ struct Backend {
     sensor_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
     serial: Option<usb::Session>,
+    terminal: Option<usb::tools::local::Terminal>,
     network_files: Option<fedora::Link>,
     network_owner: Option<(u32,u32)>,
     network_ready: bool,
@@ -386,6 +387,23 @@ struct Backend {
     slot: i32,
 }
 impl Backend {
+    fn shared_terminal_owner(&self) -> Option<(u32,u32)> {
+        if !self.touched || self.guest_active || self.layout_frozen || self.provision_media
+            || self.detached.is_some() || self.fs_job.is_some() || self.terminal.is_some() {
+            return None;
+        }
+        if self.network_active && self.sharing && self.session.is_none() {
+            let owner = self.network_owner?;
+            if self.resume_user.as_ref().is_some_and(|(_,u,g)| (*u,*g)!=owner) {
+                return None;
+            }
+            // Set only after local authentication or an authorized USB
+            // administrator login. Never read the network control socket.
+            return self.link.as_ref().map(|_|owner);
+        }
+        let (_,uid,gid)=self.resume_user.as_ref()?;
+        (self.session.as_ref()?.adb_owner()==Some(*uid)).then_some((*uid,*gid))
+    }
     fn standalone(&self)->bool{
         self.users.is_empty() && !self.layout_frozen && self.encrypted.is_none() &&
         self.detached.is_none() && !self.provision_media && !self.repair_active &&
@@ -720,6 +738,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         31 => i32::from(mobile_account::pending(b)),
         32 => i32::from(b.sensor_child.is_some()),
         33 => i32::from(b.local_login.is_some() && !b.layout_frozen),
+        35 => b.terminal.as_ref().map_or(-1,|t| t.link.fd()),
         34 => {
             if b.network_active && !b.guest_active && !b.layout_frozen {
                 if let Some(space)=b.network_files.as_mut().and_then(files::volume_space) {
@@ -753,6 +772,14 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==109 || id==53 || id==8 {
+        if b.terminal.take().is_some() {recovery_log::note("RAM terminal closed");}
+        if id==109 {return 0;}
+    }
+    if id==56 && user.is_null() && pass.is_null() && (b.network_active || b.session.is_some()) {
+        let Some((uid,gid))=b.shared_terminal_owner() else {return 9;};
+        return usb::tools::local::open(b,uid,gid);
+    }
     if id==108 {
         if std::process::id()!=1 || !b.touched || b.layout_frozen || b.repair_active ||
             b.sharing || b.guest_active || b.provision_media || b.detached.is_some() ||
@@ -814,7 +841,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         return 0;
     }
     if matches!(id,96|99|100|101){
-        if !b.touched||std::process::id()!=1||!repair::local_allowed()||b.serial.is_some()||
+        if !b.touched||std::process::id()!=1||!repair::local_allowed()||b.serial.is_some()||b.terminal.is_some()||
             b.session.is_some()||b.sharing||b.provision_media||b.repair_active||b.file_rw||b.file_usb{return 9;}
         if id==101{return if usb::clear_upload(b).is_ok(){0}else{4}}
         if id!=100{return if usb::receive(b,id==96).is_ok(){0}else{4}}
@@ -921,11 +948,14 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         let Ok(who) = fedora::account_at(&name, Path::new(ROOT)) else {
             return 4;
         };
+        if id==56 {
+            if b.device.is_none() || b.device!=partition() {return 9;}
+            return usb::tools::local::open(b,who.uid,who.gid);
+        }
         if files::mode(b, false) != 0 {
             return 4;
         }
         let result = match id {
-            56 => usb::tools::local::open(b, &name),
             60 => {
                 b.logout();
                 files::offline(b, &name, true)
@@ -1053,7 +1083,11 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
                 b.repair_ready = false;
                 return repair::start(b, (id == 70).then_some(name));
             }
-            if id == 56 { return usb::tools::local::open(b, name); }
+            if id == 56 {
+                if b.device!=partition() {return 9;}
+                let Ok(who)=fedora::account_at(name,Path::new(ROOT)) else {return 4;};
+                return usb::tools::local::open(b,who.uid,who.gid);
+            }
             if matches!(id, 58 | 60) {
                 b.logout();
                 let rc=files::offline(b, name, id == 60);
@@ -1631,6 +1665,31 @@ fn recovery_rotation_from_mounted_iio_axes() {
     fs::remove_dir_all(root).unwrap();
 }
 
+#[test]
+fn ram_terminal_requires_matching_live_owner_and_local_touch(){
+    use std::os::unix::net::UnixStream;
+    let (channel,_peer)=UnixStream::pair().unwrap();
+    let mut b=Backend{network_active:true,sharing:true,network_owner:Some((1000,1000)),
+        link:Some(fedora::Link(channel)),..Default::default()};
+    assert_eq!(b.shared_terminal_owner(),None);
+    b.touched=true;
+    assert_eq!(b.shared_terminal_owner(),Some((1000,1000)));
+    b.resume_user=Some(("local".into(),1001,1000));
+    assert_eq!(b.shared_terminal_owner(),None);
+    b.resume_user=Some(("local".into(),1000,1000));
+    assert_eq!(b.shared_terminal_owner(),Some((1000,1000)));
+    b.guest_active=true;
+    assert_eq!(b.shared_terminal_owner(),None);
+    b.guest_active=false;
+    b.layout_frozen=true;
+    assert_eq!(b.shared_terminal_owner(),None);
+    b.layout_frozen=false;
+    let fd=status(&mut b,8);
+    assert_eq!(action(&mut b,109,std::ptr::null(),std::ptr::null()),0);
+    assert!(b.network_active && b.sharing && fd>=0 && status(&mut b,8)==fd);
+    b.link=None;
+    assert_eq!(b.shared_terminal_owner(),None);
+}
 #[test]
 fn settings_require_same_unlocked_network_owner(){
     use std::os::unix::net::UnixStream;

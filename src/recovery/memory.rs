@@ -216,6 +216,12 @@ fn stop() -> io::Result<()> {
 }
 #[no_mangle]
 extern "C" fn recovery_ram_apply(b: &mut Backend, op: u32, a: u32, c: u32) -> i32 {
+    // The next terminal's limit does not change any live tmpfs or swap.
+    if op==0 && a<=2 && std::process::id()==1 && b.touched && !b.layout_frozen
+        && crate::repair::local_allowed() && b.preferences_session() {
+        WORK.store(a, Ordering::Relaxed);
+        return 0;
+    }
     if std::process::id() != 1
         || !b.touched
         || b.layout_frozen
@@ -233,10 +239,6 @@ extern "C" fn recovery_ram_apply(b: &mut Backend, op: u32, a: u32, c: u32) -> i3
         return 9;
     }
     let result = match op {
-        0 if a <= 2 => {
-            WORK.store(a, Ordering::Relaxed);
-            Ok(())
-        }
         1 => start(a, c),
         2 => stop(),
         3 => change_swap(a),

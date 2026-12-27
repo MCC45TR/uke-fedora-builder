@@ -405,6 +405,9 @@ pub struct Session {
     channel: Option<Channel>,
 }
 impl Session {
+    pub(super) fn adb_owner(&self) -> Option<u32> {
+        self.channel.as_ref().filter(|c| !c.serial && !c.sideload).map(|c|c.uid)
+    }
     fn start(device: &str, id: i32, name: &str, approved: bool) -> io::Result<Self> {
         let trusted = if matches!(id, 80 | 82 | 96) {approved && local_transport()} else {qualified()};
         check(

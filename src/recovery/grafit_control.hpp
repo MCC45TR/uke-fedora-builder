@@ -85,6 +85,7 @@ string serviceStatus(){
         "safety        critical  running\n"
         "display       high      "+to_string(p.rot*90)+" degrees\n"
         "serial        high      "+(serialLive?string("running"):string("off"))+
+        "\nterminal      normal    "+(ramLive?"running":"off")+
         "\nwifi          normal    "+(netFd<0||offlineFiles?"off":netBusy==-1?"starting":"running")+
         "\nssh           normal    "+(remoteInfo.empty()?"off":remoteInfo[0]=="1"?"password + keys":"keys")+
         "\nfiles         normal    "+((serviceFiles||page==Transfer)?"transferring":netFd<0?"off":netBusy==-1?"starting":b&&status(b,23)?"ready":guest()?"guest":"unavailable")+
@@ -100,9 +101,10 @@ string dispatchService(const vector<string>& v){
     if(group=="status" && v.size()==2 && sub=="--json"){
         return string("{\"serial\":")+(serialLive?"true":"false")+
             ",\"wifi\":"+(netFd>=0&&!offlineFiles?"true":"false")+
+            ",\"terminal\":"+(ramLive?"true":"false")+
             ",\"fedora_user\":"+(netFd>=0&&!guest()&&b&&status(b,23)?"true":"false")+
             ",\"files_busy\":"+((serviceFiles||fileQueue||page==Transfer)?"true":"false")+
-            ",\"view\":\""+(page==Home?"home":page==Settings?"settings":page==Manager?"files":page==Network?"network":page==Usb?"usb":"other")+"\""+
+            ",\"view\":\""+(page==Home?"home":page==Settings?"settings":page==Manager?"files":page==Network?"network":page==Usb?"usb":page==Terminal?"terminal":"other")+"\""+
             ",\"firmware_busy\":"+(checkingFirmware()?"true":"false")+
             ",\"battery\":"+to_string(health.capacity)+",\"slot\":"+to_string(slot)+
             ",\"task\":\""+taskName()+"\"}";
@@ -133,7 +135,8 @@ string dispatchService(const vector<string>& v){
        group=="repair" || group=="rpm" || group=="dmesg" ||
        group=="pstore" || group=="kernel" || group=="modules" || group=="drivers" ||
        group=="dt" || (group=="firmware" && sub=="missing")){
-        if(page==Auth||page==Confirm||page==Planner||page==Terminal || page==NetConfirm)
+        if(page==Auth||page==Confirm||page==Planner||page==NetConfirm ||
+           (page==Terminal && (!ramLive || group=="test" || group=="partition" || group=="luks" || group=="repair" || group=="boot")))
             return "error: finish current dialog first";
         if((group=="partition"||group=="repair"||group=="boot"||group=="test"||group=="luks")&&toolBusy())
             return "error: busy";

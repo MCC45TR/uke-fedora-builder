@@ -558,6 +558,7 @@ void statusDraw() {
     key(2, statusPage + 1 < statusPages ? StatusNext : 0, L("Sonraki", "Next"));
 }
 void statusPress(int id) {
+    if(shadeStart>=0)resetShade();
     if(quickOpen && quickPress(id))return;
     if (id == StatusNext)
         statusPage = min(statusPage + 1, statusPages - 1);
@@ -578,23 +579,47 @@ void statusPress(int id) {
 static constexpr int QuickDetails=3600,QuickLight=3601,QuickTorch=3602,
     QuickRotate=3603,QuickLevel=3604,QuickRate=3610;
 bool quickOpen=false;
-int shadeStart=-1, shadeX=0, shadePull=0;
+int shadeStart=-1, shadeX=0, shadePull=0, shadeButton=-1;
+bool shadeClosing=false, shadeMoved=false;
+int shadeExtent() const {return clamp(shadeClosing?H-shadePull:shadePull,0,H);}
 Clock::time_point entered{}, animationFrame{}, unlockStart{};
 double titleProgress=1., unlockProgress=1.;
 void resetShade(){
     if(layer==Layer::Shade)dropLayer();
-    shadeStart=-1;shadePull=0;
+    shadeStart=shadeButton=-1;shadePull=0;shadeClosing=shadeMoved=false;
 }
-void slideShade(int y) {
+void slideShade(int y,int x=-1) {
     if(shadeStart<0)return;
-    int delta=clamp(y-shadeStart,0,H);
-    if(delta!=shadePull && (delta>u(3)||shadePull)){shadePull=delta;dirty=true;}
+    int dy=y-shadeStart,dx=x<0?0:x-shadeX;
+    if(!shadeMoved && max(abs(dx),abs(dy))>u(5)){
+        shadeMoved=true;
+        if(shadeClosing && shadeButton==QuickLevel && abs(dx)>abs(dy)){
+            resetShade();dragControl=QuickLevel;moveControl(x,false);return;
+        }
+    }
+    int delta=clamp(shadeClosing?-dy:dy,0,H);
+    if(delta!=shadePull && (shadeMoved||shadePull)){shadePull=delta;dirty=true;}
 }
-void finishShade(int y) {
-    slideShade(y);
+void finishShade(int x,int y) {
+    slideShade(y,x);
+    if(dragControl==QuickLevel){moveControl(x,true);return;}
     int tapY=shadeStart;
-    bool show=shadePull>=min(H/7,u(96)), tapOnly=shadePull<=u(5);
+    bool show=shadePull>=min(H/7,u(96)), tapOnly=!shadeMoved;
+    bool close=shadeClosing;
+    int target=shadeButton;
     resetShade();dirty=true;
+    if(close){
+        if(!quickOpen || !statusOpen)return;
+        if(show){statusPress(Back);return;}
+        if(tapOnly && target>0){
+            touchPress=touched=true;
+            if(b)action(b,50,nullptr,nullptr);
+            if(target==QuickLevel){dragControl=QuickLevel;moveControl(x,true);}
+            else press(target);
+            touchPress=false;
+        }
+        return;
+    }
     if(show){
         statusOpen=quickOpen=true;
         selection=0;focus=false;repeat=reveal={};
@@ -645,6 +670,7 @@ void quickDraw(){
     if(fileQueue||serviceFiles)jobs.emplace_back(L("Dosya aktarımı","File transfer"),
         paused?L("Duraklatıldı","Paused"):quantity(doneBytes)+" / "+quantity(allBytes));
     if(serialLive)jobs.emplace_back(L("Seri kabuk","Serial shell"),"USB ACM");
+    if(ramLive)jobs.emplace_back(L("Rust kabuğu","Rust shell"),"RAM");
     if(adbLive)jobs.emplace_back("ADB",L("Etkin","Active"));
     if(netFd>=0)jobs.emplace_back(offlineFiles?L("Dosya hizmeti","File service"):"Wi-Fi",
         netBusy?taskName():L("Etkin","Active"));

@@ -3,6 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
+    int ramFd = -1, closed = 0;
     bool waiting=false, online=false, remember=false;
     bool parallel = false, touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
@@ -26,6 +27,7 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==35)return b->ramFd>=0?b->ramFd:b->fd;
     if(i==33)return b->remember;
     if(i==28)return b->waiting;
     if(i==19 || i==6)return b->online;
@@ -34,6 +36,11 @@ extern "C" int status(Backend *b, int i) {
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
+    if(i==109){++b->closed;return 0;}
+    if(i==Shell && !pass){
+        assert(b->touched && (b->parallel || b->auth || b->online) && !name);
+        b->op=i;return 0;
+    }
     if(i==108){assert(b->touched && b->remember && !pass && !name); b->auth=true;return 0;}
     if(i==107){assert(b->touched && string_view(name)=="ada" && string_view(pass)=="test-1234567"); b->op=107;return 0;}
     if(i==103 || i==104){assert(!pass);b->op=i;return b->auth?0:13;}
@@ -103,6 +110,48 @@ int main() {
     Backend b;
     UI ui(p, &b);
     assert(ui.login && ui.screenSeconds==60);
+    {
+        int wifi[2],ram[2];
+        assert(!socketpair(AF_UNIX,SOCK_STREAM,0,wifi));
+        assert(!socketpair(AF_UNIX,SOCK_STREAM,0,ram));
+        Backend owner;
+        owner.fd=wifi[0];owner.ramFd=ram[0];owner.parallel=true;
+        UI live(p,&owner);
+        live.netFd=wifi[0];live.serialLive=true;live.serviceFiles=true;
+        live.remoteInfo={"1"};live.go(Home);
+        live.touchPress=true;live.press(Shell);
+        assert(live.page==Chroot);
+        live.press(RamStart);
+        assert(live.page==Terminal && live.ramLive && owner.op==Shell);
+        assert(live.terminalFd==ram[0] && live.netFd==wifi[0]);
+        live.netBusy=2;
+        assert(write(wifi[1],"\0\0\0",3)==3 && write(ram[1],"ready",5)==5);
+        live.terminalRead(wifi[0]);
+        live.netRead();
+        assert(live.netBusy==0 && live.ramLive && live.lines.back().empty());
+        live.terminalRead(ram[0]);
+        assert(live.lines.back()=="ready");
+        live.terminalRead(ram[0]);
+        assert(live.page==Terminal);
+        live.type("help");
+        char bytes[4];assert(read(ram[1],bytes,4)==4 && string_view(bytes,4)=="help");
+        assert(live.dispatchService({"status","--json"}).find("\"terminal\":true")!=string::npos);
+        live.press(Back);
+        assert(!live.ramLive && live.terminalFd<0 && owner.closed==1 && live.serviceFiles &&
+               live.serialLive && live.netFd==wifi[0] && live.remoteInfo.size()==1);
+        live.serviceFiles=false;
+        live.press(Shell);live.press(ChrootStart);
+        assert(live.page==Notice && live.netFd==wifi[0] && !live.ramLive);
+        live.go(Chroot);live.press(RamStart);
+        close(ram[1]);live.terminalRead(ram[0]);
+        assert(owner.closed==2 && live.page==Home && live.netFd==wifi[0] && live.serialLive);
+        live.netFd=-1;live.serialLive=false;live.adbLive=true;owner.online=true;
+        live.press(Shell);live.press(RamStart);
+        assert(live.adbLive && live.page==Terminal && live.ramLive);
+        live.screenLock();
+        assert(!live.adbLive && !live.ramLive && owner.closed==3);
+        close(wifi[0]);close(wifi[1]);close(ram[0]);
+    }
     {
         Backend local;
         local.touched=true;
@@ -189,6 +238,13 @@ int main() {
         assert(equal(fb.begin()+48*p.w,fb.end(),p.pixels.begin()+48*p.w));
         sample.tap(30,2,false,true);sample.draw();
         assert(sample.plane.empty());
+        sample.statusOpen=sample.quickOpen=true;sample.draw();
+        sample.tap(30,sample.H-2,true,true);
+        sample.slideShade(sample.H/2);sample.draw();
+        assert(sample.layer==UI::Layer::Shade && sample.shadeClosing);
+        assert(equal(fb.begin()+(sample.H/2+3)*p.w,fb.end(),p.pixels.begin()+(sample.H/2+3)*p.w));
+        sample.tap(30,sample.H/2,false,true);sample.draw();
+        assert(!sample.quickOpen && !sample.statusOpen && sample.plane.empty());
         p.scan=nullptr;p.stride=stride;
     }
     {
@@ -203,6 +259,35 @@ int main() {
         q.tap(q.W/2,q.H/2,false,true);
         assert(q.statusOpen && q.quickOpen);
         q.draw();
+        auto button=[&](int id){
+            auto it=find_if(q.buttons.begin(),q.buttons.end(),[&](auto btn){return btn.id==id;});
+            assert(it!=q.buttons.end());return *it;
+        };
+        auto rotate=button(UI::QuickRotate);
+        bool before=q.locked;
+        int rx=rotate.x+rotate.w/2,ry=rotate.y+rotate.h/2;
+        q.tap(rx,ry,true,true);q.slideShade(ry-q.u(16));q.draw();
+        q.tap(rx,ry,false,true);q.draw();
+        assert(q.quickOpen && before==q.locked);
+        q.tap(rx,ry,true,true);q.tap(rx,ry,false,true);q.draw();
+        assert(q.quickOpen && before!=q.locked);
+        auto level=button(UI::QuickLevel);
+        int old=q.manualBrightness;
+        q.tap(level.x,level.y,true,true);q.slideShade(0,level.x+1);
+        q.tap(level.x+1,0,false,true);
+        assert(!q.statusOpen && !q.quickOpen && q.manualBrightness==old);
+        q.statusOpen=q.quickOpen=true;q.draw();
+        q.b=nullptr; // Synthetic panel, never write the host backlight.
+        q.tap(level.x+level.w/2,level.y,true,true);
+        q.slideShade(level.y+1,level.x+level.w*3/4);
+        assert(q.shadeStart<0 && q.quickOpen && q.dragControl==UI::QuickLevel);
+        q.tap(level.x+level.w*3/4,level.y,false,true);
+        assert(q.quickOpen && q.dragControl<0);
+        assert(q.manualBrightness>=74 && q.manualBrightness<=75);q.b=&boot;
+        q.statusOpen=q.quickOpen=true;q.draw();
+        q.tap(q.W/2,q.H-2,true,true);q.slideShade(q.H/2);q.tap(q.W/2,q.H/2,false,true);
+        assert(!q.quickOpen && !q.statusOpen && q.page==Home);
+        q.statusOpen=q.quickOpen=true;q.draw();
         q.press(Back);
         assert(!q.statusOpen);
         for(int key:{KEY_POWER,KEY_VOLUMEDOWN}){

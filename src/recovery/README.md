@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.19.0
+# Uke Linux Recovery 3.20.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -652,6 +652,10 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.20.0
+
+Swipe up on Quick settings to close it. Drag sideways on the brightness slider to adjust it. The local RAM shell can run alongside Wi-Fi, SSH, serial, file transfers and the regular ADB listener. Its directory and input are private. Closing the terminal leaves other services running. Tools that need exclusive access to the Fedora volume still require a free volume.
 
 ### Recovery 3.19.0
 

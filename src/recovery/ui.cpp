@@ -269,6 +269,31 @@ struct UI {
     }
 #include "grafit_terminal.hpp"
     int terminalFd = -1;
+    bool ramLive = false;
+    void closeRam(){
+        if(!ramLive)return;
+        if(b)action(b,109,nullptr,nullptr);
+        ramLive=false;
+        terminalFd=-1;
+        termClear();
+    }
+    void showTerminal(){
+        ramLive=request==Shell;
+        terminalFd=status(b,ramLive?35:8);
+        if(terminalFd<0){
+            closeRam();
+            notice(L("Terminal açılamadı.","Terminal unavailable."),Home);
+            return;
+        }
+        go(Terminal);
+    }
+    void terminalRead(int fd){
+        if(fd<0 || fd!=terminalFd || !consolePage(page))return;
+        char chunk[4096];
+        auto n=recv(fd,chunk,sizeof(chunk),MSG_DONTWAIT);
+        if(n>0)output(string_view(chunk,n));
+        else if(!n || (errno!=EAGAIN && errno!=EINTR))leave();
+    }
     grafit::Lights lights;
     int nextSlot = 0, runningSlot = 0;
     bool slotReady = false;
@@ -314,6 +339,7 @@ struct UI {
         wipe();
         selection = 0;
         if (consolePage(page) && !consolePage(next)) {
+            closeRam();
             termClear();
             terminalFd = -1;
         }
@@ -446,6 +472,11 @@ struct UI {
         } else screenLock();
     }
     void leave() {
+        if(ramLive){
+            closeRam();
+            go(Home);
+            return;
+        }
         if(adbLive){request=80;go(Home);return;}
         if(page==Sharing && request==96){
             endSession();
@@ -490,7 +521,7 @@ struct UI {
         return fileQueue || serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
     }
     void sleepPanel(bool off) {
-        if (off) { cancelSlide(); clearKeyPreview(); }
+        if (off) { resetShade(); dragControl=-1; cancelSlide(); clearKeyPreview(); }
         if (off == backlightOff || getpid() != 1)
             return;
         auto path = string(grafit::health_detail::panel) + "bl_power";
@@ -507,6 +538,7 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        closeRam();
         adbLive=sideloadLogin=false;
         resetShade();quickOpen=false;toastUntil={};unlockStart=entered=animationFrame={};
         clearKeyPreview();
@@ -571,6 +603,20 @@ struct UI {
         }
     }
     void begin(int op, Page next) {
+        if(op==Shell && touchPress && b && !guest()){
+            if(next==Chroot){go(Chroot);return;}
+            if(next==Terminal && (netFd>=0 || adbLive || (login && authenticated()))){
+                error=action(b,Shell,nullptr,nullptr);
+                if(error){
+                    notice(L("RAM kabuğu açılamadı. Oturumu ve boş belleği denetleyin.",
+                             "Cannot start RAM shell. Check login and free memory."),Chroot);
+                    return;
+                }
+                request=Shell;
+                showTerminal();
+                return;
+            }
+        }
         if(adbLive){request=80;go(Sharing);toast(L("Önce ADB paylaşımını durdurun.","Stop ADB sharing first."));return;}
         if (guest() && op!=Online && op!=Decrypt){
             notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
@@ -609,11 +655,7 @@ struct UI {
             return;
         }
         if (b) {
-            if (op == Shell && next == Chroot) {
-                go(Chroot);
-                return;
-            }
-            if (login && (op == Shell || op == Online || op == Repair || op == Jail || next == Sharing) &&
+            if (login && (op == Online || op == Repair || op == Jail || next == Sharing) &&
                 authenticated()) {
                 if (op == Online && netMedia)
                     action(b, 74, nullptr, nullptr);
@@ -624,10 +666,9 @@ struct UI {
                     go(Notice);
                 else if (op == Online)
                     netStart();
-                else if (op == Shell || op == Repair || op == Jail) {
-                    terminalFd = status(b, 8);
-                    go(Terminal);
-                } else
+                else if (op == Repair || op == Jail)
+                    showTerminal();
+                else
                     go(Sharing);
                 return;
             }
@@ -837,8 +878,7 @@ struct UI {
             installation = grafit::installation(false);
             go(Home);
         } else if (request == Shell || request == Jail || request == Repair) {
-            terminalFd = status(b, 8);
-            go(Terminal);
+            showTerminal();
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
@@ -928,10 +968,10 @@ struct UI {
             statusPress(id);
             return;
         }
-        if ((netBusy>=10 && !backgroundSafe()) || fsState == 2)
+        if ((netBusy>=10 && !backgroundSafe() && !ramLive) || fsState == 2)
             return;
         if ((serviceFiles || backgroundSafe()) &&
-            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart || id==RamStart))
+            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart))
             return;
         dirty = true;
         if (page == LockedScreen)
@@ -1248,14 +1288,24 @@ struct UI {
             case RepairStart:
             case ChrootStart:
             case RamStart:
-                if (netFd>=0) { notice(L("Önce ağ oturumunu durdurun.","Stop networking first."),Home); return; }
                 if (page != (id == RepairStart ? RepairWarning : Chroot) || !touchPress)
                     return;
+                if(terminalFd>=0){go(Terminal);return;}
+                if(id==RamStart){
+                    if(b)action(b,50,nullptr,nullptr);
+                    begin(Shell,Terminal);
+                    return;
+                }
+                if(netFd>=0 || adbLive){
+                    notice(L("Fedora bölümü kullanılıyor. RAM kabuğunu açabilir veya paylaşımı durdurabilirsiniz.",
+                             "Fedora volume in use. Use the RAM shell or stop sharing."),Chroot);
+                    return;
+                }
                 if (!login || !authenticated())
                     endSession();
                 if (b)
                     action(b, 50, nullptr, nullptr);
-                begin(id == RepairStart ? Repair : id == RamStart ? Shell : Jail, Terminal);
+                begin(id == RepairStart ? Repair : Jail, Terminal);
                 return;
             case ResetMenu:
                 begin(FileAuth, Reset);
@@ -1395,7 +1445,7 @@ struct UI {
             languageGrid(content());
             chip({left,bottom,W-2*left,H-bottom},Back,L("Kapat", "Close"));
         }
-        else if (statusOpen){
+        else if (statusOpen && !(shadeClosing && shadePull)){
             if(quickOpen)quickDraw();
             else statusDraw();
         }
@@ -1492,7 +1542,7 @@ struct Device {
         if(pendingX<0)return;
         int u=pendingX,v=pendingY;
         pendingX=pendingY=-1;
-        if(ui.shadeStart>=0)ui.slideShade(v);
+        if(ui.shadeStart>=0)ui.slideShade(v,u);
         else if(ui.page==LockedScreen)ui.slideTo(v);
         else {ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
     }
@@ -1743,14 +1793,15 @@ static int run(UI &ui) {
                 }
             oldY = y;
         }
-        array<pollfd, 71> fds{};
+        array<pollfd, 72> fds{};
+        fds[70]={ui.terminalFd,POLLIN,0};
         fds[69]={status(ui.b,24),POLLIN,0};
         fds[67] = {status(ui.b,17), POLLPRI, 0};
         fds[68] = {status(ui.b,18), POLLIN, 0};
         for (size_t i = 0; i < devs.size(); i++)
             fds[i] = {devs[i].fd, POLLIN, 0};
-        fds[64] = {status(ui.b, 8),
-                   short((UI::consolePage(ui.page) || ui.netFd>=0) ? POLLIN : POLLPRI), 0};
+        fds[64] = {ui.netFd>=0 ? ui.netFd : ui.terminalFd>=0 && !ui.ramLive ? -1 : status(ui.b,8),
+                   short(ui.netFd>=0 ? POLLIN : POLLPRI), 0};
         fds[65] = {ui.locked ? -1 : status(ui.b, 9), POLLIN, 0};
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
@@ -1779,14 +1830,7 @@ static int run(UI &ui) {
             ui.checkSerial();
         if (fds[64].revents && ui.netFd>=0)
             ui.netRead();
-        if (fds[64].revents && UI::consolePage(ui.page)) {
-            char chunk[4096];
-            auto n = recv(ui.terminalFd, chunk, sizeof(chunk), MSG_DONTWAIT);
-            if (n > 0)
-                ui.output(string_view(chunk, n));
-            else
-                ui.leave();
-        }
+        if(fds[70].revents)ui.terminalRead(fds[70].fd);
         if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;
             if (ui.request==80 || ui.request==96) ui.checkSharing();
