@@ -190,7 +190,20 @@ string dispatchService(const vector<string>& v){
     if(group=="display"){
         if(sub=="status"||sub.empty())return string(locked?"manual ":"auto ")+to_string(p.rot*90)+" scale="+to_string(scale*0.25)+
             " brightness="+to_string(health.brightness)+" timeout="+to_string(screenSeconds)+" panel="+(backlightOff?"off":"on")+
-            " ambient="+(followLight && !lights.automatic() ? "waiting" : lights.ambient())+" lux="+lights.lux();
+            " ambient="+(followLight && !lights.automatic() ? "waiting" : lights.ambient())+" lux="+lights.lux()+
+            " hz="+to_string(p.mode.vrefresh)+" storage_gb="+to_string(total)+" used_gb="+to_string(used);
+        if(sub=="hz" && v.size()==2){
+            string result="current="+to_string(p.mode.vrefresh)+" available=";
+            for(const auto &m:p.panelModes) if(m.vrefresh) result+=to_string(m.vrefresh)+" ";
+            return result;
+        }
+        if((sub=="hz" || sub=="refresh-rate") && v.size()==3){
+            for(int hz:Panel::rates) if(at(2)==to_string(hz)){
+                dirty=true;
+                return !backlightOff && p.setRate(hz) ? "ok" : "error: panel mode unavailable";
+            }
+            return "error: hz 60|90|120|144";
+        }
         if(sub=="timeout" && v.size()==3){
             for(int t:timeouts)if(at(2)==to_string(t)){screenSeconds=t;dirty=true;return "ok";}
             return "error: timeout 0|15|30|60|120|300";

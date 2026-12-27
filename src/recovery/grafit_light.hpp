@@ -550,6 +550,10 @@ class Lights {
         }
         if (next < 0 || next == previous)
             return changed;
+        // A rear-only sensor can be covered by the stand. Retain the same
+        // readability floor as the manual slider while using this fallback.
+        if (source == Rear) next = std::max(next, (2047*5+50)/100);
+        if (next == previous) return changed;
         first = Time::max();
         int fd = light_detail::attribute(root + health_detail::panel + "brightness");
         bool ok = health_detail::panelPercent(root) > 0 &&

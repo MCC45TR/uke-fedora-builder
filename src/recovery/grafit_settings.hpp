@@ -118,6 +118,8 @@ void refreshHealth() {
             sample.installDate=health.installDate;
             sample.os=health.os;
         }
+        if(netFd>=0 && sample.latestDev=="—")sample.latestDev=health.latestDev;
+        if(netFd>=0 && sample.latestStable=="—")sample.latestStable=health.latestStable;
         auto sensors = grafit::indicators::sample();
         auto ports = usbLines(0);
         if (ports.size() != 7)
@@ -379,7 +381,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.17.0", 23, fg);
+        label(r, "Uke Recovery    3.18.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

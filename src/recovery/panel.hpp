@@ -52,6 +52,30 @@ struct Panel {
     int fd = -1, w = 0, h = 0, rot = 0, logicalW = 0, logicalH = 0;
     uint32_t stride = 0, fb = 0, crtc = 0, connector = 0;
     drmModeModeInfo mode{};
+    static constexpr array<int,4> rates{60,90,120,144};
+    array<drmModeModeInfo,4> panelModes{};
+    void rememberMode(const drmModeModeInfo &m) {
+        if (m.hdisplay!=mode.hdisplay || m.vdisplay!=mode.vdisplay ||
+            (m.flags & (DRM_MODE_FLAG_INTERLACE | DRM_MODE_FLAG_DBLSCAN))) return;
+        for (size_t i=0;i<rates.size();++i)
+            if (int(m.vrefresh)==rates[i] && !panelModes[i].vrefresh) panelModes[i]=m;
+    }
+    bool setRate(int hz) {
+        auto found = find(rates.begin(),rates.end(),hz);
+        if(found==rates.end() || !connector || !crtc || !fb || fd<0) return false;
+        auto target=panelModes[found-rates.begin()];
+        if(!target.vrefresh || target.hdisplay!=w || target.vdisplay!=h) return false;
+        if(mode.vrefresh==target.vrefresh) return true;
+        if(drmModeSetCrtc(fd,crtc,fb,0,0,&connector,1,&target)) return false;
+        auto actual=drmModeGetCrtc(fd,crtc);
+        bool ok=actual && actual->mode_valid && actual->buffer_id==fb &&
+                actual->mode.vrefresh==target.vrefresh && actual->mode.hdisplay==w &&
+                actual->mode.vdisplay==h;
+        if(actual) drmModeFreeCrtc(actual);
+        if(ok) mode=target;
+        else drmModeSetCrtc(fd,crtc,fb,0,0,&connector,1,&mode);
+        return ok;
+    }
     Color *scan = nullptr;
     FT_Library lib{};
     FT_Face face{};
@@ -121,8 +145,10 @@ struct Panel {
                 if (crtc) {
                     connector = c->connector_id;
                     mode = c->modes[0];
+                    panelModes={};
                     for (int j = 0; j < c->count_modes; j++) {
                         auto &m = c->modes[j];
+                        rememberMode(m);
                         if (m.hdisplay == mode.hdisplay && m.vdisplay == mode.vdisplay &&
                             m.vrefresh == 60)
                             mode = m;

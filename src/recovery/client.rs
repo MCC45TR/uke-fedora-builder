@@ -152,6 +152,7 @@ pub fn complete(prefix: &str) -> Vec<&'static str> {
             "brightness",
             "panel",
             "refresh-rate",
+            "hz",
         ],
         "regulators" | "clocks" => &["list"],
         "thermal" => &["zones"],

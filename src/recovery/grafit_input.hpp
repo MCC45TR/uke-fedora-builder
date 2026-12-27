@@ -313,10 +313,10 @@ void moveControl(int x,bool release){
     int id=dragControl;
     if(id<0)return;
     if(release)dragControl=-1;
-    if(jobLocked||backlightOff||statusOpen)return;
+    if(jobLocked||backlightOff||(statusOpen&&id!=QuickLevel))return;
     for(const auto &key:buttons)if(key.id==id && key.w>0){
         tapX=clamp(x,key.x,key.x+key.w);
-        if(id==Brightness){
+        if(id==Brightness || id==QuickLevel){
             int percent=clamp((tapX-key.x)*100/key.w,5,100);
             if(percent!=manualBrightness && !brightness(percent)){
                 dragControl=-1;
@@ -340,6 +340,12 @@ void tap(int x, int y, bool down, bool touch) {
     if (jobLocked || backlightOff) {
         if (down) { cancelSlide(); repeat={}; sleepPanel(false); }
         return;
+    }
+    if(unlockStart!=Clock::time_point{})return;
+    if(!down && shadeStart>=0){finishShade(y);return;}
+    if(down && touch && !statusOpen && y<bar && page!=LockedScreen &&
+       !entryPage() && overlay==Overlay::None && !languageOpen && page!=Confirm){
+        shadeStart=y;shadeX=x;shadePull=0;return;
     }
     if (page == LockedScreen) {
         if(openingLock)return;
@@ -393,7 +399,7 @@ void tap(int x, int y, bool down, bool touch) {
                     heldId=btn.id;heldUntil=Clock::now()+milliseconds(480);dirty=true;return;
                 }
             }
-            if(btn.id==Brightness||btn.id==PSlider||btn.id==3145){
+            if(btn.id==Brightness||btn.id==QuickLevel||btn.id==PSlider||btn.id==3145){
                 dragControl=btn.id;moveControl(x,false);return;
             }
             if (btn.id == Erase)
@@ -409,13 +415,37 @@ void tap(int x, int y, bool down, bool touch) {
         }
 }
 bool physicalShift = false;
+bool powerHeld=false, volumeHeld=false, shotChord=false;
+Clock::time_point powerDue{};
+void powerAction() {
+    powerDue={};
+    if(backlightOff)sleepPanel(false);
+    else if(page==LockedScreen||jobLocked)sleepPanel(true);
+    else screenLock();
+}
+void resetChord(){
+    powerHeld=volumeHeld=shotChord=false;
+    powerDue={};
+}
 void key(int code, int value) {
-    if(code==KEY_POWER){
-        if(value!=1)return;
-        if(backlightOff)sleepPanel(false);
-        else if(page==LockedScreen||jobLocked)sleepPanel(true);
-        else screenLock();
-        return;
+    if(code==KEY_POWER || code==KEY_VOLUMEDOWN){
+        bool power=code==KEY_POWER;
+        if(value==2 && (power||shotChord)) return;
+        if(value!=2){
+            (power?powerHeld:volumeHeld)=value==1;
+            if(!powerHeld && !volumeHeld && shotChord){ resetChord();return; }
+            if(shotChord)return;
+            if(powerHeld && volumeHeld && canCapture() && !backlightOff && !jobLocked){
+                powerDue={}; shotChord=true; saveScreen(); return;
+            }
+            if(power){
+                if(value==1){
+                    if(!canCapture()||backlightOff||jobLocked)powerAction();
+                    else powerDue=Clock::now()+milliseconds(400);
+                }else if(powerDue!=Clock::time_point{})powerAction();
+                return;
+            }
+        }
     }
     if(jobLocked||backlightOff)return;
     if (statusOpen) {

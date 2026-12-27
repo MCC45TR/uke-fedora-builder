@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.17.0";
+const VERSION: &str = "3.18.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -367,6 +367,9 @@ struct Backend {
     authorized: Option<fedora::Link>,
     file_user: Option<String>,
     resume_user: Option<(String, u32, u32)>,
+    // Boot-local administrator identity. Never retain a password or USB grant.
+    local_login: Option<(String,String,u32,u32)>,
+    volume_space: Option<(u64,u64)>,
     file_rw: bool,
     file_usb: bool,
     file_media: partition::media::State,
@@ -688,6 +691,12 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
     match i {
         0 => {
             b.discover();
+            if b.device.is_none() || b.layout_frozen || b.guest_active {
+                b.volume_space=None;
+            } else if !b.repair_active && !b.network_active && b.detached.is_none() {
+                let (total,free)=unsafe{(storage(0),storage(1))};
+                b.volume_space=(total>0 && free<=total).then_some((total,free));
+            }
             battery()
         }
         1 => b.slot,
@@ -710,6 +719,15 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         29 => i32::from(b.counter_restored && date_ready()),
         31 => i32::from(mobile_account::pending(b)),
         32 => i32::from(b.sensor_child.is_some()),
+        33 => i32::from(b.local_login.is_some() && !b.layout_frozen),
+        34 => {
+            if b.network_active && !b.guest_active && !b.layout_frozen {
+                if let Some(space)=b.network_files.as_mut().and_then(files::volume_space) {
+                    b.volume_space=Some(space);
+                }
+            }
+            0
+        }
         30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
         28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
             || b.session.as_ref().is_some_and(usb::Session::pending)),
@@ -717,13 +735,9 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         23 => i32::from(b.network_active && b.network_files.is_some() && !b.guest_active),
         21=>i32::from(b.guest_active||b.standalone()),
         22=>i32::from(!usb::qualified()),
-        2 | 3 if b.device.is_some() => unsafe {
-            let all = storage(0);
-            let bytes = if i == 2 {
-                all.saturating_sub(storage(1))
-            } else {
-                all
-            };
+        2 | 3 if b.device.is_some() => {
+            let (all,free)=b.volume_space.unwrap_or_default();
+            let bytes=if i==2 { all.saturating_sub(free) } else { all };
             (bytes / 1_000_000_000) as i32
         },
         4 => b.limit.wait(Instant::now()) as i32,
@@ -739,6 +753,19 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==108 {
+        if std::process::id()!=1 || !b.touched || b.layout_frozen || b.repair_active ||
+            b.sharing || b.guest_active || b.provision_media || b.detached.is_some() ||
+            b.session.is_some() || b.fs_job.is_some() {return 9;}
+        let Some((dev,name,uid,gid))=b.local_login.clone() else {return 9};
+        if b.device.as_ref()!=Some(&dev) || partition().as_ref()!=Some(&dev)
+            || !auth::admins(Path::new(ROOT),None).is_some_and(|a|a.contains(&name))
+            || b.restore_login(name,uid,gid)!=0 {
+            b.local_login=None;
+            return 9;
+        }
+        return 0;
+    }
     if id==107 {
         if !b.touched || user.is_null() || pass.is_null() {return 13}
         let Ok(name) = unsafe { CStr::from_ptr(user) }.to_str() else {return 13};
@@ -1029,7 +1056,13 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             if id == 56 { return usb::tools::local::open(b, name); }
             if matches!(id, 58 | 60) {
                 b.logout();
-                return files::offline(b, name, id == 60);
+                let rc=files::offline(b, name, id == 60);
+                if rc==0 && id==58 && b.touched && std::process::id()==1 {
+                    if let (Some(dev),Ok(who))=(b.device.clone(),fedora::account_at(name,Path::new(ROOT))) {
+                        b.local_login=Some((dev,name.to_string(),who.uid,who.gid));
+                    }
+                }
+                return rc;
             }
             usb::open(b, id, name)
         }

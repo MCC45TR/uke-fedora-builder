@@ -228,7 +228,8 @@ fn store_screen(b: &mut Backend, bytes: &[u8]) -> io::Result<()> {
     let mut digest = Digest::new()?;
     digest.update(bytes)?;
     let sha = digest.finish()?;
-    let socket = &mut b.authorized.as_mut().ok_or_else(|| error(13))?.0;
+    let channel=if b.network_active { &mut b.network_files } else { &mut b.authorized };
+    let socket = &mut channel.as_mut().ok_or_else(|| error(13))?.0;
     let mut call = |cmd: &str, expected: &str| -> io::Result<()> {
         let (code, msg) = exchange(socket, 15, &path, cmd)?;
         if code != 0 || msg != expected {
@@ -271,10 +272,8 @@ extern "C" fn recovery_capture(
         || !b.touched
         || b.guest_active
         || b.file_usb
-        || b.serial.is_some()
-        || b.network_active
         || b.layout_frozen
-        || !b.authenticated()
+        || !b.preferences_session()
         || crate::battery() < 40
         || crate::read("/sys/class/power_supply/qcom-battmgr-bat/health") != "Good"
     {
@@ -287,6 +286,9 @@ extern "C" fn recovery_capture(
     ) else {
         return false;
     };
+    // The authenticated network worker owns the only mounted home. Keep
+    // the existing bounded, no-overwrite file transaction in that namespace.
+    if b.network_active { return store_screen(b,&data).is_ok(); }
     let rw = b.file_rw;
     if mode(b, true) != 0 {
         return false;

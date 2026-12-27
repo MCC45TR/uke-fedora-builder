@@ -222,6 +222,7 @@ void home() {
 void foot() {
     int h = H - bottom;
     p.box(left, bottom, W - left * 2, max(1, u(1)), rule);
+    if(page==Manager)return;
     auto button = [&](int id, string title, bool active = false) {
         int w = min(W * 37 / 100, u(301)), height = min(h * 76 / 100, u(58));
         chip({rightToLeft()?left:W - left - w, bottom + (h - height) / 2, w, height}, id, title, active);
@@ -263,7 +264,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.17.0",
+                      : "Uke Recovery   ·   3.18.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -280,7 +281,55 @@ void foot() {
             button(ToHome, L("Ana ekran", "Home"));
     }
 }
-// Only the locked view moves. Never draw the previous page under it.
+// Rebuild only a blank login page or the public dashboard. Never unmask the
+// previous screen or an entered password during a transition.
+void blankLogin(){
+    auto old=page;
+    int saved=request, savedUser=user, savedError=error;
+    page=Auth;request=FileAuth;user=error=0;
+    banner();inputDraw();foot();keyboardPopup();
+    page=old;request=saved;user=savedUser;error=savedError;
+    buttons.clear();
+}
+void motionTick(Clock::time_point now){
+    if(animationFrame==Clock::time_point{}||now<animationFrame)return;
+    animationFrame={};
+    auto advance=[&](Clock::time_point &start,double &progress,int ms){
+        if(start==Clock::time_point{})return;
+        double x=clamp(duration<double,milli>(now-start).count()/ms,0.,1.);
+        progress=1.-(1.-x)*(1.-x)*(1.-x);
+        if(x>=1)start={};
+        else animationFrame=now+milliseconds(1000/max(60,int(p.mode.vrefresh)));
+        dirty=true;
+    };
+    advance(entered,titleProgress,210);
+    advance(unlockStart,unlockProgress,315);
+}
+void composeMotion(){
+    if(jobLocked || backlightOff || page==LockedScreen || statusOpen)return;
+    if(shadePull>0){
+        // Keep only the rows covered by the pull-down panel.
+        int extent=min(shadePull,H);
+        auto keys=std::move(buttons);
+        vector<Color> under(p.pixels.begin()+size_t(W)*extent,p.pixels.end());
+        fill(p.pixels.begin(),p.pixels.end(),bg);
+        quickDraw();
+        copy(under.begin(),under.end(),p.pixels.begin()+size_t(W)*extent);
+        p.box(0,extent-u(3),W,u(3),blue);
+        buttons=std::move(keys);
+    }else if(page==Home && unlockStart!=Clock::time_point{} && !len){
+        // A freshly drawn, empty login separates around the dashboard.
+        auto dashboard=std::move(p.pixels);
+        p.pixels.assign(dashboard.size(),bg);
+        blankLogin();
+        int split=clamp(keyboardTop()-u(5),0,H);
+        int up=int(split*unlockProgress), down=int((H-split)*unlockProgress);
+        copy_n(p.pixels.begin()+size_t(up)*W,size_t(split-up)*W,dashboard.begin());
+        copy_n(p.pixels.begin()+size_t(split)*W,size_t(H-split-down)*W,
+               dashboard.begin()+size_t(split+down)*W);
+        p.pixels=std::move(dashboard);
+    }
+}
 int lockLift = 0, returnLift = 0;
 Clock::time_point returnStart{}, lockFrame{}, nextPaint{};
 bool openingLock=false, liftTouch=false;
@@ -304,7 +353,7 @@ void slideFrame(Clock::time_point now) {
     lockFrame = {};
     if (returnLift) {
         auto elapsed = duration_cast<milliseconds>(now-returnStart).count();
-        double k = clamp(1.0 - double(elapsed)/155., 0., 1.);
+        double k = clamp(1.0 - double(elapsed)/(openingLock ? 275. : 155.), 0., 1.);
         if(openingLock){
             if(!k){bool touch=liftTouch;cancelSlide();wake(touch);return;}
             lockLift=H-int((H-returnLift)*k*k);
@@ -317,9 +366,16 @@ void slideFrame(Clock::time_point now) {
 void lockFace() {
     const int offset = jobLocked ? 0 : lockLift;
     if(offset){
-        p.box(0,H-offset,W,offset,cell);
-        p.box(0,H-offset,W,u(2),rule);
-        label({left,H-offset+H/15,W-2*left,H/13},login ? L("Oturum aç","Sign in") : "Uke Recovery",24,fg,1);
+        if(login && (!b || !status(b,33))) blankLogin();
+        else{
+            page=Home;banner();home();foot();page=LockedScreen;buttons.clear();
+        }
+        // Move the login view and keyboard up together with the finger.
+        int visible=clamp(offset,0,H);
+        memmove(p.pixels.data()+size_t(H-visible)*W,p.pixels.data(),
+                size_t(visible)*W*sizeof(Color));
+        p.box(0,0,W,H-visible,bg);
+        p.box(0,H-visible,W,u(2),rule);
     }
     int c = W / 2;
     p.picture(8, {c - u(120), H / 15 - offset, u(49), u(49)});

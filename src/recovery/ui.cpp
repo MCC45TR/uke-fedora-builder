@@ -287,6 +287,11 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        resetShade();quickOpen=false;unlockStart=entered=animationFrame={};
+        toastUntil={};titleProgress=unlockProgress=1;
+        if(next==Manager && page!=Manager && getpid()==1){
+            entered=animationFrame=Clock::now();titleProgress=0;
+        }
         if(next!=Auth){clearEnrollment();if(enrolling())request=0;}
         if(page==Monitor){memoryPending=0;memoryStatus.clear();}
         if(page==PartitionMap) clearDisk();
@@ -478,6 +483,7 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        resetShade();quickOpen=false;toastUntil={};unlockStart=entered=animationFrame={};
         clearKeyPreview();
         if(fileQueue&&paused)filePress(CancelCopy);
         if (serialLive && b) action(b,95,nullptr,nullptr);
@@ -617,6 +623,12 @@ struct UI {
             touchPress = touch;
             if (touch && b)
                 action(b, 50, nullptr, nullptr);
+            if(touch && b && status(b,33)==1 && !action(b,108,nullptr,nullptr)){
+                sessionLive=true;
+                touchPress=false;
+                go(Home);
+                return;
+            }
             begin(FileAuth, Home);
             touchPress = false;
         } else
@@ -804,6 +816,9 @@ struct UI {
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
+            if(page==Home && login && getpid()==1){
+                unlockStart=animationFrame=Clock::now();unlockProgress=0;
+            }
             // Only after the first successful local sign-in. Explicit Wi-Fi
             // off, lock/unlock and failed scans do not start a retry loop.
             if(destination==Home && login && !reconnectTried && !serialLive && netFd<0){
@@ -859,6 +874,7 @@ struct UI {
             dirty = true;
             return;
         }
+        if(id==3170 && touchPress){ saveScreen();return; }
         if (page != LockedScreen && (statusOpen || id == StatusToggle)) {
             statusPress(id);
             return;
@@ -1321,8 +1337,10 @@ struct UI {
             languageGrid(content());
             chip({left,bottom,W-2*left,H-bottom},Back,L("Kapat", "Close"));
         }
-        else if (statusOpen)
-            statusDraw();
+        else if (statusOpen){
+            if(quickOpen)quickDraw();
+            else statusDraw();
+        }
         else {
             banner();
             switch (page) {
@@ -1394,6 +1412,11 @@ struct UI {
             foot();
             keyboardPopup();
             menuDraw();
+        }
+        composeMotion();
+        if(toastUntil!=Clock::time_point{} && page!=LockedScreen && !jobLocked){
+            Rect box{left,bottom-u(70),W-left*2,u(58)};
+            panel(box,blue);label(box,toastText,19,ink,1);
         }
         p.flush();
     }
@@ -1474,6 +1497,8 @@ static int run(UI &ui) {
     for (;;) {
         auto now = Clock::now();
         ui.checkLight(now);
+        if(ui.powerDue!=Clock::time_point{} && now>=ui.powerDue)ui.powerAction();
+        if(ui.toastUntil!=Clock::time_point{} && now>=ui.toastUntil){ui.toastUntil={};ui.dirty=true;}
         if (ui.lights.update()) {
             if (!ui.lights.automatic()) ui.lightCheck = now + seconds(3);
             ui.refreshHealth();
@@ -1500,7 +1525,7 @@ static int run(UI &ui) {
             activity = now;
             interacted = false;
         }
-        int limit = (ui.serialLive || ui.netFd >= 0) && (ui.page == Home || ui.page == Usb || ui.page == Network) ? 540
+        int limit = ui.serialLive || (ui.netFd >= 0 && (ui.page == Home || ui.page == Usb || ui.page == Network)) ? 540
                     : ui.page == Home && !ui.sessionLive ? ui.idle
                     : ui.page == Sharing               ? 540
                                                        : ui.privateIdle;
@@ -1545,6 +1570,7 @@ static int run(UI &ui) {
                 }
             };
             update(ui.percentage, 0);
+            if(ui.netFd>=0 && ui.netBusy==0 && !ui.serviceFiles)status(ui.b,34);
             update(ui.slot, 1);
             update(ui.used, 2);
             update(ui.total, 3);
@@ -1603,6 +1629,7 @@ static int run(UI &ui) {
         ui.scrollTick(now);
         ui.fileHeld(now);
         ui.slideFrame(now);
+        ui.motionTick(now);
         if (ui.dirty && !ui.backlightOff) {
             ui.draw();
             oldY = -1;
@@ -1640,6 +1667,7 @@ static int run(UI &ui) {
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
         auto due = min(min(refresh, tick), ui.lights.deadline());
+        if(ui.animationFrame!=Clock::time_point{})due=min(due,ui.animationFrame);
         if (ui.lightCheck != Clock::time_point{}) due = min(due,ui.lightCheck);
         if (status(ui.b,28)) {
             refresh = min(refresh, now + milliseconds(250));
@@ -1651,7 +1679,7 @@ static int run(UI &ui) {
             due = min(due, activity + seconds(limit));
         if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
             due=min(due,activity+seconds(ui.screenSeconds));
-        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame, ui.previewKey.expiry})
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame, ui.previewKey.expiry,ui.powerDue,ui.toastUntil})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1693,6 +1721,7 @@ static int run(UI &ui) {
                 close(d.fd);
                 d.fd = -1;
                 d.down = d.was = false;
+                ui.resetChord();
                 ui.clearKeyPreview();
                 ui.repeat = {};
                 continue;
@@ -1704,6 +1733,8 @@ static int run(UI &ui) {
             }
 #endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
+                ui.resetShade();
+                ui.resetChord();
                 ui.clearKeyPreview();
                 ui.cancelSlide();
                 ui.dragControl=-1;ui.resetScroll();
@@ -1761,12 +1792,13 @@ static int run(UI &ui) {
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling || ui.termDragging || ui.gesture>=0))) && d.x >= 0 && d.y >= 0) {
+                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling || ui.termDragging || ui.gesture>=0 || ui.shadeStart>=0))) && d.x >= 0 && d.y >= 0) {
                     auto scale = [](int v, input_absinfo a, int n) {
                         return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
                     };
                     auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
-                    if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
+                    if(d.down==d.was && ui.shadeStart>=0) ui.slideShade(v);
+                    else if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
                     else if(d.down==d.was){ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
                     else ui.tap(u, v, d.down, true);
                     d.was = d.down;
@@ -1888,7 +1920,7 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         ui.tap(15, 710, true, true);
         ui.tap(15, 110, false, true);
         assert(ui.page==LockedScreen && ui.openingLock);
-        ui.slideFrame(Clock::now()+milliseconds(210));
+        ui.slideFrame(Clock::now()+milliseconds(310));
         assert(ui.page == Home);
         ui.planTest();
         ui.press(Lock);

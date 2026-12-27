@@ -1,4 +1,9 @@
-# Recovery 3.17.0 command guide
+# Recovery 3.18.0 command guide
+
+Use `ukerec display hz` for the panel's current rate and available modes.
+Choose a listed mode with e.g. `ukerec display hz 90`. Changes last until
+reboot. `ukerec display status` includes the current rate, space used and
+total storage in decimal GB.
 
 After local login, use `ukerec display rotate auto` and
 `ukerec display brightness auto`. Check `ukerec display status` for

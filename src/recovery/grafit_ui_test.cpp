@@ -3,7 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
-    bool waiting=false, online=false;
+    bool waiting=false, online=false, remember=false;
     bool parallel = false, touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
     string a, c;
@@ -26,6 +26,7 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==33)return b->remember;
     if(i==28)return b->waiting;
     if(i==19 || i==6)return b->online;
     if(i==23)return b->parallel;
@@ -33,6 +34,7 @@ extern "C" int status(Backend *b, int i) {
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
 extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
+    if(i==108){assert(b->touched && b->remember && !pass && !name); b->auth=true;return 0;}
     if(i==107){assert(b->touched && string_view(name)=="ada" && string_view(pass)=="test-1234567"); b->op=107;return 0;}
     if(i==103 || i==104){assert(!pass);b->op=i;return b->auth?0:13;}
     if(i==105 || i==106) {
@@ -100,6 +102,54 @@ int main() {
     Backend b;
     UI ui(p, &b);
     assert(ui.login && ui.screenSeconds==60);
+    {
+        Backend boot;
+        UI q(p,&boot);
+        q.tr=q.turkish=true;
+        q.go(Home);
+        q.draw();
+        q.tap(q.W/2,2,true,true);
+        q.slideShade(q.H/2);
+        q.draw();
+        q.tap(q.W/2,q.H/2,false,true);
+        assert(q.statusOpen && q.quickOpen);
+        q.draw();
+        q.press(Back);
+        assert(!q.statusOpen);
+        for(int key:{KEY_POWER,KEY_VOLUMEDOWN}){
+            q.key(key,1);
+            q.key(key==KEY_POWER?KEY_VOLUMEDOWN:KEY_POWER,1);
+            assert(q.shotChord && q.page==Home && !q.toastText.empty());
+            q.key(KEY_POWER,0);q.key(KEY_VOLUMEDOWN,0);
+            assert(!q.shotChord && q.powerDue==Clock::time_point{});
+        }
+        q.key(KEY_POWER,1);q.key(KEY_POWER,0);
+        assert(q.page==LockedScreen && !q.canCapture());
+        boot.remember=true;
+        q.wake(true);
+        assert(q.page==Home && boot.auth && q.sessionLive);
+        q.animationFrame=q.unlockStart=Clock::now();
+        q.motionTick(q.unlockStart+milliseconds(90));
+        q.draw();
+        assert(q.unlockProgress>0 && q.unlockProgress<1);
+        q.motionTick(q.unlockStart+milliseconds(350));
+        assert(q.unlockProgress==1);
+        q.screenLock();
+        boot.remember=false;
+        q.wake(true);
+        assert(!boot.auth && q.page==Auth && !q.canCapture());
+        Panel native;
+        native.mode.hdisplay=3200;native.mode.vdisplay=2136;
+        auto m=native.mode;
+        m.vrefresh=144;m.flags=DRM_MODE_FLAG_INTERLACE;
+        native.rememberMode(m);
+        assert(!native.panelModes[3].vrefresh);
+        m.flags=0;m.hdisplay=1920;native.rememberMode(m);
+        assert(!native.panelModes[3].vrefresh);
+        m.hdisplay=native.mode.hdisplay;
+        for(int hz:Panel::rates){m.vrefresh=hz;native.rememberMode(m);}
+        assert(native.panelModes[3].vrefresh==144 && !native.setRate(144) && !native.setRate(75));
+    }
     ui.login=false; // Also exercise the explicitly opted-out and guest flows.
     ui.tr = true;
     {
@@ -173,10 +223,14 @@ int main() {
                     return *it;
                 };
                 auto back = findButton(Back);
-                for (auto id : {UI::ViewList,UI::ViewGrid,UI::ViewColumns,UI::DualPane,UI::FindFile}) {
-                    auto btn = findButton(id);
-                    assert(files.rightToLeft() ? btn.x+btn.w<=back.x : back.x+back.w<=btn.x);
-                }
+                auto more=findButton(UI::FileOptions);
+                assert(back.y+back.h<=more.y && findButton(UI::FindFile).y==more.y);
+                assert(findButton(ToHome).y>=files.bottom);
+                files.press(UI::FileOptions);
+                files.draw();
+                for(auto id:{UI::ViewList,UI::ViewGrid,UI::ViewColumns,UI::DualPane,UI::OrderFiles,UI::ToggleDot,UI::ReloadFiles})
+                    assert(findButton(id).y+findButton(id).h<=files.H);
+                files.press(UI::CloseMenu);
             }
         }
         p.rotate(0);
@@ -363,7 +417,7 @@ int main() {
     ui.wipe();ui.append("home/Docs/");click(Unlock);
     assert(ui.page==Manager&&ui.folder=="home/Docs");
     click(FileParent);
-    click(UI::DualPane);click(UI::OtherPane);click(FileUsb);click(UI::OtherPane);
+    click(UI::FileOptions);click(UI::DualPane);click(UI::OtherPane);click(FileUsb);click(UI::OtherPane);
     assert(ui.viewMode==3&&ui.otherPath=="usb"&&ui.folder=="home");
     click(UI::SelectFiles);click(EntryFirst);click(EntryFirst+1);
     assert(ui.marked.size()==2);
@@ -384,7 +438,7 @@ int main() {
     click(UI::QueuePause);assert(b.op==24&&!ui.paused);
     click(UI::QueueOpen);assert(ui.page==Transfer);
     ui.progress();assert(!ui.fileQueue&&ui.page==Notice);click(Back);
-    click(FileHome);click(UI::ViewList);
+    click(FileHome);click(UI::FileOptions);click(UI::ViewList);
     click(EntryFirst + 1);
     assert(ui.page==Manager&&ui.overlay==UI::Overlay::Preview&&ui.previewData.starts_with("first"));
     click(UI::CloseMenu);
@@ -416,8 +470,8 @@ int main() {
     ui.progress();
     assert(ui.page==Notice);click(Back);
     assert(ui.page==Manager);
-    click(UI::ReloadFiles);
-    click(UI::ViewGrid);
+    click(UI::FileOptions);click(UI::ReloadFiles);
+    click(UI::FileOptions);click(UI::ViewGrid);
     assert(ui.viewMode==1);
     ui.draw();
     for(auto hit:ui.buttons)if(hit.id==EntryFirst+1){
@@ -431,7 +485,7 @@ int main() {
     assert(ui.floating.w<ui.W && ui.floating.h<ui.H);
     ui.tap(0,0,true,true);ui.tap(0,0,false,true);
     assert(ui.overlay==UI::Overlay::None);
-    click(UI::ViewColumns);
+    click(UI::FileOptions);click(UI::ViewColumns);
     click(EntryFirst+1);
     assert(ui.overlay==UI::Overlay::None&&!ui.previewData.empty());
     click(UI::MoreActions);
@@ -464,7 +518,7 @@ int main() {
     assert(ui.openingLock&&ui.page==LockedScreen);
     ui.slideFrame(Clock::now()+milliseconds(75));
     assert(ui.page==LockedScreen&&ui.lockLift>500);
-    ui.slideFrame(Clock::now()+milliseconds(210));
+    ui.slideFrame(Clock::now()+milliseconds(310));
     assert(!ui.lockLift && ui.lockFrame==Clock::time_point{});
     {
         Backend test;
@@ -487,7 +541,7 @@ int main() {
     signin();
     assert(ui.page == Home && b.actions == 3);
     click(ToolFirst);
-    click(UI::ViewList);
+    click(UI::FileOptions);click(UI::ViewList);
     click(UI::FirstMenu+1);
     click(UI::SwitchMenu);
     click(DetailFirst + 3);

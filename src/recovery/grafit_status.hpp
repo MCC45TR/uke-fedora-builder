@@ -407,14 +407,18 @@ void drawItem(const Indicator &i, int x, int center, int side, bool inPanel = fa
 }
 void banner() {
     int y = bar / 2, logo = min(u(42), bar * 58 / 100), side = min(u(26), bar * 39 / 100);
-    p.picture(8, {left, y - logo / 2, logo, logo});
+    if(page==Manager){
+        p.icon(left+logo/2+int(u(52)*(1.-titleProgress)),y,logo/3,8,mix(bg,blue,int(255*titleProgress)));
+        hit({left,0,logo+u(9),bar},Back);
+    }else p.picture(8, {left, y - logo / 2, logo, logo});
     int start = left + logo + u(10), end = W - left, gap = max(2, side * 2 / 5);
     auto items = statusItems();
-    int controls = u(98);
+    bool capture=canCapture();
+    int controls = u(98)+(capture?u(48):0);
     bool display = !vertical && W >= u(1040) && (page == Home || page == Settings);
     if (display)
         controls += u(98);
-    int title = W >= u(1080) ? u(206) : W >= u(800) ? u(160) : 0;
+    int title = W >= u(1080) ? u(206) : W >= u(800) ? u(160) : page==Manager ? u(120) : 0;
     int limit = start + title + controls;
     vector<Indicator> shown;
     for (auto &i : items)
@@ -442,6 +446,15 @@ void banner() {
     end -= side + gap;
     grafit::symbol(p, {end, y - side / 2, side, side}, G::Down, muted, bg);
     hit({end, 0, W - left - end, bar}, StatusToggle);
+    if(capture){
+        end-=u(48);
+        Rect camera{end+(u(48)-side)/2,y-side/3,side,side*2/3};
+        p.rounded(camera,u(3),fg);
+        p.rounded(camera.pad(u(2),u(2)),u(2),bg);
+        p.rounded({camera.x+side/4,camera.y-u(3),side/2,u(4)},u(2),fg);
+        p.disc(camera,camera.x+side/2,y,side/5,fg,true);
+        hit({end,0,u(48),bar},3170);
+    }
     if (display) {
         end -= u(98);
         grafit::symbol(p, {end + gap, y - side / 2, side, side}, G::Sun, muted, bg);
@@ -458,15 +471,40 @@ void banner() {
     for (auto &ch : code) ch = char(ch - 'a' + 'A');
     label({end, 0, u(50), bar}, code, 17, fg, 1);
     hit({end, 0, u(50), bar}, Language);
-    if (end - start >= u(159))
+    if(page==Manager){
+        int shift=int(u(52)*(1.-titleProgress));
+        int room=max(0,end-start-u(6));
+        if(shift && room>u(165))
+            label({start+int((room-u(148))*titleProgress),0,u(148),bar},"Uke Recovery",18,
+                  mix(fg,bg,int(255*titleProgress)));
+        label({start+shift,0,max(0,room-shift),bar},L("Dosyalar","Files"),23,
+              mix(bg,fg,int(255*titleProgress)));
+    }else if (end - start >= u(159))
         label({start, 0, end - start - u(4), bar}, "Uke Recovery", end - start >= u(201) ? 26 : 21,
               fg,rightToLeft()?2:0);
     p.box(left, bar - 1, W - 2 * left, 1, rule);
 }
 bool canCapture() const {
-    return !toolBusy()&&!serialLive&&netFd<0&&
+    return !toolBusy()&&!backlightOff&&!jobLocked&&
         (page==Home||page==Health||page==Monitor||page==SectionMenu||
          (page==Manager&&overlay==Overlay::None)||(page==Settings&&settingsTab==0));
+}
+Clock::time_point toastUntil{};
+string toastText;
+void toast(string text){
+    toastText=std::move(text);
+    toastUntil=Clock::now()+milliseconds(2100);
+    dirty=true;
+}
+void saveScreen(){
+    if(!canCapture())return;
+    statusOpen=quickOpen=false;
+    toastUntil={};focus=false;
+    draw();
+    bool saved=b&&recovery_capture&&p.pixels.size()==size_t(W)*H&&
+        recovery_capture(b,p.pixels.data(),W,H);
+    toast(saved?L("Ekran görüntüsü ev klasörüne kaydedildi.","Screenshot saved in your home folder."):
+          L("Kaydedilemedi. Oturumu ve pili denetleyin.","Could not save. Check your session and battery."));
 }
 void statusDraw() {
     auto items = statusItems();
@@ -516,25 +554,120 @@ void statusDraw() {
     key(2, statusPage + 1 < statusPages ? StatusNext : 0, L("Sonraki", "Next"));
 }
 void statusPress(int id) {
-    if(id==3170&&touchPress&&statusOpen&&canCapture()){
-        statusOpen=false;
-        draw();
-        bool saved=b&&authenticated()&&recovery_capture&&p.pixels.size()==size_t(W)*H&&
-            recovery_capture(b,p.pixels.data(),W,H);
-        notice(saved?L("PNG ev klasörüne kaydedildi.","PNG saved to your home folder."):
-            L("Kayıt başarısız. Oturumu, pili ve USB bağlantısını denetleyin.","Capture failed. Check your login, battery and USB connection."),page);
-        return;
-    }
+    if(quickOpen && quickPress(id))return;
     if (id == StatusNext)
         statusPage = min(statusPage + 1, statusPages - 1);
     else if (id == StatusPrevious)
         statusPage = max(statusPage - 1, 0);
     else if (id == Back || id == StatusToggle) {
         statusOpen = !statusOpen;
+        quickOpen=false;
         statusPage = selection = 0;
         repeat = reveal = {};
         physicalAlt = physicalShift = ctrl = focus = false;
     }
     buttons.clear();
     dirty = true;
+}
+
+// Local-only shade. No activity history or notification text is retained.
+static constexpr int QuickDetails=3600,QuickLight=3601,QuickTorch=3602,
+    QuickRotate=3603,QuickLevel=3604,QuickRate=3610;
+bool quickOpen=false;
+int shadeStart=-1, shadeX=0, shadePull=0;
+Clock::time_point entered{}, animationFrame{}, unlockStart{};
+double titleProgress=1., unlockProgress=1.;
+void resetShade(){shadeStart=-1;shadePull=0;}
+void slideShade(int y) {
+    if(shadeStart<0)return;
+    int delta=clamp(y-shadeStart,0,H);
+    if(delta>u(5)||shadePull){shadePull=delta;dirty=true;}
+}
+void finishShade(int y) {
+    slideShade(y);
+    int tapY=shadeStart;
+    bool show=shadePull>=min(H/7,u(96)), tapOnly=shadePull<=u(5);
+    resetShade();dirty=true;
+    if(show){
+        statusOpen=quickOpen=true;
+        selection=0;focus=false;repeat=reveal={};
+        buttons.clear();
+    }else if(tapOnly){
+        for(auto btn:buttons)if(btn.hit(shadeX,tapY)){
+            touchPress=true;press(btn.id,btn.put);touchPress=false;break;
+        }
+    }
+}
+void quickDraw(){
+    Rect safe{left,0,W-2*left,H};
+    int gap=u(9), top=bar, h=min(u(68),H/10);
+    auto row=[&](){Rect r{left,top,safe.w,h};top+=h+gap;return r;};
+    label({left,0,safe.w*2/3,bar},L("Hızlı ayarlar","Quick settings"),28,fg);
+    chip({W-left-safe.w/3,bar/7,safe.w/3,bar*5/7},QuickDetails,L("Cihaz durumu","Device status"));
+    Rect toggles=row();
+    auto toggle=[&](int i,int id,string text,bool on){
+        chip(toggles.cell(i,0,4,1,gap),id,text,on);
+    };
+    toggle(0,QuickLight,L("Oto ışık","Auto light"),followLight);
+    toggle(1,QuickRotate,L("Oto yön","Auto rotate"),!locked);
+    toggle(2,QuickTorch,L("Fener","Torch"),lights.torch());
+    toggle(3,canCapture()?3170:0,L("Görüntü al","Screenshot"),false);
+    Rect level=row();
+    panel(level,cell);
+    int n=clamp(health.brightness,0,100);
+    auto rail=level.pad(u(16),max(1,level.h/2-u(4)));
+    rail.w=rail.w*3/4;
+    p.rounded(rail,u(4),rule);
+    int pos=rail.w*n/100;
+    p.rounded({rail.x,rail.y,pos,rail.h},u(4),blue);
+    p.rounded({rail.x+pos-u(9),level.y+level.h/2-u(9),u(18),u(18)},u(9),blue);
+    hit({rail.x,level.y,rail.w,level.h},QuickLevel);
+    label({rail.x+rail.w,level.y,level.x+level.w-rail.x-rail.w,level.h},percentText(health.brightness),21,fg,1);
+    Rect hz=row();
+    for(int i=0;i<4;++i){
+        auto r=hz.cell(i,0,4,1,gap);
+        int value=Panel::rates[i];
+        bool enabled=p.panelModes[i].vrefresh!=0;
+        if(enabled)chip(r,QuickRate+i,to_string(value)+" Hz",int(p.mode.vrefresh)==value);
+        else label(r,to_string(value)+" Hz",18,muted,1);
+    }
+    label(row(),L("Devam eden işlemler","Running tasks"),23,fg);
+    vector<pair<string,string>> jobs;
+    auto work=workIndicator();
+    if(work.icon!=G::None)jobs.emplace_back(work.description,work.tag);
+    if(fileQueue||serviceFiles)jobs.emplace_back(L("Dosya aktarımı","File transfer"),
+        paused?L("Duraklatıldı","Paused"):quantity(doneBytes)+" / "+quantity(allBytes));
+    if(serialLive)jobs.emplace_back(L("Seri kabuk","Serial shell"),"USB ACM");
+    if(netFd>=0)jobs.emplace_back(offlineFiles?L("Dosya hizmeti","File service"):"Wi-Fi",
+        netBusy?taskName():L("Etkin","Active"));
+    if(!remoteInfo.empty())jobs.emplace_back("SSH",L("Etkin","Active"));
+    if(fsState==2)jobs.emplace_back(L("Dosya sistemi","File system"),L("Denetleniyor","Checking"));
+    if(checkingFirmware())jobs.emplace_back(L("Üretici yazılımı","Firmware"),L("Denetleniyor","Checking"));
+    if(jobs.empty())jobs.emplace_back(L("Devam eden işlem yok","No running tasks"),"");
+    int count=int(jobs.size());
+    int cols=count>4 && !vertical?2:1;
+    int lines=(count+cols-1)/cols;
+    Rect area{left,top,safe.w,min(bottom-top-gap,lines*(h+gap))};
+    for(int i=0;i<count && area.h>0;++i){
+        auto r=area.cell(i%cols,i/cols,cols,lines,gap);
+        panel(r,cell);
+        rowInfo(r.pad(u(12),0),jobs[i].first,jobs[i].second);
+    }
+    chip({left,bottom+gap/2,safe.w,H-bottom-gap},Back,L("Kapat","Close"));
+}
+bool quickPress(int id){
+    if(id==Back||id==StatusToggle)return false;
+    dirty=true;
+    if(id==QuickDetails){quickOpen=false;statusPage=0;return true;}
+    if(!touchPress)return true;
+    if(id==QuickLight)autoBrightness(!followLight);
+    if(id==QuickRotate){
+        locked=!locked;pendingRotation=-1;
+        if(b)action(b,51,nullptr,nullptr);
+    }
+    if(id==QuickTorch&&!lights.torch(!lights.torch(),false))
+        toast(L("Fener kullanılamıyor.","Torch unavailable."));
+    if(id>=QuickRate&&id<QuickRate+4&&!p.setRate(Panel::rates[id-QuickRate]))
+        toast(L("Bu ekran modu açılamadı.","Display mode unavailable."));
+    return true;
 }

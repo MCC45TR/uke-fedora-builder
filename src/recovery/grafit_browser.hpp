@@ -6,9 +6,9 @@ enum BrowserAction {
     DecryptFile,WriteImage,UnmountDrive,PreviewUp,PreviewDown,SwitchMenu,CloseMenu,
     SelectTarget,ConfirmImage,MountImage,FirstTarget=1300,FirstPeer=1500,FirstMenu=1600,
     DualPane=3400,OtherPane,AddressBar,SelectFiles,MarkAll,CopyMarked,Analyze,
-    DiskUsage,Duplicates,Properties,Checksum,QueuePause,QueueBackground,QueueOpen
+    DiskUsage,Duplicates,Properties,Checksum,QueuePause,QueueBackground,QueueOpen,FileOptions
 };
-enum class Overlay { None, Context, Preview, More, Targets, Image, Analysis, Report };
+enum class Overlay { None, Context, Preview, More, Targets, Image, Analysis, Report, Options };
 string otherPath,batch,queueName;
 vector<Item> otherItems;
 set<string> marked;
@@ -140,24 +140,21 @@ void previewDraw(Rect area){
     }
 }
 void browserDraw(){
-    int toolsWidth = (W - 2*left) * 2/3;
-    heading(L("Dosyalar","Files"),toolsWidth + u(8));
-    Rect a=content();
-    int h=min(u(52),a.h/9),gap=u(8);
-    Rect tools{rightToLeft() ? a.x : a.x+a.w-toolsWidth, a.y-h-gap, toolsWidth, h};
-    auto tool=[&](int i){return tools.cell(readingColumn(i,5),0,5,1,gap);};
-    for(int i=0;i<3;i++)chip(tool(i),ViewList+i,
-        i==0?L("Liste","List"):i==1?L("Izgara","Grid"):L("Sütun","Columns"),viewMode==i);
-    chip(tool(3),DualPane,L("Çift","Dual"),viewMode==3);
-    if(fileQueue)chip(tool(4),QueueOpen,to_string(finished)+"/"+to_string(taskCount),true);
-    else chip(tool(4),FindFile,query.empty()?L("Ara","Search"):L("Temizle","Clear"),!query.empty());
-    auto nav=[&](int i){return Rect{a.x,a.y,a.w,h}.cell(i,0,6,1,gap);};
+    int gap=u(8);
+    Rect a{left,bar+gap,W-2*left,bottom-bar-2*gap};
+    pageArea=a;
+    int h=min({u(52),a.h/9,(H-bottom)*4/5});
+    auto nav=[&](int i){return Rect{a.x,a.y,a.w,h}.cell(readingColumn(i,5),0,5,1,gap);};
     chip(nav(0),FileHome,L("Ev","Home"),folder.starts_with("home"));
     chip(nav(1),FileUsb,imageMount?L("İmaj","Image"):"USB",folder.starts_with("usb"));
     if(!fileQueue)chip(nav(2),FileNew,L("+ Klasör","+ Folder"));
-    chip(nav(3),OrderFiles,sortMode==0?L("Ad ↑","Name ↑"):sortMode==1?L("Boyut ↓","Size ↓"):L("Tarih ↓","Date ↓"));
-    chip(nav(4),ToggleDot,L("Gizli","Hidden"),!hidden);
-    chip(nav(5),ReloadFiles,L("Yenile","Refresh"));
+    else chip(nav(2),QueueOpen,to_string(finished)+"/"+to_string(taskCount),true);
+    if(!fileQueue)chip(nav(3),FindFile,query.empty()?L("Ara","Search"):L("Temizle","Clear"),!query.empty());
+    Rect more=nav(4);
+    chip(more,FileOptions,"",overlay==Overlay::Options);
+    int dx=min(more.w/4,h*2/3);
+    for(int i=-1;i<=1;i++)p.box(more.x+dx/3,more.y+h/2+i*dx/4,dx*2/3,max(2,u(2)),fg);
+    label({more.x+dx,more.y,more.w-dx,h},L("Ayarlar","Settings"),17,fg,1);
     Rect path{a.x,a.y+h+gap,a.w,h};
     chip({path.x,path.y,h,h},FileParent,"↑");
     int actionWidth=path.w/6;
@@ -171,10 +168,10 @@ void browserDraw(){
     path.x+=h+gap;path.w-=h+gap;
     panel(path,cell);
     auto parent=folder.rfind('/');
-    label(path.pad(u(15),0),string(fileQueue?"":"✎   ")+(imageMount&&folder.starts_with("usb")?L("İmaj · Salt okunur","Image · Read only")+folder.substr(3):folder)+
+    label(path.pad(u(15),0),(imageMount&&folder.starts_with("usb")?L("İmaj · Salt okunur","Image · Read only")+folder.substr(3):folder)+
         (query.empty()?"":"    ·    "+query),19,fg);
     if(!fileQueue)hit(path,AddressBar);
-    Rect body{a.x,path.y+h+gap,a.w,a.h-3*h-3*gap};
+    Rect body{a.x,path.y+h+gap,a.w,a.h-2*h-2*gap};
     panel(body,cell);
     int rows=clamp(body.h/u(56),3,12),cols=1;
     Rect listing=body.pad(u(9),u(5));
@@ -263,7 +260,11 @@ void browserDraw(){
         }
     }
     if(items.empty())label(listing,query.empty()?L("Klasör boş","Empty folder"):L("Eşleşme yok","No matches"),18,muted,1);
-    Rect footbar{a.x,a.y+a.h-h,a.w,h};
+    Rect footbar{left,bottom+(H-bottom-h)/2,W-2*left,h};
+    Rect home=footbar.cell(readingColumn(6,7),0,7,1,gap);
+    chip(home,ToHome,L("Ana ekran","Home"));
+    footbar.w-=home.w+gap;
+    if(rightToLeft())footbar.x+=home.w+gap;
     auto fb=[&](int i){return footbar.cell(i,0,6,1,gap);};
     if(fileOffset)chip(fb(0),FilePrev,"‹");
     label({fb(1).x,fb(1).y,fb(2).x+fb(2).w-fb(1).x,h},items.empty()?"0":
@@ -287,10 +288,15 @@ void browserDraw(){
 void menuDraw(){
     if(overlay==Overlay::None||page!=Manager)return;
     buttons.clear();
-    bool menu=overlay==Overlay::Context||overlay==Overlay::More||overlay==Overlay::Analysis;
+    bool menu=overlay==Overlay::Context||overlay==Overlay::More||overlay==Overlay::Analysis||overlay==Overlay::Options;
     bool image=overlay==Overlay::Image;
     vector<pair<int,string>> options;
-    if(overlay==Overlay::Analysis){
+    if(overlay==Overlay::Options){
+        options={{ViewList,L("Liste","List")},{ViewGrid,L("Izgara","Grid")},
+                 {ViewColumns,L("Sütun","Columns")},{DualPane,L("Çift","Dual")},
+                 {OrderFiles,sortMode==0?L("Ad ↑","Name ↑"):sortMode==1?L("Boyut ↓","Size ↓"):L("Tarih ↓","Date ↓")},
+                 {ToggleDot,L("Gizli dosyalar","Hidden files")},{ReloadFiles,L("Yenile","Refresh")}};
+    }else if(overlay==Overlay::Analysis){
         options={{DiskUsage,L("Alan kullanımı","Storage usage")},{Duplicates,L("Yinelenen dosyalar","Duplicate files")}};
     }else if(overlay==Overlay::Context){
         options={{FileEnter,chosen.dir?L("Aç","Open"):L("Önizle","Preview")},
@@ -324,13 +330,16 @@ void menuDraw(){
     panel(floating.pad(u(1),u(1)),light?cell:0x303237);
     auto inside=floating.pad(gap,gap);
     Rect title{inside.x,inside.y,inside.w-line,line};
-    label(title.pad(gap,0),overlay==Overlay::Analysis||(overlay==Overlay::Report&&(operation==25||operation==26))?folder:chosen.name,19,fg);
+    label(title.pad(gap,0),overlay==Overlay::Options?L("Dosya ayarları","File settings"):
+        overlay==Overlay::Analysis||(overlay==Overlay::Report&&(operation==25||operation==26))?folder:chosen.name,19,fg);
     chip({title.x+title.w,title.y,line,line-gap},CloseMenu,"×");
     p.box(inside.x,inside.y+line-1,inside.w,1,rule);
     if(menu){
         int i=0;
         for(auto &[id,text]:options){
             Rect row{inside.x,inside.y+line*++i,inside.w,line};
+            if(overlay==Overlay::Options && (id==(viewMode==3?DualPane:ViewList+viewMode)||(id==ToggleDot&&!hidden)))
+                panel(row,mix(cell,blue,78));
             label(row.pad(u(14),0),text,18,id==DetailFirst+5?red:fg);
             hit(row,id);
         }
@@ -469,6 +478,11 @@ bool browserPress(int id){
         }
     }
     if(page!=Manager)return false;
+    if(id==FileOptions){
+        anchorX=rightToLeft()?left:W-left;anchorY=bar;
+        overlay=Overlay::Options;selection=0;return true;
+    }
+    if(overlay==Overlay::Options)closeMenu();
     if(id>=FirstMenu&&id<FirstMenu+16){
         contextAt(id-FirstMenu+fileOffset,tapX<0?W/2:tapX,holdY);return true;
     }

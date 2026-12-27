@@ -262,6 +262,12 @@ impl Manager {
         Ok(stamp)
     }
     fn execute(&mut self, op: u8, src: &str, dst: &str) -> io::Result<String> {
+        // Private read-only query on the user's existing home descriptor.
+        if op == SPACE_QUERY && src.is_empty() && dst.is_empty() {
+            let mut v = [0u64;16];
+            check(unsafe { fstatvfs(self.home.as_raw_fd(),v.as_mut_ptr()) })?;
+            return Ok(format!("{} {}", v[1].saturating_mul(v[2]), v[1].saturating_mul(v[4])));
+        }
         if let Some(job) = &self.job {
             let mut state = job.lock().map_err(|_| error(5))?;
             if op == 9 {
@@ -705,6 +711,31 @@ pub fn alive(stream: &UnixStream) -> bool {
         recv(stream.as_raw_fd(), &mut b, 1, 2 | 64) < 0
             && io::Error::last_os_error().kind() == io::ErrorKind::WouldBlock
     }
+}
+const SPACE_QUERY: u8 = 241;
+#[test]
+fn space_query_only_accepts_consistent_replies() {
+    for (reply, expected) in [("120 70",Some((120,70))),("0 0",None),("120 121",None),("invalid",None)] {
+        let (client,mut peer)=UnixStream::pair().unwrap();
+        let server=std::thread::spawn(move || {
+            let mut op=[0];
+            peer.read_exact(&mut op).unwrap();
+            assert_eq!(op,[SPACE_QUERY]);
+            assert!(packet(&mut peer).unwrap().is_empty());
+            assert!(packet(&mut peer).unwrap().is_empty());
+            peer.write_all(&[0;4]).unwrap();
+            send(&mut peer,reply.as_bytes()).unwrap();
+        });
+        assert_eq!(volume_space(&mut crate::fedora::Link(client)),expected);
+        server.join().unwrap();
+    }
+}
+pub(super) fn volume_space(link: &mut crate::fedora::Link) -> Option<(u64,u64)> {
+    if !alive(&link.0) {return None;}
+    let (code,text)=exchange(&mut link.0,SPACE_QUERY,"","").ok()?;
+    let (total,free)=text.split_once(' ')?;
+    let (total,free)=(total.parse::<u64>().ok()?,free.parse::<u64>().ok()?);
+    (code==0 && total>0 && free<=total).then_some((total,free))
 }
 fn exchange(stream: &mut UnixStream, op: u8, src: &str, dst: &str) -> io::Result<(i32, String)> {
     stream.write_all(&[op])?;

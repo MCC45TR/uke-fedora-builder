@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.17.0
+# Uke Linux Recovery 3.18.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -615,11 +615,17 @@ Use Fedora packages for signed DNF transactions. A terminal session,
 including writable chroot access, requires local authorization. See
 [Shell](SHELL.md) for available commands and their execution environments.
 
-On supported pages open the status panel and select Screenshot to save
-a PNG in the authenticated user's home folder. This requires an idle
-session with networking, serial and USB storage disconnected, a healthy
-battery and at least 40 percent charge. Input pages and terminals are
-excluded. Check the screen for personal data before saving.
+On supported pages use the status bar camera, Quick settings or Power +
+Volume Down to save a PNG in the authenticated user's home folder.
+The serial console and network can stay connected. Disconnect USB storage
+and finish any pending transfer first. A healthy battery with at least
+40 percent charge is required. Input pages and terminals are excluded.
+Check the screen for personal data before saving.
+
+Screen blanking leaves an authorized serial session active. A deliberate
+lock closes remote access. After local sign-in, anyone holding the device
+can swipe to unlock until reboot. Recovery checks the account again without
+storing its password. Reboot to end that access.
 
 Display preferences, scale, rotation, theme, accent, language, keyboard
 layout and lock choices use a validated 96-byte record in
@@ -629,6 +635,10 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.18.0
+
+Pull down the status bar for Quick settings and running tasks. Select a supported panel refresh rate or save a screenshot with the camera button or Power + Volume Down. The file manager keeps view controls in Settings. After the first successful sign-in, swipe to unlock until reboot.
 
 ### Recovery 3.17.0
 
