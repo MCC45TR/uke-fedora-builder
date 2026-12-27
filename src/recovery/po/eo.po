@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: eo\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Plena"
+
+msgid "   Incremental"
+msgstr "   Pliiga"
+
+msgid "   Path too long"
+msgstr "   Tro longa vojo"
+
 msgid "   ·   Connected"
-msgstr "   ·   Konektis"
+msgstr "   ·   Konektita"
+
+msgid "   ·   First "
+msgstr "   ·   Unua "
+
+msgid "   ·   Saved"
+msgstr "   ·   Konservita"
+
+msgid " GB free"
+msgstr " GB liberaj"
+
+msgid " day"
+msgstr " tago"
+
+msgid " days"
+msgstr " tagoj"
+
+msgid " entries   ·   "
+msgstr " eroj   ·   "
+
+msgid " free"
+msgstr " liberaj"
+
+msgid " items"
+msgstr " eroj"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " retoj   ·   Elektu alirpunkton"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " elektitaj"
+
+msgid " · Active"
+msgstr " · Aktiva"
+
+msgid " · External disk"
+msgstr " · Ekstera disko"
+
+msgid " · Fast"
+msgstr " · Rapida"
+
+msgid " · High"
+msgstr " · Alta"
+
+msgid " · Lowest battery"
+msgstr " · Plej malalta ŝargo"
+
+msgid " · No battery data"
+msgstr " · Neniuj bateriaj datumoj"
+
+msgid " · Standard"
+msgstr " · Norma"
+
+msgid " · Trickle"
+msgstr " · Subtena ŝargado"
 
 msgid "+ Folder"
 msgstr "+ Dosierujo"
@@ -11,29 +80,230 @@ msgstr "+ Dosierujo"
 msgid "+ New folder"
 msgstr "+ Nova dosierujo"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Forigas nur elŝutitajn RPM-pakaĵojn. Instalitaj aplikaĵoj kaj personaj dosieroj restas sendifektaj."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Almenaŭ 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Minimuma rezervo de 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Vicigo je 1 MiB · super restas ĉe Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontroloj · Unue legu la raporton"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Reen lasas la ŝelon funkcii"
+
+msgid "32 days"
+msgstr "32 tagoj"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Necesas radika subvolumo Btrfs kaj subteno por momentkopioj."
+
+msgid "A modified super requires matching stock images."
+msgstr "Modifita super bezonas kongruajn originalajn diskobildojn."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Troviĝis antaŭa protokolo de la kerno. Eksportu pstore antaŭ restartigo."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Aparta subvolumo kreiĝos. La funkcianta sistemo kaj la startelekto ne ŝanĝiĝos."
+
+msgid "A single eligible USB drive is required."
+msgstr "Necesas unu taŭga USB-disko."
+
+msgid "A trusted system keyring is required."
+msgstr "Necesas fidata sistema ŝlosilaro."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB ebligas transsendi dosierojn de la hejmujo kaj fari diagnozon. Kontrolu aparte la ŝlosilon de nova komputilo. Malkonekto finas la seancon."
+
+msgid "ADB keys"
+msgstr "ADB-ŝlosiloj"
+
 msgid "About"
 msgstr "Pri"
+
+msgid "Accent"
+msgstr "Emfaza koloro"
 
 msgid "Actions"
 msgstr "Agoj"
 
+msgid "Active slot "
+msgstr "Aktiva fendo "
+
+msgid "Active slot  "
+msgstr "Aktiva fendo  "
+
+msgid "Active · Manage"
+msgstr "Aktiva · Administri"
+
 msgid "Add"
 msgstr "Aldoni"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Unue aldonu vian ŝlosilon. Ĉiuj SSH-konektoj fermiĝos kaj ensaluto per pasvorto ĉesos. SSH restos malŝaltita sen disponebla ŝlosilo."
+
+msgid "Adjust capacity"
+msgstr "Alĝustigi kapaciton"
+
+msgid "Administrator authentication"
+msgstr "Aŭtentikigo de administranto"
+
+msgid "Administrator session"
+msgstr "Seanco de administranto"
 
 msgid "Advanced"
 msgstr "Altnivela"
 
+msgid "Advanced profile required"
+msgstr "Necesas altnivela profilo"
+
+msgid "Advanced roles"
+msgstr "Altnivelaj roloj"
+
+msgid "After · Android + Fedora"
+msgstr "Post · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Vicigo"
+
 msgid "All"
 msgstr "Ĉiuj"
+
+msgid "All partitions"
+msgstr "Ĉiuj subdiskoj"
+
+msgid "Allocate space to both systems."
+msgstr "Asignu spacon al ambaŭ sistemoj."
+
+msgid "Allow ADB access?"
+msgstr "Permesi aliron per ADB?"
+
+msgid "Allow once"
+msgstr "Permesi unufoje"
+
+msgid "Allow serial shell?"
+msgstr "Permesi ŝelon per seria konekto?"
+
+msgid "Allow this computer?"
+msgstr "Permesi ĉi tiun komputilon?"
+
+msgid "Always allow"
+msgstr "Ĉiam permesi"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Sensilo de ĉirkaŭa lumo nedisponebla."
+
+msgid "An administrator password is required."
+msgstr "Necesas pasvorto de administranto."
+
+msgid "Analyze"
+msgstr "Analizi"
+
+msgid "Android and OTA"
+msgstr "Android kaj OTA"
+
+msgid "Android layout"
+msgstr "Aranĝo de Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Almenaŭ 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonima"
+
+msgid "Any"
+msgstr "Ajna"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Ĉiu kun aliro al la disko povas legi ĉi tiun novan dosieron. Nenio estos skribita sur subdiskon."
+
+msgid "Applied until reboot"
+msgstr "Aplikita ĝis restartigo"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Apliki aŭtomatajn riparojn per e2fsck. Unue faru sekurkopion. Ĉu daŭrigi?"
+
+msgid "Approval pending"
+msgstr "Atendante aprobon"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Aprobu novan komputilon sur la ekrano ADB."
+
+msgid "April"
+msgstr "aprilo"
+
+msgid "Archive"
+msgstr "Arkivo"
+
+msgid "Archive already exists."
+msgstr "Arkivo jam ekzistas."
+
+msgid "Archive and vault"
+msgstr "Arkivo kaj sekurŝranko"
+
+msgid "Archive operation"
+msgstr "Arkiva operacio"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arkiva operacio malsukcesis. Reprovu."
 
 msgid "Archives"
 msgstr "Arkivoj"
 
+msgid "Assume full ZIP"
+msgstr "Supozi plenan ZIP-arkivon"
+
+msgid "At least 12 characters"
+msgstr "Almenaŭ 12 signoj"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Almenaŭ 12 signoj · Nur fidata Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Almenaŭ 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Almenaŭ 50 GiB · Nur spaco"
+
+msgid "At least 64 GiB"
+msgstr "Almenaŭ 64 GiB"
+
+msgid "August"
+msgstr "aŭgusto"
+
+msgid "Authenticate at startup"
+msgstr "Aŭtentikigi ĉe starto"
+
+msgid "Authenticate for repair"
+msgstr "Aŭtentikigi por riparo"
+
 msgid "Authentication"
 msgstr "Aŭtentikigo"
 
+msgid "Authentication failed"
+msgstr "Aŭtentikigo malsukcesis"
+
 msgid "Auto"
 msgstr "Aŭtomata"
+
+msgid "Auto-rotate"
+msgstr "Aŭtomata turnado"
+
+msgid "Automatic brightness"
+msgstr "Aŭtomata brileco"
+
+msgid "Automatic diagnosis"
+msgstr "Aŭtomata diagnozo"
 
 msgid "Available"
 msgstr "Disponebla"
@@ -41,53 +311,356 @@ msgstr "Disponebla"
 msgid "Back"
 msgstr "Reen"
 
+msgid "Back to partitions"
+msgstr "Reen al subdiskoj"
+
+msgid "Back to split"
+msgstr "Reen al disdivido"
+
+msgid "Back up over SSH"
+msgstr "Sekurkopii per SSH"
+
 msgid "Backup"
 msgstr "Sekurkopio"
+
+msgid "Backup acknowledgment"
+msgstr "Konfirmo de sekurkopio"
+
+msgid "Backup mismatch"
+msgstr "Sekurkopio ne kongruas"
+
+msgid "Backup passphrase"
+msgstr "Pasfrazo de sekurkopio"
+
+msgid "Backup tools"
+msgstr "Iloj por sekurkopioj"
+
+msgid "Backup verified · Review install"
+msgstr "Sekurkopio kontrolita · Revizii instaladon"
+
+msgid "Backups"
+msgstr "Sekurkopioj"
+
+msgid "Bad"
+msgstr "Malbona"
+
+msgid "Bad image digest"
+msgstr "Malĝusta kontrolsumo de diskobildo"
+
+msgid "Bad sparse header"
+msgstr "Malĝusta kapo de diskobildo sparse"
 
 msgid "Battery"
 msgstr "Baterio"
 
+msgid "Battery and temperature"
+msgstr "Baterio kaj temperaturo"
+
 msgid "Battery health"
-msgstr "Bateria Sano"
+msgstr "Stato de la baterio"
+
+msgid "Battery temperature"
+msgstr "Temperaturo de la baterio"
 
 msgid "Battery, thermals and storage"
 msgstr "Baterio, temperaturo kaj konservejo"
+
+msgid "Before and after"
+msgstr "Antaŭ kaj post"
+
+msgid "Before · "
+msgstr "Antaŭ · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Nur malplena USB-disko. Ne eblas malfari. Ne malkonektu."
 
 msgid "Blocked"
 msgstr "Blokita"
 
 msgid "Boot"
-msgstr "praŝarga"
+msgstr "Starto"
 
 msgid "Boot and error logs"
 msgstr "Protokoloj de starto kaj eraroj"
 
+msgid "Boot and slots"
+msgstr "Starto kaj fendoj"
+
+msgid "Boot chain"
+msgstr "Startĉeno"
+
+msgid "Boot events"
+msgstr "Startokazaĵoj"
+
+msgid "Boot logs"
+msgstr "Startprotokoloj"
+
+msgid "Boot rescue"
+msgstr "Startigi savsistemon"
+
+msgid "Boot rescue?"
+msgstr "Ĉu startigi la savsistemon?"
+
+msgid "Boot slot A?"
+msgstr "Ĉu startigi el fendo A?"
+
+msgid "Boot slot B?"
+msgstr "Ĉu startigi el fendo B?"
+
+msgid "Boot slots"
+msgstr "Startfendoj"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Startostato · Necesas 4 MiB"
+
+msgid "Boot system A"
+msgstr "Startigi sistemon A"
+
+msgid "Boot system B"
+msgstr "Startigi sistemon B"
+
+msgid "Boot timeout"
+msgstr "Startotemplimo"
+
 msgid "Brightness"
 msgstr "Brileco"
 
+msgid "Brightness control unavailable."
+msgstr "Regado de brileco nedisponebla."
+
+msgid "Browse archives"
+msgstr "Foliumi arkivojn"
+
 msgid "Browse files"
-msgstr "Foliumi Dosieroj"
+msgstr "Foliumi dosierojn"
+
+msgid "Browse members"
+msgstr "Foliumi erojn"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Elektu por kloni"
+
+msgid "Btrfs snapshots"
+msgstr "Momentkopioj Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Celo okupita aŭ duobla"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Nurlegebla"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Skribebla"
+
+msgid "CHROOT options"
+msgstr "CHROOT-opcioj"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administranto · Skribebla"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Restarigo per DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Ripari sistemon"
+
+msgid "CPU auto"
+msgstr "Aŭtomata CPU"
+
+msgid "CPU saver"
+msgstr "Ŝparo de CPU"
 
 msgid "Cache"
-msgstr "Kaŝaĵo"
+msgstr "Kaŝmemoro"
+
+msgid "Calibration required"
+msgstr "Necesas kalibrado"
 
 msgid "Cancel"
 msgstr "Nuligi"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Ne eblas trovi aŭ munti Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Ne eblas inspekti dosierojn."
+
+msgid "Cannot open file session."
+msgstr "Ne eblas malfermi dosierseancon."
+
+msgid "Cannot open provisioning input"
+msgstr "Ne eblas malfermi la enigaĵon por pretigo"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Ne eblas legi la arkivon. Ligiloj, specialaj dosieroj kaj nesekuraj vojoj estas rifuzitaj. Limo de 10,000 eroj kaj 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ne eblas legi ŝlosilojn"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ne eblas uzi ĉi tiun arkivon. Kontrolu la subskribon de la eldoninto."
+
 msgid "Capacity"
 msgstr "Kapacito"
+
+msgid "Capacity unknown"
+msgstr "Kapacito nekonata"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Kapto malsukcesis. Kontrolu vian ensaluton, baterion kaj USB-konekton."
+
+msgid "Change GPT"
+msgstr "Ŝanĝi GPT"
+
+msgid "Changed"
+msgstr "Ŝanĝita"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Ŝanĝoj estas konservataj sur disko. Malĝusta komando povas malhelpi la starton de Fedora. Tajpu exit por eliri."
+
+msgid "Charging"
+msgstr "Ŝargado"
+
+msgid "Check"
+msgstr "Kontroli"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Kontrolu la ilojn kaj permesojn de Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Kontrolu USB, la grandecon de ZIP kaj liberan RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Kontrolu Wi-Fi kaj vian SSH-ŝlosilon."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Kontrolu Wi-Fi, la SSH-celon, known_hosts kaj id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Kontroli kaj ripari ext4"
+
+msgid "Check available memory and session."
+msgstr "Kontrolu disponeblan memoron kaj la seancon."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Kontrolu la staton de la baterio, la ŝargon (almenaŭ 40%), la spacon de Fedora (8 GiB) kaj la limojn de la arkivo. Lasu 2 GiB liberaj ĉe la celo."
+
+msgid "Check battery, packages and storage."
+msgstr "Kontrolu la baterion, pakaĵojn kaj konservejon."
+
+msgid "Check charge and free space."
+msgstr "Kontrolu la ŝargon kaj liberan spacon."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontrolo malsukcesis. GPT ne ŝanĝiĝis."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrolo malsukcesis. Kontrolu la volumon kaj baterion."
+
+msgid "Check kernel"
+msgstr "Kontroli kernon"
+
+msgid "Check password length"
+msgstr "Kontroli longon de pasvorto"
+
+msgid "Check space and battery."
+msgstr "Kontrolu la spacon kaj baterion."
+
+msgid "Check system"
+msgstr "Kontroli sistemon"
+
+msgid "Check system health"
+msgstr "Kontroli staton de sistemo"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Kontrolu la USB-ĉenon, pasfrazon, spacon kaj celnomon. Ekzistantaj dosieroj neniam estas anstataŭigataj."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kontrolu la datuman kablon kaj USB-pordon de la komputilo. Provu rekonekti."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Kontrolu la USB-diskon ext4 kaj la pasfrazon. Eblas legi nur subtenatajn neaktivajn subdiskojn. Ekzistantaj dosieroj konserviĝas."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Kontrolu la plenan sekurkopion kaj ĉiun ligilon ĉe la sama celo. Se necese komencu novan plenan sekurkopion."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Kontrolu la pakaĵdatumbazon, ĝisdatigu Fedora aŭ reinstalu la bazajn pakaĵojn. Refreŝigu por vidi la plej novan protokolon de DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Serĉu templimojn superitajn en la antaŭa startprotokolo. Malkonektu la USB-aparatojn kaj reprovu."
+
+msgid "Check your input."
+msgstr "Kontrolu vian enigon."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontroli, ĝisdatigi aŭ ripari"
+
+msgid "Checking SSH…"
+msgstr "Kontrolante SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Kontrolante la kontrolsumon de ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Kontrolante subskribon kaj enhavon…"
+
+msgid "Checking system…"
+msgstr "Kontrolante la sistemon…"
+
+msgid "Choose a home file to restore"
+msgstr "Elektu dosieron en la hejmujo por restarigi"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Elektu novan nomon en ekzistanta dosierujo."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Elektu subdiskon   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Pura instalado forviŝas ĉiujn uzantajn datumojn. Ĝi skribas sur super, userdata kaj la aktivajn dtbo kaj boot. Kontrolu viajn sekurkopiojn kaj eksteran restarigvojon."
+
+msgid "Clean packages"
+msgstr "Purigi pakaĵojn"
 
 msgid "Cleanup"
 msgstr "Purigado"
 
+msgid "Cleanup plan"
+msgstr "Puriga plano"
+
+msgid "Clear"
+msgstr "Forviŝi"
+
 msgid "Clear history"
-msgstr "Forviŝi Historion"
+msgstr "Forviŝi historion"
+
+msgid "Clear package cache"
+msgstr "Malplenigi pakaĵkaŝmemoron"
+
+msgid "Clear sideload files"
+msgstr "Forviŝi dosierojn de sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Horloĝo nedisponebla. Sinkronigu la horon en Fedora."
 
 msgid "Close"
 msgstr "Fermi"
 
+msgid "Close connections first"
+msgstr "Unue fermi konektojn"
+
 msgid "Close terminal"
 msgstr "Fermi terminalon"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Finu transsendojn kaj uzu lokan administran seancon."
+
+msgid "Close transfers first."
+msgstr "Unue finu transsendojn."
+
+msgid "Cold"
+msgstr "Malvarma"
 
 msgid "Columns"
 msgstr "Kolumnoj"
@@ -95,23 +668,80 @@ msgstr "Kolumnoj"
 msgid "Compare"
 msgstr "Kompari"
 
+msgid "Compare home files in two archives"
+msgstr "Kompari dosierojn de la hejmujo en du arkivoj"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Kompari la ADB-ŝlosilon · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Kompari la fingrospuron de la PC"
+
+msgid "Completed"
+msgstr "Finita"
+
+msgid "Confirm"
+msgstr "Konfirmi"
+
+msgid "Confirm action"
+msgstr "Konfirmi agon"
+
+msgid "Confirm on device"
+msgstr "Konfirmi sur aparato"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Konfirmu sur la enkonstruita tuŝekrano."
+
+msgid "Confirm operation"
+msgstr "Konfirmi operacion"
+
+msgid "Confirmation mismatch"
+msgstr "Konfirmo ne kongruas"
+
+msgid "Confirmed"
+msgstr "Konfirmita"
+
 msgid "Connect"
 msgstr "Konekti"
 
+msgid "Connect a USB data cable"
+msgstr "Konektu USB-datumkablon"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Konektu USB-datumkablon por MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Konektu USB-datumkablon al PC."
+
+msgid "Connect from PC"
+msgstr "Konekti de PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Konektu unu USB-diskon ext4 kun libera spaco. Tio ŝanĝas nur la subdiskotabelon. Dosieroj ne moviĝas kaj neniu operaciumo estas instalata. Datumoj povas perdiĝi."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Unue konektu al Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Konekti per pasvorto"
+
 msgid "Connected"
-msgstr "Konektis"
+msgstr "Konektita"
 
 msgid "Connecting"
-msgstr "Konektanta"
+msgstr "Konektante"
 
 msgid "Connecting…"
-msgstr "Konektanta…"
+msgstr "Konektante…"
 
 msgid "Connection details"
-msgstr "Detaloj de Konekto"
+msgstr "Detaloj de konekto"
 
 msgid "Connection failed"
 msgstr "Konekto malsukcesis"
+
+msgid "Connection failed. Check the password."
+msgstr "Konekto malsukcesis. Kontrolu la pasvorton."
 
 msgid "Connections"
 msgstr "Konektoj"
@@ -119,17 +749,53 @@ msgstr "Konektoj"
 msgid "Continue"
 msgstr "Daŭrigi"
 
+msgid "Continue to Fedora"
+msgstr "Daŭrigi al Fedora"
+
+msgid "Cool"
+msgstr "Malvarmeta"
+
+msgid "Copied and verified"
+msgstr "Kopiita kaj kontrolita"
+
 msgid "Copy"
 msgstr "Kopii"
 
+msgid "Copy and verify"
+msgstr "Kopii kaj kontroli"
+
+msgid "Copy files to USB"
+msgstr "Kopii dosierojn al USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Unue kopiu por movi inter diskoj."
+
 msgid "Copy here"
-msgstr "Kopii tie"
+msgstr "Kopii ĉi tien"
+
+msgid "Copy queue"
+msgstr "Kopivico"
+
+msgid "Copy to"
+msgstr "Kopii al"
 
 msgid "Copying"
 msgstr "Kopiado"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Ne eblis apliki la CPU-reĝimon al ĉiuj grupoj."
+
+msgid "Could not save. Remove a key."
+msgstr "Ne eblis konservi. Forigu ŝlosilon."
+
 msgid "Create"
 msgstr "Krei"
+
+msgid "Create ZIP"
+msgstr "Krei ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Krei momentkopion aŭ skribeblan kopion"
 
 msgid "Create folder"
 msgstr "Krei dosierujon"
@@ -138,19 +804,115 @@ msgid "Create…"
 msgstr "Krei…"
 
 msgid "Critical"
-msgstr "Kritikaj"
+msgstr "Kritika"
+
+msgid "Current administrator session"
+msgstr "Nuna administra seanco"
+
+msgid "Current boot"
+msgstr "Nuna starto"
+
+msgid "Current layout"
+msgstr "Nuna aranĝo"
+
+msgid "Current layout and new plan"
+msgstr "Nuna aranĝo kaj nova plano"
+
+msgid "Custom names and order"
+msgstr "Propraj nomoj kaj ordo"
 
 msgid "Cut"
 msgstr "Tondi"
 
+msgid "DEFLATE init"
+msgstr "Pravalorizo de DEFLATE"
+
+msgid "DNF cache"
+msgstr "Kaŝmemoro de DNF"
+
+msgid "DNF check"
+msgstr "Kontrolo per DNF"
+
+msgid "DNF completed."
+msgstr "DNF finis."
+
+msgid "DNF job running…"
+msgstr "DNF-tasko funkcias…"
+
+msgid "DNF packages"
+msgstr "DNF-pakaĵoj"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF reinstalas bash, coreutils, rpm kaj dnf5. Lasu la aparaton ŝaltita ĝis la fino de la tasko."
+
+msgid "DNF reported an error."
+msgstr "DNF raportis eraron."
+
+msgid "DNF update"
+msgstr "Ĝisdatigo per DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ĝisdatigas la uzantspacon de Fedora. Pakaĵoj de kerno, Recovery kaj starto estas ekskluditaj. Lasu la aparaton ŝaltita ĝis la fino de la tasko."
+
+msgid "Dark"
+msgstr "Malhela"
+
+msgid "Data allocation"
+msgstr "Asigno de datumspaco"
+
+msgid "Data loss consent"
+msgstr "Konsento pri datumperdo"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Datumoj povas perdiĝi. Tajpu ekzakte por konfirmi."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Datumoj sur la elektita subdisko povas perdiĝi. Kontrolu vian sekurkopion kaj la subdiskonumeron. Skribado ne estas nuligebla."
+
+msgid "Data partitions"
+msgstr "Datumsubdiskoj"
+
+msgid "Data · "
+msgstr "Datumoj · "
+
+msgid "Date ↓"
+msgstr "Dato ↓"
+
+msgid "Dead"
+msgstr "Senfunkcia"
+
+msgid "December"
+msgstr "decembro"
+
+msgid "Decrypt"
+msgstr "Malĉifri"
+
+msgid "Decrypt file"
+msgstr "Malĉifri dosieron"
+
 msgid "Delete"
 msgstr "Forigi"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Ĉu forigi kontojn, personajn datumojn kaj aldonitajn aplikaĵojn?"
 
 msgid "Delete files"
 msgstr "Forigi dosierojn"
 
+msgid "Delete staged files?"
+msgstr "Ĉu forigi pretigitajn dosierojn?"
+
+msgid "Delete…"
+msgstr "Forigi…"
+
 msgid "Deny"
-msgstr "Nei"
+msgstr "Rifuzi"
+
+msgid "Dependencies"
+msgstr "Dependecoj"
+
+msgid "Dependencies and core files"
+msgstr "Dependecoj kaj bazaj dosieroj"
 
 msgid "Desktop"
 msgstr "Labortablo"
@@ -158,20 +920,41 @@ msgstr "Labortablo"
 msgid "Details"
 msgstr "Detaloj"
 
+msgid "Detected"
+msgstr "Detektita"
+
 msgid "Device"
 msgstr "Aparato"
 
+msgid "Device mode"
+msgstr "Aparata reĝimo"
+
 msgid "Device status"
-msgstr "Aparata Statuso"
+msgstr "Stato de aparato"
+
+msgid "Device, versions and installation"
+msgstr "Aparato, versioj kaj instalado"
 
 msgid "Devices"
 msgstr "Aparatoj"
 
+msgid "Diagnose"
+msgstr "Diagnozi"
+
 msgid "Diagnostics"
 msgstr "Diagnozo"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnozo kaj integreco de RPM"
+
 msgid "Disabled"
 msgstr "Malebligita"
+
+msgid "Discard RAM copy"
+msgstr "Forĵeti kopion en RAM"
+
+msgid "Discharging"
+msgstr "Malŝargado"
 
 msgid "Disconnect"
 msgstr "Malkonekti"
@@ -182,8 +965,35 @@ msgstr "Malkonektita"
 msgid "Disk"
 msgstr "Disko"
 
+msgid "Disk & network"
+msgstr "Disko kaj reto"
+
+msgid "Disk check"
+msgstr "Diskokontrolo"
+
+msgid "Disk passphrase"
+msgstr "Pasfrazo de disko"
+
+msgid "Disk report"
+msgstr "Diskoraporto"
+
+msgid "Disk response unavailable"
+msgstr "Respondo de disko nedisponebla"
+
+msgid "Disk usage"
+msgstr "Diskuzo"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disko · UFS + USB   /   Reto · Sen loka buklo"
+
 msgid "Display"
 msgstr "Ekrano"
+
+msgid "Display and CPU"
+msgstr "Ekrano kaj CPU"
+
+msgid "Display and appearance"
+msgstr "Ekrano kaj aspekto"
 
 msgid "Display, security and input"
 msgstr "Ekrano, sekureco kaj enigo"
@@ -194,47 +1004,308 @@ msgstr "Farita"
 msgid "Download"
 msgstr "Elŝuti"
 
+msgid "Download system archive"
+msgstr "Elŝuti sisteman arkivon"
+
 msgid "Downloading"
 msgstr "Elŝutante"
+
+msgid "Downloading system…"
+msgstr "Elŝutante sistemon…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Elŝutoj kaj ADB sideload"
+
+msgid "Dual"
+msgstr "Duobla"
+
+msgid "Duplicate files"
+msgstr "Duoblaj dosieroj"
+
+msgid "Each account has its own trusted computers."
+msgstr "Ĉiu konto havas siajn proprajn fidatajn komputilojn."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Ĉiu sistemkopio kongruas kun sia startfendo."
 
 msgid "Edit"
 msgstr "Redakti"
 
+msgid "Empty folder"
+msgstr "Malplena dosierujo"
+
+msgid "Enable 5 min"
+msgstr "Ebligi dum 5 min"
+
 msgid "Enabled"
 msgstr "Ebligita"
+
+msgid "Encrypt"
+msgstr "Ĉifri"
+
+msgid "Encrypt and back up"
+msgstr "Ĉifri kaj sekurkopii"
+
+msgid "Encrypt file"
+msgstr "Ĉifri dosieron"
+
+msgid "Encrypted USB backup"
+msgstr "Ĉifrita USB-sekurkopio"
+
+msgid "Encrypted partition backups"
+msgstr "Ĉifritaj sekurkopioj de subdiskoj"
+
+msgid "Encrypted remote backup"
+msgstr "Ĉifrita fora sekurkopio"
 
 msgid "Encryption"
 msgstr "Ĉifrado"
 
+msgid "Enter"
+msgstr "Enigi"
+
+msgid "Enter the backup passphrase."
+msgstr "Enigu la pasfrazon de la sekurkopio."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Enigu la originalan kapaciton de userdata por antaŭrigardo."
+
+msgid "Erase"
+msgstr "Forviŝi"
+
+msgid "Erase all data and install"
+msgstr "Forviŝi ĉiujn datumojn kaj instali"
+
+msgid "Erase and install"
+msgstr "Forviŝi kaj instali"
+
+msgid "Error "
+msgstr "Eraro "
+
+msgid "Error help"
+msgstr "Helpo pri eraroj"
+
 msgid "Errors"
 msgstr "Eraroj"
 
+msgid "Errors corrected."
+msgstr "Eraroj korektitaj."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Eraroj detektitaj. Faru sekurkopion antaŭ ol provi aŭtomatan riparon."
+
+msgid "Estimate"
+msgstr "Takso"
+
+msgid "Estimate includes excluded files."
+msgstr "La takso inkluzivas ekskluditajn dosierojn."
+
+msgid "Estimate unavailable"
+msgstr "Takso nedisponebla"
+
+msgid "Estimated full in · "
+msgstr "Ĝis plena ŝargo laŭtakse · "
+
+msgid "Estimated wear · A"
+msgstr "Taksita eluziĝo · A"
+
+msgid "Estimated wear · B"
+msgstr "Taksita eluziĝo · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ekskludas starton, mikroprogramaron, konatajn ŝlosilojn kaj kaŝmemorojn."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Sen aldonaĵoj · 0 – 100%"
+
+msgid "Execute"
+msgstr "Ruli"
+
+msgid "Existing dual boot"
+msgstr "Ekzistanta duobla starto"
+
+msgid "Existing files are preserved."
+msgstr "Ekzistantaj dosieroj konserviĝas."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ne eblas kalkuli ekzistantajn subdiskojn dufoje."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Atendataj por Uke Fedora estas manifest.json, SHA256SUMS, boot.img kaj linux.img aŭ userdata.img."
+
 msgid "Expired"
-msgstr "Forpasinta"
+msgstr "Eksvalidiĝinta"
 
 msgid "Export"
 msgstr "Eksporti"
 
+msgid "Export as a file on USB"
+msgstr "Eksporti kiel dosieron sur USB"
+
+msgid "Export image"
+msgstr "Eksporti diskobildon"
+
+msgid "Export to USB"
+msgstr "Eksporti al USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksporti neĉifritan diskobildon al USB"
+
+msgid "External volume"
+msgstr "Ekstera volumo"
+
 msgid "Extract"
 msgstr "Ekstrakti"
+
+msgid "Extract to folder"
+msgstr "Ekstrakti en dosierujon"
+
+msgid "Extraction folder"
+msgstr "Dosierujo por eltiro"
+
+msgid "Extras"
+msgstr "Aldonaĵoj"
+
+msgid "Failed service start"
+msgstr "Malsukcesa starto de servo"
+
+msgid "Failed services"
+msgstr "Malsukcesintaj servoj"
+
+msgid "Failed. Check your entries."
+msgstr "Malsukcesis. Kontrolu viajn enigojn."
+
+msgid "Fastboot pair prepared"
+msgstr "Paro Fastboot preta"
+
+msgid "February"
+msgstr "februaro"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Skribebla CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Dosieroj de Fedora kaj la hejmujo de ĉi tiu konto. Ekskludas starton, mikroprogramaron, konatajn ŝlosilojn kaj kaŝmemorojn. Personaj dosieroj povas enhavi konfidencajn datumojn."
+
+msgid "Fedora in "
+msgstr "Fedora en "
+
+msgid "Fedora only"
+msgstr "Nur Fedora"
+
+msgid "Fedora packages"
+msgstr "Pakaĵoj de Fedora"
+
+msgid "Fedora repair center"
+msgstr "Riparejo de Fedora"
+
+msgid "Fedora root"
+msgstr "Radiko de Fedora"
+
+msgid "Fedora root verified"
+msgstr "Radiko de Fedora kontrolita"
+
+msgid "Fedora share"
+msgstr "Parto de Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Parto de Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora uzas la tutan spacon restantan post aldonaĵoj."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Almenaŭ 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Legi kaj skribi"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disko kaj terminalo"
 
+msgid "Fetching GitHub releases…"
+msgstr "Ricevante eldonojn de GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Ricevante eldonojn…"
+
+msgid "File changed. Select it again."
+msgstr "Dosiero ŝanĝiĝis. Reelektu ĝin."
+
+msgid "File copy"
+msgstr "Dosierkopio"
+
+msgid "File could not be saved"
+msgstr "Ne eblis konservi la dosieron"
+
+msgid "File details"
+msgstr "Dosierdetaloj"
+
+msgid "File integrity"
+msgstr "Dosierintegreco"
+
 msgid "File name"
 msgstr "Dosiernomo"
+
+msgid "File operation in progress."
+msgstr "Dosiera operacio okazas."
+
+msgid "File restored"
+msgstr "Dosiero restarigita"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Dosierservo haltis. La reto ankoraŭ aktivas."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Dosierkunhavigo kaj terminalo bezonas pasvorton de administranto."
 
 msgid "File system"
 msgstr "Dosiersistemo"
 
+msgid "File systems"
+msgstr "Dosiersistemoj"
+
+msgid "File transfer · Back to SSH"
+msgstr "Dosiertranssendo · Reen al SSH"
+
 msgid "Files"
 msgstr "Dosieroj"
+
+msgid "Files and shell"
+msgstr "Dosieroj kaj ŝelo"
+
+msgid "Files extracted"
+msgstr "Dosieroj ekstraktitaj"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Dosieroj iros en novan dosierujon Uke-… en via hejmujo. Ekzistantaj dosieroj konserviĝas."
 
 msgid "Filesystem"
 msgstr "Dosiersistemo"
 
+msgid "Filesystem check"
+msgstr "Kontrolo de dosiersistemo"
+
+msgid "Filesystem clean."
+msgstr "Dosiersistemo sen eraroj."
+
 msgid "Filters"
 msgstr "Filtriloj"
+
+msgid "First install"
+msgstr "Unua instalado"
+
+msgid "First only"
+msgstr "Nur unua"
+
+msgid "Flashlight"
+msgstr "Poŝlampo"
+
+msgid "Flashlight unavailable."
+msgstr "Poŝlampo nedisponebla."
+
+msgid "Flashlight · 60 s"
+msgstr "Poŝlampo · 60 s"
 
 msgid "Folder"
 msgstr "Dosierujo"
@@ -242,17 +1313,104 @@ msgstr "Dosierujo"
 msgid "Folders and permissions"
 msgstr "Dosierujoj kaj permesoj"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Por USB, elektu «Sekurkopio» en «Hejmo»."
+
 msgid "Forget"
 msgstr "Forgesi"
 
+msgid "Forget saved network?"
+msgstr "Ĉu forgesi konservitan reton?"
+
+msgid "Forget this computer"
+msgstr "Forgesi ĉi tiun komputilon"
+
+msgid "Format status unavailable"
+msgstr "Formata stato nedisponebla"
+
+msgid "Format unverified"
+msgstr "Formato nekontrolita"
+
+msgid "Formatting ext4"
+msgstr "Formatante ext4"
+
+msgid "Free space and cache"
+msgstr "Libera spaco kaj kaŝmemoro"
+
+msgid "Friday"
+msgstr "vendredo"
+
+msgid "Full"
+msgstr "Plene ŝargita"
+
+msgid "Full + reserve"
+msgstr "Plena + rezervo"
+
+msgid "Full backup"
+msgstr "Plena sekurkopio"
+
+msgid "Full file backup"
+msgstr "Plena dosiersekurkopio"
+
+msgid "Full or incremental"
+msgstr "Plena aŭ pliiga"
+
+msgid "Full stall"
+msgstr "Plena halto"
+
+msgid "GPT and rollback"
+msgstr "GPT kaj malfaro"
+
+msgid "GPT change · Data loss risk"
+msgstr "Ŝanĝo de GPT · Risko perdi datumojn"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Ŝanĝoj de GPT povas forviŝi datumojn. Dosiersistemoj ne estas movataj."
+
+msgid "GPT digest failed"
+msgstr "Kalkulo de la kontrolsumo de GPT malsukcesis"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ne restarigas dosierojn. Necesas persona sekurkopio."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrolsumo de la kapo de GPT malsamas"
+
+msgid "GPT map and USB edits"
+msgstr "Mapo de GPT kaj ŝanĝoj de USB"
+
+msgid "GPT name"
+msgstr "Nomo de GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "La fonto de GPT estis nur parte legita"
+
+msgid "GPT tools"
+msgstr "Iloj por GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT kontrolita. Instalu sistemajn diskobildojn antaŭ starto."
+
 msgid "Gateway"
-msgstr "Enirejo"
+msgstr "Kluzo"
+
+msgid "Generations"
+msgstr "Generacioj"
+
+msgid "GitHub access or verification failed."
+msgstr "Aliro al GitHub aŭ kontrolo malsukcesis."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, loka ZIP kaj USB"
 
 msgid "Go back"
 msgstr "Reiri"
 
+msgid "Go to path · home / usb"
+msgstr "Iri al vojo · home / usb"
+
 msgid "Good"
-msgstr "bona"
+msgstr "Bona"
 
 msgid "Graphics"
 msgstr "Grafikaĵoj"
@@ -263,14 +1421,29 @@ msgstr "Krado"
 msgid "Group"
 msgstr "Grupo"
 
+msgid "Grow…"
+msgstr "Pligrandigi…"
+
 msgid "Help"
 msgstr "Helpo"
 
 msgid "Hidden"
 msgstr "Kaŝita"
 
+msgid "Hidden SSID"
+msgstr "Kaŝita SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Kaŝita Wi-Fi"
+
 msgid "Hide"
 msgstr "Kaŝi"
+
+msgid "Hide hidden files"
+msgstr "Kaŝi kaŝitajn dosierojn"
+
+msgid "Hide keyboard"
+msgstr "Kaŝi klavaron"
 
 msgid "History"
 msgstr "Historio"
@@ -278,50 +1451,389 @@ msgstr "Historio"
 msgid "Home"
 msgstr "Hejmo"
 
+msgid "Home files"
+msgstr "Dosieroj de la hejmujo"
+
+msgid "Home files differing between the selected archives"
+msgstr "Dosieroj de la hejmujo malsamaj en la elektitaj arkivoj"
+
 msgid "Home folder"
-msgstr "Hejma Dosierujo"
+msgstr "Hejmujo"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Hejmujo · Unu dosiero · Maksimume 1 GiB"
+
+msgid "Hot"
+msgstr "Varmega"
+
+msgid "I understand. Continue"
+msgstr "Mi komprenas. Daŭrigi"
+
+msgid "I verified my backup and recovery path"
+msgstr "Mi kontrolis mian sekurkopion kaj restarigvojon"
+
+msgid "I/O error"
+msgstr "Eneliga eraro"
+
+msgid "Identifiers hidden."
+msgstr "Identigiloj kaŝitaj."
 
 msgid "Idle"
-msgstr "Senlabore"
+msgstr "Neaktiva"
+
+msgid "Image"
+msgstr "Diskobildo"
+
+msgid "Image exported to USB"
+msgstr "Diskobildo eksportita al USB"
+
+msgid "Image overflow"
+msgstr "Diskobildo superas la grandolimon"
+
+msgid "Image verified"
+msgstr "Diskobildo kontrolita"
+
+msgid "Image · Read only"
+msgstr "Diskobildo · Nurlegebla"
+
+msgid "Incremental"
+msgstr "Pliiga"
+
+msgid "Incremental backup"
+msgstr "Pliiga sekurkopio"
 
 msgid "Information"
 msgstr "Informoj"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Enigo"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Inspekti aŭ ripari en skribebla chroot"
+
+msgid "Install age"
+msgstr "Aĝo de instalado"
+
+msgid "Install stopped · "
+msgstr "Instalado haltis · "
+
+msgid "Installation"
+msgstr "Instalado"
+
 msgid "Installation and partitioning"
 msgstr "Instalo kaj subdiskigo"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalado blokita. Kontrolu la seancon kaj diskon."
 
 msgid "Installed"
 msgstr "Instalita"
 
+msgid "Installed · Four partitions verified"
+msgstr "Instalita · Kvar subdiskoj kontrolitaj"
+
+msgid "Insufficient free space."
+msgstr "Nesufiĉa libera spaco."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nesufiĉa spaco. Kontrolu la kapaciton kaj nedevigajn subdiskojn."
+
+msgid "Interface language"
+msgstr "Lingvo de interfaco"
+
+msgid "Interface scale"
+msgstr "Skalo de interfaco"
+
+msgid "Internal layout"
+msgstr "Interna aranĝo"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Interrompitaj elŝutoj aŭtomate daŭras"
+
+msgid "Invalid compressed data"
+msgstr "Nevalidaj densigitaj datumoj"
+
+msgid "Invalid extent"
+msgstr "Nevalida amplekso"
+
+msgid "Invalid name"
+msgstr "Nevalida nomo"
+
+msgid "Invalid optional size."
+msgstr "Nevalida nedeviga grando."
+
+msgid "Invalid partition"
+msgstr "Nevalida subdisko"
+
+msgid "Invalid signature"
+msgstr "Nevalida subskribo"
+
+msgid "Invalid value. Check the size."
+msgstr "Nevalida valoro. Kontrolu la grandon."
+
+msgid "Irreversible · Active slot"
+msgstr "Nemalfarebla · Aktiva fendo"
+
+msgid "January"
+msgstr "januaro"
+
+msgid "Join Wi-Fi"
+msgstr "Konekti al Wi-Fi"
+
+msgid "July"
+msgstr "julio"
+
+msgid "June"
+msgstr "junio"
+
+msgid "KDE and GNOME"
+msgstr "KDE kaj GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Konservi dosierojn aŭ komenci denove"
+
+msgid "Keep my personal files"
+msgstr "Konservi miajn personajn dosierojn"
+
+msgid "Keep power and USB connected."
+msgstr "Lasu la elektroprovizon kaj USB konektitaj."
+
+msgid "Keep power and storage connected."
+msgstr "Lasu la elektroprovizon kaj konservejon konektitaj."
+
+msgid "Keep power on until completion."
+msgstr "Ne malŝaltu ĝis la fino."
+
+msgid "Keep power on until the job completes."
+msgstr "Ne malŝaltu ĝis la fino de la tasko."
+
+msgid "Keep the system"
+msgstr "Konservi la sistemon"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Lasu la tabulkomputilon ŝaltita ĝis la fino de la operacio."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Konservu vian pasfrazon. Ĝi ne estas reakirebla."
+
 msgid "Kernel"
 msgstr "Kerno"
+
+msgid "Kernel and channel"
+msgstr "Kerno kaj kanalo"
+
+msgid "Kernel oops"
+msgstr "Kerna eraro oops"
+
+msgid "Kernel panic"
+msgstr "Kerna paniko"
+
+msgid "Kernel recovery"
+msgstr "Restarigo de kerno"
+
+msgid "Kernel · "
+msgstr "Kerno · "
+
+msgid "Key exists. Use session only."
+msgstr "Ŝlosilo jam ekzistas. Uzu nur por la seanco."
+
+msgid "Key installation failed."
+msgstr "Instalado de ŝlosilo malsukcesis."
 
 msgid "Keyboard"
 msgstr "Klavaro"
 
+msgid "Keyboard layout"
+msgstr "Klavararanĝo"
+
+msgid "Keyboard layout and devices"
+msgstr "Klavararanĝo kaj aparatoj"
+
+msgid "Keys only"
+msgstr "Nur ŝlosiloj"
+
+msgid "Keys only · 15 min"
+msgstr "Nur ŝlosiloj · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Nurlegebla"
+
 msgid "Language"
 msgstr "Lingvo"
+
+msgid "Language and input"
+msgstr "Lingvo kaj enigo"
 
 msgid "Language name"
 msgstr "Esperanto"
 
+msgid "Last byte"
+msgstr "Lasta bajto"
+
+msgid "Latest known local package"
+msgstr "Plej nova konata loka pakaĵo"
+
+msgid "Layout"
+msgstr "Aranĝo"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Ŝanĝoj de aranĝo tuŝas la tutan datumregionon."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Lasu almenaŭ 64 GiB por Android."
+
+msgid "Leaving cancels the download."
+msgstr "Eliro nuligas la elŝuton."
+
 msgid "Light"
-msgstr "Lumo"
+msgstr "Hela"
+
+msgid "Lines examined · "
+msgstr "Ekzamenitaj linioj · "
+
+msgid "Linux space"
+msgstr "Spaco por Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Resumo de LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly sen aldonaĵoj uzas la originalan userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Propra"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Sen elektilo"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Nedevigaj subdiskoj"
 
 msgid "List"
 msgstr "Listo"
 
+msgid "List truncated"
+msgstr "Listo detranĉita"
+
+msgid "Local "
+msgstr "Loka "
+
+msgid "Local ZIP"
+msgstr "Loka ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Loka reto   ·   OpenSSH"
+
 msgid "Lock"
 msgstr "Ŝlosi"
+
+msgid "Lock and monitor"
+msgstr "Ŝlosi kaj observi"
+
+msgid "Lock and session"
+msgstr "Ŝloso kaj seanco"
+
+msgid "Lock private screens"
+msgstr "Ŝlosi privatajn ekranojn"
+
+msgid "Lock rotation"
+msgstr "Ŝlosi turnadon"
+
+msgid "Lock when idle at home"
+msgstr "Ŝlosi ĉe neaktiveco en Hejmo"
+
+msgid "Locking cancels the paused queue."
+msgstr "Ŝlosado nuligas la paŭzigitan vicon."
+
+msgid "Locking ends authorization."
+msgstr "Ŝlosado finas la rajtigon."
+
+msgid "Logs"
+msgstr "Protokoloj"
+
+msgid "Looking for archives…"
+msgstr "Serĉante arkivojn…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Personaj dosieroj"
+
+msgid "MTP + serial shell"
+msgstr "MTP + seria ŝelo"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Legi kaj skribi"
+
+msgid "MTP · Read only"
+msgstr "MTP · Nurlegebla"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Faras lokan kopion de la radika subvolumo sur la sama disko. Enmetitaj subvolumoj estas ekskluditaj."
+
+msgid "Manage keys"
+msgstr "Administri ŝlosilojn"
+
+msgid "Manual"
+msgstr "Mana"
+
+msgid "Manual capacity"
+msgstr "Mane agordita kapacito"
+
+msgid "March"
+msgstr "marto"
+
+msgid "May"
+msgstr "majo"
+
+msgid "Measured power"
+msgstr "Mezurita potenco"
 
 msgid "Memory"
 msgstr "Memoro"
 
+msgid "Memory in use"
+msgstr "Uzata memoro"
+
+msgid "Memory pressure · 10 s"
+msgstr "Memorpremo · 10 s"
+
+msgid "Memory settings"
+msgstr "Memoragordoj"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migrado de ĉifritaj datumoj de Android ne estas kontrolita."
+
+msgid "Minimums"
+msgstr "Minimumoj"
+
+msgid "Missing SSH public key."
+msgstr "Mankas publika SSH-ŝlosilo."
+
+msgid "Missing UFS partition"
+msgstr "Mankas subdisko de UFS"
+
+msgid "Missing signature"
+msgstr "Mankas subskribo"
+
 msgid "Mode"
 msgstr "Reĝimo"
 
+msgid "Monday"
+msgstr "lundo"
+
+msgid "More actions  ›"
+msgstr "Pliaj agoj  ›"
+
 msgid "Mount"
 msgstr "Munti"
+
+msgid "Mount failure"
+msgstr "Muntado malsukcesis"
+
+msgid "Mount read-only"
+msgstr "Munti nurlege"
 
 msgid "Mouse"
 msgstr "Muso"
@@ -329,35 +1841,188 @@ msgstr "Muso"
 msgid "Move"
 msgstr "Movi"
 
+msgid "Move to"
+msgstr "Movi al"
+
 msgid "Moving"
-msgstr "Movanta"
+msgstr "Movante"
+
+msgid "My files over USB"
+msgstr "Miaj dosieroj per USB"
 
 msgid "Name"
 msgstr "Nomo"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nomo jam ekzistas. Elektu novan nomon."
+
+msgid "Name ↑"
+msgstr "Nomo ↑"
+
+msgid "Name…"
+msgstr "Nomo…"
+
 msgid "Network"
 msgstr "Reto"
+
+msgid "Network active"
+msgstr "Reto aktiva"
+
+msgid "Network backup"
+msgstr "Reta sekurkopio"
+
+msgid "Network operation failed"
+msgstr "Reta operacio malsukcesis"
+
+msgid "Network profiles"
+msgstr "Retprofiloj"
+
+msgid "Network removed"
+msgstr "Reto forigita"
+
+msgid "Network session ended."
+msgstr "Reta seanco finiĝis."
+
+msgid "Network task"
+msgstr "Reta tasko"
+
+msgid "Network · RX + TX"
+msgstr "Reto · RX + TX"
 
 msgid "New"
 msgstr "Nova"
 
+msgid "New file path"
+msgstr "Nova dosiervojo"
+
 msgid "New folder"
 msgstr "Nova dosierujo"
+
+msgid "New unencrypted .img file"
+msgstr "Nova neĉifrita dosiero .img"
 
 msgid "Next"
 msgstr "Sekva"
 
+msgid "Next RAM terminal"
+msgstr "Sekva RAM-terminalo"
+
+msgid "Next boot target"
+msgstr "Celo de la sekva starto"
+
+msgid "Next boot · "
+msgstr "Sekva starto · "
+
+msgid "No Android data or shared boot state."
+msgstr "Neniuj datumoj de Android aŭ komuna startostato."
+
+msgid "No IPv4"
+msgstr "Neniu IPv4"
+
+msgid "No USB data link"
+msgstr "Neniu USB-datumkonekto"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Neniu USB-historio por ĉi tiu elekto. Unue faru plenan sekurkopion."
+
+msgid "No adjacent space"
+msgstr "Neniu apuda spaco"
+
 msgid "No battery"
-msgstr "Neniu Baterio"
+msgstr "Neniu baterio"
+
+msgid "No differences in these home files."
+msgstr "Neniuj diferencoj en ĉi tiuj dosieroj de la hejmujo."
+
+msgid "No disks"
+msgstr "Neniuj diskoj"
+
+msgid "No eligible Fedora administrator."
+msgstr "Neniu taŭga administranto de Fedora."
+
+msgid "No eligible administrator"
+msgstr "Neniu taŭga administranto"
+
+msgid "No eligible archives."
+msgstr "Neniuj taŭgaj arkivoj."
+
+msgid "No image"
+msgstr "Neniu diskobildo"
+
+msgid "No items yet."
+msgstr "Ankoraŭ neniuj eroj."
 
 msgid "No matches"
-msgstr "Neniuj alumetoj"
+msgstr "Neniuj kongruoj"
+
+msgid "No matching archives."
+msgstr "Neniuj kongruaj arkivoj."
+
+msgid "No networks found. Scan again."
+msgstr "Neniuj retoj trovitaj. Skanu denove."
+
+msgid "No partitions in this view."
+msgstr "Neniuj subdiskoj en ĉi tiu vido."
+
+msgid "No password required"
+msgstr "Pasvorto ne necesas"
+
+msgid "No records"
+msgstr "Neniuj registroj"
+
+msgid "No records available."
+msgstr "Neniuj registroj disponeblaj."
+
+msgid "No records to export."
+msgstr "Neniuj registroj por eksporti."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Neniu respondo de la komputilo. Kontrolu la USB-datumkablon kaj reprovu."
+
+msgid "No saved computers"
+msgstr "Neniuj konservitaj komputiloj"
+
+msgid "No sideload files."
+msgstr "Neniuj dosieroj de sideload."
+
+msgid "No signature"
+msgstr "Neniu subskribo"
+
+msgid "No split without extra partitions."
+msgstr "Neniu divido sen aldonaj subdiskoj."
+
+msgid "No trusted keyring"
+msgstr "Neniu fidata ŝlosilaro"
+
+msgid "No verified GPT."
+msgstr "Neniu kontrolita GPT."
+
+msgid "No verified installation path."
+msgstr "Neniu kontrolita instalvojo."
+
+msgid "No verified reset image available."
+msgstr "Neniu kontrolita diskobildo por reŝargo disponeblas."
+
+msgid "No visible error entries"
+msgstr "Neniuj videblaj erarregistroj"
 
 msgid "Normal"
 msgstr "Normala"
 
+msgid "Not charging"
+msgstr "Ne ŝargiĝas"
+
+msgid "Not mounted"
+msgstr "Ne muntita"
+
+msgid "November"
+msgstr "novembro"
+
 msgid "OK"
 msgstr "Bone"
+
+msgid "October"
+msgstr "oktobro"
 
 msgid "Off"
 msgstr "Malŝaltita"
@@ -365,107 +2030,644 @@ msgstr "Malŝaltita"
 msgid "Offline"
 msgstr "Senrete"
 
+msgid "Offline check"
+msgstr "Senreta kontrolo"
+
 msgid "On"
 msgstr "Ŝaltita"
+
+msgid "On-screen keyboard"
+msgstr "Ekranklavaro"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Nur sennomigitaj resumoj estas skribataj al USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Nur malplenaj dosierujoj estas forigeblaj."
+
+msgid "Only local package information is shown."
+msgstr "Nur lokaj pakaĵinformoj estas montrataj."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Nur la kodo kaj mallonga klarigo estas inkluditaj."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Fidu nur vian propran PC. Ĉi tiu seanco povas administri Wi-Fi, SSH, dosierojn, sekurkopiojn kaj ĝisdatigojn per ukerec. La laborspaco de la ŝelo estas provizora."
 
 msgid "Open"
 msgstr "Malfermi"
 
+msgid "Open MTP read-only"
+msgstr "Malfermi MTP nurlege"
+
+msgid "Open USB from Home first."
+msgstr "Unue malfermu USB el Hejmo."
+
 msgid "Open folder"
-msgstr "Malfermi Dosierujon"
+msgstr "Malfermi dosierujon"
+
+msgid "OpenPGP signature verified"
+msgstr "Subskribo OpenPGP kontrolita"
+
+msgid "Operation failed"
+msgstr "Operacio malsukcesis"
+
+msgid "Operation failed."
+msgstr "Operacio malsukcesis."
+
+msgid "Operation failed. Try again."
+msgstr "Operacio malsukcesis. Reprovu."
+
+msgid "Operation stopped. "
+msgstr "Operacio haltis. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operacio nedisponebla. Kontrolu la startokondiĉojn."
+
+msgid "Optional partitions"
+msgstr "Nedevigaj subdiskoj"
+
+msgid "Original extent"
+msgstr "Originala amplekso"
+
+msgid "Original partition table."
+msgstr "Originala subdiskotabelo."
+
+msgid "Original userdata capacity"
+msgstr "Originala kapacito de userdata"
 
 msgid "Other"
 msgstr "Alia"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Alia permutmemoro aŭ nesubtenata kerno"
+
+msgid "Out of memory"
+msgstr "Memoro elĉerpita"
+
+msgid "Over voltage"
+msgstr "Troa tensio"
+
+msgid "Overheat"
+msgstr "Trovarmiĝo"
+
 msgid "Overview"
 msgstr "Superrigardo"
+
+msgid "Overwrite data"
+msgstr "Anstataŭigi datumojn"
 
 msgid "Owner"
 msgstr "Posedanto"
 
+msgid "Owner ID is preserved."
+msgstr "Identigilo de posedanto konserviĝas."
+
 msgid "Ownership"
 msgstr "Posedo"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG konservita en via hejmujo."
+
+msgid "Package history"
+msgstr "Pakaĵhistorio"
+
+msgid "Package installation"
+msgstr "Instalado de pakaĵoj"
+
+msgid "Partition backup verified"
+msgstr "Sekurkopio de subdisko kontrolita"
+
+msgid "Partition details"
+msgstr "Detaloj de subdisko"
+
+msgid "Partition disk"
+msgstr "Subdiskigi diskon"
+
+msgid "Partition manager"
+msgstr "Subdiskadministrilo"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Subdiska plano · Vicigo je 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Grandoj de subdiskoj"
+
+msgid "Partitioning"
+msgstr "Subdiskigo"
+
+msgid "Partitions"
+msgstr "Subdiskoj"
+
+msgid "Passed"
+msgstr "Sukcesis"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Pasfrazo · 8–128 bajtoj"
+
 msgid "Password"
 msgstr "Pasvorto"
+
+msgid "Password and key · 5 min"
+msgstr "Pasvorto kaj ŝlosilo · 5 min"
+
+msgid "Password required"
+msgstr "Necesas pasvorto"
+
+msgid "Password · 5 min"
+msgstr "Pasvorto · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Pasvorto, neaktiva ŝloso kaj kunhavigo"
 
 msgid "Paste"
 msgstr "Alglui"
 
 msgid "Pause"
-msgstr "Paŭzo"
+msgstr "Paŭzigi"
+
+msgid "Paused"
+msgstr "Paŭzigita"
 
 msgid "Pending"
-msgstr "Traktota"
+msgstr "Atendanta"
+
+msgid "Per action"
+msgstr "Por ĉiu ago"
 
 msgid "Performance"
 msgstr "Rendimento"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Ĉu por ĉiam forigi ĉi tiun eron? Ne eblas malfari tion."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Permeso eksvalidiĝas post 20 sekundoj sen konekto. Vi povas reprovi."
+
 msgid "Permissions"
 msgstr "Permesoj"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Personaj datumoj kaj aldonaj aplikaĵoj estas kunhavataj."
+
+msgid "Physical keyboard"
+msgstr "Fizika klavaro"
+
+msgid "Physical partitions"
+msgstr "Fizikaj subdiskoj"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Metu la ZIP de Stable de la 24-a de decembro aŭ subtenatan ZIP de mikroprogramaro Xiaomi en la radikon de la USB-disko aŭ rulu adb sideload file.zip sur la PC. Ĉi tiu paŝo nur ŝargas la dosieron en RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Metu la kongruan subskribon .zip.asc de la eldoninto apud la ZIP."
+
+msgid "Plan new layout"
+msgstr "Plani novan aranĝon"
+
+msgid "Planned · information only"
+msgstr "Planita · nur informo"
+
+msgid "Please wait…"
+msgstr "Bonvolu atendi…"
+
+msgid "Poor"
+msgstr "Malbona"
+
+msgid "Power button · Turn off display"
+msgstr "Ŝaltbutono · Malŝalti ekranon"
+
+msgid "Power or layout changed"
+msgstr "Elektroprovizo aŭ aranĝo ŝanĝiĝis"
+
+msgid "Power source"
+msgstr "Elektrofonto"
+
+msgid "Powered"
+msgstr "Elektre provizita"
+
+msgid "Preflight changed"
+msgstr "Rezulto de antaŭkontrolo ŝanĝiĝis"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Nur pretigas dosierojn. Nenio estas skribata sur subdiskojn."
+
+msgid "Preparing encrypted backup"
+msgstr "Pretigante ĉifritan sekurkopion"
+
+msgid "Preparing installation"
+msgstr "Pretigante instaladon"
+
+msgid "Preparing system files…"
+msgstr "Pretigante sistemajn dosierojn…"
 
 msgid "Preview"
 msgstr "Antaŭrigardo"
 
+msgid "Preview unavailable."
+msgstr "Antaŭrigardo nedisponebla."
+
 msgid "Previous"
 msgstr "Antaŭa"
+
+msgid "Previous boot"
+msgstr "Antaŭa starto"
 
 msgid "Privacy"
 msgstr "Privateco"
 
+msgid "Processes"
+msgstr "Procezoj"
+
+msgid "Processing"
+msgstr "Traktado"
+
 msgid "Processor"
 msgstr "Procesoro"
+
+msgid "Profile permissions"
+msgstr "Permesoj de profilo"
 
 msgid "Properties"
 msgstr "Ecoj"
 
+msgid "Proposed layout"
+msgstr "Proponita aranĝo"
+
+msgid "Protected"
+msgstr "Protektita"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Protektita subdisko · Ne redaktebla"
+
+msgid "Protective MBR signature differs"
+msgstr "Subskribo de la protekta MBR malsamas"
+
 msgid "Queue"
-msgstr "Vostovico"
+msgstr "Atendovico"
+
+msgid "RAM copy required"
+msgstr "Necesas kopio en RAM"
+
+msgid "RAM only"
+msgstr "Nur RAM"
+
+msgid "RPM database"
+msgstr "Datumbazo de RPM"
+
+msgid "RPM integrity"
+msgstr "Integreco de RPM"
+
+msgid "Raw disk access"
+msgstr "Rekta diskaliro"
+
+msgid "Raw partition"
+msgstr "Kruda subdisko"
+
+msgid "Read"
+msgstr "Legi"
+
+msgid "Read USB drive"
+msgstr "Legi USB-diskon"
 
 msgid "Read only"
-msgstr "Nurlege"
+msgstr "Nurlegebla"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Nurlegebla · Ekzistantaj dosieroj ne ŝanĝiĝas."
+
+msgid "Read only · GPT"
+msgstr "Nurlegebla · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Legu la tutan subdiskon kaj konservu ĉifritan diskobildon sur USB. Ambaŭ startfendoj restos senŝanĝaj."
+
+msgid "Read-only MTP"
+msgstr "Nurlegebla MTP"
+
+msgid "Read-only inspection"
+msgstr "Nurlega inspektado"
+
+msgid "Read-only location or access denied."
+msgstr "Loko nurlegebla aŭ aliro rifuzita."
+
+msgid "Read-only snapshot"
+msgstr "Nurlegebla momentkopio"
+
+msgid "Read-only snapshot created"
+msgstr "Nurlegebla momentkopio kreita"
+
+msgid "Readback mismatch"
+msgstr "Relegitaj datumoj ne kongruas"
+
+msgid "Reading USB…"
+msgstr "Legante USB…"
+
+msgid "Reboot system"
+msgstr "Restartigi la sistemon"
+
+msgid "Receive ZIP"
+msgstr "Ricevi ZIP"
+
+msgid "Reclaimable"
+msgstr "Reakirebla"
+
+msgid "Recovery"
+msgstr "Restarigo"
+
+msgid "Recovery key saved."
+msgstr "Restariga ŝlosilo konservita."
+
+msgid "Recovery login only"
+msgstr "Nur ensaluto por restarigo"
+
+msgid "Recovery slots"
+msgstr "Restarigfendoj"
+
+msgid "Recovery wizard"
+msgstr "Restariga asistanto"
+
+msgid "Redact logs"
+msgstr "Anonimigi protokolojn"
 
 msgid "Refresh"
 msgstr "Refreŝigi"
 
+msgid "Refresh current sizes."
+msgstr "Refreŝigu nunajn grandojn."
+
+msgid "Regular archive required"
+msgstr "La arkivo devas esti ordinara dosiero"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Ĉu reinstali Fedora kaj konservi kontojn kaj /home?"
+
 msgid "Reject"
 msgstr "Malakcepti"
 
+msgid "Rejected · "
+msgstr "Rifuzita · "
+
+msgid "Release"
+msgstr "Eldono"
+
+msgid "Release to unlock"
+msgstr "Liberigu por malŝlosi"
+
 msgid "Remove"
 msgstr "Forigi"
+
+msgid "Removes extra Linux partitions."
+msgstr "Forigas aldonajn subdiskojn de Linux."
 
 msgid "Rename"
 msgstr "Renomi"
 
 msgid "Repair"
-msgstr "Riparo"
+msgstr "Ripari"
+
+msgid "Repair core packages"
+msgstr "Ripari bazajn pakaĵojn"
 
 msgid "Repair system"
 msgstr "Ripari sistemon"
 
+msgid "Repair with DNF"
+msgstr "Ripari per DNF"
+
+msgid "Repair…"
+msgstr "Ripari…"
+
+msgid "Report"
+msgstr "Raporto"
+
+msgid "Requires a known host and key."
+msgstr "Necesas konata gastiganto kaj ŝlosilo."
+
+msgid "Requires signed installation media."
+msgstr "Necesas subskribita instala datumportilo."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Necesas la originala sekurkopio de GPT de ĉi tiu aparato."
+
+msgid "Rescue image size"
+msgstr "Grando de savdiskobildo"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervu almenaŭ 40 GiB por Fedora."
+
 msgid "Reset"
-msgstr "Restarigi"
+msgstr "Reagordi"
+
+msgid "Reset Fedora"
+msgstr "Reagordi Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Ĉu reagordi IP kaj DNS al aŭtomata reĝimo?"
+
+msgid "Reset Linux"
+msgstr "Reagordi Linux"
+
+msgid "Reset complete"
+msgstr "Reagordo finita"
 
 msgid "Restart"
 msgstr "Restartigi"
 
+msgid "Restart confirmation"
+msgstr "Konfirmo de restartigo"
+
+msgid "Restart now?"
+msgstr "Ĉu restartigi nun?"
+
 msgid "Restore"
-msgstr "Restaŭri"
+msgstr "Restarigi"
+
+msgid "Restore a file from this archive"
+msgstr "Restarigi dosieron el ĉi tiu arkivo"
+
+msgid "Restore local kernel"
+msgstr "Restarigi lokan kernon"
+
+msgid "Restore one file"
+msgstr "Restarigi unu dosieron"
+
+msgid "Restore stock"
+msgstr "Restarigi originalon"
+
+msgid "Restore stock layout"
+msgstr "Restarigi originalan aranĝon"
+
+msgid "Restore the original swappiness."
+msgstr "Restarigu la originalan valoron de swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Restarigu vmlinuz el la kongrua linux.img kontrolita per RPM. Konservu la originalon. La startfendoj restos senŝanĝaj."
+
+msgid "Restore your primary group"
+msgstr "Restarigi vian ĉefan grupon"
+
+msgid "Restores the Android data partition."
+msgstr "Restarigas la datumsubdiskon de Android."
 
 msgid "Resume"
-msgstr "Rekomenci"
+msgstr "Daŭrigi"
+
+msgid "Resume chain"
+msgstr "Daŭrigi ĉenon"
 
 msgid "Retry"
 msgstr "Reprovi"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Reiru al Hejmo, konektu diskon ext4 aŭ exFAT kaj malfermu per Sekurkopio."
+
+msgid "Review"
+msgstr "Revizii"
+
+msgid "Review and extract to a folder"
+msgstr "Revizii kaj ekstrakti en dosierujon"
+
+msgid "Review errors and export a report"
+msgstr "Revizii erarojn kaj eksporti raporton"
+
+msgid "Review required"
+msgstr "Necesas revizio"
+
+msgid "Review…"
+msgstr "Revizii…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Risko perdi datumojn. Kontrolu la celon."
+
+msgid "Role and state"
+msgstr "Rolo kaj stato"
+
+msgid "Role, speed and power"
+msgstr "Rolo, rapido kaj potenco"
+
+msgid "Root digest mismatch"
+msgstr "Kontrolsumo de radiko ne kongruas"
+
+msgid "Root only"
+msgstr "Nur root"
+
+msgid "Root unverified"
+msgstr "Radiko nekontrolita"
+
 msgid "Rotation"
-msgstr "Rotacio"
+msgstr "Turnado"
+
+msgid "Running kernel"
+msgstr "Funkcianta kerno"
+
+msgid "Rust shell"
+msgstr "Ŝelo Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Ŝelo Rust aŭ chroot de Fedora"
+
+msgid "SELinux labels"
+msgstr "Etikedoj SELinux"
+
+msgid "SHA finish"
+msgstr "Finado de SHA"
+
+msgid "SHA init"
+msgstr "Pravalorizo de SHA"
+
+msgid "SHA update"
+msgstr "Ĝisdatigo de SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 estas kontrolata. Neniu instalado."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 kongruas · Nesubskribita"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ne kongruas"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 kontrolita"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 kontrolita · Kontroli subskribon"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 kontrolita. Nenio skribita sur subdiskojn."
+
+msgid "SSH destination"
+msgstr "SSH-celo"
+
+msgid "SSH key only"
+msgstr "Nur SSH-ŝlosilo"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH per Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH kun pasvorto"
+
+msgid "Safety checks"
+msgstr "Sekurecaj kontroloj"
+
+msgid "Safety timer expire"
+msgstr "Sekureca templimo atingita"
+
+msgid "Sample text"
+msgstr "Ekzempla teksto"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Nur ekzempla teksto. Ne enigu pasvorton."
+
+msgid "Saturday"
+msgstr "sabato"
 
 msgid "Save"
 msgstr "Konservi"
 
+msgid "Save GPT"
+msgstr "Konservi GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Konservi GPT en RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Konservi GPT sur USB kaj kontroli"
+
+msgid "Save network   ·   Off"
+msgstr "Konservi reton   ·   Malŝaltita"
+
+msgid "Save network   ·   On"
+msgstr "Konservi reton   ·   Ŝaltita"
+
+msgid "Save permissions"
+msgstr "Konservi permesojn"
+
+msgid "Save · Off"
+msgstr "Konservi · Malŝaltita"
+
+msgid "Save · On"
+msgstr "Konservi · Ŝaltita"
+
 msgid "Saved networks"
-msgstr "Konservitaj Retoj"
+msgstr "Konservitaj retoj"
+
+msgid "Saved password"
+msgstr "Konservita pasvorto"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Konservita · Rekonektu por apliki"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Konservas sekurkopion de GPT sur USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skalo, brileco, etoso kaj turnado"
+
+msgid "Scan"
+msgstr "Skani"
 
 msgid "Scanning"
 msgstr "Skanante"
@@ -473,29 +2675,188 @@ msgstr "Skanante"
 msgid "Scanning…"
 msgstr "Skanante…"
 
+msgid "Screen off"
+msgstr "Ekrano malŝaltita"
+
 msgid "Screenshot"
 msgstr "Ekrankopio"
 
 msgid "Search"
 msgstr "Serĉi"
 
+msgid "Search folder"
+msgstr "Traserĉi dosierujon"
+
+msgid "Second only"
+msgstr "Nur dua"
+
+msgid "Security and privacy"
+msgstr "Sekureco kaj privateco"
+
 msgid "Select"
 msgstr "Elekti"
+
+msgid "Select USB data partition"
+msgstr "Elekti USB-datumsubdiskon"
+
+msgid "Select a layout or stock restore first."
+msgstr "Unue elektu aranĝon aŭ restarigon de la originalo."
 
 msgid "Select all"
 msgstr "Elekti ĉiujn"
 
+msgid "Select files"
+msgstr "Elekti dosierojn"
+
+msgid "Select files and verify the copy"
+msgstr "Elekti dosierojn kaj kontroli la kopion"
+
+msgid "Select second archive"
+msgstr "Elekti duan arkivon"
+
+msgid "Select the other slot to verify it."
+msgstr "Elektu la alian fendon por kontroli ĝin."
+
+msgid "Select to preview"
+msgstr "Elektu por antaŭrigardi"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Elektitaj dosieroj estos kopiitaj al USB kaj kontrolitaj."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Sendu subskribitan diskobildon aŭ enŝovu USB-diskon."
+
+msgid "Send the signature in ADB mode."
+msgstr "Sendu la subskribon en ADB-reĝimo."
+
+msgid "September"
+msgstr "septembro"
+
+msgid "Serial shell"
+msgstr "Seria ŝelo"
+
+msgid "Serial shell active"
+msgstr "Seria ŝelo aktiva"
+
+msgid "Server active"
+msgstr "Servilo aktiva"
+
+msgid "Services"
+msgstr "Servoj"
+
 msgid "Session"
 msgstr "Seanco"
+
+msgid "Session closed. Sign in again."
+msgstr "Seanco fermita. Ensalutu denove."
+
+msgid "Session key installed."
+msgstr "Seanca ŝlosilo instalita."
+
+msgid "Session only"
+msgstr "Nur seanco"
+
+msgid "Set SSH password"
+msgstr "Agordi SSH-pasvorton"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Agordu pasvorton por restarigo. Dosieroj kaj ŝlosiloj malaperas kiam la reto haltas."
+
+msgid "Set an SSH password"
+msgstr "Agordi SSH-pasvorton"
+
+msgid "Set password and start SSH"
+msgstr "Agordi pasvorton kaj startigi SSH"
+
+msgid "Set size"
+msgstr "Agordi grandon"
+
+msgid "Set start"
+msgstr "Agordi komencon"
 
 msgid "Settings"
 msgstr "Agordoj"
 
+msgid "Settings · Could not save"
+msgstr "Agordoj · Ne eblis konservi"
+
+msgid "Setup"
+msgstr "Agordo"
+
+msgid "Setup preparation"
+msgstr "Pretigo de agordo"
+
+msgid "Share Linux volume"
+msgstr "Kunhavigi volumon Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Kunhavigante /home per MTP"
+
+msgid "Shell"
+msgstr "Ŝelo"
+
+msgid "Shell and files"
+msgstr "Ŝelo kaj dosieroj"
+
+msgid "Short image"
+msgstr "Tro mallonga diskobildo"
+
 msgid "Show"
 msgstr "Montri"
 
+msgid "Show partitions"
+msgstr "Montri subdiskojn"
+
+msgid "Shrinking disabled"
+msgstr "Malpligrandigo malebligita"
+
+msgid "Sign in as an administrator"
+msgstr "Ensaluti kiel administranto"
+
+msgid "Sign in to the terminal"
+msgstr "Ensaluti en la terminalon"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Ensalutu per via pasvorto por Fedora aŭ sendu publikan ŝlosilon Ed25519 per ssh-key tra seria konekto."
+
+msgid "Signature check"
+msgstr "Kontrolo de subskribo"
+
+msgid "Signature present"
+msgstr "Subskribo ĉeestas"
+
+msgid "Signed receipts"
+msgstr "Subskribitaj kvitancoj"
+
+msgid "Since install "
+msgstr "Ekde instalo "
+
 msgid "Size"
 msgstr "Grandeco"
+
+msgid "Size "
+msgstr "Grandeco "
+
+msgid "Size ↓"
+msgstr "Grandeco ↓"
+
+msgid "Slot"
+msgstr "Fendo"
+
+msgid "Slot "
+msgstr "Fendo "
+
+msgid "Slot change currently locked."
+msgstr "Ŝanĝo de fendo nun ŝlosita."
+
+msgid "Slot unavailable"
+msgstr "Fendo nedisponebla"
+
+msgid "Snapshot"
+msgstr "Momentkopio"
+
+msgid "Snapshots"
+msgstr "Momentkopioj"
 
 msgid "Sorting"
 msgstr "Ordigo"
@@ -503,56 +2864,431 @@ msgstr "Ordigo"
 msgid "Source"
 msgstr "Fonto"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Mankas fonto aŭ muntita USB-disko."
+
+msgid "Space"
+msgstr "Spaco"
+
+msgid "Space allocation"
+msgstr "Asigno de spaco"
+
+msgid "Space released   ·   "
+msgstr "Spaco liberigita   ·   "
+
+msgid "Space · "
+msgstr "Spaco · "
+
+msgid "Speed / maximum"
+msgstr "Rapido / maksimumo"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24 dec."
+
+msgid "Staged"
+msgstr "Pretigita"
+
+msgid "Standalone Recovery"
+msgstr "Memstara restarigo"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Memstara restarigo · PID 1"
+
 msgid "Start"
 msgstr "Komenci"
+
+msgid "Start "
+msgstr "Komenco "
+
+msgid "Start ZRAM"
+msgstr "Startigi ZRAM"
+
+msgid "Start backup"
+msgstr "Komenci sekurkopion"
+
+msgid "Start repair"
+msgstr "Komenci riparon"
 
 msgid "Starting"
 msgstr "Komencante"
 
+msgid "Starting ADB…"
+msgstr "Startigante ADB…"
+
+msgid "Starting network services…"
+msgstr "Startigante retajn servojn…"
+
 msgid "Status"
 msgstr "Statuso"
 
+msgid "Stock images required"
+msgstr "Necesas originalaj diskobildoj"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Konflikto pri originala grando de userdata. Alĝustigu la dividon."
+
 msgid "Stop"
-msgstr "Halti"
+msgstr "Haltigi"
+
+msgid "Stop SSH"
+msgstr "Haltigi SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Haltigi malplenan ZRAM"
+
+msgid "Stop network"
+msgstr "Haltigi reton"
+
+msgid "Stop networking and serial first."
+msgstr "Unue haltigu la reton kaj la serian konekton."
+
+msgid "Stop networking before starting ADB."
+msgstr "Haltigu la reton antaŭ ol startigi ADB."
+
+msgid "Stop networking first."
+msgstr "Unue haltigu la reton."
+
+msgid "Stop serial first."
+msgstr "Unue haltigu la serian konekton."
+
+msgid "Stop sharing"
+msgstr "Ĉesi kunhavigon"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Ĉesu kunhavigon post transsendo. Kontrolu en Fedora / Xiaomi ZIP. La transsendo skribas nur en RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Unue finu la retan seancon sur la paĝo Wi-Fi."
 
 msgid "Stopping"
 msgstr "Haltante"
 
+msgid "Stops on error. Completed copies are retained."
+msgstr "Haltas ĉe eraro. Finitaj kopioj konserviĝas."
+
+msgid "Storage"
+msgstr "Konservejo"
+
+msgid "Storage check"
+msgstr "Kontrolo de konservejo"
+
+msgid "Storage or system change"
+msgstr "Ŝanĝo de konservejo aŭ sistemo"
+
+msgid "Storage usage"
+msgstr "Uzo de konservejo"
+
+msgid "Storage —"
+msgstr "Konservejo —"
+
+msgid "Stylus"
+msgstr "Grifelo"
+
 msgid "Summary"
 msgstr "Resumo"
+
+msgid "Summary exported"
+msgstr "Resumo eksportita"
+
+msgid "Sunday"
+msgstr "dimanĉo"
+
+msgid "Super digest mismatch"
+msgstr "Kontrolsumo de super ne kongruas"
+
+msgid "Supported"
+msgstr "Subtenata"
 
 msgid "Suspended"
 msgstr "Suspendita"
 
+msgid "Swap"
+msgstr "Permutmemoro"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Permutmemoro uzata · malpleniĝas ĉe restartigo"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Permutmemoro · Almenaŭ 1 GiB"
+
+msgid "Swappiness"
+msgstr "Frekvenco de permutado"
+
+msgid "Swipe up to unlock"
+msgstr "Glitu supren por malŝlosi"
+
+msgid "Sync failed"
+msgstr "Sinkronigo malsukcesis"
+
 msgid "System and disk"
 msgstr "Sistemo kaj disko"
+
+msgid "System archives"
+msgstr "Sistemaj arkivoj"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistemaj dosieroj estas ŝanĝeblaj aŭ forigeblaj."
 
 msgid "System health"
 msgstr "Sistema stato"
 
+msgid "System repair"
+msgstr "Sistemriparo"
+
+msgid "System slot"
+msgstr "Sistema fendo"
+
+msgid "System slots"
+msgstr "Sistemaj fendoj"
+
+msgid "System summary"
+msgstr "Sistema resumo"
+
+msgid "System terminal"
+msgstr "Sistema terminalo"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tuŝu por SFTP kaj daŭrigo"
+
+msgid "Tap to change a filter"
+msgstr "Tuŝu por ŝanĝi filtrilon"
+
+msgid "Target"
+msgstr "Celo"
+
+msgid "Target folder already exists."
+msgstr "Cela dosierujo jam ekzistas."
+
 msgid "Task"
 msgstr "Tasko"
+
+msgid "Task session"
+msgstr "Taskoseanco"
 
 msgid "Temperature"
 msgstr "Temperaturo"
 
+msgid "Temporary RAM session"
+msgstr "Provizora RAM-seanco"
+
+msgid "Temporary files · RAM"
+msgstr "Provizoraj dosieroj · RAM"
+
 msgid "Terminal"
 msgstr "Terminalo"
+
+msgid "Terminal limit"
+msgstr "Terminala limo"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Ne eblis kontroli la startbildon kaj la vojon por malfaro. Konservu la aktivan fendon."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "La celo malsamas ol la fonto. Konservu la originalon kaj provu alian diskon."
+
+msgid "The original GPT cannot restore files."
+msgstr "La originala GPT ne povas restarigi dosierojn."
+
+msgid "Thermals"
+msgstr "Temperaturoj"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ne eblas aldoni ĉi tiujn rolojn al Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ĉi tiu sekurkopio ekskludas dosierojn de la hejmujo."
+
+msgid "This control requires an active desktop session."
+msgstr "Ĉi tiu regilo postulas aktivan labortablan seancon."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ĉi tiu operacio postulas instalitan administranton de Fedora."
+
+msgid "Thursday"
+msgstr "ĵaŭdo"
+
+msgid "Timeout"
+msgstr "Templimo"
 
 msgid "Total"
 msgstr "Entute"
 
+msgid "Total DNF cache "
+msgstr "Tuta kaŝmemoro de DNF "
+
+msgid "Touch to apply"
+msgstr "Tuŝu por apliki"
+
+msgid "Trailing image bytes"
+msgstr "Kromaj bajtoj ĉe la fino de la diskobildo"
+
+msgid "Transfer cancelled."
+msgstr "Transsendo nuligita."
+
+msgid "Transfer complete"
+msgstr "Transsendo finita"
+
+msgid "Transfer error"
+msgstr "Transsenda eraro"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Nur transsendo · Instalado postulas subskribon"
+
+msgid "Transfer state unavailable."
+msgstr "Stato de transsendo nedisponebla."
+
+msgid "Truncated ZIP member"
+msgstr "Detranĉita ero de ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Fidata komputilo · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Fidataj komputiloj"
+
+msgid "Tuesday"
+msgstr "mardo"
+
+msgid "Turbo charge"
+msgstr "Turboŝargo"
+
+msgid "Turbo charging"
+msgstr "Turboŝargado"
+
+msgid "Two Fedora copies"
+msgstr "Du kopioj de Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Tajpu WRITE por konfirmi"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Tajpu por konfirmi · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS kaj posedo"
+
+msgid "UFS driver"
+msgstr "Pelilo de UFS"
+
+msgid "UFS free"
+msgstr "Libera spaco de UFS"
+
+msgid "UFS partitions"
+msgstr "UFS-subdiskoj"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Rezervaj blokoj"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Ĉiu elekto havas propran sekurkopian ĉenon"
+
+msgid "USB + network"
+msgstr "USB + reto"
+
+msgid "USB Connection"
+msgstr "USB-konekto"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB-disko   /   Tuta subdisko Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB kaj elŝutitaj arkivoj"
+
 msgid "USB and snapshots"
-msgstr "USB kaj momentfotoj"
+msgstr "USB kaj momentkopioj"
+
+msgid "USB backup"
+msgstr "USB-sekurkopio"
+
+msgid "USB backups"
+msgstr "USB-sekurkopioj"
+
+msgid "USB chain verified"
+msgstr "USB-ĉeno kontrolita"
+
+msgid "USB change · Data loss risk"
+msgstr "Ŝanĝo de USB · Risko perdi datumojn"
+
+msgid "USB configured"
+msgstr "USB agordita"
+
+msgid "USB connection"
+msgstr "USB-konekto"
+
+msgid "USB devices"
+msgstr "USB-aparatoj"
+
+msgid "USB drive"
+msgstr "USB-disko"
+
+msgid "USB error"
+msgstr "USB-eraro"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB-dosierujo   /uke-linux/"
+
+msgid "USB free"
+msgstr "Libera spaco de USB"
+
+msgid "USB image detected"
+msgstr "USB-diskobildo detektita"
+
+msgid "USB input is detected automatically."
+msgstr "USB-enigo estas aŭtomate detektata."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB aŭ ADB · Originala ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB-subdisko skribita kaj kontrolita"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-reguloj blokas MTP antaŭ ensaluto."
+
+msgid "USB policy blocks data before login."
+msgstr "USB-reguloj blokas datumojn antaŭ ensaluto."
+
+msgid "USB recovery media"
+msgstr "USB-restarigilo"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB-radika dosierujo · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB-agordo"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-kunhavigo atendas kontrolon de aparato."
+
+msgid "USB tools"
+msgstr "USB-iloj"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nedisponebla. Kunhavigo malŝaltita."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi kaj SSH"
 
 msgid "Unallocated"
-msgstr "neasignita"
+msgstr "Neasignita"
 
 msgid "Unavailable"
 msgstr "Nedisponebla"
+
+msgid "Undo"
+msgstr "Malfari"
+
+msgid "Undo only the last unused creation"
+msgstr "Malfari nur la lastan neuzatan kreon"
+
+msgid "Undo…"
+msgstr "Malfari…"
+
+msgid "Unexpected UFS extent"
+msgstr "Neatendita amplekso de UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Neatendita malŝalto"
 
 msgid "Unknown"
 msgstr "Nekonata"
@@ -560,11 +3296,56 @@ msgstr "Nekonata"
 msgid "Unlock"
 msgstr "Malŝlosi"
 
+msgid "Unlock encrypted storage"
+msgstr "Malŝlosi ĉifritan konservejon"
+
+msgid "Unlock rotation"
+msgstr "Malŝlosi turnadon"
+
+msgid "Unlock storage"
+msgstr "Malŝlosi konservejon"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Unue malŝlosu la ĉifritan diskon."
+
 msgid "Unmount"
 msgstr "Malmunti"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Malmuntu Fedora kaj faru nurlegan kontrolon per e2fsck."
+
+msgid "Unsafe device or power state"
+msgstr "Nesekura stato de aparato aŭ elektroprovizo"
+
+msgid "Unspecified failure"
+msgstr "Nespecifita fiasko"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP de mikroprogramaro Uke nesubtenata aŭ difektita"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP de fastboot nesubtenata aŭ difektita"
+
+msgid "Unsupported payload"
+msgstr "Nesubtenata enhavo"
+
+msgid "Unsupported sparse chunk"
+msgstr "Nesubtenata bloko de diskobildo sparse"
+
+msgid "Until reboot"
+msgstr "Ĝis restartigo"
+
+msgid "Unverified partition geometry"
+msgstr "Nekontrolita geometrio de subdisko"
+
 msgid "Update"
-msgstr "Ĝisdatigo"
+msgstr "Ĝisdatigi"
+
+msgid "Update Fedora"
+msgstr "Ĝisdatigi Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Ĝisdatigi aŭ ripari per DNF"
 
 msgid "Updating"
 msgstr "Ĝisdatigante"
@@ -572,14 +3353,203 @@ msgstr "Ĝisdatigante"
 msgid "Uptime"
 msgstr "Aktivtempo"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Uzu registritan SSH-ŝlosilon dum ĝis 15 minutoj. Ŝlosado aŭ haltigo de la reto finas la aliron."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Uzu nur forĵeteblajn USB-datumportilojn. La dosiersistemo ne ŝanĝiĝas."
+
+msgid "Use key only"
+msgstr "Uzi nur ŝlosilon"
+
+msgid "Use the built-in touchscreen."
+msgstr "Uzu la enkonstruitan tuŝekranon."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Uzu la tuŝekranon kaj enigu vian pasvorton."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Uzu nur fidatan Wi-Fi. La elektita uzanto de Fedora povas ensaluti per pasvorto aŭ registrita ŝlosilo dum kvin minutoj. Kontrolu la fingrospuron de la gastiganto sur la PC."
+
+msgid "User session"
+msgstr "Uzanta seanco"
+
+msgid "Verified"
+msgstr "Kontrolita"
+
+msgid "Verify"
+msgstr "Kontroli"
+
+msgid "Verify ZIP"
+msgstr "Kontroli ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Kontroli kaj plilongigi la ĉenon ĉe la sama celo"
+
+msgid "Verify and stage"
+msgstr "Kontroli kaj pretigi"
+
+msgid "Verify chain"
+msgstr "Kontroli ĉenon"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Kontrolu kvar diskobildojn de Fedora por instalado. Kontrolo de mikroprogramaro Xiaomi neniam skribas sur subdiskojn."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kontroli gastigan ŝlosilon · reget / reput"
+
+msgid "Verify image"
+msgstr "Kontroli diskobildon"
+
+msgid "Verify installer…"
+msgstr "Kontroli instalilon…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Kontroli la lokan dosieron vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Kontrolu ĉi tiun ŝlosilon de la gastiganto sur via PC."
+
+msgid "Verifying"
+msgstr "Kontrolante"
+
+msgid "Verifying SHA-256…"
+msgstr "Kontrolante SHA-256…"
+
+msgid "View contents"
+msgstr "Vidi enhavon"
+
 msgid "View log"
-msgstr "Vidi Protokolo"
+msgstr "Vidi protokolon"
 
 msgid "View logs"
-msgstr "Vidi Protokolo"
+msgstr "Vidi protokolojn"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "AVERTO — PLENA ALIRO AL DISKO"
+
+msgid "WPA2 password"
+msgstr "Pasvorto de WPA2"
+
+msgid "Waiting for PC"
+msgstr "Atendante PC"
+
+msgid "Waiting for a computer"
+msgstr "Atendante komputilon"
+
+msgid "Waiting for host"
+msgstr "Atendante gastiganton"
+
+msgid "Waiting for the computer"
+msgstr "Atendante la komputilon"
+
+msgid "Warm"
+msgstr "Varma"
 
 msgid "Warning"
 msgstr "Averto"
+
+msgid "Watchdog"
+msgstr "Gardohundo"
+
+msgid "Watchdog timer expire"
+msgstr "Templimo de gardohundo atingita"
+
+msgid "Wear warning"
+msgstr "Averto pri eluziĝo"
+
+msgid "Wednesday"
+msgstr "merkredo"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-aparato nedisponebla."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-aparato ne administrata."
+
+msgid "Wi-Fi interface missing."
+msgstr "Mankas Wi-Fi-interfaco."
+
+msgid "Wi-Fi password"
+msgstr "Pasvorto de Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Sen Fedora, Wi-Fi kaj SSH funkcias en RAM."
+
+msgid "Working"
+msgstr "Laborante"
+
+msgid "Working…"
+msgstr "Laborante…"
+
+msgid "Writable clone"
+msgstr "Skribebla klono"
+
+msgid "Writable clone created"
+msgstr "Skribebla klono kreita"
+
+msgid "Write"
+msgstr "Skribi"
+
+msgid "Write and verify"
+msgstr "Skribi kaj kontroli"
+
+msgid "Write failed"
+msgstr "Skribado malsukcesis"
+
+msgid "Write image"
+msgstr "Skribi diskobildon"
+
+msgid "Write not verified. Check disk. "
+msgstr "Skribo nekontrolita. Kontrolu la diskon. "
+
+msgid "Write to partition…"
+msgstr "Skribi sur subdiskon…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Skribo nekontrolita. Konservu vian USB-sekurkopion."
+
+msgid "Writeback"
+msgstr "Reskribado"
+
+msgid "Write…"
+msgstr "Skribi…"
+
+msgid "Writing image"
+msgstr "Skribante diskobildon"
+
+msgid "Wrong UFS LUN"
+msgstr "Malĝusta LUN de UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Vi povus perdi datumojn aŭ malhelpi la starton de Linux."
+
+msgid "Your Fedora password is required."
+msgstr "Necesas via pasvorto por Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Via hejmujo estas kunhavata per MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Via hejmujo · Nurlegaj komandoj"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP kaj .sha256 ne kongruas. Akiru freŝan kopion."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM bezonas almenaŭ 1.5 GiB disponeblajn."
+
+msgid "ext4 error"
+msgstr "Eraro de ext4"
+
+msgid "raw"
+msgstr "kruda"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "restarigo · nur RAM · 5 minutoj"
+
+msgid "root · Writable"
+msgstr "root · Skribebla"
 
 msgid "‹  Back"
 msgstr "‹  Reen"

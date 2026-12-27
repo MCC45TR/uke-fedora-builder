@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: nb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Full sikkerhetskopi"
+
+msgid "   Incremental"
+msgstr "   Inkrementell sikkerhetskopi"
+
+msgid "   Path too long"
+msgstr "   Sti for lang"
+
 msgid "   ·   Connected"
 msgstr "   ·   Tilkoblet"
+
+msgid "   ·   First "
+msgstr "   ·   Første "
+
+msgid "   ·   Saved"
+msgstr "   ·   Lagret"
+
+msgid " GB free"
+msgstr " GB ledig"
+
+msgid " day"
+msgstr " dag"
+
+msgid " days"
+msgstr " dager"
+
+msgid " entries   ·   "
+msgstr " oppføringer   ·   "
+
+msgid " free"
+msgstr " ledig"
+
+msgid " items"
+msgstr " elementer"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Nettverk  ·   Velg et tilgangspunkt"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " valgt"
+
+msgid " · Active"
+msgstr " · Aktiv"
+
+msgid " · External disk"
+msgstr " · Ekstern disk"
+
+msgid " · Fast"
+msgstr " · Rask lading"
+
+msgid " · High"
+msgstr " · Høy"
+
+msgid " · Lowest battery"
+msgstr " · Laveste batterinivå"
+
+msgid " · No battery data"
+msgstr " · Ingen batteridata"
+
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Treg batterilading"
 
 msgid "+ Folder"
 msgstr "+ Mappe"
@@ -11,17 +80,98 @@ msgstr "+ Mappe"
 msgid "+ New folder"
 msgstr "+ Ny mappe"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Fjerner bare nedlastede RPM-pakker. Installerte programmer og personlige filer forblir intakte."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Minst 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB Minimumsreserve"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB justering · super opphold med Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 sjekker · Gå gjennom rapporten først"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Tilbake holder skallet kjører"
+
+msgid "32 days"
+msgstr "32 dager"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Arabisk Btrfs root Støtte for undervolum og øyeblikksbilde kreves."
+
+msgid "A modified super requires matching stock images."
+msgstr "En modifisert super krever matchende arkivbilder."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "En tidligere kjernelogg ble funnet. Eksporter pstore før omstart."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Et separat undervolum blir opprettet. Det kjørende systemet og oppstartsvalget forblir uendret."
+
+msgid "A single eligible USB drive is required."
+msgstr "En enkelt kvalifisert USB-stasjon kreves."
+
+msgid "A trusted system keyring is required."
+msgstr "Det kreves en nøkkelring for klarert system."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB tillater hjemmefiloverføringer og diagnostikk. Bekreft nøkkelen til en ny datamaskin separat. Frakobling avslutter økta."
+
+msgid "ADB keys"
+msgstr "ADB- nøkler"
+
 msgid "About"
 msgstr "Om"
+
+msgid "Accent"
+msgstr "Aksent"
 
 msgid "Actions"
 msgstr "Handlinger"
 
+msgid "Active slot "
+msgstr "Aktivt spor "
+
+msgid "Active slot  "
+msgstr "Aktivt spor  "
+
+msgid "Active · Manage"
+msgstr "Aktiv · Administrer"
+
 msgid "Add"
 msgstr "Legg til"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Legg til nøkkelen din først. Alle SSH- forbindelser vil lukkes og passordinnlogging vil stoppe. SSH forblir avslått hvis ingen nøkkel er tilgjengelig."
+
+msgid "Adjust capacity"
+msgstr "Juster kapasitet"
+
+msgid "Administrator authentication"
+msgstr "Administratorautentisering"
+
+msgid "Administrator session"
+msgstr "Administratorøkt"
+
 msgid "Advanced"
 msgstr "Avansert"
+
+msgid "Advanced profile required"
+msgstr "Avansert profil kreves"
+
+msgid "Advanced roles"
+msgstr "Avanserte roller"
+
+msgid "After · Android + Fedora"
+msgstr "Etter · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Justering"
@@ -29,11 +179,131 @@ msgstr "Justering"
 msgid "All"
 msgstr "Alle"
 
+msgid "All partitions"
+msgstr "Alle partisjoner"
+
+msgid "Allocate space to both systems."
+msgstr "Tilordne plass til begge systemene."
+
+msgid "Allow ADB access?"
+msgstr "Tillat ADB- tilgang?"
+
+msgid "Allow once"
+msgstr "Tillat én gang"
+
+msgid "Allow serial shell?"
+msgstr "Tillat serielt skall?"
+
+msgid "Allow this computer?"
+msgstr "Tillat denne datamaskinen?"
+
+msgid "Always allow"
+msgstr "Tillat alltid"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Omgivelseslys sensor utilgjengelig."
+
+msgid "An administrator password is required."
+msgstr "Et administratorpassord kreves."
+
+msgid "Analyze"
+msgstr "Analyser"
+
+msgid "Android and OTA"
+msgstr "Android og OTA"
+
+msgid "Android layout"
+msgstr "Android-oppsett"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Minst 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonym"
+
+msgid "Any"
+msgstr "Enhver"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Alle som har tilgang til stasjonen kan lese denne nye fila. Ingen partisjon vil bli skrevet."
+
+msgid "Applied until reboot"
+msgstr "Brukes til omstart"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Bruk automatiske e2fsck- rettelser. Ta sikkerhetskopi først. Fortsett?"
+
+msgid "Approval pending"
+msgstr "Venter på godkjenning"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Godkjenn en ny datamaskin på ADB-skjermen."
+
+msgid "April"
+msgstr "april"
+
+msgid "Archive"
+msgstr "Arkiv"
+
+msgid "Archive already exists."
+msgstr "Arkivet finnes fra før."
+
+msgid "Archive and vault"
+msgstr "Arkiv og hvelv"
+
+msgid "Archive operation"
+msgstr "Arkivoperasjon"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arkivoperasjonen mislyktes. Prøv igjen."
+
 msgid "Archives"
 msgstr "Arkiver"
 
+msgid "Assume full ZIP"
+msgstr "Anta full ZIP"
+
+msgid "At least 12 characters"
+msgstr "Minst 12 tegn"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Minst 12 tegn · Bare klarert Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Minst 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Minst 50 GiB · Bare plass"
+
+msgid "At least 64 GiB"
+msgstr "Minst 64 GiB"
+
+msgid "August"
+msgstr "august"
+
+msgid "Authenticate at startup"
+msgstr "Autentiser ved oppstart"
+
+msgid "Authenticate for repair"
+msgstr "Autentiser for reparasjon"
+
 msgid "Authentication"
 msgstr "Autentisering"
+
+msgid "Authentication failed"
+msgstr "Autentisering mislyktes"
+
+msgid "Auto"
+msgstr "Bilen"
+
+msgid "Auto-rotate"
+msgstr "Automatisk rotering"
+
+msgid "Automatic brightness"
+msgstr "Automatisk lysstyrke"
+
+msgid "Automatic diagnosis"
+msgstr "Automatisk diagnose"
 
 msgid "Available"
 msgstr "Tilgjengelig"
@@ -41,17 +311,68 @@ msgstr "Tilgjengelig"
 msgid "Back"
 msgstr "Tilbake"
 
+msgid "Back to partitions"
+msgstr "Tilbake til partisjoner"
+
+msgid "Back to split"
+msgstr "Tilbake til split"
+
+msgid "Back up over SSH"
+msgstr "Sikkerhetskopier over SSH"
+
 msgid "Backup"
 msgstr "Sikkerhetskopi"
+
+msgid "Backup acknowledgment"
+msgstr "Kvittering for sikkerhetskopiering"
+
+msgid "Backup mismatch"
+msgstr "Sikkerhetskopieringsfeil"
+
+msgid "Backup passphrase"
+msgstr "Passord for sikkerhetskopiering"
+
+msgid "Backup tools"
+msgstr "Verktøy for sikkerhetskopiering"
+
+msgid "Backup verified · Review install"
+msgstr "Sikkerhetskopiering bekreftet · Gjennomgå installasjon"
+
+msgid "Backups"
+msgstr "Sikkerhetskopier"
+
+msgid "Bad"
+msgstr "Dårlig"
+
+msgid "Bad image digest"
+msgstr "Feil bildekontrollsum"
+
+msgid "Bad sparse header"
+msgstr "Ugyldig sparse bildehode"
 
 msgid "Battery"
 msgstr "Batteri"
 
+msgid "Battery and temperature"
+msgstr "Batteri og temperatur"
+
 msgid "Battery health"
 msgstr "Batterihelse"
 
+msgid "Battery temperature"
+msgstr "Batteritemperatur"
+
 msgid "Battery, thermals and storage"
 msgstr "Batteri, temperatur og lagring"
+
+msgid "Before and after"
+msgstr "Før og etter"
+
+msgid "Before · "
+msgstr "Før · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Bare tom USB. Kan ikke angres. Ikke koble fra."
 
 msgid "Blocked"
 msgstr "Blokkert"
@@ -62,23 +383,284 @@ msgstr "Oppstart"
 msgid "Boot and error logs"
 msgstr "Oppstarts- og feillogger"
 
+msgid "Boot and slots"
+msgstr "Boot og spor"
+
+msgid "Boot chain"
+msgstr "Oppstartskjede"
+
+msgid "Boot events"
+msgstr "Oppstartshendelser"
+
+msgid "Boot logs"
+msgstr "Oppstartslogger"
+
+msgid "Boot rescue"
+msgstr "Båtredning"
+
+msgid "Boot rescue?"
+msgstr "Båtredning?"
+
+msgid "Boot slot A?"
+msgstr "Oppstartsspor A?"
+
+msgid "Boot slot B?"
+msgstr "Oppstartsspor B?"
+
+msgid "Boot slots"
+msgstr "Oppstartsspor"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Oppstartstilstand · 4 MiB kreves"
+
+msgid "Boot system A"
+msgstr "Oppstartssystem A"
+
+msgid "Boot system B"
+msgstr "Oppstartssystem B"
+
+msgid "Boot timeout"
+msgstr "Oppstartstidsavbrudd"
+
 msgid "Brightness"
 msgstr "Lysstyrke"
+
+msgid "Brightness control unavailable."
+msgstr "Lysstyrkekontroll utilgjengelig."
+
+msgid "Browse archives"
+msgstr "Bla gjennom arkiver"
 
 msgid "Browse files"
 msgstr "Bla gjennom filer"
 
+msgid "Browse members"
+msgstr "Bla gjennom medlemmer"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Velg for å klone"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs øyeblikksbilder"
+
+msgid "Busy or duplicate target"
+msgstr "Målet er opptatt eller duplisert"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   skrivebeskyttet"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · root · skrivbar"
+
+msgid "CHROOT options"
+msgstr "CHROOT- valg"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Skrivbar"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF- gjenoppretting"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Reparasjonssystem"
+
+msgid "CPU auto"
+msgstr "CPU- auto"
+
+msgid "CPU saver"
+msgstr "CPU- sparer"
+
+msgid "Cache"
+msgstr "Mellomlager"
+
+msgid "Calibration required"
+msgstr "Kalibrering kreves"
+
 msgid "Cancel"
 msgstr "Avbryt"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Kan ikke finne eller montere Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Kan ikke inspisere filer."
+
+msgid "Cannot open file session."
+msgstr "Kan ikke åpne filøkt."
+
+msgid "Cannot open provisioning input"
+msgstr "Kan ikke åpne klargjøringsinndata"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Kan ikke lese arkivet. Koblinger, spesielle filer og usikre baner avvises. Grense for 10,000 oppføringer og 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Kan ikke lese nøkler"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Kan ikke bruke dette arkivet. Sjekk utgiverens signatur."
 
 msgid "Capacity"
 msgstr "Kapasitet"
 
+msgid "Capacity unknown"
+msgstr "Kapasitet ukjent"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Sjekk innlogging, batteri og USB-tilkobling."
+
+msgid "Change GPT"
+msgstr "Endre GPT"
+
+msgid "Changed"
+msgstr "Endret"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Endringer lagres på disk. En feil kommando kan hindre Fedora i å starte. Skriv exit for å avslutte."
+
+msgid "Charging"
+msgstr "Lading av batteri"
+
+msgid "Check"
+msgstr "Sjekk"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Sjekk Fedora-verktøy og tillatelser."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Sjekk USB, ZIP-størrelse og ledig RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Sjekk Wi-Fi og SSH-nøkkelen din."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Bekreft Wi-Fi, den SSH destinasjon, known_hosts og id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Sjekk og reparer ext4"
+
+msgid "Check available memory and session."
+msgstr "Sjekk tilgjengelig minne og økt."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Sjekk batteritilstand, lading (minst 40%), Fedora- plass (8 GiB) og arkivgrenser. La 2 GiB være ledig på målet."
+
+msgid "Check battery, packages and storage."
+msgstr "Sjekk batteri, pakker og lagring."
+
+msgid "Check charge and free space."
+msgstr "Sjekk ladning og ledig plass."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontroll mislyktes. GPT uendret."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrollen mislyktes. Kontroller volumet og batteriet."
+
+msgid "Check kernel"
+msgstr "Sjekk kjerne"
+
+msgid "Check password length"
+msgstr "Sjekk passordlengde"
+
+msgid "Check space and battery."
+msgstr "Sjekk plass og batteri."
+
+msgid "Check system"
+msgstr "Sjekk systemet"
+
+msgid "Check system health"
+msgstr "Sjekk systemtilstanden"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Sjekk USB-kjeden, passord, mellomrom og målnavn. Eksisterende filer blir aldri overskrevet."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kontroller datakabelen og USB-porten på datamaskinen. Prøv å koble til på nytt."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Sjekk ext4 USB- stasjonen og passordet. Bare støttede, inaktive partisjoner kan leses. Eksisterende filer blir bevart."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Sjekk den fullstendige sikkerhetskopien og alle koblinger på samme destinasjon. Start en ny fullstendig sikkerhetskopling om nødvendig."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Sjekk pakkedatabasen, oppdater Fedora eller installer kjernepakkene på nytt. Oppdater for å se den siste DNF-loggen."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Sjekk forrige oppstartslogg for tidsavbrudd. Koble fra USB-enheter og prøv igjen."
+
+msgid "Check your input."
+msgstr "Sjekk inndataene dine."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontroller, oppgrader eller reparer"
+
+msgid "Checking SSH…"
+msgstr "Sjekker SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Sjekker ZIP- sammendrag…"
+
+msgid "Checking signature and contents…"
+msgstr "Kontrollere signatur og innhold…"
+
+msgid "Checking system…"
+msgstr "Sjekker systemet…"
+
+msgid "Choose a home file to restore"
+msgstr "Velg en hjemmefil å gjenopprette"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Velg et nytt navn i en eksisterende mappe."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Velg en partisjon ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Ren installasjon sletter alle brukerdata. Skriver super, userdata og aktiv dtbo og boot. Kontroller sikkerhetskopiene dine og ekstern gjenopprettingssti."
+
+msgid "Clean packages"
+msgstr "Rense pakker"
+
+msgid "Cleanup"
+msgstr "Opprydding"
+
+msgid "Cleanup plan"
+msgstr "Oppryddingsplan"
+
+msgid "Clear"
+msgstr "Tøm"
+
 msgid "Clear history"
 msgstr "Tøm historikken"
 
+msgid "Clear package cache"
+msgstr "Tøm pakkebuffer"
+
+msgid "Clear sideload files"
+msgstr "Tøm sidelastede filer"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Klokken er ikke tilgjengelig. Synkroniser tid i Fedora."
+
 msgid "Close"
 msgstr "Lukk"
+
+msgid "Close connections first"
+msgstr "Lukk tilkoblinger først"
+
+msgid "Close terminal"
+msgstr "Lukk terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Lukk overføringer og bruk en lokal administratorøkt."
+
+msgid "Close transfers first."
+msgstr "Lukk overføringer først."
+
+msgid "Cold"
+msgstr "Kaldtweather condition"
 
 msgid "Columns"
 msgstr "Kolonner"
@@ -86,11 +668,62 @@ msgstr "Kolonner"
 msgid "Compare"
 msgstr "Sammenligne"
 
+msgid "Compare home files in two archives"
+msgstr "Sammenlign hjemmefiler i to arkiver"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Sammenlign ADB-nøkkelen · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Sammenligne PC-fingeravtrykket"
+
+msgid "Completed"
+msgstr "Fullført"
+
 msgid "Confirm"
 msgstr "Bekreft"
 
+msgid "Confirm action"
+msgstr "Bekreft handling"
+
+msgid "Confirm on device"
+msgstr "Bekreft på enhet"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Bekreft på den innebygde berøringsskjermen."
+
+msgid "Confirm operation"
+msgstr "Bekreft operasjon"
+
+msgid "Confirmation mismatch"
+msgstr "Bekreftelsesfeil"
+
+msgid "Confirmed"
+msgstr "Bekreftet"
+
 msgid "Connect"
 msgstr "Koble til"
+
+msgid "Connect a USB data cable"
+msgstr "Koble til en USB-datakabel"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Koble til en USB-datakabel for MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Koble en USB-datakabel til en PC."
+
+msgid "Connect from PC"
+msgstr "Koble til fra PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Koble til en ext4 USB- stasjon med ledig plass. Dette endrer bare partisjonstabellen. Filer blir ikke flyttet og ingen OS blir installert. Data kan gå tapt."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Koble til Wi-Fi først."
+
+msgid "Connect with password"
+msgstr "Koble til med passord"
 
 msgid "Connected"
 msgstr "Tilkoblet"
@@ -101,8 +734,14 @@ msgstr "Kobler til"
 msgid "Connecting…"
 msgstr "Kobler til…"
 
+msgid "Connection details"
+msgstr "Tilkoblingsdetaljer"
+
 msgid "Connection failed"
 msgstr "Feil ved tilkobling"
+
+msgid "Connection failed. Check the password."
+msgstr "Tilkobling mislyktes. Sjekk passordet."
 
 msgid "Connections"
 msgstr "Tilkoblinger"
@@ -110,17 +749,53 @@ msgstr "Tilkoblinger"
 msgid "Continue"
 msgstr "Fortsett"
 
+msgid "Continue to Fedora"
+msgstr "Fortsett til Fedora"
+
+msgid "Cool"
+msgstr "Kult"
+
+msgid "Copied and verified"
+msgstr "Kopiert og verifisert"
+
 msgid "Copy"
 msgstr "Kopier"
+
+msgid "Copy and verify"
+msgstr "Kopier og bekreft"
+
+msgid "Copy files to USB"
+msgstr "Kopier filer til USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopier først når du flytter over disker."
 
 msgid "Copy here"
 msgstr "Kopier hit"
 
+msgid "Copy queue"
+msgstr "Kopier kø"
+
+msgid "Copy to"
+msgstr "Kopier til"
+
 msgid "Copying"
 msgstr "Kopierer"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Kunne ikke bruke CPU- modus på alle klynger."
+
+msgid "Could not save. Remove a key."
+msgstr "Kunne ikke lagre. Fjern en nøkkel."
+
 msgid "Create"
 msgstr "Opprett"
+
+msgid "Create ZIP"
+msgstr "Lag ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Opprette et øyeblikksbilde eller en skrivbar kopi"
 
 msgid "Create folder"
 msgstr "Opprett mappe"
@@ -128,20 +803,116 @@ msgstr "Opprett mappe"
 msgid "Create…"
 msgstr "Lag ny…"
 
+msgid "Critical"
+msgstr "Kritisk"
+
+msgid "Current administrator session"
+msgstr "Gjeldende administratorøkt"
+
+msgid "Current boot"
+msgstr "Gjeldende oppstart"
+
+msgid "Current layout"
+msgstr "Gjeldende oppsett"
+
+msgid "Current layout and new plan"
+msgstr "Nåværende layout og ny plan"
+
+msgid "Custom names and order"
+msgstr "Egendefinerte navn og rekkefølge"
+
 msgid "Cut"
 msgstr "Klipp ut"
+
+msgid "DEFLATE init"
+msgstr "Kan ikke starte DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF- mellomlager"
+
+msgid "DNF check"
+msgstr "DNF- sjekk"
+
+msgid "DNF completed."
+msgstr "DNF fullført."
+
+msgid "DNF job running…"
+msgstr "DNF- jobb kjører…"
+
+msgid "DNF packages"
+msgstr "DNF- pakker"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF installerer bash, coreutils, RPM og dnf5 på nytt. Hold strømmen på til jobben er fullført."
+
+msgid "DNF reported an error."
+msgstr "DNF rapporterte en feil."
+
+msgid "DNF update"
+msgstr "DNF- oppdatering"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF oppdaterer Fedora- brukerområdet. Kjerne, gjenoppretting og oppstartspakker er ekskludert. Hold strømmen på til jobben er fullført."
 
 msgid "Dark"
 msgstr "Mørkt"
 
+msgid "Data allocation"
+msgstr "Dataallokering"
+
+msgid "Data loss consent"
+msgstr "Samtykke til datatap"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Data kan gå tapt. Skriv nøyaktig for å bekrefte."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Data på den valgte partisjonen kan gå tapt. Sjekk sikkerhetskopien og partisjonsnummeret. Skriving kan ikke avbrytes."
+
+msgid "Data partitions"
+msgstr "Datapartisjoner"
+
+msgid "Data · "
+msgstr "Dato: · "
+
+msgid "Date ↓"
+msgstr "Dato ↓"
+
+msgid "Dead"
+msgstr "Død"
+
+msgid "December"
+msgstr "desember"
+
+msgid "Decrypt"
+msgstr "Dekrypter"
+
+msgid "Decrypt file"
+msgstr "Dekrypter fil"
+
 msgid "Delete"
 msgstr "Slett"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Slette kontoer, personlige data og lagt til apper?"
 
 msgid "Delete files"
 msgstr "Slett filer"
 
+msgid "Delete staged files?"
+msgstr "Slett lagrede filer?"
+
+msgid "Delete…"
+msgstr "Slett…"
+
 msgid "Deny"
 msgstr "Avvis"
+
+msgid "Dependencies"
+msgstr "Avhengigheter"
+
+msgid "Dependencies and core files"
+msgstr "Avhengigheter og kjernefiler"
 
 msgid "Desktop"
 msgstr "Skrivebord"
@@ -149,20 +920,41 @@ msgstr "Skrivebord"
 msgid "Details"
 msgstr "Detaljer"
 
+msgid "Detected"
+msgstr "Oppdaget"
+
 msgid "Device"
 msgstr "Enhet"
+
+msgid "Device mode"
+msgstr "Enhetsmodus"
 
 msgid "Device status"
 msgstr "Enhetsstatus"
 
+msgid "Device, versions and installation"
+msgstr "Enhet, versjoner og installasjon"
+
 msgid "Devices"
 msgstr "Enheter"
+
+msgid "Diagnose"
+msgstr "Diagnostikk"
 
 msgid "Diagnostics"
 msgstr "Diagnostikk"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostikk og RPM-integritet"
+
 msgid "Disabled"
 msgstr "Slått av"
+
+msgid "Discard RAM copy"
+msgstr "Forkast RAM- kopi"
+
+msgid "Discharging"
+msgstr "Utlader"
 
 msgid "Disconnect"
 msgstr "Koble fra"
@@ -170,8 +962,38 @@ msgstr "Koble fra"
 msgid "Disconnected"
 msgstr "Frakoblet"
 
+msgid "Disk"
+msgstr "Diskettstasjon"
+
+msgid "Disk & network"
+msgstr "Disk & nettverk"
+
+msgid "Disk check"
+msgstr "Disksjekk"
+
+msgid "Disk passphrase"
+msgstr "Diskpassord"
+
+msgid "Disk report"
+msgstr "Diskrapport"
+
+msgid "Disk response unavailable"
+msgstr "Disksvar ikke tilgjengelig"
+
+msgid "Disk usage"
+msgstr "Diskbruk"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Nettverk · Ekskluderer loopback"
+
 msgid "Display"
 msgstr "Skjerm"
+
+msgid "Display and CPU"
+msgstr "Skjerm og CPU"
+
+msgid "Display and appearance"
+msgstr "Skjerm og utseende"
 
 msgid "Display, security and input"
 msgstr "Skjerm, sikkerhet og inndata"
@@ -182,17 +1004,134 @@ msgstr "Fullført"
 msgid "Download"
 msgstr "Last ned"
 
+msgid "Download system archive"
+msgstr "Last ned systemarkiv"
+
+msgid "Downloading"
+msgstr "Laster ned"
+
+msgid "Downloading system…"
+msgstr "Nedlastingssystem…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Nedlastinger og ADB sideload"
+
+msgid "Dual"
+msgstr "Dobbelt"
+
+msgid "Duplicate files"
+msgstr "Duplikatfiler"
+
+msgid "Each account has its own trusted computers."
+msgstr "Hver konto har sine egne klarerte datamaskiner."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Hver systemkopi samsvarer med oppstartssporet."
+
 msgid "Edit"
 msgstr "Rediger"
+
+msgid "Empty folder"
+msgstr "Tom mappe"
+
+msgid "Enable 5 min"
+msgstr "Slå på 5 min"
 
 msgid "Enabled"
 msgstr "Slått på"
 
+msgid "Encrypt"
+msgstr "Krypter"
+
+msgid "Encrypt and back up"
+msgstr "Krypter og sikkerhetskopier"
+
+msgid "Encrypt file"
+msgstr "Krypter fil"
+
+msgid "Encrypted USB backup"
+msgstr "Kryptert USB sikkerhetskopiering"
+
+msgid "Encrypted partition backups"
+msgstr "Krypterte partisjonssikkerhetskopier"
+
+msgid "Encrypted remote backup"
+msgstr "Kryptert ekstern sikkerhetskopi"
+
 msgid "Encryption"
 msgstr "Kryptering"
 
+msgid "Enter"
+msgstr "EnterQShortcut"
+
+msgid "Enter the backup passphrase."
+msgstr "Skriv inn passordet for sikkerhetskopiering."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Skriv inn originalen userdata kapasitet til å forhåndsvise."
+
+msgid "Erase"
+msgstr "Slett data"
+
+msgid "Erase all data and install"
+msgstr "Slett alle data og installer"
+
+msgid "Erase and install"
+msgstr "Slett og installer"
+
+msgid "Error "
+msgstr "Feil "
+
+msgid "Error help"
+msgstr "Feil hjelp"
+
 msgid "Errors"
 msgstr "Feil"
+
+msgid "Errors corrected."
+msgstr "Feil rettet."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Feil oppdaget. Sikkerhetskopier før du prøver automatisk reparasjon."
+
+msgid "Estimate"
+msgstr "Estimer"
+
+msgid "Estimate includes excluded files."
+msgstr "Estimatet inkluderer ekskluderte filer."
+
+msgid "Estimate unavailable"
+msgstr "Estimatet er ikke tilgjengelig"
+
+msgid "Estimated full in · "
+msgstr "Beregnet full i · "
+
+msgid "Estimated wear · A"
+msgstr "Beregnet slitasje · A"
+
+msgid "Estimated wear · B"
+msgstr "Beregnet slitasje · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ekskluderer oppstart, fastvare, kjente nøkler og caches."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ekskluderer ekstrautstyr · 0 – 100%"
+
+msgid "Execute"
+msgstr "Kjør"
+
+msgid "Existing dual boot"
+msgstr "Eksisterende dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Eksisterende filer beholdes."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Eksisterende partisjoner kan ikke telles to ganger."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Forventet uke Fedora manifest.json, SHA256SUMS, boot.img og linux.img eller userdata.img."
 
 msgid "Expired"
 msgstr "Utløpt"
@@ -200,26 +1139,173 @@ msgstr "Utløpt"
 msgid "Export"
 msgstr "Eksporter"
 
+msgid "Export as a file on USB"
+msgstr "Eksporter som fil på USB"
+
+msgid "Export image"
+msgstr "Eksporter bilde"
+
+msgid "Export to USB"
+msgstr "Eksporter til USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksporter ukryptert bilde til USB"
+
+msgid "External volume"
+msgstr "Eksternt volum"
+
 msgid "Extract"
 msgstr "Pakk ut"
+
+msgid "Extract to folder"
+msgstr "Pakk ut til mappe"
+
+msgid "Extraction folder"
+msgstr "Utpakningsmappe"
+
+msgid "Extras"
+msgstr "Ekstra"
+
+msgid "Failed service start"
+msgstr "Klarte ikke å starte tjenesten"
+
+msgid "Failed services"
+msgstr "Mislykkede tjenester"
+
+msgid "Failed. Check your entries."
+msgstr "Sjekk oppføringene dine."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot- par forberedt"
+
+msgid "February"
+msgstr "februar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · Skrivbar CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-filer og denne kontoens hjem. Ekskluderer oppstart, fastvare, kjente nøkler og mellomlager. Personlige filer kan inneholde sensitive data."
+
+msgid "Fedora in "
+msgstr "Fedora i "
+
+msgid "Fedora only"
+msgstr "Bare Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora-pakker"
+
+msgid "Fedora repair center"
+msgstr "Fedora reparasjonssenter"
+
+msgid "Fedora root"
+msgstr "Fedora rot"
+
+msgid "Fedora root verified"
+msgstr "Fedora root bekreftet"
+
+msgid "Fedora share"
+msgstr "Fedora-ressurs"
+
+msgid "Fedora share (%)"
+msgstr "Fedora- andel (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora bruker all plass som er igjen etter ekstrautstyr."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Minst 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Les og skriv"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disk og terminal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Henter GitHub- utgivelser…"
+
+msgid "Fetching releases…"
+msgstr "Henter utgivelser…"
+
+msgid "File changed. Select it again."
+msgstr "Fila er endret. Velg den igjen."
+
+msgid "File copy"
+msgstr "Filkopiering"
+
+msgid "File could not be saved"
+msgstr "Fila kunne ikke lagres"
+
+msgid "File details"
+msgstr "Fildetaljer"
+
+msgid "File integrity"
+msgstr "Filintegritet"
+
 msgid "File name"
 msgstr "Filnavn"
+
+msgid "File operation in progress."
+msgstr "Filoperasjon pågår."
+
+msgid "File restored"
+msgstr "Fil gjenopprettet"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Filtjenesten stoppet. Nettverket er fortsatt aktivt."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Fildeling og terminal krever et administratorpassord."
 
 msgid "File system"
 msgstr "Filsystem"
 
+msgid "File systems"
+msgstr "Filsystemer"
+
+msgid "File transfer · Back to SSH"
+msgstr "Filoverføring · Tilbake til SSH"
+
 msgid "Files"
 msgstr "Filer"
+
+msgid "Files and shell"
+msgstr "Filer og skall"
+
+msgid "Files extracted"
+msgstr "Filer pakket ut"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Filene vil gå inn i en ny Uke-… Mappe i hjemmet ditt. Eksisterende filer beholdes."
 
 msgid "Filesystem"
 msgstr "Filsystem"
 
+msgid "Filesystem check"
+msgstr "Filsystemkontroll"
+
+msgid "Filesystem clean."
+msgstr "Filsystemet er rent."
+
 msgid "Filters"
 msgstr "Filtre"
+
+msgid "First install"
+msgstr "Første installasjon"
+
+msgid "First only"
+msgstr "Bare første"
+
+msgid "Flashlight"
+msgstr "Lommelykt"
+
+msgid "Flashlight unavailable."
+msgstr "Lommelykt ikke tilgjengelig."
+
+msgid "Flashlight · 60 s"
+msgstr "Lommelykt · 60 sek"
 
 msgid "Folder"
 msgstr "Mappe"
@@ -227,14 +1313,101 @@ msgstr "Mappe"
 msgid "Folders and permissions"
 msgstr "Mapper og tillatelser"
 
+msgid "For USB, enter Backup from Home."
+msgstr "For USB skriver du inn Sikkerhetskopiering fra hjemmet."
+
 msgid "Forget"
 msgstr "Glem"
+
+msgid "Forget saved network?"
+msgstr "Glem lagret nettverk?"
+
+msgid "Forget this computer"
+msgstr "Glem denne datamaskinen"
+
+msgid "Format status unavailable"
+msgstr "Formatstatus ikke tilgjengelig"
+
+msgid "Format unverified"
+msgstr "Formatet er ikke bekreftet"
+
+msgid "Formatting ext4"
+msgstr "Formaterer ext4"
+
+msgid "Free space and cache"
+msgstr "Ledig plass og cache"
+
+msgid "Friday"
+msgstr "fredag"
+
+msgid "Full"
+msgstr "Fulladet"
+
+msgid "Full + reserve"
+msgstr "Full sikkerhetskopi + reserve"
+
+msgid "Full backup"
+msgstr "Full sikkerhetskopi"
+
+msgid "Full file backup"
+msgstr "Full fil sikkerhetskopiering"
+
+msgid "Full or incremental"
+msgstr "Full eller inkrementell"
+
+msgid "Full stall"
+msgstr "Fullt minne stall"
+
+msgid "GPT and rollback"
+msgstr "GPT og tilbakestilling"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT- endring · Risiko for tap av data"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT-endringer kan slette data. Filsystemer flyttes ikke."
+
+msgid "GPT digest failed"
+msgstr "GPT-sammendrag mislyktes"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT gjenoppretter ikke filer. En personlig sikkerhetskopi er nødvendig."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrollsummen for GPT-hodet er forskjellig"
+
+msgid "GPT map and USB edits"
+msgstr "GPT-kart og USB-redigeringer"
+
+msgid "GPT name"
+msgstr "GPT- navn"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT-kildelesing var ufullstendig"
+
+msgid "GPT tools"
+msgstr "GPT-verktøy"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT bekreftet. Installer systembilder før oppstart."
 
 msgid "Gateway"
 msgstr "Portner"
 
+msgid "Generations"
+msgstr "Generasjoner"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub-tilgang eller verifisering mislyktes."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, lokal ZIP og USB"
+
 msgid "Go back"
 msgstr "Gå tilbake"
+
+msgid "Go to path · home / usb"
+msgstr "Gå til sti · hjem / USB"
 
 msgid "Good"
 msgstr "god"
@@ -248,14 +1421,29 @@ msgstr "Rutenett"
 msgid "Group"
 msgstr "Gruppe"
 
+msgid "Grow…"
+msgstr "Vokse…"
+
 msgid "Help"
 msgstr "Hjelp"
 
 msgid "Hidden"
 msgstr "skjult"
 
+msgid "Hidden SSID"
+msgstr "Skjult SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Skjult Wi-Fi"
+
 msgid "Hide"
 msgstr "Skjul"
+
+msgid "Hide hidden files"
+msgstr "Skjul skjulte filer"
+
+msgid "Hide keyboard"
+msgstr "Skjul tastatur"
 
 msgid "History"
 msgstr "Historikk"
@@ -263,50 +1451,389 @@ msgstr "Historikk"
 msgid "Home"
 msgstr "Hjem"
 
+msgid "Home files"
+msgstr "Hjemmefiler"
+
+msgid "Home files differing between the selected archives"
+msgstr "Hjemmefiler som er forskjellige mellom de valgte arkivene"
+
 msgid "Home folder"
 msgstr "Hjemmemappe"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Hjemmemappe · Enkel fil · Maksimalt 1 GiB"
+
+msgid "Hot"
+msgstr "Varm"
+
+msgid "I understand. Continue"
+msgstr "Jeg forstår. Fortsett"
+
+msgid "I verified my backup and recovery path"
+msgstr "Jeg har bekreftet sikkerhetskopierings- og gjenopprettingsbanen min"
+
+msgid "I/O error"
+msgstr "I/ U- feil"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatorer skjult."
 
 msgid "Idle"
 msgstr "Ikke i bruk"
 
+msgid "Image"
+msgstr "Diskbilde"
+
+msgid "Image exported to USB"
+msgstr "Bilde eksportert til USB"
+
+msgid "Image overflow"
+msgstr "Bildet overstiger kapasiteten"
+
+msgid "Image verified"
+msgstr "Bilde verifisert"
+
+msgid "Image · Read only"
+msgstr "Bilde · Skrivebeskyttet"
+
+msgid "Incremental"
+msgstr "Inkrementell sikkerhetskopi"
+
+msgid "Incremental backup"
+msgstr "Inkrementell sikkerhetskopi"
+
 msgid "Information"
 msgstr "Informasjon"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Inndata"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Inspiser eller reparer i skrivbar chroot"
+
+msgid "Install age"
+msgstr "Installasjons alder"
+
+msgid "Install stopped · "
+msgstr "Installasjon stoppet · "
+
+msgid "Installation"
+msgstr "Installasjon"
 
 msgid "Installation and partitioning"
 msgstr "Installasjon og partisjonering"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Installasjonen ble blokkert. Sjekk økt og disk."
+
 msgid "Installed"
 msgstr "Installert"
+
+msgid "Installed · Four partitions verified"
+msgstr "Installert · Fire partisjoner bekreftet"
+
+msgid "Insufficient free space."
+msgstr "Ikke nok ledig plass."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ikke nok plass. Sjekk kapasitet og valgfrie partisjoner."
+
+msgid "Interface language"
+msgstr "Språk for grensesnitt"
+
+msgid "Interface scale"
+msgstr "Grensesnittskala"
+
+msgid "Internal layout"
+msgstr "Internt oppsett"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Avbrutte nedlastinger gjenopptas automatisk"
+
+msgid "Invalid compressed data"
+msgstr "Ugyldige komprimerte data"
+
+msgid "Invalid extent"
+msgstr "Ugyldig diskområde"
+
+msgid "Invalid name"
+msgstr "Ugyldig navn"
+
+msgid "Invalid optional size."
+msgstr "Ugyldig valgfri størrelse."
+
+msgid "Invalid partition"
+msgstr "Ugyldig partisjon"
+
+msgid "Invalid signature"
+msgstr "Ugyldig signatur"
+
+msgid "Invalid value. Check the size."
+msgstr "Ugyldig verdi. Sjekk størrelsen."
+
+msgid "Irreversible · Active slot"
+msgstr "Ugjenkallelig · Aktivt spor"
+
+msgid "January"
+msgstr "januar"
+
+msgid "Join Wi-Fi"
+msgstr "Bli med i Wi-Fi"
+
+msgid "July"
+msgstr "juli"
+
+msgid "June"
+msgstr "juni"
+
+msgid "KDE and GNOME"
+msgstr "KDE og GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Behold filer eller start på nytt"
+
+msgid "Keep my personal files"
+msgstr "Behold mine personlige filer"
+
+msgid "Keep power and USB connected."
+msgstr "Hold strøm og USB tilkoblet."
+
+msgid "Keep power and storage connected."
+msgstr "Hold strøm og lagring tilkoblet."
+
+msgid "Keep power on until completion."
+msgstr "Hold strømmen på til ferdigstillelse."
+
+msgid "Keep power on until the job completes."
+msgstr "Hold strømmen på til jobben er fullført."
+
+msgid "Keep the system"
+msgstr "Behold systemet"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Hold nettbrettet slått på til operasjonen er fullført."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Behold passfrasen din. Den kan ikke gjenopprettes."
 
 msgid "Kernel"
 msgstr "Kjerne"
 
+msgid "Kernel and channel"
+msgstr "Kjerne og kanal"
+
+msgid "Kernel oops"
+msgstr "Kjerneopp"
+
+msgid "Kernel panic"
+msgstr "Kjernepanikk"
+
+msgid "Kernel recovery"
+msgstr "Kjernegjenoppretting"
+
+msgid "Kernel · "
+msgstr "Kjerne · "
+
+msgid "Key exists. Use session only."
+msgstr "Nøkkelen finnes. Bruk bare økta."
+
+msgid "Key installation failed."
+msgstr "Nøkkelinstallasjon mislyktes."
+
 msgid "Keyboard"
 msgstr "Tastatur"
+
+msgid "Keyboard layout"
+msgstr "Tastaturoppsett"
+
+msgid "Keyboard layout and devices"
+msgstr "Tastaturoppsett og enheter"
+
+msgid "Keys only"
+msgstr "Bare taster"
+
+msgid "Keys only · 15 min"
+msgstr "Kun nøkler · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Skrivebeskyttet"
 
 msgid "Language"
 msgstr "Språk"
 
+msgid "Language and input"
+msgstr "Språk og inndata"
+
 msgid "Language name"
 msgstr "Norsk (bokmål)"
+
+msgid "Last byte"
+msgstr "Siste byte"
+
+msgid "Latest known local package"
+msgstr "Siste kjente lokale pakke"
+
+msgid "Layout"
+msgstr "Oppsett"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Oppsettsendringer påvirker hele dataområdet."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "La minst 64 GiB for Android."
+
+msgid "Leaving cancels the download."
+msgstr "Hvis du avslutter, avbrytes nedlastingen."
 
 msgid "Light"
 msgstr "Lyst"
 
+msgid "Lines examined · "
+msgstr "Linjer undersøkt · "
+
+msgid "Linux space"
+msgstr "Linux-rom"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly oppsummering"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Uten ekstrautstyr bruker lager userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Selvvalgt"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Ingen velger"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Ekstra partisjoner"
+
 msgid "List"
 msgstr "Liste"
+
+msgid "List truncated"
+msgstr "Liste avkortet"
+
+msgid "Local "
+msgstr "Lokal "
+
+msgid "Local ZIP"
+msgstr "Lokal ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Lokalt nettverk · OpenSSH"
 
 msgid "Lock"
 msgstr "Lås"
 
+msgid "Lock and monitor"
+msgstr "Lås og overvåk"
+
+msgid "Lock and session"
+msgstr "Lås og økt"
+
+msgid "Lock private screens"
+msgstr "Lås private skjermer"
+
+msgid "Lock rotation"
+msgstr "Lås rotasjon"
+
+msgid "Lock when idle at home"
+msgstr "Lås når du er inaktiv hjemme"
+
+msgid "Locking cancels the paused queue."
+msgstr "Låsing avbryter køen som er satt på pause."
+
+msgid "Locking ends authorization."
+msgstr "Låsing avslutter autorisasjonen."
+
+msgid "Logs"
+msgstr "Logger"
+
+msgid "Looking for archives…"
+msgstr "Leter etter arkiver…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Personlige filer"
+
+msgid "MTP + serial shell"
+msgstr "MTP + serielt skall"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Les og skriv"
+
+msgid "MTP · Read only"
+msgstr "MTP · Bare lesbar"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Lager en lokal kopi av root undervolum på samme stasjon. Nestede undervolumer er ekskludert."
+
+msgid "Manage keys"
+msgstr "Behandle nøkler"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Manual capacity"
+msgstr "Manuell kapasitet"
+
+msgid "March"
+msgstr "mars"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Measured power"
+msgstr "Målt effekt"
+
 msgid "Memory"
 msgstr "Minne"
+
+msgid "Memory in use"
+msgstr "Minne i bruk"
+
+msgid "Memory pressure · 10 s"
+msgstr "Minnetrykk · 10 s"
+
+msgid "Memory settings"
+msgstr "Minneinnstillinger"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Overføring av krypterte Android-data er ubekreftet."
+
+msgid "Minimums"
+msgstr "Minimum"
+
+msgid "Missing SSH public key."
+msgstr "Mangler SSH offentlig nøkkel."
+
+msgid "Missing UFS partition"
+msgstr "Mangler UFS-partisjon"
+
+msgid "Missing signature"
+msgstr "Manglende signatur"
 
 msgid "Mode"
 msgstr "Modus"
 
+msgid "Monday"
+msgstr "mandag"
+
+msgid "More actions  ›"
+msgstr "Flere handlinger ›"
+
 msgid "Mount"
 msgstr "Monter"
+
+msgid "Mount failure"
+msgstr "Monteringsfeil"
+
+msgid "Mount read-only"
+msgstr "Monter skrivebeskyttet"
 
 msgid "Mouse"
 msgstr "Mus"
@@ -314,29 +1841,188 @@ msgstr "Mus"
 msgid "Move"
 msgstr "Flytt"
 
+msgid "Move to"
+msgstr "Flytt til"
+
 msgid "Moving"
 msgstr "Flytter"
+
+msgid "My files over USB"
+msgstr "Mine filer over USB"
 
 msgid "Name"
 msgstr "Navn"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Navnet finnes fra før. Velg et nytt navn."
+
+msgid "Name ↑"
+msgstr "Navn ↑"
+
+msgid "Name…"
+msgstr "Filnavn…"
+
 msgid "Network"
 msgstr "Nettverk"
+
+msgid "Network active"
+msgstr "Nettverk aktivt"
+
+msgid "Network backup"
+msgstr "Nettverkssikkerhetskopiering"
+
+msgid "Network operation failed"
+msgstr "Nettverksoperasjonen mislyktes"
+
+msgid "Network profiles"
+msgstr "Nettverksprofiler"
+
+msgid "Network removed"
+msgstr "Nettverk fjernet"
+
+msgid "Network session ended."
+msgstr "Nettverksøkt avsluttet."
+
+msgid "Network task"
+msgstr "Nettverksoppgave"
+
+msgid "Network · RX + TX"
+msgstr "Nettverk · RX + TX"
 
 msgid "New"
 msgstr "Ny"
 
+msgid "New file path"
+msgstr "Ny filsti"
+
 msgid "New folder"
 msgstr "Ny mappe"
+
+msgid "New unencrypted .img file"
+msgstr "Ny ukryptert .img-fil"
 
 msgid "Next"
 msgstr "Neste"
 
+msgid "Next RAM terminal"
+msgstr "Neste RAM- terminal"
+
+msgid "Next boot target"
+msgstr "Neste oppstartsmål"
+
+msgid "Next boot · "
+msgstr "Neste oppstart · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ingen Android-data eller delt oppstartstilstand."
+
+msgid "No IPv4"
+msgstr "Ingen IPv4"
+
+msgid "No USB data link"
+msgstr "Ingen USB- datatilkobling"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Fant ingen USB- historie for dette valget. Lag en fullstendig sikkerhetskopi først."
+
+msgid "No adjacent space"
+msgstr "Ingen tilstøtende mellomrom"
+
+msgid "No battery"
+msgstr "Ingen batteri"
+
+msgid "No differences in these home files."
+msgstr "Ingen forskjeller i disse hjemmefilene."
+
+msgid "No disks"
+msgstr "Ingen disk"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ingen kvalifisert Fedora- administrator."
+
+msgid "No eligible administrator"
+msgstr "Ingen kvalifisert administrator"
+
+msgid "No eligible archives."
+msgstr "Ingen kvalifiserte arkiver."
+
+msgid "No image"
+msgstr "Intet bilde"
+
+msgid "No items yet."
+msgstr "Ingen elementer ennå."
+
 msgid "No matches"
 msgstr "Ingen treff"
 
+msgid "No matching archives."
+msgstr "Ingen matchende arkiver."
+
+msgid "No networks found. Scan again."
+msgstr "Fant ingen nettverk. Søk igjen."
+
+msgid "No partitions in this view."
+msgstr "Ingen partisjoner i denne visningen."
+
+msgid "No password required"
+msgstr "Ingen passord kreves"
+
+msgid "No records"
+msgstr "Ingen poster"
+
+msgid "No records available."
+msgstr "Ingen poster tilgjengelig."
+
+msgid "No records to export."
+msgstr "Ingen poster å eksportere."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ingen respons fra datamaskinen. Kontroller USB-datakabelen og prøv på nytt."
+
+msgid "No saved computers"
+msgstr "Ingen lagrede datamaskiner"
+
+msgid "No sideload files."
+msgstr "Ingen sideload filer."
+
+msgid "No signature"
+msgstr "Ingen signatur"
+
+msgid "No split without extra partitions."
+msgstr "Ingen splitt uten ekstra partisjoner."
+
+msgid "No trusted keyring"
+msgstr "Ingen klarert nøkkelring"
+
+msgid "No verified GPT."
+msgstr "Ingen verifisert GPT."
+
+msgid "No verified installation path."
+msgstr "Ingen bekreftet installasjonsbane."
+
+msgid "No verified reset image available."
+msgstr "Ingen bekreftet tilbakestillingsbilde tilgjengelig."
+
+msgid "No visible error entries"
+msgstr "Ingen synlige feiloppføringer"
+
+msgid "Normal"
+msgstr "Normalt"
+
+msgid "Not charging"
+msgstr "Lader ikke"
+
+msgid "Not mounted"
+msgstr "Ikke montert"
+
+msgid "November"
+msgstr "november"
+
 msgid "OK"
 msgstr "OK"
+
+msgid "October"
+msgstr "oktober"
 
 msgid "Off"
 msgstr "Av"
@@ -344,68 +2030,395 @@ msgstr "Av"
 msgid "Offline"
 msgstr "Frakoblet"
 
+msgid "Offline check"
+msgstr "Frakoblet sjekk"
+
 msgid "On"
 msgstr "På"
+
+msgid "On-screen keyboard"
+msgstr "Skjermtastatur"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Bare anonymiserte sammendrag skrives til USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Bare tomme mapper kan slettes."
+
+msgid "Only local package information is shown."
+msgstr "Bare lokal pakkeinformasjon vises."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Bare koden og kort forklaring er inkludert."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Stol bare på din egen PC. Denne økta kan håndtere Wi-Fi, SSH, filer, sikkerhetskopier og oppdateringer via ukerec. Skallarbeidsområdet er midlertidig."
 
 msgid "Open"
 msgstr "Åpne"
 
+msgid "Open MTP read-only"
+msgstr "Åpne MTP skrivebeskyttet"
+
+msgid "Open USB from Home first."
+msgstr "Åpne USB fra Hjem først."
+
 msgid "Open folder"
 msgstr "Åpne mappe"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP- signatur verifisert"
+
+msgid "Operation failed"
+msgstr "Operasjonen mislyktes"
+
+msgid "Operation failed."
+msgstr "Operasjonen mislyktes."
+
+msgid "Operation failed. Try again."
+msgstr "Operasjonen mislyktes. Prøv igjen."
+
+msgid "Operation stopped. "
+msgstr "Operasjonen stoppet. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operasjonen er ikke tilgjengelig. Sjekk oppstartskrav."
+
+msgid "Optional partitions"
+msgstr "Valgfrie partisjoner"
+
+msgid "Original extent"
+msgstr "Opprinnelig omfang"
+
+msgid "Original partition table."
+msgstr "Original partisjonstabell."
+
+msgid "Original userdata capacity"
+msgstr "Opprinnelig userdata kapasitet"
 
 msgid "Other"
 msgstr "Annet"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Annen veksleminne eller ikke- støttet kjerne"
+
+msgid "Out of memory"
+msgstr "For lite minne"
+
+msgid "Over voltage"
+msgstr "Over spenning"
+
+msgid "Overheat"
+msgstr "Overoppheting"
+
 msgid "Overview"
 msgstr "Oversikt"
+
+msgid "Overwrite data"
+msgstr "Overskriv data"
 
 msgid "Owner"
 msgstr "Eier"
 
+msgid "Owner ID is preserved."
+msgstr "Eier-ID er bevart."
+
 msgid "Ownership"
 msgstr "Eierskap"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG lagret i din hjemmemappe."
+
+msgid "Package history"
+msgstr "Pakkehistorie"
+
+msgid "Package installation"
+msgstr "Pakkeinstallasjon"
+
+msgid "Partition backup verified"
+msgstr "Sikkerhetskopiering av partisjon bekreftet"
+
+msgid "Partition details"
+msgstr "Partisjonsdetaljer"
+
+msgid "Partition disk"
+msgstr "Partisjonsdisk"
+
+msgid "Partition manager"
+msgstr "PartisjonsbehandlerComment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partisjonsplan · 1 MiB justering"
+
+msgid "Partition sizes"
+msgstr "Partisjonsstørrelser"
+
+msgid "Partitioning"
+msgstr "Partisjonering"
+
+msgid "Partitions"
+msgstr "Partisjoner"
+
+msgid "Passed"
+msgstr "Bestått"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Passord · 8–128 byte"
 
 msgid "Password"
 msgstr "Passord"
 
+msgid "Password and key · 5 min"
+msgstr "Passord og nøkkel · 5 min"
+
+msgid "Password required"
+msgstr "Passord kreves"
+
+msgid "Password · 5 min"
+msgstr "Passord · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Passord, inaktivitetslås og deling"
+
 msgid "Paste"
 msgstr "Lim inn"
+
+msgid "Pause"
+msgstr "Pause"
+
+msgid "Paused"
+msgstr "Pauset"
 
 msgid "Pending"
 msgstr "Venter"
 
+msgid "Per action"
+msgstr "Per handling"
+
 msgid "Performance"
 msgstr "Ytelse"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Vil du slette dette elementet permanent? Dette kan ikke angres."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Tillatelsen utløper etter 20 sekunder uten tilkobling. Du kan prøve igjen."
 
 msgid "Permissions"
 msgstr "Rettigheter"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Personlige data og ekstra apper deles."
+
+msgid "Physical keyboard"
+msgstr "Fysisk tastatur"
+
+msgid "Physical partitions"
+msgstr "Fysiske partisjoner"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Plasser 24 Dec Stabil eller støttet Xiaomi fastvare ZIP ved USB stasjon root eller kjør adb sideload file.zip På PC-en. Dette trinnet laster bare inn filen i RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Plasser utgiverens matchende .zip.asc-signatur ved siden av ZIP-filen."
+
+msgid "Plan new layout"
+msgstr "Planlegg ny layout"
+
+msgid "Planned · information only"
+msgstr "Planlagt · kun informasjon"
+
+msgid "Please wait…"
+msgstr "Vennligst vent…"
+
+msgid "Poor"
+msgstr "Dårlig"
+
+msgid "Power button · Turn off display"
+msgstr "Strømknapp · Slå av skjermen"
+
+msgid "Power or layout changed"
+msgstr "Strøm eller layout endret"
+
+msgid "Power source"
+msgstr "Strømkilde"
+
+msgid "Powered"
+msgstr "Strømtilkobling"
+
+msgid "Preflight changed"
+msgstr "Forhåndskontroller endret"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Forbereder bare filer. Ingen partisjon skrives."
+
+msgid "Preparing encrypted backup"
+msgstr "Forbereder kryptert sikkerhetskopi"
+
+msgid "Preparing installation"
+msgstr "Forbereder installasjon"
+
+msgid "Preparing system files…"
+msgstr "Klargjøring av systemfiler…"
+
 msgid "Preview"
 msgstr "Forhåndsvisning"
+
+msgid "Preview unavailable."
+msgstr "Forhåndsvisning utilgjengelig."
 
 msgid "Previous"
 msgstr "Forrige"
 
+msgid "Previous boot"
+msgstr "Forrige oppstart"
+
 msgid "Privacy"
 msgstr "Personvern"
+
+msgid "Processes"
+msgstr "Prosesser"
+
+msgid "Processing"
+msgstr "Behandler"
 
 msgid "Processor"
 msgstr "Prosessor"
 
+msgid "Profile permissions"
+msgstr "Profiltillatelser"
+
 msgid "Properties"
 msgstr "Egenskaper"
+
+msgid "Proposed layout"
+msgstr "Foreslått layout"
+
+msgid "Protected"
+msgstr "Beskyttet"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Beskyttet partisjon · Kan ikke redigere"
+
+msgid "Protective MBR signature differs"
+msgstr "Beskyttende MBR- signatur er forskjellig"
+
+msgid "Queue"
+msgstr "Kø"
+
+msgid "RAM copy required"
+msgstr "En kopi i RAM er påkrevd"
+
+msgid "RAM only"
+msgstr "Bare RAM"
+
+msgid "RPM database"
+msgstr "RPM- database"
+
+msgid "RPM integrity"
+msgstr "RPM- integritet"
+
+msgid "Raw disk access"
+msgstr "Rå disktilgang"
+
+msgid "Raw partition"
+msgstr "Rå partisjon"
+
+msgid "Read"
+msgstr "Rød"
+
+msgid "Read USB drive"
+msgstr "Les USB- stasjon"
 
 msgid "Read only"
 msgstr "Skrivebeskyttet"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Skrivebeskyttet · Eksisterende filer forblir uendret."
+
+msgid "Read only · GPT"
+msgstr "Bare lesbar · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Les hele partisjonen og lagre et kryptert bilde på USB. Begge oppstartssporene forblir uendret."
+
+msgid "Read-only MTP"
+msgstr "Skrivebeskyttet MTP"
+
+msgid "Read-only inspection"
+msgstr "Skrivebeskyttet inspeksjon"
+
+msgid "Read-only location or access denied."
+msgstr "Skrivebeskyttet plassering eller nektet tilgang."
+
+msgid "Read-only snapshot"
+msgstr "Skrivebeskyttet øyeblikksbilde"
+
+msgid "Read-only snapshot created"
+msgstr "Skrivebeskyttet øyeblikksbilde opprettet"
+
+msgid "Readback mismatch"
+msgstr "Verifisering etter skriving mislyktes"
+
+msgid "Reading USB…"
+msgstr "Leser USB…"
+
+msgid "Reboot system"
+msgstr "Start systemet på nytt"
+
+msgid "Receive ZIP"
+msgstr "Motta ZIP"
+
+msgid "Reclaimable"
+msgstr "Minne som kan gjenvinnes"
+
+msgid "Recovery"
+msgstr "Gjenoppretting"
+
+msgid "Recovery key saved."
+msgstr "Gjenopprettingsnøkkel lagret."
+
+msgid "Recovery login only"
+msgstr "Bare gjenopprettingsinnlogging"
+
+msgid "Recovery slots"
+msgstr "Gjenopprettingsspor"
+
+msgid "Recovery wizard"
+msgstr "Gjenopprettingsveiviser"
+
+msgid "Redact logs"
+msgstr "Rediger logger"
+
 msgid "Refresh"
 msgstr "Oppdater"
+
+msgid "Refresh current sizes."
+msgstr "Oppdater gjeldende størrelser."
+
+msgid "Regular archive required"
+msgstr "Vanlig arkiv kreves"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Reinstallere Fedora og beholde kontoer og /home?"
 
 msgid "Reject"
 msgstr "Avvis"
 
+msgid "Rejected · "
+msgstr "Avvist · "
+
+msgid "Release"
+msgstr "Utgivelse"
+
+msgid "Release to unlock"
+msgstr "Slipp for å låse opp"
+
 msgid "Remove"
 msgstr "Fjern"
+
+msgid "Removes extra Linux partitions."
+msgstr "Fjerner ekstra Linux partisjoner."
 
 msgid "Rename"
 msgstr "Endre navn"
@@ -413,26 +2426,248 @@ msgstr "Endre navn"
 msgid "Repair"
 msgstr "Reparasjon"
 
+msgid "Repair core packages"
+msgstr "Reparer kjernepakker"
+
+msgid "Repair system"
+msgstr "Reparasjonssystem"
+
+msgid "Repair with DNF"
+msgstr "Reparer med DNF"
+
+msgid "Repair…"
+msgstr "Reparer…"
+
+msgid "Report"
+msgstr "Rapport"
+
+msgid "Requires a known host and key."
+msgstr "Krever en kjent vert og nøkkel."
+
+msgid "Requires signed installation media."
+msgstr "Krever signert installasjonsmedium."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Krever den opprinnelige GPT- sikkerhetskopien fra denne enheten."
+
+msgid "Rescue image size"
+msgstr "Rescue bildestørrelse"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Reserver minst 40 GiB for Fedora."
+
 msgid "Reset"
 msgstr "Tilbakestill"
+
+msgid "Reset Fedora"
+msgstr "Tilbakestill Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Tilbakestill IP og DNS til automatisk?"
+
+msgid "Reset Linux"
+msgstr "Tilbakestill Linux"
+
+msgid "Reset complete"
+msgstr "Tilbakestilling fullført"
 
 msgid "Restart"
 msgstr "Start på nytt"
 
+msgid "Restart confirmation"
+msgstr "Bekreftelse på omstart"
+
+msgid "Restart now?"
+msgstr "Omstart nå?"
+
 msgid "Restore"
 msgstr "Gjenopprett"
+
+msgid "Restore a file from this archive"
+msgstr "Gjenopprett en fil fra dette arkivet"
+
+msgid "Restore local kernel"
+msgstr "Gjenopprett lokal kjerne"
+
+msgid "Restore one file"
+msgstr "Gjenopprett én fil"
+
+msgid "Restore stock"
+msgstr "Gjenopprett lager"
+
+msgid "Restore stock layout"
+msgstr "Gjenopprett lageroppsett"
+
+msgid "Restore the original swappiness."
+msgstr "Gjenopprett den opprinnelige swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Gjenopprett vmlinuz fra den matchende RPM-verifiserte linux.img. Behold originalen. Oppstartsspor forblir uendret."
+
+msgid "Restore your primary group"
+msgstr "Gjenopprette primærgruppen"
+
+msgid "Restores the Android data partition."
+msgstr "Gjenoppretter Android datapartisjonen."
 
 msgid "Resume"
 msgstr "Fortsett"
 
+msgid "Resume chain"
+msgstr "Fortsett kjede"
+
 msgid "Retry"
 msgstr "Prøv igjen"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Gå hjem, koble til en ext4- eller exFAT-stasjon og åpne gjennom Backup."
+
+msgid "Review"
+msgstr "Gjennomgang"
+
+msgid "Review and extract to a folder"
+msgstr "Gjennomgå og pakke ut til en mappe"
+
+msgid "Review errors and export a report"
+msgstr "Se gjennom feil og eksporter en rapport"
+
+msgid "Review required"
+msgstr "Gjennomgang kreves"
+
+msgid "Review…"
+msgstr "Gjennomgang…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Sjekk målet."
+
+msgid "Role and state"
+msgstr "Rolle og status"
+
+msgid "Role, speed and power"
+msgstr "Rolle, hastighet og kraft"
+
+msgid "Root digest mismatch"
+msgstr "Rotfilsystemets sjekksum stemmer ikke overens"
+
+msgid "Root only"
+msgstr "Bare root"
+
+msgid "Root unverified"
+msgstr "Rot ikke bekreftet"
 
 msgid "Rotation"
 msgstr "Rotering"
 
+msgid "Running kernel"
+msgstr "Kjører kjerne"
+
+msgid "Rust shell"
+msgstr "Rust- skall"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust-skall eller Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux- etiketter"
+
+msgid "SHA finish"
+msgstr "Kunne ikke avslutte SHA"
+
+msgid "SHA init"
+msgstr "Kunne ikke starte SHA"
+
+msgid "SHA update"
+msgstr "Kunne ikke oppdatere SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 er sjekket. Ingen installasjon."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256-treff · Usignert"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 uoverensstemmelse"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 verifisert"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 verifisert · Sjekk signatur"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 verifisert. Ingen partisjonsskriving."
+
+msgid "SSH destination"
+msgstr "SSH- mål"
+
+msgid "SSH key only"
+msgstr "Bare SSH- nøkkel"
+
+msgid "SSH over Wi-Fi"
+msgstr "Hva er SSH over Wi-Fi?"
+
+msgid "SSH with password"
+msgstr "SSH med passord"
+
+msgid "Safety checks"
+msgstr "Sikkerhetskontroller"
+
+msgid "Safety timer expire"
+msgstr "Sikkerhetstidtaker utløper"
+
+msgid "Sample text"
+msgstr "Eksempeltekst"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Bare eksempeltekst. Ikke skriv inn et passord."
+
+msgid "Saturday"
+msgstr "lørdag"
+
 msgid "Save"
 msgstr "Lagre"
+
+msgid "Save GPT"
+msgstr "Lagre GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Lagre GPT til RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Lagre GPT til USB og sjekk"
+
+msgid "Save network   ·   Off"
+msgstr "Lagre nettverk ·   Av"
+
+msgid "Save network   ·   On"
+msgstr "Lagre nettverk ·   På"
+
+msgid "Save permissions"
+msgstr "Lagre tillatelser"
+
+msgid "Save · Off"
+msgstr "Lagre · Av"
+
+msgid "Save · On"
+msgstr "Lagre · På"
+
+msgid "Saved networks"
+msgstr "Lagrede nettverk"
+
+msgid "Saved password"
+msgstr "Lagret passord"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Lagret · Koble til på nytt for å søke"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Lagrer en GPT sikkerhetskopi på USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skalering, lysstyrke, tema og rotasjon"
+
+msgid "Scan"
+msgstr "Skann"
 
 msgid "Scanning"
 msgstr "Søker"
@@ -440,29 +2675,188 @@ msgstr "Søker"
 msgid "Scanning…"
 msgstr "Søker…"
 
+msgid "Screen off"
+msgstr "Skjerm av"
+
 msgid "Screenshot"
 msgstr "Skjermbilde"
 
 msgid "Search"
 msgstr "Søk"
 
+msgid "Search folder"
+msgstr "Søk i mappe"
+
+msgid "Second only"
+msgstr "Bare sekund"
+
+msgid "Security and privacy"
+msgstr "Sikkerhet og personvern"
+
 msgid "Select"
 msgstr "Velg"
+
+msgid "Select USB data partition"
+msgstr "Velg USB- datapartisjon"
+
+msgid "Select a layout or stock restore first."
+msgstr "Velg en layout eller gjenopprett arkiv først."
 
 msgid "Select all"
 msgstr "Velg alt"
 
+msgid "Select files"
+msgstr "Velg filer"
+
+msgid "Select files and verify the copy"
+msgstr "Velg filer og verifiser kopien"
+
+msgid "Select second archive"
+msgstr "Velg andre arkiv"
+
+msgid "Select the other slot to verify it."
+msgstr "Velg det andre sporet for å bekrefte det."
+
+msgid "Select to preview"
+msgstr "Velg for å forhåndsvise"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Valgte filer vil bli kopiert til USB og verifisert."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Send et signert bilde eller sett inn en USB-stasjon."
+
+msgid "Send the signature in ADB mode."
+msgstr "Send signaturen i ADB- modus."
+
+msgid "September"
+msgstr "september"
+
+msgid "Serial shell"
+msgstr "Serielt skall"
+
+msgid "Serial shell active"
+msgstr "Seriell skall aktivName"
+
+msgid "Server active"
+msgstr "Tjeneren er aktiv"
+
+msgid "Services"
+msgstr "Tjenester"
+
 msgid "Session"
 msgstr "Økt"
+
+msgid "Session closed. Sign in again."
+msgstr "Økt avsluttet. Logg inn igjen."
+
+msgid "Session key installed."
+msgstr "Øktnøkkel installert."
+
+msgid "Session only"
+msgstr "Bare økt"
+
+msgid "Set SSH password"
+msgstr "Sett SSH- passord"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Angi et passord for gjenoppretting. Filer og nøkler forsvinner når nettverket stopper."
+
+msgid "Set an SSH password"
+msgstr "Angi et SSH-passord"
+
+msgid "Set password and start SSH"
+msgstr "Angi passord og start SSH"
+
+msgid "Set size"
+msgstr "Sett størrelse"
+
+msgid "Set start"
+msgstr "Sett start"
 
 msgid "Settings"
 msgstr "Innstillinger"
 
+msgid "Settings · Could not save"
+msgstr "Innstillinger · Kunne ikke lagre"
+
+msgid "Setup"
+msgstr "Oppsett"
+
+msgid "Setup preparation"
+msgstr "Oppsettsforberedelse"
+
+msgid "Share Linux volume"
+msgstr "Del Linux-volum"
+
+msgid "Sharing /home over MTP"
+msgstr "Deling av /home over MTP"
+
+msgid "Shell"
+msgstr "Skall"
+
+msgid "Shell and files"
+msgstr "Skall og filer"
+
+msgid "Short image"
+msgstr "Bildet er for kort"
+
 msgid "Show"
 msgstr "Vis"
 
+msgid "Show partitions"
+msgstr "Vis partisjoner"
+
+msgid "Shrinking disabled"
+msgstr "Krymping slått av"
+
+msgid "Sign in as an administrator"
+msgstr "Logg på som administrator"
+
+msgid "Sign in to the terminal"
+msgstr "Logg inn på terminalen"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Logg inn med ditt brukernavn Fedora Vennligst skriv inn passordet ditt eller send en e-post Ed25519 offentlig nøkkel med ssh-key over seriell."
+
+msgid "Signature check"
+msgstr "Signaturkontroll"
+
+msgid "Signature present"
+msgstr "Signatur til stede"
+
+msgid "Signed receipts"
+msgstr "Signerte kvitteringer"
+
+msgid "Since install "
+msgstr "Siden installasjon "
+
 msgid "Size"
 msgstr "Størrelse"
+
+msgid "Size "
+msgstr "Størrelse "
+
+msgid "Size ↓"
+msgstr "Størrelse ↓"
+
+msgid "Slot"
+msgstr "Oppstartsspor"
+
+msgid "Slot "
+msgstr "Oppstartsspor "
+
+msgid "Slot change currently locked."
+msgstr "Sporendring er låst."
+
+msgid "Slot unavailable"
+msgstr "Spor ikke tilgjengelig"
+
+msgid "Snapshot"
+msgstr "Øyeblikksbilde"
+
+msgid "Snapshots"
+msgstr "Øyeblikksbilder"
 
 msgid "Sorting"
 msgstr "Sortering"
@@ -470,44 +2864,407 @@ msgstr "Sortering"
 msgid "Source"
 msgstr "Kilde"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Kilde eller montert USB-stasjon mangler."
+
+msgid "Space"
+msgstr "Mellomrom"
+
+msgid "Space allocation"
+msgstr "Plassfordeling"
+
+msgid "Space released   ·   "
+msgstr "Plass frigjort   ·   "
+
+msgid "Space · "
+msgstr "Mellomrom · "
+
+msgid "Speed / maximum"
+msgstr "Hastighet / maksimal"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabil versjon · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Staging"
+
+msgid "Standalone Recovery"
+msgstr "Frittstående gjenoppretting"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Frittstående gjenoppretting · PID 1"
+
 msgid "Start"
 msgstr "Start"
+
+msgid "Start "
+msgstr "Start "
+
+msgid "Start ZRAM"
+msgstr "Start ZRAM"
+
+msgid "Start backup"
+msgstr "Start sikkerhetskopi"
+
+msgid "Start repair"
+msgstr "Start reparasjon"
 
 msgid "Starting"
 msgstr "Starter"
 
+msgid "Starting ADB…"
+msgstr "Starter ADB…"
+
+msgid "Starting network services…"
+msgstr "Starte nettverkstjenester…"
+
 msgid "Status"
 msgstr "Status"
+
+msgid "Stock images required"
+msgstr "Stock bilder kreves"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Lager userdata størrelseskonflikt. Juster oppdelingen."
 
 msgid "Stop"
 msgstr "Stopp"
 
+msgid "Stop SSH"
+msgstr "Stopp SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Stopp tomt ZRAM"
+
+msgid "Stop network"
+msgstr "Stopp nettverk"
+
+msgid "Stop networking and serial first."
+msgstr "Stopp nettverk og seriell først."
+
+msgid "Stop networking before starting ADB."
+msgstr "Stopp nettverk før du starter ADB."
+
+msgid "Stop networking first."
+msgstr "Slutt å nettverk først."
+
+msgid "Stop serial first."
+msgstr "Stopp seriell først."
+
+msgid "Stop sharing"
+msgstr "Stopp deling"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Stopp deling etter overføring. Kontroller i Fedora / Xiaomi ZIP. Overføringen skriver bare til RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Stopp nettverksøkten på Wi-Fi-siden først."
+
 msgid "Stopping"
 msgstr "Stopper"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Stopp ved feil. Fullførte kopier beholdes."
+
+msgid "Storage"
+msgstr "Lagringsplass"
+
+msgid "Storage check"
+msgstr "Lagringssjekk"
+
+msgid "Storage or system change"
+msgstr "Lagring eller systemendring"
+
+msgid "Storage usage"
+msgstr "Lagringsbruk"
+
+msgid "Storage —"
+msgstr "Lagring —"
+
+msgid "Stylus"
+msgstr "Penn"
 
 msgid "Summary"
 msgstr "Sammendrag"
 
+msgid "Summary exported"
+msgstr "Sammendrag eksportert"
+
+msgid "Sunday"
+msgstr "søndag"
+
+msgid "Super digest mismatch"
+msgstr "Ugyldig sjekksum for super"
+
+msgid "Supported"
+msgstr "Støttet"
+
 msgid "Suspended"
 msgstr "På pause"
+
+msgid "Swap"
+msgstr "Vekselminne"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap i bruk · slettes ved omstart"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Minst 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap- tendens"
+
+msgid "Swipe up to unlock"
+msgstr "Sveip opp for å låse opp"
+
+msgid "Sync failed"
+msgstr "Synkronisering mislyktes"
 
 msgid "System and disk"
 msgstr "System og disk"
 
+msgid "System archives"
+msgstr "Systemarkiver"
+
+msgid "System files can be changed or deleted."
+msgstr "Systemfiler kan endres eller slettes."
+
 msgid "System health"
 msgstr "Systemtilstand"
+
+msgid "System repair"
+msgstr "Systemreparasjon"
+
+msgid "System slot"
+msgstr "Systemspor"
+
+msgid "System slots"
+msgstr "Systemoppstartspor"
+
+msgid "System summary"
+msgstr "Systemoppsummering"
+
+msgid "System terminal"
+msgstr "Systemterminal"
+
+msgid "Tap for SFTP and resume"
+msgstr "Trykk for SFTP og gjenoppta"
+
+msgid "Tap to change a filter"
+msgstr "Trykk for å endre et filter"
+
+msgid "Target"
+msgstr "Mål"
+
+msgid "Target folder already exists."
+msgstr "Målmappa finnes fra før."
 
 msgid "Task"
 msgstr "Oppgave"
 
+msgid "Task session"
+msgstr "Oppgaveøkt"
+
 msgid "Temperature"
 msgstr "Temperatur"
+
+msgid "Temporary RAM session"
+msgstr "Midlertidig RAM- økt"
+
+msgid "Temporary files · RAM"
+msgstr "Midlertidige filer · RAM"
 
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Terminalgrense"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Oppstartsbildet og tilbakestillingsstien kunne ikke verifiseres. Behold det aktive sporet."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Målet er forskjellig fra kilden. Behold originalen og prøv en annen stasjon."
+
+msgid "The original GPT cannot restore files."
+msgstr "Den opprinnelige GPT kan ikke gjenopprette filer."
+
+msgid "Thermals"
+msgstr "Termisk"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Disse rollene kan ikke legges til Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Denne sikkerhetskopien ekskluderer hjemmefiler."
+
+msgid "This control requires an active desktop session."
+msgstr "Denne kontrollen krever en aktiv skrivebordsøkt."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Denne operasjonen krever en installert Fedora administrator."
+
+msgid "Thursday"
+msgstr "torsdag"
+
+msgid "Timeout"
+msgstr "Tidsavbrudd"
+
+msgid "Total"
+msgstr "Totalt"
+
+msgid "Total DNF cache "
+msgstr "Totalt DNF- mellomlager "
+
+msgid "Touch to apply"
+msgstr "Trykk for å bruke"
+
+msgid "Trailing image bytes"
+msgstr "Ekstra byte etter bilde"
+
+msgid "Transfer cancelled."
+msgstr "Overføring avbrutt."
+
+msgid "Transfer complete"
+msgstr "Overføring fullført"
+
+msgid "Transfer error"
+msgstr "Overføringsfeil"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Bare overføring · Installasjon krever signatur"
+
+msgid "Transfer state unavailable."
+msgstr "Overføringsstatus utilgjengelig."
+
+msgid "Truncated ZIP member"
+msgstr "Ufullstendig fil i ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Klarert datamaskin · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Klarerte datamaskiner"
+
+msgid "Tuesday"
+msgstr "tirsdag"
+
+msgid "Turbo charge"
+msgstr "Turbolading"
+
+msgid "Turbo charging"
+msgstr "Turbolading"
+
+msgid "Two Fedora copies"
+msgstr "To Fedora- kopier"
+
+msgid "Type WRITE to confirm"
+msgstr "Skriv WRITE for å bekrefte"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Skriv inn for å bekrefte · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS og eierskap"
+
+msgid "UFS driver"
+msgstr "UFS- driverfeil"
+
+msgid "UFS free"
+msgstr "UFS ledig"
+
+msgid "UFS partitions"
+msgstr "UFS- partisjonerComment"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Reserve blokker"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Hvert utvalg har sin egen sikkerhetskopikjede"
+
+msgid "USB + network"
+msgstr "USB + nettverk"
+
+msgid "USB Connection"
+msgstr "USB- forbindelse"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB Disk / Full Linux partisjon"
+
+msgid "USB and downloaded archives"
+msgstr "USB og nedlastede arkiver"
+
 msgid "USB and snapshots"
 msgstr "USB og øyeblikksbilder"
+
+msgid "USB backup"
+msgstr "USB- sikkerhetskopiering"
+
+msgid "USB backups"
+msgstr "USB- sikkerhetskopier"
+
+msgid "USB chain verified"
+msgstr "USB- kjede bekreftet"
+
+msgid "USB change · Data loss risk"
+msgstr "USB- endring · Risiko for tap av data"
+
+msgid "USB configured"
+msgstr "USB satt opp"
+
+msgid "USB connection"
+msgstr "USB- tilkobling"
+
+msgid "USB devices"
+msgstr "USB- enheter"
+
+msgid "USB drive"
+msgstr "USB- stasjon"
+
+msgid "USB error"
+msgstr "USB- feil"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB-mappe  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ledig"
+
+msgid "USB image detected"
+msgstr "USB- bilde oppdaget"
+
+msgid "USB input is detected automatically."
+msgstr "USB-inngang oppdages automatisk."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB eller ADB · Original ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB- partisjon skrevet og verifisert"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-policy blokkerer MTP før pålogging."
+
+msgid "USB policy blocks data before login."
+msgstr "USB policy blokkerer data før pålogging."
+
+msgid "USB recovery media"
+msgstr "USB- gjenopprettingsmedium"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root mappe · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB- oppsett"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-deling venter på enhetsverifisering."
+
+msgid "USB tools"
+msgstr "USB- verktøyName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB utilgjengelig. Deling er slått av."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi og SSH"
@@ -518,14 +3275,149 @@ msgstr "ikke tilordnet"
 msgid "Unavailable"
 msgstr "Ikke tilgjengelig"
 
+msgid "Undo"
+msgstr "Angre endringer"
+
+msgid "Undo only the last unused creation"
+msgstr "Angre bare den siste ubrukte opprettelsen"
+
+msgid "Undo…"
+msgstr "Angre endringer…"
+
+msgid "Unexpected UFS extent"
+msgstr "Uventet UFS-område"
+
+msgid "Unexpected shutdown"
+msgstr "Uventet avslutning"
+
 msgid "Unknown"
 msgstr "Ukjent"
 
 msgid "Unlock"
 msgstr "Lås opp"
 
+msgid "Unlock encrypted storage"
+msgstr "Lås opp kryptert lagring"
+
+msgid "Unlock rotation"
+msgstr "Lås opp rotasjon"
+
+msgid "Unlock storage"
+msgstr "Lås opp lagring"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Lås opp kryptert disk først."
+
 msgid "Unmount"
 msgstr "Avmonter"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Avmonter Fedora og kjør en skrivebeskyttet e2fsck-sjekk."
+
+msgid "Unsafe device or power state"
+msgstr "Usikker enhet eller strømtilstand"
+
+msgid "Unspecified failure"
+msgstr "Uoppgitt feil"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Ikke støttet eller korrupt Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Ikke støttet eller skadet fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Ikke støttet nyttelast"
+
+msgid "Unsupported sparse chunk"
+msgstr "Ustøttet sparse bildeblokk"
+
+msgid "Until reboot"
+msgstr "Inntil omstart"
+
+msgid "Unverified partition geometry"
+msgstr "Ubekreftet partisjonsgeometri"
+
+msgid "Update"
+msgstr "Oppdater"
+
+msgid "Update Fedora"
+msgstr "Oppdater Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Oppdater eller reparer med DNF"
+
+msgid "Updating"
+msgstr "Oppdaterer"
+
+msgid "Uptime"
+msgstr "Oppetid"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Bruk en registrert SSH-nøkkel i opptil 15 minutter.Låsing eller stopp av nettverket avslutter tilgangen."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Bruk bare engangs USB-medier. Filsystemet er uendret."
+
+msgid "Use key only"
+msgstr "Bruk bare nøkkel"
+
+msgid "Use the built-in touchscreen."
+msgstr "Bruk den innebygde berøringsskjermen."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Bruk berøringsskjermen og skriv inn passordet ditt."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Bruk bare klarerte Wi-Fi-nettverk. Den valgte Fedora-brukeren kan logge inn med et passord eller registrert nøkkel i fem minutter. Bekreft vertsfingeravtrykket på PC-en."
+
+msgid "User session"
+msgstr "Brukerøkt"
+
+msgid "Verified"
+msgstr "Bekreftet"
+
+msgid "Verify"
+msgstr "Bekreft"
+
+msgid "Verify ZIP"
+msgstr "Sjekk ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Verifisere og utvide kjeden på samme destinasjon"
+
+msgid "Verify and stage"
+msgstr "Verifisere og forberede"
+
+msgid "Verify chain"
+msgstr "Bekreft kjede"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Verifiser fire Fedora-bilder for installasjon. Xiaomi-fastvareverifisering skriver aldri partisjoner."
+
+msgid "Verify host key · reget / reput"
+msgstr "Bekreft vertsnøkkel · reget / reput"
+
+msgid "Verify image"
+msgstr "Bekreft bilde"
+
+msgid "Verify installer…"
+msgstr "Bekreft installasjonsprogram…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Kontroller den lokale vmlinuz- fila"
+
+msgid "Verify this host key on your PC."
+msgstr "Bekreft denne vertsnøkkelen på PC-en."
+
+msgid "Verifying"
+msgstr "Verifiserer"
+
+msgid "Verifying SHA-256…"
+msgstr "Kontrollerer SHA-256…"
+
+msgid "View contents"
+msgstr "Vis innhold"
 
 msgid "View log"
 msgstr "Vis logg"
@@ -533,11 +3425,131 @@ msgstr "Vis logg"
 msgid "View logs"
 msgstr "Vis logg"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ADVARSEL – FULL DISKTILGANG"
+
+msgid "WPA2 password"
+msgstr "WPA2- passord"
+
+msgid "Waiting for PC"
+msgstr "Venter på PC"
+
+msgid "Waiting for a computer"
+msgstr "Venter på en datamaskin"
+
+msgid "Waiting for host"
+msgstr "Venter på vert"
+
+msgid "Waiting for the computer"
+msgstr "Venter på datamaskinen"
+
+msgid "Warm"
+msgstr "Varmweather condition"
+
 msgid "Warning"
 msgstr "Advarsel"
 
+msgid "Watchdog"
+msgstr "Vakthund"
+
+msgid "Watchdog timer expire"
+msgstr "Vakthunds- tidtaker utløper"
+
+msgid "Wear warning"
+msgstr "Advarsel om slitasje"
+
+msgid "Wednesday"
+msgstr "onsdag"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-enhet utilgjengelig."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-enhet ikke administrert."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi-grensesnitt mangler."
+
 msgid "Wi-Fi password"
 msgstr "Wi-Fi-passord"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Uten Fedora kjører Wi-Fi og SSH i RAM."
+
+msgid "Working"
+msgstr "Arbeider"
+
+msgid "Working…"
+msgstr "Arbeider…"
+
+msgid "Writable clone"
+msgstr "Skrivbar klone"
+
+msgid "Writable clone created"
+msgstr "Skrivbar klon opprettet"
+
+msgid "Write"
+msgstr "Skriv"
+
+msgid "Write and verify"
+msgstr "Skriv og verifiser"
+
+msgid "Write failed"
+msgstr "Skriving mislyktes"
+
+msgid "Write image"
+msgstr "Skriv bilde"
+
+msgid "Write not verified. Check disk. "
+msgstr "Skriving ikke bekreftet. Sjekk disken. "
+
+msgid "Write to partition…"
+msgstr "Skriv til partisjon…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Bevar din USB sikkerhetskopi."
+
+msgid "Writeback"
+msgstr "Tilbakeskriv"
+
+msgid "Write…"
+msgstr "Skriv…"
+
+msgid "Writing image"
+msgstr "Skriver bilde"
+
+msgid "Wrong UFS LUN"
+msgstr "Feil UFS logisk enhet"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Du kan miste data eller hindre Linux fra å starte opp."
+
+msgid "Your Fedora password is required."
+msgstr "Ditt Fedora-passord kreves."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Hjemmemappen din er delt over MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Hjemmemappen din · Skrivebeskyttede kommandoer"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP og .sha256 stemmer ikke overens. Få en ny kopi."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM trenger minst 1.5 GiB tilgjengelig."
+
+msgid "ext4 error"
+msgstr "ext4- feil"
+
+msgid "raw"
+msgstr "rå"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Gjenoppretting · Bare RAM · 5 minutter"
+
+msgid "root · Writable"
+msgstr "root · Skrivbar"
 
 msgid "‹  Back"
 msgstr "‹  Tilbake"

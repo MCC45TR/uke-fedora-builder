@@ -2,23 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: br\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Gwareziñ leun"
+
+msgid "   Incremental"
+msgstr "   Gwareziñ kreñv"
+
+msgid "   Path too long"
+msgstr "   Treug re hir"
+
+msgid "   ·   Connected"
+msgstr "   ·   Kevreet"
+
+msgid "   ·   First "
+msgstr "   ·   Diwezhañ "
+
+msgid "   ·   Saved"
+msgstr "   ·   Enrollet"
+
+msgid " GB free"
+msgstr " Egor da gaout"
+
+msgid " day"
+msgstr " deiz"
+
+msgid " days"
+msgstr " deiz"
+
+msgid " entries   ·   "
+msgstr " bouetadur   ·   "
+
+msgid " free"
+msgstr " dieub"
+
+msgid " items"
+msgstr " traoù"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Rouedad   ·   Dibabit ur poent ereañ"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " diuzet"
+
+msgid " · Active"
+msgstr " · Bev"
+
+msgid " · External disk"
+msgstr " · Pladenn diavaez"
+
+msgid " · Fast"
+msgstr " · Kargañ buan"
+
+msgid " · High"
+msgstr " · Uhel"
+
+msgid " · Lowest battery"
+msgstr " · Batterienn izelañ"
+
+msgid " · No battery data"
+msgstr " · N' eus roadennoù war ar gartenn ebet"
+
+msgid " · Standard"
+msgstr " · Dre ziouer"
+
+msgid " · Trickle"
+msgstr " · Kargañ ar batre"
+
+msgid "+ Folder"
+msgstr "+ & Renkell"
+
 msgid "+ New folder"
 msgstr "+ Renkell nevez"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Dilemel a ra ar pakadoù RPM pellgarget hepken. An arloadoù staliet hag ar restroù personel a chom dister."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Izek 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB izek"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alignment · super a chom gant Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 gwiriañ · Gwelout an danevell da gentañ"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Diwezhatoc'h e chom ar shell o seveniñ"
+
+msgid "32 days"
+msgstr "32 deiz"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Arabeg Btrfs root ez eus ezhomm eus skoazell an is-volum hag ar skeudennoù."
+
+msgid "A modified super requires matching stock images."
+msgstr "Un super kemmet a c'houlenn ur skeudenn a-walc'h."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Kerzlevr kernel diaraok kavet. Ezporzh pstore kent adloc' hañ."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Krouet eo bet un is-volum disheñvel. N'eo ket bet kemmet ar reizhiad o labourat hag an diuzad loc'hañ."
+
+msgid "A single eligible USB drive is required."
+msgstr "Un drobarzhell USB hepken eo ret."
+
+msgid "A trusted system keyring is required."
+msgstr "Ur c' helc' h reizhiad diouer a zo ret."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Aotreañ a ra ADB an treuzkas restroù er gêr hag an anaoudegezh. Gwiriekaat alc'hwez an urzhiataer nevez a-bev. Mar digevreañ e tivro an estez."
+
+msgid "ADB keys"
+msgstr "Alc' hwezioù ADB"
+
+msgid "About"
+msgstr "Diwar- benn"
+
+msgid "Accent"
+msgstr "Dibaboù"
 
 msgid "Actions"
 msgstr "Oberoù"
 
+msgid "Active slot "
+msgstr "Lugent oberiant "
+
+msgid "Active slot  "
+msgstr "Lugent oberiant  "
+
+msgid "Active · Manage"
+msgstr "Bev · Merañ"
+
 msgid "Add"
 msgstr "Ouzhpennañ"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Ouzhpennañ hoc'h alc'hwez da gentañ. Serriñ a raio an holl gevreadennoù SSH hag arventennet e vo an ereañ dre ger-tremen. SSH a chom marv ma n'eus alc'houez ebet da gaout."
+
+msgid "Adjust capacity"
+msgstr "Kengeidañ an tredan"
+
+msgid "Administrator authentication"
+msgstr "Dilesadur"
+
+msgid "Administrator session"
+msgstr "Dalc' h ar merour"
+
+msgid "Advanced"
+msgstr "Dibarzhoù ar c' helc' h"
+
+msgid "Advanced profile required"
+msgstr "Ezhomm eus un aelad barek"
+
+msgid "Advanced roles"
+msgstr "Rolloù barek"
+
+msgid "After · Android + Fedora"
+msgstr "Diwezhañ · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Steudañ ar gantenn"
+
+msgid "All"
+msgstr "An holl re"
+
+msgid "All partitions"
+msgstr "An holl parzhioù"
+
+msgid "Allocate space to both systems."
+msgstr "Degas egor d'an daou reizhiad."
+
+msgid "Allow ADB access?"
+msgstr "Aotreañ an darempred ADB?"
+
+msgid "Allow once"
+msgstr "Aotreañ ur wech"
+
+msgid "Allow serial shell?"
+msgstr "Aotreañ ar shell a- steud?"
+
+msgid "Allow this computer?"
+msgstr "Aotreañ an urzhiataer-mañ?"
+
+msgid "Always allow"
+msgstr "Aotreañ bepred"
+
+msgid "Ambient light sensor unavailable."
+msgstr "N' eo ket hegerz ar c' hoarier."
+
+msgid "An administrator password is required."
+msgstr "Ur ger-tremen arveriad a zo ret."
+
+msgid "Analyze"
+msgstr "Dielfennañ"
+
+msgid "Android and OTA"
+msgstr "Android ha OTA"
+
+msgid "Android layout"
+msgstr "Layout Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 64 GiB da vihanañ"
+
+msgid "Anonymous"
+msgstr "Dizanv"
+
+msgid "Any"
+msgstr "Pellgomz"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "An holl re o deus dazont war an drobarzhell a c'hall lenn ar restr nevez-mañ. N'eus parzhadur ebet a vo skrivet."
+
+msgid "Applied until reboot"
+msgstr "Arloet betek an adloc' hañ"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Arloañ ratreadennoù emgefreek e2fsck. Gwareziñ da gentañ. Kenderc' hel?"
+
+msgid "Approval pending"
+msgstr "Aotreañ"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Aotreañ un urzhiataer nevez war ar skramm ADB."
+
+msgid "April"
+msgstr "Ebrel"
+
+msgid "Archive"
+msgstr "Diell"
+
+msgid "Archive already exists."
+msgstr "An diell a zo endeo."
+
+msgid "Archive and vault"
+msgstr "Diell ha kavout perzh"
+
+msgid "Archive operation"
+msgstr "Gwezhiad an diell"
+
+msgid "Archive operation failed. Retry."
+msgstr "C'hwitadenn war obererezh an diell. Klaskit adarre."
+
+msgid "Archives"
+msgstr "Diell"
+
+msgid "Assume full ZIP"
+msgstr "Goullonderiñ ZIP a-bezh"
+
+msgid "At least 12 characters"
+msgstr "12 arouezenn da vihanañ"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "12 arouezenn da vihanañ · Trusted Wi-Fi hepken"
+
+msgid "At least 40 GiB"
+msgstr "40 GiB da vihanañ"
+
+msgid "At least 50 GiB · Space only"
+msgstr "50 GiB d'an nebeutañ · Egor hepken"
+
+msgid "At least 64 GiB"
+msgstr "Izek 64 GiB"
+
+msgid "August"
+msgstr "Eost"
+
+msgid "Authenticate at startup"
+msgstr "Dilesadur"
+
+msgid "Authenticate for repair"
+msgstr "Dilesadur"
+
+msgid "Authentication"
+msgstr "Dilesadur"
+
+msgid "Authentication failed"
+msgstr "Dilesadur sac' het"
+
+msgid "Auto"
+msgstr "Emgefreek"
+
+msgid "Auto-rotate"
+msgstr "C'hwelañ emgefreek"
+
+msgid "Automatic brightness"
+msgstr "Tarzhad emgefreek"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnostik emgefreek"
+
+msgid "Available"
+msgstr "Da gaout"
 
 msgid "Back"
 msgstr "War-gil"
 
+msgid "Back to partitions"
+msgstr "Diwar-benn ar parzhioù"
+
+msgid "Back to split"
+msgstr "Diwar-benn ar rannañ"
+
+msgid "Back up over SSH"
+msgstr "Gwareziñ dre SSH"
+
 msgid "Backup"
 msgstr "Gwarediñ"
 
+msgid "Backup acknowledgment"
+msgstr "Gwareziñ an darempred"
+
+msgid "Backup mismatch"
+msgstr "N'eo ket heñvel ar gwareziñ"
+
+msgid "Backup passphrase"
+msgstr "Lavarenn tremen gwareziñ"
+
+msgid "Backup tools"
+msgstr "Ostilhoù gwareziñ"
+
+msgid "Backup verified · Review install"
+msgstr "Gwareziñ gwiriet · Adsevel ar staliadur"
+
+msgid "Backups"
+msgstr "Gwareziñ"
+
+msgid "Bad"
+msgstr "Dibosupl"
+
+msgid "Bad image digest"
+msgstr "Skeudenn didalvoudek"
+
+msgid "Bad sparse header"
+msgstr "Reollin skeudenn didalvoudek"
+
+msgid "Battery"
+msgstr "BatteriName"
+
+msgid "Battery and temperature"
+msgstr "Batteri ha gwrezverk"
+
+msgid "Battery health"
+msgstr "Kemennadenn KMailName"
+
+msgid "Battery temperature"
+msgstr "Gwisk ar gartenn"
+
 msgid "Battery, thermals and storage"
 msgstr "Batiri, gwrezverk ha kadaviñ"
+
+msgid "Before and after"
+msgstr "A- raok ha goude"
+
+msgid "Before · "
+msgstr "A- raok · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB goullo hepken. Ne c' hellit ket dizober. Ne dilugait ket."
+
+msgid "Blocked"
+msgstr "Arventennet"
 
 msgid "Boot"
 msgstr "Loc'hañ"
@@ -26,11 +383,350 @@ msgstr "Loc'hañ"
 msgid "Boot and error logs"
 msgstr "Kerzhlevrioù loc'hañ ha fazioù"
 
+msgid "Boot and slots"
+msgstr "Loc' hañ hag al lec' hiadur"
+
+msgid "Boot chain"
+msgstr "Kenderc' hel al luskañ"
+
+msgid "Boot events"
+msgstr "Degouezhoù loc' hañ"
+
+msgid "Boot logs"
+msgstr "Kerzlevr loc' hañ"
+
+msgid "Boot rescue"
+msgstr "Diwar- benn al loc' hadur"
+
+msgid "Boot rescue?"
+msgstr "Difenn ar vag?"
+
+msgid "Boot slot A?"
+msgstr "Loc' hañ al lodenn A?"
+
+msgid "Boot slot B?"
+msgstr "Lugell luskañ B"
+
+msgid "Boot slots"
+msgstr "Lugelloù luskañ"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Stad al loc' hañ · 4 MiB Ezhomm"
+
+msgid "Boot system A"
+msgstr "Reizhiad luskañ A"
+
+msgid "Boot system B"
+msgstr "Reizhiad luskañ B"
+
+msgid "Boot timeout"
+msgstr "Amzer- hont al loc' hañ"
+
+msgid "Brightness"
+msgstr "Tarzhad"
+
+msgid "Brightness control unavailable."
+msgstr "N'eo ket hegerz ar reolerezh tarzhad."
+
+msgid "Browse archives"
+msgstr "Furchal an dielloù"
+
+msgid "Browse files"
+msgstr "Furchal ar restroù"
+
+msgid "Browse members"
+msgstr "Furchal ar c' hoarierien"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Dibabit da c'hlonañ"
+
+msgid "Btrfs snapshots"
+msgstr "Skeudennigoù Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Dehaezadur ac'hubet pe eilañ"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   Lenn hepken"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Skrivadus"
+
+msgid "CHROOT options"
+msgstr "Dibarzhioù CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Merour · Skrivadus"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF adkargañ"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Pareañ ar reizhiad"
+
+msgid "CPU auto"
+msgstr "CPU emgefreek"
+
+msgid "CPU saver"
+msgstr "Diskwel saviad an CPU"
+
+msgid "Cache"
+msgstr "Krubuilh"
+
+msgid "Calibration required"
+msgstr "Kalibradur ret"
+
 msgid "Cancel"
 msgstr "Nullañ"
 
+msgid "Cannot find or mount Fedora."
+msgstr "N'haller ket kavout pe mont Fedora."
+
+msgid "Cannot inspect files."
+msgstr "N’haller ket gwiriañ ar restroù."
+
+msgid "Cannot open file session."
+msgstr "N' hellan ket digeriñ an dalc' h restr."
+
+msgid "Cannot open provisioning input"
+msgstr "N'eus ket tu da zigeriñ an enankad"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "N'haller ket lenn an diell. Ereoù, restroù dibar ha treugoù dister a zo nac'het. Bevenn 10,000 bouetaduroù ha 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "N' hellan ket lenn an alc' hwezioù"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "N'haller ket arverañ an diell-mañ. Gwiriit sinadur an embanner."
+
+msgid "Capacity"
+msgstr "Kenderc' hel"
+
+msgid "Capacity unknown"
+msgstr "Dianav eo an talvoud"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "C'hwitadenn war ar c'hargañ. Gwiriit ho ereañ, ho batre ha ho kevreadenn USB."
+
+msgid "Change GPT"
+msgstr "Kemmañ GPT"
+
+msgid "Changed"
+msgstr "Kemmet"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Enrollet eo bet ar c'hemmoù war ar gantenn. Ur c'harg fall a c'hall lakaat Fedora da vezañ didalvoudek. Tap exit evit kuitaat."
+
+msgid "Charging"
+msgstr "Kargañ ar batre"
+
+msgid "Check"
+msgstr "Gwiriekaat"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Gwiriekaat an ostilhoù Fedora hag an aotreoù."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Gwiriekaat USB, ment ZIP ha RAM dieub."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Gwiriekaat ho Wi-Fi ha ho alc'hwez SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Gwiriekaat Wi-Fi, an SSH dehaezadur, known_hosts ha id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Gwiriekaat ha ratreañ ext4"
+
+msgid "Check available memory and session."
+msgstr "Gwiriekaat ar memor hag an dalc' h da gaout."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Gwiriañ reizhder ar batre, kargañ (40% da vihanañ), egor Fedora (8 GiB) ha ledander an diell. Lakaat 2 GiB dieub war an dehaezadur."
+
+msgid "Check battery, packages and storage."
+msgstr "Gwiriekaat ar batre, ar pakadoù hag an enrollañ."
+
+msgid "Check charge and free space."
+msgstr "Gwiriekaat ar c'harg hag an egor dieub."
+
+msgid "Check failed. GPT unchanged."
+msgstr "C'hwitadenn war ar gwiriañ. GPT n'eo ket bet kemmet."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "C'hwitadenn war ar gwiriañ. Gwiriekaat an nerzh hag ar batre."
+
+msgid "Check kernel"
+msgstr "Gwiriekaat ar c' hartn"
+
+msgid "Check password length"
+msgstr "Gwiriekaat hirder an tremenger"
+
+msgid "Check space and battery."
+msgstr "Gwiriekaat an egor ha ar batre."
+
+msgid "Check system"
+msgstr "Gwiriekaat ar reizhiad"
+
+msgid "Check system health"
+msgstr "Gwiriekaat reizhiad ar reizhiadur"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Gwiriekaat ar c' hanol USB, an tremenger, an esaouenn hag anv an dehaezadur. N' eo ket rasklet ar restroù a zo c' hoazh."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Gwiriekaat ar c'habel roadennoù hag ar porzh USB war an urzhiataer. Klaskit kevreañ adarre."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Gwiriekaat an unvez USB ext4 hag an tremenger. Skoret hepken, lenn a c'haller ar parzhioù didalvoudek. Enrollet e vo ar restroù a zo c'hoazh."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Gwiriekaat ar gwareziñ a-bezh hag an holl ereoù war an hevelep dehaezadur. Loc'hañ ur gwarezañ a-holl nevez ma fell."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Gwiriañ stlennvon ar pakadoù, hizivaat Fedora pe adstallañ pakadoù ar c'hreiz. Adtresañ evit gwelout ar c’herzhlevr DNF diwezhañ."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Gwiriañ ar c'herzhlevr loc'hañ a-raok evit an amzer-derc'hel. Digevreañ an drobarzhelloù USB ha klaskit adarre."
+
+msgid "Check your input."
+msgstr "Gwiriekaat ho enankad."
+
+msgid "Check, upgrade or repair"
+msgstr "Gwiriekaat, hizivaat pe ratreañ"
+
+msgid "Checking SSH…"
+msgstr "Emaon o wiriañ SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Emaon o gwiriañ diverradenn ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Emaon o wiriañ ar sinadur hag an endalc' had…"
+
+msgid "Checking system…"
+msgstr "Emaon o gwiriañ ar reizhiad…"
+
+msgid "Choose a home file to restore"
+msgstr "Diuzit ur restr lec'hiadur da assaviñ"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Dibabit un anv nevez en ur renkell a zo c' hoazh."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Dibabit ur parzhad   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Staliañ naonus a zilemel an holl roadoù arveriad. Skrivañ a ra super, userdata ha dtbo a-bezh hag al loc'hañ. Gwiriekaat ho gwareziñoù hag ho hent adalvoudekaat diavaez."
+
+msgid "Clean packages"
+msgstr "Naetaat ar pakadoù"
+
+msgid "Cleanup"
+msgstr "Naetaat"
+
+msgid "Cleanup plan"
+msgstr "Goullonderiñ ar raktres"
+
+msgid "Clear"
+msgstr "Goullonderiñ"
+
+msgid "Clear history"
+msgstr "Goullonderiñ an istor"
+
+msgid "Clear package cache"
+msgstr "Goullonderiñ krubuilh ar pakadoù"
+
+msgid "Clear sideload files"
+msgstr "Goullonderiñ ar restroù karget"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "N'eo ket hegerz an eurier. Sinkroniñ an eur e Fedora."
+
 msgid "Close"
 msgstr "Serriñ"
+
+msgid "Close connections first"
+msgstr "Serriñ ar gevreadenn"
+
+msgid "Close terminal"
+msgstr "Serriñ an termenell"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Serriñ an treuzkasoù hag implijout un estez merour lec' hel."
+
+msgid "Close transfers first."
+msgstr "Serriñ an treuzkas"
+
+msgid "Cold"
+msgstr "Korf"
+
+msgid "Columns"
+msgstr "Bannoù"
+
+msgid "Compare"
+msgstr "Kenderc' hel"
+
+msgid "Compare home files in two archives"
+msgstr "Kenderc'hel restroù ar gêr e daou diell"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Kenderc'hel an alc'hwez ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Kenderc'hel gant an arveriad"
+
+msgid "Completed"
+msgstr "Echu"
+
+msgid "Confirm"
+msgstr "Kadarnaat"
+
+msgid "Confirm action"
+msgstr "Kadarnaat an ober"
+
+msgid "Confirm on device"
+msgstr "Kadarnaat war an drobarzhell"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Kadarnaat war ar skramm-treset enframmet."
+
+msgid "Confirm operation"
+msgstr "Kadarnaat an obererezh"
+
+msgid "Confirmation mismatch"
+msgstr "N'eo ket a-du ar gwareziñ"
+
+msgid "Confirmed"
+msgstr "Kadarnaet"
+
+msgid "Connect"
+msgstr "Kevreañ"
+
+msgid "Connect a USB data cable"
+msgstr "Kevreañ ouzh ur c'habel roadennoù USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Kevreañ ur c'habel roadennoù USB evit MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Kevreañ ur c'habel roadennoù USB ouzh an urzhiataer."
+
+msgid "Connect from PC"
+msgstr "Kevreañ diouzh an urzhiataer"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Kevreañ un unvez USB ext4 gant egor dieub. Kemmañ a ra an daolenn parzhaduroù hepken. N'eo ket dilec'hiet ar restroù ha n'eus ket ur reizhiad oberiant staliet. Roadennoù a c'hellfe bezañ kollet."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Kevreañ ouzh Wi-Fi da gentañ."
+
+msgid "Connect with password"
+msgstr "Kevreañ gant an tremenger"
+
+msgid "Connected"
+msgstr "Kevreet"
 
 msgid "Connecting"
 msgstr "Emaon o kevreañ ouzh"
@@ -38,20 +734,185 @@ msgstr "Emaon o kevreañ ouzh"
 msgid "Connecting…"
 msgstr "Emaon o kevreañ ouzh…"
 
+msgid "Connection details"
+msgstr "Munudoù ar gevreadenn"
+
+msgid "Connection failed"
+msgstr "Kevreadenn sac' het"
+
+msgid "Connection failed. Check the password."
+msgstr "Sac' het eo ar gevreadenn. Gwiriekaat an tremenger."
+
 msgid "Connections"
 msgstr "Kennaskoù"
 
 msgid "Continue"
 msgstr "Kenderc'hel"
 
+msgid "Continue to Fedora"
+msgstr "Kenderc'hel da Fedora"
+
+msgid "Cool"
+msgstr "Koant"
+
+msgid "Copied and verified"
+msgstr "Eilet ha gwiriet"
+
 msgid "Copy"
 msgstr "Eilañ"
+
+msgid "Copy and verify"
+msgstr "Eilañ ha gwiriañ"
+
+msgid "Copy files to USB"
+msgstr "Eilañ ar restroù war an USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Eilañ da gentañ pa vez dilec'hiet etre ar gantennadoù."
+
+msgid "Copy here"
+msgstr "Eilañ amañ"
+
+msgid "Copy queue"
+msgstr "Eilañ al lost"
+
+msgid "Copy to"
+msgstr "Eilañ e"
+
+msgid "Copying"
+msgstr "Emaon o eilañ"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Ne m' eus ket gallet arloañ ar mod CPU d' an holl c' hlusterioù."
+
+msgid "Could not save. Remove a key."
+msgstr "N' hellan ket enrollañ. Dilemel an alc' hwez."
+
+msgid "Create"
+msgstr "Krouiñ"
+
+msgid "Create ZIP"
+msgstr "Krouiñ ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Krouiñ ur skrammpaker pe un eilad skrivus"
+
+msgid "Create folder"
+msgstr "Krouiñ un teuliad"
+
+msgid "Create…"
+msgstr "Krouiñ…"
+
+msgid "Critical"
+msgstr "Kritek"
+
+msgid "Current administrator session"
+msgstr "Dalc' h ar merour red"
+
+msgid "Current boot"
+msgstr "Loc' hañ red"
+
+msgid "Current layout"
+msgstr "Traoñ bremanel"
+
+msgid "Current layout and new plan"
+msgstr "Traoñ bremanel ha planenn nevez"
+
+msgid "Custom names and order"
+msgstr "Anvioù personelaet hag urzhiad"
 
 msgid "Cut"
 msgstr "Troc'hañ"
 
+msgid "DEFLATE init"
+msgstr "N'haller ket loc'hañ DEFLATE"
+
+msgid "DNF cache"
+msgstr "Gruz DNF"
+
+msgid "DNF check"
+msgstr "Gwiriekaat DNF"
+
+msgid "DNF completed."
+msgstr "DNF echuet."
+
+msgid "DNF job running…"
+msgstr "Emaon o seveniñ al labour DNF…"
+
+msgid "DNF packages"
+msgstr "Pakadoù DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF a adstal ar bash, coreutils, RPM ha dnf5. Kendalc'h an tredan a-dreñv betek ma vo echu an ober."
+
+msgid "DNF reported an error."
+msgstr "DNF a zo o lavarout ur fazi."
+
+msgid "DNF update"
+msgstr "Hizivaat DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF a hizivaat an egor arveriad Fedora. Krouilh, Assevel ha pakadoù loc'hañ a zo diverket. Kendalc'hit an tredan warne betek ma vo echu an ober."
+
+msgid "Dark"
+msgstr "Teñval"
+
+msgid "Data allocation"
+msgstr "Degasadur roadoù"
+
+msgid "Data loss consent"
+msgstr "Aotreañ koll ar roadoù"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Kollet e vefe ar roadoù. Skrivit mat evit kavout gwir."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Kollet e c'hellfe bezañ ar roadennoù war ar parzhad diuzet. Gwiriit ho gwareziñ hag an niver parzhadur. N'haller ket nullañ an enrollañ."
+
+msgid "Data partitions"
+msgstr "Parzhadur ar roadoù"
+
+msgid "Data · "
+msgstr "Deiziad  : · "
+
+msgid "Date ↓"
+msgstr "Deiziad ↓"
+
+msgid "Dead"
+msgstr "Marv"
+
+msgid "December"
+msgstr "Kerzu"
+
+msgid "Decrypt"
+msgstr "Ezrinegañ"
+
+msgid "Decrypt file"
+msgstr "Ezrinegañ ar restr"
+
 msgid "Delete"
 msgstr "Distruj"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Dilemel ar gontennoù, ar roadoù personel hag an arloadoù ouzhpennet?"
+
+msgid "Delete files"
+msgstr "Dilemel ar restroù"
+
+msgid "Delete staged files?"
+msgstr "Dilemel ar restroù diuzet?"
+
+msgid "Delete…"
+msgstr "& Dilemel…"
+
+msgid "Deny"
+msgstr "& Nac' h"
+
+msgid "Dependencies"
+msgstr "Dalc' hioù"
+
+msgid "Dependencies and core files"
+msgstr "Dalc'hoù ha restroù kreiz"
 
 msgid "Desktop"
 msgstr "Burev"
@@ -59,17 +920,80 @@ msgstr "Burev"
 msgid "Details"
 msgstr "Munudoù"
 
+msgid "Detected"
+msgstr "Dinoet"
+
 msgid "Device"
 msgstr "Trobarzhell"
+
+msgid "Device mode"
+msgstr "Mod an drobarzhell"
+
+msgid "Device status"
+msgstr "Stad an drobarzhell"
+
+msgid "Device, versions and installation"
+msgstr "Trobarzhell, stummoù ha staliañ"
 
 msgid "Devices"
 msgstr "Trobarzhelloù"
 
+msgid "Diagnose"
+msgstr "Dianaozañ"
+
 msgid "Diagnostics"
 msgstr "Dezarn"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostikoù ha gwirder RPM"
+
 msgid "Disabled"
 msgstr "Marv"
+
+msgid "Discard RAM copy"
+msgstr "Lemel an eilad RAM"
+
+msgid "Discharging"
+msgstr "Emaon o kargañ"
+
+msgid "Disconnect"
+msgstr "Digevreañ"
+
+msgid "Disconnected"
+msgstr "Digevreet"
+
+msgid "Disk"
+msgstr "Trobarzhell ar gantennad"
+
+msgid "Disk & network"
+msgstr "& Rouedad ar bladenn"
+
+msgid "Disk check"
+msgstr "Gwiriekaat ar gantenn"
+
+msgid "Disk passphrase"
+msgstr "Lavarenn tremen ar gantenn"
+
+msgid "Disk report"
+msgstr "Daolenn ar gantenn"
+
+msgid "Disk response unavailable"
+msgstr "Respont ar gantenn dihegerz"
+
+msgid "Disk usage"
+msgstr "Implijit ar bladenn"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Kantenn · UFS + USB / Rouedad · N'eo ket enrollet"
+
+msgid "Display"
+msgstr "Diskouez"
+
+msgid "Display and CPU"
+msgstr "Diskouez ha CPU"
+
+msgid "Display and appearance"
+msgstr "Diskouez ha gwelout"
 
 msgid "Display, security and input"
 msgstr "Skramm, surentez hag enankad"
@@ -77,107 +1001,1424 @@ msgstr "Skramm, surentez hag enankad"
 msgid "Done"
 msgstr "Graet"
 
+msgid "Download"
+msgstr "Enkargañ"
+
+msgid "Download system archive"
+msgstr "Enkargañ an diell reizhiad"
+
+msgid "Downloading"
+msgstr "O pellgargañ"
+
+msgid "Downloading system…"
+msgstr "Emaon o pellgargañ ar reizhiad…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Enkargañ ha kargañ a-gleiz ADB"
+
+msgid "Dual"
+msgstr "Daou reizhiad"
+
+msgid "Duplicate files"
+msgstr "Eilañ ar restroù"
+
+msgid "Each account has its own trusted computers."
+msgstr "An holl gontoù a zo gant o urzhiataerioù dibar."
+
+msgid "Each system copy matches its boot slot."
+msgstr "An holl restroù diwar-benn an anv-badez Loeiz a vo kavet e Wikimedia Commons."
+
 msgid "Edit"
 msgstr "Aozañ"
+
+msgid "Empty folder"
+msgstr "Renkell goullo"
+
+msgid "Enable 5 min"
+msgstr "Bevaat 5 min"
 
 msgid "Enabled"
 msgstr "Bevaet"
 
+msgid "Encrypt"
+msgstr "Enrinegañ"
+
+msgid "Encrypt and back up"
+msgstr "Enrinegañ ha gwareziñ"
+
+msgid "Encrypt file"
+msgstr "Enrinegañ ar restr"
+
+msgid "Encrypted USB backup"
+msgstr "Gwareziñ USB enrineget"
+
+msgid "Encrypted partition backups"
+msgstr "Gwareziñ ar parzhioù enrineget"
+
+msgid "Encrypted remote backup"
+msgstr "Gwareziñ a- bell enrineget"
+
+msgid "Encryption"
+msgstr "Enrinegañ"
+
+msgid "Enter"
+msgstr "Enankañ"
+
+msgid "Enter the backup passphrase."
+msgstr "Roit al lavarenn tremen gwareziñ."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Roit an anv kentañ userdata capacity to preview."
+
+msgid "Erase"
+msgstr "Dilemel ar roadoù"
+
+msgid "Erase all data and install"
+msgstr "Dilemel an holl roadennoù ha staliañ"
+
+msgid "Erase and install"
+msgstr "Dilemel ha staliañ"
+
+msgid "Error "
+msgstr "Fazi "
+
+msgid "Error help"
+msgstr "Skoazell Fazi"
+
+msgid "Errors"
+msgstr "Fazioù"
+
+msgid "Errors corrected."
+msgstr "Fazioù reizhet."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Fazioù kavet. Gwareziñ a- raok klask ratreañ ent emgefreek."
+
+msgid "Estimate"
+msgstr "Skeudenn"
+
+msgid "Estimate includes excluded files."
+msgstr "Restroù dieubet zo e-barzh ar c'hiz."
+
+msgid "Estimate unavailable"
+msgstr "N' eo ket hegerz"
+
+msgid "Estimated full in · "
+msgstr "Leun a-bezh · "
+
+msgid "Estimated wear · A"
+msgstr "Dibaboù · A-M_BAR_Arabeg"
+
+msgid "Estimated wear · B"
+msgstr "Dibaboù · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Diwar-benn ar c'hoarier echedoù, ar skrivagner hag ar skrivagnerez gall."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Dilemel an ouzhpennadoù · 0 – 100%"
+
+msgid "Execute"
+msgstr "Seveniñ"
+
+msgid "Existing dual boot"
+msgstr "Loc' hañ an daou"
+
+msgid "Existing files are preserved."
+msgstr "Enrollet eo ar restroù endeo."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "N'haller ket kontañ ar parzhadoù a zo c'hoazh div wech."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Gortozet e oa Uke Fedora manifest.json, SHA256SUMS, boot.img ha linux.img pe userdata.img."
+
 msgid "Expired"
 msgstr "Kabac'het"
+
+msgid "Export"
+msgstr "Ezporzh"
+
+msgid "Export as a file on USB"
+msgstr "Ezporzh evel ur restr war USB"
+
+msgid "Export image"
+msgstr "Ezporzhiañ ar skeudenn"
+
+msgid "Export to USB"
+msgstr "Ezporzh da USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Ezporzhiañ ar skeudenn hep enrinegañ war ur USB"
+
+msgid "External volume"
+msgstr "Nerzh diavaez"
+
+msgid "Extract"
+msgstr "Eztennañ"
+
+msgid "Extract to folder"
+msgstr "Eztennañ en teuliad"
+
+msgid "Extraction folder"
+msgstr "Teuliad eztennañ"
+
+msgid "Extras"
+msgstr "Aotreoù"
+
+msgid "Failed service start"
+msgstr "Sac' het eo loc' hañ ar servij"
+
+msgid "Failed services"
+msgstr "Servijoù sac' het"
+
+msgid "Failed. Check your entries."
+msgstr "Sac' het. Gwiriekaat ho bouetaduroù."
+
+msgid "Fastboot pair prepared"
+msgstr "Prenet eo ar c'houer Fastboot"
+
+msgid "February"
+msgstr "Cʼhwevrer"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Skrivadus CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Restroù Fedora ha lec'hiadur ar gont-mañ. Diwar-benn al loc'hañ, ar firmware, an alc'hwezioù anavezet ha krubuilhoù. A c'hellfe restroù deoc'h bezañ gant roadennoù a-feson."
+
+msgid "Fedora in "
+msgstr "Fedora e "
+
+msgid "Fedora only"
+msgstr "Fedora hepken"
+
+msgid "Fedora packages"
+msgstr "Pakadoù Fedora"
+
+msgid "Fedora repair center"
+msgstr "Kreizenn ratreañ Fedora"
+
+msgid "Fedora root"
+msgstr "Gwrizienn Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root gwiriañ"
+
+msgid "Fedora share"
+msgstr "Rannañ Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Rannañ Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora a arver an holl egor a chom goude an ouzhpennadennoù."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 40 GiB da vihanañ"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lenn ha skrivañ"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, pladenn ha termenell"
 
+msgid "Fetching GitHub releases…"
+msgstr "Emaon o tegas an embannadurioù GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Emaon o tegas an titouroù…"
+
+msgid "File changed. Select it again."
+msgstr "Kemmet eo ar restr. Dibabit anezhi adarre."
+
+msgid "File copy"
+msgstr "Eilañ ar restr"
+
+msgid "File could not be saved"
+msgstr "N'haller ket enrollañ ar restr"
+
+msgid "File details"
+msgstr "Munudoù ar restr"
+
+msgid "File integrity"
+msgstr "Anterinder ar restr"
+
+msgid "File name"
+msgstr "Anv ar restr"
+
+msgid "File operation in progress."
+msgstr "Emaon o seveniñ ar restr."
+
+msgid "File restored"
+msgstr "Restr assav"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Servij restroù herzel. Ar rouedad a zo bev c' hoazh."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Reizh eo un tremenger merour evit rannañ restroù ha dermenell."
+
 msgid "File system"
 msgstr "Reizhiad restroù"
+
+msgid "File systems"
+msgstr "Reizhiadoù restroù"
+
+msgid "File transfer · Back to SSH"
+msgstr "Treuzkas restroù · En-dro da SSH"
 
 msgid "Files"
 msgstr "Restroù"
 
+msgid "Files and shell"
+msgstr "Restroù ha shell"
+
+msgid "Files extracted"
+msgstr "Restroù eztennañ"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Ar restroù a vo kaset d'un teuliad nevez Uke-… renkell er gêr. Enrollet eo ar restroù a zo c'hoazh."
+
 msgid "Filesystem"
 msgstr "Reizhiad restroù"
+
+msgid "Filesystem check"
+msgstr "Gwiriekaat ar reizhiad restroù"
+
+msgid "Filesystem clean."
+msgstr "Goullonderiñ ar reizhiad restroù."
+
+msgid "Filters"
+msgstr "Siloù"
+
+msgid "First install"
+msgstr "Staliañ kentañ"
+
+msgid "First only"
+msgstr "Diwezhañ hepken"
+
+msgid "Flashlight"
+msgstr "Torr- lastez"
+
+msgid "Flashlight unavailable."
+msgstr "N' eo ket hegerz ar gloc' her."
+
+msgid "Flashlight · 60 s"
+msgstr "Torr- lastez · 60 s"
+
+msgid "Folder"
+msgstr "& Renkell"
 
 msgid "Folders and permissions"
 msgstr "Teuliadoù hag aotreoù"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Evit USB, roit Gwareziñ diouzh ar gêr."
+
+msgid "Forget"
+msgstr "Disoñj"
+
+msgid "Forget saved network?"
+msgstr "Disoñjal ar rouedad enrollet?"
+
+msgid "Forget this computer"
+msgstr "Disoñjal an urzhiataer-mañ"
+
+msgid "Format status unavailable"
+msgstr "N'eo ket hegerz ar furmad"
+
+msgid "Format unverified"
+msgstr "Furmad dianav"
+
+msgid "Formatting ext4"
+msgstr "Emaon o furmadiñ ext4"
+
+msgid "Free space and cache"
+msgstr "Egor dieub ha grubuilh"
+
+msgid "Friday"
+msgstr "gwener"
+
+msgid "Full"
+msgstr "Leun"
+
+msgid "Full + reserve"
+msgstr "Leun + dasparzh"
+
+msgid "Full backup"
+msgstr "Gwareziñ leun"
+
+msgid "Full file backup"
+msgstr "Gwareziñ ar restr a-bezh"
+
+msgid "Full or incremental"
+msgstr "Leun pe kreñvlec'h"
+
+msgid "Full stall"
+msgstr "Memor leun"
+
+msgid "GPT and rollback"
+msgstr "GPT ha rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT change · Risk of data loss"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Diverkañ a c'hell ar c'hemmoù GPT ar roadoù. N'eo ket dilec'hiet ar reizhiad restroù."
+
+msgid "GPT digest failed"
+msgstr "C'hwitadenn war diverradenn GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "N'assav ket GPT ar restroù. Ur gwareziñ personel a zo ret."
+
+msgid "GPT header checksum differs"
+msgstr "Disheñvel eo ar sammad gwiriañ er reollin GPT"
+
+msgid "GPT map and USB edits"
+msgstr "Kartenn GPT hag aozañ USB"
+
+msgid "GPT name"
+msgstr "Anv GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Lenn an tarzh GPT n'eo ket echu"
+
+msgid "GPT tools"
+msgstr "Ostilhoù GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "Gwiriekaat GPT. Staliañ luniennoù ar reizhiad kent loc'hañ."
+
+msgid "Gateway"
+msgstr "Treuzell"
+
+msgid "Generations"
+msgstr "Genrouedad"
+
+msgid "GitHub access or verification failed."
+msgstr "C'hwitadenn war an ereañ pe ar gwiriañ gant GitHub."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP lec'hel ha USB"
+
+msgid "Go back"
+msgstr "Mont en-dro"
+
+msgid "Go to path · home / usb"
+msgstr "Mont d'an treug · lec'hiadur / USB"
+
+msgid "Good"
+msgstr "Mat"
+
+msgid "Graphics"
+msgstr "Grafikonoù"
+
+msgid "Grid"
+msgstr "Kefluniadur ar gael"
+
 msgid "Group"
 msgstr "Strollad"
+
+msgid "Grow…"
+msgstr "Kreskiñ…"
 
 msgid "Help"
 msgstr "Skoazell"
 
+msgid "Hidden"
+msgstr "Kuzhet"
+
+msgid "Hidden SSID"
+msgstr "SSID kuzhet"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi kuzhet"
+
+msgid "Hide"
+msgstr "Kuzhat"
+
+msgid "Hide hidden files"
+msgstr "Kuzhat ar restroù kuzhet"
+
+msgid "Hide keyboard"
+msgstr "Kuzhat ar stokellaoueg"
+
+msgid "History"
+msgstr "Istor"
+
+msgid "Home"
+msgstr "Kefluniadur ar servijer"
+
+msgid "Home files"
+msgstr "Restroù er gêr"
+
+msgid "Home files differing between the selected archives"
+msgstr "Restroù ti disheñvel etre an dielloù diuzet"
+
 msgid "Home folder"
 msgstr "Renkell ar gêr"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Renkell er- gêr · Restr unan · 1 GiB uhelañ"
+
+msgid "Hot"
+msgstr "Teñvalcolor"
+
+msgid "I understand. Continue"
+msgstr "Kompren a ran. Kenderc'hel"
+
+msgid "I verified my backup and recovery path"
+msgstr "Gwiriekaat 'meus an treug gwareziñ hag astenn"
+
+msgid "I/O error"
+msgstr "Fazi I/O"
+
+msgid "Identifiers hidden."
+msgstr "Anvelezh kuzhet."
+
+msgid "Idle"
+msgstr "Dargouezhek"
+
+msgid "Image"
+msgstr "Lunienn ar gantennad"
+
+msgid "Image exported to USB"
+msgstr "Skeudenn ezporzhiet da USB"
+
+msgid "Image overflow"
+msgstr "Diwar-benn ar skeudenn"
+
+msgid "Image verified"
+msgstr "Skeudenn gwiriet"
+
+msgid "Image · Read only"
+msgstr "Skeudenn · Lenn hepken"
+
+msgid "Incremental"
+msgstr "Gwareziñ kreñv"
+
+msgid "Incremental backup"
+msgstr "Gwareziñ kreñv"
 
 msgid "Information"
 msgstr "Titouroù"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Enkas"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Gwelout pe ratreañ en ur chroot skrivus"
+
+msgid "Install age"
+msgstr "Staliañ"
+
+msgid "Install stopped · "
+msgstr "Staliañ arventennet · "
+
+msgid "Installation"
+msgstr "Staliañ"
+
 msgid "Installation and partitioning"
 msgstr "Staliañ ha rannañ ar bladenn"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Staliañ bloket. Gwiriekaat an dalc' h hag ar gantenn."
 
 msgid "Installed"
 msgstr "Staliet"
 
+msgid "Installed · Four partitions verified"
+msgstr "Staliet · Pevar parzhad gwiriet"
+
+msgid "Insufficient free space."
+msgstr "N'eus ket a-walc'h a egor dieub."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "N'eus ket egor a-walc'h. Gwiriit ar c'hemmoù hag ar parzhioù diuzet."
+
+msgid "Interface language"
+msgstr "Yezh an etrefas"
+
+msgid "Interface scale"
+msgstr "Skeulaat an etrefas"
+
+msgid "Internal layout"
+msgstr "Treuzwel diabarzh"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Enkargañ ar restr"
+
+msgid "Invalid compressed data"
+msgstr "Didalvoudek eo ar roadoù koazhet"
+
+msgid "Invalid extent"
+msgstr "Ledad ar gantennad didalvoudek"
+
+msgid "Invalid name"
+msgstr "Anv didalvoudek"
+
+msgid "Invalid optional size."
+msgstr "Ment dibar didalvoudek."
+
+msgid "Invalid partition"
+msgstr "Parzhadur didalvoudek"
+
+msgid "Invalid signature"
+msgstr "Didalvoudek eo ar sinadur"
+
+msgid "Invalid value. Check the size."
+msgstr "Gwerzh didalvoudek. Gwiriekaat ar vent."
+
+msgid "Irreversible · Active slot"
+msgstr "N' hellan ket dizober · Lugent oberiant"
+
+msgid "January"
+msgstr "Genver"
+
+msgid "Join Wi-Fi"
+msgstr "Kevreañ ouzh Wi-Fi"
+
+msgid "July"
+msgstr "Gouere"
+
+msgid "June"
+msgstr "Mezheven"
+
+msgid "KDE and GNOME"
+msgstr "KDE ha GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Mirout ar restroù pe loc'hañ a-nevez"
+
+msgid "Keep my personal files"
+msgstr "Mirout ma restroù personel"
+
+msgid "Keep power and USB connected."
+msgstr "Mirout an tredan ha an USB kevreet."
+
+msgid "Keep power and storage connected."
+msgstr "Kenderc'hel da gevreañ an tredan hag an enrollañ."
+
+msgid "Keep power on until completion."
+msgstr "Kenderc' hel betek an dibenn."
+
+msgid "Keep power on until the job completes."
+msgstr "Kenderc' hel betek ma vo echu an dlead"
+
+msgid "Keep the system"
+msgstr "Mirout ar reizhiad"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Lakaat an daolenn da vezañ tredanet betek fin an obererezh."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Enrollañ ho lavarenn tremen. N'hall ket bezañ adtapoet."
+
 msgid "Kernel"
 msgstr "Kalon"
+
+msgid "Kernel and channel"
+msgstr "Kerzlevr ha sanell"
+
+msgid "Kernel oops"
+msgstr "Oops ar c' harnel"
+
+msgid "Kernel panic"
+msgstr "KerzlevrName"
+
+msgid "Kernel recovery"
+msgstr "Assevel ar c' hreizenn"
+
+msgid "Kernel · "
+msgstr "Kerzlevr · "
+
+msgid "Key exists. Use session only."
+msgstr "Alc' hwez a zo c' hoazh. Implijit an estez hepken."
+
+msgid "Key installation failed."
+msgstr "Sac' het eo staliañ an alc' hwez."
+
+msgid "Keyboard"
+msgstr "Stokelloù"
+
+msgid "Keyboard layout"
+msgstr "Lakaat ar stokellaoueg"
+
+msgid "Keyboard layout and devices"
+msgstr "Kefluniadur ar stokellaoueg"
+
+msgid "Keys only"
+msgstr "Stokelloù hepken"
+
+msgid "Keys only · 15 min"
+msgstr "Stokelloù hepken · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Lenn hepken"
 
 msgid "Language"
 msgstr "Yezh"
 
+msgid "Language and input"
+msgstr "Yezh hag enankad"
+
 msgid "Language name"
 msgstr "Brezhoneg"
+
+msgid "Last byte"
+msgstr "Eizhbit diwezhañ"
+
+msgid "Latest known local package"
+msgstr "Pakad lec'hel diwezhañ anavezet"
+
+msgid "Layout"
+msgstr "Kefluniadur ar parzhad"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Kefluniadur ar sternioù"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Lezel d'an nebeutañ 64 GiB evit Android."
+
+msgid "Leaving cancels the download."
+msgstr "Enkargañ ar restr"
+
+msgid "Light"
+msgstr "Goullonderiñ"
+
+msgid "Lines examined · "
+msgstr "Linennoù arveret · "
+
+msgid "Linux space"
+msgstr "Egor Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Diverradenn LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly n'eus ket a ouzhpennoù userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Diouzhoc'h"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Diuzer ebet"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · parzhioù dibar"
+
+msgid "List"
+msgstr "Roll"
+
+msgid "List truncated"
+msgstr "Roll troc'het"
+
+msgid "Local "
+msgstr "Lec' hel "
+
+msgid "Local ZIP"
+msgstr "ZIP lec' hel"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Rouedad lec' hel   ·   OpenSSH"
 
 msgid "Lock"
 msgstr "Prennañ"
 
+msgid "Lock and monitor"
+msgstr "Prennañ ha gortoz"
+
+msgid "Lock and session"
+msgstr "Krouiñ un dalc' h"
+
+msgid "Lock private screens"
+msgstr "Prennañ ar skrammoù prevez"
+
+msgid "Lock rotation"
+msgstr "Prennañ ar c'hwelañ"
+
+msgid "Lock when idle at home"
+msgstr "Prennañ pa vez didalvoudek er gêr"
+
+msgid "Locking cancels the paused queue."
+msgstr "Dibabit ur renkell"
+
+msgid "Locking ends authorization."
+msgstr "Dibabit ur renkell"
+
+msgid "Logs"
+msgstr "Kerzlevr"
+
+msgid "Looking for archives…"
+msgstr "Emaon o klask dielloù…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Restroù personelName"
+
+msgid "MTP + serial shell"
+msgstr "Shell MTP + a- steud"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lenn ha skrivañ"
+
+msgid "MTP · Read only"
+msgstr "MTP · Lenn hepken"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Krouiñ a ra un eilad lec' hel root is-volume war an hevelep drobarzhell. An is-volumoù ennolet a zo dieubet."
+
+msgid "Manage keys"
+msgstr "Merañ an alc' hwezioù"
+
+msgid "Manual"
+msgstr "Arloañ"
+
+msgid "Manual capacity"
+msgstr "Kefluniadur ar reizhiad"
+
+msgid "March"
+msgstr "Meurzh"
+
+msgid "May"
+msgstr "Mae"
+
+msgid "Measured power"
+msgstr "Kefluniadur an argerzhoù"
+
 msgid "Memory"
 msgstr "Memor"
+
+msgid "Memory in use"
+msgstr "Memor arveret"
+
+msgid "Memory pressure · 10 s"
+msgstr "Memor · 10 s"
+
+msgid "Memory settings"
+msgstr "Dibarzhoù ar vemor"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "N'eo ket gwiriekaet migridigezh ar roadennoù Android enrineget."
+
+msgid "Minimums"
+msgstr "Uhelañ"
+
+msgid "Missing SSH public key."
+msgstr "Mankout a ra an alc' hwez foran SSH."
+
+msgid "Missing UFS partition"
+msgstr "Mankout a ra ar parzhad UFS"
+
+msgid "Missing signature"
+msgstr "Mankout a ra sinadur"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Monday"
+msgstr "lun"
+
+msgid "More actions  ›"
+msgstr "Oberoù all ›"
+
+msgid "Mount"
+msgstr "Montañ an nerzh"
+
+msgid "Mount failure"
+msgstr "Fazi mont"
+
+msgid "Mount read-only"
+msgstr "Mont en-linenn hepken"
+
+msgid "Mouse"
+msgstr "Al logodenn"
 
 msgid "Move"
 msgstr "Fiñval"
 
+msgid "Move to"
+msgstr "Dilec'hiañ da"
+
+msgid "Moving"
+msgstr "O tilec'hiañ"
+
+msgid "My files over USB"
+msgstr "Ma restroù dre USB"
+
 msgid "Name"
 msgstr "Anv"
+
+msgid "Name already exists. Choose a new name."
+msgstr "An anv a zo c' hoazh. Dibabit un anv nevez."
+
+msgid "Name ↑"
+msgstr "Anv ↑"
+
+msgid "Name…"
+msgstr "Anv ar restr…"
+
+msgid "Network"
+msgstr "Rouedad"
+
+msgid "Network active"
+msgstr "Rouedad oberiant"
+
+msgid "Network backup"
+msgstr "Gwareziñ ar rouedad"
+
+msgid "Network operation failed"
+msgstr "C'hwitadenn war obererezh ar rouedad"
+
+msgid "Network profiles"
+msgstr "Profiloù ar rouedad"
+
+msgid "Network removed"
+msgstr "Rouedad dilamet"
+
+msgid "Network session ended."
+msgstr "Echu eo an estez rouedad."
+
+msgid "Network task"
+msgstr "Dlead ar rouedad"
+
+msgid "Network · RX + TX"
+msgstr "Rouedad · RX + TX"
 
 msgid "New"
 msgstr "Nevez"
 
+msgid "New file path"
+msgstr "Hent ar restr nevez"
+
 msgid "New folder"
 msgstr "Renkell nevez"
+
+msgid "New unencrypted .img file"
+msgstr "Restr .img dienrineget nevez"
+
+msgid "Next"
+msgstr "Pajenn a heul"
+
+msgid "Next RAM terminal"
+msgstr "Termenell RAM a heul"
+
+msgid "Next boot target"
+msgstr "Dehaezadur luskañ a heul"
+
+msgid "Next boot · "
+msgstr "Loc' hañ a heul · "
+
+msgid "No Android data or shared boot state."
+msgstr "N'eus roadennoù Android na stad luskañ rannet ebet."
+
+msgid "No IPv4"
+msgstr "IPv4 ebet"
+
+msgid "No USB data link"
+msgstr "Ere roadoù USB ebet"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "N' eus istor USB kavet ebet evit an diuzad- mañ. Grait ur gwareziñ a- raok."
+
+msgid "No adjacent space"
+msgstr "Egor ouzhpenn ebet"
+
+msgid "No battery"
+msgstr "Batterienn ebet"
+
+msgid "No differences in these home files."
+msgstr "N' eus diforc' h ebet e restroù ar gêr- mañ."
+
+msgid "No disks"
+msgstr "Kantenn ebet"
+
+msgid "No eligible Fedora administrator."
+msgstr "N'eus ardoer Fedora a-feson ebet."
+
+msgid "No eligible administrator"
+msgstr "N'eus ardoer a-feson ebet"
+
+msgid "No eligible archives."
+msgstr "N' eus diell a-feson ebet."
+
+msgid "No image"
+msgstr "Skeudenn ebet"
+
+msgid "No items yet."
+msgstr "Tra ebet c' hoazh."
+
+msgid "No matches"
+msgstr "Kendoare ebet"
+
+msgid "No matching archives."
+msgstr "N' eus diell kentoc' h ebet."
+
+msgid "No networks found. Scan again."
+msgstr "Rouedad kavet ebet. C'hwilervañ adarre."
+
+msgid "No partitions in this view."
+msgstr "Parzhadur ebet er sell-mañ."
+
+msgid "No password required"
+msgstr "Tremenger ebet rekis"
+
+msgid "No records"
+msgstr "Enrolladur ebet"
+
+msgid "No records available."
+msgstr "Enrolladur hegerz ebet."
+
+msgid "No records to export."
+msgstr "Enrolladur ebet da ezporzh."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "N'eus respont ebet eus an urzhiataer. Gwiriekaat ar c'habel roadennoù USB ha klaskit adarre."
+
+msgid "No saved computers"
+msgstr "Urzhiataer enrollet ebet"
+
+msgid "No sideload files."
+msgstr "N' eus restroù karget war- du ebet."
+
+msgid "No signature"
+msgstr "Sinadur ebet"
+
+msgid "No split without extra partitions."
+msgstr "N'eus ket troc'hañ hep parzhioù ouzhpenn."
+
+msgid "No trusted keyring"
+msgstr "N'eus ket troc'h-alc'hwez diouer ebet"
+
+msgid "No verified GPT."
+msgstr "GPT gwiriet ebet."
+
+msgid "No verified installation path."
+msgstr "N'eus treug staliañ gwiriet ebet."
+
+msgid "No verified reset image available."
+msgstr "N'eus skeudenn adlakaat gwiriañ ebet da gaout."
+
+msgid "No visible error entries"
+msgstr "N' eus bouetadur fazi hewel ebet"
 
 msgid "Normal"
 msgstr "Boas"
 
+msgid "Not charging"
+msgstr "N'eo ket karget"
+
+msgid "Not mounted"
+msgstr "N'eo ket marc'het"
+
+msgid "November"
+msgstr "Du"
+
+msgid "OK"
+msgstr "Mat eo"
+
+msgid "October"
+msgstr "Here"
+
 msgid "Off"
 msgstr "Ebet"
+
+msgid "Offline"
+msgstr "E_zlinenn"
+
+msgid "Offline check"
+msgstr "Gwiriekaat enlinenn"
+
+msgid "On"
+msgstr "Bevaat"
+
+msgid "On-screen keyboard"
+msgstr "Klavier war ar skramm"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Skrivet e vez diverradenn anvet hepken war an USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Dilemel ar renkelloù goullo hepken."
+
+msgid "Only local package information is shown."
+msgstr "Diskouezet e vez titouroù ar pakad lec'hel hepken."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Ar c'hodadur hag ar skeudennoù a zo enrollet."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "N'eo nemet war hoc'h urzhiataer e-unan e c'hall an dalc'h-mañ ardeiñ Wi-Fi, SSH, restroù, gwareziñ ha hizivaat dre ukerec. Un dachenn-labour shell padennek eo."
 
 msgid "Open"
 msgstr "Digeriñ"
 
+msgid "Open MTP read-only"
+msgstr "Digeriñ MTP lenn-hepken"
+
+msgid "Open USB from Home first."
+msgstr "Digeriñ an USB diouzh ar gêr da gentañ."
+
+msgid "Open folder"
+msgstr "Digeriñ an teuliad"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP sinadur gwiriet"
+
+msgid "Operation failed"
+msgstr "C'hwitadenn war an obererezh"
+
+msgid "Operation failed."
+msgstr "Sac' het eo an obererezh."
+
+msgid "Operation failed. Try again."
+msgstr "Sac' het eo an obererezh. Klaskit adarre."
+
+msgid "Operation stopped. "
+msgstr "Gwezhiad arventennet. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Gwezhiad dihegerz. Gwiriekaat ar rakgerzhioù loc' hañ."
+
+msgid "Optional partitions"
+msgstr "Parzhaduroù dibar"
+
+msgid "Original extent"
+msgstr "Dibarzhoù ar skeudenn"
+
+msgid "Original partition table."
+msgstr "Taolenn parzhadur kentañ."
+
+msgid "Original userdata capacity"
+msgstr "Kefluniadur an arveriad"
+
+msgid "Other"
+msgstr "All"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Kefluniadur all pe kernel diskorr"
+
+msgid "Out of memory"
+msgstr "Memor ebet"
+
+msgid "Over voltage"
+msgstr "War- c' horre"
+
+msgid "Overheat"
+msgstr "Ragoulz"
+
+msgid "Overview"
+msgstr "Diverradenn"
+
+msgid "Overwrite data"
+msgstr "Rasklañ ar roadoù"
+
 msgid "Owner"
 msgstr "Perc'henn"
+
+msgid "Owner ID is preserved."
+msgstr "Kefluniadur ar perc' henn"
 
 msgid "Ownership"
 msgstr "Perc'henniezh"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG enrollet en ho renkell er- gêr."
+
+msgid "Package history"
+msgstr "Istor ar pakad"
+
+msgid "Package installation"
+msgstr "Staliañ ar pakad"
+
+msgid "Partition backup verified"
+msgstr "Gwareziñ ar parzhioù gwiriet"
+
+msgid "Partition details"
+msgstr "Munudoù ar parzhadur"
+
+msgid "Partition disk"
+msgstr "Pladenn ar parzhadur"
+
+msgid "Partition manager"
+msgstr "Merour ar parzhadoùComment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Planenn ar parzhad · 1 MiB a steudadur"
+
+msgid "Partition sizes"
+msgstr "Ment ar parzhadur"
+
+msgid "Partitioning"
+msgstr "O parzhañ"
+
+msgid "Partitions"
+msgstr "Parzhaduroù"
+
+msgid "Passed"
+msgstr "Aotreet"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Lavarenn tremen · 8–128 oc' h"
+
 msgid "Password"
 msgstr "Ger-tremen"
+
+msgid "Password and key · 5 min"
+msgstr "Tremenger hag alc' hwez · 5 min"
+
+msgid "Password required"
+msgstr "Ger-tremen rekis"
+
+msgid "Password · 5 min"
+msgstr "Ger-tremen · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Ger-tremen, prennañ an diweredekaat ha rannañ"
 
 msgid "Paste"
 msgstr "Pegañ"
 
+msgid "Pause"
+msgstr "Ehan"
+
+msgid "Paused"
+msgstr "Ehanet"
+
+msgid "Pending"
+msgstr "En argerzh"
+
+msgid "Per action"
+msgstr "An holl oberoù"
+
+msgid "Performance"
+msgstr "Perzh- mat"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Dilemel an ergorenn-mañ da viken? Ne c' hellit ket dizober."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "An aotre a ziverc'h goude 20 eilenn hep kevreadenn. Tu 'zo deoc'h klask adarre."
+
 msgid "Permissions"
 msgstr "Aotreoù"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Ar roadennoù personel hag an arloadoù ouzhpenn a vez rannet."
+
+msgid "Physical keyboard"
+msgstr "Klavier fizikel"
+
+msgid "Physical partitions"
+msgstr "Parzhaduroù fizikel"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Lec'hiañ ar 24 Dec Steuñvañ pe skorañ Xiaomi firmware ZIP d'an USB drobarzhell root pe seveniñ adb sideload file.zip war an urzhiataer. Kargañ ar restr e RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Lec'hiañ sinadur an embanner .zip.asc a-dal d'ar ZIP."
+
+msgid "Plan new layout"
+msgstr "Planiañ un doare-skrivañ nevez"
+
+msgid "Planned · information only"
+msgstr "Steuñv · titouroù hepken"
+
+msgid "Please wait…"
+msgstr "Gortozit mar plij…"
+
+msgid "Poor"
+msgstr "Dibosuply"
+
+msgid "Power button · Turn off display"
+msgstr "Afell tredan · Marvaat ar skramm"
+
+msgid "Power or layout changed"
+msgstr "Kemmet eo an tredan pe an doare"
+
+msgid "Power source"
+msgstr "Tarzh an tredan"
+
+msgid "Powered"
+msgstr "Dibarzhoù ar reizhiad"
+
+msgid "Preflight changed"
+msgstr "Kemmet eo ar gwiriadurioù diaraok"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Prientiñ restroù hepken. N'eus parzhadur ebet da skrivañ."
+
+msgid "Preparing encrypted backup"
+msgstr "Emaon o prientiñ ur gwareziñ enrineget"
+
+msgid "Preparing installation"
+msgstr "Emaon o prientiñ ar staliañ"
+
+msgid "Preparing system files…"
+msgstr "O prientiñ restroù ar reizhiad…"
+
+msgid "Preview"
+msgstr "Alberz"
+
+msgid "Preview unavailable."
+msgstr "N' eo ket hegerz an alberz."
+
+msgid "Previous"
+msgstr "Diwezhatoc' h"
+
+msgid "Previous boot"
+msgstr "Loc' hañ diaraok"
+
+msgid "Privacy"
+msgstr "Prevez"
+
+msgid "Processes"
+msgstr "Argerzhoù"
+
+msgid "Processing"
+msgstr "Emaon oc' h arverañ"
+
+msgid "Processor"
+msgstr "Arveriad"
+
+msgid "Profile permissions"
+msgstr "Aotreoù ar profil"
 
 msgid "Properties"
 msgstr "Perzhioù"
 
+msgid "Proposed layout"
+msgstr "Kefluniadur a-bouez"
+
+msgid "Protected"
+msgstr "Gourezet"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Parzhadur gortozet · N'eus ket tu da embann"
+
+msgid "Protective MBR signature differs"
+msgstr "Disheñvel eo sinadur MBR ar gwareziñ"
+
+msgid "Queue"
+msgstr "Lostek"
+
+msgid "RAM copy required"
+msgstr "Ezhomm eo un eilad e RAM"
+
+msgid "RAM only"
+msgstr "RAM hepken"
+
+msgid "RPM database"
+msgstr "Stlennvon RPM"
+
+msgid "RPM integrity"
+msgstr "Unvaniezh RPM"
+
+msgid "Raw disk access"
+msgstr "Aotreañ ar gantenn diaoz"
+
+msgid "Raw partition"
+msgstr "Parzhadur diaoz"
+
+msgid "Read"
+msgstr "Ruz"
+
+msgid "Read USB drive"
+msgstr "Lenn an drobarzhell USB"
+
+msgid "Read only"
+msgstr "Lenn hepken"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Lenn hepken · N'eo ket bet kemmet ar restroù a zo c'hoazh."
+
+msgid "Read only · GPT"
+msgstr "Lenn hepken · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lenn ar parzhad a-bezh hag enrollañ ul lunienn enrineget war an USB. N'eo ket bet kemmet an daou lodenn luskañ."
+
+msgid "Read-only MTP"
+msgstr "MTP lenn-hepken"
+
+msgid "Read-only inspection"
+msgstr "Lenn- hepken"
+
+msgid "Read-only location or access denied."
+msgstr "Lec'hiadur lenn-hepken pe ere nac'het."
+
+msgid "Read-only snapshot"
+msgstr "Skeudenn lenn-hepken"
+
+msgid "Read-only snapshot created"
+msgstr "Krouet eo ur skeudenn lenn-hepken"
+
+msgid "Readback mismatch"
+msgstr "C'hwitadenn war gwiriañ goude skrivañ"
+
+msgid "Reading USB…"
+msgstr "Lenn USB…"
+
+msgid "Reboot system"
+msgstr "Adloc'hañ ar reizhiad"
+
+msgid "Receive ZIP"
+msgstr "Degas ZIP"
+
+msgid "Reclaimable"
+msgstr "Memor adkevreadus"
+
+msgid "Recovery"
+msgstr "Adkorañ"
+
+msgid "Recovery key saved."
+msgstr "Alc' hwez assevel enrollet."
+
+msgid "Recovery login only"
+msgstr "Adkorañ an ereañ hepken"
+
+msgid "Recovery slots"
+msgstr "Assevel al luc'hvioù"
+
+msgid "Recovery wizard"
+msgstr "Skoazeller adkorañ"
+
+msgid "Redact logs"
+msgstr "Aozañ ar c' herzlevr"
+
 msgid "Refresh"
 msgstr "Adtresañ"
 
+msgid "Refresh current sizes."
+msgstr "Adtresañ ar mentoù bremanel"
+
+msgid "Regular archive required"
+msgstr "Diell reoliek ret"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Adstaliñ Fedora ha mirout ar kontoù ha /home?"
+
+msgid "Reject"
+msgstr "Nac' h"
+
+msgid "Rejected · "
+msgstr "Nac' het · "
+
+msgid "Release"
+msgstr "Distruj an handelv"
+
+msgid "Release to unlock"
+msgstr "Lezel da zigrouiñ"
+
 msgid "Remove"
 msgstr "Lemel"
+
+msgid "Removes extra Linux partitions."
+msgstr "Dilemel a ra parzhioù Linux ouzhpenn."
 
 msgid "Rename"
 msgstr "Adenvel"
@@ -185,62 +2426,869 @@ msgstr "Adenvel"
 msgid "Repair"
 msgstr "Dresañ"
 
+msgid "Repair core packages"
+msgstr "Ratreañ pakadoù ar c'hreiz"
+
 msgid "Repair system"
 msgstr "Pareañ ar reizhiad"
+
+msgid "Repair with DNF"
+msgstr "Ratreañ gant DNF"
+
+msgid "Repair…"
+msgstr "Ratreañ…"
+
+msgid "Report"
+msgstr "Diskouez an danevell"
+
+msgid "Requires a known host and key."
+msgstr "Reizh eo un ostiz hag un alc' hwez anavezet."
+
+msgid "Requires signed installation media."
+msgstr "Ezhomm a ra ur media staliañ sinet."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Ezhomm a ra ar gwareziñ GPT kentañ eus an drobarzhell-mañ."
+
+msgid "Rescue image size"
+msgstr "Ment ar skeudenn"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Degemer 40 GiB evit Fedora."
 
 msgid "Reset"
 msgstr "Adkorañ"
 
+msgid "Reset Fedora"
+msgstr "Adkorañ Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Adkorañ IP ha DNS ent emgefreek?"
+
+msgid "Reset Linux"
+msgstr "Adkorañ Linux"
+
+msgid "Reset complete"
+msgstr "Adkorañ echu"
+
 msgid "Restart"
 msgstr "Adloc'hañ"
+
+msgid "Restart confirmation"
+msgstr "Adloc'hañ ar gwareziñ"
+
+msgid "Restart now?"
+msgstr "Adloc' hañ bremañ?"
+
+msgid "Restore"
+msgstr "Assevel ar gwareziñ"
+
+msgid "Restore a file from this archive"
+msgstr "Assav ur restr diouzh an diell-mañ"
+
+msgid "Restore local kernel"
+msgstr "Assevel ar c'hroc'hen lec'hel"
+
+msgid "Restore one file"
+msgstr "Assevel ur restr"
+
+msgid "Restore stock"
+msgstr "Assav ar stokell"
+
+msgid "Restore stock layout"
+msgstr "Assevel ar c'hefluniadur stokell"
+
+msgid "Restore the original swappiness."
+msgstr "Adsevel ar swapelezh kentañ."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Assevel vmlinuz diouzh ar linux.img RPM-verified heñvel. Mirout an hini kentañ. Ne vezont ket kemmet al lec'hiennoù luskañ."
+
+msgid "Restore your primary group"
+msgstr "Assevel ho strollad kentañ"
+
+msgid "Restores the Android data partition."
+msgstr "Assevel a ra parzhadur ar roadennoù Android."
 
 msgid "Resume"
 msgstr "Kenderc'hel"
 
+msgid "Resume chain"
+msgstr "Kenderc' hel"
+
 msgid "Retry"
 msgstr "Klask adarre"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Mont d'ar gêr, kevreañ un drobarzhell ext4 pe exFAT ha digeriñ dre Gwareziñ."
+
+msgid "Review"
+msgstr "Digeriñ ur renkell nevez"
+
+msgid "Review and extract to a folder"
+msgstr "Digeriñ ur renkell nevez"
+
+msgid "Review errors and export a report"
+msgstr "Digeriñ ur renkell nevez"
+
+msgid "Review required"
+msgstr "Digeriñ ur restr nevez"
+
+msgid "Review…"
+msgstr "Digeriñ ur renkell nevez…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Rizh kollet ar roadoù. Gwiriekaat an dachenn."
+
+msgid "Role and state"
+msgstr "Roll ha stad"
+
+msgid "Role, speed and power"
+msgstr "Roll, tizh ha galloud"
+
+msgid "Root digest mismatch"
+msgstr "N'eo ket a-du ar sammad gwiriañ gant ar reizhiad restroù gwrizienn"
+
+msgid "Root only"
+msgstr "Gwrizienn hepken"
+
+msgid "Root unverified"
+msgstr "N'eo ket gwiriet ar gwrizienn"
+
+msgid "Rotation"
+msgstr "C'hwelañ"
+
+msgid "Running kernel"
+msgstr "Krouilh o seveniñ"
+
+msgid "Rust shell"
+msgstr "Shell Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust pe Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Skritelloù SELinux"
+
+msgid "SHA finish"
+msgstr "N'eus ket tu da echuiñ SHA"
+
+msgid "SHA init"
+msgstr "N'haller ket loc'hañ SHA"
+
+msgid "SHA update"
+msgstr "N'eus ket tu da hizivaat SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 gwiriet. Staliañ ebet."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Kendoare SHA-256 · Disinaet"
+
+msgid "SHA-256 mismatch"
+msgstr "N'eo ket heñvel SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "Gwiriekaat SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 gwiriet · Gwiriekaat ar sinadur"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 gwiriet. Parzhadur ebet da skrivañ."
+
+msgid "SSH destination"
+msgstr "Dehaezadur SSH"
+
+msgid "SSH key only"
+msgstr "Alc' hwez SSH hepken"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH dre Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH gant un tremenger"
+
+msgid "Safety checks"
+msgstr "Gwiriekaat ar surentez"
+
+msgid "Safety timer expire"
+msgstr "Amzeriadur ar surentez echuet"
+
+msgid "Sample text"
+msgstr "Testenn skouer"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Skrid skeudennoù hepken. Ne roit ket un tremenger."
+
+msgid "Saturday"
+msgstr "sadorn"
 
 msgid "Save"
 msgstr "Enrollañ"
 
+msgid "Save GPT"
+msgstr "Enrollañ GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Enrollañ GPT er RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Enrollañ GPT war USB ha gwiriañ"
+
+msgid "Save network   ·   Off"
+msgstr "Enrollañ ar rouedad · Marv"
+
+msgid "Save network   ·   On"
+msgstr "Enrollañ ar rouedad · War"
+
+msgid "Save permissions"
+msgstr "Enrollañ an aotreoù"
+
+msgid "Save · Off"
+msgstr "Enrollañ · Diweredekaat"
+
+msgid "Save · On"
+msgstr "Enrollañ · A- bell"
+
+msgid "Saved networks"
+msgstr "Rouedad enrollet"
+
+msgid "Saved password"
+msgstr "Ger-tremen enrollet"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Enrollet · Adkevreañ evit arloañ"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Enrollañ ur gwareziñ GPT war USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skeulaat, tarzhad, giz ha c'hwelañ"
+
+msgid "Scan"
+msgstr "C'hwilervañ"
+
+msgid "Scanning"
+msgstr "Emaon o c'hwilervañ"
+
+msgid "Scanning…"
+msgstr "Emaon o c'hwilervañ…"
+
+msgid "Screen off"
+msgstr "Skramm marv"
+
+msgid "Screenshot"
+msgstr "Skeudenn skramm"
+
 msgid "Search"
 msgstr "Klask"
+
+msgid "Search folder"
+msgstr "Klask en ur renkell"
+
+msgid "Second only"
+msgstr "Eil hepken"
+
+msgid "Security and privacy"
+msgstr "Diogelroez ha prevez"
+
+msgid "Select"
+msgstr "Dibabit"
+
+msgid "Select USB data partition"
+msgstr "Dibabit ur parzhadur roadoù USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Dibabit un doareenn pe un assevel stokelloù da gentañ."
 
 msgid "Select all"
 msgstr "Dibabit an holl re"
 
+msgid "Select files"
+msgstr "Dibabit ar restroù"
+
+msgid "Select files and verify the copy"
+msgstr "Diuzañ restroù ha gwiriañ an eilad"
+
+msgid "Select second archive"
+msgstr "Dibabit an diell eil"
+
+msgid "Select the other slot to verify it."
+msgstr "Diuzit al lec'hiadur all evit gwiriañ anezhañ."
+
+msgid "Select to preview"
+msgstr "Diuzañ evit an alberz"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Eilañ a vo ar restroù diuzet war an USB ha gwiriañ a vo."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Kas ul lunienn sinet pe enlakaat un drobarzhell USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Kas ar sinadur e mod ADB."
+
+msgid "September"
+msgstr "Gwengolo"
+
+msgid "Serial shell"
+msgstr "Shell a- steud"
+
+msgid "Serial shell active"
+msgstr "Shell a- steud oberiant"
+
+msgid "Server active"
+msgstr "Servijer oberiant"
+
+msgid "Services"
+msgstr "Servijoù"
+
+msgid "Session"
+msgstr "Dalc' h"
+
+msgid "Session closed. Sign in again."
+msgstr "Serret eo an dalc' h. Enrinegit adarre."
+
+msgid "Session key installed."
+msgstr "Alc' hwez an estez staliet."
+
+msgid "Session only"
+msgstr "Dalc' h hepken"
+
+msgid "Set SSH password"
+msgstr "Lakaat an tremenger SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Arventennañ un tremenger evit an assevel. Diverraet e vo ar restroù hag an alc'hwezioù pa vo lazhet ar rouedad."
+
+msgid "Set an SSH password"
+msgstr "Arventennañ un tremenger SSH"
+
+msgid "Set password and start SSH"
+msgstr "Arventennañ an tremenger ha loc'hañ SSH"
+
+msgid "Set size"
+msgstr "Arventennañ ar ment"
+
+msgid "Set start"
+msgstr "Lakaat an deroù"
+
 msgid "Settings"
 msgstr "Kefluniadur"
+
+msgid "Settings · Could not save"
+msgstr "Dibarzhoù · N'eus ket tu da enrollañ"
+
+msgid "Setup"
+msgstr "Kefluniadur"
+
+msgid "Setup preparation"
+msgstr "Kefluniadur ar c' hefluniañ"
+
+msgid "Share Linux volume"
+msgstr "Rannañ unvez Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Rannañ /home dre MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell ha restroù"
+
+msgid "Short image"
+msgstr "Re bell eo ar skeudenn"
+
+msgid "Show"
+msgstr "Diskouez"
+
+msgid "Show partitions"
+msgstr "Diskouez ar parzhioù"
+
+msgid "Shrinking disabled"
+msgstr "Diweredekaet eo ar skritur"
+
+msgid "Sign in as an administrator"
+msgstr "Enrinegañ evel merour"
+
+msgid "Sign in to the terminal"
+msgstr "Emaon o kevreañ ouzh an dermenell"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "En em gevreañ gant ho ker-tremen Fedora pe kas un alc'hwez foran Ed25519 gant an alc'hwi ssh-key dre a-serzh."
+
+msgid "Signature check"
+msgstr "Gwiriekaat ar sinadur"
+
+msgid "Signature present"
+msgstr "Sinadur diaraok"
+
+msgid "Signed receipts"
+msgstr "Diluzit un teuliad"
+
+msgid "Since install "
+msgstr "Abaoe ar staliadur "
 
 msgid "Size"
 msgstr "Ment"
 
+msgid "Size "
+msgstr "Ment "
+
+msgid "Size ↓"
+msgstr "Ment ↓"
+
+msgid "Slot"
+msgstr "Lugell luskañ"
+
+msgid "Slot "
+msgstr "Lugell luskañ "
+
+msgid "Slot change currently locked."
+msgstr "Kemmañ al lec'hiadur prennet bremañ."
+
+msgid "Slot unavailable"
+msgstr "N'eo ket hegerz"
+
+msgid "Snapshot"
+msgstr "Skeudenn"
+
+msgid "Snapshots"
+msgstr "Skeudenn"
+
 msgid "Sorting"
 msgstr "Emaon o rummañ"
+
+msgid "Source"
+msgstr "Tarzh"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Mankout a ra an tarzh pe an drobarzhell USB marc'het."
+
+msgid "Space"
+msgstr "Egor"
+
+msgid "Space allocation"
+msgstr "Dasparzhadur an egor"
+
+msgid "Space released   ·   "
+msgstr "Egor dieub   ·   "
+
+msgid "Space · "
+msgstr "Egor · "
+
+msgid "Speed / maximum"
+msgstr "Tizh / uhelañ"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Doare stabil · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Dibabit un teul"
+
+msgid "Standalone Recovery"
+msgstr "Assevel"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Assevel · PID 1"
+
+msgid "Start"
+msgstr "Deraouiñ"
+
+msgid "Start "
+msgstr "Deraouiñ "
+
+msgid "Start ZRAM"
+msgstr "Loc' hañ ZRAM"
+
+msgid "Start backup"
+msgstr "Loc' hañ ar gwareziñ"
+
+msgid "Start repair"
+msgstr "Loc'hañ ar ratreañ"
+
+msgid "Starting"
+msgstr "Emaon o loc' hañ"
+
+msgid "Starting ADB…"
+msgstr "Emaon o loc' hañ ADB…"
+
+msgid "Starting network services…"
+msgstr "Loc' hañ ar servijoù rouedad…"
 
 msgid "Status"
 msgstr "Stad"
 
+msgid "Stock images required"
+msgstr "Skeudennoù stokell ret"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stokell userdata size conflict. Kengeidañ ar rannañ."
+
 msgid "Stop"
 msgstr "Paouez"
+
+msgid "Stop SSH"
+msgstr "Herzel SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Herzel ZRAM goullo"
+
+msgid "Stop network"
+msgstr "Herzel ar rouedad"
+
+msgid "Stop networking and serial first."
+msgstr "Lazhañ ar rouedad hag an a- steud da gentañ."
+
+msgid "Stop networking before starting ADB."
+msgstr "Arsav ar rouedad a-raok loc'hañ ADB."
+
+msgid "Stop networking first."
+msgstr "Arsaviñ ar rouedad da gentañ."
+
+msgid "Stop serial first."
+msgstr "Arsav a- steud da gentañ."
+
+msgid "Stop sharing"
+msgstr "Arsaviñ ar rannañ"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Arsaviñ ar rannañ goude an treuzkas. Gwiriekaat e Fedora / Xiaomi ZIP. An treuzkastañ a skriv war ar RAM hepken."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Arsav an dalc'h rouedad war ar bajenn Wi-Fi da gentañ."
+
+msgid "Stopping"
+msgstr "Emaon oc' h herzel"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Arsaviñ pa fazier. Mirout a ra an eilañ echuet."
+
+msgid "Storage"
+msgstr "Egor an enrolladur"
+
+msgid "Storage check"
+msgstr "Gwiriekaat an enrolladur"
+
+msgid "Storage or system change"
+msgstr "Kemmañ an enrolladur pe ar reizhiad"
+
+msgid "Storage usage"
+msgstr "Implijit an enrolladur"
+
+msgid "Storage —"
+msgstr "Enrollañ —"
+
+msgid "Stylus"
+msgstr "Stylus"
 
 msgid "Summary"
 msgstr "Diverradenn"
 
+msgid "Summary exported"
+msgstr "Diverradenn ezporzhiet"
+
+msgid "Sunday"
+msgstr "sul"
+
+msgid "Super digest mismatch"
+msgstr "Didalvoudek eo ar sammad gwiriañ evit super"
+
+msgid "Supported"
+msgstr "Skoraet"
+
+msgid "Suspended"
+msgstr "Ehanet"
+
+msgid "Swap"
+msgstr "Memor swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Arveret eo ar swap · naetaat pa vez adloc'het"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · 1 GiB da vihanañ"
+
+msgid "Swappiness"
+msgstr "Kefluniadur ar reizhiad"
+
+msgid "Swipe up to unlock"
+msgstr "Skrammañ a-us evit dibrediñ"
+
+msgid "Sync failed"
+msgstr "C'hwitadenn war an sinadur"
+
 msgid "System and disk"
 msgstr "Reizhiad ha kantenn"
+
+msgid "System archives"
+msgstr "Diell ar reizhiad"
+
+msgid "System files can be changed or deleted."
+msgstr "Kemmet pe dilamet e vez restroù ar reizhiad."
 
 msgid "System health"
 msgstr "Stad ar reizhiad"
 
+msgid "System repair"
+msgstr "Ratreañ ar reizhiad"
+
+msgid "System slot"
+msgstr "Lugent ar reizhiad"
+
+msgid "System slots"
+msgstr "Lugelloù luskañ ar reizhiad"
+
+msgid "System summary"
+msgstr "Diverradenn ar reizhiad"
+
+msgid "System terminal"
+msgstr "Termenell ar reizhiad"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tap evit SFTP ha kenderc'hel"
+
+msgid "Tap to change a filter"
+msgstr "Klikañ evit kemmañ ur sil"
+
+msgid "Target"
+msgstr "Dibaboù"
+
+msgid "Target folder already exists."
+msgstr "An teuliad dehaezadur a zo endeo."
+
+msgid "Task"
+msgstr "Dlead"
+
+msgid "Task session"
+msgstr "Dalc' h an dlead"
+
+msgid "Temperature"
+msgstr "Gwisk"
+
+msgid "Temporary RAM session"
+msgstr "Dalc' h RAM padennek"
+
+msgid "Temporary files · RAM"
+msgstr "Restroù padennek · RAM"
+
 msgid "Terminal"
 msgstr "Termenell"
+
+msgid "Terminal limit"
+msgstr "Termenell"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "N'haller ket gwiriañ al lunienn loc'hañ hag an treug dizober. Mirout al lodenn oberiant."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "An dehaezadur a zo disheñvel diouzh an tarzh. Mirout an hini kentañ ha klaskit un drobarzhell all."
+
+msgid "The original GPT cannot restore files."
+msgstr "N'hall ket GPT kentañ assav ar restroù."
+
+msgid "Thermals"
+msgstr "Thermal"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "N'eus ket tu ouzhpennañ ar rolloù-mañ da Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "N'eo ket ar restroù er gêr a zo e-barzh ar gwareziñ."
+
+msgid "This control requires an active desktop session."
+msgstr "Kefluniañ an dalc' h"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ret eo d'an obererezh-mañ ur merour Fedora staliet."
+
+msgid "Thursday"
+msgstr "yaou"
+
+msgid "Timeout"
+msgstr "Amzer- hont"
+
+msgid "Total"
+msgstr "& Ostilhoù"
+
+msgid "Total DNF cache "
+msgstr "Krubuilh DNF hollek "
+
+msgid "Touch to apply"
+msgstr "Tapañ evit arloañ"
+
+msgid "Trailing image bytes"
+msgstr "Eizhbitoù ouzhpenn goude ar skeudenn"
+
+msgid "Transfer cancelled."
+msgstr "Treuzkas nullet."
+
+msgid "Transfer complete"
+msgstr "Treuzkas echu"
+
+msgid "Transfer error"
+msgstr "Fazi en ur treuzkas"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Treuzkas hepken · Staliañ a c'houlenn sinadur"
+
+msgid "Transfer state unavailable."
+msgstr "N' eo ket hegerz an treuzkas."
+
+msgid "Truncated ZIP member"
+msgstr "N'eo ket echu ar restr e ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Urzhiataer sur · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Urzhiaouegoù fidus"
+
+msgid "Tuesday"
+msgstr "meurzh"
+
+msgid "Turbo charge"
+msgstr "Turbocharged"
+
+msgid "Turbo charging"
+msgstr "Kargañ prim"
+
+msgid "Two Fedora copies"
+msgstr "Daou eilad Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Tapout WRITE evit kadarnaat"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Enankañ evit kadarnaat · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ha perc'henn"
+
+msgid "UFS driver"
+msgstr "Fazi sturier UFS"
+
+msgid "UFS free"
+msgstr "UFS dieub"
+
+msgid "UFS partitions"
+msgstr "Parzhioù UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Bloc'hoù diavaez"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   An holl diuzadoù o deus o kannad gwareziñ o-unan"
+
+msgid "USB + network"
+msgstr "USB + rouedad"
+
+msgid "USB Connection"
+msgstr "Kevreadenn USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Pladenn USB   /   Parzh Linux a-bezh"
+
+msgid "USB and downloaded archives"
+msgstr "Diell USB ha pellgarget"
 
 msgid "USB and snapshots"
 msgstr "USB ha luc'hskeudennoù"
 
+msgid "USB backup"
+msgstr "Gwareziñ USB"
+
+msgid "USB backups"
+msgstr "Gwareziñ USB"
+
+msgid "USB chain verified"
+msgstr "Gwiriekaat ar chadenn USB"
+
+msgid "USB change · Data loss risk"
+msgstr "Kemm USB · Kemmañ ar roadoù"
+
+msgid "USB configured"
+msgstr "USB kefluniet"
+
+msgid "USB connection"
+msgstr "Kevreadenn USB"
+
+msgid "USB devices"
+msgstr "Trobarzhelloù USB"
+
+msgid "USB drive"
+msgstr "Trobarzhell USB"
+
+msgid "USB error"
+msgstr "Fazi USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Renkell USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB dieub"
+
+msgid "USB image detected"
+msgstr "Lunienn USB dizoloet"
+
+msgid "USB input is detected automatically."
+msgstr "Dinoet eo an enkas USB ent emgefreek."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB pe ADB · ZIP kentañ"
+
+msgid "USB partition written and verified"
+msgstr "Parzhadur USB skrivet ha gwiriañ"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB politikerezh MTP Kefluniadur an ereañ."
+
+msgid "USB policy blocks data before login."
+msgstr "USB politikerezh a gloka roadennoù a- raok ereañ."
+
+msgid "USB recovery media"
+msgstr "Media astenn USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root renkell · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Kefluniadur USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB rannañ o c'hortoz gwiriañ an drobarzhell."
+
+msgid "USB tools"
+msgstr "Ostilhoù USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "N' eus USB da gaout ket. Marv eo ar rannañ."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi ha SSH"
+
+msgid "Unallocated"
+msgstr "Didalc' het"
+
+msgid "Unavailable"
+msgstr "N' eo ket hegerz"
+
+msgid "Undo"
+msgstr "& Dizober"
+
+msgid "Undo only the last unused creation"
+msgstr "Dizober ar c'houlzad dianav diwezhañ hepken"
+
+msgid "Undo…"
+msgstr "& Dizober…"
+
+msgid "Unexpected UFS extent"
+msgstr "Skeul UFS dianav"
+
+msgid "Unexpected shutdown"
+msgstr "Lazhañ dic'hortoz"
 
 msgid "Unknown"
 msgstr "Dianav"
@@ -248,11 +3296,260 @@ msgstr "Dianav"
 msgid "Unlock"
 msgstr "Dibrennañ"
 
+msgid "Unlock encrypted storage"
+msgstr "Dibreulañ an enrolladur enrineget"
+
+msgid "Unlock rotation"
+msgstr "Dibreulañ ar c'hwelañ"
+
+msgid "Unlock storage"
+msgstr "Dibrennañ an enrolladur"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Diskrouiñ ar gantenn enrineget da gentañ."
+
+msgid "Unmount"
+msgstr "Divarc'hañ an unvez"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Divarc'hañ Fedora ha seveniñ ur gwiriañ e2fsck lenn-hepken."
+
+msgid "Unsafe device or power state"
+msgstr "Trobarzhell pe stad an tredan dister"
+
+msgid "Unspecified failure"
+msgstr "C'hwitadenn anspizet"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP anskor pe kontronet eus ar c'harger Uke"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "N'eo ket skoret pe kontronet ar ZIP fastboot"
+
+msgid "Unsupported payload"
+msgstr "Karg anskoret"
+
+msgid "Unsupported sparse chunk"
+msgstr "Bloc'h skeudenn anskor"
+
+msgid "Until reboot"
+msgstr "& Adloc' hañ"
+
+msgid "Unverified partition geometry"
+msgstr "N'eo ket gwiriet mentoù ar parzhad"
+
+msgid "Update"
+msgstr "Hizivaat"
+
+msgid "Update Fedora"
+msgstr "Hizivaat Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Hizivaat pe ratreañ gant DNF"
+
 msgid "Updating"
 msgstr "O bremanaat"
 
+msgid "Uptime"
+msgstr "Amzer abaoe loc' hañ"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Arverañ un alc'hwez SSH enrollet evit 15 munutenn betek. Prennelañ pe herzel ar rouedad a lazh an ereañ."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Implijit ur media USB diverrek hepken. N'eo ket bet kemmet ar reizhiad restroù."
+
+msgid "Use key only"
+msgstr "Implijit an alc' hwez hepken"
+
+msgid "Use the built-in touchscreen."
+msgstr "Arverañ ar skramm-tap enframmet."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Arverañ ar skramm-taol ha roit ho tremenger."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Arverañ ur Wi-Fi sur hepken. An arveriad Fedora diuzet a c'hell ereañ gant ur ger-tremen pe un alc'hwez enrollet evit pemp munutenn. Gwiriekaat ar c'horn-tan eus an ostiz war an urzhiataer."
+
+msgid "User session"
+msgstr "Dalc' h an arveriad"
+
+msgid "Verified"
+msgstr "Gwiriekaat"
+
+msgid "Verify"
+msgstr "Gwiriekaat"
+
+msgid "Verify ZIP"
+msgstr "Gwiriekaat ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Gwiriekaat hag astenn ar chadenn war an hevelep dehaezadur"
+
+msgid "Verify and stage"
+msgstr "Gwiriekaat ha staget"
+
+msgid "Verify chain"
+msgstr "Gwiriekaat ar chadenn"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Gwiriekaat pevar lunienn Fedora evit ar staliadur. N'enskrivo ket parzhaduroù ar wiriekadur ar c'harger Xiaomi."
+
+msgid "Verify host key · reget / reput"
+msgstr "Gwiriekaat alc' hwez an ostiz · reget / reput"
+
+msgid "Verify image"
+msgstr "Gwiriekaat ar skeudenn"
+
+msgid "Verify installer…"
+msgstr "Gwiriekaat ar staliadur…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Gwiriekaat ar restr vmlinuz lec' hel"
+
+msgid "Verify this host key on your PC."
+msgstr "Gwiriekaat an alc' hwez ostiz- mañ war ho urzhiataer."
+
+msgid "Verifying"
+msgstr "Emaon o wiriekaat"
+
+msgid "Verifying SHA-256…"
+msgstr "Emaon o gwiriañ SHA-256…"
+
+msgid "View contents"
+msgstr "Gwelout an endalc' had"
+
+msgid "View log"
+msgstr "Gwelout ar c' herzlevr"
+
+msgid "View logs"
+msgstr "Gwelout ar c' herzlevr"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "DIWAR-ZEH - AOTRE ADVERTISEMENT"
+
+msgid "WPA2 password"
+msgstr "Ger-tremen WPA2"
+
+msgid "Waiting for PC"
+msgstr "Emaon o c' hortoz evit PC"
+
+msgid "Waiting for a computer"
+msgstr "Emaon o c' hortoz un urzhiataer"
+
+msgid "Waiting for host"
+msgstr "Emaon o c' hortoz evit an ostiz"
+
+msgid "Waiting for the computer"
+msgstr "Emaon o c' hortoz evit an urzhiataer"
+
+msgid "Warm"
+msgstr "Warc' hel"
+
 msgid "Warning"
 msgstr "Diwallit"
+
+msgid "Watchdog"
+msgstr "WatchdogGenericName"
+
+msgid "Watchdog timer expire"
+msgstr "Deiziad tremen an deiziadur"
+
+msgid "Wear warning"
+msgstr "Kemennadenn war ar gwisk"
+
+msgid "Wednesday"
+msgstr "mercʼher"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Trobarzhell Wi-Fi dihegerz."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Trobarzhell Wi-Fi diarveret."
+
+msgid "Wi-Fi interface missing."
+msgstr "Mankout a ra an etrefas Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Ger-tremen Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "N'eus ket Fedora, Wi-Fi ha SSH o vont e RAM."
+
+msgid "Working"
+msgstr "Labour"
+
+msgid "Working…"
+msgstr "Labour…"
+
+msgid "Writable clone"
+msgstr "Klon skrivus"
+
+msgid "Writable clone created"
+msgstr "Krouet eo ur klon skrivus"
+
+msgid "Write"
+msgstr "Skrivañ"
+
+msgid "Write and verify"
+msgstr "Skrivañ ha gwiriañ"
+
+msgid "Write failed"
+msgstr "C'hwitadenn war skrivañ"
+
+msgid "Write image"
+msgstr "Skrivañ al lunienn"
+
+msgid "Write not verified. Check disk. "
+msgstr "N'eo ket gwiriet ar skrivadur. Gwiriit ar gantenn. "
+
+msgid "Write to partition…"
+msgstr "Skrivañ war ar parzhad…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Skrivañ hep gwiriañ. Mirout ho gwareziñ USB."
+
+msgid "Writeback"
+msgstr "Skrivañ war ar gantenn"
+
+msgid "Write…"
+msgstr "Skrivañ…"
+
+msgid "Writing image"
+msgstr "Skrivañ ar skeudenn"
+
+msgid "Wrong UFS LUN"
+msgstr "Unanenn leuniadur UFS fall"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Kaoc'h e c'hellfez kollet ar roadennoù pe lakaat Linux da vont war-raok hep loc'hañ."
+
+msgid "Your Fedora password is required."
+msgstr "Ret eo ho tremenger Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Ho renkell er- gêr a zo rannet dre MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Ho renkell er- gêr · Urzhiadoù lenn- hepken"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "N'eo ket heñvel ZIP ha .sha256. Degas un eilad nevez."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "1.5 GiB a zo ezhomm evit ZRAM."
+
+msgid "ext4 error"
+msgstr "fazi ext4"
+
+msgid "raw"
+msgstr "diaoz"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "adkargañ · RAM hepken · 5 munudenn"
+
+msgid "root · Writable"
+msgstr "root · Skrivadus"
 
 msgid "‹  Back"
 msgstr "‹  War-gil"

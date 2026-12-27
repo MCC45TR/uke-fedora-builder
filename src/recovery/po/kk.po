@@ -2,20 +2,308 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: kk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Толық сақтық көшірмелеу"
+
+msgid "   Incremental"
+msgstr "   Инкременттік сақтық көшірме"
+
+msgid "   Path too long"
+msgstr "   Жолы тым ұзын"
+
+msgid "   ·   Connected"
+msgstr "   ·   Қосылған"
+
+msgid "   ·   First "
+msgstr "   ·   Бірінші "
+
+msgid "   ·   Saved"
+msgstr "   ·   Сақталған"
+
+msgid " GB free"
+msgstr " Бос ГБ"
+
+msgid " day"
+msgstr " күн"
+
+msgid " days"
+msgstr " күн"
+
+msgid " entries   ·   "
+msgstr " жазулар   ·   "
+
+msgid " free"
+msgstr " бос"
+
+msgid " items"
+msgstr " Нысандар"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " желілер   ·   Қосылым нүктесін таңдау"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " таңдалған"
+
+msgid " · Active"
+msgstr " · Белсенді"
+
+msgid " · External disk"
+msgstr " · Сыртқы дискі"
+
+msgid " · Fast"
+msgstr " · Жедел зарядтау"
+
+msgid " · High"
+msgstr " · Жоғары"
+
+msgid " · Lowest battery"
+msgstr " · Батареяның ең төменгі қуаты"
+
+msgid " · No battery data"
+msgstr " · Батарея деректері жоқ"
+
+msgid " · Standard"
+msgstr " · Әдетті"
+
+msgid " · Trickle"
+msgstr " · Батарея баяу зарядталуда"
+
+msgid "+ Folder"
+msgstr "+ Қапшық"
+
 msgid "+ New folder"
 msgstr "+ Жаңа қапшық"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Тек жүктеп алынған RPM дестелерін өшіреді. Орнатылған қолданбалар мен жеке файлдар сақталады."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Минималды 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB Ең кішісі"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB туралау · super келесіде қалады Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 тексеру · Алдымен есепті қарау"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back қоршау- ортаны жегіп тұрсын"
+
+msgid "32 days"
+msgstr "32 күн"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Btrfs root субтолығы мен скриншот қолдауы қажет."
+
+msgid "A modified super requires matching stock images."
+msgstr "Өзгертілген super сәйкес келетін суреттер керек."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Өзек журналы табылды. Қайта бастамас бұрын pstore файлын экспорттау керек."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Екі бөлек ішкі том құрылады. Жүргізіліп жатқан жүйе мен жүктеу таңдауы өзгеріссіз қалады."
+
+msgid "A single eligible USB drive is required."
+msgstr "Бір ғана рұқсат етілген USB құрылғысы керек."
+
+msgid "A trusted system keyring is required."
+msgstr "Сенім артылған жүйелік кілттер жиыны керек."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB мекен файлдарын алмастыруға және диагностикалауға мүмкіндік береді. Жаңа компьютердің кілттерін бөлек тексеріңіз. Қосылым үзілгенде сеанс аяқталады."
+
+msgid "ADB keys"
+msgstr "ADB кілттері"
+
+msgid "About"
+msgstr "Құрылғы туралы"
+
+msgid "Accent"
+msgstr "Акцент"
 
 msgid "Actions"
 msgstr "Әрекеттер"
 
+msgid "Active slot "
+msgstr "Белсенді слоты "
+
+msgid "Active slot  "
+msgstr "Белсенді слоты  "
+
+msgid "Active · Manage"
+msgstr "Белсенді · Басқару"
+
 msgid "Add"
 msgstr "Қосу"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Алдымен кілтіңізді қосыңыз. Барлық SSH қосылымдары жабылып, жүйеге кіру паролі тоқтатылады. Кілт жоқ болса, SSH өшіріледі."
+
+msgid "Adjust capacity"
+msgstr "Сыйымдылығын өзгерту"
+
+msgid "Administrator authentication"
+msgstr "Әкімші аутентификациясы"
+
+msgid "Administrator session"
+msgstr "Әкімші сеансы"
 
 msgid "Advanced"
 msgstr "Қосымша"
 
+msgid "Advanced profile required"
+msgstr "Қосымша профилі керек"
+
+msgid "Advanced roles"
+msgstr "Қосымша рөлдер"
+
+msgid "After · Android + Fedora"
+msgstr "Соңы · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Дискіні туралау"
+
 msgid "All"
 msgstr "Барлығын"
+
+msgid "All partitions"
+msgstr "Барлық бөлімдер"
+
+msgid "Allocate space to both systems."
+msgstr "Екі жүйеге де орын бөлу."
+
+msgid "Allow ADB access?"
+msgstr "ADB қатынауын рұқсат ету керек пе?"
+
+msgid "Allow once"
+msgstr "Бір рет рұқсат етілсін"
+
+msgid "Allow serial shell?"
+msgstr "Тізбекті қоршау- орта рұқсат етілсін бе?"
+
+msgid "Allow this computer?"
+msgstr "Бұл компьютерге рұқсат берілсін бе?"
+
+msgid "Always allow"
+msgstr "Әрқашан рұқсат етілсін"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Ауа райы жарығының сенсоры жоқ."
+
+msgid "An administrator password is required."
+msgstr "Әкімшінің паролі керек."
+
+msgid "Analyze"
+msgstr "Талдау"
+
+msgid "Android and OTA"
+msgstr "Android және OTA"
+
+msgid "Android layout"
+msgstr "Android орналасуы"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Минималды 64 GiB"
+
+msgid "Anonymous"
+msgstr "Анонимді"
+
+msgid "Any"
+msgstr "Кез келген"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Дискіге қатынау құқығы бар кез келген адам бұл жаңа файлды оқи алады. Диск бөліктері жазылмайды."
+
+msgid "Applied until reboot"
+msgstr "Қайта жүктегенше қолданылады"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "e2fsck автоматты түзетулері қолданылсын. Алдымен сақтық көшірмесін жасаңыз. Жалғастыру керек пе?"
+
+msgid "Approval pending"
+msgstr "Мақұлдау күтілуде"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB экранында жаңа компьютерді рұқсат ету."
+
+msgid "April"
+msgstr "Сәуір"
+
+msgid "Archive"
+msgstr "Архив"
+
+msgid "Archive already exists."
+msgstr "Архив бар ғой."
+
+msgid "Archive and vault"
+msgstr "Архив пен сақтау орны"
+
+msgid "Archive operation"
+msgstr "Архивтеу әрекеті"
+
+msgid "Archive operation failed. Retry."
+msgstr "Архивтеу жаңылысы. Қайталап көріңіз."
+
+msgid "Archives"
+msgstr "Архивтер"
+
+msgid "Assume full ZIP"
+msgstr "Толық ZIP деп қабылдау"
+
+msgid "At least 12 characters"
+msgstr "Кемінде 12 таңба"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Кемінде 12 таңба · Тек сенімді Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Минималды 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Минималды 50 GiB · Тек бос орын"
+
+msgid "At least 64 GiB"
+msgstr "Минималды 64 GiB"
+
+msgid "August"
+msgstr "Тамыз"
+
+msgid "Authenticate at startup"
+msgstr "Бастағанда аутентификациялау"
+
+msgid "Authenticate for repair"
+msgstr "Жаңарту үшін аутентификация"
+
+msgid "Authentication"
+msgstr "Аутентификация"
+
+msgid "Authentication failed"
+msgstr "Аутентификация жаңылысы"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Auto-rotate"
+msgstr "Авто бұру"
+
+msgid "Automatic brightness"
+msgstr "Авто жарықтығы"
+
+msgid "Automatic diagnosis"
+msgstr "Автодиагностика"
 
 msgid "Available"
 msgstr "Қолжетімді"
@@ -23,14 +311,68 @@ msgstr "Қолжетімді"
 msgid "Back"
 msgstr "Шегіну"
 
+msgid "Back to partitions"
+msgstr "Бөлімдерге қайту"
+
+msgid "Back to split"
+msgstr "Бөлуге қайту"
+
+msgid "Back up over SSH"
+msgstr "SSH арқылы сақтық көшірмелеу"
+
 msgid "Backup"
 msgstr "Сақтық көшірме"
+
+msgid "Backup acknowledgment"
+msgstr "Сақтық көшірмені құптау"
+
+msgid "Backup mismatch"
+msgstr "Сақтық көшірме сәйкессіздігі"
+
+msgid "Backup passphrase"
+msgstr "Сақтық көшірмесін жасау"
+
+msgid "Backup tools"
+msgstr "Сақтық көшірме құрал- жабдықтары"
+
+msgid "Backup verified · Review install"
+msgstr "Сақтық көшірме тексерілді · Орнатуды тексеру"
+
+msgid "Backups"
+msgstr "Сақтық көшірмелер"
+
+msgid "Bad"
+msgstr "Жарамсыз"
+
+msgid "Bad image digest"
+msgstr "Кескіннің тексеру сомасы дұрыс емес"
+
+msgid "Bad sparse header"
+msgstr "Жарамсыз кескін айдары"
 
 msgid "Battery"
 msgstr "Батарея"
 
+msgid "Battery and temperature"
+msgstr "Батарея мен температураName"
+
+msgid "Battery health"
+msgstr "Батарея жағдайыName"
+
+msgid "Battery temperature"
+msgstr "Батареяның температурасы"
+
 msgid "Battery, thermals and storage"
 msgstr "Батарея, температура және қойма"
+
+msgid "Before and after"
+msgstr "Алды мен соңы"
+
+msgid "Before · "
+msgstr "Алдыңғы · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Тек бос USB. Бұдан қайтуға болмайды. Қосылымнан шығармаңыз."
 
 msgid "Blocked"
 msgstr "Блокталған"
@@ -41,17 +383,350 @@ msgstr "Жүктеу"
 msgid "Boot and error logs"
 msgstr "Жүктелу және қате журналдары"
 
+msgid "Boot and slots"
+msgstr "Жүктеу және слоттар"
+
+msgid "Boot chain"
+msgstr "Жүктеу тізбегі"
+
+msgid "Boot events"
+msgstr "Жүктеу оқиғалары"
+
+msgid "Boot logs"
+msgstr "Жүктеу журналдары"
+
+msgid "Boot rescue"
+msgstr "Жүктеуді құтқару"
+
+msgid "Boot rescue?"
+msgstr "Қайық құтқару?"
+
+msgid "Boot slot A?"
+msgstr "Жүктелу слоты A?"
+
+msgid "Boot slot B?"
+msgstr "B жүктеу слоты?"
+
+msgid "Boot slots"
+msgstr "Жүктеу слоттар"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Жүктеу күйі · 4 MiB Негізгі"
+
+msgid "Boot system A"
+msgstr "Жүктеу жүйесі A"
+
+msgid "Boot system B"
+msgstr "Жүктеу жүйесі B"
+
+msgid "Boot timeout"
+msgstr "Жүктеуді күту уақыты"
+
+msgid "Brightness"
+msgstr "Жарықтығы"
+
+msgid "Brightness control unavailable."
+msgstr "Жарықтығын басқару мүмкін емес."
+
+msgid "Browse archives"
+msgstr "Архивтерді шолу"
+
+msgid "Browse files"
+msgstr "Файлдарды шолу"
+
+msgid "Browse members"
+msgstr "Бағандарды шолу"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Клондауды таңдау"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs кескініName"
+
+msgid "Busy or duplicate target"
+msgstr "Мақсаты бос немесе көшірмелі"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · Тек оқу үшін"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · root · жазуға болады"
+
+msgid "CHROOT options"
+msgstr "CHROOT параметрлері"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Әкімшісі · Жазуға болады"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF қалпына келтіру"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · түзету жүйесі"
+
+msgid "CPU auto"
+msgstr "CPU авто"
+
+msgid "CPU saver"
+msgstr "CPU сақтаушы"
+
+msgid "Cache"
+msgstr "Кэш"
+
+msgid "Calibration required"
+msgstr "Калибрлеу керек"
+
 msgid "Cancel"
 msgstr "Қайту"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora табылмады не тіркелмеді."
+
+msgid "Cannot inspect files."
+msgstr "Файлдар тексерілмеді."
+
+msgid "Cannot open file session."
+msgstr "Файл сеансы ашылмады."
+
+msgid "Cannot open provisioning input"
+msgstr "Провизиондық кірісті ашу мүмкін емес"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Архив оқылмады. Сілтемелер, арнаулы файлдар және қауіпті жолдар қабылданбайды. шегі 10,000 жазулар мен 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Кілттер оқылмады"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Архив қолданылмайды. Арнайы қолтаңбаны тексеріңіз."
 
 msgid "Capacity"
 msgstr "Сыйымдылғы"
 
+msgid "Capacity unknown"
+msgstr "Беймәлім сыйымдылығы"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Қаптау жаңылысы. Кіруіңізді, батареяны және USB қосылымын тексеріңіз."
+
+msgid "Change GPT"
+msgstr "GPT өзгерту"
+
+msgid "Changed"
+msgstr "Өзгертілген"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Өзгерістер дискіге сақталады. Жарамсыз команда Fedora- ның іске қосылуына кедергі келтіруі мүмкін. Шығу үшін exit дегенді басыңыз."
+
+msgid "Charging"
+msgstr "Батарея зарядталуда"
+
+msgid "Check"
+msgstr "Тексеру"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Fedora утилиталары мен рұқсаттарын тексеру."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP көлемін және бос RAM- ды тексеру."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi және SSH кілтіңізді тексеріңіз."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH мақсаты, known_hosts және id_ed25519 тексеру."
+
+msgid "Check and repair ext4"
+msgstr "ext4-ті тексеру және түзету"
+
+msgid "Check available memory and session."
+msgstr "Бар жады мен сеансты тексеру."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Батареяның жағдайын тексеру, зарядтау (кемінде 40%), Fedora бос орын (8 GiB) және архив шектеулері. Кетіп қалу 2 GiB Мақсатта бос."
+
+msgid "Check battery, packages and storage."
+msgstr "Батарея, десте және сақтау орнын тексеру."
+
+msgid "Check charge and free space."
+msgstr "Жабдықтау және бос орын тексерілсін."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Тексеру жаңылысы. GPT өзгертілмеген."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Тексеру жаңылысы. Дыбыс пен батарея деңгейін тексеріңіз."
+
+msgid "Check kernel"
+msgstr "Өзегі тексерілсін"
+
+msgid "Check password length"
+msgstr "Пароль ұзындығын тексеру"
+
+msgid "Check space and battery."
+msgstr "Орын мен батареяны тексеру."
+
+msgid "Check system"
+msgstr "Жүйені тексеру"
+
+msgid "Check system health"
+msgstr "Жүйенің жұмысын тексеру"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB тізбегі, паролі, бос орындар мен мақсат атауын тексеру. Бар файлдар ешқашан үстінен жазылмайды."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Компьютердің мәлімет кабелі мен USB портын тексеріңіз. Қайта қосылып көріңіз."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB құрылғысы мен паролін тексеріңіз. Тек қолдау көрсетілген, бос бөлімдер оқылады. Бар файлдар сақталады."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Толық сақтық көшірмені және сол мақсаттағы барлық сілтемелерді тексеру. Қажет болса, жаңа толық сақтық копиялауды бастау."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Деректер қорын тексеру, Fedora-ны жаңарту немесе негізгі дестелерді қайта орнату. Соңғы DNF журналын көру үшін жаңарту."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Алдыңғы жүктеу журналын күту уақыты біткенше тексеріңіз. USB құрылғыларын ажыратып, қайталап көріңіз."
+
+msgid "Check your input."
+msgstr "Енгізгеніңізді тексеріңіз."
+
+msgid "Check, upgrade or repair"
+msgstr "Тексеру, жаңарту немесе түзету"
+
+msgid "Checking SSH…"
+msgstr "SSH тексеру…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP жинағын тексеру…"
+
+msgid "Checking signature and contents…"
+msgstr "Қолтаңба мен мазмұнын тексеру…"
+
+msgid "Checking system…"
+msgstr "Жүйені тексеру…"
+
+msgid "Choose a home file to restore"
+msgstr "Қайта қалпына келтіретін мекен файлын таңдаңыз"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Бар қапшықтың жаңа атауын таңдаңыз."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Бөлшекті таңдау   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Орнату барлық пайдаланушы деректерді өшіреді. super, userdata, белсенді dtbo және boot дегендер жазылады. Сақтық көшірмелерін және сыртқы қалпына келтіру жолын тексеріңіз."
+
+msgid "Clean packages"
+msgstr "Дестелерді тазалау"
+
+msgid "Cleanup"
+msgstr "Тазалау"
+
+msgid "Cleanup plan"
+msgstr "Тазалау жоспары"
+
+msgid "Clear"
+msgstr "Тазалау"
+
+msgid "Clear history"
+msgstr "Журналды тазалау"
+
+msgid "Clear package cache"
+msgstr "Дестенің кэшін тазалау"
+
+msgid "Clear sideload files"
+msgstr "Қосымша жүктеу файлдарын тазалау"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Сағат жоқ. Уақытты Fedora- да қадамдастыру."
+
 msgid "Close"
 msgstr "Жабу"
 
+msgid "Close connections first"
+msgstr "Қосылымдарды алдымен жабу"
+
+msgid "Close terminal"
+msgstr "Терминалды жабу"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Тасымалдауды жабу және жергілікті әкімші сеансын қолдану."
+
+msgid "Close transfers first."
+msgstr "Тасымалдауларды алдымен жабу."
+
+msgid "Cold"
+msgstr "Суықweather condition"
+
 msgid "Columns"
 msgstr "Бағандар"
+
+msgid "Compare"
+msgstr "Салыстыру"
+
+msgid "Compare home files in two archives"
+msgstr "Екі архивтің мекен файлдарын салыстыру"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB кілтін салыстыру · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "ДК- нің қолтаңбаларын салыстыру"
+
+msgid "Completed"
+msgstr "Аяқталды"
+
+msgid "Confirm"
+msgstr "Құптау"
+
+msgid "Confirm action"
+msgstr "Әрекеттерді құптау"
+
+msgid "Confirm on device"
+msgstr "Құрылғыда құптау"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Құрамындағы сенсорлық экранда құптау."
+
+msgid "Confirm operation"
+msgstr "Операцияны құптау"
+
+msgid "Confirmation mismatch"
+msgstr "Құптау сәйкессіздігі"
+
+msgid "Confirmed"
+msgstr "Қабылданды"
+
+msgid "Connect"
+msgstr "Қосылым"
+
+msgid "Connect a USB data cable"
+msgstr "USB деректер кабелін қосу"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP үшін USB деректер кабелін қосыңыз."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "ДК- ге USB деректер кабелін қосыңыз."
+
+msgid "Connect from PC"
+msgstr "ДК- дан қосылу"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Бос орыны бар бір ext4 USB құрылғысын қосыңыз. Бұл тек бөлік кестесін ғана өзгертеді. Файлдар жылжытылмайды және ОЖ орнатылмайды. Деректер жоғалуы мүмкін."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Алдымен Wi-Fi желісіне қосылыңыз."
+
+msgid "Connect with password"
+msgstr "Парольмен қосылу"
+
+msgid "Connected"
+msgstr "Қосылған"
 
 msgid "Connecting"
 msgstr "Байланысты құру"
@@ -59,29 +734,185 @@ msgstr "Байланысты құру"
 msgid "Connecting…"
 msgstr "Байланысты құру…"
 
+msgid "Connection details"
+msgstr "Қосылымның егжей- тегжейі"
+
+msgid "Connection failed"
+msgstr "Қосылым жаңылысы"
+
+msgid "Connection failed. Check the password."
+msgstr "Қосылым жаңылысы. Парольді тексеріңіз."
+
 msgid "Connections"
 msgstr "Қосылымдар"
 
 msgid "Continue"
 msgstr "Жалғастыру"
 
+msgid "Continue to Fedora"
+msgstr "Fedora-ға өту"
+
+msgid "Cool"
+msgstr "Ыстық"
+
+msgid "Copied and verified"
+msgstr "Көшірмеленген және тексерілген"
+
 msgid "Copy"
 msgstr "Көшіріп алу"
+
+msgid "Copy and verify"
+msgstr "Көшіріп алып тексеру"
+
+msgid "Copy files to USB"
+msgstr "Файлдарды USB- ге көшіру"
+
+msgid "Copy first when moving across disks."
+msgstr "Дисктерді жылжытқанда алдымен көшірмелеу."
 
 msgid "Copy here"
 msgstr "Осында көшірмелеу"
 
+msgid "Copy queue"
+msgstr "Кезектің көшірмесін жасау"
+
+msgid "Copy to"
+msgstr "Көшірмелеу орны"
+
 msgid "Copying"
 msgstr "Көшірмелеу"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Қолданылмады CPU барлық шоғырларға."
+
+msgid "Could not save. Remove a key."
+msgstr "Сақтау мүмкін емес. Кілт өшірілді."
+
+msgid "Create"
+msgstr "Жасау"
+
+msgid "Create ZIP"
+msgstr "ZIP файлын құру"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Түсірілім не жазуға болатын көшірмені жасау"
 
 msgid "Create folder"
 msgstr "Қапшықты құру"
 
+msgid "Create…"
+msgstr "Жасау…"
+
+msgid "Critical"
+msgstr "Критикалық"
+
+msgid "Current administrator session"
+msgstr "Назардағы әкімші сеансы"
+
+msgid "Current boot"
+msgstr "Қазіргі жүктеу"
+
+msgid "Current layout"
+msgstr "Назардағы сәйкестік"
+
+msgid "Current layout and new plan"
+msgstr "Назардағы сәйкестік пен жаңа жоспар"
+
+msgid "Custom names and order"
+msgstr "Өзінің атаулары мен реті"
+
 msgid "Cut"
 msgstr "Қиып алу"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE жегілмеді"
+
+msgid "DNF cache"
+msgstr "DNF кэші"
+
+msgid "DNF check"
+msgstr "DNF тексеру"
+
+msgid "DNF completed."
+msgstr "DNF аяқталды."
+
+msgid "DNF job running…"
+msgstr "DNF тапсырмасы орындалуда…"
+
+msgid "DNF packages"
+msgstr "DNF дестелері"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash, coreutils, RPM және dnf5- ті қайта орнатады. Тапсырма біткенше қуаттандыруды өшірмеңіз."
+
+msgid "DNF reported an error."
+msgstr "DNF қате туралы хабарлады."
+
+msgid "DNF update"
+msgstr "DNF жаңартуы"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF Fedora пайдаланушы кеңістігін жаңартады. Өзегі, қалпына келтіру және жүктеу дестелері қосылмайды. Тапсырма біткенше қуатты қосып тұрыңыз."
+
+msgid "Dark"
+msgstr "Қараңғы"
+
+msgid "Data allocation"
+msgstr "Деректерді бөлу"
+
+msgid "Data loss consent"
+msgstr "Деректерді жоғалту туралы келісім"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Деректер жоғалуы мүмкін. Қайталау үшін дәл келтіріңіз."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Таңдалған бөлімдегі деректер жоғалып кетуі мүмкін. Сақтық көшірмеңіз бен бөлім нөмірін тексеріңіз. Жазу тоқтатылмауы мүмкін."
+
+msgid "Data partitions"
+msgstr "Деректер бөлімдеріComment"
+
+msgid "Data · "
+msgstr "Күні · "
+
+msgid "Date ↓"
+msgstr "Күні ↓"
+
+msgid "Dead"
+msgstr "Өлген"
+
+msgid "December"
+msgstr "Желтоқсан"
+
+msgid "Decrypt"
+msgstr "Шифрын шешу"
+
+msgid "Decrypt file"
+msgstr "Файлды шифрын шешу"
+
 msgid "Delete"
 msgstr "Өшіру"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Тіркелгілер, жеке деректер және қосылған қолданбалар өшірілсін бе?"
+
+msgid "Delete files"
+msgstr "Файлдарды өшіру"
+
+msgid "Delete staged files?"
+msgstr "Қайталау файлдар өшірілсін бе?"
+
+msgid "Delete…"
+msgstr "& Өшіру…"
+
+msgid "Deny"
+msgstr "Рұқсат етпеу"
+
+msgid "Dependencies"
+msgstr "Тәуелділіктер"
+
+msgid "Dependencies and core files"
+msgstr "Тәуелділіктер мен негізгі файлдар"
 
 msgid "Desktop"
 msgstr "Үстел"
@@ -89,17 +920,80 @@ msgstr "Үстел"
 msgid "Details"
 msgstr "Егжей-тегжейлері"
 
+msgid "Detected"
+msgstr "Бақыланды"
+
 msgid "Device"
 msgstr "Құрылғы"
+
+msgid "Device mode"
+msgstr "Құрылғының режімі"
+
+msgid "Device status"
+msgstr "Құрылғының күй- жайы"
+
+msgid "Device, versions and installation"
+msgstr "Құрылғы, нұсқасы және орнатылуы"
 
 msgid "Devices"
 msgstr "Құрлығылар"
 
+msgid "Diagnose"
+msgstr "Диагностика"
+
 msgid "Diagnostics"
 msgstr "Диагностика"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Диагностика және RPM біртұтастығы"
+
 msgid "Disabled"
 msgstr "Бұғатталған"
+
+msgid "Discard RAM copy"
+msgstr "RAM көшірмесін ысырып тастау"
+
+msgid "Discharging"
+msgstr "Жүктеу жалғасуда"
+
+msgid "Disconnect"
+msgstr "Қосылым үзілді"
+
+msgid "Disconnected"
+msgstr "Қосылым үзілген"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Disk & network"
+msgstr "Дискідегі & желі"
+
+msgid "Disk check"
+msgstr "Дискіні тексеру"
+
+msgid "Disk passphrase"
+msgstr "Диск паролі"
+
+msgid "Disk report"
+msgstr "Диск мәліметі"
+
+msgid "Disk response unavailable"
+msgstr "Дисктің жауап беруі жоқ"
+
+msgid "Disk usage"
+msgstr "Диск пайдалануы"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Диск · UFS + USB / Желі · Қайталаусыз"
+
+msgid "Display"
+msgstr "Дисплей"
+
+msgid "Display and CPU"
+msgstr "Дисплей мен CPU"
+
+msgid "Display and appearance"
+msgstr "Дисплей мен көрінісіName"
 
 msgid "Display, security and input"
 msgstr "Экран, қауіпсіздік және енгізу"
@@ -107,56 +1001,449 @@ msgstr "Экран, қауіпсіздік және енгізу"
 msgid "Done"
 msgstr "Дайын"
 
+msgid "Download"
+msgstr "Жүктеп алу"
+
+msgid "Download system archive"
+msgstr "Жүйелік архивті жүктеп алу"
+
 msgid "Downloading"
 msgstr "Жүктеп алу"
+
+msgid "Downloading system…"
+msgstr "Жүктеу жалғастырылды…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Жүктеп алулар мен ADB қосалқы жүктеу"
+
+msgid "Dual"
+msgstr "Екі жүйе"
+
+msgid "Duplicate files"
+msgstr "Файлдардың көшірмесін жасау"
+
+msgid "Each account has its own trusted computers."
+msgstr "Әрбір тіркелгінің өзінің сенімді компьютерлері бар."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Әрбір жүйенің көшірмесі оның жүктеу слотына сәйкес келеді."
 
 msgid "Edit"
 msgstr "Өңдеу"
 
+msgid "Empty folder"
+msgstr "Бос қапшық"
+
+msgid "Enable 5 min"
+msgstr "Рұқсат етілген 5 min"
+
 msgid "Enabled"
 msgstr "Іске қосылған"
+
+msgid "Encrypt"
+msgstr "Шифрлау"
+
+msgid "Encrypt and back up"
+msgstr "Шифрлау және сақтық көшірмелеу"
+
+msgid "Encrypt file"
+msgstr "Файлды шифрлау"
+
+msgid "Encrypted USB backup"
+msgstr "Шифрланған USB сақтық көшірмесі"
+
+msgid "Encrypted partition backups"
+msgstr "Шифрланған бөлімнің сақтық көшірмелері"
+
+msgid "Encrypted remote backup"
+msgstr "Шифрланған қашықтағы сақтық көшірме"
 
 msgid "Encryption"
 msgstr "Шифрлауы"
 
+msgid "Enter"
+msgstr "Енгізу"
+
+msgid "Enter the backup passphrase."
+msgstr "Сақтық көшірменің паролін келтіріңіз."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Нобайлау үшін бастапқы пайдаланушы деректер қорының сыйымдылығын келтіріңіз."
+
+msgid "Erase"
+msgstr "Деректерді өшіру"
+
+msgid "Erase all data and install"
+msgstr "Барлық деректерді өшіріп, орнату"
+
+msgid "Erase and install"
+msgstr "Өшіріп орнату"
+
+msgid "Error "
+msgstr "Қате "
+
+msgid "Error help"
+msgstr "Қате туралы анықтама"
+
+msgid "Errors"
+msgstr "Қателер"
+
+msgid "Errors corrected."
+msgstr "Қателер түзетілді."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Қателер табылды. Автоматты түрде түзетуден бұрын сақтық көшірмесін жасаңыз."
+
+msgid "Estimate"
+msgstr "Бағалау"
+
+msgid "Estimate includes excluded files."
+msgstr "Бағалау рұқсат етілмеген файлдарды да қамтиды."
+
+msgid "Estimate unavailable"
+msgstr "Бағалау жоқ"
+
+msgid "Estimated full in · "
+msgstr "Есептелген толық кіру · "
+
+msgid "Estimated wear · A"
+msgstr "Есептелген тозуы · A"
+
+msgid "Estimated wear · B"
+msgstr "Есептелген тозуы · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Жүктеуді, құрылғылық бағдарламаны, белгілі кілттер мен кэштерді қоспағанда."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Қосымшаларды қоспау · 0 – 100%"
+
+msgid "Execute"
+msgstr "Орындау"
+
+msgid "Existing dual boot"
+msgstr "Бар қосалқы жүктеу"
+
+msgid "Existing files are preserved."
+msgstr "Бар файлдар сақталады."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Бар бөлімдерді екі рет санауға болмайды."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json, SHA256SUMS, boot.img және linux.img немесе userdata.img деп күтілген Uke."
+
 msgid "Expired"
 msgstr "Ескірген"
+
+msgid "Export"
+msgstr "Экспорттау"
+
+msgid "Export as a file on USB"
+msgstr "USB флэш- дискіне файл ретінде экспорттау"
+
+msgid "Export image"
+msgstr "Кескінді экспорттау"
+
+msgid "Export to USB"
+msgstr "USB- ке экспорттау"
+
+msgid "Export unencrypted image to USB"
+msgstr "Шифрланбаған кескінді USB- ке экспорттау"
+
+msgid "External volume"
+msgstr "Сыртқы томы"
 
 msgid "Extract"
 msgstr "Тарқату"
 
+msgid "Extract to folder"
+msgstr "Қапшыққа тарқату"
+
+msgid "Extraction folder"
+msgstr "Тарқату қапшығы"
+
+msgid "Extras"
+msgstr "Қосымшалар"
+
+msgid "Failed service start"
+msgstr "Қызметті жегу жаңылысы"
+
+msgid "Failed services"
+msgstr "Қызметтер жаңылды"
+
+msgid "Failed. Check your entries."
+msgstr "Жаңылыс. Енгізгеніңізді тексеріңіз."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot жұп дайындалды"
+
+msgid "February"
+msgstr "Ақпан"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Жазылатын CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora файлдары мен осы тіркелгінің мекені. Жүктеу, құрылғылық бағдарлама, белгілі кілттер мен кэштер қосылмайды. Дербес файлдар құпия деректері болуы мүмкін."
+
+msgid "Fedora in "
+msgstr "Fedora- дағы "
+
+msgid "Fedora only"
+msgstr "Тек Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora дестелері"
+
+msgid "Fedora repair center"
+msgstr "Fedora түзету орталығы"
+
+msgid "Fedora root"
+msgstr "Fedora root-ы"
+
+msgid "Fedora root verified"
+msgstr "Fedora root тексерілді"
+
+msgid "Fedora share"
+msgstr "Fedora ортақ ресурсы"
+
+msgid "Fedora share (%)"
+msgstr "Fedora үлесі (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora қосымшалардан кейінгі барлық бос орындарды пайдаланады."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Минималды 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Оқу және жазу"
+
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, диск және терминал"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub нұсқаларын алу…"
+
+msgid "Fetching releases…"
+msgstr "Жарияланымдарды алу…"
+
+msgid "File changed. Select it again."
+msgstr "Файл өзгертілді. Қайта таңдаңыз."
+
+msgid "File copy"
+msgstr "Файл көшірмесі"
+
+msgid "File could not be saved"
+msgstr "Файл сақталмады"
+
+msgid "File details"
+msgstr "Файл егжей- тегжейі"
+
+msgid "File integrity"
+msgstr "Файл біртұтастығы"
 
 msgid "File name"
 msgstr "Файл атауы"
 
+msgid "File operation in progress."
+msgstr "Файл әрекеті жүріп жатыр."
+
+msgid "File restored"
+msgstr "Файл қалпына келтірілді"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Файл қызметі тоқтатылды. Желі әлі белсенді."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Файлдарды ортақтастыру және терминал үшін әкімші паролі керек."
+
 msgid "File system"
 msgstr "Файл жүйесі"
+
+msgid "File systems"
+msgstr "Файл жүйелері"
+
+msgid "File transfer · Back to SSH"
+msgstr "Файлдарды тасымалдау · SSH- қа қайту"
 
 msgid "Files"
 msgstr "Файлдар"
 
+msgid "Files and shell"
+msgstr "Файлдар мен қоршау- орта"
+
+msgid "Files extracted"
+msgstr "Файлдар тарқатылды"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Файлдар жаңа қапшықта сақталады Uke-… мекендегі қапшық. Бар файлдар сақталады."
+
 msgid "Filesystem"
 msgstr "Файл жүйесі"
+
+msgid "Filesystem check"
+msgstr "Файл жүйесін тексеру"
+
+msgid "Filesystem clean."
+msgstr "Файл жүйесі таза."
 
 msgid "Filters"
 msgstr "Сүзгілер"
 
+msgid "First install"
+msgstr "Бірінші рет орнату"
+
+msgid "First only"
+msgstr "Біріншісі ғана"
+
+msgid "Flashlight"
+msgstr "ЕскертуComment"
+
+msgid "Flashlight unavailable."
+msgstr "Жабдықталмаған"
+
+msgid "Flashlight · 60 s"
+msgstr "ЕскертуComment · 60 s"
+
+msgid "Folder"
+msgstr "Қапшық"
+
 msgid "Folders and permissions"
 msgstr "Бумалар мен рұқсаттар"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB үшін Үйден сақтық көшірмелеу дегенді келтіріңіз."
+
+msgid "Forget"
+msgstr "Елемеу"
+
+msgid "Forget saved network?"
+msgstr "Сақталған желі ұмытылсын ба?"
+
+msgid "Forget this computer"
+msgstr "Компьютерді ұмытып кету"
+
+msgid "Format status unavailable"
+msgstr "Пішім күй- жайы қол жеткізбейді"
+
+msgid "Format unverified"
+msgstr "Пішім тексерілмеген"
+
+msgid "Formatting ext4"
+msgstr "ext4 пішімдеу"
+
+msgid "Free space and cache"
+msgstr "Бос орын мен кэші"
+
+msgid "Friday"
+msgstr "Жұма"
+
+msgid "Full"
+msgstr "Толық зарядталған"
+
+msgid "Full + reserve"
+msgstr "Толық + резерв"
+
+msgid "Full backup"
+msgstr "Толық сақтық көшірмелеу"
+
+msgid "Full file backup"
+msgstr "Файлды толық сақтық көшірмелеу"
+
+msgid "Full or incremental"
+msgstr "Толық немесе көбейту"
+
+msgid "Full stall"
+msgstr "Жады толып кетті"
+
+msgid "GPT and rollback"
+msgstr "GPT және кері қайтару"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT өзгерту · Деректер жоғалуы қаупі"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT өзгерістері деректерді өшіруі мүмкін. Файл жүйелері жылжытылмайды."
+
+msgid "GPT digest failed"
+msgstr "GPT тұжырымы жаңылды"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT файлдарды қалпына келтірмейді. Дербес сақтық көшірме керек."
+
+msgid "GPT header checksum differs"
+msgstr "GPT айдарының тексеру сомасы сәйкес келмейді"
+
+msgid "GPT map and USB edits"
+msgstr "GPT картасы мен USB өңдеулері"
+
+msgid "GPT name"
+msgstr "GPT атауы"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT көзін оқу аяқталмаған"
+
+msgid "GPT tools"
+msgstr "GPT құралдары"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT тексерілді. Жүйені жүктеу алдында жүйе бейнесін орнатыңыз."
+
+msgid "Gateway"
+msgstr "Шлюз"
+
+msgid "Generations"
+msgstr "Түрлері"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub қатынау не аутентификация жаңылысы."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, жергілікті ZIP және USB"
 
 msgid "Go back"
 msgstr "Артқа қарай"
 
+msgid "Go to path · home / usb"
+msgstr "Жолына өту · үй / USB"
+
 msgid "Good"
 msgstr "Жақсы"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "Торы"
 
 msgid "Group"
 msgstr "Тобы"
 
+msgid "Grow…"
+msgstr "Өсу…"
+
 msgid "Help"
 msgstr "Анықтама"
+
+msgid "Hidden"
+msgstr "Жасырын"
+
+msgid "Hidden SSID"
+msgstr "Жасырын SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Жасырын Wi-Fi"
+
+msgid "Hide"
+msgstr "Жасыру"
+
+msgid "Hide hidden files"
+msgstr "Жасырын файлдарды жасыру"
+
+msgid "Hide keyboard"
+msgstr "Пернетақтаны жасыру"
 
 msgid "History"
 msgstr "Журналы"
@@ -164,38 +1451,389 @@ msgstr "Журналы"
 msgid "Home"
 msgstr "Басына"
 
+msgid "Home files"
+msgstr "Мекен файлдары"
+
+msgid "Home files differing between the selected archives"
+msgstr "Таңдалған архивтер арасында мекен файлдар айырмашылығы"
+
 msgid "Home folder"
 msgstr "Мекен қапшығы"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Мекен қапшығы · Бір файл · 1 GiB ең көп"
+
+msgid "Hot"
+msgstr "Ыстық"
+
+msgid "I understand. Continue"
+msgstr "Түсіндім. Жалғастыру"
+
+msgid "I verified my backup and recovery path"
+msgstr "Сақтық көшірме мен қалпына келтіру жолын тексердім"
+
+msgid "I/O error"
+msgstr "Е/Ш қатесі"
+
+msgid "Identifiers hidden."
+msgstr "Идентификаторлар жасырылған."
+
+msgid "Idle"
+msgstr "Бос"
+
+msgid "Image"
+msgstr "Диск бейнесі"
+
+msgid "Image exported to USB"
+msgstr "Кескін USB- ке экспортталды"
+
+msgid "Image overflow"
+msgstr "Кескін көлемі шегінен асып кетті"
+
+msgid "Image verified"
+msgstr "Кескін тексерілді"
+
+msgid "Image · Read only"
+msgstr "Кескін · Тек оқу үшін"
+
+msgid "Incremental"
+msgstr "Инкременттік сақтық көшірме"
+
+msgid "Incremental backup"
+msgstr "Инкременттік сақтық көшірме"
 
 msgid "Information"
 msgstr "Мәліметі"
 
+msgid "Initramfs"
+msgstr "Инитрамфс"
+
+msgid "Input"
+msgstr "Кіріс"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Chroot-қа жазуға болатындай етіп тексеру не түзету"
+
+msgid "Install age"
+msgstr "Орнату мерзімі"
+
+msgid "Install stopped · "
+msgstr "Орнату тоқтатылды · "
+
+msgid "Installation"
+msgstr "Орнату"
+
 msgid "Installation and partitioning"
 msgstr "Орнату және дискіні бөлу"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Орнату тоқтатылды. Сеанс пен дискіні тексеріңіз."
 
 msgid "Installed"
 msgstr "Орнатылған"
 
+msgid "Installed · Four partitions verified"
+msgstr "Орнатылған · Төрт бөлім тексерілді"
+
+msgid "Insufficient free space."
+msgstr "Бос орын жеткіліксіз."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Орны жеткіліксіз. Жүктеу қабілеті мен таңдау бойынша бөліктерді тексеріңіз."
+
+msgid "Interface language"
+msgstr "Интерфейс тілі"
+
+msgid "Interface scale"
+msgstr "Интерфейс масштабы"
+
+msgid "Internal layout"
+msgstr "Ішкі пішімі"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Қайта жүктеп алу автоматты түрде жалғастырылады"
+
+msgid "Invalid compressed data"
+msgstr "Жарамсыз сығу деректері"
+
+msgid "Invalid extent"
+msgstr "Жарамсыз диск аумағы"
+
+msgid "Invalid name"
+msgstr "Дұрыс емес атау"
+
+msgid "Invalid optional size."
+msgstr "Дұрыс емес таңдау өлшемі."
+
+msgid "Invalid partition"
+msgstr "Жарамсыз бөлік"
+
+msgid "Invalid signature"
+msgstr "Дұрыс емес қолтаңба"
+
+msgid "Invalid value. Check the size."
+msgstr "Жарамсыз мән. Өлшемін тексеріңіз."
+
+msgid "Irreversible · Active slot"
+msgstr "Кері қайтарылмайтын · Белсенді слоты"
+
+msgid "January"
+msgstr "Қаңтар"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi желісіне қосылу"
+
+msgid "July"
+msgstr "Шілде"
+
+msgid "June"
+msgstr "Маусым"
+
+msgid "KDE and GNOME"
+msgstr "KDE және GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Файлдарды сақтау не жаңадан бастау"
+
+msgid "Keep my personal files"
+msgstr "Дербес файлдарым сақталсын"
+
+msgid "Keep power and USB connected."
+msgstr "Қуаттандыруды және USB қосылымын сақтаңыз."
+
+msgid "Keep power and storage connected."
+msgstr "Қуаттандыру мен сақтауды қосылған күйде ұстау."
+
+msgid "Keep power on until completion."
+msgstr "Толығымен біткенше қуаттандыруды жалғастыру."
+
+msgid "Keep power on until the job completes."
+msgstr "Тапсырма біткенше қуаттандыруды тоқтату."
+
+msgid "Keep the system"
+msgstr "Жүйені сақтау"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Операция аяқталмайынша планшетті қуаттандыруды тоқтату."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Парольіңізді сақтаңыз. Ол қалпына келтірілмейді."
+
 msgid "Kernel"
 msgstr "Өзегі"
+
+msgid "Kernel and channel"
+msgstr "Өзегі мен арнасы"
+
+msgid "Kernel oops"
+msgstr "Өзегі оопс"
+
+msgid "Kernel panic"
+msgstr "Өзек апатыComment"
+
+msgid "Kernel recovery"
+msgstr "Өзек қалпына келтіру"
+
+msgid "Kernel · "
+msgstr "Өзегі · "
+
+msgid "Key exists. Use session only."
+msgstr "Кілт бар. Тек сеанс үшін қолданылсын."
+
+msgid "Key installation failed."
+msgstr "Кілт орнатылмады."
 
 msgid "Keyboard"
 msgstr "Пернетақта"
 
+msgid "Keyboard layout"
+msgstr "Пернетақта сәйкестігі"
+
+msgid "Keyboard layout and devices"
+msgstr "Пернетақта сәйкестігі мен құрылғыларыName"
+
+msgid "Keys only"
+msgstr "Тек пернелер"
+
+msgid "Keys only · 15 min"
+msgstr "Тек пернелер · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · Тек оқу үшін"
+
 msgid "Language"
 msgstr "Тіл"
+
+msgid "Language and input"
+msgstr "Тіл мен енгізу"
 
 msgid "Language name"
 msgstr "Қазақша"
 
+msgid "Last byte"
+msgstr "Соңғы байт"
+
+msgid "Latest known local package"
+msgstr "Соңғы белгілі жергілікті десте"
+
+msgid "Layout"
+msgstr "Орналасуы"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Сәйкестік өзгерістері деректер аумағында барлығына әсер етеді."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android үшін кем дегенде 64 GiB қалдырыңыз."
+
+msgid "Leaving cancels the download."
+msgstr "Шығу жүктеп алуды доғарады."
+
+msgid "Light"
+msgstr "Ашық"
+
+msgid "Lines examined · "
+msgstr "Тексерілген жолдар · "
+
+msgid "Linux space"
+msgstr "Linux кеңістігі"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly тұжырымы"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly қосымшаларсыз қоры қолданылады userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Өзгеше"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · таңдаушысы жоқ"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Қосымша бөліктер"
+
+msgid "List"
+msgstr "Тізім"
+
+msgid "List truncated"
+msgstr "Тізім қысқартылған"
+
+msgid "Local "
+msgstr "Жергілікті "
+
+msgid "Local ZIP"
+msgstr "Жергілікті ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Жергілікті желі · OpenSSH"
+
 msgid "Lock"
 msgstr "Бұғаттау"
+
+msgid "Lock and monitor"
+msgstr "Бұғаттап бақылау"
+
+msgid "Lock and session"
+msgstr "Сеансты бұғаттау"
+
+msgid "Lock private screens"
+msgstr "Жеке экрандарды бұғаттау"
+
+msgid "Lock rotation"
+msgstr "Бұрылуын бұғаттау"
+
+msgid "Lock when idle at home"
+msgstr "Үйде бос тұрғанда бұғаттау"
+
+msgid "Locking cancels the paused queue."
+msgstr "Бұғаттау аялдатқан кезекті тоқтатқан."
+
+msgid "Locking ends authorization."
+msgstr "Бұғаттау авторизацияны аяқтайды."
+
+msgid "Logs"
+msgstr "Журналдар"
+
+msgid "Looking for archives…"
+msgstr "Архивтерді іздеу…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Дербес файлдар"
+
+msgid "MTP + serial shell"
+msgstr "MTP + тізбекті қоршауы"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Оқу және жазу"
+
+msgid "MTP · Read only"
+msgstr "MTP протоколы · Тек оқу үшін"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Келесі файлдың жергілікті көшірмесін жасау root бірдей дискідегі субтотық. Ішіндегі ішкі томдар қосылмайды."
+
+msgid "Manage keys"
+msgstr "Кілттерді басқару"
+
+msgid "Manual"
+msgstr "Қолмен"
+
+msgid "Manual capacity"
+msgstr "Қолмен сыйымдылығы"
+
+msgid "March"
+msgstr "Наурыз"
+
+msgid "May"
+msgstr "Мамыр"
+
+msgid "Measured power"
+msgstr "Өлшенген қуаты"
 
 msgid "Memory"
 msgstr "Жадының"
 
+msgid "Memory in use"
+msgstr "Жады қолданыста"
+
+msgid "Memory pressure · 10 s"
+msgstr "Жад қысымы · 10 s"
+
+msgid "Memory settings"
+msgstr "Жад баптаулары"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Шифрланған Android деректерді көшіру тексерілмеген."
+
+msgid "Minimums"
+msgstr "Минималды"
+
+msgid "Missing SSH public key."
+msgstr "SSH ашық кілті жоқ."
+
+msgid "Missing UFS partition"
+msgstr "UFS бөлімі жоқ"
+
+msgid "Missing signature"
+msgstr "Қолтаңба жоқ"
+
 msgid "Mode"
 msgstr "Рұқсаттары"
+
+msgid "Monday"
+msgstr "Дүйсенбі"
+
+msgid "More actions  ›"
+msgstr "Қосымша әрекеттер ›"
+
+msgid "Mount"
+msgstr "Томды тіркеу"
+
+msgid "Mount failure"
+msgstr "Тіркеу жаңылысы"
+
+msgid "Mount read-only"
+msgstr "Тек оқу үшін тіркеу"
 
 msgid "Mouse"
 msgstr "Тышқан"
@@ -203,44 +1841,344 @@ msgstr "Тышқан"
 msgid "Move"
 msgstr "Жылжыту"
 
+msgid "Move to"
+msgstr "Келесіге жылжыту"
+
 msgid "Moving"
 msgstr "Жылжыту"
+
+msgid "My files over USB"
+msgstr "USB арқылы файлдарымName"
 
 msgid "Name"
 msgstr "Атауы"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Атауы бар ғой. Жаңасын таңдаңыз."
+
+msgid "Name ↑"
+msgstr "Атауы ↑"
+
+msgid "Name…"
+msgstr "Файл атауы…"
+
 msgid "Network"
 msgstr "Желі"
+
+msgid "Network active"
+msgstr "Желі белсенді"
+
+msgid "Network backup"
+msgstr "Желідегі сақтық көшірме"
+
+msgid "Network operation failed"
+msgstr "Желі әрекеті жаңылды"
+
+msgid "Network profiles"
+msgstr "Желі профилдері"
+
+msgid "Network removed"
+msgstr "Желі өшірілген"
+
+msgid "Network session ended."
+msgstr "Желі сеансы аяқталды."
+
+msgid "Network task"
+msgstr "Желідегі тапсырма"
+
+msgid "Network · RX + TX"
+msgstr "Желі · RX + TX"
 
 msgid "New"
 msgstr "Жаңа"
 
+msgid "New file path"
+msgstr "Жаңа файл жолы"
+
 msgid "New folder"
 msgstr "Жаңа қапшық"
+
+msgid "New unencrypted .img file"
+msgstr "Жаңа шифрланбаған .img файлы"
 
 msgid "Next"
 msgstr "Келесі"
 
+msgid "Next RAM terminal"
+msgstr "Келесі RAM терминалы"
+
+msgid "Next boot target"
+msgstr "Жүктеу жалғастырылды"
+
+msgid "Next boot · "
+msgstr "Келесі жүктеу · "
+
+msgid "No Android data or shared boot state."
+msgstr "Android деректері немесе ортақ жүктеу күйі жоқ."
+
+msgid "No IPv4"
+msgstr "IPv4 жоқ"
+
+msgid "No USB data link"
+msgstr "USB деректер сілтемесі жоқ"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Бұл таңдау үшін USB журналы табылмады. Алдымен толық сақтық көшірмесін жасаңыз."
+
+msgid "No adjacent space"
+msgstr "Қосылған бос орын жоқ"
+
+msgid "No battery"
+msgstr "Батарея жоқ"
+
+msgid "No differences in these home files."
+msgstr "Мекен файлдар арасында айырмашылық жоқ."
+
+msgid "No disks"
+msgstr "Диск жоқ"
+
+msgid "No eligible Fedora administrator."
+msgstr "Fedora әкімшісі жоқ."
+
+msgid "No eligible administrator"
+msgstr "Әкімшісі жоқ"
+
+msgid "No eligible archives."
+msgstr "Архивтер жоқ."
+
+msgid "No image"
+msgstr "Кескін жоқ"
+
+msgid "No items yet."
+msgstr "Ештеңе жоқ."
+
+msgid "No matches"
+msgstr "сәйкестік жоқ"
+
+msgid "No matching archives."
+msgstr "Архивтер сәйкес келмейді."
+
+msgid "No networks found. Scan again."
+msgstr "Желі табылмады. Қайта қараңыз."
+
+msgid "No partitions in this view."
+msgstr "Бұл көріністе бөлімдер жоқ."
+
+msgid "No password required"
+msgstr "Пароль керек емес"
+
+msgid "No records"
+msgstr "Жазба жоқ"
+
+msgid "No records available."
+msgstr "Жазбалар жоқ."
+
+msgid "No records to export."
+msgstr "Экспорттайтын жазу жоқ."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Компьютер жауап бермейді. USB деректер кабелін тексеріп, қайталап көріңіз."
+
+msgid "No saved computers"
+msgstr "Хосттар сақталмады"
+
+msgid "No sideload files."
+msgstr "Файлдарды қоса жүктеу жоқ."
+
+msgid "No signature"
+msgstr "Қолтаңба жоқ"
+
+msgid "No split without extra partitions."
+msgstr "Қосымша бөлімдерсіз бөлмеу."
+
+msgid "No trusted keyring"
+msgstr "Сенім артылған кілттер жиыны жоқ"
+
+msgid "No verified GPT."
+msgstr "Тексерілген GPT жоқ."
+
+msgid "No verified installation path."
+msgstr "Орнату жолы тексерілмеген."
+
+msgid "No verified reset image available."
+msgstr "Тексерілген ысырып тастау кескіні жоқ."
+
+msgid "No visible error entries"
+msgstr "Көрінетін қате жазулары жоқ"
+
 msgid "Normal"
 msgstr "Кәдімгі"
+
+msgid "Not charging"
+msgstr "Толық зарядталмаған"
+
+msgid "Not mounted"
+msgstr "Тіркемеген"
+
+msgid "November"
+msgstr "Қараша"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "October"
+msgstr "Қазан"
 
 msgid "Off"
 msgstr "Жоқ"
 
+msgid "Offline"
+msgstr "Желіден тыс"
+
+msgid "Offline check"
+msgstr "Желіден тыс тексеру"
+
+msgid "On"
+msgstr "Рұқсат етілген"
+
+msgid "On-screen keyboard"
+msgstr "Экрандағы пернетақта"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "USB- ге тек анонимді тұжырымдар жазылады."
+
+msgid "Only empty folders can be deleted."
+msgstr "Тек бос қапшықтар ғана өшіріледі."
+
+msgid "Only local package information is shown."
+msgstr "Тек жергілікті десте туралы мәлімет көрсетіледі."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Тек коды мен қысқаша түсіндірмесі ғана кіреді."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Тек өзіңіздің компьютеріңізге сеніңіз. Бұл сеанс Wi-Fi, SSH, файлдарды, сақтық көшірмелерді және ukerec арқылы жаңартуларды басқара алады. Қоршау- орта жұмыс орны уақытша."
+
 msgid "Open"
 msgstr "Ашу"
+
+msgid "Open MTP read-only"
+msgstr "MTP протоколын тек оқу үшін ашу"
+
+msgid "Open USB from Home first."
+msgstr "Алдымен USB құрылғыны үйінен ашыңыз."
+
+msgid "Open folder"
+msgstr "Қапшықты ашу"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP қолтаңбасы тексерілді"
+
+msgid "Operation failed"
+msgstr "Әрекет жаңылысы"
+
+msgid "Operation failed."
+msgstr "Әрекет жаңылысы."
+
+msgid "Operation failed. Try again."
+msgstr "Әрекет жаңылысы. Қайталап көріңіз."
+
+msgid "Operation stopped. "
+msgstr "Әрекет тоқтатылған. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Әрекет қол жеткізбейді. Жүктелу талаптарын тексеріңіз."
+
+msgid "Optional partitions"
+msgstr "Қосымша бөлімдер"
+
+msgid "Original extent"
+msgstr "Бастапқы ауқымы"
+
+msgid "Original partition table."
+msgstr "Бастапқы бөлім кестесін."
+
+msgid "Original userdata capacity"
+msgstr "Бастапқы userdata сыйымдылығы"
 
 msgid "Other"
 msgstr "Басқа"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Басқа своп немесе қолдауы жоқ өзегі"
+
+msgid "Out of memory"
+msgstr "Жады жеткіліксіз"
+
+msgid "Over voltage"
+msgstr "Жоғары кернеу"
+
+msgid "Overheat"
+msgstr "Өте қызу"
+
+msgid "Overview"
+msgstr "Тұжырымдамасы"
+
+msgid "Overwrite data"
+msgstr "Деректерді үстінен жазу"
+
 msgid "Owner"
 msgstr "Иесі"
+
+msgid "Owner ID is preserved."
+msgstr "Иесінің ID- і сақталады."
 
 msgid "Ownership"
 msgstr "Иелігі"
 
+msgid "PNG saved to your home folder."
+msgstr "Мекен қапшығыңызға сақталған PNG."
+
+msgid "Package history"
+msgstr "Дестелер журналы"
+
+msgid "Package installation"
+msgstr "Бөлшектерді орнату"
+
+msgid "Partition backup verified"
+msgstr "Бөлімнің сақтық көшірмесі тексерілді"
+
+msgid "Partition details"
+msgstr "Бөлімнің егжей- тегжейі"
+
+msgid "Partition disk"
+msgstr "Дискіні бөлу"
+
+msgid "Partition manager"
+msgstr "Бөлшектерді басқаруName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Бөлшек жоспары · 1 MiB туралау"
+
+msgid "Partition sizes"
+msgstr "Бөлшектердің өлшемдеріName"
+
+msgid "Partitioning"
+msgstr "Бөлшектеу"
+
+msgid "Partitions"
+msgstr "БөлімдерComment"
+
+msgid "Passed"
+msgstr "Өткен"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Құпия сөз · 8–128 байт"
+
 msgid "Password"
 msgstr "Құпиясөз"
+
+msgid "Password and key · 5 min"
+msgstr "Пароль мен кілт · 5 min"
+
+msgid "Password required"
+msgstr "Пароль керек"
+
+msgid "Password · 5 min"
+msgstr "Құпиясөз · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Пароль, бос уақытты бұғаттау және ортақтастыру"
 
 msgid "Paste"
 msgstr "Орналастыру"
@@ -248,29 +2186,239 @@ msgstr "Орналастыру"
 msgid "Pause"
 msgstr "Аялдау"
 
+msgid "Paused"
+msgstr "Аялдатылған"
+
+msgid "Pending"
+msgstr "Күтуде"
+
+msgid "Per action"
+msgstr "Әрбір әрекет үшін"
+
 msgid "Performance"
 msgstr "Жылдамдығы"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Бұл нысанды мәңгі өшіргіңіз келе ме? Бұл әрекеттен қайтуға болмайды."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Рұқсат ету 20 секундтан кейін бітеді. Қайталап көріңіз."
 
 msgid "Permissions"
 msgstr "Рұқсаттар"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Жеке деректер мен қосымша қолданбалар ортақтастырылады."
+
+msgid "Physical keyboard"
+msgstr "Физикалық пернетақта"
+
+msgid "Physical partitions"
+msgstr "Физикалық бөлімдерComment"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Қалқаны қойыңыз 24 Dec Дұрыс немесе қолдауы бар Xiaomi микробағдарлама ZIP келесіде USB дискі root немесе орындалсын adb sideload file.zip ДК- да. Бұл қадам файлды тек қана келесіге жүктейді RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIP файлының жанына шығарушының сәйкес .zip.asc қолтаңбасын қойыңыз."
+
+msgid "Plan new layout"
+msgstr "Жаңа сәйкестікті жоспарлау"
+
+msgid "Planned · information only"
+msgstr "Жоспарланған · тек мәлімет"
+
+msgid "Please wait…"
+msgstr "Күте тұрыңыз…"
+
+msgid "Poor"
+msgstr "Жарамсыз"
+
+msgid "Power button · Turn off display"
+msgstr "Қуаттандыру батырмасы · Дисплейді өшіру"
+
+msgid "Power or layout changed"
+msgstr "Қуат немесе пішімі өзгертілді"
+
+msgid "Power source"
+msgstr "Қуаттандыру көзі"
+
+msgid "Powered"
+msgstr "Қуаттандыруы"
+
+msgid "Preflight changed"
+msgstr "Алдыңғы тексеру өзгертілді"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Тек файлдарды дайындайды. Диск бөліктерге жазылмайды."
+
+msgid "Preparing encrypted backup"
+msgstr "Шифрланған сақтық көшірмені дайындау"
+
+msgid "Preparing installation"
+msgstr "Орнату дайындалуда"
+
+msgid "Preparing system files…"
+msgstr "Жүйелік файлдарды дайындау…"
+
 msgid "Preview"
 msgstr "Қарау"
+
+msgid "Preview unavailable."
+msgstr "Нобайы жоқ."
 
 msgid "Previous"
 msgstr "Алдыңғы"
 
+msgid "Previous boot"
+msgstr "Алдыңғы жүктеу"
+
+msgid "Privacy"
+msgstr "Дербестік"
+
+msgid "Processes"
+msgstr "Процесстер"
+
+msgid "Processing"
+msgstr "Қабылдау"
+
 msgid "Processor"
 msgstr "Процессоры"
+
+msgid "Profile permissions"
+msgstr "Профильдің рұқсаттары"
 
 msgid "Properties"
 msgstr "Қасиеттері"
 
+msgid "Proposed layout"
+msgstr "Жоспарланған сәйкестік"
+
+msgid "Protected"
+msgstr "Қорғалған"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Қорғалған бөлік · Өзгертілмейді"
+
+msgid "Protective MBR signature differs"
+msgstr "MBR қорғау қолтаңбасының айырмашылығы"
+
+msgid "Queue"
+msgstr "Кезек"
+
+msgid "RAM copy required"
+msgstr "RAM- да көшірме болу керек"
+
+msgid "RAM only"
+msgstr "RAM ғана"
+
+msgid "RPM database"
+msgstr "RPM деректер қорыName"
+
+msgid "RPM integrity"
+msgstr "RPM біртұтастығы"
+
+msgid "Raw disk access"
+msgstr "Raw дискіге қатынау"
+
+msgid "Raw partition"
+msgstr "Қарапайым бөлім"
+
+msgid "Read"
+msgstr "Қызыл"
+
+msgid "Read USB drive"
+msgstr "USB құрылғысын оқу"
+
+msgid "Read only"
+msgstr "Тек оқу үшін"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Тек оқу үшін · Бар файлдар өзгертілмейді."
+
+msgid "Read only · GPT"
+msgstr "Тек оқу үшін · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Бүкіл бөлімді оқып, шифрланған бейнені USB-ге сақтау. Екеуі де жүктеу слоттары өзгеріссіз қалады."
+
+msgid "Read-only MTP"
+msgstr "Тек оқу үшін MTP"
+
+msgid "Read-only inspection"
+msgstr "Тек оқу үшін тексеру"
+
+msgid "Read-only location or access denied."
+msgstr "Тек оқуға арналған орын немесе қатынау рұқсаты жоқ."
+
+msgid "Read-only snapshot"
+msgstr "Тек оқуға арналған скриншот"
+
+msgid "Read-only snapshot created"
+msgstr "Тек оқуға арналған скриншот құрылды"
+
+msgid "Readback mismatch"
+msgstr "Жазудан кейінгі тексеру жаңылысы"
+
+msgid "Reading USB…"
+msgstr "USB оқу…"
+
+msgid "Reboot system"
+msgstr "Жүйені қайта жүктеу"
+
+msgid "Receive ZIP"
+msgstr "ZIP қабылдау"
+
+msgid "Reclaimable"
+msgstr "Жад қалпына келтіру"
+
+msgid "Recovery"
+msgstr "Қайталау"
+
+msgid "Recovery key saved."
+msgstr "қалпына келтіру кілті сақталды."
+
+msgid "Recovery login only"
+msgstr "Тек жүйеге кіруді қалпына келтіру"
+
+msgid "Recovery slots"
+msgstr "Қайталау слоттары"
+
+msgid "Recovery wizard"
+msgstr "Қайта құру шебері"
+
+msgid "Redact logs"
+msgstr "Журналды өңдеу"
+
 msgid "Refresh"
 msgstr "Жаңарту"
 
+msgid "Refresh current sizes."
+msgstr "Назардағы өлшемдерін жаңарту."
+
+msgid "Regular archive required"
+msgstr "Кәдімгі архив керек"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora-ны қайта орнатып, тіркелгілер мен /home қалпына келтірілсін бе?"
+
+msgid "Reject"
+msgstr "Рұқсат етпеу"
+
+msgid "Rejected · "
+msgstr "Қабылданбады · "
+
+msgid "Release"
+msgstr "Жариялау"
+
+msgid "Release to unlock"
+msgstr "Бұғатталғанды ашу үшін босату"
+
 msgid "Remove"
 msgstr "Өшіру"
+
+msgid "Removes extra Linux partitions."
+msgstr "Қосымша Linux бөлімдерін өшіру."
 
 msgid "Rename"
 msgstr "Қайта атау"
@@ -278,41 +2426,437 @@ msgstr "Қайта атау"
 msgid "Repair"
 msgstr "Жөндеу"
 
+msgid "Repair core packages"
+msgstr "Негізгі дестелерді түзету"
+
 msgid "Repair system"
 msgstr "Жүйені жөндеу"
+
+msgid "Repair with DNF"
+msgstr "DNF көмегімен түзету"
+
+msgid "Repair…"
+msgstr "Тазалау…"
+
+msgid "Report"
+msgstr "Есеп беру"
+
+msgid "Requires a known host and key."
+msgstr "Хост пен кілтті білу керек."
+
+msgid "Requires signed installation media."
+msgstr "Қолтаңбаланған орнату тасушысы керек."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Бұл құрылғыдан бастапқы GPT сақтық көшірмесін талап етеді."
+
+msgid "Rescue image size"
+msgstr "Кескіннің өлшемі"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Кемінде сақтау 40 GiB келесі үшін Fedora."
 
 msgid "Reset"
 msgstr "Ысыру"
 
+msgid "Reset Fedora"
+msgstr "Fedora-ны ысырып тастау"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP және DNS автоматты түрде ысырып тасталсын ба?"
+
+msgid "Reset Linux"
+msgstr "Linux- ты ысырып тастау"
+
+msgid "Reset complete"
+msgstr "Қайталау аяқталды"
+
 msgid "Restart"
 msgstr "Қайта бастау"
+
+msgid "Restart confirmation"
+msgstr "Қайта бастау құптау"
+
+msgid "Restart now?"
+msgstr "Қазір қайта жегілсін бе?"
 
 msgid "Restore"
 msgstr "Қалпына қайтару"
 
+msgid "Restore a file from this archive"
+msgstr "Бұл архивтен файлды қалпына келтіру"
+
+msgid "Restore local kernel"
+msgstr "Жергілікті өзекті қалпына келтіру"
+
+msgid "Restore one file"
+msgstr "Бір файлды қалпына келтіру"
+
+msgid "Restore stock"
+msgstr "Қолданбаны қалпына келтіру"
+
+msgid "Restore stock layout"
+msgstr "Бастапқы кескінін қалпына келтіру"
+
+msgid "Restore the original swappiness."
+msgstr "Бастапқы swappiness-ті қалпына келтіру."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "vmlinuz файлын сәйкесті RPM- тексерілген linux.img файлынан қалпына келтіру. Бастапқы файлды сақтау. Жүктелу слоттары өзгеріссіз қалады."
+
+msgid "Restore your primary group"
+msgstr "Негізгі тобыңызды қалпына келтіру"
+
+msgid "Restores the Android data partition."
+msgstr "Android деректер бөлімін қалпына келтіруName"
+
 msgid "Resume"
 msgstr "Істей беру"
+
+msgid "Resume chain"
+msgstr "Тізбекті жалғастыру"
 
 msgid "Retry"
 msgstr "Қайталап көру"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Үйге қайтып, ext4 не exFAT дискіні қосып, Сақтық көшірмесін ашыңыз."
+
+msgid "Review"
+msgstr "Тексеру"
+
+msgid "Review and extract to a folder"
+msgstr "Тексеріп, қапшыққа тарқату"
+
+msgid "Review errors and export a report"
+msgstr "Қателерді тексеру және есепті экспорттау"
+
+msgid "Review required"
+msgstr "Тексеру керек"
+
+msgid "Review…"
+msgstr "Тексеру…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Деректер жоғалу қаупі бар. Мақсатты тексеріңіз."
+
+msgid "Role and state"
+msgstr "Ролі мен күйі"
+
+msgid "Role, speed and power"
+msgstr "Ролі, жылдамдығы және қуаты"
+
+msgid "Root digest mismatch"
+msgstr "Түбір файл жүйесінің тексеру сомасы сәйкес келмейді"
+
+msgid "Root only"
+msgstr "Тек root"
+
+msgid "Root unverified"
+msgstr "Root тексерілмеген"
+
+msgid "Rotation"
+msgstr "Бұру"
+
+msgid "Running kernel"
+msgstr "Жегілген өзегі"
+
+msgid "Rust shell"
+msgstr "Rust қоршауыName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust қоршауы немесе Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux тегтері"
+
+msgid "SHA finish"
+msgstr "SHA аяқталмады"
+
+msgid "SHA init"
+msgstr "SHA инициализацияланбады"
+
+msgid "SHA update"
+msgstr "SHA жаңартуы болмады"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 тексерілді. Орнатылмады."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 сәйкестіктері · Қолтаңбасыз"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 сәйкессіздігі"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 тексерілді"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 тексерілді · Қолтаңбаны тексеру"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 тексерілді. Бөлімге жазу болмайды."
+
+msgid "SSH destination"
+msgstr "SSH мақсаты"
+
+msgid "SSH key only"
+msgstr "Тек SSH кілті"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi арқылы SSH"
+
+msgid "SSH with password"
+msgstr "Парольмен SSH"
+
+msgid "Safety checks"
+msgstr "Қауіпсіздік тексерулері"
+
+msgid "Safety timer expire"
+msgstr "Қауіпсіздік таймері бітті"
+
+msgid "Sample text"
+msgstr "Мәтін үлгісі"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Тек үлгі мәтін. Парольді келтірмеңіз."
+
+msgid "Saturday"
+msgstr "Сенбі"
+
 msgid "Save"
 msgstr "Сақтау"
+
+msgid "Save GPT"
+msgstr "GPT файлын сақтау"
+
+msgid "Save GPT to RAM"
+msgstr "GPT-ні RAM-ге сақтау"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT-ні USB-ге сақтау және тексеру"
+
+msgid "Save network   ·   Off"
+msgstr "Желіні сақтау · Бұғатталған"
+
+msgid "Save network   ·   On"
+msgstr "Желіні сақтау ·   Қосылған"
+
+msgid "Save permissions"
+msgstr "Рұқсаттарын сақтау"
+
+msgid "Save · Off"
+msgstr "Сақтау · Бұғатталған"
+
+msgid "Save · On"
+msgstr "Сақтау · Қосылған"
+
+msgid "Saved networks"
+msgstr "Сақталған желілер"
+
+msgid "Saved password"
+msgstr "Сақталған пароль"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Сақталды · Қолдану үшін қайта қосылды"
+
+msgid "Saves a GPT backup on USB."
+msgstr "GPT сақтық көшірмесін USB- де сақтау."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Масштабы, жарықтығы, нақышы және бұрылуы"
+
+msgid "Scan"
+msgstr "Сканерлеу"
+
+msgid "Scanning"
+msgstr "Сканерлеу"
+
+msgid "Scanning…"
+msgstr "Сканерлеу…"
+
+msgid "Screen off"
+msgstr "Экран сөндірілсін"
+
+msgid "Screenshot"
+msgstr "Экраннан түсіру"
 
 msgid "Search"
 msgstr "Іздеу"
 
+msgid "Search folder"
+msgstr "Іздеу қапшығы"
+
+msgid "Second only"
+msgstr "Тек секунды"
+
+msgid "Security and privacy"
+msgstr "Қауіпсіздік пен дербестік"
+
 msgid "Select"
 msgstr "Таңдау"
+
+msgid "Select USB data partition"
+msgstr "USB деректер бөлімін таңдау"
+
+msgid "Select a layout or stock restore first."
+msgstr "Алдымен сәйкестікті не бастапқы қалпына келтіруді таңдаңыз."
 
 msgid "Select all"
 msgstr "Бүкілін таңдау"
 
+msgid "Select files"
+msgstr "Файлдарды таңдау"
+
+msgid "Select files and verify the copy"
+msgstr "Файлдарды таңдап көшірмесін тексеру"
+
+msgid "Select second archive"
+msgstr "Екінші архивті таңдау"
+
+msgid "Select the other slot to verify it."
+msgstr "Тексеру үшін басқа слотты таңдаңыз."
+
+msgid "Select to preview"
+msgstr "Нобайлау үшін таңдау"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Таңдалған файлдар USB құрылғыға көшіріліп, тексеріледі."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Қолтаңбаланған кескінді жіберу немесе USB құрылғыны қосу."
+
+msgid "Send the signature in ADB mode."
+msgstr "Қолтаңбаны ADB режімінде жіберу."
+
+msgid "September"
+msgstr "Қыркүйек"
+
+msgid "Serial shell"
+msgstr "Тізбекті қоршауыName"
+
+msgid "Serial shell active"
+msgstr "Тізбекті қоршау- орта белсенді"
+
+msgid "Server active"
+msgstr "Сервер белсенді"
+
+msgid "Services"
+msgstr "ҚызметтерComment"
+
+msgid "Session"
+msgstr "Сеанс"
+
+msgid "Session closed. Sign in again."
+msgstr "Сеанс жабылды. Жүйеге қайта кіріңіз."
+
+msgid "Session key installed."
+msgstr "Сеанс кілті орнатылды."
+
+msgid "Session only"
+msgstr "Тек сеанс"
+
+msgid "Set SSH password"
+msgstr "SSH паролін орнату"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Қайта қалпына келтіру үшін паролін орнатыңыз. Желі тоқтап қалса, файлдар мен кілттер жоғалады."
+
+msgid "Set an SSH password"
+msgstr "SSH паролін орнату"
+
+msgid "Set password and start SSH"
+msgstr "Парольді орнатып, SSH- ні жегу"
+
+msgid "Set size"
+msgstr "Өлшемін орнату"
+
+msgid "Set start"
+msgstr "Бастауын орнату"
+
 msgid "Settings"
 msgstr "Баптау"
 
+msgid "Settings · Could not save"
+msgstr "Баптаулар · Сақтау мүмкін емес"
+
+msgid "Setup"
+msgstr "Баптау"
+
+msgid "Setup preparation"
+msgstr "Баптауды дайындау"
+
+msgid "Share Linux volume"
+msgstr "Linux томын ортақтастыру"
+
+msgid "Sharing /home over MTP"
+msgstr "/home-ды MTP арқылы ортақтастыру"
+
+msgid "Shell"
+msgstr "Қоршау- орта"
+
+msgid "Shell and files"
+msgstr "Қоршау- орта мен файлдар"
+
+msgid "Short image"
+msgstr "Кескін тым қысқа"
+
+msgid "Show"
+msgstr "Көрсету"
+
+msgid "Show partitions"
+msgstr "Бөлшектерді көрсету"
+
+msgid "Shrinking disabled"
+msgstr "Қисайту рұқсат етілмеген"
+
+msgid "Sign in as an administrator"
+msgstr "Әкімші ретінде кіру"
+
+msgid "Sign in to the terminal"
+msgstr "Терминалға кіру"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Сіз өзіңіздің Fedora Парольді жіберу Ed25519 келесі ашық кілті ssh-key Тізбекті."
+
+msgid "Signature check"
+msgstr "Қолтаңбаны тексеру"
+
+msgid "Signature present"
+msgstr "Қолтаңба бар"
+
+msgid "Signed receipts"
+msgstr "Қолтаңбаланған құжат"
+
+msgid "Since install "
+msgstr "Орнатылғаннан бері "
+
 msgid "Size"
 msgstr "Өлшемі"
+
+msgid "Size "
+msgstr "Өлшемі "
+
+msgid "Size ↓"
+msgstr "Өлшемі ↓"
+
+msgid "Slot"
+msgstr "Жүктеу слоты"
+
+msgid "Slot "
+msgstr "Жүктеу слоты "
+
+msgid "Slot change currently locked."
+msgstr "Слотты өзгерту бұғатталған."
+
+msgid "Slot unavailable"
+msgstr "Слот жоқ"
+
+msgid "Snapshot"
+msgstr "Түсіндіру"
+
+msgid "Snapshots"
+msgstr "Түсініктеме"
 
 msgid "Sorting"
 msgstr "Реттеу"
@@ -320,38 +2864,431 @@ msgstr "Реттеу"
 msgid "Source"
 msgstr "Неден"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Бастапқы не тіркелген USB құрылғысы жоқ."
+
+msgid "Space"
+msgstr "Бос орын"
+
+msgid "Space allocation"
+msgstr "Орынды бөлу"
+
+msgid "Space released   ·   "
+msgstr "Бос орын   ·   "
+
+msgid "Space · "
+msgstr "Бос орын · "
+
+msgid "Speed / maximum"
+msgstr "Жылдамдығы / макс."
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Дұрыс нұсқасы · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Қайталау"
+
+msgid "Standalone Recovery"
+msgstr "Автономды қалпына келтіру"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Автономды қалпына келтіру · PID 1"
+
+msgid "Start"
+msgstr "Бастау"
+
+msgid "Start "
+msgstr "Бастау "
+
+msgid "Start ZRAM"
+msgstr "ZRAM- ды бастау"
+
+msgid "Start backup"
+msgstr "Сақтық көшірмені бастау"
+
+msgid "Start repair"
+msgstr "Тазалауды бастау"
+
 msgid "Starting"
 msgstr "Іске қосылуда"
+
+msgid "Starting ADB…"
+msgstr "ADB жегу…"
+
+msgid "Starting network services…"
+msgstr "Желі қызметтерін жегу…"
 
 msgid "Status"
 msgstr "Күйі"
 
+msgid "Stock images required"
+msgstr "Кескіндерді сақтау керек"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Пайдаланушы деректер қорының өлшемі қайшылықта. Бөлуін түзету керек."
+
 msgid "Stop"
 msgstr "Тоқтату"
+
+msgid "Stop SSH"
+msgstr "SSH- ні тоқтату"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM босатуды тоқтату"
+
+msgid "Stop network"
+msgstr "Желіні тоқтату"
+
+msgid "Stop networking and serial first."
+msgstr "Алдымен желі мен тізбекті тоқтатыңыз."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB- ні жегу алдында желіні тоқтату."
+
+msgid "Stop networking first."
+msgstr "Алдымен желіні тоқтатыңыз."
+
+msgid "Stop serial first."
+msgstr "Алдымен тізбекті тоқтату."
+
+msgid "Stop sharing"
+msgstr "Ортақтастыруды тоқтату"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Аударған соң ортақтастыруды тоқтату. Fedora / Xiaomi ZIP- те тексеріңіз. Аудару тек RAM- қа жазылады."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Алдымен Wi-Fi бетінде желі сеансын тоқтату керек."
+
+msgid "Stopping"
+msgstr "Тоқтату"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Қате болғанда доғарады. Аяқталған көшірмелер сақталады."
+
+msgid "Storage"
+msgstr "Сақтау орны"
+
+msgid "Storage check"
+msgstr "Жады тексеру"
+
+msgid "Storage or system change"
+msgstr "Сақтау немесе жүйе өзгерісі"
+
+msgid "Storage usage"
+msgstr "Жадының қолданылуы"
+
+msgid "Storage —"
+msgstr "Сақтау —"
+
+msgid "Stylus"
+msgstr "Қалқа"
 
 msgid "Summary"
 msgstr "Жиынтық"
 
+msgid "Summary exported"
+msgstr "Тұжырымы экспортталды"
+
+msgid "Sunday"
+msgstr "Жексенбі"
+
+msgid "Super digest mismatch"
+msgstr "super үшін дұрыс емес тексеру сомасы"
+
+msgid "Supported"
+msgstr "Қолдауы бар"
+
+msgid "Suspended"
+msgstr "Аялдатылған"
+
+msgid "Swap"
+msgstr "Своп жады"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Қолданыстағы своп · қайта жүктегенде тазаланады"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Своп жады · Минималды 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap ықтималдығы"
+
+msgid "Swipe up to unlock"
+msgstr "Бұғатталғанды ашу үшін жоғары сүйреңіз"
+
+msgid "Sync failed"
+msgstr "Қадамдастыру жаңылысы"
+
 msgid "System and disk"
 msgstr "Жүйе және диск"
+
+msgid "System archives"
+msgstr "Жүйелік архивтер"
+
+msgid "System files can be changed or deleted."
+msgstr "Жүйелік файлдарды өзгерту немесе өшіруге болады."
 
 msgid "System health"
 msgstr "Жүйе күйі"
 
+msgid "System repair"
+msgstr "Жүйені түзеу"
+
+msgid "System slot"
+msgstr "Жүйелік слоты"
+
+msgid "System slots"
+msgstr "Жүйенің жүктеу слоттары"
+
+msgid "System summary"
+msgstr "Жүйе тұжырымы"
+
+msgid "System terminal"
+msgstr "Жүйелік терминал"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP үшін басыңыз да жалғастырыңыз"
+
+msgid "Tap to change a filter"
+msgstr "Сүзгіні өзгерту үшін түртіңіз"
+
+msgid "Target"
+msgstr "Мақсаты"
+
+msgid "Target folder already exists."
+msgstr "Мақсатты қапшық бар ғой."
+
+msgid "Task"
+msgstr "Тапсырма"
+
+msgid "Task session"
+msgstr "Тапсырма сеансы"
+
 msgid "Temperature"
 msgstr "Температура"
+
+msgid "Temporary RAM session"
+msgstr "Уақытша RAM сеансы"
+
+msgid "Temporary files · RAM"
+msgstr "Уақытша файлдар · RAM"
 
 msgid "Terminal"
 msgstr "Терминал"
 
+msgid "Terminal limit"
+msgstr "Терминал шегі"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Жүктелу бейнесі мен ысырып тастау жолы тексерілмеді. Белсенді слотты сақтаңыз."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Мақсаты көзінен өзгеше. Бастапқысын сақтап, басқа дискіні қолданыңыз."
+
+msgid "The original GPT cannot restore files."
+msgstr "Бастапқы GPT файлдарды қалпына келтіре алмайды."
+
+msgid "Thermals"
+msgstr "Термалдар"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Бұл рөлдер Android + Fedora-ға қосылмайды."
+
+msgid "This backup excludes home files."
+msgstr "Бұл сақтық көшірме мекен файлдарын қоспайды."
+
+msgid "This control requires an active desktop session."
+msgstr "Бұл басқару үшін белсенді үстел сеансы керек."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Бұл әрекет үшін Fedora әкімшісі орнатылған болуы керек."
+
+msgid "Thursday"
+msgstr "Бейсенбі"
+
+msgid "Timeout"
+msgstr "Күту уақыты"
+
+msgid "Total"
+msgstr "Барлығы"
+
+msgid "Total DNF cache "
+msgstr "Жалпы DNF кэші "
+
+msgid "Touch to apply"
+msgstr "Қолдану үшін түртіңіз"
+
+msgid "Trailing image bytes"
+msgstr "Кескіннен кейінгі қосымша байт"
+
+msgid "Transfer cancelled."
+msgstr "Тасымалдау доғарылды."
+
+msgid "Transfer complete"
+msgstr "Аудару аяқталды"
+
+msgid "Transfer error"
+msgstr "Тасымалдау қатесі"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Тек тасымалдау · Орнату қолтаңбаны қажет етеді"
+
+msgid "Transfer state unavailable."
+msgstr "Тасымалдау күйі жоқ."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP файлы толық емес"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Сенім артылған компьютер · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Сенім артылған компьютерлер"
+
+msgid "Tuesday"
+msgstr "Сейсенбі"
+
+msgid "Turbo charge"
+msgstr "Турбо жүктеу"
+
+msgid "Turbo charging"
+msgstr "Турбо зарядтау"
+
+msgid "Two Fedora copies"
+msgstr "Fedora-ның екі көшірмесі"
+
+msgid "Type WRITE to confirm"
+msgstr "Құптау үшін WRITE дегенді басыңыз"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Құптау үшін Enter пернесін басыңыз · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS және иесі"
+
+msgid "UFS driver"
+msgstr "UFS драйверінің қатесі"
+
+msgid "UFS free"
+msgstr "UFS бос"
+
+msgid "UFS partitions"
+msgstr "UFS бөлімдері"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Қосымша блоктар"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Әрбір таңдау өзінің сақтық көшірме тізбегі бар"
+
+msgid "USB + network"
+msgstr "USB және желі"
+
+msgid "USB Connection"
+msgstr "USB қосылымыName"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB дискісі / Linux-тың толық бөлімі"
+
+msgid "USB and downloaded archives"
+msgstr "USB және жүктеп алынған архивтерName"
+
 msgid "USB and snapshots"
 msgstr "USB және күй көшірмелері"
+
+msgid "USB backup"
+msgstr "USB сақтық көшірмесі"
+
+msgid "USB backups"
+msgstr "USB сақтық көшірмелері"
+
+msgid "USB chain verified"
+msgstr "USB тізбегі тексерілді"
+
+msgid "USB change · Data loss risk"
+msgstr "USB өзгерту · Деректерді жоғалту қаупі"
+
+msgid "USB configured"
+msgstr "USB бапталған"
+
+msgid "USB connection"
+msgstr "USB қосылымы"
+
+msgid "USB devices"
+msgstr "USB құрылғыларыName"
+
+msgid "USB drive"
+msgstr "USB құрылғысыName"
+
+msgid "USB error"
+msgstr "USB қатесі"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB қапшығы  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB бос"
+
+msgid "USB image detected"
+msgstr "USB бейнесі табылды"
+
+msgid "USB input is detected automatically."
+msgstr "USB кірісі автоматты түрде анықталады."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB не ADB · Бастапқы ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB бөлімі жазылып тексерілдіName"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB ережесі жүйеге кіру алдында MTP протоколын бұғаттайды."
+
+msgid "USB policy blocks data before login."
+msgstr "USB ережесі жүйеге кіру алдында деректерді бұғаттауды талап етеді."
+
+msgid "USB recovery media"
+msgstr "USB қалпына келтіру тасуы"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root каталог · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB баптаулары"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB ортақтастыру құрылғыны тексеруді күтеді."
+
+msgid "USB tools"
+msgstr "USB құралдарыName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB жоқ. Ортақтастыру рұқсат етілмеген."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi және SSH"
 
+msgid "Unallocated"
+msgstr "Берілмеген"
+
 msgid "Unavailable"
 msgstr "Қолжетімді емес"
+
+msgid "Undo"
+msgstr "Өзгерістерден қайту"
+
+msgid "Undo only the last unused creation"
+msgstr "Тек соңғы қолданбаған құру амалынан қайту"
+
+msgid "Undo…"
+msgstr "Өзгерістерден қайту…"
+
+msgid "Unexpected UFS extent"
+msgstr "Күтпеген UFS аумағы"
+
+msgid "Unexpected shutdown"
+msgstr "Күтпеген тоқтату"
 
 msgid "Unknown"
 msgstr "Беймәлім"
@@ -359,11 +3296,260 @@ msgstr "Беймәлім"
 msgid "Unlock"
 msgstr "Бұғатын шешу"
 
+msgid "Unlock encrypted storage"
+msgstr "Шифрланған сақтаудың бұғатын шешу"
+
+msgid "Unlock rotation"
+msgstr "Бұрылу бұғатын шешу"
+
+msgid "Unlock storage"
+msgstr "Сақтау орнының бұғатын шешу"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Алдымен шифрланған дискінің бұғатын шешіңіз."
+
+msgid "Unmount"
+msgstr "Томды тіркеуден шығару"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Fedora-ны тіркеуден шығарып, тек оқу үшін e2fsck тексеруін орындау."
+
+msgid "Unsafe device or power state"
+msgstr "Қауіпсіз емес құрылғы не қуаттандыру күйі"
+
+msgid "Unspecified failure"
+msgstr "Келтірілген қате"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Қолдауы жоқ не бүлінген Uke құрылғылық ZIP файлы"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Қолдауы жоқ немесе бүлінген fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Қолдауы жоқ жүктеме"
+
+msgid "Unsupported sparse chunk"
+msgstr "Қолдауы жоқ тар кескін блокы"
+
+msgid "Until reboot"
+msgstr "Қайта жүктегенше"
+
+msgid "Unverified partition geometry"
+msgstr "Бөлімнің геометриясы тексерілмеген"
+
+msgid "Update"
+msgstr "Жаңарту"
+
+msgid "Update Fedora"
+msgstr "Fedora-ны жаңарту"
+
+msgid "Update or repair with DNF"
+msgstr "DNF көмегімен жаңарту не түзету"
+
 msgid "Updating"
 msgstr "Жаңарту"
 
+msgid "Uptime"
+msgstr "Жұмыс істеу уақыты"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Тіркелген SSH кілтін 15 минутқа дейін қолдану. Желі бұғатталып немесе тоқтатылса, қатынау тоқтайды."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Тек бір рет қолданылатын USB тасушы қолданылсын. Файл жүйесі өзгермейді."
+
+msgid "Use key only"
+msgstr "Тек кілт қолданылсын"
+
+msgid "Use the built-in touchscreen."
+msgstr "Құрамындағы сенсорлы экранды қолдану."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Сенсорлық экранды пайдаланып, пароліңізді келтіріңіз."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Тек сенімді Wi-Fi- лер ғана қолданылсын. Таңдалған Fedora пайдаланушысы бес минут бойы пароль немесе тіркелген кілтпен кіре алады. ДК- дегі хосттың қолтаңбасын тексеріңіз."
+
+msgid "User session"
+msgstr "Пайдаланушының сеансы"
+
+msgid "Verified"
+msgstr "Тексерілді"
+
+msgid "Verify"
+msgstr "Тексеру"
+
+msgid "Verify ZIP"
+msgstr "ZIP файлын тексеру"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Бірдей мақсатта тізбекті тексеру және кеңейту"
+
+msgid "Verify and stage"
+msgstr "Тексеру және дайындау"
+
+msgid "Verify chain"
+msgstr "Тізбекті тексеру"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Орнату үшін төрт Fedora бейнесін тексеріңіз. Xiaomi құрылғылық бағдарламаны тексеру бөліктерді жазуға болмайды."
+
+msgid "Verify host key · reget / reput"
+msgstr "Хост кілтін тексеру · reget / reput"
+
+msgid "Verify image"
+msgstr "Кескінді тексеру"
+
+msgid "Verify installer…"
+msgstr "Орнатқышты тексеру…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Жергілікті vmlinuz файлын тексеру"
+
+msgid "Verify this host key on your PC."
+msgstr "ДК- дегі хост кілтін тексеріңіз."
+
+msgid "Verifying"
+msgstr "Тексеру"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 тексеру…"
+
+msgid "View contents"
+msgstr "Мазмұнын қарау"
+
+msgid "View log"
+msgstr "Журналды қарау"
+
+msgid "View logs"
+msgstr "Журналды қарау"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ЕСКЕРТУ — ДИСКТІҢ ҚҰРЫЛЫСЫ ТОЛЫҚ"
+
+msgid "WPA2 password"
+msgstr "WPA2 паролі"
+
+msgid "Waiting for PC"
+msgstr "ДК- ны күту"
+
+msgid "Waiting for a computer"
+msgstr "Компьютерді күту"
+
+msgid "Waiting for host"
+msgstr "Хостты күту"
+
+msgid "Waiting for the computer"
+msgstr "Компьютерді күту"
+
+msgid "Warm"
+msgstr "Ыстық"
+
 msgid "Warning"
 msgstr "Ескерту"
+
+msgid "Watchdog"
+msgstr "Қадағалаушысы"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog таймері бітеді"
+
+msgid "Wear warning"
+msgstr "Қолдану ескертуі"
+
+msgid "Wednesday"
+msgstr "Сәрсенбі"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi құрылғысы жоқ."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi құрылғысы басқарусыз."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi интерфейсі жоқ."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi паролі"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora жоқ, Wi-Fi және SSH RAM-да жұмыс істейді."
+
+msgid "Working"
+msgstr "Жұмыс"
+
+msgid "Working…"
+msgstr "Жұмыс…"
+
+msgid "Writable clone"
+msgstr "Жазылатын клон"
+
+msgid "Writable clone created"
+msgstr "Жазуға болатын клон құрылды"
+
+msgid "Write"
+msgstr "Жазу"
+
+msgid "Write and verify"
+msgstr "Жазу және тексеру"
+
+msgid "Write failed"
+msgstr "Жазу жаңылысы"
+
+msgid "Write image"
+msgstr "Кескінді жазу"
+
+msgid "Write not verified. Check disk. "
+msgstr "Жазу тексерілмеген. Дискіні тексеріңіз. "
+
+msgid "Write to partition…"
+msgstr "Бөлімге жазу…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Тексерілмеген жазу. USB сақтық көшірмесін сақтаңыз."
+
+msgid "Writeback"
+msgstr "Қайта жазу"
+
+msgid "Write…"
+msgstr "Жазу…"
+
+msgid "Writing image"
+msgstr "Кескін жазылуда"
+
+msgid "Wrong UFS LUN"
+msgstr "Жарамсыз UFS логикалық бірлігі"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Сіз деректерді жоғалтасыз немесе Linux-ты жүктеуден тоқтатасыз."
+
+msgid "Your Fedora password is required."
+msgstr "Fedora пароліңіз керек."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Мекен қапшығыңыз MTP арқылы ортақтастырылған"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Мекен қапшығыңыз · Тек оқу үшін командалар"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP және .sha256 сәйкес келмейді. Жаңа көшірмені алыңыз."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM кемінде 1.5 GiB болуы керек."
+
+msgid "ext4 error"
+msgstr "ext4 қатесі"
+
+msgid "raw"
+msgstr "қара"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "қалпына келтіру · RAM ғана · 5 минут"
+
+msgid "root · Writable"
+msgstr "root · Жазуға болады"
 
 msgid "‹  Back"
 msgstr "‹  Шегіну"

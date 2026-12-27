@@ -2,14 +2,308 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: kn\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   ಪೂರ್ಣ ಬ್ಯಾಕಪ್"
+
+msgid "   Incremental"
+msgstr "   ಬದಲಾವಣೆಗಳನ್ನು ಮಾತ್ರ ಬ್ಯಾಕಪ್ ಮಾಡು"
+
+msgid "   Path too long"
+msgstr "   ಪಥವು ಬಹಳ ಉದ್ದವಾಗಿದೆ"
+
+msgid "   ·   Connected"
+msgstr "   ·   ಸಂಪರ್ಕಗೊಂಡಿದೆ"
+
+msgid "   ·   First "
+msgstr "   ·   ಮೊದಲು "
+
+msgid "   ·   Saved"
+msgstr "   ·   ಉಳಿಸಲಾದ"
+
+msgid " GB free"
+msgstr " ಲಭ್ಯವಿರುವ ಸ್ಥಳ"
+
+msgid " day"
+msgstr " ದಿನ"
+
+msgid " days"
+msgstr " ದಿನಗಳು"
+
+msgid " entries   ·   "
+msgstr " ನಮೂದುಗಳು   ·   "
+
+msgid " free"
+msgstr " ಮುಕ್ತ"
+
+msgid " items"
+msgstr " ಅಂಶಗಳು"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " ಜಾಲಬಂಧಗಳು · ಒಂದು ನಿಲುಕಣೆಯನ್ನು ಆರಿಸು"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " ಆಯ್ದ ಅಂಶಗಳು"
+
+msgid " · Active"
+msgstr " · ಸಕ್ರಿಯ"
+
+msgid " · External disk"
+msgstr " · ಬಾಹ್ಯ ಡಿಸ್ಕ್"
+
+msgid " · Fast"
+msgstr " · ಶೀಘ್ರ ಚಾರ್ಜ್Name"
+
+msgid " · High"
+msgstr " · ಉನ್ನತ"
+
+msgid " · Lowest battery"
+msgstr " · ಕನಿಷ್ಠ ವಿದ್ಯುತ್ಕೋಶ"
+
+msgid " · No battery data"
+msgstr " · ವಿದ್ಯುತ್ಕೋಶದ ದತ್ತವಿಲ್ಲ"
+
+msgid " · Standard"
+msgstr " · ಪೂರ್ವನಿಯೋಜಿತ (ಡಿಫಾಲ್ಟ್)"
+
+msgid " · Trickle"
+msgstr " · ಟ್ರಿಕಲ್Name"
+
+msgid "+ Folder"
+msgstr "+ ಕಡತಕೋಶ"
+
+msgid "+ New folder"
+msgstr "+ ಹೊಸ ಕಡತಕೋಶ"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". ಕೇವಲ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾದ RPM ಪ್ಯಾಕೇಜುಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ. ಅನುಸ್ಥಾಪಿತ ಅನ್ವಯಗಳು ಹಾಗು ವೈಯಕ್ತಿಕ ಕಡತಗಳು ಅಸ್ಥಿರವಾಗಿ ಉಳಿಯುತ್ತವೆ."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · ಕನಿಷ್ಠ 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB ಕನಿಷ್ಠ ರಿಸರ್ವ್"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ಅಡ್ಡಸಾಲು · super ಇದರಲ್ಲಿ ಉಳಿಯುತ್ತದೆ Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 ಪರಿಶೀಲನೆಗಳು · ಮೊದಲು ವರದಿಯನ್ನು ಪರಿಶೀಲಿಸು"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · ಹಿಂತಿರುಗಿ ಶೆಲ್ ಅನ್ನು ಚಾಲನೆಯಲ್ಲಿಡುತ್ತದೆ"
+
+msgid "32 days"
+msgstr "32 ದಿನಗಳು"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "ಎ- ಟಿ- ಬಿ Btrfs root ಉಪವೋಲ್ಟೇಜ್ ಮತ್ತು ಸ್ನಾಪ್ ಶೋ ಬೆಂಬಲ ಅಗತ್ಯವಿದೆ."
+
+msgid "A modified super requires matching stock images."
+msgstr "ಮಾರ್ಪಡಿಸಲಾಗಿದೆ super ಸರಿಹೊಂದುವ ಸ್ಟಾಕ್ ಚಿತ್ರಗಳ ಅಗತ್ಯವಿದೆ."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "ಒಂದು ಹಿಂದಿನ ಕರ್ನಲ್ ದಾಖಲೆ ಕಂಡುಬಂದಿದೆ. ಪುನರಾರಂಭಿಸುವ ಮುನ್ನ pstore ಅನ್ನು ರಫ್ತು ಮಾಡು."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "ಒಂದು ಪ್ರತ್ಯೇಕವಾದ ಉಪವೋಲ್ಯೂಮ್ ಅನ್ನು ರಚಿಸಲಾಗಿದೆ. ಚಾಲನೆಯಲ್ಲಿರುವ ಗಣಕ ವ್ಯವಸ್ಥೆ ಮತ್ತು ಬೂಟ್ ಆಯ್ಕೆ ಬದಲಾಗುವುದಿಲ್ಲ."
+
+msgid "A single eligible USB drive is required."
+msgstr "ಒಂದು ಮಾತ್ರದ ಅರ್ಹ USB ಡ್ರೈವ್ ಅಗತ್ಯವಿದೆ."
+
+msgid "A trusted system keyring is required."
+msgstr "ವಿಶ್ವಾಸಾರ್ಹ ಗಣಕ ಕೀಲಿಮಣೆ ಅಗತ್ಯವಿದೆ."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB ನೆಲೆ ಕಡತ ವರ್ಗಾವಣೆ ಹಾಗು ರೋಗನಿರ್ಣಯಕ್ಕೆ ಅನುವು ಮಾಡಿಕೊಡುತ್ತದೆ. ಹೊಸ ಗಣಕದ ಕೀಲಿಕೈಯನ್ನು ಬೇರ್ಪಡಿಸಿ ಪರಿಶೀಲಿಸಿ. ಸಂಪರ್ಕವನ್ನು ಕಡಿದುಹಾಕಿದರೆ ಅಧಿವೇಶನ ಕೊನೆಗೊಳ್ಳುತ್ತದೆ."
+
+msgid "ADB keys"
+msgstr "ADB ಕೀಲಿಗಳು"
+
+msgid "About"
+msgstr "(ಹ) ಬಗ್ಗೆ"
+
+msgid "Accent"
+msgstr "ಅಕ್ಷರಶೈಲಿ"
+
+msgid "Actions"
+msgstr "ಕ್ರಿಯೆಗಳು"
+
+msgid "Active slot "
+msgstr "ಸಕ್ರಿಯ ಸ್ಥಾನ "
+
+msgid "Active slot  "
+msgstr "ಸಕ್ರಿಯ ಸ್ಥಾನ  "
+
+msgid "Active · Manage"
+msgstr "ಸಕ್ರಿಯ · ವ್ಯವಸ್ಥಾಪಿಸು"
+
 msgid "Add"
 msgstr "ಸೇರಿಸು"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "ಮೊದಲು ನಿಮ್ಮ ಕೀಲಿಕೈಯನ್ನು ಸೇರಿಸಿ. ಎಲ್ಲಾ SSH ಸಂಪರ್ಕಗಳೂ ಮುಚ್ಚಲ್ಪಡುತ್ತವೆ ಹಾಗು ಗುಪ್ತಪದ ಪ್ರವೇಶವು ನಿಲ್ಲುತ್ತದೆ. ಯಾವುದೆ ಕೀಲಿಕಾಯ್ದೆ ಲಭ್ಯವಿರದಿದ್ದರೆ SSH ಅಶಕ್ತವಾಗಿರುತ್ತದೆ."
+
+msgid "Adjust capacity"
+msgstr "ಸಾಮರ್ಥ್ಯವನ್ನು ಹೊಂದಿಸಿ"
+
+msgid "Administrator authentication"
+msgstr "ವ್ಯವಸ್ಥಾಪಕ ದೃಢೀಕರಣ"
+
+msgid "Administrator session"
+msgstr "ವ್ಯವಸ್ಥಾಪಕ ಅಧಿವೇಶನ"
 
 msgid "Advanced"
 msgstr "ಪ್ರೌಢ"
 
+msgid "Advanced profile required"
+msgstr "ಪ್ರೌಢ ಪ್ರೊಫೈಲ್ ಅಗತ್ಯವಿದೆ"
+
+msgid "Advanced roles"
+msgstr "ಪ್ರೌಢ ಪಾತ್ರಗಳು"
+
+msgid "After · Android + Fedora"
+msgstr "ನಂತರ · Android + Fedora"
+
+msgid "Alignment"
+msgstr "ಅಡ್ಡಸಾಲು"
+
 msgid "All"
 msgstr "ಎಲ್ಲವೂ"
+
+msgid "All partitions"
+msgstr "ಎಲ್ಲಾ ವಿಭಾಗಗಳು"
+
+msgid "Allocate space to both systems."
+msgstr "ಎರಡೂ ಗಣಕಗಳಿಗೆ ಜಾಗವನ್ನು ಮೀಸಲಿಡು."
+
+msgid "Allow ADB access?"
+msgstr "ADB ನಿಲುಕಣೆಯನ್ನು ಅನುಮತಿಸಬೇಕೆ?"
+
+msgid "Allow once"
+msgstr "ಒಮ್ಮೆ ಮಾತ್ರ ಅನುಮತಿಸು"
+
+msgid "Allow serial shell?"
+msgstr "ಸರಣಿಯ ಶೆಲ್ ಅನ್ನು ಅನುಮತಿಸಬೇಕೆ?"
+
+msgid "Allow this computer?"
+msgstr "ಈ ಗಣಕವನ್ನು ಅನುಮತಿಸಬೇಕೆ?"
+
+msgid "Always allow"
+msgstr "ಯಾವಾಗಲೂ ಅನುಮತಿಸು"
+
+msgid "Ambient light sensor unavailable."
+msgstr "ಪರಿಸರ ಬೆಳಕಿನ ಸಂವೇದಕ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "An administrator password is required."
+msgstr "ನಿರ್ವಾಹಕ ಗುಪ್ತಪದ ಅಗತ್ಯವಿದೆ."
+
+msgid "Analyze"
+msgstr "ವಿಶ್ಲೇಷಿಸು"
+
+msgid "Android and OTA"
+msgstr "Android ಮತ್ತು OTA"
+
+msgid "Android layout"
+msgstr "Android ವಿನ್ಯಾಸ"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · ಕನಿಷ್ಠ 64 GiB"
+
+msgid "Anonymous"
+msgstr "ಅನಾಮಧೇಯ"
+
+msgid "Any"
+msgstr "ಯಾವುದೆ"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ಡ್ರೈವ್‌ಗೆ ಪ್ರವೇಶವಿರುವ ಯಾರಾದರೂ ಈ ಹೊಸ ಕಡತವನ್ನು ಓದಬಹುದು. ಯಾವುದೇ ವಿಭಾಗಕ್ಕೆ ಬರೆಯಲಾಗುವುದಿಲ್ಲ."
+
+msgid "Applied until reboot"
+msgstr "ಮರಳಿ ಆರಂಭಿಸುವವರೆಗೂ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "ಸ್ವಯಂಚಾಲಿತವಾಗಿ e2fsck ಸರಿಪಡಿಸುವಿಕೆಗಳನ್ನು ಅನ್ವಯಿಸು. ಮೊದಲು ಬ್ಯಾಕಪ್ ಮಾಡು. ಮುಂದುವರೆಯಬೇಕೆ?"
+
+msgid "Approval pending"
+msgstr "ಅನುಮೋದನೆಗಾಗಿ ಕಾಯುತ್ತಿದೆ"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB ತೆರೆ ಮೇಲೆ ಹೊಸ ಗಣಕವನ್ನು ಅನುಮೋದಿಸಿ."
+
+msgid "April"
+msgstr "ಏಪ್ರಿಲ್"
+
+msgid "Archive"
+msgstr "ಕಡತಕೋಶ"
+
+msgid "Archive already exists."
+msgstr "ಕಡತಕೋಶವು ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ."
+
+msgid "Archive and vault"
+msgstr "ಕಡತಕೋಶ ಮತ್ತು ಭಂಡಾರName"
+
+msgid "Archive operation"
+msgstr "ಕಡತಕೋಶ ಕಾರ್ಯಾಚರಣೆ"
+
+msgid "Archive operation failed. Retry."
+msgstr "ಕಡತಕೋಶ ಕಾರ್ಯಾಚರಣೆ ವಿಫಲಗೊಂಡಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Archives"
+msgstr "ಕಡತಕೋಶಗಳು"
+
+msgid "Assume full ZIP"
+msgstr "ಪೂರ್ಣ ZIP ಅನ್ನು ನಿರೀಕ್ಷಿಸು"
+
+msgid "At least 12 characters"
+msgstr "ಕನಿಷ್ಠ 12 ಅಕ್ಷರಗಳು"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "ಕನಿಷ್ಠ 12 ಅಕ್ಷರಗಳು · ವಿಶ್ವಾಸಾರ್ಹ Wi-Fi ಕೇವಲ"
+
+msgid "At least 40 GiB"
+msgstr "ಕನಿಷ್ಠ 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "ಕನಿಷ್ಠ 50 GiB · ಜಾಗ ಮಾತ್ರ"
+
+msgid "At least 64 GiB"
+msgstr "ಕನಿಷ್ಠ 64 GiB"
+
+msgid "August"
+msgstr "ಆಗಸ್ಟ್"
+
+msgid "Authenticate at startup"
+msgstr "ಆರಂಭದಲ್ಲಿ ದೃಢೀಕರಣ"
+
+msgid "Authenticate for repair"
+msgstr "ಸುಧಾರಣೆಗಾಗಿ ದೃಢೀಕರಣ"
+
+msgid "Authentication"
+msgstr "ದೃಢೀಕರಣ"
+
+msgid "Authentication failed"
+msgstr "ದೃಢೀಕರಣ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Auto"
+msgstr "ಸ್ವಯಂಚಾಲಿತ"
+
+msgid "Auto-rotate"
+msgstr "ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪರಿಭ್ರಮಿಸು"
+
+msgid "Automatic brightness"
+msgstr "ಸ್ವಯಂಚಾಲಿತ ಪ್ರಕಾಶ"
+
+msgid "Automatic diagnosis"
+msgstr "ಸ್ವಯಂಚಾಲಿತ ರೋಗನಿರ್ಣಯ"
 
 msgid "Available"
 msgstr "ಲಭ್ಯ"
@@ -17,11 +311,68 @@ msgstr "ಲಭ್ಯ"
 msgid "Back"
 msgstr "ಹಿಂದಕ್ಕೆ"
 
+msgid "Back to partitions"
+msgstr "ವಿಭಾಗಗಳಿಗೆ ಹಿಂತಿರುಗಿ"
+
+msgid "Back to split"
+msgstr "ವಿಭಜನೆಗೆ ಹಿಂತಿರುಗಿ"
+
+msgid "Back up over SSH"
+msgstr "SSH ಮೂಲಕ ಕಾಪಿ ಮಾಡು"
+
 msgid "Backup"
 msgstr "ಬ್ಯಾಕಪ್"
 
+msgid "Backup acknowledgment"
+msgstr "ಬ್ಯಾಕಪ್ ಖಚಿತಪಡಿಸುವಿಕೆ"
+
+msgid "Backup mismatch"
+msgstr "ಬ್ಯಾಕಪ್ ಹೊಂದಾಣಿಕೆಯಿಲ್ಲ"
+
+msgid "Backup passphrase"
+msgstr "ನಕಲು ಗುಪ್ತಪದ (passphrase)"
+
+msgid "Backup tools"
+msgstr "ನಕಲು (ಬ್ಯಾಕ್ ಅಪ್) ಸಲಕರಣೆಗಳುName"
+
+msgid "Backup verified · Review install"
+msgstr "ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ · ಅನುಸ್ಥಾಪನವನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Backups"
+msgstr "ಬ್ಯಾಕಪ್‌ಗಳು"
+
+msgid "Bad"
+msgstr "ಕೆಟ್ಟ"
+
+msgid "Bad image digest"
+msgstr "ತಪ್ಪು ಚಿತ್ರದ checksum"
+
+msgid "Bad sparse header"
+msgstr "ಅಮಾನ್ಯವಾದ ಸ್ಪಾರ್ಸ್ ಚಿತ್ರದ ಹೆಡರ್"
+
+msgid "Battery"
+msgstr "ಬ್ಯಾಟರಿComment"
+
+msgid "Battery and temperature"
+msgstr "ಬ್ಯಾಟರಿ ಮತ್ತು ತಾಪಮಾನName"
+
+msgid "Battery health"
+msgstr "ಬ್ಯಾಟರಿ ಆರೋಗ್ಯ"
+
+msgid "Battery temperature"
+msgstr "ಬ್ಯಾಟರಿ ತಾಪಮಾನ"
+
 msgid "Battery, thermals and storage"
 msgstr "ಬ್ಯಾಟರಿ, ತಾಪಮಾನ ಮತ್ತು ಸಂಗ್ರಹಣೆ"
+
+msgid "Before and after"
+msgstr "ಮೊದಲು ಹಾಗು ನಂತರ"
+
+msgid "Before · "
+msgstr "ಮೊದಲು · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "ಕೇವಲ ಖಾಲಿ USB ಮಾತ್ರ. ರದ್ದು ಮಾಡಲಾಗುವುದಿಲ್ಲ. ಪ್ಲಗ್ ಅನ್ನು ತೆಗೆಯಬೇಡಿ."
 
 msgid "Blocked"
 msgstr "ನಿರ್ಬಂಧಿಸಲಾದ"
@@ -32,14 +383,350 @@ msgstr "ಬೂಟ್"
 msgid "Boot and error logs"
 msgstr "ಬೂಟ್ ಮತ್ತು ದೋಷದ ದಾಖಲೆಗಳು"
 
+msgid "Boot and slots"
+msgstr "ಬೂಟ್ ಮತ್ತು ಸ್ಲಾಟ್‌ಗಳು"
+
+msgid "Boot chain"
+msgstr "ಬೂಟ್ ಚಾನಲ್"
+
+msgid "Boot events"
+msgstr "ಬೂಟ್ ಘಟನೆಗಳು"
+
+msgid "Boot logs"
+msgstr "ಬೂಟ್ ದಾಖಲೆಗಳು"
+
+msgid "Boot rescue"
+msgstr "ಬೂಟ್ ರಿಸ್ಕ್"
+
+msgid "Boot rescue?"
+msgstr "ಬೂಟ್ ರಕ್ಷಣೆ?"
+
+msgid "Boot slot A?"
+msgstr "ಬೂಟ್ ಸ್ಲಾಟ್ A?"
+
+msgid "Boot slot B?"
+msgstr "ಬೂಟ್ ಸ್ಲಾಟ್ ಬಿ?"
+
+msgid "Boot slots"
+msgstr "ಬೂಟ್ ಸ್ಲಾಟ್ಗಳು"
+
+msgid "Boot state · 4 MiB required"
+msgstr "ಬೂಟ್ ಸ್ಥಿತಿ · 4 MiB ಅವಶ್ಯಕ"
+
+msgid "Boot system A"
+msgstr "ಬೂಟ್ ಸಿಸ್ಟಮ್ A"
+
+msgid "Boot system B"
+msgstr "ಬೂಟ್ ಸಿಸ್ಟಮ್ ಬಿ"
+
+msgid "Boot timeout"
+msgstr "ಬೂಟ್ ಸಮಯಾವಧಿ (ಟೈಮ್‌ಔಟ್)"
+
+msgid "Brightness"
+msgstr "ಪ್ರಕಾಶಮಾನತೆ"
+
+msgid "Brightness control unavailable."
+msgstr "ಬೆಳಕಿನ ನಿಯಂತ್ರಣ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Browse archives"
+msgstr "ಕಡತಕೋಶಗಳನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "Browse files"
+msgstr "ಕಡತಗಳನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "Browse members"
+msgstr "ಸದಸ್ಯರನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · ಕ್ಲೋನ್ ಮಾಡಲು ಆಯ್ಕೆ ಮಾಡಿ"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs ಸನ್ನಿವೇಶಚಿತ್ರಗಳು"
+
+msgid "Busy or duplicate target"
+msgstr "ಗುರಿ ಬ್ಯುಸಿಯಾಗಿದೆ ಅಥವ ನಕಲಿಯಾಗಿದೆ"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   ಓದಲು ಮಾತ್ರ"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   ಬರೆಯಬಹುದಾದ"
+
+msgid "CHROOT options"
+msgstr "CHROOT ಆಯ್ಕೆಗಳು"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · ನಿರ್ವಾಹಕ · ಬರೆಯಬಹುದಾದ"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF ಮರುಪಡೆಯುವಿಕೆ"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · ದುರಸ್ತಿ ವ್ಯವಸ್ಥೆ"
+
+msgid "CPU auto"
+msgstr "ಸ್ವಯಂಚಾಲಿತ CPU"
+
+msgid "CPU saver"
+msgstr "CPU ಉಳಿಸುವಿಕೆ"
+
+msgid "Cache"
+msgstr "ಕ್ಯಾಶ್ ಸ್ಮೃತಿ"
+
+msgid "Calibration required"
+msgstr "ಮಾಪನಾಂಕ ನಿರ್ಣಯ ಅಗತ್ಯವಿದೆ"
+
 msgid "Cancel"
 msgstr "ರದ್ದು ಮಾಡು"
+
+msgid "Cannot find or mount Fedora."
+msgstr "ಕಂಡುಹಿಡಿಯಲಾಗಲಿಲ್ಲ ಅಥವ ಅಳವಡಿಸಲಾಗಲಿಲ್ಲ Fedora."
+
+msgid "Cannot inspect files."
+msgstr "ಕಡತಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿಲ್ಲ."
+
+msgid "Cannot open file session."
+msgstr "ಕಡತ ಅಧಿವೇಶನವನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ."
+
+msgid "Cannot open provisioning input"
+msgstr "ಪ್ರೊವಿಷನ್ ಇನ್ಪುಟ್ ಅನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "ಕಡತಕೋಶವನ್ನು ಓದಲಾಗಲಿಲ್ಲ. ಕೊಂಡಿಗಳು, ವಿಶೇಷ ಕಡತಗಳು ಹಾಗು ಸುರಕ್ಷಿತವಲ್ಲದ ಮಾರ್ಗಗಳನ್ನು ತಿರಸ್ಕರಿಸಲಾಗಿದೆ. ಮಿತಿ 10,000 ನಮೂದುಗಳು ಮತ್ತು 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "ಕೀಲಿಕೈಗಳನ್ನು ಓದಲಾಗಲಿಲ್ಲ"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ಈ ಕಡತಕೋಶವನ್ನು ಬಳಸಲಾಗಿಲ್ಲ. ಪ್ರಕಟಕನ ಸಹಿ ಪರಿಶೀಲಿಸಿ."
+
+msgid "Capacity"
+msgstr "ಸಾಮರ್ಥ್ಯ"
+
+msgid "Capacity unknown"
+msgstr "ಗೊತ್ತಿರದ ಸಾಮರ್ಥ್ಯ"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "ಚಿತ್ರೀಕರಣ ವಿಫಲಗೊಂಡಿದೆ. ನಿಮ್ಮ ಪ್ರವೇಶ, ಬ್ಯಾಟರಿ ಹಾಗು USB ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Change GPT"
+msgstr "GPT ಅನ್ನು ಬದಲಾಯಿಸು"
+
+msgid "Changed"
+msgstr "ಬದಲಾಯಿಸಲ್ಪಟ್ಟ"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಡಿಸ್ಕಿಗೆ ಉಳಿಸಲಾಗುತ್ತದೆ. ಒಂದು ತಪ್ಪು ಆದೇಶವು ಇದನ್ನು ತಡೆಯಬಹುದು Fedora ಆರಂಭದಿಂದ. ಈ ಕೆಳಗಿನದನ್ನು ನಮೂದಿಸಿ exit ಹೊರನಡೆto leave."
+
+msgid "Charging"
+msgstr "ಬ್ಯಾಟರಿ ಚಾರ್ಜ್ ಆಗುತ್ತಿದೆ"
+
+msgid "Check"
+msgstr "ಪರಿಶೀಲಿಸಿ"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "ದೃಢೀಕರಿಸು Fedora ಉಪಕರಣಗಳು ಮತ್ತು ಅನುಮತಿಗಳು."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP ಗಾತ್ರ ಮತ್ತು ಮುಕ್ತ RAM ಅನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi ಮತ್ತು ನಿಮ್ಮ SSH ಕೀಲಿಕೈಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH ಗುರಿ, known_hosts ಮತ್ತು id_ed25519 ಅನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check and repair ext4"
+msgstr "ext4 ಅನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸರಿಪಡಿಸಿ"
+
+msgid "Check available memory and session."
+msgstr "ಲಭ್ಯವಿರುವ ಸ್ಮೃತಿ ಹಾಗು ಅಧಿವೇಶನವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "ವಿದ್ಯುತ್ಕೋಶದ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ, ಚಾರ್ಜ್ ಮಾಡಿ (ಅಥವಾ 40%), Fedora ಅಂತರ (8 GiB) ಮತ್ತು ಕಡತಕೋಶದ ಮಿತಿಗಳು. ಹೊರಟುಹೋಗು 2 GiB ಗುರಿಯಲ್ಲಿ ಮುಕ್ತ."
+
+msgid "Check battery, packages and storage."
+msgstr "ಬ್ಯಾಟರಿ, ಪ್ಯಾಕೇಜುಗಳು ಮತ್ತು ಸಂಗ್ರಹಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check charge and free space."
+msgstr "ಚಾರ್ಜ್ ಮತ್ತು ಮುಕ್ತ ಜಾಗವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check failed. GPT unchanged."
+msgstr "ಪರಿಶೀಲನೆ ವಿಫಲವಾಯಿತು. GPT ಬದಲಾಗಿಲ್ಲ."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "ಪರಿಶೀಲನೆ ವಿಫಲವಾಯಿತು. ಧ್ವನಿ ಮತ್ತು ಬ್ಯಾಟರಿಯನ್ನು ಪರಿಶೀಲಿಸು."
+
+msgid "Check kernel"
+msgstr "ಕರ್ನಲ್ ಅನ್ನು ಪರಿಶೀಲಿಸು"
+
+msgid "Check password length"
+msgstr "ಗುಪ್ತಪದದ ಉದ್ದವನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Check space and battery."
+msgstr "ಜಾಗ ಮತ್ತು ಬ್ಯಾಟರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check system"
+msgstr "ಗಣಕ ವ್ಯವಸ್ಥೆಯನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Check system health"
+msgstr "ಗಣಕ ವ್ಯವಸ್ಥೆಯ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB ಸರಣಿ, ಗುಪ್ತಪದ, ಸ್ಥಳ ಮತ್ತು ಗುರಿ ಹೆಸರನ್ನು ಪರಿಶೀಲಿಸಿ. ಹಾಲಿ ಇರುವ ಕಡತಗಳನ್ನು ಎಂದಿಗೂ ಮರು ಬರೆಯಲಾಗುವುದಿಲ್ಲ."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "ಗಣಕದಲ್ಲಿನ ದತ್ತಾಂಶ ಕೇಬಲ್ ಮತ್ತು USB ಸಂಪರ್ಕಸ್ಥಾನವನ್ನು ಪರಿಶೀಲಿಸಿ. ಪುನಃ ಸಂಪರ್ಕ ಸಾಧಿಸಲು ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB ಡ್ರೈವ್ ಮತ್ತು ಗುಪ್ತಪದವನ್ನು ಪರಿಶೀಲಿಸಿ. ಕೇವಲ ಬೆಂಬಲಿತ, ನಿಷ್ಕ್ರಿಯ ವಿಭಾಗಗಳನ್ನು ಓದಬಹುದಾಗಿದೆ. ಹಾಲಿ ಇರುವ ಕಡತಗಳನ್ನು ಕಾಪಾಡಲಾಗುತ್ತದೆ."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "ಪೂರ್ಣ ಬ್ಯಾಕಪ್‌ ಅನ್ನು ಹಾಗು ಒಂದೇ ಗುರಿಯಲ್ಲಿನ ಪ್ರತಿ ಕೊಂಡಿಯನ್ನು ಪರಿಶೀಲಿಸಿ. ಅಗತ್ಯವಿದ್ದರೆ ಹೊಸ ಪೂರ್ಣ ಬಾಕಪ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸಿ."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "ಪ್ಯಾಕೇಜ್ ದತ್ತಸಂಚಯವನ್ನು ಪರಿಶೀಲಿಸಿ, ಅಪ್‌ಡೇಟ್ ಮಾಡಿ Fedora ಅಥವಾ ಮೂಲ ಪ್ಯಾಕೇಜುಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಿ. ಹೊಸದನ್ನು ನೋಡಲು ಪುನಶ್ಚೇತನಗೊಳಿಸು DNF ಲಾಕ್."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "ಹಿಂದಿನ ಬೂಟ್ ಲಾಗ್ ಅನ್ನು ಕಾಲಾವಧಿ ಮುಗಿದಿದೆಯೆ ಎಂದು ಪರಿಶೀಲಿಸಿ. USB ಸಾಧನಗಳನ್ನು ವಿಚ್ಛೇದಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Check your input."
+msgstr "ನಿಮ್ಮ ನಮೂದನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Check, upgrade or repair"
+msgstr "ಪರಿಶೀಲಿಸಿ, ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿ ಅಥವ ಸರಿಪಡಿಸಿ"
+
+msgid "Checking SSH…"
+msgstr "SSH ಪರಿಶೀಲನೆ…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP ಡೈಜೆಸ್ಟ್ ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Checking signature and contents…"
+msgstr "ಹಸ್ತಾಂತರ ಮತ್ತು ವಿಷಯಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Checking system…"
+msgstr "ವ್ಯವಸ್ಥೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Choose a home file to restore"
+msgstr "ಮರಳಿ ಸ್ಥಾಪಿಸಲು ನೆಲೆ ಕಡತವನ್ನು ಆರಿಸು"
+
+msgid "Choose a new name in an existing folder."
+msgstr "ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಕಡತಕೋಶದಲ್ಲಿ ಹೊಸ ಹೆಸರನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "ಒಂದು ವಿಭಾಗವನ್ನು ಆರಿಸು · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "ಸ್ವಚ್ಛ ಅನುಸ್ಥಾಪನೆಯು ಎಲ್ಲಾ ಬಳಕೆದಾರ ದತ್ತಾಂಶವನ್ನು ಅಳಿಸುತ್ತದೆ. ಬರೆಯುತ್ತದೆ super, userdata ಮತ್ತು ಸಕ್ರಿಯ dtbo ಮತ್ತು ಬೂಟ್ ಮಾಡಿ. ನಿಮ್ಮ ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಮತ್ತು ಹೊರಗಿನ ಪುನಶ್ಚೇತನ ಮಾರ್ಗವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Clean packages"
+msgstr "ಪ್ಯಾಕೇಜುಗಳನ್ನು ಶುಚಿಗೊಳಿಸು"
+
+msgid "Cleanup"
+msgstr "ಸ್ವಚ್ಛಗೊಳಿಸು"
+
+msgid "Cleanup plan"
+msgstr "ಸ್ವಚ್ಛಗೊಳಿಸುವ ಯೋಜನೆ"
+
+msgid "Clear"
+msgstr "ಅಳಿಸಿಹಾಕು"
+
+msgid "Clear history"
+msgstr "ಇತಿಹಾಸವನ್ನು ಅಳಿಸು"
+
+msgid "Clear package cache"
+msgstr "ಪ್ಯಾಕೇಜ್ ಕ್ಯಾಶೆಯನ್ನು ತೆರವುಗೊಳಿಸಿ"
+
+msgid "Clear sideload files"
+msgstr "ಕಡತಗಳನ್ನು ಅಳಿಸಿಹಾಕು"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "ಗಡಿಯಾರ ಲಭ್ಯವಿಲ್ಲ. ಸಮಯವನ್ನು ಸಮನ್ವಯಗೊಳಿಸು Fedora."
 
 msgid "Close"
 msgstr "ಮುಚ್ಚು"
 
+msgid "Close connections first"
+msgstr "ಮೊದಲು ಸಂಪರ್ಕಗಳನ್ನು ಮುಚ್ಚು"
+
+msgid "Close terminal"
+msgstr "ಆದೇಶತೆರೆಯನ್ನು ಮುಚ್ಚು"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "ವರ್ಗಾವಣೆಗಳನ್ನು ಮುಚ್ಚು ಹಾಗು ಸ್ಥಳೀಯ ನಿರ್ವಾಹಕ ಅಧಿವೇಶನವನ್ನು ಬಳಸು."
+
+msgid "Close transfers first."
+msgstr "ವರ್ಗಾವಣೆಗಳನ್ನು ಮೊದಲು ಮುಚ್ಚು."
+
+msgid "Cold"
+msgstr "ಬಿಸಿ"
+
 msgid "Columns"
 msgstr "ಲಂಬಸಾಲುಗಳು"
+
+msgid "Compare"
+msgstr "ಹೋಲಿಸು"
+
+msgid "Compare home files in two archives"
+msgstr "ಎರಡು ಕಡತಕೋಶಗಳಲ್ಲಿನ ನೆಲೆ ಕಡತಗಳನ್ನು ಹೋಲಿಸು"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB ಕೀಲಿಕೈಯನ್ನು ಹೋಲಿಸಿ · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC Fingerprint ಅನ್ನು ಹೋಲಿಸಿ"
+
+msgid "Completed"
+msgstr "ಪೂರ್ಣಗೊಂಡಿದೆ"
+
+msgid "Confirm"
+msgstr "ಖಚಿತಪಡಿಸು"
+
+msgid "Confirm action"
+msgstr "ಕ್ರಿಯೆಯನ್ನು ಖಚಿತಪಡಿಸು"
+
+msgid "Confirm on device"
+msgstr "ಸಾಧನದಲ್ಲಿ ಖಚಿತಪಡಿಸು"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "ಒಳಗೊಂಡಿರುವ ಸ್ಕ್ರೀನ್ ನಲ್ಲಿ ಖಚಿತಪಡಿಸು."
+
+msgid "Confirm operation"
+msgstr "ಕಾರ್ಯಾಚರಣೆಯನ್ನು ಖಚಿತಪಡಿಸು"
+
+msgid "Confirmation mismatch"
+msgstr "ಖಚಿತಪಡಿಸುವಿಕೆ ಹೊಂದಾಣಿಕೆಯಿಲ್ಲ"
+
+msgid "Confirmed"
+msgstr "ಖಚಿತಪಡಿಸಿದ"
+
+msgid "Connect"
+msgstr "ಸಂಪರ್ಕName"
+
+msgid "Connect a USB data cable"
+msgstr "ಒಂದು USB ದತ್ತಾಂಶ ಕಂಬಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP ಗೆ USB ದತ್ತಾಂಶ ಕೇಬಲ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "ಒಂದು USB ದತ್ತಾಂಶ ಕೇಬಲ್ ಅನ್ನು ಗಣಕಕ್ಕೆ ಸಂಪರ್ಕಿಸಿ."
+
+msgid "Connect from PC"
+msgstr "PC ಯಿಂದ ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "ಖಾಲಿ ಜಾಗವಿರುವ ಒಂದು ext4 USB ಡ್ರೈವನ್ನು ಸಂಪರ್ಕಿಸಿ. ಇದು ಕೇವಲ ವಿಭಾಗ ಪಟ್ಟಿಯನ್ನು ಬದಲಾಯಿಸುತ್ತದೆ. ಕಡತಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸುವುದಿಲ್ಲ ಹಾಗು ಯಾವುದೇ ಕಾರ್ಯಾಚರಣ ವ್ಯವಸ್ಥೆಯನ್ನು ಅನುಸ್ಥಾಪಿಸಲಾಗುವುದಿಲ್ಲ. ದತ್ತಾಂಶ ನಷ್ಟವಾಗಬಹುದು."
+
+msgid "Connect to Wi-Fi first."
+msgstr "ಮೊದಲು Wi-Fi ಗೆ ಸಂಪರ್ಕಿಸಿ."
+
+msgid "Connect with password"
+msgstr "ಗುಪ್ತಪದದೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Connected"
+msgstr "ಸಂಪರ್ಕಗೊಂಡಿದೆ"
 
 msgid "Connecting"
 msgstr "ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತಿದೆ"
@@ -47,17 +734,185 @@ msgstr "ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತಿದೆ"
 msgid "Connecting…"
 msgstr "ಸಂಪರ್ಕಗೊಳ್ಳುತ್ತಿದೆ…"
 
+msgid "Connection details"
+msgstr "ಸಂಪರ್ಕದ ವಿವರಗಳು"
+
+msgid "Connection failed"
+msgstr "ಸಂಪರ್ಕ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Connection failed. Check the password."
+msgstr "ಸಂಪರ್ಕ ವಿಫಲಗೊಂಡಿದೆ. ಗುಪ್ತಪದವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
 msgid "Connections"
 msgstr "ಸಂಪರ್ಕಗಳು"
+
+msgid "Continue"
+msgstr "ಮುಂದುವರೆಸು"
+
+msgid "Continue to Fedora"
+msgstr "ಮುಂದುವರೆಸು Fedora"
+
+msgid "Cool"
+msgstr "ಬಿಸಿ"
+
+msgid "Copied and verified"
+msgstr "ಕಾಪಿ ಮಾಡಲಾಗಿದೆ ಹಾಗು ಪರಿಶೀಲಿಸಲಾಗಿದೆ"
 
 msgid "Copy"
 msgstr "ನಕಲಿಸು"
 
+msgid "Copy and verify"
+msgstr "ನಕಲಿಸು ಹಾಗು ದೃಢೀಕರಿಸು"
+
+msgid "Copy files to USB"
+msgstr "ಕಡತಗಳನ್ನು USB ಗೆ ಕಾಪಿ ಮಾಡು"
+
+msgid "Copy first when moving across disks."
+msgstr "ಡಿಸ್ಕುಗಳ ನಡುವೆ ವರ್ಗಾಯಿಸುವಾಗ ಮೊದಲು ಕಾಪಿ ಮಾಡು."
+
+msgid "Copy here"
+msgstr "ಇಲ್ಲಿ ಕಾಪಿ ಮಾಡು"
+
+msgid "Copy queue"
+msgstr "ಕ್ಯೂ ಅನ್ನು ಕಾಪಿ ಮಾಡು"
+
+msgid "Copy to"
+msgstr "ಇದಕ್ಕೆ ಕಾಪಿ ಮಾಡು"
+
+msgid "Copying"
+msgstr "ಕಾಪಿ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "ಎಲ್ಲಾ ಕ್ಲಸ್ಟರುಗಳಿಗೆ CPU ವಿಧಾನವನ್ನು ಅನ್ವಯಿಸಲಾಗಲಿಲ್ಲ."
+
+msgid "Could not save. Remove a key."
+msgstr "ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಒಂದು ಕೀಲಿಯನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ."
+
+msgid "Create"
+msgstr "ರಚಿಸು"
+
+msgid "Create ZIP"
+msgstr "ZIP ಅನ್ನು ರಚಿಸು"
+
+msgid "Create a snapshot or writable copy"
+msgstr "ಒಂದು ಸ್ನ್ಯಾಪ್ ಶೋ ಅಥವ ಬರೆಯಬಹುದಾದ ಪ್ರತಿಯನ್ನು ರಚಿಸು"
+
+msgid "Create folder"
+msgstr "ಕಡತಕೋಶವನ್ನು ರಚಿಸು"
+
+msgid "Create…"
+msgstr "ರಚಿಸು…"
+
+msgid "Critical"
+msgstr "ತೀವ್ರ"
+
+msgid "Current administrator session"
+msgstr "ಪ್ರಸ್ತುತ ವ್ಯವಸ್ಥಾಪಕ ಅಧಿವೇಶನ"
+
+msgid "Current boot"
+msgstr "ಪ್ರಸ್ತುತ ಬೂಟ್"
+
+msgid "Current layout"
+msgstr "ಪ್ರಸ್ತುತ ವಿನ್ಯಾಸ"
+
+msgid "Current layout and new plan"
+msgstr "ಪ್ರಸ್ತುತ ವಿನ್ಯಾಸ ಮತ್ತು ಹೊಸ ಯೋಜನೆ"
+
+msgid "Custom names and order"
+msgstr "ಗ್ರಾಹಕೀಯ ಹೆಸರುಗಳು ಹಾಗು ಕ್ರಮ"
+
 msgid "Cut"
 msgstr "ಕತ್ತರಿಸು"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE ಅನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿಲ್ಲ"
+
+msgid "DNF cache"
+msgstr "DNF ಕ್ಯಾಶೆ"
+
+msgid "DNF check"
+msgstr "DNF ಪರಿಶೀಲನೆ"
+
+msgid "DNF completed."
+msgstr "DNF ಪೂರ್ಣಗೊಂಡಿದೆ."
+
+msgid "DNF job running…"
+msgstr "DNF ಕೆಲಸ ಚಾಲನೆಯಲ್ಲಿದೆ…"
+
+msgid "DNF packages"
+msgstr "DNF ಪ್ಯಾಕೇಜುಗಳು"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash, coreutils, RPM ಹಾಗು dnf5 ಅನ್ನು ಮರಳಿ ಅನುಸ್ಥಾಪಿಸುತ್ತದೆ. ಕೆಲಸ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೂ ವಿದ್ಯುಚ್ಛಕ್ತಿ ಬಳಸಿ."
+
+msgid "DNF reported an error."
+msgstr "DNF ಒಂದು ದೋಷವನ್ನು ವರದಿ ಮಾಡಿದೆ."
+
+msgid "DNF update"
+msgstr "DNF ನವೀಕರಣ"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ನವೀಕರಣಗಳು Fedora ಬಳಕೆದಾರ ಸ್ಥಳ. ಕರ್ನಲ್, ಪುನರುಜ್ಜೀವನ ಮತ್ತು ಬೂಟ್ ಪ್ಯಾಕೇಜುಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ. ಕೆಲಸ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೂ ವಿದ್ಯುಚ್ಛಕ್ತಿ ಬಳಸು."
+
+msgid "Dark"
+msgstr "ಕಪ್ಪಾದ"
+
+msgid "Data allocation"
+msgstr "ದತ್ತಾಂಶ ಹಂಚಿಕೆ"
+
+msgid "Data loss consent"
+msgstr "ದತ್ತಾಂಶ ನಷ್ಟ ಒಪ್ಪಂದ"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ದತ್ತಾಂಶ ನಷ್ಟವಾಗಿರಬಹುದು. ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ಸರಿಯಾದ ರೀತಿಯಲ್ಲಿ ನಮೂದಿಸಿ."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "ಆಯ್ಕೆ ಮಾಡಲಾದ ವಿಭಾಗದಲ್ಲಿನ ದತ್ತಾಂಶ ನಷ್ಟವಾಗಬಹುದು. ನಿಮ್ಮ ಬ್ಯಾಕಪ್ ಹಾಗು ವಿಭಾಗದ ಸಂಖ್ಯೆಯನ್ನು ಪರಿಶೀಲಿಸಿ. ಬರೆಯುವುದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುವುದಿಲ್ಲ."
+
+msgid "Data partitions"
+msgstr "ದತ್ತಾಂಶ ವಿಭಾಗಗಳುName"
+
+msgid "Data · "
+msgstr "ದಿನಾಂಕ · "
+
+msgid "Date ↓"
+msgstr "ದಿನಾಂಕ ↓"
+
+msgid "Dead"
+msgstr "ನಿಷ್ಕ್ರಿಯ"
+
+msgid "December"
+msgstr "ಡಿಸೆಂಬರ್"
+
+msgid "Decrypt"
+msgstr "ಗೂಢಲಿಪೀಕರಣವನ್ನು ತೆರವುಗೊಳಿಸು"
+
+msgid "Decrypt file"
+msgstr "ಕಡತವನ್ನು ಡೀಕ್ರಿಪ್ಟ್ ಮಾಡಿ"
+
 msgid "Delete"
 msgstr "ಅಳಿಸಿಹಾಕು"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "ಖಾತೆಗಳು, ವೈಯಕ್ತಿಕ ದತ್ತಾಂಶಗಳು ಹಾಗು ಸೇರಿಸಲಾದ ಅನ್ವಯಗಳನ್ನು ಅಳಿಸಿಹಾಕಬೇಕೆ?"
+
+msgid "Delete files"
+msgstr "ಕಡತಗಳನ್ನು ಅಳಿಸಿಹಾಕು"
+
+msgid "Delete staged files?"
+msgstr "ಸ್ಥಗಿತಗೊಳಿಸಲಾದ ಕಡತಗಳನ್ನು ಅಳಿಸಿಹಾಕಬೇಕೆ?"
+
+msgid "Delete…"
+msgstr "ಅಳಿಸಿಹಾಕು…"
+
+msgid "Deny"
+msgstr "ನಿರಾಕರಿಸು"
+
+msgid "Dependencies"
+msgstr "ಅವಲಂಬನೆಗಳು"
+
+msgid "Dependencies and core files"
+msgstr "ಅವಲಂಬನೆಗಳು ಮತ್ತು ಮೂಲ ಕಡತಗಳು"
 
 msgid "Desktop"
 msgstr "ಗಣಕತೆರೆ"
@@ -65,14 +920,80 @@ msgstr "ಗಣಕತೆರೆ"
 msgid "Details"
 msgstr "ವಿವರಗಳು"
 
+msgid "Detected"
+msgstr "ಪತ್ತೆಹಚ್ಚಿದ"
+
+msgid "Device"
+msgstr "ಸಾಧನ"
+
+msgid "Device mode"
+msgstr "ಸಾಧನದ ಕ್ರಮ"
+
+msgid "Device status"
+msgstr "ಸಾಧನದ ಸ್ಥಿತಿ"
+
+msgid "Device, versions and installation"
+msgstr "ಸಾಧನ, ಆವೃತ್ತಿಗಳು ಮತ್ತು ಅನುಸ್ಥಾಪನೆ"
+
 msgid "Devices"
 msgstr "ಸಾಧನಗಳು"
+
+msgid "Diagnose"
+msgstr "ರೋಗನಿರ್ಣಯ"
 
 msgid "Diagnostics"
 msgstr "ದೋಷ ಪತ್ತೆ"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "ರೋಗನಿರ್ಣಯ ಮತ್ತು RPM ಸಮಗ್ರತೆ"
+
 msgid "Disabled"
 msgstr "ಅಶಕ್ತಗೊಂಡ"
+
+msgid "Discard RAM copy"
+msgstr "RAM ಪ್ರತಿಯನ್ನು ತ್ಯಜಿಸು"
+
+msgid "Discharging"
+msgstr "ಚಾರ್ಜ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Disconnect"
+msgstr "ಸಂಪರ್ಕವನ್ನು ಕಡಿದುಹಾಕು"
+
+msgid "Disconnected"
+msgstr "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ"
+
+msgid "Disk"
+msgstr "ಡಿಸ್ಕ್"
+
+msgid "Disk & network"
+msgstr "ಡಿಸ್ಕ್ ಜಾಲಬಂಧ( N)"
+
+msgid "Disk check"
+msgstr "ಡಿಸ್ಕ್ ಪರಿಶೀಲನೆ"
+
+msgid "Disk passphrase"
+msgstr "ಡಿಸ್ಕಿನ ಗುಪ್ತಪದ"
+
+msgid "Disk report"
+msgstr "ಡಿಸ್ಕ್ ವರದಿ"
+
+msgid "Disk response unavailable"
+msgstr "ಡಿಸ್ಕಿನ ಪ್ರತಿಕ್ರಿಯೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Disk usage"
+msgstr "ಡಿಸ್ಕ್ ಬಳಕೆ"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "ಡಿಸ್ಕ್ · UFS + USB /  ಜಾಲಬಂಧ · ಲೂಪ್‌ಬ್ಯಾಕ್ ಅನ್ನು ಹೊರತುಪಡಿಸುತ್ತದೆ"
+
+msgid "Display"
+msgstr "ಪ್ರದರ್ಶಕ"
+
+msgid "Display and CPU"
+msgstr "ಪ್ರದರ್ಶಕ ಮತ್ತು CPU"
+
+msgid "Display and appearance"
+msgstr "ಪ್ರದರ್ಶಕ ಮತ್ತು ವಿನ್ಯಾಸName"
 
 msgid "Display, security and input"
 msgstr "ತೆರೆ, ಭದ್ರತೆ ಮತ್ತು ಇನ್‌ಪುಟ್"
@@ -80,155 +1001,2294 @@ msgstr "ತೆರೆ, ಭದ್ರತೆ ಮತ್ತು ಇನ್‌ಪುಟ�
 msgid "Done"
 msgstr "ಮುಗಿದಿದೆ"
 
+msgid "Download"
+msgstr "ನಕಲಿಳಿಸು"
+
+msgid "Download system archive"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಕಡತಕೋಶವನ್ನು ನಕಲಿಳಿಸು"
+
 msgid "Downloading"
 msgstr "ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Downloading system…"
+msgstr "ನಕಲಿಳಿಸು…"
+
+msgid "Downloads and ADB sideload"
+msgstr "ನಕಲಿಳಿಸು (ಡೌನ್ ಲೋಡ್) ADB ಸೈಡ್ ಲೋಡ್"
+
+msgid "Dual"
+msgstr "ಎರಡು ವ್ಯವಸ್ಥೆಗಳು"
+
+msgid "Duplicate files"
+msgstr "ಕಡತಗಳನ್ನು ನಕಲಿಸು"
+
+msgid "Each account has its own trusted computers."
+msgstr "ಪ್ರತಿ ಖಾತೆಗೆ ಅದರದೇ ಆದ ವಿಶ್ವಾಸಾರ್ಹ ಗಣಕಗಳು ಇವೆ."
+
+msgid "Each system copy matches its boot slot."
+msgstr "ಪ್ರತಿಯೊಂದು ವ್ಯವಸ್ಥೆಯ ಪ್ರತಿಯೂ ಅದರ ಬೂಟ್ ಸ್ಥಾನಕ್ಕೆ ಹೊಂದಿಕೊಳ್ಳುತ್ತದೆ."
 
 msgid "Edit"
 msgstr "ಸಂಪಾದಿಸು"
 
+msgid "Empty folder"
+msgstr "ಖಾಲಿ ಕಡತಕೋಶ"
+
+msgid "Enable 5 min"
+msgstr "ಶಕ್ತಗೊಳಿಸು 5 min"
+
 msgid "Enabled"
 msgstr "ಸಕ್ರಿಯಗೊಂಡ"
+
+msgid "Encrypt"
+msgstr "ಗೂಢಲಿಪೀಕರಣ"
+
+msgid "Encrypt and back up"
+msgstr "ಗೂಢಲಿಪೀಕರಣ ಮತ್ತು ಬ್ಯಾಕಪ್"
+
+msgid "Encrypt file"
+msgstr "ಕಡತವನ್ನು ಗುಪ್ತೀಕರಿಸು"
+
+msgid "Encrypted USB backup"
+msgstr "ಗೂಢಲಿಪೀಕರಿಸಿದ USB ನಕಲು ಫಲಕ"
+
+msgid "Encrypted partition backups"
+msgstr "ಗೂಢಲಿಪೀಕರಿಸಿದ ವಿಭಾಗದ ಬ್ಯಾಕಪ್‌ಗಳು"
+
+msgid "Encrypted remote backup"
+msgstr "ಗೂಢಲಿಪೀಕರಣಗೊಂಡ ದೂರಸ್ಥ ನಕಲು ಫಲಕ"
+
+msgid "Encryption"
+msgstr "ಗೂಢಲಿಪೀಕರಣ"
+
+msgid "Enter"
+msgstr "ಪ್ರವೇಶ (ಇಂಟರ್)"
+
+msgid "Enter the backup passphrase."
+msgstr "ನಕಲು ಗುಪ್ತಪದವನ್ನು ನಮೂದಿಸಿ."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "ಮುನ್ನೋಟಕ್ಕೆ ಮೂಲ ಬಳಕೆದಾರ ದತ್ತಾಂಶ ಸಾಮರ್ಥ್ಯವನ್ನು ನಮೂದಿಸಿ."
+
+msgid "Erase"
+msgstr "ಅಳಿಸಿಹಾಕು"
+
+msgid "Erase all data and install"
+msgstr "ಎಲ್ಲಾ ದತ್ತಾಂಶವನ್ನು ಅಳಿಸಿಹಾಕಿ ಮತ್ತು ಅನುಸ್ಥಾಪಿಸಿ"
+
+msgid "Erase and install"
+msgstr "ಅಳಿಸಿಹಾಕಿ ಮತ್ತು ಅನುಸ್ಥಾಪಿಸು"
+
+msgid "Error "
+msgstr "ದೋಷ "
+
+msgid "Error help"
+msgstr "ದೋಷ ಸಹಾಯ"
+
+msgid "Errors"
+msgstr "ದೋಷಗಳು"
+
+msgid "Errors corrected."
+msgstr "ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸಲಾಗಿದೆ."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "ದೋಷಗಳು ಪತ್ತೆಯಾಗಿವೆ. ಸ್ವಯಂಚಾಲಿತ ಸುಧಾರಣೆಗೆ ಪ್ರಯತ್ನಿಸುವ ಮೊದಲು ಬ್ಯಾಕಪ್ ಮಾಡಿಕೊಳ್ಳಿ."
+
+msgid "Estimate"
+msgstr "ಅಂದಾಜು"
+
+msgid "Estimate includes excluded files."
+msgstr "ಅಂದಾಜು ಹೊರತುಪಡಿಸಲಾದ ಕಡತಗಳನ್ನು ಒಳಗೊಂಡಿದೆ."
+
+msgid "Estimate unavailable"
+msgstr "ಅಂದಾಜು ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Estimated full in · "
+msgstr "ಅಂದಾಜು ಪೂರ್ಣ · "
+
+msgid "Estimated wear · A"
+msgstr "ಅಂದಾಜು ಬಳಸುವಿಕೆ · A"
+
+msgid "Estimated wear · B"
+msgstr "ಅಂದಾಜು ಬಳಸುವಿಕೆ · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "ಬೂಟ್, ಫಾರ್ಮ್‌ವೇರ್, ತಿಳಿದಿರುವ ಕೀಲಿಕೈಗಳು ಹಾಗು ಕ್ಯಾಶೆಗಳನ್ನು ಹೊರಗಿಡುತ್ತದೆ."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "ಹೆಚ್ಚುವರಿಗಳನ್ನು ಹೊರಗಿಡು · 0 – 100%"
+
+msgid "Execute"
+msgstr "ಚಲಾಯಿಸು"
+
+msgid "Existing dual boot"
+msgstr "ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ದ್ವಿ- ಬೂಟ್"
+
+msgid "Existing files are preserved."
+msgstr "ಹಾಲಿ ಇರುವ ಕಡತಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ಹಾಲಿ ಇರುವ ವಿಭಾಗಗಳನ್ನು ಎರಡು ಬಾರಿ ಗಣಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json, SHA256SUMS, boot.img ಮತ್ತು linux.img ಅಥವ userdata.img ಅನ್ನು Uke ನಿಂದ ನಿರೀಕ್ಷಿಸಲಾಗಿತ್ತು."
+
+msgid "Expired"
+msgstr "ಕಾಲಾವಧಿ ಮುಗಿದಿದೆ"
+
+msgid "Export"
+msgstr "ರಫ್ತು( E)"
+
+msgid "Export as a file on USB"
+msgstr "USB ಗೆ ಕಡತವನ್ನು ರಫ್ತು ಮಾಡು"
+
+msgid "Export image"
+msgstr "ಚಿತ್ರವನ್ನು ರಫ್ತು ಮಾಡಿ"
+
+msgid "Export to USB"
+msgstr "USB ಗೆ ರಫ್ತು ಮಾಡಿ"
+
+msgid "Export unencrypted image to USB"
+msgstr "ಗುಪ್ತೀಕರಿಸದ ಪ್ರತಿರೂಪವನ್ನು USB ಗೆ ರಫ್ತು ಮಾಡು"
+
+msgid "External volume"
+msgstr "ಹೊರಗಿನ ಗಾತ್ರ"
+
+msgid "Extract"
+msgstr "ಹೊರತೆಗೆ"
+
+msgid "Extract to folder"
+msgstr "ಕಡತಕೋಶಕ್ಕೆ ಹೊರತೆಗೆ"
+
+msgid "Extraction folder"
+msgstr "ಹೊರತರುವ ಕಡತಕೋಶ"
+
+msgid "Extras"
+msgstr "ಹೆಚ್ಚುವರಿ"
+
+msgid "Failed service start"
+msgstr "ಸೇವೆಯನ್ನು ಪ್ರಾರಂಭಿಸಲು ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Failed services"
+msgstr "ವಿಫಲಗೊಂಡ ಸೇವೆಗಳು"
+
+msgid "Failed. Check your entries."
+msgstr "ವಿಫಲಗೊಂಡಿದೆ. ನಿಮ್ಮ ನಮೂದುಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot ಜೋಡಿ ಸಿದ್ಧಗೊಂಡಿದೆ"
+
+msgid "February"
+msgstr "ಫೆಬ್ರವರಿ"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   · ಬರೆಯಬಹುದಾದ CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora ಕಡತಗಳು ಹಾಗು ಈ ಖಾತೆಯ ನೆಲೆ. ಬೂಟ್, ಫಾರ್ಮ್‌ವೇರ್, ಗೊತ್ತಿರುವ ಕೀಲಿಕೈಗಳು ಹಾಗು ಕ್ಯಾಶೆಗಳನ್ನು ಹೊರಗಿಡುತ್ತದೆ. ವೈಯಕ್ತಿಕ ಕಡತಗಳು ಸಂವೇದನಾಶೀಲ ದತ್ತಾಂಶವನ್ನು ಹೊಂದಿರಬಹುದು."
+
+msgid "Fedora in "
+msgstr "ಫೆಡೋರಾ "
+
+msgid "Fedora only"
+msgstr "Fedora ಕೇವಲ"
+
+msgid "Fedora packages"
+msgstr "Fedora ಪ್ಯಾಕೇಜುಗಳು"
+
+msgid "Fedora repair center"
+msgstr "Fedora ದುರಸ್ತಿ ಕೇಂದ್ರ"
+
+msgid "Fedora root"
+msgstr "ಫೆಡೋರಾ ರೂಟ್"
+
+msgid "Fedora root verified"
+msgstr "Fedora root ದೃಢೀಕರಿಸಲಾಗಿದೆ"
+
+msgid "Fedora share"
+msgstr "Fedora ಹಂಚಿಕೆ"
+
+msgid "Fedora share (%)"
+msgstr "Fedora ಶೇಖರಣಾ ಹಂಚಿಕೆ (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora ಹೆಚ್ಚುವರಿಗಳ ನಂತರ ಉಳಿದಿರುವ ಎಲ್ಲಾ ಸ್ಥಳವನ್ನೂ ಬಳಸುತ್ತದೆ."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · ಕನಿಷ್ಠ 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · ಓದಿ ಹಾಗು ಬರೆ"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, ಡಿಸ್ಕ್ ಮತ್ತು ಟರ್ಮಿನಲ್"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub ಬಿಡುಗಡೆಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ…"
+
+msgid "Fetching releases…"
+msgstr "ಬಿಡುಗಡೆಗಳನ್ನು ಪಡೆಯಲಾಗುತ್ತಿದೆ…"
+
+msgid "File changed. Select it again."
+msgstr "ಕಡತ ಬದಲಾಗಿದೆ. ಅದನ್ನು ಪುನಃ ಆಯ್ಕೆ ಮಾಡಿ."
+
+msgid "File copy"
+msgstr "ಕಡತದ ಕಾಪಿ"
+
+msgid "File could not be saved"
+msgstr "ಕಡತವನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "File details"
+msgstr "ಕಡತದ ವಿವರಗಳು"
+
+msgid "File integrity"
+msgstr "ಕಡತದ ಸಮಗ್ರತೆ"
+
+msgid "File name"
+msgstr "ಕಡತದ ಹೆಸರು"
+
+msgid "File operation in progress."
+msgstr "ಕಡತ ಕಾರ್ಯಾಚರಣೆ ಪ್ರಗತಿಯಲ್ಲಿದೆ."
+
+msgid "File restored"
+msgstr "ಕಡತವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸಲಾಗಿದೆ"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ಕಡತ ಸೇವೆಯನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು. ಜಾಲಬಂಧ ಇನ್ನೂ ಸಕ್ರಿಯವಾಗಿದೆ."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ಕಡತ ಹಂಚಿಕೆ ಮತ್ತು ಆದೇಶತೆರೆಗೆ ನಿರ್ವಾಹಕ ಗುಪ್ತಪದ (password) ಅಗತ್ಯವಿದೆ."
+
+msgid "File system"
+msgstr "ಕಡತ ವ್ಯವಸ್ಥೆ"
+
+msgid "File systems"
+msgstr "ಕಡತ ವ್ಯವಸ್ಥೆಗಳು"
+
+msgid "File transfer · Back to SSH"
+msgstr "ಕಡತ ವರ್ಗಾವಣೆ · SSH ಗೆ ಹಿಂತಿರುಗಿ"
+
 msgid "Files"
 msgstr "ಕಡತಗಳು"
+
+msgid "Files and shell"
+msgstr "ಕಡತಗಳು ಮತ್ತು ಶೆಲ್"
+
+msgid "Files extracted"
+msgstr "ಕಡತಗಳನ್ನು ಹೊರತೆಗೆಯಲಾಗಿದೆ"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ಕಡತಗಳು ಹೊಸ ಕಡತಕೋಶಕ್ಕೆ ಹೋಗುತ್ತವೆ Uke-… ನಿಮ್ಮ ಮನೆ ಕಡತಕೋಶದಲ್ಲಿ. ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ಕಡತಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ."
+
+msgid "Filesystem"
+msgstr "ಕಡತ ವ್ಯವಸ್ಥೆ"
+
+msgid "Filesystem check"
+msgstr "ಕಡತವ್ಯವಸ್ಥೆ ಪರಿಶೀಲನೆ"
+
+msgid "Filesystem clean."
+msgstr "ಕಡತವ್ಯವಸ್ಥೆ ಶುದ್ಧವಾಗಿದೆ."
+
+msgid "Filters"
+msgstr "ಶೋಧಕಗಳು"
+
+msgid "First install"
+msgstr "ಮೊದಲು ಅನುಸ್ಥಾಪಿಸು"
+
+msgid "First only"
+msgstr "ಮೊದಲನೆಯದು ಮಾತ್ರ"
+
+msgid "Flashlight"
+msgstr "ಫ್ಲಾಷ್ ಲೈಟ್Name"
+
+msgid "Flashlight unavailable."
+msgstr "ಫ್ಲಾಷ್ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Flashlight · 60 s"
+msgstr "ಫ್ಲಾಷ್ ಲೈಟ್Name · 60 s"
+
+msgid "Folder"
+msgstr "ಕಡತಕೋಶ"
 
 msgid "Folders and permissions"
 msgstr "ಫೋಲ್ಡರ್‌ಗಳು ಮತ್ತು ಅನುಮತಿಗಳು"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB ಗಾಗಿ, ನೆಲೆಯಿಂದ ಬ್ಯಾಕಪ್ ಅನ್ನು ನಮೂದಿಸಿ."
+
+msgid "Forget"
+msgstr "ಮರೆತು ಬಿಡು"
+
+msgid "Forget saved network?"
+msgstr "ಉಳಿಸಲಾದ ಜಾಲಬಂಧವನ್ನು ಮರೆತು ಬಿಡಬೇಕೆ?"
+
+msgid "Forget this computer"
+msgstr "ಈ ಗಣಕವನ್ನು ಮರೆಯಿರಿ"
+
+msgid "Format status unavailable"
+msgstr "ವಿನ್ಯಾಸದ ಸ್ಥಿತಿ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Format unverified"
+msgstr "ವಿನ್ಯಾಸವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ"
+
+msgid "Formatting ext4"
+msgstr "ext4 ಅನ್ನು ಫಾರ್ಮಾಟ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Free space and cache"
+msgstr "ಮುಕ್ತ ಸ್ಥಳ ಮತ್ತು ಕ್ಯಾಶೆ"
+
+msgid "Friday"
+msgstr "ಶುಕ್ರವಾರ"
+
+msgid "Full"
+msgstr "ಪೂರ್ಣ ಚಾರ್ಜ್"
+
+msgid "Full + reserve"
+msgstr "ಪೂರ್ಣ + ರಿಸರ್ವ್"
+
+msgid "Full backup"
+msgstr "ಪೂರ್ಣ ಬ್ಯಾಕಪ್"
+
+msgid "Full file backup"
+msgstr "ಪೂರ್ಣ ಕಡತದ ಕಾಪಿರೈಟ್"
+
+msgid "Full or incremental"
+msgstr "ಪೂರ್ಣ ಅಥವ ಹೆಚ್ಚಳ"
+
+msgid "Full stall"
+msgstr "ಪೂರ್ಣ ಸ್ಮೃತಿ ಸ್ಥಗಿತಗೊಂಡಿದೆ"
+
+msgid "GPT and rollback"
+msgstr "GPT ಮತ್ತು ಹಿಂತಿರುಗಿಸು"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT ಬದಲಾವಣೆ · ದತ್ತಾಂಶ ನಷ್ಟದ ಅಪಾಯ"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT ಬದಲಾವಣೆಗಳು ದತ್ತಾಂಶವನ್ನು ಅಳಿಸಬಹುದು. ಕಡತವ್ಯವಸ್ಥೆಗಳನ್ನು ಸ್ಥಳಾಂತರಿಸುವುದಿಲ್ಲ."
+
+msgid "GPT digest failed"
+msgstr "GPT ಡೈಜೆಸ್ಟ್ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ಕಡತಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸುವುದಿಲ್ಲ. ಖಾಸಗಿ ಬ್ಯಾಕಪ್ ಅಗತ್ಯವಿದೆ."
+
+msgid "GPT header checksum differs"
+msgstr "GPT ಹೆಡರ್ checksum ವ್ಯತ್ಯಾಸವಾಗಿದೆ"
+
+msgid "GPT map and USB edits"
+msgstr "GPT ನಕ್ಷೆ ಮತ್ತು USB ಸಂಪಾದನೆಗಳು"
+
+msgid "GPT name"
+msgstr "GPT ಹೆಸರು"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT ಮೂಲವನ್ನು ಓದುವುದು ಪೂರ್ಣಗೊಂಡಿಲ್ಲ"
+
+msgid "GPT tools"
+msgstr "GPT ಉಪಕರಣಗಳು"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ. ಬೂಟ್ ಮಾಡುವ ಮುನ್ನ ವ್ಯವಸ್ಥೆಯ ಪ್ರತಿರೂಪಗಳನ್ನು ಅನುಸ್ಥಾಪಿಸಿ."
+
+msgid "Gateway"
+msgstr "ಪ್ರವೇಶದ್ವಾರ (ಗೇಟ್ ವೇ) Comment"
+
+msgid "Generations"
+msgstr "ಪೀಳಿಗೆಗಳು"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub ನಿಲುಕಣೆ ಅಥವ ದೃಢೀಕರಣ ವಿಫಲಗೊಂಡಿದೆ."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ಸ್ಥಳೀಯ ZIP ಹಾಗು USB"
+
 msgid "Go back"
 msgstr "ಹಿಂದಕ್ಕೆ ತೆರಳು"
+
+msgid "Go to path · home / usb"
+msgstr "ಪಥಕ್ಕೆ ಹೋಗು · ನೆಲೆ / ಯುಎಸ್‌ಬಿ"
 
 msgid "Good"
 msgstr "ಉತ್ತಮ"
 
+msgid "Graphics"
+msgstr "ಚಿತ್ರಕಲೆಗಳುName"
+
+msgid "Grid"
+msgstr "ಗ್ರಿಡ್"
+
 msgid "Group"
 msgstr "ಬಳಗ"
+
+msgid "Grow…"
+msgstr "ಬೆಳೆಸು…"
 
 msgid "Help"
 msgstr "ಸಹಾಯ"
 
+msgid "Hidden"
+msgstr "ಅಡಗಿಸಲಾದ"
+
+msgid "Hidden SSID"
+msgstr "ಅಡಗಿಸಲಾದ SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "ಅಡಗಿಸಲಾದ Wi-Fi"
+
+msgid "Hide"
+msgstr "ಅಡಗಿಸು"
+
+msgid "Hide hidden files"
+msgstr "ಅಡಗಿಸಲಾದ ಕಡತಗಳನ್ನು ಅಡಗಿಸು"
+
+msgid "Hide keyboard"
+msgstr "ಕೀಲಿಮಣೆ ಅಡ್ಡಸಾಲು"
+
+msgid "History"
+msgstr "ಇತಿಹಾಸ"
+
 msgid "Home"
 msgstr "ನೆಲೆ"
+
+msgid "Home files"
+msgstr "ನೆಲೆ ಕಡತಗಳು"
+
+msgid "Home files differing between the selected archives"
+msgstr "ಆಯ್ಕೆ ಮಾಡಲಾದ ಕಡತಕೋಶಗಳ ನಡುವೆ ನೆಲೆ ಕಡತಗಳು ಭಿನ್ನವಾಗಿವೆ"
+
+msgid "Home folder"
+msgstr "ನೆಲೆ ಕಡತಕೋಶ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "ನೆಲೆ ಕಡತಕೋಶ · ಒಂದು ಕಡತ · 1 GiB ಗರಿಷ್ಠ"
+
+msgid "Hot"
+msgstr "ಉಷ್ಣ"
+
+msgid "I understand. Continue"
+msgstr "ನನಗೆ ಅರ್ಥವಾಯಿತು. ಮುಂದುವರೆಸು"
+
+msgid "I verified my backup and recovery path"
+msgstr "ನನ್ನ ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರಳಿ ಸ್ಥಾಪಿಸುವ ಪಥವನ್ನು ನಾನು ಪರಿಶೀಲಿಸಿದೆ"
+
+msgid "I/O error"
+msgstr "I/O ದೋಷ"
+
+msgid "Identifiers hidden."
+msgstr "ಗುರುತುಗಳು ಅಡಗಿವೆ."
+
+msgid "Idle"
+msgstr "ನಿಷ್ಕ್ರಿಯ"
+
+msgid "Image"
+msgstr "ಡಿಸ್ಕ್ ಪ್ರತಿರೂಪ"
+
+msgid "Image exported to USB"
+msgstr "ಚಿತ್ರವನ್ನು USB ಗೆ ರಫ್ತು ಮಾಡಲಾಗಿದೆ"
+
+msgid "Image overflow"
+msgstr "ಚಿತ್ರವು ಸಾಮರ್ಥ್ಯವನ್ನು ಮೀರಿದೆ"
+
+msgid "Image verified"
+msgstr "ಚಿತ್ರವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ"
+
+msgid "Image · Read only"
+msgstr "ಚಿತ್ರಿಕೆ · ಓದಲು ಮಾತ್ರ"
+
+msgid "Incremental"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾತ್ರ ಬ್ಯಾಕಪ್ ಮಾಡು"
+
+msgid "Incremental backup"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ಮಾತ್ರ ಬ್ಯಾಕಪ್ ಮಾಡು"
 
 msgid "Information"
 msgstr "ಮಾಹಿತಿ"
 
+msgid "Initramfs"
+msgstr "ಇನಿಟ್ರಾಮ್ಫ್ಸ್"
+
+msgid "Input"
+msgstr "ಆದಾನ"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "ಬರೆಯಬಹುದಾದ chroot ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ ಅಥವ ಸರಿಪಡಿಸಿ"
+
+msgid "Install age"
+msgstr "ಅನುಸ್ಥಾಪನೆಯ ವಯಸ್ಸು"
+
+msgid "Install stopped · "
+msgstr "ಅನುಸ್ಥಾಪನವನ್ನು ನಿಲ್ಲಿಸಲಾಯಿತು · "
+
+msgid "Installation"
+msgstr "ಅನುಸ್ಥಾಪನೆ"
+
 msgid "Installation and partitioning"
 msgstr "ಸ್ಥಾಪನೆ ಮತ್ತು ವಿಭಜನೆ"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "ಅನುಸ್ಥಾಪನೆ ತಡೆಹಿಡಿಯಲ್ಪಟ್ಟಿದೆ. ಅಧಿವೇಶನ ಮತ್ತು ಡಿಸ್ಕನ್ನು ಪರಿಶೀಲಿಸಿ."
 
 msgid "Installed"
 msgstr "ಅನುಸ್ಥಾಪಿಸಲಾದ"
 
+msgid "Installed · Four partitions verified"
+msgstr "ಅನುಸ್ಥಾಪಿಸಲಾಗಿದೆ · ನಾಲ್ಕು ವಿಭಾಗಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ"
+
+msgid "Insufficient free space."
+msgstr "ಸಾಕಷ್ಟು ಮುಕ್ತ ಸ್ಥಳವಿಲ್ಲ."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ. ಸಾಮರ್ಥ್ಯ ಮತ್ತು ಆಯ್ಕೆ ಮಾಡಬಹುದಾದ ವಿಭಾಗಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Interface language"
+msgstr "ಸಂಪರ್ಕಸಾಧನ ಭಾಷೆ"
+
+msgid "Interface scale"
+msgstr "ಸಂಪರ್ಕತಟದ ಗಾತ್ರ"
+
+msgid "Internal layout"
+msgstr "ಆಂತರಿಕ ವಿನ್ಯಾಸ"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "ನಕಲಿಳಿಸು (ಡೌನ್‌ಲೋಡ್)"
+
+msgid "Invalid compressed data"
+msgstr "ಅಮಾನ್ಯವಾದ ಸಂಕುಚಿತ ದತ್ತ"
+
+msgid "Invalid extent"
+msgstr "ಅಮಾನ್ಯವಾದ ಡಿಸ್ಕ್ ವ್ಯಾಪ್ತಿ"
+
+msgid "Invalid name"
+msgstr "ಅಮಾನ್ಯವಾದ ಹೆಸರು"
+
+msgid "Invalid optional size."
+msgstr "ಅಮಾನ್ಯವಾದ ಆಯ್ಕೆಯ ಗಾತ್ರ."
+
+msgid "Invalid partition"
+msgstr "ಅಮಾನ್ಯವಾದ ವಿಭಾಗ"
+
+msgid "Invalid signature"
+msgstr "ಅಮಾನ್ಯವಾದ ಸಹಿ"
+
+msgid "Invalid value. Check the size."
+msgstr "ಅಮಾನ್ಯವಾದ ಮೌಲ್ಯ. ಗಾತ್ರವನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Irreversible · Active slot"
+msgstr "ಪುನರಾವರ್ತಿಸಲಾರದ · ಸಕ್ರಿಯ ಸ್ಲಾಟ್"
+
+msgid "January"
+msgstr "ಜನವರಿ"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi ಗೆ ಸೇರು"
+
+msgid "July"
+msgstr "ಜುಲೈ"
+
+msgid "June"
+msgstr "ಜೂನ್"
+
+msgid "KDE and GNOME"
+msgstr "KDE ಮತ್ತು GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ಕಡತಗಳನ್ನು ಇರಿಸಿಕೊ ಅಥವ ಹೊಸದಾಗಿ ಆರಂಭಿಸು"
+
+msgid "Keep my personal files"
+msgstr "ನನ್ನ ವೈಯಕ್ತಿಕ ಕಡತಗಳನ್ನು ಉಳಿಸು"
+
+msgid "Keep power and USB connected."
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ ಮತ್ತು USB ಅನ್ನು ಸಂಪರ್ಕಿಸಿ ಇರಿಸಿ."
+
+msgid "Keep power and storage connected."
+msgstr "ವಿದ್ಯುತ್ ಮತ್ತು ಸಂಗ್ರಹಣೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ ಇರಿಸಿ."
+
+msgid "Keep power on until completion."
+msgstr "ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೂ ವಿದ್ಯುಚ್ಛಕ್ತಿ ಬಳಸಿ."
+
+msgid "Keep power on until the job completes."
+msgstr "ಕೆಲಸ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೂ ವಿದ್ಯುಚ್ಛಕ್ತಿ ಬಳಸಿ."
+
+msgid "Keep the system"
+msgstr "ಗಣಕ ವ್ಯವಸ್ಥೆಯನ್ನು ಕಾಪಾಡು"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "ಕಾರ್ಯಾಚರಣೆ ಪೂರ್ಣಗೊಳ್ಳುವವರೆಗೂ ಟಾಬ್ಲೆಟ್ ಅನ್ನು ವಿದ್ಯುಚ್ಛಕ್ತಿ ನೀಡದೆ ಇರಿಸಿ."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "ನಿಮ್ಮ ಗುಪ್ತಪದವನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ. ಇದನ್ನು ಮರಳಿ ಪಡೆಯಲಾಗುವುದಿಲ್ಲ."
+
 msgid "Kernel"
 msgstr "ತಿರುಳು (Kernel)"
+
+msgid "Kernel and channel"
+msgstr "ಕರ್ನಲ್ ಮತ್ತು ಚಾನಲ್"
+
+msgid "Kernel oops"
+msgstr "ಕರ್ನಲ್ ಓಪ್ಸ್"
+
+msgid "Kernel panic"
+msgstr "ಕರ್ನಲ್ ಪ್ಯಾನಿಕ್"
+
+msgid "Kernel recovery"
+msgstr "ಕರ್ನಲ್ ಪುನಶ್ಚೇತನ"
+
+msgid "Kernel · "
+msgstr "ಕರ್ನಲ್ · "
+
+msgid "Key exists. Use session only."
+msgstr "ಕೀಲಿಕೈ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ. ಅಧಿವೇಶನಕ್ಕೆ ಮಾತ್ರ ಬಳಸಿ."
+
+msgid "Key installation failed."
+msgstr "ಕೀಲಿಕೈ ಅನುಸ್ಥಾಪನೆ ವಿಫಲಗೊಂಡಿದೆ."
+
+msgid "Keyboard"
+msgstr "ಕೀಲಿಮಣೆ"
+
+msgid "Keyboard layout"
+msgstr "ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸ"
+
+msgid "Keyboard layout and devices"
+msgstr "ಕೀಲಿಮಣೆ ವಿನ್ಯಾಸ ಮತ್ತು ಸಾಧನಗಳುName"
+
+msgid "Keys only"
+msgstr "ಕೇವಲ ಕೀಲಿಕೈಗಳು"
+
+msgid "Keys only · 15 min"
+msgstr "ಕೇವಲ ಕೀಲಿಕೈಗಳು · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · ಓದಲು ಮಾತ್ರ"
 
 msgid "Language"
 msgstr "ಭಾಷೆ"
 
+msgid "Language and input"
+msgstr "ಭಾಷೆ ಹಾಗು ಆದಾನ (ಇನ್ಪುಟ್) Name"
+
 msgid "Language name"
 msgstr "ಕನ್ನಡ"
+
+msgid "Last byte"
+msgstr "ಕೊನೆಯ ಬೈಟ್"
+
+msgid "Latest known local package"
+msgstr "ಇತ್ತೀಚಿನ ತಿಳಿದಿರುವ ಸ್ಥಳೀಯ ಪ್ಯಾಕೇಜ್"
+
+msgid "Layout"
+msgstr "ವಿನ್ಯಾಸ"
+
+msgid "Layout changes affect the entire data area."
+msgstr "ವಿನ್ಯಾಸ ಬದಲಾವಣೆಗಳು ಸಂಪೂರ್ಣ ದತ್ತಾಂಶ ಪ್ರದೇಶವನ್ನು ಪರಿಣಾಮ ಬೀರುತ್ತವೆ."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "ಕನಿಷ್ಟವೂ ಬಿಡಿ 64 GiB ಇದಕ್ಕಾಗಿ Android."
+
+msgid "Leaving cancels the download."
+msgstr "ನಕಲಿಳಿಸು (ಡೌನ್‌ಲೋಡ್)"
+
+msgid "Light"
+msgstr "ಹಗುರ"
+
+msgid "Lines examined · "
+msgstr "ಪರಿಶೀಲಿಸಲಾದ ಸಾಲುಗಳು · "
+
+msgid "Linux space"
+msgstr "Linux ಅಂತರ"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly ಸಾರಾಂಶ"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly ಹೆಚ್ಚುವರಿ ಇಲ್ಲದೆ ಸ್ಟಾಕ್ ಬಳಸುತ್ತದೆ userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · ಇಚ್ಛೆಯ"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · ಯಾವುದೆ ಆಯ್ಕೆಗಾರವಿಲ್ಲ"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · ಆಯ್ಕೆ ಮಾಡಬಹುದಾದ ವಿಭಾಗಗಳು"
+
+msgid "List"
+msgstr "ಪಟ್ಟಿ"
+
+msgid "List truncated"
+msgstr "ಪಟ್ಟಿ ಕತ್ತರಿಸಲ್ಪಟ್ಟಿದೆ"
+
+msgid "Local "
+msgstr "ಸ್ಥಳೀಯ "
+
+msgid "Local ZIP"
+msgstr "ಸ್ಥಳೀಯ ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "ಸ್ಥಳೀಯ ಜಾಲ · OpenSSH"
 
 msgid "Lock"
 msgstr "ಲಾಕ್ ಮಾಡು"
 
+msgid "Lock and monitor"
+msgstr "ಲಾಕ್ ಮತ್ತು ಮೇಲ್ವಿಚಾರಕ"
+
+msgid "Lock and session"
+msgstr "ಲಾಕ್ ಮತ್ತು ಅಧಿವೇಶನ"
+
+msgid "Lock private screens"
+msgstr "ಖಾಸಗಿ ತೆರೆಗಳನ್ನು ಲಾಕ್ ಮಾಡು"
+
+msgid "Lock rotation"
+msgstr "ಪರಿಭ್ರಮಣವನ್ನು ಲಾಕ್ ಮಾಡು"
+
+msgid "Lock when idle at home"
+msgstr "ಮನೆಯಲ್ಲಿ ನಿಷ್ಕ್ರಿಯವಾಗಿದ್ದಾಗ ಲಾಕ್ ಮಾಡು"
+
+msgid "Locking cancels the paused queue."
+msgstr "ಲಾಕ್ ಮಾಡುವುದರಿಂದ ತಾತ್ಕಾಲಿಕವಾಗಿ ನಿಲ್ಲಿಸಲಾದ ಕ್ಯೂ ಅನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗುತ್ತದೆ."
+
+msgid "Locking ends authorization."
+msgstr "ಲಾಕ್ ಮಾಡುವುದು ದೃಢೀಕರಣವನ್ನು ಕೊನೆಗೊಳಿಸುತ್ತದೆ."
+
+msgid "Logs"
+msgstr "ದಾಖಲೆಗಳು (ಲಾಗ್) Name"
+
+msgid "Looking for archives…"
+msgstr "ಕಡತಕೋಶಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / ವೈಯಕ್ತಿಕ ಕಡತಗಳು"
+
+msgid "MTP + serial shell"
+msgstr "MTP + ಸರಣಿಯ ಶೆಲ್"
+
+msgid "MTP · Read and write"
+msgstr "MTP · ಓದಿ ಹಾಗು ಬರೆ"
+
+msgid "MTP · Read only"
+msgstr "MTP · ಓದಲು ಮಾತ್ರ"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ಕಡತಕೋಶದ ಸ್ಥಳೀಯ ಪ್ರತಿಯನ್ನು ಮಾಡುತ್ತದೆ root ಅದೇ ಡ್ರೈವಿನಲ್ಲಿ ಉಪವೋಲ್ಟೇಜ್. ನೆಟ್ವರ್ಕ್ ಉಪವೋಲ್ಯೂಮ್‌ಗಳನ್ನು ಹೊರಗಿಡಲಾಗಿದೆ."
+
+msgid "Manage keys"
+msgstr "ಕೀಲಿಕೈಗಳನ್ನು ನಿರ್ವಹಿಸಿ"
+
+msgid "Manual"
+msgstr "ಕೈಪಿಡಿ"
+
+msgid "Manual capacity"
+msgstr "ಕೈಯಾರೆ ಸಾಮರ್ಥ್ಯ"
+
+msgid "March"
+msgstr "ಮಾರ್ಚ್"
+
+msgid "May"
+msgstr "ಮೇ"
+
+msgid "Measured power"
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ"
+
+msgid "Memory"
+msgstr "ಸ್ಮೃತಿ"
+
+msgid "Memory in use"
+msgstr "ಬಳಕೆಯಲ್ಲಿರುವ ಸ್ಮೃತಿ"
+
+msgid "Memory pressure · 10 s"
+msgstr "ಸ್ಮೃತಿ ಒತ್ತಡ · 10 s"
+
+msgid "Memory settings"
+msgstr "ಸ್ಮೃತಿ ಸಂಯೋಜನೆಗಳುName"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "ಗೂಢಲಿಪೀಕರಣ Android ದತ್ತಾಂಶವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ."
+
+msgid "Minimums"
+msgstr "ಕನಿಷ್ಠ"
+
+msgid "Missing SSH public key."
+msgstr "SSH ಸಾರ್ವಜನಿಕ ಕೀಲಿಕೈ ಕಾಣುತ್ತಿಲ್ಲ."
+
+msgid "Missing UFS partition"
+msgstr "ಕಾಣಿಸದ UFS ವಿಭಾಗ"
+
+msgid "Missing signature"
+msgstr "ಕಾಣಿಸದ ಹಸ್ತಪ್ರತಿ"
+
+msgid "Mode"
+msgstr "ಕ್ರಮ"
+
+msgid "Monday"
+msgstr "ಸೋಮವಾರ"
+
+msgid "More actions  ›"
+msgstr "ಹೆಚ್ಚು ಕ್ರಿಯೆಗಳು ›"
+
+msgid "Mount"
+msgstr "ವಾಲ್ಯೂಮ್ ಅನ್ನು ಅಳವಡಿಸು"
+
+msgid "Mount failure"
+msgstr "mount ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Mount read-only"
+msgstr "ಓದಲು ಮಾತ್ರ mount"
+
+msgid "Mouse"
+msgstr "ಮೂಷಕ"
+
 msgid "Move"
 msgstr "ಜರುಗಿಸು"
+
+msgid "Move to"
+msgstr "ಇದಕ್ಕೆ ಸ್ಥಳಾಂತರಿಸು"
+
+msgid "Moving"
+msgstr "ಸ್ಥಳಾಂತರಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "My files over USB"
+msgstr "USB ಮೂಲಕ ನನ್ನ ಕಡತಗಳುName"
 
 msgid "Name"
 msgstr "ಹೆಸರು"
 
+msgid "Name already exists. Choose a new name."
+msgstr "ಹೆಸರು ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ. ದಯವಿಟ್ಟು ಹೊಸ ಹೆಸರನ್ನು ಆರಿಸಿ."
+
+msgid "Name ↑"
+msgstr "ಹೆಸರು ↑"
+
+msgid "Name…"
+msgstr "ಕಡತದ ಹೆಸರು…"
+
+msgid "Network"
+msgstr "ಜಾಲComment"
+
+msgid "Network active"
+msgstr "ಜಾಲ ಸಕ್ರಿಯ"
+
+msgid "Network backup"
+msgstr "ಜಾಲ ಬ್ಯಾಕಪ್"
+
+msgid "Network operation failed"
+msgstr "ಜಾಲ ಕಾರ್ಯಾಚರಣೆ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Network profiles"
+msgstr "ಜಾಲ ಪ್ರೊಫೈಲ್ಗಳುName"
+
+msgid "Network removed"
+msgstr "ಜಾಲಬಂಧವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ"
+
+msgid "Network session ended."
+msgstr "ಜಾಲ ಅಧಿವೇಶನ ಮುಗಿದಿದೆ."
+
+msgid "Network task"
+msgstr "ಜಾಲ ಕಾರ್ಯName"
+
+msgid "Network · RX + TX"
+msgstr "ಜಾಲಬಂಧ · RX + TX"
+
 msgid "New"
 msgstr "ಹೊಸ"
+
+msgid "New file path"
+msgstr "ಹೊಸ ಕಡತದ ಪಥ"
+
+msgid "New folder"
+msgstr "ಹೊಸ ಕಡತಕೋಶ"
+
+msgid "New unencrypted .img file"
+msgstr "ಹೊಸ ಗುಪ್ತೀಕರಿಸದ .img ಕಡತ"
 
 msgid "Next"
 msgstr "ಮುಂದಕ್ಕೆ"
 
+msgid "Next RAM terminal"
+msgstr "ಮುಂದಿನ RAM ಆದೇಶತೆರೆ (ಟರ್ಮಿನಲ್)"
+
+msgid "Next boot target"
+msgstr "ಮುಂದಿನ ಬೂಟ್ ಗುರಿ"
+
+msgid "Next boot · "
+msgstr "ಮುಂದಿನ ಬೂಟ್ · "
+
+msgid "No Android data or shared boot state."
+msgstr "ಇಲ್ಲ Android ದತ್ತ ಅಥವಾ ಹಂಚಲಾದ ಬೂಟ್ ಸ್ಥಿತಿ."
+
+msgid "No IPv4"
+msgstr "IPv4 ಇಲ್ಲ"
+
+msgid "No USB data link"
+msgstr "USB ದತ್ತ ಕೊಂಡಿಯಿಲ್ಲ"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ಈ ಆಯ್ಕೆಗಾಗಿ ಯಾವುದೆ USB ಇತಿಹಾಸ ಕಂಡುಬಂದಿಲ್ಲ. ಮೊದಲು ಪೂರ್ಣ ಬ್ಯಾಕಪ್ ಅನ್ನು ಮಾಡು."
+
+msgid "No adjacent space"
+msgstr "ಅಕ್ಕಪಕ್ಕದ ಜಾಗವಿಲ್ಲ"
+
+msgid "No battery"
+msgstr "ಬ್ಯಾಟರಿ ಇಲ್ಲ"
+
+msgid "No differences in these home files."
+msgstr "ಈ ನೆಲೆ ಕಡತಗಳಲ್ಲಿ ಯಾವುದೇ ವ್ಯತ್ಯಾಸಗಳಿಲ್ಲ."
+
+msgid "No disks"
+msgstr "ಡಿಸ್ಕ್ ಇಲ್ಲ"
+
+msgid "No eligible Fedora administrator."
+msgstr "ಅರ್ಹವಲ್ಲ Fedora ವ್ಯವಸ್ಥಾಪಕ."
+
+msgid "No eligible administrator"
+msgstr "ಅರ್ಹ ವ್ಯವಸ್ಥಾಪಕ ಇಲ್ಲ"
+
+msgid "No eligible archives."
+msgstr "ಯಾವುದೆ ಅರ್ಹ ಕಡತಕೋಶಗಳು ಇಲ್ಲ."
+
+msgid "No image"
+msgstr "ಯಾವುದೆ ಚಿತ್ರವಿಲ್ಲ"
+
+msgid "No items yet."
+msgstr "ಇನ್ನೂ ಯಾವುದೆ ಅಂಶಗಳಿಲ್ಲ."
+
+msgid "No matches"
+msgstr "ಯಾವುದೆ ಹೊಂದಾಣಿಕೆಯಿಲ್ಲ"
+
+msgid "No matching archives."
+msgstr "ಯಾವುದೆ ಹೊಂದಿಕೆಯಾಗುವ ಕಡತಕೋಶಗಳು ಇಲ್ಲ."
+
+msgid "No networks found. Scan again."
+msgstr "ಯಾವುದೆ ಜಾಲಬಂಧಗಳು ಕಂಡುಬಂದಿಲ್ಲ. ಮತ್ತೆ ಶೋಧಿಸು."
+
+msgid "No partitions in this view."
+msgstr "ಈ ನೋಟದಲ್ಲಿ ಯಾವುದೆ ವಿಭಾಗಗಳಿಲ್ಲ."
+
+msgid "No password required"
+msgstr "ಗುಪ್ತಪದದ ಅಗತ್ಯವಿಲ್ಲ"
+
+msgid "No records"
+msgstr "ದಾಖಲೆಗಳಿಲ್ಲ"
+
+msgid "No records available."
+msgstr "ದಾಖಲೆಗಳು ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "No records to export."
+msgstr "ರಫ್ತು ಮಾಡಲು ಯಾವುದೇ ದಾಖಲೆಗಳು ಇಲ್ಲ."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "ಗಣಕದಿಂದ ಯಾವುದೆ ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ. USB ದತ್ತಾಂಶ ಕಂಬಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ಹಾಗು ಮರುಪ್ರಯತ್ನಿಸಿ."
+
+msgid "No saved computers"
+msgstr "ಉಳಿಸಲಾದ ಗಣಕಗಳಿಲ್ಲ"
+
+msgid "No sideload files."
+msgstr "ಕಡತಗಳನ್ನು ಅಡ್ಡಲೋಡ್ ಮಾಡಲಾಗಿಲ್ಲ."
+
+msgid "No signature"
+msgstr "ಯಾವುದೆ ಸಹಿ ಇಲ್ಲ"
+
+msgid "No split without extra partitions."
+msgstr "ಹೆಚ್ಚುವರಿ ವಿಭಾಗಗಳಿಲ್ಲದೆ ವಿಭಜನೆ ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "No trusted keyring"
+msgstr "ವಿಶ್ವಾಸಾರ್ಹ ಕೀಲಿಮಣೆ ಇಲ್ಲ"
+
+msgid "No verified GPT."
+msgstr "GPT ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ."
+
+msgid "No verified installation path."
+msgstr "ಅನುಸ್ಥಾಪನಾ ಪಥವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ."
+
+msgid "No verified reset image available."
+msgstr "ಯಾವುದೆ ದೃಢೀಕೃತ ಮರುಸ್ಥಾಪನಾ ಚಿತ್ರ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "No visible error entries"
+msgstr "ದೋಷ ನಮೂದುಗಳು ಕಾಣಿಸುತ್ತಿಲ್ಲ"
+
 msgid "Normal"
 msgstr "ಸಾಮಾನ್ಯ"
+
+msgid "Not charging"
+msgstr "ಚಾರ್ಜ್ ಮಾಡುತ್ತಿಲ್ಲ"
+
+msgid "Not mounted"
+msgstr "ಅಳವಡಿಸಲಾಗಿಲ್ಲ"
+
+msgid "November"
+msgstr "ನವೆಂಬರ್"
+
+msgid "OK"
+msgstr "ಸರಿ"
+
+msgid "October"
+msgstr "ಅಕ್ಟೋಬರ್"
+
+msgid "Off"
+msgstr "ಅಶಕ್ತಗೊಂಡ"
+
+msgid "Offline"
+msgstr "ಆಫ್‌ಲೈನ್"
+
+msgid "Offline check"
+msgstr "ಆಫ್‌ಲೈನ್ ಪರಿಶೀಲನೆ"
+
+msgid "On"
+msgstr "ಶಕ್ತಗೊಳಿಸಲಾಗಿದೆ"
+
+msgid "On-screen keyboard"
+msgstr "ತೆರೆಯ ಮೇಲಿನ ಕೀಲಿಮಣೆ"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "ಕೇವಲ ಅನಾಮಧೇಯಗೊಳಿಸಲಾದ ಸಾರಾಂಶಗಳನ್ನು ಮಾತ್ರ USB ಗೆ ಬರೆಯಲಾಗುತ್ತದೆ."
+
+msgid "Only empty folders can be deleted."
+msgstr "ಕೇವಲ ಖಾಲಿ ಕಡತಕೋಶಗಳನ್ನು ಅಳಿಸಿಹಾಕಬಹುದು."
+
+msgid "Only local package information is shown."
+msgstr "ಕೇವಲ ಸ್ಥಳೀಯ ಪ್ಯಾಕೇಜ್ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ತೋರಿಸಲಾಗಿದೆ."
+
+msgid "Only the code and brief explanation are included."
+msgstr "ಕೇವಲ ಕೋಡ್ ಮತ್ತು ಸಣ್ಣ ವಿವರಣೆ ಮಾತ್ರ ಒಳಗೊಂಡಿದೆ."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "ಕೇವಲ ನಿಮ್ಮ ಗಣಕವನ್ನು ನಂಬಿ. ಈ ಅಧಿವೇಶನವು Wi-Fi, SSH, ಕಡತಗಳನ್ನು, ಬ್ಯಾಕಪ್‌ಗಳನ್ನು ಮತ್ತು ukerec ಮೂಲಕ ಅಪ್‌ಡೇಟ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಶೆಲ್ ಕಾರ್ಯಕ್ಷೇತ್ರವು ತಾತ್ಕಾಲಿಕವಾಗಿದೆ."
 
 msgid "Open"
 msgstr "(ತ)ತೆರೆ"
 
+msgid "Open MTP read-only"
+msgstr "ಓದಲು ಮಾತ್ರ MTP ಅನ್ನು ತೆರೆ"
+
+msgid "Open USB from Home first."
+msgstr "ಮೊದಲು ಮನೆಯಿಂದ USB ಅನ್ನು ತೆರೆ."
+
+msgid "Open folder"
+msgstr "ಕಡತಕೋಶವನ್ನು ತೆರೆ"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP ಸಹಿ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ"
+
+msgid "Operation failed"
+msgstr "ಕಾರ್ಯಾಚರಣೆ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Operation failed."
+msgstr "ಕಾರ್ಯಾಚರಣೆ ವಿಫಲಗೊಂಡಿದೆ."
+
+msgid "Operation failed. Try again."
+msgstr "ಕಾರ್ಯಾಚರಣೆ ವಿಫಲಗೊಂಡಿದೆ. ಪುನಃ ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "Operation stopped. "
+msgstr "ಕಾರ್ಯಾಚರಣೆ ನಿಲ್ಲಿಸಲಾಯಿತು. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "ಕಾರ್ಯಾಚರಣೆ ಲಭ್ಯವಿಲ್ಲ. ಬೂಟ್ ಅಗತ್ಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Optional partitions"
+msgstr "ಆಯ್ಕೆ ಮಾಡಬಹುದಾದ ವಿಭಾಗಗಳು"
+
+msgid "Original extent"
+msgstr "ಮೂಲ ವ್ಯಾಪ್ತಿ"
+
+msgid "Original partition table."
+msgstr "ಮೂಲ ವಿಭಾಗ ಟೇಬಲ್."
+
+msgid "Original userdata capacity"
+msgstr "ಮೂಲ userdata ಸಾಮರ್ಥ್ಯ"
+
+msgid "Other"
+msgstr "ಇತರೆ"
+
+msgid "Other swap or unsupported kernel"
+msgstr "ಇತರೆ ಸ್ವ್ಯಾಪ್ ಅಥವ ಬೆಂಬಲವಿಲ್ಲದ ಕರ್ನಲ್"
+
+msgid "Out of memory"
+msgstr "ಸ್ಮೃತಿ ಖಾಲಿಯಾಗಿದೆ"
+
+msgid "Over voltage"
+msgstr "ಹೆಚ್ಚು ವಿದ್ಯುಚ್ಛಕ್ತಿ"
+
+msgid "Overheat"
+msgstr "ಅತಿಬೇಗನೆ ಬಿಸಿಯಾಗು"
+
+msgid "Overview"
+msgstr "ಸಮಗ್ರತೆ"
+
+msgid "Overwrite data"
+msgstr "ದತ್ತವನ್ನು ಮರು ಬರೆ"
+
 msgid "Owner"
 msgstr "ಮಾಲೀಕ"
+
+msgid "Owner ID is preserved."
+msgstr "ಮಾಲಿಕನ ಐಡಿಯನ್ನು ಕಾಪಾಡಲಾಗಿದೆ."
+
+msgid "Ownership"
+msgstr "ಮಾಲೀಕತ್ವ"
+
+msgid "PNG saved to your home folder."
+msgstr "ನಿಮ್ಮ ನೆಲೆ ಕಡತಕೋಶಕ್ಕೆ ಉಳಿಸಲಾದ PNG."
+
+msgid "Package history"
+msgstr "ಪ್ಯಾಕೇಜ್ ಇತಿಹಾಸ"
+
+msgid "Package installation"
+msgstr "ಪ್ಯಾಕೇಜ್ ಅನುಸ್ಥಾಪನೆ"
+
+msgid "Partition backup verified"
+msgstr "ವಿಭಾಗದ ಬ್ಯಾಕಪ್ ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ"
+
+msgid "Partition details"
+msgstr "ವಿಭಾಗದ ವಿವರಗಳುName"
+
+msgid "Partition disk"
+msgstr "ವಿಭಾಗ ಡಿಸ್ಕ್"
+
+msgid "Partition manager"
+msgstr "ವಿಭಾಗ ವ್ಯವಸ್ಥಾಪಕName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "ವಿಂಗಡಣಾ ವಿನ್ಯಾಸ · 1 MiB ಅಳವಡಿಕೆ"
+
+msgid "Partition sizes"
+msgstr "ವಿಭಾಗದ ಗಾತ್ರಗಳುName"
+
+msgid "Partitioning"
+msgstr "ವಿಂಗಡಣೆ (ಪಾರ್ಟಿಷನ್) Name"
+
+msgid "Partitions"
+msgstr "ವಿಭಾಗಗಳು (ಪಾರ್ಟಿಶನ್) Name"
+
+msgid "Passed"
+msgstr "ಅನುಮೋದನೆ"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "ಗುಪ್ತಪದ (ಪಾಸ್ ವರ್ಡ್) · 8–128 ಬೈಟ್‌ಗಳು"
 
 msgid "Password"
 msgstr "ಗುಪ್ತಪದ"
 
+msgid "Password and key · 5 min"
+msgstr "ಗುಪ್ತಪದ ಮತ್ತು ಕೀಲಿಕೈ · 5 min"
+
+msgid "Password required"
+msgstr "ಗುಪ್ತಪದ ಅಗತ್ಯವಿದೆ"
+
+msgid "Password · 5 min"
+msgstr "ಗುಪ್ತಪದ · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "ಗುಪ್ತಪದ, ನಿಷ್ಕ್ರಿಯ ಲಾಕ್ ಮತ್ತು ಹಂಚಿಕೆName"
+
 msgid "Paste"
 msgstr "ಅಂಟಿಸು"
+
+msgid "Pause"
+msgstr "ತಾತ್ಕಲಿಕ ತಡೆ"
+
+msgid "Paused"
+msgstr "ತಾತ್ಕಲಿಕ ತಡೆ"
+
+msgid "Pending"
+msgstr "ಕಾಯುತ್ತಿರುವ"
+
+msgid "Per action"
+msgstr "ಪ್ರತಿ ಕ್ರಿಯೆಗೆ"
+
+msgid "Performance"
+msgstr "ಕಾರ್ಯಕ್ಷಮತೆName"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "ಈ ಅಂಶವನ್ನು ತಾತ್ಕಾಲಿಕವಾಗಿ ಅಳಿಸಿಹಾಕಬೇಕೆ? ಇದನ್ನು ರದ್ದು ಮಾಡಲಾಗುವುದಿಲ್ಲ."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "ಅನುಮತಿ ಕಾಲಾವಧಿ ಮುಗಿದಿದೆ 20 ಸಂಪರ್ಕವಿಲ್ಲದ ಸೆಕೆಂಡುಗಳು. ನೀವು ಪುನಃ ಪ್ರಯತ್ನಿಸಬಹುದು."
 
 msgid "Permissions"
 msgstr "ಅನುಮತಿಗಳು"
 
+msgid "Personal data and extra apps are shared."
+msgstr "ವೈಯಕ್ತಿಕ ದತ್ತಾಂಶ ಮತ್ತು ಹೆಚ್ಚುವರಿ ಅನ್ವಯಗಳು ಹಂಚಿಕೊಳ್ಳಲ್ಪಡುತ್ತವೆ."
+
+msgid "Physical keyboard"
+msgstr "ಭೌತಿಕ ಕೀಲಿಮಣೆ"
+
+msgid "Physical partitions"
+msgstr "ಭೌತಿಕ ವಿಭಾಗಗಳು (ಪಾರ್ಟಿಶನ್) Name"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "ಅಡ್ಡಸಾಲು 24 Dec ಸ್ಥಿರ ಅಥವಾ ಬೆಂಬಲಿಸಲಾದ Xiaomi ಫಾರ್ಮ್‌ವೇರ್ ZIP ನಲ್ಲಿ USB ಡ್ರೈವ್ root ಅಥವಾ ಚಲಾಯಿಸು adb sideload file.zip ಗಣಕದಲ್ಲಿ. ಈ ಹಂತವು ಕೇವಲ ಕಡತವನ್ನು ಇದಕ್ಕೆ ಲೋಡ್ ಮಾಡುತ್ತದೆ RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIP ನ ಪಕ್ಕದಲ್ಲಿ ಪ್ರಕಟಕನ ಹೊಂದಾಣಿಕೆಯ .zip.asc ಸಹಿ ಇರಿಸಿ."
+
+msgid "Plan new layout"
+msgstr "ಹೊಸ ವಿನ್ಯಾಸವನ್ನು ನಿಗದಿಗೊಳಿಸು"
+
+msgid "Planned · information only"
+msgstr "ನಿಗದಿಗೊಳಿಸಲಾಗಿದೆ · ಮಾಹಿತಿ ಮಾತ್ರ"
+
+msgid "Please wait…"
+msgstr "ದಯವಿಟ್ಟು ಕಾಯಿರಿ…"
+
+msgid "Poor"
+msgstr "ಕೆಟ್ಟ"
+
+msgid "Power button · Turn off display"
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ ಗುಂಡಿ · ಪ್ರದರ್ಶಕವನ್ನು ನಿಷ್ಕ್ರಿಯಗೊಳಿಸು"
+
+msgid "Power or layout changed"
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ ಅಥವಾ ವಿನ್ಯಾಸ ಬದಲಾಗಿದೆ"
+
+msgid "Power source"
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ ಮೂಲ"
+
+msgid "Powered"
+msgstr "ವಿದ್ಯುಚ್ಛಕ್ತಿ"
+
+msgid "Preflight changed"
+msgstr "ಪೂರ್ವನಿಯೋಜಿತ ಪರಿಶೀಲನೆಗಳು ಬದಲಾಗಿವೆ"
+
+msgid "Prepares files only. No partition writes."
+msgstr "ಕೇವಲ ಕಡತಗಳನ್ನು ಮಾತ್ರ ಸಿದ್ಧಗೊಳಿಸುತ್ತದೆ. ಯಾವುದೇ ವಿಭಾಗ ಬರೆಯುವುದಿಲ್ಲ."
+
+msgid "Preparing encrypted backup"
+msgstr "ಗೂಢಲಿಪೀಕರಿಸಿದ ಬ್ಯಾಕಪ್ ಅನ್ನು ಸಿದ್ಧಗೊಳಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Preparing installation"
+msgstr "ಅನುಸ್ಥಾಪನೆಗೆ ಸಿದ್ಧತೆ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Preparing system files…"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಕಡತಗಳನ್ನು ಸಿದ್ಧಗೊಳಿಸಲಾಗುತ್ತಿದೆ…"
+
 msgid "Preview"
 msgstr "ಮುನ್ನೋಟ"
+
+msgid "Preview unavailable."
+msgstr "ಮುನ್ನೋಟ ಲಭ್ಯವಿಲ್ಲ."
 
 msgid "Previous"
 msgstr "ಹಿಂದಕ್ಕೆ"
 
+msgid "Previous boot"
+msgstr "ಹಿಂದಿನ ಬೂಟ್"
+
+msgid "Privacy"
+msgstr "ಗೌಪ್ಯತೆ"
+
+msgid "Processes"
+msgstr "ಪ್ರಕ್ರಿಯೆಗಳು"
+
+msgid "Processing"
+msgstr "ಸಂಸ್ಕರಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Processor"
+msgstr "ಸಂಸ್ಕಾರಕ"
+
+msgid "Profile permissions"
+msgstr "ವ್ಯಕ್ತಿವೈಶಿಷ್ಟ್ಯ (ಪ್ರೊಫೈಲ್) ಅನುಮತಿಗಳು"
+
 msgid "Properties"
 msgstr "ಗುಣಗಳು"
+
+msgid "Proposed layout"
+msgstr "ಸಲಹೆ ಮಾಡಲಾದ ವಿನ್ಯಾಸ"
+
+msgid "Protected"
+msgstr "ಸುರಕ್ಷಿತ"
+
+msgid "Protected partition · Cannot edit"
+msgstr "ಸುರಕ್ಷಿತ ವಿಭಾಗ · ಸಂಪಾದಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ"
+
+msgid "Protective MBR signature differs"
+msgstr "ರಕ್ಷಣಾತ್ಮಕ MBR ಸಹಿ ವಿಭಿನ್ನವಾಗಿದೆ"
+
+msgid "Queue"
+msgstr "ಕ್ಯೂ"
+
+msgid "RAM copy required"
+msgstr "RAM ನಲ್ಲಿ ಒಂದು ಪ್ರತಿಯ ಅಗತ್ಯವಿದೆ"
+
+msgid "RAM only"
+msgstr "RAM ಮಾತ್ರ"
+
+msgid "RPM database"
+msgstr "RPM ದತ್ತಸಂಚಯ"
+
+msgid "RPM integrity"
+msgstr "RPM ಸಮಗ್ರತೆ"
+
+msgid "Raw disk access"
+msgstr "ಕಚ್ಚಾ ಡಿಸ್ಕ್ ನಿಲುಕಣೆ"
+
+msgid "Raw partition"
+msgstr "ಕಚ್ಚಾ ವಿಭಾಗ"
+
+msgid "Read"
+msgstr "ಕೆಂಪು"
+
+msgid "Read USB drive"
+msgstr "USB ಸಾಧನವನ್ನು ಓದಿ"
+
+msgid "Read only"
+msgstr "ಓದಲು ಮಾತ್ರ"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "ಓದಲು ಮಾತ್ರ · ಹಾಲಿ ಇರುವ ಕಡತಗಳು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತವೆ."
+
+msgid "Read only · GPT"
+msgstr "ಓದಲು ಮಾತ್ರ · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "ಪೂರ್ಣ ವಿಭಾಗವನ್ನು ಓದಿ ಹಾಗು USB ಯಲ್ಲಿ ಗೂಢಲಿಪೀಕರಿಸಿದ ಪ್ರತಿರೂಪವನ್ನು ಉಳಿಸು. ಎರಡೂ ಬೂಟ್ ಸ್ಲಾಟ್‌ಗಳು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತವೆ."
+
+msgid "Read-only MTP"
+msgstr "ಓದಲು ಮಾತ್ರ MTP"
+
+msgid "Read-only inspection"
+msgstr "ಓದಲು- ಮಾತ್ರ ಪರಿಶೀಲನೆ"
+
+msgid "Read-only location or access denied."
+msgstr "ಓದಲು ಮಾತ್ರ ಇರುವ ಸ್ಥಳ ಅಥವ ನಿಲುಕಣೆ ನಿರಾಕರಿಸಲಾಗಿದೆ."
+
+msgid "Read-only snapshot"
+msgstr "ಓದಲು- ಮಾತ್ರ ಸ್ನಾಪ್ ಶೋ"
+
+msgid "Read-only snapshot created"
+msgstr "ಓದಲು- ಮಾತ್ರ ಸ್ನಾಪ್‌ಶೋಟ್ ರಚಿಸಲ್ಪಟ್ಟಿದೆ"
+
+msgid "Readback mismatch"
+msgstr "ಬರೆದ ನಂತರದ ಪರಿಶೀಲನೆ ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Reading USB…"
+msgstr "USB ಓದಲಾಗುತ್ತಿದೆ…"
+
+msgid "Reboot system"
+msgstr "ಗಣಕವನ್ನು ಮರಳಿ ಆರಂಭಿಸು"
+
+msgid "Receive ZIP"
+msgstr "ZIP ಅನ್ನು ಸ್ವೀಕರಿಸು"
+
+msgid "Reclaimable"
+msgstr "ಮರಳಿ ಪಡೆಯಬಹುದಾದ ಸ್ಮೃತಿ"
+
+msgid "Recovery"
+msgstr "ಮರಳಿ ಪಡೆಯು"
+
+msgid "Recovery key saved."
+msgstr "ಮರಳಿ ಪಡೆಯುವ ಕೀಲಿಕೈಯನ್ನು ಉಳಿಸಲಾಗಿದೆ."
+
+msgid "Recovery login only"
+msgstr "ಕೇವಲ ಪ್ರವೇಶವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸಿ"
+
+msgid "Recovery slots"
+msgstr "ಮರಳಿ ಪಡೆಯುವಿಕೆ ಸ್ಲಾಟ್‌ಗಳು"
+
+msgid "Recovery wizard"
+msgstr "ಮರಳಿ ಪಡೆಯುವ ವಿಧಾನ"
+
+msgid "Redact logs"
+msgstr "ದಾಖಲೆಗಳನ್ನು ಸಂಪಾದಿಸು"
+
+msgid "Refresh"
+msgstr "ಪುನಶ್ಚೇತನಗೊಳಿಸು"
+
+msgid "Refresh current sizes."
+msgstr "ಪ್ರಸ್ತುತ ಗಾತ್ರಗಳನ್ನು ನವೀಕರಿಸು."
+
+msgid "Regular archive required"
+msgstr "ಸಾಮಾನ್ಯ ಕಡತಕೋಶದ ಅಗತ್ಯವಿದೆ"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "ಮರಳಿ ಅನುಸ್ಥಾಪಿಸು Fedora ಮತ್ತು ಖಾತೆಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುವುದು ಮತ್ತು /home?"
+
+msgid "Reject"
+msgstr "ತಿರಸ್ಕರಿಸು"
+
+msgid "Rejected · "
+msgstr "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ · "
+
+msgid "Release"
+msgstr "ಬಿಡುಗಡೆ"
+
+msgid "Release to unlock"
+msgstr "ಲಾಕ್ ತೆರೆಯಲು ಬಿಡಿ"
 
 msgid "Remove"
 msgstr "ತೆಗೆದುಹಾಕು"
 
+msgid "Removes extra Linux partitions."
+msgstr "ಹೆಚ್ಚುವರಿಗಳನ್ನು ತೆಗೆದುಹಾಕುತ್ತದೆ Linux ವಿಭಾಗಗಳು."
+
+msgid "Rename"
+msgstr "ಹೆಸರನ್ನು ಬದಲಾಯಿಸು"
+
 msgid "Repair"
 msgstr "ದುರಸ್ತಿ"
+
+msgid "Repair core packages"
+msgstr "ಮೂಲ ಪ್ಯಾಕೇಜುಗಳನ್ನು ಸರಿಪಡಿಸಿ"
+
+msgid "Repair system"
+msgstr "ವ್ಯವಸ್ಥೆಯನ್ನು ಸರಿಪಡಿಸು"
+
+msgid "Repair with DNF"
+msgstr "DNF ನೊಂದಿಗೆ ಸರಿಪಡಿಸು"
+
+msgid "Repair…"
+msgstr "ಸರಿಪಡಿಸು…"
+
+msgid "Report"
+msgstr "ವರದಿName"
+
+msgid "Requires a known host and key."
+msgstr "ಗೊತ್ತಿರುವ ಆತಿಥೇಯ ಮತ್ತು ಕೀಲಿಕೈಯ ಅಗತ್ಯವಿದೆ."
+
+msgid "Requires signed installation media."
+msgstr "ಅಂಕಿತ ಹಾಕಲಾದ ಅನುಸ್ಥಾಪನಾ ಮಾಧ್ಯಮ ಅಗತ್ಯವಿದೆ."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "ಈ ಸಾಧನದಿಂದ ಮೂಲ GPT ಬ್ಯಾಕಪ್ ಅಗತ್ಯವಿದೆ."
+
+msgid "Rescue image size"
+msgstr "ಚಿತ್ರದ ಗಾತ್ರವನ್ನು ಉಳಿಸು"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "ಕನಿಷ್ಟ ರಿಸರ್ವ್ ಮಾಡು 40 GiB ಇದಕ್ಕಾಗಿ Fedora."
+
+msgid "Reset"
+msgstr "ಮರುಸ್ಥಾಪಿಸು"
+
+msgid "Reset Fedora"
+msgstr "ಮರಳಿ ಸ್ಥಾಪಿಸು( R) Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP ಹಾಗು DNS ಅನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಸ್ಥಾಪಿಸಬೇಕೆ?"
+
+msgid "Reset Linux"
+msgstr "ಮರಳಿ ಸ್ಥಾಪಿಸು( R) Linux"
+
+msgid "Reset complete"
+msgstr "ಮರುಸ್ಥಾಪನೆ ಪೂರ್ಣಗೊಂಡಿದೆ"
 
 msgid "Restart"
 msgstr "ಪುನರಾರಂಭಿಸು"
 
+msgid "Restart confirmation"
+msgstr "ಖಚಿತಪಡಿಸುವಿಕೆಯನ್ನು ಮರಳಿ ಆರಂಭಿಸು"
+
+msgid "Restart now?"
+msgstr "ಈಗ ಪುನರಾರಂಭಿಸಬೇಕೆ?"
+
+msgid "Restore"
+msgstr "ಬ್ಯಾಕಪ್ ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore a file from this archive"
+msgstr "ಈ ಕಡತಕೋಶದಿಂದ ಒಂದು ಕಡತವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore local kernel"
+msgstr "ಸ್ಥಳೀಯ ಕರ್ನಲ್ ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore one file"
+msgstr "ಒಂದು ಕಡತವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore stock"
+msgstr "ಸ್ಟಾಕ್ ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore stock layout"
+msgstr "ಸ್ಟಾಕ್ ವಿನ್ಯಾಸವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restore the original swappiness."
+msgstr "ಮೂಲ swappiness ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "ಹೊಂದಿಕೆಯಾಗುವ RPM- ಪರಿಶೀಲಿತ linux.img ನಿಂದ vmlinuz ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸಿ. ಮೂಲವನ್ನು ಉಳಿಸಿ. ಬೂಟ್ ಸ್ಲಾಟ್‌ಗಳು ಬದಲಾಗದೆ ಉಳಿಯುತ್ತವೆ."
+
+msgid "Restore your primary group"
+msgstr "ನಿಮ್ಮ ಪ್ರಾಥಮಿಕ ಗುಂಪನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು"
+
+msgid "Restores the Android data partition."
+msgstr "ಕಡತಕೋಶವನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸುತ್ತದೆ Android ದತ್ತಾಂಶ ವಿಂಗಡಣೆ."
+
+msgid "Resume"
+msgstr "ಮುಂದುವರೆಸು"
+
+msgid "Resume chain"
+msgstr "ಶೃಂಗವನ್ನು ಮರಳಿ ಆರಂಭಿಸು"
+
+msgid "Retry"
+msgstr "ಪುನಃ ಪ್ರಯತ್ನಿಸಿ"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "ಮನೆಗೆ ಮರಳಿ, ext4 ಅಥವ exFAT ಡ್ರೈವ್ ಅನ್ನು ಜೋಡಿಸಿ ಮತ್ತು ಬ್ಯಾಕಪ್ ಮೂಲಕ ತೆರೆ."
+
+msgid "Review"
+msgstr "ಪರಿಶೀಲನೆ"
+
+msgid "Review and extract to a folder"
+msgstr "ಒಂದು ಕಡತಕೋಶಕ್ಕೆ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಹೊರತೆಗೆಯಿರಿ"
+
+msgid "Review errors and export a report"
+msgstr "ದೋಷಗಳನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ವರದಿಯನ್ನು ರಫ್ತು ಮಾಡಿ"
+
+msgid "Review required"
+msgstr "ಪರಿಶೀಲನೆಯ ಅಗತ್ಯವಿದೆ"
+
+msgid "Review…"
+msgstr "ಪರಿಶೀಲನೆ…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "ದತ್ತಾಂಶ ನಷ್ಟದ ಅಪಾಯ. ಗುರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "Role and state"
+msgstr "ಪಾತ್ರ ಮತ್ತು ಸ್ಥಿತಿ"
+
+msgid "Role, speed and power"
+msgstr "ಪಾತ್ರ, ವೇಗ ಹಾಗು ಶಕ್ತಿ"
+
+msgid "Root digest mismatch"
+msgstr "ಮೂಲ ಕಡತವ್ಯವಸ್ಥೆಯ checksum ಹೊಂದಾಣಿಕೆಯಿಲ್ಲ"
+
+msgid "Root only"
+msgstr "ರೂಟ್ ಮಾತ್ರ"
+
+msgid "Root unverified"
+msgstr "ಮೂಲ (ರೂಟ್) ಪರಿಶೀಲನೆಯಾಗಿಲ್ಲ"
+
+msgid "Rotation"
+msgstr "ಪರಿಭ್ರಮಣೆ"
+
+msgid "Running kernel"
+msgstr "ಚಾಲನೆಯಲ್ಲಿರುವ ಕರ್ನಲ್"
+
+msgid "Rust shell"
+msgstr "ರಸ್ಟ್ ಶೆಲ್"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust ಶೆಲ್ ಅಥವ Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "ಎಸ್ಇLinux labels"
+
+msgid "SHA finish"
+msgstr "SHA ಅನ್ನು ಮುಗಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "SHA init"
+msgstr "SHA ಅನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "SHA update"
+msgstr "SHA ಅನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಲಾಗಲಿಲ್ಲ"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿದೆ. ಅನುಸ್ಥಾಪನೆ ಇಲ್ಲ."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 ಹೊಂದಾಣಿಕೆಗಳು · ಸಹಿ ಹಾಕದ"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ಹೊಂದಾಣಿಕೆಯಿಲ್ಲ"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 ಪರಿಶೀಲನೆ"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ · ಸಹಿ ಪರಿಶೀಲಿಸಿ"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 ಪರಿಶೀಲಿಸಲ್ಪಟ್ಟಿದೆ. ಯಾವುದೇ ವಿಭಾಗ ಬರೆಯಲಾಗುವುದಿಲ್ಲ."
+
+msgid "SSH destination"
+msgstr "SSH ಗುರಿ"
+
+msgid "SSH key only"
+msgstr "SSH ಕೀಲಿಕೈ ಮಾತ್ರ"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi ಯಿಂದ SSH"
+
+msgid "SSH with password"
+msgstr "ಗುಪ್ತಪದದೊಂದಿಗೆ SSH"
+
+msgid "Safety checks"
+msgstr "ಸುರಕ್ಷತಾ ಪರಿಶೀಲನೆಗಳು"
+
+msgid "Safety timer expire"
+msgstr "ಸುರಕ್ಷತಾ ಕಾಲಗಣಕವು ಮುಗಿದಿದೆ"
+
+msgid "Sample text"
+msgstr "ಉದಾಹರಣೆಯ ಪಠ್ಯ"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "ಕೇವಲ ಪಠ್ಯ ಉದಾಹರಣೆ ಮಾತ್ರ. ಗುಪ್ತಪದವನ್ನು ನಮೂದಿಸಬೇಡಿ."
+
+msgid "Saturday"
+msgstr "ಶನಿವಾರ"
+
 msgid "Save"
 msgstr "ಉಳಿಸು"
+
+msgid "Save GPT"
+msgstr "GPT ಅನ್ನು ಉಳಿಸು"
+
+msgid "Save GPT to RAM"
+msgstr "GPT ಅನ್ನು RAM ಗೆ ಉಳಿಸು"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT ಅನ್ನು USB ಗೆ ಉಳಿಸಿ ಮತ್ತು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Save network   ·   Off"
+msgstr "ಜಾಲಬಂಧವನ್ನು ಉಳಿಸು · ಅಶಕ್ತಗೊಳಿಸು"
+
+msgid "Save network   ·   On"
+msgstr "ಜಾಲಬಂಧವನ್ನು ಉಳಿಸು · ಆನ್"
+
+msgid "Save permissions"
+msgstr "ಅನುಮತಿಗಳನ್ನು ಉಳಿಸು"
+
+msgid "Save · Off"
+msgstr "ಉಳಿಸು · ಅಶಕ್ತಗೊಳಿಸು"
+
+msgid "Save · On"
+msgstr "ಉಳಿಸು · ಸಕ್ರಿಯಗೊಳಿಸು"
+
+msgid "Saved networks"
+msgstr "ಉಳಿಸಲಾದ ಜಾಲಗಳು"
+
+msgid "Saved password"
+msgstr "ಉಳಿಸಲಾದ ಗುಪ್ತಪದ"
+
+msgid "Saved · Reconnect to apply"
+msgstr "ಉಳಿಸಲಾದ · ಅನ್ವಯಿಸಲು ಪುನಃ ಸಂಪರ್ಕಿಸಿ"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB ಯಲ್ಲಿ GPT ಕಾಪಿರೈಟ್ ಅನ್ನು ಉಳಿಸು."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "ಗಾತ್ರ ಬದಲಾವಣೆ, ಪ್ರಕಾಶ, ಪರಿಸರವಿನ್ಯಾಸ ಮತ್ತು ಪರಿಭ್ರಮಣೆ"
+
+msgid "Scan"
+msgstr "ಪರಿಶೀಲನೆ (ಸ್ಕ್ಯಾನ್)"
+
+msgid "Scanning"
+msgstr "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ"
+
+msgid "Scanning…"
+msgstr "ಸ್ಕ್ಯಾನ್ ಮಾಡಲಾಗುತ್ತಿದೆ…"
+
+msgid "Screen off"
+msgstr "ತೆರೆಯನ್ನು ಅಶಕ್ತಗೊಳಿಸು"
+
+msgid "Screenshot"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್"
 
 msgid "Search"
 msgstr "ಹುಡುಕು"
 
+msgid "Search folder"
+msgstr "ಕಡತಕೋಶವನ್ನು ಹುಡುಕು"
+
+msgid "Second only"
+msgstr "ಸೆಕೆಂಡುಗಳು ಮಾತ್ರ"
+
+msgid "Security and privacy"
+msgstr "ಭದ್ರತೆ ಮತ್ತು ಖಾಸಗಿತನ"
+
 msgid "Select"
 msgstr "ಆರಿಸು"
+
+msgid "Select USB data partition"
+msgstr "USB ದತ್ತಾಂಶ ವಿಭಾಗವನ್ನು ಆರಿಸುName"
+
+msgid "Select a layout or stock restore first."
+msgstr "ಮೊದಲು ಒಂದು ವಿನ್ಯಾಸ ಅಥವ ಸ್ಟಾಕ್ ಅನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸು ಆಯ್ಕೆ ಮಾಡಿ."
 
 msgid "Select all"
 msgstr "ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆಮಾಡು"
 
+msgid "Select files"
+msgstr "ಕಡತಗಳನ್ನು ಆರಿಸು"
+
+msgid "Select files and verify the copy"
+msgstr "ಕಡತಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ ಹಾಗು ಪ್ರತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Select second archive"
+msgstr "ಎರಡನೆಯ ಕಡತಕೋಶವನ್ನು ಆರಿಸು"
+
+msgid "Select the other slot to verify it."
+msgstr "ಅದನ್ನು ಪರಿಶೀಲಿಸಲು ಬೇರೊಂದು ಸ್ಥಾನವನ್ನು ಆಯ್ಕೆ ಮಾಡಿ."
+
+msgid "Select to preview"
+msgstr "ಮುನ್ನೋಟಕ್ಕಾಗಿ ಆರಿಸು"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "ಆಯ್ಕೆ ಮಾಡಲಾದ ಕಡತಗಳನ್ನು USB ಗೆ ಕಾಪಿ ಮಾಡಲಾಗುತ್ತದೆ ಹಾಗು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "ಸಹಿ ಹಾಕಲಾದ ಪ್ರತಿರೂಪವನ್ನು ಕಳುಹಿಸಿ ಅಥವಾ USB ಡ್ರೈವ್ ಅನ್ನು ಅಳವಡಿಸಿ."
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB ವಿಧಾನದಲ್ಲಿ ಹಸ್ತಾಕ್ಷರವನ್ನು ಕಳುಹಿಸು."
+
+msgid "September"
+msgstr "ಸೆಪ್ಟೆಂಬರ್"
+
+msgid "Serial shell"
+msgstr "ಸರಣಿಯ ಶೆಲ್"
+
+msgid "Serial shell active"
+msgstr "ಸರಣಿಯ ಶೆಲ್ ಸಕ್ರಿಯ"
+
+msgid "Server active"
+msgstr "ಪರಿಚಾರಕ (server) ಸಕ್ರಿಯ"
+
+msgid "Services"
+msgstr "ಸೇವೆಗಳುName"
+
+msgid "Session"
+msgstr "ಅಧಿವೇಶನ"
+
+msgid "Session closed. Sign in again."
+msgstr "ಅಧಿವೇಶನ ಮುಚ್ಚಲ್ಪಟ್ಟಿದೆ. ಮತ್ತೆ ಪ್ರವೇಶಿಸಿ."
+
+msgid "Session key installed."
+msgstr "ಅಧಿವೇಶನ (ಸೆಶನ್) ಕೀಲಿಯನ್ನು ಅನುಸ್ಥಾಪಿಸಲಾಗಿದೆ."
+
+msgid "Session only"
+msgstr "ಅಧಿವೇಶನ ಮಾತ್ರ"
+
+msgid "Set SSH password"
+msgstr "SSH ಗುಪ್ತಪದವನ್ನು ನಿಗದಿಗೊಳಿಸು"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "ಮರಳಿ ಪಡೆಯಲು ಗುಪ್ತಪದವನ್ನು ನಿಗದಿಗೊಳಿಸಿ. ಜಾಲ ಸಂಪರ್ಕ ನಿಂತಾಗ ಕಡತಗಳು ಹಾಗು ಕೀಲಿಕೈಗಳು ಅಳಿದುಹೋಗುತ್ತವೆ."
+
+msgid "Set an SSH password"
+msgstr "SSH ಗುಪ್ತಪದವನ್ನು ನಿಗದಿಗೊಳಿಸಿ"
+
+msgid "Set password and start SSH"
+msgstr "ಗುಪ್ತಪದವನ್ನು ನಿಗದಿಗೊಳಿಸು ಮತ್ತು SSH ಅನ್ನು ಆರಂಭಿಸು"
+
+msgid "Set size"
+msgstr "ಗಾತ್ರವನ್ನು ನಿಗದಿಗೊಳಿಸು"
+
+msgid "Set start"
+msgstr "ಆರಂಭವನ್ನು ನಿಗದಿಗೊಳಿಸು"
+
 msgid "Settings"
 msgstr "ಸಂಯೋಜನೆಗಳು"
+
+msgid "Settings · Could not save"
+msgstr "ಸಂಯೋಜನೆಗಳು · ಉಳಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Setup"
+msgstr "ಸಂರಚನೆ"
+
+msgid "Setup preparation"
+msgstr "ಸಂರಚನಾ ಸಿದ್ಧತೆ"
+
+msgid "Share Linux volume"
+msgstr "ಹಂಚಿಕೊಳ್ಳಿ Linux ಗಾತ್ರ"
+
+msgid "Sharing /home over MTP"
+msgstr "/home ಅನ್ನು MTP ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತಿದೆ"
+
+msgid "Shell"
+msgstr "ಶೆಲ್"
+
+msgid "Shell and files"
+msgstr "ಶೆಲ್ ಮತ್ತು ಕಡತಗಳು"
+
+msgid "Short image"
+msgstr "ಚಿತ್ರವು ಬಹಳ ಚಿಕ್ಕದಾಗಿದೆ"
+
+msgid "Show"
+msgstr "ತೋರಿಸು"
+
+msgid "Show partitions"
+msgstr "ವಿಭಾಗಗಳನ್ನು ತೋರಿಸು"
+
+msgid "Shrinking disabled"
+msgstr "ಕುಗ್ಗಿಸುವಿಕೆ ಅಶಕ್ತಗೊಂಡಿದೆ"
+
+msgid "Sign in as an administrator"
+msgstr "ವ್ಯವಸ್ಥಾಪಕನಾಗಿ ಪ್ರವೇಶಿಸಿ"
+
+msgid "Sign in to the terminal"
+msgstr "ಆದೇಶತೆರೆಯಲ್ಲಿ (ಟರ್ಮಿನಲ್) ಪ್ರವೇಶಿಸಿ"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ Fedora ಗುಪ್ತಪದವನ್ನು ಬರೆಯಿರಿ Ed25519 ಸಾರ್ವಜನಿಕ ಕೀಲಿಕೈ ssh-key ಸರಣಿಯ ಮೇಲೆ."
+
+msgid "Signature check"
+msgstr "ಹಸ್ತಾಕ್ಷರ ಪರಿಶೀಲನೆ"
+
+msgid "Signature present"
+msgstr "ಹಸ್ತಪ್ರತಿ ಲಭ್ಯವಿದೆ"
+
+msgid "Signed receipts"
+msgstr "ಸಹಿ ಹಾಕಲಾದ ಸ್ವೀಕಾರ ಪತ್ರಗಳು"
+
+msgid "Since install "
+msgstr "ಅನುಸ್ಥಾಪನೆಯಾದ ದಿನದಿಂದ "
 
 msgid "Size"
 msgstr "ಗಾತ್ರ"
 
+msgid "Size "
+msgstr "ಗಾತ್ರ "
+
+msgid "Size ↓"
+msgstr "ಗಾತ್ರ ↓"
+
+msgid "Slot"
+msgstr "ಬೂಟ್ ಸ್ಲಾಟ್"
+
+msgid "Slot "
+msgstr "ಬೂಟ್ ಸ್ಲಾಟ್ "
+
+msgid "Slot change currently locked."
+msgstr "ಸ್ಲಾಟ್ ಬದಲಾವಣೆ ಈಗಾಗಲೇ ಲಾಕ್ ಆಗಿದೆ."
+
+msgid "Slot unavailable"
+msgstr "ಸ್ಥಾನ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Snapshot"
+msgstr "ಸ್ನಾಪ್ ಶೋ"
+
+msgid "Snapshots"
+msgstr "ಸ್ನಾಪ್ ಶೋಗಳುName"
+
 msgid "Sorting"
 msgstr "ವಿಂಗಡಣೆ"
+
+msgid "Source"
+msgstr "ಆಕರ"
+
+msgid "Source or mounted USB drive missing."
+msgstr "ಮೂಲ ಅಥವಾ ಅಳವಡಿಸಿದ USB ಡ್ರೈವ್ ಕಾಣೆಯಾಗಿದೆ."
+
+msgid "Space"
+msgstr "ಅಂತರ"
+
+msgid "Space allocation"
+msgstr "ಜಾಗದ ಹಂಚಿಕೆ"
+
+msgid "Space released   ·   "
+msgstr "ಮುಕ್ತವಾದ ಜಾಗ   ·   "
+
+msgid "Space · "
+msgstr "ಅಂತರ · "
+
+msgid "Speed / maximum"
+msgstr "ವೇಗ / ಗರಿಷ್ಠ"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "ಸುಸ್ಥಿರ ಆವೃತ್ತಿ · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "ಸ್ಥಗಿತಗೊಂಡ"
+
+msgid "Standalone Recovery"
+msgstr "ಸ್ವತಂತ್ರ ಪುನರುಜ್ಜೀವನ"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "ಸ್ವತಂತ್ರ ಪುನರುಜ್ಜೀವನ · PID 1"
+
+msgid "Start"
+msgstr "ಪ್ರಾರಂಭ"
+
+msgid "Start "
+msgstr "ಪ್ರಾರಂಭ "
+
+msgid "Start ZRAM"
+msgstr "ZRAM ಅನ್ನು ಆರಂಭಿಸು"
+
+msgid "Start backup"
+msgstr "ಬ್ಯಾಕಪ್ ಅನ್ನು ಪ್ರಾರಂಭಿಸು"
+
+msgid "Start repair"
+msgstr "ಸುಧಾರಣೆಯನ್ನು ಪ್ರಾರಂಭಿಸು"
 
 msgid "Starting"
 msgstr "ಆರಂಭಿಸಲಾಗುತ್ತಿದೆ"
 
+msgid "Starting ADB…"
+msgstr "ADB ಅನ್ನು ಆರಂಭಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "Starting network services…"
+msgstr "ಜಾಲ ಸೇವೆಗಳನ್ನು ಪ್ರಾರಂಭಿಸಲಾಗುತ್ತಿದೆ…"
+
 msgid "Status"
 msgstr "ಸ್ಥಿತಿ"
+
+msgid "Stock images required"
+msgstr "ಸ್ಟಾಕ್ ಚಿತ್ರಗಳು ಅಗತ್ಯವಿದೆ"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ಸ್ಟಾಕ್ userdata ಅಕ್ಷರಶೈಲಿ. ವಿಭಜನೆಯನ್ನು ಸರಿಹೊಂದಿಸು."
 
 msgid "Stop"
 msgstr "ನಿಲ್ಲಿಸು"
 
+msgid "Stop SSH"
+msgstr "SSH ನಿಲ್ಲಿಸು"
+
+msgid "Stop empty ZRAM"
+msgstr "ಖಾಲಿ ZRAM ಅನ್ನು ನಿಲ್ಲಿಸು"
+
+msgid "Stop network"
+msgstr "ಜಾಲಬಂಧವನ್ನು ನಿಲ್ಲಿಸು"
+
+msgid "Stop networking and serial first."
+msgstr "ಮೊದಲು ಜಾಲ ಸಂಪರ್ಕ ಮತ್ತು ಸರಣಿ ಸಂಪರ್ಕವನ್ನು ನಿಲ್ಲಿಸಿ."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB ಅನ್ನು ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಜಾಲಬಂಧವನ್ನು ನಿಲ್ಲಿಸು."
+
+msgid "Stop networking first."
+msgstr "ಜಾಲಬಂಧವನ್ನು ಮೊದಲು ನಿಲ್ಲಿಸಿ."
+
+msgid "Stop serial first."
+msgstr "ಸರಣಿಯ ಮೊದಲು ನಿಲ್ಲಿಸು."
+
+msgid "Stop sharing"
+msgstr "ಹಂಚಿಕೆಯನ್ನು ನಿಲ್ಲಿಸು"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "ವರ್ಗಾವಣೆಯ ನಂತರ ಹಂಚಿಕೆಯನ್ನು ನಿಲ್ಲಿಸಿ. Fedora / Xiaomi ZIP ನಲ್ಲಿ ಪರಿಶೀಲಿಸಿ. ವರ್ಗಣೆಯು RAM ಗೆ ಮಾತ್ರ ಬರೆಯುತ್ತದೆ."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "ಮೊದಲು Wi-Fi ಪುಟದಲ್ಲಿ ಜಾಲಬಂಧ ಅಧಿವೇಶನವನ್ನು ನಿಲ್ಲಿಸಿ."
+
+msgid "Stopping"
+msgstr "ನಿಲ್ಲಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "ದೋಷ ಕಂಡುಬಂದಲ್ಲಿ ನಿಲ್ಲಿಸು. ಪೂರ್ಣಗೊಂಡ ಪ್ರತಿಗಳನ್ನು ಉಳಿಸಲಾಗುತ್ತದೆ."
+
+msgid "Storage"
+msgstr "ಶೇಖರಣಾ ಸ್ಥಳ"
+
+msgid "Storage check"
+msgstr "ಶೇಖರಣಾ ಪರಿಶೀಲನೆ"
+
+msgid "Storage or system change"
+msgstr "ಸಂಗ್ರಹಣೆ ಅಥವಾ ವ್ಯವಸ್ಥೆಯ ಬದಲಾವಣೆ"
+
+msgid "Storage usage"
+msgstr "ಶೇಖರಣಾ ಬಳಕೆ"
+
+msgid "Storage —"
+msgstr "ಸಂಗ್ರಹಣೆ —"
+
+msgid "Stylus"
+msgstr "ಸ್ಟಿಲುಸ್Name"
+
 msgid "Summary"
 msgstr "ಸಾರಾಂಶ"
+
+msgid "Summary exported"
+msgstr "ಸಾರಾಂಶವನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ"
+
+msgid "Sunday"
+msgstr "ರವಿವಾರ"
+
+msgid "Super digest mismatch"
+msgstr "ಸೂಪರ್‌ಗೆ ಅಮಾನ್ಯ checksum"
+
+msgid "Supported"
+msgstr "ಬೆಂಬಲಿಸಲಾದ"
+
+msgid "Suspended"
+msgstr "ಸ್ಥಗಿತಗೊಂಡಿದೆ"
+
+msgid "Swap"
+msgstr "ಸ್ವ್ಯಾಪ್ ಸ್ಮೃತಿ"
+
+msgid "Swap in use · clears on reboot"
+msgstr "ಬಳಕೆಯಲ್ಲಿರುವ ಸ್ವ್ಯಾಪ್ · ಪುನರಾರಂಭದಲ್ಲಿ ಅಳಿಸಿಹಾಕುತ್ತದೆ"
+
+msgid "Swap · At least 1 GiB"
+msgstr "ಸ್ವ್ಯಾಪ್ ಸ್ಮೃತಿ · ಕನಿಷ್ಠ 1 GiB"
+
+msgid "Swappiness"
+msgstr "ಸ್ವ್ಯಾಪ್ ಪ್ರವೃತ್ತಿ"
+
+msgid "Swipe up to unlock"
+msgstr "ಲಾಕ್ ತೆರೆಯಲು ಮೇಲಕ್ಕೆ ಸಾಗಿಸು"
+
+msgid "Sync failed"
+msgstr "ಸಮಕಾಲೀನಗೊಳಿಸುವಿಕೆ ವಿಫಲಗೊಂಡಿದೆ"
 
 msgid "System and disk"
 msgstr "ವ್ಯವಸ್ಥೆ ಮತ್ತು ಡಿಸ್ಕ್"
 
+msgid "System archives"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಕಡತಕೋಶಗಳು"
+
+msgid "System files can be changed or deleted."
+msgstr "ವ್ಯವಸ್ಥೆಯ ಕಡತಗಳನ್ನು ಬದಲಾಯಿಸಬಹುದು ಅಥವಾ ಅಳಿಸಬಹುದು."
+
 msgid "System health"
 msgstr "ವ್ಯವಸ್ಥೆಯ ಸ್ಥಿತಿ"
+
+msgid "System repair"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಸುಧಾರಣೆ"
+
+msgid "System slot"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಬೂಟ್ ಸ್ಲಾಟ್"
+
+msgid "System slots"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಬೂಟ್ ಸ್ಲಾಟ್‌ಗಳು"
+
+msgid "System summary"
+msgstr "ವ್ಯವಸ್ಥಾ ಸಾರಾಂಶName"
+
+msgid "System terminal"
+msgstr "ವ್ಯವಸ್ಥೆಯ ಆದೇಶತೆರೆ (ಟರ್ಮಿನಲ್) Name"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP ಗೆ ಒತ್ತಿ ಮತ್ತು ಮುಂದುವರೆಸು"
+
+msgid "Tap to change a filter"
+msgstr "ಒಂದು ಶೋಧಕವನ್ನು ಬದಲಾಯಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+
+msgid "Target"
+msgstr "ಗುರಿ"
+
+msgid "Target folder already exists."
+msgstr "ಗುರಿ ಕಡತಕೋಶವು ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆ."
+
+msgid "Task"
+msgstr "ಕಾರ್ಯ"
+
+msgid "Task session"
+msgstr "ಕಾರ್ಯ ಅಧಿವೇಶನ"
+
+msgid "Temperature"
+msgstr "ತಾಪಮಾನ"
+
+msgid "Temporary RAM session"
+msgstr "ತಾತ್ಕಾಲಿಕ RAM ಅಧಿವೇಶನ"
+
+msgid "Temporary files · RAM"
+msgstr "ತಾತ್ಕಾಲಿಕ ಕಡತಗಳು · RAM"
 
 msgid "Terminal"
 msgstr "ಟರ್ಮಿನಲ್"
 
+msgid "Terminal limit"
+msgstr "ಆದೇಶತೆರೆ ಮಿತಿ"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "ಬೂಟ್ ಪ್ರತಿರೂಪ ಹಾಗು rollback ಪಥವನ್ನು ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ. ಸಕ್ರಿಯವಾದ ಸ್ಥಾನವನ್ನು ಉಳಿಸಿ."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "ಗುರಿಯು ಮೂಲದಿಂದ ಭಿನ್ನವಾಗಿದೆ. ಮೂಲವನ್ನು ಇಟ್ಟುಕೊಂಡು ಬೇರೆ ಡ್ರೈವ್ ಅನ್ನು ಪ್ರಯತ್ನಿಸಿ."
+
+msgid "The original GPT cannot restore files."
+msgstr "ಮೂಲ GPT ಕಡತಗಳನ್ನು ಮರಳಿ ಸ್ಥಾಪಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+
+msgid "Thermals"
+msgstr "ತಾಪಮಾನ"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ಈ ಪಾತ್ರಗಳನ್ನು ಇದಕ್ಕೆ ಸೇರಿಸಲಾಗುವುದಿಲ್ಲ Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "ಈ ಕಾಪಿ ಮಾಡಲಾದ ಕಡತಗಳು ನೆಲೆ ಕಡತಗಳನ್ನು ಹೊರತುಪಡಿಸುತ್ತವೆ."
+
+msgid "This control requires an active desktop session."
+msgstr "ಈ ನಿಯಂತ್ರಣಕ್ಕೆ ಒಂದು ಸಕ್ರಿಯ ಗಣಕತೆರೆ ಅಧಿವೇಶನ ಅಗತ್ಯವಿದೆ."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ಈ ಕಾರ್ಯಾಚರಣೆಗೆ Fedora ನಿರ್ವಾಹಕನ ಅನುಸ್ಥಾಪನೆಯ ಅಗತ್ಯವಿದೆ."
+
+msgid "Thursday"
+msgstr "ಗುರುವಾರ"
+
+msgid "Timeout"
+msgstr "ಕಾಲಾವಧಿ ಮುಗಿದಿದೆ"
+
+msgid "Total"
+msgstr "ಒಟ್ಟು"
+
+msgid "Total DNF cache "
+msgstr "ಒಟ್ಟು DNF ಕ್ಯಾಶೆ "
+
+msgid "Touch to apply"
+msgstr "ಅನ್ವಯಿಸಲು ಒತ್ತಿ"
+
+msgid "Trailing image bytes"
+msgstr "ಚಿತ್ರದ ನಂತರ ಹೆಚ್ಚುವರಿ ಬೈಟ್‌ಗಳು"
+
+msgid "Transfer cancelled."
+msgstr "ವರ್ಗಾವಣೆ ರದ್ದುಗೊಳಿಸಲಾಯಿತು."
+
+msgid "Transfer complete"
+msgstr "ವರ್ಗಾವಣೆ ಪೂರ್ಣಗೊಂಡಿದೆ"
+
+msgid "Transfer error"
+msgstr "ವರ್ಗಾವಣೆ ದೋಷ"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "ವರ್ಗಾವಣೆ ಮಾತ್ರ · ಅನುಸ್ಥಾಪನೆಗೆ ಸಹಿ ಅಗತ್ಯವಿದೆ"
+
+msgid "Transfer state unavailable."
+msgstr "ವರ್ಗಾವಣೆ ಸ್ಥಿತಿ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP ನಲ್ಲಿ ಅಪೂರ್ಣ ಕಡತ"
+
+msgid "Trusted computer · SHA-256"
+msgstr "ವಿಶ್ವಾಸಾರ್ಹ ಗಣಕ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "ವಿಶ್ವಾಸಾರ್ಹ ಗಣಕಗಳು"
+
+msgid "Tuesday"
+msgstr "ಮಂಗಳವಾರ"
+
+msgid "Turbo charge"
+msgstr "ಟರ್ಬೋ ಚಾರ್ಜ್"
+
+msgid "Turbo charging"
+msgstr "ಟರ್ಬೋ ಚಾರ್ಜ್"
+
+msgid "Two Fedora copies"
+msgstr "ಎರಡು Fedora ಪ್ರತಿಗಳು"
+
+msgid "Type WRITE to confirm"
+msgstr "ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು WRITE ಅನ್ನು ಟೈಪ್ ಮಾಡಿ"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಲು ನಮೂದಿಸಿ · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ಹಾಗು ಮಾಲೀಕತ್ವ"
+
+msgid "UFS driver"
+msgstr "UFS ಚಾಲಕ ದೋಷ"
+
+msgid "UFS free"
+msgstr "UFS ಮುಕ್ತ"
+
+msgid "UFS partitions"
+msgstr "UFS ವಿಭಾಗಗಳುName"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · ಉಳಿತಾಯ ಬ್ಲಾಕ್‌ಗಳು"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · ಪ್ರತಿಯೊಂದು ಆಯ್ಕೆಗೂ ಅದರದ್ದೇ ಆದ ಬ್ಯಾಕಪ್ ಚಾನಲ್ ಇದೆ"
+
+msgid "USB + network"
+msgstr "USB + ಜಾಲಬಂಧ"
+
+msgid "USB Connection"
+msgstr "USB ಸಂಪರ್ಕName"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB ಡಿಸ್ಕ್ ಡ್ರೈವ್   /   ಪೂರ್ಣ ಬ್ಯಾಕಪ್ Linux ವಿಭಜನೆ"
+
+msgid "USB and downloaded archives"
+msgstr "USB ಹಾಗು ನಕಲಿಳಿಸಲಾದ ಕಡತಕೋಶಗಳುName"
+
 msgid "USB and snapshots"
 msgstr "USB ಮತ್ತು ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳು"
 
+msgid "USB backup"
+msgstr "USB ಕಾಪಿರೈಟ್"
+
+msgid "USB backups"
+msgstr "USB ರೆಕಾರ್ಡುಗಳು"
+
+msgid "USB chain verified"
+msgstr "USB ಸರಣಿ ಪರಿಶೀಲನೆಗೊಂಡಿದೆ"
+
+msgid "USB change · Data loss risk"
+msgstr "USB ಬದಲಾವಣೆ · ದತ್ತಾಂಶ ನಷ್ಟದ ಅಪಾಯ"
+
+msgid "USB configured"
+msgstr "USB ಸಂರಚಿಸಲಾಗಿದೆName"
+
+msgid "USB connection"
+msgstr "USB ಸಂಪರ್ಕName"
+
+msgid "USB devices"
+msgstr "USB ಸಾಧನಗಳುName"
+
+msgid "USB drive"
+msgstr "USB ಸಾಧನName"
+
+msgid "USB error"
+msgstr "USB ದೋಷ"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB ಕಡತಕೋಶ /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ಮುಕ್ತ"
+
+msgid "USB image detected"
+msgstr "USB ಪ್ರತಿರೂಪ ಪತ್ತೆಯಾಗಿದೆ"
+
+msgid "USB input is detected automatically."
+msgstr "USB ಆದಾನವು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪತ್ತೆಹಚ್ಚಲ್ಪಟ್ಟಿದೆ."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ಅಥವ ADB · ಮೂಲ ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB ವಿಭಾಗವನ್ನು ಬರೆಯಲಾಗಿದೆ ಹಾಗು ಪರಿಶೀಲಿಸಲಾಗಿದೆName"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB ಪಾಲಿಸಿಯು ಪ್ರವೇಶಿಸುವ ಮುನ್ನ MTP ಅನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ."
+
+msgid "USB policy blocks data before login."
+msgstr "USB ಪಾಲಿಸಿಯು ಪ್ರವೇಶಿಸುವ ಮುನ್ನ ದತ್ತವನ್ನು ತಡೆಹಿಡಿಯುತ್ತದೆ."
+
+msgid "USB recovery media"
+msgstr "USB ಮರುಸ್ಥಾಪನಾ ಮಾಧ್ಯಮ"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root ಕಡತಕೋಶ · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB ಸಂರಚನೆ"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB ಹಂಚಿಕೆ ಸಾಧನದ ಪರಿಶೀಲನೆಗೆ ಕಾಯುತ್ತಿದೆ."
+
+msgid "USB tools"
+msgstr "USB ಸಲಕರಣೆಗಳುName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ಲಭ್ಯವಿಲ್ಲ. ಹಂಚಿಕೆ ಅಶಕ್ತಗೊಂಡಿದೆ."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, ವೈ-ಫೈ ಮತ್ತು SSH"
+
+msgid "Unallocated"
+msgstr "ನಿಯೋಜಿಸದೆ ಇರುವ"
+
+msgid "Unavailable"
+msgstr "ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Undo"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ರದ್ದುಗೊಳಿಸು"
+
+msgid "Undo only the last unused creation"
+msgstr "ಕೇವಲ ಕೊನೆಯ ಬಳಕೆಯಾಗದ ರಚನೆಯನ್ನು ರದ್ದುಗೊಳಿಸು"
+
+msgid "Undo…"
+msgstr "ಬದಲಾವಣೆಗಳನ್ನು ರದ್ದುಗೊಳಿಸು…"
+
+msgid "Unexpected UFS extent"
+msgstr "ಅನಿರೀಕ್ಷಿತ UFS ವ್ಯಾಪ್ತಿ"
+
+msgid "Unexpected shutdown"
+msgstr "ಅನಿರೀಕ್ಷಿತ ಸ್ಥಗಿತ"
 
 msgid "Unknown"
 msgstr "ಗೊತ್ತಿಲ್ಲದ"
@@ -236,11 +3296,260 @@ msgstr "ಗೊತ್ತಿಲ್ಲದ"
 msgid "Unlock"
 msgstr "ಲಾಕ್ ತೆರೆಯಿರಿ"
 
+msgid "Unlock encrypted storage"
+msgstr "ಗೂಢಲಿಪೀಕರಿಸಿದ ಶೇಖರಣೆಯನ್ನು ಅನ್ಲಾಕ್ ಮಾಡು"
+
+msgid "Unlock rotation"
+msgstr "ಪರಿಭ್ರಮಣವನ್ನು ಅನ್ಲಾಕ್ ಮಾಡು"
+
+msgid "Unlock storage"
+msgstr "ಶೇಖರಣೆಯನ್ನು ಲಾಕ್ ಮಾಡಬೇಡ"
+
+msgid "Unlock the encrypted disk first."
+msgstr "ಗೂಢಲಿಪೀಕರಿಸಿದ ಡಿಸ್ಕನ್ನು ಮೊದಲು ಲಾಕ್ ಮಾಡಿ."
+
+msgid "Unmount"
+msgstr "ಗಾತ್ರವನ್ನು ಅಳಿಸಿಹಾಕು"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "ಅಸ್ಥಿರಗೊಳಿಸು Fedora ಓದಲು- ಮಾತ್ರವನ್ನು ಚಲಾಯಿಸು e2fsck ತಪಾಸಣೆ."
+
+msgid "Unsafe device or power state"
+msgstr "ಅಸುರಕ್ಷಿತ ಸಾಧನ ಅಥವ ವಿದ್ಯುಚ್ಛಕ್ತಿ ಸ್ಥಿತಿ"
+
+msgid "Unspecified failure"
+msgstr "ಸೂಚಿಸದೆ ಇರುವ ವಿಫಲತೆ"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ಬೆಂಬಲವಿಲ್ಲದ ಅಥವಾ ಹಾಳಾದ Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ಬೆಂಬಲವಿಲ್ಲದ ಅಥವಾ ಹಾನಿಗೊಳಗಾದ fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "ಬೆಂಬಲವಿಲ್ಲದ payload"
+
+msgid "Unsupported sparse chunk"
+msgstr "ಬೆಂಬಲವಿಲ್ಲದ ಛಾಯಾಚಿತ್ರ ಬ್ಲಾಕ್"
+
+msgid "Until reboot"
+msgstr "ಮರಳಿ ಆರಂಭಿಸುವವರೆಗೂ"
+
+msgid "Unverified partition geometry"
+msgstr "ಪರಿಶೀಲಿಸದ ವಿಭಾಗದ ಜ್ಯಾಮಿತಿ"
+
+msgid "Update"
+msgstr "ಅಪ್‌ಡೇಟ್"
+
+msgid "Update Fedora"
+msgstr "ಅಪ್‌ಡೇಟ್ Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "DNF ನೊಂದಿಗೆ ಅಪ್‌ಡೇಟ್ ಅಥವಾ ಸರಿಪಡಿಸು"
+
 msgid "Updating"
 msgstr "ಅಪ್‌ಡೇಟ್‌ ಮಾಡಲಾಗುತ್ತಿದೆ"
 
+msgid "Uptime"
+msgstr "ಕಾರ್ಯಾಚರಣೆಯ ಸಮಯ"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "ನೋಂದಾಯಿತ SSH ಕೀಲಿಕೈಯನ್ನು 15 ನಿಮಿಷಗಳವರೆಗೆ ಬಳಸಿ. ಜಾಲಬಂಧವನ್ನು ಲಾಕ್ ಮಾಡುವುದು ಅಥವ ನಿಲ್ಲಿಸುವುದು ನಿಲುಕಣೆಗೆ ಕೊನೆಹಾಕುತ್ತದೆ."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "ಕೇವಲ ತೆಗೆದುಹಾಕಬಹುದಾದ USB ಮಾಧ್ಯಮವನ್ನು ಬಳಸಿ. ಕಡತವ್ಯವಸ್ಥೆ ಬದಲಾಗಿಲ್ಲ."
+
+msgid "Use key only"
+msgstr "ಕೇವಲ ಕೀಲಿಕೈಯನ್ನು ಬಳಸು"
+
+msgid "Use the built-in touchscreen."
+msgstr "ಒಳಗೊಂಡಿರುವ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಬಳಸು."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "ಟಚ್ ಸ್ಕ್ರೀನ್ ಅನ್ನು ಬಳಸಿ ಮತ್ತು ನಿಮ್ಮ ಗುಪ್ತಪದವನ್ನು ನಮೂದಿಸಿ."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "ವಿಶ್ವಾಸಾರ್ಹವನ್ನು ಬಳಸು Wi-Fi ಕೇವಲ. ಆರಿಸಲಾದ Fedora ಬಳಕೆದಾರನು ಗುಪ್ತಪದ ಅಥವಾ ನೋಂದಾಯಿತ ಕೀಲಿಕೈಯೊಂದಿಗೆ ಐದು ನಿಮಿಷಗಳ ಕಾಲ ಪ್ರವೇಶಿಸಬಹುದಾಗಿದೆ. ಗಣಕದಲ್ಲಿನ ಆತಿಥೇಯ (host) ಕೈಗನ್ನಡಿಯನ್ನು ಪರಿಶೀಲಿಸಿ."
+
+msgid "User session"
+msgstr "ಬಳಕೆದಾರನ ಅಧಿವೇಶನ"
+
+msgid "Verified"
+msgstr "ದೃಢೀಕೃತ"
+
+msgid "Verify"
+msgstr "ದೃಢೀಕರಿಸು"
+
+msgid "Verify ZIP"
+msgstr "ZIP ಅನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "ಅದೇ ಗುರಿಯ ಮೇಲೆ ಸರಣಿಯನ್ನ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ವಿಸ್ತರಿಸು"
+
+msgid "Verify and stage"
+msgstr "ದೃಢೀಕರಿಸುವಿಕೆ ಮತ್ತು ಸ್ಥಗಿತಗೊಳಿಸುವಿಕೆ"
+
+msgid "Verify chain"
+msgstr "ಶೃಂಗವನ್ನು ಪರಿಶೀಲಿಸು"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "ನಾಲ್ಕನ್ನು ಪರಿಶೀಲಿಸು Fedora ಅನುಸ್ಥಾಪನೆಗೆ ಚಿತ್ರಗಳು. Xiaomi ಫಾರ್ಮ್‌ವೇರ್ ಪರಿಶೀಲನೆ ಯಾವಾಗಲೂ ವಿಭಾಗಗಳನ್ನು ಬರೆಯುವುದಿಲ್ಲ."
+
+msgid "Verify host key · reget / reput"
+msgstr "ಆತಿಥೇಯ (host) ಕೀಲಿಕೈಯನ್ನು ಪರಿಶೀಲಿಸಿ · reget / reput"
+
+msgid "Verify image"
+msgstr "ಚಿತ್ರವನ್ನು ದೃಢೀಕರಿಸು"
+
+msgid "Verify installer…"
+msgstr "ಅನುಸ್ಥಾಪಕವನ್ನು ಪರಿಶೀಲಿಸಿ…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ಸ್ಥಳೀಯ vmlinuz ಕಡತವನ್ನು ಪರಿಶೀಲಿಸಿ"
+
+msgid "Verify this host key on your PC."
+msgstr "ಈ ಆತಿಥೇಯ (host) ಕೀಲಿಕೈಯನ್ನು ನಿಮ್ಮ ಗಣಕದಲ್ಲಿ ಪರಿಶೀಲಿಸಿ."
+
+msgid "Verifying"
+msgstr "ದೃಢೀಕರಿಸಲಾಗುತ್ತಿದೆ"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 ಅನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…"
+
+msgid "View contents"
+msgstr "ವಿಷಯಗಳನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "View log"
+msgstr "ದಾಖಲೆಯನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "View logs"
+msgstr "ದಾಖಲೆಗಳನ್ನು ವೀಕ್ಷಿಸು"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ಎಚ್ಚರಿಕೆ - ಪೂರ್ಣ ಡಿಸ್ಕ್ ನಿಲುಕಣೆ"
+
+msgid "WPA2 password"
+msgstr "WPA2 ಗುಪ್ತಪದ"
+
+msgid "Waiting for PC"
+msgstr "PC ಗೆ ಕಾಯಲಾಗುತ್ತಿದೆ"
+
+msgid "Waiting for a computer"
+msgstr "ಗಣಕಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
+
+msgid "Waiting for host"
+msgstr "ಅತಿಥೇಯಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
+
+msgid "Waiting for the computer"
+msgstr "ಗಣಕಕ್ಕಾಗಿ ಕಾಯಲಾಗುತ್ತಿದೆ"
+
+msgid "Warm"
+msgstr "ಉಷ್ಣ"
+
 msgid "Warning"
 msgstr "ಎಚ್ಚರಿಕೆ"
+
+msgid "Watchdog"
+msgstr "ವಾಚ್‌ಡೋಗ್"
+
+msgid "Watchdog timer expire"
+msgstr "ವಾಚ್‌ಡೋಗ್ ಟೈಮರ್ ಮುಗಿಯಿತು"
+
+msgid "Wear warning"
+msgstr "ಧರಿಸುವ ಎಚ್ಚರಿಕೆ"
+
+msgid "Wednesday"
+msgstr "ಬುಧವಾರ"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi ಸಾಧನ ಲಭ್ಯವಿಲ್ಲ."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi ಸಾಧನವನ್ನು ನಿರ್ವಹಿಸಲಾಗಿಲ್ಲ."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi ಸಂಪರ್ಕತಟ (ಇಂಟರ್ಫೇಸ್) ಸಿಗಲಿಲ್ಲ."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi ಗುಪ್ತಪದ"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "ಇಲ್ಲದೆ Fedora, Wi-Fi ಮತ್ತು SSH ಒಳಗೆ ಚಲಾಯಿಸು RAM."
+
+msgid "Working"
+msgstr "ಕೆಲಸ ಮಾಡುತ್ತಿದೆ"
+
+msgid "Working…"
+msgstr "ಕೆಲಸ ಮಾಡುತ್ತಿದೆ…"
+
+msgid "Writable clone"
+msgstr "ಬರೆಯಬಹುದಾದ ಕ್ಲೋನ್"
+
+msgid "Writable clone created"
+msgstr "ಬರೆಯಬಹುದಾದ ಕ್ಲೋನ್ ಅನ್ನು ರಚಿಸಲಾಗಿದೆ"
+
+msgid "Write"
+msgstr "ಬರೆ"
+
+msgid "Write and verify"
+msgstr "ಬರೆ ಮತ್ತು ದೃಢೀಕರಿಸು"
+
+msgid "Write failed"
+msgstr "ಬರೆಯುವುದು ವಿಫಲಗೊಂಡಿದೆ"
+
+msgid "Write image"
+msgstr "ಪ್ರತಿರೂಪವನ್ನು ಬರೆ"
+
+msgid "Write not verified. Check disk. "
+msgstr "ಬರೆಯುವಿಕೆಯನ್ನು ಪರಿಶೀಲಿಸಲಾಗಿಲ್ಲ. ಡಿಸ್ಕನ್ನು ಪರಿಶೀಲಿಸು. "
+
+msgid "Write to partition…"
+msgstr "ವಿಭಾಗಕ್ಕೆ ಬರೆ…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "ದೃಢೀಕರಿಸಲಾಗದ ಬರೆಯುವಿಕೆ. ನಿಮ್ಮ USB ಬ್ಯಾಕಪ್ ಅನ್ನು ಉಳಿಸಿ."
+
+msgid "Writeback"
+msgstr "ಡಿಸ್ಕಿಗೆ ಬರೆ"
+
+msgid "Write…"
+msgstr "ಬರೆ…"
+
+msgid "Writing image"
+msgstr "ಪ್ರತಿರೂಪವನ್ನು ಬರೆಯಲಾಗುತ್ತಿದೆ"
+
+msgid "Wrong UFS LUN"
+msgstr "ತಪ್ಪು UFS ತಾರ್ಕಿಕ ಘಟಕ"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "ನೀವು ದತ್ತವನ್ನು ಕಳೆದುಕೊಳ್ಳಬಹುದು ಅಥವ ತಡೆಯಬಹುದು Linux ಬೂಟ್‌ನಿಂದ."
+
+msgid "Your Fedora password is required."
+msgstr "ನಿಮ್ಮ Fedora ಗುಪ್ತಪದ ಅಗತ್ಯವಿದೆ."
+
+msgid "Your home folder is shared over MTP"
+msgstr "ನಿಮ್ಮ ನೆಲೆ ಕಡತಕೋಶವನ್ನು MTP ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಲಾಗಿದೆ"
+
+msgid "Your home folder · Read-only commands"
+msgstr "ನಿಮ್ಮ ನೆಲೆ ಕಡತಕೋಶ · ಓದು- ಮಾತ್ರ ಆದೇಶಗಳು"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ಹಾಗು .sha256 ಗಳು ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ. ಹೊಸ ಪ್ರತಿಯನ್ನು ಪಡೆಯಿರಿ."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM ಕನಿಷ್ಟ ಅಗತ್ಯವಿದೆ 1.5 GiB ಲಭ್ಯವಿದೆ."
+
+msgid "ext4 error"
+msgstr "ext4 ದೋಷ"
+
+msgid "raw"
+msgstr "ಕಚ್ಚಾ"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "ಪುನರುಜ್ಜೀವನ · RAM ಮಾತ್ರ ·5ನಿಮಿಷಗಳು"
+
+msgid "root · Writable"
+msgstr "root · ಬರೆಯಬಹುದಾದ"
 
 msgid "‹  Back"
 msgstr "‹  ಹಿಂದಕ್ಕೆ"

@@ -2,20 +2,308 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ml\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   മുഴുവന്‍ ബാക്കപ്പ്"
+
+msgid "   Incremental"
+msgstr "   ഇന്‍ക്രെഡിബിള്‍ ബാക്കപ്പ്"
+
+msgid "   Path too long"
+msgstr "   പാഥ് വളരെ നീളമുള്ളതാണ്"
+
 msgid "   ·   Connected"
 msgstr "   ·   ബന്ധിപ്പിച്ചു"
+
+msgid "   ·   First "
+msgstr "   ·   ആദ്യം "
+
+msgid "   ·   Saved"
+msgstr "   ·   സൂക്ഷിച്ചിരിക്കുന്നു"
+
+msgid " GB free"
+msgstr " ഉപയോഗത്തിലില്ലാത്ത ജിബി"
+
+msgid " day"
+msgstr " ദിവസം"
+
+msgid " days"
+msgstr " ദിവസങ്ങള്‍unit-format"
+
+msgid " entries   ·   "
+msgstr " എന്‍ട്രികള്‍   ·   "
+
+msgid " free"
+msgstr " ഫ്രീ"
+
+msgid " items"
+msgstr " വസ്തുക്കള്‍"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " ശൃംഖലകള്‍ ·   ഒരു ആക്സസ് പോയിന്റ് തെരഞ്ഞെടുക്കുക"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " തിരഞ്ഞെടുത്തവ"
+
+msgid " · Active"
+msgstr " · സജീവം"
+
+msgid " · External disk"
+msgstr " · ബാഹ്യ ഡിസ്ക്"
+
+msgid " · Fast"
+msgstr " · ഫാസ്റ്റ്"
+
+msgid " · High"
+msgstr " · ഉയര്‍ന്ന"
+
+msgid " · Lowest battery"
+msgstr " · ഏറ്റവും കുറഞ്ഞ ബാറ്ററി"
+
+msgid " · No battery data"
+msgstr " · ബാറ്ററി വിവരങ്ങള്‍ ലഭ്യമല്ല"
+
+msgid " · Standard"
+msgstr " · സഹജമായ"
+
+msgid " · Trickle"
+msgstr " · ത്രികോണങ്ങള്‍"
+
+msgid "+ Folder"
+msgstr "+ അറകള്‍"
+
+msgid "+ New folder"
+msgstr "+ പുതിയ അറ"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". ഡൌണ്‍ലോഡ് ചെയ്തതു് നീക്കം ചെയ്യുന്നു RPM പാക്കേജുകള്‍ മാത്രം. ഇന്‍സ്റ്റോള്‍ ചെയ്ത പ്രയോഗങ്ങളും സ്വകാര്യ ഫയലുകളും അപ്രത്യക്ഷമാകില്ല."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · കുറഞ്ഞത് 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB ഏറ്റവും കുറഞ്ഞ റിസര്‍വ്"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ക്രമീകരണം · super കൂടെ നില്‍ക്കുന്നു Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 പരിശോധനകള്‍ · ആദ്യം റിപ്പോര്‍ട്ട് പരിശോധിക്കുക"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · പിറകില്‍ ഷെല്‍ പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിക്കും"
+
+msgid "32 days"
+msgstr "32 ദിവസം"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "ഒരു Btrfs റൂട്ട് സബ്‌വോള്യൂമും സ്നാപ്ഷോട്ട് പിന്തുണയും ആവശ്യമാണ്."
+
+msgid "A modified super requires matching stock images."
+msgstr "മാറ്റം വരുത്തിയ super ചേരുന്ന സ്റ്റോക്ക് ഇമേജുകള്‍ ആവശ്യമുണ്ട്."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "മുമ്പുള്ള ഒരു കെര്‍ണല്‍ ലോഗ് കണ്ടെത്തി. വീണ്ടും തുടങ്ങുന്നതിന് മുമ്പ് pstore എക്സ്പോര്‍ട്ട് ചെയ്യുക."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "ഒരു പ്രത്യേക ഉപവോള്യം ഉണ്ടാക്കുന്നു. പ്രവര്‍ത്തിക്കുന്ന സിസ്റ്റവും ബൂട്ട് തിരഞ്ഞെടുപ്പും മാറ്റമില്ലാതെ നിലനില്‍ക്കുന്നു."
+
+msgid "A single eligible USB drive is required."
+msgstr "ഒരൊറ്റ യോഗ്യത USB ഡ്രൈവ് ആവശ്യമുണ്ട്."
+
+msgid "A trusted system keyring is required."
+msgstr "വിശ്വസനീയമായ സിസ്റ്റം കീറിംഗ് ആവശ്യമാണ്."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB ഹോം ഫയല്‍ കൈമാറ്റങ്ങളും രോഗനിര്‍ണ്ണയവും അനുവദിക്കുന്നു. ഒരു പുതിയ കമ്പ്യൂട്ടറിന്റെ കീ പ്രത്യേകം പരിശോധിക്കുക. ബന്ധം വേര്‍പെടുത്തിയാല്‍ സെഷന്‍ അവസാനിക്കുന്നു."
+
+msgid "ADB keys"
+msgstr "ADB കീകള്‍"
 
 msgid "About"
 msgstr "സംബന്ധിച്ചു്"
 
+msgid "Accent"
+msgstr "ആക്സന്റ്"
+
+msgid "Actions"
+msgstr "പ്രവര്‍ത്തനങ്ങള്‍"
+
+msgid "Active slot "
+msgstr "സജീവമായ സ്ലോട്ട് "
+
+msgid "Active slot  "
+msgstr "സജീവമായ സ്ലോട്ട്  "
+
+msgid "Active · Manage"
+msgstr "സജീവം · കൈകാര്യം ചെയ്യുക"
+
 msgid "Add"
 msgstr "ചേര്‍ക്കുക"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "ആദ്യം നിങ്ങളുടെ കീ ചേര്‍ക്കുക. എല്ലാം SSH കണക്ഷനുകള്‍ അടയ്ക്കുകയും രഹസ്യവാക്ക് ലോഗിന്‍ നിര്‍ത്തുകയും ചെയ്യും. SSH കീ ലഭ്യമല്ലെങ്കില്‍ പ്രവര്‍ത്തനരഹിതമാക്കി നിര്‍ത്തുക."
+
+msgid "Adjust capacity"
+msgstr "ശേഷി ക്രമീകരിക്കുക"
+
+msgid "Administrator authentication"
+msgstr "അഡ്മിനിസ്ട്രേറ്ററുടെ ആധികാരികത ഉറപ്പാക്കല്‍"
+
+msgid "Administrator session"
+msgstr "അഡ്മിനിസ്ട്രേറ്ററുടെ സെഷന്‍"
 
 msgid "Advanced"
 msgstr "വിപുലമായ"
 
+msgid "Advanced profile required"
+msgstr "അഡ്വാന്‍സ്ഡ് പ്രൊഫൈല്‍ ആവശ്യമുണ്ട്"
+
+msgid "Advanced roles"
+msgstr "വികസിതമായ പങ്കുകള്‍"
+
+msgid "After · Android + Fedora"
+msgstr "ശേഷം · Android + Fedora"
+
+msgid "Alignment"
+msgstr "ക്രമീകരണം"
+
 msgid "All"
 msgstr "എല്ലാം"
+
+msgid "All partitions"
+msgstr "എല്ലാ പാര്‍ട്ടിഷനുകളും"
+
+msgid "Allocate space to both systems."
+msgstr "രണ്ടു സിസ്റ്റങ്ങള്‍ക്കും സ്ഥലം അനുവദിക്കൂ."
+
+msgid "Allow ADB access?"
+msgstr "അനുവദിക്കുക ADB പ്രവേശനം?"
+
+msgid "Allow once"
+msgstr "ഒരു തവണ അനുവദിയ്ക്കുക"
+
+msgid "Allow serial shell?"
+msgstr "പരമ്പരാഗത ഷെല്‍ അനുവദിക്കണമോ?"
+
+msgid "Allow this computer?"
+msgstr "ഈ കമ്പ്യൂട്ടര്‍ അനുവദിക്കണമോ?"
+
+msgid "Always allow"
+msgstr "എപ്പോഴും അനുവദിയ്ക്കുക"
+
+msgid "Ambient light sensor unavailable."
+msgstr "അന്തരീക്ഷ പ്രകാശ സെന്‍സര്‍ ലഭ്യമല്ല."
+
+msgid "An administrator password is required."
+msgstr "അഡ്മിനിസ്ട്രേറ്ററുടെ അടയാളവാക്കു് ആവശ്യമാണ്."
+
+msgid "Analyze"
+msgstr "വിശകലനം ചെയ്യുക"
+
+msgid "Android and OTA"
+msgstr "Android ഒടിഎയും ഒടിഇയും"
+
+msgid "Android layout"
+msgstr "Android ലേയൌട്ട്"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · കുറഞ്ഞത് 64 GiB"
+
+msgid "Anonymous"
+msgstr "അജ്ഞാതം"
+
+msgid "Any"
+msgstr "ഏതു്"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ഡ്രൈവിലേക്ക് പ്രവേശനമുള്ള ആര്‍ക്കും ഈ പുതിയ ഫയല്‍ വായിക്കാവുന്നതാണ്. ഒരു പാര്‍ട്ടിഷനിലേക്കും എഴുതുകയില്ല."
+
+msgid "Applied until reboot"
+msgstr "പുനരാരംഭിക്കുന്നതുവരെ പ്രാബല്യത്തിലുണ്ടാകും"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "സ്വയം e2fsck പരിഹാരം പ്രയോഗിക്കുക. ആദ്യം ബാക്കപ്പ് ചെയ്യുക. തുടരുകയോ?"
+
+msgid "Approval pending"
+msgstr "അംഗീകാരം കാത്തിരിക്കുന്നു"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ഒരു പുതിയ കമ്പ്യൂട്ടര്‍ അനുവദിക്കുക ADB സ്ക്രീന്‍."
+
+msgid "April"
+msgstr "ഏപ്രിൽ"
+
+msgid "Archive"
+msgstr "ശേഖരം"
+
+msgid "Archive already exists."
+msgstr "ശേഖരം നിലവിലുണ്ടു്."
+
+msgid "Archive and vault"
+msgstr "ശേഖരവും വാളറ്റവും"
+
+msgid "Archive operation"
+msgstr "ശേഖരപ്രവര്‍ത്തനം"
+
+msgid "Archive operation failed. Retry."
+msgstr "ശേഖരം പ്രവര്‍ത്തനം പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Archives"
+msgstr "ശേഖരങ്ങള്‍"
+
+msgid "Assume full ZIP"
+msgstr "പൂര്‍ണ്ണമായും ZIP ആണെന്നു് കരുതുക"
+
+msgid "At least 12 characters"
+msgstr "കുറഞ്ഞത് 12 അക്ഷരങ്ങള്‍"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "കുറഞ്ഞത് 12 അക്ഷരങ്ങള്‍ · വിശ്വസനീയമായ Wi-Fi മാത്രം"
+
+msgid "At least 40 GiB"
+msgstr "കുറഞ്ഞത് 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "കുറഞ്ഞത് 50 GiB · സ്ഥലം മാത്രം"
+
+msgid "At least 64 GiB"
+msgstr "കുറഞ്ഞത് 64 GiB"
+
+msgid "August"
+msgstr "ഓഗസ്റ്റ്"
+
+msgid "Authenticate at startup"
+msgstr "തുടക്കത്തില്‍ ആധികാരികത ഉറപ്പുവരുത്തുക"
+
+msgid "Authenticate for repair"
+msgstr "മെച്ചപ്പെടുത്തുന്നതിനു് ആധികാരികത ഉറപ്പാക്കുക"
+
+msgid "Authentication"
+msgstr "ആധികാരികത ഉറപ്പാക്കല്‍"
+
+msgid "Authentication failed"
+msgstr "ആധികാരികത ഉറപ്പാക്കല്‍ പരാജയപ്പെട്ടു"
+
+msgid "Auto"
+msgstr "സ്വയം"
+
+msgid "Auto-rotate"
+msgstr "സ്വയം കറക്കുക"
+
+msgid "Automatic brightness"
+msgstr "സ്വയം വെളിച്ചം"
+
+msgid "Automatic diagnosis"
+msgstr "സ്വയം രോഗനിര്‍ണ്ണയം"
 
 msgid "Available"
 msgstr "ലഭ്യം"
@@ -23,17 +311,68 @@ msgstr "ലഭ്യം"
 msgid "Back"
 msgstr "പുറകോട്ടു്"
 
+msgid "Back to partitions"
+msgstr "പാര്‍ട്ടിഷനുകളിലേക്കു് തിരിച്ചു്"
+
+msgid "Back to split"
+msgstr "വിഭജിച്ചതിലേയ്ക്കു് തിരിച്ചു്"
+
+msgid "Back up over SSH"
+msgstr "SSH വഴി ബാക്കപ്പ് ചെയ്യുക"
+
 msgid "Backup"
 msgstr "ബാക്കപ്പ്"
+
+msgid "Backup acknowledgment"
+msgstr "ബാക്കപ്പ് അറിയിപ്പു്"
+
+msgid "Backup mismatch"
+msgstr "ബാക്കപ്പ് തെറ്റിദ്ധാരണ"
+
+msgid "Backup passphrase"
+msgstr "ബാക്കപ്പ് അടയാളവാക്കു്"
+
+msgid "Backup tools"
+msgstr "ബാക്കപ്പ് ഉപകരണങ്ങള്‍"
+
+msgid "Backup verified · Review install"
+msgstr "ബാക്കപ്പ് പരിശോധിച്ചിരിക്കുന്നു · ഇന്‍സ്റ്റോള്‍ പരിശോധിക്കുക"
+
+msgid "Backups"
+msgstr "ബാക്കപ്പ്"
+
+msgid "Bad"
+msgstr "മോശം"
+
+msgid "Bad image digest"
+msgstr "തെറ്റായ ഇമേജ് ചെക്ക്സം"
+
+msgid "Bad sparse header"
+msgstr "അസാധുവായ സ്പാര്‍സ് ഇമേജ് ഹെഡര്‍"
 
 msgid "Battery"
 msgstr "ബാറ്ററി"
 
+msgid "Battery and temperature"
+msgstr "ബാറ്ററിയും താപനിലയും"
+
 msgid "Battery health"
 msgstr "ബാറ്ററി ആരോഗ്യം"
 
+msgid "Battery temperature"
+msgstr "ബാറ്ററി താപനില"
+
 msgid "Battery, thermals and storage"
 msgstr "ബാറ്ററി, താപനില, സംഭരണം"
+
+msgid "Before and after"
+msgstr "മുമ്പും ശേഷവും"
+
+msgid "Before · "
+msgstr "മുമ്പ് · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "ശൂന്യമായ USB ഒറ്റയ്ക്ക്. പ്രവര്‍ത്തന രഹിതമാക്കുക. പ്ലാഗ് പുറത്തെടുക്കരുത്."
 
 msgid "Blocked"
 msgstr "തടസ്സപ്പെട്ടതു്"
@@ -44,26 +383,347 @@ msgstr "ബൂട്ട്"
 msgid "Boot and error logs"
 msgstr "ബൂട്ട്, പിശക് രേഖകൾ"
 
+msgid "Boot and slots"
+msgstr "ബൂട്ടും സ്ലോട്ടുകളും"
+
+msgid "Boot chain"
+msgstr "ബൂട്ട് ചാനല്‍"
+
+msgid "Boot events"
+msgstr "ബൂട്ട് സംഭവങ്ങള്‍"
+
+msgid "Boot logs"
+msgstr "ബൂട്ട് ലോഗുകള്‍"
+
+msgid "Boot rescue"
+msgstr "ബൂട്ട് റെസ്ക്യൂ"
+
+msgid "Boot rescue?"
+msgstr "ബോട്ടില്‍ രക്ഷപ്പെടാന്‍?"
+
+msgid "Boot slot A?"
+msgstr "ബൂട്ട് സ്ലോട്ട് എ?"
+
+msgid "Boot slot B?"
+msgstr "ബൂട്ട് സ്ലോട്ട് ബി?"
+
+msgid "Boot slots"
+msgstr "ബൂട്ട് സ്ലോട്ടുകള്‍"
+
+msgid "Boot state · 4 MiB required"
+msgstr "ബൂട്ട് സ്ഥിതി · 4 MiB ആവശ്യമുള്ള"
+
+msgid "Boot system A"
+msgstr "ബൂട്ട് സിസ്റ്റം എ"
+
+msgid "Boot system B"
+msgstr "ബൂട്ട് സിസ്റ്റം ബി"
+
+msgid "Boot timeout"
+msgstr "ബൂട്ട് സമയം തീര്‍ന്നിരിക്കുന്നു"
+
+msgid "Brightness"
+msgstr "വെളിച്ചം"
+
+msgid "Brightness control unavailable."
+msgstr "വെളിച്ചം നിയന്ത്രണം ലഭ്യമല്ല."
+
+msgid "Browse archives"
+msgstr "ശേഖരങ്ങള്‍ തെരയുക"
+
 msgid "Browse files"
 msgstr "ഫയലുകൾ ബ്രൌസുചെയ്യുക"
+
+msgid "Browse members"
+msgstr "അംഗങ്ങളെ തിരയുക"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "ക്ലോണ്‍ ചെയ്യുവാന്‍ Btrfs ·   തെരഞ്ഞെടുക്കുക"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs സ്നാപ്ഷോട്ടുകള്‍"
+
+msgid "Busy or duplicate target"
+msgstr "ലക്ഷ്യസ്ഥാനം തിരക്കിലാണ് അല്ലെങ്കില്‍ ഡ്യൂപ്ലിക്കേറ്റ് ചെയ്തിരിക്കുന്നു"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   വായിക്കാന്‍ മാത്രം"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  റൈറ്റബിള്‍"
+
+msgid "CHROOT options"
+msgstr "CHROOT ഐച്ഛികങ്ങള്‍"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · അഡ്മിനിസ്ട്രേറ്റര്‍ · റൈറ്റബിള്‍"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF വീണ്ടെടുക്കല്‍"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · മെച്ചപ്പെടുത്തല്‍ സിസ്റ്റം"
+
+msgid "CPU auto"
+msgstr "CPU സ്വയം"
+
+msgid "CPU saver"
+msgstr "CPU സേവര്‍"
+
+msgid "Cache"
+msgstr "കാഷ്"
+
+msgid "Calibration required"
+msgstr "ക്രമീകരണം ആവശ്യമാണ്"
 
 msgid "Cancel"
 msgstr "റദ്ദാക്കുക"
 
+msgid "Cannot find or mount Fedora."
+msgstr "കണ്ടുപിടിക്കാനോ മൌണ്ട് ചെയ്യാനോ സാധ്യമല്ല Fedora."
+
+msgid "Cannot inspect files."
+msgstr "ഫയലുകള്‍ പരിശോധിക്കുവാന്‍ സാധ്യമല്ല."
+
+msgid "Cannot open file session."
+msgstr "ഫയല്‍ സെഷന്‍ തുറക്കുവാന്‍ സാധ്യമല്ല."
+
+msgid "Cannot open provisioning input"
+msgstr "പ്രൊവിഷന്‍ ഇന്‍പുട്ട് തുറക്കുവാന്‍ സാധ്യമല്ല"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "ശേഖരം വായിക്കുവാന്‍ സാധ്യമല്ല. ലിങ്കുകള്‍, പ്രത്യേക ഫയലുകള്‍, സുരക്ഷിതമല്ലാത്ത പാഥുകള്‍ എന്നിവ നിരസിക്കുന്നു. 10,000 എന്‍ട്രികളും 8 GiB-ഉം പരിധിയുണ്ട്."
+
+msgid "Cannot read keys"
+msgstr "കീകള്‍ വായിക്കുവാന്‍ സാധ്യമല്ല"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ഈ ശേഖരം ഉപയോഗിക്കുവാന്‍ സാധ്യമല്ല. പ്രസിദ്ധീകരിച്ചയാളുടെ ഒപ്പ് പരിശോധിക്കുക."
+
 msgid "Capacity"
 msgstr "വലിപ്പം"
+
+msgid "Capacity unknown"
+msgstr "ശേഷി അറിയില്ല"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "പിടിച്ചെടുക്കല്‍ പരാജയപ്പെട്ടു. നിങ്ങളുടെ ലോഗിന്‍, ബാറ്ററി എന്നിവ പരിശോധിക്കുക USB കണക്ഷന്‍."
+
+msgid "Change GPT"
+msgstr "മാറ്റുക GPT"
+
+msgid "Changed"
+msgstr "മാറ്റം വരുത്തിയിരിക്കുന്നു"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "മാറ്റങ്ങള്‍ ഡിസ്കിലേക്ക് സൂക്ഷിക്കുന്നു. തെറ്റായ കമാന്‍ഡു് തടയുന്നു Fedora തുടങ്ങുന്നതില്‍ നിന്നും. താഴെ പറയുന്നതു് ടൈപ്പ് ചെയ്യുക exit വിടാന്‍."
+
+msgid "Charging"
+msgstr "ബാറ്ററി ചാര്‍ജ്ജ് ചെയ്യുന്നു"
+
+msgid "Check"
+msgstr "പരിശോധിക്കുക"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "ഉറപ്പാക്കുക Fedora ഉപകരണങ്ങളും അനുവാദങ്ങളും."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "ഉറപ്പാക്കുക USB, ZIP ഫ്രീസൈസ് RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi, നിങ്ങളുടെ SSH കീ എന്നിവ പരിശോധിക്കുക."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH destination, known_hosts, id_ed25519 എന്നിവ പരിശോധിക്കുക."
+
+msgid "Check and repair ext4"
+msgstr "ext4 പരിശോധിക്കുകയും ശരിയാക്കുക"
+
+msgid "Check available memory and session."
+msgstr "ലഭ്യമായ മെമ്മറിയും സെഷനും പരിശോധിക്കുക."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "ബാറ്ററിയുടെ ആരോഗ്യം പരിശോധിക്കുക, ചാര്‍ജ്ജ് ചെയ്യുക (കുറഞ്ഞത് 40%), Fedora സ്പെയിസ് (8 GiB) ആര്‍ക്കൈവ് പരിധികള്‍. വിടുക 2 GiB ലക്ഷ്യസ്ഥാനത്ത് ലഭ്യമല്ല."
+
+msgid "Check battery, packages and storage."
+msgstr "ബാറ്ററി, പാക്കേജുകള്‍, സ്റ്റോറേജ് എന്നിവ പരിശോധിക്കുക."
+
+msgid "Check charge and free space."
+msgstr "ചാര്‍ജ്ജും ഫ്രീ സ്പേസും പരിശോധിക്കുക."
+
+msgid "Check failed. GPT unchanged."
+msgstr "പരിശോധന പരാജയപ്പെട്ടു. GPT മാറ്റം വരുത്തിയിട്ടില്ല."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "പരിശോധന പരാജയപ്പെട്ടു. ശബ്ദവും ബാറ്ററിയും പരിശോധിക്കുക."
+
+msgid "Check kernel"
+msgstr "കെര്‍ണല്‍ പരിശോധിക്കുക"
+
+msgid "Check password length"
+msgstr "അടയാളവാക്കിന്റെ നീളം പരിശോധിക്കുക"
+
+msgid "Check space and battery."
+msgstr "സ്പേസും ബാറ്ററിയും പരിശോധിക്കുക."
+
+msgid "Check system"
+msgstr "സിസ്റ്റം പരിശോധിക്കുക"
+
+msgid "Check system health"
+msgstr "സിസ്റ്റത്തിന്റെ ആരോഗ്യം പരിശോധിക്കുക"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "പരിശോധിക്കൂ USB ചങ്ങല, അടയാളവാക്കു്, സ്പെയിസ്, ലക്ഷ്യത്തിന്റെ പേരു്. നിലവിലുളള ഫയലുകള്‍ ഒരിക്കലും മാറ്റി എഴുതുകയില്ല."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "ഡേറ്റാ കേബിള്‍ പരിശോധിക്കുക USB കമ്പ്യൂട്ടറിലെ പോര്‍ട്ട്. വീണ്ടും കണക്ട് ചെയ്യാന്‍ ശ്രമിക്കുക."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB ഡ്രൈവും പാസ്സ്ഫ്രേസും പരിശോധിക്കുക. പിന്തുണയുള്ള, നിര്‍ജ്ജീവമായ പാര്‍ട്ടിഷനുകള്‍ മാത്രമേ വായിക്കുവാന്‍ സാധിക്കുകയുള്ളൂ. നിലവിലുള്ള ഫയലുകള്‍ സംരക്ഷിക്കപ്പെടുന്നു."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "മുഴുവന്‍ ബാക്കപ്പ്, ഒരേ ലക്ഷ്യസ്ഥാനത്തുള്ള എല്ലാ ലിങ്കുകളും പരിശോധിക്കുക. ആവശ്യമെങ്കില്‍ ഒരു പുതിയ മുഴുവന്‍ ബാക്കപ് ആരംഭിക്കുക."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "പാക്കേജ് ഡേറ്റാബേസ് പരിശോധിക്കുക, പുതുക്കുക Fedora അല്ലെങ്കില്‍ കോര്‍ പാക്കേജുകള്‍ വീണ്ടും ഇന്‍സ്റ്റോള്‍ ചെയ്യുക. ഏറ്റവും പുതിയത് കാണുന്നതിനായി പുതുക്കുക DNF ലോഗോ."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "മുന്‍ ബൂട്ട് ലോഗ് സമയപരിധികള്‍ക്കായി പരിശോധിക്കുക. വിഛേദിക്കുക USB ഡിവൈസുകള്‍ വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Check your input."
+msgstr "നിങ്ങളുടെ ഇന്‍പുട്ട് പരിശോധിക്കുക."
+
+msgid "Check, upgrade or repair"
+msgstr "പരിശോധിക്കുക, പരിഷ്കരിക്കുക അല്ലെങ്കില്‍ ശരിയാക്കുക"
+
+msgid "Checking SSH…"
+msgstr "SSH പരിശോധിക്കുന്നു…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP ഡൈജസ്റ്റ് പരിശോധിക്കുന്നു…"
+
+msgid "Checking signature and contents…"
+msgstr "ഒപ്പും ഉള്ളടക്കവും പരിശോധിക്കുന്നു…"
+
+msgid "Checking system…"
+msgstr "സിസ്റ്റം പരിശോധിക്കുന്നു…"
+
+msgid "Choose a home file to restore"
+msgstr "പുനഃസ്ഥാപിക്കുവാന്‍ ഒരു ഹോം ഫയല്‍ തെരഞ്ഞെടുക്കുക"
+
+msgid "Choose a new name in an existing folder."
+msgstr "നിലവിലുളള ഫോള്‍ഡറില്‍ ഒരു പുതിയ പേരു് തെരഞ്ഞെടുക്കുക."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "ഒരു പാര്‍ട്ടിഷന്‍ തെരഞ്ഞെടുക്കുക ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "ശുദ്ധമായ ഇന്‍സ്റ്റലേഷന്‍ ഉപയോക്താവിന്റെ എല്ലാ ഡാറ്റയും നീക്കം ചെയ്യുന്നു. എഴുതുക super, userdata സജീവവും dtbo ബൂട്ട് ചെയ്യുക. നിങ്ങളുടെ ബാക്കപ്പ് ഫയലുകളും ബാഹ്യമായ വീണ്ടെടുക്കല്‍ പാഥും പരിശോധിക്കുക."
+
+msgid "Clean packages"
+msgstr "പാക്കേജുകള്‍ വൃത്തിയാക്കുക"
+
+msgid "Cleanup"
+msgstr "വൃത്തിയാക്കുക"
+
+msgid "Cleanup plan"
+msgstr "ശുചീകരണ പദ്ധതി"
+
+msgid "Clear"
+msgstr "ശൂന്യമാക്കുക"
 
 msgid "Clear history"
 msgstr "ചരിത്രം മായ്ക്കുക"
 
+msgid "Clear package cache"
+msgstr "പാക്കേജ് കാഷ് വൃത്തിയാക്കുക"
+
+msgid "Clear sideload files"
+msgstr "സൈഡ്ലോഡ് ഫയലുകള്‍ വെടിപ്പാക്കുക"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "ഘടികാരം ലഭ്യമല്ല. സമയം സിന്‍ക് ചെയ്യുക Fedora."
+
 msgid "Close"
 msgstr "അടയ്ക്കുക"
+
+msgid "Close connections first"
+msgstr "കണക്ഷനുകള്‍ ആദ്യം അടയ്ക്കുക"
+
+msgid "Close terminal"
+msgstr "ടെര്‍മിനല്‍ അടയ്ക്കുക"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "ട്രാന്‍സ്ഫറുകള്‍ അടച്ചു് ഒരു ലോക്കല്‍ അഡ്മിനിസ്ട്രേറ്റര്‍ സെഷന്‍ ഉപയോഗിക്കുക."
+
+msgid "Close transfers first."
+msgstr "ആദ്യം ട്രാന്‍സ്ഫറുകള്‍ അടയ്ക്കുക."
+
+msgid "Cold"
+msgstr "തണുപ്പ്weather condition"
 
 msgid "Columns"
 msgstr "കളങ്ങള്‍"
 
+msgid "Compare"
+msgstr "താരതമ്യം ചെയ്യുക"
+
+msgid "Compare home files in two archives"
+msgstr "രണ്ട് ശേഖരങ്ങളില്‍ ഹോം ഫയലുകള്‍ താരതമ്യം ചെയ്യുക"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB കീയെ താരതമ്യം ചെയ്യുക · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "പിസി വിരലടയാളം താരതമ്യം ചെയ്യുക"
+
+msgid "Completed"
+msgstr "പൂര്‍ത്തിയായിരിക്കുന്നു"
+
+msgid "Confirm"
+msgstr "ഉറപ്പാക്കുക"
+
+msgid "Confirm action"
+msgstr "പ്രവര്‍ത്തനം ഉറപ്പാക്കുക"
+
+msgid "Confirm on device"
+msgstr "ഉപകരണത്തില്‍ ഉറപ്പു വരുത്തുക"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "ടച്ച് സ്ക്രീനില്‍ ഉറപ്പ് വരുത്തുക."
+
+msgid "Confirm operation"
+msgstr "പ്രവര്‍ത്തനം ഉറപ്പിക്കുക"
+
+msgid "Confirmation mismatch"
+msgstr "ഉറപ്പു് വരുത്തല്‍ തെറ്റിദ്ധാരണ"
+
+msgid "Confirmed"
+msgstr "ഉറപ്പിച്ചു"
+
 msgid "Connect"
 msgstr "ബന്ധപ്പെടുക"
+
+msgid "Connect a USB data cable"
+msgstr "കണക്ട് ചെയ്യുക USB ഡേറ്റാ കണക്ഷന്‍"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "കണക്ട് ചെയ്യുക USB ഡേറ്റാ കണക്ഷന്‍ MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "കണക്ട് ചെയ്യുക USB ഒരു പിസിയിലേയ്ക്കു് ഡേറ്റാ കണക്ഷന്‍."
+
+msgid "Connect from PC"
+msgstr "പിസിയില്‍ നിന്നും കണക്ട് ചെയ്യുക"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "ഒഴിഞ്ഞ സ്ഥലമുള്ള ഒരു ext4 USB ഡ്രൈവ് കണക്ട് ചെയ്യുക. ഇത് പാര്‍ട്ടിഷന്‍ ടേബിള്‍ മാത്രം മാറ്റുന്നു. ഫയലുകള്‍ നീക്കില്ല, ഓ.എസ് ഇന്‍സ്റ്റോള്‍ ചെയ്യില്ല. ഡാറ്റ നഷ്ടപ്പെടാം."
+
+msgid "Connect to Wi-Fi first."
+msgstr "ആദ്യം Wi-Fi ലേക്ക് കണക്ട് ചെയ്യുക."
+
+msgid "Connect with password"
+msgstr "അടയാളവാക്കു് ഉപയോഗിച്ചു് കണക്ട് ചെയ്യുക"
 
 msgid "Connected"
 msgstr "ബന്ധിപ്പിച്ചു"
@@ -74,32 +734,185 @@ msgstr "ബന്ധപ്പെടുന്നു"
 msgid "Connecting…"
 msgstr "ബന്ധപ്പെടുന്നു…"
 
+msgid "Connection details"
+msgstr "കണക്ഷന്‍ വിവരങ്ങള്‍"
+
+msgid "Connection failed"
+msgstr "കണക്ഷന്‍ പരാജയപ്പെട്ടു"
+
+msgid "Connection failed. Check the password."
+msgstr "ബന്ധം പരാജയപ്പെട്ടു. അടയാളവാക്കു് പരിശോധിക്കുക."
+
 msgid "Connections"
 msgstr "കണക്ഷനുകൾ"
 
 msgid "Continue"
 msgstr "തുടരുക"
 
+msgid "Continue to Fedora"
+msgstr "തുടരുക Fedora"
+
+msgid "Cool"
+msgstr "ചൂടുള്ള"
+
+msgid "Copied and verified"
+msgstr "പകര്‍ത്തുകയും ഉറപ്പാക്കുകയും ചെയ്തിരിക്കുന്നു"
+
 msgid "Copy"
 msgstr "പകര്‍ത്തുക"
+
+msgid "Copy and verify"
+msgstr "പകര്‍ത്തുകയും ഉറപ്പാക്കുകയും ചെയ്യുക"
+
+msgid "Copy files to USB"
+msgstr "ഫയലുകള്‍ പകര്‍ത്തേണ്ടതു് USB"
+
+msgid "Copy first when moving across disks."
+msgstr "ഡിസ്കുകള്‍ക്കിടയില്‍ നീങ്ങുമ്പോള്‍ ആദ്യം പകര്‍ത്തുക."
 
 msgid "Copy here"
 msgstr "ഇവിടേക്ക് പകർത്തുക"
 
+msgid "Copy queue"
+msgstr "ക്യൂവിനെ പകര്‍ത്തുക"
+
+msgid "Copy to"
+msgstr "ഇതിലേക്ക് പകര്‍ത്തുക"
+
 msgid "Copying"
 msgstr "പകര്‍ത്തുന്നു"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "പ്രയോഗിക്കുവാന്‍ സാധ്യമായില്ല CPU NGC കാറ്റലോഗ് ലോഡ് ചെയ്തുകൊണ്ടിരിക്കുന്നു:."
+
+msgid "Could not save. Remove a key."
+msgstr "സൂക്ഷിക്കുവാന്‍ സാധ്യമായില്ല. ഒരു കീ നീക്കം ചെയ്യുക."
+
+msgid "Create"
+msgstr "ഉണ്ടാക്കുക"
+
+msgid "Create ZIP"
+msgstr "ZIP ഉണ്ടാക്കുക"
+
+msgid "Create a snapshot or writable copy"
+msgstr "ഒരു സ്നാപ്ഷോട്ടോ റൈറ്റബിള്‍ പകര്‍പ്പോ ഉണ്ടാക്കുക"
 
 msgid "Create folder"
 msgstr "ഫോൾഡർ സൃഷ്ടിക്കുക"
 
+msgid "Create…"
+msgstr "ഉണ്ടാക്കുക…"
+
+msgid "Critical"
+msgstr "ഗുരുതരം"
+
+msgid "Current administrator session"
+msgstr "നിലവിലുള്ള അഡ്മിനിസ്ട്രേറ്റര്‍ സെഷന്‍"
+
+msgid "Current boot"
+msgstr "നിലവിലുള്ള ബൂട്ട്"
+
+msgid "Current layout"
+msgstr "നിലവിലുള്ള വിന്യാസരീതി"
+
+msgid "Current layout and new plan"
+msgstr "നിലവിലുള്ള വിന്യാസവും പുതിയ പദ്ധതിയും"
+
+msgid "Custom names and order"
+msgstr "ഇഷ്ടപ്പെട്ട പേരുകളും ക്രമവും"
+
 msgid "Cut"
 msgstr "മുറിയ്ക്കുക"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE തുടങ്ങുവാന്‍ സാധ്യമല്ല"
+
+msgid "DNF cache"
+msgstr "DNF കാഷ്"
+
+msgid "DNF check"
+msgstr "DNF പരിശോധിക്കുക"
+
+msgid "DNF completed."
+msgstr "DNF പൂർത്തിയായി."
+
+msgid "DNF job running…"
+msgstr "DNF ജോലി നടക്കുന്നു…"
+
+msgid "DNF packages"
+msgstr "DNF പാക്കേജുകള്‍"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash, coreutils, RPM, dnf5 എന്നിവ വീണ്ടും ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്നു. ജോലി പൂര്‍ത്തിയാകുന്നതുവരെ പവര്‍ ഓണ്‍ ആയിരിക്കുക."
+
+msgid "DNF reported an error."
+msgstr "DNF ഒരു പിശക് റിപ്പോര്‍ട്ട് ചെയ്തിരിക്കുന്നു."
+
+msgid "DNF update"
+msgstr "DNF പുതുക്കുക"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF പുതുക്കലുകള്‍ Fedora ഉപയോക്താവിന്റെ സ്ഥലം. കെര്‍ണല്‍, റികവറി, ബൂട്ട് പാക്കേജുകള്‍ ഒഴിവാക്കിയിരിക്കുന്നു. ജോലി പൂര്‍ത്തിയാകുന്നതുവരെ വൈദ്യുതി നിലനിര്‍ത്തുക."
+
+msgid "Dark"
+msgstr "ഇരുണ്ട"
+
+msgid "Data allocation"
+msgstr "ഡേറ്റാ വിതരണം"
+
+msgid "Data loss consent"
+msgstr "ഡേറ്റാ നഷ്ടം സമ്മതിക്കുക"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ഡേറ്റാ നഷ്ടപ്പെട്ടേക്കാം. ഉറപ്പാക്കാന്‍ കൃത്യമായി ടൈപ്പ് ചെയ്യുക."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "തിരഞ്ഞെടുത്ത പാര്‍ട്ടിഷനില്‍ ഡേറ്റാ നഷ്ടപ്പെടാം. നിങ്ങളുടെ ബാക്കപ്പും പാര്‍ടിഷന്റെ നമ്പറും പരിശോധിക്കുക. എഴുത്തു് റദ്ദാക്കുവാന്‍ സാധ്യമല്ല."
+
+msgid "Data partitions"
+msgstr "ഡേറ്റാ പാര്‍ട്ടിഷനുകള്‍Name"
+
+msgid "Data · "
+msgstr "തീയതി · "
+
+msgid "Date ↓"
+msgstr "തീയതി ↓"
+
+msgid "Dead"
+msgstr "മരിച്ചു"
+
+msgid "December"
+msgstr "ഡിസംബർ"
+
+msgid "Decrypt"
+msgstr "രഹസ്യഭാഷ തിരിച്ചറിയുക"
+
+msgid "Decrypt file"
+msgstr "ഫയല്‍ ഡിക്രിപ്റ്റ് ചെയ്യുക"
 
 msgid "Delete"
 msgstr "നീക്കം ചെയ്യുക"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "അക്കൌണ്ടുകള്‍, വ്യക്തിഗത ഡേറ്റാ, ചേര്‍ത്ത പ്രയോഗങ്ങള്‍ എന്നിവ നീക്കം ചെയ്യണമോ?"
+
+msgid "Delete files"
+msgstr "ഫയലുകള്‍ വെട്ടിമാറ്റുക"
+
+msgid "Delete staged files?"
+msgstr "സ്റ്റേജ് ചെയ്ത ഫയലുകള്‍ വെട്ടിമാറ്റണമോ?"
+
+msgid "Delete…"
+msgstr "നീക്കം ചെയ്യുക…"
+
 msgid "Deny"
 msgstr "നിഷേധിക്കുക"
+
+msgid "Dependencies"
+msgstr "ആശ്രിതങ്ങള്‍"
+
+msgid "Dependencies and core files"
+msgstr "ഡിപെന്‍ഡന്‍സികളും കോര്‍ ഫയലുകളും"
 
 msgid "Desktop"
 msgstr "പണിയിടം"
@@ -107,20 +920,80 @@ msgstr "പണിയിടം"
 msgid "Details"
 msgstr "വിശദാംശങ്ങള്‍"
 
+msgid "Detected"
+msgstr "കണ്ടുപിടിച്ചിരിക്കുന്നു"
+
 msgid "Device"
 msgstr "ഡിവൈസ്"
+
+msgid "Device mode"
+msgstr "ഉപകരണ ദശ"
+
+msgid "Device status"
+msgstr "ഉപകരണത്തിന്റെ അവസ്ഥ"
+
+msgid "Device, versions and installation"
+msgstr "ഉപകരണം, പതിപ്പുകള്‍, ഇന്‍സ്റ്റോള്‍ ചെയ്യുക"
 
 msgid "Devices"
 msgstr "ഉപകരണങ്ങൾ"
 
+msgid "Diagnose"
+msgstr "രോഗനിര്‍ണ്ണയം"
+
 msgid "Diagnostics"
 msgstr "രോഗനിർണയം"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "രോഗനിര്‍ണയവും RPM ഇന്റഗ്രിറ്റി"
 
 msgid "Disabled"
 msgstr "പ്രവര്‍ത്തന രഹിതം"
 
+msgid "Discard RAM copy"
+msgstr "ഉപേക്ഷിക്കുക RAM പകര്‍ത്തുക"
+
+msgid "Discharging"
+msgstr "ഡിസ്ചാര്‍ജ് ചെയ്യുന്നു"
+
 msgid "Disconnect"
 msgstr "വിഛേദിക്കുക"
+
+msgid "Disconnected"
+msgstr "ബന്ധം വേര്‍പെടുത്തിയിരിക്കുന്നു"
+
+msgid "Disk"
+msgstr "ഡിസ്ക്"
+
+msgid "Disk & network"
+msgstr "ഡിസ്ക് & ശൃംഖല"
+
+msgid "Disk check"
+msgstr "ഡിസ്ക് പരിശോധന"
+
+msgid "Disk passphrase"
+msgstr "ഡിസ്ക് അടയാളവാക്കു്"
+
+msgid "Disk report"
+msgstr "ഡിസ്ക് റിപ്പോര്‍ട്ട്"
+
+msgid "Disk response unavailable"
+msgstr "ഡിസ്ക് മറുപടി ലഭ്യമല്ല"
+
+msgid "Disk usage"
+msgstr "ഡിസ്ക് ഉപയോഗം"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "ഡിസ്ക് ഡ്രൈവ് · UFS + USB   /   ശൃംഖല · ലൂപ്പ്ബാക്ക് ഒഴിവാക്കുക"
+
+msgid "Display"
+msgstr "പ്രദര്‍ശനം"
+
+msgid "Display and CPU"
+msgstr "പ്രദര്‍ശിപ്പിയ്ക്കുക CPU"
+
+msgid "Display and appearance"
+msgstr "പ്രദര്‍ശനവും രൂപവുംName"
 
 msgid "Display, security and input"
 msgstr "സ്ക്രീൻ, സുരക്ഷ, ഇൻപുട്ട്"
@@ -128,41 +1001,428 @@ msgstr "സ്ക്രീൻ, സുരക്ഷ, ഇൻപുട്ട്"
 msgid "Done"
 msgstr "പൂർത്തിയായി"
 
+msgid "Download"
+msgstr "ഡൌണ്‍ലോഡ് ചെയ്യുക"
+
+msgid "Download system archive"
+msgstr "സിസ്റ്റം ശേഖരം ഡൌണ്‍ലോഡ് ചെയ്യുക"
+
 msgid "Downloading"
 msgstr "ഡൌണ്‍ലോട് ചെയ്യുന്നു"
+
+msgid "Downloading system…"
+msgstr "ഡൌണ്‍ലോഡ് ചെയ്യുന്നു…"
+
+msgid "Downloads and ADB sideload"
+msgstr "ഡൌണ്‍ലോഡുകളും ADB സൈഡ്ലോഡ്"
+
+msgid "Dual"
+msgstr "ഡ്യൂവല്‍"
+
+msgid "Duplicate files"
+msgstr "ഫയലുകളുടെ നടത്തിപ്പു്"
+
+msgid "Each account has its own trusted computers."
+msgstr "ഓരോ കമ്പ്യൂട്ടറിലും ഓരോ തരത്തിലുള്ള കമ്പൈലറുകൾ ഉണ്ട്."
+
+msgid "Each system copy matches its boot slot."
+msgstr "ഓരോ സിസ്റ്റത്തിന്റെയും കോപ്പിയും അതിന്‍റെ ബൂട്ട് സ്ലോട്ടുമായി പൊരുത്തപ്പെടുന്നു."
 
 msgid "Edit"
 msgstr "തിരുത്തുക"
 
+msgid "Empty folder"
+msgstr "ഫോള്‍ഡര്‍ കാലിയാക്കുക"
+
+msgid "Enable 5 min"
+msgstr "പ്രാവര്‍ത്തികമാക്കുക 5 min"
+
 msgid "Enabled"
 msgstr "പ്രവര്‍ത്തന സജ്ജം"
+
+msgid "Encrypt"
+msgstr "രഹസ്യഭാഷ"
+
+msgid "Encrypt and back up"
+msgstr "രഹസ്യഭാഷയില്‍ സൂക്ഷിയ്ക്കുക"
+
+msgid "Encrypt file"
+msgstr "ഫയല്‍ രഹസ്യഭാഷയിലാക്കുക"
+
+msgid "Encrypted USB backup"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്ത USB ബാക്കപ്പ്"
+
+msgid "Encrypted partition backups"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്ത പാര്‍ട്ടിഷന്‍ ബാക്കപ്പ്"
+
+msgid "Encrypted remote backup"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്ത റിമോട്ട് ബാക്കപ്പ്"
+
+msgid "Encryption"
+msgstr "രഹസ്യഭാഷ"
+
+msgid "Enter"
+msgstr "എന്‍ട്രി"
+
+msgid "Enter the backup passphrase."
+msgstr "ബാക്കപ്പ് അടയാളവാക്കു് നല്‍കുക."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "യഥാര്‍ത്ഥം നല്‍കുക userdata ഫയലിന്റെ പേരു്:."
+
+msgid "Erase"
+msgstr "നീക്കം ചെയ്യുക"
+
+msgid "Erase all data and install"
+msgstr "എല്ലാ ഡേറ്റായും വെട്ടി മാറ്റുകയും ഇന്‍സ്റ്റോള്‍ ചെയ്യുകയും ചെയ്യുക"
+
+msgid "Erase and install"
+msgstr "നീക്കം ചെയ്ത് ഇന്‍സ്റ്റോള്‍ ചെയ്യുക"
+
+msgid "Error "
+msgstr "പിശകു് "
+
+msgid "Error help"
+msgstr "പിശക് സഹായം"
+
+msgid "Errors"
+msgstr "പിശകുകള്‍"
+
+msgid "Errors corrected."
+msgstr "പിശകുകള്‍ തിരുത്തി."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "പിശകുകള്‍ കണ്ടെത്തിയിരിക്കുന്നു. സ്വയം പരിഹരിക്കുന്നതിനു് മുമ്പു് ബാക്കപ്പ് ചെയ്യുക."
+
+msgid "Estimate"
+msgstr "കണക്കുകൂട്ടല്‍"
+
+msgid "Estimate includes excluded files."
+msgstr "വിലയിരുത്തലില്‍ ഒഴിവാക്കപ്പെട്ട ഫയലുകള്‍ ഉള്‍പ്പെടുന്നു."
+
+msgid "Estimate unavailable"
+msgstr "കണക്കുകൂട്ടല്‍ ലഭ്യമല്ല"
+
+msgid "Estimated full in · "
+msgstr "പൂര്‍ണ്ണമായും പൂര്‍ത്തിയായിരിക്കുന്നു · "
+
+msgid "Estimated wear · A"
+msgstr "കണക്കുകൂട്ടിയ ഉപയോഗം · A"
+
+msgid "Estimated wear · B"
+msgstr "കണക്കുകൂട്ടുന്ന ഉപയോഗം · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "ബൂട്ട്, ഫാര്‍മ്വേര്‍ഡ്, അറിയാവുന്ന കീകള്‍, കാഷ് എന്നിവ ഒഴിവാക്കുക."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "എക്സ്റ്റെന്‍ഷനുകള്‍ ഒഴിവാക്കുക · 0 – 100%"
+
+msgid "Execute"
+msgstr "പ്രവര്‍ത്തിപ്പിയ്ക്കുക"
+
+msgid "Existing dual boot"
+msgstr "നിലവിലുള്ള ഡ്യൂവല്‍ ബൂട്ട്"
+
+msgid "Existing files are preserved."
+msgstr "നിലവിലുള്ള ഫയലുകള്‍ സൂക്ഷിക്കുന്നു."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "നിലവിലുള്ള പാര്‍ട്ടിഷനുകള്‍ രണ്ടു തവണ കണക്കാക്കാന്‍ സാധ്യമല്ല."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora manifest.json, SHA256SUMS, boot.img, linux.img അല്ലെങ്കില്‍ userdata.img പ്രതീക്ഷിച്ചിരുന്നു."
+
+msgid "Expired"
+msgstr "കാലാവധി കഴിഞ്ഞു"
+
+msgid "Export"
+msgstr "എക്സ്പോര്‍ട്ട്"
+
+msgid "Export as a file on USB"
+msgstr "ഫയലായി കയറ്റിവിടുക USB"
+
+msgid "Export image"
+msgstr "ചിത്രം പുറത്തെടുക്കുക"
+
+msgid "Export to USB"
+msgstr "USB-യിലേക്ക് കയറ്റുമതി ചെയ്യുക"
+
+msgid "Export unencrypted image to USB"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്യാത്ത ചിത്രം എവിടേക്കു് കയറ്റുക USB"
+
+msgid "External volume"
+msgstr "എക്സ്റ്റേണല്‍ വോള്യം"
+
+msgid "Extract"
+msgstr "തുറന്നിടുക"
+
+msgid "Extract to folder"
+msgstr "ഫോള്‍ഡറിലേക്ക് തുറന്നിടുക"
+
+msgid "Extraction folder"
+msgstr "തുറന്ന ഫോള്‍ഡര്‍"
+
+msgid "Extras"
+msgstr "കൂടുതല്‍"
+
+msgid "Failed service start"
+msgstr "സേവനം ആരംഭിക്കുന്നതില്‍ പരാജയം"
+
+msgid "Failed services"
+msgstr "പരാജയപ്പെട്ട സേവനങ്ങള്‍"
+
+msgid "Failed. Check your entries."
+msgstr "പരാജയപ്പെട്ടു. നിങ്ങളുടെ എന്‍ട്രികള്‍ പരിശോധിക്കുക."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot ജോഡി തയ്യാറാക്കിയിരിക്കുന്നു"
+
+msgid "February"
+msgstr "ഫെബ്രുവരി"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   റൈറ്റബിള്‍ CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora ഫയലുകളും ഈ അക്കൌണ്ടിന്റെ ഹോം പേജും. ബൂട്ട്, ഫാര്‍മ്വെയര്‍, അറിയാവുന്ന കീകള്‍, കാഷ് എന്നിവ ഒഴിവാക്കുക. സ്വകാര്യ ഫയലുകളില്‍ സങ്കീര്‍ണ്ണമായ ഡാറ്റയുണ്ടാകാം."
+
+msgid "Fedora in "
+msgstr "Fedora ഇന്‍പുട്ട് "
+
+msgid "Fedora only"
+msgstr "Fedora ഒറ്റയ്ക്ക്"
+
+msgid "Fedora packages"
+msgstr "Fedora പാക്കേജുകള്‍"
+
+msgid "Fedora repair center"
+msgstr "Fedora മെച്ചപ്പെടുത്തല്‍ കേന്ദ്രം"
+
+msgid "Fedora root"
+msgstr "ഫെഡോറ റൂട്ട്"
+
+msgid "Fedora root verified"
+msgstr "Fedora root പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "Fedora share"
+msgstr "Fedora പങ്കിടുക"
+
+msgid "Fedora share (%)"
+msgstr "Fedora സ്റ്റോറേജ് പങ്കാളിത്തം (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora എക്സ്ട്രായ്ക്കു് ശേഷം ബാക്കിയുള്ള എല്ലാ സ്ഥലവും ഉപയോഗിക്കുന്നു."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · കുറഞ്ഞത് 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · വായിക്കുകയും എഴുതുകയും ചെയ്യുക"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, ഡിസ്ക്, ടെർമിനൽ"
 
+msgid "Fetching GitHub releases…"
+msgstr "ലഭ്യമാക്കുന്നു GitHub റിലീസുകള്‍…"
+
+msgid "Fetching releases…"
+msgstr "റിലീസുകള്‍ ലഭ്യമാക്കുന്നു…"
+
+msgid "File changed. Select it again."
+msgstr "ഫയല്‍ മാറിയിരിക്കുന്നു. വീണ്ടും തെരഞ്ഞെടുക്കുക."
+
+msgid "File copy"
+msgstr "ഫയല്‍ പകര്‍ത്തുക"
+
+msgid "File could not be saved"
+msgstr "ഫയല്‍ സൂക്ഷിക്കുവാന്‍ സാധ്യമായില്ല"
+
+msgid "File details"
+msgstr "ഫയലിന്റെ വിശദാംശങ്ങള്‍"
+
+msgid "File integrity"
+msgstr "ഫയലുകളുടെ നടത്തിപ്പു്"
+
+msgid "File name"
+msgstr "ഫയലിന്റെ പേരു്"
+
+msgid "File operation in progress."
+msgstr "ഫയല്‍ പ്രവര്‍ത്തനം പുരോഗമിക്കുന്നു."
+
+msgid "File restored"
+msgstr "ഫയല്‍ വീണ്ടെടുത്തു"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ഫയല്‍ സേവനം നിര്‍ത്തിയിരിക്കുന്നു. ശൃംഖലാ ബന്ധം ഇപ്പോഴും സജീവമാണ്."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ഫയല്‍ പങ്കിടുന്നതിനും ടെര്‍മിനലുകള്‍ക്കും അഡ്മിനിസ്ട്രേറ്ററുടെ അടയാളവാക്കു് ആവശ്യമാണ്."
+
 msgid "File system"
 msgstr "ഫയല്‍ സിസ്റ്റം"
+
+msgid "File systems"
+msgstr "ഫയല്‍ സിസ്റ്റം"
+
+msgid "File transfer · Back to SSH"
+msgstr "ഫയല്‍ കൈമാറ്റം · SSH- ലേക്കു് തിരിച്ചു്"
 
 msgid "Files"
 msgstr "ഫയലുകൾ"
 
+msgid "Files and shell"
+msgstr "ഫയലുകളും ഷെല്‍"
+
+msgid "Files extracted"
+msgstr "ഫയലുകള്‍ തുറന്നിരിക്കുന്നു"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ഫയലുകള്‍ ഒരു പുതിയ ഫോള്‍ഡറിലേക്ക് പോകും Uke-… നിങ്ങളുടെ ഹോം ഫോള്‍ഡറില്‍. നിലവിലുള്ള ഫയലുകള്‍ സൂക്ഷിക്കുന്നു."
+
 msgid "Filesystem"
 msgstr "ഫയല്‍ സിസ്റ്റം"
+
+msgid "Filesystem check"
+msgstr "ഫയല്‍ സിസ്റ്റം പരിശോധന"
+
+msgid "Filesystem clean."
+msgstr "ഫയല്‍ സിസ്റ്റം ശുദ്ധമാണ്."
 
 msgid "Filters"
 msgstr "അരിപ്പകൾ"
 
+msgid "First install"
+msgstr "ആദ്യം ഇന്‍സ്റ്റോള്‍ ചെയ്യുക"
+
+msgid "First only"
+msgstr "ആദ്യത്തേത് മാത്രം"
+
+msgid "Flashlight"
+msgstr "ഫ്ലാഷ് ലൈറ്റ്Name"
+
+msgid "Flashlight unavailable."
+msgstr "ഫ്ലാഷ് ലൈറ്റ് ലഭ്യമല്ല."
+
+msgid "Flashlight · 60 s"
+msgstr "ഫ്ലാഷ് ലൈറ്റ്Name · 60 s"
+
+msgid "Folder"
+msgstr "അറകള്‍"
+
 msgid "Folders and permissions"
 msgstr "ഫോൾഡറുകളും അനുമതികളും"
+
+msgid "For USB, enter Backup from Home."
+msgstr "തിരഞ്ഞെടുക്കുക USBഹോം പേജില്‍ നിന്നും ബാക്കപ്പ്."
+
+msgid "Forget"
+msgstr "മറന്നേക്ക്."
+
+msgid "Forget saved network?"
+msgstr "സൂക്ഷിച്ച ശൃംഖല മറക്കണമോ?"
+
+msgid "Forget this computer"
+msgstr "ഈ കമ്പ്യൂട്ടര്‍ മറക്കുക"
+
+msgid "Format status unavailable"
+msgstr "ഫോര്‍മാറ്റിന്റെ അവസ്ഥ ലഭ്യമല്ല"
+
+msgid "Format unverified"
+msgstr "ഫോര്‍മാറ്റ് പരിശോധിച്ചിട്ടില്ല"
+
+msgid "Formatting ext4"
+msgstr "ext4 ഫോര്‍മാറ്റ് ചെയ്യുന്നു"
+
+msgid "Free space and cache"
+msgstr "ഉപയോഗത്തിലില്ലാത്ത സ്ഥലവും കാഷ്"
+
+msgid "Friday"
+msgstr "വെള്ളി"
+
+msgid "Full"
+msgstr "ചാർജ് പൂർത്തിയായി"
+
+msgid "Full + reserve"
+msgstr "പൂര്‍ണ്ണമായും + റിസര്‍വ്"
+
+msgid "Full backup"
+msgstr "മുഴുവന്‍ ബാക്കപ്പ്"
+
+msgid "Full file backup"
+msgstr "ഫയലിന്റെ മുഴുവന്‍ ബാക്കപ്പ്"
+
+msgid "Full or incremental"
+msgstr "മുഴുവന്‍ അല്ലെങ്കില്‍ വര്‍ദ്ധനവ്"
+
+msgid "Full stall"
+msgstr "പൂർണ്ണ തടസ്സം"
+
+msgid "GPT and rollback"
+msgstr "GPT റോള്‍ബാക്ക്"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT മാറ്റം · ഡേറ്റാ നഷ്ടപ്പെടാനുള്ള സാധ്യത"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT മാറ്റങ്ങള്‍ ഡേറ്റാ നീക്കം ചെയ്യും. ഫയല്‍ സിസ്റ്റങ്ങള്‍ നീക്കം ചെയ്യുന്നില്ല."
+
+msgid "GPT digest failed"
+msgstr "GPT ഡൈജസ്റ്റ് പരാജയപ്പെട്ടു"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ഫയലുകള്‍ വീണ്ടെടുക്കുന്നില്ല. ഒരു വ്യക്തിഗത പിന്തുണ ആവശ്യമാണ്."
+
+msgid "GPT header checksum differs"
+msgstr "GPT ഹെഡര്‍ checksum വ്യത്യസ്തമാണ്"
+
+msgid "GPT map and USB edits"
+msgstr "GPT മാപ്പും USB ചിട്ടപ്പെടുത്തലുകളും"
+
+msgid "GPT name"
+msgstr "GPT പേരു്"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT ഉറവിടം വായിക്കുന്നത് പൂര്‍ത്തിയായിട്ടില്ല"
+
+msgid "GPT tools"
+msgstr "GPT ഉപകരണങ്ങള്‍"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT പരിശോധിച്ചിരിക്കുന്നു. ബൂട്ട് ചെയ്യുന്നതിന് മുമ്പ് സിസ്റ്റം ഇമേജുകള്‍ ഇന്‍സ്റ്റോള്‍ ചെയ്യുക."
+
+msgid "Gateway"
+msgstr "ഗേറ്റ്‌വേ"
+
+msgid "Generations"
+msgstr "തലമുറ"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub പ്രവേശനം അല്ലെങ്കില്‍ ഉറപ്പു് വരുത്തല്‍ പരാജയപ്പെട്ടു."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, പ്രാദേശികം ZIP പിന്നെ USB"
 
 msgid "Go back"
 msgstr "പുറകോട്ട്"
 
+msgid "Go to path · home / usb"
+msgstr "പാഥിലേക്ക് പോകുക · ഹോം / യുഎസ്ബി"
+
 msgid "Good"
 msgstr "നല്ല"
 
+msgid "Graphics"
+msgstr "ഗ്രാഫിക്സ്"
+
+msgid "Grid"
+msgstr "ഗ്രിഡ്"
+
 msgid "Group"
 msgstr "കൂട്ടം"
+
+msgid "Grow…"
+msgstr "വളരുക…"
 
 msgid "Help"
 msgstr "സഹായം"
@@ -170,59 +1430,599 @@ msgstr "സഹായം"
 msgid "Hidden"
 msgstr "മറച്ചിരിക്കുന്നു"
 
+msgid "Hidden SSID"
+msgstr "അദൃശ്യമായ SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "അദൃശ്യമായ Wi-Fi"
+
+msgid "Hide"
+msgstr "അദൃശ്യമാക്കുക"
+
+msgid "Hide hidden files"
+msgstr "അദൃശ്യമായ ഫയലുകള്‍ മറയ്ക്കുക"
+
+msgid "Hide keyboard"
+msgstr "കീബോര്‍ഡ് അദൃശ്യമാക്കുക"
+
 msgid "History"
 msgstr "ചരിത്രം"
 
 msgid "Home"
 msgstr "പൂമുഖം"
 
+msgid "Home files"
+msgstr "ഹോം ഫയലുകള്‍"
+
+msgid "Home files differing between the selected archives"
+msgstr "തെരഞ്ഞെടുത്ത ശേഖരങ്ങള്‍ തമ്മിലുള്ള ഹോം ഫയലുകള്‍ വ്യത്യസ്തമാണ്"
+
 msgid "Home folder"
 msgstr "ഹോം അറ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "ഹോം അറ · ഒറ്റ ഫയല്‍ · 1 GiB ഏറ്റവും കൂടിയ"
+
+msgid "Hot"
+msgstr "ചൂടുള്ള"
+
+msgid "I understand. Continue"
+msgstr "എനിക്കറിയാം. തുടരൂ."
+
+msgid "I verified my backup and recovery path"
+msgstr "എന്റെ ബാക്കപ്പ്, റീസ്റ്റോള്‍ പാഥ് ഞാന്‍ പരിശോധിച്ചു"
+
+msgid "I/O error"
+msgstr "ഐ/ഒ പിശക്"
+
+msgid "Identifiers hidden."
+msgstr "ഐഡന്റിറ്റികള്‍ മറച്ചിരിക്കുന്നു."
+
+msgid "Idle"
+msgstr "നിര്‍ജ്ജീവം"
+
+msgid "Image"
+msgstr "ഡിസ്ക് ഇമേജ്"
+
+msgid "Image exported to USB"
+msgstr "ചിത്രം എക്സ്പോര്‍ട്ട് ചെയ്ത സ്ഥലം USB"
+
+msgid "Image overflow"
+msgstr "ഇമേജിന്റെ ശേഷി അതിക്രമിച്ചിരിക്കുന്നു"
+
+msgid "Image verified"
+msgstr "ചിത്രം പരിശോധിച്ചു"
+
+msgid "Image · Read only"
+msgstr "ചിത്രം · വായിക്കാന്‍ മാത്രം"
+
+msgid "Incremental"
+msgstr "ഇന്‍ക്രെഡിബിള്‍ ബാക്കപ്പ്"
+
+msgid "Incremental backup"
+msgstr "ഇന്‍ക്രെഡിബിള്‍ ബാക്കപ്പ്"
 
 msgid "Information"
 msgstr "വിവരം"
 
+msgid "Initramfs"
+msgstr "ഇനിട്രാംഫ്സ്"
+
+msgid "Input"
+msgstr "ഇന്‍പുട്ട്"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "റൈറ്റബിള്‍ ചൊറോട്ടില്‍ പരിശോധിക്കുക അല്ലെങ്കില്‍ ശരിയാക്കുക"
+
+msgid "Install age"
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്ന സമയം"
+
+msgid "Install stopped · "
+msgstr "ഇന്‍സ്റ്റോള്‍ നിര്‍ത്തിയിരിക്കുന്നു · "
+
+msgid "Installation"
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്നു"
+
 msgid "Installation and partitioning"
 msgstr "ഇൻസ്റ്റാളേഷനും പാർട്ടീഷനും"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്നത് തടസ്സപ്പെട്ടു. സെഷന്‍, ഡിസ്ക് പരിശോധിക്കുക."
 
 msgid "Installed"
 msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്തിരിക്കുന്ന"
 
+msgid "Installed · Four partitions verified"
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്തിരിക്കുന്നു · നാല് പാര്‍ട്ടിഷനുകള്‍ പരിശോധിച്ചു"
+
+msgid "Insufficient free space."
+msgstr "ആവശ്യമുള്ളത്ര സ്ഥലം ലഭ്യമല്ല."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "ആവശ്യമുള്ള സ്ഥലം ലഭ്യമല്ല. കപ്പാസിറ്റിയും ഐച്ഛികമായ പാര്‍ട്ടിഷനുകളും പരിശോധിക്കുക."
+
+msgid "Interface language"
+msgstr "വിനിമയതല ഭാഷ"
+
+msgid "Interface scale"
+msgstr "വിനിമയതലത്തിന്റെ വലിപ്പം"
+
+msgid "Internal layout"
+msgstr "ആന്തരികമായ വിന്യാസരീതി"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "ഇറക്കിവെക്കലുകള്‍ തനിയെ തുടങ്ങുക"
+
+msgid "Invalid compressed data"
+msgstr "അസാധുവായ കംപ്രസ്സ് ചെയ്ത ഡേറ്റാ"
+
+msgid "Invalid extent"
+msgstr "അസാധുവായ ഡിസ്ക് പരിധി"
+
+msgid "Invalid name"
+msgstr "അസാധുവായ പേരു്"
+
+msgid "Invalid optional size."
+msgstr "തെറ്റായ ഐച്ഛിക വലിപ്പം."
+
+msgid "Invalid partition"
+msgstr "അസാധുവായ പാര്‍ട്ടിഷന്‍"
+
+msgid "Invalid signature"
+msgstr "അസാധുവായ ഒപ്പ്"
+
+msgid "Invalid value. Check the size."
+msgstr "അസാധുവായ മൂല്ല്യം. വലിപ്പം പരിശോധിക്കുക."
+
+msgid "Irreversible · Active slot"
+msgstr "തിരികെ കൊണ്ടുവരാനാവാത്ത · സജീവമായ സ്ലോട്ട്"
+
+msgid "January"
+msgstr "ജനുവരി"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi യില്‍ ചേരുക"
+
+msgid "July"
+msgstr "ജൂലൈ"
+
+msgid "June"
+msgstr "ജൂൺ"
+
+msgid "KDE and GNOME"
+msgstr "KDE പിന്നെ GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ഫയലുകള്‍ സൂക്ഷിക്കുക അല്ലെങ്കില്‍ പുതുതായി തുടങ്ങുക"
+
+msgid "Keep my personal files"
+msgstr "എന്റെ സ്വകാര്യ ഫയലുകള്‍ സൂക്ഷിക്കുക"
+
+msgid "Keep power and USB connected."
+msgstr "ശക്തി നിലനിര്‍ത്തുക USB കണക്ട് ചെയ്തിരിക്കുന്നു."
+
+msgid "Keep power and storage connected."
+msgstr "വൈദ്യുതിയും സ്റ്റോറേജും കണക്റ്റ് ചെയ്തിരിക്കണം."
+
+msgid "Keep power on until completion."
+msgstr "പൂർത്തിയാകുന്നതുവരെ വൈദ്യുതി നിലനിർത്തുക."
+
+msgid "Keep power on until the job completes."
+msgstr "ജോലി പൂര്‍ത്തിയാകുന്നത് വരെ പവര്‍ ഓണ്‍ ആയിരിക്കണം."
+
+msgid "Keep the system"
+msgstr "സിസ്റ്റം നിലനിര്‍ത്തുക"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "ഓപ്പറേഷൻ പൂർത്തിയാകുന്നതു വരെ ടേബിൾ ടോപ്പ് ഓൺ ആയിരിക്കണം."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "നിങ്ങളുടെ അടയാളവാക്കു് സൂക്ഷിക്കുക. അത് വീണ്ടെടുക്കാന്‍ സാധ്യമല്ല."
+
 msgid "Kernel"
 msgstr "കെര്‍ണല്‍"
+
+msgid "Kernel and channel"
+msgstr "കെര്‍ണലും ചാനലും"
+
+msgid "Kernel oops"
+msgstr "കെര്‍ണല്‍ ഓപ്സ്Comment"
+
+msgid "Kernel panic"
+msgstr "കെര്‍ണല്‍ പനിName"
+
+msgid "Kernel recovery"
+msgstr "കെര്‍ണല്‍ വീണ്ടെടുക്കല്‍"
+
+msgid "Kernel · "
+msgstr "കെര്‍ണല്‍ · "
+
+msgid "Key exists. Use session only."
+msgstr "കീ നിലവിലുണ്ട്. സെഷന്‍ മാത്രം ഉപയോഗിക്കുക."
+
+msgid "Key installation failed."
+msgstr "കീ ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്നതില്‍ പരാജയം."
+
+msgid "Keyboard"
+msgstr "കീബോര്‍ഡ്"
+
+msgid "Keyboard layout"
+msgstr "കീബോര്‍ഡ് വിന്യാസങ്ങള്‍"
+
+msgid "Keyboard layout and devices"
+msgstr "കീബോര്‍ഡ് വിന്യാസവും ഉപകരണങ്ങളും"
+
+msgid "Keys only"
+msgstr "കീകള്‍ മാത്രം"
+
+msgid "Keys only · 15 min"
+msgstr "കീകള്‍ മാത്രം · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·    വായിയ്ക്കുക മാത്രം"
 
 msgid "Language"
 msgstr "ഭാഷ"
 
+msgid "Language and input"
+msgstr "ഭാഷയും ഇന്‍പുട്ടും"
+
 msgid "Language name"
 msgstr "മലയാളം"
+
+msgid "Last byte"
+msgstr "അവസാന ബൈറ്റ്"
+
+msgid "Latest known local package"
+msgstr "ഏറ്റവും ഒടുവില്‍ അറിയപ്പെട്ട ലോക്കല്‍ പാക്കേജ്"
+
+msgid "Layout"
+msgstr "വിന്യാസരീതി"
+
+msgid "Layout changes affect the entire data area."
+msgstr "ലേയൌട്ട് മാറ്റങ്ങള്‍ മുഴുവന്‍ ഡേറ്റാ മേഖലയെയും ബാധിക്കുന്നു."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "കുറഞ്ഞത് വിടുക 64 GiB അയച്ചതു് Android."
+
+msgid "Leaving cancels the download."
+msgstr "പുറത്തിറങ്ങുമ്പോള്‍ ഡൌണ്‍ലോഡ് റദ്ദാക്കുന്നു."
+
+msgid "Light"
+msgstr "വെളിച്ചം"
+
+msgid "Lines examined · "
+msgstr "പരിശോധിച്ച വരികള്‍ · "
+
+msgid "Linux space"
+msgstr "Linux സ്പെയിസ്"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly ചുരുക്കം"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly എക്സ്ട്രാ ഇല്ലാത്തവ സ്റ്റോക്ക് ഉപയോഗിക്കുന്നു userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · ഇഷ്ടാനുസൃതം"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · തിരഞ്ഞെടുക്കുന്നതു് ഇല്ല"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · ഐച്ഛികമായ പാര്‍ട്ടിഷനുകള്‍"
+
+msgid "List"
+msgstr "പട്ടിക"
+
+msgid "List truncated"
+msgstr "പട്ടിക ചുരുക്കിയിരിക്കുന്നു"
+
+msgid "Local "
+msgstr "ലോക്കല്‍ "
+
+msgid "Local ZIP"
+msgstr "ലോക്കല്‍ ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "ലോക്കല്‍ നെറ്റ്‌വര്‍ക്ക് ·   ഓപ്പണ്‍എസ്എസ്എച്ച്"
 
 msgid "Lock"
 msgstr "പൂട്ടുക"
 
+msgid "Lock and monitor"
+msgstr "പൂട്ടിയിട്ട് നിരീക്ഷിക്കുക"
+
+msgid "Lock and session"
+msgstr "സെഷന്‍ പൂട്ടുക"
+
+msgid "Lock private screens"
+msgstr "സ്വകാര്യ സ്ക്രീനുകള്‍ പൂട്ടുക"
+
+msgid "Lock rotation"
+msgstr "കറക്കം പൂട്ടുക"
+
+msgid "Lock when idle at home"
+msgstr "വീട്ടില്‍ നിര്‍ജ്ജീവമായിരിക്കുമ്പോള്‍ പൂട്ടുക"
+
+msgid "Locking cancels the paused queue."
+msgstr "പൂട്ടുന്നതു് താല്‍ക്കാലികമായി നിര്‍ത്തിയ ക്യൂ റദ്ദാക്കുന്നു."
+
+msgid "Locking ends authorization."
+msgstr "ലോക്ക് ചെയ്യുന്നത് അധികാരം അവസാനിപ്പിക്കുന്നു."
+
+msgid "Logs"
+msgstr "ലോഗുകള്‍"
+
+msgid "Looking for archives…"
+msgstr "ശേഖരങ്ങള്‍ക്കായി തെരയുന്നു…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   സ്വകാര്യ ഫയലുകള്‍"
+
+msgid "MTP + serial shell"
+msgstr "MTP + പരമ്പരാഗത ഷെല്‍"
+
+msgid "MTP · Read and write"
+msgstr "MTP · വായിക്കുകയും എഴുതുകയും ചെയ്യുക"
+
+msgid "MTP · Read only"
+msgstr "MTP · വായിക്കാന്‍ മാത്രം"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ഒരു ലോക്കല്‍ പകര്‍പ്പ് ഉണ്ടാക്കുന്നു root ഒരേ ഡ്രൈവില്‍ സബ്‌വോള്യൂം. നെസ്റ്റഡ് സബ്‌വോള്യൂമുകള്‍ ഒഴിവാക്കിയിരിക്കുന്നു."
+
+msgid "Manage keys"
+msgstr "കീകള്‍ കൈകാര്യം ചെയ്യുക"
+
+msgid "Manual"
+msgstr "മാനുവല്‍"
+
+msgid "Manual capacity"
+msgstr "മാനുവല്‍ ശേഷി"
+
+msgid "March"
+msgstr "മാർച്ച്"
+
+msgid "May"
+msgstr "മേയ്"
+
+msgid "Measured power"
+msgstr "ഊര്‍ജ്ജം"
+
+msgid "Memory"
+msgstr "മെമ്മറി"
+
+msgid "Memory in use"
+msgstr "ഉപയോഗത്തിലുള്ള മെമ്മറി"
+
+msgid "Memory pressure · 10 s"
+msgstr "മെമ്മറി പ്രഷര്‍ · 10 s"
+
+msgid "Memory settings"
+msgstr "മെമ്മറി സജ്ജീകരണങ്ങള്‍"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്തതു് മൈഗ്രേറ്റ് ചെയ്യുന്നു Android ഡേറ്റാ പരിശോധിച്ചിട്ടില്ല."
+
+msgid "Minimums"
+msgstr "ഏറ്റവും കുറഞ്ഞ മൂല്യങ്ങള്‍"
+
+msgid "Missing SSH public key."
+msgstr "SSH പബ്ലിക് കീ ലഭ്യമല്ല."
+
+msgid "Missing UFS partition"
+msgstr "UFS പാര്‍ട്ടിഷന്‍ ലഭ്യമല്ല"
+
+msgid "Missing signature"
+msgstr "ഒപ്പ് കാണുന്നില്ല"
+
+msgid "Mode"
+msgstr "രീതി"
+
+msgid "Monday"
+msgstr "തിങ്കള്‍"
+
+msgid "More actions  ›"
+msgstr "കൂടുതല്‍ പ്രവര്‍ത്തനങ്ങള്‍ ›"
+
 msgid "Mount"
 msgstr "ഘടിപ്പിയ്ക്കുക"
+
+msgid "Mount failure"
+msgstr "മൌണ്ട് പരാജയം"
+
+msgid "Mount read-only"
+msgstr "റീഡ്- ഒണ്‍ലി മൌണ്ട് ചെയ്യുക"
+
+msgid "Mouse"
+msgstr "മൌസ്"
 
 msgid "Move"
 msgstr "നീക്കുക"
 
+msgid "Move to"
+msgstr "ഇവിടേക്കു് നീക്കുക"
+
 msgid "Moving"
 msgstr "നീക്കുന്നു"
+
+msgid "My files over USB"
+msgstr "എന്‍റെ ഫയലുകള്‍ കഴിഞ്ഞു USB"
 
 msgid "Name"
 msgstr "പേര്"
 
+msgid "Name already exists. Choose a new name."
+msgstr "പേരു് നിലവിലുണ്ടു്. ദയവായി ഒരു പുതിയ പേരു്‌ തെരഞ്ഞെടുക്കുക."
+
+msgid "Name ↑"
+msgstr "പേര് ↑"
+
+msgid "Name…"
+msgstr "ഫയലിന്റെ പേരു്…"
+
+msgid "Network"
+msgstr "ശൃംഖല"
+
+msgid "Network active"
+msgstr "ശൃംഖല സജീവമാണ്"
+
+msgid "Network backup"
+msgstr "നെറ്റ്‌വര്‍ക്ക് ബാക്കപ്പ്"
+
+msgid "Network operation failed"
+msgstr "ശൃംഖലാ പ്രവര്‍ത്തനം പരാജയപ്പെട്ടു"
+
+msgid "Network profiles"
+msgstr "ശൃംഖലാ പ്രൊഫൈലുകള്‍"
+
+msgid "Network removed"
+msgstr "ശൃംഖല നീക്കം ചെയ്തിരിക്കുന്നു"
+
+msgid "Network session ended."
+msgstr "ശൃംഖല സെഷന്‍ അവസാനിച്ചു."
+
+msgid "Network task"
+msgstr "ശൃംഖലയിലെ ജോലി"
+
+msgid "Network · RX + TX"
+msgstr "ശൃംഖല · RX + TX"
+
 msgid "New"
 msgstr "പുതിയത് n"
+
+msgid "New file path"
+msgstr "പുതിയ ഫയല്‍ പാഥ്"
+
+msgid "New folder"
+msgstr "പുതിയ അറ"
+
+msgid "New unencrypted .img file"
+msgstr "പുതിയ എന്‍ക്രിപ്റ്റ് ചെയ്യാത്ത .img ഫയല്‍"
 
 msgid "Next"
 msgstr "അടുത്തതു"
 
+msgid "Next RAM terminal"
+msgstr "അടുത്തതു RAM ടെര്‍മിനല്‍"
+
+msgid "Next boot target"
+msgstr "ബൂട്ട് ലക്ഷ്യംNext boot target"
+
+msgid "Next boot · "
+msgstr "അടുത്ത ബൂട്ട് · "
+
+msgid "No Android data or shared boot state."
+msgstr "ഇല്ല Android ഡേറ്റാ അല്ലെങ്കില്‍ പങ്കിട്ട ബൂട്ട് അവസ്ഥ."
+
+msgid "No IPv4"
+msgstr "ഇല്ല IPv4"
+
+msgid "No USB data link"
+msgstr "USB ഡേറ്റാ ലിങ്ക് ഇല്ല"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ഇല്ല USB ഈ തിരഞ്ഞെടുപ്പിനു് ചരിത്രമുണ്ടു്. ആദ്യം ഒരു പൂര്‍ണ്ണ ബാക്കപ്പ് ഉണ്ടാക്കുക."
+
+msgid "No adjacent space"
+msgstr "അടുത്തുള്ള സ്പെയിസ് ഇല്ല"
+
 msgid "No battery"
 msgstr "ബാറ്ററി തീർന്നു"
 
+msgid "No differences in these home files."
+msgstr "ഈ ഹോം ഫയലുകളില്‍ വ്യത്യാസമൊന്നുമില്ല."
+
+msgid "No disks"
+msgstr "ഡിസ്ക് ലഭ്യമല്ല"
+
+msgid "No eligible Fedora administrator."
+msgstr "യോഗ്യതയില്ല Fedora അഡ്മിനിസ്ട്രേറ്റര്‍."
+
+msgid "No eligible administrator"
+msgstr "യോഗ്യമായ അഡ്മിനിസ്ട്രേറ്റര്‍ ഇല്ല"
+
+msgid "No eligible archives."
+msgstr "ശേഖരങ്ങള്‍ ലഭ്യമല്ല."
+
+msgid "No image"
+msgstr "ഇമേജ് ഇല്ല"
+
+msgid "No items yet."
+msgstr "ഇതുവരെ ഒന്നും കണ്ടില്ല."
+
+msgid "No matches"
+msgstr "പൊരുത്തമുള്ളവയില്ല"
+
+msgid "No matching archives."
+msgstr "ചേരുന്ന ശേഖരങ്ങള്‍ ലഭ്യമല്ല."
+
+msgid "No networks found. Scan again."
+msgstr "ശൃംഖലകള്‍ കണ്ടില്ല. വീണ്ടും പരിശോധിക്കുക."
+
+msgid "No partitions in this view."
+msgstr "ഈ കാഴ്ചയില്‍ പാര്‍ട്ടിഷനുകള്‍ ഇല്ല."
+
+msgid "No password required"
+msgstr "അടയാളവാക്കു് ആവശ്യമില്ല"
+
+msgid "No records"
+msgstr "റെക്കോഡുകള്‍ ഇല്ല"
+
+msgid "No records available."
+msgstr "രേഖകള്‍ ലഭ്യമല്ല."
+
+msgid "No records to export."
+msgstr "എക്സ്പോര്‍ട്ട് ചെയ്യാന്‍ റെക്കോഡുകള്‍ ഇല്ല."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "കമ്പ്യൂട്ടറില്‍ നിന്നും മറുപടിയില്ല. പരിശോധിക്കൂ USB ഡേറ്റാ കണക്ഷന്‍ വീണ്ടും ശ്രമിക്കുക."
+
+msgid "No saved computers"
+msgstr "സൂക്ഷിച്ച ഹോസ്റ്റ് ഇല്ല"
+
+msgid "No sideload files."
+msgstr "സൈഡ്ലോഡ് ഫയലുകള്‍ ഇല്ല."
+
+msgid "No signature"
+msgstr "ഒപ്പ് വേണ്ട"
+
+msgid "No split without extra partitions."
+msgstr "കൂടുതൽ പാർട്ടിഷനുകളില്ലാതെ വിഭജിക്കരുത്."
+
+msgid "No trusted keyring"
+msgstr "വിശ്വസനീയമായ കീറിംഗ് ലഭ്യമല്ല"
+
+msgid "No verified GPT."
+msgstr "പരിശോധിച്ചിട്ടില്ല GPT."
+
+msgid "No verified installation path."
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്യാനുള്ള പാഥ് പരിശോധിച്ചിട്ടില്ല."
+
+msgid "No verified reset image available."
+msgstr "പരിശോധിച്ച റിസെറ്റ് ഇമേജ് ലഭ്യമല്ല."
+
+msgid "No visible error entries"
+msgstr "കാണാവുന്ന പിശക് എന്‍ട്രികള്‍ ഒന്നുമില്ല"
+
 msgid "Normal"
 msgstr "സാധാരണ"
+
+msgid "Not charging"
+msgstr "ചാര്‍ജ്ജ് ചെയ്യുന്നില്ല"
+
+msgid "Not mounted"
+msgstr "മൌണ്ട് ചെയ്തിട്ടില്ല"
+
+msgid "November"
+msgstr "നവംബർ"
+
+msgid "OK"
+msgstr "ശരി"
+
+msgid "October"
+msgstr "ഒക്‌ടോബർ"
 
 msgid "Off"
 msgstr "ഓഫ് ചെയ്യുക"
@@ -230,41 +2030,395 @@ msgstr "ഓഫ് ചെയ്യുക"
 msgid "Offline"
 msgstr "ഓഫ്‌ലൈൻ"
 
+msgid "Offline check"
+msgstr "ഓഫ്‌ലൈന്‍ പരിശോധന"
+
+msgid "On"
+msgstr "ഓൺ"
+
+msgid "On-screen keyboard"
+msgstr "സ്ക്രീനിലുള്ള കീബോര്‍ഡ്"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "അജ്ഞാതമായ സമ്മറികള്‍ മാത്രമേ ഇവിടെ എഴുതുകയുള്ളൂ USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "ശൂന്യമായ ഫോള്‍ഡറുകള്‍ മാത്രമേ നീക്കം ചെയ്യുവാന്‍ സാധിക്കൂ."
+
+msgid "Only local package information is shown."
+msgstr "ലോക്കല്‍ പാക്കേജ് വിവരങ്ങള്‍ മാത്രം കാണിക്കുന്നു."
+
+msgid "Only the code and brief explanation are included."
+msgstr "കോഡും ചുരുങ്ങിയ വിശദീകരണവും മാത്രമേ ഇതിൽ ഉൾപ്പെടുത്തിയിട്ടുള്ളൂ."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "നിങ്ങളുടെ സ്വന്തം പിസി മാത്രമേ വിശ്വസിക്കൂ. ഈ സെഷന് Wi-Fi, SSH, ഫയലുകള്‍, ബാക്കപ്പ്, അപ്ഡേറ്റുകള്‍ എന്നിവ ukerec വഴി കൈകാര്യം ചെയ്യാം. ഷെല്‍ വര്‍ക്ക്സ്പേസ് താല്‍ക്കാലികമാണ്."
+
 msgid "Open"
 msgstr "തുറക്കുക"
+
+msgid "Open MTP read-only"
+msgstr "വായനയ്ക്കായി മാത്രം MTP തുറക്കുക"
+
+msgid "Open USB from Home first."
+msgstr "തുറക്കുക USB ഹോം ആദ്യം."
+
+msgid "Open folder"
+msgstr "ഫോള്‍ഡര്‍ തുറക്കുക"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP ഒപ്പ് പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "Operation failed"
+msgstr "പ്രവര്‍ത്തനം പരാജയപ്പെട്ടു"
+
+msgid "Operation failed."
+msgstr "പ്രവര്‍ത്തനം പരാജയപ്പെട്ടു."
+
+msgid "Operation failed. Try again."
+msgstr "പ്രവര്‍ത്തനം പരാജയപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുക."
+
+msgid "Operation stopped. "
+msgstr "ഓപ്പറേഷൻ നിർത്തി. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "പ്രവര്‍ത്തനം ലഭ്യമല്ല. ബൂട്ട് ആവശ്യങ്ങള്‍ പരിശോധിക്കുക."
+
+msgid "Optional partitions"
+msgstr "ഐച്ഛികമായ പാര്‍ട്ടിഷനുകള്‍"
+
+msgid "Original extent"
+msgstr "യഥാര്‍ത്ഥ പരിധി"
+
+msgid "Original partition table."
+msgstr "യഥാര്‍ത്ഥ പാര്‍ട്ടിഷന്‍ ടേബിള്‍."
+
+msgid "Original userdata capacity"
+msgstr "യഥാര്‍ത്ഥം userdata ശേഷി"
 
 msgid "Other"
 msgstr "മറ്റുള്ളവ"
 
+msgid "Other swap or unsupported kernel"
+msgstr "മറ്റൊരു സ്വാപ്പ് അല്ലെങ്കില്‍ പിന്തുണയില്ലാത്ത കെര്‍ണല്‍"
+
+msgid "Out of memory"
+msgstr "മെമ്മറി ലഭ്യമല്ല"
+
+msgid "Over voltage"
+msgstr "ഓവര്‍ വോള്‍ട്ടേജ്"
+
+msgid "Overheat"
+msgstr "അതിവേഗം ചൂടാകുക"
+
+msgid "Overview"
+msgstr "പൊതുവായ വിവരം"
+
+msgid "Overwrite data"
+msgstr "ഡേറ്റാ മാറ്റി എഴുതുക"
+
 msgid "Owner"
 msgstr "ഉടമ"
+
+msgid "Owner ID is preserved."
+msgstr "ഉടമസ്ഥന്റെ ഐഡി സംരക്ഷിച്ചിരിക്കുന്നു."
+
+msgid "Ownership"
+msgstr "ഉടമസ്ഥത"
+
+msgid "PNG saved to your home folder."
+msgstr "നിങ്ങളുടെ ഹോം ഫോള്‍ഡറിലേക്ക് സൂക്ഷിച്ച PNG."
+
+msgid "Package history"
+msgstr "പാക്കേജ് ചരിത്രം"
+
+msgid "Package installation"
+msgstr "പാക്കേജ് ഇന്‍സ്റ്റോള്‍ ചെയ്യുക"
+
+msgid "Partition backup verified"
+msgstr "പാര്‍ട്ടിഷന്‍ ബാക്കപ്പ് പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "Partition details"
+msgstr "പാര്‍ട്ടിഷന്റെ വിവരങ്ങള്‍"
+
+msgid "Partition disk"
+msgstr "ഡിസ്ക് പാര്‍ട്ടിഷന്‍"
+
+msgid "Partition manager"
+msgstr "പാര്‍ട്ടിഷനുകളുടെ നടത്തിപ്പുകാരന്‍Name"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "പാര്‍ട്ടിഷന്‍ പ്ലാന്‍ · 1 MiB ക്രമീകരണം"
+
+msgid "Partition sizes"
+msgstr "പാര്‍ട്ടിഷന്റെ വലിപ്പംName"
+
+msgid "Partitioning"
+msgstr "പാര്‍ട്ടിഷനിങ്Comment"
+
+msgid "Partitions"
+msgstr "പാര്‍ട്ടിഷനുകള്‍Comment"
+
+msgid "Passed"
+msgstr "പാസായി"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "രഹസ്യവാക്യം · 8–128 ബൈറ്റുകള്‍"
 
 msgid "Password"
 msgstr "രഹസ്യവാക്ക്"
 
+msgid "Password and key · 5 min"
+msgstr "അടയാളവാക്കും കീയും · 5 min"
+
+msgid "Password required"
+msgstr "അടയാളവാക്കു് ആവശ്യമുണ്ട്"
+
+msgid "Password · 5 min"
+msgstr "രഹസ്യവാക്ക് · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "അടയാളവാക്കു്, നിര്‍ജ്ജീവമായ പൂട്ട്, പങ്കിടല്‍Name"
+
 msgid "Paste"
 msgstr "ഒട്ടിക്കുക"
+
+msgid "Pause"
+msgstr "തടസ്സപ്പെടുത്തുക"
+
+msgid "Paused"
+msgstr "നിർത്തിവച്ചു"
+
+msgid "Pending"
+msgstr "കാത്തിരിയ്ക്കുന്നു"
+
+msgid "Per action"
+msgstr "പ്രവൃത്തികള്‍"
+
+msgid "Performance"
+msgstr "പ്രകടനംComment"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "ഈ വസ്തു പൂര്‍ണ്ണമായും വെട്ടിമാറ്റണമോ? ഇത് പിന്‍വലിയ്ക്കാന്‍ സാധ്യമല്ല."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "കണക്ട് ചെയ്യാതെ 20 സെക്കന്‍ഡിനു് ശേഷം അനുവാദം കാലാവധി തീരും. നിങ്ങള്‍ക്കു് വീണ്ടും ശ്രമിക്കാം."
 
 msgid "Permissions"
 msgstr "അനുവാദങ്ങള്‍"
 
+msgid "Personal data and extra apps are shared."
+msgstr "സ്വകാര്യ ഡാറ്റയും കൂടുതൽ ആപ്ലിക്കേഷനുകളും പങ്കിടുന്നു."
+
+msgid "Physical keyboard"
+msgstr "ഫിസിക്കല്‍ കീബോര്‍ഡ്"
+
+msgid "Physical partitions"
+msgstr "ഫിസിക്കല്‍ പാര്‍ട്ടിഷനുകള്‍Name"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "അക്ഷരങ്ങള്‍ ചേര്‍ക്കുക 24 Dec സ്ഥിരമോ പിന്തുണയുള്ളതോ Xiaomi ഫാര്‍മവേര്‍ഡ് ZIP ല്‍ USB ഡ്രൈവ് root അല്ലെങ്കില്‍ പ്രവര്‍ത്തിപ്പിക്കുക adb sideload file.zip പിസിയില്‍. ഈ ഘട്ടത്തില്‍ ഫയല്‍ ലോഡ് ചെയ്യുക RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "പബ്ലിഷറുടെ പൊരുത്തം സ്ഥാപിക്കുക .zip.asc ഒപ്പിനു് അടുത്തു് ZIP."
+
+msgid "Plan new layout"
+msgstr "പുതിയ ലേയൌട്ട് പ്ലാന്‍ ചെയ്യുക"
+
+msgid "Planned · information only"
+msgstr "പ്ലാന്‍ ചെയ്ത · വിവരം മാത്രം"
+
+msgid "Please wait…"
+msgstr "ദയവായി കാത്തിരിക്കുക…"
+
+msgid "Poor"
+msgstr "മോശം"
+
+msgid "Power button · Turn off display"
+msgstr "പവര്‍ ബട്ടണ്‍ · പ്രദര്‍ശനം നിര്‍ത്തുക"
+
+msgid "Power or layout changed"
+msgstr "വൈദ്യുതി അല്ലെങ്കില്‍ ലേയൌട്ട് മാറിയിരിക്കുന്നു"
+
+msgid "Power source"
+msgstr "വൈദ്യുതി ഉറവിടം"
+
+msgid "Powered"
+msgstr "വൈദ്യുതി"
+
+msgid "Preflight changed"
+msgstr "പ്രാഥമിക പരിശോധനകള്‍ മാറിയിരിക്കുന്നു"
+
+msgid "Prepares files only. No partition writes."
+msgstr "ഫയലുകള്‍ മാത്രം തയ്യാറാക്കുന്നു. പാര്‍ട്ടിഷന്‍ എഴുതുന്നില്ല."
+
+msgid "Preparing encrypted backup"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പ് തയ്യാറാക്കുന്നു"
+
+msgid "Preparing installation"
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്യാന്‍ തയ്യാറാകുന്നു"
+
+msgid "Preparing system files…"
+msgstr "സിസ്റ്റം ഫയലുകള്‍ തയ്യാറാക്കുന്നു…"
+
 msgid "Preview"
 msgstr "തിരനോട്ടം"
+
+msgid "Preview unavailable."
+msgstr "തിരനോട്ടം ലഭ്യമല്ല."
+
+msgid "Previous"
+msgstr "മുമ്പത്തെ"
+
+msgid "Previous boot"
+msgstr "മുമ്പത്തെ ബൂട്ട്"
+
+msgid "Privacy"
+msgstr "സ്വകാര്യത"
+
+msgid "Processes"
+msgstr "പ്രക്രിയകള്‍"
+
+msgid "Processing"
+msgstr "പ്രോസസ്സ് ചെയ്യുന്നു"
 
 msgid "Processor"
 msgstr "പ്രൊസസ്സര്‍"
 
+msgid "Profile permissions"
+msgstr "പ്രൊഫൈല്‍ അനുവാദങ്ങള്‍"
+
 msgid "Properties"
 msgstr "ഗുണഗണങ്ങള്‍"
+
+msgid "Proposed layout"
+msgstr "നിര്‍ദ്ദേശിച്ച വിന്യാസരീതി"
+
+msgid "Protected"
+msgstr "സുരക്ഷിതം"
+
+msgid "Protected partition · Cannot edit"
+msgstr "സംരക്ഷിതമായ പാര്‍ട്ടിഷന്‍ · ചിട്ടപ്പെടുത്തുവാന്‍ സാധ്യമല്ല"
+
+msgid "Protective MBR signature differs"
+msgstr "സുരക്ഷിതമായ MBR ഒപ്പ് വ്യത്യാസപ്പെടുന്നു"
+
+msgid "Queue"
+msgstr "ക്യൂ"
+
+msgid "RAM copy required"
+msgstr "റാമില്‍ ഒരു പകര്‍പ്പ് ആവശ്യമുണ്ട്"
+
+msgid "RAM only"
+msgstr "RAM ഒറ്റയ്ക്ക്"
+
+msgid "RPM database"
+msgstr "RPM ഡേറ്റാബേസ്"
+
+msgid "RPM integrity"
+msgstr "RPM ഇന്റഗ്രിറ്റി"
+
+msgid "Raw disk access"
+msgstr "റോ ഡിസ്ക് അക്സസ്"
+
+msgid "Raw partition"
+msgstr "റോ പാര്‍ട്ടിഷന്‍"
+
+msgid "Read"
+msgstr "ചുവപ്പ്color"
+
+msgid "Read USB drive"
+msgstr "ചുവപ്പ്color USB ഡ്രൈവ്"
+
+msgid "Read only"
+msgstr "വായിക്കാന്‍ മാത്രം"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "റീഡ് ഒണ്‍ലി · നിലവിലുള്ള ഫയലുകള്‍ മാറ്റമില്ലാതെ നിലനില്‍ക്കും."
+
+msgid "Read only · GPT"
+msgstr "റീഡ് ഒണ്‍ലി · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "മുഴുവന്‍ പാര്‍ട്ടിഷന്‍ വായിക്കുകയും ഒരു എന്‍ക്രിപ്റ്റ് ചെയ്ത ഇമേജ് സൂക്ഷിക്കുകയും ചെയ്യുക USB. രണ്ടു ബൂട്ട് സ്ലോട്ടുകളും മാറ്റമില്ലാതെ തുടരുന്നു."
+
+msgid "Read-only MTP"
+msgstr "വായിയ്ക്കുവാന്‍ മാത്രം MTP"
+
+msgid "Read-only inspection"
+msgstr "റീഡ്- ഒണ്‍ലി പരിശോധന"
+
+msgid "Read-only location or access denied."
+msgstr "റീഡ്- ഒണ്‍ലി സ്ഥാനം അല്ലെങ്കില്‍ പ്രവേശനം നിഷേധിച്ചിരിക്കുന്നു."
+
+msgid "Read-only snapshot"
+msgstr "റീഡ്- ഒണ്‍ലി സ്നാപ്ഷോട്ട്"
+
+msgid "Read-only snapshot created"
+msgstr "റീഡ്- ഒണ്‍ലി സ്നാപ്ഷോട്ട് ഉണ്ടാക്കിയിരിക്കുന്നു"
+
+msgid "Readback mismatch"
+msgstr "എഴുതുന്നതിനു് ശേഷം പരിശോധന പരാജയപ്പെട്ടു"
+
+msgid "Reading USB…"
+msgstr "വായന USB…"
+
+msgid "Reboot system"
+msgstr "സിസ്റ്റം പുനരാരംഭിക്കുക"
+
+msgid "Receive ZIP"
+msgstr "ZIP ലഭ്യമാക്കുക"
+
+msgid "Reclaimable"
+msgstr "തിരിച്ചെടുക്കാവുന്ന മെമ്മറി"
+
+msgid "Recovery"
+msgstr "വീണ്ടെടുക്കല്‍"
+
+msgid "Recovery key saved."
+msgstr "റിസ്റ്റോപ്പ് കീ സൂക്ഷിച്ചിരിക്കുന്നു."
+
+msgid "Recovery login only"
+msgstr "ലോഗിന്‍ വീണ്ടെടുക്കല്‍ മാത്രം"
+
+msgid "Recovery slots"
+msgstr "വീണ്ടെടുക്കല്‍ സ്ലോട്ടുകള്‍"
+
+msgid "Recovery wizard"
+msgstr "വീണ്ടെടുക്കല്‍ മാന്ത്രികന്‍"
+
+msgid "Redact logs"
+msgstr "എഡിറ്റ് ലോഗുകള്‍"
 
 msgid "Refresh"
 msgstr "പുതുക്കുക"
 
+msgid "Refresh current sizes."
+msgstr "നിലവിലുള്ള വലിപ്പം പുതുക്കുക."
+
+msgid "Regular archive required"
+msgstr "സാധാരണ ശേഖരം ആവശ്യമുണ്ട്"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "വീണ്ടും ഇന്‍സ്റ്റോള്‍ ചെയ്യുക Fedora കണക്ക് നോക്കുന്നവ സാക്ഷി /home?"
+
 msgid "Reject"
 msgstr "നിരസിക്കുക"
 
+msgid "Rejected · "
+msgstr "നിരസിച്ചിരിക്കുന്നു · "
+
+msgid "Release"
+msgstr "റിലീസ്"
+
+msgid "Release to unlock"
+msgstr "പൂട്ടില്‍ നിന്നും തുറക്കാന്‍ വിടുക"
+
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
+
+msgid "Removes extra Linux partitions."
+msgstr "കൂടുതല്‍ നീക്കം ചെയ്യുന്നു Linux പാര്‍ട്ടിഷനുകള്‍."
 
 msgid "Rename"
 msgstr "പേരുമാറ്റുക"
@@ -272,38 +2426,437 @@ msgstr "പേരുമാറ്റുക"
 msgid "Repair"
 msgstr "അറ്റകുറ്റപ്പണി"
 
+msgid "Repair core packages"
+msgstr "കോര്‍ പാക്കേജുകള്‍ ശരിയാക്കുക"
+
+msgid "Repair system"
+msgstr "ശരിയാക്കുക സിസ്റ്റം"
+
+msgid "Repair with DNF"
+msgstr "ഇതുപയോഗിച്ച് ശരിയാക്കുക DNF"
+
+msgid "Repair…"
+msgstr "ശരിയാക്കുക…"
+
+msgid "Report"
+msgstr "റിപ്പോര്‍ട്ട്"
+
+msgid "Requires a known host and key."
+msgstr "അറിയാവുന്ന ഹോസ്റ്റും കീയും ആവശ്യമാണ്."
+
+msgid "Requires signed installation media."
+msgstr "ഒപ്പിട്ട ഇന്‍സ്റ്റലേഷന്‍ മാധ്യമം ആവശ്യമാണ്."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "ഈ ഉപകരണത്തില്‍ നിന്നും യഥാര്‍ത്ഥ GPT ബാക്കപ്പ് ആവശ്യമാണ്."
+
+msgid "Rescue image size"
+msgstr "ഇമേജിന്റെ വലിപ്പം"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "കുറഞ്ഞത് റിസര്‍വ് ചെയ്യുക 40 GiB അയച്ചതു് Fedora."
+
 msgid "Reset"
 msgstr "പുനഃക്രമീകരിക്കുക"
+
+msgid "Reset Fedora"
+msgstr "പുനഃക്രമീകരിക്കുക Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "ഐപിയും ഡിഎന്‍എസും സ്വയം ക്രമീകരിക്കണമോ?"
+
+msgid "Reset Linux"
+msgstr "പുനഃക്രമീകരിക്കുക Linux"
+
+msgid "Reset complete"
+msgstr "പുനഃസ്ഥാപനം പൂര്‍ത്തിയായിരിക്കുന്നു"
 
 msgid "Restart"
 msgstr "വീണ്ടും ആരംഭിക്കുക"
 
+msgid "Restart confirmation"
+msgstr "ഉറപ്പാക്കല്‍ വീണ്ടും ആരംഭിക്കുക"
+
+msgid "Restart now?"
+msgstr "ഇപ്പോള്‍ തന്നെ തുടങ്ങണോ?"
+
 msgid "Restore"
 msgstr "പുനഃസ്ഥാപിക്കുക"
+
+msgid "Restore a file from this archive"
+msgstr "ഈ ശേഖരത്തില്‍ നിന്നും ഒരു ഫയല്‍ വീണ്ടെടുക്കുക"
+
+msgid "Restore local kernel"
+msgstr "ലോക്കല്‍ കെര്‍ണല്‍ വീണ്ടെടുക്കുക"
+
+msgid "Restore one file"
+msgstr "ഒരു ഫയല്‍ വീണ്ടെടുക്കുക"
+
+msgid "Restore stock"
+msgstr "സ്റ്റോക്ക് വീണ്ടെടുക്കുക"
+
+msgid "Restore stock layout"
+msgstr "സ്റ്റോക്ക് ലേയൌട്ട് വീണ്ടെടുക്കുക"
+
+msgid "Restore the original swappiness."
+msgstr "യഥാർത്ഥ സ്വപ്നങ്ങൾ തിരിച്ചു കൊണ്ടുവരൂ."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "പൊരുത്തമുള്ള RPM-verified linux.img-ല്‍ നിന്നും vmlinuz വീണ്ടെടുക്കുക. യഥാര്‍ത്ഥം സൂക്ഷിക്കുക. ബൂട്ട് സ്ലോട്ടുകള്‍ മാറ്റമില്ലാതെ തുടരും."
+
+msgid "Restore your primary group"
+msgstr "നിങ്ങളുടെ പ്രാഥമിക കൂട്ടം വീണ്ടെടുക്കുക"
+
+msgid "Restores the Android data partition."
+msgstr "ഫയലുകള്‍ പുനഃസ്ഥാപിക്കുന്നു Android ഡേറ്റാ പാര്‍ട്ടിഷന്‍."
 
 msgid "Resume"
 msgstr "വീണ്ടും ആരംഭിക്കുക"
 
+msgid "Resume chain"
+msgstr "ചങ്ങല പുനരാരംഭിക്കുക"
+
 msgid "Retry"
 msgstr "വീണ്ടും ശ്രമിക്കുക"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "വീട്ടിലേക്ക് മടങ്ങുക, ഒരു ext4 അല്ലെങ്കില്‍ exFAT ഡ്രൈവ് ബന്ധിപ്പിക്കുക, ബാക്കപ്പ് വഴി തുറക്കുക."
+
+msgid "Review"
+msgstr "പരിശോധന"
+
+msgid "Review and extract to a folder"
+msgstr "ഒരു ഫോള്‍ഡറിലേക്ക് പരിശോധന നടത്തി തുറക്കുക"
+
+msgid "Review errors and export a report"
+msgstr "പിശകുകള്‍ പരിശോധിച്ച് ഒരു റിപ്പോര്‍ട്ട് എക്സ്പോര്‍ട്ട് ചെയ്യുക"
+
+msgid "Review required"
+msgstr "വിലയിരുത്തല്‍ ആവശ്യമാണ്"
+
+msgid "Review…"
+msgstr "പരിശോധന…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "ഡാറ്റ നഷ്ടപ്പെടാനുള്ള സാധ്യതയുണ്ട്. ലക്ഷ്യം പരിശോധിക്കുക."
+
+msgid "Role and state"
+msgstr "പങ്കും അവസ്ഥയും"
+
+msgid "Role, speed and power"
+msgstr "കഥാപാത്രം, വേഗത, ശക്തി"
+
+msgid "Root digest mismatch"
+msgstr "റൂട്ട് ഫയല്‍ സിസ്റ്റം ചെക്ക്സാം പൊരുത്തമില്ല"
+
+msgid "Root only"
+msgstr "റൂട്ട് മാത്രം"
+
+msgid "Root unverified"
+msgstr "റൂട്ട് പരിശോധിച്ചിട്ടില്ല"
+
+msgid "Rotation"
+msgstr "കറക്കം"
+
+msgid "Running kernel"
+msgstr "പ്രവര്‍ത്തിച്ചുകൊണ്ടിരിക്കുന്ന കെര്‍ണല്‍"
+
+msgid "Rust shell"
+msgstr "റസ്റ്റ് ഷെല്‍"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "റസ്റ്റ് ഷെല്‍ അല്ലെങ്കില്‍ Fedora ചറോട്ട്"
+
+msgid "SELinux labels"
+msgstr "സെലിനക്സ് ലേബലുകള്‍"
+
+msgid "SHA finish"
+msgstr "SHA അവസാനിപ്പിക്കുവാന്‍ സാധ്യമായില്ല"
+
+msgid "SHA init"
+msgstr "SHA തുടങ്ങുവാന്‍ സാധ്യമായില്ല"
+
+msgid "SHA update"
+msgstr "SHA പുതുക്കുവാന്‍ സാധ്യമായില്ല"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 പരിശോധിച്ചിരിക്കുന്നു. ഇന്‍സ്റ്റോള്‍ ചെയ്യേണ്ട."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 പൊരുത്തങ്ങള്‍ · ഒപ്പ് വയ്ക്കാത്തത്"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 യോജിപ്പില്ല"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 പരിശോധിച്ചിരിക്കുന്നു · ഒപ്പ് പരിശോധിക്കുക"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 പരിശോധിച്ചിരിക്കുന്നു. പാര്‍ട്ടിഷനില്‍ എഴുതുകയില്ല."
+
+msgid "SSH destination"
+msgstr "SSH ലക്ഷ്യം"
+
+msgid "SSH key only"
+msgstr "SSH കീ മാത്രം"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH മുകളില്‍ Wi-Fi"
+
+msgid "SSH with password"
+msgstr "അടയാളവാക്കുളള SSH"
+
+msgid "Safety checks"
+msgstr "സുരക്ഷാ പരിശോധനകള്‍"
+
+msgid "Safety timer expire"
+msgstr "സുരക്ഷാ ടൈമര്‍ സമയം തീര്‍ന്നിരിക്കുന്നു"
+
+msgid "Sample text"
+msgstr "ഉദാഹരണ പദാവലി"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "ഉദാഹരണ പദാവലി മാത്രം. അടയാളവാക്കു് നല്‍കേണ്ട."
+
+msgid "Saturday"
+msgstr "ശനി"
 
 msgid "Save"
 msgstr "സൂക്ഷിക്കുക"
 
+msgid "Save GPT"
+msgstr "സൂക്ഷിക്കുക GPT"
+
+msgid "Save GPT to RAM"
+msgstr "GPT RAM-ലേക്കു് സൂക്ഷിയ്ക്കുക"
+
+msgid "Save GPT to USB and check"
+msgstr "സൂക്ഷിക്കുക GPT രണ്ടു് USB പരിശോധിക്കുക"
+
+msgid "Save network   ·   Off"
+msgstr "ശൃംഖല സൂക്ഷിയ്ക്കുക ·   ഓഫ്"
+
+msgid "Save network   ·   On"
+msgstr "ശൃംഖല സൂക്ഷിക്കുക ·   ഓണ്‍"
+
+msgid "Save permissions"
+msgstr "അനുവാദങ്ങള്‍ സൂക്ഷിക്കുക"
+
+msgid "Save · Off"
+msgstr "സൂക്ഷിക്കുക · ഓഫ്"
+
+msgid "Save · On"
+msgstr "സൂക്ഷിയ്ക്കുക · ഓണ്‍"
+
+msgid "Saved networks"
+msgstr "സൂക്ഷിച്ച ശൃംഖലകള്‍"
+
+msgid "Saved password"
+msgstr "സൂക്ഷിച്ച അടയാളവാക്കു്"
+
+msgid "Saved · Reconnect to apply"
+msgstr "സൂക്ഷിച്ചിരിക്കുന്നു · പ്രയോഗിക്കാന്‍ വീണ്ടും കണക്ട് ചെയ്യുക"
+
+msgid "Saves a GPT backup on USB."
+msgstr "ഒരു ഫയല്‍ സൂക്ഷിക്കുന്നു GPT ബാക്കപ്പ് ചെയ്യുക USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "വലിപ്പം, വെളിച്ചം, പ്രമേയം, കറക്കം"
+
+msgid "Scan"
+msgstr "പരിശോധിയ്ക്കുക"
+
+msgid "Scanning"
+msgstr "പരിശോധിക്കുന്നു"
+
+msgid "Scanning…"
+msgstr "പരിശോധിക്കുന്നു…"
+
+msgid "Screen off"
+msgstr "സ്ക്രീന്‍ ഓഫ്"
+
+msgid "Screenshot"
+msgstr "സ്ക്രീന്‍ഷോട്ട്"
+
 msgid "Search"
 msgstr "തിരയുക"
+
+msgid "Search folder"
+msgstr "ഫോള്‍ഡര്‍ തെരയുക"
+
+msgid "Second only"
+msgstr "സെക്കന്‍ഡ് മാത്രം"
+
+msgid "Security and privacy"
+msgstr "സുരക്ഷയും സ്വകാര്യതയും"
 
 msgid "Select"
 msgstr "എടുക്കുക"
 
+msgid "Select USB data partition"
+msgstr "USB ഡേറ്റാ പാര്‍ട്ടിഷന്‍ തെരഞ്ഞെടുക്കുക"
+
+msgid "Select a layout or stock restore first."
+msgstr "ആദ്യം ഒരു വിന്യാസമോ സ്റ്റോക്ക് പുനഃസ്ഥാപനമോ തെരഞ്ഞെടുക്കുക."
+
 msgid "Select all"
 msgstr "എല്ലാം തെരഞ്ഞെടുക്കുക"
+
+msgid "Select files"
+msgstr "ഫയലുകള്‍ തെരഞ്ഞെടുക്കുക"
+
+msgid "Select files and verify the copy"
+msgstr "ഫയലുകള്‍ തെരഞ്ഞെടുത്ത് പകര്‍പ്പ് പരിശോധിക്കുക"
+
+msgid "Select second archive"
+msgstr "രണ്ടാമത്തെ ശേഖരം തെരഞ്ഞെടുക്കുക"
+
+msgid "Select the other slot to verify it."
+msgstr "അത് പരിശോധിക്കാന്‍ മറ്റൊരു സ്ലോട്ട് തെരഞ്ഞെടുക്കുക."
+
+msgid "Select to preview"
+msgstr "തിരനോട്ടത്തിനായി തെരഞ്ഞെടുക്കുക"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "തിരഞ്ഞെടുത്ത ഫയലുകള്‍ പകര്‍ത്തേണ്ടതു് USB തെളിയിക്കപ്പെട്ടതും."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "ഒപ്പിട്ട ഒരു ചിത്രം അയയ്ക്കുക അല്ലെങ്കില്‍ ഒരു USB ഡ്രൈവ്."
+
+msgid "Send the signature in ADB mode."
+msgstr "ഒപ്പ് ADB മോഡില്‍ അയയ്ക്കുക."
+
+msgid "September"
+msgstr "സെപ്റ്റംബർ"
+
+msgid "Serial shell"
+msgstr "പരമ്പരാഗത ഷെല്‍"
+
+msgid "Serial shell active"
+msgstr "സീരിയല്‍ ഷെല്‍ സജീവമാണ്Name"
+
+msgid "Server active"
+msgstr "സര്‍വര്‍ സജീവമാണ്"
+
+msgid "Services"
+msgstr "സേവനങ്ങള്‍"
+
+msgid "Session"
+msgstr "സെഷന്‍"
+
+msgid "Session closed. Sign in again."
+msgstr "സെഷന്‍ അടച്ചിരിക്കുന്നു. വീണ്ടും ലോഗിന്‍ ചെയ്യുക."
+
+msgid "Session key installed."
+msgstr "സെഷന്‍ കീ ഇന്‍സ്റ്റോള്‍ ചെയ്തിരിക്കുന്നു."
+
+msgid "Session only"
+msgstr "സെഷന്‍ മാത്രം"
+
+msgid "Set SSH password"
+msgstr "SSH അടയാളവാക്കു് സജ്ജമാക്കുക"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "വീണ്ടെടുക്കുന്നതിനു് ഒരു അടയാളവാക്കു് സജ്ജമാക്കുക. ശൃംഖലാ ബന്ധം നിലയ്ക്കുമ്പോള്‍ ഫയലുകളും കീകളും അപ്രത്യക്ഷമാകുന്നു."
+
+msgid "Set an SSH password"
+msgstr "ഒരു SSH അടയാളവാക്കു് സജ്ജമാക്കുക"
+
+msgid "Set password and start SSH"
+msgstr "അടയാളവാക്കു് സജ്ജമാക്കി SSH തുടങ്ങുക"
+
+msgid "Set size"
+msgstr "വലിപ്പം സജ്ജമാക്കുക"
+
+msgid "Set start"
+msgstr "തുടക്കം സജ്ജമാക്കുക"
 
 msgid "Settings"
 msgstr "സജ്ജീകരണങ്ങള്‍"
 
+msgid "Settings · Could not save"
+msgstr "സജ്ജീകരണങ്ങള്‍ · സൂക്ഷിക്കുവാന്‍ സാധ്യമായില്ല"
+
+msgid "Setup"
+msgstr "സജ്ജമാക്കുക"
+
+msgid "Setup preparation"
+msgstr "സജ്ജീകരണങ്ങള്‍ തയ്യാറാക്കുന്നു"
+
+msgid "Share Linux volume"
+msgstr "പങ്കിടുക Linux വോള്യം"
+
+msgid "Sharing /home over MTP"
+msgstr "പങ്കിടല്‍ /home മുകളില്‍ MTP"
+
+msgid "Shell"
+msgstr "ഷെല്‍"
+
+msgid "Shell and files"
+msgstr "ഷെല്‍, ഫയലുകള്‍"
+
+msgid "Short image"
+msgstr "ചിത്രം വളരെ ചെറിയതാണ്"
+
+msgid "Show"
+msgstr "കാണിക്കുക"
+
+msgid "Show partitions"
+msgstr "പാര്‍ട്ടിഷനുകള്‍ കാണിക്കുക"
+
+msgid "Shrinking disabled"
+msgstr "ചുരുക്കുന്നതു് പ്രവര്‍ത്തനരഹിതമാക്കിയിരിക്കുന്നു"
+
+msgid "Sign in as an administrator"
+msgstr "അഡ്മിനിസ്ട്രേറ്ററായി ലോഗിന്‍ ചെയ്യുക"
+
+msgid "Sign in to the terminal"
+msgstr "ടെര്‍മിനലില്‍ പ്രവേശിക്കുക"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "നിങ്ങളുടെ ഫെഡോറ അടയാളവാക്ക് ഉപയോഗിച്ച് ലോഗിന്‍ ചെയ്യുക അല്ലെങ്കില്‍ ssh-key ഉപയോഗിച്ച് ഒരു Ed25519 പബ്ലിക് കീ സര്‍വൈവല്‍ വഴി അയയ്ക്കുക."
+
+msgid "Signature check"
+msgstr "ഒപ്പ് പരിശോധിക്കുക"
+
+msgid "Signature present"
+msgstr "ഒപ്പ് ലഭ്യമാണ്"
+
+msgid "Signed receipts"
+msgstr "ഒപ്പിട്ട റിസിപ്റ്റുകള്‍"
+
+msgid "Since install "
+msgstr "ഇന്‍സ്റ്റോള്‍ ചെയ്തതു മുതല്‍ "
+
 msgid "Size"
 msgstr "വലുപ്പം"
+
+msgid "Size "
+msgstr "വലിപ്പം "
+
+msgid "Size ↓"
+msgstr "വലിപ്പം ↓"
+
+msgid "Slot"
+msgstr "ബൂട്ട് സ്ലോട്ട്"
+
+msgid "Slot "
+msgstr "ബൂട്ട് സ്ലോട്ട് "
+
+msgid "Slot change currently locked."
+msgstr "സ്ലോട്ട് മാറ്റം ഇപ്പോള്‍ പൂട്ടിയിരിക്കുന്നു."
+
+msgid "Slot unavailable"
+msgstr "സ്ലോട്ട് ലഭ്യമല്ല"
+
+msgid "Snapshot"
+msgstr "സ്നാപ്ഷോട്ട്"
+
+msgid "Snapshots"
+msgstr "സ്നാപ്ഷോട്ടുകള്‍"
 
 msgid "Sorting"
 msgstr "വിന്യാസക്രമം"
@@ -311,38 +2864,431 @@ msgstr "വിന്യാസക്രമം"
 msgid "Source"
 msgstr "സ്രോതസ്സ്"
 
+msgid "Source or mounted USB drive missing."
+msgstr "ഉറവിടം അല്ലെങ്കില്‍ മൌണ്ട് USB ഡ്രൈവ് ലഭ്യമല്ല."
+
+msgid "Space"
+msgstr "സ്പെയിസ്"
+
+msgid "Space allocation"
+msgstr "സ്ഥലം അനുവദിക്കുക"
+
+msgid "Space released   ·   "
+msgstr "സ്ഥലം ലഭ്യമാക്കിയിരിക്കുന്നു   ·   "
+
+msgid "Space · "
+msgstr "സ്പെയിസ് · "
+
+msgid "Speed / maximum"
+msgstr "വേഗത / പരമാവധി"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "സ്റ്റാബിള്‍ പതിപ്പ് · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "സ്റ്റേജ്ഡ്"
+
+msgid "Standalone Recovery"
+msgstr "സ്വതവേയുള്ള വീണ്ടെടുക്കല്‍"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "ഒറ്റയ്ക്കുള്ള വീണ്ടെടുക്കല്‍ · PID 1"
+
 msgid "Start"
 msgstr "തുടങ്ങുക"
+
+msgid "Start "
+msgstr "തുടങ്ങുക "
+
+msgid "Start ZRAM"
+msgstr "ZRAM തുടങ്ങുക"
+
+msgid "Start backup"
+msgstr "ബാക്കപ്പ് തുടങ്ങുക"
+
+msgid "Start repair"
+msgstr "മെച്ചപ്പെടുത്തല്‍ തുടങ്ങുക"
 
 msgid "Starting"
 msgstr "ആരംഭിക്കുന്നു"
 
+msgid "Starting ADB…"
+msgstr "ആരംഭിക്കുന്നു ADB…"
+
+msgid "Starting network services…"
+msgstr "ശൃംഖലാ സേവനങ്ങള്‍ ആരംഭിക്കുന്നു…"
+
 msgid "Status"
 msgstr "അവസ്ഥ"
+
+msgid "Stock images required"
+msgstr "സ്റ്റോക്ക് ഇമേജുകള്‍ ആവശ്യമുണ്ട്"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "സ്റ്റോക്ക് userdata അക്ഷരസഞ്ചയത്തിന്റെ വലിപ്പം. വിഭജനം ക്രമീകരിക്കുക."
 
 msgid "Stop"
 msgstr "നിര്‍ത്തുക"
 
+msgid "Stop SSH"
+msgstr "SSH നിര്‍ത്തുക"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM കാലിയാക്കുന്നതു് നിര്‍ത്തുക"
+
+msgid "Stop network"
+msgstr "ശൃംഖല നിര്‍ത്തുക"
+
+msgid "Stop networking and serial first."
+msgstr "ആദ്യം നെറ്റ്‌വര്‍ക്കിങ് നിര്‍ത്തൂ."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB തുടങ്ങുന്നതിനു് മുമ്പു് ശൃംഖലാ ബന്ധം നിര്‍ത്തുക."
+
+msgid "Stop networking first."
+msgstr "ആദ്യം നെറ്റ്‌വര്‍ക്കിങ് നിര്‍ത്തൂ."
+
+msgid "Stop serial first."
+msgstr "ആദ്യം സീരിയല്‍ നിര്‍ത്തൂ."
+
+msgid "Stop sharing"
+msgstr "പങ്കിടല്‍ നിര്‍ത്തുക"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "കൈമാറ്റത്തിനുശേഷം പങ്കിടല്‍ നിര്‍ത്തുക. Fedora / Xiaomi ZIP-ല്‍ പരിശോധിയ്ക്കുക. കൈമാറ്റിയതു് RAM-ലേക്കു് മാത്രമേ എഴുതുകയുള്ളൂ."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "ആദ്യം Wi-Fi താളില്‍ ശൃംഖല സെഷന്‍ നിര്‍ത്തുക."
+
+msgid "Stopping"
+msgstr "നിര്‍ത്തുന്നു"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "പിശകുണ്ടായാല്‍ നിര്‍ത്തുക. പൂര്‍ത്തിയാക്കിയ പകര്‍പ്പുകള്‍ സൂക്ഷിയ്ക്കുക."
+
+msgid "Storage"
+msgstr "സൂക്ഷിക്കുന്നതിനുള്ള സ്ഥലം"
+
+msgid "Storage check"
+msgstr "സ്റ്റോറേജ് പരിശോധന"
+
+msgid "Storage or system change"
+msgstr "സ്റ്റോറേജ് അല്ലെങ്കില്‍ സിസ്റ്റം മാറ്റം"
+
+msgid "Storage usage"
+msgstr "സംഭരണത്തിന്റെ ഉപയോഗം"
+
+msgid "Storage —"
+msgstr "സംഭരണം —"
+
+msgid "Stylus"
+msgstr "സ്റ്റൈലസ്Name"
+
 msgid "Summary"
 msgstr "സമ്മറി"
+
+msgid "Summary exported"
+msgstr "ചുരുക്കം പുറത്ത് കൊണ്ടുവന്നിരിക്കുന്നു"
+
+msgid "Sunday"
+msgstr "ഞായര്‍"
+
+msgid "Super digest mismatch"
+msgstr "സൂപ്പര്‍-നുള്ള തെറ്റായ checksum"
+
+msgid "Supported"
+msgstr "പിന്തുണയ്ക്കുന്നു"
+
+msgid "Suspended"
+msgstr "നിര്‍ത്തിവച്ചിരിക്കുന്നു"
+
+msgid "Swap"
+msgstr "സ്വാപ്പ് മെമ്മറി"
+
+msgid "Swap in use · clears on reboot"
+msgstr "സ്വാപ്പ് ഉപയോഗത്തിലുണ്ട് · പുനരാരംഭിക്കുമ്പോള്‍ വൃത്തിയാക്കുന്നു"
+
+msgid "Swap · At least 1 GiB"
+msgstr "സ്വാപ്പ് മെമ്മറി · കുറഞ്ഞത് 1 GiB"
+
+msgid "Swappiness"
+msgstr "സ്വാപ്പ് പ്രവണത"
+
+msgid "Swipe up to unlock"
+msgstr "തുറക്കാന്‍ മുകളിലേക്ക് സ്ലൈഡ് ചെയ്യുക"
+
+msgid "Sync failed"
+msgstr "സിന്‍ക് ചെയ്യുന്നതില്‍ പരാജയം"
 
 msgid "System and disk"
 msgstr "സിസ്റ്റവും ഡിസ്കും"
 
+msgid "System archives"
+msgstr "സിസ്റ്റം ശേഖരങ്ങള്‍"
+
+msgid "System files can be changed or deleted."
+msgstr "സിസ്റ്റം ഫയലുകൾ മാറ്റുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യാം."
+
 msgid "System health"
 msgstr "സിസ്റ്റം നില"
+
+msgid "System repair"
+msgstr "സിസ്റ്റം മെച്ചപ്പെടുത്തല്‍"
+
+msgid "System slot"
+msgstr "സിസ്റ്റം സ്ലോട്ട്"
+
+msgid "System slots"
+msgstr "സിസ്റ്റം ബൂട്ട് സ്ലോട്ടുകള്‍"
+
+msgid "System summary"
+msgstr "സിസ്റ്റം ചുരുക്കംName"
+
+msgid "System terminal"
+msgstr "സിസ്റ്റം ടെര്‍മിനല്‍"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP-നുള്ളില്‍ ക്ലിക്ക് ചെയ്ത് തുടരുക"
+
+msgid "Tap to change a filter"
+msgstr "ഒരു അരിപ്പ മാറ്റുന്നതിനായി ക്ലിക്ക് ചെയ്യുക"
+
+msgid "Target"
+msgstr "ലക്ഷ്യം"
+
+msgid "Target folder already exists."
+msgstr "ലക്ഷ്യ ഫോള്‍ഡര്‍ നിലവിലുണ്ടു്."
+
+msgid "Task"
+msgstr "ജോലി"
+
+msgid "Task session"
+msgstr "ടാസ്ക് സെഷന്‍"
 
 msgid "Temperature"
 msgstr "താപനില"
 
+msgid "Temporary RAM session"
+msgstr "താല്‍ക്കാലികം RAM സെഷന്‍"
+
+msgid "Temporary files · RAM"
+msgstr "താല്‍ക്കാലിക ഫയലുകള്‍ · RAM"
+
 msgid "Terminal"
 msgstr "ടെര്‍മിനല്‍"
+
+msgid "Terminal limit"
+msgstr "ടെര്‍മിനല്‍ പരിധി"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "ബൂട്ട് ഇമേജും റോള്‍ബാക്ക് പാഥും പരിശോധിക്കുവാന്‍ സാധ്യമായില്ല. സജീവമായ സ്ലോട്ട് സൂക്ഷിക്കുക."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "ലക്ഷ്യസ്ഥാനം ഉറവിടവുമായി വ്യത്യസ്തമാണ്. യഥാര്‍ത്ഥം സൂക്ഷിച്ച് മറ്റൊരു ഡ്രൈവ് ശ്രമിക്കുക."
+
+msgid "The original GPT cannot restore files."
+msgstr "യഥാര്‍ത്ഥ GPT ഫയലുകള്‍ വീണ്ടെടുക്കുവാന്‍ സാധ്യമല്ല."
+
+msgid "Thermals"
+msgstr "തണുപ്പു്"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ഈ റോളുകള്‍ ചേര്‍ക്കുവാന്‍ സാധ്യമല്ല Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "ഈ ബാക്കപ്പ് ഹോം ഫയലുകള്‍ ഒഴിവാക്കിയിരിക്കുന്നു."
+
+msgid "This control requires an active desktop session."
+msgstr "ഈ നിയന്ത്രണത്തിനു് ഒരു സജീവ പണിയിട സെഷന്‍ ആവശ്യമുണ്ട്."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ഈ പ്രക്രിയയ്ക്കായി ഇന്‍സ്റ്റോള്‍ ചെയ്ത ഒരു ഫയല്‍ ആവശ്യമുണ്ട് Fedora അഡ്മിനിസ്ട്രേറ്റര്‍."
+
+msgid "Thursday"
+msgstr "വ്യാഴം"
+
+msgid "Timeout"
+msgstr "സമയം തീര്‍ന്നിരിക്കുന്നു"
+
+msgid "Total"
+msgstr "മൊത്തം"
+
+msgid "Total DNF cache "
+msgstr "മൊത്തം DNF കാഷ് "
+
+msgid "Touch to apply"
+msgstr "പ്രാവര്‍ത്തികമാക്കാന്‍ തൊട്ടു്"
+
+msgid "Trailing image bytes"
+msgstr "ചിത്രത്തിനു് ശേഷം കൂടുതല്‍ ബൈറ്റുകള്‍"
+
+msgid "Transfer cancelled."
+msgstr "ട്രാന്‍സ്ഫര്‍ റദ്ദാക്കി."
+
+msgid "Transfer complete"
+msgstr "കൈമാറ്റം പൂര്‍ത്തിയായിരിക്കുന്നു"
+
+msgid "Transfer error"
+msgstr "കൈമാറ്റം പരാജയപ്പെട്ടു"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "കൈമാറ്റം മാത്രം · ഇന്‍സ്റ്റോള്‍ ചെയ്യാന്‍ ഒപ്പ് വേണം"
+
+msgid "Transfer state unavailable."
+msgstr "ട്രാന്‍സ്ഫര്‍ സ്റ്റേറ്റ് ലഭ്യമല്ല."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP-ല്‍ അപൂര്‍ണ്ണമായ ഫയല്‍"
+
+msgid "Trusted computer · SHA-256"
+msgstr "വിശ്വസനീയമായ കമ്പ്യൂട്ടര്‍ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "വിശ്വസനീയമായ ഹോസ്റ്റ്"
+
+msgid "Tuesday"
+msgstr "ചൊവ്വ"
+
+msgid "Turbo charge"
+msgstr "ടര്‍ബോ ചാര്‍ജ്ജ്"
+
+msgid "Turbo charging"
+msgstr "ടര്‍ബോ ചാര്‍ജ്ജ്"
+
+msgid "Two Fedora copies"
+msgstr "രണ്ടു Fedora പകര്‍പ്പുകള്‍"
+
+msgid "Type WRITE to confirm"
+msgstr "ഉറപ്പുവരുത്താന്‍ WRITE ടൈപ്പ് ചെയ്യുക"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "ഉറപ്പുവരുത്താന്‍ എന്റര്‍ ചെയ്യുക · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ഉടമസ്ഥാവകാശം"
+
+msgid "UFS driver"
+msgstr "UFS ഡ്രൈവര്‍ പിശക്"
+
+msgid "UFS free"
+msgstr "UFS ലഭ്യമല്ല"
+
+msgid "UFS partitions"
+msgstr "UFS പാര്‍ട്ടിഷനുകള്‍"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · സ്പെയര്‍ ബ്ലോക്കുകള്‍"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   ഓരോ തിരഞ്ഞെടുപ്പിനും സ്വന്തം ബാക്കപ്പ് ചാനല്‍ ഉണ്ട്"
+
+msgid "USB + network"
+msgstr "USB + ശൃംഖല"
+
+msgid "USB Connection"
+msgstr "USB കണക്ഷന്‍"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB ഡിസ്ക് ഡ്രൈവ്   /   മുഴുവന്‍ ബാക്കപ്പ് Linux പാര്‍ട്ടിഷന്‍"
+
+msgid "USB and downloaded archives"
+msgstr "USB ഡൌണ്‍ലോഡ് ചെയ്ത ശേഖരങ്ങളും"
 
 msgid "USB and snapshots"
 msgstr "USB, സ്നാപ്ഷോട്ടുകൾ"
 
+msgid "USB backup"
+msgstr "USB ബാക്കപ്പ്"
+
+msgid "USB backups"
+msgstr "USB ബാക്കപ്പ്"
+
+msgid "USB chain verified"
+msgstr "USB ചാനല്‍ പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "USB change · Data loss risk"
+msgstr "USB മാറ്റം · ഡേറ്റാ നഷ്ടപ്പെടാനുള്ള സാധ്യത"
+
+msgid "USB configured"
+msgstr "USB ക്രമീകരിച്ചിരിക്കുന്നു"
+
+msgid "USB connection"
+msgstr "USB കണക്ഷന്‍"
+
+msgid "USB devices"
+msgstr "USB ഉപകരണങ്ങള്‍"
+
+msgid "USB drive"
+msgstr "USB ഡ്രൈവ്"
+
+msgid "USB error"
+msgstr "USB പിശകു്"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB ഫോള്‍ഡര്‍  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ഒഴിഞ്ഞ സ്ഥലം"
+
+msgid "USB image detected"
+msgstr "USB ഇമേജ് കണ്ടുപിടിച്ചു"
+
+msgid "USB input is detected automatically."
+msgstr "USB ഇന്‍പുട്ട് സ്വയം കണ്ടുപിടിക്കുന്നു."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB അല്ലെങ്കില്‍ ADB · യഥാര്‍ത്ഥ ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB പാര്‍ട്ടിഷന്‍ എഴുതുകയും പരിശോധിക്കുകയും ചെയ്തിരിക്കുന്നു"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB പോളിസി ബ്ലോക്കുകള്‍ MTP ലോഗിന്‍ ചെയ്യുക."
+
+msgid "USB policy blocks data before login."
+msgstr "USB ലോഗിന്‍ ചെയ്യുന്നതിന് മുമ്പ് ഡേറ്റാ തടയുന്ന പോളിസി."
+
+msgid "USB recovery media"
+msgstr "USB റീസ്റ്റോപ്പ് മാധ്യമം"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root തട്ടു് · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB സജ്ജമാക്കുക"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB പങ്കിടല്‍ ഡിവൈസ് പരിശോധനയ്ക്കായി കാത്തിരിക്കുന്നു."
+
+msgid "USB tools"
+msgstr "USB ഉപകരണങ്ങള്‍"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ലഭ്യമല്ല. പങ്കിടല്‍ പ്രവര്‍ത്തനരഹിതമാണ്."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, വൈഫൈ, SSH"
+
+msgid "Unallocated"
+msgstr "അനുവദിച്ചിട്ടില്ല"
+
+msgid "Unavailable"
+msgstr "ലഭ്യമല്ല"
+
+msgid "Undo"
+msgstr "പ്രവര്‍ത്തന രഹിതമാക്കുക"
+
+msgid "Undo only the last unused creation"
+msgstr "അവസാനം ഉപയോഗിച്ചിട്ടില്ലാത്ത സൃഷ്ടി മാത്രം റദ്ദാക്കുക"
+
+msgid "Undo…"
+msgstr "പ്രവര്‍ത്തന രഹിതമാക്കുക…"
+
+msgid "Unexpected UFS extent"
+msgstr "പ്രതീക്ഷിക്കാത്ത UFS പരിധി"
+
+msgid "Unexpected shutdown"
+msgstr "അപ്രതീക്ഷിതമായ അടച്ചിടല്‍"
 
 msgid "Unknown"
 msgstr "അജ്ഞാതം"
@@ -350,11 +3296,260 @@ msgstr "അജ്ഞാതം"
 msgid "Unlock"
 msgstr "പൂട്ടുതുറക്കുക"
 
+msgid "Unlock encrypted storage"
+msgstr "എന്‍ക്രിപ്റ്റ് ചെയ്ത സ്റ്റോറേജ് തുറക്കുക"
+
+msgid "Unlock rotation"
+msgstr "കറക്കം തുറക്കുക"
+
+msgid "Unlock storage"
+msgstr "സ്റ്റോറേജ് തുറക്കുക"
+
+msgid "Unlock the encrypted disk first."
+msgstr "രഹസ്യഭാഷയില്‍ സൂക്ഷിച്ചിരിക്കുന്ന ഡിസ്ക് ആദ്യം തുറക്കുക."
+
+msgid "Unmount"
+msgstr "വോള്യം അണ്‍മൌണ്ട് ചെയ്യുക"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "അണ്‍മൌണ്ട് ചെയ്യുക Fedora റീഡ്- ഒണ്‍ലി പ്രവര്‍ത്തിപ്പിക്കുക e2fsck പരിശോധിക്കുക."
+
+msgid "Unsafe device or power state"
+msgstr "സുരക്ഷിതമല്ലാത്ത ഉപകരണം അല്ലെങ്കില്‍ വൈദ്യുതിയുടെ അവസ്ഥ"
+
+msgid "Unspecified failure"
+msgstr "വ്യക്തമാക്കാത്ത പരാജയം"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "പിന്തുണ ലഭ്യമല്ലാത്ത അല്ലെങ്കില്‍ തെറ്റായ Uke ഫാര്‍മ്വെയര്‍ ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "പിന്തുണ ലഭ്യമല്ലാത്ത അല്ലെങ്കില്‍ തകര്‍ന്ന ഫാസ്റ്റ്ബൂട്ട് ZIP"
+
+msgid "Unsupported payload"
+msgstr "പിന്തുണയില്ലാത്ത പെയ്ലോഡ്"
+
+msgid "Unsupported sparse chunk"
+msgstr "പിന്തുണയില്ലാത്ത സ്പാര്‍സ് ഇമേജ് ബ്ലോക്ക്"
+
+msgid "Until reboot"
+msgstr "പുനരാരംഭിക്കുന്നതുവരെ"
+
+msgid "Unverified partition geometry"
+msgstr "പരിശോധിക്കാത്ത പാര്‍ട്ടിഷന്‍ ജിയോമെട്രി"
+
+msgid "Update"
+msgstr "പുതുക്കുക"
+
+msgid "Update Fedora"
+msgstr "പുതുക്കുക Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "ഇതു് ഉപയോഗിച്ച് പുതുക്കുകയോ ശരിയാക്കുകയോ ചെയ്യുക DNF"
+
 msgid "Updating"
 msgstr "പരിഷ്കരിക്കുന്നു"
 
+msgid "Uptime"
+msgstr "പ്രവര്‍ത്തനസമയം"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "രജിസ്റ്റര്‍ ചെയ്ത SSH കീ 15 മിനിറ്റോളം ഉപയോഗിക്കുക. ശൃംഖല പൂട്ടുകയോ നിര്‍ത്തുകയോ ചെയ്താല്‍ പ്രവേശനം അവസാനിക്കുന്നു."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "ഉപയോഗശൂന്യമായവ ഉപയോഗിക്കുക USB മാധ്യമം മാത്രം. ഫയല്‍ സിസ്റ്റം മാറിയിട്ടില്ല."
+
+msgid "Use key only"
+msgstr "കീ മാത്രം ഉപയോഗിക്കുക"
+
+msgid "Use the built-in touchscreen."
+msgstr "ഇന്റഗ്രേറ്റഡ് ടച്ച് സ്ക്രീന്‍ ഉപയോഗിക്കുക."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "ടച്ച് സ്ക്രീന്‍ ഉപയോഗിച്ച് നിങ്ങളുടെ പാസ്‌വേര്‍ഡ് നല്‍കുക."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "വിശ്വസനീയമായതു് ഉപയോഗിക്കുക Wi-Fi ഒറ്റയ്ക്ക്. തെരഞ്ഞെടുത്തതു് Fedora ഒരു അടയാളവാക്കോ രജിസ്റ്റര്‍ ചെയ്ത കീയോ ഉപയോഗിച്ചു് അഞ്ചു മിനിട്ടിനുള്ളില്‍ ഉപയോക്താവിനു് ലോഗിന്‍ ചെയ്യാം. പിസിയിലെ ഹോസ്റ്റ് വിരലടയാളം പരിശോധിക്കുക."
+
+msgid "User session"
+msgstr "ഉപയോക്താവിന്റെ സെഷന്‍"
+
+msgid "Verified"
+msgstr "പരിശോധിച്ചിരിക്കുന്നു"
+
+msgid "Verify"
+msgstr "ഉറപ്പാക്കുക"
+
+msgid "Verify ZIP"
+msgstr "ZIP പരിശോധിക്കുക"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "ഒരേ ലക്ഷ്യസ്ഥാനത്ത് ചങ്ങല പരിശോധിക്കുകയും വലുതാക്കുകയും ചെയ്യുക"
+
+msgid "Verify and stage"
+msgstr "പരിശോധിക്കുകയും സ്റ്റേജ് ചെയ്യുകയും ചെയ്യുക"
+
+msgid "Verify chain"
+msgstr "ചങ്ങല പരിശോധിക്കുക"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "നാല് പരിശോധിക്കൂ Fedora ഇന്‍സ്റ്റോള്‍ ചെയ്യുന്നതിനുള്ള ചിത്രങ്ങള്‍. Xiaomi ഫാര്‍മ്വെയര്‍ പരിശോധന ഒരിക്കലും പാര്‍ട്ടിഷനുകള്‍ എഴുതുന്നില്ല."
+
+msgid "Verify host key · reget / reput"
+msgstr "ഹോസ്റ്റ് കീ പരിശോധിക്കുക · reget / reput"
+
+msgid "Verify image"
+msgstr "ഇമേജ് പരിശോധിക്കുക"
+
+msgid "Verify installer…"
+msgstr "ഇന്‍സ്റ്റോളര്‍ പരിശോധിക്കുക…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ലോക്കല്‍ vmlinuz ഫയല്‍ പരിശോധിക്കുക"
+
+msgid "Verify this host key on your PC."
+msgstr "നിങ്ങളുടെ പിസിയില്‍ ഈ ഹോസ്റ്റ് കീ പരിശോധിക്കുക."
+
+msgid "Verifying"
+msgstr "പരിശോധിക്കുന്നു"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 പരിശോധിക്കുന്നു…"
+
+msgid "View contents"
+msgstr "ഉള്ളടക്കം കാണുക"
+
+msgid "View log"
+msgstr "ലോഗ് കാണുക"
+
+msgid "View logs"
+msgstr "ലോഗുകള്‍ കാണുക"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "മുന്നറിയിപ്പു് - ഡിസ്ക് പൂര്‍ത്തിയായിരിക്കുന്നു"
+
+msgid "WPA2 password"
+msgstr "WPA2 അടയാളവാക്കു്"
+
+msgid "Waiting for PC"
+msgstr "പിസിയ്ക്കായി കാത്തിരിക്കുന്നു"
+
+msgid "Waiting for a computer"
+msgstr "കമ്പ്യൂട്ടറിനുവേണ്ടി കാത്തിരിക്കുന്നു"
+
+msgid "Waiting for host"
+msgstr "ഹോസ്റ്റിനുവേണ്ടി കാത്തിരിക്കുന്നു"
+
+msgid "Waiting for the computer"
+msgstr "കമ്പ്യൂട്ടറിനുവേണ്ടി കാത്തിരിക്കുന്നു"
+
+msgid "Warm"
+msgstr "ചൂടു്"
+
 msgid "Warning"
 msgstr "മുന്നറിയിപ്പു്"
+
+msgid "Watchdog"
+msgstr "വാച്ച്ഡോഗ്Name"
+
+msgid "Watchdog timer expire"
+msgstr "വാച്ച്ഡോഗ് ടൈമര്‍ കാലാവധി തീര്‍ന്നിരിക്കുന്നു"
+
+msgid "Wear warning"
+msgstr "ധരിക്കുന്നവര്‍ക്ക് മുന്നറിയിപ്പു്"
+
+msgid "Wednesday"
+msgstr "ബുധന്‍"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi ഉപകരണം ലഭ്യമല്ല."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi ഉപകരണം കൈകാര്യം ചെയ്യാന്‍ കഴിയുന്നില്ല."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi ഇന്റര്‍ഫേസ് ലഭ്യമല്ല."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi അടയാളവാക്കു്"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "കൂടാതെ Fedora, Wi-Fi പിന്നെ SSH പ്രവര്‍ത്തിപ്പിയ്ക്കുക RAM."
+
+msgid "Working"
+msgstr "പ്രവര്‍ത്തിക്കുന്നു"
+
+msgid "Working…"
+msgstr "പ്രവര്‍ത്തിക്കുന്നു…"
+
+msgid "Writable clone"
+msgstr "റൈറ്റബിള്‍ ക്ലോണ്‍"
+
+msgid "Writable clone created"
+msgstr "റൈറ്റബിള്‍ ക്ലോണ്‍ ഉണ്ടാക്കിയിരിക്കുന്നു"
+
+msgid "Write"
+msgstr "എഴുതുക"
+
+msgid "Write and verify"
+msgstr "എഴുതി പരിശോധിക്കുക"
+
+msgid "Write failed"
+msgstr "എഴുത്തു് പരാജയപ്പെട്ടു"
+
+msgid "Write image"
+msgstr "ഇമേജ് എഴുതുക"
+
+msgid "Write not verified. Check disk. "
+msgstr "എഴുതുവാന്‍ അനുവാദമില്ല. ഡിസ്ക് പരിശോധിക്കുക. "
+
+msgid "Write to partition…"
+msgstr "പാര്‍ട്ടിഷനിലേക്ക് എഴുതുക…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "പരിശോധിക്കപ്പെടാത്ത എഴുത്തു്. നിങ്ങളുടെ സ്വാതന്ത്ര്യം സംരക്ഷിക്കൂ USB ബാക്കപ്പ്."
+
+msgid "Writeback"
+msgstr "റൈറ്റ്ബാക്ക്"
+
+msgid "Write…"
+msgstr "എഴുതുക…"
+
+msgid "Writing image"
+msgstr "ഇമേജ് എഴുതുക"
+
+msgid "Wrong UFS LUN"
+msgstr "തെറ്റായ UFS ലോജിക്കല്‍ യൂണിറ്റ്"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "നിങ്ങള്‍ ഡാറ്റ നഷ്ടപ്പെടുത്തുകയോ തടയുകയോ ചെയ്യും Linux ബൂട്ട് ചെയ്യുന്നതില്‍ നിന്നും."
+
+msgid "Your Fedora password is required."
+msgstr "നിങ്ങളുടെ Fedora അടയാളവാക്കു് ആവശ്യമുണ്ട്."
+
+msgid "Your home folder is shared over MTP"
+msgstr "നിങ്ങളുടെ ഹോം ഫോള്‍ഡര്‍ പങ്കുവയ്ക്കപ്പെട്ടിരിക്കുന്നു MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "നിങ്ങളുടെ ഹോം ഫോള്‍ഡര്‍ · വായിക്കാന്‍ മാത്രം ആജ്ഞകള്‍"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP, .sha256 എന്നിവ ചേരുന്നില്ല. ഒരു പുതിയ പകര്‍പ്പ് ലഭ്യമാക്കുക."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM കുറഞ്ഞത് ആവശ്യമുണ്ട് 1.5 GiB ലഭ്യമാണ്."
+
+msgid "ext4 error"
+msgstr "ext4 പിശകു്"
+
+msgid "raw"
+msgstr "റോ"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "വീണ്ടെടുക്കല്‍ · RAM ഒറ്റയ്ക്ക് · 5 മിനിട്ടുകള്‍"
+
+msgid "root · Writable"
+msgstr "root · എഴുതുവാന്‍ സാധിക്കുന്ന"
 
 msgid "‹  Back"
 msgstr "‹  പുറകോട്ടു്"

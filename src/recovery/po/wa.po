@@ -2,29 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: wa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Gåyotaedje di såvrité"
+
+msgid "   Incremental"
+msgstr "   Sauvegarde inkrementåle"
+
+msgid "   Path too long"
+msgstr "   Tchimin trop long"
+
+msgid "   ·   Connected"
+msgstr "   ·   Raloyî"
+
+msgid "   ·   First "
+msgstr "   ·   Prumire "
+
+msgid "   ·   Saved"
+msgstr "   ·   Schapé"
+
+msgid " GB free"
+msgstr " Go di libe"
+
+msgid " day"
+msgstr " djoû"
+
+msgid " days"
+msgstr " djoûs"
+
+msgid " entries   ·   "
+msgstr " intrêyes   ·   "
+
+msgid " free"
+msgstr " libe"
+
+msgid " items"
+msgstr " cayets"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " rantoeles · Tchoezixhoz on pont d 'accès"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " tchoezi"
+
+msgid " · Active"
+msgstr " · En alaedje"
+
+msgid " · External disk"
+msgstr " · Dfoûtrine plake"
+
+msgid " · Fast"
+msgstr " · Rapide tcherdjaedje"
+
+msgid " · High"
+msgstr " · Hôt"
+
+msgid " · Lowest battery"
+msgstr " · Li batreye li pus basse"
+
+msgid " · No battery data"
+msgstr " · Pont d 'dinêyes del batreye"
+
+msgid " · Standard"
+msgstr " · Prémetou"
+
+msgid " · Trickle"
+msgstr " · Lontins tcherdjaedje del batreye"
+
+msgid "+ Folder"
+msgstr "+ Ridant"
+
+msgid "+ New folder"
+msgstr "+ Novea ridant"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Oistêye seulmint les pacaedjes RPM aberwetîs. Les programes astalés eyet les fitchîs da vosse dmorèt intacts."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Minime 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB di rzervaedje minimom"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB aroymint · super dmeure avou Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 verifiaedjes · Riwaitîz l 'rapoirt divant"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back mantche l 'enondaedje do shell"
+
+msgid "32 days"
+msgstr "32 djoûs"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Arabe Btrfs root Li sopoirt po les sorvolumes eyet les waitroûles est dmandé."
+
+msgid "A modified super requires matching stock images."
+msgstr "On super candjmint a mezåjhe d 'imådjes ki corespondèt."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "On djournå do noyau di dvant a stî trové. Ebaguer pstore divant d 'renonder."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "On so-volume a pårt est ahivé. Li sistinme en alaedje eyet l' tchoes d' enondaedje ni sont nén candjîs."
+
+msgid "A single eligible USB drive is required."
+msgstr "On seul lijheu USB valide est dmandé."
+
+msgid "A trusted system keyring is required."
+msgstr "I gn a mezåjhe d 'on roye di clés fiyåve pol sistinme."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB permet des berwetaedjes di fitchîs al måjhon eyet des diagnostikes. Verifyîz l 'clé d' ene novele copiutrece a pårt. Disraloyî finixh l 'session."
+
+msgid "ADB keys"
+msgstr "Tapes ADB"
+
+msgid "About"
+msgstr "Åd fwait"
+
+msgid "Accent"
+msgstr "Accent"
+
 msgid "Actions"
 msgstr "Accions"
+
+msgid "Active slot "
+msgstr "Eplaeçmint en alaedje "
+
+msgid "Active slot  "
+msgstr "Eplaeçmint en alaedje  "
+
+msgid "Active · Manage"
+msgstr "En alaedje · Manaedjî"
 
 msgid "Add"
 msgstr "Radjouter"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Radjouter vosse clé aprume. Tos les raloyaedjes SSH seront cloyous eyet l 'elodjaedje avou l' sicret serè aresté. SSH rimåke essocté si nole clé n 'est disponibe."
+
+msgid "Adjust capacity"
+msgstr "Apontyî l' capacité"
+
+msgid "Administrator authentication"
+msgstr "Otintifiaedje do manaedjeu"
+
+msgid "Administrator session"
+msgstr "Session do manaedjeu"
+
 msgid "Advanced"
 msgstr "Sipepieus"
+
+msgid "Advanced profile required"
+msgstr "Sipepieus profil dimandé"
+
+msgid "Advanced roles"
+msgstr "Sipepieus rôles"
+
+msgid "After · Android + Fedora"
+msgstr "Après · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Aroymint"
 
 msgid "All"
 msgstr "Totafwait"
 
+msgid "All partitions"
+msgstr "Totes les pårticions"
+
+msgid "Allocate space to both systems."
+msgstr "Alouwer del plaece po les deus sistinmes."
+
+msgid "Allow ADB access?"
+msgstr "Permete l 'accès ADB?"
+
+msgid "Allow once"
+msgstr "Permete on côp"
+
+msgid "Allow serial shell?"
+msgstr "Permete li shell séreye?"
+
+msgid "Allow this computer?"
+msgstr "Permete cisse copiutrece ci?"
+
+msgid "Always allow"
+msgstr "Tofer permete"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Senseu d' lujhance di l' avirance nén disponibe."
+
+msgid "An administrator password is required."
+msgstr "On scret di manaedjeu est dmandé."
+
+msgid "Analyze"
+msgstr "Analijhe"
+
+msgid "Android and OTA"
+msgstr "Android eyet OTA"
+
+msgid "Android layout"
+msgstr "Adjinçmint Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Å moens 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonime"
+
+msgid "Any"
+msgstr "Nole"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Tot l 'monde k' a accès å lijheu pout lére ci novea fitchî. Nole pårticion ni srè scrijeye."
+
+msgid "Applied until reboot"
+msgstr "Mete en ouve disk 'a l' renondaedje"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Mete en ouve les coridjaedje otomatikes d 'e2fsck. Fé ene såvrité divant. Continuer?"
+
+msgid "Approval pending"
+msgstr "Aprovaedje en alaedje"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Approuver ene novele copiutrece sol waitroûle ADB."
+
+msgid "April"
+msgstr "d’ avri"
+
+msgid "Archive"
+msgstr "Årtchive"
+
+msgid "Archive already exists."
+msgstr "Årtchive egzistêye dedja."
+
+msgid "Archive and vault"
+msgstr "Årtchive eyet copete"
+
+msgid "Archive operation"
+msgstr "Operåcion d 'årtchive"
+
+msgid "Archive operation failed. Retry."
+msgstr "L 'operåcion d' årtchive a fwait berwete. Rissayîz."
+
+msgid "Archives"
+msgstr "Årtchive"
+
+msgid "Assume full ZIP"
+msgstr "Supôrter ZIP etir"
+
+msgid "At least 12 characters"
+msgstr "12 caracteres pol moens"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "12 caracteres pol moens · Wi-Fi fiyåve seulmint"
+
+msgid "At least 40 GiB"
+msgstr "Minime 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Å moens 50 GiB · Espåce seulmint"
+
+msgid "At least 64 GiB"
+msgstr "Minime 64 GiB"
+
+msgid "August"
+msgstr "d’ awousse"
+
+msgid "Authenticate at startup"
+msgstr "Otintifiaedje a l 'enondaedje"
+
+msgid "Authenticate for repair"
+msgstr "Otintifiaedje po rapexhî"
+
+msgid "Authentication"
+msgstr "Otintifiaedje"
+
+msgid "Authentication failed"
+msgstr "L' otintifiaedje a fwait berwete"
+
+msgid "Auto"
+msgstr "Ôtomaticmint"
+
+msgid "Auto-rotate"
+msgstr "Tournikete otomatike"
+
+msgid "Automatic brightness"
+msgstr "Rilujhance otomatike"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnosticaedje otomatike"
+
+msgid "Available"
+msgstr "Disponibe"
+
 msgid "Back"
 msgstr "En erî"
+
+msgid "Back to partitions"
+msgstr "En erî viè les divizions"
+
+msgid "Back to split"
+msgstr "En erî viè l' spårdaedje"
+
+msgid "Back up over SSH"
+msgstr "Sauvegarde so SSH"
 
 msgid "Backup"
 msgstr "Copeye di såvrité"
 
+msgid "Backup acknowledgment"
+msgstr "Acknowledgement of backup"
+
+msgid "Backup mismatch"
+msgstr "Dji n' a nén trové l' copieye di såvrité"
+
+msgid "Backup passphrase"
+msgstr "Sicret di såvrité"
+
+msgid "Backup tools"
+msgstr "Usteye po fé ene copeye di såvrité"
+
+msgid "Backup verified · Review install"
+msgstr "Gåyotêye di såvrité verifieye · Riwaitîz l 'astalaedje"
+
+msgid "Backups"
+msgstr "Gåyoles di såvrité"
+
+msgid "Bad"
+msgstr "Måva"
+
+msgid "Bad image digest"
+msgstr "Mwaijhe somme di controle d' imådje"
+
+msgid "Bad sparse header"
+msgstr "Tiestire d' imådje nén valide"
+
 msgid "Battery"
 msgstr "Batreye"
 
+msgid "Battery and temperature"
+msgstr "Batreye eyet tchåleur"
+
+msgid "Battery health"
+msgstr "Batreye"
+
+msgid "Battery temperature"
+msgstr "Tchåleur del batreye"
+
 msgid "Battery, thermals and storage"
 msgstr "Batireye, tinme et stocaedje"
+
+msgid "Before and after"
+msgstr "Divant et après"
+
+msgid "Before · "
+msgstr "Divant · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Seulmint vude USB. Dji n 'sai disfé. Ni disralodjîz nén."
+
+msgid "Blocked"
+msgstr "Bloké"
 
 msgid "Boot"
 msgstr "Enondaedje"
@@ -32,17 +383,350 @@ msgstr "Enondaedje"
 msgid "Boot and error logs"
 msgstr "Djournås d’ enondaedje et d’ arokes"
 
+msgid "Boot and slots"
+msgstr "Enondaedje eyet cåtes"
+
+msgid "Boot chain"
+msgstr "Tchinne d 'enondaedje"
+
+msgid "Boot events"
+msgstr "Evenmints d 'enondaedje"
+
+msgid "Boot logs"
+msgstr "Djournå d 'enondaedje"
+
+msgid "Boot rescue"
+msgstr "Saetchaedje d 'enondaedje"
+
+msgid "Boot rescue?"
+msgstr "Saetchî l '  enondaedje?"
+
+msgid "Boot slot A?"
+msgstr "Enonder l '  cåde A?"
+
+msgid "Boot slot B?"
+msgstr "Enondaedje di l '  åbe B?"
+
+msgid "Boot slots"
+msgstr "Eplaeçmints d 'enondaedje"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Estat d 'enondaedje · 4 MiB dimandés"
+
+msgid "Boot system A"
+msgstr "Sistinme d 'enondaedje A"
+
+msgid "Boot system B"
+msgstr "Sistinme d 'enondaedje B"
+
+msgid "Boot timeout"
+msgstr "Tårdjaedje d 'enondaedje"
+
+msgid "Brightness"
+msgstr "Rilujhance"
+
+msgid "Brightness control unavailable."
+msgstr "Controle del rilujhance nén disponibe."
+
+msgid "Browse archives"
+msgstr "Foyter les årtchiveas"
+
+msgid "Browse files"
+msgstr "Foytaedje des fitchîs"
+
+msgid "Browse members"
+msgstr "Foyter les mimbes"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Tchoezi po cloner"
+
+msgid "Btrfs snapshots"
+msgstr "Waitroûlêyes Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Destinåcion ocupêye ou en dobe"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   Lére seulmint"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  Writeable"
+
+msgid "CHROOT options"
+msgstr "Tchuzes CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Manaedjeu · Sicrijhåve"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Récupéraedje DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Sistinme di rapexhaedje"
+
+msgid "CPU auto"
+msgstr "CPU otomatike"
+
+msgid "CPU saver"
+msgstr "Sipårgneu CPU"
+
+msgid "Cache"
+msgstr "Muchete"
+
+msgid "Calibration required"
+msgstr "Calibraedje dimandé"
+
 msgid "Cancel"
 msgstr "Rinoncî"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Dji n' sai trover ou monter Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Dji n 'sai vey avou les fitchîs."
+
+msgid "Cannot open file session."
+msgstr "Dji n 'sai drovi l' fitchî session."
+
+msgid "Cannot open provisioning input"
+msgstr "Dji n' a savou drovi l' intrêye d' provisioning"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Dji n 'sai lére l' årtchive. Hårdêyes, fitchîs sipeciås eyet tchmins nén seur sont ridjetés. Limite di 10,000 intrêyes eyet 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Dji n 'sai lére les tapes"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Dji n 'sai eployî cisse årtchive. Verifyîz l' sinateure di l 'evoyeu."
 
 msgid "Capacity"
 msgstr "Capacité"
 
+msgid "Capacity unknown"
+msgstr "Capacité nén cnoxhowe"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Li catchaedje a fwait berwete. Verifyîz vosse lodjaedje, batreye eyet raloyaedje USB."
+
+msgid "Change GPT"
+msgstr "Candjî GPT"
+
+msgid "Changed"
+msgstr "Candjî"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Les candjmints sont schapés sol plake. Ene mwaijhe comande pôreut fé ki Fedora n' enonde nén. Tapez exit po moussî foû."
+
+msgid "Charging"
+msgstr "Batreye"
+
+msgid "Check"
+msgstr "Verifyî"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Verifyî les usteyes eyet droets di Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Waitîz l 'USB, li grandeu ZIP eyet l' RAM libe."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Verifyîz li Wi-Fi eyet vosse clé SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Verifyî Wi-Fi, li SSH destinåcion, known_hosts et id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Verifyî eyet rapexhî ext4"
+
+msgid "Check available memory and session."
+msgstr "Verifyî li memwere disponibe eyet l 'session."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Verifyîz li santé del batreye, li tcherdjaedje (å moens 40%), l' eplaeçmint di Fedora (8 GiB) eyet les limites d' artchive. Laissez 2 GiB libre sur la destination."
+
+msgid "Check battery, packages and storage."
+msgstr "Verifyî batreye, pacaedjes eyet wårdaedje."
+
+msgid "Check charge and free space."
+msgstr "Waitî li tcherdjaedje eyet l 'eplaeçmint libe."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Li verifiaedje a fwait berwete. GPT nén candjî."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Li verifiaedje a fwait berwete. Verifyîz l 'volume eyet l' batreye."
+
+msgid "Check kernel"
+msgstr "Verifyî li noyau"
+
+msgid "Check password length"
+msgstr "Verifyî l 'longeu do scret"
+
+msgid "Check space and battery."
+msgstr "Waitîz l 'eplaeçmint eyet l' batreye."
+
+msgid "Check system"
+msgstr "Verifyî li sistinme"
+
+msgid "Check system health"
+msgstr "Verifyî l 'såvrité do sistinme"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Waitîz l 'tchinne USB, li scret, l' espåce eyet l 'no del såme. Les fitchîs egzistants n' sont nén sipotchîs."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Waitîz l 'cåbe des dnêyes eyet l' pôrt USB sol copiutrece. Rissayîz di vs raloyî."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Verifyîz l 'éndjin USB ext4 eyet l' sicret. Seulmint les pårticions nén eployeyes sont sopoirtêyes. Les fitchîs egzistants sont wårdés."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Verifyîz l '  complète sauvegarde eyet tos les hårdêyes sol minme såme. Enonder ene novele complète sûreté si dmandé."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Verifyîz l' båze di dnêyes des pacaedjes, metoz a djoû Fedora oudonbén ristalez les pacaedjes core. Rafristez po vey li dierin djournå DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Waitîz si l 'djournå d' enondaedje di dvant n 'est nén trop tård. Disraloyî les éndjins USB eyet rissayî."
+
+msgid "Check your input."
+msgstr "Waitîz vosse intrêye."
+
+msgid "Check, upgrade or repair"
+msgstr "Verifyî, met a djoû ou rapexhî"
+
+msgid "Checking SSH…"
+msgstr "Dji verifiye SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Dji verifeye l 'racourti ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Dji verifeye li sinateure eyet l 'ådvins…"
+
+msgid "Checking system…"
+msgstr "Dji verifeye li sistinme…"
+
+msgid "Choose a home file to restore"
+msgstr "Tchoezixhoz on fitchî måjhon po rassonrer"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Tchoezixhoz on novea no dins on ridant egzistant."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Tchoezi ene pårticion   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Netyî l 'astalaedje disface totes les dnêyes di l' uzeu. Sicrire super, userdata eyet dtbo en alaedje eyet l 'enondaedje. Verifyîz vos sauvegardes eyet vosse difoûtrin tchmin di rapexhaedje."
+
+msgid "Clean packages"
+msgstr "Netyî les pacaedjes"
+
+msgid "Cleanup"
+msgstr "Netaedje"
+
+msgid "Cleanup plan"
+msgstr "Netyî l 'plan"
+
+msgid "Clear"
+msgstr "Netyî"
+
+msgid "Clear history"
+msgstr "Netyî l 'istwere"
+
+msgid "Clear package cache"
+msgstr "Netyî muchete des pacaedjes"
+
+msgid "Clear sideload files"
+msgstr "Netyî les fitchîs tcherdjîs sol costé"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Ôrlodje nén disponibe. Sincronijhî l 'eure dins Fedora."
+
 msgid "Close"
 msgstr "Clôre"
 
+msgid "Close connections first"
+msgstr "Clôre li raloyaedje divant"
+
+msgid "Close terminal"
+msgstr "Clôre li terminå"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Clôre les berwetaedjes eyet eployî ene session manaedjeu locåle."
+
+msgid "Close transfers first."
+msgstr "Cloyoz les transfermints en prumî."
+
+msgid "Cold"
+msgstr "Froedweather condition"
+
 msgid "Columns"
 msgstr "Colones"
+
+msgid "Compare"
+msgstr "Rapoirter"
+
+msgid "Compare home files in two archives"
+msgstr "Compôzer les fitchîs måjhon dins deus årtchiveas"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Compôzer l' clé ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Compôzer l 'fingerprint do PC"
+
+msgid "Completed"
+msgstr "Fini"
+
+msgid "Confirm"
+msgstr "Acertiner"
+
+msgid "Confirm action"
+msgstr "Acertiner l 'accion"
+
+msgid "Confirm on device"
+msgstr "Acertiner so l 'éndjin"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Acertiner sol waitroûle tactile."
+
+msgid "Confirm operation"
+msgstr "Acertiner l 'operåcion"
+
+msgid "Confirmation mismatch"
+msgstr "Discordance d 'acertinaedje"
+
+msgid "Confirmed"
+msgstr "Acertinaedje"
+
+msgid "Connect"
+msgstr "Raloyaedje"
+
+msgid "Connect a USB data cable"
+msgstr "Raloyî on câble di dnêyes USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Raloyî on câble di dnêyes USB po MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Raloyî on câble di dnêyes USB å PC."
+
+msgid "Connect from PC"
+msgstr "Raloyaedje a pårti do PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Raloyî ene linwete USB ext4 avou del plaece libe. Çoula n 'changeye ki l' tåvlea des pårticions. Les fitchîs n 'sont nén bodjîs eyet nole OS n' est astalé. Les dnêyes polèt esse pierdowes."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Raloyî å Wi-Fi aprume."
+
+msgid "Connect with password"
+msgstr "Raloyî avou on scret"
+
+msgid "Connected"
+msgstr "Raloyî"
 
 msgid "Connecting"
 msgstr "Raloyaedje"
@@ -50,29 +734,185 @@ msgstr "Raloyaedje"
 msgid "Connecting…"
 msgstr "Raloyaedje…"
 
+msgid "Connection details"
+msgstr "Detays do raloyaedje"
+
+msgid "Connection failed"
+msgstr "Raloyaedje fwait berwete"
+
+msgid "Connection failed. Check the password."
+msgstr "Li raloyaedje a fwait berwete. Waitîz l 'sicret."
+
 msgid "Connections"
 msgstr "Raloyaedjes"
 
 msgid "Continue"
 msgstr "Continouwer"
 
+msgid "Continue to Fedora"
+msgstr "Continouwer viè Fedora"
+
+msgid "Cool"
+msgstr "Froedweather condition"
+
+msgid "Copied and verified"
+msgstr "Copyî eyet verifié"
+
 msgid "Copy"
 msgstr "Copyî"
+
+msgid "Copy and verify"
+msgstr "Copyî eyet verifier"
+
+msgid "Copy files to USB"
+msgstr "Copyî fitchîs viè USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Copyî aprume cwand on bodje emey les plakes."
 
 msgid "Copy here"
 msgstr "Copyî chal"
 
+msgid "Copy queue"
+msgstr "Copyî cawêye"
+
+msgid "Copy to"
+msgstr "Copyî viè"
+
 msgid "Copying"
 msgstr "Dji copeye"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Dji n 'sai mete en ouve li môde CPU po tos les clusters."
+
+msgid "Could not save. Remove a key."
+msgstr "Dji n 'sai schaper. Oister ene clé."
+
+msgid "Create"
+msgstr "Ahiver"
+
+msgid "Create ZIP"
+msgstr "Ahiver ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Ahiver ene waitroûlêye ou ene copeye sicrijhåve"
 
 msgid "Create folder"
 msgstr "Ahiver ridant"
 
+msgid "Create…"
+msgstr "Ahiver…"
+
+msgid "Critical"
+msgstr "Critike"
+
+msgid "Current administrator session"
+msgstr "Session do manaedjeu do moumint"
+
+msgid "Current boot"
+msgstr "Enondaedje do moumint"
+
+msgid "Current layout"
+msgstr "Adjinçmint do moumint"
+
+msgid "Current layout and new plan"
+msgstr "Adjinçmint do moumint eyet novea plan"
+
+msgid "Custom names and order"
+msgstr "Nomes eyet ôre da vosse"
+
 msgid "Cut"
 msgstr "Côper"
 
+msgid "DEFLATE init"
+msgstr "Dji n 'sai enonder DEFLATE"
+
+msgid "DNF cache"
+msgstr "Muchete DNF"
+
+msgid "DNF check"
+msgstr "Waitaedje DNF"
+
+msgid "DNF completed."
+msgstr "DNF fwait."
+
+msgid "DNF job running…"
+msgstr "Bouye DNF en alaedje…"
+
+msgid "DNF packages"
+msgstr "Pacaedjes DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF reastale bash, coreutils, RPM eyet dnf5. Wårdez l 'enerdjeye en alaedje disk' a l 'terminaedje del bouye."
+
+msgid "DNF reported an error."
+msgstr "DNF a rapoirté ene aroke."
+
+msgid "DNF update"
+msgstr "Mete a djoû DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF met a djoû l 'espåce uzeu di Fedora. Les pacaedjes do noyau, do rcupaedje eyet d' enondaedje sont eshonne. Wårdez l 'enerdjeye en alaedje disk' al bouye est fwaite."
+
+msgid "Dark"
+msgstr "Foncé"
+
+msgid "Data allocation"
+msgstr "Apontiaedje des dnêyes"
+
+msgid "Data loss consent"
+msgstr "Acceptaedje del pierdaedje di dnêyes"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Les dnêyes polèt esse pierdowes. Tapez exactement po acertiner."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Les dnêyes sol particion tchoezeye pôrént esse pierdowes. Verifyîz vosse limero di såvrité eyet li limero del particion. Li scrijhaedje n 'pout nén esse annulé."
+
+msgid "Data partitions"
+msgstr "Dispårticions di dnêyes"
+
+msgid "Data · "
+msgstr "Date · "
+
+msgid "Date ↓"
+msgstr "Date ↓"
+
+msgid "Dead"
+msgstr "Mort"
+
+msgid "December"
+msgstr "di decimbe"
+
+msgid "Decrypt"
+msgstr "Discripter"
+
+msgid "Decrypt file"
+msgstr "Discripter fitchî"
+
 msgid "Delete"
 msgstr "Disfacer"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Disfacer les contes, les dnêyes da vosse eyet les programes radjoutés?"
+
+msgid "Delete files"
+msgstr "Disfacer fitchîs"
+
+msgid "Delete staged files?"
+msgstr "Disfacer les fitchîs en alaedje?"
+
+msgid "Delete…"
+msgstr "Disfacer…"
+
+msgid "Deny"
+msgstr "Rifuzé"
+
+msgid "Dependencies"
+msgstr "Aloyances"
+
+msgid "Dependencies and core files"
+msgstr "Aloyances eyet fitchîs core"
 
 msgid "Desktop"
 msgstr "Sicribanne"
@@ -80,17 +920,80 @@ msgstr "Sicribanne"
 msgid "Details"
 msgstr "Detays"
 
+msgid "Detected"
+msgstr "Di trovê"
+
 msgid "Device"
 msgstr "Éndjin"
+
+msgid "Device mode"
+msgstr "Môde d 'éndjin"
+
+msgid "Device status"
+msgstr "Estat di l 'éndjin"
+
+msgid "Device, versions and installation"
+msgstr "Éndjin, modêyes eyet astalaedje"
 
 msgid "Devices"
 msgstr "Éndjins"
 
+msgid "Diagnose"
+msgstr "Diagnosticaedje"
+
 msgid "Diagnostics"
 msgstr "Diagnostike"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostike eyet intégrité RPM"
+
 msgid "Disabled"
 msgstr "Essocté"
+
+msgid "Discard RAM copy"
+msgstr "Disfacer copeye RAM"
+
+msgid "Discharging"
+msgstr "Dji discharge"
+
+msgid "Disconnect"
+msgstr "Disraloyî"
+
+msgid "Disconnected"
+msgstr "Disraloyî"
+
+msgid "Disk"
+msgstr "Plake"
+
+msgid "Disk & network"
+msgstr "Diskete & rantoele"
+
+msgid "Disk check"
+msgstr "Verifiaedje del plake"
+
+msgid "Disk passphrase"
+msgstr "Sicret del plake"
+
+msgid "Disk report"
+msgstr "Rapoirt sol plake"
+
+msgid "Disk response unavailable"
+msgstr "Response del plake nén disponibe"
+
+msgid "Disk usage"
+msgstr "Eployaedje del plake"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Plake · UFS + USB / Rantoele · Èn nén eployî bouye en erî"
+
+msgid "Display"
+msgstr "Håynaedje"
+
+msgid "Display and CPU"
+msgstr "Håynaedje eyet CPU"
+
+msgid "Display and appearance"
+msgstr "Håynaedje eyet rivnance"
 
 msgid "Display, security and input"
 msgstr "Waitroûle, såvrité et intrêye"
@@ -98,41 +1001,449 @@ msgstr "Waitroûle, såvrité et intrêye"
 msgid "Done"
 msgstr "Tot fwait"
 
+msgid "Download"
+msgstr "Aberwetaedje"
+
+msgid "Download system archive"
+msgstr "Aberweter årtchive sistinme"
+
+msgid "Downloading"
+msgstr "Aberwetaedje"
+
+msgid "Downloading system…"
+msgstr "Aberweter sistinme…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Aberwetaedje eyet tcherdjaedje di costé ADBName"
+
+msgid "Dual"
+msgstr "Dobe"
+
+msgid "Duplicate files"
+msgstr "Fitchîs e dobe"
+
+msgid "Each account has its own trusted computers."
+msgstr "Tchinne conte a ses prôpes copiutreces fiyåves."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Tot l' sistinme d' enondaedje"
+
 msgid "Edit"
 msgstr "Candjî"
+
+msgid "Empty folder"
+msgstr "Ridant vude"
+
+msgid "Enable 5 min"
+msgstr "Mete en alaedje 5 min"
+
+msgid "Enabled"
+msgstr "Mete en alaedje"
+
+msgid "Encrypt"
+msgstr "Ecripter"
+
+msgid "Encrypt and back up"
+msgstr "Ecripter eyet fé ene copeye di såvrité"
+
+msgid "Encrypt file"
+msgstr "Ecripter fitchî"
+
+msgid "Encrypted USB backup"
+msgstr "Ecripté USB copiutrece"
+
+msgid "Encrypted partition backups"
+msgstr "Gåyoles di såvrité ecriptêyes"
+
+msgid "Encrypted remote backup"
+msgstr "Gåyotêye di såvrité ecriptêye å lon"
 
 msgid "Encryption"
 msgstr "Ecriptaedje"
 
+msgid "Enter"
+msgstr "Enonder"
+
+msgid "Enter the backup passphrase."
+msgstr "Tapez l 'sicret di såvrité."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Tapez l 'oridjinne userdata Capacité di prévoeyaedje."
+
+msgid "Erase"
+msgstr "Disfacer"
+
+msgid "Erase all data and install"
+msgstr "Disfacer totes les dnêyes eyet astaler"
+
+msgid "Erase and install"
+msgstr "Disfacer eyet astaler"
+
+msgid "Error "
+msgstr "Aroke "
+
+msgid "Error help"
+msgstr "Aroke d 'aidance"
+
+msgid "Errors"
+msgstr "Arokes"
+
+msgid "Errors corrected."
+msgstr "Arokes coridjîyes."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Arokes di trovêyes. Fé ene copeye di såvrité divant d 'sayî d' rapexhî otomaticmint."
+
+msgid "Estimate"
+msgstr "Estimåcion"
+
+msgid "Estimate includes excluded files."
+msgstr "L 'estimer inclût les fitchîs disfacés."
+
+msgid "Estimate unavailable"
+msgstr "Estimåcion nén disponibe"
+
+msgid "Estimated full in · "
+msgstr "Estimåcion di rimplixhaedje · "
+
+msgid "Estimated wear · A"
+msgstr "Estimåcion di l' usaedje · A"
+
+msgid "Estimated wear · B"
+msgstr "Estimåcion di l' usaedje · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Disfacer l 'enondaedje, l' firmware, les clés cnoxhous eyet les muchetes."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Disfacer les rawetes · 0 – 100%"
+
+msgid "Execute"
+msgstr "Enonder"
+
+msgid "Existing dual boot"
+msgstr "Dobe- enondaedje egzistant"
+
+msgid "Existing files are preserved."
+msgstr "Les fitchîs egzistants sont wårdés."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Les pårticions egzistantes n 'polèt nén esse conteyes deus côps."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Ratindou Uke Fedora manifest.json, SHA256SUMS, boot.img eyet linux.img ou userdata.img."
+
 msgid "Expired"
 msgstr "Espiré"
+
+msgid "Export"
+msgstr "Ebaguer"
+
+msgid "Export as a file on USB"
+msgstr "Ebaguer come fitchî so USB"
+
+msgid "Export image"
+msgstr "Ebaguer imådje"
+
+msgid "Export to USB"
+msgstr "Ebaguer viè USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Ebaguer imådje nén ecriptêye viè USB"
+
+msgid "External volume"
+msgstr "Difoûtrin volume"
+
+msgid "Extract"
+msgstr "Rapexhî"
+
+msgid "Extract to folder"
+msgstr "Disfacer e ridant"
+
+msgid "Extraction folder"
+msgstr "Ridant d' ebagaedje"
+
+msgid "Extras"
+msgstr "Rawetes"
+
+msgid "Failed service start"
+msgstr "Dji n 'sai enonder l' siervice"
+
+msgid "Failed services"
+msgstr "Siervices ki n 'ont nén stî"
+
+msgid "Failed. Check your entries."
+msgstr "Dji n 'a savou. Verifyîz vos intrêyes."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot copeye preparêye"
+
+msgid "February"
+msgstr "di fevrî"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / ·   Writeable CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Les fitchîs Fedora eyet l' måjhon di ç' conte ci. Dji n' a nén les fitchî d' enondaedje, li firmware, les clés cnoxhous eyet les muchetes. Les fichîjes da vosse polèt aveur des dnêyes sensistés."
+
+msgid "Fedora in "
+msgstr "Fedora e "
+
+msgid "Fedora only"
+msgstr "Fedora seulmint"
+
+msgid "Fedora packages"
+msgstr "Pacaedjes Fedora"
+
+msgid "Fedora repair center"
+msgstr "Cinte di rapexhaedje di Fedora"
+
+msgid "Fedora root"
+msgstr "Raecene di Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root verifié"
+
+msgid "Fedora share"
+msgstr "Pårtaedje Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Pårtaedje Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora eploye tot l' eplaeçmint ki dmeure après les rawetes."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 40 GiB pol moens"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lére eyet scrire"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, deure plake et terminå"
 
+msgid "Fetching GitHub releases…"
+msgstr "Dji rprind les eployaedjes di GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Dj 'aprind les rimåkes…"
+
+msgid "File changed. Select it again."
+msgstr "Li fitchî a candjî. Ritchoezixhoz l 'fitchî."
+
+msgid "File copy"
+msgstr "Copyî fitchî"
+
+msgid "File could not be saved"
+msgstr "Dji n 'sai schaper l' fitchî"
+
+msgid "File details"
+msgstr "Detays do fitchî"
+
+msgid "File integrity"
+msgstr "Intégrité do fitchî"
+
+msgid "File name"
+msgstr "No d 'fitchî"
+
+msgid "File operation in progress."
+msgstr "Operåcion sol fitchî en alaedje."
+
+msgid "File restored"
+msgstr "Fitchî rassonré"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Siervice di fitchî aresté. Li rantoele est co en alaedje."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Li pårtaedje di fitchîs eyet l 'terminå ont mezåjhe d' on scret di manaedjeu."
+
 msgid "File system"
 msgstr "Sistinme di fitchî"
+
+msgid "File systems"
+msgstr "Sistinme di fitchîs"
+
+msgid "File transfer · Back to SSH"
+msgstr "Transfers di fitchîs · Rivni a SSH"
 
 msgid "Files"
 msgstr "Fitchîs"
 
+msgid "Files and shell"
+msgstr "Fitchîs eyet shell"
+
+msgid "Files extracted"
+msgstr "Fitchîs astalés"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Les fitchîs vont potchî dins on novea Uke-… ridant dins vosse måjhon. Les fitchîs egzistants sont wårdés."
+
 msgid "Filesystem"
 msgstr "Sistinme di fitchî"
+
+msgid "Filesystem check"
+msgstr "Verifiaedje do sistinme di fitchîs"
+
+msgid "Filesystem clean."
+msgstr "Sistinme di fitchîs net."
+
+msgid "Filters"
+msgstr "Passetes"
+
+msgid "First install"
+msgstr "Prumire astaleye"
+
+msgid "First only"
+msgstr "Seulmint li prumire"
+
+msgid "Flashlight"
+msgstr "FlashName"
+
+msgid "Flashlight unavailable."
+msgstr "Flashlight nén disponibe."
+
+msgid "Flashlight · 60 s"
+msgstr "FlashName · 60 seg."
+
+msgid "Folder"
+msgstr "Ridant"
 
 msgid "Folders and permissions"
 msgstr "Ridants et permissions"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Po USB, intrîz ene copeye di såvrité a pårti del måjhon."
+
+msgid "Forget"
+msgstr "Disfacer"
+
+msgid "Forget saved network?"
+msgstr "Disfacer li rantoele schapêye?"
+
+msgid "Forget this computer"
+msgstr "Disfacer cisse copiutrece"
+
+msgid "Format status unavailable"
+msgstr "L' estat del cogne n' est nén disponibe"
+
+msgid "Format unverified"
+msgstr "Cogne nén verifieye"
+
+msgid "Formatting ext4"
+msgstr "Dji formate ext4"
+
+msgid "Free space and cache"
+msgstr "Espåce libe eyet muchete"
+
+msgid "Friday"
+msgstr "vénrdi"
+
+msgid "Full"
+msgstr "Tcherdjî a fond"
+
+msgid "Full + reserve"
+msgstr "Rimpli + rizerve"
+
+msgid "Full backup"
+msgstr "Gåyotaedje di såvrité"
+
+msgid "Full file backup"
+msgstr "Gåyotaedje di såvrité etir"
+
+msgid "Full or incremental"
+msgstr "Complet ou inkrementå"
+
+msgid "Full stall"
+msgstr "Memwere rimpleye"
+
+msgid "GPT and rollback"
+msgstr "GPT eyet rivni en erî"
+
+msgid "GPT change · Data loss risk"
+msgstr "Candjmint GPT · Risse di pierdaedje di dnêyes"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Les candjmints GPT polèt disfacer des dnêyes. Les sistinme di fitchîs n' sont nén bodjîs."
+
+msgid "GPT digest failed"
+msgstr "Li rascourti GPT a fwait berwete"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT n' rassonre nén les fitchîs. Ene såvrité da vosse est dmandée."
+
+msgid "GPT header checksum differs"
+msgstr "Li checksum del tiestire GPT difere"
+
+msgid "GPT map and USB edits"
+msgstr "Aspougnî li mape GPT eyet l' USB"
+
+msgid "GPT name"
+msgstr "No GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Li léjhaedje do sourdant GPT n' est nén fini"
+
+msgid "GPT tools"
+msgstr "Usteye GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT verifié. Astaler des imådjes do sistinme divant d' enonder."
+
+msgid "Gateway"
+msgstr "Passete"
+
+msgid "Generations"
+msgstr "Djeneråcion"
+
+msgid "GitHub access or verification failed."
+msgstr "L' accès a GitHub ou l' otintifiaedje a fwait berwete."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, locå ZIP eyet USB"
+
 msgid "Go back"
 msgstr "Rivni en erî"
+
+msgid "Go to path · home / usb"
+msgstr "Potchî å tchmin · måjhon / USB"
 
 msgid "Good"
 msgstr "Boune"
 
+msgid "Graphics"
+msgstr "Grafikes"
+
+msgid "Grid"
+msgstr "Grile"
+
 msgid "Group"
 msgstr "Groupe"
 
+msgid "Grow…"
+msgstr "Agrandi…"
+
 msgid "Help"
 msgstr "Aidance"
+
+msgid "Hidden"
+msgstr "Catchî"
+
+msgid "Hidden SSID"
+msgstr "Catchî SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi catchî"
+
+msgid "Hide"
+msgstr "Catchî"
+
+msgid "Hide hidden files"
+msgstr "Catchî les fitchîs catchîs"
+
+msgid "Hide keyboard"
+msgstr "Catchî taprece"
 
 msgid "History"
 msgstr "Istwere"
@@ -140,68 +1451,734 @@ msgstr "Istwere"
 msgid "Home"
 msgstr "Måjhon"
 
+msgid "Home files"
+msgstr "Fitchîs måjhon"
+
+msgid "Home files differing between the selected archives"
+msgstr "Les fitchîs måjhon sont diferins etur les årtchiveas tchoezis"
+
 msgid "Home folder"
 msgstr "Ridant måjhon"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Ridant måjhon · On seul fitchî · 1 GiB macsimom"
+
+msgid "Hot"
+msgstr "Tchåleur"
+
+msgid "I understand. Continue"
+msgstr "Dji comprind. Continouwer"
+
+msgid "I verified my backup and recovery path"
+msgstr "Dji m' a verifié l' tchimin del såvrité eyet do rapexhaedje"
+
+msgid "I/O error"
+msgstr "Aroke I/R"
+
+msgid "Identifiers hidden."
+msgstr "Idintifieus catchîs."
+
+msgid "Idle"
+msgstr "Nén en alaedje"
+
+msgid "Image"
+msgstr "Imådje di plake"
+
+msgid "Image exported to USB"
+msgstr "Imådje ebagêye viè USB"
+
+msgid "Image overflow"
+msgstr "L' imådje est trop grande"
+
+msgid "Image verified"
+msgstr "Imådje verifieye"
+
+msgid "Image · Read only"
+msgstr "Imådje · Lére seulmint"
+
+msgid "Incremental"
+msgstr "Sauvegarde inkrementåle"
+
+msgid "Incremental backup"
+msgstr "Sauvegarde inkrementåle"
 
 msgid "Information"
 msgstr "Infôrmåcion"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Intrêye"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Waitî ou rapexhî dins on chroot k' on pout scrire"
+
+msgid "Install age"
+msgstr "Astaler eure"
+
+msgid "Install stopped · "
+msgstr "Astalemint aresté · "
+
+msgid "Installation"
+msgstr "Astaler"
+
 msgid "Installation and partitioning"
 msgstr "Astalaedje et pårticionaedje"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Astaleu blocé. Verifyîz li session eyet l 'diskete."
+
+msgid "Installed"
+msgstr "Astalé"
+
+msgid "Installed · Four partitions verified"
+msgstr "Astalé · Cwate pårticions verifiêyes"
+
+msgid "Insufficient free space."
+msgstr "Nén del plaece assez."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nén del plaece assez. Verifyîz l' capacité eyet les divizions di tchoezi."
+
+msgid "Interface language"
+msgstr "Lingaedje di l 'eterface"
+
+msgid "Interface scale"
+msgstr "Schåle di l 'eterface"
+
+msgid "Internal layout"
+msgstr "Divintrinne adjinçmint"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Aberwetaedjes djokers racourtis otomaticmint"
+
+msgid "Invalid compressed data"
+msgstr "Dinêyes rastrindouyes nén valides"
+
+msgid "Invalid extent"
+msgstr "Fortchete di plakes nén valide"
+
+msgid "Invalid name"
+msgstr "No nén valide"
+
+msgid "Invalid optional size."
+msgstr "Grandeu di tchoezixhaedje nén valide."
+
+msgid "Invalid partition"
+msgstr "Particion nén valide"
+
+msgid "Invalid signature"
+msgstr "Sinateure nén valide"
+
+msgid "Invalid value. Check the size."
+msgstr "Valixhance nén valåbe. Waitîz l 'grandeu."
+
+msgid "Irreversible · Active slot"
+msgstr "Nén rtournåve · Eplaeçmint en alaedje"
+
+msgid "January"
+msgstr "di djanvî"
+
+msgid "Join Wi-Fi"
+msgstr "Raloyaedje Wi-Fi"
+
+msgid "July"
+msgstr "di djulete"
+
+msgid "June"
+msgstr "di djun"
+
+msgid "KDE and GNOME"
+msgstr "KDE et GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Wårder les fitchîs oudonbén enonder a pårti do zero"
+
+msgid "Keep my personal files"
+msgstr "Wårder mes fitchîs da vosse"
+
+msgid "Keep power and USB connected."
+msgstr "Wårder l 'enerdjeye eyet l' USB raloyîs."
+
+msgid "Keep power and storage connected."
+msgstr "Wårder l 'enerdjeye eyet l' wårdaedje raloyîs."
+
+msgid "Keep power on until completion."
+msgstr "Wårder l 'enerdjeye en alaedje disk' al fén."
+
+msgid "Keep power on until the job completes."
+msgstr "Wårder l 'enerdjeye en alaedje disk' al bouye est fwaite."
+
+msgid "Keep the system"
+msgstr "Wårder li sistinme"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Wårder l 'tablèt en alaedje disk' a l 'operåcion fwaite."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Wårdez vosse sicret. I n 'pout nén esse rapexhî."
 
 msgid "Kernel"
 msgstr "Nawea"
 
+msgid "Kernel and channel"
+msgstr "Kernel eyet canå"
+
+msgid "Kernel oops"
+msgstr "Oups do noyau"
+
+msgid "Kernel panic"
+msgstr "Panik do noyauComment"
+
+msgid "Kernel recovery"
+msgstr "Rapexhaedje do noyau"
+
+msgid "Kernel · "
+msgstr "Nawea · "
+
+msgid "Key exists. Use session only."
+msgstr "Clé egzistêye dedja. Eployî seulmint li session."
+
+msgid "Key installation failed."
+msgstr "L 'astalaedje del clé a fwait berwete."
+
+msgid "Keyboard"
+msgstr "Taprece"
+
+msgid "Keyboard layout"
+msgstr "Adjinçmint del taprece"
+
+msgid "Keyboard layout and devices"
+msgstr "Adjinçmint del taprece eyet éndjins"
+
+msgid "Keys only"
+msgstr "Seulmint les tapes"
+
+msgid "Keys only · 15 min"
+msgstr "Tapes seulmint · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Lére seulmint"
+
 msgid "Language"
 msgstr "Lingaedje"
+
+msgid "Language and input"
+msgstr "Lingaedje eyet intrêye"
 
 msgid "Language name"
 msgstr "Walon"
 
+msgid "Last byte"
+msgstr "Dierin octet"
+
+msgid "Latest known local package"
+msgstr "Dierin pacaedje locå cnoxhou"
+
+msgid "Layout"
+msgstr "Adjinçmint"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Les candjmints d 'adjinçmint eployèt l' redjon di dnêyes etire."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Laisser au moins 64 GiB pour Android."
+
+msgid "Leaving cancels the download."
+msgstr "Djivêye des aberwetaedjes"
+
+msgid "Light"
+msgstr "Léjheu"
+
+msgid "Lines examined · "
+msgstr "Royes scrîtes · "
+
+msgid "Linux space"
+msgstr "Espåce Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Rascourti LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly sins rawetes eploye li stoc userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · A vosse môde"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · No tchoezixheu"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Tchuze di pårticions"
+
+msgid "List"
+msgstr "Djivêye"
+
+msgid "List truncated"
+msgstr "Djivêye tronkeye"
+
+msgid "Local "
+msgstr "Locå "
+
+msgid "Local ZIP"
+msgstr "ZIP locå"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Rantoele locåleComment   ·   OpenSSH"
+
 msgid "Lock"
 msgstr "Eclawer"
+
+msgid "Lock and monitor"
+msgstr "Aclawer eyet vey"
+
+msgid "Lock and session"
+msgstr "Aclawer eyet aclawer session"
+
+msgid "Lock private screens"
+msgstr "Aclawer waitroûle privêye"
+
+msgid "Lock rotation"
+msgstr "Aclawer rotaedje"
+
+msgid "Lock when idle at home"
+msgstr "Aclawer cwand on n 'est nén a l' måjhon"
+
+msgid "Locking cancels the paused queue."
+msgstr "Aclawer rinonce li cawêye djokêye."
+
+msgid "Locking ends authorization."
+msgstr "Aclawer finixh l 'otorijhåcion."
+
+msgid "Logs"
+msgstr "Djournå"
+
+msgid "Looking for archives…"
+msgstr "Dji cweri après des årtchives…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Fitchîs da vosseName"
+
+msgid "MTP + serial shell"
+msgstr "Shell MTP + séreye"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lére eyet scrire"
+
+msgid "MTP · Read only"
+msgstr "MTP · Lére seulmint"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Fé ene copeye locåle do fitchî root so-volume sol minme lijheu. Les so-volumes imbriké sont disfacés."
+
+msgid "Manage keys"
+msgstr "Manaedjî les clés"
+
+msgid "Manual"
+msgstr "Al mwin"
+
+msgid "Manual capacity"
+msgstr "Capacité al mwin"
+
+msgid "March"
+msgstr "di måss"
+
+msgid "May"
+msgstr "di may"
+
+msgid "Measured power"
+msgstr "Puxhance muzurêye"
 
 msgid "Memory"
 msgstr "Memwere"
 
+msgid "Memory in use"
+msgstr "Memwere eployeye"
+
+msgid "Memory pressure · 10 s"
+msgstr "Pression del memwere · 10 seg."
+
+msgid "Memory settings"
+msgstr "Apontiaedjes del memwere"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Li migråcion des dnêyes Android ecriptêyes n' est nén verifieye."
+
+msgid "Minimums"
+msgstr "Minims"
+
+msgid "Missing SSH public key."
+msgstr "Li clé publike SSH manke."
+
+msgid "Missing UFS partition"
+msgstr "Dispårtaedje UFS ki manke"
+
+msgid "Missing signature"
+msgstr "Sinateure mancante"
+
 msgid "Mode"
 msgstr "Môde"
+
+msgid "Monday"
+msgstr "londi"
+
+msgid "More actions  ›"
+msgstr "Ôtès accions ›"
+
+msgid "Mount"
+msgstr "Volume monté"
+
+msgid "Mount failure"
+msgstr "Dji n 'a savou monter"
+
+msgid "Mount read-only"
+msgstr "Monter seulmint pol lére"
+
+msgid "Mouse"
+msgstr "Sori"
 
 msgid "Move"
 msgstr "Bodjî"
 
+msgid "Move to"
+msgstr "Bodjî viè"
+
 msgid "Moving"
 msgstr "Dji bodje"
+
+msgid "My files over USB"
+msgstr "Mes fitchîs so USB"
 
 msgid "Name"
 msgstr "No"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Li no egzistêye dedja. Tchoezixhoz on novea no."
+
+msgid "Name ↑"
+msgstr "No ↑"
+
+msgid "Name…"
+msgstr "No d 'fitchî…"
+
+msgid "Network"
+msgstr "RantoeleComment"
+
+msgid "Network active"
+msgstr "Rantoele active"
+
+msgid "Network backup"
+msgstr "Raloyaedje di såvrité rantoele"
+
+msgid "Network operation failed"
+msgstr "L' operåcion rantoele a fwait berwete"
+
+msgid "Network profiles"
+msgstr "Profils rantoele"
+
+msgid "Network removed"
+msgstr "Rantoele oistéye"
+
+msgid "Network session ended."
+msgstr "Session rantoele fwaite."
+
+msgid "Network task"
+msgstr "Bouye rantoele"
+
+msgid "Network · RX + TX"
+msgstr "Rantoele · RX + TX"
+
 msgid "New"
 msgstr "Novea"
+
+msgid "New file path"
+msgstr "Novea tchmin des fitchîs"
+
+msgid "New folder"
+msgstr "Novea ridant"
+
+msgid "New unencrypted .img file"
+msgstr "Novea fitchî .img nén ecripté"
 
 msgid "Next"
 msgstr "Shuvante"
 
+msgid "Next RAM terminal"
+msgstr "Terminå RAM shuvant"
+
+msgid "Next boot target"
+msgstr "Såme d 'enondaedje shuvante"
+
+msgid "Next boot · "
+msgstr "Enondaedje shuvant · "
+
+msgid "No Android data or shared boot state."
+msgstr "Nole dnêye d' Android ni nole pårtaedjeye état d' enondaedje."
+
+msgid "No IPv4"
+msgstr "Nole IPv4"
+
+msgid "No USB data link"
+msgstr "Nole hårdêye di dnêyes USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Nole istwere USB di trovêye po ç 'tchoes ci. Fé on ridant etir aprume."
+
+msgid "No adjacent space"
+msgstr "Pont d 'espåce åtoû"
+
+msgid "No battery"
+msgstr "Pont d 'batreye"
+
+msgid "No differences in these home files."
+msgstr "Pont d 'diferince dins ces fitchîs måjhon."
+
+msgid "No disks"
+msgstr "Nole plake"
+
+msgid "No eligible Fedora administrator."
+msgstr "Nou manaedjeu di Fedora eployî."
+
+msgid "No eligible administrator"
+msgstr "Manaedjeu nén eployî"
+
+msgid "No eligible archives."
+msgstr "Nole årtchive."
+
+msgid "No image"
+msgstr "Nole imådje"
+
+msgid "No items yet."
+msgstr "Nou cayet pol moumint."
+
+msgid "No matches"
+msgstr "Nole coridjaedje"
+
+msgid "No matching archives."
+msgstr "Nole årtchive ki corespond."
+
+msgid "No networks found. Scan again."
+msgstr "Nole rantoele di trovêye. Ricweri."
+
+msgid "No partitions in this view."
+msgstr "Nole pårticion dins cisse vuwe."
+
+msgid "No password required"
+msgstr "Nou scret di dmandé"
+
+msgid "No records"
+msgstr "Nole rimåke"
+
+msgid "No records available."
+msgstr "Nole intrêye di disponibe."
+
+msgid "No records to export."
+msgstr "Nole intrêye a ebagaedje."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Nole response del copiutrece. Verifyîz l 'cåbe des dnêyes USB eyet rissayîz."
+
+msgid "No saved computers"
+msgstr "Nole copiutrece schapêye"
+
+msgid "No sideload files."
+msgstr "Pont d 'fitchîs tcherdjîs sol costé."
+
+msgid "No signature"
+msgstr "Sinateure"
+
+msgid "No split without extra partitions."
+msgstr "Nole pårtixhaedje sins des pårticions di pus."
+
+msgid "No trusted keyring"
+msgstr "Nou roye di clés fiyåve"
+
+msgid "No verified GPT."
+msgstr "Nou GPT verifié."
+
+msgid "No verified installation path."
+msgstr "Nou tchmin d 'astalaedje verifié."
+
+msgid "No verified reset image available."
+msgstr "Nole imådje di rimete a zero verifieye di disponibe."
+
+msgid "No visible error entries"
+msgstr "Nole intrêye d 'aroke veyåve"
+
 msgid "Normal"
 msgstr "Normåle"
+
+msgid "Not charging"
+msgstr "Nén tcherdjî"
+
+msgid "Not mounted"
+msgstr "Nén monté"
+
+msgid "November"
+msgstr "di nôvimbe"
+
+msgid "OK"
+msgstr "OKQShortcut"
+
+msgid "October"
+msgstr "d’ octôbe"
 
 msgid "Off"
 msgstr "Dismetou"
 
+msgid "Offline"
+msgstr "Disraloyî"
+
+msgid "Offline check"
+msgstr "Verifyî disraloyî"
+
+msgid "On"
+msgstr "Mete en alaedje"
+
+msgid "On-screen keyboard"
+msgstr "Taprece sol waitroûle"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Seulmint les rascourtis anonimes sont scris so l 'USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Seulmint les vudes ridants polèt esse disfacés."
+
+msgid "Only local package information is shown."
+msgstr "Seulmint les informåcions sol pacaedje locå sont håynêyes."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Seulmint l 'côde eyet l' courte esplicåcion sont eployîs."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "N '  eployîz ki vosse copiutrece. Cisse session ci pout manaedjî li Wi-Fi, SSH, les fitchîs, les såvrités eyet les metaedjes a djoû pa ukerec. Li scribanne Shell est timporaire."
+
 msgid "Open"
 msgstr "Drovi"
+
+msgid "Open MTP read-only"
+msgstr "Drovi MTP seulmint lére"
+
+msgid "Open USB from Home first."
+msgstr "Drovi USB a pårti del måjhon aprume."
+
+msgid "Open folder"
+msgstr "Drovi ridant"
+
+msgid "OpenPGP signature verified"
+msgstr "Sinateure OpenPGP verifieye"
+
+msgid "Operation failed"
+msgstr "Operåcion nén fwaite"
+
+msgid "Operation failed."
+msgstr "L 'operåcion a fwait berwete."
+
+msgid "Operation failed. Try again."
+msgstr "L 'operåcion a fwait berwete. Rissayî."
+
+msgid "Operation stopped. "
+msgstr "Operåcion aroyeye. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operåcion nén disponibe. Verifyîz les prérequis d 'enondaedje."
+
+msgid "Optional partitions"
+msgstr "Dispårticions di tchoezi"
+
+msgid "Original extent"
+msgstr "Eterface d 'oridjinne"
+
+msgid "Original partition table."
+msgstr "Tåvlea des pårticions d 'oridjinne."
+
+msgid "Original userdata capacity"
+msgstr "Oridjinnå userdata Capacité"
 
 msgid "Other"
 msgstr "Ôte"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Ôte swap ou noyau nén sopoirté"
+
+msgid "Out of memory"
+msgstr "Nén del memwere"
+
+msgid "Over voltage"
+msgstr "Pa dzeu l 'volaedje"
+
+msgid "Overheat"
+msgstr "Passer l 'coûtche"
+
+msgid "Overview"
+msgstr "Rapoirt"
+
+msgid "Overwrite data"
+msgstr "Sipotchî les dnêyes"
+
 msgid "Owner"
 msgstr "Prôpietaire"
+
+msgid "Owner ID is preserved."
+msgstr "ID do prôpietaire est wårdé."
 
 msgid "Ownership"
 msgstr "Prôpieté"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG schapé dins vosse ridant måjhon."
+
+msgid "Package history"
+msgstr "Istwere des pacaedjes"
+
+msgid "Package installation"
+msgstr "Astaler pacaedje"
+
+msgid "Partition backup verified"
+msgstr "Gåyotaedje di såvrité verifié"
+
+msgid "Partition details"
+msgstr "Detays del pårticion"
+
+msgid "Partition disk"
+msgstr "Diskete di pårticion"
+
+msgid "Partition manager"
+msgstr "Manaedjeu des pårticionsName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plan des pårticions · 1 MiB aroymint"
+
+msgid "Partition sizes"
+msgstr "Grandeu des pårticions"
+
+msgid "Partitioning"
+msgstr "Dispårtixhaedje"
+
+msgid "Partitions"
+msgstr "Dispårticions"
+
+msgid "Passed"
+msgstr "Passé"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Fraze sicrete · 8–128 octets"
+
 msgid "Password"
 msgstr "Sicret"
+
+msgid "Password and key · 5 min"
+msgstr "Sicret eyet clé · 5 min"
+
+msgid "Password required"
+msgstr "Sicret dmandé"
+
+msgid "Password · 5 min"
+msgstr "Sicret · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Sicret, aclawaedje di l 'ovraedje nén fwait eyet pårtaedje"
 
 msgid "Paste"
 msgstr "Aclaper"
@@ -209,29 +2186,239 @@ msgstr "Aclaper"
 msgid "Pause"
 msgstr "Djoker"
 
+msgid "Paused"
+msgstr "Djoker"
+
+msgid "Pending"
+msgstr "En alaedje"
+
+msgid "Per action"
+msgstr "Pa faitindje"
+
 msgid "Performance"
 msgstr "Performances"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Voloz vs disfacer cist cayet po todi? Ça n 'pout nén esse disfacé."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "L '  otorijhåcion espire après 20 segondes sins raloyaedje. Vos ploz rissayî."
 
 msgid "Permissions"
 msgstr "Droets"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Les dnêyes da vosse eyet des programes di pus sont pårtaedjîs."
+
+msgid "Physical keyboard"
+msgstr "Taprece fizike"
+
+msgid "Physical partitions"
+msgstr "Fijheyes pårticions"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Mete el plaece 24 Dec Ståbe ou sopoirté Xiaomi firmware ZIP å USB diskete root ou enonder adb sideload file.zip sol copiutrece. Ciste etape n '  tcherdje ki l' fitchî dins RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Mete li sinateure .zip.asc ki corespond a l' evoyeu al copete do ZIP."
+
+msgid "Plan new layout"
+msgstr "Programer novea adjinçmint"
+
+msgid "Planned · information only"
+msgstr "Planifié · informåcion seulmint"
+
+msgid "Please wait…"
+msgstr "Tårdjîz s 'i vs plait…"
+
+msgid "Poor"
+msgstr "Måva"
+
+msgid "Power button · Turn off display"
+msgstr "Boton d' enerdjeye · Dismete l' håynaedje"
+
+msgid "Power or layout changed"
+msgstr "Energije ou adjinçmint candjî"
+
+msgid "Power source"
+msgstr "Sourdant d 'enerdjeye"
+
+msgid "Powered"
+msgstr "Enondaedje"
+
+msgid "Preflight changed"
+msgstr "Prémetous verifiaedjes candjîs"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Aprume les fitchîs seulmint. Nole pårteye po scrire."
+
+msgid "Preparing encrypted backup"
+msgstr "Dji prepare ene copeye di såvrité ecriptêye"
+
+msgid "Preparing installation"
+msgstr "Dji prepare l' astalaedje"
+
+msgid "Preparing system files…"
+msgstr "Dji prepare les fitchîs sistinme…"
+
 msgid "Preview"
 msgstr "Prévoeyaedje"
+
+msgid "Preview unavailable."
+msgstr "Prévoeyaedje nén disponibe."
 
 msgid "Previous"
 msgstr "Di dvant"
 
+msgid "Previous boot"
+msgstr "Enondaedje di dvant"
+
+msgid "Privacy"
+msgstr "Privaceye"
+
+msgid "Processes"
+msgstr "Processus"
+
+msgid "Processing"
+msgstr "Processaedje"
+
 msgid "Processor"
 msgstr "Processeu"
+
+msgid "Profile permissions"
+msgstr "Droets do profil"
 
 msgid "Properties"
 msgstr "Prôpietés"
 
+msgid "Proposed layout"
+msgstr "Adjinçmint propôzi"
+
+msgid "Protected"
+msgstr "Wårdé"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Dispårticion protéjheye · Dji n 'sai candjî"
+
+msgid "Protective MBR signature differs"
+msgstr "Li sinateure MBR di såvrité est diferinne"
+
+msgid "Queue"
+msgstr "Cawêye"
+
+msgid "RAM copy required"
+msgstr "Ene copeye e RAM est dmandée"
+
+msgid "RAM only"
+msgstr "RAM seulmint"
+
+msgid "RPM database"
+msgstr "Båze di dnêyes RPM"
+
+msgid "RPM integrity"
+msgstr "Intégrité RPM"
+
+msgid "Raw disk access"
+msgstr "Accès al plake raw"
+
+msgid "Raw partition"
+msgstr "Dispårticion raw"
+
+msgid "Read"
+msgstr "Rodje"
+
+msgid "Read USB drive"
+msgstr "Lére li lijheu USB"
+
+msgid "Read only"
+msgstr "Lére seulmint"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Lére seulmint · Les fitchîs k 'i gn a sont nén candjîs."
+
+msgid "Read only · GPT"
+msgstr "Seulmint lére · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lére l' particion etir eyet schaper ene imådje ecriptêye sol USB. Les deus eplaeçmints d' enondaedje ni sont nén candjîs."
+
+msgid "Read-only MTP"
+msgstr "MTP nén léjhou"
+
+msgid "Read-only inspection"
+msgstr "Waitaedje léjhou seulmint"
+
+msgid "Read-only location or access denied."
+msgstr "Eplaeçmint nén léjhou ou accès nén permetou."
+
+msgid "Read-only snapshot"
+msgstr "Waitroûlêye lére seulmint"
+
+msgid "Read-only snapshot created"
+msgstr "Waitroûlêye lére seulmint ahivé"
+
+msgid "Readback mismatch"
+msgstr "Li verifiaedje après scrijhaedje a fwait berwete"
+
+msgid "Reading USB…"
+msgstr "Lére l 'USB…"
+
+msgid "Reboot system"
+msgstr "Renonder li sistinme"
+
+msgid "Receive ZIP"
+msgstr "Riçuveu ZIP"
+
+msgid "Reclaimable"
+msgstr "Memwere ricnoxhowe"
+
+msgid "Recovery"
+msgstr "Rapexhaedje"
+
+msgid "Recovery key saved."
+msgstr "Clé di rapexhaedje schapé."
+
+msgid "Recovery login only"
+msgstr "Rapexhî l 'elodjaedje seulmint"
+
+msgid "Recovery slots"
+msgstr "Eplaeçmints di rapexhaedje"
+
+msgid "Recovery wizard"
+msgstr "Macrea di rapexhaedje"
+
+msgid "Redact logs"
+msgstr "Candjî djournå"
+
 msgid "Refresh"
 msgstr "Rafrister"
 
+msgid "Refresh current sizes."
+msgstr "Rafrister les grandeus do moumint."
+
+msgid "Regular archive required"
+msgstr "Årtchive normåle dimandêye"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Restaler Fedora eyet wårder les contes eyet /home?"
+
+msgid "Reject"
+msgstr "Ridjeter"
+
+msgid "Rejected · "
+msgstr "Rifuzé · "
+
+msgid "Release"
+msgstr "Rilaeçmint"
+
+msgid "Release to unlock"
+msgstr "Rilaeçmint po disclawer"
+
 msgid "Remove"
 msgstr "Oister"
+
+msgid "Removes extra Linux partitions."
+msgstr "Oistêye des pårticions Linux di pus."
 
 msgid "Rename"
 msgstr "Rilomer"
@@ -239,59 +2426,869 @@ msgstr "Rilomer"
 msgid "Repair"
 msgstr "Remantchaedje"
 
+msgid "Repair core packages"
+msgstr "Rapexhî les pacaedjes do môde"
+
+msgid "Repair system"
+msgstr "Sistinme di rapexhaedje"
+
+msgid "Repair with DNF"
+msgstr "Rapexhî avou DNF"
+
+msgid "Repair…"
+msgstr "Rapexhî…"
+
+msgid "Report"
+msgstr "Rapoirt"
+
+msgid "Requires a known host and key."
+msgstr "I fåt on lodjoe et ene clé ki sont cnoxhous."
+
+msgid "Requires signed installation media."
+msgstr "I fåt on papî d 'astalaedje siné."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Dimande l' oridjinnåle såvrité GPT di ç' éndjin ci."
+
+msgid "Rescue image size"
+msgstr "Grandeu di l' imådje"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rizervez pol moens 40 GiB po Fedora."
+
 msgid "Reset"
 msgstr "Rimete a zero"
+
+msgid "Reset Fedora"
+msgstr "Rimete a zero Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Rimete IP eyet DNS otomaticmint a zero?"
+
+msgid "Reset Linux"
+msgstr "Rimete a zero Linux"
+
+msgid "Reset complete"
+msgstr "Rimete a zero fini"
 
 msgid "Restart"
 msgstr "Renonder"
 
+msgid "Restart confirmation"
+msgstr "Renonder acertinaedje"
+
+msgid "Restart now?"
+msgstr "Renonder asteure?"
+
+msgid "Restore"
+msgstr "Rapexhî l' såvrité"
+
+msgid "Restore a file from this archive"
+msgstr "Rassonrer on fitchî a pårti di cisse årtchive"
+
+msgid "Restore local kernel"
+msgstr "Rassonrer li noyau locå"
+
+msgid "Restore one file"
+msgstr "Rassonrer on fitchî"
+
+msgid "Restore stock"
+msgstr "Rimete en alaedje les cåtes"
+
+msgid "Restore stock layout"
+msgstr "Rimete en alaedje l' adjinçmint do fond"
+
+msgid "Restore the original swappiness."
+msgstr "Rimete en ouve l 'oridjinnå swipe."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Rassonrer vmlinuz a pårti do fitchî linux.img ki corespond avou RPM. Wårder l' oridjinne. Les eplaeçmints d' enondaedje n' sont nén candjîs."
+
+msgid "Restore your primary group"
+msgstr "Rassonrer vosse prumire groupe"
+
+msgid "Restores the Android data partition."
+msgstr "Rassonrer l' particion des dnêyes Android."
+
 msgid "Resume"
 msgstr "Rataker"
+
+msgid "Resume chain"
+msgstr "Rimete en alaedje tchinne"
+
+msgid "Retry"
+msgstr "Rissayî"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Rivni al måjhon, ataetchî on lijheu ext4 ou exFAT eyet drovi avou l '  såvrité."
+
+msgid "Review"
+msgstr "Rapoirt"
+
+msgid "Review and extract to a folder"
+msgstr "Passer en ouve eyet disfacer dins on ridant"
+
+msgid "Review errors and export a report"
+msgstr "Riwaiter les arokes eyet ebaguer on rapoirt"
+
+msgid "Review required"
+msgstr "Revizion dimandêye"
+
+msgid "Review…"
+msgstr "Rapoirt…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Riske di pierdaedje des dnêyes. Verifyîz l 'såme."
+
+msgid "Role and state"
+msgstr "Role eyet estat"
+
+msgid "Role, speed and power"
+msgstr "Rôle, roedeu eyet enerdjeye"
+
+msgid "Root digest mismatch"
+msgstr "Sistinme di fitchî raecene checksum nén corespondant"
+
+msgid "Root only"
+msgstr "Raecene seulmint"
+
+msgid "Root unverified"
+msgstr "Raecene nén verifieye"
+
+msgid "Rotation"
+msgstr "Tournikete"
+
+msgid "Running kernel"
+msgstr "Kernel en alaedje"
+
+msgid "Rust shell"
+msgstr "Shell Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust ou Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Linux labels"
+
+msgid "SHA finish"
+msgstr "Dji n' a savou fini SHA"
+
+msgid "SHA init"
+msgstr "Dji n 'sai enonder SHA"
+
+msgid "SHA update"
+msgstr "Dji n' a savou mete a djoû SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 est verifié. Nole astalaedje."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 corespond · Nén siné"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 nén corespondant"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 verifié"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 verifié · Verifyîz li sinateure"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 verifié. Nole pårteye po scrire."
+
+msgid "SSH destination"
+msgstr "Destinåcion SSH"
+
+msgid "SSH key only"
+msgstr "Clé SSH seulmint"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH so Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH avou sicret"
+
+msgid "Safety checks"
+msgstr "Verifiaedjes del såvrité"
+
+msgid "Safety timer expire"
+msgstr "Tins di såvrité espire"
+
+msgid "Sample text"
+msgstr "Exemple di tecse"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Seulmint des echantiyons di tecse. Èn nén dner d 'sicret."
+
+msgid "Saturday"
+msgstr "semdi"
 
 msgid "Save"
 msgstr "Schaper"
 
+msgid "Save GPT"
+msgstr "Schaper GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Schaper GPT el RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Schaper GPT so USB eyet verifyî"
+
+msgid "Save network   ·   Off"
+msgstr "Schaper rantoele · Dismete"
+
+msgid "Save network   ·   On"
+msgstr "Schaper rantoele · Mete en alaedje"
+
+msgid "Save permissions"
+msgstr "Schaper droets"
+
+msgid "Save · Off"
+msgstr "& Schaper · Dismetou"
+
+msgid "Save · On"
+msgstr "& Schaper · Dismetou"
+
+msgid "Saved networks"
+msgstr "Rantoeles schapéyes"
+
+msgid "Saved password"
+msgstr "Sicret schapé"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Schapé · Riraloyî po mete en ouve"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Schape ene copeye di såvrité GPT so USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Schåle, rilujhance, tinme eyet tournaedje"
+
+msgid "Scan"
+msgstr "Sicaner"
+
+msgid "Scanning"
+msgstr "Sicanaedje"
+
+msgid "Scanning…"
+msgstr "Sicanaedje…"
+
+msgid "Screen off"
+msgstr "Waitroûle essoctêye"
+
+msgid "Screenshot"
+msgstr "Waitroûlêye"
+
 msgid "Search"
 msgstr "Cweri"
+
+msgid "Search folder"
+msgstr "Ridant di cweraedje"
+
+msgid "Second only"
+msgstr "Seulmint les segondes"
+
+msgid "Security and privacy"
+msgstr "Såvrité eyet privåcion"
 
 msgid "Select"
 msgstr "Tchoezi"
 
+msgid "Select USB data partition"
+msgstr "Tchoezi pårtaedje di dnêyes USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Tchoezixhoz aprume on djeu d 'adjinçmint ou d' rassonrer."
+
 msgid "Select all"
 msgstr "Tchoezi totafwait"
+
+msgid "Select files"
+msgstr "Tchoezi fitchîs"
+
+msgid "Select files and verify the copy"
+msgstr "Tchoezi fitchîs eyet verifier l 'copeye"
+
+msgid "Select second archive"
+msgstr "Tchoezi ene deujhinme årtchive"
+
+msgid "Select the other slot to verify it."
+msgstr "Tchoezixhoz l 'ôte eplaeçmint po l' verifier."
+
+msgid "Select to preview"
+msgstr "Tchoezi po prévoeyaedje"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Les fitchîs tchoezis seront copiés so l 'USB eyet verifiés."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Evoyî ene imådje sinéye oudonbén stitchî ene linwete USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Evoyî l 'sinateure e môde ADB."
+
+msgid "September"
+msgstr "di setimbe"
+
+msgid "Serial shell"
+msgstr "Shell en séreye"
+
+msgid "Serial shell active"
+msgstr "Shell séreye en alaedje"
+
+msgid "Server active"
+msgstr "Sierveu en alaedje"
+
+msgid "Services"
+msgstr "Siervices"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Session closed. Sign in again."
+msgstr "Session cloyowe. Rilodjîz vs."
+
+msgid "Session key installed."
+msgstr "Clé di session astalée."
+
+msgid "Session only"
+msgstr "Session seulmint"
+
+msgid "Set SSH password"
+msgstr "Defini l' sicret SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Defini on sicret po rapexhî. Les fitchîs eyet les clés disparexhèt cwand l 'rantoele s' areste."
+
+msgid "Set an SSH password"
+msgstr "Defini on scret SSH"
+
+msgid "Set password and start SSH"
+msgstr "Defini l' sicret eyet enonder SSH"
+
+msgid "Set size"
+msgstr "Defini grandeu"
+
+msgid "Set start"
+msgstr "Defini enondaedje"
 
 msgid "Settings"
 msgstr "Apontiaedjes"
 
+msgid "Settings · Could not save"
+msgstr "Apontiaedjes · Dji n 'sai schaper"
+
+msgid "Setup"
+msgstr "Apontiaedje"
+
+msgid "Setup preparation"
+msgstr "Préparation d 'apontiaedje"
+
+msgid "Share Linux volume"
+msgstr "Pårtaedje do volume Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Pårticionaedje /home å dzeu MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell eyet fitchîs"
+
+msgid "Short image"
+msgstr "Imådje trop courte"
+
+msgid "Show"
+msgstr "Mostrer"
+
+msgid "Show partitions"
+msgstr "Mostrer les pårticions"
+
+msgid "Shrinking disabled"
+msgstr "Raptitixhaedje essocté"
+
+msgid "Sign in as an administrator"
+msgstr "Elodjaedje come manaedjeu"
+
+msgid "Sign in to the terminal"
+msgstr "Elodjaedje å terminå"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Elodjaedje avou vosse Fedora sicret ou evoyî on Ed25519 Clé publike avou ssh-key so séreye."
+
+msgid "Signature check"
+msgstr "Verifiaedje del sinateure"
+
+msgid "Signature present"
+msgstr "Sinateure presente"
+
+msgid "Signed receipts"
+msgstr "Accepté"
+
+msgid "Since install "
+msgstr "Dispu l 'astalaedje "
+
 msgid "Size"
 msgstr "Grandeu"
+
+msgid "Size "
+msgstr "Grandeu "
+
+msgid "Size ↓"
+msgstr "Grandeu ↓"
+
+msgid "Slot"
+msgstr "Eplaeçmint d 'enondaedje"
+
+msgid "Slot "
+msgstr "Eplaeçmint d 'enondaedje "
+
+msgid "Slot change currently locked."
+msgstr "Candjî d 'eplaeçmint aclawé pol moumint."
+
+msgid "Slot unavailable"
+msgstr "Eplaeçmint nén disponibe"
+
+msgid "Snapshot"
+msgstr "Waitroûlêye"
+
+msgid "Snapshots"
+msgstr "Waitroûlêyes"
 
 msgid "Sorting"
 msgstr "Relére"
 
+msgid "Source"
+msgstr "Sourdant"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Li sourdant ou li lijheu USB monté manke."
+
+msgid "Space"
+msgstr "Espåce"
+
+msgid "Space allocation"
+msgstr "Espåce allocêye"
+
+msgid "Space released   ·   "
+msgstr "Espåce libe   ·   "
+
+msgid "Space · "
+msgstr "Espåce · "
+
+msgid "Speed / maximum"
+msgstr "Raddisté / macsimom"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Modêye stable · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Mete en alaedje"
+
+msgid "Standalone Recovery"
+msgstr "Rapexhaedje d 'astampé"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Rapexhaedje autonome · PID 1"
+
+msgid "Start"
+msgstr "Enonder"
+
+msgid "Start "
+msgstr "Enonder "
+
+msgid "Start ZRAM"
+msgstr "Enonder ZRAM"
+
+msgid "Start backup"
+msgstr "Enonder l '  såvrité"
+
+msgid "Start repair"
+msgstr "Enonder rapexhaedje"
+
+msgid "Starting"
+msgstr "Enondaedje"
+
+msgid "Starting ADB…"
+msgstr "Dj 'enonde ADB…"
+
+msgid "Starting network services…"
+msgstr "Dji enonde les siervices rantoele…"
+
 msgid "Status"
 msgstr "Estat"
+
+msgid "Stock images required"
+msgstr "Imådjes di stoc dimandées"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stoc userdata size conflict. Apontyî l' dispårtaedje."
 
 msgid "Stop"
 msgstr "Arester"
 
+msgid "Stop SSH"
+msgstr "Arester SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Arester vude ZRAM"
+
+msgid "Stop network"
+msgstr "Arester rantoele"
+
+msgid "Stop networking and serial first."
+msgstr "Arester li rantoele eyet l 'séreye divant."
+
+msgid "Stop networking before starting ADB."
+msgstr "Arester li rantoele divant d 'enonder ADB."
+
+msgid "Stop networking first."
+msgstr "Arester l 'rantoele divant."
+
+msgid "Stop serial first."
+msgstr "Arester séreye divant."
+
+msgid "Stop sharing"
+msgstr "Arester li pårtaedje"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Arester li pårtaedje après l 'berwetaedje. Verifyîz dins Fedora / Xiaomi ZIP. Li berwetaedje n' est k 'é scrire el RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Arester l 'session rantoele sol pådje Wi-Fi divant."
+
+msgid "Stopping"
+msgstr "Dj 'arrête"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Arester so aroke. Les copeyes finies sont wårdêyes."
+
+msgid "Storage"
+msgstr "Espåce di wårdaedje"
+
+msgid "Storage check"
+msgstr "Verifiaedje del wårdaedje"
+
+msgid "Storage or system change"
+msgstr "Candjî li wårdaedje ou li sistinme"
+
+msgid "Storage usage"
+msgstr "Eployaedje del wårdaedje"
+
+msgid "Storage —"
+msgstr "Wårdaedje —"
+
+msgid "Stylus"
+msgstr "Stylus"
+
+msgid "Summary"
+msgstr "Racourti"
+
+msgid "Summary exported"
+msgstr "Racourti ebagué"
+
+msgid "Sunday"
+msgstr "dimegne"
+
+msgid "Super digest mismatch"
+msgstr "Mwaijhe somme di controle po super"
+
+msgid "Supported"
+msgstr "Sopoirté"
+
+msgid "Suspended"
+msgstr "Djoker"
+
+msgid "Swap"
+msgstr "Memwere swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap eployî · netyî a l 'renondaedje"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Memwere swap · Minime 1 GiB"
+
+msgid "Swappiness"
+msgstr "Tendince di swap"
+
+msgid "Swipe up to unlock"
+msgstr "Passer l '  boesse pa dzeu po disbloquer"
+
+msgid "Sync failed"
+msgstr "Sincronijhaedje fwait berwete"
+
 msgid "System and disk"
 msgstr "Sistinme et deure plake"
+
+msgid "System archives"
+msgstr "Årtchive sistinme"
+
+msgid "System files can be changed or deleted."
+msgstr "Les fitchîs sistinme polèt esse candjîs ou disfacés."
 
 msgid "System health"
 msgstr "Estat do sistinme"
 
+msgid "System repair"
+msgstr "Rapexhaedje do sistinme"
+
+msgid "System slot"
+msgstr "Eplaeçmint sistinme"
+
+msgid "System slots"
+msgstr "Plaeces do sistinme"
+
+msgid "System summary"
+msgstr "Racourti do sistinme"
+
+msgid "System terminal"
+msgstr "Terminå sistinme"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tapez po SFTP eyet rmete en alaedje"
+
+msgid "Tap to change a filter"
+msgstr "Tapez po candjî ene passete"
+
+msgid "Target"
+msgstr "Såme"
+
+msgid "Target folder already exists."
+msgstr "Li ridant såme egzistêye dedja."
+
+msgid "Task"
+msgstr "Bouye"
+
+msgid "Task session"
+msgstr "Session del bouye"
+
 msgid "Temperature"
 msgstr "Tchåleur"
+
+msgid "Temporary RAM session"
+msgstr "Session RAM timporaire"
+
+msgid "Temporary files · RAM"
+msgstr "Fitchîs timporaires · RAM"
 
 msgid "Terminal"
 msgstr "Terminå"
 
+msgid "Terminal limit"
+msgstr "Limite do terminå"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Dji n 'sai verifier l' imådje d 'enondaedje eyet l' tchmin d 'ritournaedje. Wårdez l' eplaeçmint do moumint."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Li såme est diferinne do sourdant. Wårdez l 'oridjinne eyet sayîz on ôte lejheu."
+
+msgid "The original GPT cannot restore files."
+msgstr "Li GPT d' oridjinne ni pout nén rassonrer les fitchîs."
+
+msgid "Thermals"
+msgstr "Temperatures"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ces rôles la n' polèt nén esse radjoutés a Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ciste ewalpeure n '  inclût nén les fitchîs måjhon."
+
+msgid "This control requires an active desktop session."
+msgstr "Ci controle la a mezåjhe d 'ene session do scribanne en alaedje."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ciste operåcion a mezåjhe d 'on manaedjeu Fedora astalé."
+
+msgid "Thursday"
+msgstr "djudi"
+
+msgid "Timeout"
+msgstr "Tårdjaedje"
+
+msgid "Total"
+msgstr "Totå"
+
+msgid "Total DNF cache "
+msgstr "Muchete DNF totåle "
+
+msgid "Touch to apply"
+msgstr "Toucher po mete en ouve"
+
+msgid "Trailing image bytes"
+msgstr "Octets di pus après l 'imådje"
+
+msgid "Transfer cancelled."
+msgstr "Transfers:"
+
+msgid "Transfer complete"
+msgstr "Berwetaedje fwait"
+
+msgid "Transfer error"
+msgstr "Aroke di transferaedje"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Berwetaedje seulmint · L 'astalaedje a mezåjhe di sinateure"
+
+msgid "Transfer state unavailable."
+msgstr "Li berwetaedje n 'est nén disponibe."
+
+msgid "Truncated ZIP member"
+msgstr "Fitchî nén complet e ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Coridjaedje fiyåve · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Copiutreces fiyåves"
+
+msgid "Tuesday"
+msgstr "mårdi"
+
+msgid "Turbo charge"
+msgstr "Turbocharger"
+
+msgid "Turbo charging"
+msgstr "Turbo tcherdjaedje"
+
+msgid "Two Fedora copies"
+msgstr "Deu copeye di Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Tapez WRITE po acertiner"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Entrer po acertiner · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS eyet prôpieté"
+
+msgid "UFS driver"
+msgstr "Aroke do mineu UFS"
+
+msgid "UFS free"
+msgstr "UFS libe"
+
+msgid "UFS partitions"
+msgstr "Pårticions UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blocs di rloyaedje"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Tchinne di såvrité po tchaeke tchoes"
+
+msgid "USB + network"
+msgstr "USB + rantoele"
+
+msgid "USB Connection"
+msgstr "Raloyaedje USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Diskete USB / Dispårticion Linux etire"
+
+msgid "USB and downloaded archives"
+msgstr "Årtchive USB eyet aberwetaedjes"
+
 msgid "USB and snapshots"
 msgstr "USB et instantanêyes"
 
+msgid "USB backup"
+msgstr "Copie di såvrité USB"
+
+msgid "USB backups"
+msgstr "Gåyoles di såvrité USB"
+
+msgid "USB chain verified"
+msgstr "USB chaîne verifieye"
+
+msgid "USB change · Data loss risk"
+msgstr "USB change · Risk of loss of data"
+
+msgid "USB configured"
+msgstr "USB apontyî"
+
+msgid "USB connection"
+msgstr "Raloyaedje USB"
+
+msgid "USB devices"
+msgstr "Éndjins USBName"
+
+msgid "USB drive"
+msgstr "Éndjin USB"
+
+msgid "USB error"
+msgstr "Aroke USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Ridant USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB libe"
+
+msgid "USB image detected"
+msgstr "Imådje USB di trovêye"
+
+msgid "USB input is detected automatically."
+msgstr "L 'intrêye USB est detectêye otomaticmint."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ou ADB · Oridjinnå ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Particion USB sicrirece eyet verifieye"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Politike USB ki bloce MTP divant l 'elodjaedje."
+
+msgid "USB policy blocks data before login."
+msgstr "Politike USB: Bloke les dnêyes divant l 'elodjaedje."
+
+msgid "USB recovery media"
+msgstr "Media di rapexhaedje USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root ridant · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Apontiaedje USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Li pårtaedje USB ratinde li verifiaedje di l 'éndjin."
+
+msgid "USB tools"
+msgstr "Usteye USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nén disponibe. Li pårtaedje est dismetou."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi et SSH"
+
+msgid "Unallocated"
+msgstr "Nén aloyî"
+
+msgid "Unavailable"
+msgstr "Nén disponibe"
+
+msgid "Undo"
+msgstr "Disfé les candjmints"
+
+msgid "Undo only the last unused creation"
+msgstr "Disfé seulmint li dierinne ahivaedje nén eployî"
+
+msgid "Undo…"
+msgstr "Disfé les candjmints…"
+
+msgid "Unexpected UFS extent"
+msgstr "Fortchete UFS nén ratindowe"
+
+msgid "Unexpected shutdown"
+msgstr "Distinde nén ratindou"
 
 msgid "Unknown"
 msgstr "Nén cnoxhou"
@@ -299,8 +3296,260 @@ msgstr "Nén cnoxhou"
 msgid "Unlock"
 msgstr "Dizeclawer"
 
+msgid "Unlock encrypted storage"
+msgstr "Disclawer l' wårdaedje ecripté"
+
+msgid "Unlock rotation"
+msgstr "Disclawer l' rotaedje"
+
+msgid "Unlock storage"
+msgstr "Disblocaedje del wårdaedje"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Disclawer li plake ecriptêye aprume."
+
+msgid "Unmount"
+msgstr "Volume dismonté"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Dismonter Fedora eyet enonder ene verifiaedje e2fsck lére seulmint."
+
+msgid "Unsafe device or power state"
+msgstr "Éndjin ou état d 'enerdjeye nén seur"
+
+msgid "Unspecified failure"
+msgstr "Aroke nén specifieye"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP di firmware Uke nén sopoirté ou copé"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fitchî ZIP d' enondaedje rapide nén sopoirté ou corrodjî"
+
+msgid "Unsupported payload"
+msgstr "Tchôke- divins nén sopoirté"
+
+msgid "Unsupported sparse chunk"
+msgstr "Bloc d' imådje nén sopoirté"
+
+msgid "Until reboot"
+msgstr "disk 'a l' renondaedje"
+
+msgid "Unverified partition geometry"
+msgstr "Djeyometreye del pårticion nén verifieye"
+
+msgid "Update"
+msgstr "Mete a djoû"
+
+msgid "Update Fedora"
+msgstr "Mete a djoû Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Mete a djoû ou rapexhî avou DNF"
+
+msgid "Updating"
+msgstr "Mete a djoû"
+
+msgid "Uptime"
+msgstr "Tins d 'enondaedje"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Eployî ene eredjistreye clé SSH po 15 munutes. Aclawer ou arester l' rantoele fwait k' i gn a pont d' accès."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Eployî seulmint des medias USB oistés. Li sistinme di fitchîs n 'a nén candjî."
+
+msgid "Use key only"
+msgstr "Eployî seulmint l '  tape"
+
+msgid "Use the built-in touchscreen."
+msgstr "Eployî l '  waitroûle tactile."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Eployî li waitroûle tactile eyet dner vosse sicret."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Eployî seulmint des rantoeles Wi-Fi fiyåves. L' uzeu Fedora tchoezi s' pout elodjî avou on scret ou ene clé eredjistrêye po cénk munutes. Verifyîz l' fingerprint do lodjoe sol PC."
+
+msgid "User session"
+msgstr "Session di l 'uzeu"
+
+msgid "Verified"
+msgstr "Verifyî"
+
+msgid "Verify"
+msgstr "Verifyî"
+
+msgid "Verify ZIP"
+msgstr "Verifyî ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Verifyî eyet ragrandi l 'chaîne sol minme såme"
+
+msgid "Verify and stage"
+msgstr "Verifyî eyet mete en alaedje"
+
+msgid "Verify chain"
+msgstr "Verifyî li tchinne"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Verifier four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+
+msgid "Verify host key · reget / reput"
+msgstr "Verifyî li clé do lodjoe · reget / reput"
+
+msgid "Verify image"
+msgstr "Verifyî l 'imådje"
+
+msgid "Verify installer…"
+msgstr "Verifyî l' astaleu…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Verifyî l 'fitchî vmlinuz locå"
+
+msgid "Verify this host key on your PC."
+msgstr "Verifyîz cisse clé lodjoe so vosse copiutrece."
+
+msgid "Verifying"
+msgstr "Dji verifiye"
+
+msgid "Verifying SHA-256…"
+msgstr "Verifiaedje SHA-256…"
+
+msgid "View contents"
+msgstr "Vey l 'ådvins"
+
+msgid "View log"
+msgstr "Vey djournå"
+
+msgid "View logs"
+msgstr "Vey djournå"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "Adviertixhmint - Li plake est rimpleye"
+
+msgid "WPA2 password"
+msgstr "WPA2 sicret"
+
+msgid "Waiting for PC"
+msgstr "Dji ratinde li PC"
+
+msgid "Waiting for a computer"
+msgstr "Dji ratinde li copiutrece"
+
+msgid "Waiting for host"
+msgstr "Dji ratinde li lodjoe"
+
+msgid "Waiting for the computer"
+msgstr "Dji ratinde li copiutrece"
+
+msgid "Warm"
+msgstr "Tchåleur"
+
 msgid "Warning"
 msgstr "Adviertixhmint"
+
+msgid "Watchdog"
+msgstr "Watchdog"
+
+msgid "Watchdog timer expire"
+msgstr "Tins d 'espire di watchdog"
+
+msgid "Wear warning"
+msgstr "Adviertixhmint di portaedje"
+
+msgid "Wednesday"
+msgstr "mierkidi"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Éndjin Wi-Fi nén disponibe."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Éndjin Wi-Fi nén manaedjî."
+
+msgid "Wi-Fi interface missing."
+msgstr "Eterface Wi-Fi manke."
+
+msgid "Wi-Fi password"
+msgstr "Sicret Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Sins Fedora, Wi-Fi et SSH sont enondés e RAM."
+
+msgid "Working"
+msgstr "Ovraedje"
+
+msgid "Working…"
+msgstr "Ovraedje…"
+
+msgid "Writable clone"
+msgstr "Clone sicrijhåve"
+
+msgid "Writable clone created"
+msgstr "Clone sicrijhåve ahivé"
+
+msgid "Write"
+msgstr "Sicrire"
+
+msgid "Write and verify"
+msgstr "Sicrijhaedje eyet verifiaedje"
+
+msgid "Write failed"
+msgstr "Li scrijhaedje a fwait berwete"
+
+msgid "Write image"
+msgstr "Sicrire l' imådje"
+
+msgid "Write not verified. Check disk. "
+msgstr "Nén moyén do scrire. Verifyîz li plake. "
+
+msgid "Write to partition…"
+msgstr "Sicrire el pårticion…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Sicrijhaedje nén verifié. Wårdez vosse copeye di såvrité USB."
+
+msgid "Writeback"
+msgstr "Riscrijhaedje"
+
+msgid "Write…"
+msgstr "Sicrire…"
+
+msgid "Writing image"
+msgstr "Sicrire l' imådje"
+
+msgid "Wrong UFS LUN"
+msgstr "Unité logike UFS nén valide"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Vos pôroz pierdou des dnêyes oudonbén nén fé enonder Linux."
+
+msgid "Your Fedora password is required."
+msgstr "Vosse sicret Fedora est dmandé."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Vosse ridant måjhon est pårtaedjî so MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Vosse ridant måjhon · Comandes lére seulmint"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "Les fitchîs ZIP eyet .sha256 ni corespondèt nén. Aveur ene novele copeye."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "I fåt pol moens 1.5 GiB di ZRAM."
+
+msgid "ext4 error"
+msgstr "aroke ext4"
+
+msgid "raw"
+msgstr "rå"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "recovery · RAM Seulmint · 5 munutes"
+
+msgid "root · Writable"
+msgstr "root · Sicrijhåve"
 
 msgid "‹  Back"
 msgstr "‹  En erî"

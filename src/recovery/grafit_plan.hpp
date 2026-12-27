@@ -646,7 +646,7 @@ void planSummary(Rect area) {
         if (sideBySide)
             label(top.cell(0, 0, 1, n, gap),
                   L("Önce · ", "Before · ") + (plan.observed == s.pool
-                                                   ? installation.label(tr)
+                                                   ? string(t(installation.label(false)))
                                                    : L("Elle girilen alan", "Manual capacity")),
                   20, fg);
         panel(before, alt);
@@ -713,7 +713,7 @@ void drawPhysical(Rect area) {
     chip(at(0).cell(0, 0, 2, 1, gap), PFilter,
          plan.dataOnly ? L("Veri alanı", "Data partitions") : L("Tüm bölümler", "All partitions"),
          true);
-    label(at(0).cell(1, 0, 2, 1, gap), installation.label(tr) + "   ·   " + to_string(count), 19,
+    label(at(0).cell(1, 0, 2, 1, gap), string(t(installation.label(false))) + "   ·   " + to_string(count), 19,
           muted, 2);
     for (int index = 0; index < pageRows && plan.offset + index < count; index++) {
         const auto &part = installation.partitions[plan.rows[plan.offset + index]];
@@ -779,7 +779,7 @@ void planDraw() {
     case PMenu: {
         int h = min(area.h / 6, u(78));
         Rect top{area.x, area.y, area.w, h};
-        label(top.cell(0, 0, 2, 1, gap), installation.label(tr), 22, fg);
+        label(top.cell(0, 0, 2, 1, gap), string(t(installation.label(false))), 22, fg);
         chip(top.cell(1, 0, 2, 1, gap), PMap, L("Mevcut düzen", "Current layout"));
         Rect tiles{area.x, area.y + h + gap, area.w, area.h - 2 * h - 2 * gap};
         illustratedTile(tiles.cell(0, 0, 2, 2, gap), PMixed, "Fedora + Android",
@@ -805,7 +805,7 @@ void planDraw() {
     }
     case PMap: {
         auto &i = installation;
-        card(row(0, 5), 0, i.label(tr),
+        card(row(0, 5), 0, string(t(i.label(false))),
              i.verified ? L("Fedora kökü doğrulandı", "Fedora root verified")
                         : L("Kök doğrulanamadı", "Root unverified"),
              6, i.verified);

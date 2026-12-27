@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Teljes biztonsági mentés"
+
+msgid "   Incremental"
+msgstr "   Inkrementális biztonsági mentés"
+
+msgid "   Path too long"
+msgstr "   Az út túl hosszú"
+
 msgid "   ·   Connected"
 msgstr "   ·   Kapcsolódva"
+
+msgid "   ·   First "
+msgstr "   ·   Első "
+
+msgid "   ·   Saved"
+msgstr "   ·   Mentett"
+
+msgid " GB free"
+msgstr " A rendelkezésre álló hely"
+
+msgid " day"
+msgstr " nap"
+
+msgid " days"
+msgstr " napok"
+
+msgid " entries   ·   "
+msgstr " bejegyzések   ·   "
+
+msgid " free"
+msgstr " szabad"
+
+msgid " items"
+msgstr " Tételek"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Hálózatok   ·   Hozzáférési pont kiválasztása"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " kiválasztott"
+
+msgid " · Active"
+msgstr " · Aktív"
+
+msgid " · External disk"
+msgstr " · Külső merevlemez"
+
+msgid " · Fast"
+msgstr " · Gyors"
+
+msgid " · High"
+msgstr " · Magas"
+
+msgid " · Lowest battery"
+msgstr " · A legalacsonyabb akkumulátor"
+
+msgid " · No battery data"
+msgstr " · Nincs akkumulátor adat"
+
+msgid " · Standard"
+msgstr " · Normál"
+
+msgid " · Trickle"
+msgstr " · Lassú akkumulátortöltés"
 
 msgid "+ Folder"
 msgstr "+ Mappa"
@@ -11,17 +80,98 @@ msgstr "+ Mappa"
 msgid "+ New folder"
 msgstr "+ Új mappa"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Csak a letöltött RPM-csomagokat távolítja el. A telepített alkalmazások és személyes fájlok érintetlenül maradnak."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Legalább 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimális tartalék"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB igazítás · super Ki marad velünk? Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 ellenőrzés · Először tekintse át a jelentést"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Visszatartja a shell futtatását"
+
+msgid "32 days"
+msgstr "32 nap"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Alkötet és pillanatkép támogatás szükséges."
+
+msgid "A modified super requires matching stock images."
+msgstr "A módosított super Megfelelő stock képek szükségesek."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Egy korábbi kernel napló található. Export pstore újraindítás előtt."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Egy külön alkötet jön létre. A futó rendszer és a rendszerindító kiválasztása változatlan marad."
+
+msgid "A single eligible USB drive is required."
+msgstr "Egyetlen támogatott USB-meghajtó szükséges."
+
+msgid "A trusted system keyring is required."
+msgstr "Megbízható rendszerkulcskarika szükséges."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Az ADB lehetővé teszi az otthoni fájlátvitelt és a diagnosztikát. Ellenőrizze az új számítógép kulcsát külön. A leválasztás véget vet a munkamenetnek."
+
+msgid "ADB keys"
+msgstr "ADB-kulcsok"
+
 msgid "About"
 msgstr "Névjegy"
+
+msgid "Accent"
+msgstr "Akcentus"
 
 msgid "Actions"
 msgstr "Műveletek"
 
+msgid "Active slot "
+msgstr "Az aktív slot "
+
+msgid "Active slot  "
+msgstr "Az aktív slot  "
+
+msgid "Active · Manage"
+msgstr "Aktív · Kezelés alatt"
+
 msgid "Add"
 msgstr "Hozzáadás"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Először add meg a kulcsodat, így minden SSH kapcsolat megszakad és a jelszavas bejelentkezés leáll. Ha nincs kulcs, az SSH kikapcsol."
+
+msgid "Adjust capacity"
+msgstr "A kapacitás beállítása"
+
+msgid "Administrator authentication"
+msgstr "Rendszergazdai hitelesítés"
+
+msgid "Administrator session"
+msgstr "Adminisztrátori munkamenet"
+
 msgid "Advanced"
 msgstr "Speciális"
+
+msgid "Advanced profile required"
+msgstr "Haladó profil szükséges"
+
+msgid "Advanced roles"
+msgstr "A speciális szerepkörök"
+
+msgid "After · Android + Fedora"
+msgstr "Utána · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Igazítás"
@@ -29,14 +179,131 @@ msgstr "Igazítás"
 msgid "All"
 msgstr "Mind"
 
+msgid "All partitions"
+msgstr "Az összes partíció"
+
+msgid "Allocate space to both systems."
+msgstr "Rendeljen helyet mindkét rendszer számára."
+
+msgid "Allow ADB access?"
+msgstr "Engedélyezze az ADB hozzáférést?"
+
+msgid "Allow once"
+msgstr "Engedélyezés egyszer"
+
+msgid "Allow serial shell?"
+msgstr "Engedélyezze a soros shellt?"
+
+msgid "Allow this computer?"
+msgstr "Engedélyezi ezt a számítógépet?"
+
+msgid "Always allow"
+msgstr "Mindig engedélyezze"
+
+msgid "Ambient light sensor unavailable."
+msgstr "A környezeti fényérzékelő nem érhető el."
+
+msgid "An administrator password is required."
+msgstr "Rendszergazdai jelszó szükséges."
+
+msgid "Analyze"
+msgstr "Elemzés"
+
+msgid "Android and OTA"
+msgstr "Android és OTA"
+
+msgid "Android layout"
+msgstr "Az Android elrendezése"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Legalább 64 GiB"
+
+msgid "Anonymous"
+msgstr "Névtelen"
+
+msgid "Any"
+msgstr "Bármelyik"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Bárki, akinek hozzáférése van a meghajtóhoz, olvashatja ezt az új fájlt, és nem ír ki partíciót."
+
+msgid "Applied until reboot"
+msgstr "Alkalmazva újraindításig"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Automatikus e2fsck javítások alkalmazása. Először készítsen biztonsági mentést. Folytatás?"
+
+msgid "Approval pending"
+msgstr "Jóváhagyás folyamatban"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Jóváhagyja az új számítógépet az ADB képernyőn."
+
+msgid "April"
+msgstr "április"
+
+msgid "Archive"
+msgstr "Archívum"
+
+msgid "Archive already exists."
+msgstr "Az archívum már létezik."
+
+msgid "Archive and vault"
+msgstr "Archívum és tároló"
+
+msgid "Archive operation"
+msgstr "Archiválási művelet"
+
+msgid "Archive operation failed. Retry."
+msgstr "Az archiválási művelet sikertelen."
+
 msgid "Archives"
 msgstr "Archívumok"
+
+msgid "Assume full ZIP"
+msgstr "Teljes ZIP feltételezése"
+
+msgid "At least 12 characters"
+msgstr "Legalább 12 karakter"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Legalább 12 karakter · Csak megbízható Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Legalább 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Legalább 50 GiB · Csak tárhely"
+
+msgid "At least 64 GiB"
+msgstr "Legalább 64 GiB"
+
+msgid "August"
+msgstr "augusztus"
+
+msgid "Authenticate at startup"
+msgstr "Hitelesítés indításkor"
+
+msgid "Authenticate for repair"
+msgstr "Hitelesítés javításhoz"
 
 msgid "Authentication"
 msgstr "Hitelesítés"
 
+msgid "Authentication failed"
+msgstr "A hitelesítés sikertelen"
+
 msgid "Auto"
 msgstr "Automatikus"
+
+msgid "Auto-rotate"
+msgstr "Automatikus elforgatás"
+
+msgid "Automatic brightness"
+msgstr "Automatikus fényerő beállítás"
+
+msgid "Automatic diagnosis"
+msgstr "Automatikus diagnosztikai rendszer"
 
 msgid "Available"
 msgstr "Elérhető"
@@ -44,17 +311,68 @@ msgstr "Elérhető"
 msgid "Back"
 msgstr "Vissza"
 
+msgid "Back to partitions"
+msgstr "Vissza a válaszfalakhoz"
+
+msgid "Back to split"
+msgstr "Vissza a splithez"
+
+msgid "Back up over SSH"
+msgstr "Biztonsági mentés SSH-n keresztül"
+
 msgid "Backup"
 msgstr "Biztonsági mentés"
+
+msgid "Backup acknowledgment"
+msgstr "Biztonsági mentés visszaigazolása"
+
+msgid "Backup mismatch"
+msgstr "Biztonsági mentési eltérés"
+
+msgid "Backup passphrase"
+msgstr "Biztonsági másolat jelszava"
+
+msgid "Backup tools"
+msgstr "Biztonsági mentési eszközök"
+
+msgid "Backup verified · Review install"
+msgstr "Biztonsági mentés ellenőrizve · Telepítés ellenőrzése"
+
+msgid "Backups"
+msgstr "Biztonsági mentések"
+
+msgid "Bad"
+msgstr "Rossz."
+
+msgid "Bad image digest"
+msgstr "Hibás kép ellenőrzőösszeg"
+
+msgid "Bad sparse header"
+msgstr "Érvénytelen ritka kép fejléc"
 
 msgid "Battery"
 msgstr "Akkumulátor"
 
+msgid "Battery and temperature"
+msgstr "Akkumulátor és hőmérséklet"
+
 msgid "Battery health"
 msgstr "Akkumulátor állapota"
 
+msgid "Battery temperature"
+msgstr "Az akkumulátor hőmérséklete"
+
 msgid "Battery, thermals and storage"
 msgstr "Akkumulátor, hőmérséklet és tárhely"
+
+msgid "Before and after"
+msgstr "Előtte és utána"
+
+msgid "Before · "
+msgstr "Mielőtt · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Csak üres USB. Nem lehet visszavonni. Ne húzza ki."
 
 msgid "Blocked"
 msgstr "Blokkolt"
@@ -65,32 +383,284 @@ msgstr "Rendszerindítás"
 msgid "Boot and error logs"
 msgstr "Indítási és hibanaplók"
 
+msgid "Boot and slots"
+msgstr "Boot és slotok"
+
+msgid "Boot chain"
+msgstr "A csizma lánca"
+
+msgid "Boot events"
+msgstr "Indítási események"
+
+msgid "Boot logs"
+msgstr "Rendszerindítási naplók"
+
+msgid "Boot rescue"
+msgstr "Csónak mentés játék"
+
+msgid "Boot rescue?"
+msgstr "Csónakmentés?"
+
+msgid "Boot slot A?"
+msgstr "Boot nyílás A."
+
+msgid "Boot slot B?"
+msgstr "Indítás a B helyről?"
+
+msgid "Boot slots"
+msgstr "Boot nyílások száma"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Indítási állapot · 4 MiB szükséges"
+
+msgid "Boot system A"
+msgstr "Boot rendszer A"
+
+msgid "Boot system B"
+msgstr "Boot rendszer B"
+
+msgid "Boot timeout"
+msgstr "Indítási időtúllépés"
+
 msgid "Brightness"
 msgstr "Fényerő"
+
+msgid "Brightness control unavailable."
+msgstr "A fényerő-szabályozás nem érhető el."
+
+msgid "Browse archives"
+msgstr "Böngészés az archívumokban"
 
 msgid "Browse files"
 msgstr "Fájlok böngészése"
 
+msgid "Browse members"
+msgstr "A tagok böngészése"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Válassza ki a klónozni kívánt fájlt"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs pillanatképek"
+
+msgid "Busy or duplicate target"
+msgstr "A célhely foglalt vagy duplikált"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Csak olvasható"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · root · írható"
+
+msgid "CHROOT options"
+msgstr "A CHROOT beállításai"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Adminisztrátor · Írható"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF-helyreállítás"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Javító rendszer"
+
+msgid "CPU auto"
+msgstr "CPU automatikus"
+
+msgid "CPU saver"
+msgstr "CPU-megtakarító"
+
 msgid "Cache"
 msgstr "Gyorsítótár"
+
+msgid "Calibration required"
+msgstr "Kalibrálás szükséges"
 
 msgid "Cancel"
 msgstr "Mégse"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Nem található vagy nem csatlakoztatható a Fedora."
+
+msgid "Cannot inspect files."
+msgstr "A fájlok nem vizsgálhatók."
+
+msgid "Cannot open file session."
+msgstr "Nem lehet megnyitni a fájl munkamenetet."
+
+msgid "Cannot open provisioning input"
+msgstr "Nem lehet megnyitni a provisioning bejegyzést"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Nem olvasható az archívum. A hivatkozások, speciális fájlok és nem biztonságos elérési utak elutasításra kerülnek. A határérték 10,000 bejegyzések és 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nem olvashatók a kulcsok"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Nem használható ez az archívum. Ellenőrizze a kiadó aláírást."
+
 msgid "Capacity"
 msgstr "Kapacitás"
+
+msgid "Capacity unknown"
+msgstr "Kapacitás ismeretlen"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Ellenőrizze a bejelentkezési adatokat, az akkumulátort és az USB-kapcsolatot."
+
+msgid "Change GPT"
+msgstr "A GPT módosítása"
+
+msgid "Changed"
+msgstr "Megváltozott"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "A módosítások a lemezre kerülnek mentésre. Egy helytelen parancs megakadályozhatja a Fedora indítását. A kilépéshez írja be az exit parancsot."
+
+msgid "Charging"
+msgstr "Az akkumulátor töltése"
+
+msgid "Check"
+msgstr "Ellenőrzés"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Ellenőrizze a Fedora segédprogramokat és engedélyeket."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Ellenőrizze az USB, ZIP méretét és a szabad RAM-ot."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Ellenőrizze a Wi-Fi-t és az SSH-kulcsot."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Ellenőrizze a Wi-Fi-t, az SSH-célt, a known_hosts és az id_ed25519 beállítást."
+
+msgid "Check and repair ext4"
+msgstr "Az ext4 ellenőrzése és javítása"
+
+msgid "Check available memory and session."
+msgstr "Ellenőrizze a rendelkezésre álló memóriát és a munkamenetet."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Ellenőrizze az akkumulátor állapotát, a töltöttséget (legalább 40%), a Fedora helyet (8 GiB) és az archívum korlátozásokat, hagyjon 2 GiB szabad helyet a célon."
+
+msgid "Check battery, packages and storage."
+msgstr "Ellenőrizze az akkumulátort, a csomagokat és a tárolást."
+
+msgid "Check charge and free space."
+msgstr "Ellenőrizze a töltöttséget és a szabad helyet."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Az ellenőrzés sikertelen. GPT változatlan."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Ellenőrizze a hangerőt és az akkumulátort."
+
+msgid "Check kernel"
+msgstr "A kernel ellenőrzése"
+
+msgid "Check password length"
+msgstr "Jelszó hosszának ellenőrzése"
+
+msgid "Check space and battery."
+msgstr "Ellenőrizze a tárhelyet és az akkumulátort."
+
+msgid "Check system"
+msgstr "Ellenőrző rendszer"
+
+msgid "Check system health"
+msgstr "A rendszerállapot ellenőrzése"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Ellenőrizze az USB láncot, a jelszót, a szóközt és a célnevet. A meglévő fájlok soha nem íródnak felül."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Ellenőrizze a számítógép adatkábelét és USB-portját. Próbáljon újra csatlakozni."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Ellenőrizze az ext4 USB meghajtót és a jelszót. Csak a támogatott, üres partíciók olvashatók, a meglévő fájlok megmaradnak."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Ellenőrizze a teljes biztonsági mentést és minden linket ugyanazon a célhelyen, és indítsa el az új teljes biztonságosítást, ha szükséges."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Ellenőrizze a csomag adatbázist, frissítse Fedora Core csomagok telepítése vagy újratelepítése. Frissítés a legújabb verzió megtekintéséhez DNF log."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Ellenőrizze az előző rendszerindítási naplót az időtúllépések miatt. Húzza ki az USB-eszközöket, és próbálkozzon újra."
+
+msgid "Check your input."
+msgstr "Ellenőrizze a bemenetet."
+
+msgid "Check, upgrade or repair"
+msgstr "Ellenőrzés, frissítés vagy javítás"
+
+msgid "Checking SSH…"
+msgstr "Az SSH ellenőrzése…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP digest ellenőrzése…"
+
+msgid "Checking signature and contents…"
+msgstr "Aláírás és tartalom ellenőrzése…"
+
+msgid "Checking system…"
+msgstr "Ellenőrző rendszer…"
+
+msgid "Choose a home file to restore"
+msgstr "Válassza ki a visszaállítani kívánt otthoni fájlt"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Válasszon új nevet egy meglévő mappában."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Válasszon egy partíciót · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "A tiszta telepítés törli az összes felhasználói adatot, kiírja a super, userdata és active dtbo fájlokat, majd elindítja a rendszert. Ellenőrizze a biztonsági másolatot és a külső helyreállítási útvonalat."
+
+msgid "Clean packages"
+msgstr "A tiszta csomagok"
 
 msgid "Cleanup"
 msgstr "Takarítás"
 
+msgid "Cleanup plan"
+msgstr "Tisztítási terv"
+
+msgid "Clear"
+msgstr "Tiszta."
+
 msgid "Clear history"
 msgstr "Előzmények törlése"
+
+msgid "Clear package cache"
+msgstr "Csomag gyorsítótár törlése"
+
+msgid "Clear sideload files"
+msgstr "Sideload fájlok törlése"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Az óra nem elérhető. Idő szinkronizálása Fedora."
 
 msgid "Close"
 msgstr "Bezárás"
 
+msgid "Close connections first"
+msgstr "Először zárja be a kapcsolatokat"
+
 msgid "Close terminal"
 msgstr "Bezárja a terminált"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Zárja be az átviteleket, és használjon helyi rendszergazdai munkamenetet."
+
+msgid "Close transfers first."
+msgstr "Először zárja le az átutalásokat."
+
+msgid "Cold"
+msgstr "Hideg."
 
 msgid "Columns"
 msgstr "Oszlopok"
@@ -98,14 +668,62 @@ msgstr "Oszlopok"
 msgid "Compare"
 msgstr "Összehasonlítás"
 
+msgid "Compare home files in two archives"
+msgstr "A home fájlok összehasonlítása két archívumban"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Az ADB kulcs összehasonlítása · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "A PC ujjlenyomatának összehasonlítása"
+
 msgid "Completed"
 msgstr "Befejezett"
 
 msgid "Confirm"
 msgstr "Megerősít"
 
+msgid "Confirm action"
+msgstr "Művelet megerősítése"
+
+msgid "Confirm on device"
+msgstr "Megerősítés az eszközön"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Erősítse meg a beépített érintőképernyőn."
+
+msgid "Confirm operation"
+msgstr "A művelet megerősítése"
+
+msgid "Confirmation mismatch"
+msgstr "Megerősítési eltérés"
+
+msgid "Confirmed"
+msgstr "Megerősítve"
+
 msgid "Connect"
 msgstr "Kapcsolódás"
+
+msgid "Connect a USB data cable"
+msgstr "USB-adatkábel csatlakoztatása"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Csatlakoztasson egy USB-adatkábelt az MTP-hez."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Csatlakoztasson egy USB-adatkábelt a számítógéphez."
+
+msgid "Connect from PC"
+msgstr "Csatlakozás PC-ről"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Csatlakoztasson egy szabad helygel rendelkező ext4 USB meghajtót. Ez csak a partíciós táblát változtatja meg. Fájlok nem kerülnek áthelyezésre, és nem telepít operációs rendszert. Adatvesztés történhet."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Először csatlakozzon Wi-Fi-hálózathoz."
+
+msgid "Connect with password"
+msgstr "Csatlakozás jelszóval"
 
 msgid "Connected"
 msgstr "Kapcsolódva"
@@ -122,23 +740,62 @@ msgstr "Kapcsolat részletei"
 msgid "Connection failed"
 msgstr "Kapcsolódás sikertelen"
 
+msgid "Connection failed. Check the password."
+msgstr "Ellenőrizze a jelszót, majd próbálja újra."
+
 msgid "Connections"
 msgstr "Kapcsolatok"
 
 msgid "Continue"
 msgstr "Folytatás"
 
+msgid "Continue to Fedora"
+msgstr "Tovább a folytatáshoz Fedora"
+
+msgid "Cool"
+msgstr "Jól van."
+
+msgid "Copied and verified"
+msgstr "Másolt és ellenőrzött"
+
 msgid "Copy"
 msgstr "Másolás"
+
+msgid "Copy and verify"
+msgstr "Másolás és ellenőrzés"
+
+msgid "Copy files to USB"
+msgstr "Fájlok másolása USB-re"
+
+msgid "Copy first when moving across disks."
+msgstr "Másolás először a lemezek közötti mozgás során."
 
 msgid "Copy here"
 msgstr "Másolás ide"
 
+msgid "Copy queue"
+msgstr "Másolási sor"
+
+msgid "Copy to"
+msgstr "Másolás ide:"
+
 msgid "Copying"
 msgstr "Másolás"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nem sikerült CPU-módot alkalmazni az összes fürtre."
+
+msgid "Could not save. Remove a key."
+msgstr "Nem sikerült menteni. Kulcs eltávolítása."
+
 msgid "Create"
 msgstr "Létrehozás"
+
+msgid "Create ZIP"
+msgstr "ZIP fájl létrehozása"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Pillanatkép vagy írható másolat létrehozása"
 
 msgid "Create folder"
 msgstr "Új mappa"
@@ -149,20 +806,113 @@ msgstr "Létrehozás…"
 msgid "Critical"
 msgstr "Kritikus"
 
+msgid "Current administrator session"
+msgstr "Aktuális adminisztrátori munkamenet"
+
+msgid "Current boot"
+msgstr "Jelenlegi boot"
+
+msgid "Current layout"
+msgstr "A jelenlegi elrendezés"
+
+msgid "Current layout and new plan"
+msgstr "Jelenlegi elrendezés és új terv"
+
+msgid "Custom names and order"
+msgstr "Egyéni nevek és sorrend"
+
 msgid "Cut"
 msgstr "Kivágás"
+
+msgid "DEFLATE init"
+msgstr "Nem lehet elindítani DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF gyorsítótár"
+
+msgid "DNF check"
+msgstr "DNF ellenőrzés"
+
+msgid "DNF completed."
+msgstr "A DNF befejeződött."
+
+msgid "DNF job running…"
+msgstr "Futó DNF feladat…"
+
+msgid "DNF packages"
+msgstr "A DNF csomagok listája"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "A DNF újratelepíti a bash, coreutils, RPM és dnf5 programokat. Tartsuk bekapcsolva a gépet, amíg a feladat be nem fejeződik."
+
+msgid "DNF reported an error."
+msgstr "A DNF hibát jelentett."
+
+msgid "DNF update"
+msgstr "A DNF frissítés"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "A DNF frissíti a Fedora felhasználói területét, kivéve a kernelt, a helyreállítást és az indító csomagokat. Tartsa bekapcsolva az áramellátást, amíg a feladat be nem fejeződik."
 
 msgid "Dark"
 msgstr "Sötét"
 
+msgid "Data allocation"
+msgstr "Az adatok elosztása"
+
+msgid "Data loss consent"
+msgstr "Adatvesztéshez való hozzájárulás"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Az adatok elveszhetnek. Írja be pontosan a megerősítéshez."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "A kiválasztott partíción lévő adatok elveszhetnek. Ellenőrizze a biztonsági másolatot és a partíciószámot. Az írás nem törölhető."
+
+msgid "Data partitions"
+msgstr "Adatpartíciók"
+
+msgid "Data · "
+msgstr "Dátum · "
+
+msgid "Date ↓"
+msgstr "Dátum ↓"
+
+msgid "Dead"
+msgstr "Halott."
+
+msgid "December"
+msgstr "december"
+
+msgid "Decrypt"
+msgstr "Dekódolás"
+
+msgid "Decrypt file"
+msgstr "Fájl dekódolása"
+
 msgid "Delete"
 msgstr "Törlés"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Fiókok, személyes adatok és alkalmazások törlése?"
 
 msgid "Delete files"
 msgstr "Fájlok törlése"
 
+msgid "Delete staged files?"
+msgstr "Törli a fájlokat?"
+
+msgid "Delete…"
+msgstr "Törlés…"
+
 msgid "Deny"
 msgstr "Tiltás"
+
+msgid "Dependencies"
+msgstr "Függőségek"
+
+msgid "Dependencies and core files"
+msgstr "Függőségek és core fájlok"
 
 msgid "Desktop"
 msgstr "Asztal"
@@ -170,20 +920,41 @@ msgstr "Asztal"
 msgid "Details"
 msgstr "Részletek"
 
+msgid "Detected"
+msgstr "Érzékelve"
+
 msgid "Device"
 msgstr "Eszköz"
+
+msgid "Device mode"
+msgstr "A készülék módja"
 
 msgid "Device status"
 msgstr "Eszközállapot"
 
+msgid "Device, versions and installation"
+msgstr "Eszköz, verziók és telepítés"
+
 msgid "Devices"
 msgstr "Eszközök"
+
+msgid "Diagnose"
+msgstr "Diagnózis"
 
 msgid "Diagnostics"
 msgstr "Diagnosztika"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnosztika és RPM integritás"
+
 msgid "Disabled"
 msgstr "Letiltva"
+
+msgid "Discard RAM copy"
+msgstr "RAM-másolat elvetése"
+
+msgid "Discharging"
+msgstr "Kisütés"
 
 msgid "Disconnect"
 msgstr "Kapcsolat bontása"
@@ -194,8 +965,35 @@ msgstr "Szétkapcsolva"
 msgid "Disk"
 msgstr "Lemez"
 
+msgid "Disk & network"
+msgstr "Lemez & hálózat"
+
+msgid "Disk check"
+msgstr "A lemez ellenőrzése"
+
+msgid "Disk passphrase"
+msgstr "Lemezjelszó"
+
+msgid "Disk report"
+msgstr "A lemez jelentése"
+
+msgid "Disk response unavailable"
+msgstr "Lemezválasz nem érhető el"
+
+msgid "Disk usage"
+msgstr "Lemezhasználat"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Lemez · UFS + USB  /   Network · Kizárja a loopback-et"
+
 msgid "Display"
 msgstr "Díszbetűtípus"
+
+msgid "Display and CPU"
+msgstr "Kijelző és CPU"
+
+msgid "Display and appearance"
+msgstr "Kijelző és megjelenés"
 
 msgid "Display, security and input"
 msgstr "Kijelző, biztonság és bevitel"
@@ -206,20 +1004,134 @@ msgstr "Kész"
 msgid "Download"
 msgstr "Letöltés"
 
+msgid "Download system archive"
+msgstr "Rendszerarchívum letöltése"
+
 msgid "Downloading"
 msgstr "Letöltés"
+
+msgid "Downloading system…"
+msgstr "Letöltési rendszer…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Letöltések és ADB sideload"
+
+msgid "Dual"
+msgstr "Kettős"
+
+msgid "Duplicate files"
+msgstr "Ismétlődő fájlok"
+
+msgid "Each account has its own trusted computers."
+msgstr "Minden fióknak megvannak a saját megbízható számítógépei."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Minden egyes rendszerpéldány megfelel a saját rendszerindító foglalatának."
 
 msgid "Edit"
 msgstr "Szerkesztés"
 
+msgid "Empty folder"
+msgstr "Üres mappa"
+
+msgid "Enable 5 min"
+msgstr "Engedélyezés 5 min"
+
 msgid "Enabled"
 msgstr "Bekapcsolva"
+
+msgid "Encrypt"
+msgstr "Titkosítás"
+
+msgid "Encrypt and back up"
+msgstr "Titkosítás és biztonsági mentés"
+
+msgid "Encrypt file"
+msgstr "Fájl titkosítása"
+
+msgid "Encrypted USB backup"
+msgstr "Titkosított USB biztonsági mentés"
+
+msgid "Encrypted partition backups"
+msgstr "Titkosított partíciós biztonsági mentések"
+
+msgid "Encrypted remote backup"
+msgstr "Titkosított távoli biztonsági mentés"
 
 msgid "Encryption"
 msgstr "Titkosítás"
 
+msgid "Enter"
+msgstr "Gyere be!"
+
+msgid "Enter the backup passphrase."
+msgstr "Írja be a biztonsági másolat jelszavát."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Írja be az eredetit userdata Kapacitás az előnézethez."
+
+msgid "Erase"
+msgstr "Törlés"
+
+msgid "Erase all data and install"
+msgstr "Törölje az összes adatot, és telepítse"
+
+msgid "Erase and install"
+msgstr "Törlés és telepítés"
+
+msgid "Error "
+msgstr "Hiba "
+
+msgid "Error help"
+msgstr "Hiba segítség"
+
 msgid "Errors"
 msgstr "Hibák"
+
+msgid "Errors corrected."
+msgstr "A hibák kijavításra kerültek."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Az automatikus javítás megkísérlése előtt készítsen biztonsági mentést."
+
+msgid "Estimate"
+msgstr "Becslés"
+
+msgid "Estimate includes excluded files."
+msgstr "A becslés kizárt fájlokat is tartalmaz."
+
+msgid "Estimate unavailable"
+msgstr "A becslés nem elérhető"
+
+msgid "Estimated full in · "
+msgstr "Becsült teljes betöltés · "
+
+msgid "Estimated wear · A"
+msgstr "Becsült kopás · A"
+
+msgid "Estimated wear · B"
+msgstr "Becsült kopás · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Kizárja a boot, firmware, ismert kulcsok és gyorsítótárak."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Extrák nélkül · 0 – 100%"
+
+msgid "Execute"
+msgstr "Futtatás"
+
+msgid "Existing dual boot"
+msgstr "Meglévő kettős boot"
+
+msgid "Existing files are preserved."
+msgstr "A meglévő fájlok megmaradnak."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "A meglévő partíciók nem számíthatók kétszer."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Várható Uke Fedora manifest.json, SHA256SUMS, boot.img és linux.img vagy userdata.img."
 
 msgid "Expired"
 msgstr "Lejárt"
@@ -227,26 +1139,173 @@ msgstr "Lejárt"
 msgid "Export"
 msgstr "Exportálás"
 
+msgid "Export as a file on USB"
+msgstr "Exportálás fájlként USB-n"
+
+msgid "Export image"
+msgstr "Kép exportálása"
+
+msgid "Export to USB"
+msgstr "Exportálás USB-re"
+
+msgid "Export unencrypted image to USB"
+msgstr "Titkosítatlan kép exportálása USB-re"
+
+msgid "External volume"
+msgstr "A külső kötet mérete"
+
 msgid "Extract"
 msgstr "Kibontás"
+
+msgid "Extract to folder"
+msgstr "Kibontás mappába"
+
+msgid "Extraction folder"
+msgstr "Kibontási mappa"
+
+msgid "Extras"
+msgstr "Extrák"
+
+msgid "Failed service start"
+msgstr "Sikertelen szolgáltatásindítás"
+
+msgid "Failed services"
+msgstr "Sikertelen szolgáltatások"
+
+msgid "Failed. Check your entries."
+msgstr "Kérjük, ellenőrizze a bejegyzéseket."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot pár előkészítve"
+
+msgid "February"
+msgstr "február"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora  /  ·   Írható CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "A Fedora fájlok és a fiók otthona, kivéve a boot, firmware, ismert kulcsok és gyorsítótárak. Személyes fájlokhoz érzékeny adatok tartoznak."
+
+msgid "Fedora in "
+msgstr "A Fedora Magyarországon "
+
+msgid "Fedora only"
+msgstr "Csak a Fedora"
+
+msgid "Fedora packages"
+msgstr "A Fedora csomagjai"
+
+msgid "Fedora repair center"
+msgstr "Fedora javítóközpont"
+
+msgid "Fedora root"
+msgstr "A Fedora root"
+
+msgid "Fedora root verified"
+msgstr "Fedora root ellenőrzött"
+
+msgid "Fedora share"
+msgstr "A Fedora megosztása"
+
+msgid "Fedora share (%)"
+msgstr "Fedora részesedés (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "A Fedora az extrak után maradt összes helyet felhasználja."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Legalább 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Olvasás és írás"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, lemez és terminál"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub kiadások letöltése…"
+
+msgid "Fetching releases…"
+msgstr "Kiadványok letöltése…"
+
+msgid "File changed. Select it again."
+msgstr "A fájl megváltozott, válassza ki újra."
+
+msgid "File copy"
+msgstr "Fájl másolása"
+
+msgid "File could not be saved"
+msgstr "A fájl nem menthető"
+
+msgid "File details"
+msgstr "A Fájl részletei"
+
+msgid "File integrity"
+msgstr "A fájl integritása"
+
 msgid "File name"
 msgstr "Fájlnév"
+
+msgid "File operation in progress."
+msgstr "Fájlművelet folyamatban."
+
+msgid "File restored"
+msgstr "Fájl visszaállítva"
+
+msgid "File service stopped. Networking is still active."
+msgstr "A fájlszolgáltatás leállt. A hálózat továbbra is aktív."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "A fájlmegosztáshoz és a terminálhoz rendszergazdai jelszó szükséges."
 
 msgid "File system"
 msgstr "Fájlrendszer"
 
+msgid "File systems"
+msgstr "Fájlrendszerek"
+
+msgid "File transfer · Back to SSH"
+msgstr "Fájlátvitel · Vissza az SSH-hoz"
+
 msgid "Files"
 msgstr "Fájlok"
+
+msgid "Files and shell"
+msgstr "Fájlok és shell"
+
+msgid "Files extracted"
+msgstr "Kibontott fájlok"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "A fájlok egy új Uke-… mappába kerülnek az otthonodban. A meglévő fájlokat megőrzi."
 
 msgid "Filesystem"
 msgstr "Fájlrendszer"
 
+msgid "Filesystem check"
+msgstr "Fájlrendszer ellenőrzés"
+
+msgid "Filesystem clean."
+msgstr "Fájlrendszer tiszta."
+
 msgid "Filters"
 msgstr "Szűrők"
+
+msgid "First install"
+msgstr "Az első telepítés"
+
+msgid "First only"
+msgstr "Csak az első"
+
+msgid "Flashlight"
+msgstr "Zseblámpa"
+
+msgid "Flashlight unavailable."
+msgstr "A zseblámpa nem elérhető."
+
+msgid "Flashlight · 60 s"
+msgstr "Zseblámpa · 60 s"
 
 msgid "Folder"
 msgstr "Mappa"
@@ -254,14 +1313,101 @@ msgstr "Mappa"
 msgid "Folders and permissions"
 msgstr "Mappák és jogosultságok"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB esetén adja meg a Biztonsági mentés otthonról lehetőséget."
+
 msgid "Forget"
 msgstr "Elfelejtés"
+
+msgid "Forget saved network?"
+msgstr "Elfelejtette a mentett hálózatot?"
+
+msgid "Forget this computer"
+msgstr "Felejtsd el ezt a számítógépet"
+
+msgid "Format status unavailable"
+msgstr "Formátum állapot nem elérhető"
+
+msgid "Format unverified"
+msgstr "Formátum nem ellenőrzött"
+
+msgid "Formatting ext4"
+msgstr "Az ext4 formázása"
+
+msgid "Free space and cache"
+msgstr "Szabad hely és gyorsítótár"
+
+msgid "Friday"
+msgstr "péntek"
+
+msgid "Full"
+msgstr "Feltöltve"
+
+msgid "Full + reserve"
+msgstr "Teljes + tartalék"
+
+msgid "Full backup"
+msgstr "Teljes biztonsági mentés"
+
+msgid "Full file backup"
+msgstr "Teljes fájlmentés"
+
+msgid "Full or incremental"
+msgstr "Teljes vagy növekményes"
+
+msgid "Full stall"
+msgstr "Teljes memória stall"
+
+msgid "GPT and rollback"
+msgstr "GPT és rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT változás · Adatvesztés kockázata"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "A GPT-módosítások adatokat törölhetnek. A fájlrendszerek nem kerülnek áthelyezésre."
+
+msgid "GPT digest failed"
+msgstr "GPT digest sikertelen"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "A GPT nem állítja vissza a fájlokat. Személyes biztonsági mentés szükséges."
+
+msgid "GPT header checksum differs"
+msgstr "A GPT fejléc ellenőrzőösszege eltér"
+
+msgid "GPT map and USB edits"
+msgstr "GPT térkép és USB szerkesztések"
+
+msgid "GPT name"
+msgstr "GPT név"
+
+msgid "GPT source read was incomplete"
+msgstr "A GPT forrás olvasása hiányos volt"
+
+msgid "GPT tools"
+msgstr "A GPT eszközök"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT ellenőrzött. Telepítse a rendszerképeket a rendszerindítás előtt."
 
 msgid "Gateway"
 msgstr "Átjáró"
 
+msgid "Generations"
+msgstr "Nemzedékek"
+
+msgid "GitHub access or verification failed."
+msgstr "A GitHub hozzáférés vagy ellenőrzés sikertelen."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, helyi ZIP és USB"
+
 msgid "Go back"
 msgstr "Vissza"
+
+msgid "Go to path · home / usb"
+msgstr "Ugrás az útvonalra · home / USB"
 
 msgid "Good"
 msgstr "jó"
@@ -275,14 +1421,29 @@ msgstr "Rács"
 msgid "Group"
 msgstr "Csoport"
 
+msgid "Grow…"
+msgstr "Növekszik…"
+
 msgid "Help"
 msgstr "Súgó"
 
 msgid "Hidden"
 msgstr "Rejtett"
 
+msgid "Hidden SSID"
+msgstr "A rejtett SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Rejtett Wi-Fi hálózat"
+
 msgid "Hide"
 msgstr "Elrejtés"
+
+msgid "Hide hidden files"
+msgstr "Rejtett fájlok elrejtése"
+
+msgid "Hide keyboard"
+msgstr "A billentyűzet elrejtése"
 
 msgid "History"
 msgstr "Előzmények"
@@ -290,50 +1451,389 @@ msgstr "Előzmények"
 msgid "Home"
 msgstr "Saját mappa"
 
+msgid "Home files"
+msgstr "Otthoni fájlok"
+
+msgid "Home files differing between the selected archives"
+msgstr "A kiválasztott archívumok között eltérő otthoni fájlok"
+
 msgid "Home folder"
 msgstr "Saját mappa"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Saját mappa · Egyetlen fájl · Legfeljebb 1 GiB"
+
+msgid "Hot"
+msgstr "Forró."
+
+msgid "I understand. Continue"
+msgstr "Megértettem. Folytatás"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ellenőriztem a biztonsági mentési és helyreállítási útvonalat"
+
+msgid "I/O error"
+msgstr "I / O hiba"
+
+msgid "Identifiers hidden."
+msgstr "Az azonosítók rejtve vannak."
 
 msgid "Idle"
 msgstr "Inaktív"
 
+msgid "Image"
+msgstr "Lemezkép"
+
+msgid "Image exported to USB"
+msgstr "Kép exportálása USB-re"
+
+msgid "Image overflow"
+msgstr "A kép meghaladja a kapacitást"
+
+msgid "Image verified"
+msgstr "A kép ellenőrzött"
+
+msgid "Image · Read only"
+msgstr "Kép · Csak olvasható"
+
+msgid "Incremental"
+msgstr "Inkrementális biztonsági mentés"
+
+msgid "Incremental backup"
+msgstr "Inkrementális biztonsági mentés"
+
 msgid "Information"
 msgstr "Információ"
+
+msgid "Initramfs"
+msgstr "»Initramfs«"
+
+msgid "Input"
+msgstr "Bemenet"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Ellenőrzés vagy javítás írható chroot-ban"
+
+msgid "Install age"
+msgstr "Telepítési életkor"
+
+msgid "Install stopped · "
+msgstr "A telepítés leállt · "
+
+msgid "Installation"
+msgstr "Telepítés"
 
 msgid "Installation and partitioning"
 msgstr "Telepítés és particionálás"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Ellenőrizze a munkamenetet és a lemezt."
+
 msgid "Installed"
 msgstr "Telepített"
+
+msgid "Installed · Four partitions verified"
+msgstr "Telepítve · Négy partíció ellenőrizve"
+
+msgid "Insufficient free space."
+msgstr "Nem elegendő szabad hely."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ellenőrizze a kapacitást és az opcionális partíciókat."
+
+msgid "Interface language"
+msgstr "A felület nyelve"
+
+msgid "Interface scale"
+msgstr "Interfész skála"
+
+msgid "Internal layout"
+msgstr "A belső elrendezés"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "A megszakított letöltések automatikusan folytatódnak"
+
+msgid "Invalid compressed data"
+msgstr "Érvénytelen tömörített adatok"
+
+msgid "Invalid extent"
+msgstr "Érvénytelen lemeztartomány"
+
+msgid "Invalid name"
+msgstr "Érvénytelen név"
+
+msgid "Invalid optional size."
+msgstr "Érvénytelen opcionális méret."
+
+msgid "Invalid partition"
+msgstr "Érvénytelen partíció"
+
+msgid "Invalid signature"
+msgstr "Érvénytelen aláírás"
+
+msgid "Invalid value. Check the size."
+msgstr "Érvénytelen érték. Ellenőrizze a méretet."
+
+msgid "Irreversible · Active slot"
+msgstr "Visszafordíthatatlan · Aktív slot"
+
+msgid "January"
+msgstr "január"
+
+msgid "Join Wi-Fi"
+msgstr "Csatlakozás a Wi-Fi-hez"
+
+msgid "July"
+msgstr "július"
+
+msgid "June"
+msgstr "június"
+
+msgid "KDE and GNOME"
+msgstr "KDE és GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Fájlok megtartása vagy újrakezdés"
+
+msgid "Keep my personal files"
+msgstr "Személyes fájlok megőrzése"
+
+msgid "Keep power and USB connected."
+msgstr "Tartsa csatlakoztatva a tápellátást és az USB-t."
+
+msgid "Keep power and storage connected."
+msgstr "Tartsa csatlakoztatva az áramellátást és a tárolóeszközt."
+
+msgid "Keep power on until completion."
+msgstr "Tartsa bekapcsolva a készüléket a befejezésig."
+
+msgid "Keep power on until the job completes."
+msgstr "Tartsa bekapcsolva a készüléket, amíg a feladat be nem fejeződik."
+
+msgid "Keep the system"
+msgstr "Tartsa a rendszert"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Tartsa bekapcsolva a táblagépet, amíg a művelet be nem fejeződik."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Őrizze meg a jelszót, mert nem állítható helyre."
 
 msgid "Kernel"
 msgstr "Kernel"
 
+msgid "Kernel and channel"
+msgstr "Kernel és csatorna"
+
+msgid "Kernel oops"
+msgstr "Kernel · Hiba (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel pánik"
+
+msgid "Kernel recovery"
+msgstr "Kernel helyreállítása"
+
+msgid "Kernel · "
+msgstr "»Kernel« · "
+
+msgid "Key exists. Use session only."
+msgstr "Kulcs létezik. Csak munkamenet használata."
+
+msgid "Key installation failed."
+msgstr "A kulcs telepítése sikertelen."
+
 msgid "Keyboard"
 msgstr "Billentyűzet"
+
+msgid "Keyboard layout"
+msgstr "Billentyűzetkiosztás"
+
+msgid "Keyboard layout and devices"
+msgstr "Billentyűzetkiosztás és eszközök"
+
+msgid "Keys only"
+msgstr "Csak a kulcsok"
+
+msgid "Keys only · 15 min"
+msgstr "Csak a kulcsok · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Csak olvasható"
 
 msgid "Language"
 msgstr "Nyelv"
 
+msgid "Language and input"
+msgstr "Nyelv és bevitel"
+
 msgid "Language name"
 msgstr "Magyar"
+
+msgid "Last byte"
+msgstr "Utolsó bájt"
+
+msgid "Latest known local package"
+msgstr "Legutolsó ismert helyi csomag"
+
+msgid "Layout"
+msgstr "Elrendezés"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Az elrendezésmódosítások a teljes adatterületet érintik."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Hagyjon legalább 64 GiB Android."
+
+msgid "Leaving cancels the download."
+msgstr "A kilépés megszakítja a letöltést."
 
 msgid "Light"
 msgstr "Világos"
 
+msgid "Lines examined · "
+msgstr "Vizsgált vonalak · "
+
+msgid "Linux space"
+msgstr "A Linux tér"
+
+msgid "LinuxOnly summary"
+msgstr "A LinuxOnly összefoglalása"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Extrák nélkül használja a készletet userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Egyéni"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Nincs választó"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Opcionális partíciók"
+
 msgid "List"
 msgstr "Lista"
+
+msgid "List truncated"
+msgstr "A lista csonkolva"
+
+msgid "Local "
+msgstr "Helyi "
+
+msgid "Local ZIP"
+msgstr "Helyi ZIP kód"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Helyi hálózat · OpenSSH"
 
 msgid "Lock"
 msgstr "Zárolás"
 
+msgid "Lock and monitor"
+msgstr "Zárolás és monitorozás"
+
+msgid "Lock and session"
+msgstr "Zárolás és munkamenet"
+
+msgid "Lock private screens"
+msgstr "Privát képernyők zárolása"
+
+msgid "Lock rotation"
+msgstr "Lock forgatás"
+
+msgid "Lock when idle at home"
+msgstr "Zárolás tétlen állapotban otthon"
+
+msgid "Locking cancels the paused queue."
+msgstr "A zárolás megszünteti a szüneteltetett várólistát."
+
+msgid "Locking ends authorization."
+msgstr "A zárolás megszünteti az engedélyezést."
+
+msgid "Logs"
+msgstr "Naplók"
+
+msgid "Looking for archives…"
+msgstr "Archívumok keresése…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Személyes fájlok"
+
+msgid "MTP + serial shell"
+msgstr "MTP + soros shell"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Olvasás és írás"
+
+msgid "MTP · Read only"
+msgstr "MTP · Csak olvasható"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Készítsen egy helyi másolatot a root Alkötet ugyanazon a meghajtón. A beágyazott alkötetek ki vannak zárva."
+
+msgid "Manage keys"
+msgstr "A kulcsok kezelése"
+
+msgid "Manual"
+msgstr "Kézikönyv"
+
+msgid "Manual capacity"
+msgstr "Manuális kapacitás"
+
+msgid "March"
+msgstr "március"
+
+msgid "May"
+msgstr "május"
+
+msgid "Measured power"
+msgstr "A mért teljesítmény"
+
 msgid "Memory"
 msgstr "Memória"
+
+msgid "Memory in use"
+msgstr "Használatban lévő memória"
+
+msgid "Memory pressure · 10 s"
+msgstr "Memórianyomás · 10 s"
+
+msgid "Memory settings"
+msgstr "A memória beállításai"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "A titkosított Android-adatok áttelepítése nem ellenőrzött."
+
+msgid "Minimums"
+msgstr "Minimumok"
+
+msgid "Missing SSH public key."
+msgstr "Hiányzó SSH nyilvános kulcs."
+
+msgid "Missing UFS partition"
+msgstr "Hiányzó UFS partíció"
+
+msgid "Missing signature"
+msgstr "Hiányzó aláírás"
 
 msgid "Mode"
 msgstr "Mód"
 
+msgid "Monday"
+msgstr "hétfő"
+
+msgid "More actions  ›"
+msgstr "További műveletek ›"
+
 msgid "Mount"
 msgstr "Csatlakoztatás"
+
+msgid "Mount failure"
+msgstr "Csatlakozási hiba"
+
+msgid "Mount read-only"
+msgstr "Csatlakoztatás csak olvasásra"
 
 msgid "Mouse"
 msgstr "Egér"
@@ -341,35 +1841,188 @@ msgstr "Egér"
 msgid "Move"
 msgstr "Mozgatás"
 
+msgid "Move to"
+msgstr "Áthelyezés"
+
 msgid "Moving"
 msgstr "Áthelyezés"
+
+msgid "My files over USB"
+msgstr "Fájlok USB-n keresztül"
 
 msgid "Name"
 msgstr "Név"
 
+msgid "Name already exists. Choose a new name."
+msgstr "A név már létezik. Válasszon új nevet."
+
+msgid "Name ↑"
+msgstr "Név ↑"
+
+msgid "Name…"
+msgstr "Név…"
+
 msgid "Network"
 msgstr "Hálózat"
+
+msgid "Network active"
+msgstr "Aktív hálózat"
+
+msgid "Network backup"
+msgstr "Hálózati biztonsági mentés"
+
+msgid "Network operation failed"
+msgstr "A hálózati művelet sikertelen"
+
+msgid "Network profiles"
+msgstr "A hálózati profilok"
+
+msgid "Network removed"
+msgstr "A hálózat eltávolítva"
+
+msgid "Network session ended."
+msgstr "A hálózati munkamenet véget ért."
+
+msgid "Network task"
+msgstr "A hálózati feladat"
+
+msgid "Network · RX + TX"
+msgstr "Hálózat · RX + TX"
 
 msgid "New"
 msgstr "Új"
 
+msgid "New file path"
+msgstr "Új fájl elérési út"
+
 msgid "New folder"
 msgstr "Új mappa"
+
+msgid "New unencrypted .img file"
+msgstr "Új titkosítatlan .img fájl"
 
 msgid "Next"
 msgstr "Tovább"
 
+msgid "Next RAM terminal"
+msgstr "Következő RAM terminál"
+
+msgid "Next boot target"
+msgstr "Következő boot cél"
+
+msgid "Next boot · "
+msgstr "Következő boot · "
+
+msgid "No Android data or shared boot state."
+msgstr "Nincs Android adat vagy megosztott boot állapot."
+
+msgid "No IPv4"
+msgstr "Nincs IPv4"
+
+msgid "No USB data link"
+msgstr "Nincs USB adatkapcsolat"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Nem található USB-előzmény ehhez a kiválasztáshoz. Készítsen először teljes biztonsági mentést."
+
+msgid "No adjacent space"
+msgstr "Nincs szomszédos szóköz"
+
 msgid "No battery"
 msgstr "Nincs akku"
+
+msgid "No differences in these home files."
+msgstr "Nincs különbség ezekben az otthoni fájlokban."
+
+msgid "No disks"
+msgstr "Nincs lemez"
+
+msgid "No eligible Fedora administrator."
+msgstr "Nincs jogosult Fedora adminisztrátor."
+
+msgid "No eligible administrator"
+msgstr "Nincs jogosult rendszergazda"
+
+msgid "No eligible archives."
+msgstr "Nincs jogosult archívum."
+
+msgid "No image"
+msgstr "Nincs kép"
+
+msgid "No items yet."
+msgstr "Még nincsenek termékek."
 
 msgid "No matches"
 msgstr "Nincs találat"
 
+msgid "No matching archives."
+msgstr "Nincs egyező archívum."
+
+msgid "No networks found. Scan again."
+msgstr "Nem található hálózat. Vizsgálja meg újra."
+
+msgid "No partitions in this view."
+msgstr "Nincs partíció ebben a nézetben."
+
+msgid "No password required"
+msgstr "Nincs jelszó szükséges"
+
+msgid "No records"
+msgstr "Nincsenek rekordok"
+
+msgid "No records available."
+msgstr "Nincs elérhető rekord."
+
+msgid "No records to export."
+msgstr "Nincs exportálandó rekord."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "A számítógép nem válaszol. Ellenőrizze az USB-adatkábelt, és próbálkozzon újra."
+
+msgid "No saved computers"
+msgstr "Nincs mentett számítógép"
+
+msgid "No sideload files."
+msgstr "Nincs sideload fájlok."
+
+msgid "No signature"
+msgstr "Nincs aláírás"
+
+msgid "No split without extra partitions."
+msgstr "Nincs split extra partíciók nélkül."
+
+msgid "No trusted keyring"
+msgstr "Nincs megbízható kulcstartó"
+
+msgid "No verified GPT."
+msgstr "Nincs ellenőrzött GPT."
+
+msgid "No verified installation path."
+msgstr "Nincs ellenőrzött telepítési útvonal."
+
+msgid "No verified reset image available."
+msgstr "Nincs elérhető ellenőrzött visszaállítási kép."
+
+msgid "No visible error entries"
+msgstr "Nincsenek látható hibabejegyzések"
+
 msgid "Normal"
 msgstr "Normál"
 
+msgid "Not charging"
+msgstr "Nem töltődik"
+
+msgid "Not mounted"
+msgstr "Nem szerelt"
+
+msgid "November"
+msgstr "november"
+
 msgid "OK"
 msgstr "OK"
+
+msgid "October"
+msgstr "október"
 
 msgid "Off"
 msgstr "Ki"
@@ -377,29 +2030,155 @@ msgstr "Ki"
 msgid "Offline"
 msgstr "Offline"
 
+msgid "Offline check"
+msgstr "Offline ellenőrzés"
+
 msgid "On"
 msgstr "Be"
+
+msgid "On-screen keyboard"
+msgstr "Képernyőn megjelenő billentyűzet"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Csak anonimizált összefoglalók íródnak az USB-re."
+
+msgid "Only empty folders can be deleted."
+msgstr "Csak üres mappák törölhetők."
+
+msgid "Only local package information is shown."
+msgstr "Csak a helyi csomaginformációk jelennek meg."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Csak a kód és a rövid magyarázat szerepel."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Ez a munkamenet kezelheti a Wi-Fi, SSH, fájlok, biztonsági mentések és frissítések ukerec segítségével. Shell munkaterület ideiglenes."
 
 msgid "Open"
 msgstr "Megnyitás"
 
+msgid "Open MTP read-only"
+msgstr "Nyitott MTP írásvédett"
+
+msgid "Open USB from Home first."
+msgstr "Először nyissa meg az USB-t otthonról."
+
 msgid "Open folder"
 msgstr "Mappa megnyitása"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP aláírás ellenőrizve"
+
+msgid "Operation failed"
+msgstr "A művelet sikertelen."
+
+msgid "Operation failed."
+msgstr "A művelet sikertelen."
+
+msgid "Operation failed. Try again."
+msgstr "A művelet sikertelen, próbálkozzon újra."
+
+msgid "Operation stopped. "
+msgstr "A művelet leállt. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "A művelet nem érhető el. Ellenőrizze a rendszerindítási előfeltételeket."
+
+msgid "Optional partitions"
+msgstr "Opcionális partíciók"
+
+msgid "Original extent"
+msgstr "Eredeti terjedelem"
+
+msgid "Original partition table."
+msgstr "Eredeti partíciós tábla."
+
+msgid "Original userdata capacity"
+msgstr "Eredeti userdata kapacitás"
 
 msgid "Other"
 msgstr "Egyéb"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Egyéb swap vagy nem támogatott kernel"
+
+msgid "Out of memory"
+msgstr "Elfogyott a memória"
+
+msgid "Over voltage"
+msgstr "Túlfeszültség"
+
+msgid "Overheat"
+msgstr "Túlmelegedés"
+
 msgid "Overview"
 msgstr "Áttekintés"
+
+msgid "Overwrite data"
+msgstr "Adatok felülírása"
 
 msgid "Owner"
 msgstr "Tulajdonos"
 
+msgid "Owner ID is preserved."
+msgstr "A tulajdonosi azonosító megmarad."
+
 msgid "Ownership"
 msgstr "Tulajdonjog"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG mentett a saját mappába."
+
+msgid "Package history"
+msgstr "A csomag előzményei"
+
+msgid "Package installation"
+msgstr "A csomag telepítése"
+
+msgid "Partition backup verified"
+msgstr "A partíció biztonsági mentése ellenőrizve"
+
+msgid "Partition details"
+msgstr "A partíció részletei"
+
+msgid "Partition disk"
+msgstr "Partíciós lemez"
+
+msgid "Partition manager"
+msgstr "A partíciókezelő"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partíciós terv · 1 MiB igazítás"
+
+msgid "Partition sizes"
+msgstr "A partíciók méretei"
+
+msgid "Partitioning"
+msgstr "Particionálás"
+
+msgid "Partitions"
+msgstr "Partíciók"
+
+msgid "Passed"
+msgstr "Átment"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Jelszó · 8–128 bájt"
+
 msgid "Password"
 msgstr "Jelszó"
+
+msgid "Password and key · 5 min"
+msgstr "Jelszó és kulcs · 5 min"
+
+msgid "Password required"
+msgstr "Jelszó megadása szükséges"
+
+msgid "Password · 5 min"
+msgstr "Jelszó · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Jelszó, üresjárati zárolás és megosztás"
 
 msgid "Paste"
 msgstr "Beillesztés"
@@ -407,44 +2186,239 @@ msgstr "Beillesztés"
 msgid "Pause"
 msgstr "Szünet"
 
+msgid "Paused"
+msgstr "Szüneteltetett"
+
 msgid "Pending"
 msgstr "Folyamatban"
+
+msgid "Per action"
+msgstr "Akciónként"
 
 msgid "Performance"
 msgstr "Teljesítmény"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Véglegesen törölni szeretné ezt az elemet? Ez nem vonható vissza."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Az engedély 20 másodperc elteltével lejár, ha nincs kapcsolat. Próbálkozzon újra."
+
 msgid "Permissions"
 msgstr "Jogosultságok"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Személyes adatok és extra alkalmazások megosztása."
+
+msgid "Physical keyboard"
+msgstr "Fizikai billentyűzet"
+
+msgid "Physical partitions"
+msgstr "Fizikai partíciók"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Helyezze a 24 Dec Stabil vagy támogatott Xiaomi firmware ZIP A könyvtárban USB meghajtó root Fuss vagy fuss! adb sideload file.zip A PC-n. Ez a lépés csak betölti a fájlt RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Helyezze a ZIP fájl mellé a kiadó megfelelő .zip.asc aláírást."
+
+msgid "Plan new layout"
+msgstr "Új elrendezés tervezése"
+
+msgid "Planned · information only"
+msgstr "Tervezett · csak tájékoztatás"
+
+msgid "Please wait…"
+msgstr "Kérjük, várjon!…"
+
+msgid "Poor"
+msgstr "Szegény"
+
+msgid "Power button · Turn off display"
+msgstr "Bekapcsológomb · Kijelző kikapcsolása"
+
+msgid "Power or layout changed"
+msgstr "Teljesítmény vagy elrendezés megváltozott"
+
+msgid "Power source"
+msgstr "Tápegység típusa"
+
+msgid "Powered"
+msgstr "Áramellátás"
+
+msgid "Preflight changed"
+msgstr "Az előzetes ellenőrzések megváltoztak"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Csak fájlokat készít elő. Nem ír partíciót."
+
+msgid "Preparing encrypted backup"
+msgstr "Titkosított biztonsági mentés készítése"
+
+msgid "Preparing installation"
+msgstr "A telepítés előkészítése"
+
+msgid "Preparing system files…"
+msgstr "Rendszerfájlok előkészítése…"
 
 msgid "Preview"
 msgstr "Előnézet"
 
+msgid "Preview unavailable."
+msgstr "Az előnézet nem érhető el."
+
 msgid "Previous"
 msgstr "Előző"
+
+msgid "Previous boot"
+msgstr "Előző boot"
 
 msgid "Privacy"
 msgstr "Adatvédelem"
 
+msgid "Processes"
+msgstr "Folyamatok"
+
+msgid "Processing"
+msgstr "Feldolgozás"
+
 msgid "Processor"
 msgstr "Processzor"
+
+msgid "Profile permissions"
+msgstr "A profil engedélyei"
 
 msgid "Properties"
 msgstr "Tulajdonságok"
 
+msgid "Proposed layout"
+msgstr "Javasolt elrendezés"
+
+msgid "Protected"
+msgstr "Védett"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Védett partíció · Nem szerkeszthető"
+
+msgid "Protective MBR signature differs"
+msgstr "A védő MBR aláírás eltér"
+
 msgid "Queue"
 msgstr "Nyomtatási sor"
+
+msgid "RAM copy required"
+msgstr "A RAM-ban lévő másolat szükséges"
+
+msgid "RAM only"
+msgstr "Csak RAM memória"
+
+msgid "RPM database"
+msgstr "Az RPM adatbázis"
+
+msgid "RPM integrity"
+msgstr "Az RPM integritása"
+
+msgid "Raw disk access"
+msgstr "Nyers lemez hozzáférés"
+
+msgid "Raw partition"
+msgstr "Nyers partíció"
+
+msgid "Read"
+msgstr "Olvasás"
+
+msgid "Read USB drive"
+msgstr "Olvassa USB meghajtó"
 
 msgid "Read only"
 msgstr "Csak olvasható"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Írásvédett · A meglévő fájlok változatlanok maradnak."
+
+msgid "Read only · GPT"
+msgstr "Csak olvasható · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Olvassa be a teljes partíciót és mentsen egy titkosított képet USB-re, mindkét boot foglalat változatlan marad."
+
+msgid "Read-only MTP"
+msgstr "Csak olvasható MTP"
+
+msgid "Read-only inspection"
+msgstr "Csak olvasható ellenőrzés"
+
+msgid "Read-only location or access denied."
+msgstr "Csak olvasható hely vagy hozzáférés megtagadva."
+
+msgid "Read-only snapshot"
+msgstr "Csak olvasható pillanatkép"
+
+msgid "Read-only snapshot created"
+msgstr "Csak olvasható pillanatkép létrehozva"
+
+msgid "Readback mismatch"
+msgstr "Az írás utáni ellenőrzés sikertelen"
+
+msgid "Reading USB…"
+msgstr "Az USB olvasása…"
+
+msgid "Reboot system"
+msgstr "A rendszer újraindítása"
+
+msgid "Receive ZIP"
+msgstr "ZIP fájlok fogadása"
+
+msgid "Reclaimable"
+msgstr "Visszaállítható memória"
+
+msgid "Recovery"
+msgstr "Helyreállítás"
+
+msgid "Recovery key saved."
+msgstr "A helyreállítási kulcs mentésre került."
+
+msgid "Recovery login only"
+msgstr "Csak helyreállítási bejelentkezés"
+
+msgid "Recovery slots"
+msgstr "Helyreállítási slotok"
+
+msgid "Recovery wizard"
+msgstr "A helyreállítási varázsló"
+
+msgid "Redact logs"
+msgstr "Naplók szerkesztése"
+
 msgid "Refresh"
 msgstr "Frissítés"
+
+msgid "Refresh current sizes."
+msgstr "Frissítés aktuális méretek."
+
+msgid "Regular archive required"
+msgstr "Rendszeres archívum szükséges"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Újratelepítés Fedora és megtartja a számlákat, és /home?"
 
 msgid "Reject"
 msgstr "Elutasítás"
 
+msgid "Rejected · "
+msgstr "Elutasított · "
+
+msgid "Release"
+msgstr "Kiadás"
+
+msgid "Release to unlock"
+msgstr "Engedje el a feloldáshoz"
+
 msgid "Remove"
 msgstr "Eltávolítás"
+
+msgid "Removes extra Linux partitions."
+msgstr "Eltávolítja az extra Linux partíciókat."
 
 msgid "Rename"
 msgstr "Átnevezés"
@@ -452,32 +2426,248 @@ msgstr "Átnevezés"
 msgid "Repair"
 msgstr "Javítás"
 
+msgid "Repair core packages"
+msgstr "Core csomagok javítása"
+
 msgid "Repair system"
 msgstr "Rendszer javítása"
+
+msgid "Repair with DNF"
+msgstr "Javítás DNF-fel"
+
+msgid "Repair…"
+msgstr "Javítás…"
+
+msgid "Report"
+msgstr "Jelentés"
+
+msgid "Requires a known host and key."
+msgstr "Ismert állomásra és kulcsra van szükség."
+
+msgid "Requires signed installation media."
+msgstr "Aláírt telepítési adathordozó szükséges."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Szükséges az eredeti GPT biztonsági mentés az eszközről."
+
+msgid "Rescue image size"
+msgstr "Rescue képméret"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Tartson fenn legalább 40 GiB-t a Fedora számára."
 
 msgid "Reset"
 msgstr "Visszaállítás"
 
+msgid "Reset Fedora"
+msgstr "A Fedora alaphelyzetbe állítása"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Az IP és a DNS visszaállítása automatikusra?"
+
+msgid "Reset Linux"
+msgstr "A Linux alaphelyzetbe állítása"
+
+msgid "Reset complete"
+msgstr "A visszaállítás befejeződött"
+
 msgid "Restart"
 msgstr "Újraindítás"
+
+msgid "Restart confirmation"
+msgstr "Újraindítás megerősítése"
+
+msgid "Restart now?"
+msgstr "Újraindítás most?"
 
 msgid "Restore"
 msgstr "Visszaállítás"
 
+msgid "Restore a file from this archive"
+msgstr "Fájl visszaállítása ebből az archívumból"
+
+msgid "Restore local kernel"
+msgstr "Helyi kernel visszaállítása"
+
+msgid "Restore one file"
+msgstr "Egy fájl visszaállítása"
+
+msgid "Restore stock"
+msgstr "Készlet visszaállítása"
+
+msgid "Restore stock layout"
+msgstr "Stock elrendezés visszaállítása"
+
+msgid "Restore the original swappiness."
+msgstr "Állítsa vissza az eredeti swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Állítsuk vissza a vmlinuz-t a megfelelő RPM-ellenőrzött linux.img-ból. Tartsuk meg az eredetit. A rendszerindító helyek változatlanok maradnak."
+
+msgid "Restore your primary group"
+msgstr "Az elsődleges csoport visszaállítása"
+
+msgid "Restores the Android data partition."
+msgstr "Visszaállítja az Android adatpartíciót."
+
 msgid "Resume"
 msgstr "Folytatás"
+
+msgid "Resume chain"
+msgstr "Resume lánc"
 
 msgid "Retry"
 msgstr "Újra"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Térjen haza, csatlakoztasson egy ext4 vagy exFAT meghajtót, és nyissa meg a Backup segítségével."
+
+msgid "Review"
+msgstr "Felülvizsgálat"
+
+msgid "Review and extract to a folder"
+msgstr "Véleményezés és kibontás mappába"
+
+msgid "Review errors and export a report"
+msgstr "Hibák ellenőrzése és jelentés exportálása"
+
+msgid "Review required"
+msgstr "Felülvizsgálat szükséges"
+
+msgid "Review…"
+msgstr "Felülvizsgálat…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Adatvesztés veszélye. Ellenőrizze a célt."
+
+msgid "Role and state"
+msgstr "Szerep és állapot"
+
+msgid "Role, speed and power"
+msgstr "Szerep, sebesség és erő"
+
+msgid "Root digest mismatch"
+msgstr "Root fájlrendszer ellenőrzőösszeg eltérés"
+
+msgid "Root only"
+msgstr "Csak root felhasználó"
+
+msgid "Root unverified"
+msgstr "Root nem ellenőrzött"
+
 msgid "Rotation"
 msgstr "Forgás"
+
+msgid "Running kernel"
+msgstr "Futó kernel"
+
+msgid "Rust shell"
+msgstr "Rozsdás héj"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell vagy Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux címkék"
+
+msgid "SHA finish"
+msgstr "Nem sikerült befejezni az SHA-t"
+
+msgid "SHA init"
+msgstr "Nem sikerült elindítani az SHA-t"
+
+msgid "SHA update"
+msgstr "Nem sikerült frissíteni az SHA-t"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "Az SHA-256 be van jelölve. Nincs telepítés."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 egyezések · Aláíratlan"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 eltérés"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 ellenőrzött"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 ellenőrzött · Aláírás ellenőrzése"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 ellenőrzött. Nincs partíció írás."
+
+msgid "SSH destination"
+msgstr "Az SSH célállomás"
+
+msgid "SSH key only"
+msgstr "Csak SSH kulcs"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi-n keresztül"
+
+msgid "SSH with password"
+msgstr "SSH jelszóval"
+
+msgid "Safety checks"
+msgstr "Biztonsági ellenőrzések"
+
+msgid "Safety timer expire"
+msgstr "Biztonsági időzítő lejár"
+
+msgid "Sample text"
+msgstr "Minta szöveg"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Csak mintaszöveg. Ne adjon meg jelszót."
+
+msgid "Saturday"
+msgstr "szombat"
 
 msgid "Save"
 msgstr "Mentés"
 
+msgid "Save GPT"
+msgstr "GPT mentése"
+
+msgid "Save GPT to RAM"
+msgstr "GPT mentése RAM-ra"
+
+msgid "Save GPT to USB and check"
+msgstr "Mentse a GPT-t USB-re, és ellenőrizze"
+
+msgid "Save network   ·   Off"
+msgstr "Hálózat mentése  ·   Ki"
+
+msgid "Save network   ·   On"
+msgstr "Hálózat mentése  ·   Be"
+
+msgid "Save permissions"
+msgstr "Engedélyek mentése"
+
+msgid "Save · Off"
+msgstr "Mentés · Kikapcsolva"
+
+msgid "Save · On"
+msgstr "Mentés · Bekapcsolva"
+
 msgid "Saved networks"
 msgstr "Mentett hálózatok"
+
+msgid "Saved password"
+msgstr "Elmentett jelszó visszaállítása"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Mentett · Csatlakozzon újra a jelentkezéshez"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Ment egy GPT biztonsági másolatot USB-re."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Méretezés, fényerő, téma és elforgatás"
+
+msgid "Scan"
+msgstr "Beolvasás"
 
 msgid "Scanning"
 msgstr "Keresés"
@@ -485,29 +2675,188 @@ msgstr "Keresés"
 msgid "Scanning…"
 msgstr "Keresés…"
 
+msgid "Screen off"
+msgstr "Kikapcsolt képernyő"
+
 msgid "Screenshot"
 msgstr "Képernyőkép"
 
 msgid "Search"
 msgstr "Keresés"
 
+msgid "Search folder"
+msgstr "Mappa keresése"
+
+msgid "Second only"
+msgstr "Csak a második"
+
+msgid "Security and privacy"
+msgstr "Biztonság és adatvédelem"
+
 msgid "Select"
 msgstr "Kiválasztás"
+
+msgid "Select USB data partition"
+msgstr "Válassza ki az USB adatpartíciót"
+
+msgid "Select a layout or stock restore first."
+msgstr "Először válasszon ki egy elrendezést vagy készletvisszaállítást."
 
 msgid "Select all"
 msgstr "Összes kijelölése"
 
+msgid "Select files"
+msgstr "Fájlok kiválasztása"
+
+msgid "Select files and verify the copy"
+msgstr "Fájlok kiválasztása és a másolat ellenőrzése"
+
+msgid "Select second archive"
+msgstr "Második archívum kiválasztása"
+
+msgid "Select the other slot to verify it."
+msgstr "Válassza ki a másik nyílást az ellenőrzéshez."
+
+msgid "Select to preview"
+msgstr "Kiválasztás az előnézethez"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "A kiválasztott fájlokat USB-re másolja és ellenőrzi."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Küldjön egy aláírt képet, vagy helyezzen be egy USB-meghajtót."
+
+msgid "Send the signature in ADB mode."
+msgstr "Küldje el az aláírást ADB módban."
+
+msgid "September"
+msgstr "szeptember"
+
+msgid "Serial shell"
+msgstr "Soros parancsértelmező"
+
+msgid "Serial shell active"
+msgstr "Soros shell aktív"
+
+msgid "Server active"
+msgstr "A szerver aktív"
+
+msgid "Services"
+msgstr "Szolgáltatások"
+
 msgid "Session"
 msgstr "Munkamenet"
+
+msgid "Session closed. Sign in again."
+msgstr "A munkamenet lezárult. Jelentkezzen be újra."
+
+msgid "Session key installed."
+msgstr "Munkamenetkulcs telepítve."
+
+msgid "Session only"
+msgstr "Csak munkamenet"
+
+msgid "Set SSH password"
+msgstr "SSH jelszó beállítása"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Jelszó beállítása a helyreállításhoz. A fájlok és a kulcsok eltűnnek, ha a hálózat megszakad."
+
+msgid "Set an SSH password"
+msgstr "SSH jelszó beállítása"
+
+msgid "Set password and start SSH"
+msgstr "Jelszó beállítása és SSH indítása"
+
+msgid "Set size"
+msgstr "Méret beállítása"
+
+msgid "Set start"
+msgstr "Start beállítása"
 
 msgid "Settings"
 msgstr "Beállítások"
 
+msgid "Settings · Could not save"
+msgstr "Beállítások · Nem sikerült menteni"
+
+msgid "Setup"
+msgstr "Beállítás"
+
+msgid "Setup preparation"
+msgstr "A beállítás előkészítése"
+
+msgid "Share Linux volume"
+msgstr "Linux kötet megosztása"
+
+msgid "Sharing /home over MTP"
+msgstr "A /home megosztása MTP-n keresztül"
+
+msgid "Shell"
+msgstr "»Shell«"
+
+msgid "Shell and files"
+msgstr "Shell és fájlok"
+
+msgid "Short image"
+msgstr "A kép túl rövid"
+
 msgid "Show"
 msgstr "Megjelenítés"
 
+msgid "Show partitions"
+msgstr "Partíciók megjelenítése"
+
+msgid "Shrinking disabled"
+msgstr "Zsugorodás letiltott"
+
+msgid "Sign in as an administrator"
+msgstr "Bejelentkezés rendszergazdaként"
+
+msgid "Sign in to the terminal"
+msgstr "Jelentkezzen be a terminálba"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Jelentkezz be a fiókoddal! Fedora Elfelejtette jelszavát? Ed25519 Nyilvános kulcs ssh-key A soros kapcsolat felett."
+
+msgid "Signature check"
+msgstr "Az aláírás ellenőrzése"
+
+msgid "Signature present"
+msgstr "Aláírás jelen"
+
+msgid "Signed receipts"
+msgstr "Aláírt nyugták"
+
+msgid "Since install "
+msgstr "Mióta telepíteni "
+
 msgid "Size"
 msgstr "Méret"
+
+msgid "Size "
+msgstr "Méret "
+
+msgid "Size ↓"
+msgstr "Méret ↓"
+
+msgid "Slot"
+msgstr "Boot foglalat"
+
+msgid "Slot "
+msgstr "Boot foglalat "
+
+msgid "Slot change currently locked."
+msgstr "A slotváltás jelenleg zárolva van."
+
+msgid "Slot unavailable"
+msgstr "Slot nem elérhető"
+
+msgid "Snapshot"
+msgstr "Pillanatkép"
+
+msgid "Snapshots"
+msgstr "Pillanatképek"
 
 msgid "Sorting"
 msgstr "Rendezés"
@@ -515,47 +2864,407 @@ msgstr "Rendezés"
 msgid "Source"
 msgstr "Forrás"
 
+msgid "Source or mounted USB drive missing."
+msgstr "A forrás vagy a csatlakoztatott USB-meghajtó hiányzik."
+
+msgid "Space"
+msgstr "Tér"
+
+msgid "Space allocation"
+msgstr "A tér elosztása"
+
+msgid "Space released   ·   "
+msgstr "Felszabadult a tér   ·   "
+
+msgid "Space · "
+msgstr "Tér · "
+
+msgid "Speed / maximum"
+msgstr "Sebesség / maximális"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "A stabil verzió · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Színpadra állítás"
+
+msgid "Standalone Recovery"
+msgstr "Önálló helyreállítási lehetőség"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Önálló helyreállítás · PID 1"
+
 msgid "Start"
 msgstr "Indítás"
+
+msgid "Start "
+msgstr "Kezdés "
+
+msgid "Start ZRAM"
+msgstr "A ZRAM indítása"
+
+msgid "Start backup"
+msgstr "Biztonsági mentés indítása"
+
+msgid "Start repair"
+msgstr "Javítás indítása"
 
 msgid "Starting"
 msgstr "Indítás"
 
+msgid "Starting ADB…"
+msgstr "Az ADB indítása…"
+
+msgid "Starting network services…"
+msgstr "Hálózati szolgáltatások indítása…"
+
 msgid "Status"
 msgstr "Állapot"
+
+msgid "Stock images required"
+msgstr "Stock képek szükségesek"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock userdata méret konfliktus. Állítsa be a split."
 
 msgid "Stop"
 msgstr "Leállítás"
 
+msgid "Stop SSH"
+msgstr "SSH leállítása"
+
+msgid "Stop empty ZRAM"
+msgstr "Az üres ZRAM leállítása"
+
+msgid "Stop network"
+msgstr "A hálózat leállítása"
+
+msgid "Stop networking and serial first."
+msgstr "Állítsa le először a hálózatot és a soros csatlakozót."
+
+msgid "Stop networking before starting ADB."
+msgstr "Állítsa le a hálózatot az ADB indítása előtt."
+
+msgid "Stop networking first."
+msgstr "Először hagyja abba a hálózatépítést."
+
+msgid "Stop serial first."
+msgstr "Állítsa le a sorozatot először."
+
+msgid "Stop sharing"
+msgstr "A megosztás leállítása"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "A megosztás leállítása az átvitel után. Ellenőrizze a Fedora / Xiaomi ZIP-ben. Az átvitel csak a RAM-ba ír."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Először állítsa le a hálózati munkamenetet a Wi-Fi oldalon."
+
 msgid "Stopping"
 msgstr "Leállítás"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Hiba esetén leáll. A kész másolatok megmaradnak."
+
+msgid "Storage"
+msgstr "A tárolóhely mérete"
+
+msgid "Storage check"
+msgstr "Tárolás ellenőrzése"
+
+msgid "Storage or system change"
+msgstr "Tárolás vagy rendszerváltás"
+
+msgid "Storage usage"
+msgstr "A tárolási használat"
+
+msgid "Storage —"
+msgstr "Tárolás —"
+
+msgid "Stylus"
+msgstr "Stylus"
 
 msgid "Summary"
 msgstr "Összegzés"
 
+msgid "Summary exported"
+msgstr "Exportált összefoglaló"
+
+msgid "Sunday"
+msgstr "vasárnap"
+
+msgid "Super digest mismatch"
+msgstr "Hibás ellenőrzőösszeg a szuperhez"
+
+msgid "Supported"
+msgstr "Támogatott"
+
 msgid "Suspended"
 msgstr "Felfüggesztve"
+
+msgid "Swap"
+msgstr "Cserememória"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Használatban lévő swap · újraindításkor törlődik"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Legalább 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap tendencia"
+
+msgid "Swipe up to unlock"
+msgstr "Húzd felfelé az ujjad a feloldáshoz"
+
+msgid "Sync failed"
+msgstr "A szinkronizálás nem sikerült"
 
 msgid "System and disk"
 msgstr "Rendszer és lemez"
 
+msgid "System archives"
+msgstr "A rendszer archívumai"
+
+msgid "System files can be changed or deleted."
+msgstr "A rendszerfájlok módosíthatók vagy törölhetők."
+
 msgid "System health"
 msgstr "Rendszerállapot"
+
+msgid "System repair"
+msgstr "A rendszer javítása"
+
+msgid "System slot"
+msgstr "A rendszer slotja"
+
+msgid "System slots"
+msgstr "Rendszer boot foglalatok"
+
+msgid "System summary"
+msgstr "A rendszer összefoglalása"
+
+msgid "System terminal"
+msgstr "A rendszer terminálja"
+
+msgid "Tap for SFTP and resume"
+msgstr "Koppintson az SFTP és a folytatás elemre"
+
+msgid "Tap to change a filter"
+msgstr "Koppintson a szűrő módosításához"
+
+msgid "Target"
+msgstr "Cél"
+
+msgid "Target folder already exists."
+msgstr "A célmappa már létezik."
 
 msgid "Task"
 msgstr "Feladat"
 
+msgid "Task session"
+msgstr "Feladatkezelő ülés"
+
 msgid "Temperature"
 msgstr "Hőmérséklet"
+
+msgid "Temporary RAM session"
+msgstr "Ideiglenes RAM munkamenet"
+
+msgid "Temporary files · RAM"
+msgstr "Ideiglenes fájlok · RAM"
 
 msgid "Terminal"
 msgstr "Terminál"
 
+msgid "Terminal limit"
+msgstr "Terminálkorlát"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "A rendszerindító lemezkép és a visszaállítási útvonal nem ellenőrizhető. Tartsa meg az aktív foglalatot."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "A cél eltér a forrástól. Tartsa meg az eredetit, és próbálkozzon egy másik meghajtóval."
+
+msgid "The original GPT cannot restore files."
+msgstr "Az eredeti GPT nem tudja visszaállítani a fájlokat."
+
+msgid "Thermals"
+msgstr "Hőmérséklet"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ezeket a szerepköröket nem lehet hozzáadni Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ez a biztonsági mentés nem tartalmazza az otthoni fájlokat."
+
+msgid "This control requires an active desktop session."
+msgstr "Ez a vezérlő aktív asztali munkamenetet igényel."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ez a művelet telepített Fedora adminisztrátort igényel."
+
+msgid "Thursday"
+msgstr "csütörtök"
+
+msgid "Timeout"
+msgstr "Időtúllépés"
+
 msgid "Total"
 msgstr "Teljes"
 
+msgid "Total DNF cache "
+msgstr "Teljes DNF gyorsítótár "
+
+msgid "Touch to apply"
+msgstr "Érintse meg az alkalmazáshoz"
+
+msgid "Trailing image bytes"
+msgstr "Extra bájtok a kép után"
+
+msgid "Transfer cancelled."
+msgstr "Átadás törölve."
+
+msgid "Transfer complete"
+msgstr "Az átvitel befejeződött"
+
+msgid "Transfer error"
+msgstr "Átviteli hiba"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Csak átvitel · A telepítéshez aláírás szükséges"
+
+msgid "Transfer state unavailable."
+msgstr "Az átviteli állapot nem érhető el."
+
+msgid "Truncated ZIP member"
+msgstr "Hiányos fájl ZIP formátumban"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Megbízható számítógép · SHA-256"
+
+msgid "Trusted computers"
+msgstr "A megbízható számítógépek"
+
+msgid "Tuesday"
+msgstr "kedd"
+
+msgid "Turbo charge"
+msgstr "Turbó töltés"
+
+msgid "Turbo charging"
+msgstr "Turbo töltés funkció"
+
+msgid "Two Fedora copies"
+msgstr "Két Fedora példány"
+
+msgid "Type WRITE to confirm"
+msgstr "A megerősítéshez nyomja meg a WRITE gombot"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Adja meg a megerősítéshez · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS és tulajdonjog"
+
+msgid "UFS driver"
+msgstr "UFS illesztőprogram hiba"
+
+msgid "UFS free"
+msgstr "Az UFS ingyenes"
+
+msgid "UFS partitions"
+msgstr "Az UFS partíciók"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Tartalékblokkok"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Minden kiválasztásnak saját biztonsági lánca van"
+
+msgid "USB + network"
+msgstr "USB + hálózat"
+
+msgid "USB Connection"
+msgstr "USB csatlakozási mód"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB lemez / Teljes Linux partíció"
+
+msgid "USB and downloaded archives"
+msgstr "USB és letöltött archívumok"
+
 msgid "USB and snapshots"
 msgstr "USB és pillanatképek"
+
+msgid "USB backup"
+msgstr "USB biztonsági mentés"
+
+msgid "USB backups"
+msgstr "USB biztonsági mentések"
+
+msgid "USB chain verified"
+msgstr "USB lánc ellenőrzött"
+
+msgid "USB change · Data loss risk"
+msgstr "USB csere · Adatvesztés kockázata"
+
+msgid "USB configured"
+msgstr "Az USB konfigurálva van"
+
+msgid "USB connection"
+msgstr "USB csatlakozási mód"
+
+msgid "USB devices"
+msgstr "USB-eszközök használata"
+
+msgid "USB drive"
+msgstr "USB flash meghajtó"
+
+msgid "USB error"
+msgstr "Az USB hiba"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB mappa  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB nélküli"
+
+msgid "USB image detected"
+msgstr "USB kép érzékelve"
+
+msgid "USB input is detected automatically."
+msgstr "Az USB-bemenet automatikusan felismerésre kerül."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB vagy ADB · Eredeti ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB partíció írva és ellenőrizve"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Az USB-házirend blokkolja az MTP-t a bejelentkezés előtt."
+
+msgid "USB policy blocks data before login."
+msgstr "Az USB-házirend blokkolja az adatokat a bejelentkezés előtt."
+
+msgid "USB recovery media"
+msgstr "USB helyreállítási adathordozó"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root könyvtár · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB beállítás"
+
+msgid "USB sharing awaits device verification."
+msgstr "Az USB-megosztás eszközellenőrzésre vár."
+
+msgid "USB tools"
+msgstr "USB eszközök és tartozékok"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "Az USB nem érhető el. A megosztás ki van kapcsolva."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi és SSH"
@@ -566,17 +3275,77 @@ msgstr "nem lefoglalt"
 msgid "Unavailable"
 msgstr "Nem érhető el"
 
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Undo only the last unused creation"
+msgstr "Csak az utolsó nem használt alkotás visszavonása"
+
+msgid "Undo…"
+msgstr "Visszavonás…"
+
+msgid "Unexpected UFS extent"
+msgstr "Váratlan UFS tartomány"
+
+msgid "Unexpected shutdown"
+msgstr "Váratlan leállítási hiba"
+
 msgid "Unknown"
 msgstr "Ismeretlen"
 
 msgid "Unlock"
 msgstr "Feloldás"
 
+msgid "Unlock encrypted storage"
+msgstr "Titkosított tárolás feloldása"
+
+msgid "Unlock rotation"
+msgstr "A forgatás feloldása"
+
+msgid "Unlock storage"
+msgstr "Tárhely zárolásának feloldása"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Először oldja fel a titkosított lemez zárolását."
+
 msgid "Unmount"
 msgstr "Leválasztás"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Leválasztás Fedora És futtasson egy írásvédett e2fsck ellenőrzés."
+
+msgid "Unsafe device or power state"
+msgstr "Nem biztonságos eszköz vagy energiaállapot"
+
+msgid "Unspecified failure"
+msgstr "Nem meghatározott hiba"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Nem támogatott vagy sérült Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Nem támogatott vagy sérült fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Nem támogatott hasznos teher"
+
+msgid "Unsupported sparse chunk"
+msgstr "Nem támogatott ritka képblokk"
+
+msgid "Until reboot"
+msgstr "Az újraindításig"
+
+msgid "Unverified partition geometry"
+msgstr "Nem ellenőrzött partíció geometria"
+
 msgid "Update"
 msgstr "Frissítés"
+
+msgid "Update Fedora"
+msgstr "A Fedora frissítése"
+
+msgid "Update or repair with DNF"
+msgstr "Frissítés vagy javítás a DNF segítségével"
 
 msgid "Updating"
 msgstr "Frissítés"
@@ -584,17 +3353,203 @@ msgstr "Frissítés"
 msgid "Uptime"
 msgstr "Működési idő"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "A regisztrált SSH-kulcsot legfeljebb 15 percig használhatja, a hálózat zárolása vagy leállítása megszünteti a hozzáférést."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Csak eldobható USB adathordozókat használjon. Fájlrendszer változatlan."
+
+msgid "Use key only"
+msgstr "Csak kulcs használata"
+
+msgid "Use the built-in touchscreen."
+msgstr "Használja a beépített érintőképernyőt."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Használja az érintőképernyőt, és írja be a jelszót."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Csak megbízható Wi-Fi hálózatot használjon. A kiválasztott Fedora felhasználó bejelentkezhet jelszóval vagy regisztrált kulccsal öt percig. Ellenőrizze a gazdagép ujjlenyomatát a PC-n."
+
+msgid "User session"
+msgstr "Felhasználói munkamenet"
+
+msgid "Verified"
+msgstr "Ellenőrzött"
+
+msgid "Verify"
+msgstr "Ellenőrzés"
+
+msgid "Verify ZIP"
+msgstr "ZIP-kód ellenőrzése"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "A lánc ellenőrzése és kiterjesztése ugyanazon a célon"
+
+msgid "Verify and stage"
+msgstr "Ellenőrzés és előkészítés"
+
+msgid "Verify chain"
+msgstr "Ellenőrizze a láncot"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Négy Fedora kép ellenőrzése a telepítéshez. A Xiaomi firmware ellenőrzés soha nem ír partíciókat."
+
+msgid "Verify host key · reget / reput"
+msgstr "Host kulcs ellenőrzése · reget / reput"
+
+msgid "Verify image"
+msgstr "Kép ellenőrzése"
+
+msgid "Verify installer…"
+msgstr "A telepítő ellenőrzése…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "A helyi vmlinuz fájl ellenőrzése"
+
+msgid "Verify this host key on your PC."
+msgstr "Ellenőrizze ezt a gazdakulcsot a számítógépen."
+
+msgid "Verifying"
+msgstr "Ellenőrzés"
+
+msgid "Verifying SHA-256…"
+msgstr "Az SHA-256 ellenőrzése…"
+
+msgid "View contents"
+msgstr "A tartalom megtekintése"
+
 msgid "View log"
 msgstr "Napló megtekintése"
 
 msgid "View logs"
 msgstr "Napló megtekintése"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "FIGYELMEZTETÉS — Teljes lemezhozzáférés"
+
+msgid "WPA2 password"
+msgstr "A WPA2 jelszó módosítása"
+
+msgid "Waiting for PC"
+msgstr "Várakozás a PC-re"
+
+msgid "Waiting for a computer"
+msgstr "Várakozás egy számítógépre"
+
+msgid "Waiting for host"
+msgstr "Várakozás a fogadóra"
+
+msgid "Waiting for the computer"
+msgstr "Várakozás a számítógépre"
+
+msgid "Warm"
+msgstr "Meleg"
+
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
+msgid "Watchdog"
+msgstr "»Figyelőkutya«"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog timer lejár"
+
+msgid "Wear warning"
+msgstr "Kopásra figyelmeztető jel"
+
+msgid "Wednesday"
+msgstr "szerda"
+
+msgid "Wi-Fi device unavailable."
+msgstr "A Wi-Fi eszköz nem érhető el."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi eszköz nem kezelt."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi interfész hiányzik."
+
 msgid "Wi-Fi password"
 msgstr "Wi-Fi jelszó"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora nélkül a Wi-Fi és az SSH RAM-ban fut."
+
+msgid "Working"
+msgstr "Munka"
+
+msgid "Working…"
+msgstr "Munka…"
+
+msgid "Writable clone"
+msgstr "Írható klón"
+
+msgid "Writable clone created"
+msgstr "Írható klón létrehozva"
+
+msgid "Write"
+msgstr "Írás"
+
+msgid "Write and verify"
+msgstr "Írás és ellenőrzés"
+
+msgid "Write failed"
+msgstr "Az írás sikertelen"
+
+msgid "Write image"
+msgstr "Kép írása"
+
+msgid "Write not verified. Check disk. "
+msgstr "Az írás nem ellenőrzött. Ellenőrizze a lemezt. "
+
+msgid "Write to partition…"
+msgstr "Írás partícióra…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Tartsa biztonságban a/az USB biztonsági másolatát."
+
+msgid "Writeback"
+msgstr "Visszaírás"
+
+msgid "Write…"
+msgstr "Írás…"
+
+msgid "Writing image"
+msgstr "Kép írása"
+
+msgid "Wrong UFS LUN"
+msgstr "Hibás UFS logikai egység"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Adatokat veszíthetsz el, vagy megakadályozhatja a Linux indítását."
+
+msgid "Your Fedora password is required."
+msgstr "A Fedora jelszó szükséges."
+
+msgid "Your home folder is shared over MTP"
+msgstr "A saját mappa megosztása MTP protokollon keresztül"
+
+msgid "Your home folder · Read-only commands"
+msgstr "A saját mappa · Csak olvasható parancsok"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "A ZIP és a .sha256 fájl nem egyezik. Szerezzen be egy friss példányt."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "A ZRAM-nak legalább 1.5 GiB szabad helyre van szüksége."
+
+msgid "ext4 error"
+msgstr "ext4 hiba"
+
+msgid "raw"
+msgstr "nyers"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Helyreállítás · Csak RAM · 5 perc"
+
+msgid "root · Writable"
+msgstr "root · Írható"
 
 msgid "‹  Back"
 msgstr "‹  Vissza"

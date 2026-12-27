@@ -41,7 +41,7 @@ void zipCheck(bool install){
         zipVerified=!install;
         zipStatus=install?L("Kuruldu · Dört bölüm doğrulandı","Installed · Four partitions verified"):L("Stable · Fedora Rawhide · KDE · 24.12.26","Stable · Fedora Rawhide · KDE · 24 Dec");
     }catch(const exception &e){
-        zipStatus=string(install?L("Kurulum durdu · ","Install stopped · "):L("Reddedildi · ","Rejected · "))+e.what();
+        zipStatus=string(install?L("Kurulum durdu · ","Install stopped · "):L("Reddedildi · ","Rejected · "))+string(t(e.what()));
     }
     zipBusy=false;
     dirty=true;
@@ -56,7 +56,7 @@ void zipPanel(){
         return;
     }
     if(!loaded){
-        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload dosya.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
+        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
         chip(band(81,15),737,"ADB sideload",true);
     }else{

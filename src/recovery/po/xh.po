@@ -2,20 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: xh\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Ugcino bucala olupheleleyo"
+
+msgid "   Incremental"
+msgstr "   Ugcino bucala olukhawulezayo"
+
+msgid "   Path too long"
+msgstr "   Indlela ende kakhulu"
+
+msgid "   ·   Connected"
+msgstr "   ·   Idityanisiwe"
+
+msgid "   ·   First "
+msgstr "   ·   Izinto zokuqala "
+
+msgid "   ·   Saved"
+msgstr "   ·   Igcinwe"
+
+msgid " GB free"
+msgstr " I-GB Ekhululekileyo"
+
+msgid " day"
+msgstr " imini"
+
+msgid " days"
+msgstr " Iintsuku"
+
+msgid " entries   ·   "
+msgstr " Iintshukumo   ·   "
+
+msgid " free"
+msgstr " Isithuba esingenanto"
+
+msgid " items"
+msgstr " Izinto"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " IiNkonzo   ·   Khetha indawo yokungena"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " ekhethiweyo"
+
+msgid " · Active"
+msgstr " · Esebenzayo"
+
+msgid " · External disk"
+msgstr " · Idiski yangaphandle"
+
+msgid " · Fast"
+msgstr " · Ekhawulezayo"
+
+msgid " · High"
+msgstr " · Umphakamo ophezulu"
+
+msgid " · Lowest battery"
+msgstr " · Ibhetri ephantsi kakhulu"
+
+msgid " · No battery data"
+msgstr " · Akukho data yebhetri"
+
+msgid " · Standard"
+msgstr " · Emiselweyo"
+
+msgid " · Trickle"
+msgstr " · Unikezelo lwebhetri olucothayo"
+
+msgid "+ Folder"
+msgstr "+ Isiqulathi seefayili"
+
+msgid "+ New folder"
+msgstr "+ Isiqulathi seefayili esitsha"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Isusa kuphela iipakeji ze-RPM ezilayishwe ezantsi. Iinkqubo ezifakiwe kunye neefayili zobuqu zihlala zilungile."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Ii-512 MB okanye ngaphezulu"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB umncinane wokugcina"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ulungelelaniso · super ihlala ne-Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 uvavanyo · Khangela ingxelo kuqala"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Umva ugcina iqokobhe lisebenza"
+
+msgid "32 days"
+msgstr "32 iintsuku"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "I-Btrfs root subvolume kunye ne-snapshot support ifuneka."
+
+msgid "A modified super requires matching stock images."
+msgstr "I-super edityanisiweyo ifuna imifanekiso ehambelanayo ye-stock."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Ushicilelo oluneenkcukacha oludlulileyo lwe kernel lwafunyanwa. Rhweba ngaphandle i pstore phambi kokuba uqalise kwakhona."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ubukhulu obusezantsi obuhlukileyo buza kwenziwa. Inkqubo esebenzayo kunye nokhetho lwe-boot luhlala olungaguqukiyo."
+
+msgid "A single eligible USB drive is required."
+msgstr "I-USB drive enye efanelekileyo ifuneka."
+
+msgid "A trusted system keyring is required."
+msgstr "Isitshixo senkqubo ethembekileyo sifuneka."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "I-ADB ivumela ukudluliswa kweefayili zasekhaya kunye novavanyo lwezifo. Qinisekisa iqhosha lekhompyutha entsha ngokuzimeleyo. Ukucima uxhulumaniso kuphelisa intlanganiso."
+
+msgid "ADB keys"
+msgstr "Amaqhosha e-ADB"
+
+msgid "About"
+msgstr "Malunga"
+
+msgid "Accent"
+msgstr "I-Accent"
+
 msgid "Actions"
 msgstr "Iintshukumo"
+
+msgid "Active slot "
+msgstr "Isithuba esisebenzayo "
+
+msgid "Active slot  "
+msgstr "Isithuba esisebenzayo  "
+
+msgid "Active · Manage"
+msgstr "Esebenzayo · & Iifayile:"
 
 msgid "Add"
 msgstr "Yongeza"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Yongeza isitshixo sakho kuqala. Zonke iziqhagamshelanisi ze-SSH ziyavala kwaye igama lokugqitha lokungenisa liya kuvalwa. I-SSH ihlala ikhubazekile ukuba akukho sitshixo sifumanekayo."
+
+msgid "Adjust capacity"
+msgstr "Yenza ubungakanani kwakhona"
+
+msgid "Administrator authentication"
+msgstr "Ubungqina boMlawuli"
+
+msgid "Administrator session"
+msgstr "Intlanganiso yomphathi"
+
+msgid "Advanced"
+msgstr "& Iifayile:"
+
+msgid "Advanced profile required"
+msgstr "Inkangeleko ephambili ifuneka"
+
+msgid "Advanced roles"
+msgstr "IiNkqubo eziPhambili"
+
+msgid "After · Android + Fedora"
+msgstr "Emva · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Ulungelelaniso"
+
+msgid "All"
+msgstr "Zonke"
+
+msgid "All partitions"
+msgstr "Zonke iipartitions"
+
+msgid "Allocate space to both systems."
+msgstr "Yenza isithuba kwinkqubo zombini."
+
+msgid "Allow ADB access?"
+msgstr "Vumela ufikelelo lwe-ADB?"
+
+msgid "Allow once"
+msgstr "Vumela kabini"
+
+msgid "Allow serial shell?"
+msgstr "Vumela iqokobhe lothotho?"
+
+msgid "Allow this computer?"
+msgstr "Vumela le khomputha?"
+
+msgid "Always allow"
+msgstr "Soloko uvumela"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Umenzi woluvo lokukhanya okujikelezayo ayifumaneki."
+
+msgid "An administrator password is required."
+msgstr "Igama lokugqitha lomlawuli lifuneka."
+
+msgid "Analyze"
+msgstr "Uvavanyo"
+
+msgid "Android and OTA"
+msgstr "I-Android ne-OTA"
+
+msgid "Android layout"
+msgstr "Ubeko lwe-Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "I-Android · Ii-64 GiB"
+
+msgid "Anonymous"
+msgstr "Ayinagama"
+
+msgid "Any"
+msgstr "Nayiphi na"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Wonke umntu onelungelo lokufikelela kwi-drive angafunda le fayili entsha. Akukho candelo liza kubhalwa."
+
+msgid "Applied until reboot"
+msgstr "Isetyenziswe de iqalise kwakhona"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Sebenzisa ukulungisa okuzenzekelayo kwe-e2fsck. Gcina kwakhona kuqala. Qhubekeka?"
+
+msgid "Approval pending"
+msgstr "Uqinisekiso lulindelwe"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Yamkela ikhomputha entsha kwisikrini se-ADB."
+
+msgid "April"
+msgstr "uTshazimpuzi"
+
+msgid "Archive"
+msgstr "Uvimba"
+
+msgid "Archive already exists."
+msgstr "Uvimba sele ukhona."
+
+msgid "Archive and vault"
+msgstr "Uvimba novimba weefayili"
+
+msgid "Archive operation"
+msgstr "Umsebenzi wovimba"
+
+msgid "Archive operation failed. Retry."
+msgstr "Umsebenzi wokugcina awuphumelelanga. Zama kwakhona."
+
+msgid "Archives"
+msgstr "Iindawo zokugcina"
+
+msgid "Assume full ZIP"
+msgstr "I-ZIP epheleleyo"
+
+msgid "At least 12 characters"
+msgstr "Iimpawu ezili-12"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Iimpawu ezili-12 okanye ngaphezulu · I-Wi-Fi ethembekileyo kuphela"
+
+msgid "At least 40 GiB"
+msgstr "Ii-40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "I-50 GiB · Isithuba kuphela"
+
+msgid "At least 64 GiB"
+msgstr "Ii-64 GiB"
+
+msgid "August"
+msgstr "eyeThupa"
+
+msgid "Authenticate at startup"
+msgstr "Ubungqina bokuqala"
+
+msgid "Authenticate for repair"
+msgstr "Qinisekisa ukulungisa"
+
+msgid "Authentication"
+msgstr "Uqinisekiso"
+
+msgid "Authentication failed"
+msgstr "Ububhali abuphumelelanga"
+
+msgid "Auto"
+msgstr "I-Auto"
+
+msgid "Auto-rotate"
+msgstr "Jikelezisa ngokuzenzekelayo"
+
+msgid "Automatic brightness"
+msgstr "Ukukhanya okuzenzekelayo"
+
+msgid "Automatic diagnosis"
+msgstr "Uvavanyo oluzenzekelayo"
+
+msgid "Available"
+msgstr "Efumanekayo"
+
 msgid "Back"
 msgstr "Umva"
+
+msgid "Back to partitions"
+msgstr "Buyela kumacandelo eenkqubo"
+
+msgid "Back to split"
+msgstr "Buyisela umva kwi-split"
+
+msgid "Back up over SSH"
+msgstr "Ugcino bucala kwi-SSH"
 
 msgid "Backup"
 msgstr "Ugcino"
 
+msgid "Backup acknowledgment"
+msgstr "Uqinisekiso lovimba wolwazi"
+
+msgid "Backup mismatch"
+msgstr "Ukungalingani kovimba weefayili"
+
+msgid "Backup passphrase"
+msgstr "Igama lokugqitha lokugcino bucala"
+
+msgid "Backup tools"
+msgstr "Izixhobo Zokukhusela"
+
+msgid "Backup verified · Review install"
+msgstr "Ugcino buqinisekisiwe · Khangela ufakelo"
+
+msgid "Backups"
+msgstr "IiNkqubo zoKhuseleko"
+
+msgid "Bad"
+msgstr "Engalunganga"
+
+msgid "Bad image digest"
+msgstr "Umfanekiso ongalunganga we-checksum"
+
+msgid "Bad sparse header"
+msgstr "Okubhaliweyo okuphezulu kwephepha komfanekiso ongasebenziyo"
+
+msgid "Battery"
+msgstr "Ibhetri"
+
+msgid "Battery and temperature"
+msgstr "Ibhetri neqondo lobushushu"
+
+msgid "Battery health"
+msgstr "Ukhuseleko lwebhetri"
+
+msgid "Battery temperature"
+msgstr "Ubushushu bebhetri"
+
 msgid "Battery, thermals and storage"
 msgstr "Ibhetri, ubushushu nogcino"
+
+msgid "Before and after"
+msgstr "Phambi na emva"
+
+msgid "Before · "
+msgstr "Phambi · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "I-USB engenanto kuphela. Ayikwazi ukubuyisela. Musa ukudibanisa."
+
+msgid "Blocked"
+msgstr "Itshixiwe"
 
 msgid "Boot"
 msgstr "Qalisa"
@@ -23,11 +383,365 @@ msgstr "Qalisa"
 msgid "Boot and error logs"
 msgstr "Iilog zokuqalisa neempazamo"
 
+msgid "Boot and slots"
+msgstr "I-Boot ne-slots"
+
+msgid "Boot chain"
+msgstr "Isiqalo sekhonkco"
+
+msgid "Boot events"
+msgstr "Iziganeko ze Boot"
+
+msgid "Boot logs"
+msgstr "Isiqalo se logs"
+
+msgid "Boot rescue"
+msgstr "Isiqalo sokukhusela"
+
+msgid "Boot rescue?"
+msgstr "Ukukhusela isikhephe?"
+
+msgid "Boot slot A?"
+msgstr "Isiqalo se slot A?"
+
+msgid "Boot slot B?"
+msgstr "Isiqalo se slot B?"
+
+msgid "Boot slots"
+msgstr "Izithuba zokuqala"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Ubume bokuqala · 4 MiB ifuneka"
+
+msgid "Boot system A"
+msgstr "Isiqalo senkqubo A"
+
+msgid "Boot system B"
+msgstr "Isiqalo senkqubo B"
+
+msgid "Boot timeout"
+msgstr "Isiqalo sexesha lokuphuma"
+
+msgid "Brightness"
+msgstr "Ukukhanya"
+
+msgid "Brightness control unavailable."
+msgstr "Ulawulo lokukhanya alufumanekanga."
+
+msgid "Browse archives"
+msgstr "Khangela uvimba"
+
+msgid "Browse files"
+msgstr "Khangela iifayili"
+
+msgid "Browse members"
+msgstr "Khangela amalungu"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Khetha ukuclone"
+
+msgid "Btrfs snapshots"
+msgstr "Umfanekiso okhawulezayo weBtrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Indawo ekuyo ixakekile okanye iphindaphindwa"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   Funda kuphela"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "I-CHROOT   ·   i-root   ·   Ebhalekayo"
+
+msgid "CHROOT options"
+msgstr "Ekunokukhethwa kuko kwe-CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Umphathi · Ubhaleka"
+
+msgid "CHROOT · DNF recovery"
+msgstr "I-CHROOT · Ukubuyiswa kwe-DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "I-CHROOT · Inkqubo yokulungisa"
+
+msgid "CPU auto"
+msgstr "I-CPU eZenzekelayo"
+
+msgid "CPU saver"
+msgstr "Umgcini we CPU"
+
+msgid "Cache"
+msgstr "Uvimba wolwazi we-Cache"
+
+msgid "Calibration required"
+msgstr "Uvavanyo olufunekayo"
+
 msgid "Cancel"
 msgstr "Rhoxisa"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Ayikwazi ukufumana okanye unyuse i-Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Ayikwazi ukuvavanya iifayili."
+
+msgid "Cannot open file session."
+msgstr "Ayinakuvula ifayili yeseshoni."
+
+msgid "Cannot open provisioning input"
+msgstr "Ayikwazi ukuvula i-provisioning input"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Ayikwazi ukufunda uvimba. Ikhonkco, iifayili ezikhethekileyo neendlela ezingakhuselekanga zilahliwe. Umda we 10,000 ungeno ne 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ayikwazi ukufunda izitshixo"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ayikwazi ukusebenzisa lo vimba. Khangela utyikityo lomshicileli."
+
+msgid "Capacity"
+msgstr "Ubukhulu"
+
+msgid "Capacity unknown"
+msgstr "Ubungakanani obungaziwayo"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Ukuthatha akuphumelelanga. Khangela igama lakho elithile, ibhetri kunye nonxibelelwano lwe-USB."
+
+msgid "Change GPT"
+msgstr "Tshintsha i-GPT"
+
+msgid "Changed"
+msgstr "Iguqulwe kancinane"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Utshintsho lugcinwa kwidiski. Umyalelo ongasebenziyo ungathintela i-Fedora ekuqaliseni. Nceda ubhale exit ukuyeka."
+
+msgid "Charging"
+msgstr "Ukutshaja ibhetri"
+
+msgid "Check"
+msgstr "Khangela"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Khangela iinkqubo eziluncedo ze-Fedora nezimvumelwano."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Khangela i-USB, ubungakanani be-ZIP kunye ne-RAM ekhululekileyo."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Khangela i-Wi-Fi neqhosha lakho le-SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Khangela i-Wi-Fi, indawo esiya kuyo i-SSH, i-known_hosts kunye ne-id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Khangela kwaye ulungise i-ext4"
+
+msgid "Check available memory and session."
+msgstr "Khangela inkumbulo efumanekayo neseshoni."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Khangela ukhuseleko lwebhetri, ukutshaja (okungenani i-40%), isithuba se-Fedora (8 GiB) kunye nemida yovimba. Ushiye i-2 GiB ekhululekileyo kwindawo ekuyo."
+
+msgid "Check battery, packages and storage."
+msgstr "Khangela ibhetri, iipakethi nokugcina."
+
+msgid "Check charge and free space."
+msgstr "Khangela isixa-mali nesithuba esikhululekileyo."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Ukukhangela akuphumelelanga. I-GPT ayitshintshwanga."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Ukukhangela akuphumelelanga. Khangela umqulu nebhetri."
+
+msgid "Check kernel"
+msgstr "Khangela i kernel"
+
+msgid "Check password length"
+msgstr "Khangela ubude begama eligqithisiweyo"
+
+msgid "Check space and battery."
+msgstr "Khangela isithuba nebhetri."
+
+msgid "Check system"
+msgstr "Khangela indlela"
+
+msgid "Check system health"
+msgstr "Khangela ukhuseleko lwenkqubo"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Khangela umsonto we USB, igama eligqithisiweyo, isithuba kunye negama elibekiweyo. Iifayile ezikhoyo aziyi kubhala ngaphezulu."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Khangela i-data cable ne USB port kwikhompyutha. Zama ukudibanisa kwakhona."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Khangela i-ext4 USB drive negama eligqithisiweyo. Kuxhaswa kuphela, iziqalelo ezingasebenziyo zingafundwa. Iifayile ezikhoyo ziyagcinwa."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Khangela ugcino olupheleleyo kunye nekhonkco ngalinye kwindawo efanelekileyo. Qalisa ugcino olungagqibekanga olupheleleyo ukuba lufuneka."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Khangela i-database ye-package, hlaziya i-Fedora okanye uphinde ufake i-core packs. Hlaziya ubone i-DNF log entsha."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Khangela isiqalo esidlulileyo sokungena kwinkqubo yekhompyutha ukukhangela ii-timeouts. Sukudibanisa izixhobo ze-USB uze uzame kwakhona."
+
+msgid "Check your input."
+msgstr "Khangela ungeniso lwakho."
+
+msgid "Check, upgrade or repair"
+msgstr "Khangela, uhlaziye okanye ulungise"
+
+msgid "Checking SSH…"
+msgstr "Ukukhangela i-SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Ikhangela i-ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Ikhangela utyikityo kunye nemixholo…"
+
+msgid "Checking system…"
+msgstr "Ukukhangela inkqubo…"
+
+msgid "Choose a home file to restore"
+msgstr "Khetha ifayili yasekhaya yokubuyisa"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Khetha igama elitsha kwincwadi eneenkcukacha ekhoyo."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Khetha i-partition   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Ufakelo olucocekileyo lucima yonke i-data yomsebenzisi. Ibhala i-super, i-userdata ne-active dtbo ne-boot. Qinisekisa i backups zakho nendlela yokubuyisa yangaphandle."
+
+msgid "Clean packages"
+msgstr "Iipakethi ezicocekileyo"
+
+msgid "Cleanup"
+msgstr "Ucoceko"
+
+msgid "Cleanup plan"
+msgstr "Inkqubo yokucoca"
+
+msgid "Clear"
+msgstr "Cima"
+
+msgid "Clear history"
+msgstr "Cacisa imbali"
+
+msgid "Clear package cache"
+msgstr "Cima i-cache ye-package"
+
+msgid "Clear sideload files"
+msgstr "Cima iifayili ze-sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "I-Clock ayifumanekanga. Yenza ixesha lisebenze ngaxeshanye kwi-Fedora."
+
 msgid "Close"
 msgstr "Vala"
+
+msgid "Close connections first"
+msgstr "Vala uxhulumaniso kuqala"
+
+msgid "Close terminal"
+msgstr "Vala i-terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Vala unikezelo kwaye sebenzisa intlanganiso yomphathi wobulali."
+
+msgid "Close transfers first."
+msgstr "Vala unikezelo kuqala."
+
+msgid "Cold"
+msgstr "Ebandayo"
+
+msgid "Columns"
+msgstr "Iikholam"
+
+msgid "Compare"
+msgstr "Uthelekiso"
+
+msgid "Compare home files in two archives"
+msgstr "Uthelekiso lweefayili zasekhaya ezikwindawo zokugcina ezimbini"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Thelekisa isitshixo se-ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Uthelekiso lwe-PC Fingerprint"
+
+msgid "Completed"
+msgstr "Igqityiwe"
+
+msgid "Confirm"
+msgstr "Qinisekisa"
+
+msgid "Confirm action"
+msgstr "Qinisekisa intshukumo"
+
+msgid "Confirm on device"
+msgstr "Qinisekisa kwisixhobo"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Qinisekisa kwikhusi eliqaqambileyo elifakwe ngaphakathi."
+
+msgid "Confirm operation"
+msgstr "Qinisekisa umsebenzi"
+
+msgid "Confirmation mismatch"
+msgstr "Uqinisekiso olungahambelaniyo"
+
+msgid "Confirmed"
+msgstr "Iqinisekisiwe"
+
+msgid "Connect"
+msgstr "Dibanisa"
+
+msgid "Connect a USB data cable"
+msgstr "Dibanisa i-USB data cable"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Dibanisa i-USB data cable ye-MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Dibanisa i USB data cable kwi PC."
+
+msgid "Connect from PC"
+msgstr "Dibanisa kwi PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Nxulumanisa i-ext4 USB drive enye enesithuba esikhululekileyo. Oku kutshintsha itebhu yokwahlula-hlula kuphela. Iifayili azitshintshi kwaye akukho OS ifakiwe. I-data ingalahleka."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Nxulumanisa kwi-Wi-Fi kuqala."
+
+msgid "Connect with password"
+msgstr "Dibanisa nge-password"
+
+msgid "Connected"
+msgstr "Idityanisiwe"
+
+msgid "Connecting"
+msgstr "Uxhulumaniso"
+
+msgid "Connecting…"
+msgstr "Uxhulumaniso…"
+
+msgid "Connection details"
+msgstr "Iinkcukacha Zoxhulumaniso"
+
+msgid "Connection failed"
+msgstr "Uxhulumaniso aluphumelelanga"
+
+msgid "Connection failed. Check the password."
+msgstr "Uxhulumaniso aluphumelelanga. Khangela igama lokugqitha."
 
 msgid "Connections"
 msgstr "Uqhagamshelo"
@@ -35,26 +749,251 @@ msgstr "Uqhagamshelo"
 msgid "Continue"
 msgstr "Qhubekeka"
 
+msgid "Continue to Fedora"
+msgstr "Qhubeka kwi-Fedora"
+
+msgid "Cool"
+msgstr "Epholileyo"
+
+msgid "Copied and verified"
+msgstr "Ikopiwe kwaye iqinisekisiwe"
+
 msgid "Copy"
 msgstr "Khuphela"
+
+msgid "Copy and verify"
+msgstr "Khuphela kwaye uqinisekise"
+
+msgid "Copy files to USB"
+msgstr "Khuphela iifayili kwi-USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopela kuqala xa uhamba phakathi kwee diski."
+
+msgid "Copy here"
+msgstr "Kopa apha"
+
+msgid "Copy queue"
+msgstr "Ufolo lokukopa"
+
+msgid "Copy to"
+msgstr "& Khuphela Ku"
+
+msgid "Copying"
+msgstr "Ukukopa"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Ayinakuyifaka indlela ye CPU kuzo zonke iziqhoboshi."
+
+msgid "Could not save. Remove a key."
+msgstr "Ayikwazanga ukugcina. Susa iqhosha."
+
+msgid "Create"
+msgstr "Yenza"
+
+msgid "Create ZIP"
+msgstr "Dala i-ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Dala umfanekiso ongumqondiso"
+
+msgid "Create folder"
+msgstr "Yenza isiqulathi seefayili"
+
+msgid "Create…"
+msgstr "Yenza…"
+
+msgid "Critical"
+msgstr "Ebalulekileyo"
+
+msgid "Current administrator session"
+msgstr "Intlanganiso yamva nje yomphathi"
+
+msgid "Current boot"
+msgstr "Isiqalo esikhoyo"
+
+msgid "Current layout"
+msgstr "Ubeko lwangoku"
+
+msgid "Current layout and new plan"
+msgstr "Ubeko lwangoku kunye nenkqubo entsha"
+
+msgid "Custom names and order"
+msgstr "Amagama esiko kunye nokulandelana"
 
 msgid "Cut"
 msgstr "Sika"
 
+msgid "DEFLATE init"
+msgstr "Ayikwazi ukuqala i-DEFLATE"
+
+msgid "DNF cache"
+msgstr "Uvimba weefayili ze-DNF"
+
+msgid "DNF check"
+msgstr "Uvavanyo lwe DNF"
+
+msgid "DNF completed."
+msgstr "DNF igqityiwe."
+
+msgid "DNF job running…"
+msgstr "Umsebenzi we-DNF uqhuba…"
+
+msgid "DNF packages"
+msgstr "Iipakethi ze-DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ifaka kwakhona i bash, coreutils, RPM ne dnf5. Gcina amandla de umsebenzi uphele."
+
+msgid "DNF reported an error."
+msgstr "I-DNF ixela imposiso."
+
+msgid "DNF update"
+msgstr "Uhlaziyo lwe DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "I-DNF ihlaziya indawo yomsebenzisi we-Fedora. I-Kernel, Ukubuyiswa kunye ne-boot packages zigcinwa ngaphandle. Gcina amandla de umsebenzi uphele."
+
+msgid "Dark"
+msgstr "Emnyama"
+
+msgid "Data allocation"
+msgstr "Unikezelo lwedatha"
+
+msgid "Data loss consent"
+msgstr "Isivumelwano sokulahleka kwedatha"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "I-data ingalahleka. Bhala ngokuchanekileyo ukuqinisekiswa."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "I-data kwicandelo elikhethiweyo lingalahleka. Khangela uvimba wakho weefayili kunye nenani lecandelo. Ukubhala akuyi kurhoxiswa."
+
+msgid "Data partitions"
+msgstr "Iipartitions ze-data"
+
+msgid "Data · "
+msgstr "Umhla · "
+
+msgid "Date ↓"
+msgstr "Umhla ↓"
+
+msgid "Dead"
+msgstr "Ilahlekile"
+
+msgid "December"
+msgstr "eyoMnga"
+
+msgid "Decrypt"
+msgstr "& Cima intshukumo"
+
+msgid "Decrypt file"
+msgstr "Ifayile yokufihlisa"
+
 msgid "Delete"
 msgstr "Cima"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Cima ii-akhawunti, i-data yobuqu kunye neenkqubo ezifakiweyo?"
+
+msgid "Delete files"
+msgstr "Cima iifayili"
+
+msgid "Delete staged files?"
+msgstr "Cima iifayili ezikwindawo yokugcina?"
+
+msgid "Delete…"
+msgstr "Cima…"
+
+msgid "Deny"
+msgstr "& Lahla"
+
+msgid "Dependencies"
+msgstr "IiNkqubo"
+
+msgid "Dependencies and core files"
+msgstr "IiNkqubo kunye neefayili ze-core"
+
+msgid "Desktop"
+msgstr "DesktopComment"
 
 msgid "Details"
 msgstr "Iinkcukacha"
 
+msgid "Detected"
+msgstr "Ifunyenwe"
+
 msgid "Device"
 msgstr "Icebo"
+
+msgid "Device mode"
+msgstr "Indlela yokusebenza yesixhobo"
+
+msgid "Device status"
+msgstr "Isimo sesixhobo"
+
+msgid "Device, versions and installation"
+msgstr "Isixhobo, iintlobo kunye nofakelo"
 
 msgid "Devices"
 msgstr "Amacebo"
 
+msgid "Diagnose"
+msgstr "Uvavanyo lwezifo"
+
 msgid "Diagnostics"
 msgstr "Uxilongo"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Uvavanyo lwezifo ne RPM integrity"
+
+msgid "Disabled"
+msgstr "Ikhubazekile"
+
+msgid "Discard RAM copy"
+msgstr "Sukwenza ikopi ye-RAM"
+
+msgid "Discharging"
+msgstr "Ukukhupha"
+
+msgid "Disconnect"
+msgstr "& Sukunxulumana"
+
+msgid "Disconnected"
+msgstr "Ayidibanisi"
+
+msgid "Disk"
+msgstr "Idiski"
+
+msgid "Disk & network"
+msgstr "Idiski & yomsebenzi womnatha"
+
+msgid "Disk check"
+msgstr "Khangela idiski"
+
+msgid "Disk passphrase"
+msgstr "Igama lokugqitha lediski"
+
+msgid "Disk report"
+msgstr "Ingxelo yediski"
+
+msgid "Disk response unavailable"
+msgstr "Impendulo yediski ayifumaneki"
+
+msgid "Disk usage"
+msgstr "Usebenziso lwe diski"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Idiski · UFS + USB / Umsebenzi womnatha · Ayiquki i loopback"
+
+msgid "Display"
+msgstr "Bonisa"
+
+msgid "Display and CPU"
+msgstr "Bonisa i CPU"
+
+msgid "Display and appearance"
+msgstr "Bonisa nokubonakala"
 
 msgid "Display, security and input"
 msgstr "Isikrini, ukhuseleko negalelo"
@@ -62,74 +1001,1424 @@ msgstr "Isikrini, ukhuseleko negalelo"
 msgid "Done"
 msgstr "Kugqityiwe"
 
+msgid "Download"
+msgstr "Layisha ezantsi"
+
+msgid "Download system archive"
+msgstr "Layisha ezantsi uvimba wenkqubo"
+
+msgid "Downloading"
+msgstr "Ulayisho ezantsi lugqityiwe"
+
+msgid "Downloading system…"
+msgstr "Ulayisho ezantsi lugqityiwe…"
+
+msgid "Downloads and ADB sideload"
+msgstr "IiNkqubo ADB i-sideload"
+
+msgid "Dual"
+msgstr "Ephindwe kabini"
+
+msgid "Duplicate files"
+msgstr "Iifayili eziphindaphindwayo"
+
+msgid "Each account has its own trusted computers."
+msgstr "I-akhawunti nganye inekhompyutha yayo ethembekileyo."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Ikhopi nganye yenkqubo ifana neslot ye-boot yayo."
+
 msgid "Edit"
 msgstr "Hlela"
+
+msgid "Empty folder"
+msgstr "Isiqulathi seefayili esingenanto"
+
+msgid "Enable 5 min"
+msgstr "Yenza 5 min"
+
+msgid "Enabled"
+msgstr "Yenziwe"
+
+msgid "Encrypt"
+msgstr "Fihla"
+
+msgid "Encrypt and back up"
+msgstr "Fihla kwaye ugcine"
+
+msgid "Encrypt file"
+msgstr "Fihla ifayili"
+
+msgid "Encrypted USB backup"
+msgstr "Ugcino bucala olufihliweyo lwe-USB"
+
+msgid "Encrypted partition backups"
+msgstr "Uvimba weefayili ezifihliweyo"
+
+msgid "Encrypted remote backup"
+msgstr "Uvimba weefayili okwenye indawo ofihlakeleyo"
+
+msgid "Encryption"
+msgstr "Ukukhowuda"
+
+msgid "Enter"
+msgstr "I-Enter"
+
+msgid "Enter the backup passphrase."
+msgstr "Ngenisa igama lokugqitha le backup."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Ngenisa i-original userdata Ubungakanani befayile bukhangelwe."
+
+msgid "Erase"
+msgstr "Cima"
+
+msgid "Erase all data and install"
+msgstr "Cima yonke i-data kwaye ufake"
+
+msgid "Erase and install"
+msgstr "Cima kwaye ufake"
+
+msgid "Error "
+msgstr "Imposiso "
+
+msgid "Error help"
+msgstr "Impazamo yoncedo"
+
+msgid "Errors"
+msgstr "Iimposiso"
+
+msgid "Errors corrected."
+msgstr "Imposiso ilungisiwe."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Imposiso ifunyenwe. Gcina i backup phambi kokuba uzame ukulungisa ngokuzenzekelayo."
+
+msgid "Estimate"
+msgstr "Ixabiso lexabiso"
+
+msgid "Estimate includes excluded files."
+msgstr "Ubalo luquka iifayili ezixolelweyo."
+
+msgid "Estimate unavailable"
+msgstr "Ubalo alufumanekanga"
+
+msgid "Estimated full in · "
+msgstr "IiNkqubo zoPhuhliso · "
+
+msgid "Estimated wear · A"
+msgstr "Ukusetyenziswa okuqikelelwayo · A"
+
+msgid "Estimated wear · B"
+msgstr "Ukusetyenziswa okuqikelelwayo · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ikhupha isiqalo, i-firmware, izitshixo eziziwayo kunye ne-cache."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ikhupha izinto ezongezelelweyo · 0 – 100%"
+
+msgid "Execute"
+msgstr "Phumeza"
+
+msgid "Existing dual boot"
+msgstr "Isiqalo esibini esikhoyo"
+
+msgid "Existing files are preserved."
+msgstr "Iifayile ezikhoyo zigcinwa."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ukwahlula-hlula okukhoyo akukwazekanga ukubala kabini."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "I-Uke Fedora manifest.json, SHA256SUMS, boot.img kunye ne-linux.img okanye userdata.img."
+
+msgid "Expired"
+msgstr "Iphelelwe lixesha"
+
+msgid "Export"
+msgstr "& Rhweba ngaphandle"
+
+msgid "Export as a file on USB"
+msgstr "Thumela njengefayile kwi-USB"
+
+msgid "Export image"
+msgstr "Rhweba Umfanekiso..."
+
+msgid "Export to USB"
+msgstr "Rhweba ngaphakathi i USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Rhweba ngaphandle umfanekiso ongafihlwanga kwi USB"
+
+msgid "External volume"
+msgstr "Ubukhulu bangaphandle"
+
+msgid "Extract"
+msgstr "I-Extract"
+
+msgid "Extract to folder"
+msgstr "Ukukhupha kwisiqulathi seefayili"
+
+msgid "Extraction folder"
+msgstr "Isiqulathi seefayili sokukhupha"
+
+msgid "Extras"
+msgstr "Izinto ezongezelelweyo"
+
+msgid "Failed service start"
+msgstr "Ayiphumelelanga ukuqala inkonzo"
+
+msgid "Failed services"
+msgstr "Iinkonzo ezingaphumelelanga"
+
+msgid "Failed. Check your entries."
+msgstr "Ayiphumelelanga. Khangela ungeniso lwakho."
+
+msgid "Fastboot pair prepared"
+msgstr "Iperi ye-Fastboot ilungiselelwe"
+
+msgid "February"
+msgstr "eyoMdumba"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · Writeable CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Iifayili ze-Fedora kunye nekhaya le-akhawunti. Iquka isiqalo, i-firmware, izitshixo eziziwayo kunye ne-cache. Iifayile zobuqu zingaquka i-data ebalulekileyo."
+
+msgid "Fedora in "
+msgstr "I-Fedora "
+
+msgid "Fedora only"
+msgstr "Fedora kuphela"
+
+msgid "Fedora packages"
+msgstr "Iipakethi ze-Fedora"
+
+msgid "Fedora repair center"
+msgstr "Umbindi wokulungisa i-Fedora"
+
+msgid "Fedora root"
+msgstr "Ingcambu ye Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root iqinisekisiwe"
+
+msgid "Fedora share"
+msgstr "Unikezelo lwe-Fedora"
+
+msgid "Fedora share (%)"
+msgstr "I-Fedora share (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "I-Fedora isebenzisa zonke izithuba eziseleyo emva kwezinto ezongezelelweyo."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Ii-40 GiB okanye ngaphezulu"
+
+msgid "Fedora · Read and write"
+msgstr "I-Fedora · Funda kwaye ubhale"
 
 msgid "Fedora, disk and terminal"
 msgstr "I-Fedora, idiski netheminali"
 
+msgid "Fetching GitHub releases…"
+msgstr "Ukufumana i-GitHub releases…"
+
+msgid "Fetching releases…"
+msgstr "Ukufumana ukhuphelo…"
+
+msgid "File changed. Select it again."
+msgstr "Ifayile itshintshile. Khetha kwakhona."
+
+msgid "File copy"
+msgstr "Ikopi yefayili"
+
+msgid "File could not be saved"
+msgstr "Ifayili ayikwazanga kugcinwa"
+
+msgid "File details"
+msgstr "Iinkcukacha zefayili"
+
+msgid "File integrity"
+msgstr "Umgangatho wefayili"
+
+msgid "File name"
+msgstr "Igama lefayili"
+
+msgid "File operation in progress."
+msgstr "Umsebenzi wefayile uqhubeka."
+
+msgid "File restored"
+msgstr "Ifayile ibuyiselwe"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Inkonzo yefayile iqalile. Umsebenzi womnatha uyasebenza."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Ukwabelana ngeefayili kunye ne-terminal ifuna i-password yomlawuli."
+
+msgid "File system"
+msgstr "Inkqubo yefayili"
+
+msgid "File systems"
+msgstr "Iinkqubo zefayili"
+
+msgid "File transfer · Back to SSH"
+msgstr "Ukudlulisa ifayile · Buyela kwi-SSH"
+
 msgid "Files"
 msgstr "Iifayile"
+
+msgid "Files and shell"
+msgstr "Iifayile kunye neqokobhe"
+
+msgid "Files extracted"
+msgstr "Iifayile ezikhuphelweyo"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Iifayile ziya kungena kwifayile entsha Uke-… isiqulathi seefayili ekhayeni lakho. Iifayili ezikhoyo zigcinwa."
+
+msgid "Filesystem"
+msgstr "Inkqubo yefayili"
+
+msgid "Filesystem check"
+msgstr "Khangela indlela yefayili"
+
+msgid "Filesystem clean."
+msgstr "Inkqubo yefayili icocekile."
+
+msgid "Filters"
+msgstr "& Iifayile:"
+
+msgid "First install"
+msgstr "Faka kuqala"
+
+msgid "First only"
+msgstr "Ekuqala kuphela"
+
+msgid "Flashlight"
+msgstr "I-Flashlight"
+
+msgid "Flashlight unavailable."
+msgstr "I-flashlight ayifumanekanga."
+
+msgid "Flashlight · 60 s"
+msgstr "I-Flashlight · 60 s"
+
+msgid "Folder"
+msgstr "Isiqulathi seefayili"
 
 msgid "Folders and permissions"
 msgstr "Iifolda neemvume"
 
+msgid "For USB, enter Backup from Home."
+msgstr "I-USB, ngenisa i-Backup ukusuka eKhaya."
+
+msgid "Forget"
+msgstr "Lahla"
+
+msgid "Forget saved network?"
+msgstr "Uvimba weefayili"
+
+msgid "Forget this computer"
+msgstr "Lahla le khompyutha"
+
+msgid "Format status unavailable"
+msgstr "Ifomati yesimo ayifumanekanga"
+
+msgid "Format unverified"
+msgstr "Ifomati ayiqinisekiswanga"
+
+msgid "Formatting ext4"
+msgstr "Ifomatisa i-ext4"
+
+msgid "Free space and cache"
+msgstr "Isithuba esingenanto nendawo yokugcina efihlakeleyo"
+
+msgid "Friday"
+msgstr "lwesiHlanu"
+
+msgid "Full"
+msgstr "Igcwaliswe ngokupheleleyo"
+
+msgid "Full + reserve"
+msgstr "I-Full + reserve"
+
+msgid "Full backup"
+msgstr "Ugcino bucala olupheleleyo"
+
+msgid "Full file backup"
+msgstr "Ugcino bucala lwefayili"
+
+msgid "Full or incremental"
+msgstr "Igqityiwe okanye inyuka"
+
+msgid "Full stall"
+msgstr "Uvimba wolwazi ugcwele"
+
+msgid "GPT and rollback"
+msgstr "I-GPT ne Rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Utshintsho lwe-GPT · Umngcipheko wokulahleka kwe-data"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Utshintsho lwe-GPT lunokucima i-data. Iinkqubo zeefayili azitshintshi."
+
+msgid "GPT digest failed"
+msgstr "I-GPT digest ayiphumelelanga"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "I-GPT ayibuyiseli iifayile. Kufuneka ugcine uvimba weefayili ngokwakho."
+
+msgid "GPT header checksum differs"
+msgstr "I-GPT header checksum ihlukile"
+
+msgid "GPT map and USB edits"
+msgstr "I-GPT map ne-USB edityaniswe"
+
+msgid "GPT name"
+msgstr "Igama le-GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "I-GPT source reading ayigqitywanga"
+
+msgid "GPT tools"
+msgstr "Izixhobo zeGPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "I-GPT iqinisekisiwe. Faka imifanekiso yenkqubo phambi kokuba uqalise."
+
+msgid "Gateway"
+msgstr "I-Gateway"
+
+msgid "Generations"
+msgstr "IiNtlanganiso"
+
+msgid "GitHub access or verification failed."
+msgstr "Ufikelelo kwi-GitHub okanye uqinisekiso aluphumelelanga."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "I-GitHub, i-ZIP yangaphakathi ne-USB"
+
+msgid "Go back"
+msgstr "Yiya ngasemva"
+
+msgid "Go to path · home / usb"
+msgstr "Yiya Kwindlela · Ikhaya / USB"
+
+msgid "Good"
+msgstr "Elungileyo"
+
+msgid "Graphics"
+msgstr "Imifanekiso"
+
+msgid "Grid"
+msgstr "I-Grid"
+
 msgid "Group"
 msgstr "Iqela"
+
+msgid "Grow…"
+msgstr "Ukukhula…"
 
 msgid "Help"
 msgstr "Uncedo"
 
+msgid "Hidden"
+msgstr "Efihlakeleyo"
+
+msgid "Hidden SSID"
+msgstr "I-SSID efihlakeleyo"
+
+msgid "Hidden Wi-Fi"
+msgstr "I-Wi-Fi efihlakeleyo"
+
+msgid "Hide"
+msgstr "& Fihla"
+
+msgid "Hide hidden files"
+msgstr "Fihla iifayile ezifihliweyo"
+
+msgid "Hide keyboard"
+msgstr "Fihla i-keyboard"
+
+msgid "History"
+msgstr "Imbali"
+
+msgid "Home"
+msgstr "Ikhaya"
+
+msgid "Home files"
+msgstr "Iifayili Zasekhaya"
+
+msgid "Home files differing between the selected archives"
+msgstr "Iifayili zasekhaya zihlukile phakathi kovimba okhethiweyo"
+
+msgid "Home folder"
+msgstr "Isiqulathi seefayili sasekhaya"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Isiqulathi seefayili sasekhaya · Ifayili enye · 1 GiB enkulu"
+
+msgid "Hot"
+msgstr "Eshushu"
+
+msgid "I understand. Continue"
+msgstr "Ndiyazi. Qhubeka"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ndiqinisekisile ugcino lwam lokhuseleko kunye nendlela yokubuyisela"
+
+msgid "I/O error"
+msgstr "Impazamo ye-I/O"
+
+msgid "Identifiers hidden."
+msgstr "Abachazi-magama abafihliweyo."
+
+msgid "Idle"
+msgstr "Ayisebenzi"
+
+msgid "Image"
+msgstr "Umfanekiso wediski"
+
+msgid "Image exported to USB"
+msgstr "Umfanekiso uthunyelwe kwi-USB"
+
+msgid "Image overflow"
+msgstr "Umfanekiso uphelelwe lixesha"
+
+msgid "Image verified"
+msgstr "Umfanekiso uqinisekisiwe"
+
+msgid "Image · Read only"
+msgstr "Umfanekiso · Funda kuphela"
+
+msgid "Incremental"
+msgstr "Ugcino bucala olukhawulezayo"
+
+msgid "Incremental backup"
+msgstr "Ugcino bucala olukhawulezayo"
+
+msgid "Information"
+msgstr "Ulwazi"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Ungeniso"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Khangela okanye ulungise kwi-chroot ebhalekayo"
+
+msgid "Install age"
+msgstr "Faka ubudala"
+
+msgid "Install stopped · "
+msgstr "Ufakelo luphelile · "
+
+msgid "Installation"
+msgstr "Ufakelo"
+
 msgid "Installation and partitioning"
 msgstr "Ufakelo nokwahlula idiski"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Ufakelo luthintelwe. Khangela intlanganiso ne diski."
+
+msgid "Installed"
+msgstr "Ifakiwe"
+
+msgid "Installed · Four partitions verified"
+msgstr "Ifakwe · Iipartitions ezine ziqinisekisiwe"
+
+msgid "Insufficient free space."
+msgstr "Isithuba esikhululekileyo esinganelanga."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Isithuba esingenanto. Khangela ubukhulu kunye nokhetho lweziqulathi zeefayili."
+
+msgid "Interface language"
+msgstr "Ulwimi lwesiphelo sendlela"
+
+msgid "Interface scale"
+msgstr "Umlinganiselo womdibaniso wemida"
+
+msgid "Internal layout"
+msgstr "Ubeko lwangaphakathi"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Layishela phantsi egronjiweyo"
+
+msgid "Invalid compressed data"
+msgstr "I-data ecinezelweyo engasebenziyo"
+
+msgid "Invalid extent"
+msgstr "Uluhlu lwediski olungasebenziyo"
+
+msgid "Invalid name"
+msgstr "Igama elingasebenziyo"
+
+msgid "Invalid optional size."
+msgstr "Ubungakanani obungasebenziyo obukhethwayo."
+
+msgid "Invalid partition"
+msgstr "Ukwahlula-hlula okungasebenziyo"
+
+msgid "Invalid signature"
+msgstr "Utyikityo olungasebenziyo"
+
+msgid "Invalid value. Check the size."
+msgstr "Ixabiso elingasebenziyo. Khangela ubungakanani."
+
+msgid "Irreversible · Active slot"
+msgstr "Ayibuyiselwa · Isithuba esisebenzayo"
+
+msgid "January"
+msgstr "eyoMqungu"
+
+msgid "Join Wi-Fi"
+msgstr "Dibanisa kwi-Wi-Fi"
+
+msgid "July"
+msgstr "eyeKhala"
+
+msgid "June"
+msgstr "eyeSilimela"
+
+msgid "KDE and GNOME"
+msgstr "KDE ne GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Gcina iifayili okanye uqale ngokutsha"
+
+msgid "Keep my personal files"
+msgstr "Gcina iifayili zam zabucala"
+
+msgid "Keep power and USB connected."
+msgstr "Gcina amandla ne-USB zidityaniswe."
+
+msgid "Keep power and storage connected."
+msgstr "Gcina amandla nokugcina kudityaniswe."
+
+msgid "Keep power on until completion."
+msgstr "Gcina umbane kude kube kugqityiwe."
+
+msgid "Keep power on until the job completes."
+msgstr "Gcina amandla de umsebenzi ugqibeke."
+
+msgid "Keep the system"
+msgstr "Gcina inkqubo"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Gcina i-tablet isebenza de kube kugqityiwe umsebenzi."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Gcina i-passphrase yakho. Ayikwazi ukubuyiselwa."
 
 msgid "Kernel"
 msgstr "Kernel"
 
+msgid "Kernel and channel"
+msgstr "I-Kernel ne-channel"
+
+msgid "Kernel oops"
+msgstr "I-Kernel oops"
+
+msgid "Kernel panic"
+msgstr "I-Kernel panic"
+
+msgid "Kernel recovery"
+msgstr "Ubuyiselo lwe kernel"
+
+msgid "Kernel · "
+msgstr "I-Kernel · "
+
+msgid "Key exists. Use session only."
+msgstr "Isitshixo sikhona. Sebenzisa iseshoni kuphela."
+
+msgid "Key installation failed."
+msgstr "Ufakelo lwesitshixo aluphumelelanga."
+
+msgid "Keyboard"
+msgstr "Ibhodi yezitshixo"
+
+msgid "Keyboard layout"
+msgstr "Ubeko lwebhodi yezitshixo"
+
+msgid "Keyboard layout and devices"
+msgstr "Ubeko lwebhodi yezitshixo nezixhobo"
+
+msgid "Keys only"
+msgstr "Iqhosha kuphela"
+
+msgid "Keys only · 15 min"
+msgstr "Isitshixo kuphela · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Funda kuphela"
+
 msgid "Language"
 msgstr "Ulwimi"
+
+msgid "Language and input"
+msgstr "Ulwimi kunye nongeniso"
 
 msgid "Language name"
 msgstr "isixhosa"
 
+msgid "Last byte"
+msgstr "Byte Yokugqibela"
+
+msgid "Latest known local package"
+msgstr "Ipakethi yangaphakathi eyaziwayo yokugqibela"
+
+msgid "Layout"
+msgstr "Ubeko lwephepha"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Ubeko lwephepha"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Nceda ushiye i-64 GiB ye-Android."
+
+msgid "Leaving cancels the download."
+msgstr "Layishela phantsi egronjiweyo"
+
+msgid "Light"
+msgstr "Ekhanyayo Kuphela"
+
+msgid "Lines examined · "
+msgstr "Iilayini ezijongwa · "
+
+msgid "Linux space"
+msgstr "Isithuba se-Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly isishwankathelo"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "I-LinuxOnly ngaphandle kwee-extras isebenzisa i-stock userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Isiko"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Akukho mkhethi"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Iipartitions ezikhethiweyo"
+
+msgid "List"
+msgstr "Uluhlu"
+
+msgid "List truncated"
+msgstr "Uluhlu lugqityiwe"
+
+msgid "Local "
+msgstr "Indawo yobucala "
+
+msgid "Local ZIP"
+msgstr "I-ZIP Yangaphakathi"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Uthungelwano lwangaphakathi   ·   OpenSSH"
+
 msgid "Lock"
 msgstr "Tshixa"
+
+msgid "Lock and monitor"
+msgstr "Tshixa kwaye ujonge"
+
+msgid "Lock and session"
+msgstr "Isitshixo neseshoni"
+
+msgid "Lock private screens"
+msgstr "Tshixa iifestile zabucala"
+
+msgid "Lock rotation"
+msgstr "Ujikelezo olutshixiweyo"
+
+msgid "Lock when idle at home"
+msgstr "Tshixa xa ungasebenzi ekhaya"
+
+msgid "Locking cancels the paused queue."
+msgstr "Isitshixo sirhoxisa ufolo oluphumlisiweyo."
+
+msgid "Locking ends authorization."
+msgstr "Utshixo luphelisa ugunyaziso."
+
+msgid "Logs"
+msgstr "Iilog"
+
+msgid "Looking for archives…"
+msgstr "Ukukhangela uvimba…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Iifayili Zobuqu"
+
+msgid "MTP + serial shell"
+msgstr "Iqokobhe le-MTP"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Funda ubhale"
+
+msgid "MTP · Read only"
+msgstr "MTP · Funda kuphela"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Yenza ikopi yangaphakathi ye root ubukhulu obusezantsi kwi-drive efanayo. Iivolumu ezisezantsi ezibekwe ngokulandelelana zisuswa."
+
+msgid "Manage keys"
+msgstr "Qwalasela izitshixo"
+
+msgid "Manual"
+msgstr "Incwadi yesandla"
+
+msgid "Manual capacity"
+msgstr "Ubungakanani besandla"
+
+msgid "March"
+msgstr "eyoKwindla"
+
+msgid "May"
+msgstr "uCanzibe"
+
+msgid "Measured power"
+msgstr "Amandla alinganiselweyo"
 
 msgid "Memory"
 msgstr "Inkumbulo"
 
+msgid "Memory in use"
+msgstr "Inkumbulo esetyenziswayo"
+
+msgid "Memory pressure · 10 s"
+msgstr "Uxinzelelo lwenkumbulo · 10 s"
+
+msgid "Memory settings"
+msgstr "Izicwangciso zovimba wolwazi"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Ukufuduka kwe-data efihlakeleyo ye-Android akuqinisekiswanga."
+
+msgid "Minimums"
+msgstr "Amaxabiso ancinane"
+
+msgid "Missing SSH public key."
+msgstr "Isitshixo sikawonke-wonke se-SSH esilahlekileyo."
+
+msgid "Missing UFS partition"
+msgstr "Isiqalelo se-UFS esilahlekileyo"
+
+msgid "Missing signature"
+msgstr "Utyikityo olulahlekileyo"
+
+msgid "Mode"
+msgstr "Inkqubo"
+
+msgid "Monday"
+msgstr "uMvulo"
+
+msgid "More actions  ›"
+msgstr "Iintshukumo ezininzi ›"
+
+msgid "Mount"
+msgstr "Unyuso lwevolumu"
+
+msgid "Mount failure"
+msgstr "Ayiphumelelanga inkxaso"
+
+msgid "Mount read-only"
+msgstr "Nyusa ufunde- kuphela"
+
+msgid "Mouse"
+msgstr "MouseName"
+
 msgid "Move"
 msgstr "Shukuma"
+
+msgid "Move to"
+msgstr "Shenxisa ukuya"
+
+msgid "Moving"
+msgstr "Iyahamba"
+
+msgid "My files over USB"
+msgstr "Iifayili zam kwi-USB"
 
 msgid "Name"
 msgstr "Igama"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Igama sele likhona. Khetha igama elitsha."
+
+msgid "Name ↑"
+msgstr "Igama ↑"
+
+msgid "Name…"
+msgstr "Igama lefayili…"
+
+msgid "Network"
+msgstr "Uthungelwano"
+
+msgid "Network active"
+msgstr "Umsebenzi womnatha osebenzayo"
+
+msgid "Network backup"
+msgstr "Ugcino bucala lothungelwano"
+
+msgid "Network operation failed"
+msgstr "Umsebenzi womnatha awuphumelelanga"
+
+msgid "Network profiles"
+msgstr "Iiprofayili zothungelwano"
+
+msgid "Network removed"
+msgstr "Umsebenzi womnatha osusiweyo"
+
+msgid "Network session ended."
+msgstr "Intlanganiso yomsebenzi womnatha iphelile."
+
+msgid "Network task"
+msgstr "Umsebenzi wothungelwano"
+
+msgid "Network · RX + TX"
+msgstr "Uthungelwano · RX + TX"
+
 msgid "New"
 msgstr "Entsha"
+
+msgid "New file path"
+msgstr "Umendo omtsha wefayile"
+
+msgid "New folder"
+msgstr "Isiqulathi seefayili esitsha"
+
+msgid "New unencrypted .img file"
+msgstr "Ifayili entsha engafihlwanga ye-.img"
+
+msgid "Next"
+msgstr "& Elandelayo"
+
+msgid "Next RAM terminal"
+msgstr "I-terminal ye-RAM elandelayo"
+
+msgid "Next boot target"
+msgstr "Isiphelo Esilandelayo Sokuqalisa"
+
+msgid "Next boot · "
+msgstr "Isiqalo Esilandelayo · "
+
+msgid "No Android data or shared boot state."
+msgstr "Akukho data ye-Android okanye iimeko ezidityanisiweyo ze-boot."
+
+msgid "No IPv4"
+msgstr "Akukho IPv4"
+
+msgid "No USB data link"
+msgstr "Akukho nxulumano lwedata ye-USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Akukho USB imbali ifumanekayo kolu khetho. Yenza ugcino bucala olupheleleyo kuqala."
+
+msgid "No adjacent space"
+msgstr "Akukho sithuba esithe tye"
+
+msgid "No battery"
+msgstr "Akukho bhetri"
+
+msgid "No differences in these home files."
+msgstr "Akukho tshintshiselwano ezifayileni zasekhaya."
+
+msgid "No disks"
+msgstr "Akukho diski"
+
+msgid "No eligible Fedora administrator."
+msgstr "Akukho mphathi we-Fedora ofanelekayo."
+
+msgid "No eligible administrator"
+msgstr "Akukho mphathi ofanelekayo"
+
+msgid "No eligible archives."
+msgstr "Akukho vimba ufanelekayo."
+
+msgid "No image"
+msgstr "Akukho mfanekiso"
+
+msgid "No items yet."
+msgstr "Akukho zinto zikhoyo."
+
+msgid "No matches"
+msgstr "Akukho thelekiso"
+
+msgid "No matching archives."
+msgstr "Akukho vimba ohambelanayo."
+
+msgid "No networks found. Scan again."
+msgstr "Akukho msebenzi womnatha ufunyenweyo. Khangela kwakhona."
+
+msgid "No partitions in this view."
+msgstr "Akukho zithuba ezikhethiweyo kule mboniselo."
+
+msgid "No password required"
+msgstr "Akukho gama lokugqitha lifunekayo"
+
+msgid "No records"
+msgstr "Akukho ncwadi eneenkcukacha"
+
+msgid "No records available."
+msgstr "Akukho ngxelo ifumanekayo."
+
+msgid "No records to export."
+msgstr "Akukho ncwadi eneenkcukacha yorhwebo ngaphandle."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Akukho impendulo evela kwikhompyutha. Khangela i USB data cable uze uzame kwakhona."
+
+msgid "No saved computers"
+msgstr "Akukho zikhomputha ezigciniweyo"
+
+msgid "No sideload files."
+msgstr "Akukho fayile ezilayishwe ngaphaya."
+
+msgid "No signature"
+msgstr "Akukho tyikityo"
+
+msgid "No split without extra partitions."
+msgstr "Akukho candelo ngaphandle kwee-partitions ezongezelelweyo."
+
+msgid "No trusted keyring"
+msgstr "Akukho msesane wesitshixo othembekileyo"
+
+msgid "No verified GPT."
+msgstr "Akukho GPT eqinisekisiweyo."
+
+msgid "No verified installation path."
+msgstr "Akukho vimba weefayili oqinisekisiweyo."
+
+msgid "No verified reset image available."
+msgstr "Akukho mfanekiso oqinisekisiweyo wokubuyisela ukhona."
+
+msgid "No visible error entries"
+msgstr "Akukho mngeniso wemposiso obonakalayo"
+
+msgid "Normal"
+msgstr "Eqhelekileyo"
+
+msgid "Not charging"
+msgstr "Ayilayisha"
+
+msgid "Not mounted"
+msgstr "Ayinyuswanga"
+
+msgid "November"
+msgstr "eyeNkanga"
+
+msgid "OK"
+msgstr "Okulungileyo"
+
+msgid "October"
+msgstr "eyeDwarha"
+
+msgid "Off"
+msgstr "Ikhubazekile"
+
+msgid "Offline"
+msgstr "Ayisebenzi kwi-intanethi"
+
+msgid "Offline check"
+msgstr "Khangela ngaphandle kwe-intanethi"
+
+msgid "On"
+msgstr "Yenziwe"
+
+msgid "On-screen keyboard"
+msgstr "I-keyboard ekwi-skrini"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Iinkcukacha ezifihlakeleyo kuphela ezibhalwa kwi-USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Kuphela iziqulathi zeefayili ezingasebenziyo zinokucinywa."
+
+msgid "Only local package information is shown."
+msgstr "Iinkcukacha zepakethi yangaphakathi kuphela eziboniswe."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Ikhowudi kuphela kunye nolwazi olufutshane luquka."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Uthembe kuphela i-PC yakho. Le ntlanganiso ingaphatha i-Wi-Fi, i-SSH, iifayili, ii-backup kunye nohlaziyo nge-ukerec. Isithuba sokusebenza se-Shell siyixeshana."
 
 msgid "Open"
 msgstr "Vula"
 
+msgid "Open MTP read-only"
+msgstr "Vula i-MTP ifundeka kuphela"
+
+msgid "Open USB from Home first."
+msgstr "Vula i-USB ukusuka eKhaya kuqala."
+
+msgid "Open folder"
+msgstr "Vula isiqulathi seefayili"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP Utyikityo luqinisekisiwe"
+
+msgid "Operation failed"
+msgstr "Umsebenzi awuphumelelanga"
+
+msgid "Operation failed."
+msgstr "Umsebenzi awuphumelelanga."
+
+msgid "Operation failed. Try again."
+msgstr "Umsebenzi awuphumelelanga. Zama kwakhona."
+
+msgid "Operation stopped. "
+msgstr "Umsebenzi wamiswa. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Umsebenzi awufumanekanga. Khangela izicelo zokuqala."
+
+msgid "Optional partitions"
+msgstr "Iipartitions ezikhethiweyo"
+
+msgid "Original extent"
+msgstr "Ubukhulu bokuqala"
+
+msgid "Original partition table."
+msgstr "I-partition table yesiqhelo."
+
+msgid "Original userdata capacity"
+msgstr "& Ifayile elandelayo userdata ubukhulu"
+
+msgid "Other"
+msgstr "Ezinye"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Enye i-swap okanye i-kernel engaxhaswanga"
+
+msgid "Out of memory"
+msgstr "Uvimba wolwazi awukho"
+
+msgid "Over voltage"
+msgstr "I-voltage engaphezulu"
+
+msgid "Overheat"
+msgstr "Ubushushu obuphezulu"
+
+msgid "Overview"
+msgstr "Imboniselo yabucala"
+
+msgid "Overwrite data"
+msgstr "Bhala ngaphezulu kwe data"
+
 msgid "Owner"
 msgstr "Umniniyo"
+
+msgid "Owner ID is preserved."
+msgstr "I-ID yomnini igcinwa."
 
 msgid "Ownership"
 msgstr "Ubunini"
 
+msgid "PNG saved to your home folder."
+msgstr "I-PNG igciniweyo kwisiqulathi seefayili sasekhaya."
+
+msgid "Package history"
+msgstr "Imbali Yeziqulathi Zeefayili"
+
+msgid "Package installation"
+msgstr "Ufakelo lwepakethi"
+
+msgid "Partition backup verified"
+msgstr "Uvimba weefayili wepartition uqinisekisiwe"
+
+msgid "Partition details"
+msgstr "Iinkcukacha Zokwahlula-hlula"
+
+msgid "Partition disk"
+msgstr "I-partition disk"
+
+msgid "Partition manager"
+msgstr "Umphathi we Partition"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Inkqubo yokwahlula-hlula · 1 MiB ulungelelaniso"
+
+msgid "Partition sizes"
+msgstr "Ubungakanani be partition"
+
+msgid "Partitioning"
+msgstr "Ukwahlula-hlula"
+
+msgid "Partitions"
+msgstr "Iipartitions"
+
+msgid "Passed"
+msgstr "Igqityiwe"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Igama eligqithisiweyo · 8–128 bytes"
+
 msgid "Password"
 msgstr "Igama lokugqitha"
+
+msgid "Password and key · 5 min"
+msgstr "Igama lokugqitha neqhosha · 5 min"
+
+msgid "Password required"
+msgstr "Igama eligqithisiweyo"
+
+msgid "Password · 5 min"
+msgstr "Igama lokugqitha · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Igama lokugqitha, isitshixo esingasebenziyo kunye nokwabelana"
 
 msgid "Paste"
 msgstr "Cola"
 
+msgid "Pause"
+msgstr "& Isixhobo Somcimi"
+
+msgid "Paused"
+msgstr "Iqhotyoshelweyo"
+
+msgid "Pending"
+msgstr "& Incwadi enenkcukacha Entsha..."
+
+msgid "Per action"
+msgstr "Intshukumo"
+
+msgid "Performance"
+msgstr "Imisebenzi"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Cima ngokusisigxina le nto? Oku akuyi kubuyiselwa emva."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Iimvume ziyapheliswa emva kwemizuzwana engama-20 ngaphandle koqhagamshelwano. Ungazama kwakhona."
+
 msgid "Permissions"
 msgstr "Iimvume"
+
+msgid "Personal data and extra apps are shared."
+msgstr "I-data yobuqu kunye ne-apps ezingaphezulu zinikezelwa."
+
+msgid "Physical keyboard"
+msgstr "Iqhosha le-Physical"
+
+msgid "Physical partitions"
+msgstr "Iipartitions ezibonakalayo"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Faka i-24 Dec Stable okanye ixhaswe yi-Xiaomi firmware ZIP kwi-USB drive root okanye uqhube i-adb sideload file.zip kwi-PC. Lo myalelo ufaka kuphela ifayili kwi-RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Faka utyikityo oluhambelanayo lwe-.zip.asc lomshicileli ecaleni kwe-ZIP."
+
+msgid "Plan new layout"
+msgstr "Yenza ubeko olutsha"
+
+msgid "Planned · information only"
+msgstr "Icwangciswe · Ulwazi kuphela"
+
+msgid "Please wait…"
+msgstr "Nceda linda…"
+
+msgid "Poor"
+msgstr "Ephantsi"
+
+msgid "Power button · Turn off display"
+msgstr "Iqhosha lombane · Cima iskrini"
+
+msgid "Power or layout changed"
+msgstr "Amandla okanye ubeko lutshintshiwe"
+
+msgid "Power source"
+msgstr "Umthombo wombane"
+
+msgid "Powered"
+msgstr "Enamandla"
+
+msgid "Preflight changed"
+msgstr "Uvavanyo oluphambili lutshintshiwe"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Ilungiselela iifayili kuphela. Akukho candelo libhalayo."
+
+msgid "Preparing encrypted backup"
+msgstr "Ilungiselela ugcino bucala olufihliweyo"
+
+msgid "Preparing installation"
+msgstr "Ilungiselela ufakelo"
+
+msgid "Preparing system files…"
+msgstr "Ilungiselela inkqubo yeefayili…"
+
+msgid "Preview"
+msgstr "Imboniselo yabucala"
+
+msgid "Preview unavailable."
+msgstr "Imboniselo yabucala ayifumanekanga."
+
+msgid "Previous"
+msgstr "& Edlulileyo"
+
+msgid "Previous boot"
+msgstr "Isiqalo Esidlulileyo"
+
+msgid "Privacy"
+msgstr "Ukhuseleko"
+
+msgid "Processes"
+msgstr "Iinkqubo"
+
+msgid "Processing"
+msgstr "Ukuqhubekeka"
+
+msgid "Processor"
+msgstr "Umqhubekekisi"
+
+msgid "Profile permissions"
+msgstr "Iimvume zeNkangeleko"
 
 msgid "Properties"
 msgstr "Izinto zobunini"
 
+msgid "Proposed layout"
+msgstr "Ubeko olucetyiswayo"
+
+msgid "Protected"
+msgstr "Ikhuselwe"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Icandelo elikhuselweyo · Ayikwazi ukuhlela"
+
+msgid "Protective MBR signature differs"
+msgstr "Utyikityo olukhuselekileyo lwe-MBR luhlukile"
+
+msgid "Queue"
+msgstr "Ufolo"
+
+msgid "RAM copy required"
+msgstr "Ikopi kwi RAM ifuneka"
+
+msgid "RAM only"
+msgstr "RAM kuphela"
+
+msgid "RPM database"
+msgstr "Isiseko sedata se-RPM"
+
+msgid "RPM integrity"
+msgstr "I-RPM integrity"
+
+msgid "Raw disk access"
+msgstr "Ufikelelo oluthe ngqo kwi diski"
+
+msgid "Raw partition"
+msgstr "Ukwahlula-hlula okugqityiweyo"
+
+msgid "Read"
+msgstr "Bomvu"
+
+msgid "Read USB drive"
+msgstr "Funda i-USB drive"
+
+msgid "Read only"
+msgstr "Funda kuphela"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Funda kuphela · Iifayile ezikhoyo zihlala zingatshintshwanga."
+
+msgid "Read only · GPT"
+msgstr "Funda kuphela · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Funda icandelo elipheleleyo uze ugcine umfanekiso ofihlakeleyo kwi-USB. Zonke ii-slots ze-boot zihlala zingatshintshwanga."
+
+msgid "Read-only MTP"
+msgstr "Funda- kuphela i-MTP"
+
+msgid "Read-only inspection"
+msgstr "Uvavanyo lwesifundo- kuphela"
+
+msgid "Read-only location or access denied."
+msgstr "Indawo efundekayo kuphela okanye unikezelo lulahliwe."
+
+msgid "Read-only snapshot"
+msgstr "Umfanekiso okhawulezayo wokufunda kuphela"
+
+msgid "Read-only snapshot created"
+msgstr "Umfanekiso okhawulezayo wokufunda kuphela wakhiwa"
+
+msgid "Readback mismatch"
+msgstr "Uqinisekiso emva kokubhala aluphumelelanga"
+
+msgid "Reading USB…"
+msgstr "Ufundo lwe USB…"
+
+msgid "Reboot system"
+msgstr "Yiqalise kwakhona inkqubo"
+
+msgid "Receive ZIP"
+msgstr "Fumana i-ZIP"
+
+msgid "Reclaimable"
+msgstr "Inkumbulo Efumanekayo"
+
+msgid "Recovery"
+msgstr "Ubuyiselo"
+
+msgid "Recovery key saved."
+msgstr "Isitshixo sokubuyiselwa sigcinwe."
+
+msgid "Recovery login only"
+msgstr "Igama elithile lokubuyisa kuphela"
+
+msgid "Recovery slots"
+msgstr "Iindawo zokubuyisa"
+
+msgid "Recovery wizard"
+msgstr "I-Wizard Yokubuyisela"
+
+msgid "Redact logs"
+msgstr "Hlela ii logs"
+
 msgid "Refresh"
 msgstr "Hlaziya"
+
+msgid "Refresh current sizes."
+msgstr "Hlaziya ubungakanani bangoku."
+
+msgid "Regular archive required"
+msgstr "Uvimba oqhelekileyo ofunekayo"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Yenza kwakhona ufakelo lwe-Fedora kwaye ugcine i-akhawunti kunye ne /home?"
+
+msgid "Reject"
+msgstr "Igama le projekti"
+
+msgid "Rejected · "
+msgstr "Irhoxisiwe · "
+
+msgid "Release"
+msgstr "Uguqulelo kolunye ulwimi"
+
+msgid "Release to unlock"
+msgstr "Lahla ukutshixa"
+
+msgid "Remove"
+msgstr "Cima"
+
+msgid "Removes extra Linux partitions."
+msgstr "Isusa iziqalelo ezingaphezulu ze Linux."
 
 msgid "Rename"
 msgstr "Yinike igama kwakhona"
@@ -137,53 +2426,1130 @@ msgstr "Yinike igama kwakhona"
 msgid "Repair"
 msgstr "Lungisa"
 
+msgid "Repair core packages"
+msgstr "Ukulungisa iipakeji ze-core"
+
+msgid "Repair system"
+msgstr "Inkqubo yokulungisa"
+
+msgid "Repair with DNF"
+msgstr "Ukulungisa nge-DNF"
+
+msgid "Repair…"
+msgstr "Ukulungisa…"
+
+msgid "Report"
+msgstr "Ingxelo"
+
+msgid "Requires a known host and key."
+msgstr "Ifuna umququzeleli owaziwayo nesitshixo."
+
+msgid "Requires signed installation media."
+msgstr "Ifuna ufakelo olutyikiweyo lwe media."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Ifuna uvimba weefayili we-GPT wokuqala osuka kule sixhobo."
+
+msgid "Rescue image size"
+msgstr "Ubungakanani bomfanekiso okhuselekileyo"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Gcina i-40 GiB ye-Fedora."
+
 msgid "Reset"
 msgstr "Cwangcisa kwakhona"
+
+msgid "Reset Fedora"
+msgstr "Buyisela i-Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Cwangcisa kwakhona i-IP ne-DNS ngokuzenzekelayo?"
+
+msgid "Reset Linux"
+msgstr "Cwangcisa kwakhona i Linux"
+
+msgid "Reset complete"
+msgstr "Cwangcisa kwakhona kugqibekile"
 
 msgid "Restart"
 msgstr "Qalisa kwakhona"
 
+msgid "Restart confirmation"
+msgstr "Qala kwakhona uqinisekiso"
+
+msgid "Restart now?"
+msgstr "Qala kwakhona ngoku?"
+
+msgid "Restore"
+msgstr "Buyisela ugcino bucala"
+
+msgid "Restore a file from this archive"
+msgstr "Buyisela ifayili esuka kulo vimba"
+
+msgid "Restore local kernel"
+msgstr "Buyisela i kernel yangaphakathi"
+
+msgid "Restore one file"
+msgstr "Buyisela ifayili enye"
+
+msgid "Restore stock"
+msgstr "Buyisela i-stock"
+
+msgid "Restore stock layout"
+msgstr "Buyisela ubeko lwe-stock"
+
+msgid "Restore the original swappiness."
+msgstr "Buyisela i-swappiness yokuqala."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Buyisela i-vmlinuz evela kwi-RPM-eqinisekisiweyo ehambelanayo ye-linux.img. Gcina okubhaliweyo. Iindawo zokuqalisa zihlala zingatshintshwanga."
+
+msgid "Restore your primary group"
+msgstr "Buyisela iqela lakho eliphambili"
+
+msgid "Restores the Android data partition."
+msgstr "Buyisela i-Android data partition."
+
 msgid "Resume"
 msgstr "Phindisela"
+
+msgid "Resume chain"
+msgstr "Qhubekeka"
 
 msgid "Retry"
 msgstr "Zama kwakhona"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Buyela ekhaya, uncamathisele i-ext4 okanye i-ExFAT drive kwaye uvule nge-Backup."
+
+msgid "Review"
+msgstr "Uvavanyo"
+
+msgid "Review and extract to a folder"
+msgstr "Khangela uze ukhuphe kwisiqulathi seefayili"
+
+msgid "Review errors and export a report"
+msgstr "Qwalasela iimpazamo kwaye urhwebe ngaphandle ingxelo"
+
+msgid "Review required"
+msgstr "Uvavanyo olufunekayo"
+
+msgid "Review…"
+msgstr "Uvavanyo…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Umngcipheko wokulahleka kwe data. Khangela injongo."
+
+msgid "Role and state"
+msgstr "Umsebenzi kunye nemeko"
+
+msgid "Role, speed and power"
+msgstr "Umsebenzi, isantya kunye ne-power"
+
+msgid "Root digest mismatch"
+msgstr "I-root filesystem checksum ayihambelani"
+
+msgid "Root only"
+msgstr "Ingcambu kuphela"
+
+msgid "Root unverified"
+msgstr "Ingcambu ayiqinisekiswanga"
+
+msgid "Rotation"
+msgstr "Ujikelezo"
+
+msgid "Running kernel"
+msgstr "I-kernel eqhubayo"
+
+msgid "Rust shell"
+msgstr "Iqokobhe le-Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Iqokobhe le-Rust okanye i-Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Linux tags"
+
+msgid "SHA finish"
+msgstr "Ayikwazanga ukuphelisa i-SHA"
+
+msgid "SHA init"
+msgstr "Ayikwazanga ukuqala i-SHA"
+
+msgid "SHA update"
+msgstr "Ayikwazanga ukugqiba i-SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "I-SHA-256 ivavanywe. Akukho fakelo."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "I-SHA-256 ithelekiswa · Ayityikityiwanga"
+
+msgid "SHA-256 mismatch"
+msgstr "I-SHA-256 ayihambelani"
+
+msgid "SHA-256 verified"
+msgstr "I-SHA-256 iqinisekisiwe"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "I-SHA-256 iqinisekisiwe · Khangela utyikityo"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "I-SHA-256 iqinisekisiwe. Akukho thuba lokubhala."
+
+msgid "SSH destination"
+msgstr "Indawo ekuyo i-SSH"
+
+msgid "SSH key only"
+msgstr "Isitshixo se-SSH kuphela"
+
+msgid "SSH over Wi-Fi"
+msgstr "I-SSH kwi-Wi-Fi"
+
+msgid "SSH with password"
+msgstr "I-SSH enegama lokugqitha"
+
+msgid "Safety checks"
+msgstr "Uvavanyo lokhuseleko"
+
+msgid "Safety timer expire"
+msgstr "Ixesha lokhuseleko liphelile"
+
+msgid "Sample text"
+msgstr "Umbhalo wesampuli"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Umbhalo womzekelo kuphela. Musa ukungenisa igama lokugqitha."
+
+msgid "Saturday"
+msgstr "uMgqibelo"
+
 msgid "Save"
 msgstr "Gcina"
+
+msgid "Save GPT"
+msgstr "Gcina i-GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Gcina i-GPT kwi-RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Gcina i-GPT kwi-USB uze ujonge"
+
+msgid "Save network   ·   Off"
+msgstr "Gcina uxhulumaniso · Ikhubazekile"
+
+msgid "Save network   ·   On"
+msgstr "Gcina uthungelwano   ·   I-On"
+
+msgid "Save permissions"
+msgstr "Gcina iimvume"
+
+msgid "Save · Off"
+msgstr "Gcina · I-Off"
+
+msgid "Save · On"
+msgstr "Gcina · I-On"
+
+msgid "Saved networks"
+msgstr "Uthungelwano olugciniweyo"
+
+msgid "Saved password"
+msgstr "I-password egciniweyo"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Igcinwe · Dibanisa kwakhona ukufaka"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Gcina ugcino bucala lwe-GPT kwi-USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Isikali, ukukhanya, umxholo nojikelezo"
+
+msgid "Scan"
+msgstr "I-Scan"
+
+msgid "Scanning"
+msgstr "Uvavanyo"
+
+msgid "Scanning…"
+msgstr "Uvavanyo…"
+
+msgid "Screen off"
+msgstr "Ikhusi litshixiwe"
+
+msgid "Screenshot"
+msgstr "Umfanekiso wekhusi"
+
+msgid "Search"
+msgstr "Phendla"
+
+msgid "Search folder"
+msgstr "Khangela isiqulathi seefayili"
+
+msgid "Second only"
+msgstr "Umzuzwana kuphela"
+
+msgid "Security and privacy"
+msgstr "Ukhuseleko nobumfihlo"
+
+msgid "Select"
+msgstr "Khetha"
+
+msgid "Select USB data partition"
+msgstr "Khetha i-USB data partition"
+
+msgid "Select a layout or stock restore first."
+msgstr "Khetha ubeko okanye ubuyiselo lwesiseko kuqala."
 
 msgid "Select all"
 msgstr "Khetha Konke"
 
+msgid "Select files"
+msgstr "Khetha iifayili"
+
+msgid "Select files and verify the copy"
+msgstr "Khetha iifayili kwaye uqinisekise ukukopa"
+
+msgid "Select second archive"
+msgstr "Khetha uvimba wesibini"
+
+msgid "Select the other slot to verify it."
+msgstr "Khetha enye indawo yokuphumla ukuqinisekisa."
+
+msgid "Select to preview"
+msgstr "Khetha ukubonisa phambi koshicilelo"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Iifayile ezikhethiweyo zizakukopela kwi USB kwaye ziqinisekiswe."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Thumela umfanekiso otyikityiweyo okanye ufake i-USB drive."
+
+msgid "Send the signature in ADB mode."
+msgstr "Thumela utyikityo kwindlela ye ADB."
+
+msgid "September"
+msgstr "eyoMsintsi"
+
+msgid "Serial shell"
+msgstr "Uthotho lweqokobhe"
+
+msgid "Serial shell active"
+msgstr "Uthotho lweqokobhe olusebenzayo"
+
+msgid "Server active"
+msgstr "Umncedisi usebenza"
+
+msgid "Services"
+msgstr "Iinkonzo"
+
+msgid "Session"
+msgstr "Intlanganiso"
+
+msgid "Session closed. Sign in again."
+msgstr "Intlanganiso ivaliwe. Ngena kwakhona."
+
+msgid "Session key installed."
+msgstr "Isitshixo seseshoni sifakwe."
+
+msgid "Session only"
+msgstr "Intlanganiso kuphela"
+
+msgid "Set SSH password"
+msgstr "Misela i-password ye-SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Misela i-password yokubuyisela. Iifayili nezitshixo ziyasuswa xa uthungelwano luvalwa."
+
+msgid "Set an SSH password"
+msgstr "Misela i-password ye-SSH"
+
+msgid "Set password and start SSH"
+msgstr "Misela i-password kwaye uqale i-SSH"
+
+msgid "Set size"
+msgstr "Cwangcisa ubungakanani"
+
+msgid "Set start"
+msgstr "Cwangcisa ukuqala"
+
 msgid "Settings"
 msgstr "Izicwangciso"
+
+msgid "Settings · Could not save"
+msgstr "Izicwangciso · Ayikwazanga ukugcina"
+
+msgid "Setup"
+msgstr "& Cwangcisa"
+
+msgid "Setup preparation"
+msgstr "Ukumisela inkqubo yokulungiselela"
+
+msgid "Share Linux volume"
+msgstr "Ubukhulu be-Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Ukwabelana nge /home ngaphezulu kwe-MTP"
+
+msgid "Shell"
+msgstr "Iqokobhe"
+
+msgid "Shell and files"
+msgstr "Iqokobhe neefayili"
+
+msgid "Short image"
+msgstr "Umfanekiso omfutshane kakhulu"
+
+msgid "Show"
+msgstr "Bonisa"
+
+msgid "Show partitions"
+msgstr "Bonisa iipateni"
+
+msgid "Shrinking disabled"
+msgstr "Uxinzelelo lukhubazekile"
+
+msgid "Sign in as an administrator"
+msgstr "Ngena njengoMlawuli"
+
+msgid "Sign in to the terminal"
+msgstr "Ngena kwi-terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Ngena nge-password yakho ye-Fedora okanye uthumele isitshixo sikawonke-wonke se-Ed25519 nge-ssh-key ngaphezulu kokulandelana."
+
+msgid "Signature check"
+msgstr "Khangela utyikityo"
+
+msgid "Signature present"
+msgstr "Utyikityo lukho"
+
+msgid "Signed receipts"
+msgstr "Izivumelwano ezityikityiweyo"
+
+msgid "Since install "
+msgstr "Ukusuka kufakelo "
 
 msgid "Size"
 msgstr "Ubungakanani"
 
+msgid "Size "
+msgstr "Ubungakanani "
+
+msgid "Size ↓"
+msgstr "Ubungakanani ↓"
+
+msgid "Slot"
+msgstr "Isithuba sokuqalisa"
+
+msgid "Slot "
+msgstr "Isithuba sokuqalisa "
+
+msgid "Slot change currently locked."
+msgstr "Utshintsho lomgca lutshixiwe ngoku."
+
+msgid "Slot unavailable"
+msgstr "Isithuba asifumanekanga"
+
+msgid "Snapshot"
+msgstr "Umfanekiso okhawulezayo"
+
+msgid "Snapshots"
+msgstr "Umfanekiso we-Snapshot"
+
 msgid "Sorting"
 msgstr "Ubeko kakuhle"
+
+msgid "Source"
+msgstr "Umthombo"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Umthombo okanye i-USB drive enyusiweyo ilahlekile."
+
+msgid "Space"
+msgstr "Isithuba"
+
+msgid "Space allocation"
+msgstr "Unikezelo lwesithuba"
+
+msgid "Space released   ·   "
+msgstr "Isithuba esivuliweyo   ·   "
+
+msgid "Space · "
+msgstr "Isithuba · "
+
+msgid "Speed / maximum"
+msgstr "Isantya / ubukhulu"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Ezinzileyo · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "I-Staged"
+
+msgid "Standalone Recovery"
+msgstr "Ubuyiselo oluzimeleyo"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Ubuyiselo oluzimeleyo · PID 1"
+
+msgid "Start"
+msgstr "Qala"
+
+msgid "Start "
+msgstr "Qala "
+
+msgid "Start ZRAM"
+msgstr "Qala i ZRAM"
+
+msgid "Start backup"
+msgstr "Qala ugcino bucala"
+
+msgid "Start repair"
+msgstr "Qala ukulungisa"
+
+msgid "Starting"
+msgstr "Iqala"
+
+msgid "Starting ADB…"
+msgstr "Iqala i-ADB…"
+
+msgid "Starting network services…"
+msgstr "Iqala iinkonzo zothungelwano…"
+
+msgid "Status"
+msgstr "& Iifayile:"
+
+msgid "Stock images required"
+msgstr "Imifanekiso ye-stock ifuneka"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "I-Stock userdata Ubungakanani befayile bukhangelwe. Lungelelanisa i-split."
+
+msgid "Stop"
+msgstr "& Cima intshukumo"
+
+msgid "Stop SSH"
+msgstr "Misa i-SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Misa i-ZRAM engenanto"
+
+msgid "Stop network"
+msgstr "Misa uthungelwano"
+
+msgid "Stop networking and serial first."
+msgstr "Misa uthungelwano nothotho kuqala."
+
+msgid "Stop networking before starting ADB."
+msgstr "Misa uthungelwano phambi kokuba uqale i-ADB."
+
+msgid "Stop networking first."
+msgstr "Misa uthungelwano kuqala."
+
+msgid "Stop serial first."
+msgstr "Misa uthotho kuqala."
+
+msgid "Stop sharing"
+msgstr "Misa unikezelo"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Misa unikezelo emva kodluliso. Qinisekisa kwi-Fedora / Xiaomi ZIP. Udluliso lubhala kuphela kwi-RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Misa isithuba sothungelwano kwiphepha le-Wi-Fi kuqala."
+
+msgid "Stopping"
+msgstr "Iyayeka"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Iyayeka kwimposiso. Iikopi ezigqityiweyo zigcinwa."
+
+msgid "Storage"
+msgstr "Isithuba sokugcina"
+
+msgid "Storage check"
+msgstr "Khangela uvimba"
+
+msgid "Storage or system change"
+msgstr "Utshintsho lwendawo yokugcina okanye lwenkqubo"
+
+msgid "Storage usage"
+msgstr "Ukusetyenziswa kwendawo yokugcina"
+
+msgid "Storage —"
+msgstr "Ukugcina —"
+
+msgid "Stylus"
+msgstr "I-Stylus"
+
+msgid "Summary"
+msgstr "Isishwankathelo"
+
+msgid "Summary exported"
+msgstr "Isishwankathelo sithunyelwe"
+
+msgid "Sunday"
+msgstr "iCawa"
+
+msgid "Super digest mismatch"
+msgstr "I-checksum engasebenziyo ye-super"
+
+msgid "Supported"
+msgstr "Ixhaswe"
+
+msgid "Suspended"
+msgstr "Iqhotyoshelweyo"
+
+msgid "Swap"
+msgstr "Uvimba wolwazi we-Swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Utshintshiselwano lusetyenziswa · lucinywa xa uqala kwakhona"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Utshintshiselwano · Ngokuncinane 1 GiB"
+
+msgid "Swappiness"
+msgstr "I-Swap tendency"
+
+msgid "Swipe up to unlock"
+msgstr "Tshixa phezulu ukutshixa"
+
+msgid "Sync failed"
+msgstr "Ukwenza ngaxeshanye akuphumelelanga"
 
 msgid "System and disk"
 msgstr "Inkqubo nediski"
 
+msgid "System archives"
+msgstr "Uvimba wenkqubo"
+
+msgid "System files can be changed or deleted."
+msgstr "Inkqubo yeefayili ingatshintshwa okanye icinywe."
+
 msgid "System health"
 msgstr "Imeko yenkqubo"
+
+msgid "System repair"
+msgstr "Ukulungisa inkqubo"
+
+msgid "System slot"
+msgstr "Isithuba senkqubo"
+
+msgid "System slots"
+msgstr "Ii-slots ze-boot yenkqubo"
+
+msgid "System summary"
+msgstr "Isishwankathelo sendlela yokusebenza"
+
+msgid "System terminal"
+msgstr "Isiphelo sendlela"
+
+msgid "Tap for SFTP and resume"
+msgstr "Nqakraza kwi SFTP uze uqhubeke"
+
+msgid "Tap to change a filter"
+msgstr "Cofa ukutshintsha icebo lokucoca ulwelo"
+
+msgid "Target"
+msgstr "Injongo"
+
+msgid "Target folder already exists."
+msgstr "Isiqulathi seefayili esicwangcisiweyo sele sikhona."
+
+msgid "Task"
+msgstr "Umsebenzi"
+
+msgid "Task session"
+msgstr "Intlanganiso Yomsebenzi"
+
+msgid "Temperature"
+msgstr "Ubushushu"
+
+msgid "Temporary RAM session"
+msgstr "Intlanganiso ye RAM yexeshana"
+
+msgid "Temporary files · RAM"
+msgstr "Iifayili zexeshana · RAM"
 
 msgid "Terminal"
 msgstr "Itheminali"
 
+msgid "Terminal limit"
+msgstr "Umda we-terminal"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Umfanekiso wesiqalo kunye nomendo wokubuyela umva awukwazanga kuqinisekiswa. Gcina isithuba esisebenzayo."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Indawo ekuyo ihlukile kumthombo. Gcina okuqala uzame enye i-drive."
+
+msgid "The original GPT cannot restore files."
+msgstr "I-GPT yokuqala ayikwazi ukubuyisela iifayili."
+
+msgid "Thermals"
+msgstr "I-Thermal"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ezi misebenzi ayikwazi kudityaniswa kwi-Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Lo vimba ushiya iifayili zasekhaya."
+
+msgid "This control requires an active desktop session."
+msgstr "Le nkqubo ifuna intlanganiso ye desktop esebenzayo."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Lo msebenzi ufuna umphathi we-Fedora ofakiweyo."
+
+msgid "Thursday"
+msgstr "ulweSine"
+
+msgid "Timeout"
+msgstr "Ixesha lokuphuma"
+
+msgid "Total"
+msgstr "I-total"
+
+msgid "Total DNF cache "
+msgstr "Uvimba weefayili ze-DNF "
+
+msgid "Touch to apply"
+msgstr "Cofa ukufaka"
+
+msgid "Trailing image bytes"
+msgstr "Ii-bytes ezingaphezulu emva komfanekiso"
+
+msgid "Transfer cancelled."
+msgstr "Uthutho lurhoxisiwe."
+
+msgid "Transfer complete"
+msgstr "Unikezelo lugqityiwe"
+
+msgid "Transfer error"
+msgstr "Imposiso yonikezelo"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Unikezelo kuphela · Ufakelo lufuna utyikityo"
+
+msgid "Transfer state unavailable."
+msgstr "Utshintshiselwano olunokwenzeka."
+
+msgid "Truncated ZIP member"
+msgstr "Ifayili engagqibekanga kwi-ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Ikhompyutha ethembekileyo · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Iikhompyutha ezithembekayo"
+
+msgid "Tuesday"
+msgstr "lwesiBini"
+
+msgid "Turbo charge"
+msgstr "I-Turbocharge"
+
+msgid "Turbo charging"
+msgstr "I-Turbo charging"
+
+msgid "Two Fedora copies"
+msgstr "Iikopi ezimbini ze-Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Bhala WRITE ukuqinisekiswa"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Ngenisa ukuqinisekisa · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS kunye nolawulo"
+
+msgid "UFS driver"
+msgstr "Impazamo yomqhubi we-UFS"
+
+msgid "UFS free"
+msgstr "UFS ekhululekileyo"
+
+msgid "UFS partitions"
+msgstr "Iipartitions ze-UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Ii-blocks ezilahlekileyo"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Ukhetho ngalunye lunekhonkco lokugcino bucala lwayo"
+
+msgid "USB + network"
+msgstr "USB + uthungelwano"
+
+msgid "USB Connection"
+msgstr "Uxhulumaniso lwe USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "I-USB Disk /  I-Linux Partition epheleleyo"
+
+msgid "USB and downloaded archives"
+msgstr "I-USB kunye novimba olayishwe ezantsi"
+
 msgid "USB and snapshots"
 msgstr "I-USB neekopi zemeko"
 
+msgid "USB backup"
+msgstr "Ugcino bucala lwe-USB"
+
+msgid "USB backups"
+msgstr "Uvimba weefayili ze-USB"
+
+msgid "USB chain verified"
+msgstr "Uluhlu lwe-USB luqinisekisiwe"
+
+msgid "USB change · Data loss risk"
+msgstr "Utshintsho lwe-USB · Umngcipheko wokulahleka kwedatha"
+
+msgid "USB configured"
+msgstr "USB imiselwe"
+
+msgid "USB connection"
+msgstr "Uxhulumaniso lwe USB"
+
+msgid "USB devices"
+msgstr "Amacebo e USB"
+
+msgid "USB drive"
+msgstr "I-USB drive"
+
+msgid "USB error"
+msgstr "Imposiso ye USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Isiqulathi seefayili se-USB /uke-linux/"
+
+msgid "USB free"
+msgstr "I-USB ekhululekileyo"
+
+msgid "USB image detected"
+msgstr "Umfanekiso we-USB ufunyenwe"
+
+msgid "USB input is detected automatically."
+msgstr "Ungeniso lwe USB lufunyenwe ngokuzenzekelayo."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "I-USB okanye i-ADB · I-ZIP yokuqala"
+
+msgid "USB partition written and verified"
+msgstr "I-USB partition ibhalwe kwaye iqinisekisiwe"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Inkqubo ye-USB ithintela i-MTP phambi kokuba ungene."
+
+msgid "USB policy blocks data before login."
+msgstr "Inkqubo ye-USB ithintela i-data phambi kokuba ungene."
+
+msgid "USB recovery media"
+msgstr "I-USB recovery media"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root uvimba weefayili · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Uqwalaselo lwe USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Unikezelo lwe-USB lulinde uqinisekiso lwesixhobo."
+
+msgid "USB tools"
+msgstr "Izixhobo ze-USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "I-USB ayifumanekanga. Ulwabiwo lukhubazekile."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "I-USB, i-Wi-Fi ne-SSH"
+
+msgid "Unallocated"
+msgstr "Ayinikezelwanga"
+
+msgid "Unavailable"
+msgstr "Ayifumanekanga"
+
+msgid "Undo"
+msgstr "& Yenza kwakhona"
+
+msgid "Undo only the last unused creation"
+msgstr "Yenza kwakhona kuphela uyilo lokugqibela olungasebenziyo"
+
+msgid "Undo…"
+msgstr "& Yenza kwakhona…"
+
+msgid "Unexpected UFS extent"
+msgstr "Uluhlu olungalindelekanga lwe-UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Ukuvala okungalindelekanga"
 
 msgid "Unknown"
 msgstr "Engaziwayo"
 
 msgid "Unlock"
 msgstr "Vula isitshixo"
+
+msgid "Unlock encrypted storage"
+msgstr "Vula uvimba ofihlakeleyo"
+
+msgid "Unlock rotation"
+msgstr "Vula ujikelezo"
+
+msgid "Unlock storage"
+msgstr "Vula uvimba"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Vula idiski ekhowudiweyo kuqala."
+
+msgid "Unmount"
+msgstr "Ubukhulu be-%s"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Sukunyusa i-Fedora uze uqhube uvavanyo lwe-e2fsck olufundeka kuphela."
+
+msgid "Unsafe device or power state"
+msgstr "Isixhobo esingakhuselekanga okanye isimo se-power"
+
+msgid "Unspecified failure"
+msgstr "Ayiphumelelanga"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Ayixhaswanga okanye i corrupted Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Ayixhaswanga okanye ilahlekile i-fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Ayixhaswanga"
+
+msgid "Unsupported sparse chunk"
+msgstr "Umfanekiso ongenankxaso we-sparse block"
+
+msgid "Until reboot"
+msgstr "Default color scheme"
+
+msgid "Unverified partition geometry"
+msgstr "Ayiqinisekiswanga i-geometry yokwahlula-hlula"
+
+msgid "Update"
+msgstr "Uhlaziyo"
+
+msgid "Update Fedora"
+msgstr "Hlaziya i-Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Uhlaziyo okanye ukulungisa nge-DNF"
+
+msgid "Updating"
+msgstr "Ukuhlaziya"
+
+msgid "Uptime"
+msgstr "Ixesha elisebenzayo"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Sebenzisa iqhosha elibhalisiweyo le-SSH ukuya kuthi ga kwimizuzu engama-15. Ukutshixa okanye ukuyeka uthungelwano kuphelisa ufikelelo."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Sebenzisa kuphela i-USB elahlwayo. Inkqubo yefayili ayitshintshwanga."
+
+msgid "Use key only"
+msgstr "Sebenzisa iqhosha kuphela"
+
+msgid "Use the built-in touchscreen."
+msgstr "Sebenzisa isikrini esiqhagamshelanayo."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Sebenzisa isikrini esiqaqambileyo uze ufake i-password yakho."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Sebenzisa i-Wi-Fi ethembekileyo kuphela. Umsebenzisi we-Fedora okhethiweyo angangena ngegama eligqithisiweyo okanye ngesitshixo esibhalisiweyo kwimizuzu emihlanu. Qinisekisa umnwe womququzeleli kwi-PC."
+
+msgid "User session"
+msgstr "Intlanganiso yomsebenzisi"
+
+msgid "Verified"
+msgstr "Iqinisekisiwe"
+
+msgid "Verify"
+msgstr "Qinisekisa"
+
+msgid "Verify ZIP"
+msgstr "Qinisekisa iZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Qinisekisa kwaye uthumele umsonto kwindawo efanelekileyo efanayo"
+
+msgid "Verify and stage"
+msgstr "Qinisekisa kwaye ubeke kwinqanaba"
+
+msgid "Verify chain"
+msgstr "Qinisekisa ikhonkco"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Qinisekisa imifanekiso emihlanu ye-Fedora yofako. Uqinisekiso lwe-Xiaomi firmware alubhaleli iziqalelo."
+
+msgid "Verify host key · reget / reput"
+msgstr "Qinisekisa iqhosha lomququzeleli · reget / reput"
+
+msgid "Verify image"
+msgstr "Qinisekisa umfanekiso"
+
+msgid "Verify installer…"
+msgstr "Qinisekisa isifaki…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Qinisekisa ifayili yobulali ye vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Qinisekisa esi sitshixo somququzeleli kwi PC yakho."
+
+msgid "Verifying"
+msgstr "Uqinisekiso"
+
+msgid "Verifying SHA-256…"
+msgstr "Ukuqinisekisa i-SHA-256…"
+
+msgid "View contents"
+msgstr "Bonisa okuqulethwe"
+
+msgid "View log"
+msgstr "Imboniselo ye log"
+
+msgid "View logs"
+msgstr "Bonisa ilog"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ISILUMKISO - UKUFUMANA INDISKI EFUMANEYO"
+
+msgid "WPA2 password"
+msgstr "I-password ye-WPA2"
+
+msgid "Waiting for PC"
+msgstr "Ilinde i PC"
+
+msgid "Waiting for a computer"
+msgstr "Ilinde ikhomputha"
+
+msgid "Waiting for host"
+msgstr "Ilinde umququzeleli"
+
+msgid "Waiting for the computer"
+msgstr "Ilinde ikhomputha"
+
+msgid "Warm"
+msgstr "Eshushu"
+
+msgid "Warning"
+msgstr "Isilumkiso"
+
+msgid "Watchdog"
+msgstr "I-Watchdog"
+
+msgid "Watchdog timer expire"
+msgstr "I-watchdog timer iphelelwe lixesha"
+
+msgid "Wear warning"
+msgstr "Isilumkiso sokugqoka"
+
+msgid "Wednesday"
+msgstr "lwesiThathu"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Isixhobo se-Wi-Fi asifumanekanga."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Isixhobo se-Wi-Fi esingalawulwanga."
+
+msgid "Wi-Fi interface missing."
+msgstr "Umdibaniso wemida we-Wi-Fi awukho."
+
+msgid "Wi-Fi password"
+msgstr "I-password ye-Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Ngaphandle kwe-Fedora, i-Wi-Fi ne-SSH zisebenza kwi-RAM."
+
+msgid "Working"
+msgstr "Umsebenzi"
+
+msgid "Working…"
+msgstr "Umsebenzi…"
+
+msgid "Writable clone"
+msgstr "I-clone ebhalekayo"
+
+msgid "Writable clone created"
+msgstr "I-clone ebhalekayo yenziwe"
+
+msgid "Write"
+msgstr "Bhala"
+
+msgid "Write and verify"
+msgstr "Bhala kwaye uqinisekise"
+
+msgid "Write failed"
+msgstr "Ukubhala akuphumelelanga"
+
+msgid "Write image"
+msgstr "Bhala umfanekiso"
+
+msgid "Write not verified. Check disk. "
+msgstr "Ukubhala akuqinisekiswanga. Khangela idiski. "
+
+msgid "Write to partition…"
+msgstr "Bhala kwi partition…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Bhala ungaqinisekiswanga. Gcina ugcino lwakho lwe USB."
+
+msgid "Writeback"
+msgstr "Bhala kwi diski"
+
+msgid "Write…"
+msgstr "Bhala…"
+
+msgid "Writing image"
+msgstr "Ukubhala umfanekiso"
+
+msgid "Wrong UFS LUN"
+msgstr "Iyunithi ye-logic ye-UFS engasebenziyo"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Ungalahla i-data okanye uthintele i-Linux ekuqaleni."
+
+msgid "Your Fedora password is required."
+msgstr "I-password yakho ye-Fedora ifuneka."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Isiqulathi seefayili sasekhaya sinikezelwa nge-MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Isiqulathi seefayili sasekhaya · Imiyalelo yokufunda- kuphela"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "I-ZIP ne-.sha256 azihambelani. Fumana ikopi entsha."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM iimfuno 1.5 GiB efumanekayo."
+
+msgid "ext4 error"
+msgstr "Impazamo ye-ext4"
+
+msgid "raw"
+msgstr "i-raw"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "ukubuyisela · RAM kuphela · 5 imizuzu"
+
+msgid "root · Writable"
+msgstr "i-root · Ebhalekayo"
 
 msgid "‹  Back"
 msgstr "‹  Umva"

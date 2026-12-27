@@ -502,11 +502,28 @@ struct Panel {
         auto run = i18n::mask(text);
         if (!run) return false;
         int w = run->width, h = run->height;
-        uLongf bytes = (w*h+3)/4;
-        vector<unsigned char> alpha(bytes);
-        if (run->offset + run->size > sizeof(i18n::bitmap) ||
-            uncompress(alpha.data(), &bytes, i18n::bitmap+run->offset, run->size) != Z_OK ||
-            bytes != alpha.size()) return false;
+        if (run->offset > i18n::atlasOffset || run->size > i18n::atlasOffset-run->offset ||
+            run->size%4 || w<1 || w>8192 || h<1 || h>128) return false;
+        vector<unsigned char> alpha(w*h);
+        int left = 0;
+        for (unsigned i=0; i<run->size; i+=4) {
+            auto entry = i18n::bitmap + run->offset + i;
+            unsigned index = entry[0] + 256u*entry[1];
+            if (index >= std::size(i18n::glyphs)) return false;
+            const auto &glyph = i18n::glyphs[index];
+            left += int8_t(entry[2]);
+            int top = entry[3];
+            if (left<0 || left+glyph.width>w || top+glyph.height>h ||
+                glyph.offset+(glyph.width*glyph.height+3u)/4 > sizeof(i18n::bitmap)-i18n::atlasOffset)
+                return false;
+            auto bits = i18n::bitmap + i18n::atlasOffset + glyph.offset;
+            for (int v=0,n=0;v<glyph.height;++v)
+                for (int u=0;u<glyph.width;++u,++n) {
+                    auto &a = alpha[(top+v)*w+left+u];
+                    unsigned b = (bits[n/4] >> (2*(n%4))) & 3;
+                    a += (b*(3-a)+1)/3;
+                }
+        }
         const int width = min({space, max(1,w*size/16), max(1,w*size/h)});
         const int height = max(1,h*width/w);
         x += (space-width)*align/2;
@@ -516,7 +533,7 @@ struct Panel {
             for (int col=0; col<width; ++col) {
                 if (x+col<0 || x+col>=logicalW) continue;
                 int i = (row*h/height)*w + col*w/width;
-                unsigned a = (alpha[i/4] >> (2*(i%4))) & 3;
+                unsigned a = alpha[i];
                 auto &pixel = pixels[(y+row)*logicalW+x+col];
                 auto blend = [&](int shift) {
                     return ((((ink >> shift) & 255)*a + ((pixel >> shift) & 255)*(3-a))/3)<<shift;

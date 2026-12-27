@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.11.0
+# Uke Linux Recovery 3.12.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -440,7 +440,7 @@ Lock rotation to freeze the current angle.
 ### Language and encrypted storage
 
 Recovery reads the installed system locale when available. The [catalogs](po/README.md)
-cover 99 locale choices with English fallback. The keyboard layout is independent.
+cover all Grafit screens in 99 locales. The keyboard layout is independent.
 
 The independent development initramfs can request a LUKS2 passphrase for
 an identified Linux partition and inspect the unlocked ext4 root read-only.
@@ -546,6 +546,14 @@ the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
 
+
+### Recovery 3.12.0
+
+All 99 languages now cover the full screen catalog, including lock-screen
+dates, installation warnings, diagnostic summaries and error help. The
+renderer shares glyphs between labels and keeps shaped words intact when
+wrapping help text. Commands, file names and raw log output keep their
+original spelling.
 
 ### Recovery 3.11.0
 

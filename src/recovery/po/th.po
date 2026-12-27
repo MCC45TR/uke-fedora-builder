@@ -2,26 +2,308 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: th\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   สำรองข้อมูลเต็ม"
+
+msgid "   Incremental"
+msgstr "   สำรองข้อมูลแบบเพิ่ม"
+
+msgid "   Path too long"
+msgstr "   พาธยาวไป"
+
+msgid "   ·   Connected"
+msgstr "   ·   เชื่อมต่อแล้ว"
+
+msgid "   ·   First "
+msgstr "   ·   ครั้งแรก "
+
+msgid "   ·   Saved"
+msgstr "   ·   บันทึกแล้ว"
+
+msgid " GB free"
+msgstr " พื้นที่ว่าง"
+
+msgid " day"
+msgstr " วัน"
+
+msgid " days"
+msgstr " วัน"
+
+msgid " entries   ·   "
+msgstr " รายการ   ·   "
+
+msgid " free"
+msgstr " ว่าง"
+
+msgid " items"
+msgstr " รายการ"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " เครือข่าย · เลือกจุดเชื่อมต่อ"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " ที่เลือกไว้"
+
+msgid " · Active"
+msgstr " · กำลังทำงาน"
+
+msgid " · External disk"
+msgstr " · ดิสก์ภายนอกName"
+
+msgid " · Fast"
+msgstr " · เร็ว"
+
+msgid " · High"
+msgstr " · สูง"
+
+msgid " · Lowest battery"
+msgstr " · แบตเตอรี่ต่ำสุด"
+
+msgid " · No battery data"
+msgstr " · ไม่มีข้อมูลแบตเตอรี่"
+
+msgid " · Standard"
+msgstr " · มาตรฐาน"
+
+msgid " · Trickle"
+msgstr " · การชาร์จแบตเตอรี่ช้า"
+
 msgid "+ Folder"
 msgstr "+ โฟลเดอร์"
 
 msgid "+ New folder"
 msgstr "+ โฟลเดอร์ใหม่"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". ลบเพียงแพกเกจ RPM ที่ดาวน์โหลดแล้วเท่านั้น โปรแกรมที่ติดตั้งไว้และแฟ้มส่วนตัวจะยังคงอยู่"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · อย่างน้อย 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "พื้นที่สำรองอย่างน้อย 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB การจัดเรียง · super อยู่กับ Android."
+
+msgid "18 checks · Review the report first"
+msgstr "ตรวจสอบ 18 ครั้ง · ดูรายงานก่อน"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · ด้านหลังทำให้เชลล์ทำงานได้"
+
+msgid "32 days"
+msgstr "32 วัน"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_ภาษาเยอรมัน Btrfs root ต้องการการสนับสนุนซับวอลล์เปเปอร์และภาพถ่าย."
+
+msgid "A modified super requires matching stock images."
+msgstr "แก้ไขแล้ว super ต้องการภาพที่ตรงกับรูปภาพในสต็อก."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "พบปูมบันทึกเคอร์เนลก่อนหน้านี้ โปรดส่งออกไปยัง pstore ก่อนที่จะเริ่มใหม่"
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "จะสร้างซับโวลูมแยกต่างหากขึ้นมา ระบบที่ทำงานอยู่และตัวเลือกบูตจะยังคงไม่เปลี่ยนแปลง"
+
+msgid "A single eligible USB drive is required."
+msgstr "ต้องการ USB Drive ตัวเดียวที่สามารถใช้งานได้"
+
+msgid "A trusted system keyring is required."
+msgstr "ต้องการใช้คีย์เรนจ์ของระบบที่เชื่อถือได้"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB อนุญาตให้มีการถ่ายโอนแฟ้มและตรวจสอบ โปรดตรวจสอบกุญแจของคอมพิวเตอร์ใหม่โดยแยกต่างหาก การตัดการเชื่อมต่อจะทำให้วาระการทำงานสิ้นสุด"
+
+msgid "ADB keys"
+msgstr "กุญแจ ADB"
+
 msgid "About"
 msgstr "เกี่ยวกับ"
+
+msgid "Accent"
+msgstr "สำเนียง"
 
 msgid "Actions"
 msgstr "การกระทำ"
 
+msgid "Active slot "
+msgstr "ช่องที่ใช้งานอยู่ "
+
+msgid "Active slot  "
+msgstr "ช่องที่ใช้งานอยู่  "
+
+msgid "Active · Manage"
+msgstr "กำลังทำงาน · จัดการ"
+
 msgid "Add"
 msgstr "เพิ่ม"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "เพิ่มกุญแจของคุณก่อน ทุกการเชื่อมต่อ SSH จะถูกปิด และการล็อกอินด้วยรหัสผ่านจะถูกหยุด การใช้งาน SSH ยังคงปิดอยู่ หากไม่มีกุจิอยู่"
+
+msgid "Adjust capacity"
+msgstr "ปรับความจุ"
+
+msgid "Administrator authentication"
+msgstr "การตรวจสอบสิทธิ์ผู้ดูแลระบบ"
+
+msgid "Administrator session"
+msgstr "วาระการทำงานของผู้จัดการ"
 
 msgid "Advanced"
 msgstr "ขั้นสูง"
 
+msgid "Advanced profile required"
+msgstr "ต้องการโพรไฟล์ระดับสูง"
+
+msgid "Advanced roles"
+msgstr "บทบาทระดับสูง"
+
+msgid "After · Android + Fedora"
+msgstr "หลังจาก · Android + Fedora"
+
+msgid "Alignment"
+msgstr "การจัดเรียง"
+
 msgid "All"
 msgstr "ทั้งหมด"
+
+msgid "All partitions"
+msgstr "ปริ้นต์ทั้งหมด"
+
+msgid "Allocate space to both systems."
+msgstr "แบ่งพื้นที่ให้ทั้งสองระบบ"
+
+msgid "Allow ADB access?"
+msgstr "อนุญาตให้เข้าถึง ADB หรือไม่?"
+
+msgid "Allow once"
+msgstr "อนุญาตครั้งเดียว"
+
+msgid "Allow serial shell?"
+msgstr "อนุญาตให้ใช้เซลล์แบบต่อเนื่องหรือไม่?"
+
+msgid "Allow this computer?"
+msgstr "อนุญาตคอมพิวเตอร์นี้หรือไม่?"
+
+msgid "Always allow"
+msgstr "อนุญาตเสมอ"
+
+msgid "Ambient light sensor unavailable."
+msgstr "เซ็นเซอร์แสงรอบตัวไม่ทำงาน"
+
+msgid "An administrator password is required."
+msgstr "ต้องการรหัสผ่านของผู้ดูแลระบบ"
+
+msgid "Analyze"
+msgstr "วิเคราะห์"
+
+msgid "Android and OTA"
+msgstr "Android และ OTA"
+
+msgid "Android layout"
+msgstr "การจัดวาง Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · ระดับต่ำสุด 64 GiB"
+
+msgid "Anonymous"
+msgstr "ไม่ระบุชื่อ"
+
+msgid "Any"
+msgstr "อะไรก็ได้"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ทุกคนที่สามารถเข้าถึงไดรฟ์ได้ จะสามารถอ่านแฟ้มใหม่นี้ได้ ไม่มีการเขียนไปยังพาร์ติชัน"
+
+msgid "Applied until reboot"
+msgstr "ใช้จนกว่าจะเริ่มใหม่"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "ปรับใช้การแก้ไข e2fsck แบบอัตโนมัติ ทำการสำรองข้อมูลก่อน ทำต่อไปหรือไม่?"
+
+msgid "Approval pending"
+msgstr "กำลังรอการอนุมัติ"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ยอมรับเครื่องคอมพิวเตอร์ใหม่บนหน้าจอ ADB"
+
+msgid "April"
+msgstr "เมษายน"
+
+msgid "Archive"
+msgstr "แฟ้มสำรองข้อมูล"
+
+msgid "Archive already exists."
+msgstr "มีแฟ้มจัดเก็บอยู่แล้ว"
+
+msgid "Archive and vault"
+msgstr "แฟ้มสำรองข้อมูลและถังเก็บข้อมูล"
+
+msgid "Archive operation"
+msgstr "ปฏิบัติการจัดเก็บข้อมูล"
+
+msgid "Archive operation failed. Retry."
+msgstr "การทำแฟ้มสำรองข้อมูลล้มเหลว โปรดลองใหม่อีกครั้ง"
+
+msgid "Archives"
+msgstr "แฟ้มสำรองข้อมูล"
+
+msgid "Assume full ZIP"
+msgstr "คิดว่า ZIP เต็ม"
+
+msgid "At least 12 characters"
+msgstr "อย่างน้อย 12 อักขระ"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "อย่างน้อย 12 ตัวอักษร · เชื่อมต่อ Wi-Fi เท่านั้น"
+
+msgid "At least 40 GiB"
+msgstr "อย่างน้อย 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "อย่างน้อย 50 GiB · ช่องว่างเท่านั้น"
+
+msgid "At least 64 GiB"
+msgstr "อย่างน้อย 64 GiB"
+
+msgid "August"
+msgstr "สิงหาคม"
+
+msgid "Authenticate at startup"
+msgstr "ตรวจสอบสิทธิ์เมื่อเริ่มทำงาน"
+
+msgid "Authenticate for repair"
+msgstr "ตรวจสอบสิทธิ์เพื่อแก้ไข"
+
+msgid "Authentication"
+msgstr "การตรวจสอบสิทธิ์"
+
+msgid "Authentication failed"
+msgstr "การตรวจสอบสิทธิ์ล้มเหลว"
+
+msgid "Auto"
+msgstr "อัตโนมัติ"
+
+msgid "Auto-rotate"
+msgstr "หมุนอัตโนมัติ"
+
+msgid "Automatic brightness"
+msgstr "ปรับความสว่างอัตโนมัติ"
+
+msgid "Automatic diagnosis"
+msgstr "การวินิจฉัยอัตโนมัติ"
 
 msgid "Available"
 msgstr "คงเหลืออยู่"
@@ -29,14 +311,71 @@ msgstr "คงเหลืออยู่"
 msgid "Back"
 msgstr "ย้อนกลับ"
 
+msgid "Back to partitions"
+msgstr "กลับไปยังพาร์ตชัน"
+
+msgid "Back to split"
+msgstr "กลับไปที่แยก"
+
+msgid "Back up over SSH"
+msgstr "สำรองข้อมูลผ่านทาง SSH"
+
 msgid "Backup"
 msgstr "สำรองข้อมูล"
+
+msgid "Backup acknowledgment"
+msgstr "การยืนยันการสำรองข้อมูล"
+
+msgid "Backup mismatch"
+msgstr "การสำรองข้อมูลไม่ตรงกัน"
+
+msgid "Backup passphrase"
+msgstr "รหัสผ่านสำรอง"
+
+msgid "Backup tools"
+msgstr "เครื่องมือสำรองข้อมูล"
+
+msgid "Backup verified · Review install"
+msgstr "ตรวจสอบการสำรองข้อมูลแล้ว · ตรวจดูการติดตั้ง"
+
+msgid "Backups"
+msgstr "สำรองข้อมูล"
+
+msgid "Bad"
+msgstr "ไม่ดี"
+
+msgid "Bad image digest"
+msgstr "ค่า checksum ของภาพไม่ถูกต้อง"
+
+msgid "Bad sparse header"
+msgstr "ส่วนหัวของรูปภาพไม่ถูกต้อง"
 
 msgid "Battery"
 msgstr "แบตเตอรี"
 
+msgid "Battery and temperature"
+msgstr "แบตเตอรี่และอุณหภูมิ"
+
+msgid "Battery health"
+msgstr "สถานะแบตเตอรี่"
+
+msgid "Battery temperature"
+msgstr "อุณหภูมิแบตเตอรี่"
+
 msgid "Battery, thermals and storage"
 msgstr "แบตเตอรี่ อุณหภูมิ และพื้นที่จัดเก็บ"
+
+msgid "Before and after"
+msgstr "ก่อนและหลัง"
+
+msgid "Before · "
+msgstr "ก่อน · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB ว่างเท่านั้น ไม่สามารถทำซ้ำได้ อย่าถอดปลั๊ก"
+
+msgid "Blocked"
+msgstr "ถูกบล็อก"
 
 msgid "Boot"
 msgstr "บูต"
@@ -44,20 +383,350 @@ msgstr "บูต"
 msgid "Boot and error logs"
 msgstr "บันทึกการบูตและข้อผิดพลาด"
 
+msgid "Boot and slots"
+msgstr "บูทและช่อง"
+
+msgid "Boot chain"
+msgstr "บูทเชิงโซ่"
+
+msgid "Boot events"
+msgstr "เหตุการณ์บูต"
+
+msgid "Boot logs"
+msgstr "ปูมบันทึกบูต"
+
+msgid "Boot rescue"
+msgstr "ช่วยชีวิตเรือ"
+
+msgid "Boot rescue?"
+msgstr "เรือช่วยชีวิต?"
+
+msgid "Boot slot A?"
+msgstr "รูบูท A?"
+
+msgid "Boot slot B?"
+msgstr "รูบูทบี?"
+
+msgid "Boot slots"
+msgstr "ช่องบูต"
+
+msgid "Boot state · 4 MiB required"
+msgstr "สถานะบูต · 4 MiB จำเป็น"
+
+msgid "Boot system A"
+msgstr "บูตระบบ A"
+
+msgid "Boot system B"
+msgstr "บูตระบบ B"
+
+msgid "Boot timeout"
+msgstr "หมดเวลาเริ่มการทำงาน"
+
+msgid "Brightness"
+msgstr "ความสว่าง"
+
+msgid "Brightness control unavailable."
+msgstr "ไม่สามารถควบคุมความสว่างได้"
+
+msgid "Browse archives"
+msgstr "ดูแฟ้มจัดเก็บข้อมูล"
+
+msgid "Browse files"
+msgstr "ดูแฟ้ม"
+
+msgid "Browse members"
+msgstr "แสดงรายชื่อสมาชิก"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · เลือกที่จะคลาวด์"
+
+msgid "Btrfs snapshots"
+msgstr "ภาพถ่าย Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "ตำแหน่งปลายทางยุ่งหรือซ้ำกัน"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · อ่านได้เท่านั้น"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   สามารถเขียนได้"
+
+msgid "CHROOT options"
+msgstr "ตัวเลือกของ CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · ผู้ดูแลระบบ · เขียนได้"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF การฟื้นฟู"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · ปรับปรุงระบบ"
+
+msgid "CPU auto"
+msgstr "CPU อัตโนมัติ"
+
+msgid "CPU saver"
+msgstr "โปรแกรมประหยัดพลังงาน CPU"
+
+msgid "Cache"
+msgstr "แคช"
+
+msgid "Calibration required"
+msgstr "ต้องการการปรับแต่ง"
+
 msgid "Cancel"
 msgstr "ยกเลิก"
+
+msgid "Cannot find or mount Fedora."
+msgstr "ไม่สามารถหาหรือเมานท์ Fedora ได้"
+
+msgid "Cannot inspect files."
+msgstr "ไม่สามารถตรวจสอบแฟ้มได้"
+
+msgid "Cannot open file session."
+msgstr "ไม่สามารถเปิดวาระงานแฟ้มได้"
+
+msgid "Cannot open provisioning input"
+msgstr "ไม่สามารถเปิดข้อมูลนำเข้าการจัดสรรได้"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "ไม่สามารถอ่านแฟ้มจัดเก็บได้ มีการปฏิเสธการเชื่อมโยง, แฟ้มพิเศษ และพาธที่ไม่ปลอดภัย จำนวนจำกัดของรายการ 10,000 รายการ และขนาด 8 GiB"
+
+msgid "Cannot read keys"
+msgstr "ไม่สามารถอ่านกุญแจได้"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ไม่สามารถใช้แฟ้มจัดเก็บนี้ได้ โปรดตรวจสอบลายเซ็นของผู้ผลิต"
 
 msgid "Capacity"
 msgstr "ความจุ"
 
+msgid "Capacity unknown"
+msgstr "ไม่ทราบขนาด"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "การจับภาพล้มเหลว ตรวจสอบการล็อกอิน แบตเตอรี่ และการเชื่อมต่อ USB"
+
+msgid "Change GPT"
+msgstr "เปลี่ยน GPT"
+
+msgid "Changed"
+msgstr "เปลี่ยนแปลง"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "การเปลี่ยนแปลงจะถูกบันทึกลงในดิสก์ คำสั่งที่ผิดอาจจะทำให้ Fedora ไม่สามารถเริ่มการทำงานได้ พิมพ์คำสัญญาณ exit เพื่อออกจากระบบ"
+
+msgid "Charging"
+msgstr "กำลังชาร์จแบตเตอรี่"
+
+msgid "Check"
+msgstr "ตรวจสอบ"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "ตรวจสอบเครื่องมือและสิทธิ์ในการใช้งานของ Fedora"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "ตรวจสอบ USB, ขนาด ZIP และ RAM ที่ว่าง"
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "ตรวจสอบ Wi-Fi และกุญแจ SSH"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "ตรวจสอบ Wi-Fi, จุดหมาย SSH, known_hosts และ id_ed25519"
+
+msgid "Check and repair ext4"
+msgstr "ตรวจสอบและซ่อมแซม ext4"
+
+msgid "Check available memory and session."
+msgstr "ตรวจสอบหน่วยความจำและวาระงานที่เหลืออยู่"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "ตรวจสอบสภาพแบตเตอรี่, ชาร์ต (อย่างน้อย 40%), Fedora ช่องว่าง (8 GiB) และขอบเขตของแฟ้มสำรองข้อมูล. ออกไป 2 GiB ฟรีที่จุดหมายปลายทาง."
+
+msgid "Check battery, packages and storage."
+msgstr "ตรวจสอบแบตเตอรี่ แพ็คเกจ และพื้นที่เก็บข้อมูล"
+
+msgid "Check charge and free space."
+msgstr "ตรวจสอบการชาร์จและพื้นที่ว่าง"
+
+msgid "Check failed. GPT unchanged."
+msgstr "การตรวจสอบล้มเหลว GPT ยังคงไม่เปลี่ยนแปลง"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "การตรวจสอบล้มเหลว ตรวจสอบระดับเสียงและแบตเตอรี่"
+
+msgid "Check kernel"
+msgstr "ตรวจสอบเคอร์เนล"
+
+msgid "Check password length"
+msgstr "ตรวจสอบความยาวรหัสผ่าน"
+
+msgid "Check space and battery."
+msgstr "ตรวจสอบพื้นที่และแบตเตอรี่"
+
+msgid "Check system"
+msgstr "ตรวจสอบระบบ"
+
+msgid "Check system health"
+msgstr "ตรวจสอบสภาพของระบบ"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "ตรวจสอบโซ่ USB, รหัสผ่าน, ช่องว่าง และชื่อของเป้าหมาย แฟ้มที่มีอยู่จะไม่ถูกเขียนทับ"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "ตรวจสอบสายส่งข้อมูลและพอร์ต USB บนคอมพิวเตอร์ ลองเชื่อมต่ออีกครั้ง"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ตรวจสอบไดรฟ์ USB ext4 และรหัสผ่าน รองรับเพียงแป้นพิมพ์ที่ใช้ไม่ได้เท่านั้น ที่สามารถอ่านได้ แฟ้มที่มีอยู่จะถูกเก็บไว้"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "ตรวจสอบการสำรองข้อมูลเต็ม และลิงก์ทั้งหมดที่อยู่บนจุดหมายเดียวกัน หากจำเป็น ให้เริ่มการสำเร็จการสำรวจใหม่"
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "ตรวจสอบฐานข้อมูลแพกเกจ, ปรับปรุง Fedora หรือติดตั้งแพกเก็ตหลักใหม่ ปรับใหม่เพื่อดูปูมบันทึก DNF ใหม่ล่าสุด"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "ตรวจสอบปูมบันทึกบูตก่อนหน้านี้ว่ามีเวลาหมดอายุหรือไม่ ถอดอุปกรณ์ USB และลองใหม่อีกครั้ง"
+
+msgid "Check your input."
+msgstr "ตรวจสอบการเข้าถึงของคุณ"
+
+msgid "Check, upgrade or repair"
+msgstr "ตรวจสอบ, ปรับปรุงหรือซ่อมแซม"
+
+msgid "Checking SSH…"
+msgstr "กำลังตรวจสอบ SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "กำลังตรวจสอบรายละเอียด ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "กำลังตรวจสอบลายเซ็นและเนื้อหา…"
+
+msgid "Checking system…"
+msgstr "กำลังตรวจสอบระบบ…"
+
+msgid "Choose a home file to restore"
+msgstr "เลือกแฟ้มส่วนตัวที่จะปรับปรุง"
+
+msgid "Choose a new name in an existing folder."
+msgstr "เลือกชื่อใหม่ในโฟลเดอร์ที่มีอยู่"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "เลือกพาร์ติชัน   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "การติดตั้งแบบสะอาด จะลบข้อมูลผู้ใช้ทั้งหมด เขียน super, userdata และ active dtbo และบูต ตรวจสอบการสำรองข้อมูลของคุณ และพาธการฟื้นฟูภายนอก"
+
+msgid "Clean packages"
+msgstr "ลบแพกเกจ"
+
+msgid "Cleanup"
+msgstr "ทำความสะอาด"
+
+msgid "Cleanup plan"
+msgstr "แผนการทำความสะอาด"
+
+msgid "Clear"
+msgstr "ขาว"
+
 msgid "Clear history"
 msgstr "ล้างประวัติ"
+
+msgid "Clear package cache"
+msgstr "ล้างแคชของแพกเกจ"
+
+msgid "Clear sideload files"
+msgstr "ลบแฟ้มที่โหลดไปด้านข้าง"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "ไม่สามารถใช้นาฬิกาได้ ปรับเวลาให้เข้ากับ Fedora ได้"
 
 msgid "Close"
 msgstr "ปิด"
 
+msgid "Close connections first"
+msgstr "ปิดการเชื่อมต่อก่อน"
+
+msgid "Close terminal"
+msgstr "ปิดเทอร์มินัล"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "ปิดการถ่ายโอนและใช้วาระการทำงานของผู้ดูแลระบบภายในระบบ"
+
+msgid "Close transfers first."
+msgstr "ปิดการโอนก่อน"
+
+msgid "Cold"
+msgstr "เย็น"
+
 msgid "Columns"
 msgstr "คอลัมน์"
+
+msgid "Compare"
+msgstr "เปรียบเทียบ"
+
+msgid "Compare home files in two archives"
+msgstr "เปรียบเทียบแฟ้มที่อยู่หลักในแฟลชสองแฟลบ"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "เปรียบเทียบกุญแจ ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "เปรียบเทียบลายนิ้วมือของคอมพิวเตอร์"
+
+msgid "Completed"
+msgstr "เสร็จสิ้น"
+
+msgid "Confirm"
+msgstr "ยืนยัน"
+
+msgid "Confirm action"
+msgstr "ยืนยันการกระทำ"
+
+msgid "Confirm on device"
+msgstr "ยืนยันบนอุปกรณ์"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "ยืนยันบนจอสัมผัส"
+
+msgid "Confirm operation"
+msgstr "ยืนยันปฏิบัติการ"
+
+msgid "Confirmation mismatch"
+msgstr "การยืนยันไม่ตรงกัน"
+
+msgid "Confirmed"
+msgstr "ยืนยันแล้ว"
+
+msgid "Connect"
+msgstr "เชื่อมต่อ"
+
+msgid "Connect a USB data cable"
+msgstr "เชื่อมต่อสายข้อมูล USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "เชื่อมต่อสายข้อมูล USB เพื่อใช้ MTP"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "เชื่อมต่อสายข้อมูล USB กับคอมพิวเตอร์"
+
+msgid "Connect from PC"
+msgstr "เชื่อมต่อจากคอมพิวเตอร์"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "เชื่อมต่อหนึ่ง ext4 USB ไดรฟ์ที่มีพื้นที่ว่าง. เปลี่ยนแปลงแค่ตารางพาร์ติชันเท่านั้น. แฟ้มจะไม่ถูกย้าย และไม่มีระบบปฏิบัติการถูกติดตั้ง. ข้อมูลอาจหายไป."
+
+msgid "Connect to Wi-Fi first."
+msgstr "เชื่อมต่อกับ Wi-Fi ก่อน"
+
+msgid "Connect with password"
+msgstr "เชื่อมต่อด้วยรหัสผ่าน"
+
+msgid "Connected"
+msgstr "เชื่อมต่อแล้ว"
 
 msgid "Connecting"
 msgstr "กำลังเชื่อมต่อ"
@@ -65,23 +734,68 @@ msgstr "กำลังเชื่อมต่อ"
 msgid "Connecting…"
 msgstr "กำลังเชื่อมต่อ…"
 
+msgid "Connection details"
+msgstr "รายละเอียดการเชื่อมต่อ"
+
+msgid "Connection failed"
+msgstr "การเชื่อมต่อล้มเหลว"
+
+msgid "Connection failed. Check the password."
+msgstr "การเชื่อมต่อล้มเหลว ตรวจสอบรหัสผ่าน"
+
 msgid "Connections"
 msgstr "การเชื่อมต่อ"
 
 msgid "Continue"
 msgstr "ทำต่อไป"
 
+msgid "Continue to Fedora"
+msgstr "ทำต่อไปยัง Fedora"
+
+msgid "Cool"
+msgstr "เยี่ยม"
+
+msgid "Copied and verified"
+msgstr "คัดลอกและตรวจสอบ"
+
 msgid "Copy"
 msgstr "คัดลอก"
+
+msgid "Copy and verify"
+msgstr "คัดลอกและตรวจสอบ"
+
+msgid "Copy files to USB"
+msgstr "คัดลอกแฟ้มไปยัง USB"
+
+msgid "Copy first when moving across disks."
+msgstr "คัดลอกก่อนเมื่อย้ายระหว่างดิสก์"
 
 msgid "Copy here"
 msgstr "คัดลอกที่นี่"
 
+msgid "Copy queue"
+msgstr "คัดลอกคิว"
+
+msgid "Copy to"
+msgstr "คัดลอกไปยัง"
+
 msgid "Copying"
 msgstr "ทำสำเนา"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "ไม่สามารถใช้โหมด CPU กับคลัสเตอร์ทั้งหมดได้"
+
+msgid "Could not save. Remove a key."
+msgstr "ไม่สามารถบันทึกได้ กำลังลบกุญแจ"
+
 msgid "Create"
 msgstr "สร้าง"
+
+msgid "Create ZIP"
+msgstr "สร้าง ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "สร้างภาพถ่ายหรือสำเนาที่สามารถเขียนได้"
 
 msgid "Create folder"
 msgstr "สร้างโฟลเดอร์"
@@ -89,11 +803,116 @@ msgstr "สร้างโฟลเดอร์"
 msgid "Create…"
 msgstr "สร้าง…"
 
+msgid "Critical"
+msgstr "สำคัญ"
+
+msgid "Current administrator session"
+msgstr "วาระการทำงานของผู้จัดการปัจจุบัน"
+
+msgid "Current boot"
+msgstr "บูตปัจจุบัน"
+
+msgid "Current layout"
+msgstr "จัดวางปัจจุบัน"
+
+msgid "Current layout and new plan"
+msgstr "จัดวางปัจจุบันและแผนใหม่"
+
+msgid "Custom names and order"
+msgstr "ชื่อและลำดับที่กำหนดเอง"
+
 msgid "Cut"
 msgstr "ตัด"
 
+msgid "DEFLATE init"
+msgstr "ไม่สามารถเริ่ม DEFLATE ได้"
+
+msgid "DNF cache"
+msgstr "แคช DNF"
+
+msgid "DNF check"
+msgstr "ตรวจสอบ DNF"
+
+msgid "DNF completed."
+msgstr "DNF เสร็จสมบูรณ์"
+
+msgid "DNF job running…"
+msgstr "งาน DNF กำลังทำงานอยู่…"
+
+msgid "DNF packages"
+msgstr "แพกเกจ DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ติดตั้ง bash, coreutils, RPM และ dnf5 ใหม่ เก็บพลังงานไว้จนกว่างานจะเสร็จสมบูรณ์"
+
+msgid "DNF reported an error."
+msgstr "DNF รายงานข้อผิดพลาด"
+
+msgid "DNF update"
+msgstr "ปรับปรุง DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ปรับปรุงพื้นที่ผู้ใช้ของ Fedora เครนเนล, การฟื้นฟูและแพกเกจบูตจะถูกยกเว้น โปรดเปิดไฟจนกว่างานจะเสร็จสมบูรณ์"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "Data allocation"
+msgstr "การจัดสรรข้อมูล"
+
+msgid "Data loss consent"
+msgstr "ความยินยอมในการสูญเสียข้อมูล"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ข้อมูลอาจจะสูญหายไป พิมพ์ให้ถูกต้องเพื่อยืนยัน"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "อาจจะสูญเสียข้อมูลบนพาร์ติชันที่เลือกไว้ได้ ตรวจสอบการสำรองข้อมูลและหมายเลขของพาร์ทิชันของคุณ การเขียนไม่สามารถยกเลิกได้"
+
+msgid "Data partitions"
+msgstr "ปริ้นต์ข้อมูลName"
+
+msgid "Data · "
+msgstr "ค่า · "
+
+msgid "Date ↓"
+msgstr "วันที่ ↓"
+
+msgid "Dead"
+msgstr "ตาย"
+
+msgid "December"
+msgstr "ธันวาคม"
+
+msgid "Decrypt"
+msgstr "ถอดรหัส"
+
+msgid "Decrypt file"
+msgstr "ถอดรหัสแฟ้ม"
+
 msgid "Delete"
 msgstr "ลบ"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "ลบบัญชีผู้ใช้ ข้อมูลส่วนตัว และแอปพลิเคชันที่เพิ่มเข้าไปหรือไม่?"
+
+msgid "Delete files"
+msgstr "ลบแฟ้ม"
+
+msgid "Delete staged files?"
+msgstr "ลบแฟ้มที่จัดเก็บไว้หรือไม่?"
+
+msgid "Delete…"
+msgstr "ลบ…"
+
+msgid "Deny"
+msgstr "ปฏิเสธ"
+
+msgid "Dependencies"
+msgstr "การขึ้นอยู่กับแพกเกจ"
+
+msgid "Dependencies and core files"
+msgstr "แฟ้มที่ขึ้นอยู่กับและแฟ้มหลัก"
 
 msgid "Desktop"
 msgstr "พื้นที่ทำงาน"
@@ -101,17 +920,80 @@ msgstr "พื้นที่ทำงาน"
 msgid "Details"
 msgstr "รายละเอียด"
 
+msgid "Detected"
+msgstr "ตรวจพบ"
+
 msgid "Device"
 msgstr "อุปกรณ์"
+
+msgid "Device mode"
+msgstr "โหมดอุปกรณ์"
+
+msgid "Device status"
+msgstr "สถานะของอุปกรณ์"
+
+msgid "Device, versions and installation"
+msgstr "อุปกรณ์, รุ่นและการติดตั้ง"
 
 msgid "Devices"
 msgstr "อุปกรณ์"
 
+msgid "Diagnose"
+msgstr "การวินิจฉัย"
+
 msgid "Diagnostics"
 msgstr "การวินิจฉัย"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "การวินิจฉัยและความสมบูรณ์ของ RPM"
+
 msgid "Disabled"
 msgstr "ปิดการใช้งาน"
+
+msgid "Discard RAM copy"
+msgstr "ทิ้งสำเนาใน RAM"
+
+msgid "Discharging"
+msgstr "กำลังชาร์จไฟ"
+
+msgid "Disconnect"
+msgstr "ยกเลิกการเชื่อมต่อ"
+
+msgid "Disconnected"
+msgstr "ไม่เชื่อมต่อ"
+
+msgid "Disk"
+msgstr "แผ่น"
+
+msgid "Disk & network"
+msgstr "เครือข่ายดิสก์"
+
+msgid "Disk check"
+msgstr "ตรวจสอบดิสก์"
+
+msgid "Disk passphrase"
+msgstr "วลีรหัสผ่านของดิสก์"
+
+msgid "Disk report"
+msgstr "รายงานดิสก์"
+
+msgid "Disk response unavailable"
+msgstr "ไม่มีการตอบสนองจากดิสก์"
+
+msgid "Disk usage"
+msgstr "การใช้งานดิสก์"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "แผ่นดิสก์ · UFS + USB / เครือข่าย · ไม่รวมลูปแบ็ค"
+
+msgid "Display"
+msgstr "แสดงผล"
+
+msgid "Display and CPU"
+msgstr "จอแสดงผลและ CPU"
+
+msgid "Display and appearance"
+msgstr "การแสดงผลและรูปลักษณ์Name"
 
 msgid "Display, security and input"
 msgstr "หน้าจอ ความปลอดภัย และการป้อนข้อมูล"
@@ -119,29 +1001,311 @@ msgstr "หน้าจอ ความปลอดภัย และการ�
 msgid "Done"
 msgstr "เสร็จสิ้น"
 
+msgid "Download"
+msgstr "ดาวน์โหลด"
+
+msgid "Download system archive"
+msgstr "ดาวน์โหลดแฟ้มจัดเก็บข้อมูลของระบบ"
+
+msgid "Downloading"
+msgstr "กำลังดาวน์โหลด"
+
+msgid "Downloading system…"
+msgstr "กำลังดาวน์โหลดระบบ…"
+
+msgid "Downloads and ADB sideload"
+msgstr "การดาวน์โหลดและ ADB sideload"
+
+msgid "Dual"
+msgstr "สองระบบ"
+
+msgid "Duplicate files"
+msgstr "ทำซ้ำแฟ้ม"
+
+msgid "Each account has its own trusted computers."
+msgstr "ทุกบัญชีมีคอมพิวเตอร์ที่เชื่อถือได้ของตัวเอง"
+
+msgid "Each system copy matches its boot slot."
+msgstr "ทุกระบบที่ทำสำเนา ตรงกับช่องบูตของมัน"
+
 msgid "Edit"
 msgstr "แก้ไข"
+
+msgid "Empty folder"
+msgstr "โฟลเดอร์ว่าง"
+
+msgid "Enable 5 min"
+msgstr "เปิดใช้งาน 5 min"
+
+msgid "Enabled"
+msgstr "เปิดใช้งาน"
+
+msgid "Encrypt"
+msgstr "เข้ารหัส"
+
+msgid "Encrypt and back up"
+msgstr "เข้ารหัสและสำรองข้อมูล"
+
+msgid "Encrypt file"
+msgstr "เข้ารหัสแฟ้ม"
+
+msgid "Encrypted USB backup"
+msgstr "สำรองข้อมูล USB ที่เข้ารหัสไว้"
+
+msgid "Encrypted partition backups"
+msgstr "การสำรองข้อมูลส่วนที่เข้ารหัสไว้"
+
+msgid "Encrypted remote backup"
+msgstr "การสำรองข้อมูลทางไกลที่เข้ารหัสไว้"
 
 msgid "Encryption"
 msgstr "การเข้ารหัส"
 
+msgid "Enter"
+msgstr "เข้าไป"
+
+msgid "Enter the backup passphrase."
+msgstr "ป้อนรหัสผ่านสำรอง"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "เติมชื่อต้นฉบับ userdata ความจุของแฟ้ม."
+
+msgid "Erase"
+msgstr "ลบ"
+
+msgid "Erase all data and install"
+msgstr "ลบข้อมูลทั้งหมดและติดตั้ง"
+
+msgid "Erase and install"
+msgstr "ลบและติดตั้ง"
+
+msgid "Error "
+msgstr "ข้อผิดพลาด "
+
+msgid "Error help"
+msgstr "ช่วยเหลือข้อผิดพลาด"
+
+msgid "Errors"
+msgstr "ข้อผิดพลาด"
+
+msgid "Errors corrected."
+msgstr "แก้ไขข้อผิดพลาดแล้ว"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "ตรวจพบข้อผิดพลาด โปรดสำรองข้อมูลก่อนที่จะพยายามซ่อมแซมอัตโนมัติ"
+
+msgid "Estimate"
+msgstr "ประมาณการ"
+
+msgid "Estimate includes excluded files."
+msgstr "การคาดการณ์รวมถึงแฟ้มที่ถูกยกเว้น"
+
+msgid "Estimate unavailable"
+msgstr "ไม่มีการคาดการณ์"
+
+msgid "Estimated full in · "
+msgstr "ประมาณว่าเต็มไปแล้ว · "
+
+msgid "Estimated wear · A"
+msgstr "ค่าเฉลี่ยการใช้งาน · A"
+
+msgid "Estimated wear · B"
+msgstr "ประเมินความเสียหาย · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "ยกเว้นบูต ฟาร์มแวร์ กุญแจที่รู้จัก และแคช"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "ยกเว้นส่วนเสริม · 0 – 100%"
+
+msgid "Execute"
+msgstr "เรียกใช้"
+
+msgid "Existing dual boot"
+msgstr "ระบบบูตแบบคู่ที่ใช้อยู่"
+
+msgid "Existing files are preserved."
+msgstr "แฟ้มที่มีอยู่จะถูกเก็บไว้"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ไม่สามารถนับพาร์ติชันที่มีอยู่ได้สองครั้ง"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "คาดว่าจะเป็น Uke Fedora manifest.json, SHA256SUMS, boot.img และ linux.img หรือ userdata.img"
+
 msgid "Expired"
 msgstr "หมดอายุ"
+
+msgid "Export"
+msgstr "ส่งออก"
+
+msgid "Export as a file on USB"
+msgstr "ส่งออกเป็นแฟ้มไปยัง USB"
+
+msgid "Export image"
+msgstr "ส่งออกภาพ"
+
+msgid "Export to USB"
+msgstr "ส่งออกไปยัง USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "ส่งออกรูปภาพที่ยังไม่ได้เข้ารหัสไปยัง USB"
+
+msgid "External volume"
+msgstr "Volume ภายนอก"
 
 msgid "Extract"
 msgstr "แตกไฟล์"
 
+msgid "Extract to folder"
+msgstr "ดึงข้อมูลออกไปยังโฟลเดอร์"
+
+msgid "Extraction folder"
+msgstr "โฟลเดอร์ที่กำลังดึงข้อมูลออก"
+
+msgid "Extras"
+msgstr "ส่วนเสริม"
+
+msgid "Failed service start"
+msgstr "ล้มเหลวในการเริ่มบริการ"
+
+msgid "Failed services"
+msgstr "บริการล้มเหลว"
+
+msgid "Failed. Check your entries."
+msgstr "ล้มเหลว ตรวจสอบรายการของคุณ"
+
+msgid "Fastboot pair prepared"
+msgstr "เตรียมคู่ Fastboot"
+
+msgid "February"
+msgstr "กุมภาพันธ์"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / CHROOT เขียนได้"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "แฟ้ม Fedora และที่อยู่ของบัญชีผู้ใช้นี้ ยกเว้นบูต, ฟาร์มแวร์, กุญแจที่รู้จัก และแคช แฟ่มุมมองส่วนตัวอาจมีข้อมูลที่มีความสำคัญ"
+
+msgid "Fedora in "
+msgstr "Fedora ใน "
+
+msgid "Fedora only"
+msgstr "Fedora เท่านั้น"
+
+msgid "Fedora packages"
+msgstr "แพกเกจของ Fedora"
+
+msgid "Fedora repair center"
+msgstr "ศูนย์ซ่อมแซม Fedora"
+
+msgid "Fedora root"
+msgstr "ไดเรกทอรีรากของ Fedora"
+
+msgid "Fedora root verified"
+msgstr "ตรวจสอบว่าเป็น root ของ Fedora"
+
+msgid "Fedora share"
+msgstr "การแบ่งปัน Fedora"
+
+msgid "Fedora share (%)"
+msgstr "ส่วนแบ่งของ Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora ใช้พื้นที่ทั้งหมดที่เหลือหลังจากเพิ่มส่วนเสริม"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · อย่างน้อย 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · อ่านและเขียน"
+
 msgid "Fedora, disk and terminal"
 msgstr "Fedora ดิสก์ และเทอร์มินัล"
+
+msgid "Fetching GitHub releases…"
+msgstr "กำลังดึงข้อมูลจาก GitHub…"
+
+msgid "Fetching releases…"
+msgstr "กำลังดึงข้อมูลการปล่อย…"
+
+msgid "File changed. Select it again."
+msgstr "แฟ้มถูกเปลี่ยนแปลง เลือกมันอีกครั้ง"
+
+msgid "File copy"
+msgstr "คัดลอกแฟ้ม"
+
+msgid "File could not be saved"
+msgstr "ไม่สามารถบันทึกแฟ้มได้"
+
+msgid "File details"
+msgstr "รายละเอียดแฟ้ม"
+
+msgid "File integrity"
+msgstr "ความสมบูรณ์ของแฟ้ม"
+
+msgid "File name"
+msgstr "ชื่อแฟ้ม"
+
+msgid "File operation in progress."
+msgstr "กำลังทำการปฏิบัติการแฟ้ม"
+
+msgid "File restored"
+msgstr "แฟ้มถูกเรียกคืนแล้ว"
+
+msgid "File service stopped. Networking is still active."
+msgstr "บริการแฟ้มถูกหยุด การเชื่อมต่อเครือข่ายยังทำงานอยู่"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "การแบ่งปันแฟ้มและเทอร์มินัล ต้องการรหัสผ่านของผู้ดูแลระบบ"
 
 msgid "File system"
 msgstr "ระบบแฟ้ม"
 
+msgid "File systems"
+msgstr "ระบบแฟ้ม"
+
+msgid "File transfer · Back to SSH"
+msgstr "การถ่ายโอนแฟ้ม · กลับไปยัง SSH"
+
 msgid "Files"
 msgstr "ไฟล์"
 
+msgid "Files and shell"
+msgstr "แฟ้มและเซลล์"
+
+msgid "Files extracted"
+msgstr "ดึงข้อมูลแฟ้มออก"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "แฟ้มจะถูกจัดเก็บในแฟ้มใหม่ Uke-… โฟลเดอร์ในบ้านของคุณ. แฟ้มที่มีอยู่จะถูกเก็บไว้."
+
 msgid "Filesystem"
 msgstr "ระบบแฟ้ม"
+
+msgid "Filesystem check"
+msgstr "ตรวจสอบระบบแฟ้ม"
+
+msgid "Filesystem clean."
+msgstr "ระบบไฟล์สะอาด"
+
+msgid "Filters"
+msgstr "ตัวกรอง"
+
+msgid "First install"
+msgstr "ติดตั้งครั้งแรก"
+
+msgid "First only"
+msgstr "ครั้งแรกเท่านั้น"
+
+msgid "Flashlight"
+msgstr "ไฟฉายName"
+
+msgid "Flashlight unavailable."
+msgstr "กระแสไฟฟ้าไม่ใช้"
+
+msgid "Flashlight · 60 s"
+msgstr "ไฟฉายName · 60 s"
 
 msgid "Folder"
 msgstr "โฟลเดอร์"
@@ -149,20 +1313,137 @@ msgstr "โฟลเดอร์"
 msgid "Folders and permissions"
 msgstr "โฟลเดอร์และสิทธิ์"
 
+msgid "For USB, enter Backup from Home."
+msgstr "สำหรับ USB โปรดเลือก Backup from Home"
+
+msgid "Forget"
+msgstr "ลืมมันซะ"
+
+msgid "Forget saved network?"
+msgstr "ลืมเครือข่ายที่บันทึกไว้?"
+
+msgid "Forget this computer"
+msgstr "ลืมคอมพิวเตอร์นี้ซะ"
+
+msgid "Format status unavailable"
+msgstr "ไม่มีสถานะของรูปแบบ"
+
+msgid "Format unverified"
+msgstr "รูปแบบไม่ถูกตรวจสอบ"
+
+msgid "Formatting ext4"
+msgstr "กำลังฟอร์แมต ext4"
+
+msgid "Free space and cache"
+msgstr "พื้นที่ว่างและแคช"
+
+msgid "Friday"
+msgstr "ศุกร์"
+
+msgid "Full"
+msgstr "ชาร์จเต็มแล้ว"
+
+msgid "Full + reserve"
+msgstr "เต็ม + สำรอง"
+
+msgid "Full backup"
+msgstr "สำรองข้อมูลเต็ม"
+
+msgid "Full file backup"
+msgstr "สำรองข้อมูลแฟ้มเต็ม"
+
+msgid "Full or incremental"
+msgstr "เต็มหรือเพิ่ม"
+
+msgid "Full stall"
+msgstr "หน่วยความจำเต็ม"
+
+msgid "GPT and rollback"
+msgstr "GPT และย้อนกลับ"
+
+msgid "GPT change · Data loss risk"
+msgstr "การเปลี่ยนแปลง GPT · ความเสี่ยงในการสูญเสียข้อมูล"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "การเปลี่ยนแปลง GPT อาจจะลบข้อมูลได้ ระบบแฟ้มจะไม่ถูกย้าย"
+
+msgid "GPT digest failed"
+msgstr "การสรุปข้อมูล GPT ล้มเหลว"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT จะไม่สามารถคืนค่าแฟ้มได้ จำเป็นต้องมีการแบ็คอัพส่วนตัว"
+
+msgid "GPT header checksum differs"
+msgstr "Checksum ของหัวข้อ GPT ต่างกัน"
+
+msgid "GPT map and USB edits"
+msgstr "การแก้ไขแผนที่ GPT และ USB"
+
+msgid "GPT name"
+msgstr "ชื่อ GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "การอ่านแหล่งข้อมูล GPT ยังไม่เสร็จสมบูรณ์"
+
+msgid "GPT tools"
+msgstr "เครื่องมือ GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "ตรวจสอบ GPT เสร็จสิ้นแล้ว ติดตั้งอิมเมจระบบก่อนเริ่มทำงาน"
+
+msgid "Gateway"
+msgstr "ทางเข้า"
+
+msgid "Generations"
+msgstr "รุ่น"
+
+msgid "GitHub access or verification failed."
+msgstr "การเข้าถึงหรือการตรวจสอบจาก GitHub ล้มเหลว"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP และ USB ภายในเครื่อง"
+
 msgid "Go back"
 msgstr "ย้อนกลับ"
+
+msgid "Go to path · home / usb"
+msgstr "ไปยังพาธ · home / USB"
 
 msgid "Good"
 msgstr "ดี"
 
+msgid "Graphics"
+msgstr "กราฟิก"
+
+msgid "Grid"
+msgstr "รูปร่าง"
+
 msgid "Group"
 msgstr "กลุ่ม"
+
+msgid "Grow…"
+msgstr "โตขึ้น…"
 
 msgid "Help"
 msgstr "ช่วยเหลือ"
 
+msgid "Hidden"
+msgstr "ซ่อน"
+
+msgid "Hidden SSID"
+msgstr "SSID ที่ซ่อนไว้"
+
+msgid "Hidden Wi-Fi"
+msgstr "เครือข่าย Wi-Fi ที่ซ่อน"
+
 msgid "Hide"
 msgstr "ซ่อน"
+
+msgid "Hide hidden files"
+msgstr "ซ่อนแฟ้มที่ซ่อนอยู่"
+
+msgid "Hide keyboard"
+msgstr "ซ่อนแป้นพิมพ์"
 
 msgid "History"
 msgstr "ประวัติ"
@@ -170,80 +1451,734 @@ msgstr "ประวัติ"
 msgid "Home"
 msgstr "หน้าหลัก"
 
+msgid "Home files"
+msgstr "แฟ้มส่วนตัว"
+
+msgid "Home files differing between the selected archives"
+msgstr "แฟ้มที่อยู่บ้านแตกต่างกันระหว่างแฟ้มจัดเก็บที่เลือกไว้"
+
 msgid "Home folder"
 msgstr "โฟลเดอร์หลักของผู้ใช้"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "โฟลเดอร์ส่วนตัว · แฟ้มเดียว · สูงสุด 1 GiB"
+
+msgid "Hot"
+msgstr "ร้อน"
+
+msgid "I understand. Continue"
+msgstr "ฉันเข้าใจ ต่อไป"
+
+msgid "I verified my backup and recovery path"
+msgstr "ฉันตรวจสอบพาธการสำรองข้อมูลและฟื้นฟูแล้ว"
+
+msgid "I/O error"
+msgstr "ข้อผิดพลาด I/ O"
+
+msgid "Identifiers hidden."
+msgstr "ตัวตนถูกซ่อน"
 
 msgid "Idle"
 msgstr "ว่าง"
 
+msgid "Image"
+msgstr "ภาพดิสก์"
+
+msgid "Image exported to USB"
+msgstr "ส่งออกภาพไปยัง USB"
+
+msgid "Image overflow"
+msgstr "รูปภาพเกินความจุ"
+
+msgid "Image verified"
+msgstr "ภาพถูกตรวจสอบแล้ว"
+
+msgid "Image · Read only"
+msgstr "รูปภาพ · อ่านได้เท่านั้น"
+
+msgid "Incremental"
+msgstr "สำรองข้อมูลแบบเพิ่ม"
+
+msgid "Incremental backup"
+msgstr "สำรองข้อมูลแบบเพิ่ม"
+
 msgid "Information"
 msgstr "ข้อมูลรายละเอียด"
+
+msgid "Initramfs"
+msgstr "อินิตรามฟ์"
+
+msgid "Input"
+msgstr "ข้อมูลเข้า"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "ตรวจสอบหรือซ่อมแซมใน chroot ที่สามารถเขียนได้"
+
+msgid "Install age"
+msgstr "ระยะเวลาการติดตั้ง"
+
+msgid "Install stopped · "
+msgstr "การติดตั้งหยุดชะงัก · "
+
+msgid "Installation"
+msgstr "การติดตั้ง"
 
 msgid "Installation and partitioning"
 msgstr "การติดตั้งและแบ่งพาร์ทิชัน"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "การติดตั้งถูกหยุดชะงัก ตรวจสอบวาระการทำงานและดิสก์"
+
+msgid "Installed"
+msgstr "ติดตั้งแล้ว"
+
+msgid "Installed · Four partitions verified"
+msgstr "ติดตั้งแล้ว · ตรวจสอบพาร์ติชันทั้งสี่"
+
+msgid "Insufficient free space."
+msgstr "พื้นที่ว่างไม่เพียงพอ"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "พื้นที่ว่างไม่เพียงพอ ตรวจสอบความจุและพาร์ตชันที่เลือกได้"
+
+msgid "Interface language"
+msgstr "ภาษาของส่วนติดต่อ"
+
+msgid "Interface scale"
+msgstr "ปรับขนาดส่วนเชื่อมต่อ"
+
+msgid "Internal layout"
+msgstr "การจัดวางภายใน"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "การดาวน์โหลดที่หยุดชะงักจะถูกเรียกคืนโดยอัตโนมัติ"
+
+msgid "Invalid compressed data"
+msgstr "ข้อมูลที่บีบอัดไม่ถูกต้อง"
+
+msgid "Invalid extent"
+msgstr "ช่วงดิสก์ไม่ถูกต้อง"
+
+msgid "Invalid name"
+msgstr "ชื่อไม่ถูกต้อง"
+
+msgid "Invalid optional size."
+msgstr "ขนาดตัวเลือกไม่ถูกต้อง"
+
+msgid "Invalid partition"
+msgstr "พาร์ติชันไม่ถูกต้อง"
+
+msgid "Invalid signature"
+msgstr "ลายเซ็นไม่ถูกต้อง"
+
+msgid "Invalid value. Check the size."
+msgstr "ค่าไม่ถูกต้อง ตรวจสอบขนาด"
+
+msgid "Irreversible · Active slot"
+msgstr "ไม่สามารถย้อนกลับได้ · ช่องที่ใช้งานอยู่"
+
+msgid "January"
+msgstr "มกราคม"
+
+msgid "Join Wi-Fi"
+msgstr "เข้าร่วม Wi-Fi"
+
+msgid "July"
+msgstr "กรกฎาคม"
+
+msgid "June"
+msgstr "มิถุนายน"
+
+msgid "KDE and GNOME"
+msgstr "KDE และ GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "เก็บแฟ้มไว้หรือเริ่มใหม่"
+
+msgid "Keep my personal files"
+msgstr "เก็บไฟล์ส่วนตัวของฉันไว้"
+
+msgid "Keep power and USB connected."
+msgstr "เชื่อมต่อพลังงานและ USB"
+
+msgid "Keep power and storage connected."
+msgstr "เชื่อมต่อพลังงานและอุปกรณ์เก็บข้อมูล"
+
+msgid "Keep power on until completion."
+msgstr "รักษาพลังงานไว้จนกว่าจะเสร็จสิ้น"
+
+msgid "Keep power on until the job completes."
+msgstr "รักษาพลังงานไว้จนกว่างานจะเสร็จ"
+
+msgid "Keep the system"
+msgstr "เก็บระบบไว้"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "ปล่อยให้แท็บเล็ตทำงาน จนกว่าปฏิบัติการจะเสร็จสิ้น"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "เก็บรหัสผ่านของคุณไว้ มันจะไม่สามารถเรียกคืนได้"
+
 msgid "Kernel"
 msgstr "เคอร์เนล"
+
+msgid "Kernel and channel"
+msgstr "เคอร์เนลและช่อง"
+
+msgid "Kernel oops"
+msgstr "คาร์เนล โอ๊ปส์"
+
+msgid "Kernel panic"
+msgstr "ความปั่นป่วนของเคอร์เนล"
+
+msgid "Kernel recovery"
+msgstr "การฟื้นฟูเคอร์เนล"
+
+msgid "Kernel · "
+msgstr "เคอร์เนล · "
+
+msgid "Key exists. Use session only."
+msgstr "มีกุญแจอยู่แล้ว ใช้เฉพาะวาระการทำงานเท่านั้น"
+
+msgid "Key installation failed."
+msgstr "การติดตั้งกุญแจล้มเหลว"
+
+msgid "Keyboard"
+msgstr "แป้นพิมพ์"
+
+msgid "Keyboard layout"
+msgstr "รูปแบบแป้นพิมพ์"
+
+msgid "Keyboard layout and devices"
+msgstr "รูปแบบแป้นพิมพ์และอุปกรณ์Name"
+
+msgid "Keys only"
+msgstr "ปุ่มเท่านั้น"
+
+msgid "Keys only · 15 min"
+msgstr "แค่ปุ่ม · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · อ่านได้เท่านั้น"
 
 msgid "Language"
 msgstr "ภาษา"
 
+msgid "Language and input"
+msgstr "ภาษาและข้อมูลเข้า"
+
 msgid "Language name"
 msgstr "ภาษาไทย"
+
+msgid "Last byte"
+msgstr "ไบต์สุดท้าย"
+
+msgid "Latest known local package"
+msgstr "แพกเกจท้องถิ่นล่าสุดที่รู้จัก"
+
+msgid "Layout"
+msgstr "จัดวาง"
+
+msgid "Layout changes affect the entire data area."
+msgstr "การเปลี่ยนแปลงรูปแบบจะส่งผลต่อพื้นที่ข้อมูลทั้งหมด"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "อย่างน้อยก็ไปซะ 64 GiB สำหรับ Android."
+
+msgid "Leaving cancels the download."
+msgstr "การออกจะยกเลิกการดาวน์โหลด"
+
+msgid "Light"
+msgstr "แสง"
+
+msgid "Lines examined · "
+msgstr "บรรทัดที่ตรวจสอบแล้ว · "
+
+msgid "Linux space"
+msgstr "พื้นที่ Linux"
+
+msgid "LinuxOnly summary"
+msgstr "สรุป LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly ไม่มีส่วนเสริม ใช้สต็อก userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · ปรับแต่งเอง"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · ไม่มีตัวเลือก"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · พาร์ติชันที่เลือกได้"
+
+msgid "List"
+msgstr "รายการ"
+
+msgid "List truncated"
+msgstr "รายการถูกตัด"
+
+msgid "Local "
+msgstr "ภายใน "
+
+msgid "Local ZIP"
+msgstr "ZIP ภายในระบบ"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "เครือข่ายท้องถิ่น · OpenSSH"
 
 msgid "Lock"
 msgstr "ล็อค"
 
+msgid "Lock and monitor"
+msgstr "ล็อคและตรวจจับ"
+
+msgid "Lock and session"
+msgstr "ล็อคและวาระการทำงาน"
+
+msgid "Lock private screens"
+msgstr "ล็อคหน้าจอส่วนตัว"
+
+msgid "Lock rotation"
+msgstr "ล็อคการหมุน"
+
+msgid "Lock when idle at home"
+msgstr "ล็อคเมื่อไม่ทำงานที่บ้าน"
+
+msgid "Locking cancels the paused queue."
+msgstr "การล็อคจะยกเลิกคิวที่หยุดชั่วคราว"
+
+msgid "Locking ends authorization."
+msgstr "การล็อคสิ้นสุดการอนุญาต"
+
+msgid "Logs"
+msgstr "บันทึก"
+
+msgid "Looking for archives…"
+msgstr "กำลังค้นหาแฟ้มสำรองข้อมูล…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   แฟ้มส่วนตัวName"
+
+msgid "MTP + serial shell"
+msgstr "เชลล์ MTP + แบบต่อเนื่อง"
+
+msgid "MTP · Read and write"
+msgstr "MTP · อ่านและเขียน"
+
+msgid "MTP · Read only"
+msgstr "MTP · อ่านได้เท่านั้น"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "สร้างสำเนาภายในของแฟ้ม root หน่วยความจำย่อยบนไดรฟ์เดียวกัน. หน่วยความจำส่วนย่อยที่ถูกฝังอยู่จะถูกยกเว้น."
+
+msgid "Manage keys"
+msgstr "จัดการกุญแจ"
+
+msgid "Manual"
+msgstr "คู่มือ"
+
+msgid "Manual capacity"
+msgstr "ความจุแบบมือ"
+
+msgid "March"
+msgstr "มีนาคม"
+
+msgid "May"
+msgstr "พฤษภาคม"
+
+msgid "Measured power"
+msgstr "พลังงานที่วัดได้"
+
 msgid "Memory"
 msgstr "ความจำ"
+
+msgid "Memory in use"
+msgstr "หน่วยความจำที่ใช้อยู่"
+
+msgid "Memory pressure · 10 s"
+msgstr "ความดันของหน่วยความจำ · 10 s"
+
+msgid "Memory settings"
+msgstr "ตั้งค่าหน่วยความจำ"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "การย้ายข้อมูลที่เข้ารหัสไว้ Android ข้อมูลยังไม่ได้ตรวจสอบ."
+
+msgid "Minimums"
+msgstr "ค่าต่ำสุด"
+
+msgid "Missing SSH public key."
+msgstr "ขาดกุญแจสาธารณะ SSH"
+
+msgid "Missing UFS partition"
+msgstr "ขาดพาร์ติชัน UFS"
+
+msgid "Missing signature"
+msgstr "ขาดลายเซ็น"
 
 msgid "Mode"
 msgstr "โหมด"
 
+msgid "Monday"
+msgstr "จันทร์"
+
+msgid "More actions  ›"
+msgstr "การกระทำเพิ่มเติม ›"
+
 msgid "Mount"
 msgstr "เมานท์"
+
+msgid "Mount failure"
+msgstr "ล้มเหลวในการเมานท์"
+
+msgid "Mount read-only"
+msgstr "เมานท์อ่านได้เท่านั้น"
+
+msgid "Mouse"
+msgstr "เมาส์"
 
 msgid "Move"
 msgstr "ย้าย"
 
+msgid "Move to"
+msgstr "ย้ายไปยัง"
+
 msgid "Moving"
 msgstr "ทำการย้าย"
+
+msgid "My files over USB"
+msgstr "แฟ้มของฉันผ่าน USB"
 
 msgid "Name"
 msgstr "ชื่อ"
 
+msgid "Name already exists. Choose a new name."
+msgstr "มีชื่ออยู่แล้ว โปรดเลือกชื่อใหม่"
+
+msgid "Name ↑"
+msgstr "ชื่อ ↑"
+
+msgid "Name…"
+msgstr "ชื่อแฟ้ม…"
+
 msgid "Network"
 msgstr "เครือข่าย"
+
+msgid "Network active"
+msgstr "เครือข่ายที่ใช้งานอยู่"
+
+msgid "Network backup"
+msgstr "สำรองข้อมูลทางเครือข่าย"
+
+msgid "Network operation failed"
+msgstr "ปฏิบัติการเครือข่ายล้มเหลว"
+
+msgid "Network profiles"
+msgstr "โพรไฟล์เครือข่าย"
+
+msgid "Network removed"
+msgstr "เครือข่ายถูกลบออก"
+
+msgid "Network session ended."
+msgstr "วาระการทำงานของเครือข่ายสิ้นสุดลง"
+
+msgid "Network task"
+msgstr "งานบนเครือข่าย"
+
+msgid "Network · RX + TX"
+msgstr "เครือข่าย · RX + TX"
 
 msgid "New"
 msgstr "สร้างใหม่"
 
+msgid "New file path"
+msgstr "พาธแฟ้มใหม่"
+
 msgid "New folder"
 msgstr "โฟลเดอร์ใหม่"
+
+msgid "New unencrypted .img file"
+msgstr "แฟ้ม .img ใหม่ที่ยังไม่ได้เข้ารหัส"
 
 msgid "Next"
 msgstr "ถัดไป"
 
+msgid "Next RAM terminal"
+msgstr "เทอร์มินัล RAM ถัดไป"
+
+msgid "Next boot target"
+msgstr "เป้าหมายบูตใหม่"
+
+msgid "Next boot · "
+msgstr "บูตระบบครั้งต่อไป · "
+
+msgid "No Android data or shared boot state."
+msgstr "ไม่มี Android ข้อมูลหรือสภาพบูตที่ใช้ร่วมกัน."
+
+msgid "No IPv4"
+msgstr "ไม่มี IPv4"
+
+msgid "No USB data link"
+msgstr "ไม่มีการเชื่อมต่อข้อมูล USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ไม่พบประวัติ USB สำหรับตัวเลือกนี้ โปรดทำการสำรองข้อมูลก่อน"
+
+msgid "No adjacent space"
+msgstr "ไม่มีช่องว่างติดกัน"
+
+msgid "No battery"
+msgstr "ไม่มีแบตเตอรี่"
+
+msgid "No differences in these home files."
+msgstr "ไม่มีความแตกต่างในไฟล์บ้าน"
+
+msgid "No disks"
+msgstr "ไม่มีดิสก์"
+
+msgid "No eligible Fedora administrator."
+msgstr "ไม่มีผู้ดูแลระบบ Fedora ที่เหมาะสม"
+
+msgid "No eligible administrator"
+msgstr "ไม่มีผู้ดูแลระบบที่เหมาะสม"
+
+msgid "No eligible archives."
+msgstr "ไม่มีแฟ้มสำรองข้อมูลที่เหมาะสม"
+
+msgid "No image"
+msgstr "ไม่มีภาพ"
+
+msgid "No items yet."
+msgstr "ยังไม่มีรายการ"
+
+msgid "No matches"
+msgstr "ไม่มีที่ตรงกัน"
+
+msgid "No matching archives."
+msgstr "ไม่มีแฟ้มสำรองข้อมูลที่ตรงกับคำถาม"
+
+msgid "No networks found. Scan again."
+msgstr "ไม่พบเครือข่าย สแกนอีกครั้ง"
+
+msgid "No partitions in this view."
+msgstr "ไม่มีส่วนแบ่งในมุมมองนี้"
+
+msgid "No password required"
+msgstr "ไม่ต้องใช้รหัสผ่าน"
+
+msgid "No records"
+msgstr "ไม่มีบันทึก"
+
+msgid "No records available."
+msgstr "ไม่มีบันทึก"
+
+msgid "No records to export."
+msgstr "ไม่มีบันทึกที่จะส่งออก"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "คอมพิวเตอร์ไม่ตอบสนอง โปรดตรวจสอบสายส่งข้อมูล USB และลองใหม่อีกครั้ง"
+
+msgid "No saved computers"
+msgstr "ไม่มีเครื่องที่บันทึกไว้"
+
+msgid "No sideload files."
+msgstr "ไม่มีไฟล์ด้านข้าง"
+
+msgid "No signature"
+msgstr "ไม่มีลายเซ็น"
+
+msgid "No split without extra partitions."
+msgstr "ไม่มีการแยกโดยไม่มีการแบ่งพื้นที่"
+
+msgid "No trusted keyring"
+msgstr "ไม่มีคีย์เรย์ที่ไว้ใจได้"
+
+msgid "No verified GPT."
+msgstr "ยังไม่มีการตรวจสอบ GPT"
+
+msgid "No verified installation path."
+msgstr "ยังไม่มีการตรวจสอบพาธการติดตั้ง"
+
+msgid "No verified reset image available."
+msgstr "ไม่มีรูปภาพรีเซ็ตที่ถูกตรวจสอบ"
+
+msgid "No visible error entries"
+msgstr "ไม่มีรายการข้อผิดพลาดที่เห็นได้"
+
 msgid "Normal"
 msgstr "ปกติ"
+
+msgid "Not charging"
+msgstr "ยังไม่ชาร์จ"
+
+msgid "Not mounted"
+msgstr "ยังไม่ได้เมานท์"
+
+msgid "November"
+msgstr "พฤศจิกายน"
+
+msgid "OK"
+msgstr "โอเค"
+
+msgid "October"
+msgstr "ตุลาคม"
 
 msgid "Off"
 msgstr "ปิด"
 
+msgid "Offline"
+msgstr "ออฟไลน์"
+
+msgid "Offline check"
+msgstr "ตรวจสอบออฟไลน์"
+
+msgid "On"
+msgstr "เปิดใช้งาน"
+
+msgid "On-screen keyboard"
+msgstr "แป้นพิมพ์บนจอภาพ"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "มีแต่สรุปที่ไม่ระบุชื่อเท่านั้น ที่เขียนลงใน USB"
+
+msgid "Only empty folders can be deleted."
+msgstr "มีเพียงโฟลเดอร์ที่ว่างเท่านั้นที่สามารถลบได้"
+
+msgid "Only local package information is shown."
+msgstr "แสดงเฉพาะข้อมูลแพกเกจภายในระบบเท่านั้น"
+
+msgid "Only the code and brief explanation are included."
+msgstr "มีเพียงรหัสและคำอธิบายสั้น ๆ ที่รวมอยู่ในนั้น"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "เชื่อใจคอมพิวเตอร์ของคุณเท่านั้น วาระการทำงานนี้สามารถจัดการ Wi-Fi, SSH, แฟ้ม, การสำรองข้อมูลและปรับปรุงผ่าน ukerec ได้ พื้นที่ทำงานของเชลล์เป็นชั่วคราว"
+
 msgid "Open"
 msgstr "เปิด"
+
+msgid "Open MTP read-only"
+msgstr "เปิดใช้ MTP อ่านได้เท่านั้น"
+
+msgid "Open USB from Home first."
+msgstr "เปิด USB จากบ้านก่อน"
+
+msgid "Open folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "OpenPGP signature verified"
+msgstr "ตรวจสอบลายเซ็น OpenPGP"
+
+msgid "Operation failed"
+msgstr "ปฏิบัติการล้มเหลว"
+
+msgid "Operation failed."
+msgstr "ปฏิบัติการล้มเหลว"
+
+msgid "Operation failed. Try again."
+msgstr "ปฏิบัติการล้มเหลว ลองใหม่"
+
+msgid "Operation stopped. "
+msgstr "ปฏิบัติการหยุด "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "ไม่สามารถทำปฏิบัติการได้ ตรวจสอบความจำเป็นในการเริ่มระบบ"
+
+msgid "Optional partitions"
+msgstr "ปริ้นท์ที่เลือกได้"
+
+msgid "Original extent"
+msgstr "ขนาดดั้งเดิม"
+
+msgid "Original partition table."
+msgstr "ตารางพาร์ตชันเดิม"
+
+msgid "Original userdata capacity"
+msgstr "ต้นฉบับ userdata ความจุ"
 
 msgid "Other"
 msgstr "อื่น ๆ"
 
+msgid "Other swap or unsupported kernel"
+msgstr "พื้นที่สแปมอื่น ๆ หรือเคอร์เนลที่ไม่รองรับ"
+
+msgid "Out of memory"
+msgstr "ความจำหมดแล้ว"
+
+msgid "Over voltage"
+msgstr "แรงดันไฟฟ้าเกินไป"
+
+msgid "Overheat"
+msgstr "ร้อนเกินไป"
+
+msgid "Overview"
+msgstr "ภาพรวม"
+
+msgid "Overwrite data"
+msgstr "เขียนทับข้อมูล"
+
 msgid "Owner"
 msgstr "เจ้าของ"
+
+msgid "Owner ID is preserved."
+msgstr "หมายเลขเจ้าของถูกเก็บไว้"
 
 msgid "Ownership"
 msgstr "ความเป็นเจ้าของ"
 
+msgid "PNG saved to your home folder."
+msgstr "บันทึกภาพ PNG ไปยังโฟลเดอร์ส่วนตัวของคุณแล้ว"
+
+msgid "Package history"
+msgstr "ประวัติของแพกเกจ"
+
+msgid "Package installation"
+msgstr "การติดตั้งแพกเกจ"
+
+msgid "Partition backup verified"
+msgstr "ตรวจสอบการสำรองข้อมูลของพาร์ติชันแล้ว"
+
+msgid "Partition details"
+msgstr "รายละเอียดของพาร์ติชัน"
+
+msgid "Partition disk"
+msgstr "ส่วนแบ่งดิสก์"
+
+msgid "Partition manager"
+msgstr "ตัวจัดการพาร์ติชันName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "วางแผนการจัดวางพาร์ติชัน · การจัดเรียง 1 MiB"
+
+msgid "Partition sizes"
+msgstr "ขนาดของพาร์ติชันName"
+
+msgid "Partitioning"
+msgstr "การแบ่งพื้นที่Comment"
+
+msgid "Partitions"
+msgstr "ปริ้นท์"
+
+msgid "Passed"
+msgstr "ผ่าน"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "รหัสผ่าน · 8–128 ไบต์"
+
 msgid "Password"
 msgstr "รหัสผ่าน"
+
+msgid "Password and key · 5 min"
+msgstr "รหัสผ่านและกุญแจ · 5 min"
+
+msgid "Password required"
+msgstr "ต้องการรหัสผ่าน"
+
+msgid "Password · 5 min"
+msgstr "รหัสผ่าน · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "รหัสผ่าน, ล็อคการใช้งานและแบ่งปัน"
 
 msgid "Paste"
 msgstr "วาง"
@@ -251,32 +2186,239 @@ msgstr "วาง"
 msgid "Pause"
 msgstr "หยุดชั่วคราว"
 
+msgid "Paused"
+msgstr "หยุดชั่วคราว"
+
 msgid "Pending"
 msgstr "ถูกพักอยู่"
+
+msgid "Per action"
+msgstr "ต่อการกระทำ"
 
 msgid "Performance"
 msgstr "ประสิทธิภาพ"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "ลบรายการนี้ทิ้งไว้ตลอดกาลหรือไม่? ไม่สามารถทำซ้ำได้"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "การอนุญาตจะหมดอายุหลังจาก 20 วินาที หากไม่มีการเชื่อมต่อ คุณสามารถลองใหม่ได้"
+
 msgid "Permissions"
 msgstr "สิทธิ์ที่อนุญาต"
+
+msgid "Personal data and extra apps are shared."
+msgstr "ข้อมูลส่วนบุคคลและแอปพลิเคชันอื่น ๆ ถูกแบ่งปัน"
+
+msgid "Physical keyboard"
+msgstr "แป้นพิมพ์"
+
+msgid "Physical partitions"
+msgstr "ปริ้นท์ทางกายภาพName"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "วาง 24 Dec Stable หรือ รองรับ Xiaomi firmware ZIP ที่ root ของ USB drive หรือ เรียกใช้ adb sideload file.zip บน PC ขั้นตอนนี้จะโหลดแฟ้มไปยัง RAM เท่านั้น"
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "วางลายเซ็น .zip.asc ของผู้พิมพ์ไว้ข้าง ZIP"
+
+msgid "Plan new layout"
+msgstr "วางแผนการจัดวางใหม่"
+
+msgid "Planned · information only"
+msgstr "วางแผนไว้ · ข้อมูลเท่านั้น"
+
+msgid "Please wait…"
+msgstr "รอเดี๋ยว…"
+
+msgid "Poor"
+msgstr "แย่มาก"
+
+msgid "Power button · Turn off display"
+msgstr "ปุ่มพลังงาน · ปิดการแสดงผล"
+
+msgid "Power or layout changed"
+msgstr "เปลี่ยนพลังงานหรือการจัดวาง"
+
+msgid "Power source"
+msgstr "แหล่งพลังงาน"
+
+msgid "Powered"
+msgstr "กำลังไฟ"
+
+msgid "Preflight changed"
+msgstr "การตรวจสอบเบื้องต้นถูกเปลี่ยนแปลง"
+
+msgid "Prepares files only. No partition writes."
+msgstr "เตรียมแฟ้มเท่านั้น ไม่เขียนไปยังพาร์ติชัน"
+
+msgid "Preparing encrypted backup"
+msgstr "กำลังเตรียมการสำรองข้อมูลที่เข้ารหัสไว้"
+
+msgid "Preparing installation"
+msgstr "กำลังเตรียมการติดตั้ง"
+
+msgid "Preparing system files…"
+msgstr "กำลังเตรียมแฟ้มระบบ…"
 
 msgid "Preview"
 msgstr "แสดงตัวอย่าง"
 
+msgid "Preview unavailable."
+msgstr "ไม่สามารถแสดงตัวอย่างได้"
+
 msgid "Previous"
 msgstr "ก่อนหน้า"
+
+msgid "Previous boot"
+msgstr "บูตก่อนหน้านี้"
+
+msgid "Privacy"
+msgstr "ส่วนตัว"
+
+msgid "Processes"
+msgstr "กระบวนการ"
+
+msgid "Processing"
+msgstr "กำลังประมวลผล"
 
 msgid "Processor"
 msgstr "ตัวประมวลผล"
 
+msgid "Profile permissions"
+msgstr "สิทธิ์ในการใช้งานโพรไฟล์"
+
 msgid "Properties"
 msgstr "คุณสมบัติ"
+
+msgid "Proposed layout"
+msgstr "รูปแบบที่เสนอ"
+
+msgid "Protected"
+msgstr "ปกป้อง"
+
+msgid "Protected partition · Cannot edit"
+msgstr "ปริ้นท์ที่ถูกปกป้อง · ไม่สามารถแก้ไขได้"
+
+msgid "Protective MBR signature differs"
+msgstr "ลายเซ็นการป้องกัน MBR แตกต่างกัน"
+
+msgid "Queue"
+msgstr "คิว"
+
+msgid "RAM copy required"
+msgstr "ต้องการสำเนาใน RAM"
+
+msgid "RAM only"
+msgstr "RAM เท่านั้น"
+
+msgid "RPM database"
+msgstr "ฐานข้อมูล RPM"
+
+msgid "RPM integrity"
+msgstr "ความสมบูรณ์ของ RPM"
+
+msgid "Raw disk access"
+msgstr "การเข้าถึงดิสก์ raw"
+
+msgid "Raw partition"
+msgstr "พาร์ติชัน Raw"
+
+msgid "Read"
+msgstr "สีแดง"
+
+msgid "Read USB drive"
+msgstr "อ่านไดรฟ์ USB"
+
+msgid "Read only"
+msgstr "อ่านได้เท่านั้น"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "อ่านได้เท่านั้น · แฟ้มที่มีอยู่ยังคงไม่ถูกเปลี่ยนแปลง"
+
+msgid "Read only · GPT"
+msgstr "อ่านได้เท่านั้น · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "อ่านพาร์ตชันทั้งหมด และบันทึกอิมเมจที่เข้ารหัสไว้บน USB โดยไม่เปลี่ยนแปลงช่องบูตทั้งสองช่อง"
+
+msgid "Read-only MTP"
+msgstr "MTP อ่านได้เท่านั้น"
+
+msgid "Read-only inspection"
+msgstr "การตรวจสอบอ่านได้เท่านั้น"
+
+msgid "Read-only location or access denied."
+msgstr "ตำแหน่งที่อ่านได้หรือการเข้าถึงถูกปฏิเสธ"
+
+msgid "Read-only snapshot"
+msgstr "ภาพถอดรหัสอ่านได้เท่านั้น"
+
+msgid "Read-only snapshot created"
+msgstr "สร้างภาพนิ่งอ่านได้เท่านั้น"
+
+msgid "Readback mismatch"
+msgstr "การตรวจสอบหลังเขียนล้มเหลว"
+
+msgid "Reading USB…"
+msgstr "อ่าน USB…"
+
+msgid "Reboot system"
+msgstr "เริ่มระบบใหม่"
+
+msgid "Receive ZIP"
+msgstr "รับ ZIP"
+
+msgid "Reclaimable"
+msgstr "หน่วยความจำที่สามารถเรียกคืนได้"
+
+msgid "Recovery"
+msgstr "การฟื้นฟู"
+
+msgid "Recovery key saved."
+msgstr "กุญแจฟื้นฟูถูกบันทึก"
+
+msgid "Recovery login only"
+msgstr "เรียกคืนการล็อกอินเท่านั้น"
+
+msgid "Recovery slots"
+msgstr "ช่องเก็บข้อมูล"
+
+msgid "Recovery wizard"
+msgstr "ผู้ช่วยการฟื้นฟู"
+
+msgid "Redact logs"
+msgstr "แก้ไขบันทึก"
 
 msgid "Refresh"
 msgstr "โหลดใหม่"
 
+msgid "Refresh current sizes."
+msgstr "ปรับขนาดปัจจุบัน"
+
+msgid "Regular archive required"
+msgstr "ต้องการแฟ้มจัดเก็บแบบปกติ"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "ติดตั้ง Fedora ใหม่และเก็บบัญชีผู้ใช้และ /home ไว้หรือไม่?"
+
+msgid "Reject"
+msgstr "ปฏิเสธ"
+
+msgid "Rejected · "
+msgstr "ปฏิเสธ · "
+
+msgid "Release"
+msgstr "ปล่อย"
+
+msgid "Release to unlock"
+msgstr "ปล่อยเพื่อปลดล็อค"
+
 msgid "Remove"
 msgstr "เอาออก"
+
+msgid "Removes extra Linux partitions."
+msgstr "ลบส่วนเสริม Linux พาร์ตชัน."
 
 msgid "Rename"
 msgstr "เปลี่ยนชื่อ"
@@ -284,38 +2426,437 @@ msgstr "เปลี่ยนชื่อ"
 msgid "Repair"
 msgstr "ซ่อมแซม"
 
+msgid "Repair core packages"
+msgstr "ปรับปรุงแพกเกจหลัก"
+
+msgid "Repair system"
+msgstr "ปรับปรุงระบบ"
+
+msgid "Repair with DNF"
+msgstr "แก้ไขด้วย DNF"
+
+msgid "Repair…"
+msgstr "แก้ไข…"
+
+msgid "Report"
+msgstr "รายงาน"
+
+msgid "Requires a known host and key."
+msgstr "ต้องการเครื่องและกุญแจที่รู้จัก"
+
+msgid "Requires signed installation media."
+msgstr "ต้องการมีเดียที่เซ็นสัญญาสำหรับการติดตั้ง"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "จำเป็นต้องใช้แฟ้มสำรองข้อมูล GPT จากอุปกรณ์นี้"
+
+msgid "Rescue image size"
+msgstr "ขนาดของรูปภาพ"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "จัดสรรพื้นที่อย่างน้อย 40 GiB สำหรับ Fedora"
+
 msgid "Reset"
 msgstr "ปรับกลับค่าเดิม"
+
+msgid "Reset Fedora"
+msgstr "ตั้งค่า Fedora ใหม่"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "ตั้งค่า IP และ DNS ให้เป็นอัตโนมัติหรือไม่?"
+
+msgid "Reset Linux"
+msgstr "ปรับกลับค่าเดิม Linux"
+
+msgid "Reset complete"
+msgstr "รีเซ็ตเสร็จสมบูรณ์"
 
 msgid "Restart"
 msgstr "เริ่มใหม่"
 
+msgid "Restart confirmation"
+msgstr "เริ่มการยืนยันใหม่"
+
+msgid "Restart now?"
+msgstr "เริ่มใหม่ตอนนี้?"
+
 msgid "Restore"
 msgstr "เรียกคืน"
+
+msgid "Restore a file from this archive"
+msgstr "เรียกคืนแฟ้มจากแฟลชนี้"
+
+msgid "Restore local kernel"
+msgstr "เรียกคืนคาร์เนลภายใน"
+
+msgid "Restore one file"
+msgstr "เรียกคืนแฟ้มหนึ่ง"
+
+msgid "Restore stock"
+msgstr "กลับสู่สต็อก"
+
+msgid "Restore stock layout"
+msgstr "ปรับแต่งการจัดวาง"
+
+msgid "Restore the original swappiness."
+msgstr "กลับคืนสู่ความสุขดั้งเดิม"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "ปรับปรุง vmlinuz จากไฟล์ linux.img ที่ตรงกับที่ RPM ตรวจสอบไว้ เก็บรูปแบบดั้งเดิมไว้ โดยไม่เปลี่ยนแปลงช่องบูต"
+
+msgid "Restore your primary group"
+msgstr "เรียกคืนกลุ่มหลักของคุณ"
+
+msgid "Restores the Android data partition."
+msgstr "ปรับปรุง Android ปริยายข้อมูล."
 
 msgid "Resume"
 msgstr "ทำงานที่ค้างไว้"
 
+msgid "Resume chain"
+msgstr "กลับไปยังโครงสร้างเดิม"
+
 msgid "Retry"
 msgstr "ลองอีกครั้ง"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "กลับบ้าน เชื่อมต่อไดรฟ์ ext4 หรือ exFAT และเปิดผ่าน Backup"
+
+msgid "Review"
+msgstr "ตรวจสอบ"
+
+msgid "Review and extract to a folder"
+msgstr "ตรวจดูและดึงข้อมูลออกมาเป็นโฟลเดอร์"
+
+msgid "Review errors and export a report"
+msgstr "ตรวจสอบข้อผิดพลาดและส่งออกรายงาน"
+
+msgid "Review required"
+msgstr "ต้องการตรวจสอบ"
+
+msgid "Review…"
+msgstr "ตรวจสอบ…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "ความเสี่ยงในการสูญเสียข้อมูล ตรวจสอบเป้าหมาย"
+
+msgid "Role and state"
+msgstr "บทบาทและสถานะ"
+
+msgid "Role, speed and power"
+msgstr "บทบาท ความเร็ว และพลัง"
+
+msgid "Root digest mismatch"
+msgstr "ระบบแฟ้มราก checksum ไม่ตรงกัน"
+
+msgid "Root only"
+msgstr "ผู้ใช้ root เท่านั้น"
+
+msgid "Root unverified"
+msgstr "ยังไม่มีการตรวจสอบ root"
+
+msgid "Rotation"
+msgstr "หมุน"
+
+msgid "Running kernel"
+msgstr "กำลังทำงานเคอร์เนล"
+
+msgid "Rust shell"
+msgstr "เชลล์ RustName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "เซลล์ Rust หรือ chroot ของ Fedora"
+
+msgid "SELinux labels"
+msgstr "SELinux แท็ก"
+
+msgid "SHA finish"
+msgstr "ไม่สามารถจบ SHA ได้"
+
+msgid "SHA init"
+msgstr "ไม่สามารถเริ่ม SHA ได้"
+
+msgid "SHA update"
+msgstr "ไม่สามารถปรับปรุง SHA ได้"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "ตรวจสอบ SHA-256 เสร็จแล้ว ไม่มีการติดตั้ง"
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "ข้อความที่ตรงกับ SHA-256 · ไม่มีลายเซ็น"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ไม่ตรงกัน"
+
+msgid "SHA-256 verified"
+msgstr "ตรวจสอบ SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "ตรวจสอบ SHA-256 · ตรวจดูลายเซ็น"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "ตรวจสอบ SHA-256 แล้ว ไม่มีการเขียนไปยังพาร์ตชัน"
+
+msgid "SSH destination"
+msgstr "จุดหมายของ SSH"
+
+msgid "SSH key only"
+msgstr "กุญแจ SSH เท่านั้น"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH ผ่าน Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH ด้วยรหัสผ่าน"
+
+msgid "Safety checks"
+msgstr "ตรวจสอบความปลอดภัย"
+
+msgid "Safety timer expire"
+msgstr "หมดเวลาปลอดภัย"
+
+msgid "Sample text"
+msgstr "ข้อความตัวอย่าง"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "แสดงเฉพาะข้อความตัวอย่างเท่านั้น อย่าป้อนรหัสผ่าน"
+
+msgid "Saturday"
+msgstr "เสาร์"
 
 msgid "Save"
 msgstr "บันทึก"
 
+msgid "Save GPT"
+msgstr "บันทึก GPT"
+
+msgid "Save GPT to RAM"
+msgstr "บันทึก GPT ไปยัง RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "บันทึก GPT ไปยัง USB และตรวจสอบ"
+
+msgid "Save network   ·   Off"
+msgstr "บันทึกเครือข่าย · ปิด"
+
+msgid "Save network   ·   On"
+msgstr "บันทึกเครือข่าย · ปิด"
+
+msgid "Save permissions"
+msgstr "บันทึกสิทธิ์"
+
+msgid "Save · Off"
+msgstr "บันทึก · ปิด"
+
+msgid "Save · On"
+msgstr "บันทึก · เปิด"
+
+msgid "Saved networks"
+msgstr "เครือข่ายที่บันทึกไว้"
+
+msgid "Saved password"
+msgstr "รหัสผ่านที่บันทึกไว้"
+
+msgid "Saved · Reconnect to apply"
+msgstr "บันทึกแล้ว · เชื่อมต่อใหม่เพื่อใช้"
+
+msgid "Saves a GPT backup on USB."
+msgstr "บันทึกการสำรองข้อมูล GPT บน USB"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "ปรับขนาด ความสว่าง ชุดตกแต่ง และหมุน"
+
+msgid "Scan"
+msgstr "สแกน"
+
+msgid "Scanning"
+msgstr "กำลังสแกน"
+
+msgid "Scanning…"
+msgstr "กำลังสแกน…"
+
+msgid "Screen off"
+msgstr "ปิดหน้าจอ"
+
+msgid "Screenshot"
+msgstr "ภาพถ่ายหน้าจอ"
+
 msgid "Search"
 msgstr "ค้นหา"
+
+msgid "Search folder"
+msgstr "โฟลเดอร์ค้นหา"
+
+msgid "Second only"
+msgstr "แค่สองวินาที"
+
+msgid "Security and privacy"
+msgstr "ความปลอดภัยและส่วนตัว"
 
 msgid "Select"
 msgstr "เลือก"
 
+msgid "Select USB data partition"
+msgstr "เลือกพาร์ตี้ข้อมูล USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "เลือกการจัดวางหรือการคืนค่าพื้นฐานก่อน"
+
 msgid "Select all"
 msgstr "เลือกทั้งหมด"
+
+msgid "Select files"
+msgstr "เลือกแฟ้ม"
+
+msgid "Select files and verify the copy"
+msgstr "เลือกแฟ้มและตรวจสอบการสำเนา"
+
+msgid "Select second archive"
+msgstr "เลือกแฟ้มจัดเก็บครั้งที่สอง"
+
+msgid "Select the other slot to verify it."
+msgstr "เลือกช่องอื่นเพื่อตรวจสอบ"
+
+msgid "Select to preview"
+msgstr "เลือกเพื่อดูตัวอย่าง"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "แฟ้มที่เลือกไว้จะถูกคัดลอกไปยัง USB และตรวจสอบ"
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "ส่งอิมเมจที่มีลายเซ็นหรือใส่ไดรฟ์ USB"
+
+msgid "Send the signature in ADB mode."
+msgstr "ส่งลายเซ็นในโหมด ADB"
+
+msgid "September"
+msgstr "กันยายน"
+
+msgid "Serial shell"
+msgstr "เชลล์แบบต่อเนื่องName"
+
+msgid "Serial shell active"
+msgstr "เรียกใช้เซลล์ตัวต่อเนื่อง"
+
+msgid "Server active"
+msgstr "เซิร์ฟเวอร์กำลังทำงานอยู่"
+
+msgid "Services"
+msgstr "บริการ"
+
+msgid "Session"
+msgstr "วาระงาน"
+
+msgid "Session closed. Sign in again."
+msgstr "วาระงานปิดลงแล้ว โปรดล็อกอินอีกครั้ง"
+
+msgid "Session key installed."
+msgstr "กุญแจวาระการทำงานถูกติดตั้งแล้ว"
+
+msgid "Session only"
+msgstr "เฉพาะวาระการทำงานเท่านั้น"
+
+msgid "Set SSH password"
+msgstr "ตั้งรหัสผ่าน SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "ตั้งรหัสผ่านสำหรับการฟื้นฟู แฟ้มและกุญแจจะหายไปเมื่อการเชื่อมต่อเครือข่ายหยุด"
+
+msgid "Set an SSH password"
+msgstr "ตั้งรหัสผ่าน SSH"
+
+msgid "Set password and start SSH"
+msgstr "ตั้งรหัสผ่านและเริ่ม SSH"
+
+msgid "Set size"
+msgstr "ตั้งขนาด"
+
+msgid "Set start"
+msgstr "ตั้งค่าเริ่มต้น"
 
 msgid "Settings"
 msgstr "ตั้งค่า"
 
+msgid "Settings · Could not save"
+msgstr "ตั้งค่า · ไม่สามารถบันทึกได้"
+
+msgid "Setup"
+msgstr "ตั้งค่า"
+
+msgid "Setup preparation"
+msgstr "การเตรียมการตั้งค่า"
+
+msgid "Share Linux volume"
+msgstr "แบ่งปัน Volume ของ Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "แบ่งปัน /home ผ่าน MTP"
+
+msgid "Shell"
+msgstr "เชลล์"
+
+msgid "Shell and files"
+msgstr "เชลล์และแฟ้ม"
+
+msgid "Short image"
+msgstr "รูปภาพสั้นเกินไป"
+
+msgid "Show"
+msgstr "แสดง"
+
+msgid "Show partitions"
+msgstr "แสดงพาร์ตชัน"
+
+msgid "Shrinking disabled"
+msgstr "ปิดการใช้งานการลดขนาด"
+
+msgid "Sign in as an administrator"
+msgstr "ล็อกอินเป็นผู้ดูแลระบบ"
+
+msgid "Sign in to the terminal"
+msgstr "ล็อกอินไปยังเทอร์มินัล"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "ล็อกอิน Fedora รหัสผ่านหรือส่ง Ed25519 กุญแจสาธารณะ ssh-key ผ่านตัวต่อไปนี้."
+
+msgid "Signature check"
+msgstr "ตรวจสอบลายเซ็น"
+
+msgid "Signature present"
+msgstr "แสดงลายเซ็น"
+
+msgid "Signed receipts"
+msgstr "รับรองการเซ็นรับรอง"
+
+msgid "Since install "
+msgstr "ตั้งแต่การติดตั้ง "
+
 msgid "Size"
 msgstr "ขนาด"
+
+msgid "Size "
+msgstr "ขนาด "
+
+msgid "Size ↓"
+msgstr "ขนาด ↓"
+
+msgid "Slot"
+msgstr "ช่องบูต"
+
+msgid "Slot "
+msgstr "ช่องบูต "
+
+msgid "Slot change currently locked."
+msgstr "การเปลี่ยนแปลงสล๊อตถูกล็อคแล้ว"
+
+msgid "Slot unavailable"
+msgstr "ไม่มีช่องว่าง"
+
+msgid "Snapshot"
+msgstr "ภาพถ่านComment"
+
+msgid "Snapshots"
+msgstr "ภาพถ่านComment"
 
 msgid "Sorting"
 msgstr "การเรียงลำดับ"
@@ -323,35 +2864,407 @@ msgstr "การเรียงลำดับ"
 msgid "Source"
 msgstr "ต้นทาง"
 
+msgid "Source or mounted USB drive missing."
+msgstr "หายไปของแฟ้มต้นฉบับหรือไดรฟ์ USB ที่เมานท์ไว้"
+
+msgid "Space"
+msgstr "ช่องว่าง"
+
+msgid "Space allocation"
+msgstr "การจัดสรรพื้นที่"
+
+msgid "Space released   ·   "
+msgstr "พื้นที่ว่าง   ·   "
+
+msgid "Space · "
+msgstr "ช่องว่าง · "
+
+msgid "Speed / maximum"
+msgstr "ความเร็วสูงสุด"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "รุ่นเสถียร · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "วางแผน"
+
+msgid "Standalone Recovery"
+msgstr "การฟื้นฟูแบบแยกส่วน"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "การฟื้นฟูแบบแยกตัว · PID 1"
+
 msgid "Start"
 msgstr "เริ่ม"
+
+msgid "Start "
+msgstr "เริ่ม "
+
+msgid "Start ZRAM"
+msgstr "เริ่มการทำงาน ZRAM"
+
+msgid "Start backup"
+msgstr "เริ่มการสำรองข้อมูล"
+
+msgid "Start repair"
+msgstr "เริ่มซ่อมแซม"
 
 msgid "Starting"
 msgstr "กำลังเริ่ม"
 
+msgid "Starting ADB…"
+msgstr "กำลังเริ่ม ADB…"
+
+msgid "Starting network services…"
+msgstr "กำลังเริ่มบริการเครือข่าย…"
+
 msgid "Status"
 msgstr "สถานะ"
+
+msgid "Stock images required"
+msgstr "จำเป็นต้องใช้ภาพสต็อก"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ความขัดแย้งเกี่ยวกับขนาดข้อมูลผู้ใช้ของสต็อก ปรับแต่งการแยก"
 
 msgid "Stop"
 msgstr "หยุด"
 
+msgid "Stop SSH"
+msgstr "หยุด SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "หยุดการทำความสะอาด ZRAM"
+
+msgid "Stop network"
+msgstr "หยุดเครือข่าย"
+
+msgid "Stop networking and serial first."
+msgstr "หยุดเครือข่ายและซีรีส์ก่อน"
+
+msgid "Stop networking before starting ADB."
+msgstr "หยุดการเชื่อมต่อเครือข่ายก่อนที่จะเริ่ม ADB"
+
+msgid "Stop networking first."
+msgstr "หยุดเครือข่ายก่อน"
+
+msgid "Stop serial first."
+msgstr "หยุดการต่อเนื่องก่อน"
+
+msgid "Stop sharing"
+msgstr "หยุดการแบ่งปัน"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "หยุดการแบ่งปันหลังจากการแปลง ตรวจสอบใน Fedora / Xiaomi ZIP การแป้นแป้งจะเขียนไปยัง RAM เท่านั้น"
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "หยุดเซสชันเครือข่ายบนหน้า Wi-Fi ก่อน"
+
 msgid "Stopping"
 msgstr "กำลังหยุด"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "หยุดเมื่อเกิดข้อผิดพลาด จะเก็บสำเนาที่ทำเสร็จแล้วไว้"
+
+msgid "Storage"
+msgstr "พื้นที่เก็บข้อมูล"
+
+msgid "Storage check"
+msgstr "ตรวจสอบพื้นที่เก็บข้อมูล"
+
+msgid "Storage or system change"
+msgstr "เปลี่ยนพื้นที่เก็บข้อมูลหรือระบบ"
+
+msgid "Storage usage"
+msgstr "การใช้งานพื้นที่เก็บข้อมูล"
+
+msgid "Storage —"
+msgstr "การเก็บข้อมูล —"
+
+msgid "Stylus"
+msgstr "เครื่องเขียน"
+
+msgid "Summary"
+msgstr "สรุป"
+
+msgid "Summary exported"
+msgstr "ส่งออกรายละเอียด"
+
+msgid "Sunday"
+msgstr "อาทิตย์"
+
+msgid "Super digest mismatch"
+msgstr "Checksum ของ super ผิดพลาด"
+
+msgid "Supported"
+msgstr "สนับสนุน"
+
+msgid "Suspended"
+msgstr "หยุดชั่วคราว"
+
+msgid "Swap"
+msgstr "หน่วยความจำสแปม"
+
+msgid "Swap in use · clears on reboot"
+msgstr "พื้นที่สแปมที่ใช้อยู่ · ลบเมื่อเริ่มทำงานใหม่"
+
+msgid "Swap · At least 1 GiB"
+msgstr "พื้นที่สวิตช์ · อย่างน้อย 1 GiB"
+
+msgid "Swappiness"
+msgstr "แนวโน้มการสลับ"
+
+msgid "Swipe up to unlock"
+msgstr "คลิกขึ้นเพื่อเปิดล็อค"
+
+msgid "Sync failed"
+msgstr "การปรับแต่งล้มเหลว"
 
 msgid "System and disk"
 msgstr "ระบบและดิสก์"
 
+msgid "System archives"
+msgstr "แฟ้มจัดเก็บข้อมูลของระบบ"
+
+msgid "System files can be changed or deleted."
+msgstr "แฟ้มระบบสามารถเปลี่ยนแปลงหรือลบได้"
+
 msgid "System health"
 msgstr "สถานะระบบ"
+
+msgid "System repair"
+msgstr "ปรับปรุงระบบ"
+
+msgid "System slot"
+msgstr "ช่องโหว่ระบบ"
+
+msgid "System slots"
+msgstr "ช่องบูตระบบ"
+
+msgid "System summary"
+msgstr "สรุประบบName"
+
+msgid "System terminal"
+msgstr "เทอร์มินัลระบบ"
+
+msgid "Tap for SFTP and resume"
+msgstr "คลิกเพื่อ SFTP และทำต่อไป"
+
+msgid "Tap to change a filter"
+msgstr "คลิกเพื่อเปลี่ยนตัวกรอง"
+
+msgid "Target"
+msgstr "เป้าหมาย"
+
+msgid "Target folder already exists."
+msgstr "มีโฟลเดอร์เป้าหมายอยู่แล้ว"
+
+msgid "Task"
+msgstr "งาน"
+
+msgid "Task session"
+msgstr "วาระงาน"
 
 msgid "Temperature"
 msgstr "อุณหภูมิ"
 
+msgid "Temporary RAM session"
+msgstr "วาระการทำงาน RAM ชั่วคราว"
+
+msgid "Temporary files · RAM"
+msgstr "แฟ้มชั่วคราว · RAM"
+
 msgid "Terminal"
 msgstr "เทอร์มินัล"
 
+msgid "Terminal limit"
+msgstr "ขอบเขตของเทอร์มินัล"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "ไม่สามารถตรวจสอบอิมเมจบูตและพาธการกลับไปได้ เก็บช่องว่างที่ใช้งานอยู่ไว้"
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "จุดหมายแตกต่างจากแหล่งที่มา โปรดเก็บแฟ้มต้นฉบับไว้ และลองใช้ไดรฟ์อื่น"
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT ดั้งเดิมไม่สามารถเรียกคืนแฟ้มได้"
+
+msgid "Thermals"
+msgstr "ความร้อน"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "บทบาทเหล่านี้ไม่สามารถเพิ่มไปยัง Android + Fedora ได้"
+
+msgid "This backup excludes home files."
+msgstr "การสำรองข้อมูลนี้จะไม่รวมแฟ้มที่อยู่บ้าน"
+
+msgid "This control requires an active desktop session."
+msgstr "ตัวควบคุมนี้ ต้องการให้มีวาระงานบนพื้นที่ทำงานที่ทำงานอยู่"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "การปฏิบัติการนี้จะต้องมีการติดตั้งผู้ดูแลระบบ Fedora"
+
+msgid "Thursday"
+msgstr "พฤหัสบดี"
+
+msgid "Timeout"
+msgstr "หมดเวลา"
+
+msgid "Total"
+msgstr "ทั้งหมด"
+
+msgid "Total DNF cache "
+msgstr "จำนวนแคช DNF ทั้งหมด "
+
+msgid "Touch to apply"
+msgstr "แตะเพื่อใช้"
+
+msgid "Trailing image bytes"
+msgstr "จำนวนไบต์ที่เหลือหลังจากภาพ"
+
+msgid "Transfer cancelled."
+msgstr "การย้ายยกเลิก"
+
+msgid "Transfer complete"
+msgstr "เสร็จสมบูรณ์"
+
+msgid "Transfer error"
+msgstr "ข้อผิดพลาดในการถ่ายโอน"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "แค่ส่งข้อมูลเท่านั้น · การติดตั้งต้องการลายเซ็น"
+
+msgid "Transfer state unavailable."
+msgstr "ไม่มีสถานะการถ่ายโอน"
+
+msgid "Truncated ZIP member"
+msgstr "แฟ้ม ZIP ไม่สมบูรณ์"
+
+msgid "Trusted computer · SHA-256"
+msgstr "คอมพิวเตอร์ที่เชื่อถือได้ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "คอมพิวเตอร์ที่เชื่อถือได้"
+
+msgid "Tuesday"
+msgstr "อังคาร"
+
+msgid "Turbo charge"
+msgstr "ทอร์โบชาร์จ"
+
+msgid "Turbo charging"
+msgstr "กำลังชาร์จ"
+
+msgid "Two Fedora copies"
+msgstr "Fedora สองตัว"
+
+msgid "Type WRITE to confirm"
+msgstr "พิมพ์ WRITE เพื่อยืนยัน"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "เข้าไปเพื่อยืนยัน · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS และเจ้าของ"
+
+msgid "UFS driver"
+msgstr "ข้อผิดพลาดของไดรเวอร์ UFS"
+
+msgid "UFS free"
+msgstr "ไม่มี UFS"
+
+msgid "UFS partitions"
+msgstr "ปริ้นท์ UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · บล๊อกสำรอง"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · ตัวเลือกแต่ละตัวมีโซ่สำรองข้อมูลของมันเอง"
+
+msgid "USB + network"
+msgstr "USB + เครือข่าย"
+
+msgid "USB Connection"
+msgstr "การเชื่อมต่อ USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB Disk / พื้นที่จัดเก็บ Linux เต็มที่"
+
+msgid "USB and downloaded archives"
+msgstr "USB และแฟ้มสำรองข้อมูลที่ดาวน์โหลดแล้ว"
+
 msgid "USB and snapshots"
 msgstr "USB และสแนปช็อต"
+
+msgid "USB backup"
+msgstr "สำรองข้อมูล USB"
+
+msgid "USB backups"
+msgstr "การสำรองข้อมูล USB"
+
+msgid "USB chain verified"
+msgstr "เชื่อมต่อ USB ถูกตรวจสอบแล้ว"
+
+msgid "USB change · Data loss risk"
+msgstr "เปลี่ยน USB · ความเสี่ยงในการสูญเสียข้อมูล"
+
+msgid "USB configured"
+msgstr "ปรับแต่ง USB"
+
+msgid "USB connection"
+msgstr "การเชื่อมต่อ USB"
+
+msgid "USB devices"
+msgstr "อุปกรณ์ USBName"
+
+msgid "USB drive"
+msgstr "อุปกรณ์ USBName"
+
+msgid "USB error"
+msgstr "ข้อผิดพลาดของ USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "โฟลเดอร์ USB /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ว่าง"
+
+msgid "USB image detected"
+msgstr "ตรวจพบภาพ USB"
+
+msgid "USB input is detected automatically."
+msgstr "การเข้าถึง USB ถูกตรวจพบโดยอัตโนมัติ"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB หรือ ADB · ต้นฉบับ ZIP"
+
+msgid "USB partition written and verified"
+msgstr "เขียนและตรวจสอบพาร์ติชัน USB เสร็จแล้ว"
+
+msgid "USB policy blocks MTP before login."
+msgstr "ข้อกำหนด USB บล็อก MTP ก่อนที่จะล็อกอิน"
+
+msgid "USB policy blocks data before login."
+msgstr "นโยบาย USB บล็อกข้อมูลก่อนล็อกอิน"
+
+msgid "USB recovery media"
+msgstr "เครื่องมือเรียกคืน USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root ไดเรกทอรี · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "ตั้งค่า USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "การแบ่งปัน USB รอการตรวจสอบอุปกรณ์"
+
+msgid "USB tools"
+msgstr "เครื่องมือ USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ไม่สามารถใช้ได้ การแบ่งปันถูกปิดการใช้งานแล้ว"
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi และ SSH"
@@ -359,20 +3272,284 @@ msgstr "USB, Wi-Fi และ SSH"
 msgid "Unallocated"
 msgstr "ยังไม่มีการใช้"
 
+msgid "Unavailable"
+msgstr "ไม่มีอยู่"
+
+msgid "Undo"
+msgstr "ยกเลิกการเปลี่ยนแปลง"
+
+msgid "Undo only the last unused creation"
+msgstr "ยกเลิกเฉพาะการสร้างครั้งสุดท้ายที่ยังไม่ได้ใช้"
+
+msgid "Undo…"
+msgstr "ยกเลิกการเปลี่ยนแปลง…"
+
+msgid "Unexpected UFS extent"
+msgstr "ช่วง UFS ที่ไม่คาดคิด"
+
+msgid "Unexpected shutdown"
+msgstr "การปิดระบบโดยไม่คาดคิด"
+
 msgid "Unknown"
 msgstr "ไม่ทราบ"
 
 msgid "Unlock"
 msgstr "ปลดล็อก"
 
+msgid "Unlock encrypted storage"
+msgstr "ปลดล็อคพื้นที่เก็บข้อมูลที่เข้ารหัสไว้"
+
+msgid "Unlock rotation"
+msgstr "ปลดล็อคการหมุน"
+
+msgid "Unlock storage"
+msgstr "เปิดใช้งานพื้นที่เก็บข้อมูล"
+
+msgid "Unlock the encrypted disk first."
+msgstr "ปลดล็อคดิสก์ที่เข้ารหัสไว้ก่อน"
+
 msgid "Unmount"
 msgstr "หยุดเมานท์"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "ยกเลิกเมานท์ Fedora และทำการตรวจสอบ e2fsck ที่อ่านได้เท่านั้น"
+
+msgid "Unsafe device or power state"
+msgstr "อุปกรณ์หรือสถานะพลังงานไม่ปลอดภัย"
+
+msgid "Unspecified failure"
+msgstr "ไม่ระบุความล้มเหลว"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP ของฟาร์มแวร์ Uke ที่ไม่รองรับหรือเสียหาย"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ไม่มีการรองรับหรือ ZIP ของฟาสต์บูตเสียหาย"
+
+msgid "Unsupported payload"
+msgstr "ไม่รองรับค่า payload"
+
+msgid "Unsupported sparse chunk"
+msgstr "ไม่รองรับบล็อกรูปภาพที่มีขนาดเล็ก"
+
+msgid "Until reboot"
+msgstr "จนกว่าจะเริ่มใหม่"
+
+msgid "Unverified partition geometry"
+msgstr "ยังไม่ได้ตรวจสอบรูปทรงของพาร์ติชัน"
 
 msgid "Update"
 msgstr "อัพเดท"
 
+msgid "Update Fedora"
+msgstr "ปรับปรุง Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "ปรับปรุงหรือซ่อมแซมด้วย DNF"
+
+msgid "Updating"
+msgstr "กำลังปรับปรุง"
+
+msgid "Uptime"
+msgstr "เวลาใช้งาน"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "ใช้กุญแจ SSH ที่ลงทะเบียนไว้ ตลอดระยะเวลา 15 นาที การล็อคหรือหยุดเครือข่าย จะทำให้การเข้าถึงสิ้นสุดลง"
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "ใช้มีเดีย USB แบบใช้แล้วทิ้งเท่านั้น ไม่มีการเปลี่ยนแปลงระบบแฟ้ม"
+
+msgid "Use key only"
+msgstr "ใช้กุญแจเท่านั้น"
+
+msgid "Use the built-in touchscreen."
+msgstr "ใช้หน้าจอสัมผัส"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "ใช้หน้าจอสัมผัส และป้อนรหัสผ่านของคุณ"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "ใช้ Wi-Fi ที่เชื่อถือได้เท่านั้น ผู้ใช้ Fedora ที่เลือกไว้ จะสามารถล็อกอินด้วยรหัสผ่านหรือกุญแจที่ลงทะเบียนได้ในเวลา5นาที ตรวจสอบลายนิ้วมือของโฮสต์บนคอมพิวเตอร์"
+
+msgid "User session"
+msgstr "วาระงานของผู้ใช้"
+
+msgid "Verified"
+msgstr "ตรวจสอบแล้ว"
+
+msgid "Verify"
+msgstr "ตรวจสอบ"
+
+msgid "Verify ZIP"
+msgstr "ตรวจสอบ ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "ตรวจสอบและขยายโซ่ไปยังจุดหมายเดียวกัน"
+
+msgid "Verify and stage"
+msgstr "ตรวจสอบและวางแผน"
+
+msgid "Verify chain"
+msgstr "ตรวจสอบห่วงโซ่"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "ตรวจสอบสี่ Fedora ภาพสำหรับติดตั้ง. Xiaomi การตรวจสอบฟาร์มแวร์ไม่เคยเขียนไปยังพาร์ติชัน."
+
+msgid "Verify host key · reget / reput"
+msgstr "ตรวจสอบกุญแจเครื่อง · reget / reput"
+
+msgid "Verify image"
+msgstr "ตรวจสอบภาพ"
+
+msgid "Verify installer…"
+msgstr "ตรวจสอบการติดตั้ง…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ตรวจสอบแฟ้ม vmlinuz ภายในระบบ"
+
+msgid "Verify this host key on your PC."
+msgstr "ตรวจสอบกุญแจเครื่องบนคอมพิวเตอร์ของคุณ"
+
+msgid "Verifying"
+msgstr "กำลังตรวจสอบ"
+
+msgid "Verifying SHA-256…"
+msgstr "กำลังตรวจสอบ SHA-256…"
+
+msgid "View contents"
+msgstr "แสดงเนื้อหา"
+
+msgid "View log"
+msgstr "แสดงบันทึก"
+
+msgid "View logs"
+msgstr "แสดงบันทึก"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "คำเตือน - การเข้าถึงดิสก์เต็มที่"
+
+msgid "WPA2 password"
+msgstr "รหัสผ่าน WPA2"
+
+msgid "Waiting for PC"
+msgstr "กำลังรอคอมพิวเตอร์"
+
+msgid "Waiting for a computer"
+msgstr "รอคอมพิวเตอร์"
+
+msgid "Waiting for host"
+msgstr "กำลังรอเครื่อง"
+
+msgid "Waiting for the computer"
+msgstr "กำลังรอคอมพิวเตอร์"
+
+msgid "Warm"
+msgstr "อบอุ่น"
+
 msgid "Warning"
 msgstr "คำเตือน"
+
+msgid "Watchdog"
+msgstr "สุนัขเฝ้าดู"
+
+msgid "Watchdog timer expire"
+msgstr "ช่วงเวลาของ Watchdog หมดอายุ"
+
+msgid "Wear warning"
+msgstr "เตือนการสวมใส่"
+
+msgid "Wednesday"
+msgstr "พุธ"
+
+msgid "Wi-Fi device unavailable."
+msgstr "อุปกรณ์ Wi-Fi ไม่สามารถใช้ได้"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi ไม่มีการจัดการอุปกรณ์."
+
+msgid "Wi-Fi interface missing."
+msgstr "ขาดอินเทอร์เฟซ Wi-Fi"
+
+msgid "Wi-Fi password"
+msgstr "รหัสผ่าน Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "ถ้าไม่มี Fedora Wi-Fi และ SSH จะทำงานใน RAM"
+
+msgid "Working"
+msgstr "ทำงาน"
+
+msgid "Working…"
+msgstr "ทำงาน…"
+
+msgid "Writable clone"
+msgstr "โคลนที่สามารถเขียนได้"
+
+msgid "Writable clone created"
+msgstr "สร้างโคลนที่สามารถเขียนได้"
+
+msgid "Write"
+msgstr "เขียน"
+
+msgid "Write and verify"
+msgstr "เขียนและตรวจสอบ"
+
+msgid "Write failed"
+msgstr "การเขียนล้มเหลว"
+
+msgid "Write image"
+msgstr "เขียนอิมเมจ"
+
+msgid "Write not verified. Check disk. "
+msgstr "การเขียนไม่ถูกตรวจสอบ ตรวจสอบดิสก์ "
+
+msgid "Write to partition…"
+msgstr "เขียนไปยังพาร์ติชัน…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "เขียนโดยไม่ตรวจสอบ เก็บข้อมูลแบ็คอัพ USB ไว้"
+
+msgid "Writeback"
+msgstr "เขียนกลับ"
+
+msgid "Write…"
+msgstr "เขียน…"
+
+msgid "Writing image"
+msgstr "เขียนอิมเมจ"
+
+msgid "Wrong UFS LUN"
+msgstr "หน่วยทฤษฎี UFS ผิด"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "คุณอาจจะสูญเสียข้อมูล หรือป้องกันไม่ให้ Linux บูต"
+
+msgid "Your Fedora password is required."
+msgstr "ต้องการรหัสผ่าน Fedora ของคุณ"
+
+msgid "Your home folder is shared over MTP"
+msgstr "โฟลเดอร์ส่วนตัวของคุณถูกแบ่งปันผ่านทาง MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "โฟลเดอร์ส่วนตัวของคุณ · คำสั่งอ่านเฉพาะ"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP และ .sha256 ไม่ตรงกัน ทำซ้ำ"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM ต้องใช้พื้นที่อย่างน้อย 1.5 GiB"
+
+msgid "ext4 error"
+msgstr "ข้อผิดพลาดของ ext4"
+
+msgid "raw"
+msgstr "ราว"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "การฟื้นฟู · RAM เท่านั้น · 5นาที"
+
+msgid "root · Writable"
+msgstr "root · เขียนได้"
 
 msgid "‹  Back"
 msgstr "‹  ย้อนกลับ"

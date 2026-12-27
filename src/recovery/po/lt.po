@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: lt\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Pilna atsarginė kopija"
+
+msgid "   Incremental"
+msgstr "   Inkrementinė atsarginė kopija"
+
+msgid "   Path too long"
+msgstr "   Kelias per ilgas"
+
 msgid "   ·   Connected"
 msgstr "   ·   Prisijungta"
+
+msgid "   ·   First "
+msgstr "   ·   Pirma "
+
+msgid "   ·   Saved"
+msgstr "   ·   Įrašyta"
+
+msgid " GB free"
+msgstr " GB nemokamai"
+
+msgid " day"
+msgstr " diena"
+
+msgid " days"
+msgstr " dienos"
+
+msgid " entries   ·   "
+msgstr " įrašai   ·   "
+
+msgid " free"
+msgstr " laisvas"
+
+msgid " items"
+msgstr " elementai"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " tinklai  ·   Pasirinkite prieigos tašką"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " pasirinkta"
+
+msgid " · Active"
+msgstr " · Aktyvus"
+
+msgid " · External disk"
+msgstr " · Išorinis kietasis diskas"
+
+msgid " · Fast"
+msgstr " · Greitas įkrovimas"
+
+msgid " · High"
+msgstr " · Aukštas"
+
+msgid " · Lowest battery"
+msgstr " · Mažiausias akumuliatoriaus įkrovimas"
+
+msgid " · No battery data"
+msgstr " · Nėra baterijos duomenų"
+
+msgid " · Standard"
+msgstr " · Standartinis"
+
+msgid " · Trickle"
+msgstr " · Lėtas baterijos įkrovimas"
 
 msgid "+ Folder"
 msgstr "+ Aplankas"
@@ -11,17 +80,98 @@ msgstr "+ Aplankas"
 msgid "+ New folder"
 msgstr "+ Naujas aplankas"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Pašalina tik atsisiųstus RPM paketus. Įdiegtos programos ir asmeniniai failai lieka nepakitę."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Mažiausiai 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimalus rezervas"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB lygiavimas · super lieka su ’Android’."
+
+msgid "18 checks · Review the report first"
+msgstr "18 patikrinimų · Pirmiausia peržiūrėkite ataskaitą"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Atgal palaiko apvalkalo veikimą"
+
+msgid "32 days"
+msgstr "32 dienos"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Reikalingas Btrfs root subvolume ir snapshot palaikymas."
+
+msgid "A modified super requires matching stock images."
+msgstr "Modifikuoto super reikalauja atitinkančių atsarginių vaizdų."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Rastas ankstesnis branduolio žurnalas. Prieš paleisdami iš naujo eksportuokite pstore."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Sukuriamas atskiras subtomas. Veikianti sistema ir įkrovos pasirinkimas lieka nepakitę."
+
+msgid "A single eligible USB drive is required."
+msgstr "Reikalingas vienas tinkamas USB įrenginys."
+
+msgid "A trusted system keyring is required."
+msgstr "Reikia patikimos sistemos raktų pakabuko."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB leidžia namų failų perkėlimą ir diagnostiką. Patikrinkite naujojo kompiuterio raktą atskirai. Atjungimas baigiasi sesiją."
+
+msgid "ADB keys"
+msgstr "ADB raktai"
+
 msgid "About"
 msgstr "Apie"
+
+msgid "Accent"
+msgstr "Akcentas"
 
 msgid "Actions"
 msgstr "Veiksmai"
 
+msgid "Active slot "
+msgstr "Aktyvus lizdas "
+
+msgid "Active slot  "
+msgstr "Aktyvus lizdas  "
+
+msgid "Active · Manage"
+msgstr "Aktyvus · Tvarkyti"
+
 msgid "Add"
 msgstr "Pridėti"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Pirmiausia įveskite savo raktą. Visi SSH ryšiai bus uždaryti ir prisijungimas slaptažodžiu bus sustabdytas. SSH liks išjungtas, jei rakto nebus."
+
+msgid "Adjust capacity"
+msgstr "Reguliuokite talpą"
+
+msgid "Administrator authentication"
+msgstr "Administratoriaus autentifikavimas"
+
+msgid "Administrator session"
+msgstr "Administratoriaus sesija"
+
 msgid "Advanced"
 msgstr "Išplėstiniai"
+
+msgid "Advanced profile required"
+msgstr "Būtinas išplėstinis profilis"
+
+msgid "Advanced roles"
+msgstr "Išplėstiniai vaidmenys"
+
+msgid "After · Android + Fedora"
+msgstr "Po · Android ir Fedora"
 
 msgid "Alignment"
 msgstr "Lygiavimas"
@@ -29,14 +179,131 @@ msgstr "Lygiavimas"
 msgid "All"
 msgstr "Visi"
 
+msgid "All partitions"
+msgstr "Visi skaidiniai"
+
+msgid "Allocate space to both systems."
+msgstr "Skirkite vietos abiem sistemoms."
+
+msgid "Allow ADB access?"
+msgstr "Leisti ADB prieigą?"
+
+msgid "Allow once"
+msgstr "Leisti vieną kartą"
+
+msgid "Allow serial shell?"
+msgstr "Leisti serijinę apvalkalą?"
+
+msgid "Allow this computer?"
+msgstr "Leisti šiam kompiuteriui?"
+
+msgid "Always allow"
+msgstr "Visada leisti"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Aplinkos šviesos jutiklis nepasiekiamas."
+
+msgid "An administrator password is required."
+msgstr "Reikia administratoriaus slaptažodžio."
+
+msgid "Analyze"
+msgstr "Analizuoti"
+
+msgid "Android and OTA"
+msgstr "„Android“ ir OTA"
+
+msgid "Android layout"
+msgstr "„Android“ išdėstymas"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Mažiausiai 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonimiškas"
+
+msgid "Any"
+msgstr "Bet koks"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Kiekvienas, turintis prieigą prie disko, gali skaityti šį naują failą. Į skaidinį nebus įrašoma."
+
+msgid "Applied until reboot"
+msgstr "Taikoma iki perkrovimo"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Taikyti automatinius e2fsck pataisymus. Pirmiausia sukurkite atsarginę kopiją. Tęsti?"
+
+msgid "Approval pending"
+msgstr "Laukiama patvirtinimo"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Patvirtinkite naują kompiuterį ADB ekrane."
+
+msgid "April"
+msgstr "balandžio"
+
+msgid "Archive"
+msgstr "Archyvas"
+
+msgid "Archive already exists."
+msgstr "Archyvas jau egzistuoja."
+
+msgid "Archive and vault"
+msgstr "Archyvas ir saugykla"
+
+msgid "Archive operation"
+msgstr "Archyvo operacija"
+
+msgid "Archive operation failed. Retry."
+msgstr "Archyvo operacija nepavyko. Bandykite dar kartą."
+
 msgid "Archives"
 msgstr "Archyvai"
+
+msgid "Assume full ZIP"
+msgstr "Priimti pilną ZIP"
+
+msgid "At least 12 characters"
+msgstr "Mažiausiai 12 simbolių"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Mažiausiai 12 simbolių · Tik patikimas „Wi-Fi“ ryšys"
+
+msgid "At least 40 GiB"
+msgstr "Mažiausiai 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Mažiausiai 50 GiB · Tik vieta"
+
+msgid "At least 64 GiB"
+msgstr "Mažiausiai 64 GiB"
+
+msgid "August"
+msgstr "rugpjūčio"
+
+msgid "Authenticate at startup"
+msgstr "Autentifikuoti paleidimo metu"
+
+msgid "Authenticate for repair"
+msgstr "Autentifikuoti remontui"
 
 msgid "Authentication"
 msgstr "Tapatybės nustatymas"
 
+msgid "Authentication failed"
+msgstr "Autentifikacija nepavyko"
+
 msgid "Auto"
 msgstr "Automatiškai"
+
+msgid "Auto-rotate"
+msgstr "Automatiškai pasukti"
+
+msgid "Automatic brightness"
+msgstr "Automatinis ryškumo reguliavimas"
+
+msgid "Automatic diagnosis"
+msgstr "Automatinė diagnostika"
 
 msgid "Available"
 msgstr "Prieinamas"
@@ -44,17 +311,68 @@ msgstr "Prieinamas"
 msgid "Back"
 msgstr "Atgal"
 
+msgid "Back to partitions"
+msgstr "Grįžti į pertvaras"
+
+msgid "Back to split"
+msgstr "Grįžti į skilimą"
+
+msgid "Back up over SSH"
+msgstr "Atsarginė kopija per SSH"
+
 msgid "Backup"
 msgstr "Atsarginė kopija"
+
+msgid "Backup acknowledgment"
+msgstr "Atsarginės kopijos patvirtinimas"
+
+msgid "Backup mismatch"
+msgstr "Atsarginės kopijos neatitiktis"
+
+msgid "Backup passphrase"
+msgstr "Atsarginė slaptafrazė"
+
+msgid "Backup tools"
+msgstr "Atsarginių kopijų kūrimo įrankiai"
+
+msgid "Backup verified · Review install"
+msgstr "Atsarginė kopija patvirtinta · Peržiūrėti įdiegimą"
+
+msgid "Backups"
+msgstr "Atsarginės kopijos"
+
+msgid "Bad"
+msgstr "Blogai"
+
+msgid "Bad image digest"
+msgstr "Neteisinga paveikslėlio kontrolinė suma"
+
+msgid "Bad sparse header"
+msgstr "Netinkama reta paveikslėlio antraštė"
 
 msgid "Battery"
 msgstr "Akumuliatorius"
 
+msgid "Battery and temperature"
+msgstr "Akumuliatorius ir temperatūra"
+
 msgid "Battery health"
 msgstr "Akumuliatoriaus naudingumas"
 
+msgid "Battery temperature"
+msgstr "Akumuliatoriaus temperatūra"
+
 msgid "Battery, thermals and storage"
 msgstr "Akumuliatorius, temperatūra ir saugykla"
+
+msgid "Before and after"
+msgstr "Prieš ir po"
+
+msgid "Before · "
+msgstr "Prieš · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Tik tuščias USB. Negalima atšaukti. Neišjunkite."
 
 msgid "Blocked"
 msgstr "Užblokuotas"
@@ -65,32 +383,299 @@ msgstr "Paleidimas"
 msgid "Boot and error logs"
 msgstr "Paleidimo ir klaidų žurnalai"
 
+msgid "Boot and slots"
+msgstr "Bagažinė ir lizdai"
+
+msgid "Boot chain"
+msgstr "Batų grandinė"
+
+msgid "Boot events"
+msgstr "Paleisties įvykiai"
+
+msgid "Boot logs"
+msgstr "Įkrovos žurnalai"
+
+msgid "Boot rescue"
+msgstr "Valčių gelbėjimo žaidimai"
+
+msgid "Boot rescue?"
+msgstr "Valčių gelbėjimas?"
+
+msgid "Boot slot A?"
+msgstr "Įkrovos lizdas A?"
+
+msgid "Boot slot B?"
+msgstr "Įkrovos lizdas B?"
+
+msgid "Boot slots"
+msgstr "Boot lizdai"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Įkrovos būsena · Reikia 4 MiB"
+
+msgid "Boot system A"
+msgstr "Baterijos sistema A"
+
+msgid "Boot system B"
+msgstr "Baterijos sistema B"
+
+msgid "Boot timeout"
+msgstr "Įkrovos laikas baigėsi"
+
 msgid "Brightness"
 msgstr "Ryškumas"
+
+msgid "Brightness control unavailable."
+msgstr "Ryškumo valdymas nepasiekiamas."
+
+msgid "Browse archives"
+msgstr "Naršyti archyvus"
 
 msgid "Browse files"
 msgstr "Naršyti failus"
 
+msgid "Browse members"
+msgstr "Naršyti narius »"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Pasirinkite klonuoti"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs momentinės nuotraukos"
+
+msgid "Busy or duplicate target"
+msgstr "Paskirties vieta užimta arba dubliuota"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Tik skaityti"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   galima rašyti"
+
+msgid "CHROOT options"
+msgstr "CHROOT parinktys"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administratorius · Galima rašyti"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF atkūrimas"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Remontas sistema"
+
+msgid "CPU auto"
+msgstr "CPU automatiškai"
+
+msgid "CPU saver"
+msgstr "CPU taupymo priemonė"
+
 msgid "Cache"
 msgstr "Podėlis"
+
+msgid "Calibration required"
+msgstr "Reikia kalibravimo"
 
 msgid "Cancel"
 msgstr "Atsisakyti"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Nepavyksta rasti ar prijungti Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Nepavyksta patikrinti failų."
+
+msgid "Cannot open file session."
+msgstr "Nepavyksta atidaryti failo sesijos."
+
+msgid "Cannot open provisioning input"
+msgstr "Nepavyksta atidaryti aprūpinimo įvesties"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Nepavyksta nuskaityti archyvo. Atmetami saitai, specialūs failai ir nesaugūs keliai. Ribos 10,000 įrašai ir 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nepavyksta nuskaityti raktų"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Negalima naudoti šio archyvo. Patikrinkite leidėjo parašą."
+
 msgid "Capacity"
 msgstr "Talpa"
 
+msgid "Capacity unknown"
+msgstr "Talpa nežinoma"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Patikrinkite prisijungimo vardą, bateriją ir USB jungtį."
+
+msgid "Change GPT"
+msgstr "Keisti GPT"
+
+msgid "Changed"
+msgstr "Pakeista"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Pakeitimai išsaugomi diske. Netinkama komanda gali neleisti Fedora paleisti. Norėdami išeiti, įveskite exit."
+
+msgid "Charging"
+msgstr "Akumuliatoriaus įkrovimas"
+
+msgid "Check"
+msgstr "Patikrinti"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Patikrinkite Fedora įrankius ir teises."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Patikrinkite USB, ZIP dydį ir laisvą RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Patikrinkite „Wi-Fi“ ir savo SSH raktą."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Patikrinkite „Wi-Fi“, SSH paskirties vietą, known_hosts ir id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Patikrinkite ir pataisykite ext4"
+
+msgid "Check available memory and session."
+msgstr "Patikrinkite laisvą atmintį ir sesiją."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Patikrinkite baterijos būklę, įkrovą (mažiausiai 40%), Fedora vietos (8 GiB) ir archyvo apribojimus.Palikite 2 GiB laisvos vietos paskirties vietoje."
+
+msgid "Check battery, packages and storage."
+msgstr "Patikrinkite bateriją, paketus ir saugyklą."
+
+msgid "Check charge and free space."
+msgstr "Patikrinkite įkrovą ir laisvą vietą."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Patikrinti nepavyko. GPT nepakeitė."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Patikrinkite garsumą ir bateriją."
+
+msgid "Check kernel"
+msgstr "Patikrinti branduolį"
+
+msgid "Check password length"
+msgstr "Patikrinkite slaptažodžio ilgį"
+
+msgid "Check space and battery."
+msgstr "Patikrinkite erdvę ir bateriją."
+
+msgid "Check system"
+msgstr "Tikrinti sistemą"
+
+msgid "Check system health"
+msgstr "Patikrinkite sistemos būklę"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Patikrinkite USB grandinę, slaptažodį, tarpą ir tikslo vardą. Esami failai niekada nebus perrašyti."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Patikrinkite kompiuterio duomenų kabelį ir USB prievadą. Pabandykite prisijungti dar kartą."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Patikrinkite ext4 USB įrenginį ir slaptafrazę. Galima skaityti tik palaikomus, neaktyvius skaidinius. Esami failai išsaugomi."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Patikrinkite pilną atsarginę kopiją ir kiekvieną nuorodą į tą pačią vietą. Jei reikia, pradėkite naują pilną kopiją."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Patikrinkite paketų duomenų bazę, atnaujinkite Fedora arba iš naujo įdiekite pagrindinius paketus. Atnaujinkite, kad pamatytumėte naujausią DNF žurnalą."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Patikrinkite ankstesnį įkrovos žurnalą, ar nėra laiko apribojimų. Atjunkite USB įrenginius ir bandykite dar kartą."
+
+msgid "Check your input."
+msgstr "Patikrinkite savo įvestį."
+
+msgid "Check, upgrade or repair"
+msgstr "Patikrinkite, atnaujinkite arba pataisykite"
+
+msgid "Checking SSH…"
+msgstr "Tikrinamas SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Tikrinama ZIP santrauka…"
+
+msgid "Checking signature and contents…"
+msgstr "Parašo ir turinio tikrinimas…"
+
+msgid "Checking system…"
+msgstr "Tikrinimo sistema…"
+
+msgid "Choose a home file to restore"
+msgstr "Pasirinkite pagrindinį failą atkurti"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Pasirinkite naują pavadinimą esamame aplanke."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Pasirinkite skaidinį ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Švarus diegimas ištrina visus vartotojo duomenis, įrašo super, userdata ir active dtbo ir boot. Patikrinkite atsargines kopijas ir išorinį atkūrimo kelią."
+
+msgid "Clean packages"
+msgstr "Švarios pakuotės"
+
 msgid "Cleanup"
+msgstr "Išvalyti"
+
+msgid "Cleanup plan"
+msgstr "Valymo planas"
+
+msgid "Clear"
 msgstr "Išvalyti"
 
 msgid "Clear history"
 msgstr "Išvalyti istoriją"
 
+msgid "Clear package cache"
+msgstr "Išvalyti paketų talpyklą"
+
+msgid "Clear sideload files"
+msgstr "Išvalyti sideload failus"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Laikrodis neprieinamas. Sinchronizuoti laiką Fedora."
+
 msgid "Close"
 msgstr "Užverti"
 
+msgid "Close connections first"
+msgstr "Pirmiausia uždarykite ryšius"
+
+msgid "Close terminal"
+msgstr "Uždaryti terminalą"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Uždarykite perkėlimus ir naudokite vietinį administratoriaus seansą."
+
+msgid "Close transfers first."
+msgstr "Pirmiausia uždarykite pervedimus."
+
+msgid "Cold"
+msgstr "Šalta"
+
 msgid "Columns"
 msgstr "Stulpeliai"
+
+msgid "Compare"
+msgstr "Palyginti"
+
+msgid "Compare home files in two archives"
+msgstr "Palyginti namų failus dviejuose archyvuose"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Palyginkite ADB raktą · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Palyginkite kompiuterio pirštų atspaudus"
 
 msgid "Completed"
 msgstr "Užbaigti"
@@ -98,8 +683,47 @@ msgstr "Užbaigti"
 msgid "Confirm"
 msgstr "Patvirtinti"
 
+msgid "Confirm action"
+msgstr "Patvirtinti veiksmą"
+
+msgid "Confirm on device"
+msgstr "Patvirtinkite įrenginyje"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Patvirtinkite integruotame jutikliniame ekrane."
+
+msgid "Confirm operation"
+msgstr "Patvirtinti operaciją"
+
+msgid "Confirmation mismatch"
+msgstr "Patvirtinimo neatitiktis"
+
+msgid "Confirmed"
+msgstr "Patvirtinta"
+
 msgid "Connect"
 msgstr "Prisijungti"
+
+msgid "Connect a USB data cable"
+msgstr "Prijunkite USB duomenų kabelį"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Prijunkite USB duomenų kabelį MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Prijunkite USB duomenų kabelį prie kompiuterio."
+
+msgid "Connect from PC"
+msgstr "Prisijungti iš kompiuterio"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Prijunkite vieną ext4 USB diską su laisva vieta. Tai pakeis tik skaidinių lentelę. Failai nebus perkelti ir OS nebus įdiegta. Duomenys gali būti prarasti."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Pirmiausia prisijunkite prie „Wi-Fi“."
+
+msgid "Connect with password"
+msgstr "Prisijungti su slaptažodžiu"
 
 msgid "Connected"
 msgstr "Prisijungta"
@@ -116,23 +740,62 @@ msgstr "Išsamiau apie ryšį"
 msgid "Connection failed"
 msgstr "Ryšys patyrė nesėkmę"
 
+msgid "Connection failed. Check the password."
+msgstr "Patikrinkite slaptažodį."
+
 msgid "Connections"
 msgstr "Ryšiai"
 
 msgid "Continue"
 msgstr "Tęsti"
 
+msgid "Continue to Fedora"
+msgstr "Tęsti į Fedora"
+
+msgid "Cool"
+msgstr "Nuostabu"
+
+msgid "Copied and verified"
+msgstr "Nukopijuota ir patvirtinta"
+
 msgid "Copy"
 msgstr "Kopijuoti"
+
+msgid "Copy and verify"
+msgstr "Kopijuoti ir patikrinti"
+
+msgid "Copy files to USB"
+msgstr "Kopijuoti failus į USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopijuoti pirmą kartą, kai perkeliate per diskus."
 
 msgid "Copy here"
 msgstr "Kopijuoti čia"
 
+msgid "Copy queue"
+msgstr "Kopijuoti eilę"
+
+msgid "Copy to"
+msgstr "Kopijuoti į"
+
 msgid "Copying"
 msgstr "Kopijuojama"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nepavyko taikyti CPU režimas visiems klasteriams."
+
+msgid "Could not save. Remove a key."
+msgstr "Nepavyko įrašyti. Pašalinti raktą."
+
 msgid "Create"
 msgstr "Sukurti"
+
+msgid "Create ZIP"
+msgstr "Sukurti ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Momentinės nuotraukos arba įrašomos kopijos kūrimas"
 
 msgid "Create folder"
 msgstr "Sukurti aplanką"
@@ -140,20 +803,116 @@ msgstr "Sukurti aplanką"
 msgid "Create…"
 msgstr "Sukurti…"
 
+msgid "Critical"
+msgstr "Kritiškas"
+
+msgid "Current administrator session"
+msgstr "Dabartinė administratoriaus sesija"
+
+msgid "Current boot"
+msgstr "Dabartinė įkrova"
+
+msgid "Current layout"
+msgstr "Dabartinis išdėstymas"
+
+msgid "Current layout and new plan"
+msgstr "Dabartinis išdėstymas ir naujas planas"
+
+msgid "Custom names and order"
+msgstr "Pasirinktiniai pavadinimai ir tvarka"
+
 msgid "Cut"
 msgstr "Iškirpti"
+
+msgid "DEFLATE init"
+msgstr "Nepavyksta paleisti DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF talpykla"
+
+msgid "DNF check"
+msgstr "DNF tikrinimas"
+
+msgid "DNF completed."
+msgstr "DNF užbaigtas."
+
+msgid "DNF job running…"
+msgstr "Vykdoma DNF užduotis…"
+
+msgid "DNF packages"
+msgstr "DNF paketai"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF iš naujo įdiegia bash, coreutils, RPM ir dnf5. Laikykite įjungtą, kol darbas bus baigtas."
+
+msgid "DNF reported an error."
+msgstr "DNF pranešė apie klaidą."
+
+msgid "DNF update"
+msgstr "DNF atnaujinimas"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF atnaujina Fedora naudotojo erdvę. Branduolio, atkūrimo ir įkrovos paketai neįtraukiami. Laikykite maitinimo šaltinį įjungtą, kol užduotis bus baigta."
 
 msgid "Dark"
 msgstr "Tamsus"
 
+msgid "Data allocation"
+msgstr "Duomenų paskirstymas"
+
+msgid "Data loss consent"
+msgstr "Duomenų praradimo sutikimas"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Duomenys gali būti prarasti. Įveskite tiksliai, kad patvirtintumėte."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Duomenys pasirinktame skaidinyje gali būti prarasti. Patikrinkite atsarginę kopiją ir skaidinio numerį. Įrašymo negalima atšaukti."
+
+msgid "Data partitions"
+msgstr "Duomenų skaidiniai"
+
+msgid "Data · "
+msgstr "Duomenys · "
+
+msgid "Date ↓"
+msgstr "Data ↓"
+
+msgid "Dead"
+msgstr "Negyvas"
+
+msgid "December"
+msgstr "gruodžio"
+
+msgid "Decrypt"
+msgstr "Iššifruoti"
+
+msgid "Decrypt file"
+msgstr "Iššifruoti failą"
+
 msgid "Delete"
 msgstr "Ištrinti"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Ištrinti paskyras, asmeninius duomenis ir pridėtas programas?"
 
 msgid "Delete files"
 msgstr "Ištrinti failus"
 
+msgid "Delete staged files?"
+msgstr "Ištrinti sustabdytus failus?"
+
+msgid "Delete…"
+msgstr "Ištrinti…"
+
 msgid "Deny"
 msgstr "Drausti"
+
+msgid "Dependencies"
+msgstr "Priklausomybės"
+
+msgid "Dependencies and core files"
+msgstr "Priklausomybės ir pagrindiniai failai"
 
 msgid "Desktop"
 msgstr "Darbalaukis"
@@ -161,20 +920,41 @@ msgstr "Darbalaukis"
 msgid "Details"
 msgstr "Išsamiau"
 
+msgid "Detected"
+msgstr "Aptikta"
+
 msgid "Device"
 msgstr "Įrenginys"
+
+msgid "Device mode"
+msgstr "Įrenginio veiksena"
 
 msgid "Device status"
 msgstr "Įrenginio būsena"
 
+msgid "Device, versions and installation"
+msgstr "Įrenginys, versijos ir montavimas"
+
 msgid "Devices"
 msgstr "Įrenginiai"
+
+msgid "Diagnose"
+msgstr "Diagnozė"
 
 msgid "Diagnostics"
 msgstr "Diagnostika"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika ir RPM vientisumas"
+
 msgid "Disabled"
 msgstr "Išjungta"
+
+msgid "Discard RAM copy"
+msgstr "Atmesti RAM kopiją"
+
+msgid "Discharging"
+msgstr "Iškrovimas"
 
 msgid "Disconnect"
 msgstr "Atsijungti"
@@ -185,8 +965,35 @@ msgstr "Atsijungta"
 msgid "Disk"
 msgstr "Diskas"
 
+msgid "Disk & network"
+msgstr "Diskas ir tinklas"
+
+msgid "Disk check"
+msgstr "Diskų tikrinimas"
+
+msgid "Disk passphrase"
+msgstr "Disko slaptafrazė"
+
+msgid "Disk report"
+msgstr "Diskų ataskaita"
+
+msgid "Disk response unavailable"
+msgstr "Disko atsakas nepasiekiamas"
+
+msgid "Disk usage"
+msgstr "Disko naudojimas"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Diskas · UFS + USB   /   Tinklas · Neįtraukia grįžtamojo ciklo"
+
 msgid "Display"
 msgstr "Rodyti"
+
+msgid "Display and CPU"
+msgstr "Ekranas ir ekranas CPU"
+
+msgid "Display and appearance"
+msgstr "Ekranas ir išvaizda"
 
 msgid "Display, security and input"
 msgstr "Ekranas, saugumas ir įvestis"
@@ -197,17 +1004,134 @@ msgstr "Atlikta"
 msgid "Download"
 msgstr "Atsiuntimas"
 
+msgid "Download system archive"
+msgstr "Parsisiųsti sistemos archyvą"
+
 msgid "Downloading"
 msgstr "Atsiunčiamas"
+
+msgid "Downloading system…"
+msgstr "Parsisiuntimo sistema…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Atsisiuntimai ir ADB sideload"
+
+msgid "Dual"
+msgstr "Dvigubas"
+
+msgid "Duplicate files"
+msgstr "Dubliuoti failus"
+
+msgid "Each account has its own trusted computers."
+msgstr "Kiekviena paskyra turi savo patikimus kompiuterius."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Kiekviena sistemos kopija atitinka savo įkrovos lizdą."
 
 msgid "Edit"
 msgstr "Taisyti"
 
+msgid "Empty folder"
+msgstr "Tuščias katalogas"
+
+msgid "Enable 5 min"
+msgstr "Įjungti 5 min"
+
 msgid "Enabled"
 msgstr "Įjungtas"
 
+msgid "Encrypt"
+msgstr "Užšifruoti"
+
+msgid "Encrypt and back up"
+msgstr "Užšifruokite ir sukurkite atsarginę kopiją"
+
+msgid "Encrypt file"
+msgstr "Užšifruoti failą"
+
+msgid "Encrypted USB backup"
+msgstr "Užšifruota USB atsarginė kopija"
+
+msgid "Encrypted partition backups"
+msgstr "Užšifruotos skaidinių atsarginės kopijos"
+
+msgid "Encrypted remote backup"
+msgstr "Užšifruota nuotolinė atsarginė kopija"
+
 msgid "Encryption"
 msgstr "Šifravimas"
+
+msgid "Enter"
+msgstr "Įvesti"
+
+msgid "Enter the backup passphrase."
+msgstr "Įveskite atsarginę slaptafrazę."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Įveskite originalą userdata gebėjimas peržiūrėti."
+
+msgid "Erase"
+msgstr "Ištrinti"
+
+msgid "Erase all data and install"
+msgstr "Ištrinkite visus duomenis ir įdiekite"
+
+msgid "Erase and install"
+msgstr "Ištrinti ir įdiegti"
+
+msgid "Error "
+msgstr "Klaida "
+
+msgid "Error help"
+msgstr "Klaidos pagalba"
+
+msgid "Errors"
+msgstr "Klaidos"
+
+msgid "Errors corrected."
+msgstr "Klaidos ištaisytos."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Aptikta klaidų. Prieš bandydami automatinį taisymą sukurkite atsarginę kopiją."
+
+msgid "Estimate"
+msgstr "Apskaičiuota"
+
+msgid "Estimate includes excluded files."
+msgstr "Apskaičiavimas apima neįtrauktus failus."
+
+msgid "Estimate unavailable"
+msgstr "Skaičiavimas nepasiekiamas"
+
+msgid "Estimated full in · "
+msgstr "Apytikslis pilnas įėjimas · "
+
+msgid "Estimated wear · A"
+msgstr "Numatomas nusidėvėjimas · A"
+
+msgid "Estimated wear · B"
+msgstr "Numatomas nusidėvėjimas · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Neįtraukia įkrovos, programinės įrangos, žinomų raktų ir talpyklų."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Neįskaičiuoti priedai · 0 – 100%"
+
+msgid "Execute"
+msgstr "Vykdyti"
+
+msgid "Existing dual boot"
+msgstr "Esamas dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Esami failai išsaugomi."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Esamų skaidinių negalima skaičiuoti du kartus."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Tikėtasi Uke Fedora manifest.json, SHA256SUMS, boot.img ir linux.img arba userdata.img."
 
 msgid "Expired"
 msgstr "Nebegaliojantis"
@@ -215,26 +1139,173 @@ msgstr "Nebegaliojantis"
 msgid "Export"
 msgstr "Eksportuoti"
 
+msgid "Export as a file on USB"
+msgstr "Eksportuoti kaip failą į USB"
+
+msgid "Export image"
+msgstr "Eksportuoti paveikslėlį"
+
+msgid "Export to USB"
+msgstr "Eksportuoti į USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksportuoti nešifruotą atvaizdą į USB"
+
+msgid "External volume"
+msgstr "Išorinis tūris"
+
 msgid "Extract"
 msgstr "Išpakuoti"
+
+msgid "Extract to folder"
+msgstr "Išskleisti į aplanką"
+
+msgid "Extraction folder"
+msgstr "Ištraukimo aplankas"
+
+msgid "Extras"
+msgstr "Papildoma"
+
+msgid "Failed service start"
+msgstr "Nepavyko paleisti tarnybos"
+
+msgid "Failed services"
+msgstr "Nepavykusios paslaugos"
+
+msgid "Failed. Check your entries."
+msgstr "Nepavyko. Patikrinkite įrašus."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot pora paruošta"
+
+msgid "February"
+msgstr "vasario"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT galima rašyti"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora failai ir šios paskyros namai. Neįtraukia įkrovos, programinės įrangos, žinomų raktų ir talpyklų. Asmeniniai failai gali turėti slaptų duomenų."
+
+msgid "Fedora in "
+msgstr "Fedora ir "
+
+msgid "Fedora only"
+msgstr "Tik Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora paketai"
+
+msgid "Fedora repair center"
+msgstr "Fedora remonto centras"
+
+msgid "Fedora root"
+msgstr "Fedora šaknis"
+
+msgid "Fedora root verified"
+msgstr "Fedora root patvirtintas"
+
+msgid "Fedora share"
+msgstr "Fedora dalis"
+
+msgid "Fedora share (%)"
+msgstr "Fedora dalis (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora naudoja visą vietą, likusią po priedų."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Mažiausiai 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Skaityti ir rašyti"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, diskas ir terminalas"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub leidimų gavimas…"
+
+msgid "Fetching releases…"
+msgstr "Gaunami leidiniai…"
+
+msgid "File changed. Select it again."
+msgstr "Failas pakeistas. Pasirinkite jį dar kartą."
+
+msgid "File copy"
+msgstr "Failo kopija"
+
+msgid "File could not be saved"
+msgstr "Failas negalėjo būti įrašytas"
+
+msgid "File details"
+msgstr "Failo detalės"
+
+msgid "File integrity"
+msgstr "Failų vientisumas"
+
 msgid "File name"
 msgstr "Failo pavadinimas"
+
+msgid "File operation in progress."
+msgstr "Vykdoma failo operacija."
+
+msgid "File restored"
+msgstr "Failas atkurtas"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Failų tarnyba sustabdyta. Tinklo ryšys vis dar aktyvus."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Failų bendrinimas ir terminalas reikalauja administratoriaus slaptažodį."
 
 msgid "File system"
 msgstr "Failų sistema"
 
+msgid "File systems"
+msgstr "Failų sistemos"
+
+msgid "File transfer · Back to SSH"
+msgstr "Failų perdavimas · Atgal į SSH"
+
 msgid "Files"
 msgstr "Failai"
+
+msgid "Files and shell"
+msgstr "Failai ir shell"
+
+msgid "Files extracted"
+msgstr "Ištraukti failai"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Failai bus perkelti į naują „Uke-…“ aplanką jūsų namuose. Esami failai bus išsaugoti."
 
 msgid "Filesystem"
 msgstr "Failų sistema"
 
+msgid "Filesystem check"
+msgstr "Failų sistemos tikrinimas"
+
+msgid "Filesystem clean."
+msgstr "Failų sistema švari."
+
 msgid "Filters"
 msgstr "Filtrai"
+
+msgid "First install"
+msgstr "Pirmą kartą įdiegti"
+
+msgid "First only"
+msgstr "Tik pirmas"
+
+msgid "Flashlight"
+msgstr "Žibintuvėlis"
+
+msgid "Flashlight unavailable."
+msgstr "Žibintuvėlis nepasiekiamas."
+
+msgid "Flashlight · 60 s"
+msgstr "Žibintuvėlis · 60 s"
 
 msgid "Folder"
 msgstr "Aplankas"
@@ -242,14 +1313,101 @@ msgstr "Aplankas"
 msgid "Folders and permissions"
 msgstr "Aplankai ir leidimai"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB, įveskite atsarginę kopiją iš namų."
+
 msgid "Forget"
 msgstr "Pamiršti"
+
+msgid "Forget saved network?"
+msgstr "Pamiršote išsaugotą tinklą?"
+
+msgid "Forget this computer"
+msgstr "Pamiršti šį kompiuterį"
+
+msgid "Format status unavailable"
+msgstr "Formato būsena nepasiekiama"
+
+msgid "Format unverified"
+msgstr "Formatas nepatikrintas"
+
+msgid "Formatting ext4"
+msgstr "Formatuojama ext4"
+
+msgid "Free space and cache"
+msgstr "Laisvos vietos ir talpykla"
+
+msgid "Friday"
+msgstr "Penktadienis"
+
+msgid "Full"
+msgstr "Įkrauta"
+
+msgid "Full + reserve"
+msgstr "Pilnas + rezervas"
+
+msgid "Full backup"
+msgstr "Pilna atsarginė kopija"
+
+msgid "Full file backup"
+msgstr "Pilna failų atsarginė kopija"
+
+msgid "Full or incremental"
+msgstr "Visas arba papildomas"
+
+msgid "Full stall"
+msgstr "Pilna atmintis stall"
+
+msgid "GPT and rollback"
+msgstr "GPT ir atkūrimas"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT keitimas · Duomenų praradimo rizika"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT pakeitimai gali ištrinti duomenis. Failų sistemos nėra perkeliamos."
+
+msgid "GPT digest failed"
+msgstr "GPT santrauka nepavyko"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT neatkuria failų. Reikia asmeninės atsarginės kopijos."
+
+msgid "GPT header checksum differs"
+msgstr "GPT antraštės kontrolinė suma skiriasi"
+
+msgid "GPT map and USB edits"
+msgstr "GPT žemėlapis ir USB redagavimai"
+
+msgid "GPT name"
+msgstr "GPT pavadinimas"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT šaltinio skaitymas buvo nebaigtas"
+
+msgid "GPT tools"
+msgstr "GPT įrankiai"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT patvirtintas. Įdiekite sistemos atvaizdus prieš įkrovą."
 
 msgid "Gateway"
 msgstr "Tinklų sietuvas"
 
+msgid "Generations"
+msgstr "Kartos"
+
+msgid "GitHub access or verification failed."
+msgstr "„GitHub“ prieiga arba patvirtinimas nepavyko."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, vietinis ZIP ir USB"
+
 msgid "Go back"
 msgstr "Grįžti"
+
+msgid "Go to path · home / usb"
+msgstr "Eiti į kelią · home / USB"
 
 msgid "Good"
 msgstr "Geras"
@@ -263,14 +1421,29 @@ msgstr "Tinklelis"
 msgid "Group"
 msgstr "Grupė"
 
+msgid "Grow…"
+msgstr "Augti…"
+
 msgid "Help"
 msgstr "Pagalba"
 
 msgid "Hidden"
 msgstr "paslėpta"
 
+msgid "Hidden SSID"
+msgstr "Paslėptas SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Paslėptas Wi-Fi ryšys"
+
 msgid "Hide"
 msgstr "Slėpti"
+
+msgid "Hide hidden files"
+msgstr "Slėpti paslėptus failus"
+
+msgid "Hide keyboard"
+msgstr "Slėpti klaviatūrą"
 
 msgid "History"
 msgstr "Istorija"
@@ -278,50 +1451,389 @@ msgstr "Istorija"
 msgid "Home"
 msgstr "Pradžia"
 
+msgid "Home files"
+msgstr "Pagrindiniai failai"
+
+msgid "Home files differing between the selected archives"
+msgstr "Pagrindiniai failai skiriasi tarp pasirinktų archyvų"
+
 msgid "Home folder"
 msgstr "Namų aplankas"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Pagrindinis aplankas · Vienas failas · Maksimalus 1 GiB"
+
+msgid "Hot"
+msgstr "Karšta"
+
+msgid "I understand. Continue"
+msgstr "Aš suprantu. Tęsti"
+
+msgid "I verified my backup and recovery path"
+msgstr "Patikrinau atsarginės kopijos ir atkūrimo kelią"
+
+msgid "I/O error"
+msgstr "I/O klaida"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatoriai paslėpti."
 
 msgid "Idle"
 msgstr "Neveiklus"
 
+msgid "Image"
+msgstr "Disko atvaizdis"
+
+msgid "Image exported to USB"
+msgstr "Vaizdas eksportuojamas į USB"
+
+msgid "Image overflow"
+msgstr "Vaizdas viršija talpą"
+
+msgid "Image verified"
+msgstr "Paveikslėlis patvirtintas"
+
+msgid "Image · Read only"
+msgstr "Paveikslėlis · Tik skaityti"
+
+msgid "Incremental"
+msgstr "Inkrementinė atsarginė kopija"
+
+msgid "Incremental backup"
+msgstr "Inkrementinė atsarginė kopija"
+
 msgid "Information"
 msgstr "Informacija"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Įvestis"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Patikrinkite arba pataisykite įrašomą chroot"
+
+msgid "Install age"
+msgstr "Įdiegti amžių"
+
+msgid "Install stopped · "
+msgstr "Diegimas sustabdytas · "
+
+msgid "Installation"
+msgstr "Įrengimas"
 
 msgid "Installation and partitioning"
 msgstr "Diegimas ir disko skaidymas"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Diegimas užblokuotas. Patikrinkite sesiją ir diską."
+
 msgid "Installed"
 msgstr "Įdiegta"
+
+msgid "Installed · Four partitions verified"
+msgstr "Įdiegtas · Patikrinti keturi skaidiniai"
+
+msgid "Insufficient free space."
+msgstr "Nepakanka laisvos vietos."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nepakanka vietos. Patikrinkite talpą ir pasirinktinius skaidinius."
+
+msgid "Interface language"
+msgstr "Sąsajos kalba"
+
+msgid "Interface scale"
+msgstr "Sąsajos skalė"
+
+msgid "Internal layout"
+msgstr "Vidinis išdėstymas"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Pertraukti atsisiuntimai atnaujinami automatiškai"
+
+msgid "Invalid compressed data"
+msgstr "Netinkami suglaudinti duomenys"
+
+msgid "Invalid extent"
+msgstr "Neteisingas disko diapazonas"
+
+msgid "Invalid name"
+msgstr "Netinkamas pavadinimas"
+
+msgid "Invalid optional size."
+msgstr "Negaliojantis pasirenkamas dydis."
+
+msgid "Invalid partition"
+msgstr "Netinkamas skaidinys"
+
+msgid "Invalid signature"
+msgstr "Negaliojantis parašas"
+
+msgid "Invalid value. Check the size."
+msgstr "Netinkama reikšmė. Patikrinkite dydį."
+
+msgid "Irreversible · Active slot"
+msgstr "Negrįžtamas · Aktyvus lizdas"
+
+msgid "January"
+msgstr "sausio"
+
+msgid "Join Wi-Fi"
+msgstr "Prisijungti prie „Wi-Fi“"
+
+msgid "July"
+msgstr "liepos"
+
+msgid "June"
+msgstr "birželio"
+
+msgid "KDE and GNOME"
+msgstr "KDE ir GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Išsaugokite failus arba pradėkite iš naujo"
+
+msgid "Keep my personal files"
+msgstr "Išsaugoti mano asmeninius failus"
+
+msgid "Keep power and USB connected."
+msgstr "Laikykite maitinimo ir USB prijungtas."
+
+msgid "Keep power and storage connected."
+msgstr "Maitinimo ir saugyklos jungtis."
+
+msgid "Keep power on until completion."
+msgstr "Laikykite maitinimą, kol baigsite."
+
+msgid "Keep power on until the job completes."
+msgstr "Laikykite maitinimą įjungtą, kol darbas bus baigtas."
+
+msgid "Keep the system"
+msgstr "Laikykite sistemą"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Laikykite planšetinį kompiuterį įjungtą, kol operacija bus baigta."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Išsaugokite slaptafrazę, nes jos negalima atkurti."
 
 msgid "Kernel"
 msgstr "Branduolys"
 
+msgid "Kernel and channel"
+msgstr "Branduolys ir kanalas"
+
+msgid "Kernel oops"
+msgstr "Branduolio oops"
+
+msgid "Kernel panic"
+msgstr "Branduolio panika"
+
+msgid "Kernel recovery"
+msgstr "Branduolio atkūrimas"
+
+msgid "Kernel · "
+msgstr "Branduolys · "
+
+msgid "Key exists. Use session only."
+msgstr "Raktas egzistuoja. Naudokite tik sesiją."
+
+msgid "Key installation failed."
+msgstr "Rakto diegimas nepavyko."
+
 msgid "Keyboard"
 msgstr "Klaviatūra"
+
+msgid "Keyboard layout"
+msgstr "Klaviatūros išdėstymas"
+
+msgid "Keyboard layout and devices"
+msgstr "Klaviatūros išdėstymas ir įrenginiai"
+
+msgid "Keys only"
+msgstr "Tik raktai"
+
+msgid "Keys only · 15 min"
+msgstr "Tik raktai · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Tik skaityti"
 
 msgid "Language"
 msgstr "Kalba"
 
+msgid "Language and input"
+msgstr "Kalba ir įvestis"
+
 msgid "Language name"
 msgstr "Lietuvių"
+
+msgid "Last byte"
+msgstr "Paskutinis baitas"
+
+msgid "Latest known local package"
+msgstr "Paskutinis žinomas vietinis paketas"
+
+msgid "Layout"
+msgstr "Išdėstymas"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Maketo pakeitimai paveikia visą duomenų sritį."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Palikite bent 64 GiB Android."
+
+msgid "Leaving cancels the download."
+msgstr "Išeinant atšaukiamas atsisiuntimas."
 
 msgid "Light"
 msgstr "Šviesus"
 
+msgid "Lines examined · "
+msgstr "Išnagrinėtos linijos · "
+
+msgid "Linux space"
+msgstr "Linux erdvė"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly santrauka"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly be priedų naudoja atsargas userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Pasirinktinis"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Nėra parinkiklio"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Pasirenkamieji skaidiniai"
+
 msgid "List"
 msgstr "Sąrašas"
+
+msgid "List truncated"
+msgstr "Sąrašas sutrumpintas"
+
+msgid "Local "
+msgstr "Vietinis "
+
+msgid "Local ZIP"
+msgstr "Vietinis ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Vietinis tinklas · OpenSSH"
 
 msgid "Lock"
 msgstr "Užrakinti"
 
+msgid "Lock and monitor"
+msgstr "Užrakinti ir stebėti"
+
+msgid "Lock and session"
+msgstr "Užraktas ir sesija"
+
+msgid "Lock private screens"
+msgstr "Užrakinti privačius ekranus"
+
+msgid "Lock rotation"
+msgstr "Užrakinti sukimąsi"
+
+msgid "Lock when idle at home"
+msgstr "Užrakinti, kai tuščiąja eiga namuose"
+
+msgid "Locking cancels the paused queue."
+msgstr "Užrakinimas atšaukia pristabdytą eilę."
+
+msgid "Locking ends authorization."
+msgstr "Užrakinimas nutraukia autorizavimą."
+
+msgid "Logs"
+msgstr "Žurnalai"
+
+msgid "Looking for archives…"
+msgstr "Ieškoti archyvų…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Asmeniniai failai"
+
+msgid "MTP + serial shell"
+msgstr "MTP + nuoseklusis korpusas"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Skaityti ir rašyti"
+
+msgid "MTP · Read only"
+msgstr "MTP · Tik skaityti"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Sukuria vietinę kopiją root subvolume tame pačiame diske. Neįtraukiami įdėtiniai antriniai tomai."
+
+msgid "Manage keys"
+msgstr "Tvarkyti raktus"
+
+msgid "Manual"
+msgstr "Rankinis"
+
+msgid "Manual capacity"
+msgstr "Rankinis pajėgumas"
+
+msgid "March"
+msgstr "kovo"
+
+msgid "May"
+msgstr "gegužės"
+
+msgid "Measured power"
+msgstr "Išmatuota galia"
+
 msgid "Memory"
 msgstr "Atmintis"
+
+msgid "Memory in use"
+msgstr "Naudojama atmintis"
+
+msgid "Memory pressure · 10 s"
+msgstr "Atminties slėgis · 10 s"
+
+msgid "Memory settings"
+msgstr "Atminties nustatymai"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Šifruotų „Android“ duomenų perkėlimas nėra patikrintas."
+
+msgid "Minimums"
+msgstr "Mažiausios vertės"
+
+msgid "Missing SSH public key."
+msgstr "Trūksta SSH viešojo rakto."
+
+msgid "Missing UFS partition"
+msgstr "Trūksta UFS skaidinio"
+
+msgid "Missing signature"
+msgstr "Trūksta parašo"
 
 msgid "Mode"
 msgstr "Veiksena"
 
+msgid "Monday"
+msgstr "Pirmadienis"
+
+msgid "More actions  ›"
+msgstr "Daugiau veiksmų ›"
+
 msgid "Mount"
 msgstr "Prijungti"
+
+msgid "Mount failure"
+msgstr "Montavimo nesėkmė"
+
+msgid "Mount read-only"
+msgstr "Prijungti tik skaitymui"
 
 msgid "Mouse"
 msgstr "Pelė"
@@ -329,35 +1841,188 @@ msgstr "Pelė"
 msgid "Move"
 msgstr "Perkelti"
 
+msgid "Move to"
+msgstr "Perkelti į"
+
 msgid "Moving"
 msgstr "Perkeliama"
+
+msgid "My files over USB"
+msgstr "Mano failai per USB"
 
 msgid "Name"
 msgstr "Pavadinimas"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Pavadinimas jau egzistuoja. Pasirinkite naują pavadinimą."
+
+msgid "Name ↑"
+msgstr "Pavadinimas ↑"
+
+msgid "Name…"
+msgstr "Failo pavadinimas…"
+
 msgid "Network"
 msgstr "Tinklas"
+
+msgid "Network active"
+msgstr "Aktyvus tinklas"
+
+msgid "Network backup"
+msgstr "Tinklo atsarginių kopijų kūrimas"
+
+msgid "Network operation failed"
+msgstr "Tinklo operacija nepavyko"
+
+msgid "Network profiles"
+msgstr "Tinklo profiliai"
+
+msgid "Network removed"
+msgstr "Tinklas pašalintas"
+
+msgid "Network session ended."
+msgstr "Tinklo seansas baigtas."
+
+msgid "Network task"
+msgstr "Tinklo užduotis"
+
+msgid "Network · RX + TX"
+msgstr "Tinklas · RX + TX"
 
 msgid "New"
 msgstr "Naujas"
 
+msgid "New file path"
+msgstr "Naujas failo kelias"
+
 msgid "New folder"
 msgstr "Naujas aplankas"
+
+msgid "New unencrypted .img file"
+msgstr "Naujas nešifruotas .img failas"
 
 msgid "Next"
 msgstr "Kitas"
 
+msgid "Next RAM terminal"
+msgstr "Kitas RAM terminalas"
+
+msgid "Next boot target"
+msgstr "Kitas įkrovos tikslas"
+
+msgid "Next boot · "
+msgstr "Kitas paleidimas · "
+
+msgid "No Android data or shared boot state."
+msgstr "Nėra ’Android’ duomenų ar bendras įkrovos būsenos."
+
+msgid "No IPv4"
+msgstr "Nėra IPv4"
+
+msgid "No USB data link"
+msgstr "Nėra USB duomenų ryšio"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Šiam pasirinkimui nerasta USB istorijos. Pirmiausia sukurkite pilną atsarginę kopiją."
+
+msgid "No adjacent space"
+msgstr "Nėra gretimo tarpo"
+
 msgid "No battery"
 msgstr "Nėra akumuliatoriaus"
+
+msgid "No differences in these home files."
+msgstr "Nėra skirtumų šiuose namų failuose."
+
+msgid "No disks"
+msgstr "Nėra disko"
+
+msgid "No eligible Fedora administrator."
+msgstr "Netinkamas Fedora administratorius."
+
+msgid "No eligible administrator"
+msgstr "Nėra tinkamo administratoriaus"
+
+msgid "No eligible archives."
+msgstr "Tinkamų archyvų nėra."
+
+msgid "No image"
+msgstr "Nėra paveikslėlio"
+
+msgid "No items yet."
+msgstr "Prekių dar nėra."
 
 msgid "No matches"
 msgstr "Nėra atitikmenų"
 
+msgid "No matching archives."
+msgstr "Nėra atitinkančių archyvų."
+
+msgid "No networks found. Scan again."
+msgstr "Tinklų nerasta. Nuskaitykite dar kartą."
+
+msgid "No partitions in this view."
+msgstr "Šiame rodinyje nėra skaidinių."
+
+msgid "No password required"
+msgstr "Slaptažodžio nereikia"
+
+msgid "No records"
+msgstr "Įrašų nėra"
+
+msgid "No records available."
+msgstr "Įrašų nėra."
+
+msgid "No records to export."
+msgstr "Nėra eksportuotinų įrašų."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Kompiuterio neatsako. Patikrinkite USB duomenų kabelį ir bandykite dar kartą."
+
+msgid "No saved computers"
+msgstr "Nėra išsaugotų kompiuterių"
+
+msgid "No sideload files."
+msgstr "Nėra sideload failus."
+
+msgid "No signature"
+msgstr "Parašo nėra"
+
+msgid "No split without extra partitions."
+msgstr "Nėra split be papildomų pertvarų."
+
+msgid "No trusted keyring"
+msgstr "Nėra patikimo raktų rinkinio"
+
+msgid "No verified GPT."
+msgstr "Nėra patikrinto GPT."
+
+msgid "No verified installation path."
+msgstr "Nėra patvirtinto diegimo kelio."
+
+msgid "No verified reset image available."
+msgstr "Nėra patvirtinto atkūrimo vaizdo."
+
+msgid "No visible error entries"
+msgstr "Nėra matomų klaidų įrašų"
+
 msgid "Normal"
 msgstr "Normalus"
 
+msgid "Not charging"
+msgstr "Nekraunama"
+
+msgid "Not mounted"
+msgstr "Nesumontuota"
+
+msgid "November"
+msgstr "lapkričio"
+
 msgid "OK"
 msgstr "Gerai"
+
+msgid "October"
+msgstr "spalio"
 
 msgid "Off"
 msgstr "Išjungta"
@@ -365,32 +2030,155 @@ msgstr "Išjungta"
 msgid "Offline"
 msgstr "Atjungtas"
 
+msgid "Offline check"
+msgstr "Patikrinkite neprisijungę"
+
 msgid "On"
 msgstr "Įjungta"
 
 msgid "On-screen keyboard"
 msgstr "Ekraninė klaviatūra"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "Į USB įrašomos tik anoniminės santraukos."
+
+msgid "Only empty folders can be deleted."
+msgstr "Galima ištrinti tik tuščius aplankus."
+
+msgid "Only local package information is shown."
+msgstr "Rodoma tik vietinė paketo informacija."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Tik kodas ir trumpas paaiškinimas yra įtraukti."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Pasitikėkite tik savo kompiuteriu. Ši sesija gali valdyti Wi-Fi, SSH, failus, atsargines kopijas ir atnaujinimus per ukerec. Shell darbo erdvė yra laikina."
+
 msgid "Open"
 msgstr "Atverti"
+
+msgid "Open MTP read-only"
+msgstr "Atidaryti MTP tik skaityti"
+
+msgid "Open USB from Home first."
+msgstr "Pirmiausia atidarykite USB iš namų."
 
 msgid "Open folder"
 msgstr "Atverti aplanką"
 
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP parašas patikrintas"
+
+msgid "Operation failed"
+msgstr "Operacija nepavyko"
+
+msgid "Operation failed."
+msgstr "Operacija nepavyko."
+
+msgid "Operation failed. Try again."
+msgstr "Operacija nepavyko. Bandykite dar kartą."
+
+msgid "Operation stopped. "
+msgstr "Operacija sustabdyta. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operacija negalima. Patikrinkite įkrovos reikalavimus."
+
+msgid "Optional partitions"
+msgstr "Pasirenkamieji skaidiniai"
+
+msgid "Original extent"
+msgstr "Pradinė apimtis"
+
+msgid "Original partition table."
+msgstr "Originali skirsnių lentelė."
+
+msgid "Original userdata capacity"
+msgstr "Originalas userdata talpa"
+
 msgid "Other"
 msgstr "Kita"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Kitas swap ar nepalaikomas branduolys"
+
+msgid "Out of memory"
+msgstr "Iš atminties"
+
+msgid "Over voltage"
+msgstr "Virš įtampos"
+
+msgid "Overheat"
+msgstr "Perkaitimas"
 
 msgid "Overview"
 msgstr "Apžvalga"
 
+msgid "Overwrite data"
+msgstr "Perrašyti duomenis"
+
 msgid "Owner"
 msgstr "Savininkas"
+
+msgid "Owner ID is preserved."
+msgstr "Savininkas ID yra išsaugotas."
 
 msgid "Ownership"
 msgstr "Nuosavybė"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG išsaugotas jūsų namų aplanke."
+
+msgid "Package history"
+msgstr "Paketų istorija"
+
+msgid "Package installation"
+msgstr "Paketo diegimas"
+
+msgid "Partition backup verified"
+msgstr "Patikrinta skaidinio atsarginė kopija"
+
+msgid "Partition details"
+msgstr "Skirsnio detalės"
+
+msgid "Partition disk"
+msgstr "Skaidinio diskas"
+
+msgid "Partition manager"
+msgstr "Skaidinių tvarkyklė"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Skirsnių planas · 1 MiB lygiavimas"
+
+msgid "Partition sizes"
+msgstr "Skaidinių dydžiai"
+
+msgid "Partitioning"
+msgstr "Skaidymas"
+
+msgid "Partitions"
+msgstr "Pertvaros"
+
+msgid "Passed"
+msgstr "Išlaikyta"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Slaptafrazė · 8–128 baitai"
+
 msgid "Password"
 msgstr "Slaptažodis"
+
+msgid "Password and key · 5 min"
+msgstr "Slaptažodis ir raktas · 5 min"
+
+msgid "Password required"
+msgstr "Reikalingas slaptažodis"
+
+msgid "Password · 5 min"
+msgstr "Slaptažodis · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Slaptažodis, tuščiosios eigos užraktas ir bendrinimas"
 
 msgid "Paste"
 msgstr "Įdėti"
@@ -398,44 +2186,239 @@ msgstr "Įdėti"
 msgid "Pause"
 msgstr "Pristabdyti"
 
+msgid "Paused"
+msgstr "Pristabdyta"
+
 msgid "Pending"
 msgstr "Laukia"
+
+msgid "Per action"
+msgstr "Vienam veiksmui"
 
 msgid "Performance"
 msgstr "Našumas"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Visam laikui ištrinti šį elementą? Tai negali būti atšaukta."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Leidimas baigiasi po 20 sekundžių be ryšio. Galite bandyti dar kartą."
+
 msgid "Permissions"
 msgstr "Leidimai"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Asmeniniai duomenys ir papildomos programėlės yra bendrinamos."
+
+msgid "Physical keyboard"
+msgstr "Fizinė klaviatūra"
+
+msgid "Physical partitions"
+msgstr "Fiziniai skaidiniai"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Įdėkite „24 Dec Stable“ arba palaikomą „Xiaomi“ programinės įrangos ZIP į USB įrenginio šaknį arba paleiskite „adb sideload file.zip“ kompiuteryje.Šis žingsnis tik įkelia failą į RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Šalia ZIP įdėkite atitinkamą leidėjo .zip.asc parašą."
+
+msgid "Plan new layout"
+msgstr "Planuoti naują išdėstymą"
+
+msgid "Planned · information only"
+msgstr "Planuojama · tik informacija"
+
+msgid "Please wait…"
+msgstr "Prašome palaukti…"
+
+msgid "Poor"
+msgstr "Prastas"
+
+msgid "Power button · Turn off display"
+msgstr "Maitinimo mygtukas · Ekrano išjungimas"
+
+msgid "Power or layout changed"
+msgstr "Maitinimo arba išdėstymo pasikeitimas"
+
+msgid "Power source"
+msgstr "Maitinimo šaltinis"
+
+msgid "Powered"
+msgstr "Maitinimo šaltinis"
+
+msgid "Preflight changed"
+msgstr "Pasikeitė preliminarūs patikrinimai"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Parengia tik failus. Nerašo į skaidinį."
+
+msgid "Preparing encrypted backup"
+msgstr "Užšifruotos atsarginės kopijos paruošimas"
+
+msgid "Preparing installation"
+msgstr "Montavimo paruošimas"
+
+msgid "Preparing system files…"
+msgstr "Sistemos failų paruošimas…"
 
 msgid "Preview"
 msgstr "Peržiūra"
 
+msgid "Preview unavailable."
+msgstr "Peržiūra nepasiekiama."
+
 msgid "Previous"
 msgstr "Ankstesnis"
+
+msgid "Previous boot"
+msgstr "Ankstesnis paleidimas"
 
 msgid "Privacy"
 msgstr "Privatumas"
 
+msgid "Processes"
+msgstr "Procesai"
+
+msgid "Processing"
+msgstr "Perdirbimas"
+
 msgid "Processor"
 msgstr "Procesorius"
+
+msgid "Profile permissions"
+msgstr "Profilio teisės"
 
 msgid "Properties"
 msgstr "Savybės"
 
+msgid "Proposed layout"
+msgstr "Siūlomas išdėstymas"
+
+msgid "Protected"
+msgstr "Apsaugotas"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Apsaugotas skaidinys · Negalima redaguoti"
+
+msgid "Protective MBR signature differs"
+msgstr "Apsauginis MBR parašas skiriasi"
+
 msgid "Queue"
 msgstr "Eilė"
+
+msgid "RAM copy required"
+msgstr "Reikia kopijos RAM atmintyje"
+
+msgid "RAM only"
+msgstr "Tik RAM"
+
+msgid "RPM database"
+msgstr "RPM duomenų bazė"
+
+msgid "RPM integrity"
+msgstr "RPM vientisumas"
+
+msgid "Raw disk access"
+msgstr "Neapdorota disko prieiga"
+
+msgid "Raw partition"
+msgstr "Neapdorotas skaidinys"
+
+msgid "Read"
+msgstr "Skaityti"
+
+msgid "Read USB drive"
+msgstr "Skaityti USB diską"
 
 msgid "Read only"
 msgstr "Tik skaityti"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Tik skaityti · Esami failai lieka nepakeisti."
+
+msgid "Read only · GPT"
+msgstr "Tik skaityti · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Nuskaitykite visą skaidinį ir įrašykite užšifruotą atvaizdą į USB. Abu įkrovos lizdai lieka nepakitę."
+
+msgid "Read-only MTP"
+msgstr "Tik skaityti MTP"
+
+msgid "Read-only inspection"
+msgstr "Tik skaitymo tikrinimas"
+
+msgid "Read-only location or access denied."
+msgstr "Tik skaitymo vieta arba prieiga uždrausta."
+
+msgid "Read-only snapshot"
+msgstr "Tik skaitymo momentinė nuotrauka"
+
+msgid "Read-only snapshot created"
+msgstr "Sukurta tik skaityti skirta momentinė nuotrauka"
+
+msgid "Readback mismatch"
+msgstr "Patvirtinimas po įrašymo nepavyko"
+
+msgid "Reading USB…"
+msgstr "USB atmintinės skaitymas…"
+
+msgid "Reboot system"
+msgstr "Iš naujo paleisti sistemą"
+
+msgid "Receive ZIP"
+msgstr "Gauti ZIP"
+
+msgid "Reclaimable"
+msgstr "Atkuriama atmintis"
+
+msgid "Recovery"
+msgstr "Atkūrimas"
+
+msgid "Recovery key saved."
+msgstr "Atkūrimo raktas išsaugotas."
+
+msgid "Recovery login only"
+msgstr "Tik atkūrimo prisijungimas"
+
+msgid "Recovery slots"
+msgstr "Atkūrimo lizdai"
+
+msgid "Recovery wizard"
+msgstr "Atkūrimo vedlys"
+
+msgid "Redact logs"
+msgstr "Redaguoti žurnalus"
+
 msgid "Refresh"
 msgstr "Įkelti iš naujo"
+
+msgid "Refresh current sizes."
+msgstr "Atnaujinti dabartinius dydžius."
+
+msgid "Regular archive required"
+msgstr "Reikalingas reguliarus archyvas"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Iš naujo įdiegti Fedora ir išlaikyti paskyras ir /home?"
 
 msgid "Reject"
 msgstr "Atmesti"
 
+msgid "Rejected · "
+msgstr "Atmestas · "
+
+msgid "Release"
+msgstr "Išleidimas"
+
+msgid "Release to unlock"
+msgstr "Atleiskite atrakinti"
+
 msgid "Remove"
 msgstr "Šalinti"
+
+msgid "Removes extra Linux partitions."
+msgstr "Pašalina papildomus Linux skaidinius."
 
 msgid "Rename"
 msgstr "Pervadinti"
@@ -443,32 +2426,248 @@ msgstr "Pervadinti"
 msgid "Repair"
 msgstr "Taisymas"
 
+msgid "Repair core packages"
+msgstr "Remontas core paketai"
+
 msgid "Repair system"
 msgstr "Taisyti sistemą"
+
+msgid "Repair with DNF"
+msgstr "Remontas su DNF"
+
+msgid "Repair…"
+msgstr "Remontas…"
+
+msgid "Report"
+msgstr "Ataskaita"
+
+msgid "Requires a known host and key."
+msgstr "Reikia žinomo kompiuterio ir rakto."
+
+msgid "Requires signed installation media."
+msgstr "Reikalinga pasirašyta diegimo laikmena."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Reikalinga originali GPT atsarginė kopija iš šio įrenginio."
+
+msgid "Rescue image size"
+msgstr "Gelbėjimo vaizdo dydis"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervuokite mažiausiai 40 GiB Fedorai."
 
 msgid "Reset"
 msgstr "Atstatyti"
 
+msgid "Reset Fedora"
+msgstr "Atstatyti Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Iš naujo nustatyti IP ir DNS automatiškai?"
+
+msgid "Reset Linux"
+msgstr "Atstatyti Linux"
+
+msgid "Reset complete"
+msgstr "Atstatyti baigtas"
+
 msgid "Restart"
 msgstr "Paleisti iš naujo"
+
+msgid "Restart confirmation"
+msgstr "Iš naujo paleisti patvirtinimas"
+
+msgid "Restart now?"
+msgstr "Perkrauti dabar?"
 
 msgid "Restore"
 msgstr "Atkurti"
 
+msgid "Restore a file from this archive"
+msgstr "Atkurti failą iš šio archyvo"
+
+msgid "Restore local kernel"
+msgstr "Atkurti vietinį branduolį"
+
+msgid "Restore one file"
+msgstr "Atkurti vieną failą"
+
+msgid "Restore stock"
+msgstr "Atkurti atsargas"
+
+msgid "Restore stock layout"
+msgstr "Atkurti atsargų išdėstymą"
+
+msgid "Restore the original swappiness."
+msgstr "Atkurti pradinį swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Atkurkite vmlinuz iš atitinkamo RPM patikrinto linux.img failo. Išsaugokite originalą. Įkrovos lizdai lieka nepakitę."
+
+msgid "Restore your primary group"
+msgstr "Pirminės grupės atkūrimas"
+
+msgid "Restores the Android data partition."
+msgstr "Atkuria ’Android’ duomenų skaidinį."
+
 msgid "Resume"
 msgstr "Pratęsti"
+
+msgid "Resume chain"
+msgstr "Tęsti grandinės"
 
 msgid "Retry"
 msgstr "Bandyti dar kartą"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Grįžkite namo, prijunkite ext4 arba exFAT diską ir atidarykite atsarginę kopiją."
+
+msgid "Review"
+msgstr "Peržiūra"
+
+msgid "Review and extract to a folder"
+msgstr "Peržiūrėti ir išskleisti į aplanką"
+
+msgid "Review errors and export a report"
+msgstr "Klaidų peržiūra ir ataskaitos eksportavimas"
+
+msgid "Review required"
+msgstr "Reikalinga peržiūra"
+
+msgid "Review…"
+msgstr "Peržiūra…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Duomenų praradimo pavojus. Patikrinkite tikslą."
+
+msgid "Role and state"
+msgstr "Vaidmuo ir būsena"
+
+msgid "Role, speed and power"
+msgstr "Vaidmuo, greitis ir galia"
+
+msgid "Root digest mismatch"
+msgstr "Šakninės failų sistemos kontrolinės sumos neatitiktis"
+
+msgid "Root only"
+msgstr "Tik šaknis"
+
+msgid "Root unverified"
+msgstr "Šaknis nepatikrinta"
+
 msgid "Rotation"
 msgstr "Pasukimas"
+
+msgid "Running kernel"
+msgstr "Veikia branduolys"
+
+msgid "Rust shell"
+msgstr "Rūdžių apvalkalas"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell arba Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux etiketės"
+
+msgid "SHA finish"
+msgstr "Nepavyko užbaigti SHA"
+
+msgid "SHA init"
+msgstr "Nepavyko paleisti SHA"
+
+msgid "SHA update"
+msgstr "Nepavyko atnaujinti SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 yra pažymėtas. Nėra diegimo."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 atitikmenys · Nepasirašyti"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 neatitiktis"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 patikrintas"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 patvirtintas · Patikrinkite parašą"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 patikrintas. Nėra skaidinio rašymo."
+
+msgid "SSH destination"
+msgstr "SSH paskirties vieta"
+
+msgid "SSH key only"
+msgstr "Tik SSH raktas"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH per Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH su slaptažodžiu"
+
+msgid "Safety checks"
+msgstr "Saugos patikrinimai"
+
+msgid "Safety timer expire"
+msgstr "Saugos laikmatis baigiasi"
+
+msgid "Sample text"
+msgstr "Teksto pavyzdys"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Tik teksto pavyzdys. Neįveskite slaptažodžio."
+
+msgid "Saturday"
+msgstr "Šeštadienis"
 
 msgid "Save"
 msgstr "Įrašyti"
 
+msgid "Save GPT"
+msgstr "Įrašyti GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Išsaugoti GPT į RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Išsaugoti GPT į USB ir patikrinti"
+
+msgid "Save network   ·   Off"
+msgstr "Išsaugoti tinklą  ·   Išjungta"
+
+msgid "Save network   ·   On"
+msgstr "Išsaugoti tinklą  ·   Įjungta"
+
+msgid "Save permissions"
+msgstr "Išsaugoti teises"
+
+msgid "Save · Off"
+msgstr "Išsaugoti · Išjungta"
+
+msgid "Save · On"
+msgstr "Išsaugoti · Įjungta"
+
 msgid "Saved networks"
 msgstr "Įrašyti tinklai"
+
+msgid "Saved password"
+msgstr "Išsaugotas slaptažodis"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Išsaugotas · Prisijunkite iš naujo, kad galėtumėte taikyti"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Išsaugo GPT atsarginę kopiją USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Mastelis, ryškumas, tema ir pasukimas"
+
+msgid "Scan"
+msgstr "Nuskaityti"
 
 msgid "Scanning"
 msgstr "Ieškoma"
@@ -476,29 +2675,188 @@ msgstr "Ieškoma"
 msgid "Scanning…"
 msgstr "Ieškoma…"
 
+msgid "Screen off"
+msgstr "Ekranas išjungtas"
+
 msgid "Screenshot"
 msgstr "Ekrano kopija"
 
 msgid "Search"
 msgstr "Ieškoti"
 
+msgid "Search folder"
+msgstr "Ieškos aplankas"
+
+msgid "Second only"
+msgstr "Tik antroji"
+
+msgid "Security and privacy"
+msgstr "Saugumas ir privatumas"
+
 msgid "Select"
 msgstr "Pasirinkti"
+
+msgid "Select USB data partition"
+msgstr "Pasirinkite USB duomenų skaidinį"
+
+msgid "Select a layout or stock restore first."
+msgstr "Pirmiausia pasirinkite maketą arba atsargų atkūrimą."
 
 msgid "Select all"
 msgstr "Žymėti viską"
 
+msgid "Select files"
+msgstr "Pasirinkti failus"
+
+msgid "Select files and verify the copy"
+msgstr "Pasirinkite failus ir patikrinkite kopiją"
+
+msgid "Select second archive"
+msgstr "Pasirinkti antrą archyvą"
+
+msgid "Select the other slot to verify it."
+msgstr "Pasirinkite kitą lizdą, kad jį patikrintumėte."
+
+msgid "Select to preview"
+msgstr "Pasirinkite peržiūrėti"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Pasirinkti failai bus nukopijuoti į USB ir patikrinti."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Siųsti pasirašytą atvaizdą arba įdėti USB diską."
+
+msgid "Send the signature in ADB mode."
+msgstr "Siųsti parašą ADB režimu."
+
+msgid "September"
+msgstr "rugsėjo"
+
+msgid "Serial shell"
+msgstr "Nuoseklusis komandų apvalkalas"
+
+msgid "Serial shell active"
+msgstr "Nuoseklioji apvalkala aktyvi"
+
+msgid "Server active"
+msgstr "Serveris aktyvus"
+
+msgid "Services"
+msgstr "Paslaugos"
+
 msgid "Session"
 msgstr "Seansas"
+
+msgid "Session closed. Sign in again."
+msgstr "Sesija uždaryta. Prisijunkite dar kartą."
+
+msgid "Session key installed."
+msgstr "Sesijos raktas įdiegtas."
+
+msgid "Session only"
+msgstr "Tik seansas"
+
+msgid "Set SSH password"
+msgstr "Nustatyti SSH slaptažodį"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Nustatykite atkūrimo slaptažodį. Failai ir raktai išnyksta, kai tinklas sustoja."
+
+msgid "Set an SSH password"
+msgstr "Nustatyti SSH slaptažodį"
+
+msgid "Set password and start SSH"
+msgstr "Nustatykite slaptažodį ir paleiskite SSH"
+
+msgid "Set size"
+msgstr "Nustatyti dydį"
+
+msgid "Set start"
+msgstr "Nustatyti pradžią"
 
 msgid "Settings"
 msgstr "Nuostatos"
 
+msgid "Settings · Could not save"
+msgstr "Nustatymai · Nepavyko išsaugoti"
+
+msgid "Setup"
+msgstr "Nustatymas"
+
+msgid "Setup preparation"
+msgstr "Sąrankos paruošimas"
+
+msgid "Share Linux volume"
+msgstr "Bendrinti Linux tomą"
+
+msgid "Sharing /home over MTP"
+msgstr "Dalijimasis /home per MTP"
+
+msgid "Shell"
+msgstr "Apvalkalas"
+
+msgid "Shell and files"
+msgstr "Apvalkalas ir failai"
+
+msgid "Short image"
+msgstr "Paveikslėlis per trumpas"
+
 msgid "Show"
 msgstr "Rodyti"
 
+msgid "Show partitions"
+msgstr "Rodyti skaidinius"
+
+msgid "Shrinking disabled"
+msgstr "Susitraukimas išjungtas"
+
+msgid "Sign in as an administrator"
+msgstr "Prisijunkite kaip administratorius"
+
+msgid "Sign in to the terminal"
+msgstr "Prisijunkite prie terminalo"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Prisijunkite su savo Fedora slaptažodžiu arba atsiųskite Ed25519 viešąjį raktą su ssh-key per serialą."
+
+msgid "Signature check"
+msgstr "Parašo tikrinimas"
+
+msgid "Signature present"
+msgstr "Parašas pateiktas"
+
+msgid "Signed receipts"
+msgstr "Pasirašyti kvitai"
+
+msgid "Since install "
+msgstr "Nuo įdiegimo "
+
 msgid "Size"
 msgstr "Dydis"
+
+msgid "Size "
+msgstr "Dydis "
+
+msgid "Size ↓"
+msgstr "Dydis ↓"
+
+msgid "Slot"
+msgstr "Įkrovos lizdas"
+
+msgid "Slot "
+msgstr "Įkrovos lizdas "
+
+msgid "Slot change currently locked."
+msgstr "Laiko tarpsnio keitimas šiuo metu užrakintas."
+
+msgid "Slot unavailable"
+msgstr "Lizdas nepasiekiamas"
+
+msgid "Snapshot"
+msgstr "Momentinė kopija"
+
+msgid "Snapshots"
+msgstr "Momentinės nuotraukos"
 
 msgid "Sorting"
 msgstr "Rikiavimas"
@@ -506,47 +2864,407 @@ msgstr "Rikiavimas"
 msgid "Source"
 msgstr "Šaltinis"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Trūksta šaltinio arba prijungto USB disko."
+
+msgid "Space"
+msgstr "Tarpai"
+
+msgid "Space allocation"
+msgstr "Erdvės paskirstymas"
+
+msgid "Space released   ·   "
+msgstr "Išlaisvinta erdvė   ·   "
+
+msgid "Space · "
+msgstr "Tarpai · "
+
+msgid "Speed / maximum"
+msgstr "Greitis / maksimalus"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabili versija · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Pakeista"
+
+msgid "Standalone Recovery"
+msgstr "Standalone atkūrimas"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Standalone atkūrimas · PID 1"
+
 msgid "Start"
 msgstr "Paleisti"
+
+msgid "Start "
+msgstr "Pradėti "
+
+msgid "Start ZRAM"
+msgstr "Paleisti ZRAM"
+
+msgid "Start backup"
+msgstr "Pradėti atsarginę kopiją"
+
+msgid "Start repair"
+msgstr "Pradėti remontą"
 
 msgid "Starting"
 msgstr "Paleidžiama"
 
+msgid "Starting ADB…"
+msgstr "Paleisti ADB…"
+
+msgid "Starting network services…"
+msgstr "Tinklo paslaugų paleidimas…"
+
 msgid "Status"
 msgstr "Būsena"
+
+msgid "Stock images required"
+msgstr "Reikalingi atsarginiai vaizdai"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Ištekliai userdata size conflict. Reguliuokite padalijimą."
 
 msgid "Stop"
 msgstr "Stabdyti"
 
+msgid "Stop SSH"
+msgstr "Sustabdyti SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Sustabdyti tuščią ZRAM"
+
+msgid "Stop network"
+msgstr "Sustabdyti tinklą"
+
+msgid "Stop networking and serial first."
+msgstr "Pirmiausia sustabdykite tinklą ir seriją."
+
+msgid "Stop networking before starting ADB."
+msgstr "Prieš pradėdami ADB, sustabdykite tinklą."
+
+msgid "Stop networking first."
+msgstr "Pirmiausia sustabdyk tinklą."
+
+msgid "Stop serial first."
+msgstr "Pirmiausia sustabdykite seriją."
+
+msgid "Stop sharing"
+msgstr "Nutraukti bendrinimą"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Nutraukite bendrinimą po perkėlimo. Patikrinkite Fedora / Xiaomi ZIP. Perkėlimas tik įrašomas į RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Pirmiausia sustabdykite tinklo seansą „Wi-Fi“ puslapyje."
+
 msgid "Stopping"
 msgstr "Stabdoma"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Sustoja dėl klaidos. Užbaigtos kopijos išsaugomos."
+
+msgid "Storage"
+msgstr "Saugojimo erdvė"
+
+msgid "Storage check"
+msgstr "Saugojimo patikra"
+
+msgid "Storage or system change"
+msgstr "Sandėliavimo ar sistemos keitimas"
+
+msgid "Storage usage"
+msgstr "Saugyklos naudojimas"
+
+msgid "Storage —"
+msgstr "Laikymas"
+
+msgid "Stylus"
+msgstr "Rašiklis"
 
 msgid "Summary"
 msgstr "Santrauka"
 
+msgid "Summary exported"
+msgstr "Eksportuota santrauka"
+
+msgid "Sunday"
+msgstr "Sekmadienis"
+
+msgid "Super digest mismatch"
+msgstr "Neteisinga super kontrolinė suma"
+
+msgid "Supported"
+msgstr "Palaikoma"
+
 msgid "Suspended"
 msgstr "Pristabdyta"
+
+msgid "Swap"
+msgstr "Swap atmintis"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap in use · išvaloma perkraunant"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Bent 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap tendencija"
+
+msgid "Swipe up to unlock"
+msgstr "Braukite aukštyn, kad atrakintumėte"
+
+msgid "Sync failed"
+msgstr "Sinchronizavimas nepavyko"
 
 msgid "System and disk"
 msgstr "Sistema ir diskas"
 
+msgid "System archives"
+msgstr "Sistemos archyvai"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistemos failai gali būti pakeisti arba ištrinti."
+
 msgid "System health"
 msgstr "Sistemos būklė"
+
+msgid "System repair"
+msgstr "Sistemos remonto paslaugos"
+
+msgid "System slot"
+msgstr "Sistemos lizdas"
+
+msgid "System slots"
+msgstr "Sistemos įkrovos lizdai"
+
+msgid "System summary"
+msgstr "Sistemos santrauka"
+
+msgid "System terminal"
+msgstr "Sistemos terminalas"
+
+msgid "Tap for SFTP and resume"
+msgstr "Palieskite SFTP ir atnaujinkite"
+
+msgid "Tap to change a filter"
+msgstr "Palieskite, jei norite pakeisti filtrą"
+
+msgid "Target"
+msgstr "Tikslas"
+
+msgid "Target folder already exists."
+msgstr "Tikslinis aplankas jau egzistuoja."
 
 msgid "Task"
 msgstr "Užduotis"
 
+msgid "Task session"
+msgstr "Užduočių sesija"
+
 msgid "Temperature"
 msgstr "Temperatūra"
+
+msgid "Temporary RAM session"
+msgstr "Laikina RAM sesija"
+
+msgid "Temporary files · RAM"
+msgstr "Laikinieji failai · RAM"
 
 msgid "Terminal"
 msgstr "Terminalas"
 
+msgid "Terminal limit"
+msgstr "Terminalo limitas"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Nepavyko patikrinti įkrovos atvaizdo ir grąžinimo kelio. Palikti aktyvų lizdą."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Paskirties vieta skiriasi nuo šaltinio. Išsaugokite originalą ir išbandykite kitą diską."
+
+msgid "The original GPT cannot restore files."
+msgstr "Originalus GPT negali atkurti failų."
+
+msgid "Thermals"
+msgstr "Šilumos"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Šie vaidmenys negali būti pridėta prie Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ši atsarginė kopija neapima namų failų."
+
+msgid "This control requires an active desktop session."
+msgstr "Šiam valdikliui reikalingas aktyvus darbalaukio seansas."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Šiai operacijai reikia įdiegto Fedora administratoriaus."
+
+msgid "Thursday"
+msgstr "Ketvirtadienis"
+
+msgid "Timeout"
+msgstr "Laikas baigėsi"
+
 msgid "Total"
 msgstr "Iš viso"
 
+msgid "Total DNF cache "
+msgstr "Iš viso DNF talpykla "
+
+msgid "Touch to apply"
+msgstr "Palieskite, kad pritaikytumėte"
+
+msgid "Trailing image bytes"
+msgstr "Papildomi baitai po paveikslėlio"
+
+msgid "Transfer cancelled."
+msgstr "Perdavimas atšauktas."
+
+msgid "Transfer complete"
+msgstr "Perkėlimas baigtas"
+
+msgid "Transfer error"
+msgstr "Perdavimo klaida"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Tik perkėlimas · Diegimui reikalingas parašas"
+
+msgid "Transfer state unavailable."
+msgstr "Perdavimo būsena nepasiekiama."
+
+msgid "Truncated ZIP member"
+msgstr "Nepilnas failas ZIP formatu"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Patikimas kompiuteris · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Patikimų kompiuterių sąrašas"
+
+msgid "Tuesday"
+msgstr "Antradienis"
+
+msgid "Turbo charge"
+msgstr "Turbo įkrovimo funkcija"
+
+msgid "Turbo charging"
+msgstr "Turbo įkrovimo funkcija"
+
+msgid "Two Fedora copies"
+msgstr "Dvi Fedora kopijos"
+
+msgid "Type WRITE to confirm"
+msgstr "Įveskite WRITE patvirtinti"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Įveskite, kad patvirtintumėte · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ir nuosavybė"
+
+msgid "UFS driver"
+msgstr "UFS tvarkyklės klaida"
+
+msgid "UFS free"
+msgstr "UFS nemokama"
+
+msgid "UFS partitions"
+msgstr "UFS skaidiniai"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Atsarginės dalys"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Kiekvienas pasirinkimas turi savo atsarginę kopiją"
+
+msgid "USB + network"
+msgstr "USB + tinklas"
+
+msgid "USB Connection"
+msgstr "USB jungtis"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB diskas / pilnas Linux skaidinys"
+
+msgid "USB and downloaded archives"
+msgstr "USB ir atsisiųsti archyvai"
+
 msgid "USB and snapshots"
 msgstr "USB ir momentinės kopijos"
+
+msgid "USB backup"
+msgstr "USB atsarginės kopijos kūrimas"
+
+msgid "USB backups"
+msgstr "USB atsarginės kopijos"
+
+msgid "USB chain verified"
+msgstr "USB grandinė patvirtinta"
+
+msgid "USB change · Data loss risk"
+msgstr "USB keitimas · Duomenų praradimo rizika"
+
+msgid "USB configured"
+msgstr "USB sukonfigūruotas"
+
+msgid "USB connection"
+msgstr "USB jungtis"
+
+msgid "USB devices"
+msgstr "USB įrenginių priedai"
+
+msgid "USB drive"
+msgstr "USB atmintinė"
+
+msgid "USB error"
+msgstr "USB klaida"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB aplankas  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB laisvas"
+
+msgid "USB image detected"
+msgstr "Aptiktas USB atvaizdis"
+
+msgid "USB input is detected automatically."
+msgstr "USB įvestis aptinkamas automatiškai."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB arba ADB · Originalus ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB skaidinys parašytas ir patikrintas"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB politika blokuoja MTP prieš prisijungimą."
+
+msgid "USB policy blocks data before login."
+msgstr "USB politika blokuoja duomenis prieš prisijungiant."
+
+msgid "USB recovery media"
+msgstr "USB atkūrimo laikmena"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root katalogas · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB sąranka"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB bendrinimas laukia įrenginio patvirtinimo."
+
+msgid "USB tools"
+msgstr "USB įrankių rinkinys"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nepasiekiamas. Bendrinimas išjungtas."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi ir SSH"
@@ -557,20 +3275,149 @@ msgstr "nepriskirta"
 msgid "Unavailable"
 msgstr "Neprieinamas"
 
+msgid "Undo"
+msgstr "Anuliuoti"
+
+msgid "Undo only the last unused creation"
+msgstr "Anuliuoti tik paskutinį nenaudotą kūrinį"
+
+msgid "Undo…"
+msgstr "Anuliuoti…"
+
+msgid "Unexpected UFS extent"
+msgstr "Netikėtas UFS diapazonas"
+
+msgid "Unexpected shutdown"
+msgstr "Netikėtas išjungimas"
+
 msgid "Unknown"
 msgstr "Nežinoma"
 
 msgid "Unlock"
 msgstr "Atrakinti"
 
+msgid "Unlock encrypted storage"
+msgstr "Atrakinti šifruotą saugyklą"
+
+msgid "Unlock rotation"
+msgstr "Atrakinkite sukimąsi"
+
+msgid "Unlock storage"
+msgstr "Atrakinti saugyklą"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Pirmiausia atrakinkite užšifruotą diską."
+
 msgid "Unmount"
 msgstr "Atjungti"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Išjunkite Fedora ir paleiskite tik skaitymui skirtą e2fsck patikrinimą."
+
+msgid "Unsafe device or power state"
+msgstr "Nesaugus įrenginys arba maitinimo būsena"
+
+msgid "Unspecified failure"
+msgstr "Nenurodyta klaida"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Nepalaikoma arba sugadinta Uke programinė aparatinė įranga ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Nepalaikomas arba sugadintas greitojo paleidimo ZIP"
+
+msgid "Unsupported payload"
+msgstr "Nepalaikomas naudingasis krūvis"
+
+msgid "Unsupported sparse chunk"
+msgstr "Nepalaikomas retas vaizdo blokas"
+
+msgid "Until reboot"
+msgstr "Iki perkrovos"
+
+msgid "Unverified partition geometry"
+msgstr "Nepatikrinta skaidinio geometrija"
 
 msgid "Update"
 msgstr "Atnaujinti"
 
+msgid "Update Fedora"
+msgstr "Atnaujinti Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Naujinimas arba taisymas naudojant DNF"
+
 msgid "Updating"
 msgstr "Atnaujinamas"
+
+msgid "Uptime"
+msgstr "Veikimo laikas"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Naudokite registruotą SSH raktą iki 15 minučių. Užrakinkite arba sustabdykite tinklą, kad nutrauktumėte prieigą."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Naudokite tik vienkartines USB laikmenas. Failų sistema nepakeista."
+
+msgid "Use key only"
+msgstr "Naudoti tik raktą"
+
+msgid "Use the built-in touchscreen."
+msgstr "Naudokite integruotą jutiklį."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Naudokite jutiklinį ekraną ir įveskite slaptažodį."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Naudokite tik patikimus Wi-Fi tinklus. Pasirinktas Fedora naudotojas gali prisijungti su slaptažodžiu arba registruotu raktu penkias minutes. Patikrinkite kompiuterio pirštų atspaudus."
+
+msgid "User session"
+msgstr "Vartotojo seansas"
+
+msgid "Verified"
+msgstr "Patikrinta"
+
+msgid "Verify"
+msgstr "Patikrinti"
+
+msgid "Verify ZIP"
+msgstr "Patikrinti ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Patikrinkite ir išplėskite grandinę toje pačioje vietoje"
+
+msgid "Verify and stage"
+msgstr "Patikrinkite ir paruoškite"
+
+msgid "Verify chain"
+msgstr "Patikrinti grandinę"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Patikrinkite keturis Fedora atvaizdus diegimui. Xiaomi firmware patikrinimas niekada nerašo skaidinių."
+
+msgid "Verify host key · reget / reput"
+msgstr "Patikrinkite kompiuterio raktą · reget / reput"
+
+msgid "Verify image"
+msgstr "Patikrinti paveikslėlį"
+
+msgid "Verify installer…"
+msgstr "Patikrinti diegimo programą…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Patikrinkite vietinį vmlinuz failą"
+
+msgid "Verify this host key on your PC."
+msgstr "Patikrinkite šį pagrindinio kompiuterio raktą savo kompiuteryje."
+
+msgid "Verifying"
+msgstr "Tikrinama"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 tikrinimas…"
+
+msgid "View contents"
+msgstr "Peržiūrėti turinį"
 
 msgid "View log"
 msgstr "Rodyti žurnalą"
@@ -578,11 +3425,131 @@ msgstr "Rodyti žurnalą"
 msgid "View logs"
 msgstr "Rodyti žurnalą"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ĮSPĖJIMAS — PILNA DISKO PRIEIGA"
+
+msgid "WPA2 password"
+msgstr "WPA2 slaptažodis"
+
+msgid "Waiting for PC"
+msgstr "Laukiama kompiuterio"
+
+msgid "Waiting for a computer"
+msgstr "Laukiama kompiuterio"
+
+msgid "Waiting for host"
+msgstr "Laukiama šeimininko"
+
+msgid "Waiting for the computer"
+msgstr "Laukiama kompiuterio"
+
+msgid "Warm"
+msgstr "Šiltas"
+
 msgid "Warning"
 msgstr "Dėmesio"
 
+msgid "Watchdog"
+msgstr "Stebėjimo šunys"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog laikmatis baigiasi"
+
+msgid "Wear warning"
+msgstr "Įspėjimas apie nusidėvėjimą"
+
+msgid "Wednesday"
+msgstr "Trečiadienis"
+
+msgid "Wi-Fi device unavailable."
+msgstr "„Wi-Fi“ įrenginys neprieinamas."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "„Wi-Fi“ įrenginys nevaldomas."
+
+msgid "Wi-Fi interface missing."
+msgstr "Trūksta „Wi-Fi“ sąsajos."
+
 msgid "Wi-Fi password"
 msgstr "Belaidžio tinklo (Wi-Fi) slaptažodis"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Be Fedora, Wi-Fi ir SSH veikia RAM."
+
+msgid "Working"
+msgstr "Darbas"
+
+msgid "Working…"
+msgstr "Darbas…"
+
+msgid "Writable clone"
+msgstr "Įrašomas klonas"
+
+msgid "Writable clone created"
+msgstr "Sukurtas įrašomas klonas"
+
+msgid "Write"
+msgstr "Įrašyti"
+
+msgid "Write and verify"
+msgstr "Parašykite ir patikrinkite"
+
+msgid "Write failed"
+msgstr "Nepavyko įrašyti"
+
+msgid "Write image"
+msgstr "Įrašyti paveikslėlį"
+
+msgid "Write not verified. Check disk. "
+msgstr "Įrašymas nepatvirtintas. Patikrinkite diską. "
+
+msgid "Write to partition…"
+msgstr "Įrašyti į skaidinį…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Išsaugokite USB atsarginę kopiją."
+
+msgid "Writeback"
+msgstr "Įrašyti į diską"
+
+msgid "Write…"
+msgstr "Įrašyti…"
+
+msgid "Writing image"
+msgstr "Rašymo paveikslėlis"
+
+msgid "Wrong UFS LUN"
+msgstr "Neteisingas UFS loginis vienetas"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Jūs galite prarasti duomenis arba neleisti Linux įkrauti."
+
+msgid "Your Fedora password is required."
+msgstr "Jūsų Fedora slaptažodis yra būtinas."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Jūsų pagrindinis aplankas yra bendrinamas per MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Jūsų pagrindinis aplankas · Tik skaitymo komandos"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ir .sha256 neatitinka. Gaukite naują kopiją."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM reikia bent 1.5 GiB laisvos vietos."
+
+msgid "ext4 error"
+msgstr "ext4 klaida"
+
+msgid "raw"
+msgstr "žaliavos"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "atkūrimas · tik RAM · 5 minutės"
+
+msgid "root · Writable"
+msgstr "root · Įrašomas"
 
 msgid "‹  Back"
 msgstr "‹  Atgal"

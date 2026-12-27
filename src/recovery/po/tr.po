@@ -23,6 +23,12 @@ msgstr "   ·   Kayıtlı"
 msgid " GB free"
 msgstr " GB boş"
 
+msgid " day"
+msgstr " gün"
+
+msgid " days"
+msgstr " gün"
+
 msgid " entries   ·   "
 msgstr " öğe   ·   "
 
@@ -50,6 +56,9 @@ msgstr " · Etkin"
 msgid " · External disk"
 msgstr " · Harici disk"
 
+msgid " · Fast"
+msgstr " · Hızlı"
+
 msgid " · High"
 msgstr " · Yüksek"
 
@@ -59,14 +68,29 @@ msgstr " · En düşük pil"
 msgid " · No battery data"
 msgstr " · Pil verisi yok"
 
+msgid " · Standard"
+msgstr " · Standart"
+
+msgid " · Trickle"
+msgstr " · Düşük akım"
+
 msgid "+ Folder"
 msgstr "+ Klasör"
 
 msgid "+ New folder"
 msgstr "+ Yeni klasör"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Yalnızca indirilen RPM paketleri silinir. Kurulu uygulamalar ve kişisel dosyalar korunur."
+
 msgid "/boot · At least 512 MB"
 msgstr "/boot · En az 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "En az 1 GiB sistem payı"
 
 msgid "1 MiB alignment · super stays with Android."
 msgstr "Hizalama 1 MiB · super Android'e ayrılır."
@@ -85,6 +109,12 @@ msgstr "Btrfs kök alt birimi ve anlık görüntü desteği gerekir."
 
 msgid "A modified super requires matching stock images."
 msgstr "Değişen super için eşleşen stok imaj gerekir."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Önceki çekirdeğin kaydı bulundu. Yeniden başlatmadan önce pstore kaydını dışa aktar."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ayrı bir alt birim oluşturulur. Çalışan sistem ve önyükleme seçimi değişmez."
 
 msgid "A single eligible USB drive is required."
 msgstr "Uygun tek USB disk gerekli."
@@ -182,17 +212,38 @@ msgstr "Analiz"
 msgid "Android and OTA"
 msgstr "Android ve OTA"
 
+msgid "Android layout"
+msgstr "Android bölüm düzeni"
+
 msgid "Android · At least 64 GiB"
 msgstr "Android · En az 64 GiB"
 
+msgid "Anonymous"
+msgstr "Anonim"
+
 msgid "Any"
 msgstr "Tümü"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Yeni dosyayı USB diske erişen herkes okuyabilir. Hiçbir bölüme yazılmaz."
+
+msgid "Applied until reboot"
+msgstr "Uygulandı · yeniden başlatana kadar"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "e2fsck yalnızca güvenli otomatik düzeltmeleri uygular. İşlem öncesi yedek alın. Devam edilsin mi?"
 
 msgid "Approval pending"
 msgstr "Onay bekliyor"
 
 msgid "Approve a new computer on the ADB screen."
 msgstr "Yeni bilgisayarı ADB ekranından onaylayın."
+
+msgid "April"
+msgstr "Nisan"
+
+msgid "Archive"
+msgstr "Arşiv"
 
 msgid "Archive already exists."
 msgstr "Bu arşiv zaten var."
@@ -226,6 +277,9 @@ msgstr "En az 50 GiB · Yalnızca alan"
 
 msgid "At least 64 GiB"
 msgstr "En az 64 GiB"
+
+msgid "August"
+msgstr "Ağustos"
 
 msgid "Authenticate at startup"
 msgstr "Açılışta kullanıcı parolası sor"
@@ -272,6 +326,9 @@ msgstr "Yedekleme"
 msgid "Backup acknowledgment"
 msgstr "Yedek beyanı"
 
+msgid "Backup mismatch"
+msgstr "Yedek doğrulanamadı"
+
 msgid "Backup passphrase"
 msgstr "Yedek parolası"
 
@@ -280,6 +337,18 @@ msgstr "Yedekleme araçları"
 
 msgid "Backup verified · Review install"
 msgstr "Yedek aldım · Kurulumu incele"
+
+msgid "Backups"
+msgstr "Yedekler"
+
+msgid "Bad"
+msgstr "Kötü"
+
+msgid "Bad image digest"
+msgstr "İmaj özeti hatalı"
+
+msgid "Bad sparse header"
+msgstr "Seyrek imaj başlığı hatalı"
 
 msgid "Battery"
 msgstr "Pil"
@@ -302,6 +371,9 @@ msgstr "Önce ve sonra"
 msgid "Before · "
 msgstr "Önce · "
 
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Yalnız boş USB bölümü. Geri alınamaz. Aygıtı çıkarmayın."
+
 msgid "Blocked"
 msgstr "Engellendi"
 
@@ -313,6 +385,9 @@ msgstr "Açılış ve hata kayıtları"
 
 msgid "Boot and slots"
 msgstr "Açılış ve yuvalar"
+
+msgid "Boot chain"
+msgstr "Açılış zinciri"
 
 msgid "Boot events"
 msgstr "Açılış olayları"
@@ -344,6 +419,9 @@ msgstr "A sistemini başlat"
 msgid "Boot system B"
 msgstr "B sistemini başlat"
 
+msgid "Boot timeout"
+msgstr "Hizmet zaman aşımına uğradı"
+
 msgid "Brightness"
 msgstr "Ekran parlaklığı"
 
@@ -364,6 +442,9 @@ msgstr "Btrfs   ·   Kopyalamak için seçin"
 
 msgid "Btrfs snapshots"
 msgstr "Btrfs anlık görüntü"
+
+msgid "Busy or duplicate target"
+msgstr "Hedef kullanımda veya birden fazla eşleşme var"
 
 msgid "CHROOT   ·   Read only"
 msgstr "CHROOT   ·   Salt okunur"
@@ -392,14 +473,26 @@ msgstr "CPU tasarruf"
 msgid "Cache"
 msgstr "Önbellek"
 
+msgid "Calibration required"
+msgstr "Kalibrasyon gerekli"
+
 msgid "Cancel"
 msgstr "Vazgeç"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora bölümü bulunamadı veya bağlanamadı."
 
 msgid "Cannot inspect files."
 msgstr "Dosyalar okunamadı."
 
 msgid "Cannot open file session."
 msgstr "Dosya erişimi açılamadı."
+
+msgid "Cannot open provisioning input"
+msgstr "Kurulum girdisi açılamadı"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arşiv okunamadı. Bağlantı, özel dosya ve güvensiz yollar reddedilir. En çok 10.000 öğe ve 8 GiB."
 
 msgid "Cannot read keys"
 msgstr "Anahtarlar okunamadı"
@@ -422,6 +515,12 @@ msgstr "GPT'yi değiştir"
 msgid "Changed"
 msgstr "Değişti"
 
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Değişiklikler diske kaydedilir. Yanlış bir komut Fedora’nın açılmasını engelleyebilir. Çıkmak için exit yazın."
+
+msgid "Charging"
+msgstr "Şarj oluyor"
+
 msgid "Check"
 msgstr "Denetle"
 
@@ -435,10 +534,16 @@ msgid "Check Wi-Fi and your SSH key."
 msgstr "SSH başlatılamadı. Wi-Fi ve anahtar izinlerini denetleyin."
 
 msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
-msgstr "Wi-Fi, SSH adresi, kayıtlı sunucu anahtarı ve id_ed25519 dosyasını kontrol edin."
+msgstr "Wi-Fi, SSH adresi, known_hosts ve id_ed25519 dosyalarını kontrol edin."
 
 msgid "Check and repair ext4"
 msgstr "ext4 denetimi ve onarım"
+
+msgid "Check available memory and session."
+msgstr "Uygulanamadı. Belleği ve oturumu denetleyin."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Pil sağlığını, şarjı (en az %40), boş alanı (Fedora'da 8 GiB) ve arşiv sınırını kontrol edin. Hedefte 2 GiB boş kalmalı."
 
 msgid "Check battery, packages and storage."
 msgstr "İşlem tamamlanamadı. Pil, paket ve disk durumunu kontrol edin."
@@ -470,6 +575,21 @@ msgstr "Sistem sağlığını kontrol edin"
 msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
 msgstr "USB zincirini, parolayı, boş alanı ve hedef adını kontrol edin. Var olan dosyaların üzerine yazılmaz."
 
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Veri kablosunu ve bilgisayarın USB girişini kontrol et. Bağlantıyı yeniden dene."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB diski ve parolayı kontrol edin. Yalnızca desteklenen, kullanılmayan bölümler okunabilir. Var olan dosyalar korunur."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Aynı hedefteki tam yedeği ve zincirdeki dosyaları kontrol edin. Gerekirse yeni bir tam yedek alın."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Paket veritabanını denetleyin, Fedora’yı güncelleyin veya temel paketleri yeniden kurun. Son DNF günlüğü için Yenile’ye dokunun."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Önceki açılış kaydındaki zaman aşımını incele. USB aygıtlarını ayırıp yeniden dene."
+
 msgid "Check your input."
 msgstr "Girdiyi kontrol edin."
 
@@ -494,6 +614,9 @@ msgstr "Geri yüklemek için bir ev dosyası seçin"
 msgid "Choose a new name in an existing folder."
 msgstr "Mevcut klasörde yeni bir ad seçin."
 
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Bölüm seçin   ·   ext4 USB"
+
 msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
 msgstr "Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın."
 
@@ -502,6 +625,9 @@ msgstr "Paketleri temizle"
 
 msgid "Cleanup"
 msgstr "Temizleme"
+
+msgid "Cleanup plan"
+msgstr "Temizlik planı"
 
 msgid "Clear"
 msgstr "Temizle"
@@ -515,6 +641,9 @@ msgstr "Paket önbelleğini temizle"
 msgid "Clear sideload files"
 msgstr "Sideload dosyalarını temizle"
 
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Sistem saati doğrulanamadı. Fedora’da saati eşitleyin."
+
 msgid "Close"
 msgstr "Kapat"
 
@@ -526,6 +655,12 @@ msgstr "Oturumu kapat"
 
 msgid "Close transfers and use a local administrator session."
 msgstr "Yerel yönetici oturumu gerekli. Aktarımları kapatın."
+
+msgid "Close transfers first."
+msgstr "Önce aktarımları kapatın."
+
+msgid "Cold"
+msgstr "Soğuk"
 
 msgid "Columns"
 msgstr "Sütun"
@@ -581,6 +716,9 @@ msgstr "Bilgisayara USB veri kablosu bağlayın."
 msgid "Connect from PC"
 msgstr "PC’den bağlan"
 
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Tek bir ext4 USB disk bağlayın. Bu işlem yalnızca bölüm tablosunu değiştirir. Dosyalar taşınmaz ve işletim sistemi kurulmaz. Veri alanı silinebilir."
+
 msgid "Connect to Wi-Fi first."
 msgstr "Önce Wi-Fi bağlantısı kurun."
 
@@ -614,6 +752,9 @@ msgstr "Devam"
 msgid "Continue to Fedora"
 msgstr "Fedora’ya devam et"
 
+msgid "Cool"
+msgstr "Serin"
+
 msgid "Copied and verified"
 msgstr "Kopyalandı ve doğrulandı"
 
@@ -640,6 +781,9 @@ msgstr "Şuraya kopyala"
 
 msgid "Copying"
 msgstr "Kopyalanıyor"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU modu tüm kümelerde uygulanamadı."
 
 msgid "Could not save. Remove a key."
 msgstr "Kaydedilemedi. Bir anahtar silin."
@@ -680,6 +824,9 @@ msgstr "Özel ad ve sıra"
 msgid "Cut"
 msgstr "Kes"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE başlatılamadı"
+
 msgid "DNF cache"
 msgstr "DNF önbelleği"
 
@@ -695,11 +842,17 @@ msgstr "DNF işlemi sürüyor…"
 msgid "DNF packages"
 msgstr "DNF paketleri"
 
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF, bash, coreutils, rpm ve dnf5 paketlerini yeniden kurar. İşlem bitene kadar cihazı kapatmayın."
+
 msgid "DNF reported an error."
 msgstr "DNF hata bildirdi."
 
 msgid "DNF update"
 msgstr "DNF güncellemesi"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF, Fedora kullanıcı alanını günceller. Çekirdek, Recovery ve önyükleme paketleri hariç tutulur. İşlem bitene kadar cihazı kapatmayın."
 
 msgid "Dark"
 msgstr "Koyu"
@@ -725,6 +878,12 @@ msgstr "Veri alanı · "
 msgid "Date ↓"
 msgstr "Tarih ↓"
 
+msgid "Dead"
+msgstr "Ölü"
+
+msgid "December"
+msgstr "Aralık"
+
 msgid "Decrypt"
 msgstr "Şifreyi çöz"
 
@@ -743,8 +902,14 @@ msgstr "Dosyaları sil"
 msgid "Delete staged files?"
 msgstr "Aktarılan dosyalar silinsin mi?"
 
+msgid "Delete…"
+msgstr "Sil…"
+
 msgid "Deny"
 msgstr "Reddet"
+
+msgid "Dependencies"
+msgstr "Bağımlılıklar"
 
 msgid "Dependencies and core files"
 msgstr "Bağımlılıklar ve temel dosyalar"
@@ -788,6 +953,9 @@ msgstr "Devre dışı"
 msgid "Discard RAM copy"
 msgstr "RAM kopyasını sil"
 
+msgid "Discharging"
+msgstr "Pilde"
+
 msgid "Disconnect"
 msgstr "Bağlantıyı kes"
 
@@ -800,6 +968,9 @@ msgstr "Disk"
 msgid "Disk & network"
 msgstr "Disk ve ağ"
 
+msgid "Disk check"
+msgstr "Disk denetimi"
+
 msgid "Disk passphrase"
 msgstr "Disk parolası"
 
@@ -809,11 +980,17 @@ msgstr "Disk raporu"
 msgid "Disk response unavailable"
 msgstr "Disk yanıtı okunamadı"
 
+msgid "Disk usage"
+msgstr "Disk kullanımı"
+
 msgid "Disk · UFS + USB   /   Network · Excludes loopback"
 msgstr "Disk · UFS + USB   /   Ağ · Yerel döngü hariç"
 
 msgid "Display"
 msgstr "Ekran"
+
+msgid "Display and CPU"
+msgstr "Ekran ve CPU"
 
 msgid "Display and appearance"
 msgstr "Ekran ve görünüm"
@@ -875,6 +1052,9 @@ msgstr "Dosyayı şifrele"
 msgid "Encrypted USB backup"
 msgstr "Şifreli USB yedeği"
 
+msgid "Encrypted partition backups"
+msgstr "Şifreli bölüm yedekleri"
+
 msgid "Encrypted remote backup"
 msgstr "Şifreli uzak yedek"
 
@@ -883,6 +1063,9 @@ msgstr "Şifreleme"
 
 msgid "Enter"
 msgstr "Giriş"
+
+msgid "Enter the backup passphrase."
+msgstr "Yedek parolasını girin."
 
 msgid "Enter the original userdata capacity to preview."
 msgstr "Önizleme için özgün userdata boyutunu girin."
@@ -947,14 +1130,26 @@ msgstr "Var olan dosyalar korunur."
 msgid "Existing partitions cannot be counted twice."
 msgstr "Mevcut bölümler ikinci kez ayrılamaz."
 
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora manifest.json, SHA256SUMS, boot.img ve linux.img veya userdata.img gerekli."
+
 msgid "Expired"
 msgstr "Süre doldu"
 
 msgid "Export"
 msgstr "Dışa aktar"
 
+msgid "Export as a file on USB"
+msgstr "USB’ye dosya olarak çıkar"
+
+msgid "Export image"
+msgstr "İmajı çıkar"
+
 msgid "Export to USB"
 msgstr "USB’ye aktar"
+
+msgid "Export unencrypted image to USB"
+msgstr "Şifresiz imajı USB’ye çıkar"
 
 msgid "External volume"
 msgstr "Harici bölüm"
@@ -971,14 +1166,26 @@ msgstr "Çıkarma klasörü"
 msgid "Extras"
 msgstr "Ek bölümler"
 
+msgid "Failed service start"
+msgstr "Hizmet başlatılamadı"
+
+msgid "Failed services"
+msgstr "Başarısız hizmetler"
+
 msgid "Failed. Check your entries."
 msgstr "İşlem başarısız. Alanları kontrol edin."
 
 msgid "Fastboot pair prepared"
 msgstr "Fastboot çifti hazır"
 
+msgid "February"
+msgstr "Şubat"
+
 msgid "Fedora   /   ·   Writable CHROOT"
 msgstr "Fedora   /   ·   Yazılabilir CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora dosyaları ve bu hesabın ev dizini. Önyükleme, bellenim, bilinen anahtarlar ve önbellekler hariç. Kişisel dosyalar hassas bilgi içerebilir."
 
 msgid "Fedora in "
 msgstr "Fedora’ya "
@@ -1055,6 +1262,9 @@ msgstr "Dosya paylaşımı ve terminal için yönetici parolası gerekir."
 msgid "File system"
 msgstr "Dosya sistemi"
 
+msgid "File systems"
+msgstr "Dosya sistemleri"
+
 msgid "File transfer · Back to SSH"
 msgstr "Dosya aktarımı · SSH’a dön"
 
@@ -1066,6 +1276,9 @@ msgstr "Dosya ve kabuk"
 
 msgid "Files extracted"
 msgstr "Dosyalar çıkarıldı"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Dosyalar ev dizininde yeni bir Uke-… klasörüne çıkarılır. Var olan dosyalar değiştirilmez."
 
 msgid "Filesystem"
 msgstr "Dosya sistemi"
@@ -1112,11 +1325,23 @@ msgstr "Kayıtlı ağ silinsin mi?"
 msgid "Forget this computer"
 msgstr "Bu bilgisayarı unut"
 
+msgid "Format status unavailable"
+msgstr "Durum alınamadı"
+
 msgid "Format unverified"
 msgstr "Biçim doğrulanmadı"
 
+msgid "Formatting ext4"
+msgstr "ext4 hazırlanıyor"
+
 msgid "Free space and cache"
 msgstr "Boş alan ve önbellek"
+
+msgid "Friday"
+msgstr "Cuma"
+
+msgid "Full"
+msgstr "Dolu"
 
 msgid "Full + reserve"
 msgstr "Tam yedek + pay"
@@ -1130,6 +1355,9 @@ msgstr "Tam dosya yedeği"
 msgid "Full or incremental"
 msgstr "Tam veya artımlı"
 
+msgid "Full stall"
+msgstr "Tam duraklama"
+
 msgid "GPT and rollback"
 msgstr "GPT ve geri dönüş"
 
@@ -1139,11 +1367,26 @@ msgstr "GPT değişikliği · Veri kaybı riski"
 msgid "GPT changes can erase data. Filesystems are not moved."
 msgstr "GPT değişikliği verileri silebilir. Dosya sistemleri taşınmaz."
 
+msgid "GPT digest failed"
+msgstr "GPT özeti hesaplanamadı"
+
 msgid "GPT does not restore files. A personal backup is required."
 msgstr "GPT dosyaları kurtarmaz. Kişisel yedek gerekir."
 
+msgid "GPT header checksum differs"
+msgstr "GPT başlığı sağlama toplamı farklı"
+
 msgid "GPT map and USB edits"
 msgstr "GPT haritası ve USB düzenleme"
+
+msgid "GPT name"
+msgstr "GPT adı"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT kaynağı eksik okundu"
+
+msgid "GPT tools"
+msgstr "GPT araçları"
 
 msgid "GPT verified. Install system images before boot."
 msgstr "GPT doğrulandı. Açılıştan önce sistem imajlarını kurun."
@@ -1177,6 +1420,9 @@ msgstr "Izgara"
 
 msgid "Group"
 msgstr "Grup"
+
+msgid "Grow…"
+msgstr "Büyüt…"
 
 msgid "Help"
 msgstr "Yardım"
@@ -1217,11 +1463,17 @@ msgstr "Ev klasörü"
 msgid "Home folder · Single file · 1 GiB maximum"
 msgstr "Ev klasörü · Tek dosya · En fazla 1 GiB"
 
+msgid "Hot"
+msgstr "Sıcak"
+
 msgid "I understand. Continue"
 msgstr "Riski anladım. Devam et"
 
 msgid "I verified my backup and recovery path"
 msgstr "Yedeğimi ve geri dönüş yolunu doğruladım"
+
+msgid "I/O error"
+msgstr "G/Ç hatası"
 
 msgid "Identifiers hidden."
 msgstr "Kimlik bilgileri gizlendi."
@@ -1231,6 +1483,15 @@ msgstr "Beklemede"
 
 msgid "Image"
 msgstr "İmaj"
+
+msgid "Image exported to USB"
+msgstr "İmaj USB’ye çıkarıldı"
+
+msgid "Image overflow"
+msgstr "İmaj kapasiteyi aşıyor"
+
+msgid "Image verified"
+msgstr "İmaj doğrulandı"
 
 msgid "Image · Read only"
 msgstr "İmaj · Salt okunur"
@@ -1243,6 +1504,9 @@ msgstr "Artımlı yedek"
 
 msgid "Information"
 msgstr "Bilgi"
+
+msgid "Initramfs"
+msgstr "Başlangıç imajı"
 
 msgid "Input"
 msgstr "Giriş"
@@ -1289,11 +1553,20 @@ msgstr "İç düzen"
 msgid "Interrupted downloads resume automatically"
 msgstr "İndirmeler kaldığı yerden sürer"
 
+msgid "Invalid compressed data"
+msgstr "Sıkıştırılmış veri geçersiz"
+
+msgid "Invalid extent"
+msgstr "Geçersiz disk aralığı"
+
 msgid "Invalid name"
 msgstr "Geçersiz ad"
 
 msgid "Invalid optional size."
 msgstr "Ek bölüm boyutu geçersiz."
+
+msgid "Invalid partition"
+msgstr "Geçersiz bölüm"
 
 msgid "Invalid signature"
 msgstr "İmza geçersiz"
@@ -1304,8 +1577,20 @@ msgstr "Geçersiz değer. Boyutu denetleyin."
 msgid "Irreversible · Active slot"
 msgstr "Geri alınamaz · Etkin yuva"
 
+msgid "January"
+msgstr "Ocak"
+
 msgid "Join Wi-Fi"
 msgstr "Wi-Fi bağlantısı"
+
+msgid "July"
+msgstr "Temmuz"
+
+msgid "June"
+msgstr "Haziran"
+
+msgid "KDE and GNOME"
+msgstr "KDE ve GNOME"
 
 msgid "Keep files or start fresh"
 msgstr "Dosyaları koru veya temiz kur"
@@ -1340,8 +1625,17 @@ msgstr "Çekirdek"
 msgid "Kernel and channel"
 msgstr "Çekirdek ve kanal"
 
+msgid "Kernel oops"
+msgstr "Çekirdek hatası"
+
+msgid "Kernel panic"
+msgstr "Çekirdek paniği"
+
 msgid "Kernel recovery"
 msgstr "Çekirdek kurtarma"
+
+msgid "Kernel · "
+msgstr "Çekirdek · "
 
 msgid "Key exists. Use session only."
 msgstr "Anahtar mevcut. Oturumluk ekleyin."
@@ -1397,6 +1691,9 @@ msgstr "Çıkarsanız indirme durur."
 msgid "Light"
 msgstr "Açık"
 
+msgid "Lines examined · "
+msgstr "İncelenen satır · "
+
 msgid "Linux space"
 msgstr "Linux alanı"
 
@@ -1405,6 +1702,9 @@ msgstr "LinuxOnly özeti"
 
 msgid "LinuxOnly without extras uses stock userdata."
 msgstr "Ek bölümsüz LinuxOnly stok userdata alanını kullanır."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Özel"
 
 msgid "LinuxOnly · No selector"
 msgstr "LinuxOnly · Seçici yok"
@@ -1432,6 +1732,9 @@ msgstr "Kilitle"
 
 msgid "Lock and monitor"
 msgstr "İlerlemeyi kilitle"
+
+msgid "Lock and session"
+msgstr "Güvenlik"
 
 msgid "Lock private screens"
 msgstr "Hassas ekranları kilitle"
@@ -1466,6 +1769,9 @@ msgstr "MTP · Yazılabilir"
 msgid "MTP · Read only"
 msgstr "MTP · Salt okunur"
 
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Kök alt biriminin yerel kopyası alınır. İç içe alt birimler dahil değildir. Aynı disktedir."
+
 msgid "Manage keys"
 msgstr "Anahtarları yönet"
 
@@ -1474,6 +1780,12 @@ msgstr "Elle gir"
 
 msgid "Manual capacity"
 msgstr "Elle girilen alan"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "May"
+msgstr "Mayıs"
 
 msgid "Measured power"
 msgstr "Ölçülen güç"
@@ -1484,6 +1796,12 @@ msgstr "Bellek"
 msgid "Memory in use"
 msgstr "Kullanılan bellek"
 
+msgid "Memory pressure · 10 s"
+msgstr "Bellek baskısı · 10 sn"
+
+msgid "Memory settings"
+msgstr "Bellek ayarları"
+
 msgid "Migration of encrypted Android data is unverified."
 msgstr "Şifreli Android verisi taşınamaz."
 
@@ -1493,17 +1811,26 @@ msgstr "Alt sınırlar"
 msgid "Missing SSH public key."
 msgstr "SSH açık anahtarı eksik."
 
+msgid "Missing UFS partition"
+msgstr "UFS bölümü bulunamadı"
+
 msgid "Missing signature"
 msgstr "İmza eksik"
 
 msgid "Mode"
 msgstr "İzinler"
 
+msgid "Monday"
+msgstr "Pazartesi"
+
 msgid "More actions  ›"
 msgstr "Diğer işlemler  ›"
 
 msgid "Mount"
 msgstr "Bağla"
+
+msgid "Mount failure"
+msgstr "Bağlama hatası"
 
 msgid "Mount read-only"
 msgstr "Salt okunur bağla"
@@ -1532,6 +1859,9 @@ msgstr "Bu ad zaten var. Başka bir ad seç."
 msgid "Name ↑"
 msgstr "Ad ↑"
 
+msgid "Name…"
+msgstr "Ad ver…"
+
 msgid "Network"
 msgstr "Ağ"
 
@@ -1543,6 +1873,9 @@ msgstr "Ağ yedeği"
 
 msgid "Network operation failed"
 msgstr "Ağ işlemi başarısız"
+
+msgid "Network profiles"
+msgstr "Ağ profilleri"
 
 msgid "Network removed"
 msgstr "Ağ silindi"
@@ -1565,8 +1898,14 @@ msgstr "Yeni dosya yolu"
 msgid "New folder"
 msgstr "Yeni klasör"
 
+msgid "New unencrypted .img file"
+msgstr "Yeni, şifresiz .img dosyası"
+
 msgid "Next"
 msgstr "Sonraki"
+
+msgid "Next RAM terminal"
+msgstr "Sonraki RAM terminali"
 
 msgid "Next boot target"
 msgstr "Sonraki açılış hedefi"
@@ -1580,8 +1919,14 @@ msgstr "Android verisi ve çoklu açılış kaydı ayrılmaz."
 msgid "No IPv4"
 msgstr "IPv4 yok"
 
+msgid "No USB data link"
+msgstr "USB veri bağlantısı yok"
+
 msgid "No USB history found for this selection. Make a full backup first."
 msgstr "Bu seçim için yerel USB yedek kaydı yok. Önce tam yedek alın."
+
+msgid "No adjacent space"
+msgstr "Bitişik boş alan yok"
 
 msgid "No battery"
 msgstr "Pil yok"
@@ -1591,6 +1936,9 @@ msgstr "Ev dosyalarında fark yok."
 
 msgid "No disks"
 msgstr "Disk bulunamadı"
+
+msgid "No eligible Fedora administrator."
+msgstr "Girişe uygun Fedora yöneticisi bulunamadı."
 
 msgid "No eligible administrator"
 msgstr "Uygun yönetici yok"
@@ -1655,14 +2003,26 @@ msgstr "Kurulum yolu doğrulanmadı."
 msgid "No verified reset image available."
 msgstr "Doğrulanmış sıfırlama imajı yok."
 
+msgid "No visible error entries"
+msgstr "Görünen hata kaydı yok"
+
 msgid "Normal"
 msgstr "Normal"
+
+msgid "Not charging"
+msgstr "Şarj olmuyor"
 
 msgid "Not mounted"
 msgstr "Bağlı değil"
 
+msgid "November"
+msgstr "Kasım"
+
 msgid "OK"
 msgstr "Tamam"
+
+msgid "October"
+msgstr "Ekim"
 
 msgid "Off"
 msgstr "Kapalı"
@@ -1739,6 +2099,18 @@ msgstr "Özgün userdata kapasitesi"
 msgid "Other"
 msgstr "Diğer"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Harici takas veya desteklenmeyen çekirdek"
+
+msgid "Out of memory"
+msgstr "Bellek yetersiz"
+
+msgid "Over voltage"
+msgstr "Aşırı gerilim"
+
+msgid "Overheat"
+msgstr "Aşırı sıcak"
+
 msgid "Overview"
 msgstr "Genel"
 
@@ -1757,8 +2129,14 @@ msgstr "Sahiplik"
 msgid "PNG saved to your home folder."
 msgstr "PNG ev klasörüne kaydedildi."
 
+msgid "Package history"
+msgstr "Paket geçmişi"
+
 msgid "Package installation"
 msgstr "Paket kurulumu"
+
+msgid "Partition backup verified"
+msgstr "Bölüm yedeği doğrulandı"
 
 msgid "Partition details"
 msgstr "Bölüm ayrıntıları"
@@ -1839,7 +2217,7 @@ msgid "Physical partitions"
 msgstr "Fiziksel bölümler"
 
 msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
-msgstr "Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload dosya.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar."
+msgstr "Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar."
 
 msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
 msgstr "ZIP ile aynı klasöre dosya adı .zip.asc ile biten yayıncı imzasını ekleyin."
@@ -1853,14 +2231,23 @@ msgstr "Planlanıyor · yalnızca bilgi"
 msgid "Please wait…"
 msgstr "Bekleyin…"
 
+msgid "Poor"
+msgstr "Zayıf"
+
 msgid "Power button · Turn off display"
 msgstr "Güç tuşu · Ekranı kapat"
+
+msgid "Power or layout changed"
+msgstr "Güç durumu veya bölüm düzeni değişti"
 
 msgid "Power source"
 msgstr "Güç kaynağı"
 
 msgid "Powered"
 msgstr "Güç bağlı"
+
+msgid "Preflight changed"
+msgstr "Ön denetim sonucu değişti"
 
 msgid "Prepares files only. No partition writes."
 msgstr "Yalnızca dosyalar hazırlanır. Bölümlere yazılmaz."
@@ -1898,6 +2285,9 @@ msgstr "İşleniyor"
 msgid "Processor"
 msgstr "İşlemci"
 
+msgid "Profile permissions"
+msgstr "Profil izinleri"
+
 msgid "Properties"
 msgstr "Özellikler"
 
@@ -1910,14 +2300,29 @@ msgstr "Korumalı"
 msgid "Protected partition · Cannot edit"
 msgstr "Korumalı bölüm · Düzenlenemez"
 
+msgid "Protective MBR signature differs"
+msgstr "Koruyucu MBR imzası farklı"
+
 msgid "Queue"
 msgstr "Kuyruk"
+
+msgid "RAM copy required"
+msgstr "RAM kopyası gerekiyor"
 
 msgid "RAM only"
 msgstr "Yalnızca RAM"
 
+msgid "RPM database"
+msgstr "RPM veritabanı"
+
+msgid "RPM integrity"
+msgstr "RPM bütünlüğü"
+
 msgid "Raw disk access"
 msgstr "Ham disk erişimi"
+
+msgid "Raw partition"
+msgstr "Ham bölüm"
 
 msgid "Read"
 msgstr "Oku"
@@ -1934,6 +2339,9 @@ msgstr "Salt okunur · Mevcut dosyalar değişmez."
 msgid "Read only · GPT"
 msgstr "Salt okunur · GPT"
 
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Bölümün tamamı salt okunur biçimde alınır ve USB’ye şifrelenerek kaydedilir. Açılış yuvaları değişmez."
+
 msgid "Read-only MTP"
 msgstr "Salt okunur MTP"
 
@@ -1949,6 +2357,9 @@ msgstr "Salt okunur anlık görüntü"
 msgid "Read-only snapshot created"
 msgstr "Salt okunur görüntü oluşturuldu"
 
+msgid "Readback mismatch"
+msgstr "Yazılan veri geri okununca eşleşmedi"
+
 msgid "Reading USB…"
 msgstr "USB okunuyor…"
 
@@ -1957,6 +2368,9 @@ msgstr "Sistemi yeniden başlat"
 
 msgid "Receive ZIP"
 msgstr "ZIP al"
+
+msgid "Reclaimable"
+msgstr "Geri alınabilir"
 
 msgid "Recovery"
 msgstr "Kurtarma"
@@ -1981,6 +2395,9 @@ msgstr "Yenile"
 
 msgid "Refresh current sizes."
 msgstr "Güncel boyutları yeniden oku."
+
+msgid "Regular archive required"
+msgstr "Normal bir arşiv dosyası gerekiyor"
 
 msgid "Reinstall Fedora and retain accounts and /home?"
 msgstr "Hesaplar ve /home korunarak Fedora kurulsun mu?"
@@ -2081,6 +2498,12 @@ msgstr "Stok düzene dön"
 msgid "Restore stock layout"
 msgstr "Stok düzene dönüş"
 
+msgid "Restore the original swappiness."
+msgstr "Önceki takas ayarı geri yüklenecek."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Aynı sürümün RPM kaydı ile doğrulanan linux.img içinden vmlinuz geri yüklenir. Mevcut dosya saklanır. A/B bölümleri değişmez."
+
 msgid "Restore your primary group"
 msgstr "Grubu kendi birincil grubuna döndür"
 
@@ -2096,6 +2519,9 @@ msgstr "Zinciri sürdür"
 msgid "Retry"
 msgstr "Yeniden dene"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Ana ekrana dönün, USB diski takın ve Yedekleme üzerinden açın. ext4 veya exFAT gerekir."
+
 msgid "Review"
 msgstr "İncele"
 
@@ -2108,6 +2534,9 @@ msgstr "Hataları göster ve raporu dışa aktar"
 msgid "Review required"
 msgstr "Kontrol gerekli"
 
+msgid "Review…"
+msgstr "İncele…"
+
 msgid "Risk of data loss. Check the target."
 msgstr "Veri kaybı riski. Hedefi denetleyin."
 
@@ -2116,6 +2545,9 @@ msgstr "Rol ve durum"
 
 msgid "Role, speed and power"
 msgstr "Rol, hız ve güç"
+
+msgid "Root digest mismatch"
+msgstr "Kök bölüm özeti eşleşmiyor"
 
 msgid "Root only"
 msgstr "Yalnızca kök"
@@ -2134,6 +2566,18 @@ msgstr "Rust kabuğu"
 
 msgid "Rust shell or Fedora chroot"
 msgstr "Rust kabuğu veya Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux etiketleri"
+
+msgid "SHA finish"
+msgstr "SHA işlemi tamamlanamadı"
+
+msgid "SHA init"
+msgstr "SHA başlatılamadı"
+
+msgid "SHA update"
+msgstr "SHA güncellenemedi"
 
 msgid "SHA-256 is checked. No installation."
 msgstr "SHA-256 doğrulanır. Kurulum yapılmaz."
@@ -2168,17 +2612,26 @@ msgstr "Parolayla SSH"
 msgid "Safety checks"
 msgstr "Güvenlik denetimleri"
 
+msgid "Safety timer expire"
+msgstr "Güvenlik süresi doldu"
+
 msgid "Sample text"
 msgstr "Örnek yazı"
 
 msgid "Sample text only. Do not enter a password."
 msgstr "Yalnızca örnek yazı. Parola girmeyin."
 
+msgid "Saturday"
+msgstr "Cumartesi"
+
 msgid "Save"
 msgstr "Kaydet"
 
 msgid "Save GPT"
 msgstr "GPT yedekle"
+
+msgid "Save GPT to RAM"
+msgstr "RAM’e yedekle"
 
 msgid "Save GPT to USB and check"
 msgstr "GPT’yi USB’ye yedekle ve denetle"
@@ -2276,6 +2729,9 @@ msgstr "İmzalı imaj gönderin veya USB bellek takın."
 msgid "Send the signature in ADB mode."
 msgstr "İmzayı ADB modunda gönderin."
 
+msgid "September"
+msgstr "Eylül"
+
 msgid "Serial shell"
 msgstr "Seri kabuk"
 
@@ -2315,6 +2771,9 @@ msgstr "Parola ata ve SSH’ı aç"
 msgid "Set size"
 msgstr "Boyut gir"
 
+msgid "Set start"
+msgstr "Başlangıcı ayarla"
+
 msgid "Settings"
 msgstr "Ayarlar"
 
@@ -2338,6 +2797,9 @@ msgstr "Kabuk"
 
 msgid "Shell and files"
 msgstr "Kabuk ve dosya"
+
+msgid "Short image"
+msgstr "İmaj çok kısa"
 
 msgid "Show"
 msgstr "Göster"
@@ -2372,6 +2834,9 @@ msgstr "İlk kurulumdan beri "
 msgid "Size"
 msgstr "Boyut"
 
+msgid "Size "
+msgstr "Boyut "
+
 msgid "Size ↓"
 msgstr "Boyut ↓"
 
@@ -2383,6 +2848,9 @@ msgstr "Yuva "
 
 msgid "Slot change currently locked."
 msgstr "Yuva değişimi şu anda kilitli."
+
+msgid "Slot unavailable"
+msgstr "Yuva henüz hazır değil"
 
 msgid "Snapshot"
 msgstr "Anlık görüntü"
@@ -2429,6 +2897,12 @@ msgstr "Bağımsız Recovery · PID 1"
 msgid "Start"
 msgstr "Başlangıç"
 
+msgid "Start "
+msgstr "Başlangıç "
+
+msgid "Start ZRAM"
+msgstr "ZRAM başlat"
+
 msgid "Start backup"
 msgstr "Yedeklemeyi başlat"
 
@@ -2458,6 +2932,9 @@ msgstr "Durdur"
 
 msgid "Stop SSH"
 msgstr "SSH’ı kapat"
+
+msgid "Stop empty ZRAM"
+msgstr "Boş ZRAM’i kapat"
 
 msgid "Stop network"
 msgstr "Ağı durdur"
@@ -2513,6 +2990,12 @@ msgstr "Özet"
 msgid "Summary exported"
 msgstr "Özet USB’ye kaydedildi"
 
+msgid "Sunday"
+msgstr "Pazar"
+
+msgid "Super digest mismatch"
+msgstr "super özeti eşleşmiyor"
+
 msgid "Supported"
 msgstr "Destekleniyor"
 
@@ -2522,11 +3005,20 @@ msgstr "Askıda"
 msgid "Swap"
 msgstr "Takas alanı"
 
+msgid "Swap in use · clears on reboot"
+msgstr "Takas kullanımda · yeniden başlatınca kapanır"
+
 msgid "Swap · At least 1 GiB"
 msgstr "Takas · En az 1 GiB"
 
+msgid "Swappiness"
+msgstr "Takas eğilimi"
+
 msgid "Swipe up to unlock"
 msgstr "Yukarı kaydırarak aç"
+
+msgid "Sync failed"
+msgstr "Eşitleme başarısız"
 
 msgid "System and disk"
 msgstr "Sistem ve disk"
@@ -2585,6 +3077,15 @@ msgstr "Geçici dosyalar · RAM"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Terminal üst sınırı"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Seçilen çekirdeğin açılış imajı ve geri dönüş yolu doğrulanamadı. Etkin yuvayı koru."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Hedefteki dosya kaynakla eşleşmiyor. Kaynağı koru ve başka bir bellekte yeniden dene."
+
 msgid "The original GPT cannot restore files."
 msgstr "Özgün GPT dosyaları kurtarmaz."
 
@@ -2603,6 +3104,9 @@ msgstr "Bu denetim için etkin masaüstü oturumu gerekiyor."
 msgid "This operation requires an installed Fedora administrator."
 msgstr "Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor."
 
+msgid "Thursday"
+msgstr "Perşembe"
+
 msgid "Timeout"
 msgstr "Zaman aşımı"
 
@@ -2614,6 +3118,9 @@ msgstr "DNF önbelleğinin tamamı "
 
 msgid "Touch to apply"
 msgstr "Dokunarak uygula"
+
+msgid "Trailing image bytes"
+msgstr "İmaj sonunda fazladan veri var"
 
 msgid "Transfer cancelled."
 msgstr "Aktarım iptal edildi."
@@ -2630,11 +3137,17 @@ msgstr "Sadece aktarım · Kurulum için imza gerekir"
 msgid "Transfer state unavailable."
 msgstr "Aktarım durumu alınamadı."
 
+msgid "Truncated ZIP member"
+msgstr "ZIP içindeki dosya eksik"
+
 msgid "Trusted computer · SHA-256"
 msgstr "Güvenilen bilgisayar · SHA-256"
 
 msgid "Trusted computers"
 msgstr "Güvenilen bilgisayarlar"
+
+msgid "Tuesday"
+msgstr "Salı"
 
 msgid "Turbo charge"
 msgstr "Turbo şarj"
@@ -2653,6 +3166,9 @@ msgstr "Onay için yazın · ERASE USERDATA"
 
 msgid "UFS and ownership"
 msgstr "UFS ve kullanım"
+
+msgid "UFS driver"
+msgstr "UFS sürücüsü"
 
 msgid "UFS free"
 msgstr "UFS boş alan"
@@ -2690,11 +3206,17 @@ msgstr "USB yedekleri"
 msgid "USB chain verified"
 msgstr "USB zinciri doğrulandı"
 
+msgid "USB change · Data loss risk"
+msgstr "USB değişikliği · Veri kaybı riski"
+
 msgid "USB configured"
 msgstr "USB yapılandırıldı"
 
 msgid "USB connection"
 msgstr "USB bağlantısı"
+
+msgid "USB devices"
+msgstr "USB aygıtları"
 
 msgid "USB drive"
 msgstr "USB bellek"
@@ -2753,11 +3275,20 @@ msgstr "Boş alan"
 msgid "Unavailable"
 msgstr "Desteklenmiyor"
 
+msgid "Undo"
+msgstr "Geri al"
+
 msgid "Undo only the last unused creation"
 msgstr "Yalnız son kullanılmamış bölümü geri alabilirsiniz"
 
 msgid "Undo…"
 msgstr "Geri al…"
+
+msgid "Unexpected UFS extent"
+msgstr "Beklenmeyen UFS aralığı"
+
+msgid "Unexpected shutdown"
+msgstr "Beklenmeyen kapanış kaydı"
 
 msgid "Unknown"
 msgstr "Bilinmiyor"
@@ -2774,14 +3305,38 @@ msgstr "Kilidi aç"
 msgid "Unlock storage"
 msgstr "Depolama kilidini aç"
 
+msgid "Unlock the encrypted disk first."
+msgstr "Önce şifreli diskin kilidini açın."
+
 msgid "Unmount"
 msgstr "Ayır"
 
 msgid "Unmount Fedora and run a read-only e2fsck check."
 msgstr "Fedora birimi ayrılır ve e2fsck ile salt okunur denetlenir."
 
+msgid "Unsafe device or power state"
+msgstr "Cihaz veya güç durumu güvenli değil"
+
+msgid "Unspecified failure"
+msgstr "Arıza"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Uke ürün yazılımı ZIP dosyası desteklenmiyor veya bozuk"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP dosyası desteklenmiyor veya hasarlı"
+
 msgid "Unsupported payload"
 msgstr "Desteklenmeyen içerik"
+
+msgid "Unsupported sparse chunk"
+msgstr "Seyrek imaj bloğu desteklenmiyor"
+
+msgid "Until reboot"
+msgstr "Yalnızca bu açılış için"
+
+msgid "Unverified partition geometry"
+msgstr "Bölüm geometrisi doğrulanamadı"
 
 msgid "Update"
 msgstr "Güncelle"
@@ -2797,6 +3352,12 @@ msgstr "Durum değişiyor"
 
 msgid "Uptime"
 msgstr "Çalışma süresi"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Kayıtlı SSH anahtarınızla en fazla 15 dakika bağlanabilirsiniz. Kilitleyince veya ağı durdurunca erişim kapanır."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Yalnız gözden çıkarılabilir USB kullanın. Dosya sistemi değişmez."
 
 msgid "Use key only"
 msgstr "Anahtarla aç"
@@ -2816,6 +3377,9 @@ msgstr "Kullanıcı oturumu"
 msgid "Verified"
 msgstr "Doğrulandı"
 
+msgid "Verify"
+msgstr "Doğrula"
+
 msgid "Verify ZIP"
 msgstr "ZIP’i doğrula"
 
@@ -2833,6 +3397,9 @@ msgstr "Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i y
 
 msgid "Verify host key · reget / reput"
 msgstr "Anahtarı doğrulayın · reget / reput"
+
+msgid "Verify image"
+msgstr "İmajı doğrula"
 
 msgid "Verify installer…"
 msgstr "Kurulumu denetle…"
@@ -2876,11 +3443,23 @@ msgstr "Bağlantı bekleniyor"
 msgid "Waiting for the computer"
 msgstr "Bilgisayar bekleniyor"
 
+msgid "Warm"
+msgstr "Ilık"
+
 msgid "Warning"
 msgstr "Uyarı"
 
+msgid "Watchdog"
+msgstr "Gözetim zamanlayıcısı"
+
+msgid "Watchdog timer expire"
+msgstr "Gözetim süresi doldu"
+
 msgid "Wear warning"
 msgstr "Aşınma uyarısı"
+
+msgid "Wednesday"
+msgstr "Çarşamba"
 
 msgid "Wi-Fi device unavailable."
 msgstr "Wi-Fi aygıtı hazır değil."
@@ -2915,6 +3494,9 @@ msgstr "Yaz"
 msgid "Write and verify"
 msgstr "Yazma ve doğrulama"
 
+msgid "Write failed"
+msgstr "Yazılamadı"
+
 msgid "Write image"
 msgstr "Bölüme yaz"
 
@@ -2927,11 +3509,17 @@ msgstr "Bölüme yaz…"
 msgid "Write unverified. Preserve your USB backup."
 msgstr "Yazma doğrulanamadı. USB yedeğini koruyun."
 
+msgid "Writeback"
+msgstr "Yazma"
+
 msgid "Write…"
 msgstr "Yaz…"
 
 msgid "Writing image"
 msgstr "İmaj yazılıyor"
+
+msgid "Wrong UFS LUN"
+msgstr "UFS mantıksal birimi yanlış"
 
 msgid "You could lose data or prevent Linux from booting."
 msgstr "Veri kaybı yaşanabilir veya Linux açılmayabilir."
@@ -2947,6 +3535,12 @@ msgstr "Kendi ev klasörünüz · Salt okunur komutlar"
 
 msgid "ZIP and .sha256 do not match. Get a fresh copy."
 msgstr "ZIP dosyası ve .sha256 kaydı eşleşmiyor. Arşivi yeniden alın."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM için en az 1,5 GiB boş bellek gerekir."
+
+msgid "ext4 error"
+msgstr "ext4 hatası"
 
 msgid "raw"
 msgstr "ham"

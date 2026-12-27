@@ -64,16 +64,16 @@ static constexpr const char *qrBits[] = {
     "0000100111111000010111010000001111011110001001001110111010100100010001000110011111110000010111"
     "0010000000000100000000111111101111110110011001100010001"};
 static constexpr const char *qrData[][3] = {
-    {"USB-07", "USB veri bağlantısı yok",
-     "Veri kablosunu ve bilgisayarın USB girişini kontrol et. Bağlantıyı yeniden dene."},
-    {"BOOT-21", "Hizmet zaman aşımına uğradı",
-     "Önceki açılış kaydındaki zaman aşımını incele. USB aygıtlarını ayırıp yeniden dene."},
-    {"PST-03", "Beklenmeyen kapanış kaydı",
-     "Önceki çekirdeğin kaydı bulundu. Yeniden başlatmadan önce pstore kaydını dışa aktar."},
-    {"BKP-02", "Yedek doğrulanamadı",
-     "Hedefteki dosya kaynakla eşleşmiyor. Kaynağı koru ve başka bir bellekte yeniden dene."},
-    {"SLOT-04", "Yuva henüz hazır değil",
-     "Seçilen çekirdeğin açılış imajı ve geri dönüş yolu doğrulanamadı. Etkin yuvayı koru."}};
+    {"USB-07", "No USB data link",
+     "Check the data cable and USB port on the computer. Try connecting again."},
+    {"BOOT-21", "Boot timeout",
+     "Check the previous boot log for timeouts. Disconnect USB devices and try again."},
+    {"PST-03", "Unexpected shutdown",
+     "A previous kernel log was found. Export pstore before restarting."},
+    {"BKP-02", "Backup mismatch",
+     "The destination differs from the source. Keep the original and try another drive."},
+    {"SLOT-04", "Slot unavailable",
+     "The boot image and rollback path could not be verified. Keep the active slot."}};
 void showQR(int i, Page back) {
     qrIndex = i;
     qrBack = back;
@@ -86,11 +86,20 @@ void paragraphs(Rect r, string_view s, int size, Color c) {
         size_t n = s.find('\n');
         if (n == s.npos)
             n = s.size();
-        if (n > size_t(width)) {
-            size_t space = s.rfind(' ', width);
-            n = space == s.npos || space == 0 ? width : space;
-            while (n && (s[n] & 192) == 128)
-                --n;
+        // Never count the bytes of a UTF-8 character as separate columns.
+        // Keep a joining-script word intact even when it needs to shrink.
+        auto rest = s.substr(0,n);
+        size_t split = 0;
+        int columns = 0;
+        while (!rest.empty()) {
+            auto pos = n-rest.size();
+            auto cp = Panel::next(rest);
+            if (cp==' ' || i18n::ideograph(cp)) split = pos;
+            columns += i18n::ideograph(cp) ? 2 : 1;
+            if (columns>width && split) {
+                n=split;
+                break;
+            }
         }
         label({r.x, r.y, r.w, step}, s.substr(0, n), size, c);
         s.remove_prefix(n);
@@ -117,11 +126,11 @@ void codeDraw() {
             p.box(x + (i % 33 + 4) * step, y + (i / 33 + 4) * step, step, step, 0);
     panel(d, cell);
     d = d.pad(u(28), u(28));
-    label(d.cell(0, 0, 1, 5), e[1], 23, blue);
+    label(d.cell(0, 0, 1, 5), t(e[1]), 23, blue);
     d.y += d.h / 5;
     d.h = d.h * 4 / 5;
     paragraphs(d,
-               string(e[2]) + "\n\n" +
+               string(t(e[2])) + "\n\n" +
                    L("Kod yalnızca hata kimliğini ve kısa açıklamayı içerir.",
                      "Only the code and brief explanation are included."),
                19, fg);
@@ -133,7 +142,7 @@ string logTitle(int i) const {
 void loadLog() {
     logOffset = 0;
     if (b && authenticated())
-        diag = grafit::diagnostics(health, slot, tr);
+        diag = grafit::diagnostics(health, slot, healthLanguage());
 }
 void exportLog() {
     string data;
@@ -165,8 +174,7 @@ void diagnosticDraw() {
             const auto &item = qrData[i];
             auto r = band(15, 82).cell(0, i, 1, 5, u(8));
             card(r, CodeFirst + i, string(item[0]) + "   ·   QR",
-                 tr ? string(item[1]) : array<string, 5>{"No USB data link", "Boot timeout",
-                 "Unexpected shutdown", "Backup mismatch", "Slot unavailable"}[i]);
+                 string(t(item[1])));
         }
         return;
     }
@@ -378,7 +386,7 @@ void legacyDraw() {
         auto r = band(1, 74);
         int side = min(r.w, r.h);
         p.picture(8, {r.x + (r.w - side) / 2, r.y, side, side});
-        label(band(79, 14), "Uke Recovery    3.11.0", 24, fg, 1);
+        label(band(79, 14), "Uke Recovery    3.12.0", 24, fg, 1);
         return;
     }
     heading("Uke Recovery");
@@ -389,11 +397,11 @@ void legacyDraw() {
                       : error == 9 ? t("Use the built-in touchscreen.")
                       : error == 2 ? t("USB sharing awaits device verification.")
                       : error == 3 ? t("No verified reset image available.")
-                      : error == 10 ? (tr ? "Önce şifreli diskin kilidini açın." : "Unlock the encrypted disk first.")
-                      : error == 11 ? (tr ? "Fedora bölümü bulunamadı veya bağlanamadı." : "Cannot find or mount Fedora.")
-                      : error == 12 ? (tr ? "Sistem saati doğrulanamadı. Fedora’da saati eşitleyin." : "Clock unavailable. Sync time in Fedora.")
-                      : error == 13 ? (tr ? "Girişe uygun Fedora yöneticisi bulunamadı." : "No eligible Fedora administrator.")
-                      : error == 14 ? (tr ? "CPU modu tüm kümelerde uygulanamadı." : "Could not apply CPU mode to all clusters.")
+                      : error == 10 ? t("Unlock the encrypted disk first.")
+                      : error == 11 ? t("Cannot find or mount Fedora.")
+                      : error == 12 ? t("Clock unavailable. Sync time in Fedora.")
+                      : error == 13 ? t("No eligible Fedora administrator.")
+                      : error == 14 ? t("Could not apply CPU mode to all clusters.")
                       : error      ? t("Operation unavailable. Check boot prerequisites.")
                                    : string_view(info);
     paragraphs(band(17, 38), msg, 22, fg);

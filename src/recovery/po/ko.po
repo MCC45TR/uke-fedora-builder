@@ -2,11 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ko\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   전체 백업"
+
+msgid "   Incremental"
+msgstr "   증분 백업"
+
+msgid "   Path too long"
+msgstr "   경로가 너무 길습니다"
+
 msgid "   ·   Connected"
 msgstr "   ·   연결됨"
 
+msgid "   ·   First "
+msgstr "   ·   첫 번째 "
+
+msgid "   ·   Saved"
+msgstr "   ·   저장됨"
+
 msgid " GB free"
 msgstr " GB 여유"
+
+msgid " day"
+msgstr " 일"
+
+msgid " days"
+msgstr " 며칠이요"
+
+msgid " entries   ·   "
+msgstr " 항목   ·   "
+
+msgid " free"
+msgstr " 여유 공간"
+
+msgid " items"
+msgstr " 항목"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " 네트워크  ·  액세스 포인트 선택"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " 선택됨"
+
+msgid " · Active"
+msgstr " · 활동적이다"
+
+msgid " · External disk"
+msgstr " · 외부 디스크"
+
+msgid " · Fast"
+msgstr " · 빠르게"
+
+msgid " · High"
+msgstr " · 높음"
+
+msgid " · Lowest battery"
+msgstr " · 가장 낮은 배터리"
+
+msgid " · No battery data"
+msgstr " · 배터리 데이터 없음"
+
+msgid " · Standard"
+msgstr " · 표준"
+
+msgid " · Trickle"
+msgstr " · 느린 배터리 충전"
 
 msgid "+ Folder"
 msgstr "+ 폴더"
@@ -14,20 +80,98 @@ msgstr "+ 폴더"
 msgid "+ New folder"
 msgstr "+ 새 폴더"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". 다운로드한 RPM 패키지만 제거합니다. 설치된 앱과 개인 파일은 그대로 유지됩니다."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · 최소 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB 최소 예비"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB 정렬 · super 함께 머물러 있습니다 Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 checks · 먼저 보고서를 검토하세요"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · 쉘을 계속 실행시키는 Back"
+
+msgid "32 days"
+msgstr "32일"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "아랍어로( A) Btrfs root 하위 볼륨 및 스냅샷 지원이 필요합니다."
+
+msgid "A modified super requires matching stock images."
+msgstr "수정됨 super 일치하는 스톡 이미지가 필요합니다."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "이전 커널 로그를 찾았습니다. 다시 시작하기 전에 pstore를 내보내십시오."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "별도의 하위 볼륨이 생성됩니다. 실행 중인 시스템과 부팅 선택은 변경되지 않습니다."
+
+msgid "A single eligible USB drive is required."
+msgstr "적합한 단일 USB 드라이브가 필요합니다."
+
+msgid "A trusted system keyring is required."
+msgstr "신뢰할 수 있는 시스템 키링이 필요합니다."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB는 홈 파일 전송 및 진단을 허용합니다. 새 컴퓨터의 키를 별도로 확인하십시오. 연결을 끊으면 세션이 종료됩니다."
+
+msgid "ADB keys"
+msgstr "ADB 키"
+
 msgid "About"
 msgstr "정보"
+
+msgid "Accent"
+msgstr "악센트"
 
 msgid "Actions"
 msgstr "동작"
 
+msgid "Active slot "
+msgstr "활성 슬롯 "
+
+msgid "Active slot  "
+msgstr "활성 슬롯  "
+
+msgid "Active · Manage"
+msgstr "활성화 · 관리"
+
 msgid "Add"
 msgstr "추가"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "먼저 키를 추가하십시오. 모든 SSH 연결이 닫히고 암호 로그인이 중단됩니다. 키가 없으면 SSH가 꺼집니다."
+
+msgid "Adjust capacity"
+msgstr "용량 조정"
 
 msgid "Administrator authentication"
 msgstr "관리자 인증"
 
+msgid "Administrator session"
+msgstr "관리자 세션"
+
 msgid "Advanced"
 msgstr "고급"
+
+msgid "Advanced profile required"
+msgstr "고급 프로필 필요"
+
+msgid "Advanced roles"
+msgstr "고급 역할"
+
+msgid "After · Android + Fedora"
+msgstr "다음 · Android + Fedora"
 
 msgid "Alignment"
 msgstr "정렬"
@@ -35,8 +179,113 @@ msgstr "정렬"
 msgid "All"
 msgstr "모두"
 
+msgid "All partitions"
+msgstr "모든 파티션"
+
+msgid "Allocate space to both systems."
+msgstr "두 시스템에 공간을 할당합니다."
+
+msgid "Allow ADB access?"
+msgstr "ADB 접근을 허용하시겠습니까?"
+
+msgid "Allow once"
+msgstr "한 번만 허용"
+
+msgid "Allow serial shell?"
+msgstr "직렬 셸을 허용하시겠습니까?"
+
+msgid "Allow this computer?"
+msgstr "이 컴퓨터를 허용할까요?"
+
+msgid "Always allow"
+msgstr "항상 허용"
+
+msgid "Ambient light sensor unavailable."
+msgstr "주변 조명 센서를 사용할 수 없습니다."
+
+msgid "An administrator password is required."
+msgstr "관리자 암호가 필요합니다."
+
+msgid "Analyze"
+msgstr "분석"
+
+msgid "Android and OTA"
+msgstr "Android 온라인 및 OTA"
+
+msgid "Android layout"
+msgstr "Android 레이아웃"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 최소 64 GiB"
+
+msgid "Anonymous"
+msgstr "익명"
+
+msgid "Any"
+msgstr "어떤 것도"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "드라이브에 액세스할 수 있는 사람이라면 누구나 새 파일을 읽을 수 있습니다. 파티션은 쓰이지 않습니다."
+
+msgid "Applied until reboot"
+msgstr "재부팅할 때까지 적용됨"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "자동 e2fsck 수정 적용. 먼저 백업하십시오. 계속하시겠습니까?"
+
+msgid "Approval pending"
+msgstr "승인 대기 중"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB 화면에서 새 컴퓨터를 승인합니다."
+
+msgid "April"
+msgstr "4월"
+
+msgid "Archive"
+msgstr "압축 파일"
+
+msgid "Archive already exists."
+msgstr "아카이브가 이미 존재합니다."
+
+msgid "Archive and vault"
+msgstr "아카이브 및 볼트"
+
+msgid "Archive operation"
+msgstr "압축 작업"
+
+msgid "Archive operation failed. Retry."
+msgstr "압축 파일 작업이 실패했습니다. 다시 시도하십시오."
+
 msgid "Archives"
 msgstr "압축 파일"
+
+msgid "Assume full ZIP"
+msgstr "전체 ZIP로 가정"
+
+msgid "At least 12 characters"
+msgstr "최소 12자"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "최소 12자 · 신뢰할 수 있는 Wi-Fi 전용"
+
+msgid "At least 40 GiB"
+msgstr "최소 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "최소 50 GiB · 공간만"
+
+msgid "At least 64 GiB"
+msgstr "최소 64 GiB"
+
+msgid "August"
+msgstr "8월"
+
+msgid "Authenticate at startup"
+msgstr "시작할 때 인증하기"
+
+msgid "Authenticate for repair"
+msgstr "복구를 위한 인증"
 
 msgid "Authentication"
 msgstr "인증"
@@ -47,23 +296,83 @@ msgstr "인증 실패"
 msgid "Auto"
 msgstr "자동"
 
+msgid "Auto-rotate"
+msgstr "자동 회전"
+
+msgid "Automatic brightness"
+msgstr "자동 밝기"
+
+msgid "Automatic diagnosis"
+msgstr "자동 진단 기능"
+
 msgid "Available"
 msgstr "사용 가능"
 
 msgid "Back"
 msgstr "뒤로"
 
+msgid "Back to partitions"
+msgstr "파티션으로 돌아가기"
+
+msgid "Back to split"
+msgstr "분할로 돌아가기"
+
+msgid "Back up over SSH"
+msgstr "SSH를 통한 백업"
+
 msgid "Backup"
 msgstr "백업"
+
+msgid "Backup acknowledgment"
+msgstr "백업 확인"
+
+msgid "Backup mismatch"
+msgstr "백업 불일치"
+
+msgid "Backup passphrase"
+msgstr "백업 암호"
+
+msgid "Backup tools"
+msgstr "백업 도구"
+
+msgid "Backup verified · Review install"
+msgstr "백업 확인 · 설치 검토"
+
+msgid "Backups"
+msgstr "백업"
+
+msgid "Bad"
+msgstr "나쁜"
+
+msgid "Bad image digest"
+msgstr "잘못된 이미지 체크섬"
+
+msgid "Bad sparse header"
+msgstr "잘못된 희박한 이미지 헤더"
 
 msgid "Battery"
 msgstr "배터리"
 
+msgid "Battery and temperature"
+msgstr "배터리 및 온도"
+
 msgid "Battery health"
 msgstr "배터리 수명"
 
+msgid "Battery temperature"
+msgstr "배터리 온도"
+
 msgid "Battery, thermals and storage"
 msgstr "배터리, 온도 및 저장 공간"
+
+msgid "Before and after"
+msgstr "전과 후"
+
+msgid "Before · "
+msgstr "이전 · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "빈 USB만. 실행 취소할 수 없습니다. 플러그를 뽑지 마십시오."
 
 msgid "Blocked"
 msgstr "차단됨"
@@ -77,35 +386,281 @@ msgstr "부팅 및 오류 로그"
 msgid "Boot and slots"
 msgstr "부팅 및 슬롯"
 
+msgid "Boot chain"
+msgstr "부트 체인"
+
+msgid "Boot events"
+msgstr "부트 이벤트"
+
 msgid "Boot logs"
 msgstr "부팅 로그"
+
+msgid "Boot rescue"
+msgstr "부트 구조"
+
+msgid "Boot rescue?"
+msgstr "보트 구조?"
+
+msgid "Boot slot A?"
+msgstr "부트 슬롯 A?"
+
+msgid "Boot slot B?"
+msgstr "부트 슬롯 B?"
+
+msgid "Boot slots"
+msgstr "부트 슬롯"
+
+msgid "Boot state · 4 MiB required"
+msgstr "부트 상태 · 4 MiB 필요"
+
+msgid "Boot system A"
+msgstr "부트 시스템 A"
+
+msgid "Boot system B"
+msgstr "부트 시스템 B"
+
+msgid "Boot timeout"
+msgstr "부트 시간 초과"
 
 msgid "Brightness"
 msgstr "밝기"
 
+msgid "Brightness control unavailable."
+msgstr "밝기 제어를 사용할 수 없습니다."
+
+msgid "Browse archives"
+msgstr "아카이브 찾아보기"
+
 msgid "Browse files"
 msgstr "파일 탐색"
+
+msgid "Browse members"
+msgstr "회원 찾아보기"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  · 클론할 파일 선택"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs 스냅샷"
+
+msgid "Busy or duplicate target"
+msgstr "대상이 바쁘거나 중복됨"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  · 읽기 전용"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   쓰기 가능"
+
+msgid "CHROOT options"
+msgstr "CHROOT 옵션"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · 관리자 · 쓰기 가능"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF 복구"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · 수리 시스템"
+
+msgid "CPU auto"
+msgstr "CPU 자동"
+
+msgid "CPU saver"
+msgstr "CPU 절약"
 
 msgid "Cache"
 msgstr "캐시"
 
+msgid "Calibration required"
+msgstr "보정 필요"
+
 msgid "Cancel"
 msgstr "취소"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora를 찾거나 마운트할 수 없습니다."
+
+msgid "Cannot inspect files."
+msgstr "파일을 검사할 수 없습니다."
+
+msgid "Cannot open file session."
+msgstr "파일 세션을 열 수 없습니다."
+
+msgid "Cannot open provisioning input"
+msgstr "프로비저닝 입력을 열 수 없음"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "압축 파일을 읽을 수 없습니다. 링크, 특수 파일 및 안전하지 않은 경로가 거부됨. 한계 10,000 항목 및 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "키를 읽을 수 없음"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "이 압축 파일을 사용할 수 없습니다. 발행자 서명을 확인하십시오."
 
 msgid "Capacity"
 msgstr "용량"
 
+msgid "Capacity unknown"
+msgstr "알 수 없는 용량"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "캡처에 실패했습니다. 로그인, 배터리 및 USB 연결을 확인하십시오."
+
+msgid "Change GPT"
+msgstr "GPT 변경"
+
+msgid "Changed"
+msgstr "변경됨"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "변경 사항은 디스크에 저장됩니다. 잘못된 명령은 Fedora를 시작하지 못하게 할 수 있습니다. exit 를 입력하여 종료하십시오."
+
+msgid "Charging"
+msgstr "배터리 충전"
+
+msgid "Check"
+msgstr "체크"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Fedora 유틸리티와 권한을 확인합니다."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP 크기 및 사용 가능한 RAM을 확인하십시오."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi 및 SSH 키를 확인합니다."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH 대상, known_hosts 및 id_ed25519를 확인합니다."
+
+msgid "Check and repair ext4"
+msgstr "ext4를 검사하고 복구"
+
+msgid "Check available memory and session."
+msgstr "사용 가능한 메모리와 세션을 확인합니다."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "배터리 상태, 충전(최소 40%), Fedora 공간(8 GiB) 및 아카이브 제한을 확인합니다. 대상에 2 GiB를 남겨 둡니다."
+
+msgid "Check battery, packages and storage."
+msgstr "배터리, 패키지 및 저장소를 확인하십시오."
+
+msgid "Check charge and free space."
+msgstr "충전 및 여유 공간을 확인합니다."
+
+msgid "Check failed. GPT unchanged."
+msgstr "검사에 실패했습니다. GPT가 변경되지 않았습니다."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "확인에 실패했습니다. 볼륨과 배터리를 확인하십시오."
+
+msgid "Check kernel"
+msgstr "커널 검사"
+
+msgid "Check password length"
+msgstr "비밀번호 길이 확인"
+
+msgid "Check space and battery."
+msgstr "공간과 배터리를 확인합니다."
+
+msgid "Check system"
+msgstr "시스템 확인"
+
+msgid "Check system health"
+msgstr "시스템 상태 확인"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB 체인, 암호, 공간 및 대상 이름을 확인하십시오. 기존 파일은 덮어 쓰지 않습니다."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "컴퓨터의 데이터 케이블 및 USB 포트를 확인하고 다시 연결해 보십시오."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB 드라이브와 암호를 확인합니다. 지원되는 유휴 파티션만 읽을 수 있습니다. 기존 파일은 보존됩니다."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "전체 백업과 동일한 대상에 있는 모든 링크를 확인합니다. 필요한 경우 새로운 전체 전체를 시작합니다."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "패키지 데이터베이스를 확인하고 Fedora를 업데이트하거나 코어 패킷을 다시 설치하십시오. 최신 DNF 로그를 보려면 새로 고침합니다."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "이전 부트 로그에서 시간 초과를 확인합니다. USB 장치를 분리하고 다시 시도하십시오."
+
+msgid "Check your input."
+msgstr "입력을 확인하세요."
+
+msgid "Check, upgrade or repair"
+msgstr "확인, 업그레이드 또는 수리"
+
+msgid "Checking SSH…"
+msgstr "SSH 검사 중…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP 다이제스트 검사 중…"
+
+msgid "Checking signature and contents…"
+msgstr "서명 및 내용 확인…"
+
+msgid "Checking system…"
+msgstr "시스템 검사…"
+
+msgid "Choose a home file to restore"
+msgstr "복원할 홈 파일 선택"
+
+msgid "Choose a new name in an existing folder."
+msgstr "기존 폴더에서 새 이름을 선택합니다."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "파티션 선택  ·  ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "깨끗한 설치는 모든 사용자 데이터를 삭제합니다. super, userdata 및 활성 dtbo 및 부트를 씁니다. 백업 및 외부 복구 경로를 확인하십시오."
+
+msgid "Clean packages"
+msgstr "패키지 청소"
+
 msgid "Cleanup"
 msgstr "청소"
+
+msgid "Cleanup plan"
+msgstr "청소 계획"
+
+msgid "Clear"
+msgstr "지우기"
 
 msgid "Clear history"
 msgstr "과거 기록 비우기"
 
+msgid "Clear package cache"
+msgstr "패키지 캐시 지우기"
+
+msgid "Clear sideload files"
+msgstr "사이드로드 파일 지우기"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "시계를 사용할 수 없습니다. Fedora에서 시간 동기화."
+
 msgid "Close"
 msgstr "닫기"
 
+msgid "Close connections first"
+msgstr "먼저 연결 닫기"
+
 msgid "Close terminal"
 msgstr "터미널 닫기"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "전송을 닫고 로컬 관리자 세션을 사용합니다."
+
+msgid "Close transfers first."
+msgstr "먼저 전송을 닫아"
+
+msgid "Cold"
+msgstr "차가운"
 
 msgid "Columns"
 msgstr "열"
@@ -113,14 +668,62 @@ msgstr "열"
 msgid "Compare"
 msgstr "비교"
 
+msgid "Compare home files in two archives"
+msgstr "두 아카이브의 홈 파일 비교"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB 키 비교 · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC 지문 비교"
+
 msgid "Completed"
 msgstr "완료됨"
 
 msgid "Confirm"
 msgstr "확인"
 
+msgid "Confirm action"
+msgstr "동작 확인"
+
+msgid "Confirm on device"
+msgstr "장치에서 확인"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "내장 터치스크린에서 확인합니다."
+
+msgid "Confirm operation"
+msgstr "동작 확인"
+
+msgid "Confirmation mismatch"
+msgstr "확인 불일치"
+
+msgid "Confirmed"
+msgstr "확인됨"
+
 msgid "Connect"
 msgstr "연결"
+
+msgid "Connect a USB data cable"
+msgstr "USB 데이터 케이블 연결"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP를 위한 USB 데이터 케이블을 연결합니다."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "USB 데이터 케이블을 PC에 연결합니다."
+
+msgid "Connect from PC"
+msgstr "PC에서 연결"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "사용 가능한 공간이 있는 ext4 USB 드라이브 하나를 연결합니다. 이것은 파티션 테이블만 변경합니다. 파일은 이동되지 않으며 OS가 설치되지도 않습니다. 데이터가 손실될 수 있습니다."
+
+msgid "Connect to Wi-Fi first."
+msgstr "먼저 Wi-Fi에 연결하십시오."
+
+msgid "Connect with password"
+msgstr "비밀번호로 연결"
 
 msgid "Connected"
 msgstr "연결됨"
@@ -137,26 +740,62 @@ msgstr "연결 정보"
 msgid "Connection failed"
 msgstr "연결 실패"
 
+msgid "Connection failed. Check the password."
+msgstr "연결이 실패했습니다. 암호를 확인하십시오."
+
 msgid "Connections"
 msgstr "연결"
 
 msgid "Continue"
 msgstr "계속"
 
+msgid "Continue to Fedora"
+msgstr "Fedora로 계속"
+
+msgid "Cool"
+msgstr "멋지다"
+
+msgid "Copied and verified"
+msgstr "복사 및 확인"
+
 msgid "Copy"
 msgstr "복사"
+
+msgid "Copy and verify"
+msgstr "복사 및 확인"
 
 msgid "Copy files to USB"
 msgstr "USB로 파일 복사"
 
+msgid "Copy first when moving across disks."
+msgstr "디스크를 이동할 때 먼저 복사합니다."
+
 msgid "Copy here"
 msgstr "여기에 복사"
+
+msgid "Copy queue"
+msgstr "대기열 복사"
+
+msgid "Copy to"
+msgstr "다음으로 복사"
 
 msgid "Copying"
 msgstr "복사 중"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "모든 클러스터에 CPU 모드를 적용할 수 없습니다."
+
+msgid "Could not save. Remove a key."
+msgstr "저장할 수 없습니다. 키를 삭제합니다."
+
 msgid "Create"
 msgstr "만들기"
+
+msgid "Create ZIP"
+msgstr "ZIP 파일 만들기"
+
+msgid "Create a snapshot or writable copy"
+msgstr "스냅샷 또는 쓰기 가능한 복사본 생성"
 
 msgid "Create folder"
 msgstr "폴더 만들기"
@@ -167,20 +806,113 @@ msgstr "만들기…"
 msgid "Critical"
 msgstr "치명적"
 
+msgid "Current administrator session"
+msgstr "현재 관리자 세션"
+
+msgid "Current boot"
+msgstr "현재 부팅"
+
+msgid "Current layout"
+msgstr "현재 배열"
+
+msgid "Current layout and new plan"
+msgstr "현재 레이아웃과 새로운 계획"
+
+msgid "Custom names and order"
+msgstr "사용자 지정 이름 및 순서"
+
 msgid "Cut"
 msgstr "잘라내기"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE를 시작할 수 없습니다"
+
+msgid "DNF cache"
+msgstr "DNF 캐시"
+
+msgid "DNF check"
+msgstr "DNF 검사"
+
+msgid "DNF completed."
+msgstr "DNF 완료."
+
+msgid "DNF job running…"
+msgstr "DNF 작업 실행 중…"
+
+msgid "DNF packages"
+msgstr "DNF 패키지"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF는 bash, coreutils, RPM, dnf5를 다시 설치합니다. 작업이 완료될 때까지 전원을 켜두십시오."
+
+msgid "DNF reported an error."
+msgstr "DNF가 오류를 보고했습니다."
+
+msgid "DNF update"
+msgstr "DNF 업데이트"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF는 Fedora 사용자 공간을 업데이트합니다. 커널, 복구 및 부트 패키지는 제외됩니다. 작업이 완료될 때까지 전원을 계속 켜두십시오."
 
 msgid "Dark"
 msgstr "어두움"
 
+msgid "Data allocation"
+msgstr "데이터 할당"
+
+msgid "Data loss consent"
+msgstr "데이터 손실 동의"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "데이터가 손실될 수 있습니다. 확인하려면 정확히 입력하십시오."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "선택한 파티션의 데이터가 손실될 수 있습니다. 백업과 파티셔닝 번호를 확인하십시오. 기록을 취소할 수 없습니다."
+
+msgid "Data partitions"
+msgstr "데이터 파티션"
+
+msgid "Data · "
+msgstr "날짜 · "
+
+msgid "Date ↓"
+msgstr "날짜 ↓"
+
+msgid "Dead"
+msgstr "죽었어"
+
+msgid "December"
+msgstr "12월"
+
+msgid "Decrypt"
+msgstr "암호 해독"
+
+msgid "Decrypt file"
+msgstr "파일 암호 해독"
+
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "계정, 개인 데이터 및 추가된 앱을 삭제하시겠습니까?"
 
 msgid "Delete files"
 msgstr "파일 삭제"
 
+msgid "Delete staged files?"
+msgstr "스테이지 파일을 삭제하시겠습니까?"
+
+msgid "Delete…"
+msgstr "삭제…"
+
 msgid "Deny"
 msgstr "거부"
+
+msgid "Dependencies"
+msgstr "패키지 종속성"
+
+msgid "Dependencies and core files"
+msgstr "종속성과 코어 파일"
 
 msgid "Desktop"
 msgstr "바탕 화면"
@@ -188,20 +920,41 @@ msgstr "바탕 화면"
 msgid "Details"
 msgstr "자세히"
 
+msgid "Detected"
+msgstr "감지됨"
+
 msgid "Device"
 msgstr "장치"
+
+msgid "Device mode"
+msgstr "장치 모드"
 
 msgid "Device status"
 msgstr "장치 상태"
 
+msgid "Device, versions and installation"
+msgstr "장치, 버전 및 설치"
+
 msgid "Devices"
 msgstr "장치"
+
+msgid "Diagnose"
+msgstr "진단"
 
 msgid "Diagnostics"
 msgstr "진단"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "진단 및 RPM 무결성"
+
 msgid "Disabled"
 msgstr "사용 안 함"
+
+msgid "Discard RAM copy"
+msgstr "RAM 사본 버리기"
+
+msgid "Discharging"
+msgstr "방전 중"
 
 msgid "Disconnect"
 msgstr "연결 끊기"
@@ -212,8 +965,32 @@ msgstr "연결 끊김"
 msgid "Disk"
 msgstr "디스크"
 
+msgid "Disk & network"
+msgstr "디스크 네트워크( N)"
+
+msgid "Disk check"
+msgstr "디스크 검사"
+
+msgid "Disk passphrase"
+msgstr "디스크 암호"
+
+msgid "Disk report"
+msgstr "디스크 보고서"
+
+msgid "Disk response unavailable"
+msgstr "디스크 응답을 사용할 수 없음"
+
+msgid "Disk usage"
+msgstr "디스크 사용량"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "디스크 · UFS + USB  / 네트워크 · 루프백 제외"
+
 msgid "Display"
 msgstr "디스플레이"
+
+msgid "Display and CPU"
+msgstr "디스플레이 및 CPU"
 
 msgid "Display and appearance"
 msgstr "화면 및 모양"
@@ -227,20 +1004,134 @@ msgstr "완료"
 msgid "Download"
 msgstr "다운로드"
 
+msgid "Download system archive"
+msgstr "시스템 아카이브 다운로드"
+
 msgid "Downloading"
 msgstr "다운로드 중"
+
+msgid "Downloading system…"
+msgstr "다운로드 시스템…"
+
+msgid "Downloads and ADB sideload"
+msgstr "다운로드 및 ADB 사이드로드"
+
+msgid "Dual"
+msgstr "듀얼"
+
+msgid "Duplicate files"
+msgstr "중복된 파일"
+
+msgid "Each account has its own trusted computers."
+msgstr "각 계정에는 신뢰할 수 있는 컴퓨터가 있습니다."
+
+msgid "Each system copy matches its boot slot."
+msgstr "각 시스템 복사본은 부트 슬롯과 일치합니다."
 
 msgid "Edit"
 msgstr "편집"
 
+msgid "Empty folder"
+msgstr "폴더 삭제"
+
+msgid "Enable 5 min"
+msgstr "사용 5 min"
+
 msgid "Enabled"
 msgstr "사용함"
+
+msgid "Encrypt"
+msgstr "암호화"
+
+msgid "Encrypt and back up"
+msgstr "암호화 및 백업"
+
+msgid "Encrypt file"
+msgstr "파일 암호화"
+
+msgid "Encrypted USB backup"
+msgstr "암호화된 USB 백업"
+
+msgid "Encrypted partition backups"
+msgstr "암호화된 파티션 백업"
+
+msgid "Encrypted remote backup"
+msgstr "암호화된 원격 백업"
 
 msgid "Encryption"
 msgstr "암호화"
 
+msgid "Enter"
+msgstr "입력"
+
+msgid "Enter the backup passphrase."
+msgstr "백업 암호를 입력합니다."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "원본 입력 userdata 미리 보기 용량."
+
+msgid "Erase"
+msgstr "지우기"
+
+msgid "Erase all data and install"
+msgstr "모든 데이터를 지우고 설치"
+
+msgid "Erase and install"
+msgstr "지우고 설치"
+
+msgid "Error "
+msgstr "오류 "
+
+msgid "Error help"
+msgstr "오류 도움말"
+
 msgid "Errors"
 msgstr "오류"
+
+msgid "Errors corrected."
+msgstr "오류가 수정되었습니다."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "오류가 발견되었습니다. 자동 복구를 시도하기 전에 백업하십시오."
+
+msgid "Estimate"
+msgstr "추정치"
+
+msgid "Estimate includes excluded files."
+msgstr "추정치에는 제외된 파일이 포함됩니다."
+
+msgid "Estimate unavailable"
+msgstr "추정치를 사용할 수 없음"
+
+msgid "Estimated full in · "
+msgstr "예상 충전 시간 · "
+
+msgid "Estimated wear · A"
+msgstr "예상 마모 · A"
+
+msgid "Estimated wear · B"
+msgstr "예상 마모 · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "부트, 펌웨어, 알려진 키 및 캐시를 제외합니다."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "엑스트라 제외 · 0 – 100%"
+
+msgid "Execute"
+msgstr "실행"
+
+msgid "Existing dual boot"
+msgstr "기존 듀얼 부트"
+
+msgid "Existing files are preserved."
+msgstr "기존 파일이 보존됩니다."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "기존 파티션은 두 번 계산할 수 없습니다."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "예상 Uke Fedora manifest.json, SHA256SUMS, boot.img 및 linux.img 또는 userdata.img."
 
 msgid "Expired"
 msgstr "만료됨"
@@ -248,26 +1139,173 @@ msgstr "만료됨"
 msgid "Export"
 msgstr "내보내기"
 
+msgid "Export as a file on USB"
+msgstr "USB에 파일로 내보내기"
+
+msgid "Export image"
+msgstr "이미지 내보내기"
+
+msgid "Export to USB"
+msgstr "USB로 내보내기"
+
+msgid "Export unencrypted image to USB"
+msgstr "암호화되지 않은 이미지를 USB로 내보내기"
+
+msgid "External volume"
+msgstr "외부 볼륨"
+
 msgid "Extract"
 msgstr "압축 풀기"
+
+msgid "Extract to folder"
+msgstr "폴더로 추출"
+
+msgid "Extraction folder"
+msgstr "추출 폴더"
+
+msgid "Extras"
+msgstr "추가 기능"
+
+msgid "Failed service start"
+msgstr "서비스 시작 실패"
+
+msgid "Failed services"
+msgstr "실패한 서비스"
+
+msgid "Failed. Check your entries."
+msgstr "실패했습니다. 항목을 확인하십시오."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot 쌍 준비됨"
+
+msgid "February"
+msgstr "2월"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   기록 가능 CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora 파일과 이 계정의 홈. 부팅, 펌웨어, 알려진 키, 캐시를 제외합니다. 개인 파일은 민감한 데이터를 포함할 수 있습니다."
+
+msgid "Fedora in "
+msgstr "Fedora에서 "
+
+msgid "Fedora only"
+msgstr "Fedora만"
+
+msgid "Fedora packages"
+msgstr "Fedora 패키지"
+
+msgid "Fedora repair center"
+msgstr "Fedora 수리 센터"
+
+msgid "Fedora root"
+msgstr "Fedora 루트"
+
+msgid "Fedora root verified"
+msgstr "Fedora root 검증됨"
+
+msgid "Fedora share"
+msgstr "Fedora 공유"
+
+msgid "Fedora share (%)"
+msgstr "Fedora 점유율 (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora는 엑스트라 이후에 남은 모든 공간을 사용합니다."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 최소 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · 읽고 쓰기"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, 디스크 및 터미널"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub 릴리스 가져오기…"
+
+msgid "Fetching releases…"
+msgstr "릴리스 가져오는 중…"
+
+msgid "File changed. Select it again."
+msgstr "파일이 바뀌었습니다. 다시 선택하십시오."
+
+msgid "File copy"
+msgstr "파일 복사"
+
+msgid "File could not be saved"
+msgstr "파일을 저장할 수 없습니다"
+
+msgid "File details"
+msgstr "파일 세부 정보"
+
+msgid "File integrity"
+msgstr "파일 무결성"
+
 msgid "File name"
 msgstr "파일 이름"
+
+msgid "File operation in progress."
+msgstr "파일 작업 진행 중입니다."
+
+msgid "File restored"
+msgstr "파일 복원됨"
+
+msgid "File service stopped. Networking is still active."
+msgstr "파일 서비스가 중단되었습니다. 네트워킹이 여전히 활성화되어 있습니다."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "파일 공유 및 터미널에는 관리자 암호가 필요합니다."
 
 msgid "File system"
 msgstr "파일 시스템"
 
+msgid "File systems"
+msgstr "파일 시스템"
+
+msgid "File transfer · Back to SSH"
+msgstr "파일 전송 · SSH로 돌아가기"
+
 msgid "Files"
 msgstr "파일"
+
+msgid "Files and shell"
+msgstr "파일과 셸"
+
+msgid "Files extracted"
+msgstr "파일 추출"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "파일은 홈에서 새 Uke-… 폴더로 이동합니다. 기존 파일이 보존됩니다."
 
 msgid "Filesystem"
 msgstr "파일 시스템"
 
+msgid "Filesystem check"
+msgstr "파일시스템 검사"
+
+msgid "Filesystem clean."
+msgstr "파일시스템 깨끗합니다."
+
 msgid "Filters"
 msgstr "필터"
+
+msgid "First install"
+msgstr "처음 설치"
+
+msgid "First only"
+msgstr "첫 번째만"
+
+msgid "Flashlight"
+msgstr "손전등"
+
+msgid "Flashlight unavailable."
+msgstr "손전등이 없어요"
+
+msgid "Flashlight · 60 s"
+msgstr "손전등 · 60 s"
 
 msgid "Folder"
 msgstr "폴더"
@@ -275,17 +1313,101 @@ msgstr "폴더"
 msgid "Folders and permissions"
 msgstr "폴더와 권한"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB의 경우 홈에서 백업을 입력하십시오."
+
 msgid "Forget"
 msgstr "삭제"
+
+msgid "Forget saved network?"
+msgstr "저장된 네트워크를 잊으셨습니까?"
+
+msgid "Forget this computer"
+msgstr "이 컴퓨터 잊어버리기"
+
+msgid "Format status unavailable"
+msgstr "형식 상태 사용할 수 없음"
+
+msgid "Format unverified"
+msgstr "형식 확인되지 않음"
+
+msgid "Formatting ext4"
+msgstr "ext4 포맷 중"
+
+msgid "Free space and cache"
+msgstr "여유 공간 및 캐시"
+
+msgid "Friday"
+msgstr "금요일"
+
+msgid "Full"
+msgstr "충전 완료"
+
+msgid "Full + reserve"
+msgstr "전체 + 예비"
 
 msgid "Full backup"
 msgstr "전체 백업"
 
+msgid "Full file backup"
+msgstr "전체 파일 백업"
+
+msgid "Full or incremental"
+msgstr "전체 또는 증분"
+
+msgid "Full stall"
+msgstr "전체 메모리 정지"
+
+msgid "GPT and rollback"
+msgstr "GPT 및 롤백"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT 변경 · 데이터 손실 위험"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT 변경은 데이터를 지울 수 있습니다. 파일 시스템은 이동되지 않습니다."
+
+msgid "GPT digest failed"
+msgstr "GPT 다이제스트 실패"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT는 파일을 복원하지 않습니다. 개인 백업이 필요합니다."
+
+msgid "GPT header checksum differs"
+msgstr "GPT 헤더 체크섬이 다릅니다"
+
+msgid "GPT map and USB edits"
+msgstr "GPT 맵 및 USB 편집"
+
+msgid "GPT name"
+msgstr "GPT 이름"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT 소스 읽기가 불완전했습니다."
+
+msgid "GPT tools"
+msgstr "GPT 도구"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT 확인. 부팅하기 전에 시스템 이미지를 설치합니다."
+
 msgid "Gateway"
 msgstr "게이트웨이"
 
+msgid "Generations"
+msgstr "세대들이요"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub 액세스 또는 인증이 실패했습니다."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, 로컬 ZIP 및 USB"
+
 msgid "Go back"
 msgstr "뒤로 이동"
+
+msgid "Go to path · home / usb"
+msgstr "경로로 이동 · 홈 / USB"
 
 msgid "Good"
 msgstr "양호"
@@ -299,14 +1421,26 @@ msgstr "격자"
 msgid "Group"
 msgstr "그룹"
 
+msgid "Grow…"
+msgstr "성장…"
+
 msgid "Help"
 msgstr "도움말"
 
 msgid "Hidden"
 msgstr "숨겨짐"
 
+msgid "Hidden SSID"
+msgstr "숨겨진 SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "숨겨진 Wi-Fi"
+
 msgid "Hide"
 msgstr "숨기기"
+
+msgid "Hide hidden files"
+msgstr "숨겨진 파일 숨기기"
 
 msgid "Hide keyboard"
 msgstr "키보드 숨기기"
@@ -317,32 +1451,215 @@ msgstr "과거 기록"
 msgid "Home"
 msgstr "홈"
 
+msgid "Home files"
+msgstr "홈 파일"
+
+msgid "Home files differing between the selected archives"
+msgstr "선택한 압축 파일 사이에 다른 홈 파일"
+
 msgid "Home folder"
 msgstr "홈 폴더"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "홈 폴더 · 단일 파일 · 최대 1 GiB"
+
+msgid "Hot"
+msgstr "뜨거운"
+
+msgid "I understand. Continue"
+msgstr "이해합니다. 계속"
+
+msgid "I verified my backup and recovery path"
+msgstr "백업 및 복구 경로를 확인했습니다."
+
+msgid "I/O error"
+msgstr "입출력 오류"
+
+msgid "Identifiers hidden."
+msgstr "식별자가 숨겨졌습니다."
 
 msgid "Idle"
 msgstr "대기"
 
+msgid "Image"
+msgstr "디스크 이미지"
+
+msgid "Image exported to USB"
+msgstr "USB로 내보낸 이미지"
+
+msgid "Image overflow"
+msgstr "이미지 용량이 초과됨"
+
+msgid "Image verified"
+msgstr "이미지 확인됨"
+
+msgid "Image · Read only"
+msgstr "이미지 · 읽기 전용"
+
+msgid "Incremental"
+msgstr "증분 백업"
+
+msgid "Incremental backup"
+msgstr "증분 백업"
+
 msgid "Information"
 msgstr "정보"
+
+msgid "Initramfs"
+msgstr "인터프리터"
+
+msgid "Input"
+msgstr "입력"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "쓰기 가능한 chroot에서 검사 또는 수리"
+
+msgid "Install age"
+msgstr "설치 연령"
+
+msgid "Install stopped · "
+msgstr "설치 중단됨 · "
+
+msgid "Installation"
+msgstr "시스템 설치"
 
 msgid "Installation and partitioning"
 msgstr "설치 및 파티션 설정"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "설치가 차단되었습니다. 세션과 디스크를 확인하십시오."
+
 msgid "Installed"
 msgstr "설치됨"
+
+msgid "Installed · Four partitions verified"
+msgstr "설치됨 · 네 개의 파티션 확인"
+
+msgid "Insufficient free space."
+msgstr "여유 공간이 부족합니다."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "공간이 부족합니다. 용량과 선택적 파티션을 확인합니다."
 
 msgid "Interface language"
 msgstr "인터페이스 언어"
 
+msgid "Interface scale"
+msgstr "인터페이스 크기"
+
+msgid "Internal layout"
+msgstr "내부 배열"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "중단된 다운로드 자동으로 재개"
+
+msgid "Invalid compressed data"
+msgstr "잘못된 압축 데이터"
+
+msgid "Invalid extent"
+msgstr "잘못된 디스크 범위"
+
+msgid "Invalid name"
+msgstr "잘못된 이름"
+
+msgid "Invalid optional size."
+msgstr "잘못된 선택적 크기입니다."
+
+msgid "Invalid partition"
+msgstr "잘못된 파티션"
+
+msgid "Invalid signature"
+msgstr "잘못된 서명"
+
+msgid "Invalid value. Check the size."
+msgstr "잘못된 값입니다. 크기를 확인하십시오."
+
+msgid "Irreversible · Active slot"
+msgstr "불가환 · 활성 슬롯"
+
+msgid "January"
+msgstr "1월"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi에 가입하기"
+
+msgid "July"
+msgstr "7월"
+
+msgid "June"
+msgstr "6월"
+
+msgid "KDE and GNOME"
+msgstr "KDE 그리고 GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "파일 유지 또는 새로 시작"
+
+msgid "Keep my personal files"
+msgstr "개인 파일 보관"
+
+msgid "Keep power and USB connected."
+msgstr "전원 및 USB가 연결되어 있어야 합니다."
+
+msgid "Keep power and storage connected."
+msgstr "전원 및 스토리지를 연결해 보세요."
+
+msgid "Keep power on until completion."
+msgstr "완료될 때까지 전원을 유지하십시오."
+
+msgid "Keep power on until the job completes."
+msgstr "작업이 완료 될 때까지 전원을 유지합니다."
+
+msgid "Keep the system"
+msgstr "시스템 유지"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "작업이 완료될 때까지 태블릿을 켜놓으십시오."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "암호를 보관하세요. 복구할 수 없습니다."
+
 msgid "Kernel"
 msgstr "커널"
+
+msgid "Kernel and channel"
+msgstr "커널과 채널"
+
+msgid "Kernel oops"
+msgstr "커널 오프스"
+
+msgid "Kernel panic"
+msgstr "커널 패닉"
+
+msgid "Kernel recovery"
+msgstr "커널 복구"
+
+msgid "Kernel · "
+msgstr "커널 · "
+
+msgid "Key exists. Use session only."
+msgstr "키가 존재합니다. 세션에만 사용합니다."
+
+msgid "Key installation failed."
+msgstr "키 설치 실패."
 
 msgid "Keyboard"
 msgstr "키보드"
 
 msgid "Keyboard layout"
 msgstr "키보드 배열"
+
+msgid "Keyboard layout and devices"
+msgstr "키보드 레이아웃 및 장치"
+
+msgid "Keys only"
+msgstr "열쇠만"
+
+msgid "Keys only · 15 min"
+msgstr "키만 · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  · 읽기 전용"
 
 msgid "Language"
 msgstr "언어"
@@ -353,26 +1670,170 @@ msgstr "언어 및 입력"
 msgid "Language name"
 msgstr "한국어"
 
+msgid "Last byte"
+msgstr "마지막 바이트"
+
+msgid "Latest known local package"
+msgstr "알려진 최신 로컬 패키지"
+
+msgid "Layout"
+msgstr "레이아웃"
+
+msgid "Layout changes affect the entire data area."
+msgstr "레이아웃 변경 사항은 전체 데이터 영역에 영향을 미칩니다."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "적어도 64 GiB 다음에 대 한 Android."
+
+msgid "Leaving cancels the download."
+msgstr "종료하면 다운로드가 취소됩니다."
+
 msgid "Light"
 msgstr "밝음"
+
+msgid "Lines examined · "
+msgstr "검사한 줄 · "
+
+msgid "Linux space"
+msgstr "Linux 스페이스"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly 요약"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly 엑스트라 없음 사용 재고 userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · 사용자 정의"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · 선택자 없음"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · 선택적 파티션"
 
 msgid "List"
 msgstr "목록"
 
+msgid "List truncated"
+msgstr "목록 삭제됨"
+
 msgid "Local "
 msgstr "로컬 "
+
+msgid "Local ZIP"
+msgstr "로컬 ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "로컬 네트워크 · OpenSSH"
 
 msgid "Lock"
 msgstr "잠금"
 
+msgid "Lock and monitor"
+msgstr "잠금 및 모니터링"
+
+msgid "Lock and session"
+msgstr "잠금 및 세션"
+
+msgid "Lock private screens"
+msgstr "개인 화면 잠그기"
+
+msgid "Lock rotation"
+msgstr "회전 잠그기"
+
+msgid "Lock when idle at home"
+msgstr "집에서 유휴 상태일 때 잠그기"
+
+msgid "Locking cancels the paused queue."
+msgstr "잠금은 일시 정지된 큐를 취소합니다."
+
+msgid "Locking ends authorization."
+msgstr "잠금은 인증을 종료합니다."
+
+msgid "Logs"
+msgstr "로그"
+
+msgid "Looking for archives…"
+msgstr "아카이브 찾기…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / 개인 파일"
+
+msgid "MTP + serial shell"
+msgstr "MTP + 직렬 셸"
+
+msgid "MTP · Read and write"
+msgstr "MTP · 읽고 쓰기"
+
+msgid "MTP · Read only"
+msgstr "MTP · 읽기 전용"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "로컬 복사본을 만듭니다 root 동일한 드라이브의 하위 볼륨. 중첩된 하위 볼륨은 제외됨."
+
+msgid "Manage keys"
+msgstr "키 관리"
+
+msgid "Manual"
+msgstr "수동"
+
+msgid "Manual capacity"
+msgstr "수동 용량"
+
+msgid "March"
+msgstr "3월"
+
+msgid "May"
+msgstr "5월"
+
+msgid "Measured power"
+msgstr "측정된 전력"
+
 msgid "Memory"
 msgstr "메모리"
+
+msgid "Memory in use"
+msgstr "사용 중인 메모리"
+
+msgid "Memory pressure · 10 s"
+msgstr "메모리 압력 · 10 s"
+
+msgid "Memory settings"
+msgstr "메모리 설정"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "암호화된 Android 데이터의 마이그레이션이 확인되지 않습니다."
+
+msgid "Minimums"
+msgstr "최소값"
+
+msgid "Missing SSH public key."
+msgstr "SSH 공개 키가 없습니다."
+
+msgid "Missing UFS partition"
+msgstr "누락 된 UFS 파티션"
+
+msgid "Missing signature"
+msgstr "누락된 서명"
 
 msgid "Mode"
 msgstr "모드"
 
+msgid "Monday"
+msgstr "월요일"
+
+msgid "More actions  ›"
+msgstr "더 많은 액션 ›"
+
 msgid "Mount"
 msgstr "마운트"
+
+msgid "Mount failure"
+msgstr "마운트 실패"
+
+msgid "Mount read-only"
+msgstr "읽기 전용으로 마운트"
 
 msgid "Mouse"
 msgstr "마우스"
@@ -380,35 +1841,188 @@ msgstr "마우스"
 msgid "Move"
 msgstr "이동"
 
+msgid "Move to"
+msgstr "다음으로 이동"
+
 msgid "Moving"
 msgstr "이동 중"
+
+msgid "My files over USB"
+msgstr "USB를 통한 내 파일"
 
 msgid "Name"
 msgstr "이름"
 
+msgid "Name already exists. Choose a new name."
+msgstr "이름이 이미 존재합니다. 새로운 이름을 선택하십시오."
+
+msgid "Name ↑"
+msgstr "이름 ↑"
+
+msgid "Name…"
+msgstr "파일 이름…"
+
 msgid "Network"
 msgstr "네트워크"
+
+msgid "Network active"
+msgstr "네트워크 활성화됨"
+
+msgid "Network backup"
+msgstr "네트워크 백업"
+
+msgid "Network operation failed"
+msgstr "네트워크 작업 실패"
+
+msgid "Network profiles"
+msgstr "네트워크 프로필"
+
+msgid "Network removed"
+msgstr "네트워크 제거됨"
+
+msgid "Network session ended."
+msgstr "네트워크 세션 종료."
+
+msgid "Network task"
+msgstr "네트워크 작업"
+
+msgid "Network · RX + TX"
+msgstr "네트워크 · RX + TX"
 
 msgid "New"
 msgstr "새로 만들기"
 
+msgid "New file path"
+msgstr "새 파일 경로"
+
 msgid "New folder"
 msgstr "새 폴더"
+
+msgid "New unencrypted .img file"
+msgstr "새 암호화되지 않은 .img 파일"
 
 msgid "Next"
 msgstr "다음"
 
+msgid "Next RAM terminal"
+msgstr "다음 RAM 터미널"
+
+msgid "Next boot target"
+msgstr "다음 부트 대상"
+
+msgid "Next boot · "
+msgstr "다음 부팅 · "
+
+msgid "No Android data or shared boot state."
+msgstr "아니요 Android 데이터 또는 공유 부트 상태."
+
+msgid "No IPv4"
+msgstr "IPv4 없음"
+
+msgid "No USB data link"
+msgstr "USB 데이터 링크 없음"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "선택한 USB 기록이 없습니다. 먼저 전체 백업을 하십시오."
+
+msgid "No adjacent space"
+msgstr "인접 공백 없음"
+
 msgid "No battery"
 msgstr "배터리 없음"
+
+msgid "No differences in these home files."
+msgstr "이 홈 파일에 차이가 없습니다."
+
+msgid "No disks"
+msgstr "디스크 없음"
+
+msgid "No eligible Fedora administrator."
+msgstr "적합한 Fedora 관리자가 없습니다."
+
+msgid "No eligible administrator"
+msgstr "적합한 관리자 없음"
+
+msgid "No eligible archives."
+msgstr "적합한 아카이브가 없습니다."
+
+msgid "No image"
+msgstr "이미지 없음"
+
+msgid "No items yet."
+msgstr "아직 항목이 없습니다."
 
 msgid "No matches"
 msgstr "검색 결과 없음"
 
+msgid "No matching archives."
+msgstr "일치하는 아카이브가 없습니다."
+
+msgid "No networks found. Scan again."
+msgstr "네트워크가 없습니다. 다시 검색하십시오."
+
+msgid "No partitions in this view."
+msgstr "이 보기에 파티션이 없습니다."
+
+msgid "No password required"
+msgstr "비밀번호 필요 없음"
+
+msgid "No records"
+msgstr "기록 없음"
+
+msgid "No records available."
+msgstr "기록이 없습니다."
+
+msgid "No records to export."
+msgstr "내보낼 기록이 없습니다."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "컴퓨터에서 응답이 없습니다. USB 데이터 케이블을 확인하고 다시 시도하십시오."
+
+msgid "No saved computers"
+msgstr "저장된 컴퓨터 없음"
+
+msgid "No sideload files."
+msgstr "사이드로드 파일 없음."
+
+msgid "No signature"
+msgstr "서명 없음"
+
+msgid "No split without extra partitions."
+msgstr "추가 파티션 없이 분할하지 마십시오."
+
+msgid "No trusted keyring"
+msgstr "신뢰할 수 있는 키링이 없음"
+
+msgid "No verified GPT."
+msgstr "검증된 GPT가 없습니다."
+
+msgid "No verified installation path."
+msgstr "확인된 설치 경로가 없습니다."
+
+msgid "No verified reset image available."
+msgstr "검증된 재설정 이미지를 사용할 수 없습니다."
+
+msgid "No visible error entries"
+msgstr "보이는 오류 항목 없음"
+
 msgid "Normal"
 msgstr "일반"
 
+msgid "Not charging"
+msgstr "충전되지 않음"
+
+msgid "Not mounted"
+msgstr "마운트되지 않음"
+
+msgid "November"
+msgstr "11월"
+
 msgid "OK"
 msgstr "확인"
+
+msgid "October"
+msgstr "10월"
 
 msgid "Off"
 msgstr "끔"
@@ -416,35 +2030,155 @@ msgstr "끔"
 msgid "Offline"
 msgstr "오프라인"
 
+msgid "Offline check"
+msgstr "오프라인 확인"
+
 msgid "On"
 msgstr "켜짐"
 
 msgid "On-screen keyboard"
 msgstr "온스크린 키보드"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "익명화된 요약만 USB에 기록됩니다."
+
+msgid "Only empty folders can be deleted."
+msgstr "빈 폴더만 삭제할 수 있습니다."
+
+msgid "Only local package information is shown."
+msgstr "로컬 패키지 정보만 표시됩니다."
+
+msgid "Only the code and brief explanation are included."
+msgstr "코드와 간단한 설명만 포함되어 있습니다."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "자신의 PC만 신뢰하세요. 이 세션은 Wi-Fi, SSH, 파일, 백업 및 ukerec을 통한 업데이트를 관리할 수 있습니다. 셸 작업 공간은 임시입니다."
+
 msgid "Open"
 msgstr "열기"
+
+msgid "Open MTP read-only"
+msgstr "MTP 읽기 전용 열기"
+
+msgid "Open USB from Home first."
+msgstr "먼저 홈에서 USB를 엽니 다."
 
 msgid "Open folder"
 msgstr "폴더 열기"
 
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP 서명 검증됨"
+
+msgid "Operation failed"
+msgstr "작업 실패"
+
+msgid "Operation failed."
+msgstr "작업 실패."
+
+msgid "Operation failed. Try again."
+msgstr "작업 실패. 다시 시도하십시오."
+
+msgid "Operation stopped. "
+msgstr "작전 중지 "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "작업을 사용할 수 없습니다. 부팅 요구 사항을 확인하십시오."
+
+msgid "Optional partitions"
+msgstr "선택적 파티션"
+
+msgid "Original extent"
+msgstr "원래 범위"
+
+msgid "Original partition table."
+msgstr "원래 파티션 테이블."
+
+msgid "Original userdata capacity"
+msgstr "원본 userdata 용량"
+
 msgid "Other"
 msgstr "기타"
+
+msgid "Other swap or unsupported kernel"
+msgstr "다른 스왑 또는 지원되지 않는 커널"
+
+msgid "Out of memory"
+msgstr "메모리 부족"
+
+msgid "Over voltage"
+msgstr "전압 초과"
+
+msgid "Overheat"
+msgstr "과열"
 
 msgid "Overview"
 msgstr "한눈에 보기"
 
+msgid "Overwrite data"
+msgstr "데이터 덮어쓰기"
+
 msgid "Owner"
 msgstr "소유자"
+
+msgid "Owner ID is preserved."
+msgstr "소유자 ID가 보존됩니다."
 
 msgid "Ownership"
 msgstr "소유권"
 
+msgid "PNG saved to your home folder."
+msgstr "홈 폴더에 저장된 PNG."
+
+msgid "Package history"
+msgstr "패키지 기록"
+
+msgid "Package installation"
+msgstr "패키지 설치"
+
+msgid "Partition backup verified"
+msgstr "파티션 백업 확인됨"
+
+msgid "Partition details"
+msgstr "파티션 세부 정보"
+
+msgid "Partition disk"
+msgstr "파티션 디스크"
+
+msgid "Partition manager"
+msgstr "파티션 관리자Comment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "파티션 계획 · 1 MiB 정렬"
+
+msgid "Partition sizes"
+msgstr "파티션 크기"
+
+msgid "Partitioning"
+msgstr "파티션"
+
+msgid "Partitions"
+msgstr "파티션"
+
+msgid "Passed"
+msgstr "통과됨"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "비밀번호 · 8–128 바이트"
+
 msgid "Password"
 msgstr "암호"
 
+msgid "Password and key · 5 min"
+msgstr "비밀번호와 키 · 5 min"
+
 msgid "Password required"
 msgstr "암호 필요"
+
+msgid "Password · 5 min"
+msgstr "암호 · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "암호, 유휴 잠금 및 공유"
 
 msgid "Paste"
 msgstr "붙여넣기"
@@ -452,44 +2186,230 @@ msgstr "붙여넣기"
 msgid "Pause"
 msgstr "일시 정지"
 
+msgid "Paused"
+msgstr "일시 정지됨"
+
 msgid "Pending"
 msgstr "대기 중"
+
+msgid "Per action"
+msgstr "작업당"
 
 msgid "Performance"
 msgstr "성능"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "이 항목을 영구적으로 삭제하시겠습니까? 취소할 수 없습니다."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "권한은 연결되지 않은 상태에서 20초 후에 만료됩니다. 다시 시도해 보십시오."
+
 msgid "Permissions"
 msgstr "권한"
+
+msgid "Personal data and extra apps are shared."
+msgstr "개인 데이터와 추가 앱이 공유됩니다."
+
+msgid "Physical keyboard"
+msgstr "물리적 키보드"
+
+msgid "Physical partitions"
+msgstr "물리적 파티션"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "위치 24 Dec 안정적 또는 지원됨 Xiaomi 펌웨어 ZIP 로그인하기 USB 드라이브 root 또는 실행 adb sideload file.zip PC에서. 이 단계는 단지 파일을 로드합니다 RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIP 옆에 게시자의 일치하는 .zip.asc 서명을 넣습니다."
+
+msgid "Plan new layout"
+msgstr "새로운 레이아웃 계획"
+
+msgid "Planned · information only"
+msgstr "계획 중 · 정보만 제공"
+
+msgid "Please wait…"
+msgstr "기다려 주십시오…"
+
+msgid "Poor"
+msgstr "가난한"
 
 msgid "Power button · Turn off display"
 msgstr "전원 버튼 · 화면 끄기"
 
+msgid "Power or layout changed"
+msgstr "전원 또는 레이아웃 변경"
+
+msgid "Power source"
+msgstr "전원 공급 장치"
+
+msgid "Powered"
+msgstr "전원 공급"
+
+msgid "Preflight changed"
+msgstr "예비 검사 변경됨"
+
+msgid "Prepares files only. No partition writes."
+msgstr "파일만 준비합니다. 파티션에 쓰지 않습니다."
+
+msgid "Preparing encrypted backup"
+msgstr "암호화된 백업 준비"
+
+msgid "Preparing installation"
+msgstr "설치 준비 중"
+
+msgid "Preparing system files…"
+msgstr "시스템 파일 준비…"
+
 msgid "Preview"
 msgstr "미리 보기"
+
+msgid "Preview unavailable."
+msgstr "미리보기를 사용할 수 없습니다."
 
 msgid "Previous"
 msgstr "이전"
 
+msgid "Previous boot"
+msgstr "이전 부팅"
+
 msgid "Privacy"
 msgstr "프라이버시"
+
+msgid "Processes"
+msgstr "프로세스"
+
+msgid "Processing"
+msgstr "처리 중"
 
 msgid "Processor"
 msgstr "프로세서"
 
+msgid "Profile permissions"
+msgstr "프로필 권한"
+
 msgid "Properties"
 msgstr "속성"
+
+msgid "Proposed layout"
+msgstr "제안된 배열"
+
+msgid "Protected"
+msgstr "보호됨"
+
+msgid "Protected partition · Cannot edit"
+msgstr "보호된 파티션 · 편집할 수 없음"
+
+msgid "Protective MBR signature differs"
+msgstr "보호 MBR 서명이 다릅니다."
 
 msgid "Queue"
 msgstr "대기열"
 
+msgid "RAM copy required"
+msgstr "RAM에 복사본이 필요합니다"
+
+msgid "RAM only"
+msgstr "RAM만"
+
+msgid "RPM database"
+msgstr "RPM 데이터베이스"
+
+msgid "RPM integrity"
+msgstr "RPM 무결성"
+
+msgid "Raw disk access"
+msgstr "원시 디스크 액세스"
+
+msgid "Raw partition"
+msgstr "원시 파티션"
+
+msgid "Read"
+msgstr "빨간색"
+
+msgid "Read USB drive"
+msgstr "USB 드라이브 읽기"
+
 msgid "Read only"
 msgstr "읽기 전용"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "읽기 전용 · 기존 파일은 변경되지 않습니다."
+
+msgid "Read only · GPT"
+msgstr "읽기 전용 · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "전체 파티션을 읽고 USB에 암호화된 이미지를 저장합니다. 두 부트 슬롯은 변경되지 않습니다."
+
+msgid "Read-only MTP"
+msgstr "읽기 전용 MTP"
+
+msgid "Read-only inspection"
+msgstr "읽기 전용 검사"
+
+msgid "Read-only location or access denied."
+msgstr "읽기 전용 위치 또는 액세스 거부됨."
+
+msgid "Read-only snapshot"
+msgstr "읽기 전용 스냅샷"
+
+msgid "Read-only snapshot created"
+msgstr "읽기 전용 스냅샷 생성됨"
+
+msgid "Readback mismatch"
+msgstr "쓰기 후 검사 실패"
+
+msgid "Reading USB…"
+msgstr "USB 읽기…"
+
+msgid "Reboot system"
+msgstr "시스템 재부팅"
+
+msgid "Receive ZIP"
+msgstr "ZIP 받기"
+
+msgid "Reclaimable"
+msgstr "복구 가능한 메모리"
+
+msgid "Recovery"
+msgstr "복구"
+
+msgid "Recovery key saved."
+msgstr "복구 키 저장됨."
+
+msgid "Recovery login only"
+msgstr "복구 로그인만"
+
+msgid "Recovery slots"
+msgstr "복구 슬롯"
+
+msgid "Recovery wizard"
+msgstr "복구 마법사"
+
+msgid "Redact logs"
+msgstr "로그 편집"
 
 msgid "Refresh"
 msgstr "새로 고침"
 
+msgid "Refresh current sizes."
+msgstr "현재 크기 새로 고침."
+
+msgid "Regular archive required"
+msgstr "일반 아카이브 필요"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora를 다시 설치하고 계정과 /home을 유지하시겠습니까?"
+
 msgid "Reject"
 msgstr "거부"
+
+msgid "Rejected · "
+msgstr "거부됨 · "
+
+msgid "Release"
+msgstr "릴리스"
 
 msgid "Release to unlock"
 msgstr "손을 떼어 잠금 해제"
@@ -497,20 +2417,65 @@ msgstr "손을 떼어 잠금 해제"
 msgid "Remove"
 msgstr "삭제"
 
+msgid "Removes extra Linux partitions."
+msgstr "여분의 Linux 파티션을 제거합니다."
+
 msgid "Rename"
 msgstr "이름 바꾸기"
 
 msgid "Repair"
 msgstr "복구"
 
+msgid "Repair core packages"
+msgstr "코어 패키지 복구"
+
 msgid "Repair system"
 msgstr "시스템 복구"
+
+msgid "Repair with DNF"
+msgstr "DNF로 복구"
+
+msgid "Repair…"
+msgstr "복구…"
+
+msgid "Report"
+msgstr "보고서"
+
+msgid "Requires a known host and key."
+msgstr "알려진 호스트와 키가 필요합니다."
+
+msgid "Requires signed installation media."
+msgstr "서명된 설치 미디어가 필요합니다."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "이 장치의 원래 GPT 백업이 필요합니다."
+
+msgid "Rescue image size"
+msgstr "구조 이미지 크기"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Fedora를 위해 적어도 40 GiB를 예약하십시오."
 
 msgid "Reset"
 msgstr "초기화"
 
+msgid "Reset Fedora"
+msgstr "Fedora 초기화"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP와 DNS를 자동으로 재설정하십시오."
+
+msgid "Reset Linux"
+msgstr "초기화 Linux"
+
+msgid "Reset complete"
+msgstr "재설정 완료"
+
 msgid "Restart"
 msgstr "다시 시작"
+
+msgid "Restart confirmation"
+msgstr "다시 시작 확인"
 
 msgid "Restart now?"
 msgstr "지금 다시 시작할까요?"
@@ -518,20 +2483,191 @@ msgstr "지금 다시 시작할까요?"
 msgid "Restore"
 msgstr "복원"
 
+msgid "Restore a file from this archive"
+msgstr "이 압축 파일에서 파일 복원하기"
+
+msgid "Restore local kernel"
+msgstr "로컬 커널 복원"
+
+msgid "Restore one file"
+msgstr "하나의 파일 복원"
+
+msgid "Restore stock"
+msgstr "스톡 복원"
+
+msgid "Restore stock layout"
+msgstr "스톡 레이아웃 복원"
+
+msgid "Restore the original swappiness."
+msgstr "원래의 swappiness를 복원합니다."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "일치하는 RPM 검증된 linux.img에서 vmlinuz를 복원합니다. 원본을 유지합니다. 부트 슬롯은 변경되지 않습니다."
+
+msgid "Restore your primary group"
+msgstr "기본 그룹 복원"
+
+msgid "Restores the Android data partition."
+msgstr "Android 데이터 파티션을 복원합니다."
+
 msgid "Resume"
 msgstr "다시 시작"
+
+msgid "Resume chain"
+msgstr "체인 재개"
 
 msgid "Retry"
 msgstr "다시 시도"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "집으로 돌아와 ext4 또는 exFAT 드라이브를 연결하고 백업을 통해 엽니 다."
+
+msgid "Review"
+msgstr "검토"
+
+msgid "Review and extract to a folder"
+msgstr "검토하고 폴더로 추출"
+
+msgid "Review errors and export a report"
+msgstr "오류 검토 및 보고서 내보내기"
+
+msgid "Review required"
+msgstr "검토 필요"
+
+msgid "Review…"
+msgstr "검토…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "데이터 손실 위험 목표물 확인"
+
+msgid "Role and state"
+msgstr "역할 및 상태"
+
+msgid "Role, speed and power"
+msgstr "역할, 속도 및 파워"
+
+msgid "Root digest mismatch"
+msgstr "루트 파일시스템 체크섬 불일치"
+
+msgid "Root only"
+msgstr "루트만"
+
+msgid "Root unverified"
+msgstr "루트 확인되지 않음"
+
 msgid "Rotation"
 msgstr "회전"
+
+msgid "Running kernel"
+msgstr "실행 중인 커널"
+
+msgid "Rust shell"
+msgstr "Rust 셸"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust 셸 또는 Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux 라벨"
+
+msgid "SHA finish"
+msgstr "SHA를 끝낼 수 없음"
+
+msgid "SHA init"
+msgstr "SHA를 시작할 수 없음"
+
+msgid "SHA update"
+msgstr "SHA를 업데이트할 수 없음"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 검사됨. 설치되지 않음."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 일치 · 서명되지 않음"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 불일치"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 검증됨"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 확인 · 서명 확인"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 검증됨. 파티션 쓰기가 없습니다."
+
+msgid "SSH destination"
+msgstr "SSH 대상"
+
+msgid "SSH key only"
+msgstr "SSH 키만"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi를 통한 SSH"
+
+msgid "SSH with password"
+msgstr "비밀번호가 있는 SSH"
+
+msgid "Safety checks"
+msgstr "안전 검사"
+
+msgid "Safety timer expire"
+msgstr "안전 타이머 만료"
+
+msgid "Sample text"
+msgstr "샘플 텍스트"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "샘플 텍스트만. 암호를 입력하지 마십시오."
+
+msgid "Saturday"
+msgstr "토요일"
 
 msgid "Save"
 msgstr "저장"
 
+msgid "Save GPT"
+msgstr "GPT 저장"
+
+msgid "Save GPT to RAM"
+msgstr "GPT를 RAM에 저장"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT를 USB에 저장하고 확인하십시오."
+
+msgid "Save network   ·   Off"
+msgstr "네트워크 저장  ·   꺼짐"
+
+msgid "Save network   ·   On"
+msgstr "네트워크 저장  ·   켜짐"
+
+msgid "Save permissions"
+msgstr "권한 저장"
+
+msgid "Save · Off"
+msgstr "저장 · 꺼짐"
+
+msgid "Save · On"
+msgstr "저장 · 켜짐"
+
 msgid "Saved networks"
 msgstr "저장된 네트워크"
+
+msgid "Saved password"
+msgstr "저장된 비밀번호"
+
+msgid "Saved · Reconnect to apply"
+msgstr "저장됨 · 신청하기 위해 다시 연결"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB에 GPT 백업을 저장합니다."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "크기 조정, 밝기, 테마 및 회전"
+
+msgid "Scan"
+msgstr "검사"
 
 msgid "Scanning"
 msgstr "검색 중"
@@ -539,11 +2675,20 @@ msgstr "검색 중"
 msgid "Scanning…"
 msgstr "검색 중…"
 
+msgid "Screen off"
+msgstr "화면 끄기"
+
 msgid "Screenshot"
 msgstr "스크린샷"
 
 msgid "Search"
 msgstr "검색"
+
+msgid "Search folder"
+msgstr "폴더 찾기"
+
+msgid "Second only"
+msgstr "두 번째만"
 
 msgid "Security and privacy"
 msgstr "보안 및 개인 정보"
@@ -551,17 +2696,137 @@ msgstr "보안 및 개인 정보"
 msgid "Select"
 msgstr "선택"
 
+msgid "Select USB data partition"
+msgstr "USB 데이터 파티션 선택"
+
+msgid "Select a layout or stock restore first."
+msgstr "먼저 레이아웃 또는 스톡 복원을 선택합니다."
+
 msgid "Select all"
 msgstr "모두 선택"
+
+msgid "Select files"
+msgstr "파일 선택"
+
+msgid "Select files and verify the copy"
+msgstr "파일 선택 및 복사본 확인"
+
+msgid "Select second archive"
+msgstr "두 번째 압축 파일 선택"
+
+msgid "Select the other slot to verify it."
+msgstr "다른 슬롯을 선택하여 확인합니다."
+
+msgid "Select to preview"
+msgstr "미리 보기로 선택"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "선택한 파일이 USB에 복사되고 확인됩니다."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "서명된 이미지를 보내거나 USB 드라이브를 삽입합니다."
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB 모드에서 서명을 보냅니다."
+
+msgid "September"
+msgstr "9월"
+
+msgid "Serial shell"
+msgstr "직렬 셸"
+
+msgid "Serial shell active"
+msgstr "직렬 셸 활성화"
+
+msgid "Server active"
+msgstr "서버 활성화"
+
+msgid "Services"
+msgstr "서비스"
 
 msgid "Session"
 msgstr "세션"
 
+msgid "Session closed. Sign in again."
+msgstr "세션이 종료되었습니다. 다시 로그인하십시오."
+
+msgid "Session key installed."
+msgstr "세션 키 설치됨."
+
+msgid "Session only"
+msgstr "세션만"
+
+msgid "Set SSH password"
+msgstr "SSH 암호 설정"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "복구를 위한 암호를 설정합니다. 네트워킹이 중단되면 파일과 키가 사라집니다."
+
+msgid "Set an SSH password"
+msgstr "SSH 암호 설정"
+
+msgid "Set password and start SSH"
+msgstr "암호 설정 및 SSH 시작"
+
+msgid "Set size"
+msgstr "크기 설정"
+
+msgid "Set start"
+msgstr "시작 설정"
+
 msgid "Settings"
 msgstr "설정"
 
+msgid "Settings · Could not save"
+msgstr "설정 · 저장할 수 없음"
+
+msgid "Setup"
+msgstr "설정"
+
+msgid "Setup preparation"
+msgstr "설치 준비"
+
+msgid "Share Linux volume"
+msgstr "Linux 볼륨 공유"
+
+msgid "Sharing /home over MTP"
+msgstr "MTP를 통한 /home 공유"
+
+msgid "Shell"
+msgstr "셸"
+
+msgid "Shell and files"
+msgstr "셸과 파일"
+
+msgid "Short image"
+msgstr "이미지 너무 짧음"
+
 msgid "Show"
 msgstr "표시"
+
+msgid "Show partitions"
+msgstr "파티션 보이기"
+
+msgid "Shrinking disabled"
+msgstr "축소 사용 안함"
+
+msgid "Sign in as an administrator"
+msgstr "관리자로 로그인"
+
+msgid "Sign in to the terminal"
+msgstr "터미널에 로그인"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Fedora 암호로 로그인하거나 Ed25519 공개 키를 ssh-key로 보내십시오."
+
+msgid "Signature check"
+msgstr "서명 검사"
+
+msgid "Signature present"
+msgstr "서명 존재"
+
+msgid "Signed receipts"
+msgstr "서명된 영수증"
 
 msgid "Since install "
 msgstr "설치 후 "
@@ -569,11 +2834,29 @@ msgstr "설치 후 "
 msgid "Size"
 msgstr "크기"
 
+msgid "Size "
+msgstr "크기 "
+
+msgid "Size ↓"
+msgstr "크기 ↓"
+
 msgid "Slot"
 msgstr "슬롯"
 
 msgid "Slot "
 msgstr "슬롯 "
+
+msgid "Slot change currently locked."
+msgstr "슬롯 변경이 잠겨 있습니다."
+
+msgid "Slot unavailable"
+msgstr "사용할 수 없는 슬롯"
+
+msgid "Snapshot"
+msgstr "스냅샷"
+
+msgid "Snapshots"
+msgstr "스냅샷"
 
 msgid "Sorting"
 msgstr "정렬"
@@ -581,35 +2864,170 @@ msgstr "정렬"
 msgid "Source"
 msgstr "원본"
 
+msgid "Source or mounted USB drive missing."
+msgstr "소스 또는 마운트된 USB 드라이브가 누락되었습니다."
+
+msgid "Space"
+msgstr "공간"
+
+msgid "Space allocation"
+msgstr "공간 할당"
+
+msgid "Space released   ·   "
+msgstr "공간 절약   ·   "
+
+msgid "Space · "
+msgstr "공간 · "
+
+msgid "Speed / maximum"
+msgstr "속도 / 최대"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "안정적인 버전 · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "스테이지"
+
+msgid "Standalone Recovery"
+msgstr "독립형 복구"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "독립형 복구 · PID 1"
+
 msgid "Start"
 msgstr "시작"
+
+msgid "Start "
+msgstr "시작 "
+
+msgid "Start ZRAM"
+msgstr "ZRAM 시작"
+
+msgid "Start backup"
+msgstr "백업 시작"
+
+msgid "Start repair"
+msgstr "복구 시작"
 
 msgid "Starting"
 msgstr "시작 중"
 
+msgid "Starting ADB…"
+msgstr "ADB 시작 중…"
+
+msgid "Starting network services…"
+msgstr "네트워크 서비스 시작…"
+
 msgid "Status"
 msgstr "상태"
+
+msgid "Stock images required"
+msgstr "스톡 이미지 필요"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "스톡 userdata 글꼴 크기. 분할 조정."
 
 msgid "Stop"
 msgstr "정지"
 
+msgid "Stop SSH"
+msgstr "SSH 중지"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM 비우기 중지"
+
+msgid "Stop network"
+msgstr "네트워크 중지"
+
+msgid "Stop networking and serial first."
+msgstr "먼저 네트워킹과 직렬을 중지하십시오."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB를 시작하기 전에 네트워킹을 중지합니다."
+
+msgid "Stop networking first."
+msgstr "네트워킹을 멈춰"
+
+msgid "Stop serial first."
+msgstr "먼저 시리얼을 멈춰요"
+
+msgid "Stop sharing"
+msgstr "공유 중지"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "전송 후 공유 중지. Fedora / Xiaomi ZIP에서 확인하십시오. 전송은 RAM에만 쓰입니다."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "먼저 Wi-Fi 페이지에서 네트워크 세션을 중지합니다."
+
 msgid "Stopping"
 msgstr "정지 중"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "오류가 발생하면 중지합니다. 완료된 복사본은 보관됩니다."
+
+msgid "Storage"
+msgstr "저장 공간"
+
+msgid "Storage check"
+msgstr "저장소 검사"
+
+msgid "Storage or system change"
+msgstr "스토리지 또는 시스템 변경"
+
+msgid "Storage usage"
+msgstr "스토리지 사용량"
 
 msgid "Storage —"
 msgstr "저장 공간 —"
 
+msgid "Stylus"
+msgstr "스타일러스"
+
 msgid "Summary"
 msgstr "요약"
+
+msgid "Summary exported"
+msgstr "요약 내보내기"
+
+msgid "Sunday"
+msgstr "일요일"
+
+msgid "Super digest mismatch"
+msgstr "super에 대한 잘못된 체크섬"
+
+msgid "Supported"
+msgstr "지원됨"
 
 msgid "Suspended"
 msgstr "일시 정지됨"
 
+msgid "Swap"
+msgstr "스왑 메모리"
+
+msgid "Swap in use · clears on reboot"
+msgstr "사용 중인 스왑 · 재부팅 시 삭제"
+
+msgid "Swap · At least 1 GiB"
+msgstr "스왑 · 최소 1 GiB"
+
+msgid "Swappiness"
+msgstr "스왑 경향"
+
 msgid "Swipe up to unlock"
 msgstr "위로 밀어 잠금 해제"
 
+msgid "Sync failed"
+msgstr "동기화 실패"
+
 msgid "System and disk"
 msgstr "시스템 및 디스크"
+
+msgid "System archives"
+msgstr "시스템 압축 파일"
+
+msgid "System files can be changed or deleted."
+msgstr "시스템 파일을 변경하거나 삭제할 수 있습니다."
 
 msgid "System health"
 msgstr "시스템 상태"
@@ -617,20 +3035,236 @@ msgstr "시스템 상태"
 msgid "System repair"
 msgstr "시스템 복구"
 
+msgid "System slot"
+msgstr "시스템 슬롯"
+
+msgid "System slots"
+msgstr "시스템 부트 슬롯"
+
+msgid "System summary"
+msgstr "시스템 요약"
+
+msgid "System terminal"
+msgstr "시스템 터미널"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP를 탭하고 재개"
+
+msgid "Tap to change a filter"
+msgstr "필터를 변경하려면 탭하기"
+
+msgid "Target"
+msgstr "대상"
+
+msgid "Target folder already exists."
+msgstr "대상 폴더가 이미 존재합니다."
+
 msgid "Task"
 msgstr "작업"
+
+msgid "Task session"
+msgstr "작업 세션"
 
 msgid "Temperature"
 msgstr "온도"
 
+msgid "Temporary RAM session"
+msgstr "임시 RAM 세션"
+
+msgid "Temporary files · RAM"
+msgstr "임시 파일 · RAM"
+
 msgid "Terminal"
 msgstr "터미널"
+
+msgid "Terminal limit"
+msgstr "터미널 제한"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "부트 이미지와 롤백 경로를 확인할 수 없습니다. 활성 슬롯을 유지하십시오."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "대상이 소스와 다릅니다. 원본을 유지하고 다른 드라이브를 시도하십시오."
+
+msgid "The original GPT cannot restore files."
+msgstr "원래 GPT는 파일을 복원 할 수 없습니다."
+
+msgid "Thermals"
+msgstr "열기구"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "이러한 역할은 Android + Fedora에 추가할 수 없습니다."
+
+msgid "This backup excludes home files."
+msgstr "이 백업은 홈 파일을 제외합니다."
+
+msgid "This control requires an active desktop session."
+msgstr "이 컨트롤은 활성화된 데스크톱 세션이 필요합니다."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "이 작업은 Fedora 관리자가 설치되어 있어야 합니다."
+
+msgid "Thursday"
+msgstr "목요일"
+
+msgid "Timeout"
+msgstr "시간 초과"
 
 msgid "Total"
 msgstr "합계"
 
+msgid "Total DNF cache "
+msgstr "총 DNF 캐시 "
+
+msgid "Touch to apply"
+msgstr "적용하려면 터치"
+
+msgid "Trailing image bytes"
+msgstr "이미지 후 추가 바이트"
+
+msgid "Transfer cancelled."
+msgstr "전송 취소."
+
+msgid "Transfer complete"
+msgstr "전송 완료"
+
+msgid "Transfer error"
+msgstr "전송 오류"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "전송만 가능 · 설치 시 서명 필요"
+
+msgid "Transfer state unavailable."
+msgstr "전송 상태를 사용할 수 없습니다."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP에서 불완전한 파일"
+
+msgid "Trusted computer · SHA-256"
+msgstr "신뢰할 수 있는 컴퓨터 · SHA-256"
+
+msgid "Trusted computers"
+msgstr "신뢰할 수 있는 컴퓨터"
+
+msgid "Tuesday"
+msgstr "화요일"
+
+msgid "Turbo charge"
+msgstr "터보 충전"
+
+msgid "Turbo charging"
+msgstr "터보 충전"
+
+msgid "Two Fedora copies"
+msgstr "Fedora 복사본 두 개"
+
+msgid "Type WRITE to confirm"
+msgstr "확인하려면 WRITE를 입력하십시오"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "입력하여 확인 · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS 및 소유권"
+
+msgid "UFS driver"
+msgstr "UFS 드라이버 오류"
+
+msgid "UFS free"
+msgstr "UFS 무료"
+
+msgid "UFS partitions"
+msgstr "UFS 파티션"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · 예비 블록"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  · 각 선택 사항에는 자체 백업 체인이 있습니다."
+
+msgid "USB + network"
+msgstr "USB + 네트워크"
+
+msgid "USB Connection"
+msgstr "USB 연결"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB 디스크   /   전체 백업 Linux 파티션"
+
+msgid "USB and downloaded archives"
+msgstr "USB 및 다운로드된 아카이브"
+
 msgid "USB and snapshots"
 msgstr "USB 및 스냅샷"
+
+msgid "USB backup"
+msgstr "USB 백업"
+
+msgid "USB backups"
+msgstr "USB 백업"
+
+msgid "USB chain verified"
+msgstr "USB 체인 확인"
+
+msgid "USB change · Data loss risk"
+msgstr "USB 변경 · 데이터 손실 위험"
+
+msgid "USB configured"
+msgstr "USB 설정됨"
+
+msgid "USB connection"
+msgstr "USB 연결 장치"
+
+msgid "USB devices"
+msgstr "USB 장치Name"
+
+msgid "USB drive"
+msgstr "USB 디스크"
+
+msgid "USB error"
+msgstr "USB 오류"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB 폴더  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB 무료"
+
+msgid "USB image detected"
+msgstr "USB 이미지 감지됨"
+
+msgid "USB input is detected automatically."
+msgstr "USB 입력이 자동으로 감지됩니다."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB 또는 ADB · 원본 ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB 파티션 쓰기 및 검증"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB 정책이 로그인 전에 MTP를 차단합니다."
+
+msgid "USB policy blocks data before login."
+msgstr "USB 정책은 로그인 전에 데이터를 차단합니다."
+
+msgid "USB recovery media"
+msgstr "USB 복구 미디어"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root 디렉터리 · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB 설정"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB 공유는 장치 확인을 기다리고 있습니다."
+
+msgid "USB tools"
+msgstr "USB 도구Name"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB를 사용할 수 없습니다. 공유가 꺼져 있습니다."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi 및 SSH"
@@ -641,17 +3275,77 @@ msgstr "할당되지 않음"
 msgid "Unavailable"
 msgstr "사용할 수 없음"
 
+msgid "Undo"
+msgstr "실행 취소"
+
+msgid "Undo only the last unused creation"
+msgstr "사용되지 않은 마지막 생성만 실행 취소"
+
+msgid "Undo…"
+msgstr "실행 취소…"
+
+msgid "Unexpected UFS extent"
+msgstr "예기치 않은 UFS 범위"
+
+msgid "Unexpected shutdown"
+msgstr "예기치 않은 종료"
+
 msgid "Unknown"
 msgstr "알 수 없음"
 
 msgid "Unlock"
 msgstr "잠금 해제"
 
+msgid "Unlock encrypted storage"
+msgstr "암호화된 스토리지 잠금 해제"
+
+msgid "Unlock rotation"
+msgstr "회전 잠금 해제"
+
+msgid "Unlock storage"
+msgstr "스토리지 잠금 해제"
+
+msgid "Unlock the encrypted disk first."
+msgstr "암호화된 디스크의 잠금을 해제합니다."
+
 msgid "Unmount"
 msgstr "마운트 해제"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Fedora를 마운트 해제하고 읽기 전용 e2fsck 검사를 실행합니다."
+
+msgid "Unsafe device or power state"
+msgstr "안전하지 않은 장치 또는 전원 상태"
+
+msgid "Unspecified failure"
+msgstr "지정되지 않은 실패"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "지원되지 않거나 손상된 Uke 펌웨어 ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "지원되지 않거나 손상된 빠른 부팅 ZIP"
+
+msgid "Unsupported payload"
+msgstr "지원되지 않는 페이로드"
+
+msgid "Unsupported sparse chunk"
+msgstr "지원되지 않는 희소 이미지 블록"
+
+msgid "Until reboot"
+msgstr "다시 시작할 때까지"
+
+msgid "Unverified partition geometry"
+msgstr "검증되지 않은 파티션 형상"
+
 msgid "Update"
 msgstr "업데이트"
+
+msgid "Update Fedora"
+msgstr "Fedora 업데이트"
+
+msgid "Update or repair with DNF"
+msgstr "DNF로 업데이트 또는 복구"
 
 msgid "Updating"
 msgstr "갱신 중"
@@ -659,17 +3353,203 @@ msgstr "갱신 중"
 msgid "Uptime"
 msgstr "켜진 시간"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "최대 15분 동안 등록된 SSH 키를 사용합니다. 네트워크를 잠그거나 중단하면 액세스가 종료됩니다."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "일회용 USB 미디어만 사용하십시오. 파일 시스템은 변경되지 않습니다."
+
+msgid "Use key only"
+msgstr "키만 사용하기"
+
+msgid "Use the built-in touchscreen."
+msgstr "내장 터치스크린을 사용합니다."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "터치스크린을 사용하여 암호를 입력합니다."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "신뢰할 수 있는 Wi-Fi만 사용하십시오. 선택된 Fedora 사용자는 5분 동안 암호나 등록된 키로 로그인할 수 있습니다. PC의 호스트 지문을 확인하십시요."
+
+msgid "User session"
+msgstr "사용자 세션"
+
+msgid "Verified"
+msgstr "확인됨"
+
+msgid "Verify"
+msgstr "확인"
+
+msgid "Verify ZIP"
+msgstr "ZIP 확인"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "동일한 대상에서 체인 확인 및 확장"
+
+msgid "Verify and stage"
+msgstr "검증 및 스테이지"
+
+msgid "Verify chain"
+msgstr "체인 확인"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "네 번째 확인 Fedora 설치용 이미지. Xiaomi 펌웨어 검증은 파티션을 쓰지 않습니다."
+
+msgid "Verify host key · reget / reput"
+msgstr "호스트 키 확인 · reget / reput"
+
+msgid "Verify image"
+msgstr "이미지 확인"
+
+msgid "Verify installer…"
+msgstr "설치 프로그램 확인…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "로컬 vmlinuz 파일 확인"
+
+msgid "Verify this host key on your PC."
+msgstr "PC에서 이 호스트 키를 확인합니다."
+
+msgid "Verifying"
+msgstr "확인 중"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 검증 중…"
+
+msgid "View contents"
+msgstr "내용 보기"
+
 msgid "View log"
 msgstr "기록 보기"
 
 msgid "View logs"
 msgstr "로그 보기"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "경고 — 전체 디스크 액세스"
+
+msgid "WPA2 password"
+msgstr "WPA2 암호"
+
+msgid "Waiting for PC"
+msgstr "PC를 기다리는 중"
+
+msgid "Waiting for a computer"
+msgstr "컴퓨터를 기다리는 중"
+
+msgid "Waiting for host"
+msgstr "호스트를 기다리는 중"
+
+msgid "Waiting for the computer"
+msgstr "컴퓨터를 기다리는 중"
+
+msgid "Warm"
+msgstr "따뜻한"
+
 msgid "Warning"
 msgstr "경고"
 
+msgid "Watchdog"
+msgstr "워치독"
+
+msgid "Watchdog timer expire"
+msgstr "워치독 타이머 만료"
+
+msgid "Wear warning"
+msgstr "착용 경고"
+
+msgid "Wednesday"
+msgstr "수요일"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi 장치를 사용할 수 없습니다."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi 장치가 관리되지 않습니다."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi 인터페이스가 없습니다."
+
 msgid "Wi-Fi password"
 msgstr "Wi-Fi 암호"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora 없이는 Wi-Fi와 SSH가 RAM에서 실행됩니다."
+
+msgid "Working"
+msgstr "작업"
+
+msgid "Working…"
+msgstr "작업…"
+
+msgid "Writable clone"
+msgstr "쓰기 가능한 클론"
+
+msgid "Writable clone created"
+msgstr "쓰기 가능한 클론 생성됨"
+
+msgid "Write"
+msgstr "쓰기"
+
+msgid "Write and verify"
+msgstr "쓰기 및 검증"
+
+msgid "Write failed"
+msgstr "쓰기 실패"
+
+msgid "Write image"
+msgstr "이미지 쓰기"
+
+msgid "Write not verified. Check disk. "
+msgstr "쓰기 확인되지 않았습니다. 디스크를 확인하십시오. "
+
+msgid "Write to partition…"
+msgstr "파티션에 쓰기…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. USB 백업 보관."
+
+msgid "Writeback"
+msgstr "디스크에 쓰기"
+
+msgid "Write…"
+msgstr "쓰기…"
+
+msgid "Writing image"
+msgstr "이미지 쓰기"
+
+msgid "Wrong UFS LUN"
+msgstr "잘못된 UFS 논리 단위"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "데이터를 잃거나 Linux 부팅을 방해할 수 있습니다."
+
+msgid "Your Fedora password is required."
+msgstr "Fedora 암호가 필요합니다."
+
+msgid "Your home folder is shared over MTP"
+msgstr "홈 폴더가 MTP를 통해 공유됩니다."
+
+msgid "Your home folder · Read-only commands"
+msgstr "홈 폴더 · 읽기 전용 명령"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP과 .sha256이 일치하지 않습니다. 새 복사본을 가져옵니다."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM은 최소 1.5 GiB의 공간이 필요하다."
+
+msgid "ext4 error"
+msgstr "ext4 오류"
+
+msgid "raw"
+msgstr "원시"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "복구 · RAM 만 · 5 분"
+
+msgid "root · Writable"
+msgstr "root · 쓰기 가능"
 
 msgid "‹  Back"
 msgstr "‹  뒤로"

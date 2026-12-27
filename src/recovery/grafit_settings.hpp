@@ -85,7 +85,7 @@ void preferences(bool save) {
 }
 void refreshHealth() {
     if (b) {
-        auto sample = grafit::health(false, slot, tr);
+        auto sample = grafit::health(false, slot, healthLanguage());
         auto sensors = grafit::indicators::sample();
         auto ports = usbLines(0);
         if (ports.size() != 7)
@@ -346,14 +346,14 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.11.0", 23, fg);
+        label(r, "Uke Recovery    3.12.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());
         rowInfo(line(38), L("Sistem yuvası", "System slot"), slotLabel());
         rowInfo(line(49), L("Ekran", "Display"), to_string(p.w) + " × " + to_string(p.h));
         rowInfo(line(60), L("Kurulum", "Installation"),
-                installation.valid ? installation.label(tr) : health.os + " · ARM64");
+                installation.valid ? string(t(installation.label(false))) : health.os + " · ARM64");
         rowInfo(line(71), L("İlk kurulum", "First install"),
                 health.installDate + " · " + health.installAge);
         label(line(87), L("Bağımsız Recovery · PID 1", "Standalone Recovery · PID 1"), 17, muted);

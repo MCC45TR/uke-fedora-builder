@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: id\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Backup penuh"
+
+msgid "   Incremental"
+msgstr "   Sandaran Inkremental"
+
+msgid "   Path too long"
+msgstr "   Path terlalu panjang"
+
 msgid "   ·   Connected"
 msgstr "   ·   Terkoneksi"
+
+msgid "   ·   First "
+msgstr "   ·   Pertama "
+
+msgid "   ·   Saved"
+msgstr "   ·   Disimpan"
+
+msgid " GB free"
+msgstr " GB bebas"
+
+msgid " day"
+msgstr " hari"
+
+msgid " days"
+msgstr " hari"
+
+msgid " entries   ·   "
+msgstr " entri   ·   "
+
+msgid " free"
+msgstr " bebas"
+
+msgid " items"
+msgstr " item"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " networks  ·   Pilih titik akses"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " dipilih"
+
+msgid " · Active"
+msgstr " · Aktif"
+
+msgid " · External disk"
+msgstr " · Disk eksternal"
+
+msgid " · Fast"
+msgstr " · Cepat"
+
+msgid " · High"
+msgstr " · Tinggi"
+
+msgid " · Lowest battery"
+msgstr " · Baterai terendah"
+
+msgid " · No battery data"
+msgstr " · Tidak ada data baterai"
+
+msgid " · Standard"
+msgstr " · Standar"
+
+msgid " · Trickle"
+msgstr " · Pengisian baterai lambat"
 
 msgid "+ Folder"
 msgstr "+ Folder"
@@ -11,26 +80,230 @@ msgstr "+ Folder"
 msgid "+ New folder"
 msgstr "+ Folder Baru"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Hanya menghapus paket RPM yang diunduh. Aplikasi yang terpasang dan berkas pribadi tetap utuh."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Setidaknya 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimal reserve"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alih-alih · super tinggal dengan Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 checks · Tinjau laporan pertama"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back menjaga shell berjalan"
+
+msgid "32 days"
+msgstr "32 hari"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Subvolume root Btrfs dan dukungan snapshot diperlukan."
+
+msgid "A modified super requires matching stock images."
+msgstr "Sebuah super modifikasi membutuhkan gambar stock yang cocok."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Log kernel sebelumnya ditemukan. Eksport pstore sebelum restart."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Subvolume terpisah dibuat. Sistem yang berjalan dan pemilihan boot tetap tidak berubah."
+
+msgid "A single eligible USB drive is required."
+msgstr "Satu drive USB yang layak diperlukan."
+
+msgid "A trusted system keyring is required."
+msgstr "Keyring sistem yang dipercaya diperlukan."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB memungkinkan transfer berkas rumah dan diagnostik. Verifikasi kunci komputer baru secara terpisah. Menyambungkan akan mengakhiri sesi."
+
+msgid "ADB keys"
+msgstr "Kunci ADB"
+
 msgid "About"
 msgstr "Tentang"
+
+msgid "Accent"
+msgstr "Aksen"
 
 msgid "Actions"
 msgstr "Aksi"
 
+msgid "Active slot "
+msgstr "Slot aktif "
+
+msgid "Active slot  "
+msgstr "Slot aktif  "
+
+msgid "Active · Manage"
+msgstr "Aktif · Manage"
+
 msgid "Add"
 msgstr "Tambah"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Tambahkan kunci Anda terlebih dahulu. Semua koneksi SSH akan ditutup dan login sandi akan berhenti. SSH tetap mati jika tidak ada kunci yang tersedia."
+
+msgid "Adjust capacity"
+msgstr "Atur kapasitas"
+
+msgid "Administrator authentication"
+msgstr "Otentikasi administrator"
+
+msgid "Administrator session"
+msgstr "Sesi administrator"
 
 msgid "Advanced"
 msgstr "Tingkat-lanjut"
 
+msgid "Advanced profile required"
+msgstr "Profil canggih diperlukan"
+
+msgid "Advanced roles"
+msgstr "Peran Lanjutan"
+
+msgid "After · Android + Fedora"
+msgstr "Setelah · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Jajaran"
+
 msgid "All"
 msgstr "Semua"
+
+msgid "All partitions"
+msgstr "Semua partisi"
+
+msgid "Allocate space to both systems."
+msgstr "Alokasikan ruang untuk kedua sistem."
+
+msgid "Allow ADB access?"
+msgstr "Izinkan akses ADB?"
+
+msgid "Allow once"
+msgstr "Izinkan sekali"
+
+msgid "Allow serial shell?"
+msgstr "Izinkan shell serial?"
+
+msgid "Allow this computer?"
+msgstr "Izinkan komputer ini?"
+
+msgid "Always allow"
+msgstr "Selalu mengizinkan"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Sensor cahaya lingkungan tidak tersedia."
+
+msgid "An administrator password is required."
+msgstr "Sandi administrator diperlukan."
+
+msgid "Analyze"
+msgstr "Analisa"
+
+msgid "Android and OTA"
+msgstr "Android dan OTA"
+
+msgid "Android layout"
+msgstr "Tata letak Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Setidaknya 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonim"
+
+msgid "Any"
+msgstr "Apapun"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Siapapun yang memiliki akses ke drive dapat membaca berkas baru ini. Tidak ada partisi yang akan ditulis."
+
+msgid "Applied until reboot"
+msgstr "Diterapkan sampai restart"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Terapkan perbaikan e2fsck otomatis. Buat salinan cadangan terlebih dahulu. Lanjutkan?"
+
+msgid "Approval pending"
+msgstr "Persetujuan menunggu"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Setujui komputer baru pada layar ADB."
+
+msgid "April"
+msgstr "April"
+
+msgid "Archive"
+msgstr "Arsip"
+
+msgid "Archive already exists."
+msgstr "Arsip sudah ada."
+
+msgid "Archive and vault"
+msgstr "Arsip dan vault"
+
+msgid "Archive operation"
+msgstr "Operasi arsip"
+
+msgid "Archive operation failed. Retry."
+msgstr "Operasi arsip gagal. Coba lagi."
 
 msgid "Archives"
 msgstr "Arsip"
 
+msgid "Assume full ZIP"
+msgstr "Asumsikan ZIP penuh"
+
+msgid "At least 12 characters"
+msgstr "Setidaknya 12 karakter"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Setidaknya 12 karakter · Hanya Wi-Fi Terpercaya"
+
+msgid "At least 40 GiB"
+msgstr "Setidaknya 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Setidaknya 50 GiB · Hanya ruang"
+
+msgid "At least 64 GiB"
+msgstr "Setidaknya 64 GiB"
+
+msgid "August"
+msgstr "Agustus"
+
+msgid "Authenticate at startup"
+msgstr "Otentikasi pada permulaan"
+
+msgid "Authenticate for repair"
+msgstr "Otentikasi untuk perbaikan"
+
 msgid "Authentication"
 msgstr "Autentikasi"
+
+msgid "Authentication failed"
+msgstr "Otentikasi gagal"
+
+msgid "Auto"
+msgstr "Mobil"
+
+msgid "Auto-rotate"
+msgstr "Putar otomatis"
+
+msgid "Automatic brightness"
+msgstr "Kecerahan otomatis"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnosa otomatis"
 
 msgid "Available"
 msgstr "Tersedia"
@@ -38,17 +311,68 @@ msgstr "Tersedia"
 msgid "Back"
 msgstr "Mundur"
 
+msgid "Back to partitions"
+msgstr "Kembali ke partisi"
+
+msgid "Back to split"
+msgstr "Kembali ke split"
+
+msgid "Back up over SSH"
+msgstr "Backup melalui SSH"
+
 msgid "Backup"
 msgstr "Cadangan"
+
+msgid "Backup acknowledgment"
+msgstr "Konfirmasi cadangan"
+
+msgid "Backup mismatch"
+msgstr "Backup tidak cocok"
+
+msgid "Backup passphrase"
+msgstr "Frasa sandi cadangan"
+
+msgid "Backup tools"
+msgstr "Alat cadangan"
+
+msgid "Backup verified · Review install"
+msgstr "Backup diverifikasi · Tinjau instalasi"
+
+msgid "Backups"
+msgstr "Salinan cadangan"
+
+msgid "Bad"
+msgstr "Buruk"
+
+msgid "Bad image digest"
+msgstr "Checksum gambar salah"
+
+msgid "Bad sparse header"
+msgstr "Header gambar tipis tidak valid"
 
 msgid "Battery"
 msgstr "Baterai"
 
+msgid "Battery and temperature"
+msgstr "Baterai dan suhu"
+
 msgid "Battery health"
 msgstr "Kesehatan Baterai"
 
+msgid "Battery temperature"
+msgstr "Suhu baterai"
+
 msgid "Battery, thermals and storage"
 msgstr "Baterai, suhu, dan penyimpanan"
+
+msgid "Before and after"
+msgstr "Sebelum dan setelah"
+
+msgid "Before · "
+msgstr "Sebelum · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Hanya USB kosong. Tidak dapat dipulihkan. Jangan lepaskan."
 
 msgid "Blocked"
 msgstr "Diblok"
@@ -59,29 +383,284 @@ msgstr "Mulai sistem"
 msgid "Boot and error logs"
 msgstr "Log boot dan galat"
 
+msgid "Boot and slots"
+msgstr "Boot dan slot"
+
+msgid "Boot chain"
+msgstr "Rantai boot"
+
+msgid "Boot events"
+msgstr "Peristiwa Boot"
+
+msgid "Boot logs"
+msgstr "Log Boot"
+
+msgid "Boot rescue"
+msgstr "Penyelamatan kapal"
+
+msgid "Boot rescue?"
+msgstr "Penyelamatan kapal?"
+
+msgid "Boot slot A?"
+msgstr "Slot boot A?"
+
+msgid "Boot slot B?"
+msgstr "Slot boot B?"
+
+msgid "Boot slots"
+msgstr "Slot Boot"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Boot state · 4 MiB diperlukan"
+
+msgid "Boot system A"
+msgstr "Boot sistem A"
+
+msgid "Boot system B"
+msgstr "Boot sistem B"
+
+msgid "Boot timeout"
+msgstr "Waktu habis boot"
+
 msgid "Brightness"
 msgstr "Kecerahan"
+
+msgid "Brightness control unavailable."
+msgstr "Kendali kecerahan tidak tersedia."
+
+msgid "Browse archives"
+msgstr "Lihat arsip"
 
 msgid "Browse files"
 msgstr "Telusuri File"
 
+msgid "Browse members"
+msgstr "Lihat anggota"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs ·   Pilih untuk kloning"
+
+msgid "Btrfs snapshots"
+msgstr "Snapshot Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Destinasi sibuk atau duplikat"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · Hanya baca"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  dapat ditulis"
+
+msgid "CHROOT options"
+msgstr "Opsi CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Dapat ditulis"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · pemulihan DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Perbaiki sistem"
+
+msgid "CPU auto"
+msgstr "CPU otomatis"
+
+msgid "CPU saver"
+msgstr "Penyelamat CPU"
+
+msgid "Cache"
+msgstr "Memori cache"
+
+msgid "Calibration required"
+msgstr "Kalibrasi diperlukan"
+
 msgid "Cancel"
 msgstr "Batal"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Tidak dapat menemukan atau memautkan Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Tidak dapat memeriksa berkas."
+
+msgid "Cannot open file session."
+msgstr "Tak bisa membuka sesi berkas."
+
+msgid "Cannot open provisioning input"
+msgstr "Tak bisa membuka masukan provisioning"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Tak dapat membaca arsip. Pautan, berkas khusus dan jalur yang tidak aman ditolak. Batas 10,000 entri dan 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Tak bisa membaca kunci"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Tak dapat menggunakan arsip ini. Periksa tanda tangan penerbit."
 
 msgid "Capacity"
 msgstr "Kapasitas"
 
+msgid "Capacity unknown"
+msgstr "Kapasitas tidak diketahui"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Capture gagal. Periksa login, baterai, dan koneksi USB."
+
+msgid "Change GPT"
+msgstr "Ubah GPT"
+
+msgid "Changed"
+msgstr "Diubah"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Perubahan disimpan ke disk. Perintah yang salah dapat mencegah Fedora untuk memulai. Ketik exit untuk keluar."
+
+msgid "Charging"
+msgstr "Mengisi daya baterai"
+
+msgid "Check"
+msgstr "Periksa"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Periksa utilitas dan izin Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Periksa USB, ukuran ZIP dan RAM bebas."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Periksa Wi-Fi dan kunci SSH Anda."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Periksa Wi-Fi, tujuan SSH, known_hosts dan id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Periksa dan perbaiki ext4"
+
+msgid "Check available memory and session."
+msgstr "Periksa memori dan sesi yang tersedia."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Periksa kesehatan baterai, pengisian (setidaknya 40%), ruang Fedora (8 GiB) dan batas arsip. Tinggalkan 2 GiB bebas pada tujuan."
+
+msgid "Check battery, packages and storage."
+msgstr "Periksa baterai, paket dan penyimpanan."
+
+msgid "Check charge and free space."
+msgstr "Periksa daya dan ruang bebas."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Pemeriksaan gagal. GPT tidak berubah."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Pemeriksaan gagal. Verifikasi volume dan baterai."
+
+msgid "Check kernel"
+msgstr "Periksa kernel"
+
+msgid "Check password length"
+msgstr "Periksa panjang sandi"
+
+msgid "Check space and battery."
+msgstr "Periksa ruang dan baterai."
+
+msgid "Check system"
+msgstr "Periksa sistem"
+
+msgid "Check system health"
+msgstr "Periksa kesehatan sistem"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Periksa rantai USB, frasa sandi, ruang dan nama target. Berkas yang ada tidak akan pernah digantikan."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Periksa kabel data dan port USB pada komputer. Coba sambungkan lagi."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Periksa drive USB ext4 dan frasa sandi. Hanya didukung, partisi kosong dapat dibaca. Berkas yang ada dipertahankan."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Periksa salinan penuh dan setiap tautan pada tujuan yang sama. Mulai salinan lengkap baru jika diperlukan."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Periksa basis data paket, perbarui Fedora atau pasang ulang paket inti. Segarkan untuk melihat log DNF terbaru."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Periksa log boot sebelumnya untuk timeout. Putuskan perangkat USB dan coba lagi."
+
+msgid "Check your input."
+msgstr "Periksa masukan Anda."
+
+msgid "Check, upgrade or repair"
+msgstr "Periksa, tingkatkan atau perbaiki"
+
+msgid "Checking SSH…"
+msgstr "Memeriksa SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Memeriksa ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Memeriksa tanda tangan dan isi…"
+
+msgid "Checking system…"
+msgstr "Memeriksa sistem…"
+
+msgid "Choose a home file to restore"
+msgstr "Pilih berkas home untuk dipulihkan"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Pilih nama baru pada folder yang sudah ada."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Pilih partisi ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Pemasangan bersih menghapus semua data pengguna. Menulis super, userdata dan dtbo aktif dan boot. Verifikasi salinan cadangan dan jalur pemulihan eksternal Anda."
+
+msgid "Clean packages"
+msgstr "Bersihkan paket"
+
 msgid "Cleanup"
 msgstr "Pembersihan"
+
+msgid "Cleanup plan"
+msgstr "Rencana pembersihan"
+
+msgid "Clear"
+msgstr "Bersihkan"
 
 msgid "Clear history"
 msgstr "Bersihkan Histori"
 
+msgid "Clear package cache"
+msgstr "Kosongkan cache paket"
+
+msgid "Clear sideload files"
+msgstr "Kosongkan berkas sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Jam tidak tersedia. Sinkronisasi waktu di Fedora."
+
 msgid "Close"
 msgstr "Tutup"
 
+msgid "Close connections first"
+msgstr "Tutup sambungan terlebih dahulu"
+
 msgid "Close terminal"
 msgstr "Tutup terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Tutup transfer dan gunakan sesi administrator lokal."
+
+msgid "Close transfers first."
+msgstr "Tutup transfer pertama."
+
+msgid "Cold"
+msgstr "Dingin"
 
 msgid "Columns"
 msgstr "Kolom"
@@ -89,8 +668,62 @@ msgstr "Kolom"
 msgid "Compare"
 msgstr "Bandingkan"
 
+msgid "Compare home files in two archives"
+msgstr "Bandingkan berkas home di dua arsip"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Bandingkan kunci ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Bandingkan sidik jari PC"
+
+msgid "Completed"
+msgstr "Selesai"
+
+msgid "Confirm"
+msgstr "Konfirmasi"
+
+msgid "Confirm action"
+msgstr "Konfirmasi aksi"
+
+msgid "Confirm on device"
+msgstr "Konfirmasi pada perangkat"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Konfirmasi pada layar sentuh tertanam."
+
+msgid "Confirm operation"
+msgstr "Konfirmasi operasi"
+
+msgid "Confirmation mismatch"
+msgstr "Ketidakcocokan konfirmasi"
+
+msgid "Confirmed"
+msgstr "Dikonfirmasi"
+
 msgid "Connect"
 msgstr "Koneksikan"
+
+msgid "Connect a USB data cable"
+msgstr "Sambungkan kabel data USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Sambungkan kabel data USB untuk MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Sambungkan kabel data USB ke PC."
+
+msgid "Connect from PC"
+msgstr "Sambung dari PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Sambungkan satu drive USB ext4 dengan ruang bebas. Ini hanya mengubah tabel partisi. Berkas tidak dipindah dan tidak ada OS yang dipasang. Data dapat hilang."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Sambungkan ke Wi-Fi terlebih dahulu."
+
+msgid "Connect with password"
+msgstr "Sambungkan dengan sandi"
 
 msgid "Connected"
 msgstr "Terkoneksi"
@@ -101,8 +734,14 @@ msgstr "Mengonek"
 msgid "Connecting…"
 msgstr "Mengonek…"
 
+msgid "Connection details"
+msgstr "Rincian Sambungan"
+
 msgid "Connection failed"
 msgstr "Koneksi Gagal"
+
+msgid "Connection failed. Check the password."
+msgstr "Sambungan gagal. Periksa sandi."
 
 msgid "Connections"
 msgstr "Koneksi"
@@ -110,17 +749,53 @@ msgstr "Koneksi"
 msgid "Continue"
 msgstr "Teruskan"
 
+msgid "Continue to Fedora"
+msgstr "Lanjutkan ke Fedora"
+
+msgid "Cool"
+msgstr "Keren"
+
+msgid "Copied and verified"
+msgstr "Disalin dan diverifikasi"
+
 msgid "Copy"
 msgstr "Salin"
+
+msgid "Copy and verify"
+msgstr "Salin dan verifikasi"
+
+msgid "Copy files to USB"
+msgstr "Salin berkas ke USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Salin pertama ketika bergerak di antara disk."
 
 msgid "Copy here"
 msgstr "Salin Sini"
 
+msgid "Copy queue"
+msgstr "Salin baris tunggu"
+
+msgid "Copy to"
+msgstr "Salin ke"
+
 msgid "Copying"
 msgstr "Menyalin"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Tak dapat menerapkan mode CPU pada semua cluster."
+
+msgid "Could not save. Remove a key."
+msgstr "Tak dapat menyimpan. Hapus kunci."
+
 msgid "Create"
 msgstr "Ciptakan"
+
+msgid "Create ZIP"
+msgstr "Buat ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Buat snapshot atau salinan yang dapat ditulis"
 
 msgid "Create folder"
 msgstr "Ciptakan Folder"
@@ -128,35 +803,158 @@ msgstr "Ciptakan Folder"
 msgid "Create…"
 msgstr "Buat…"
 
+msgid "Critical"
+msgstr "Kritis"
+
+msgid "Current administrator session"
+msgstr "Sesi administrator saat ini"
+
+msgid "Current boot"
+msgstr "Boot saat ini"
+
+msgid "Current layout"
+msgstr "Tata letak saat ini"
+
+msgid "Current layout and new plan"
+msgstr "Tata letak saat ini dan rencana baru"
+
+msgid "Custom names and order"
+msgstr "Nama dan urutan sendiri"
+
 msgid "Cut"
 msgstr "Potong"
+
+msgid "DEFLATE init"
+msgstr "Tidak dapat memulai DEFLATE"
+
+msgid "DNF cache"
+msgstr "Cache DNF"
+
+msgid "DNF check"
+msgstr "Pemeriksaan DNF"
+
+msgid "DNF completed."
+msgstr "DNF selesai."
+
+msgid "DNF job running…"
+msgstr "Tugas DNF sedang berjalan…"
+
+msgid "DNF packages"
+msgstr "Paket DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF menginstal ulang bash, coreutils, RPM dan dnf5. Tetapkan daya sampai pekerjaan selesai."
+
+msgid "DNF reported an error."
+msgstr "DNF melaporkan kesalahan."
+
+msgid "DNF update"
+msgstr "Perbarui DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF memperbarui ruang pengguna Fedora. Kernel, Recovery, dan paket boot dieksklusifkan. Tetapkan daya sampai pekerjaan selesai."
+
+msgid "Dark"
+msgstr "Gelap"
+
+msgid "Data allocation"
+msgstr "Alokasikan data"
+
+msgid "Data loss consent"
+msgstr "Data kehilangan persetujuan"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Data mungkin hilang. Ketik tepatnya untuk mengkonfirmasi."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Data pada partisi yang dipilih mungkin hilang. Periksa salinan Anda dan nomor partisi. Tulis tidak dapat dibatalkan."
+
+msgid "Data partitions"
+msgstr "Partisi data"
+
+msgid "Data · "
+msgstr "Tanggal · "
+
+msgid "Date ↓"
+msgstr "Tanggal ↓"
+
+msgid "Dead"
+msgstr "Mati"
+
+msgid "December"
+msgstr "Desember"
+
+msgid "Decrypt"
+msgstr "Dekripsi"
+
+msgid "Decrypt file"
+msgstr "Dekripsi berkas"
 
 msgid "Delete"
 msgstr "Hapus"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Hapus akun, data pribadi dan aplikasi yang ditambahkan?"
+
 msgid "Delete files"
 msgstr "Hapus file"
+
+msgid "Delete staged files?"
+msgstr "Hapus berkas staged?"
+
+msgid "Delete…"
+msgstr "Hapus…"
 
 msgid "Deny"
 msgstr "Tolak"
 
+msgid "Dependencies"
+msgstr "Dependensi"
+
+msgid "Dependencies and core files"
+msgstr "Dependensi dan berkas inti"
+
+msgid "Desktop"
+msgstr "Desktop"
+
 msgid "Details"
 msgstr "Perincian"
+
+msgid "Detected"
+msgstr "Ditemukan"
 
 msgid "Device"
 msgstr "Peranti"
 
+msgid "Device mode"
+msgstr "Mode perangkat"
+
 msgid "Device status"
 msgstr "Status Peranti"
+
+msgid "Device, versions and installation"
+msgstr "Divais, versi dan instalasi"
 
 msgid "Devices"
 msgstr "Peranti"
 
+msgid "Diagnose"
+msgstr "Diagnosis"
+
 msgid "Diagnostics"
 msgstr "Diagnostik"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostik dan integritas RPM"
+
 msgid "Disabled"
 msgstr "Dinonfungsikan"
+
+msgid "Discard RAM copy"
+msgstr "Buang salinan RAM"
+
+msgid "Discharging"
+msgstr "Melepaskan"
 
 msgid "Disconnect"
 msgstr "Diskoneksikan"
@@ -167,8 +965,35 @@ msgstr "Terdiskoneksi"
 msgid "Disk"
 msgstr "Disk"
 
+msgid "Disk & network"
+msgstr "Diska & jaringan"
+
+msgid "Disk check"
+msgstr "Periksa Diska"
+
+msgid "Disk passphrase"
+msgstr "Frasa sandi disk"
+
+msgid "Disk report"
+msgstr "Laporan Diska"
+
+msgid "Disk response unavailable"
+msgstr "Balasan disk tidak tersedia"
+
+msgid "Disk usage"
+msgstr "Penggunaan Diska"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Network · Tidak termasuk loopback"
+
 msgid "Display"
 msgstr "Displai"
+
+msgid "Display and CPU"
+msgstr "Tampilan dan CPU"
+
+msgid "Display and appearance"
+msgstr "Tampilkan dan penampilan"
 
 msgid "Display, security and input"
 msgstr "Layar, keamanan, dan masukan"
@@ -179,17 +1004,134 @@ msgstr "Selesai"
 msgid "Download"
 msgstr "Unduh"
 
+msgid "Download system archive"
+msgstr "Unduh arsip sistem"
+
 msgid "Downloading"
 msgstr "Mengunduh"
 
+msgid "Downloading system…"
+msgstr "Mengunduh sistem…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Unduh dan ADB sideload"
+
+msgid "Dual"
+msgstr "Dua sistem"
+
+msgid "Duplicate files"
+msgstr "Berkas Duplikat"
+
+msgid "Each account has its own trusted computers."
+msgstr "Setiap akun memiliki komputer yang dipercaya sendiri."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Setiap salinan sistem sesuai dengan slot bootnya."
+
 msgid "Edit"
-msgstr "Edit"
+msgstr "Sunting"
+
+msgid "Empty folder"
+msgstr "Folder kosong"
+
+msgid "Enable 5 min"
+msgstr "Aktifkan 5 min"
 
 msgid "Enabled"
 msgstr "Fungsikan"
 
+msgid "Encrypt"
+msgstr "Enkripsi"
+
+msgid "Encrypt and back up"
+msgstr "Enkripsi dan sandar"
+
+msgid "Encrypt file"
+msgstr "Enkripsi berkas"
+
+msgid "Encrypted USB backup"
+msgstr "Backup USB terenkripsi"
+
+msgid "Encrypted partition backups"
+msgstr "Backup partisi terenkripsi"
+
+msgid "Encrypted remote backup"
+msgstr "Backup jauh terenkripsi"
+
 msgid "Encryption"
 msgstr "Enkripsi"
+
+msgid "Enter"
+msgstr "Masuklah"
+
+msgid "Enter the backup passphrase."
+msgstr "Masukkan frasa sandi cadangan."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Masukkan aslinya userdata capacity to preview."
+
+msgid "Erase"
+msgstr "Hapus"
+
+msgid "Erase all data and install"
+msgstr "Hapus semua data dan pasang"
+
+msgid "Erase and install"
+msgstr "Hapus dan pasang"
+
+msgid "Error "
+msgstr "Galat "
+
+msgid "Error help"
+msgstr "Kesalahan bantuan"
+
+msgid "Errors"
+msgstr "Kesalahan"
+
+msgid "Errors corrected."
+msgstr "Kesalahan diperbaiki."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Kesalahan ditemukan. Buat salinan cadangan sebelum mencoba perbaikan otomatis."
+
+msgid "Estimate"
+msgstr "Perkiraan"
+
+msgid "Estimate includes excluded files."
+msgstr "Perkiraan termasuk berkas yang dieksklusifkan."
+
+msgid "Estimate unavailable"
+msgstr "Perkiraan tidak tersedia"
+
+msgid "Estimated full in · "
+msgstr "Diperkirakan penuh dalam · "
+
+msgid "Estimated wear · A"
+msgstr "Perkiraan kerusakan · A"
+
+msgid "Estimated wear · B"
+msgstr "Perkiraan kerusakan · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ekslusif boot, firmware, kunci yang diketahui dan cache."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ekslusif ekstra · 0 – 100%"
+
+msgid "Execute"
+msgstr "Jalankan"
+
+msgid "Existing dual boot"
+msgstr "Dual boot yang ada"
+
+msgid "Existing files are preserved."
+msgstr "Berkas yang ada dilestarikan."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Partisi yang ada tidak dapat dihitung dua kali."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Diharapkan Uke Fedora manifest.json, SHA256SUMS, boot.img dan linux.img atau userdata.img."
 
 msgid "Expired"
 msgstr "Kadaluarsa"
@@ -197,26 +1139,173 @@ msgstr "Kadaluarsa"
 msgid "Export"
 msgstr "Ekspor"
 
+msgid "Export as a file on USB"
+msgstr "Ekspor sebagai berkas pada USB"
+
+msgid "Export image"
+msgstr "Ekspor gambar"
+
+msgid "Export to USB"
+msgstr "Ekspor ke USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksport gambar tak enkripsi ke USB"
+
+msgid "External volume"
+msgstr "Volume eksternal"
+
 msgid "Extract"
 msgstr "Ekstrak"
+
+msgid "Extract to folder"
+msgstr "Ekstrak ke folder"
+
+msgid "Extraction folder"
+msgstr "Folder pengekstrakan"
+
+msgid "Extras"
+msgstr "Ekstra"
+
+msgid "Failed service start"
+msgstr "Gagal memulai layanan"
+
+msgid "Failed services"
+msgstr "Layanan gagal"
+
+msgid "Failed. Check your entries."
+msgstr "Gagal. Periksa entrimu."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot pasangan siap"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT dapat ditulis"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Berkas Fedora dan rumah akun ini. Ekslusif boot, firmware, kunci yang diketahui dan cache. Berkas pribadi mungkin berisi data sensitif."
+
+msgid "Fedora in "
+msgstr "Fedora di "
+
+msgid "Fedora only"
+msgstr "Hanya Fedora"
+
+msgid "Fedora packages"
+msgstr "Paket Fedora"
+
+msgid "Fedora repair center"
+msgstr "Pusat perbaikan Fedora"
+
+msgid "Fedora root"
+msgstr "Direktori akar Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root diverifikasi"
+
+msgid "Fedora share"
+msgstr "Bagian Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Bagian Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora menggunakan semua ruang yang tersisa setelah ekstra."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Setidaknya 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Baca dan tulis"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disk, dan terminal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Mendapatkan rilis GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Mendapatkan rilis…"
+
+msgid "File changed. Select it again."
+msgstr "Berkas berubah. Pilih lagi."
+
+msgid "File copy"
+msgstr "Salin berkas"
+
+msgid "File could not be saved"
+msgstr "Berkas tidak dapat disimpan"
+
+msgid "File details"
+msgstr "Rincian berkas"
+
+msgid "File integrity"
+msgstr "Integritas berkas"
+
 msgid "File name"
 msgstr "Nama file"
+
+msgid "File operation in progress."
+msgstr "Operasi berkas sedang berjalan."
+
+msgid "File restored"
+msgstr "Berkas dipulihkan"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Layanan berkas berhenti. Jaringan masih aktif."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Berbagi berkas dan terminal memerlukan sandi administrator."
 
 msgid "File system"
 msgstr "Sistem File"
 
+msgid "File systems"
+msgstr "Sistem Berkas"
+
+msgid "File transfer · Back to SSH"
+msgstr "Transfer berkas · Kembali ke SSH"
+
 msgid "Files"
 msgstr "Berkas"
+
+msgid "Files and shell"
+msgstr "Berkas dan shell"
+
+msgid "Files extracted"
+msgstr "Berkas diekstrak"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Berkas akan masuk ke folder Uke-… baru di rumah Anda. Berkas yang ada akan dipertahankan."
 
 msgid "Filesystem"
 msgstr "Sistem File"
 
+msgid "Filesystem check"
+msgstr "Periksa sistem berkas"
+
+msgid "Filesystem clean."
+msgstr "Sistem berkas bersih."
+
 msgid "Filters"
 msgstr "Filter"
+
+msgid "First install"
+msgstr "Pasang Pertama"
+
+msgid "First only"
+msgstr "Pertama saja"
+
+msgid "Flashlight"
+msgstr "Lampu senter"
+
+msgid "Flashlight unavailable."
+msgstr "Lampu senter tidak tersedia."
+
+msgid "Flashlight · 60 s"
+msgstr "Flashlight · 60 detik"
 
 msgid "Folder"
 msgstr "Folder"
@@ -224,11 +1313,101 @@ msgstr "Folder"
 msgid "Folders and permissions"
 msgstr "Folder dan izin"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Untuk USB, masukan Backup dari Rumah."
+
+msgid "Forget"
+msgstr "Lupakan"
+
+msgid "Forget saved network?"
+msgstr "Lupakan jaringan yang disimpan?"
+
+msgid "Forget this computer"
+msgstr "Lupakan komputer ini"
+
+msgid "Format status unavailable"
+msgstr "Format status tidak tersedia"
+
+msgid "Format unverified"
+msgstr "Format tidak diverifikasi"
+
+msgid "Formatting ext4"
+msgstr "Memformat ext4"
+
+msgid "Free space and cache"
+msgstr "Ruang bebas dan cache"
+
+msgid "Friday"
+msgstr "Jumat"
+
+msgid "Full"
+msgstr "Terisi penuh"
+
+msgid "Full + reserve"
+msgstr "Penuh + cadangan"
+
+msgid "Full backup"
+msgstr "Backup penuh"
+
+msgid "Full file backup"
+msgstr "Salin berkas penuh"
+
+msgid "Full or incremental"
+msgstr "Penuh atau inkremental"
+
+msgid "Full stall"
+msgstr "Memori penuh terhenti"
+
+msgid "GPT and rollback"
+msgstr "GPT dan rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Perubahan GPT · Risiko kehilangan data"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Perubahan GPT dapat menghapus data. Sistem berkas tidak dipindah."
+
+msgid "GPT digest failed"
+msgstr "GPT digest gagal"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT tidak mengembalikan berkas. Sebuah salinan cadangan pribadi diperlukan."
+
+msgid "GPT header checksum differs"
+msgstr "Checksum header GPT berbeda"
+
+msgid "GPT map and USB edits"
+msgstr "Peta GPT dan penyuntingan USB"
+
+msgid "GPT name"
+msgstr "Nama GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Bacaan sumber GPT tidak lengkap"
+
+msgid "GPT tools"
+msgstr "Alat GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT diverifikasi. Pasang image sistem sebelum boot."
+
 msgid "Gateway"
 msgstr "Gerbang"
 
+msgid "Generations"
+msgstr "Generasi"
+
+msgid "GitHub access or verification failed."
+msgstr "Akses GitHub atau verifikasi gagal."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP lokal dan USB"
+
 msgid "Go back"
 msgstr "Mundur"
+
+msgid "Go to path · home / usb"
+msgstr "Pergi ke path · home / USB"
 
 msgid "Good"
 msgstr "Baik"
@@ -242,14 +1421,29 @@ msgstr "Kisi"
 msgid "Group"
 msgstr "Grup"
 
+msgid "Grow…"
+msgstr "Tumbuh…"
+
 msgid "Help"
 msgstr "Bantuan"
 
 msgid "Hidden"
 msgstr "Tersembunyi"
 
+msgid "Hidden SSID"
+msgstr "SSID Tersembunyi"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi Tersembunyi"
+
 msgid "Hide"
 msgstr "Sembunyikan"
+
+msgid "Hide hidden files"
+msgstr "Sembunyikan berkas tersembunyi"
+
+msgid "Hide keyboard"
+msgstr "Sembunyikan papan ketik"
 
 msgid "History"
 msgstr "Histori"
@@ -257,71 +1451,578 @@ msgstr "Histori"
 msgid "Home"
 msgstr "Beranda"
 
+msgid "Home files"
+msgstr "Berkas Rumah"
+
+msgid "Home files differing between the selected archives"
+msgstr "Berkas home berbeda antara arsip yang dipilih"
+
 msgid "Home folder"
 msgstr "Folder Beranda"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Folder rumah · Berkas tunggal · Maksimum 1 GiB"
+
+msgid "Hot"
+msgstr "Panas"
+
+msgid "I understand. Continue"
+msgstr "Aku mengerti."
+
+msgid "I verified my backup and recovery path"
+msgstr "Aku telah memverifikasi jalur cadangan dan pemulihanku"
+
+msgid "I/O error"
+msgstr "Galat I/O"
+
+msgid "Identifiers hidden."
+msgstr "Identifikasi tersembunyi."
+
+msgid "Idle"
+msgstr "Tidak aktif"
+
+msgid "Image"
+msgstr "Image Disk"
+
+msgid "Image exported to USB"
+msgstr "Gambar diekspor ke USB"
+
+msgid "Image overflow"
+msgstr "Gambar melebihi kapasitas"
+
+msgid "Image verified"
+msgstr "Gambar diverifikasi"
+
+msgid "Image · Read only"
+msgstr "Gambar · Hanya baca"
+
+msgid "Incremental"
+msgstr "Sandaran Inkremental"
+
+msgid "Incremental backup"
+msgstr "Sandaran Inkremental"
 
 msgid "Information"
 msgstr "Informasi"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Periksa atau perbaiki di chroot yang dapat ditulis"
+
+msgid "Install age"
+msgstr "Pasang usia"
+
+msgid "Install stopped · "
+msgstr "Pasang dihentikan · "
+
+msgid "Installation"
+msgstr "Pemasangan"
+
 msgid "Installation and partitioning"
 msgstr "Instalasi dan partisi"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Pemasangan terblokir. Periksa sesi dan disk."
 
 msgid "Installed"
 msgstr "Terinstal"
 
+msgid "Installed · Four partitions verified"
+msgstr "Dipasang · Empat partisi diverifikasi"
+
+msgid "Insufficient free space."
+msgstr "Ruang bebas tidak cukup."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Tak cukup ruang. Periksa kapasitas dan partisi pilihan."
+
+msgid "Interface language"
+msgstr "Bahasa antarmuka"
+
+msgid "Interface scale"
+msgstr "Skala antarmuka"
+
+msgid "Internal layout"
+msgstr "Tata letak internal"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Lanjutkan unduhan yang terhenti secara otomatis"
+
+msgid "Invalid compressed data"
+msgstr "Data terkompresi tidak valid"
+
+msgid "Invalid extent"
+msgstr "Rentang disk tidak valid"
+
+msgid "Invalid name"
+msgstr "Nama tidak sah"
+
+msgid "Invalid optional size."
+msgstr "Ukuran pilihan tidak valid."
+
+msgid "Invalid partition"
+msgstr "Partisi tidak sah"
+
+msgid "Invalid signature"
+msgstr "Tanda tangan tidak sah"
+
+msgid "Invalid value. Check the size."
+msgstr "Nilai tidak valid. Periksa ukurannya."
+
+msgid "Irreversible · Active slot"
+msgstr "Tidak dapat dipulihkan · slot aktif"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "Join Wi-Fi"
+msgstr "Bergabung dengan Wi-Fi"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "KDE and GNOME"
+msgstr "KDE dan GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Pertahankan berkas atau mulai dari awal"
+
+msgid "Keep my personal files"
+msgstr "Simpan berkas pribadiku"
+
+msgid "Keep power and USB connected."
+msgstr "Jaga daya dan USB terhubung."
+
+msgid "Keep power and storage connected."
+msgstr "Jaga daya dan penyimpanan terhubung."
+
+msgid "Keep power on until completion."
+msgstr "Jaga daya sampai selesai."
+
+msgid "Keep power on until the job completes."
+msgstr "Tetapkan daya sampai pekerjaan selesai."
+
+msgid "Keep the system"
+msgstr "Jaga sistemnya"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Pastikan tablet tetap menyala sampai operasi selesai."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Simpan frasa sandi Anda. Tidak dapat dipulihkan."
+
 msgid "Kernel"
 msgstr "Kernel"
+
+msgid "Kernel and channel"
+msgstr "Kernel dan saluran"
+
+msgid "Kernel oops"
+msgstr "Kernel · Galat (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel panik"
+
+msgid "Kernel recovery"
+msgstr "Pemulihan Kernel"
+
+msgid "Kernel · "
+msgstr "Kernel · "
+
+msgid "Key exists. Use session only."
+msgstr "Kunci sudah ada. Hanya gunakan sesi."
+
+msgid "Key installation failed."
+msgstr "Pemasangan kunci gagal."
+
+msgid "Keyboard"
+msgstr "Papan Ketik"
+
+msgid "Keyboard layout"
+msgstr "Tata letak papan ketik"
+
+msgid "Keyboard layout and devices"
+msgstr "Tata letak papan ketik dan perangkat"
+
+msgid "Keys only"
+msgstr "Hanya Kunci"
+
+msgid "Keys only · 15 min"
+msgstr "Hanya kunci · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Hanya baca"
 
 msgid "Language"
 msgstr "Bahasa"
 
+msgid "Language and input"
+msgstr "Bahasa dan masukan"
+
 msgid "Language name"
 msgstr "Bahasa Indonesia"
+
+msgid "Last byte"
+msgstr "Byte Terakhir"
+
+msgid "Latest known local package"
+msgstr "Paket lokal terbaru yang diketahui"
+
+msgid "Layout"
+msgstr "Tata Letak"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Perubahan tata letak mempengaruhi seluruh area data."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Tinggalkan setidaknya 64 GiB untuk Android."
+
+msgid "Leaving cancels the download."
+msgstr "Keluar akan membatalkan download."
+
+msgid "Light"
+msgstr "Cahaya"
+
+msgid "Lines examined · "
+msgstr "Baris yang diperiksa · "
+
+msgid "Linux space"
+msgstr "Ruang Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly ringkasan"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly tanpa ekstra menggunakan stok userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Ubah"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Tidak ada pemilih"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Partisi pilihan"
 
 msgid "List"
 msgstr "Daftar"
 
+msgid "List truncated"
+msgstr "Daftar dipotong"
+
+msgid "Local "
+msgstr "Lokal "
+
+msgid "Local ZIP"
+msgstr "ZIP Lokal"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Jaringan Lokal · OpenSSH"
+
 msgid "Lock"
 msgstr "Kunci"
+
+msgid "Lock and monitor"
+msgstr "Kunci dan monitor"
+
+msgid "Lock and session"
+msgstr "Kunci dan sesi"
+
+msgid "Lock private screens"
+msgstr "Kunci layar pribadi"
+
+msgid "Lock rotation"
+msgstr "Kunci rotasi"
+
+msgid "Lock when idle at home"
+msgstr "Kunci ketika tidak aktif di rumah"
+
+msgid "Locking cancels the paused queue."
+msgstr "Mengunci membatalkan baris tunggu yang dihentikan."
+
+msgid "Locking ends authorization."
+msgstr "Mengunci mengakhiri otorisasi."
+
+msgid "Logs"
+msgstr "Log"
+
+msgid "Looking for archives…"
+msgstr "Mencari arsip…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Berkas pribadi"
+
+msgid "MTP + serial shell"
+msgstr "MTP + shell serial"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Baca dan tulis"
+
+msgid "MTP · Read only"
+msgstr "MTP · Hanya baca"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Membuat salinan lokal dari subvolume root pada drive yang sama. Subvolume bersarang tidak termasuk."
+
+msgid "Manage keys"
+msgstr "Manajemen Kunci"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Manual capacity"
+msgstr "Kapasitas Manual"
+
+msgid "March"
+msgstr "Maret"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "Measured power"
+msgstr "Tenaga yang diukur"
 
 msgid "Memory"
 msgstr "Memori"
 
+msgid "Memory in use"
+msgstr "Memori dalam penggunaan"
+
+msgid "Memory pressure · 10 s"
+msgstr "Tekanan memori · 10 s"
+
+msgid "Memory settings"
+msgstr "Pengaturan memori"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migrasi data Android yang terenkripsi tidak terverifikasi."
+
+msgid "Minimums"
+msgstr "Minimum"
+
+msgid "Missing SSH public key."
+msgstr "Kunci publik SSH hilang."
+
+msgid "Missing UFS partition"
+msgstr "Partisi UFS hilang"
+
+msgid "Missing signature"
+msgstr "Tanda tangan hilang"
+
+msgid "Mode"
+msgstr "Fashion"
+
+msgid "Monday"
+msgstr "Senin"
+
+msgid "More actions  ›"
+msgstr "Lebih banyak aksi ›"
+
 msgid "Mount"
 msgstr "Kaitkan"
 
+msgid "Mount failure"
+msgstr "Gagal mengaitkan"
+
+msgid "Mount read-only"
+msgstr "Mount hanya baca"
+
 msgid "Mouse"
-msgstr "Mouse"
+msgstr "Tetikus"
 
 msgid "Move"
 msgstr "Pindah"
 
+msgid "Move to"
+msgstr "Pindah ke"
+
 msgid "Moving"
 msgstr "Memindah"
+
+msgid "My files over USB"
+msgstr "Berkasku melalui USB"
 
 msgid "Name"
 msgstr "Nama"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nama sudah ada. Pilih nama baru."
+
+msgid "Name ↑"
+msgstr "Nama ↑"
+
+msgid "Name…"
+msgstr "Nama berkas…"
+
 msgid "Network"
 msgstr "Jaringan"
+
+msgid "Network active"
+msgstr "Jaringan aktif"
+
+msgid "Network backup"
+msgstr "Backup jaringan"
+
+msgid "Network operation failed"
+msgstr "Operasi jaringan gagal"
+
+msgid "Network profiles"
+msgstr "Profil jaringan"
+
+msgid "Network removed"
+msgstr "Jaringan dihapus"
+
+msgid "Network session ended."
+msgstr "Sesi jaringan berakhir."
+
+msgid "Network task"
+msgstr "Tugas jaringan"
+
+msgid "Network · RX + TX"
+msgstr "Jaringan · RX + TX"
 
 msgid "New"
 msgstr "Baru"
 
+msgid "New file path"
+msgstr "Path berkas baru"
+
 msgid "New folder"
 msgstr "Folder Baru"
+
+msgid "New unencrypted .img file"
+msgstr "Berkas .img tidak terenkripsi baru"
 
 msgid "Next"
 msgstr "Selanjutnya"
 
+msgid "Next RAM terminal"
+msgstr "Terminal RAM berikutnya"
+
+msgid "Next boot target"
+msgstr "Target boot berikutnya"
+
+msgid "Next boot · "
+msgstr "Boot berikutnya · "
+
+msgid "No Android data or shared boot state."
+msgstr "Tidak ada data Android atau status boot yang dibagikan."
+
+msgid "No IPv4"
+msgstr "Tidak ada IPv4"
+
+msgid "No USB data link"
+msgstr "Tidak ada tautan data USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Tidak ada sejarah USB yang ditemukan untuk pemilihan ini. Buat salinan penuh terlebih dahulu."
+
+msgid "No adjacent space"
+msgstr "Tidak ada ruang yang berdekatan"
+
 msgid "No battery"
 msgstr "Tanpa Baterai"
+
+msgid "No differences in these home files."
+msgstr "Tidak ada perbedaan dalam berkas rumah ini."
+
+msgid "No disks"
+msgstr "Tidak ada diska"
+
+msgid "No eligible Fedora administrator."
+msgstr "Tidak ada administrator Fedora yang layak."
+
+msgid "No eligible administrator"
+msgstr "Tidak ada administrator yang layak"
+
+msgid "No eligible archives."
+msgstr "Tidak ada arsip yang layak."
+
+msgid "No image"
+msgstr "Tidak ada gambar"
+
+msgid "No items yet."
+msgstr "Belum ada item."
 
 msgid "No matches"
 msgstr "Tidak ada yang cocok"
 
+msgid "No matching archives."
+msgstr "Tidak ada arsip yang cocok."
+
+msgid "No networks found. Scan again."
+msgstr "Tidak ada jaringan yang ditemukan. Periksa lagi."
+
+msgid "No partitions in this view."
+msgstr "Tidak ada partisi dalam tampilan ini."
+
+msgid "No password required"
+msgstr "Tidak diperlukan sandi"
+
+msgid "No records"
+msgstr "Tidak ada catatan"
+
+msgid "No records available."
+msgstr "Tidak ada catatan yang tersedia."
+
+msgid "No records to export."
+msgstr "Tidak ada rekaman untuk diekspor."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Tidak ada tanggapan dari komputer. Periksa kabel data USB dan coba lagi."
+
+msgid "No saved computers"
+msgstr "Tidak ada komputer yang disimpan"
+
+msgid "No sideload files."
+msgstr "Tidak ada berkas sideload."
+
+msgid "No signature"
+msgstr "Tidak ada tanda tangan"
+
+msgid "No split without extra partitions."
+msgstr "Tidak ada pemisahan tanpa partisi tambahan."
+
+msgid "No trusted keyring"
+msgstr "Tidak ada keyring yang dipercaya"
+
+msgid "No verified GPT."
+msgstr "Tidak ada GPT yang diverifikasi."
+
+msgid "No verified installation path."
+msgstr "Tidak ada jalur pemasangan yang diverifikasi."
+
+msgid "No verified reset image available."
+msgstr "Tidak ada gambar reset yang diverifikasi tersedia."
+
+msgid "No visible error entries"
+msgstr "Tidak ada masukan kesalahan yang terlihat"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Not charging"
+msgstr "Tidak mengisi daya"
+
+msgid "Not mounted"
+msgstr "Tidak dinyalakan"
+
+msgid "November"
+msgstr "November"
+
 msgid "OK"
 msgstr "Oke"
+
+msgid "October"
+msgstr "Oktober"
 
 msgid "Off"
 msgstr "Mati"
@@ -329,29 +2030,155 @@ msgstr "Mati"
 msgid "Offline"
 msgstr "Luring"
 
+msgid "Offline check"
+msgstr "Periksa Luar Jaringan"
+
 msgid "On"
 msgstr "Nyala"
+
+msgid "On-screen keyboard"
+msgstr "Papan ketik layar"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Hanya ringkasan anonim ditulis ke USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Hanya folder kosong yang dapat dihapus."
+
+msgid "Only local package information is shown."
+msgstr "Hanya informasi paket lokal yang ditampilkan."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Hanya kode dan penjelasan singkat yang termasuk."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Hanya percayakan PC Anda sendiri. Sesi ini dapat mengelola Wi-Fi, SSH, berkas, backup dan pembaruan melalui ukerec. Ruang kerja shell adalah sementara."
 
 msgid "Open"
 msgstr "Buka"
 
+msgid "Open MTP read-only"
+msgstr "Buka MTP hanya baca"
+
+msgid "Open USB from Home first."
+msgstr "Buka USB dari Home terlebih dahulu."
+
 msgid "Open folder"
 msgstr "Buka Folder"
+
+msgid "OpenPGP signature verified"
+msgstr "Tanda tangan OpenPGP diverifikasi"
+
+msgid "Operation failed"
+msgstr "Operasi gagal"
+
+msgid "Operation failed."
+msgstr "Operasi gagal."
+
+msgid "Operation failed. Try again."
+msgstr "Operasi gagal. Coba lagi."
+
+msgid "Operation stopped. "
+msgstr "Operasi berhenti. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operasi tidak tersedia. Periksa prasyarat boot."
+
+msgid "Optional partitions"
+msgstr "Partisi Opsional"
+
+msgid "Original extent"
+msgstr "Luas asli"
+
+msgid "Original partition table."
+msgstr "Tabel partisi asli."
+
+msgid "Original userdata capacity"
+msgstr "Kapasitas userdata asli"
 
 msgid "Other"
 msgstr "Lainnya"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Swap lain atau kernel yang tidak didukung"
+
+msgid "Out of memory"
+msgstr "Kehabisan memori"
+
+msgid "Over voltage"
+msgstr "Terlalu tegangan"
+
+msgid "Overheat"
+msgstr "Terlampau panas"
+
 msgid "Overview"
 msgstr "Ikhtisar"
+
+msgid "Overwrite data"
+msgstr "Tulis ulang data"
 
 msgid "Owner"
 msgstr "Pemilik"
 
+msgid "Owner ID is preserved."
+msgstr "ID pemilik dipertahankan."
+
 msgid "Ownership"
 msgstr "Kepemilikan"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG disimpan ke folder rumah Anda."
+
+msgid "Package history"
+msgstr "Sejarah paket"
+
+msgid "Package installation"
+msgstr "Pemasangan paket"
+
+msgid "Partition backup verified"
+msgstr "Partisi cadangan diverifikasi"
+
+msgid "Partition details"
+msgstr "Rincian Partisi"
+
+msgid "Partition disk"
+msgstr "Diska partisi"
+
+msgid "Partition manager"
+msgstr "Manajer Partisi"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partisi rencana · 1 MiB penyelarasan"
+
+msgid "Partition sizes"
+msgstr "Ukuran partisi"
+
+msgid "Partitioning"
+msgstr "Partisi"
+
+msgid "Partitions"
+msgstr "Partisi"
+
+msgid "Passed"
+msgstr "Terlewati"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Frasa rahasia · 8–128 byte"
+
 msgid "Password"
 msgstr "Sandi"
+
+msgid "Password and key · 5 min"
+msgstr "Kata sandi dan kunci · 5 min"
+
+msgid "Password required"
+msgstr "Sandi diperlukan"
+
+msgid "Password · 5 min"
+msgstr "Sandi · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Sandi, kunci kosong dan berbagi"
 
 msgid "Paste"
 msgstr "Tempel"
@@ -359,41 +2186,239 @@ msgstr "Tempel"
 msgid "Pause"
 msgstr "Jeda"
 
+msgid "Paused"
+msgstr "Dijeda"
+
 msgid "Pending"
 msgstr "Tertunda"
+
+msgid "Per action"
+msgstr "Per Aksi"
 
 msgid "Performance"
 msgstr "Kinerja"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Hapus item ini secara permanen? Hal ini tidak dapat dibatalkan."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Izin akan habis setelah 20 detik tanpa koneksi. Anda dapat mencoba lagi."
+
 msgid "Permissions"
 msgstr "Perizinan"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Data pribadi dan aplikasi tambahan dibagikan."
+
+msgid "Physical keyboard"
+msgstr "Papan Ketik Fisik"
+
+msgid "Physical partitions"
+msgstr "Partisi fisik"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Letakkan 24 Dec Stable atau firmware Xiaomi yang didukung ZIP di root drive USB atau jalankan adb sideload file.zip di PC. Langkah ini hanya memuat berkas ke RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Letakkan tanda tangan penerbit yang cocok .zip.asc di sebelah ZIP."
+
+msgid "Plan new layout"
+msgstr "Rencanakan tata letak baru"
+
+msgid "Planned · information only"
+msgstr "Direncanakan · hanya informasi"
+
+msgid "Please wait…"
+msgstr "Tolong tunggu…"
+
+msgid "Poor"
+msgstr "Miskin"
+
+msgid "Power button · Turn off display"
+msgstr "Tombol daya · Matikan tampilan"
+
+msgid "Power or layout changed"
+msgstr "Daya atau tata letak berubah"
+
+msgid "Power source"
+msgstr "Sumber daya"
+
+msgid "Powered"
+msgstr "Berdaya"
+
+msgid "Preflight changed"
+msgstr "Pemeriksaan awal berubah"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Hanya mempersiapkan berkas. Tidak ada partisi yang ditulis."
+
+msgid "Preparing encrypted backup"
+msgstr "Mempersiapkan backup terenkripsi"
+
+msgid "Preparing installation"
+msgstr "Mempersiapkan instalasi"
+
+msgid "Preparing system files…"
+msgstr "Mempersiapkan berkas sistem…"
 
 msgid "Preview"
 msgstr "Pratinjau"
 
+msgid "Preview unavailable."
+msgstr "Pralihat tidak tersedia."
+
 msgid "Previous"
 msgstr "Sebelumnya"
+
+msgid "Previous boot"
+msgstr "Boot sebelumnya"
 
 msgid "Privacy"
 msgstr "Privasi"
 
+msgid "Processes"
+msgstr "Proses"
+
+msgid "Processing"
+msgstr "Memproses"
+
 msgid "Processor"
 msgstr "Prosesor"
+
+msgid "Profile permissions"
+msgstr "Keizinan profil"
 
 msgid "Properties"
 msgstr "Properti"
 
+msgid "Proposed layout"
+msgstr "Tata letak yang diusulkan"
+
+msgid "Protected"
+msgstr "Dilindungi"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Partisi terlindungi · Tidak dapat disunting"
+
+msgid "Protective MBR signature differs"
+msgstr "Tanda tangan MBR perlindungan berbeda"
+
+msgid "Queue"
+msgstr "Baris berbaris"
+
+msgid "RAM copy required"
+msgstr "Sebuah salinan di RAM diperlukan"
+
+msgid "RAM only"
+msgstr "Hanya RAM"
+
+msgid "RPM database"
+msgstr "Basis data RPM"
+
+msgid "RPM integrity"
+msgstr "Integritas RPM"
+
+msgid "Raw disk access"
+msgstr "Akses disk mentah"
+
+msgid "Raw partition"
+msgstr "Partisi Raw"
+
+msgid "Read"
+msgstr "Merah"
+
+msgid "Read USB drive"
+msgstr "Baca drive USB"
+
 msgid "Read only"
 msgstr "Hanya Baca"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Hanya baca · Berkas yang ada tetap tidak berubah."
+
+msgid "Read only · GPT"
+msgstr "Hanya baca · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Baca seluruh partisi dan simpan gambar yang terenkripsi pada USB. Kedua slot boot tetap tidak berubah."
+
+msgid "Read-only MTP"
+msgstr "MTP hanya baca"
+
+msgid "Read-only inspection"
+msgstr "Pemeriksaan hanya baca"
+
+msgid "Read-only location or access denied."
+msgstr "Lokasi hanya baca atau akses ditolak."
+
+msgid "Read-only snapshot"
+msgstr "Snapshot hanya baca"
+
+msgid "Read-only snapshot created"
+msgstr "Snapshot hanya-baca dibuat"
+
+msgid "Readback mismatch"
+msgstr "Verifikasi setelah menulis gagal"
+
+msgid "Reading USB…"
+msgstr "Membaca USB…"
+
+msgid "Reboot system"
+msgstr "Boot ulang sistem"
+
+msgid "Receive ZIP"
+msgstr "Terima ZIP"
+
+msgid "Reclaimable"
+msgstr "Memori yang dapat dipulihkan"
+
+msgid "Recovery"
+msgstr "Pemulihan"
+
+msgid "Recovery key saved."
+msgstr "Kunci pemulihan disimpan."
+
+msgid "Recovery login only"
+msgstr "Hanya login pemulihan"
+
+msgid "Recovery slots"
+msgstr "Slot pemulihan"
+
+msgid "Recovery wizard"
+msgstr "Wizard pemulihan"
+
+msgid "Redact logs"
+msgstr "Edit log"
 
 msgid "Refresh"
 msgstr "Segarkan"
 
+msgid "Refresh current sizes."
+msgstr "Memperbarui ukuran saat ini."
+
+msgid "Regular archive required"
+msgstr "Arsip biasa diperlukan"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Pasang kembali Fedora dan mempertahankan akun dan /home?"
+
 msgid "Reject"
 msgstr "Apkir"
 
+msgid "Rejected · "
+msgstr "Ditolak · "
+
+msgid "Release"
+msgstr "Lepaskan"
+
+msgid "Release to unlock"
+msgstr "Lepaskan untuk membuka"
+
 msgid "Remove"
 msgstr "Hapus"
+
+msgid "Removes extra Linux partitions."
+msgstr "Menghapus partisi Linux tambahan."
 
 msgid "Rename"
 msgstr "Ubah Nama"
@@ -401,29 +2426,248 @@ msgstr "Ubah Nama"
 msgid "Repair"
 msgstr "Perbaikan"
 
+msgid "Repair core packages"
+msgstr "Memperbaiki paket inti"
+
 msgid "Repair system"
 msgstr "Perbaiki Sistem"
+
+msgid "Repair with DNF"
+msgstr "Perbaiki dengan DNF"
+
+msgid "Repair…"
+msgstr "Perbaiki…"
+
+msgid "Report"
+msgstr "Laporan"
+
+msgid "Requires a known host and key."
+msgstr "Memerlukan host dan kunci yang diketahui."
+
+msgid "Requires signed installation media."
+msgstr "Memerlukan media instalasi yang ditandatangani."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Memerlukan cadangan GPT asli dari perangkat ini."
+
+msgid "Rescue image size"
+msgstr "Ukuran gambar penyelamatan"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Reservasi setidaknya 40 GiB untuk Fedora."
 
 msgid "Reset"
 msgstr "Set ulang"
 
+msgid "Reset Fedora"
+msgstr "Set ulang Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Reset IP dan DNS ke otomatis?"
+
+msgid "Reset Linux"
+msgstr "Set ulang Linux"
+
+msgid "Reset complete"
+msgstr "Reset selesai"
+
 msgid "Restart"
 msgstr "Nyalakan Ulang"
+
+msgid "Restart confirmation"
+msgstr "Mulai ulang konfirmasi"
+
+msgid "Restart now?"
+msgstr "Mulai lagi sekarang?"
 
 msgid "Restore"
 msgstr "Kembalikan"
 
+msgid "Restore a file from this archive"
+msgstr "Memulihkan berkas dari arsip ini"
+
+msgid "Restore local kernel"
+msgstr "Pulihkan kernel lokal"
+
+msgid "Restore one file"
+msgstr "Pulihkan satu berkas"
+
+msgid "Restore stock"
+msgstr "Pulihkan stok"
+
+msgid "Restore stock layout"
+msgstr "Pulihkan tata letak stok"
+
+msgid "Restore the original swappiness."
+msgstr "Memulihkan kebahagiaan asli."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Pulihkan vmlinuz dari linux.img yang sesuai yang diverifikasi RPM. Pertahankan aslinya. Slot boot tetap tidak berubah."
+
+msgid "Restore your primary group"
+msgstr "Pulihkan grup utama Anda"
+
+msgid "Restores the Android data partition."
+msgstr "Memulihkan partisi data Android."
+
 msgid "Resume"
 msgstr "Lanjutkan"
+
+msgid "Resume chain"
+msgstr "Lanjutkan rantai"
 
 msgid "Retry"
 msgstr "Coba lagi"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Kembali ke rumah, sambungkan drive ext4 atau exFAT dan buka melalui Backup."
+
+msgid "Review"
+msgstr "Tinjauan"
+
+msgid "Review and extract to a folder"
+msgstr "Tinjau dan ekstrak ke folder"
+
+msgid "Review errors and export a report"
+msgstr "Tinjau kesalahan dan ekspor laporan"
+
+msgid "Review required"
+msgstr "Peninjauan diperlukan"
+
+msgid "Review…"
+msgstr "Tinjauan…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Risiko kehilangan data."
+
+msgid "Role and state"
+msgstr "Peran dan status"
+
+msgid "Role, speed and power"
+msgstr "Peran, kecepatan dan kekuatan"
+
+msgid "Root digest mismatch"
+msgstr "Checksum sistem berkas root tidak cocok"
+
+msgid "Root only"
+msgstr "Hanya root"
+
+msgid "Root unverified"
+msgstr "Root tidak diverifikasi"
+
 msgid "Rotation"
 msgstr "Perotasian"
 
+msgid "Running kernel"
+msgstr "Mengjalankan kernel"
+
+msgid "Rust shell"
+msgstr "Shell Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust atau Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Label SELinux"
+
+msgid "SHA finish"
+msgstr "Tidak dapat menyelesaikan SHA"
+
+msgid "SHA init"
+msgstr "Tak dapat memulai SHA"
+
+msgid "SHA update"
+msgstr "Tak dapat memperbarui SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 telah diperiksa. Tidak ada pemasangan."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Kecocokan SHA-256 · Tidak Tertanda"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 tidak cocok"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 diverifikasi"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 diverifikasi · Periksa tanda tangan"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 diverifikasi. Tidak ada tulisan partisi."
+
+msgid "SSH destination"
+msgstr "Tujuan SSH"
+
+msgid "SSH key only"
+msgstr "Hanya kunci SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH melalui Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH dengan sandi"
+
+msgid "Safety checks"
+msgstr "Pemeriksaan keamanan"
+
+msgid "Safety timer expire"
+msgstr "Timer keamanan habis"
+
+msgid "Sample text"
+msgstr "Teks contoh"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Hanya teks contoh. Jangan masukkan sandi."
+
+msgid "Saturday"
+msgstr "Sabtu"
+
 msgid "Save"
 msgstr "Simpan"
+
+msgid "Save GPT"
+msgstr "Simpan GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Simpan GPT ke RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Simpan GPT ke USB dan periksa"
+
+msgid "Save network   ·   Off"
+msgstr "Simpan jaringan ·  Off"
+
+msgid "Save network   ·   On"
+msgstr "Simpan jaringan ·   Diaktifkan"
+
+msgid "Save permissions"
+msgstr "Simpan izin"
+
+msgid "Save · Off"
+msgstr "Simpan · Tutup"
+
+msgid "Save · On"
+msgstr "Simpan · Pada"
+
+msgid "Saved networks"
+msgstr "Jaringan yang disimpan"
+
+msgid "Saved password"
+msgstr "Kata sandi tersimpan"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Simpan · Sambungkan kembali untuk menerapkan"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Menyimpan salinan cadangan GPT pada USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skala, kecerahan, tema dan rotasi"
+
+msgid "Scan"
+msgstr "Imbas"
 
 msgid "Scanning"
 msgstr "Memindai"
@@ -431,29 +2675,188 @@ msgstr "Memindai"
 msgid "Scanning…"
 msgstr "Memindai…"
 
+msgid "Screen off"
+msgstr "Layar mati"
+
 msgid "Screenshot"
 msgstr "Jepretan Layar"
 
 msgid "Search"
 msgstr "Cari"
 
+msgid "Search folder"
+msgstr "Folder pencarian"
+
+msgid "Second only"
+msgstr "Hanya sebentar."
+
+msgid "Security and privacy"
+msgstr "Keamanan dan privasi"
+
 msgid "Select"
 msgstr "Pilih"
+
+msgid "Select USB data partition"
+msgstr "Pilih partisi data USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Pilih tata letak atau pemulihan stok pertama."
 
 msgid "Select all"
 msgstr "Pilih Semua"
 
+msgid "Select files"
+msgstr "Pilih berkas"
+
+msgid "Select files and verify the copy"
+msgstr "Pilih berkas dan verifikasi salinan"
+
+msgid "Select second archive"
+msgstr "Pilih arsip kedua"
+
+msgid "Select the other slot to verify it."
+msgstr "Pilih slot lain untuk memverifikasinya."
+
+msgid "Select to preview"
+msgstr "Pilih untuk pratinjau"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Berkas yang dipilih akan disalin ke USB dan diverifikasi."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Kirim gambar yang ditandatangani atau masukkan drive USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Kirim tanda tangan dalam mode ADB."
+
+msgid "September"
+msgstr "September"
+
+msgid "Serial shell"
+msgstr "Shell serial"
+
+msgid "Serial shell active"
+msgstr "Serial shell aktif"
+
+msgid "Server active"
+msgstr "Server aktif"
+
+msgid "Services"
+msgstr "Layanan"
+
 msgid "Session"
 msgstr "Sesi"
+
+msgid "Session closed. Sign in again."
+msgstr "Sesi ditutup. Log masuk lagi."
+
+msgid "Session key installed."
+msgstr "Kunci sesi terpasang."
+
+msgid "Session only"
+msgstr "Hanya sesi"
+
+msgid "Set SSH password"
+msgstr "Tetapkan sandi SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Tetapkan sandi untuk pemulihan. Berkas dan kunci hilang ketika jaringan berhenti."
+
+msgid "Set an SSH password"
+msgstr "Tetapkan kata sandi SSH"
+
+msgid "Set password and start SSH"
+msgstr "Tetapkan sandi dan mulai SSH"
+
+msgid "Set size"
+msgstr "Tetapkan ukuran"
+
+msgid "Set start"
+msgstr "Tetapkan awal"
 
 msgid "Settings"
 msgstr "Pengaturan"
 
+msgid "Settings · Could not save"
+msgstr "Pengaturan · Tidak dapat menyimpan"
+
+msgid "Setup"
+msgstr "Konfigurasi"
+
+msgid "Setup preparation"
+msgstr "Persiapkan konfigurasi"
+
+msgid "Share Linux volume"
+msgstr "Bagikan volume Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Berbagi /home melalui MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell dan berkas"
+
+msgid "Short image"
+msgstr "Gambar terlalu pendek"
+
 msgid "Show"
 msgstr "Tampilkan"
 
+msgid "Show partitions"
+msgstr "Tampilkan partisi"
+
+msgid "Shrinking disabled"
+msgstr "Pengurangan dimatikan"
+
+msgid "Sign in as an administrator"
+msgstr "Log masuk sebagai administrator"
+
+msgid "Sign in to the terminal"
+msgstr "Log masuk ke terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Daftar masuk dengan akun Anda Fedora kata sandi atau kirim Ed25519 kunci publik dengan ssh-key over serial."
+
+msgid "Signature check"
+msgstr "Periksa tanda tangan"
+
+msgid "Signature present"
+msgstr "Tanda tangan hadir"
+
+msgid "Signed receipts"
+msgstr "Penerimaan yang ditandatangani"
+
+msgid "Since install "
+msgstr "Sejak diinstal "
+
 msgid "Size"
 msgstr "Ukuran"
+
+msgid "Size "
+msgstr "Ukuran "
+
+msgid "Size ↓"
+msgstr "Ukuran ↓"
+
+msgid "Slot"
+msgstr "Slot Boot"
+
+msgid "Slot "
+msgstr "Slot Boot "
+
+msgid "Slot change currently locked."
+msgstr "Perubahan slot saat ini terkunci."
+
+msgid "Slot unavailable"
+msgstr "Slot tidak tersedia"
+
+msgid "Snapshot"
+msgstr "Snapshot"
+
+msgid "Snapshots"
+msgstr "Snapshot"
 
 msgid "Sorting"
 msgstr "Pengurutan"
@@ -461,44 +2864,407 @@ msgstr "Pengurutan"
 msgid "Source"
 msgstr "Sumber"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Sumber atau drive USB yang terpasang hilang."
+
+msgid "Space"
+msgstr "Ruang"
+
+msgid "Space allocation"
+msgstr "Alokasikan ruang"
+
+msgid "Space released   ·   "
+msgstr "Ruang dibebaskan   ·   "
+
+msgid "Space · "
+msgstr "Ruang · "
+
+msgid "Speed / maximum"
+msgstr "Kecepatan / maksimum"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Versi stabil · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Dipersiapkan"
+
+msgid "Standalone Recovery"
+msgstr "Pemulihan Standalone"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Pemulihan Standalone · PID 1"
+
 msgid "Start"
 msgstr "Mulai"
+
+msgid "Start "
+msgstr "Mulai "
+
+msgid "Start ZRAM"
+msgstr "Mulai ZRAM"
+
+msgid "Start backup"
+msgstr "Mulai backup"
+
+msgid "Start repair"
+msgstr "Mulai perbaikan"
 
 msgid "Starting"
 msgstr "Memulai"
 
+msgid "Starting ADB…"
+msgstr "Memulai ADB…"
+
+msgid "Starting network services…"
+msgstr "Memulai layanan jaringan…"
+
 msgid "Status"
 msgstr "Status"
+
+msgid "Stock images required"
+msgstr "Gambar stok diperlukan"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stok userdata size conflict. Atur pemisahan."
 
 msgid "Stop"
 msgstr "Hentikan"
 
+msgid "Stop SSH"
+msgstr "Hentikan SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Hentikan ZRAM kosong"
+
+msgid "Stop network"
+msgstr "Hentikan jaringan"
+
+msgid "Stop networking and serial first."
+msgstr "Berhenti jaringan dan serial pertama."
+
+msgid "Stop networking before starting ADB."
+msgstr "Hentikan jaringan sebelum memulai ADB."
+
+msgid "Stop networking first."
+msgstr "Berhenti networking dulu."
+
+msgid "Stop serial first."
+msgstr "Hentikan serial pertama."
+
+msgid "Stop sharing"
+msgstr "Berhenti berbagi"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Berhenti berbagi setelah transfer. Verifikasi di Fedora / Xiaomi ZIP. Transfer hanya menulis ke RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Hentikan sesi jaringan di halaman Wi-Fi terlebih dahulu."
+
 msgid "Stopping"
 msgstr "Berhenti"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Berhenti pada kesalahan. Salin yang selesai dipelihara."
+
+msgid "Storage"
+msgstr "Ruang penyimpanan"
+
+msgid "Storage check"
+msgstr "Periksa penyimpanan"
+
+msgid "Storage or system change"
+msgstr "Perubahan penyimpanan atau sistem"
+
+msgid "Storage usage"
+msgstr "Penggunaan penyimpanan"
+
+msgid "Storage —"
+msgstr "Penyimpanan —"
+
+msgid "Stylus"
+msgstr "Pen"
 
 msgid "Summary"
 msgstr "Ringkasan"
 
+msgid "Summary exported"
+msgstr "Ringkasan diekspor"
+
+msgid "Sunday"
+msgstr "Minggu"
+
+msgid "Super digest mismatch"
+msgstr "Checksum yang salah untuk super"
+
+msgid "Supported"
+msgstr "Didukung"
+
 msgid "Suspended"
 msgstr "Disuspensi"
+
+msgid "Swap"
+msgstr "Memori swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap sedang digunakan · dibersihkan pada restart"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Setidaknya 1 GiB"
+
+msgid "Swappiness"
+msgstr "Kecenderungan swap"
+
+msgid "Swipe up to unlock"
+msgstr "Seret ke atas untuk membuka kunci"
+
+msgid "Sync failed"
+msgstr "Sinkronisasi gagal"
 
 msgid "System and disk"
 msgstr "Sistem dan disk"
 
+msgid "System archives"
+msgstr "Arsip sistem"
+
+msgid "System files can be changed or deleted."
+msgstr "Berkas sistem dapat diubah atau dihapus."
+
 msgid "System health"
 msgstr "Kondisi sistem"
+
+msgid "System repair"
+msgstr "Perbaikan sistem"
+
+msgid "System slot"
+msgstr "Slot sistem"
+
+msgid "System slots"
+msgstr "Slot boot sistem"
+
+msgid "System summary"
+msgstr "Ringkasan sistem"
+
+msgid "System terminal"
+msgstr "Terminal Sistem"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tap untuk SFTP dan lanjutkan"
+
+msgid "Tap to change a filter"
+msgstr "Tap untuk mengubah filter"
+
+msgid "Target"
+msgstr "Tujuan"
+
+msgid "Target folder already exists."
+msgstr "Folder target sudah ada."
 
 msgid "Task"
 msgstr "Tugas"
 
+msgid "Task session"
+msgstr "Sesi tugas"
+
 msgid "Temperature"
 msgstr "Suhu"
+
+msgid "Temporary RAM session"
+msgstr "Sesi RAM sementara"
+
+msgid "Temporary files · RAM"
+msgstr "Berkas sementara · RAM"
 
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Batas terminal"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Image boot dan path rollback tidak dapat diverifikasi. Pertahankan slot aktif."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Tujuan berbeda dengan sumber. Simpan asli dan coba drive lain."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT asli tidak dapat mengembalikan berkas."
+
+msgid "Thermals"
+msgstr "Thermal"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Peran-peran ini tidak dapat ditambahkan ke Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Sandaran ini mengecualikan berkas home."
+
+msgid "This control requires an active desktop session."
+msgstr "Kontrol ini memerlukan sesi desktop aktif."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Operasi ini memerlukan administrator Fedora yang terpasang."
+
+msgid "Thursday"
+msgstr "Kamis"
+
+msgid "Timeout"
+msgstr "Waktu habis"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total DNF cache "
+msgstr "Total cache DNF "
+
+msgid "Touch to apply"
+msgstr "Sentuh untuk menerapkan"
+
+msgid "Trailing image bytes"
+msgstr "Bait tambahan setelah gambar"
+
+msgid "Transfer cancelled."
+msgstr "Transfer dibatalkan."
+
+msgid "Transfer complete"
+msgstr "Transfer selesai"
+
+msgid "Transfer error"
+msgstr "Galat transfer"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Hanya transfer · Pemasangan memerlukan tanda tangan"
+
+msgid "Transfer state unavailable."
+msgstr "Status transfer tidak tersedia."
+
+msgid "Truncated ZIP member"
+msgstr "Berkas tidak lengkap dalam ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Komputer Terpercaya · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Komputer Terpercaya"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Turbo charge"
+msgstr "Pengisian turbo"
+
+msgid "Turbo charging"
+msgstr "Turbo mengisi daya"
+
+msgid "Two Fedora copies"
+msgstr "Dua salinan Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Ketik WRITE untuk mengkonfirmasi"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Masukkan untuk mengkonfirmasi · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS dan kepemilikan"
+
+msgid "UFS driver"
+msgstr "Kesalahan driver UFS"
+
+msgid "UFS free"
+msgstr "UFS bebas"
+
+msgid "UFS partitions"
+msgstr "Partisi UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blok cadangan"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Setiap pilihan memiliki rantai cadangannya sendiri"
+
+msgid "USB + network"
+msgstr "USB + jaringan"
+
+msgid "USB Connection"
+msgstr "Sambungan USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Disk USB   /   Seluruh partisi Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB dan arsip yang diunduh"
+
 msgid "USB and snapshots"
 msgstr "USB dan snapshot"
+
+msgid "USB backup"
+msgstr "Backup USB"
+
+msgid "USB backups"
+msgstr "Backup USB"
+
+msgid "USB chain verified"
+msgstr "Rantai USB diverifikasi"
+
+msgid "USB change · Data loss risk"
+msgstr "Perubahan USB · Risiko kehilangan data"
+
+msgid "USB configured"
+msgstr "USB dikonfigurasi"
+
+msgid "USB connection"
+msgstr "Sambungan USB"
+
+msgid "USB devices"
+msgstr "Perangkat USB"
+
+msgid "USB drive"
+msgstr "Drive USB"
+
+msgid "USB error"
+msgstr "Kesalahan USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Folder USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB bebas"
+
+msgid "USB image detected"
+msgstr "USB image dideteksi"
+
+msgid "USB input is detected automatically."
+msgstr "Input USB dideteksi secara otomatis."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB atau ADB · Original ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Partisi USB ditulis dan diverifikasi"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Kebijakan USB memblokir MTP sebelum login."
+
+msgid "USB policy blocks data before login."
+msgstr "Kebijakan USB memblokir data sebelum login."
+
+msgid "USB recovery media"
+msgstr "Media pemulihan USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Direktori root USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Konfigurasi USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB sharing menunggu verifikasi perangkat."
+
+msgid "USB tools"
+msgstr "Alat USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB tidak tersedia. Berbagi dimatikan."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi, dan SSH"
@@ -509,20 +3275,149 @@ msgstr "tidak teralokasi"
 msgid "Unavailable"
 msgstr "Tidak tersedia"
 
+msgid "Undo"
+msgstr "Batalkan perubahan"
+
+msgid "Undo only the last unused creation"
+msgstr "Batalkan hanya penciptaan terakhir yang tidak digunakan"
+
+msgid "Undo…"
+msgstr "Batalkan perubahan…"
+
+msgid "Unexpected UFS extent"
+msgstr "Rentang UFS tak terduga"
+
+msgid "Unexpected shutdown"
+msgstr "Penutupan tak terduga"
+
 msgid "Unknown"
 msgstr "Tak diketahui"
 
 msgid "Unlock"
 msgstr "Lepas-kunci"
 
+msgid "Unlock encrypted storage"
+msgstr "Buka penyimpanan terenkripsi"
+
+msgid "Unlock rotation"
+msgstr "Buka putaran"
+
+msgid "Unlock storage"
+msgstr "Buka penyimpanan"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Buka diska terenkripsi pertama."
+
 msgid "Unmount"
 msgstr "Lepaskan"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Unmount Fedora dan jalankan cek e2fsck hanya baca."
+
+msgid "Unsafe device or power state"
+msgstr "Status divais atau daya yang tidak aman"
+
+msgid "Unspecified failure"
+msgstr "Kegagalan tak ditentukan"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP firmware Uke yang tidak didukung atau rusak"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP yang tidak didukung atau rusak"
+
+msgid "Unsupported payload"
+msgstr "Payload tidak didukung"
+
+msgid "Unsupported sparse chunk"
+msgstr "Blok gambar tipis tidak didukung"
+
+msgid "Until reboot"
+msgstr "Sampai restart"
+
+msgid "Unverified partition geometry"
+msgstr "Geometri partisi tidak diverifikasi"
 
 msgid "Update"
 msgstr "Perbarui"
 
+msgid "Update Fedora"
+msgstr "Perbarui Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Perbarui atau perbaiki dengan DNF"
+
 msgid "Updating"
 msgstr "Memperbarui"
+
+msgid "Uptime"
+msgstr "Waktu sejak permulaan"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Gunakan kunci SSH terdaftar selama 15 menit. Mengunci atau menghentikan jaringan akan mengakhiri akses."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Hanya gunakan media USB sekali pakai. Sistem berkas tidak berubah."
+
+msgid "Use key only"
+msgstr "Hanya gunakan kunci"
+
+msgid "Use the built-in touchscreen."
+msgstr "Gunakan layar sentuh yang tertanam."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Gunakan layar sentuh dan masukkan kata sandi Anda."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Hanya gunakan Wi-Fi yang dipercaya. Pengguna Fedora yang dipilih dapat masuk dengan sandi atau kunci terdaftar selama lima menit. Verifikasi sidik jari host pada PC."
+
+msgid "User session"
+msgstr "Sesi pengguna"
+
+msgid "Verified"
+msgstr "Diverifikasi"
+
+msgid "Verify"
+msgstr "Verifikasi"
+
+msgid "Verify ZIP"
+msgstr "Verifikasi ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Verifikasi dan perpanjang rantai pada tujuan yang sama"
+
+msgid "Verify and stage"
+msgstr "Verifikasi dan stage"
+
+msgid "Verify chain"
+msgstr "Verifikasi rantai"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Verifikasi empat image Fedora untuk pemasangan. Verifikasi firmware Xiaomi tidak pernah menulis partisi."
+
+msgid "Verify host key · reget / reput"
+msgstr "Verifikasi kunci host · reget / reput"
+
+msgid "Verify image"
+msgstr "Verifikasi gambar"
+
+msgid "Verify installer…"
+msgstr "Verifikasi pemasangan…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Verifikasi berkas vmlinuz lokal"
+
+msgid "Verify this host key on your PC."
+msgstr "Verifikasi kunci host ini pada PC Anda."
+
+msgid "Verifying"
+msgstr "Verifikasi"
+
+msgid "Verifying SHA-256…"
+msgstr "Verifikasi SHA-256…"
+
+msgid "View contents"
+msgstr "Lihat isinya"
 
 msgid "View log"
 msgstr "Tampilan Log"
@@ -530,8 +3425,131 @@ msgstr "Tampilan Log"
 msgid "View logs"
 msgstr "Tampilan Log"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "PERINGATAN — DISK TERBUKTI"
+
+msgid "WPA2 password"
+msgstr "Kata sandi WPA2"
+
+msgid "Waiting for PC"
+msgstr "Menunggu PC"
+
+msgid "Waiting for a computer"
+msgstr "Menunggu komputer"
+
+msgid "Waiting for host"
+msgstr "Menunggu host"
+
+msgid "Waiting for the computer"
+msgstr "Menunggu komputer"
+
+msgid "Warm"
+msgstr "Panas"
+
 msgid "Warning"
 msgstr "Peringatan"
+
+msgid "Watchdog"
+msgstr "Watchdog"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog timer habis"
+
+msgid "Wear warning"
+msgstr "Peringatan pemakaian"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Perangkat Wi-Fi tidak tersedia."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Perangkat Wi-Fi tidak dikelola."
+
+msgid "Wi-Fi interface missing."
+msgstr "Interface Wi-Fi hilang."
+
+msgid "Wi-Fi password"
+msgstr "Kata sandi Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Tanpa Fedora, Wi-Fi dan SSH berjalan di RAM."
+
+msgid "Working"
+msgstr "Bekerja"
+
+msgid "Working…"
+msgstr "Bekerja…"
+
+msgid "Writable clone"
+msgstr "Klon yang dapat ditulis"
+
+msgid "Writable clone created"
+msgstr "Klon yang dapat ditulis dibuat"
+
+msgid "Write"
+msgstr "Tulis"
+
+msgid "Write and verify"
+msgstr "Tulis dan verifikasi"
+
+msgid "Write failed"
+msgstr "Tulis gagal"
+
+msgid "Write image"
+msgstr "Tulis image"
+
+msgid "Write not verified. Check disk. "
+msgstr "Tulis tidak diverifikasi. Periksa disk. "
+
+msgid "Write to partition…"
+msgstr "Tulis ke partisi…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Tulis tidak diverifikasi. Pertahankan salinan cadangan USB Anda."
+
+msgid "Writeback"
+msgstr "Tulis ke disk"
+
+msgid "Write…"
+msgstr "Tulis…"
+
+msgid "Writing image"
+msgstr "Menulis image"
+
+msgid "Wrong UFS LUN"
+msgstr "Unit logis UFS salah"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Anda bisa kehilangan data atau mencegah Linux dari booting."
+
+msgid "Your Fedora password is required."
+msgstr "Kata sandi Fedora Anda diperlukan."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Folder rumah Anda dibagikan melalui MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Folder rumah Anda · Perintah hanya baca"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP dan .sha256 tidak cocok. Dapatkan salinan baru."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM membutuhkan setidaknya 1.5 GiB yang tersedia."
+
+msgid "ext4 error"
+msgstr "kesalahan ext4"
+
+msgid "raw"
+msgstr "mentah"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "recovery · RAM saja · 5 menit"
+
+msgid "root · Writable"
+msgstr "root · Dapat ditulis"
 
 msgid "‹  Back"
 msgstr "‹  Mundur"

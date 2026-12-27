@@ -46,7 +46,7 @@ void sectionDraw() {
             {SlotMenu, artwork::channel, L("Açılış ve yuvalar", "Boot and slots"),
              L("Etkin yuva ", "Active slot ") + slotLabel()},
             {OpenPlanner, 6, L("Bölümleme", "Partitioning"),
-             installation.valid ? installation.label(tr) : L("Mevcut düzen ve yeni plan", "Current layout and new plan")},
+             installation.valid ? string(t(installation.label(false))) : L("Mevcut düzen ve yeni plan", "Current layout and new plan")},
             {3130, artwork::storage, L("Bölüm yöneticisi", "Partition manager"), L("GPT haritası ve USB düzenleme","GPT map and USB edits")},
             {3110, artwork::inspection,L("Performans","Performance"),"RAM · CPU · ZRAM · I/O"},
             {ResetMenu, artwork::cleanSystem, L("Fedora’yı sıfırla", "Reset Fedora"),

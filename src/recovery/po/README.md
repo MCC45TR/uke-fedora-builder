@@ -10,18 +10,23 @@ with these sources, run these commands from the recovery source directory.
 printf '%s\n' po/*.po | sed 's|^po/||;s/\.po$//' | LC_ALL=C sort
 ```
 
-Every catalog supplies a native language name, the eight Home tile titles
-and descriptions, and ten common navigation and sign-in labels. Coverage
-varies for other screens. Missing messages use English. The Turkish UI
-retains its original in-source text. The interface follows Fedora LANG at startup when available.
-The language button on Home changes the session language. Settings offers
-the same picker and saves the choice under the normal authorization rules.
+Each of the 99 catalogs contains all 1,184 Grafit messages. The same
+language applies to the lock screen and calendar, file manager, backups,
+network and USB tools, disk operations, installation, diagnostics, health,
+repair, memory, terminal controls and settings. Turkish keeps contextual
+wording where a short English label has several meanings. Technical names,
+commands, confirmation phrases, user content, raw logs and backend output
+retain their original spelling. Unknown system messages use the source text.
+
+Grafit follows Fedora LANG at startup when available. The language button
+on Home changes the session language. Settings offers the same picker and saves the choice under the normal authorization rules.
 The keyboard layout has its own setting.
 
-Grafit draws complete shaped labels for scripts outside the boot font.
+Grafit draws pre-shaped labels for scripts outside the boot font.
 Arabic, Persian, Hebrew and Uyghur use right-to-left paragraphs even when
 a label starts with an acronym. Slot letters and numeric values stay in
-left-to-right order next to the shaped phrase. General text shaping for
+left-to-right order next to the shaped phrase. The signed glyph atlas includes words and East Asian characters for line breaks.
+General text shaping for
 arbitrary filenames, terminal output and other free text is outside the
 catalog renderer.
 
@@ -29,7 +34,7 @@ catalog renderer.
 
 Keep UTF-8 PO files sorted by English msgid. The offline packer accepts
 one quoted line for each msgid and msgstr with escaped newlines, no plural
-or context sections. Omit untranslated entries. Run the following commands
+or context sections. Include every ID even when the translated spelling is identical. Run the following commands
 on a Fedora development host with the Pango, Cairo, zlib and Noto fonts
 used to render the labels.
 
@@ -56,6 +61,7 @@ KDE Frameworks translation teams' locale metadata, including plasma-workspace
 translations in Fedora's Plasma and KDE Frameworks catalogs, including
 KIO, Kirigami, KWin, Dolphin, Konsole, Ark, KDE Partition Manager, KDE
 Connect, Discover, Okular, Gwenview, Kate and other KDE utilities. Recovery's Turkish translations come from Grafit.
-Language variants share some translations. Community review of new entries
-is welcome. The shaped labels are text rendered with Pango and the installed
+Language variants share some translations. Local MADLAD-400-3B-MT inference
+assisted with draft translations. Calendar names follow Fedora locale data
+where available. New translations still need review by native speakers. The shaped labels are text rendered with Pango and the installed
 Noto fonts.

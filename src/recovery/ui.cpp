@@ -253,6 +253,9 @@ struct UI {
         return true;
     }
     string_view localeCode() const { return tr ? "tr" : locale->code; }
+    grafit::HealthLanguage healthLanguage() const {
+        return {tr, [this](string_view id) { return t(id); }};
+    }
     string_view t(string_view id) const {
         static constexpr auto turkishCatalog = i18n::find("tr");
         return (tr ? turkishCatalog : locale)->lookup(id);

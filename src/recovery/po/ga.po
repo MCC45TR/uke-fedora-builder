@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ga\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Cúltaca iomlán"
+
+msgid "   Incremental"
+msgstr "   Cúltaca incriminteach"
+
+msgid "   Path too long"
+msgstr "   Conair rófhada"
+
 msgid "   ·   Connected"
 msgstr "   ·   Ceangailte"
+
+msgid "   ·   First "
+msgstr "   ·   An Chéad Mhír "
+
+msgid "   ·   Saved"
+msgstr "   ·   Sábháilte"
+
+msgid " GB free"
+msgstr " GB Saor"
+
+msgid " day"
+msgstr " lá"
+
+msgid " days"
+msgstr " laethanta"
+
+msgid " entries   ·   "
+msgstr " iontrálacha   ·   "
+
+msgid " free"
+msgstr " saor"
+
+msgid " items"
+msgstr " míreanna"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " líonraí  ·   Roghnaigh pointe rochtana"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " roghnaithe"
+
+msgid " · Active"
+msgstr " · Gníomhach"
+
+msgid " · External disk"
+msgstr " · Diosca Seachtrach"
+
+msgid " · Fast"
+msgstr " · Muirearú tapa"
+
+msgid " · High"
+msgstr " · Ard"
+
+msgid " · Lowest battery"
+msgstr " · An ceallra is ísle"
+
+msgid " · No battery data"
+msgstr " · Gan sonraí ceallraí"
+
+msgid " · Standard"
+msgstr " · Réamhshocrú"
+
+msgid " · Trickle"
+msgstr " · Muirearú mall ceallraí"
 
 msgid "+ Folder"
 msgstr "+ Fillteán"
@@ -11,17 +80,98 @@ msgstr "+ Fillteán"
 msgid "+ New folder"
 msgstr "+ Fillteán Nua"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Bain pacáistí RPM íosluchtaithe amháin. Fanfaidh feidhmchláir agus comhaid phearsanta suiteáilte slán."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · 512 MB ar a laghad"
+
+msgid "1 GiB minimum reserve"
+msgstr "Cúltaca íosta 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ailíniú · super fanann le Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 checks · Athbhreithniú a dhéanamh ar an tuarascáil ar dtús"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Coinníonn Back an bhlaosc ag rith"
+
+msgid "32 days"
+msgstr "32 lá"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_Bar Btrfs root Tá tacaíocht fo- imleabhar agus snapshot ag teastáil."
+
+msgid "A modified super requires matching stock images."
+msgstr "Éilíonn super modhnaithe íomhánna stoc meaitseála."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Aimsíodh logchomhad eithne roimhe seo. Easpórtáil pstore sula n- atosófar."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Cruthaítear fo- imleabhar ar leith. Ní athraítear an córas reatha ná an rogha tosaithe."
+
+msgid "A single eligible USB drive is required."
+msgstr "Tá tiomáint USB incháilithe amháin ag teastáil."
+
+msgid "A trusted system keyring is required."
+msgstr "Tá fáinne eochracha córais iontaofa de dhíth."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Ceadaíonn ADB aistriú comhad baile agus diagnóisic. Fíoraigh eochair ríomhaire nua ar leithligh. Má dhícheanglaítear é, cuirfear deireadh leis an seisiún."
+
+msgid "ADB keys"
+msgstr "Eochracha ADB"
+
 msgid "About"
 msgstr "Maidir"
+
+msgid "Accent"
+msgstr "Accent"
 
 msgid "Actions"
 msgstr "Gníomhartha"
 
+msgid "Active slot "
+msgstr "Sliotán gníomhach "
+
+msgid "Active slot  "
+msgstr "Sliotán gníomhach  "
+
+msgid "Active · Manage"
+msgstr "Gníomhach · Bainistigh"
+
 msgid "Add"
 msgstr "Cuir Leis"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Cuir d' eochair leis ar dtús. Dúnfar gach ceangal SSH agus stopfar logáil isteach le focal faire. Fanfaidh SSH as feidhm mura bhfuil eochair ar fáil."
+
+msgid "Adjust capacity"
+msgstr "Cumas a choigeartú"
+
+msgid "Administrator authentication"
+msgstr "Fíordheimhniú an Riarthóra"
+
+msgid "Administrator session"
+msgstr "Seisiún an Riarthóra"
+
 msgid "Advanced"
 msgstr "Casta"
+
+msgid "Advanced profile required"
+msgstr "Ardphróifíl de dhíth"
+
+msgid "Advanced roles"
+msgstr "Ardróil"
+
+msgid "After · Android + Fedora"
+msgstr "Tar éis · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Ailíniú"
@@ -29,23 +179,203 @@ msgstr "Ailíniú"
 msgid "All"
 msgstr "Gach"
 
+msgid "All partitions"
+msgstr "Gach Deighiltí"
+
+msgid "Allocate space to both systems."
+msgstr "Spás a leithdháileadh ar an dá chóras."
+
+msgid "Allow ADB access?"
+msgstr "Ceadaigh rochtain ADB?"
+
+msgid "Allow once"
+msgstr "Ceadaigh uair amháin"
+
+msgid "Allow serial shell?"
+msgstr "Ceadaigh blaosc srathach?"
+
+msgid "Allow this computer?"
+msgstr "Ceadaigh an ríomhaire seo?"
+
+msgid "Always allow"
+msgstr "Ceadaigh i gCónaí"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Níl braiteoir solais chomhthimpeallach ar fáil."
+
+msgid "An administrator password is required."
+msgstr "Focal faire riarthóra de dhíth."
+
+msgid "Analyze"
+msgstr "Anailís"
+
+msgid "Android and OTA"
+msgstr "Android agus OTA"
+
+msgid "Android layout"
+msgstr "Leagan amach Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 64 GiB ar a laghad"
+
+msgid "Anonymous"
+msgstr "Gan ainm"
+
+msgid "Any"
+msgstr "Aon cheann"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Is féidir le duine ar bith a bhfuil rochtain aige ar an tiomántán an comhad nua seo a léamh. Ní scríobhfar aon deighilt."
+
+msgid "Applied until reboot"
+msgstr "Cuir i bhfeidhm go dtí atosú"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Cuir ceartúcháin uathoibríocha e2fsck i bhfeidhm. Déan cúltaca ar dtús. Lean ar aghaidh?"
+
+msgid "Approval pending"
+msgstr "Faomhadh ar feitheamh"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Ceadaigh ríomhaire nua ar an scáileán ADB."
+
+msgid "April"
+msgstr "Aibreán"
+
+msgid "Archive"
+msgstr "Cartlann"
+
+msgid "Archive already exists."
+msgstr "Tá cartlann ann cheana."
+
+msgid "Archive and vault"
+msgstr "Cartlann agus stór"
+
+msgid "Archive operation"
+msgstr "Oibríocht cartlainne"
+
+msgid "Archive operation failed. Retry."
+msgstr "Theip ar oibríocht chartlainne. Bain triail eile as."
+
+msgid "Archives"
+msgstr "Cartlanna"
+
+msgid "Assume full ZIP"
+msgstr "Glac leis an ZIP iomlán"
+
+msgid "At least 12 characters"
+msgstr "12 charachtar ar a laghad"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "12 charachtar ar a laghad · Wi-Fi iontaofa amháin"
+
+msgid "At least 40 GiB"
+msgstr "40 GiB ar a laghad"
+
+msgid "At least 50 GiB · Space only"
+msgstr "50 GiB ar a laghad · Spás amháin"
+
+msgid "At least 64 GiB"
+msgstr "64 GiB ar a laghad"
+
+msgid "August"
+msgstr "Lúnasa"
+
+msgid "Authenticate at startup"
+msgstr "Fíordheimhnigh ag am tosaithe"
+
+msgid "Authenticate for repair"
+msgstr "Fíordheimhnigh le haghaidh deisiúcháin"
+
+msgid "Authentication"
+msgstr "Fíordheimhniú"
+
+msgid "Authentication failed"
+msgstr "Theip ar fhíordheimhniú"
+
+msgid "Auto"
+msgstr "Uathoibríoch"
+
+msgid "Auto-rotate"
+msgstr "Rothlaigh go hUathoibríoch"
+
+msgid "Automatic brightness"
+msgstr "Gile uathoibríoch"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnóis uathoibríoch"
+
 msgid "Available"
 msgstr "Ar fáil"
 
 msgid "Back"
 msgstr "Ar Ais"
 
+msgid "Back to partitions"
+msgstr "Ar ais go deighiltí"
+
+msgid "Back to split"
+msgstr "Ar ais go scoilt"
+
+msgid "Back up over SSH"
+msgstr "Cúltaca trí SSH"
+
 msgid "Backup"
 msgstr "Cúltaca"
+
+msgid "Backup acknowledgment"
+msgstr "Admháil chúltaca"
+
+msgid "Backup mismatch"
+msgstr "Neamhoiriúnacht Cúltaca"
+
+msgid "Backup passphrase"
+msgstr "Frása faire cúltaca"
+
+msgid "Backup tools"
+msgstr "Uirlisí Cúltaca"
+
+msgid "Backup verified · Review install"
+msgstr "Cúltaca fíoraithe · Athbhreithniú a shuiteáil"
+
+msgid "Backups"
+msgstr "Cúltacaí"
+
+msgid "Bad"
+msgstr "Droch"
+
+msgid "Bad image digest"
+msgstr "Suim sheiceála mícheart íomhá"
+
+msgid "Bad sparse header"
+msgstr "Ceanntásc íomhá neamhbhailí"
 
 msgid "Battery"
 msgstr "Cadhnra"
 
+msgid "Battery and temperature"
+msgstr "Ceallraí agus teocht"
+
 msgid "Battery health"
 msgstr "Riocht an Chadhnra"
 
+msgid "Battery temperature"
+msgstr "Teocht na ceallraí"
+
 msgid "Battery, thermals and storage"
 msgstr "Ceallra, teocht agus stóras"
+
+msgid "Before and after"
+msgstr "Roimh agus tar éis"
+
+msgid "Before · "
+msgstr "Roimh · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB folamh amháin. Ní féidir é a chealú. Ná díphlugáil."
+
+msgid "Blocked"
+msgstr "Cosctha"
 
 msgid "Boot"
 msgstr "Tosú"
@@ -53,23 +383,284 @@ msgstr "Tosú"
 msgid "Boot and error logs"
 msgstr "Logaí tosaithe agus earráidí"
 
+msgid "Boot and slots"
+msgstr "Tosaithe agus sliotáin"
+
+msgid "Boot chain"
+msgstr "Slabhra Tosaithe"
+
+msgid "Boot events"
+msgstr "Imeachtaí Tosaithe"
+
+msgid "Boot logs"
+msgstr "Logchomhaid Tosaithe"
+
+msgid "Boot rescue"
+msgstr "Tarrtháil Tosaithe"
+
+msgid "Boot rescue?"
+msgstr "Ag freagairt boot rescue?"
+
+msgid "Boot slot A?"
+msgstr "Sliotán Tosaithe A?"
+
+msgid "Boot slot B?"
+msgstr "Sliotán Tosaithe B?"
+
+msgid "Boot slots"
+msgstr "Sliotáin Tosaithe"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Stádas tosaithe · 4 MiB de dhíth"
+
+msgid "Boot system A"
+msgstr "Córas Tosaithe A"
+
+msgid "Boot system B"
+msgstr "Córas Tosaithe B"
+
+msgid "Boot timeout"
+msgstr "Teorainn Ama Tosaithe"
+
 msgid "Brightness"
 msgstr "Gile"
+
+msgid "Brightness control unavailable."
+msgstr "Níl rialú gile ar fáil."
+
+msgid "Browse archives"
+msgstr "Brabhsáil cartlanna"
+
+msgid "Browse files"
+msgstr "Brabhsáil comhaid"
+
+msgid "Browse members"
+msgstr "Brabhsáil baill"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Roghnaigh le clónáil"
+
+msgid "Btrfs snapshots"
+msgstr "Seachfhillteáin Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Sprioc gnóthach nó dúblach"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·    Inléite amháin"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root · Inscríofa"
+
+msgid "CHROOT options"
+msgstr "Roghanna CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Riarthóir · Inscríofa"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF aisghabháil"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Córas Deisiúchán"
+
+msgid "CPU auto"
+msgstr "CPU uathoibríoch"
+
+msgid "CPU saver"
+msgstr "CPU spárálaí"
+
+msgid "Cache"
+msgstr "Taisce"
+
+msgid "Calibration required"
+msgstr "Calabrú de dhíth"
 
 msgid "Cancel"
 msgstr "Cealaigh"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Ní féidir Fedora a aimsiú nó a fheistiú."
+
+msgid "Cannot inspect files."
+msgstr "Ní féidir comhaid a iniúchadh."
+
+msgid "Cannot open file session."
+msgstr "Ní féidir seisiún comhaid a oscailt."
+
+msgid "Cannot open provisioning input"
+msgstr "Ní féidir ionchur soláthair a oscailt"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Ní féidir cartlann a léamh. Diúltaítear naisc, comhaid speisialta agus conairí neamhshábháilte. Teorainn 10,000 iontrálacha agus 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ní féidir eochracha a léamh"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ní féidir an chartlann seo a úsáid. Seiceáil síniú an fhoilsitheora."
+
 msgid "Capacity"
 msgstr "Toilleadh"
+
+msgid "Capacity unknown"
+msgstr "Cumas anaithnid"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Theip ar ghabháil. Seiceáil do logáil isteach, ceallraí agus nasc USB."
+
+msgid "Change GPT"
+msgstr "Athraigh GPT"
+
+msgid "Changed"
+msgstr "Athraithe"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Sábhálfar na hathruithe ar an diosca. Seans go gcuirfidh ordú mícheart cosc ar Fedora tosú. Clóscríobh exit chun imeacht."
+
+msgid "Charging"
+msgstr "Ceallraí á mhuirearú"
+
+msgid "Check"
+msgstr "Seiceáil"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Seiceáil fóntais agus ceadanna Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Seiceáil USB, méid ZIP agus RAM saor in aisce."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Seiceáil Wi-Fi agus d'eochair SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Seiceáil Wi-Fi, an ceann scríbe SSH, known_hosts agus id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Seiceáil agus deisigh ext4"
+
+msgid "Check available memory and session."
+msgstr "Seiceáil an chuimhne agus an seisiún atá ar fáil."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Seiceáil sláinte an chadhnra, muirear (40% ar a laghad), spás Fedora (8 GiB) agus teorainneacha cartlainne. Fág 2 GiB saor ar an sprioc."
+
+msgid "Check battery, packages and storage."
+msgstr "Seiceáil ceallraí, pacáistí agus stóráil."
+
+msgid "Check charge and free space."
+msgstr "Seiceáil muirear agus spás saor in aisce."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Theip ar sheiceáil. GPT gan athrú."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Theip ar sheiceáil. Seiceáil an méid agus an ceallraí."
+
+msgid "Check kernel"
+msgstr "Seiceáil eithne"
+
+msgid "Check password length"
+msgstr "Seiceáil fad an fhocail faire"
+
+msgid "Check space and battery."
+msgstr "Seiceáil spás agus ceallraí."
+
+msgid "Check system"
+msgstr "Seiceáil an córas"
+
+msgid "Check system health"
+msgstr "Seiceáil sláinte an chórais"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Seiceáil slabhra USB, frása faire, spás agus ainm sprice. Ní fhorscríobhtar comhaid atá ann cheana."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Seiceáil an cábla sonraí agus port USB ar an ríomhaire. Bain triail as nascadh arís."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Seiceáil an tiomántán USB ext4 agus an frása faire. Ní féidir ach deighiltí díomhaoin a léamh. Caomhnófar comhaid atá ann cheana."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Seiceáil an cúltaca iomlán agus gach nasc ar an sprioc chéanna. Tosaigh cúltach iomlán nua más gá."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Seiceáil bunachar sonraí na bpacáistí, nuashonraigh Fedora nó athshuiteáil croíphacáistí. Athnuaigh chun an logchomhad DNF is déanaí a fheiceáil."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Seiceáil an logchomhad tosaithe roimhe seo le haghaidh teorainneacha ama. Dínasc gléasanna USB agus bain triail eile as."
+
+msgid "Check your input."
+msgstr "Seiceáil do ionchur."
+
+msgid "Check, upgrade or repair"
+msgstr "Seiceáil, uasghrádú nó deisiú"
+
+msgid "Checking SSH…"
+msgstr "SSH á sheiceáil…"
+
+msgid "Checking ZIP digest…"
+msgstr "Achoimre ZIP á seiceáil…"
+
+msgid "Checking signature and contents…"
+msgstr "Síniú agus ábhar á sheiceáil…"
+
+msgid "Checking system…"
+msgstr "Córas á sheiceáil…"
+
+msgid "Choose a home file to restore"
+msgstr "Roghnaigh comhad baile le cur ar ais"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Roghnaigh ainm nua i bhfillteán atá ann cheana."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Roghnaigh deighiltí   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Scriosann suiteáil ghlan gach sonraí úsáideora. Scríobhann sé super, userdata agus dtbo gníomhach agus tosaithe. Deimhnigh do chúltacaí agus conair aisghabhála sheachtrach."
+
+msgid "Clean packages"
+msgstr "Pacáistí glana"
+
+msgid "Cleanup"
+msgstr "Glanadh"
+
+msgid "Cleanup plan"
+msgstr "Plean glanta"
+
+msgid "Clear"
+msgstr "Glan"
 
 msgid "Clear history"
 msgstr "Glan an Stair"
 
+msgid "Clear package cache"
+msgstr "Glan an taisce pacáiste"
+
+msgid "Clear sideload files"
+msgstr "Glan comhaid taobhluchtaithe"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Níl an clog ar fáil. Sioncrónaigh am i Fedora."
+
 msgid "Close"
 msgstr "Dún"
 
+msgid "Close connections first"
+msgstr "Dún ceangail ar dtús"
+
 msgid "Close terminal"
 msgstr "Dún teirminéal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Dún aistrithe agus úsáid seisiún logánta riarthóra."
+
+msgid "Close transfers first."
+msgstr "Dún aistrithe ar dtús."
+
+msgid "Cold"
+msgstr "Fuarweather condition"
 
 msgid "Columns"
 msgstr "Colúin"
@@ -77,8 +668,62 @@ msgstr "Colúin"
 msgid "Compare"
 msgstr "Déan comparáid"
 
+msgid "Compare home files in two archives"
+msgstr "Cuir comhaid bhaile i gcomparáid i dhá chartlann"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Déan comparáid idir an eochair ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Déan comparáid idir méarlorg an ríomhaire"
+
+msgid "Completed"
+msgstr "Críochnaithe"
+
+msgid "Confirm"
+msgstr "Deimhnigh"
+
+msgid "Confirm action"
+msgstr "Deimhnigh Gníomh"
+
+msgid "Confirm on device"
+msgstr "Deimhnigh ar an ngléas"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Deimhnigh ar an scáileán tadhaill tógtha."
+
+msgid "Confirm operation"
+msgstr "Deimhnigh an oibríocht"
+
+msgid "Confirmation mismatch"
+msgstr "Neamhchomhoiriúnacht Deimhnithe"
+
+msgid "Confirmed"
+msgstr "Deimhnithe"
+
 msgid "Connect"
 msgstr "Ceangail"
+
+msgid "Connect a USB data cable"
+msgstr "Ceangail cábla sonraí USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Ceangail cábla sonraí USB le haghaidh MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Ceangail cábla sonraí USB le ríomhaire."
+
+msgid "Connect from PC"
+msgstr "Ceangail ó ríomhaire"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Ceangail tiomántán USB ext4 amháin le spás saor. Ní athróidh sé seo ach an tábla deighiltí. Ní bhogfar comhaid agus ní shuiteálfar aon chóras oibriúcháin. Seans go gcaillfear sonraí."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Ceangail le Wi-Fi ar dtús."
+
+msgid "Connect with password"
+msgstr "Ceangail le focal faire"
 
 msgid "Connected"
 msgstr "Ceangailte"
@@ -89,23 +734,68 @@ msgstr "Ag ceangal"
 msgid "Connecting…"
 msgstr "Ag ceangal…"
 
+msgid "Connection details"
+msgstr "Mionsonraí an Cheangail"
+
+msgid "Connection failed"
+msgstr "Theip ar cheangal"
+
+msgid "Connection failed. Check the password."
+msgstr "Theip ar cheangal. Seiceáil an focal faire."
+
 msgid "Connections"
 msgstr "Naisc"
 
 msgid "Continue"
 msgstr "Lean ar Aghaidh"
 
+msgid "Continue to Fedora"
+msgstr "Lean ar aghaidh go Fedora"
+
+msgid "Cool"
+msgstr "Fionnuar"
+
+msgid "Copied and verified"
+msgstr "Cóipeáilte agus fíoraithe"
+
 msgid "Copy"
 msgstr "Cóipeáil"
+
+msgid "Copy and verify"
+msgstr "Cóipeáil agus fíoraigh"
+
+msgid "Copy files to USB"
+msgstr "Cóipeáil comhaid go USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Cóipeáil ar dtús nuair atá tú ag bogadh idir dioscaí."
 
 msgid "Copy here"
 msgstr "Cóipeáil Anseo"
 
+msgid "Copy queue"
+msgstr "Ciú cóipeála"
+
+msgid "Copy to"
+msgstr "Cóipeáil go"
+
 msgid "Copying"
 msgstr "Á Chóipeáil"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Níorbh fhéidir cur i bhfeidhm CPU Mód do gach braisle."
+
+msgid "Could not save. Remove a key."
+msgstr "Níorbh fhéidir sábháil. Bain eochair."
+
 msgid "Create"
 msgstr "Cruthaigh"
+
+msgid "Create ZIP"
+msgstr "Cruthaigh ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Cruthaigh seamhan nó cóip inscríofa"
 
 msgid "Create folder"
 msgstr "Cruthaigh Fillteán"
@@ -113,17 +803,116 @@ msgstr "Cruthaigh Fillteán"
 msgid "Create…"
 msgstr "Cruthaigh…"
 
+msgid "Critical"
+msgstr "Criticiúil"
+
+msgid "Current administrator session"
+msgstr "Seisiún reatha an riarthóra"
+
+msgid "Current boot"
+msgstr "Tosaithe Reatha"
+
+msgid "Current layout"
+msgstr "Leagan Amach Reatha"
+
+msgid "Current layout and new plan"
+msgstr "Leagan amach reatha agus plean nua"
+
+msgid "Custom names and order"
+msgstr "Ainmneacha saincheaptha agus ord"
+
 msgid "Cut"
 msgstr "Gearr"
+
+msgid "DEFLATE init"
+msgstr "Ní féidir DEFLATE a thosú"
+
+msgid "DNF cache"
+msgstr "Taisce DNF"
+
+msgid "DNF check"
+msgstr "Seiceáil DNF"
+
+msgid "DNF completed."
+msgstr "DNF críochnaithe."
+
+msgid "DNF job running…"
+msgstr "Jab DNF ag rith…"
+
+msgid "DNF packages"
+msgstr "Pacáistí DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "Athshuiteálann DNF bash, coreutils, RPM agus dnf5. Coinnigh an chumhacht ar siúl go dtí go mbeidh an jab críochnaithe."
+
+msgid "DNF reported an error."
+msgstr "Tuairiscigh DNF earráid."
+
+msgid "DNF update"
+msgstr "Nuashonrú DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "Nuashonraíonn DNF spás úsáideora Fedora. Ní áirítear pacáistí eithne, téarnaimh agus tosaithe. Coinnigh cumhacht ar siúl go dtí go mbeidh an jab críochnaithe."
 
 msgid "Dark"
 msgstr "Dorcha"
 
+msgid "Data allocation"
+msgstr "Leithdháileadh sonraí"
+
+msgid "Data loss consent"
+msgstr "Toiliú maidir le caillteanas sonraí"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Seans go gcaillfear sonraí. Clóscríobh go díreach chun deimhniú."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Seans go gcaillfear sonraí sa deighiltí roghnaithe. Seiceáil do chúltaca agus uimhir an deighilte."
+
+msgid "Data partitions"
+msgstr "Deighiltí Sonraí"
+
+msgid "Data · "
+msgstr "Dáta · "
+
+msgid "Date ↓"
+msgstr "Dáta ↓"
+
+msgid "Dead"
+msgstr "Marbh"
+
+msgid "December"
+msgstr "Nollaig"
+
+msgid "Decrypt"
+msgstr "Díchriptigh"
+
+msgid "Decrypt file"
+msgstr "Díchriptigh comhad"
+
 msgid "Delete"
 msgstr "Scrios"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Scrios cuntais, sonraí pearsanta agus apps breise?"
+
 msgid "Delete files"
 msgstr "Scrios comhaid"
+
+msgid "Delete staged files?"
+msgstr "Scrios comhaid stáitse?"
+
+msgid "Delete…"
+msgstr "Scrios…"
+
+msgid "Deny"
+msgstr "Diúltaigh"
+
+msgid "Dependencies"
+msgstr "Spleáchais"
+
+msgid "Dependencies and core files"
+msgstr "Spleáchais agus croíchomhaid"
 
 msgid "Desktop"
 msgstr "Deasc"
@@ -131,23 +920,80 @@ msgstr "Deasc"
 msgid "Details"
 msgstr "Mionsonraí"
 
+msgid "Detected"
+msgstr "Aimsíodh"
+
 msgid "Device"
 msgstr "Gléas"
+
+msgid "Device mode"
+msgstr "Mód Gléas"
+
+msgid "Device status"
+msgstr "Stádas an Ghléis"
+
+msgid "Device, versions and installation"
+msgstr "Gléas, leaganacha agus suiteáil"
 
 msgid "Devices"
 msgstr "Gléasanna"
 
+msgid "Diagnose"
+msgstr "Diagnóisic"
+
 msgid "Diagnostics"
 msgstr "Diagnóisic"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnóisic agus sláine RPM"
 
 msgid "Disabled"
 msgstr "Díchumasaithe"
 
+msgid "Discard RAM copy"
+msgstr "Diúltaigh cóip RAM"
+
+msgid "Discharging"
+msgstr "Ag Scaoilte"
+
+msgid "Disconnect"
+msgstr "Dícheangail"
+
 msgid "Disconnected"
 msgstr "Dícheangailte"
 
+msgid "Disk"
+msgstr "Tiomántán Diosca"
+
+msgid "Disk & network"
+msgstr "Diosca & líonra"
+
+msgid "Disk check"
+msgstr "Seiceáil diosca"
+
+msgid "Disk passphrase"
+msgstr "Frása faire diosca"
+
+msgid "Disk report"
+msgstr "Tuairisc diosca"
+
+msgid "Disk response unavailable"
+msgstr "Freagra diosca gan fáil"
+
+msgid "Disk usage"
+msgstr "Úsáid diosca"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Diosca · UFS + USB  / Líonra · Ní áirítear lúb- ais"
+
 msgid "Display"
 msgstr "Taispeáin"
+
+msgid "Display and CPU"
+msgstr "Taispeáin agus CPU"
+
+msgid "Display and appearance"
+msgstr "Taispeáin agus cuma"
 
 msgid "Display, security and input"
 msgstr "Scáileán, slándáil agus ionchur"
@@ -155,17 +1001,137 @@ msgstr "Scáileán, slándáil agus ionchur"
 msgid "Done"
 msgstr "Críochnaithe"
 
+msgid "Download"
+msgstr "Íosluchtaigh"
+
+msgid "Download system archive"
+msgstr "Íosluchtaigh cartlann an chórais"
+
+msgid "Downloading"
+msgstr "Á Íosluchtú"
+
+msgid "Downloading system…"
+msgstr "Córas íosluchtaithe…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Íosluchtuithe agus sideload ADB"
+
+msgid "Dual"
+msgstr "Dhá chóras"
+
+msgid "Duplicate files"
+msgstr "Comhaid Dhúblacha"
+
+msgid "Each account has its own trusted computers."
+msgstr "Tá a ríomhairí iontaofa féin ag gach cuntas."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Meaitseálann gach cóip den chóras a sliotán tosaithe."
+
 msgid "Edit"
 msgstr "Eagar"
+
+msgid "Empty folder"
+msgstr "Fillteán folamh"
+
+msgid "Enable 5 min"
+msgstr "Cumasaigh 5 min"
 
 msgid "Enabled"
 msgstr "Cumasaithe"
 
+msgid "Encrypt"
+msgstr "Criptigh"
+
+msgid "Encrypt and back up"
+msgstr "Criptigh agus cúltaca"
+
+msgid "Encrypt file"
+msgstr "Criptigh comhad"
+
+msgid "Encrypted USB backup"
+msgstr "Cúltaca USB criptithe"
+
+msgid "Encrypted partition backups"
+msgstr "Cúltacaí deighiltí criptithe"
+
+msgid "Encrypted remote backup"
+msgstr "Cúltaca cianda criptithe"
+
 msgid "Encryption"
 msgstr "Criptiú"
 
+msgid "Enter"
+msgstr "Iontráil"
+
+msgid "Enter the backup passphrase."
+msgstr "Iontráil an frása faire cúltaca."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Iontráil an cumas bunaidh userdata le réamhamharc."
+
+msgid "Erase"
+msgstr "Scrios Sonraí"
+
+msgid "Erase all data and install"
+msgstr "Scrios gach sonraí agus suiteáil"
+
+msgid "Erase and install"
+msgstr "Scrios agus suiteáil"
+
+msgid "Error "
+msgstr "Earráid "
+
+msgid "Error help"
+msgstr "Earráid cabhair"
+
 msgid "Errors"
 msgstr "Earráidí"
+
+msgid "Errors corrected."
+msgstr "Earráidí ceartaithe."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Earráidí aimsithe. Déan cúltaca roimh iarracht a dhéanamh ar dheisiú uathoibríoch."
+
+msgid "Estimate"
+msgstr "Meastachán"
+
+msgid "Estimate includes excluded files."
+msgstr "Áirítear leis an meastachán comhaid eisiata."
+
+msgid "Estimate unavailable"
+msgstr "Níl an meastachán ar fáil"
+
+msgid "Estimated full in · "
+msgstr "Meastachán iomlán i · "
+
+msgid "Estimated wear · A"
+msgstr "Caith measta · A"
+
+msgid "Estimated wear · B"
+msgstr "Caith measta · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ní áirítear tosaithe, firmware, eochracha ar eolas agus caches."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ní áirítear breiseáin · 0 – 100%"
+
+msgid "Execute"
+msgstr "Rith"
+
+msgid "Existing dual boot"
+msgstr "Dé- thosaithe atá ann cheana"
+
+msgid "Existing files are preserved."
+msgstr "Caomhnaítear comhaid atá ann cheana."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ní féidir deighiltí atá ann a chomhaireamh faoi dhó."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Seachtain ag súil léi Fedora manifest.json, SHA256SUMS, boot.img agus linux.img nó userdata.img."
 
 msgid "Expired"
 msgstr "As Dáta"
@@ -173,26 +1139,173 @@ msgstr "As Dáta"
 msgid "Export"
 msgstr "Easpórtáil"
 
+msgid "Export as a file on USB"
+msgstr "Easpórtáil mar chomhad ar USB"
+
+msgid "Export image"
+msgstr "Easpórtáil Íomhá"
+
+msgid "Export to USB"
+msgstr "Easpórtáil go USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Easpórtáil íomhá neamhchriptithe go USB"
+
+msgid "External volume"
+msgstr "Imleabhar Seachtrach"
+
 msgid "Extract"
 msgstr "Bain Amach"
+
+msgid "Extract to folder"
+msgstr "Bain amach go fillteán"
+
+msgid "Extraction folder"
+msgstr "Fillteán Bainte Amach"
+
+msgid "Extras"
+msgstr "Breiseáin"
+
+msgid "Failed service start"
+msgstr "Theip ar thosú na seirbhíse"
+
+msgid "Failed services"
+msgstr "Seirbhísí teipthe"
+
+msgid "Failed. Check your entries."
+msgstr "Theip. Seiceáil do chuid iontrálacha."
+
+msgid "Fastboot pair prepared"
+msgstr "Péire Fastboot ullmhaithe"
+
+msgid "February"
+msgstr "Feabhra"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · CHROOT inscríofa"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Comhaid Fedora agus baile an chuntais seo. Ní áirítear tosaithe, firmware, eochracha agus taisce. D'fhéadfadh sonraí íogaire a bheith i gcomhaid phearsanta."
+
+msgid "Fedora in "
+msgstr "Fedora i "
+
+msgid "Fedora only"
+msgstr "Fedora amháin"
+
+msgid "Fedora packages"
+msgstr "Pacáistí Fedora"
+
+msgid "Fedora repair center"
+msgstr "Lárionad Deisiúcháin Fedora"
+
+msgid "Fedora root"
+msgstr "Fréamh Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root fíoraithe"
+
+msgid "Fedora share"
+msgstr "Comhroinn Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Comhroinn Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Úsáideann Fedora an spás go léir atá fágtha tar éis breiseáin."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 40 GiB ar a laghad"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Léigh agus scríobh"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, diosca agus teirminéal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Eisiúintí GitHub á bhfáil…"
+
+msgid "Fetching releases…"
+msgstr "Eisiúintí á bhfáil…"
+
+msgid "File changed. Select it again."
+msgstr "Athraíodh an comhad. Roghnaigh é arís."
+
+msgid "File copy"
+msgstr "Cóipeáil Comhad"
+
+msgid "File could not be saved"
+msgstr "Níorbh fhéidir an comhad a shábháil"
+
+msgid "File details"
+msgstr "Mionsonraí an Chomhaid"
+
+msgid "File integrity"
+msgstr "Sláine an Chomhaid"
+
 msgid "File name"
 msgstr "Ainm Comhaid"
+
+msgid "File operation in progress."
+msgstr "Oibríocht chomhaid ar siúl."
+
+msgid "File restored"
+msgstr "Comhad athchóirithe"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Stopadh an tseirbhís comhaid. Tá líonrú gníomhach fós."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Teastaíonn focal faire riarthóra ó chomhroinnt comhad agus ó theirminéal."
 
 msgid "File system"
 msgstr "Córas Comhad"
 
+msgid "File systems"
+msgstr "Córais Chomhad"
+
+msgid "File transfer · Back to SSH"
+msgstr "Aistriú comhad · Ar ais go SSH"
+
 msgid "Files"
 msgstr "Comhaid"
+
+msgid "Files and shell"
+msgstr "Comhaid agus blaosc"
+
+msgid "Files extracted"
+msgstr "Baintear comhaid amach"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Beidh comhaid dul isteach i nua Uke-… fillteán i do theach. Caomhnaítear comhaid atá ann cheana."
 
 msgid "Filesystem"
 msgstr "Córas Comhad"
 
+msgid "Filesystem check"
+msgstr "Seiceáil an chórais comhad"
+
+msgid "Filesystem clean."
+msgstr "Glan an córas comhad."
+
 msgid "Filters"
 msgstr "Scagairí"
+
+msgid "First install"
+msgstr "An Chéad Suiteáil"
+
+msgid "First only"
+msgstr "An Chéad Cheann Amháin"
+
+msgid "Flashlight"
+msgstr "FlashlightName"
+
+msgid "Flashlight unavailable."
+msgstr "Flashlight ar fáil."
+
+msgid "Flashlight · 60 s"
+msgstr "FlashlightName · 60 soicind"
 
 msgid "Folder"
 msgstr "Fillteán"
@@ -200,8 +1313,101 @@ msgstr "Fillteán"
 msgid "Folders and permissions"
 msgstr "Fillteáin agus ceadanna"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Maidir le USB, cuir isteach Cúltaca ón mBaile."
+
+msgid "Forget"
+msgstr "Déan dearmad"
+
+msgid "Forget saved network?"
+msgstr "Déan dearmad ar líonra sábháilte?"
+
+msgid "Forget this computer"
+msgstr "Déan dearmad ar an ríomhaire seo"
+
+msgid "Format status unavailable"
+msgstr "Níl stádas na formáide ar fáil"
+
+msgid "Format unverified"
+msgstr "Formáid neamhdheimhnithe"
+
+msgid "Formatting ext4"
+msgstr "Formáidiú ext4"
+
+msgid "Free space and cache"
+msgstr "Spás saor in aisce agus taisce"
+
+msgid "Friday"
+msgstr "Dé hAoine"
+
+msgid "Full"
+msgstr "Lánluchtaithe"
+
+msgid "Full + reserve"
+msgstr "Iomlán + cúlchiste"
+
+msgid "Full backup"
+msgstr "Cúltaca iomlán"
+
+msgid "Full file backup"
+msgstr "Cúltaca iomlán comhaid"
+
+msgid "Full or incremental"
+msgstr "Iomlán nó incriminteach"
+
+msgid "Full stall"
+msgstr "Stailc lánchuimhne"
+
+msgid "GPT and rollback"
+msgstr "GPT agus rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Athrú GPT · Riosca caillteanais sonraí"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Is féidir le hathruithe GPT sonraí a scriosadh. Ní dhéantar córais comhad a bhogadh."
+
+msgid "GPT digest failed"
+msgstr "Theip ar achomharc GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "Ní dhéanann GPT comhaid a athchóiriú. Tá cúltaca pearsanta de dhíth."
+
+msgid "GPT header checksum differs"
+msgstr "Tá difríocht idir seicshuim an cheanntáisc GPT"
+
+msgid "GPT map and USB edits"
+msgstr "Mapa GPT agus eagarthóireachtaí USB"
+
+msgid "GPT name"
+msgstr "Ainm GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Léadh foinse GPT go neamhiomlán"
+
+msgid "GPT tools"
+msgstr "Uirlisí GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT fíoraithe. Suiteáil íomhánna córais roimh thosú."
+
+msgid "Gateway"
+msgstr "Geata"
+
+msgid "Generations"
+msgstr "Glúnta"
+
+msgid "GitHub access or verification failed."
+msgstr "Theip ar rochtain nó fíorú GitHub."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP áitiúil agus USB"
+
 msgid "Go back"
 msgstr "Siar"
+
+msgid "Go to path · home / usb"
+msgstr "Téigh go conair · baile / USB"
 
 msgid "Good"
 msgstr "Maith"
@@ -215,14 +1421,29 @@ msgstr "Eangach"
 msgid "Group"
 msgstr "Grúpa"
 
+msgid "Grow…"
+msgstr "Fás…"
+
 msgid "Help"
 msgstr "Cabhair"
 
 msgid "Hidden"
 msgstr "I bhfolach"
 
+msgid "Hidden SSID"
+msgstr "SSID i bhfolach"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi Folaithe"
+
 msgid "Hide"
 msgstr "Folaigh"
+
+msgid "Hide hidden files"
+msgstr "Folaigh comhaid fholaithe"
+
+msgid "Hide keyboard"
+msgstr "Folaigh an méarchlár"
 
 msgid "History"
 msgstr "Stair"
@@ -230,47 +1451,389 @@ msgstr "Stair"
 msgid "Home"
 msgstr "Baile"
 
+msgid "Home files"
+msgstr "Comhaid Bhaile"
+
+msgid "Home files differing between the selected archives"
+msgstr "Comhaid bhaile atá difriúil idir na cartlanna roghnaithe"
+
 msgid "Home folder"
 msgstr "Fillteán Baile"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Fillteán baile · Comhad aonair · 1 GiB ar a mhéad"
+
+msgid "Hot"
+msgstr "Te"
+
+msgid "I understand. Continue"
+msgstr "Tuigim. Lean ar aghaidh"
+
+msgid "I verified my backup and recovery path"
+msgstr "D'fhíoraigh mé mo chonair chúltaca agus aisghabhála"
+
+msgid "I/O error"
+msgstr "Earráid I/ A"
+
+msgid "Identifiers hidden."
+msgstr "Aitheantóirí folaithe."
+
+msgid "Idle"
+msgstr "Díomhaoin"
+
+msgid "Image"
+msgstr "Íomhá Diosca"
+
+msgid "Image exported to USB"
+msgstr "Easpórtáladh an íomhá go USB"
+
+msgid "Image overflow"
+msgstr "Tá an íomhá níos mó ná an cumas"
+
+msgid "Image verified"
+msgstr "Íomhá fíoraithe"
+
+msgid "Image · Read only"
+msgstr "Íomhá · Inléite amháin"
+
+msgid "Incremental"
+msgstr "Cúltaca incriminteach"
+
+msgid "Incremental backup"
+msgstr "Cúltaca incriminteach"
 
 msgid "Information"
 msgstr "Eolas"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Ionchur"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Iniúchadh nó deisiú i chroot inscríofa"
+
+msgid "Install age"
+msgstr "Aois suiteála"
+
+msgid "Install stopped · "
+msgstr "Suiteáil stoptha · "
+
+msgid "Installation"
+msgstr "Suiteáil"
+
 msgid "Installation and partitioning"
 msgstr "Suiteáil agus deighilt diosca"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Cuir cosc ar shuiteáil. Seiceáil an seisiún agus an diosca."
 
 msgid "Installed"
 msgstr "Suiteáilte"
 
+msgid "Installed · Four partitions verified"
+msgstr "Suiteáilte · Ceithre dheighilt fíoraithe"
+
+msgid "Insufficient free space."
+msgstr "Spás saor in aisce neamhleor."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ní leor an spás. Seiceáil cumas agus deighiltí roghnacha."
+
+msgid "Interface language"
+msgstr "Teanga an chomhéadain"
+
+msgid "Interface scale"
+msgstr "Scála Comhéadain"
+
+msgid "Internal layout"
+msgstr "Leagan Amach Inmheánach"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Atosaigh íosluchtú go huathoibríoch"
+
+msgid "Invalid compressed data"
+msgstr "Sonraí comhbhrúite neamhbhailí"
+
+msgid "Invalid extent"
+msgstr "Raon neamhbhailí diosca"
+
+msgid "Invalid name"
+msgstr "Ainm neamhbhailí"
+
+msgid "Invalid optional size."
+msgstr "Méid roghnach neamhbhailí."
+
+msgid "Invalid partition"
+msgstr "Deighiltí neamhbhailí"
+
+msgid "Invalid signature"
+msgstr "Síniú neamhbhailí"
+
+msgid "Invalid value. Check the size."
+msgstr "Luach neamhbhailí. Seiceáil an mhéid."
+
+msgid "Irreversible · Active slot"
+msgstr "Dochúlaithe · Sliotán gníomhach"
+
+msgid "January"
+msgstr "Eanáir"
+
+msgid "Join Wi-Fi"
+msgstr "Ceangail le Wi-Fi"
+
+msgid "July"
+msgstr "Iúil"
+
+msgid "June"
+msgstr "Meitheamh"
+
+msgid "KDE and GNOME"
+msgstr "KDE agus GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Coinnigh comhaid nó tosaigh ó thús"
+
+msgid "Keep my personal files"
+msgstr "Coinnigh mo chuid comhad pearsanta"
+
+msgid "Keep power and USB connected."
+msgstr "Coinnigh cumhacht agus USB ceangailte."
+
+msgid "Keep power and storage connected."
+msgstr "Coinnigh cumhacht agus stóráil ceangailte."
+
+msgid "Keep power on until completion."
+msgstr "Coinnigh cumhacht ar go dtí críochnú."
+
+msgid "Keep power on until the job completes."
+msgstr "Coinnigh cumhacht ar go dtí go gcríochnaíonn an post."
+
+msgid "Keep the system"
+msgstr "Coinnigh an córas"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Coinnigh an táibléad faoi chumhacht go dtí go gcríochnaíonn an oibríocht."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Coinnigh d' fhrása faire. Ní féidir é a aisghabháil."
+
 msgid "Kernel"
 msgstr "Eithne"
+
+msgid "Kernel and channel"
+msgstr "Eithne agus cainéal"
+
+msgid "Kernel oops"
+msgstr "Oops eithne"
+
+msgid "Kernel panic"
+msgstr "Sceitheadh eithne"
+
+msgid "Kernel recovery"
+msgstr "Aisghabháil Eithne"
+
+msgid "Kernel · "
+msgstr "Eithne · "
+
+msgid "Key exists. Use session only."
+msgstr "Tá eochair ann. Úsáid an seisiún amháin."
+
+msgid "Key installation failed."
+msgstr "Theip ar shuiteáil na heochrach."
 
 msgid "Keyboard"
 msgstr "Méarchlár"
 
+msgid "Keyboard layout"
+msgstr "Leagan amach an mhéarchláir"
+
+msgid "Keyboard layout and devices"
+msgstr "Méarchlár agus gléasanna"
+
+msgid "Keys only"
+msgstr "Eochracha Amháin"
+
+msgid "Keys only · 15 min"
+msgstr "Eochracha amháin · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Inléite amháin"
+
 msgid "Language"
 msgstr "Teanga"
+
+msgid "Language and input"
+msgstr "Teanga agus ionchur"
 
 msgid "Language name"
 msgstr "Gaeilge"
 
+msgid "Last byte"
+msgstr "Beart Deireanach"
+
+msgid "Latest known local package"
+msgstr "An pacáiste logánta is déanaí atá ar eolas"
+
+msgid "Layout"
+msgstr "Leagan Amach"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Bíonn tionchar ag athruithe leagan amach ar an limistéar sonraí ar fad."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Fág ar a laghad 64 GiB do Android."
+
+msgid "Leaving cancels the download."
+msgstr "Cealaítear an t- íosluchtú má fhágann tú."
+
 msgid "Light"
 msgstr "Solas"
+
+msgid "Lines examined · "
+msgstr "Línte scrúdaithe · "
+
+msgid "Linux space"
+msgstr "Spás Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Achoimre LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "Úsáideann LinuxOnly gan breiseáin userdata stoc."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Saincheaptha"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Gan roghnóir"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Deighiltí roghnacha"
 
 msgid "List"
 msgstr "Liosta"
 
+msgid "List truncated"
+msgstr "Liosta giorraithe"
+
+msgid "Local "
+msgstr "Logánta "
+
+msgid "Local ZIP"
+msgstr "ZIP Logánta"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Líonra Logánta · OpenSSH"
+
 msgid "Lock"
 msgstr "Glasáil"
+
+msgid "Lock and monitor"
+msgstr "Glasáil agus monatóireacht"
+
+msgid "Lock and session"
+msgstr "Glasáil agus seisiún"
+
+msgid "Lock private screens"
+msgstr "Cuir scáileáin phríobháideacha faoi ghlas"
+
+msgid "Lock rotation"
+msgstr "Rothlú faoi ghlas"
+
+msgid "Lock when idle at home"
+msgstr "Cuir faoi ghlas nuair atá tú díomhaoin sa bhaile"
+
+msgid "Locking cancels the paused queue."
+msgstr "Cealaíonn glasáil an ciú moillithe."
+
+msgid "Locking ends authorization."
+msgstr "Glasáil deireadh údarú."
+
+msgid "Logs"
+msgstr "Logchomhaid"
+
+msgid "Looking for archives…"
+msgstr "Cartlanna á lorg…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /  Comhaid Phearsanta"
+
+msgid "MTP + serial shell"
+msgstr "Blaosc MTP + srathach"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Léigh agus scríobh"
+
+msgid "MTP · Read only"
+msgstr "MTP · Inléite amháin"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Déan cóip logánta den chomhad root fo-imleabhar ar an tiomántán céanna. Eisiatar fo-imleabhair neadaithe."
+
+msgid "Manage keys"
+msgstr "Bainistigh eochracha"
+
+msgid "Manual"
+msgstr "Lámhleabhar"
+
+msgid "Manual capacity"
+msgstr "Cumas láimhe"
+
+msgid "March"
+msgstr "Márta"
+
+msgid "May"
+msgstr "Bealtaine"
+
+msgid "Measured power"
+msgstr "Cumhacht tomhaiste"
 
 msgid "Memory"
 msgstr "Cuimhne"
 
+msgid "Memory in use"
+msgstr "Cuimhne in úsáid"
+
+msgid "Memory pressure · 10 s"
+msgstr "Brú cuimhne · 10 s"
+
+msgid "Memory settings"
+msgstr "Socruithe Cuimhne"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Tá imirce sonraí Android criptithe neamhfhíoraithe."
+
+msgid "Minimums"
+msgstr "Íosluachanna"
+
+msgid "Missing SSH public key."
+msgstr "Eochair phoiblí SSH ar iarraidh"
+
+msgid "Missing UFS partition"
+msgstr "Deighiltí UFS ar iarraidh"
+
+msgid "Missing signature"
+msgstr "Síniú ar iarraidh"
+
 msgid "Mode"
 msgstr "Mód"
 
+msgid "Monday"
+msgstr "Dé Luain"
+
+msgid "More actions  ›"
+msgstr "Tuilleadh gníomhartha ›"
+
 msgid "Mount"
 msgstr "Feistigh"
+
+msgid "Mount failure"
+msgstr "Theip ar fheistiú"
+
+msgid "Mount read-only"
+msgstr "Feistithe inléite amháin"
 
 msgid "Mouse"
 msgstr "Luch"
@@ -278,35 +1841,188 @@ msgstr "Luch"
 msgid "Move"
 msgstr "Bog"
 
+msgid "Move to"
+msgstr "Bog go"
+
 msgid "Moving"
 msgstr "Bogadh"
+
+msgid "My files over USB"
+msgstr "Mo chuid comhad thar USB"
 
 msgid "Name"
 msgstr "Ainm"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Tá an t- ainm ann cheana. Roghnaigh ainm nua."
+
+msgid "Name ↑"
+msgstr "Ainm ↑"
+
+msgid "Name…"
+msgstr "Ainm Comhaid…"
+
 msgid "Network"
 msgstr "Líonra"
+
+msgid "Network active"
+msgstr "Líonra gníomhach"
+
+msgid "Network backup"
+msgstr "Cúltaca Líonra"
+
+msgid "Network operation failed"
+msgstr "Theip ar oibríocht líonra"
+
+msgid "Network profiles"
+msgstr "Próifílí Líonra"
+
+msgid "Network removed"
+msgstr "Líonra bainte"
+
+msgid "Network session ended."
+msgstr "Tharla deireadh leis an seisiún líonra."
+
+msgid "Network task"
+msgstr "Tasc Líonra"
+
+msgid "Network · RX + TX"
+msgstr "Líonra · RX + TX"
 
 msgid "New"
 msgstr "Nua"
 
+msgid "New file path"
+msgstr "Conair nua comhaid"
+
 msgid "New folder"
 msgstr "Fillteán Nua"
+
+msgid "New unencrypted .img file"
+msgstr "Comhad nua .img neamhchriptithe"
 
 msgid "Next"
 msgstr "Ar Aghaidh"
 
+msgid "Next RAM terminal"
+msgstr "An Chéad Theirminéal RAM Eile"
+
+msgid "Next boot target"
+msgstr "An chéad sprioc tosaithe eile"
+
+msgid "Next boot · "
+msgstr "An Chéad Tosaithe Eile · "
+
+msgid "No Android data or shared boot state."
+msgstr "Níl aon sonraí Android nó stádas tosaithe roinnte ann."
+
+msgid "No IPv4"
+msgstr "Gan IPv4"
+
+msgid "No USB data link"
+msgstr "Gan nasc sonraí USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Níor aimsíodh aon stair USB don rogha seo. Déan cúltaca iomlán ar dtús."
+
+msgid "No adjacent space"
+msgstr "Gan spás in aice leis"
+
 msgid "No battery"
 msgstr "Gan Ceallraí"
+
+msgid "No differences in these home files."
+msgstr "Níl aon difríochtaí sna comhaid bhaile seo."
+
+msgid "No disks"
+msgstr "Gan diosca"
+
+msgid "No eligible Fedora administrator."
+msgstr "Níl aon riarthóir Fedora incháilithe."
+
+msgid "No eligible administrator"
+msgstr "Gan riarthóir incháilithe"
+
+msgid "No eligible archives."
+msgstr "Níl aon chartlanna incháilithe."
+
+msgid "No image"
+msgstr "Gan íomhá"
+
+msgid "No items yet."
+msgstr "Níl aon mhíreanna ann fós."
 
 msgid "No matches"
 msgstr "Gan aon mheaitseálacha"
 
+msgid "No matching archives."
+msgstr "Níl aon chartlanna comhoiriúnacha ann."
+
+msgid "No networks found. Scan again."
+msgstr "Níor aimsíodh aon líonra. Scan arís."
+
+msgid "No partitions in this view."
+msgstr "Níl aon deighiltí san amharc seo."
+
+msgid "No password required"
+msgstr "Ní gá focal faire"
+
+msgid "No records"
+msgstr "Gan taifid"
+
+msgid "No records available."
+msgstr "Níl aon taifid ar fáil."
+
+msgid "No records to export."
+msgstr "Níl aon taifead le heaspórtáil."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Níl aon fhreagra ón ríomhaire. Seiceáil an cábla sonraí USB agus bain triail eile as."
+
+msgid "No saved computers"
+msgstr "Níl aon ríomhairí sábháilte"
+
+msgid "No sideload files."
+msgstr "Gan comhaid taobhluchtaithe."
+
+msgid "No signature"
+msgstr "Gan síniú"
+
+msgid "No split without extra partitions."
+msgstr "Níl aon scoilt gan deighiltí breise."
+
+msgid "No trusted keyring"
+msgstr "Gan fáinne eochracha iontaofa"
+
+msgid "No verified GPT."
+msgstr "Gan GPT fíoraithe."
+
+msgid "No verified installation path."
+msgstr "Níl aon chonair suiteála fíoraithe."
+
+msgid "No verified reset image available."
+msgstr "Níl aon íomhá athshocraithe fíoraithe ar fáil."
+
+msgid "No visible error entries"
+msgstr "Níl aon iontrálacha earráide le feiceáil"
+
 msgid "Normal"
 msgstr "Gnách"
 
+msgid "Not charging"
+msgstr "Gan mhuirearú"
+
+msgid "Not mounted"
+msgstr "Gan fheistiú"
+
+msgid "November"
+msgstr "Samhain"
+
 msgid "OK"
 msgstr "OK"
+
+msgid "October"
+msgstr "Deireadh Fómhair"
 
 msgid "Off"
 msgstr "As"
@@ -314,29 +2030,155 @@ msgstr "As"
 msgid "Offline"
 msgstr "As líne"
 
+msgid "Offline check"
+msgstr "Seiceáil as líne"
+
 msgid "On"
 msgstr "Air"
+
+msgid "On-screen keyboard"
+msgstr "Méarchlár ar an scáileán"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Ní scríobhtar ach achoimrí anaithnid ar USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Ní féidir ach fillteáin fholamh a scriosadh."
+
+msgid "Only local package information is shown."
+msgstr "Ní thaispeántar ach faisnéis phacáiste logánta."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Níl ach an cód agus míniú gairid san áireamh."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Níl muinín agat ach i do ríomhaire féin. Is féidir leis an seisiún seo Wi-Fi, SSH, comhaid, cúltacaí agus nuashonruithe a bhainistiú trí ukerec. Is spás oibre sealadach é an bhlaosc."
 
 msgid "Open"
 msgstr "Oscail"
 
+msgid "Open MTP read-only"
+msgstr "Oscail MTP inléite amháin"
+
+msgid "Open USB from Home first."
+msgstr "Oscail USB ón mBaile ar dtús."
+
 msgid "Open folder"
 msgstr "Oscail Fillteán"
+
+msgid "OpenPGP signature verified"
+msgstr "Síniú OpenPGP fíoraithe"
+
+msgid "Operation failed"
+msgstr "Theip ar an oibríocht"
+
+msgid "Operation failed."
+msgstr "Theip ar an oibríocht."
+
+msgid "Operation failed. Try again."
+msgstr "Theip ar an oibríocht. Bain triail eile as."
+
+msgid "Operation stopped. "
+msgstr "Stopadh an oibríocht. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Níl an oibríocht ar fáil. Seiceáil réamhriachtanais tosaithe."
+
+msgid "Optional partitions"
+msgstr "Deighiltí Roghnacha"
+
+msgid "Original extent"
+msgstr "Bunmhéid"
+
+msgid "Original partition table."
+msgstr "Tábla bunaidh deighiltí."
+
+msgid "Original userdata capacity"
+msgstr "Cumas bunaidh userdata"
 
 msgid "Other"
 msgstr "Eile"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Babhtáil eile nó eithne gan tacaíocht"
+
+msgid "Out of memory"
+msgstr "Gan chuimhne"
+
+msgid "Over voltage"
+msgstr "Thar voltas"
+
+msgid "Overheat"
+msgstr "Róthéamh"
+
 msgid "Overview"
 msgstr "Forbhreathnú"
+
+msgid "Overwrite data"
+msgstr "Forscríobh sonraí"
 
 msgid "Owner"
 msgstr "Úinéir"
 
+msgid "Owner ID is preserved."
+msgstr "Tá ID Úinéir caomhnaithe."
+
 msgid "Ownership"
 msgstr "Úinéireacht"
 
+msgid "PNG saved to your home folder."
+msgstr "Sábháladh PNG i d' fhillteán baile."
+
+msgid "Package history"
+msgstr "Stair an phacáiste"
+
+msgid "Package installation"
+msgstr "Suiteáil Pacáiste"
+
+msgid "Partition backup verified"
+msgstr "Cúltaca deighiltí fíoraithe"
+
+msgid "Partition details"
+msgstr "Mionsonraí an Deighiltí"
+
+msgid "Partition disk"
+msgstr "Diosca deighilte"
+
+msgid "Partition manager"
+msgstr "Bainisteoir na nDeighiltí"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plean Deighiltí · Ailíniú 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Méideanna DeighiltíComment"
+
+msgid "Partitioning"
+msgstr "Deighilt"
+
+msgid "Partitions"
+msgstr "DeighiltíComment"
+
+msgid "Passed"
+msgstr "Pasáilte"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Frása Rúnda · 8–128 bearta"
+
 msgid "Password"
 msgstr "Focal Faire"
+
+msgid "Password and key · 5 min"
+msgstr "Focal faire agus eochair · 5 min"
+
+msgid "Password required"
+msgstr "Focal faire de dhíth"
+
+msgid "Password · 5 min"
+msgstr "Focal Faire · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Focal faire, glas díomhaoin agus comhroinnt"
 
 msgid "Paste"
 msgstr "Greamaigh"
@@ -344,32 +2186,239 @@ msgstr "Greamaigh"
 msgid "Pause"
 msgstr "Sos"
 
+msgid "Paused"
+msgstr "Ar shos"
+
+msgid "Pending"
+msgstr "Ar Feitheamh"
+
+msgid "Per action"
+msgstr "In aghaidh an Ghnímh"
+
 msgid "Performance"
 msgstr "Feidhmíocht"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Scrios an mhír seo go buan? Ní féidir é seo a chealú."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Rachaidh an cead in éag tar éis 20 soicind gan cheangal. Is féidir leat triail eile a bhaint as."
 
 msgid "Permissions"
 msgstr "Ceadanna"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Comhroinntear sonraí pearsanta agus apps breise."
+
+msgid "Physical keyboard"
+msgstr "Méarchlár fisiciúil"
+
+msgid "Physical partitions"
+msgstr "Deighiltí fisiceacha"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Cuir an 24 Dec Cobhsaí nó tacaithe Xiaomi firmware ZIP ag an USB tiomáint root nó rith adb sideload file.zip ar an ríomhaire. Ní luchtaíonn an chéim seo ach an comhad isteach RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Cuir síniú comhoiriúnach .zip.asc an fhoilsitheora in aice leis an ZIP."
+
+msgid "Plan new layout"
+msgstr "Pleanáil leagan amach nua"
+
+msgid "Planned · information only"
+msgstr "Pleanáilte · faisnéis amháin"
+
+msgid "Please wait…"
+msgstr "Fan le do thoil…"
+
+msgid "Poor"
+msgstr "Droch"
+
+msgid "Power button · Turn off display"
+msgstr "Cnaipe cumhachta · Múch an taispeáint"
+
+msgid "Power or layout changed"
+msgstr "Cumhacht nó leagan amach athraithe"
+
+msgid "Power source"
+msgstr "Foinse cumhachta"
+
+msgid "Powered"
+msgstr "Cumhacht"
+
+msgid "Preflight changed"
+msgstr "Athraíodh réamhsheiceálacha"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Ullmhaíonn sé comhaid amháin. Ní scríobhann sé deighiltí."
+
+msgid "Preparing encrypted backup"
+msgstr "Cúltaca criptithe á ullmhú"
+
+msgid "Preparing installation"
+msgstr "Suiteáil á hullmhú"
+
+msgid "Preparing system files…"
+msgstr "Comhaid chórais á n- ullmhú…"
+
 msgid "Preview"
 msgstr "Réamhamharc"
+
+msgid "Preview unavailable."
+msgstr "Níl réamhamharc ar fáil."
 
 msgid "Previous"
 msgstr "Roimhe Seo"
 
+msgid "Previous boot"
+msgstr "An Tosaithe Roimhe Seo"
+
+msgid "Privacy"
+msgstr "Príobháideacht"
+
+msgid "Processes"
+msgstr "Próisis"
+
+msgid "Processing"
+msgstr "Próiseáil"
+
 msgid "Processor"
 msgstr "Próiseálaí"
+
+msgid "Profile permissions"
+msgstr "Ceadanna Próifíle"
 
 msgid "Properties"
 msgstr "Airíonna"
 
+msgid "Proposed layout"
+msgstr "Leagan amach molta"
+
+msgid "Protected"
+msgstr "Cosanta"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Deighiltí cosanta · Ní féidir iad a chur in eagar"
+
+msgid "Protective MBR signature differs"
+msgstr "Tá difríocht idir síniú cosanta MBR"
+
+msgid "Queue"
+msgstr "Ciú"
+
+msgid "RAM copy required"
+msgstr "Cóip i RAM de dhíth"
+
+msgid "RAM only"
+msgstr "RAM amháin"
+
+msgid "RPM database"
+msgstr "Bunachar sonraí RPM"
+
+msgid "RPM integrity"
+msgstr "Sláine RPM"
+
+msgid "Raw disk access"
+msgstr "Rochtain diosca amh"
+
+msgid "Raw partition"
+msgstr "Deighiltí amha"
+
+msgid "Read"
+msgstr "Deargcolor"
+
+msgid "Read USB drive"
+msgstr "Léigh tiomántán USB"
+
+msgid "Read only"
+msgstr "Inléite Amháin"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Inléite amháin · Fanann comhaid atá ann cheana gan athrú."
+
+msgid "Read only · GPT"
+msgstr "Inléite amháin · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Comment=Léigh an deighiltí iomlán agus sábháil íomhá chriptithe ar USB. Fanann an dá sliotán tosaithe gan athrú."
+
+msgid "Read-only MTP"
+msgstr "MTP inléite amháin"
+
+msgid "Read-only inspection"
+msgstr "Iniúchadh inléite amháin"
+
+msgid "Read-only location or access denied."
+msgstr "Suíomh inléite amháin nó diúltaíodh rochtain."
+
+msgid "Read-only snapshot"
+msgstr "Seat den scáileán inléite amháin"
+
+msgid "Read-only snapshot created"
+msgstr "Cruthaíodh seamhan inléite amháin"
+
+msgid "Readback mismatch"
+msgstr "Theip ar fhíorú tar éis scríobh"
+
+msgid "Reading USB…"
+msgstr "USB á léamh…"
+
+msgid "Reboot system"
+msgstr "Atosaigh an córas"
+
+msgid "Receive ZIP"
+msgstr "Faigh ZIP"
+
+msgid "Reclaimable"
+msgstr "Cuimhne in- aisghafa"
+
+msgid "Recovery"
+msgstr "Aisghabháil"
+
+msgid "Recovery key saved."
+msgstr "Sábháladh eochair aisghabhála."
+
+msgid "Recovery login only"
+msgstr "Logáil isteach aisghabhála amháin"
+
+msgid "Recovery slots"
+msgstr "Sliotáin Aisghabhála"
+
+msgid "Recovery wizard"
+msgstr "Treoraí Aisghabhála"
+
+msgid "Redact logs"
+msgstr "Cuir Logchomhaid in Eagar"
+
 msgid "Refresh"
 msgstr "Athnuaigh"
+
+msgid "Refresh current sizes."
+msgstr "Athnuaigh na méideanna reatha."
+
+msgid "Regular archive required"
+msgstr "Cartlann rialta de dhíth"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Athshuiteáil Fedora agus cuntais agus /home a choinneáil?"
 
 msgid "Reject"
 msgstr "Diúltaigh"
 
+msgid "Rejected · "
+msgstr "Diúltaíodh · "
+
+msgid "Release"
+msgstr "Scaoileadh"
+
+msgid "Release to unlock"
+msgstr "Scaoileadh chun díghlasáil"
+
 msgid "Remove"
 msgstr "Bain"
+
+msgid "Removes extra Linux partitions."
+msgstr "Bain deighiltí breise Linux."
 
 msgid "Rename"
 msgstr "Athainmnigh"
@@ -377,44 +2426,437 @@ msgstr "Athainmnigh"
 msgid "Repair"
 msgstr "Deisiú"
 
+msgid "Repair core packages"
+msgstr "Croíphacáistí a dheisiú"
+
+msgid "Repair system"
+msgstr "Córas Deisiúchán"
+
+msgid "Repair with DNF"
+msgstr "Deisiúchán le DNF"
+
+msgid "Repair…"
+msgstr "Deisigh…"
+
+msgid "Report"
+msgstr "Tuarascáil"
+
+msgid "Requires a known host and key."
+msgstr "Óstríomhaire agus eochair aitheanta de dhíth."
+
+msgid "Requires signed installation media."
+msgstr "Meán suiteála sínithe de dhíth."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Éilíonn sé an cúltaca bunaidh GPT ón ngléas seo."
+
+msgid "Rescue image size"
+msgstr "Méid na híomhá tarrthála"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Cuir 40 GiB ar a laghad in áirithe do Fedora."
+
 msgid "Reset"
 msgstr "Athshocraigh"
+
+msgid "Reset Fedora"
+msgstr "Athshocraigh Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Athshocraigh IP agus DNS go huathoibríoch?"
+
+msgid "Reset Linux"
+msgstr "Athshocraigh Linux"
+
+msgid "Reset complete"
+msgstr "Athshocraigh críochnaithe"
 
 msgid "Restart"
 msgstr "Atosaigh"
 
+msgid "Restart confirmation"
+msgstr "Deimhniú Atosaigh"
+
+msgid "Restart now?"
+msgstr "Atosaigh anois?"
+
 msgid "Restore"
 msgstr "Athchóirigh"
+
+msgid "Restore a file from this archive"
+msgstr "Athchóirigh comhad ón chartlann seo"
+
+msgid "Restore local kernel"
+msgstr "Athchóirigh eithne logánta"
+
+msgid "Restore one file"
+msgstr "Athchóirigh comhad amháin"
+
+msgid "Restore stock"
+msgstr "Athchóirigh an stoc"
+
+msgid "Restore stock layout"
+msgstr "Athchóirigh an leagan amach stoic"
+
+msgid "Restore the original swappiness."
+msgstr "Athchóirigh an swappiness bunaidh."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Athchóirigh vmlinuz ón linux.img comhoiriúnach RPM- fíoraithe. Coinnigh an bunleagan. Ní athraítear sliotáin tosaithe."
+
+msgid "Restore your primary group"
+msgstr "Athchóirigh do phríomhghrúpa"
+
+msgid "Restores the Android data partition."
+msgstr "Athchóirigh an deighilt sonraí Android."
 
 msgid "Resume"
 msgstr "Lean ar aghaidh"
 
+msgid "Resume chain"
+msgstr "Slabhra Atosaigh"
+
 msgid "Retry"
 msgstr "Atriail"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Filleadh abhaile, ceangail tiomáint ext4 nó exFAT agus oscail trí Cúltaca."
+
+msgid "Review"
+msgstr "Athbhreithniú"
+
+msgid "Review and extract to a folder"
+msgstr "Athbhreithnigh agus bain amach go fillteán"
+
+msgid "Review errors and export a report"
+msgstr "Athbhreithnigh earráidí agus easpórtáil tuarascáil"
+
+msgid "Review required"
+msgstr "Athbhreithniú de dhíth"
+
+msgid "Review…"
+msgstr "Athbhreithniú…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Baol go gcaillfear sonraí. Seiceáil an sprioc."
+
+msgid "Role and state"
+msgstr "Ról agus stádas"
+
+msgid "Role, speed and power"
+msgstr "Ról, luas agus cumhacht"
+
+msgid "Root digest mismatch"
+msgstr "Neamhchomhoiriúnacht seicshuime an fhréamhchórais comhad"
+
+msgid "Root only"
+msgstr "Fréamh amháin"
+
+msgid "Root unverified"
+msgstr "Fréamh gan fhíorú"
+
+msgid "Rotation"
+msgstr "Rothlú"
+
+msgid "Running kernel"
+msgstr "Eithne á rith"
+
+msgid "Rust shell"
+msgstr "Blaosc RustName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Blaosc Rust nó Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Lipéid SELinux"
+
+msgid "SHA finish"
+msgstr "Níorbh fhéidir SHA a chríochnú"
+
+msgid "SHA init"
+msgstr "Níorbh fhéidir SHA a thosú"
+
+msgid "SHA update"
+msgstr "Níorbh fhéidir SHA a nuashonrú"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "Tá SHA-256 seiceáilte. Ní shuiteálfar é."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Comhoiriúnuithe SHA-256 · Gan síniú"
+
+msgid "SHA-256 mismatch"
+msgstr "Neamhchomhoiriúnacht SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 fíoraithe"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 fíoraithe · Seiceáil síniú"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 fíoraithe. Ní scríobhann aon deighiltí."
+
+msgid "SSH destination"
+msgstr "Sprioc SSH"
+
+msgid "SSH key only"
+msgstr "Eochair SSH amháin"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH thar Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH le focal faire"
+
+msgid "Safety checks"
+msgstr "Seiceálacha sábháilteachta"
+
+msgid "Safety timer expire"
+msgstr "Uaineadóir sábháilteachta as feidhm"
+
+msgid "Sample text"
+msgstr "Téacs Samplach"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Téacs samplach amháin. Ná hiontráil focal faire."
+
+msgid "Saturday"
+msgstr "Dé Sathairn"
 
 msgid "Save"
 msgstr "Sábháil"
 
+msgid "Save GPT"
+msgstr "Sábháil GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Sábháil GPT go RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Sábháil GPT go USB agus seiceáil"
+
+msgid "Save network   ·   Off"
+msgstr "Sábháil líonra  ·   As"
+
+msgid "Save network   ·   On"
+msgstr "Sábháil líonra  ·   Ar"
+
+msgid "Save permissions"
+msgstr "Sábháil Ceadanna"
+
+msgid "Save · Off"
+msgstr "Sábháil · Díchumasaigh"
+
+msgid "Save · On"
+msgstr "& Sábháil · Ar"
+
+msgid "Saved networks"
+msgstr "Líonraí Sábháilte"
+
+msgid "Saved password"
+msgstr "Focal faire sábháilte"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Sábháilte · Athcheangail chun iarratas a dhéanamh"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Sábhálann sé cúltaca GPT ar USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Scála, gile, téama agus rothlú"
+
+msgid "Scan"
+msgstr "Scan"
+
+msgid "Scanning"
+msgstr "Scanadh"
+
+msgid "Scanning…"
+msgstr "Scanadh…"
+
+msgid "Screen off"
+msgstr "Scáileán as"
+
+msgid "Screenshot"
+msgstr "Seat den scáileán"
+
 msgid "Search"
 msgstr "Cuardaigh"
+
+msgid "Search folder"
+msgstr "Fillteán Cuardaigh"
+
+msgid "Second only"
+msgstr "An Dara Amháin"
+
+msgid "Security and privacy"
+msgstr "Slándáil agus príobháideachas"
 
 msgid "Select"
 msgstr "Roghnaigh"
 
+msgid "Select USB data partition"
+msgstr "Roghnaigh Deighiltí Sonraí USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Roghnaigh leagan amach nó stoc athchóiriú ar dtús."
+
 msgid "Select all"
 msgstr "Roghnaigh Uile"
+
+msgid "Select files"
+msgstr "Roghnaigh comhaid"
+
+msgid "Select files and verify the copy"
+msgstr "Roghnaigh comhaid agus fíoraigh an chóip"
+
+msgid "Select second archive"
+msgstr "Roghnaigh cartlann nua"
+
+msgid "Select the other slot to verify it."
+msgstr "Roghnaigh an sliotán eile chun é a fhíorú."
+
+msgid "Select to preview"
+msgstr "Roghnaigh le réamhamharc"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Déanfar comhaid roghnaithe a chóipeáil chuig USB agus a fhíorú."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Seol íomhá sínithe nó cuir tiomáint USB isteach."
+
+msgid "Send the signature in ADB mode."
+msgstr "Seol an síniú i mód ADB."
+
+msgid "September"
+msgstr "Meán Fómhair"
+
+msgid "Serial shell"
+msgstr "Blaosc Shrathach"
+
+msgid "Serial shell active"
+msgstr "Blaosc shrathach gníomhach"
+
+msgid "Server active"
+msgstr "Freastalaí gníomhach"
+
+msgid "Services"
+msgstr "Seirbhísí"
 
 msgid "Session"
 msgstr "Seisiún"
 
+msgid "Session closed. Sign in again."
+msgstr "Dúnadh an seisiún. Logáil isteach arís."
+
+msgid "Session key installed."
+msgstr "Eochair seisiúin suiteáilte."
+
+msgid "Session only"
+msgstr "Seisiún Amháin"
+
+msgid "Set SSH password"
+msgstr "Socraigh focal faire SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Socraigh focal faire le haghaidh aisghabhála. Imíonn comhaid agus eochracha nuair a stoptar líonrú."
+
+msgid "Set an SSH password"
+msgstr "Socraigh focal faire SSH"
+
+msgid "Set password and start SSH"
+msgstr "Socraigh focal faire agus tosaigh SSH"
+
+msgid "Set size"
+msgstr "Socraigh Méid"
+
+msgid "Set start"
+msgstr "Socraigh tús"
+
 msgid "Settings"
 msgstr "Socruithe"
+
+msgid "Settings · Could not save"
+msgstr "Socruithe · Níorbh fhéidir sábháil"
+
+msgid "Setup"
+msgstr "Socrú"
+
+msgid "Setup preparation"
+msgstr "Ullmhúchán Socraithe"
+
+msgid "Share Linux volume"
+msgstr "Comhroinn toirt Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Comhroinnt /home thar MTP"
+
+msgid "Shell"
+msgstr "Blaosc"
+
+msgid "Shell and files"
+msgstr "Blaosc agus comhaid"
+
+msgid "Short image"
+msgstr "Íomhá róghearr"
 
 msgid "Show"
 msgstr "Taispeáin"
 
+msgid "Show partitions"
+msgstr "Taispeáin deighiltí"
+
+msgid "Shrinking disabled"
+msgstr "Laghdú díchumasaithe"
+
+msgid "Sign in as an administrator"
+msgstr "Logáil isteach mar riarthóir"
+
+msgid "Sign in to the terminal"
+msgstr "Logáil isteach sa teirminéal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Logáil isteach le do chuntas Facebook Fedora Pasfhocal nó seol teachtaireacht Ed25519 eochair phoiblí le ssh-key over serial."
+
+msgid "Signature check"
+msgstr "Seiceáil Síniú"
+
+msgid "Signature present"
+msgstr "Síniú i láthair"
+
+msgid "Signed receipts"
+msgstr "Admhálacha sínithe"
+
+msgid "Since install "
+msgstr "Ós rud é a shuiteáil "
+
 msgid "Size"
 msgstr "Méid"
+
+msgid "Size "
+msgstr "Méid: "
+
+msgid "Size ↓"
+msgstr "Méid ↓"
+
+msgid "Slot"
+msgstr "Sliotán Tosaithe"
+
+msgid "Slot "
+msgstr "Sliotán Tosaithe "
+
+msgid "Slot change currently locked."
+msgstr "Tá athrú sliotán faoi ghlas faoi láthair."
+
+msgid "Slot unavailable"
+msgstr "Sliotán gan fáil"
+
+msgid "Snapshot"
+msgstr "Seat den Scáileán"
+
+msgid "Snapshots"
+msgstr "Seachbhóthar"
 
 msgid "Sorting"
 msgstr "Sórtáil"
@@ -422,47 +2864,431 @@ msgstr "Sórtáil"
 msgid "Source"
 msgstr "Comhad Foinse"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Foinse nó tiomántán USB feistithe ar iarraidh."
+
+msgid "Space"
+msgstr "Spás"
+
+msgid "Space allocation"
+msgstr "Leithdháileadh spáis"
+
+msgid "Space released   ·   "
+msgstr "Spás saor   ·   "
+
+msgid "Space · "
+msgstr "Spás · "
+
+msgid "Speed / maximum"
+msgstr "Luas / uasmhéid"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Leagan cobhsaí · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Céimnithe"
+
+msgid "Standalone Recovery"
+msgstr "Aisghabháil neamhspleách"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Aisghabháil neamhspleách · PID 1"
+
 msgid "Start"
 msgstr "Tosaigh"
+
+msgid "Start "
+msgstr "Tosaigh "
+
+msgid "Start ZRAM"
+msgstr "Tosaigh ZRAM"
+
+msgid "Start backup"
+msgstr "Tosaigh cúltaca"
+
+msgid "Start repair"
+msgstr "Tosaigh Deisiúcháin"
 
 msgid "Starting"
 msgstr "Á Thosú"
 
+msgid "Starting ADB…"
+msgstr "ADB á thosú…"
+
+msgid "Starting network services…"
+msgstr "Seirbhísí líonra á dtosú…"
+
 msgid "Status"
 msgstr "Stádas"
+
+msgid "Stock images required"
+msgstr "Íomhánna stoic ag teastáil"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Coinbhleacht ar mhéid na sonraí úsáideora stoic. Coigeartaigh an scoilt."
 
 msgid "Stop"
 msgstr "Stad"
 
+msgid "Stop SSH"
+msgstr "Stad SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Stop ZRAM folamh"
+
+msgid "Stop network"
+msgstr "Stop líonra"
+
+msgid "Stop networking and serial first."
+msgstr "Stop líonrú agus sraitheach ar dtús."
+
+msgid "Stop networking before starting ADB."
+msgstr "Stop líonrú sula dtosaíonn tú ADB."
+
+msgid "Stop networking first."
+msgstr "Stop líonrú ar dtús."
+
+msgid "Stop serial first."
+msgstr "Stop sraitheach ar dtús."
+
+msgid "Stop sharing"
+msgstr "Stop comhroinnt"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Stop comhroinnt tar éis aistrithe. Fíoraigh i Fedora / Xiaomi ZIP. Ní scríobhann an t- aistriú ach RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Stop an seisiún líonra ar an leathanach Wi-Fi ar dtús."
+
 msgid "Stopping"
 msgstr "Á Stad"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Stoptar ar earráid. Coinnítear cóipeanna críochnaithe."
+
+msgid "Storage"
+msgstr "Spás stórála"
+
+msgid "Storage check"
+msgstr "Seiceáil stórála"
+
+msgid "Storage or system change"
+msgstr "Athrú stórála nó córais"
+
+msgid "Storage usage"
+msgstr "Úsáid stórála"
+
+msgid "Storage —"
+msgstr "Stóráil —"
+
+msgid "Stylus"
+msgstr "Stiallchartún"
+
+msgid "Summary"
+msgstr "Achoimre"
+
+msgid "Summary exported"
+msgstr "Achoimre Easpórtáilte"
+
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+msgid "Super digest mismatch"
+msgstr "Suim sheiceála mícheart le haghaidh super"
+
+msgid "Supported"
+msgstr "Tacaithe"
 
 msgid "Suspended"
 msgstr "Curtha ar fionraí"
 
+msgid "Swap"
+msgstr "Cuimhne Bhabhtála"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap in úsáid · clears ar atosú"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Babhtáil · 1 GiB ar a laghad"
+
+msgid "Swappiness"
+msgstr "Treocht Bhabhtála"
+
+msgid "Swipe up to unlock"
+msgstr "Swipe suas a dhíghlasáil"
+
+msgid "Sync failed"
+msgstr "Theip ar shioncrónú"
+
 msgid "System and disk"
 msgstr "Córas agus diosca"
+
+msgid "System archives"
+msgstr "Cartlanna an Chórais"
+
+msgid "System files can be changed or deleted."
+msgstr "Is féidir comhaid chórais a athrú nó a scriosadh."
 
 msgid "System health"
 msgstr "Sláinte an chórais"
 
+msgid "System repair"
+msgstr "Deisiú an Chórais"
+
+msgid "System slot"
+msgstr "Sliotán córais"
+
+msgid "System slots"
+msgstr "Sliotáin tosaithe an chórais"
+
+msgid "System summary"
+msgstr "Achoimre ar an gCóras"
+
+msgid "System terminal"
+msgstr "Teirminéal Córais"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tapáil le haghaidh SFTP agus atosú"
+
+msgid "Tap to change a filter"
+msgstr "Tapáil chun scagaire a athrú"
+
+msgid "Target"
+msgstr "Sprioc"
+
+msgid "Target folder already exists."
+msgstr "Tá an spriocfhillteán ann cheana."
+
 msgid "Task"
 msgstr "Tasc"
+
+msgid "Task session"
+msgstr "Seisiún Tasc"
 
 msgid "Temperature"
 msgstr "Teocht"
 
+msgid "Temporary RAM session"
+msgstr "Seisiún sealadach RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Comhaid Shealadacha · RAM"
+
 msgid "Terminal"
 msgstr "Teirminéal"
+
+msgid "Terminal limit"
+msgstr "Teorainn an Teirminéil"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Níorbh fhéidir an íomhá tosaithe agus an chonair aisghabhála a fhíorú. Coinnigh an sliotán gníomhach."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Tá an sprioc difriúil ón fhoinse. Coinnigh an bunleagan agus bain triail as tiomántán eile."
+
+msgid "The original GPT cannot restore files."
+msgstr "Ní féidir leis an GPT bunaidh comhaid a chur ar ais."
+
+msgid "Thermals"
+msgstr "Teirmeacha"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ní féidir na róil seo a chur le Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ní áirítear comhaid bhaile sa chúltaca seo."
+
+msgid "This control requires an active desktop session."
+msgstr "Tá seisiún deisce gníomhach de dhíth ar an rialú seo."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Tá riarthóir Fedora suiteáilte de dhíth ar an oibríocht seo."
+
+msgid "Thursday"
+msgstr "Déardaoin"
+
+msgid "Timeout"
+msgstr "Teorainn Ama"
+
+msgid "Total"
+msgstr "Iomlán"
+
+msgid "Total DNF cache "
+msgstr "Taisce DNF Iomlán "
+
+msgid "Touch to apply"
+msgstr "Touch a chur i bhfeidhm"
+
+msgid "Trailing image bytes"
+msgstr "Bearta breise i ndiaidh íomhá"
+
+msgid "Transfer cancelled."
+msgstr "Cealaíodh an t- aistriú."
+
+msgid "Transfer complete"
+msgstr "Aistriú críochnaithe"
+
+msgid "Transfer error"
+msgstr "Earráid aistrithe"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Aistriú amháin · Síniú de dhíth ar shuiteáil"
+
+msgid "Transfer state unavailable."
+msgstr "Stádas an aistrithe ar fáil."
+
+msgid "Truncated ZIP member"
+msgstr "Comhad neamhiomlán i ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Ríomhaire iontaofa · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Ríomhairí iontaofa"
+
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+msgid "Turbo charge"
+msgstr "Muirear Turbo"
+
+msgid "Turbo charging"
+msgstr "Muirearú Turbo"
+
+msgid "Two Fedora copies"
+msgstr "Dhá chóip Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Clóscríobh WRITE chun deimhniú"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Clóscríobh chun a dheimhniú · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS agus úinéireacht"
+
+msgid "UFS driver"
+msgstr "Earráid tiománaí UFS"
+
+msgid "UFS free"
+msgstr "UFS saor"
+
+msgid "UFS partitions"
+msgstr "Deighiltí UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Bloic spártha"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Tá slabhra cúltaca féin ag gach roghnúchán"
+
+msgid "USB + network"
+msgstr "USB + líonra"
+
+msgid "USB Connection"
+msgstr "Ceangal USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Diosca USB / Deighiltí iomlána Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB agus cartlanna íosluchtaithe"
 
 msgid "USB and snapshots"
 msgstr "USB agus seatanna"
 
+msgid "USB backup"
+msgstr "Cúltaca USB"
+
+msgid "USB backups"
+msgstr "Cúltacaí USB"
+
+msgid "USB chain verified"
+msgstr "Slabhra USB fíoraithe"
+
+msgid "USB change · Data loss risk"
+msgstr "Athrú USB · Riosca caillteanais sonraí"
+
+msgid "USB configured"
+msgstr "USB cumraithe"
+
+msgid "USB connection"
+msgstr "Ceangal USB"
+
+msgid "USB devices"
+msgstr "Gléasanna USBName"
+
+msgid "USB drive"
+msgstr "Tiomántán USB"
+
+msgid "USB error"
+msgstr "Earráid USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Fillteán USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB saor"
+
+msgid "USB image detected"
+msgstr "Braitheadh íomhá USB"
+
+msgid "USB input is detected automatically."
+msgstr "Braitear ionchur USB go huathoibríoch."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB nó ADB · Bunaidh ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Deighiltí USB scríofa agus fíoraithe"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Blocann polasaí USB MTP roimh logáil isteach. Name"
+
+msgid "USB policy blocks data before login."
+msgstr "Blocann polasaí USB sonraí roimh logáil isteach. Name"
+
+msgid "USB recovery media"
+msgstr "Meáin aisghabhála USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root comhadlann · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Socrú USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Tá comhroinnt USB ag fanacht le fíorú gléas."
+
+msgid "USB tools"
+msgstr "Uirlisí USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ar iarraidh. Tá comhroinnt díchumasaithe."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi agus SSH"
 
+msgid "Unallocated"
+msgstr "Gan leithdháileadh"
+
 msgid "Unavailable"
 msgstr "Níl ar fáil"
+
+msgid "Undo"
+msgstr "Cealaigh athruithe"
+
+msgid "Undo only the last unused creation"
+msgstr "Cealaigh an cruthú neamhúsáidte is déanaí amháin"
+
+msgid "Undo…"
+msgstr "Cealaigh athruithe…"
+
+msgid "Unexpected UFS extent"
+msgstr "Raon UFS gan choinne"
+
+msgid "Unexpected shutdown"
+msgstr "Múchadh gan choinne"
 
 msgid "Unknown"
 msgstr "Anaithnid"
@@ -470,14 +3296,260 @@ msgstr "Anaithnid"
 msgid "Unlock"
 msgstr "Díghlasáil"
 
+msgid "Unlock encrypted storage"
+msgstr "Díghlasáil stóráil chriptithe"
+
+msgid "Unlock rotation"
+msgstr "Díghlasáil Rothlú"
+
+msgid "Unlock storage"
+msgstr "Díghlasáil stóráil"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Díghlasáil an diosca criptithe ar dtús."
+
 msgid "Unmount"
 msgstr "Dífheistigh"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Dífheistigh Fedora agus rith seiceáil e2fsck inléite amháin."
+
+msgid "Unsafe device or power state"
+msgstr "Gléas nó stádas cumhachta neamhshábháilte"
+
+msgid "Unspecified failure"
+msgstr "Teip gan sonrú"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Firmware Uke gan tacaíocht nó truaillithe ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP fastboot gan tacaíocht nó damáiste"
+
+msgid "Unsupported payload"
+msgstr "Páluas gan tacaíocht"
+
+msgid "Unsupported sparse chunk"
+msgstr "Bloc íomhá scaipthe gan tacaíocht"
+
+msgid "Until reboot"
+msgstr "Go dtí go n- atosófar"
+
+msgid "Unverified partition geometry"
+msgstr "Céimseata deighiltí gan fhíorú"
 
 msgid "Update"
 msgstr "Nuashonrú"
 
+msgid "Update Fedora"
+msgstr "Nuashonraigh Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Nuashonrú nó deisiú le DNF"
+
+msgid "Updating"
+msgstr "Á Nuashonrú"
+
+msgid "Uptime"
+msgstr "Am Oibriúcháin"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Úsáid eochair chláraithe SSH ar feadh suas le 15 nóiméad. Má ghlasáiltear nó má stoptar an líonra, cuirfear deireadh le rochtain."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Úsáid meáin USB indiúscartha amháin. Níor athraigh an córas comhad."
+
+msgid "Use key only"
+msgstr "Úsáid eochair amháin"
+
+msgid "Use the built-in touchscreen."
+msgstr "Bain úsáid as an scáileán tadhaill tógtha."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Bain úsáid as an scáileán tadhaill agus cuir isteach do phasfhocal."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Úsáid Wi-Fi iontaofa amháin. Is féidir leis an úsáideoir Fedora roghnaithe logáil isteach le focal faire nó eochair chláraithe ar feadh cúig nóiméad. Fíoraigh méarlorg an óstríomhaire ar an ríomhaire."
+
+msgid "User session"
+msgstr "Seisiún Úsáideora"
+
+msgid "Verified"
+msgstr "Fíoraithe"
+
+msgid "Verify"
+msgstr "Fíoraigh"
+
+msgid "Verify ZIP"
+msgstr "Fíoraigh ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "An slabhra a fhíorú agus a leathnú ar an gceann scríbe céanna"
+
+msgid "Verify and stage"
+msgstr "Fíoraigh agus stáitse"
+
+msgid "Verify chain"
+msgstr "Fíoraigh slabhra"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Fíoraigh ceithre íomhá Fedora le haghaidh suiteála. Ní scríobhann fíorú firmware Xiaomi deighiltí riamh."
+
+msgid "Verify host key · reget / reput"
+msgstr "Fíoraigh eochair an óstríomhaire · reget / reput"
+
+msgid "Verify image"
+msgstr "Fíoraigh Íomhá"
+
+msgid "Verify installer…"
+msgstr "Deimhnigh suiteálaí…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Fíoraigh an comhad logánta vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Fíoraigh an eochair óstach seo ar do ríomhaire."
+
+msgid "Verifying"
+msgstr "Á fhíorú"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 á fhíorú…"
+
+msgid "View contents"
+msgstr "Féach ar an ábhar"
+
+msgid "View log"
+msgstr "Amharc ar logchomhad"
+
+msgid "View logs"
+msgstr "Amharc ar logchomhaid"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "RABHADH — ROCHTAIN IOMLÁN DISK"
+
+msgid "WPA2 password"
+msgstr "Focal faire WPA2"
+
+msgid "Waiting for PC"
+msgstr "Ag feitheamh le ríomhaire"
+
+msgid "Waiting for a computer"
+msgstr "Ag feitheamh le ríomhaire"
+
+msgid "Waiting for host"
+msgstr "Ag feitheamh le hóstríomhaire"
+
+msgid "Waiting for the computer"
+msgstr "Ag feitheamh leis an ríomhaire"
+
+msgid "Warm"
+msgstr "Te"
+
 msgid "Warning"
 msgstr "Rabhadh"
+
+msgid "Watchdog"
+msgstr "Madraí faire"
+
+msgid "Watchdog timer expire"
+msgstr "Téann an t- uaineadóir watchdog as feidhm"
+
+msgid "Wear warning"
+msgstr "Rabhadh caitheamh"
+
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Níl an gléas Wi-Fi ar fáil."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Gléas Wi-Fi gan bhainistiú."
+
+msgid "Wi-Fi interface missing."
+msgstr "Comhéadan Wi-Fi ar iarraidh."
+
+msgid "Wi-Fi password"
+msgstr "Focal faire Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Gan Fedora, ritheann Wi-Fi agus SSH i RAM."
+
+msgid "Working"
+msgstr "Ag obair"
+
+msgid "Working…"
+msgstr "Ag obair…"
+
+msgid "Writable clone"
+msgstr "Clón inscríofa"
+
+msgid "Writable clone created"
+msgstr "Cruthaíodh clón inscríofa"
+
+msgid "Write"
+msgstr "Scríobh"
+
+msgid "Write and verify"
+msgstr "Scríobh agus fíoraigh"
+
+msgid "Write failed"
+msgstr "Theip ar scríobh"
+
+msgid "Write image"
+msgstr "Scríobh íomhá"
+
+msgid "Write not verified. Check disk. "
+msgstr "Níor fíoraíodh scríobh. Seiceáil an diosca. "
+
+msgid "Write to partition…"
+msgstr "Scríobh go deighiltí…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Scríobh neamhfhíoraithe. Caomhnaigh do chúltaca USB."
+
+msgid "Writeback"
+msgstr "Scríobh go diosca"
+
+msgid "Write…"
+msgstr "Scríobh…"
+
+msgid "Writing image"
+msgstr "Íomhá á scríobh"
+
+msgid "Wrong UFS LUN"
+msgstr "Aonad loighciúil UFS mícheart"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "D'fhéadfá sonraí a chailleadh nó Linux a chosc ó thosú."
+
+msgid "Your Fedora password is required."
+msgstr "Tá do phasfhocal Fedora de dhíth."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Tá d' fhillteán baile comhroinnte thar MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Do fhillteán baile · Orduithe inléite amháin"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "Ní ionann ZIP agus .sha256. Faigh cóip úr."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM riachtanais ar a laghad 1.5 GiB ar fáil."
+
+msgid "ext4 error"
+msgstr "earráid ext4"
+
+msgid "raw"
+msgstr "amh"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "aisghabháil · RAM amháin · 5 nóiméad"
+
+msgid "root · Writable"
+msgstr "root · Inscríofa"
 
 msgid "‹  Back"
 msgstr "‹  Ar Ais"

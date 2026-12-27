@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ro\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Copie de rezervă completă"
+
+msgid "   Incremental"
+msgstr "   Copie de rezervă incrementală"
+
+msgid "   Path too long"
+msgstr "   Calea prea lungă"
+
 msgid "   ·   Connected"
 msgstr "   ·   Conectat"
+
+msgid "   ·   First "
+msgstr "   ·   În primul rând "
+
+msgid "   ·   Saved"
+msgstr "   ·   Salvat"
+
+msgid " GB free"
+msgstr " GB liber"
+
+msgid " day"
+msgstr " zi"
+
+msgid " days"
+msgstr " zile"
+
+msgid " entries   ·   "
+msgstr " Intrări   ·   "
+
+msgid " free"
+msgstr " liber"
+
+msgid " items"
+msgstr " Articole"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Reţele   ·   Selectarea unui punct de acces"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " selectat"
+
+msgid " · Active"
+msgstr " · Activ"
+
+msgid " · External disk"
+msgstr " · Unitate de disc extern"
+
+msgid " · Fast"
+msgstr " · Rapid"
+
+msgid " · High"
+msgstr " · Ridicat"
+
+msgid " · Lowest battery"
+msgstr " · Cea mai scăzută baterie"
+
+msgid " · No battery data"
+msgstr " · Nu există date despre baterie"
+
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Încărcarea lentă a bateriei"
 
 msgid "+ Folder"
 msgstr "+ Dosar"
@@ -11,17 +80,98 @@ msgstr "+ Dosar"
 msgid "+ New folder"
 msgstr "+ Dosar nou"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Elimină numai pachetele RPM descărcate. Aplicațiile instalate și fișierele personale rămân intacte."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Cel puțin 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB rezervă minimă"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB aliniere · super stații cu Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 verificări · Revizuiți mai întâi raportul"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Spatele menține shell-ul în funcțiune"
+
+msgid "32 days"
+msgstr "32 de zile"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Sunt necesare suportul pentru subvolume și snapshot."
+
+msgid "A modified super requires matching stock images."
+msgstr "Un super modificat necesită imagini de stoc potrivite."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "A fost găsit un jurnal anterior al nucleului. Exportați pstore înainte de repornire."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Se creează un subvolum separat. Sistemul de operare și selecția de boot rămân neschimbate."
+
+msgid "A single eligible USB drive is required."
+msgstr "Este necesară o singură unitate USB eligibilă."
+
+msgid "A trusted system keyring is required."
+msgstr "Este necesar un portchei de sistem de încredere."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB permite transferul de fișiere și diagnosticarea la domiciliu. Verificați separat cheia unui computer nou. Deconectarea încheie sesiunea."
+
+msgid "ADB keys"
+msgstr "Taste ADB"
+
 msgid "About"
 msgstr "Despre"
+
+msgid "Accent"
+msgstr "Accentul"
 
 msgid "Actions"
 msgstr "Acțiuni"
 
+msgid "Active slot "
+msgstr "Slot activ "
+
+msgid "Active slot  "
+msgstr "Slot activ  "
+
+msgid "Active · Manage"
+msgstr "Activ · Gestionează"
+
 msgid "Add"
 msgstr "Adaugă"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Toate conexiunile SSH vor fi închise și parola de autentificare va fi oprită. SSH rămâne dezactivat dacă nu este disponibilă nicio cheie."
+
+msgid "Adjust capacity"
+msgstr "Reglați capacitatea"
+
+msgid "Administrator authentication"
+msgstr "Autentificare de administrator"
+
+msgid "Administrator session"
+msgstr "Sesiunea de administrator"
+
 msgid "Advanced"
 msgstr "Avansate"
+
+msgid "Advanced profile required"
+msgstr "Profil avansat necesar"
+
+msgid "Advanced roles"
+msgstr "Roluri avansate"
+
+msgid "After · Android + Fedora"
+msgstr "După · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Aliniere"
@@ -29,14 +179,131 @@ msgstr "Aliniere"
 msgid "All"
 msgstr "Toate"
 
+msgid "All partitions"
+msgstr "Toate partițiile"
+
+msgid "Allocate space to both systems."
+msgstr "Alocați spațiu pentru ambele sisteme."
+
+msgid "Allow ADB access?"
+msgstr "Permiteți accesul ADB?"
+
+msgid "Allow once"
+msgstr "Permiteți o singură dată"
+
+msgid "Allow serial shell?"
+msgstr "Permiteți shell-ul serial?"
+
+msgid "Allow this computer?"
+msgstr "Permiteți acest computer?"
+
+msgid "Always allow"
+msgstr "Permite întotdeauna"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Senzorul de lumină ambientală indisponibil."
+
+msgid "An administrator password is required."
+msgstr "Este necesară o parolă de administrator."
+
+msgid "Analyze"
+msgstr "Analizează."
+
+msgid "Android and OTA"
+msgstr "Android și OTA"
+
+msgid "Android layout"
+msgstr "Layout pentru Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Cel puțin 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonim"
+
+msgid "Any"
+msgstr "Orice"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Oricine are acces la unitate poate citi acest nou fișier, fără a scrie pe partiție."
+
+msgid "Applied until reboot"
+msgstr "Aplicat până la repornire"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Aplică remedierile automate e2fsck. Fă backup mai întâi. Continuă?"
+
+msgid "Approval pending"
+msgstr "Aprobarea în așteptare"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Aprobă un computer nou pe ecranul ADB."
+
+msgid "April"
+msgstr "aprilie"
+
+msgid "Archive"
+msgstr "Arhivă"
+
+msgid "Archive already exists."
+msgstr "Arhiva există deja."
+
+msgid "Archive and vault"
+msgstr "Arhivă și seif"
+
+msgid "Archive operation"
+msgstr "Operațiunea de arhivare"
+
+msgid "Archive operation failed. Retry."
+msgstr "Operațiunea de arhivare a eșuat."
+
 msgid "Archives"
 msgstr "Arhive"
+
+msgid "Assume full ZIP"
+msgstr "Presupune ZIP complet"
+
+msgid "At least 12 characters"
+msgstr "Cel puțin 12 caractere"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Cel puțin 12 caractere · Numai Wi-Fi de încredere"
+
+msgid "At least 40 GiB"
+msgstr "Cel puțin 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Cel puțin 50 GiB · Doar spațiu"
+
+msgid "At least 64 GiB"
+msgstr "Cel puțin 64 GiB"
+
+msgid "August"
+msgstr "august"
+
+msgid "Authenticate at startup"
+msgstr "Autentificare la pornire"
+
+msgid "Authenticate for repair"
+msgstr "Autentifică-te pentru reparare"
 
 msgid "Authentication"
 msgstr "Autentificare"
 
+msgid "Authentication failed"
+msgstr "Autentificarea a eșuat"
+
 msgid "Auto"
 msgstr "Automat"
+
+msgid "Auto-rotate"
+msgstr "Rotire automată"
+
+msgid "Automatic brightness"
+msgstr "Reglare automată a luminozităţii"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnosticare automată a defectelor"
 
 msgid "Available"
 msgstr "Disponibil"
@@ -44,17 +311,68 @@ msgstr "Disponibil"
 msgid "Back"
 msgstr "Înapoi"
 
+msgid "Back to partitions"
+msgstr "Înapoi la partiții"
+
+msgid "Back to split"
+msgstr "Înapoi la split"
+
+msgid "Back up over SSH"
+msgstr "Backup prin SSH"
+
 msgid "Backup"
 msgstr "Copie de siguranță"
+
+msgid "Backup acknowledgment"
+msgstr "Confirmare de backup"
+
+msgid "Backup mismatch"
+msgstr "Neconcordanță de backup"
+
+msgid "Backup passphrase"
+msgstr "Parolă de rezervă"
+
+msgid "Backup tools"
+msgstr "Instrumente de backup"
+
+msgid "Backup verified · Review install"
+msgstr "Backup verificat · Revizuiește instalarea"
+
+msgid "Backups"
+msgstr "Copii de rezervă"
+
+msgid "Bad"
+msgstr "Rău."
+
+msgid "Bad image digest"
+msgstr "Sumă de control a imaginii greșită"
+
+msgid "Bad sparse header"
+msgstr "Antet de imagine slabă nevalid"
 
 msgid "Battery"
 msgstr "Acumulator"
 
+msgid "Battery and temperature"
+msgstr "Baterie și temperatură"
+
 msgid "Battery health"
 msgstr "Sănătate acumulator"
 
+msgid "Battery temperature"
+msgstr "Temperatura bateriei"
+
 msgid "Battery, thermals and storage"
 msgstr "Baterie, temperatură și stocare"
+
+msgid "Before and after"
+msgstr "Înainte și după"
+
+msgid "Before · "
+msgstr "Înainte · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Numai USB gol. Nu se poate anula. Nu deconectați."
 
 msgid "Blocked"
 msgstr "Blocată"
@@ -65,29 +383,284 @@ msgstr "demarare"
 msgid "Boot and error logs"
 msgstr "Jurnale de pornire și erori"
 
+msgid "Boot and slots"
+msgstr "Boot și sloturi"
+
+msgid "Boot chain"
+msgstr "Lanț de încălțăminte"
+
+msgid "Boot events"
+msgstr "Evenimente de boot"
+
+msgid "Boot logs"
+msgstr "Jurnale de boot"
+
+msgid "Boot rescue"
+msgstr "Salvarea cu barca"
+
+msgid "Boot rescue?"
+msgstr "Salvarea cu barca?"
+
+msgid "Boot slot A?"
+msgstr "Slotul de încărcare A?"
+
+msgid "Boot slot B?"
+msgstr "Slotul de boot B?"
+
+msgid "Boot slots"
+msgstr "Sloturi pentru boot"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Stare boot · 4 MiB necesari"
+
+msgid "Boot system A"
+msgstr "Sistem de încărcare A"
+
+msgid "Boot system B"
+msgstr "Sistem de încărcare B"
+
+msgid "Boot timeout"
+msgstr "Timp de încărcare"
+
 msgid "Brightness"
 msgstr "Luminozitate"
+
+msgid "Brightness control unavailable."
+msgstr "Controlul luminozităţii nu este disponibil."
+
+msgid "Browse archives"
+msgstr "Răsfoiește arhivele"
 
 msgid "Browse files"
 msgstr "Răsfoiește fișiere"
 
+msgid "Browse members"
+msgstr "Răsfoiește membrii"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Selectează pentru clonare"
+
+msgid "Btrfs snapshots"
+msgstr "Instantaneele Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Destinația ocupată sau duplicată"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Doar în citire"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   cu scriere"
+
+msgid "CHROOT options"
+msgstr "Opțiuni de CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Scris"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Recuperare după DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Sistem de reparare"
+
+msgid "CPU auto"
+msgstr "CPU automat"
+
+msgid "CPU saver"
+msgstr "Economizor de CPU"
+
+msgid "Cache"
+msgstr "Memorie de cache"
+
+msgid "Calibration required"
+msgstr "Este necesară calibrarea"
+
 msgid "Cancel"
 msgstr "Renunță"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Nu se poate găsi sau monta Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Nu se pot inspecta fișierele."
+
+msgid "Cannot open file session."
+msgstr "Nu se poate deschide sesiunea de fișier."
+
+msgid "Cannot open provisioning input"
+msgstr "Nu se poate deschide intrarea de aprovizionare"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Nu se poate citi arhiva. Linkurile, fișierele speciale și căile nesigure sunt respinse. Limita de 10,000 Intrări şi ieşiri 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nu pot citi cheile"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Nu se poate utiliza această arhivă. Verificați semnătura editorului."
 
 msgid "Capacity"
 msgstr "Capacitate"
 
+msgid "Capacity unknown"
+msgstr "Capacitate necunoscută"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Verifică datele de autentificare, bateria și conexiunea USB."
+
+msgid "Change GPT"
+msgstr "Schimbă GPT"
+
+msgid "Changed"
+msgstr "Modificat"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Modificările sunt salvate pe disc. O comandă incorectă poate împiedica Fedora să pornească.Tastați exit pentru a ieși."
+
+msgid "Charging"
+msgstr "Încărcarea bateriei"
+
+msgid "Check"
+msgstr "Verificare"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Verificați utilitarele și permisiunile Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Verificați USB, dimensiunea ZIP și RAM liber."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Verificați Wi-Fi și cheia SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Verificați Wi-Fi, destinația SSH, known_hosts și id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Verificarea și repararea ext4"
+
+msgid "Check available memory and session."
+msgstr "Verificați memoria disponibilă și sesiunea."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Verificați starea bateriei, încărcarea (cel puțin 40%), spațiul Fedora (8 GiB) și limitele arhivei.Lăsați 2 GiB liberi pe destinație."
+
+msgid "Check battery, packages and storage."
+msgstr "Verificați bateria, pachetele și stocarea."
+
+msgid "Check charge and free space."
+msgstr "Verificați încărcarea și spațiul liber."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Verificarea a eșuat. GPT neschimbat."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Verificaţi volumul şi nivelul bateriei."
+
+msgid "Check kernel"
+msgstr "Verificarea nucleului"
+
+msgid "Check password length"
+msgstr "Verificați lungimea parolei"
+
+msgid "Check space and battery."
+msgstr "Verificați spațiul și bateria."
+
+msgid "Check system"
+msgstr "Sistem de verificare"
+
+msgid "Check system health"
+msgstr "Verificarea stării de sănătate a sistemului"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Verificați lanțul USB, fraza de acces, spațiul și numele țintă. Fișierele existente nu sunt niciodată suprascrise."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Verificaţi cablul de date şi portul USB de pe computer. Încercaţi să vă conectaţi din nou."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Verificați unitatea USB ext4 și fraza de acces. Numai partițiile suportate, inactive pot fi citite. Fișierele existente sunt păstrate."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Verificați backup-ul complet și fiecare legătură pe aceeași destinație.Porniți un nou backup complet, dacă este necesar."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Verificați baza de date a pachetelor, actualizați Fedora sau reinstalați pachetele de bază.Reîmprospătați pentru a vedea ultimul jurnal DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Verificați jurnalul de boot anterior pentru timeout-uri. Deconectați dispozitivele USB și încercați din nou."
+
+msgid "Check your input."
+msgstr "Verificaţi-vă intrarea."
+
+msgid "Check, upgrade or repair"
+msgstr "Verificați, actualizați sau reparați"
+
+msgid "Checking SSH…"
+msgstr "Verificarea SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Verificarea ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Verificarea semnăturii şi a conţinutului…"
+
+msgid "Checking system…"
+msgstr "Sistem de verificare…"
+
+msgid "Choose a home file to restore"
+msgstr "Alegeți un fișier de pornire pentru restaurare"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Alegeți un nume nou într-un dosar existent."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Alegeți o partiție · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Instalarea curată șterge toate datele utilizatorului, scrie super, userdata și active dtbo și boot. Verificați backup-urile și calea externă de recuperare."
+
+msgid "Clean packages"
+msgstr "Pachete de curățare"
+
 msgid "Cleanup"
 msgstr "Curățare"
+
+msgid "Cleanup plan"
+msgstr "Planul de curățare"
+
+msgid "Clear"
+msgstr "Clar."
 
 msgid "Clear history"
 msgstr "Curăță istoricul"
 
+msgid "Clear package cache"
+msgstr "Goliți cache-ul pachetului"
+
+msgid "Clear sideload files"
+msgstr "Ștergeți fișierele sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Ceasul nu este disponibil. Sincronizează ora în Fedora."
+
 msgid "Close"
 msgstr "Închide"
 
+msgid "Close connections first"
+msgstr "Închideți mai întâi conexiunile"
+
 msgid "Close terminal"
 msgstr "Închide terminalul"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Închideți transferurile și utilizați o sesiune de administrator local."
+
+msgid "Close transfers first."
+msgstr "Închide transferurile mai întâi."
+
+msgid "Cold"
+msgstr "Rece."
 
 msgid "Columns"
 msgstr "Coloane"
@@ -95,14 +668,62 @@ msgstr "Coloane"
 msgid "Compare"
 msgstr "Compară"
 
+msgid "Compare home files in two archives"
+msgstr "Compară fișierele home din două arhive"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Compară cheia ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Comparaţi amprenta PC-ului"
+
 msgid "Completed"
 msgstr "Încheiate"
 
 msgid "Confirm"
 msgstr "Confirmă"
 
+msgid "Confirm action"
+msgstr "Confirmați acțiunea"
+
+msgid "Confirm on device"
+msgstr "Confirmați pe dispozitiv"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Confirmați pe ecranul tactil încorporat."
+
+msgid "Confirm operation"
+msgstr "Confirmați operațiunea"
+
+msgid "Confirmation mismatch"
+msgstr "Neconcordanță de confirmare"
+
+msgid "Confirmed"
+msgstr "Confirmat"
+
 msgid "Connect"
 msgstr "Conectează"
+
+msgid "Connect a USB data cable"
+msgstr "Conectarea unui cablu de date USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Conectaţi un cablu de date USB pentru MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Conectaţi un cablu de date USB la un PC."
+
+msgid "Connect from PC"
+msgstr "Conectare de la PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Conectați o unitate USB ext4 cu spațiu liber. Acest lucru schimbă doar tabelul de partiții. Fișierele nu sunt mutate și niciun sistem de operare nu este instalat. Datele pot fi pierdute."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Conectează-te mai întâi la Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Conectează-te cu parola"
 
 msgid "Connected"
 msgstr "Conectat"
@@ -119,23 +740,62 @@ msgstr "Detaliile conexiunii"
 msgid "Connection failed"
 msgstr "Conexiunea a eșuat"
 
+msgid "Connection failed. Check the password."
+msgstr "Conexiunea a eșuat. Verificați parola."
+
 msgid "Connections"
 msgstr "Conexiuni"
 
 msgid "Continue"
 msgstr "Continuă"
 
+msgid "Continue to Fedora"
+msgstr "Continuă la Fedora"
+
+msgid "Cool"
+msgstr "Răcoros"
+
+msgid "Copied and verified"
+msgstr "Copiat și verificat"
+
 msgid "Copy"
 msgstr "Copiază"
+
+msgid "Copy and verify"
+msgstr "Copiază și verifică"
+
+msgid "Copy files to USB"
+msgstr "Copierea fişierelor pe USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Copiați mai întâi atunci când vă deplasați pe discuri."
 
 msgid "Copy here"
 msgstr "Copiază aici"
 
+msgid "Copy queue"
+msgstr "Coadă de copiere"
+
+msgid "Copy to"
+msgstr "Copiază în"
+
 msgid "Copying"
 msgstr "Copiere"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nu s-a putut aplica modul CPU la toate clusterele."
+
+msgid "Could not save. Remove a key."
+msgstr "Imposibil de salvat. Eliminați o cheie."
+
 msgid "Create"
 msgstr "Creează"
+
+msgid "Create ZIP"
+msgstr "Creează un ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Crearea unui instantaneu sau a unei copii inscriptibile"
 
 msgid "Create folder"
 msgstr "Creează dosar"
@@ -146,20 +806,113 @@ msgstr "Creează…"
 msgid "Critical"
 msgstr "Critic"
 
+msgid "Current administrator session"
+msgstr "Sesiunea curentă de administrator"
+
+msgid "Current boot"
+msgstr "Boot curent"
+
+msgid "Current layout"
+msgstr "Aspectul curent"
+
+msgid "Current layout and new plan"
+msgstr "Amenajarea actuală și planul nou"
+
+msgid "Custom names and order"
+msgstr "Nume și ordine personalizate"
+
 msgid "Cut"
 msgstr "Decupează"
+
+msgid "DEFLATE init"
+msgstr "Nu se poate porni DEFLATE"
+
+msgid "DNF cache"
+msgstr "Cache DNF"
+
+msgid "DNF check"
+msgstr "Verificare DNF"
+
+msgid "DNF completed."
+msgstr "DNF finalizat."
+
+msgid "DNF job running…"
+msgstr "Job DNF în execuție…"
+
+msgid "DNF packages"
+msgstr "Pachete de DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF reinstalează bash, coreutils, RPM și dnf5. Păstrați alimentarea pornită până la finalizarea lucrării."
+
+msgid "DNF reported an error."
+msgstr "DNF a raportat o eroare."
+
+msgid "DNF update"
+msgstr "Actualizare DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF actualizează spațiul de utilizator Fedora. Pachetele Kernel, Recovery și Boot sunt excluse. Păstrați alimentarea pornită până la finalizarea sarcinii."
 
 msgid "Dark"
 msgstr "Întunecat"
 
+msgid "Data allocation"
+msgstr "Alocarea datelor"
+
+msgid "Data loss consent"
+msgstr "Consimțământul privind pierderea datelor"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Este posibil să se piardă date. Tastați exact pentru confirmare."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Datele de pe partiția selectată pot fi pierdute. Verificați backupul și numărul partiției. Scrierea nu poate fi anulată."
+
+msgid "Data partitions"
+msgstr "Partiții de date"
+
+msgid "Data · "
+msgstr "Date · "
+
+msgid "Date ↓"
+msgstr "Data ↓"
+
+msgid "Dead"
+msgstr "Mort."
+
+msgid "December"
+msgstr "decembrie"
+
+msgid "Decrypt"
+msgstr "Decriptare"
+
+msgid "Decrypt file"
+msgstr "Decriptarea fișierului"
+
 msgid "Delete"
 msgstr "Șterge"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Ștergeți conturi, date personale și aplicații adăugate?"
 
 msgid "Delete files"
 msgstr "Șterge fișierele"
 
+msgid "Delete staged files?"
+msgstr "Ștergeți fișierele intermediare?"
+
+msgid "Delete…"
+msgstr "Șterge…"
+
 msgid "Deny"
 msgstr "Refuză"
+
+msgid "Dependencies"
+msgstr "Dependențe"
+
+msgid "Dependencies and core files"
+msgstr "Dependențe și fișiere de bază"
 
 msgid "Desktop"
 msgstr "Birou"
@@ -167,20 +920,41 @@ msgstr "Birou"
 msgid "Details"
 msgstr "Detalii"
 
+msgid "Detected"
+msgstr "Detectată"
+
 msgid "Device"
 msgstr "Dispozitiv"
+
+msgid "Device mode"
+msgstr "Modul de dispozitiv"
 
 msgid "Device status"
 msgstr "Stare dispozitiv"
 
+msgid "Device, versions and installation"
+msgstr "Dispozitiv, versiuni și instalare"
+
 msgid "Devices"
 msgstr "Dispozitive"
+
+msgid "Diagnose"
+msgstr "Diagnosticul"
 
 msgid "Diagnostics"
 msgstr "Diagnosticare"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnosticare şi integritate RPM"
+
 msgid "Disabled"
 msgstr "Dezactivat"
+
+msgid "Discard RAM copy"
+msgstr "Aruncă copia RAM"
+
+msgid "Discharging"
+msgstr "Descărcarea de gestiune"
 
 msgid "Disconnect"
 msgstr "Deconectează"
@@ -191,8 +965,35 @@ msgstr "Deconectat"
 msgid "Disk"
 msgstr "Disc"
 
+msgid "Disk & network"
+msgstr "Disc & rețea"
+
+msgid "Disk check"
+msgstr "Verificarea discului"
+
+msgid "Disk passphrase"
+msgstr "Fraza de acces la disc"
+
+msgid "Disk report"
+msgstr "Raport de disc"
+
+msgid "Disk response unavailable"
+msgstr "Răspunsul discului nu este disponibil"
+
+msgid "Disk usage"
+msgstr "Utilizarea pe disc"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disc · UFS + USB  /  Rețea · Exclude loopback"
+
 msgid "Display"
 msgstr "Afișare"
+
+msgid "Display and CPU"
+msgstr "Afișaj și CPU"
+
+msgid "Display and appearance"
+msgstr "Afișare și aspect"
 
 msgid "Display, security and input"
 msgstr "Ecran, securitate și introducere"
@@ -203,20 +1004,134 @@ msgstr "Gata"
 msgid "Download"
 msgstr "Descarcă"
 
+msgid "Download system archive"
+msgstr "Descărcați arhiva de sistem"
+
 msgid "Downloading"
 msgstr "Se descarcă"
+
+msgid "Downloading system…"
+msgstr "Sistem de descărcare…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Descărcări și ADB sideload"
+
+msgid "Dual"
+msgstr "Dublu"
+
+msgid "Duplicate files"
+msgstr "Fișiere duplicate"
+
+msgid "Each account has its own trusted computers."
+msgstr "Fiecare cont are propriile computere de încredere."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Fiecare copie de sistem se potrivește cu slotul său de boot."
 
 msgid "Edit"
 msgstr "Modifică"
 
+msgid "Empty folder"
+msgstr "Folder gol"
+
+msgid "Enable 5 min"
+msgstr "Activează 5 min"
+
 msgid "Enabled"
 msgstr "Activat"
+
+msgid "Encrypt"
+msgstr "Criptează"
+
+msgid "Encrypt and back up"
+msgstr "Criptare și backup"
+
+msgid "Encrypt file"
+msgstr "Criptează fișierul"
+
+msgid "Encrypted USB backup"
+msgstr "Backup USB criptat"
+
+msgid "Encrypted partition backups"
+msgstr "Backup-uri criptate ale partițiilor"
+
+msgid "Encrypted remote backup"
+msgstr "Backup criptat la distanță"
 
 msgid "Encryption"
 msgstr "Criptare"
 
+msgid "Enter"
+msgstr "Intră."
+
+msgid "Enter the backup passphrase."
+msgstr "Introduceţi fraza de acces de rezervă."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Introduceți originalul userdata Capacitatea de a previzualiza."
+
+msgid "Erase"
+msgstr "Șterge"
+
+msgid "Erase all data and install"
+msgstr "Ștergeți toate datele și instalați"
+
+msgid "Erase and install"
+msgstr "Ștergeți și instalați"
+
+msgid "Error "
+msgstr "Eroare "
+
+msgid "Error help"
+msgstr "Ajutor pentru eroare"
+
 msgid "Errors"
 msgstr "Erori"
+
+msgid "Errors corrected."
+msgstr "Erorile au fost corectate."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Efectuați o copie de rezervă înainte de a încerca repararea automată."
+
+msgid "Estimate"
+msgstr "Estimare"
+
+msgid "Estimate includes excluded files."
+msgstr "Estimarea include fișierele excluse."
+
+msgid "Estimate unavailable"
+msgstr "Estimarea nu este disponibilă"
+
+msgid "Estimated full in · "
+msgstr "Estimarea completă în · "
+
+msgid "Estimated wear · A"
+msgstr "Uzură estimată · A"
+
+msgid "Estimated wear · B"
+msgstr "Uzură estimată · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Exclude boot, firmware, chei cunoscute și cache-uri."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Exclude extrasurile · 0 – 100%"
+
+msgid "Execute"
+msgstr "Execută"
+
+msgid "Existing dual boot"
+msgstr "Sistem dual boot existent"
+
+msgid "Existing files are preserved."
+msgstr "Fișierele existente sunt păstrate."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Partițiile existente nu pot fi numărate de două ori."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Așteptați Uke Fedora manifest.json, SHA256SUMS, boot.img și linux.img sau userdata.img."
 
 msgid "Expired"
 msgstr "Expirat"
@@ -224,26 +1139,173 @@ msgstr "Expirat"
 msgid "Export"
 msgstr "Exportă"
 
+msgid "Export as a file on USB"
+msgstr "Export ca fișier pe USB"
+
+msgid "Export image"
+msgstr "Exportă imaginea"
+
+msgid "Export to USB"
+msgstr "Export pe USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Exportarea imaginii necriptate pe USB"
+
+msgid "External volume"
+msgstr "Volum extern de stocare"
+
 msgid "Extract"
 msgstr "Extrage"
+
+msgid "Extract to folder"
+msgstr "Extragerea în folder"
+
+msgid "Extraction folder"
+msgstr "Folder de extragere"
+
+msgid "Extras"
+msgstr "Extra"
+
+msgid "Failed service start"
+msgstr "Pornirea serviciului a eșuat"
+
+msgid "Failed services"
+msgstr "Servicii eșuate"
+
+msgid "Failed. Check your entries."
+msgstr "Verificaţi-vă înregistrările."
+
+msgid "Fastboot pair prepared"
+msgstr "Perechea Fastboot pregătită"
+
+msgid "February"
+msgstr "februarie"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT cu scriere"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fișierele Fedora și pagina de pornire a acestui cont. Exclude boot, firmware, chei cunoscute și cache-uri. Fișiere personale pot conține date sensibile."
+
+msgid "Fedora in "
+msgstr "Fedora în România "
+
+msgid "Fedora only"
+msgstr "Doar pentru Fedora"
+
+msgid "Fedora packages"
+msgstr "Pachete de Fedora"
+
+msgid "Fedora repair center"
+msgstr "Centrul de reparații Fedora"
+
+msgid "Fedora root"
+msgstr "Rădăcina Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root verificat"
+
+msgid "Fedora share"
+msgstr "Partajare Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Cota Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora folosește tot spațiul rămas după extras."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Cel puțin 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Citește și scrie"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disc și terminal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Preluarea versiunilor GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Se preiau versiunile…"
+
+msgid "File changed. Select it again."
+msgstr "Fișierul a fost modificat. Selectați-l din nou."
+
+msgid "File copy"
+msgstr "Copie de fișier"
+
+msgid "File could not be saved"
+msgstr "Fișierul nu a putut fi salvat"
+
+msgid "File details"
+msgstr "Detalii despre fișier"
+
+msgid "File integrity"
+msgstr "Integritatea fișierelor"
+
 msgid "File name"
 msgstr "Denumire fișier"
+
+msgid "File operation in progress."
+msgstr "Operațiunea de fișier în curs."
+
+msgid "File restored"
+msgstr "Fișier restaurat"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Serviciul de fișiere a fost oprit. Rețeaua este încă activă."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Partajarea fișierelor și terminalul necesită o parolă de administrator."
 
 msgid "File system"
 msgstr "Sistem de fișiere"
 
+msgid "File systems"
+msgstr "Sisteme de fișiere"
+
+msgid "File transfer · Back to SSH"
+msgstr "Transfer de fișiere · Înapoi la SSH"
+
 msgid "Files"
 msgstr "Fișiere"
+
+msgid "Files and shell"
+msgstr "Fișiere și shell"
+
+msgid "Files extracted"
+msgstr "Fișierele extrase"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Fișierele vor fi mutate într-un folder nou Uke-… în casa ta. Fișiere existente sunt păstrate."
 
 msgid "Filesystem"
 msgstr "Sistem de fișiere"
 
+msgid "Filesystem check"
+msgstr "Verificarea sistemului de fișiere"
+
+msgid "Filesystem clean."
+msgstr "Sistemul de fișiere curat."
+
 msgid "Filters"
 msgstr "Filtre"
+
+msgid "First install"
+msgstr "Prima instalare"
+
+msgid "First only"
+msgstr "Numai pentru prima dată"
+
+msgid "Flashlight"
+msgstr "Lanternă"
+
+msgid "Flashlight unavailable."
+msgstr "Lanternă indisponibilă."
+
+msgid "Flashlight · 60 s"
+msgstr "Lanternă · 60 s"
 
 msgid "Folder"
 msgstr "Dosar"
@@ -251,14 +1313,101 @@ msgstr "Dosar"
 msgid "Folders and permissions"
 msgstr "Dosare și permisiuni"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Pentru USB, introduceți Backup de la acasă."
+
 msgid "Forget"
 msgstr "Uită"
+
+msgid "Forget saved network?"
+msgstr "Uitați rețeaua salvată?"
+
+msgid "Forget this computer"
+msgstr "Uită acest computer"
+
+msgid "Format status unavailable"
+msgstr "Starea formatului indisponibilă"
+
+msgid "Format unverified"
+msgstr "Formatul nu este verificat"
+
+msgid "Formatting ext4"
+msgstr "Formatarea sistemului ext4"
+
+msgid "Free space and cache"
+msgstr "Spațiu liber și cache"
+
+msgid "Friday"
+msgstr "vineri"
+
+msgid "Full"
+msgstr "Încărcată complet"
+
+msgid "Full + reserve"
+msgstr "Complet + rezervă"
+
+msgid "Full backup"
+msgstr "Copie de rezervă completă"
+
+msgid "Full file backup"
+msgstr "Backup complet al fișierelor"
+
+msgid "Full or incremental"
+msgstr "Complet sau incremental"
+
+msgid "Full stall"
+msgstr "Stație de memorie completă"
+
+msgid "GPT and rollback"
+msgstr "GPT și rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Schimbare GPT · Risc de pierdere a datelor"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Modificările GPT pot șterge date. Sistemele de fișiere nu sunt mutate."
+
+msgid "GPT digest failed"
+msgstr "GPT digest a eșuat"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT nu restaurează fișierele. Este necesară o copie de rezervă personală."
+
+msgid "GPT header checksum differs"
+msgstr "Suma de control a antetului GPT diferă"
+
+msgid "GPT map and USB edits"
+msgstr "Editarea hărții GPT și USB"
+
+msgid "GPT name"
+msgstr "Nume GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Citirea sursei GPT a fost incompletă"
+
+msgid "GPT tools"
+msgstr "Instrumente de GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT verificat. Instalați imagini de sistem înainte de pornire."
 
 msgid "Gateway"
 msgstr "Poartă"
 
+msgid "Generations"
+msgstr "Generații"
+
+msgid "GitHub access or verification failed."
+msgstr "Accesul sau verificarea GitHub a eșuat."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP local și USB"
+
 msgid "Go back"
 msgstr "Mergi înapoi"
+
+msgid "Go to path · home / usb"
+msgstr "Mergi la cale · acasă / USB"
 
 msgid "Good"
 msgstr "bună"
@@ -272,14 +1421,29 @@ msgstr "Grilă"
 msgid "Group"
 msgstr "Grup"
 
+msgid "Grow…"
+msgstr "Creste…"
+
 msgid "Help"
 msgstr "Ajutor"
 
 msgid "Hidden"
 msgstr "ascuns"
 
+msgid "Hidden SSID"
+msgstr "SSID ascuns"
+
+msgid "Hidden Wi-Fi"
+msgstr "Rețea Wi-Fi ascunsă"
+
 msgid "Hide"
 msgstr "Ascunde"
+
+msgid "Hide hidden files"
+msgstr "Ascunde fișierele ascunse"
+
+msgid "Hide keyboard"
+msgstr "Ascunde tastatura"
 
 msgid "History"
 msgstr "Istoric"
@@ -287,50 +1451,389 @@ msgstr "Istoric"
 msgid "Home"
 msgstr "Acasă"
 
+msgid "Home files"
+msgstr "Fișiere de acasă"
+
+msgid "Home files differing between the selected archives"
+msgstr "Fișierele Home diferă între arhivele selectate"
+
 msgid "Home folder"
 msgstr "Dosar Acasă"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Folder principal · Fişier unic · Maxim 1 GiB"
+
+msgid "Hot"
+msgstr "Fierbinte"
+
+msgid "I understand. Continue"
+msgstr "Am înțeles. Continuare"
+
+msgid "I verified my backup and recovery path"
+msgstr "Am verificat calea mea de backup și recuperare"
+
+msgid "I/O error"
+msgstr "Eroare de I/O"
+
+msgid "Identifiers hidden."
+msgstr "Identificatorii sunt ascunși."
 
 msgid "Idle"
 msgstr "Inactiv"
 
+msgid "Image"
+msgstr "Imagine de disc"
+
+msgid "Image exported to USB"
+msgstr "Imagine exportată pe USB"
+
+msgid "Image overflow"
+msgstr "Imaginea depășește capacitatea"
+
+msgid "Image verified"
+msgstr "Imaginea a fost verificată"
+
+msgid "Image · Read only"
+msgstr "Imagine · Doar în citire"
+
+msgid "Incremental"
+msgstr "Copie de rezervă incrementală"
+
+msgid "Incremental backup"
+msgstr "Copie de rezervă incrementală"
+
 msgid "Information"
 msgstr "Informație"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Intrare"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Inspectați sau reparați în chroot scris"
+
+msgid "Install age"
+msgstr "Vârsta de instalare"
+
+msgid "Install stopped · "
+msgstr "Instalarea a fost oprită · "
+
+msgid "Installation"
+msgstr "Instalare"
 
 msgid "Installation and partitioning"
 msgstr "Instalare și partiționare"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalarea a fost blocată. Verificați sesiunea și discul."
+
 msgid "Installed"
 msgstr "Instalat"
+
+msgid "Installed · Four partitions verified"
+msgstr "Instalat · Patru partiții verificate"
+
+msgid "Insufficient free space."
+msgstr "Spațiu liber insuficient."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Spațiu insuficient. Verificați capacitatea și partițiile opționale."
+
+msgid "Interface language"
+msgstr "Limba de interfaţă"
+
+msgid "Interface scale"
+msgstr "Scară de interfață"
+
+msgid "Internal layout"
+msgstr "Dispunere internă a camerei"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Descărcările întrerupte sunt reluate automat"
+
+msgid "Invalid compressed data"
+msgstr "Date comprimate nevalide"
+
+msgid "Invalid extent"
+msgstr "Interval de disc nevalid"
+
+msgid "Invalid name"
+msgstr "Nume nevalid"
+
+msgid "Invalid optional size."
+msgstr "Dimensiune opțională nevalidă."
+
+msgid "Invalid partition"
+msgstr "Partiție nevalidă"
+
+msgid "Invalid signature"
+msgstr "Semnătură nevalidă"
+
+msgid "Invalid value. Check the size."
+msgstr "Valoare nevalidă. Verificați dimensiunea."
+
+msgid "Irreversible · Active slot"
+msgstr "Ireversibil · Slot activ"
+
+msgid "January"
+msgstr "ianuarie"
+
+msgid "Join Wi-Fi"
+msgstr "Alăturați-vă Wi-Fi"
+
+msgid "July"
+msgstr "iulie"
+
+msgid "June"
+msgstr "iunie"
+
+msgid "KDE and GNOME"
+msgstr "KDE și GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Păstrați fișierele sau începeți de la zero"
+
+msgid "Keep my personal files"
+msgstr "Păstrați fișierele mele personale"
+
+msgid "Keep power and USB connected."
+msgstr "Păstrați alimentarea și USB conectat."
+
+msgid "Keep power and storage connected."
+msgstr "Păstrați alimentarea și stocarea conectate."
+
+msgid "Keep power on until completion."
+msgstr "Păstrați puterea până la finalizare."
+
+msgid "Keep power on until the job completes."
+msgstr "Păstraţi alimentarea pornită până la finalizarea lucrării."
+
+msgid "Keep the system"
+msgstr "Păstrați sistemul"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Păstraţi tableta pornită până la finalizarea operaţiei."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Păstrați fraza de acces, deoarece nu poate fi recuperată."
 
 msgid "Kernel"
 msgstr "Nucleu"
 
+msgid "Kernel and channel"
+msgstr "Kernel și canal"
+
+msgid "Kernel oops"
+msgstr "Nucleu · Eroare (oops)"
+
+msgid "Kernel panic"
+msgstr "Panica de kernel"
+
+msgid "Kernel recovery"
+msgstr "Recuperarea kernelului"
+
+msgid "Kernel · "
+msgstr "Nucleu · "
+
+msgid "Key exists. Use session only."
+msgstr "Cheia există. Folosește doar sesiunea."
+
+msgid "Key installation failed."
+msgstr "Instalarea cheii a eșuat."
+
 msgid "Keyboard"
 msgstr "Tastatură"
+
+msgid "Keyboard layout"
+msgstr "Aranjament de tastatură"
+
+msgid "Keyboard layout and devices"
+msgstr "Aspectul tastaturii și dispozitivele"
+
+msgid "Keys only"
+msgstr "Numai cheile"
+
+msgid "Keys only · 15 min"
+msgstr "Numai chei · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Doar în citire"
 
 msgid "Language"
 msgstr "Limbă"
 
+msgid "Language and input"
+msgstr "Limbă şi introducere"
+
 msgid "Language name"
 msgstr "Română"
+
+msgid "Last byte"
+msgstr "Ultimul octet"
+
+msgid "Latest known local package"
+msgstr "Ultimul pachet local cunoscut"
+
+msgid "Layout"
+msgstr "Aspect"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Modificările de aspect afectează întreaga zonă de date."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Lasă cel puțin 64 GiB pentru Android."
+
+msgid "Leaving cancels the download."
+msgstr "Ieșirea anulează descărcarea."
 
 msgid "Light"
 msgstr "Luminos"
 
+msgid "Lines examined · "
+msgstr "Linii examinate · "
+
+msgid "Linux space"
+msgstr "Spațiu pentru Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Rezumatul LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Fără extras folosește stoc userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Personalizat"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Fără selector"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Partiții opționale"
+
 msgid "List"
 msgstr "Listă"
+
+msgid "List truncated"
+msgstr "Lista trunchiată"
+
+msgid "Local "
+msgstr "Local "
+
+msgid "Local ZIP"
+msgstr "Cod poștal local"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Rețea locală · OpenSSH"
 
 msgid "Lock"
 msgstr "Blochează"
 
+msgid "Lock and monitor"
+msgstr "Blocați și monitorizați"
+
+msgid "Lock and session"
+msgstr "Blocare și sesiune"
+
+msgid "Lock private screens"
+msgstr "Blocarea ecranelor private"
+
+msgid "Lock rotation"
+msgstr "Blocarea rotației"
+
+msgid "Lock when idle at home"
+msgstr "Blocare atunci când este inactiv acasă"
+
+msgid "Locking cancels the paused queue."
+msgstr "Blocarea anulează coada întreruptă."
+
+msgid "Locking ends authorization."
+msgstr "Blocarea încheie autorizarea."
+
+msgid "Logs"
+msgstr "Jurnale"
+
+msgid "Looking for archives…"
+msgstr "Căutarea arhivelor…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Fișiere personale"
+
+msgid "MTP + serial shell"
+msgstr "MTP + shell serial"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Citește și scrie"
+
+msgid "MTP · Read only"
+msgstr "MTP · Doar în citire"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Face o copie locală a fișierului root Subvolum pe aceeași unitate. Subvolumele imbricate sunt excluse."
+
+msgid "Manage keys"
+msgstr "Gestionarea cheilor"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Manual capacity"
+msgstr "Capacitate manuală de încărcare"
+
+msgid "March"
+msgstr "martie"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Measured power"
+msgstr "Putere măsurată"
+
 msgid "Memory"
 msgstr "Memorie"
+
+msgid "Memory in use"
+msgstr "Memorie în uz"
+
+msgid "Memory pressure · 10 s"
+msgstr "Presiunea memoriei · 10 s"
+
+msgid "Memory settings"
+msgstr "Setări de memorie"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migrarea datelor Android criptate este neverificată."
+
+msgid "Minimums"
+msgstr "Minime"
+
+msgid "Missing SSH public key."
+msgstr "Lipsește cheia publică SSH."
+
+msgid "Missing UFS partition"
+msgstr "Lipsește partiția UFS"
+
+msgid "Missing signature"
+msgstr "Semnătură lipsă"
 
 msgid "Mode"
 msgstr "Regim"
 
+msgid "Monday"
+msgstr "luni"
+
+msgid "More actions  ›"
+msgstr "Mai multe acțiuni ›"
+
 msgid "Mount"
 msgstr "Montează"
+
+msgid "Mount failure"
+msgstr "Eșecul de montare"
+
+msgid "Mount read-only"
+msgstr "Montează doar în citire"
 
 msgid "Mouse"
 msgstr "Maus"
@@ -338,35 +1841,188 @@ msgstr "Maus"
 msgid "Move"
 msgstr "Mută"
 
+msgid "Move to"
+msgstr "Mută la"
+
 msgid "Moving"
 msgstr "Mutare"
+
+msgid "My files over USB"
+msgstr "Fişierele mele prin USB"
 
 msgid "Name"
 msgstr "Denumire"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Numele există deja. Alegeți un nume nou."
+
+msgid "Name ↑"
+msgstr "Numele tău ↑"
+
+msgid "Name…"
+msgstr "Numele fișierului…"
+
 msgid "Network"
 msgstr "Rețea"
+
+msgid "Network active"
+msgstr "Rețea activă"
+
+msgid "Network backup"
+msgstr "Backup în rețea"
+
+msgid "Network operation failed"
+msgstr "Operaţiunea de reţea a eşuat"
+
+msgid "Network profiles"
+msgstr "Profiluri de rețea"
+
+msgid "Network removed"
+msgstr "Rețeaua a fost eliminată"
+
+msgid "Network session ended."
+msgstr "Sesiunea de rețea a încheiat."
+
+msgid "Network task"
+msgstr "Sarcină de rețea"
+
+msgid "Network · RX + TX"
+msgstr "Reţea · RX + TX"
 
 msgid "New"
 msgstr "Nou"
 
+msgid "New file path"
+msgstr "Noua cale a fișierului"
+
 msgid "New folder"
 msgstr "Dosar nou"
+
+msgid "New unencrypted .img file"
+msgstr "Noul fișier .img necriptat"
 
 msgid "Next"
 msgstr "Următor"
 
+msgid "Next RAM terminal"
+msgstr "Următorul terminal RAM"
+
+msgid "Next boot target"
+msgstr "Următoarea țintă de boot"
+
+msgid "Next boot · "
+msgstr "Următorul boot · "
+
+msgid "No Android data or shared boot state."
+msgstr "Nu există date Android sau starea de boot partajată."
+
+msgid "No IPv4"
+msgstr "Fără IPv4"
+
+msgid "No USB data link"
+msgstr "Fără conexiune de date USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Nu s-a găsit niciun istoric USB pentru această selecție. Mai întâi faceți o copie de rezervă completă."
+
+msgid "No adjacent space"
+msgstr "Fără spațiu adiacent"
+
 msgid "No battery"
 msgstr "Fără acumulator"
+
+msgid "No differences in these home files."
+msgstr "Nu există diferențe în aceste fișiere de acasă."
+
+msgid "No disks"
+msgstr "Fără disc"
+
+msgid "No eligible Fedora administrator."
+msgstr "Niciun administrator Fedora eligibil."
+
+msgid "No eligible administrator"
+msgstr "Fără administrator eligibil"
+
+msgid "No eligible archives."
+msgstr "Nu există arhive eligibile."
+
+msgid "No image"
+msgstr "Nici o imagine"
+
+msgid "No items yet."
+msgstr "Niciun produs inca."
 
 msgid "No matches"
 msgstr "Nicio potrivire"
 
+msgid "No matching archives."
+msgstr "Nu există arhive potrivite."
+
+msgid "No networks found. Scan again."
+msgstr "Nu s-au găsit reţele. Scanaţi din nou."
+
+msgid "No partitions in this view."
+msgstr "Nu există partiții în această vedere."
+
+msgid "No password required"
+msgstr "Nu este necesară parola"
+
+msgid "No records"
+msgstr "Nu există înregistrări"
+
+msgid "No records available."
+msgstr "Nici o înregistrare disponibilă."
+
+msgid "No records to export."
+msgstr "Nu există înregistrări de exportat."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Nu există răspuns de la computer. Verificaţi cablul de date USB şi reîncercaţi."
+
+msgid "No saved computers"
+msgstr "Nu există computere salvate"
+
+msgid "No sideload files."
+msgstr "Nu există fișiere sideload."
+
+msgid "No signature"
+msgstr "Fără semnătură"
+
+msgid "No split without extra partitions."
+msgstr "Nici o împărțire fără partiții suplimentare."
+
+msgid "No trusted keyring"
+msgstr "Fără portchei de încredere"
+
+msgid "No verified GPT."
+msgstr "Niciun GPT verificat."
+
+msgid "No verified installation path."
+msgstr "Nicio cale de instalare verificată."
+
+msgid "No verified reset image available."
+msgstr "Nu este disponibilă nicio imagine de resetare verificată."
+
+msgid "No visible error entries"
+msgstr "Fără intrări de eroare vizibile"
+
 msgid "Normal"
 msgstr "Normală"
 
+msgid "Not charging"
+msgstr "Nu se încarcă"
+
+msgid "Not mounted"
+msgstr "Nu este montat"
+
+msgid "November"
+msgstr "noiembrie"
+
 msgid "OK"
 msgstr "Bine"
+
+msgid "October"
+msgstr "octombrie"
 
 msgid "Off"
 msgstr "Oprit"
@@ -374,29 +2030,155 @@ msgstr "Oprit"
 msgid "Offline"
 msgstr "Deconectat"
 
+msgid "Offline check"
+msgstr "Verificare offline"
+
 msgid "On"
 msgstr "Activă"
+
+msgid "On-screen keyboard"
+msgstr "Tastatură pe ecran"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Numai rezumate anonime sunt scrise pe USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Numai folderele goale pot fi șterse."
+
+msgid "Only local package information is shown."
+msgstr "Sunt afișate doar informațiile locale despre pachete."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Sunt incluse doar codul și o scurtă explicație."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Încredere doar în propriul PC.Această sesiune poate gestiona Wi-Fi, SSH, fișiere, backup-uri și actualizări prin ukerec.Spațiul de lucru Shell este temporar."
 
 msgid "Open"
 msgstr "Deschide"
 
+msgid "Open MTP read-only"
+msgstr "Deschideți MTP doar în citire"
+
+msgid "Open USB from Home first."
+msgstr "Deschideți mai întâi USB de la Home."
+
 msgid "Open folder"
 msgstr "Deschide dosarul"
+
+msgid "OpenPGP signature verified"
+msgstr "Semnătura OpenPGP verificată"
+
+msgid "Operation failed"
+msgstr "Operațiunea a eșuat"
+
+msgid "Operation failed."
+msgstr "Operațiunea a eșuat."
+
+msgid "Operation failed. Try again."
+msgstr "Operațiunea a eșuat. Încercați din nou."
+
+msgid "Operation stopped. "
+msgstr "Operaţiunea a fost oprită. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operațiunea nu este disponibilă. Verificați cerințele de pornire."
+
+msgid "Optional partitions"
+msgstr "Partiții opționale"
+
+msgid "Original extent"
+msgstr "Amploarea inițială"
+
+msgid "Original partition table."
+msgstr "Tabelul original de partiții."
+
+msgid "Original userdata capacity"
+msgstr "Original userdata Capacitate"
 
 msgid "Other"
 msgstr "Altele"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Alte swap-uri sau nuclee neacceptate"
+
+msgid "Out of memory"
+msgstr "Fără memorie"
+
+msgid "Over voltage"
+msgstr "Peste tensiune"
+
+msgid "Overheat"
+msgstr "Supraîncălzire"
+
 msgid "Overview"
 msgstr "Privire generală"
+
+msgid "Overwrite data"
+msgstr "Suprascrierea datelor"
 
 msgid "Owner"
 msgstr "Proprietar"
 
+msgid "Owner ID is preserved."
+msgstr "ID-ul proprietarului este păstrat."
+
 msgid "Ownership"
 msgstr "Proprietate"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG salvat în folderul dvs. de acasă."
+
+msgid "Package history"
+msgstr "Istoricul pachetelor"
+
+msgid "Package installation"
+msgstr "Instalarea pachetului"
+
+msgid "Partition backup verified"
+msgstr "Backupul partiției a fost verificat"
+
+msgid "Partition details"
+msgstr "Detalii despre partiție"
+
+msgid "Partition disk"
+msgstr "Disc de partiție"
+
+msgid "Partition manager"
+msgstr "Manager de partiții"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Planul partiției · Aliniere 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Dimensiuni de partiție"
+
+msgid "Partitioning"
+msgstr "Partiționare"
+
+msgid "Partitions"
+msgstr "Partiții"
+
+msgid "Passed"
+msgstr "A trecut."
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Fraza de acces · 8–128 octeţi"
+
 msgid "Password"
 msgstr "Parolă"
+
+msgid "Password and key · 5 min"
+msgstr "Parolă și cheie · 5 min"
+
+msgid "Password required"
+msgstr "Parolă necesară *"
+
+msgid "Password · 5 min"
+msgstr "Parolă · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Parolă, blocare inactivă și partajare"
 
 msgid "Paste"
 msgstr "Lipește"
@@ -404,44 +2186,239 @@ msgstr "Lipește"
 msgid "Pause"
 msgstr "Întrerupe"
 
+msgid "Paused"
+msgstr "În pauză"
+
 msgid "Pending"
 msgstr "În așteptare"
+
+msgid "Per action"
+msgstr "Pe acțiune"
 
 msgid "Performance"
 msgstr "Performanță"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Doriți să ștergeți definitiv acest articol? Acest lucru nu poate fi anulat."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Permisiunea expiră după 20 de secunde fără conexiune. Puteți încerca din nou."
+
 msgid "Permissions"
 msgstr "Permisiuni"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Datele personale și aplicațiile suplimentare sunt partajate."
+
+msgid "Physical keyboard"
+msgstr "Tastatură fizică"
+
+msgid "Physical partitions"
+msgstr "Partiții fizice"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Aşezaţi aparatul 24 Dec Stabil sau susținut Xiaomi firmware ZIP La începutul anului USB Unitate root Sau fugi adb sideload file.zip Pe PC. Acest pas încarcă doar fișierul în RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Așezați semnătura .zip.asc corespunzătoare a editorului lângă ZIP."
+
+msgid "Plan new layout"
+msgstr "Planificați un nou aspect"
+
+msgid "Planned · information only"
+msgstr "Planificat · doar pentru informare"
+
+msgid "Please wait…"
+msgstr "Vă rugăm să așteptați…"
+
+msgid "Poor"
+msgstr "Sărac."
+
+msgid "Power button · Turn off display"
+msgstr "Butonul de alimentare · Oprirea afişajului"
+
+msgid "Power or layout changed"
+msgstr "Puterea sau aspectul a fost modificat"
+
+msgid "Power source"
+msgstr "Sursă de alimentare"
+
+msgid "Powered"
+msgstr "Alimentat"
+
+msgid "Preflight changed"
+msgstr "Modificarea verificărilor preliminare"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Pregătește doar fișiere. Nu scrie partiții."
+
+msgid "Preparing encrypted backup"
+msgstr "Pregătirea backupului criptat"
+
+msgid "Preparing installation"
+msgstr "Pregătirea instalării"
+
+msgid "Preparing system files…"
+msgstr "Pregătirea fișierelor de sistem…"
 
 msgid "Preview"
 msgstr "Previzualizează"
 
+msgid "Preview unavailable."
+msgstr "Previzualizare indisponibilă."
+
 msgid "Previous"
 msgstr "Precedent"
+
+msgid "Previous boot"
+msgstr "Boot-ul anterior"
 
 msgid "Privacy"
 msgstr "Intimitate"
 
+msgid "Processes"
+msgstr "Procese"
+
+msgid "Processing"
+msgstr "Prelucrare"
+
 msgid "Processor"
 msgstr "Procesor"
+
+msgid "Profile permissions"
+msgstr "Permisiunile profilului"
 
 msgid "Properties"
 msgstr "Proprietăți"
 
+msgid "Proposed layout"
+msgstr "Aspectul propus"
+
+msgid "Protected"
+msgstr "Protejat"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Partiție protejată · Nu se poate edita"
+
+msgid "Protective MBR signature differs"
+msgstr "Semnătura MBR de protecție diferă"
+
 msgid "Queue"
 msgstr "Coadă"
+
+msgid "RAM copy required"
+msgstr "Este necesară o copie în RAM"
+
+msgid "RAM only"
+msgstr "Numai RAM"
+
+msgid "RPM database"
+msgstr "Baza de date RPM"
+
+msgid "RPM integrity"
+msgstr "Integritatea RPM"
+
+msgid "Raw disk access"
+msgstr "Acces brut la disc"
+
+msgid "Raw partition"
+msgstr "Partiție brută"
+
+msgid "Read"
+msgstr "Citit"
+
+msgid "Read USB drive"
+msgstr "Citește unitatea USB"
 
 msgid "Read only"
 msgstr "Numai citire"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Doar în citire · Fișierele existente rămân neschimbate."
+
+msgid "Read only · GPT"
+msgstr "Doar în citire · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Citiți partiția completă și salvați o imagine criptată pe USB, ambele sloturi de boot rămânând neschimbate."
+
+msgid "Read-only MTP"
+msgstr "MTP doar în citire"
+
+msgid "Read-only inspection"
+msgstr "Inspecţie doar în citire"
+
+msgid "Read-only location or access denied."
+msgstr "Locație doar în citire sau acces refuzat."
+
+msgid "Read-only snapshot"
+msgstr "Instantaneu doar în citire"
+
+msgid "Read-only snapshot created"
+msgstr "Instantaneu creat doar în citire"
+
+msgid "Readback mismatch"
+msgstr "Verificarea după scriere a eșuat"
+
+msgid "Reading USB…"
+msgstr "Citirea de USB…"
+
+msgid "Reboot system"
+msgstr "Repornirea sistemului"
+
+msgid "Receive ZIP"
+msgstr "Primiți un ZIP"
+
+msgid "Reclaimable"
+msgstr "Memorie recuperabilă"
+
+msgid "Recovery"
+msgstr "Recuperare"
+
+msgid "Recovery key saved."
+msgstr "Cheia de recuperare a fost salvată."
+
+msgid "Recovery login only"
+msgstr "Numai autentificare de recuperare"
+
+msgid "Recovery slots"
+msgstr "Sloturi de recuperare"
+
+msgid "Recovery wizard"
+msgstr "Expertul de recuperare"
+
+msgid "Redact logs"
+msgstr "Editează jurnalele"
+
 msgid "Refresh"
 msgstr "Reîmprospătează"
+
+msgid "Refresh current sizes."
+msgstr "Reîmprospătați dimensiunile curente."
+
+msgid "Regular archive required"
+msgstr "Este necesară arhivarea regulată"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Reinstalați Fedora și păstrați conturile și /home?"
 
 msgid "Reject"
 msgstr "Refuză"
 
+msgid "Rejected · "
+msgstr "Respinsă · "
+
+msgid "Release"
+msgstr "Eliberare"
+
+msgid "Release to unlock"
+msgstr "Eliberează pentru a debloca"
+
 msgid "Remove"
 msgstr "Elimină"
+
+msgid "Removes extra Linux partitions."
+msgstr "Elimină partițiile Linux suplimentare."
 
 msgid "Rename"
 msgstr "Redenumește"
@@ -449,32 +2426,248 @@ msgstr "Redenumește"
 msgid "Repair"
 msgstr "Reparare"
 
+msgid "Repair core packages"
+msgstr "Reparați pachetele de bază"
+
 msgid "Repair system"
 msgstr "Repară sistemul"
+
+msgid "Repair with DNF"
+msgstr "Repararea cu DNF"
+
+msgid "Repair…"
+msgstr "Reparare…"
+
+msgid "Report"
+msgstr "Raport"
+
+msgid "Requires a known host and key."
+msgstr "Necesită o gazdă cunoscută și cheie."
+
+msgid "Requires signed installation media."
+msgstr "Necesită suport de instalare semnat."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Necesită copia de rezervă originală GPT de pe acest dispozitiv."
+
+msgid "Rescue image size"
+msgstr "Dimensiunea imaginii de salvare"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervați cel puțin 40 GiB pentru Fedora."
 
 msgid "Reset"
 msgstr "Reinițializează"
 
+msgid "Reset Fedora"
+msgstr "Resetează Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Resetați IP și DNS la automat?"
+
+msgid "Reset Linux"
+msgstr "Resetează Linux-ul"
+
+msgid "Reset complete"
+msgstr "Resetare completă"
+
 msgid "Restart"
 msgstr "Repornește"
+
+msgid "Restart confirmation"
+msgstr "Confirmare de repornire"
+
+msgid "Restart now?"
+msgstr "Reporniți acum?"
 
 msgid "Restore"
 msgstr "Restabilește"
 
+msgid "Restore a file from this archive"
+msgstr "Restaurați un fișier din această arhivă"
+
+msgid "Restore local kernel"
+msgstr "Restaurarea nucleului local"
+
+msgid "Restore one file"
+msgstr "Restaurarea unui fișier"
+
+msgid "Restore stock"
+msgstr "Restaurează stocul"
+
+msgid "Restore stock layout"
+msgstr "Restaurați aspectul stocului"
+
+msgid "Restore the original swappiness."
+msgstr "Restaurați swappiness-ul original."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Restaurați vmlinuz din linux.img-ul corespunzător verificat de RPM. Păstrați originalul. Sloturile de boot rămân neschimbate."
+
+msgid "Restore your primary group"
+msgstr "Restaurarea grupului principal"
+
+msgid "Restores the Android data partition."
+msgstr "Restaurează partiția de date Android."
+
 msgid "Resume"
 msgstr "Reia"
+
+msgid "Resume chain"
+msgstr "Lanț de reluare"
 
 msgid "Retry"
 msgstr "Reîncearcă"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Întoarceți-vă acasă, atașați o unitate ext4 sau exFAT și deschideți-o prin Backup."
+
+msgid "Review"
+msgstr "Revizuire"
+
+msgid "Review and extract to a folder"
+msgstr "Revizuirea și extragerea într-un folder"
+
+msgid "Review errors and export a report"
+msgstr "Revizuirea erorilor și exportul unui raport"
+
+msgid "Review required"
+msgstr "Este necesară revizuirea"
+
+msgid "Review…"
+msgstr "Revizuire…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Risc de pierdere a datelor. Verificaţi ţinta."
+
+msgid "Role and state"
+msgstr "Rol și stare"
+
+msgid "Role, speed and power"
+msgstr "Rol, viteză și putere"
+
+msgid "Root digest mismatch"
+msgstr "Nepotrivirea sumelor de control ale sistemului de fișiere root"
+
+msgid "Root only"
+msgstr "Numai root"
+
+msgid "Root unverified"
+msgstr "Rădăcină neverificată"
+
 msgid "Rotation"
 msgstr "Rotire"
+
+msgid "Running kernel"
+msgstr "Rularea nucleului"
+
+msgid "Rust shell"
+msgstr "Cochilie de rugină"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell sau Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Etichete SELinux"
+
+msgid "SHA finish"
+msgstr "Nu s-a putut termina SHA"
+
+msgid "SHA init"
+msgstr "Imposibil de pornit SHA"
+
+msgid "SHA update"
+msgstr "Nu s-a putut actualiza SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 este bifat. Fără instalare."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Potriviri SHA-256 · Nesemnat"
+
+msgid "SHA-256 mismatch"
+msgstr "Nepotrivire SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 verificat"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 verificat · Verificați semnătura"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 verificat. Nicio partiție nu scrie."
+
+msgid "SSH destination"
+msgstr "Destinație SSH"
+
+msgid "SSH key only"
+msgstr "Doar cheie SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH prin Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH cu parolă"
+
+msgid "Safety checks"
+msgstr "Verificări de siguranță"
+
+msgid "Safety timer expire"
+msgstr "Timer de siguranță expiră"
+
+msgid "Sample text"
+msgstr "Exemplu de text"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Nu introduceți o parolă."
+
+msgid "Saturday"
+msgstr "sâmbătă"
 
 msgid "Save"
 msgstr "Salvează"
 
+msgid "Save GPT"
+msgstr "Salvare GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Salvați GPT în RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Salvați GPT pe USB și verificați"
+
+msgid "Save network   ·   Off"
+msgstr "Salvare reţea  ·   Dezactivat"
+
+msgid "Save network   ·   On"
+msgstr "Salvare reţea  ·   Activat"
+
+msgid "Save permissions"
+msgstr "Salvați permisiunile"
+
+msgid "Save · Off"
+msgstr "Salvează · Oprit"
+
+msgid "Save · On"
+msgstr "Salvează · Închide"
+
 msgid "Saved networks"
 msgstr "Rețele salvate"
+
+msgid "Saved password"
+msgstr "Parola salvată"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Salvat · Reconectează-te pentru a aplica"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Salvează o copie de rezervă GPT pe USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Scalarea, luminozitatea, tema și rotația"
+
+msgid "Scan"
+msgstr "Scanare"
 
 msgid "Scanning"
 msgstr "Se scanează"
@@ -482,29 +2675,188 @@ msgstr "Se scanează"
 msgid "Scanning…"
 msgstr "Se scanează…"
 
+msgid "Screen off"
+msgstr "Ecranul este oprit"
+
 msgid "Screenshot"
 msgstr "Captură de ecran"
 
 msgid "Search"
 msgstr "Caută"
 
+msgid "Search folder"
+msgstr "Folder de căutare"
+
+msgid "Second only"
+msgstr "Numai al doilea"
+
+msgid "Security and privacy"
+msgstr "Securitate și confidențialitate"
+
 msgid "Select"
 msgstr "Alege"
+
+msgid "Select USB data partition"
+msgstr "Selectați partiția de date USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Selectați mai întâi un aspect sau o restaurare a stocului."
 
 msgid "Select all"
 msgstr "Selectează tot"
 
+msgid "Select files"
+msgstr "Selectați fișierele"
+
+msgid "Select files and verify the copy"
+msgstr "Selectați fișierele și verificați copia"
+
+msgid "Select second archive"
+msgstr "Selectează a doua arhivă"
+
+msgid "Select the other slot to verify it."
+msgstr "Selectaţi celălalt slot pentru a-l verifica."
+
+msgid "Select to preview"
+msgstr "Selectați pentru previzualizare"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Fișierele selectate vor fi copiate pe USB și verificate."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Trimiteți o imagine semnată sau introduceți o unitate USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Trimite semnătura în modul ADB."
+
+msgid "September"
+msgstr "septembrie"
+
+msgid "Serial shell"
+msgstr "Shell de serie"
+
+msgid "Serial shell active"
+msgstr "Serial shell activ"
+
+msgid "Server active"
+msgstr "Serverul este activ"
+
+msgid "Services"
+msgstr "Servicii"
+
 msgid "Session"
 msgstr "Sesiune"
+
+msgid "Session closed. Sign in again."
+msgstr "Sesiunea a fost închisă."
+
+msgid "Session key installed."
+msgstr "Cheie de sesiune instalată."
+
+msgid "Session only"
+msgstr "Numai pentru sesiune"
+
+msgid "Set SSH password"
+msgstr "Setează parola SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Fișierele și cheile dispar atunci când rețeaua este oprită."
+
+msgid "Set an SSH password"
+msgstr "Setarea unei parole SSH"
+
+msgid "Set password and start SSH"
+msgstr "Setează parola și pornește SSH"
+
+msgid "Set size"
+msgstr "Setați dimensiunea"
+
+msgid "Set start"
+msgstr "Setează începutul"
 
 msgid "Settings"
 msgstr "Configurări"
 
+msgid "Settings · Could not save"
+msgstr "Setări · Nu s-a putut salva"
+
+msgid "Setup"
+msgstr "Configurare"
+
+msgid "Setup preparation"
+msgstr "Pregătirea pentru configurare"
+
+msgid "Share Linux volume"
+msgstr "Partajarea volumului Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Partajarea /home prin MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell și fișiere"
+
+msgid "Short image"
+msgstr "Imagine prea scurtă"
+
 msgid "Show"
 msgstr "Arată"
 
+msgid "Show partitions"
+msgstr "Arată partițiile"
+
+msgid "Shrinking disabled"
+msgstr "Micșorarea este dezactivată"
+
+msgid "Sign in as an administrator"
+msgstr "Conectați-vă ca administrator"
+
+msgid "Sign in to the terminal"
+msgstr "Conectați-vă la terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Autentificați-vă cu parola Fedora sau trimiteți o cheie publică Ed25519 cu ssh-key prin serial."
+
+msgid "Signature check"
+msgstr "Verificarea semnăturii"
+
+msgid "Signature present"
+msgstr "Semnătura de prezent"
+
+msgid "Signed receipts"
+msgstr "Chitanțe semnate"
+
+msgid "Since install "
+msgstr "De la instalare "
+
 msgid "Size"
 msgstr "Dimensiune"
+
+msgid "Size "
+msgstr "Dimensiune "
+
+msgid "Size ↓"
+msgstr "Mărime ↓"
+
+msgid "Slot"
+msgstr "Slot pentru boot"
+
+msgid "Slot "
+msgstr "Slot pentru boot "
+
+msgid "Slot change currently locked."
+msgstr "Schimbarea slotului este în prezent blocată."
+
+msgid "Slot unavailable"
+msgstr "Slot indisponibil"
+
+msgid "Snapshot"
+msgstr "Instantaneu"
+
+msgid "Snapshots"
+msgstr "Instantanee"
 
 msgid "Sorting"
 msgstr "Sortare"
@@ -512,47 +2864,407 @@ msgstr "Sortare"
 msgid "Source"
 msgstr "Sursă"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Unitatea USB sursă sau montată lipsește."
+
+msgid "Space"
+msgstr "Spațiu"
+
+msgid "Space allocation"
+msgstr "Alocarea spațiului"
+
+msgid "Space released   ·   "
+msgstr "Spațiu eliberat   ·   "
+
+msgid "Space · "
+msgstr "Spațiu · "
+
+msgid "Speed / maximum"
+msgstr "Viteză / maximă"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Versiunea stabilă · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "În așteptare"
+
+msgid "Standalone Recovery"
+msgstr "Recuperare de sine stătătoare"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Recuperare autonomă · PID 1"
+
 msgid "Start"
 msgstr "Pornește"
+
+msgid "Start "
+msgstr "Începe "
+
+msgid "Start ZRAM"
+msgstr "Porniți ZRAM"
+
+msgid "Start backup"
+msgstr "Începeți copierea de rezervă"
+
+msgid "Start repair"
+msgstr "Începe reparația"
 
 msgid "Starting"
 msgstr "Se pornește"
 
+msgid "Starting ADB…"
+msgstr "Pornirea ADB…"
+
+msgid "Starting network services…"
+msgstr "Pornirea serviciilor de reţea…"
+
 msgid "Status"
 msgstr "Stare"
+
+msgid "Stock images required"
+msgstr "Imagini de stoc necesare"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stoc userdata Conflict de dimensiuni. Reglați divizarea."
 
 msgid "Stop"
 msgstr "Oprește"
 
+msgid "Stop SSH"
+msgstr "Oprește SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Opriți ZRAM-ul gol"
+
+msgid "Stop network"
+msgstr "Opriți rețeaua"
+
+msgid "Stop networking and serial first."
+msgstr "Opriți mai întâi rețeaua și serialul."
+
+msgid "Stop networking before starting ADB."
+msgstr "Opriți rețeaua înainte de a porni ADB."
+
+msgid "Stop networking first."
+msgstr "Opreşte-te mai întâi de reţele."
+
+msgid "Stop serial first."
+msgstr "Opriți serialul mai întâi."
+
+msgid "Stop sharing"
+msgstr "Opriți partajarea"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Opriți partajarea după transfer. Verificați în Fedora / Xiaomi ZIP. Transferul scrie doar în RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Opriţi mai întâi sesiunea de reţea din pagina Wi-Fi."
+
 msgid "Stopping"
 msgstr "Se oprește"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Se oprește la eroare. Copiile finalizate sunt păstrate."
+
+msgid "Storage"
+msgstr "Spațiu de depozitare"
+
+msgid "Storage check"
+msgstr "Verificare de depozitare"
+
+msgid "Storage or system change"
+msgstr "Modificarea stocării sau a sistemului"
+
+msgid "Storage usage"
+msgstr "Utilizarea spațiului de stocare"
+
+msgid "Storage —"
+msgstr "Spațiu de stocare —"
+
+msgid "Stylus"
+msgstr "Stylus"
 
 msgid "Summary"
 msgstr "Sumar"
 
+msgid "Summary exported"
+msgstr "Rezumatul exportat"
+
+msgid "Sunday"
+msgstr "duminică"
+
+msgid "Super digest mismatch"
+msgstr "Sumă de control incorectă pentru super"
+
+msgid "Supported"
+msgstr "Acceptat"
+
 msgid "Suspended"
 msgstr "Suspendată"
+
+msgid "Swap"
+msgstr "Memorie de swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap în uz · se șterge la repornire"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Cel puțin 1 GiB"
+
+msgid "Swappiness"
+msgstr "Tendință de swap"
+
+msgid "Swipe up to unlock"
+msgstr "Glisează în sus pentru a debloca"
+
+msgid "Sync failed"
+msgstr "Sincronizarea a eșuat"
 
 msgid "System and disk"
 msgstr "Sistem și disc"
 
+msgid "System archives"
+msgstr "Arhivele de sistem"
+
+msgid "System files can be changed or deleted."
+msgstr "Fișierele de sistem pot fi modificate sau șterse."
+
 msgid "System health"
 msgstr "Starea sistemului"
+
+msgid "System repair"
+msgstr "Repararea sistemului"
+
+msgid "System slot"
+msgstr "Slot de sistem"
+
+msgid "System slots"
+msgstr "Sloturi de bootare a sistemului"
+
+msgid "System summary"
+msgstr "Rezumatul sistemului"
+
+msgid "System terminal"
+msgstr "Terminal de sistem"
+
+msgid "Tap for SFTP and resume"
+msgstr "Atinge pentru SFTP și reia"
+
+msgid "Tap to change a filter"
+msgstr "Atinge pentru a schimba un filtru"
+
+msgid "Target"
+msgstr "Țintă"
+
+msgid "Target folder already exists."
+msgstr "Folderul țintă există deja."
 
 msgid "Task"
 msgstr "Sarcină"
 
+msgid "Task session"
+msgstr "Sesiunea de sarcini"
+
 msgid "Temperature"
 msgstr "Temperatură"
+
+msgid "Temporary RAM session"
+msgstr "Sesiunea RAM temporară"
+
+msgid "Temporary files · RAM"
+msgstr "Fişiere temporare · RAM"
 
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Limita terminalului"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Imaginea de încărcare și calea de revenire nu au putut fi verificate. Păstrați slotul activ."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Destinația este diferită de sursă. Păstrați originalul și încercați o altă unitate."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT-ul original nu poate restaura fișiere."
+
+msgid "Thermals"
+msgstr "Termice"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Aceste roluri nu pot fi adăugate la Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Acest backup exclude fișierele de acasă."
+
+msgid "This control requires an active desktop session."
+msgstr "Acest control necesită o sesiune desktop activă."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Această operațiune necesită un administrator Fedora instalat."
+
+msgid "Thursday"
+msgstr "joi"
+
+msgid "Timeout"
+msgstr "Timp de expirare"
+
 msgid "Total"
 msgstr "Totală"
 
+msgid "Total DNF cache "
+msgstr "Total cache DNF "
+
+msgid "Touch to apply"
+msgstr "Atinge pentru a aplica"
+
+msgid "Trailing image bytes"
+msgstr "Octeţi suplimentari după imagine"
+
+msgid "Transfer cancelled."
+msgstr "Transferul a fost anulat."
+
+msgid "Transfer complete"
+msgstr "Transfer complet"
+
+msgid "Transfer error"
+msgstr "Eroare de transfer"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Doar transfer · Instalarea necesită semnătură"
+
+msgid "Transfer state unavailable."
+msgstr "Starea transferului nu este disponibilă."
+
+msgid "Truncated ZIP member"
+msgstr "Fișier incomplet în ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Computer de încredere · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Computere de încredere"
+
+msgid "Tuesday"
+msgstr "marți"
+
+msgid "Turbo charge"
+msgstr "Încărcare cu turbo"
+
+msgid "Turbo charging"
+msgstr "Încărcare cu Turbo"
+
+msgid "Two Fedora copies"
+msgstr "Două copii Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Tastați WRITE pentru a confirma"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Introduceți pentru a confirma · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS și proprietate"
+
+msgid "UFS driver"
+msgstr "Eroare driver UFS"
+
+msgid "UFS free"
+msgstr "UFS gratuit"
+
+msgid "UFS partitions"
+msgstr "Partiții de UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blocuri de schimb"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Fiecare selecție are propriul lanț de backup"
+
+msgid "USB + network"
+msgstr "USB + reţea"
+
+msgid "USB Connection"
+msgstr "Conexiune prin USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB Disk  /  Partiție Linux completă"
+
+msgid "USB and downloaded archives"
+msgstr "USB și arhive descărcate"
+
 msgid "USB and snapshots"
 msgstr "USB și instantanee"
+
+msgid "USB backup"
+msgstr "Backup pe USB"
+
+msgid "USB backups"
+msgstr "Backup-uri pe USB"
+
+msgid "USB chain verified"
+msgstr "Lanț USB verificat"
+
+msgid "USB change · Data loss risk"
+msgstr "Schimbare USB · Risc de pierdere a datelor"
+
+msgid "USB configured"
+msgstr "USB configurat"
+
+msgid "USB connection"
+msgstr "Conexiune prin USB"
+
+msgid "USB devices"
+msgstr "Dispozitive USB"
+
+msgid "USB drive"
+msgstr "Unitate USB"
+
+msgid "USB error"
+msgstr "Eroare de USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Folder USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB gratuit"
+
+msgid "USB image detected"
+msgstr "Imagine USB detectată"
+
+msgid "USB input is detected automatically."
+msgstr "Intrarea USB este detectată automat."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB sau ADB · ZIP original"
+
+msgid "USB partition written and verified"
+msgstr "Partiția USB scrisă și verificată"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Politica USB blochează MTP înainte de conectare."
+
+msgid "USB policy blocks data before login."
+msgstr "Politica USB blochează datele înainte de conectare."
+
+msgid "USB recovery media"
+msgstr "Medii de recuperare USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root director · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Configurare prin USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Partajarea USB așteaptă verificarea dispozitivului."
+
+msgid "USB tools"
+msgstr "Instrumente de USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB indisponibil. Partajarea este dezactivată."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi și SSH"
@@ -563,17 +3275,77 @@ msgstr "nealocat"
 msgid "Unavailable"
 msgstr "Indisponibil"
 
+msgid "Undo"
+msgstr "Anulează"
+
+msgid "Undo only the last unused creation"
+msgstr "Anulează doar ultima creație nefolosită"
+
+msgid "Undo…"
+msgstr "Anulează…"
+
+msgid "Unexpected UFS extent"
+msgstr "Gama UFS neașteptată"
+
+msgid "Unexpected shutdown"
+msgstr "Închidere neașteptată"
+
 msgid "Unknown"
 msgstr "Necunoscut"
 
 msgid "Unlock"
 msgstr "Deblochează"
 
+msgid "Unlock encrypted storage"
+msgstr "Deblochează spațiul de stocare criptat"
+
+msgid "Unlock rotation"
+msgstr "Deblocați rotația"
+
+msgid "Unlock storage"
+msgstr "Deblocați spațiul de stocare"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Deblochează mai întâi discul criptat."
+
 msgid "Unmount"
 msgstr "Demontează"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Demontați Fedora și rulați o verificare e2fsck doar-în-citire."
+
+msgid "Unsafe device or power state"
+msgstr "Dispozitiv nesigur sau stare de alimentare nesigură"
+
+msgid "Unspecified failure"
+msgstr "Eșec nespecificat"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Firmware Uke neacceptat sau corupt ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP neacceptat sau deteriorat"
+
+msgid "Unsupported payload"
+msgstr "Sarcină utilă neacceptată"
+
+msgid "Unsupported sparse chunk"
+msgstr "Bloc de imagini rare neacceptat"
+
+msgid "Until reboot"
+msgstr "Până la repornire"
+
+msgid "Unverified partition geometry"
+msgstr "Geometrie de partiție neverificată"
+
 msgid "Update"
 msgstr "Actualizează"
+
+msgid "Update Fedora"
+msgstr "Actualizează Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Actualizare sau reparare cu DNF"
 
 msgid "Updating"
 msgstr "Se actualizează"
@@ -581,14 +3353,203 @@ msgstr "Se actualizează"
 msgid "Uptime"
 msgstr "Durată pornire"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Utilizați o cheie SSH înregistrată timp de până la 15 minute.Blocarea sau oprirea rețelei încheie accesul."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Utilizați numai suporturi USB de unică folosință. Sistemul de fișiere neschimbat."
+
+msgid "Use key only"
+msgstr "Folosește doar cheia"
+
+msgid "Use the built-in touchscreen."
+msgstr "Utilizaţi ecranul tactil încorporat."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Utilizaţi ecranul tactil şi introduceţi parola."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Utilizați numai rețele Wi-Fi de încredere. Utilizatorul Fedora selectat se poate autentifica cu o parolă sau o cheie înregistrată timp de cinci minute.Verificați amprenta gazdei pe PC."
+
+msgid "User session"
+msgstr "Sesiunea de utilizator"
+
+msgid "Verified"
+msgstr "Verificat"
+
+msgid "Verify"
+msgstr "Verificare"
+
+msgid "Verify ZIP"
+msgstr "Verificați ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Verificarea și extinderea lanțului pe aceeași destinație"
+
+msgid "Verify and stage"
+msgstr "Verificați și pregătiți"
+
+msgid "Verify chain"
+msgstr "Verificați lanțul"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Verificați patru imagini Fedora pentru instalare. Verificarea firmware-ului Xiaomi nu scrie niciodată partiții."
+
+msgid "Verify host key · reget / reput"
+msgstr "Verificarea cheii gazdei · reget / reput"
+
+msgid "Verify image"
+msgstr "Verificați imaginea"
+
+msgid "Verify installer…"
+msgstr "Verificați programul de instalare…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Verificați fișierul local vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Verificați această cheie de gazdă pe PC."
+
+msgid "Verifying"
+msgstr "Se verifică"
+
+msgid "Verifying SHA-256…"
+msgstr "Verificarea SHA-256…"
+
+msgid "View contents"
+msgstr "Vizualizați conținutul"
+
 msgid "View log"
 msgstr "Vezi jurnalul"
 
 msgid "View logs"
 msgstr "Vezi jurnalul"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "AVERTISMENT — ACCES COMPLET LA DISC"
+
+msgid "WPA2 password"
+msgstr "Parola de WPA2"
+
+msgid "Waiting for PC"
+msgstr "Așteptarea pentru PC"
+
+msgid "Waiting for a computer"
+msgstr "Așteptarea unui computer"
+
+msgid "Waiting for host"
+msgstr "Așteptarea gazdei"
+
+msgid "Waiting for the computer"
+msgstr "Așteptarea computerului"
+
+msgid "Warm"
+msgstr "Cald"
+
 msgid "Warning"
 msgstr "Avertisment"
+
+msgid "Watchdog"
+msgstr "Câine de pază"
+
+msgid "Watchdog timer expire"
+msgstr "Cronometrul expiră"
+
+msgid "Wear warning"
+msgstr "Avertizare de uzură"
+
+msgid "Wednesday"
+msgstr "miercuri"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Dispozitivul Wi-Fi nu este disponibil."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Dispozitiv Wi-Fi negestionat."
+
+msgid "Wi-Fi interface missing."
+msgstr "Lipsește interfața Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Parolă de Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fără Fedora, Wi-Fi și SSH rulează în RAM."
+
+msgid "Working"
+msgstr "De lucru"
+
+msgid "Working…"
+msgstr "De lucru…"
+
+msgid "Writable clone"
+msgstr "Clonă scrisă"
+
+msgid "Writable clone created"
+msgstr "Clona scrisă creată"
+
+msgid "Write"
+msgstr "Scrie"
+
+msgid "Write and verify"
+msgstr "Scrie și verifică"
+
+msgid "Write failed"
+msgstr "Scrierea a eșuat"
+
+msgid "Write image"
+msgstr "Scrie imaginea"
+
+msgid "Write not verified. Check disk. "
+msgstr "Scrierea nu a fost verificată. Verificați discul. "
+
+msgid "Write to partition…"
+msgstr "Scrie pe partiție…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Păstraţi backup-ul USB."
+
+msgid "Writeback"
+msgstr "Scrie pe disc"
+
+msgid "Write…"
+msgstr "Scrie…"
+
+msgid "Writing image"
+msgstr "Scrierea unei imagini"
+
+msgid "Wrong UFS LUN"
+msgstr "Unitate logică UFS greșită"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Puteți pierde date sau puteți împiedica Linux să pornească."
+
+msgid "Your Fedora password is required."
+msgstr "Parola Fedora este necesară."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Folderul dvs. de pornire este partajat prin MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Folderul dvs. de pornire · Comenzi doar în citire"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP și .sha256 nu se potrivesc. Obțineți o copie nouă."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM are nevoie de cel puțin 1.5 GiB disponibili."
+
+msgid "ext4 error"
+msgstr "eroare ext4"
+
+msgid "raw"
+msgstr "brut"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Recuperare · Numai RAM · 5 minute"
+
+msgid "root · Writable"
+msgstr "root · Poate fi scris"
 
 msgid "‹  Back"
 msgstr "‹  Înapoi"

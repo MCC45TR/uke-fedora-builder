@@ -2,41 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fa\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   پشتیبان کامل"
+
+msgid "   Incremental"
+msgstr "   پشتیبان‌گیری افزایشی"
+
+msgid "   Path too long"
+msgstr "   مسیر خیلی طولانی است"
+
+msgid "   ·   Connected"
+msgstr "   ·   متصل شد"
+
+msgid "   ·   First "
+msgstr "   ·   اول "
+
+msgid "   ·   Saved"
+msgstr "   ·   ذخیره شد"
+
 msgid " GB free"
 msgstr " گیگابایت آزاد"
+
+msgid " day"
+msgstr " روز"
+
+msgid " days"
+msgstr " روزها"
+
+msgid " entries   ·   "
+msgstr " مدخلها   ·   "
+
+msgid " free"
+msgstr " آزاد"
+
+msgid " items"
+msgstr " اشیا"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " شبکه‌ها · ‌ برگزیدن نقطه دسترسی"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " برگزیده"
+
+msgid " · Active"
+msgstr " · فعال"
+
+msgid " · External disk"
+msgstr " · دیسک خارجی"
+
+msgid " · Fast"
+msgstr " · سریع"
+
+msgid " · High"
+msgstr " · بالا"
+
+msgid " · Lowest battery"
+msgstr " · باتری پایین"
+
+msgid " · No battery data"
+msgstr " · اطلاعات باتری وجود ندارد"
+
+msgid " · Standard"
+msgstr " · پیش‌فرض"
+
+msgid " · Trickle"
+msgstr " · شارژ آهسته باتری"
+
+msgid "+ Folder"
+msgstr "+ پوشه"
 
 msgid "+ New folder"
 msgstr "+ پوشهٔ جدید"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". فقط بسته‌های RPM بارگیری شده را حذف می‌کند. برنامه‌های نصب شده و پرونده‌های شخصی سالم باقی می‌مانند."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · کمترین 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB ذخیرۀ کمترین"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB هم‌ترازی · super با Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 بررسی · ابتدا گزارش را بررسی کنید"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back shell را در حال اجرا نگه می‌دارد"
+
+msgid "32 days"
+msgstr "32 روز"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "یک Btrfs root subvolume و پشتیبانی snapshot مورد نیاز است."
+
+msgid "A modified super requires matching stock images."
+msgstr "تغییریافته super نیازمند عکس‌های پشتیبان تطبیقی است."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "یک ثبت هستۀ قبلی یافت شد. پیش از راه‌اندازی مجدد ، pstore را صادر کنید."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "یک زیرvolume جداگانه ایجاد می‌شود. سیستم در حال اجرا و گزینش راه‌اندازی بدون تغییر باقی می‌مانند."
+
+msgid "A single eligible USB drive is required."
+msgstr "یک درایو USB واحد مورد نیاز است."
+
+msgid "A trusted system keyring is required."
+msgstr "یک سیستم کلیدی قابل اعتماد مورد نیاز است."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB اجازه انتقال پرونده‌های خانگی و تشخیص را می‌دهد. کلید رایانۀ جدید را جداگانه تأیید کنید. قطع اتصال نشست را پایان می‌دهد."
+
+msgid "ADB keys"
+msgstr "کلیدهای ADB"
+
 msgid "About"
 msgstr "درباره‌"
+
+msgid "Accent"
+msgstr "لهجه"
 
 msgid "Actions"
 msgstr "کنشها"
 
+msgid "Active slot "
+msgstr "شکاف فعال "
+
+msgid "Active slot  "
+msgstr "شکاف فعال  "
+
+msgid "Active · Manage"
+msgstr "فعال · مدیریت"
+
 msgid "Add"
 msgstr "افزودن"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "ابتدا کلید خود را اضافه کنید. تمام اتصال‌های SSH بسته می‌شوند و ورود با گذرواژه متوقف می‌شود. اگر کلیدی موجود نباشد، SSH خاموش می‌ماند."
+
+msgid "Adjust capacity"
+msgstr "تنظیم ظرفیت"
 
 msgid "Administrator authentication"
 msgstr "احراز هویت مدیر"
 
+msgid "Administrator session"
+msgstr "نشست مدیر"
+
 msgid "Advanced"
 msgstr "پیشرفته"
+
+msgid "Advanced profile required"
+msgstr "نیاز به پروفایل پیشرفته"
+
+msgid "Advanced roles"
+msgstr "نقش‌های پیشرفته"
+
+msgid "After · Android + Fedora"
+msgstr "بعد از · Android + Fedora"
+
+msgid "Alignment"
+msgstr "هم‌تراز کردن دیسک"
 
 msgid "All"
 msgstr "همه"
 
+msgid "All partitions"
+msgstr "همۀ تقسیم‌ها"
+
+msgid "Allocate space to both systems."
+msgstr "فضایی برای هر دو سیستم اختصاص دهید."
+
+msgid "Allow ADB access?"
+msgstr "اجازه دسترسی به ADB داده شود ؟"
+
+msgid "Allow once"
+msgstr "یکبار اجازه دهید"
+
+msgid "Allow serial shell?"
+msgstr "اجازه‌ی پوستۀ سریال؟"
+
+msgid "Allow this computer?"
+msgstr "به این کامپیوتر اجازه بده؟"
+
+msgid "Always allow"
+msgstr "همیشه اجازه دهید"
+
+msgid "Ambient light sensor unavailable."
+msgstr "حسگر نور محیطي در دسترس نيست"
+
+msgid "An administrator password is required."
+msgstr "یک گذرواژه مدیر الزامی است."
+
+msgid "Analyze"
+msgstr "تجزیه"
+
+msgid "Android and OTA"
+msgstr "Android و OTA"
+
+msgid "Android layout"
+msgstr "Android طرح‌بندی"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · کمترین 64 GiB"
+
+msgid "Anonymous"
+msgstr "ناشناس"
+
+msgid "Any"
+msgstr "هر کدام"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "هر کسی که دسترسی به درایو دارد می‌تواند این پرونده جدید را بخواند. هیچ قسمتی نوشته نخواهد شد."
+
+msgid "Applied until reboot"
+msgstr "تا زمان راه‌اندازی مجدد اعمال می‌شود"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "اعمال تصحیحهای خودکار e2fsck. اول پشتیبان‌گیری کنید. ادامه دهید؟"
+
+msgid "Approval pending"
+msgstr "تأیید در انتظار"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "یک کامپیوتر جدید را در صفحه ADB تأیید کنید."
+
+msgid "April"
+msgstr "آوریل"
+
+msgid "Archive"
+msgstr "آرشیو"
+
+msgid "Archive already exists."
+msgstr "آرشیو از قبل وجود دارد."
+
+msgid "Archive and vault"
+msgstr "بایگانی و گاوصندوق"
+
+msgid "Archive operation"
+msgstr "عملیات بایگانی"
+
+msgid "Archive operation failed. Retry."
+msgstr "عملیات بایگانی شکست خورد. دوباره سعی کنید."
+
+msgid "Archives"
+msgstr "آرشیوها"
+
+msgid "Assume full ZIP"
+msgstr "فرض کنید ZIP کامل باشد"
+
+msgid "At least 12 characters"
+msgstr "کمترین 12 نویسه‌ها"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "کمترین 12 نویسه‌ها · مورد اعتماد Wi-Fi فقط"
+
+msgid "At least 40 GiB"
+msgstr "کمترین 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "کمترین 50 GiB · فقط فضا"
+
+msgid "At least 64 GiB"
+msgstr "کمترین 64 GiB"
+
+msgid "August"
+msgstr "اوت"
+
+msgid "Authenticate at startup"
+msgstr "احراز هویت در آغاز"
+
+msgid "Authenticate for repair"
+msgstr "احراز هویت برای ترمیم"
+
+msgid "Authentication"
+msgstr "احراز هویت"
+
 msgid "Authentication failed"
 msgstr "احراز هویت ناموفق بود"
+
+msgid "Auto"
+msgstr "خودکار"
+
+msgid "Auto-rotate"
+msgstr "چرخش خودکار"
+
+msgid "Automatic brightness"
+msgstr "روشنایی خودکار"
+
+msgid "Automatic diagnosis"
+msgstr "تشخیص خودکار"
+
+msgid "Available"
+msgstr "موجود"
 
 msgid "Back"
 msgstr "پس‌سو‌"
 
+msgid "Back to partitions"
+msgstr "برگشت به بخشها"
+
+msgid "Back to split"
+msgstr "برگرد به تقسیم"
+
+msgid "Back up over SSH"
+msgstr "پشتیبان‌گیری از طریق SSH"
+
 msgid "Backup"
 msgstr "پشتیبان‌گیری"
 
+msgid "Backup acknowledgment"
+msgstr "تأیید پشتیبان"
+
+msgid "Backup mismatch"
+msgstr "عدم تطابق پشتیبان"
+
+msgid "Backup passphrase"
+msgstr "گذرواژه پشتیبان"
+
+msgid "Backup tools"
+msgstr "ابزارهای پشتیبان"
+
+msgid "Backup verified · Review install"
+msgstr "پشتیبان تأیید شد · بررسی نصب"
+
+msgid "Backups"
+msgstr "پشتیبان"
+
+msgid "Bad"
+msgstr "بد"
+
+msgid "Bad image digest"
+msgstr "مجموع آزمون تصویر نادرست است"
+
+msgid "Bad sparse header"
+msgstr "سرآیند تصویر پراکنده نامعتبر"
+
+msgid "Battery"
+msgstr "باتری"
+
+msgid "Battery and temperature"
+msgstr "باتری و دما"
+
+msgid "Battery health"
+msgstr "سلامت باتری"
+
+msgid "Battery temperature"
+msgstr "دمای باتری"
+
 msgid "Battery, thermals and storage"
 msgstr "باتری، دما و فضای ذخیره‌سازی"
+
+msgid "Before and after"
+msgstr "قبل و بعد"
+
+msgid "Before · "
+msgstr "قبل از · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "فقط USB خالي نمی‌توان برگشت داد. برق رو قطع نکن."
+
+msgid "Blocked"
+msgstr "مسدود شده"
 
 msgid "Boot"
 msgstr "راه‌اندازی"
@@ -47,20 +386,347 @@ msgstr "گزارش‌های راه‌اندازی و خطا"
 msgid "Boot and slots"
 msgstr "راه‌اندازی و شیارها"
 
+msgid "Boot chain"
+msgstr "زنجیرۀ بوت"
+
+msgid "Boot events"
+msgstr "رویدادهای بوت"
+
 msgid "Boot logs"
 msgstr "گزارش‌های راه‌اندازی"
+
+msgid "Boot rescue"
+msgstr "نجات کشتی"
+
+msgid "Boot rescue?"
+msgstr "نجات قایق؟"
+
+msgid "Boot slot A?"
+msgstr "يه جعبه بمب افکن؟"
+
+msgid "Boot slot B?"
+msgstr "بستني ب؟"
+
+msgid "Boot slots"
+msgstr "شکافهای راه‌اندازی"
+
+msgid "Boot state · 4 MiB required"
+msgstr "حالت راه‌اندازی · 4 MiB الزامی"
+
+msgid "Boot system A"
+msgstr "سیستم بوت A"
+
+msgid "Boot system B"
+msgstr "سیستم راه‌اندازی B"
+
+msgid "Boot timeout"
+msgstr "زمان پایانی راه‌اندازی"
+
+msgid "Brightness"
+msgstr "روشنایی"
+
+msgid "Brightness control unavailable."
+msgstr "کنترل روشنایی غیرقابل دسترس است."
+
+msgid "Browse archives"
+msgstr "جستجو در آرشیوها"
+
+msgid "Browse files"
+msgstr "پرونده‌ها"
+
+msgid "Browse members"
+msgstr "مرور اعضای"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   برگزیدن برای شبیه‌سازی"
+
+msgid "Btrfs snapshots"
+msgstr "عکس‌های لحظه ای Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "مقصد مشغول یا تکراری است"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   فقط خواندنی"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  writeable"
+
+msgid "CHROOT options"
+msgstr "گزینه‌های CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "مدیر · قابل نوشتن CHROOT"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF بازیابی"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · سیستم تعمیر"
+
+msgid "CPU auto"
+msgstr "CPU خودکار"
+
+msgid "CPU saver"
+msgstr "صرفه‌جوی CPU"
+
+msgid "Cache"
+msgstr "نهانگاه"
+
+msgid "Calibration required"
+msgstr "درجه‌بندی مورد نیاز است"
 
 msgid "Cancel"
 msgstr "لغو"
 
+msgid "Cannot find or mount Fedora."
+msgstr "نمی‌توان پیدا کرد یا سوار کرد Fedora."
+
+msgid "Cannot inspect files."
+msgstr "نمی‌توان پرونده‌ها را بررسی کرد."
+
+msgid "Cannot open file session."
+msgstr "نمی‌توان نشست پرونده را باز کرد."
+
+msgid "Cannot open provisioning input"
+msgstr "نمی‌توان ورودی فراهم‌سازی را باز کرد"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "نمی‌توان بایگانی را خواند. پیوندها ، پرونده‌های ویژه و مسیرهای غیرامن رد می‌شوند. محدودیت 10,000 ورودیها و 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "نمی‌توان کلیدها را خواند"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "نمی‌توان از این بایگانی استفاده کرد. امضای ناشر را بررسی کنید."
+
+msgid "Capacity"
+msgstr "ظرفیت"
+
+msgid "Capacity unknown"
+msgstr "ظرفیت ناشناخته"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "خطای ضبط. ورود، باتری و اتصال USB را بررسی کنید."
+
+msgid "Change GPT"
+msgstr "تغییر GPT"
+
+msgid "Changed"
+msgstr "تغییر داده شد"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "تغییرات در دیسک ذخیره می‌شوند. یک فرمان نادرست می‌تواند مانع از راه‌اندازی Fedora شود. برای خروج، exit را تایپ کنید."
+
+msgid "Charging"
+msgstr "شارژ باتری"
+
+msgid "Check"
+msgstr "چک"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "بررسی ابزارها و مجوزهای Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "بررسی USB، اندازه ZIP و RAM آزاد."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi و کلید SSH خود را بررسی کنید."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "تأیید Wi-Fi, اون SSH مقصد، known_hosts و id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "بررسی و ترمیم ext4"
+
+msgid "Check available memory and session."
+msgstr "بررسی حافظه و نشست موجود."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "بررسی سلامت باتری، شارژ (حداقل 40%), Fedora فضا (8 GiB) و محدودیتهای بایگانی. برين 2 GiB آزاد در مقصد."
+
+msgid "Check battery, packages and storage."
+msgstr "باتری، بسته‌بندی و ذخیره‌سازی رو چک کنید."
+
+msgid "Check charge and free space."
+msgstr "شارژ و فضاي خالي رو چک کنيد"
+
+msgid "Check failed. GPT unchanged."
+msgstr "بررسی شکست خورد. GPT تغییر نکرد."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "بررسی شکست خورد. صدا و باتری را بررسی کنید."
+
+msgid "Check kernel"
+msgstr "بررسی هسته"
+
+msgid "Check password length"
+msgstr "بررسی طول گذرواژه"
+
+msgid "Check space and battery."
+msgstr "فضا و باتري رو چک کن"
+
+msgid "Check system"
+msgstr "بررسی سیستم"
+
+msgid "Check system health"
+msgstr "بررسی سلامت سیستم"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "بررسی زنجیرۀ USB ، عبارت عبور ، فضای خالی و نام هدف. پرونده‌های موجود هرگز جای‌نوشت نمی‌شوند."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "کابل داده و درگاه USB را در رایانۀ خود بررسی کنید. دوباره سعی کنید اتصال کنید."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "بررسی درایو USB ext4 و عبارت عبور. فقط پشتیبانی می‌شود، می‌توان قسمت‌های بی‌کار را خواند. پرونده‌های موجود حفظ می‌شوند."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "بررسی پشتیبان‌گیری کامل و هر پیوند در همان مقصد. در صورت نیاز ، یک پشتیبانی کامل جدید را آغاز کنید."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "بررسی پایگاه داده بسته‌ها، به روزرسانی Fedora یا نصب مجدد بسته‌های اصلی. برای دیدن آخرین ثبت DNF، بازآرایی کنید."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "بررسی ثبت راه‌اندازی قبلی برای زمان‌بندی. دستگاه‌های USB را قطع کرده و دوباره سعی کنید."
+
+msgid "Check your input."
+msgstr "ورودي ها رو چک کن"
+
+msgid "Check, upgrade or repair"
+msgstr "بررسی، ارتقا یا ترمیم"
+
+msgid "Checking SSH…"
+msgstr "بررسی SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "بررسی خلاصۀ ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "بررسی امضای و محتوا…"
+
+msgid "Checking system…"
+msgstr "بررسی سیستم…"
+
+msgid "Choose a home file to restore"
+msgstr "برگزیدن یک پروندۀ خانه برای بازگردانی"
+
+msgid "Choose a new name in an existing folder."
+msgstr "برگزیدن نام جدیدی در پوشۀ موجود."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "برگزیدن یک تقسیم · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "نصب تمیز همۀ داده‌های کاربر را پاک می‌کند. super ، userdata و dtbo فعال و بوت را می‌نویسد. پشتیبان‌ها و مسیر بازیابی خارجی خود را بررسی کنید."
+
+msgid "Clean packages"
+msgstr "پاک کردن بسته‌ها"
+
+msgid "Cleanup"
+msgstr "تمیز کردن"
+
+msgid "Cleanup plan"
+msgstr "نقشه پاکسازي"
+
+msgid "Clear"
+msgstr "پاک کردن"
+
+msgid "Clear history"
+msgstr "پاک کردن تاریخچه"
+
+msgid "Clear package cache"
+msgstr "پاک کردن نهانگاه بسته"
+
+msgid "Clear sideload files"
+msgstr "پاک کردن پرونده‌های بارگذاری جانبی"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "ساعت در دسترس نیست. زمان را در Fedora همگام‌سازی کنید."
+
 msgid "Close"
 msgstr "بستن"
+
+msgid "Close connections first"
+msgstr "اول بستن اتصالها"
+
+msgid "Close terminal"
+msgstr "بستن پایانه"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "بستن انتقالها و استفاده از نشست مدیر محلی."
+
+msgid "Close transfers first."
+msgstr "اول انتقالات رو ببند"
+
+msgid "Cold"
+msgstr "سرد"
 
 msgid "Columns"
 msgstr "‌ستون‌ها"
 
+msgid "Compare"
+msgstr "مقایسه"
+
+msgid "Compare home files in two archives"
+msgstr "مقایسه پرونده‌های خانه در دو آرشیو"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "مقایسه کلید ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "مقایسه اثر انگشت رایانه"
+
+msgid "Completed"
+msgstr "تکمیل شد"
+
+msgid "Confirm"
+msgstr "تأیید"
+
+msgid "Confirm action"
+msgstr "تأیید عمل"
+
+msgid "Confirm on device"
+msgstr "تأیید در دستگاه"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "بر روي صفحه لمسي داخلي تأييد کنيد."
+
+msgid "Confirm operation"
+msgstr "تأیید عملیات"
+
+msgid "Confirmation mismatch"
+msgstr "عدم تطابق تأیید"
+
+msgid "Confirmed"
+msgstr "تأیید شد"
+
 msgid "Connect"
 msgstr "اتصال"
+
+msgid "Connect a USB data cable"
+msgstr "اتصال کابل داده USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "یک کابل داده USB را برای MTP وصل کنید."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "یک کابل داده USB را به یک کامپیوتر متصل کنید."
+
+msgid "Connect from PC"
+msgstr "اتصال از رایانه"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "یک درایو USB ext4 با فضای آزاد را متصل کنید. این فقط جدول تقسیم را تغییر می‌دهد. پرونده‌ها منتقل نمی‌شوند و هیچ سیستم عاملی نصب نمی‌شود. ممکن است داده‌ها از دست بروند."
+
+msgid "Connect to Wi-Fi first."
+msgstr "اول به Wi-Fi وصل شو."
+
+msgid "Connect with password"
+msgstr "اتصال با گذرواژه"
+
+msgid "Connected"
+msgstr "متصل شد"
 
 msgid "Connecting"
 msgstr "اتصال"
@@ -68,35 +734,185 @@ msgstr "اتصال"
 msgid "Connecting…"
 msgstr "اتصال…"
 
+msgid "Connection details"
+msgstr "جزئیات اتصال"
+
+msgid "Connection failed"
+msgstr "اتصال شکست خورد"
+
+msgid "Connection failed. Check the password."
+msgstr "اتصال شکست خورد. گذرواژه را بررسی کنید."
+
 msgid "Connections"
 msgstr "اتصال‌ها"
 
 msgid "Continue"
 msgstr "ادامه‌"
 
+msgid "Continue to Fedora"
+msgstr "ادامه به Fedora"
+
+msgid "Cool"
+msgstr "عاليه"
+
+msgid "Copied and verified"
+msgstr "رونوشت و تأييد شده"
+
 msgid "Copy"
 msgstr "رونوشت"
+
+msgid "Copy and verify"
+msgstr "رونوشت و تأیید"
 
 msgid "Copy files to USB"
 msgstr "رونوشت پرونده‌ها در یواس‌بی"
 
+msgid "Copy first when moving across disks."
+msgstr "هنگام حرکت در میان دیسکها، اول رونوشت بزنید."
+
 msgid "Copy here"
 msgstr "رونوشت به این‌جا"
+
+msgid "Copy queue"
+msgstr "صف رونوشت"
+
+msgid "Copy to"
+msgstr "رونوشت به"
 
 msgid "Copying"
 msgstr "رونوشت"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "نمی‌توان حالت CPU را به همۀ خوشه‌ها اعمال کرد."
+
+msgid "Could not save. Remove a key."
+msgstr "نتوانست ذخیره کند. یک کلید حذف شد."
+
 msgid "Create"
 msgstr "ایجاد"
+
+msgid "Create ZIP"
+msgstr "ایجاد ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "ایجاد یک عکس یا رونوشت قابل نوشتن"
+
+msgid "Create folder"
+msgstr "ایجاد پوشه"
 
 msgid "Create…"
 msgstr "ایجاد…"
 
+msgid "Critical"
+msgstr "بحرانی"
+
+msgid "Current administrator session"
+msgstr "نشست مدیر جاری"
+
+msgid "Current boot"
+msgstr "راه‌اندازی جاری"
+
+msgid "Current layout"
+msgstr "طرحوارۀ جاری"
+
+msgid "Current layout and new plan"
+msgstr "طرحوارۀ جاری و طرح جدید"
+
+msgid "Custom names and order"
+msgstr "نامها و ترتیب سفارشی"
+
 msgid "Cut"
 msgstr "برش"
 
+msgid "DEFLATE init"
+msgstr "نمی‌توان DEFLATE را آغاز کرد"
+
+msgid "DNF cache"
+msgstr "نهانگاه DNF"
+
+msgid "DNF check"
+msgstr "بررسی DNF"
+
+msgid "DNF completed."
+msgstr "DNF کامل شد."
+
+msgid "DNF job running…"
+msgstr "کار DNF در حال اجرا…"
+
+msgid "DNF packages"
+msgstr "بسته‌های DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash ، coreutils ، RPM و dnf5 را مجدداً نصب می‌کند. تا زمانی که کار تمام شود، برق را روشن نگه دارید."
+
+msgid "DNF reported an error."
+msgstr "DNF یک خطا را گزارش کرد."
+
+msgid "DNF update"
+msgstr "به روزرسانی DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF فضای کاربری Fedora را به‌روزرسانی می‌کند. هسته، بازیابی و بسته‌های راه‌اندازی حذف می‌شوند. تا پایان کار، برق را روشن نگه دارید."
+
+msgid "Dark"
+msgstr "تاریک"
+
+msgid "Data allocation"
+msgstr "تخصیص داده"
+
+msgid "Data loss consent"
+msgstr "موافقت با از دست دادن اطلاعات"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ممکن است داده‌ها از دست بروند. برای تأیید دقیقاً تایپ کنید."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "ممکن است داده‌ها در بخش برگزیده از بین برود. پشتیبان و شماره بخش را بررسی کنید. نوشتن را نمی‌توان لغو کرد."
+
+msgid "Data partitions"
+msgstr "تقسیمات داده"
+
+msgid "Data · "
+msgstr "تاریخ · "
+
+msgid "Date ↓"
+msgstr "تاریخ ↓"
+
+msgid "Dead"
+msgstr "مُرده"
+
+msgid "December"
+msgstr "دسامبر"
+
+msgid "Decrypt"
+msgstr "رمزگشایی"
+
+msgid "Decrypt file"
+msgstr "رمزگشایی پرونده"
+
 msgid "Delete"
 msgstr "حذف"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "حذف حساب‌ها، داده‌های شخصی و برنامه‌های کاربردی اضافه شده؟"
+
+msgid "Delete files"
+msgstr "حذف پرونده‌ها"
+
+msgid "Delete staged files?"
+msgstr "حذف پرونده‌های آماده‌شده؟"
+
+msgid "Delete…"
+msgstr "حذف…"
+
+msgid "Deny"
+msgstr "رد کردن"
+
+msgid "Dependencies"
+msgstr "وابستگیها"
+
+msgid "Dependencies and core files"
+msgstr "وابستگیها و پرونده‌های اصلی"
 
 msgid "Desktop"
 msgstr "رومیزی"
@@ -104,17 +920,77 @@ msgstr "رومیزی"
 msgid "Details"
 msgstr "جزئیات"
 
+msgid "Detected"
+msgstr "شناسایی شد"
+
 msgid "Device"
 msgstr "دستگاه"
+
+msgid "Device mode"
+msgstr "حالت دستگاه"
+
+msgid "Device status"
+msgstr "وضعیت دستگاه"
+
+msgid "Device, versions and installation"
+msgstr "دستگاه، نسخه‌ها و نصب"
 
 msgid "Devices"
 msgstr "دستگاهها"
 
+msgid "Diagnose"
+msgstr "تشخیص"
+
 msgid "Diagnostics"
 msgstr "عیب‌یابی"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "تشخیص و سلامت RPM"
+
 msgid "Disabled"
 msgstr "غیرفعال"
+
+msgid "Discard RAM copy"
+msgstr "حذف رونوشت RAM"
+
+msgid "Discharging"
+msgstr "در حال تخلیه"
+
+msgid "Disconnect"
+msgstr "قطع اتصال"
+
+msgid "Disconnected"
+msgstr "قطع شده"
+
+msgid "Disk"
+msgstr "دیسک"
+
+msgid "Disk & network"
+msgstr "دیسک & شبکه‌"
+
+msgid "Disk check"
+msgstr "بررسی دیسک"
+
+msgid "Disk passphrase"
+msgstr "گذرواژه دیسک"
+
+msgid "Disk report"
+msgstr "گزارش دیسک"
+
+msgid "Disk response unavailable"
+msgstr "پاسخ دیسک در دسترس نیست"
+
+msgid "Disk usage"
+msgstr "استفاده از دیسک"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "دیسک · UFS + USB  /  شبکه · حذف loopback"
+
+msgid "Display"
+msgstr "نمایش"
+
+msgid "Display and CPU"
+msgstr "نمایش و CPU"
 
 msgid "Display and appearance"
 msgstr "نمایشگر و ظاهر"
@@ -125,35 +1001,428 @@ msgstr "نمایشگر، امنیت و ورودی"
 msgid "Done"
 msgstr "انجام شد"
 
+msgid "Download"
+msgstr "بارگیری"
+
+msgid "Download system archive"
+msgstr "بارگیری بایگانی سیستم"
+
+msgid "Downloading"
+msgstr "بارگیری"
+
+msgid "Downloading system…"
+msgstr "سیستم بارگیری…"
+
+msgid "Downloads and ADB sideload"
+msgstr "دانلودها و بارگذاری جانبی ADB"
+
+msgid "Dual"
+msgstr "دوگانه"
+
+msgid "Duplicate files"
+msgstr "پرونده‌های تکراری"
+
+msgid "Each account has its own trusted computers."
+msgstr "هر حساب، کامپیوترهای مورد اعتماد خود را دارد."
+
+msgid "Each system copy matches its boot slot."
+msgstr "هر سیستم کپی با ستون بوت خود مطابقت دارد."
+
 msgid "Edit"
 msgstr "ویرایش‌"
+
+msgid "Empty folder"
+msgstr "پوشۀ خالی"
+
+msgid "Enable 5 min"
+msgstr "فعال‌سازی 5 min"
+
+msgid "Enabled"
+msgstr "فعال‌سازی"
+
+msgid "Encrypt"
+msgstr "رمزگذاری"
+
+msgid "Encrypt and back up"
+msgstr "رمزگذاری و پشتیبان‌گیری"
+
+msgid "Encrypt file"
+msgstr "رمزگذاری پرونده"
+
+msgid "Encrypted USB backup"
+msgstr "پشتیبان‌گیری USB رمزگذاری شده"
+
+msgid "Encrypted partition backups"
+msgstr "پشتیبان‌گیری‌های رمزگذاری‌شده"
+
+msgid "Encrypted remote backup"
+msgstr "پشتیبان‌گیری از راه دور رمزگذاری‌شده"
 
 msgid "Encryption"
 msgstr "رمزنگاری"
 
+msgid "Enter"
+msgstr "وارد کردن"
+
+msgid "Enter the backup passphrase."
+msgstr "عبارت عبور پشتیبان را وارد کنید."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "وارد کردن متن اصلی userdata پیش‌نمایش."
+
+msgid "Erase"
+msgstr "حذف"
+
+msgid "Erase all data and install"
+msgstr "پاک‌کردن و نصب همه داده‌ها"
+
+msgid "Erase and install"
+msgstr "حذف و نصب"
+
+msgid "Error "
+msgstr "خطا "
+
+msgid "Error help"
+msgstr "خطای کمک"
+
+msgid "Errors"
+msgstr "خطاها"
+
+msgid "Errors corrected."
+msgstr "خطاها تصحیح شد."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "خطاها شناسایی شد. پیش از تلاش برای ترمیم خودکار ، پشتیبان‌گیری کنید."
+
+msgid "Estimate"
+msgstr "تخمین"
+
+msgid "Estimate includes excluded files."
+msgstr "تخمین شامل پرونده‌های حذف شده است."
+
+msgid "Estimate unavailable"
+msgstr "تخمین موجود نیست"
+
+msgid "Estimated full in · "
+msgstr "برآورد شده کامل در · "
+
+msgid "Estimated wear · A"
+msgstr "استهلاک تخمینی · یک"
+
+msgid "Estimated wear · B"
+msgstr "استهلاک تخمینی · ب"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "شامل بوت، فریم‌ورک، کلیدهای شناخته شده و کش‌ها نمی‌شود."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "حذف اضافات · 0 – 100%"
+
+msgid "Execute"
+msgstr "اجرا"
+
+msgid "Existing dual boot"
+msgstr "دوبارروش‌گیری موجود"
+
+msgid "Existing files are preserved."
+msgstr "فایل‌های موجود حفظ می‌شوند."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "بخش‌های موجود نمی‌توانند دو بار شمارش شوند."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "انتظار می‌رود Uke Fedora manifest.json، SHA256SUMS، boot.img و linux.img یا userdata.img."
+
+msgid "Expired"
+msgstr "منقضی شده"
+
+msgid "Export"
+msgstr "صادرات"
+
+msgid "Export as a file on USB"
+msgstr "صادرات به عنوان پروندۀ USB"
+
+msgid "Export image"
+msgstr "صادرات تصویر"
+
+msgid "Export to USB"
+msgstr "صادرات به USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "صادرات تصویر رمزگشایی نشده به USB"
+
+msgid "External volume"
+msgstr "حجم خارجی"
+
+msgid "Extract"
+msgstr "استخراج"
+
+msgid "Extract to folder"
+msgstr "استخراج به پوشه"
+
+msgid "Extraction folder"
+msgstr "پوشۀ استخراج"
+
+msgid "Extras"
+msgstr "اضافی"
+
+msgid "Failed service start"
+msgstr "آغاز خدمت شکست خورد"
+
+msgid "Failed services"
+msgstr "خدمات شکست خورده"
+
+msgid "Failed. Check your entries."
+msgstr "شکست خورد، ورودي‌هاتون رو چک کنيد."
+
+msgid "Fastboot pair prepared"
+msgstr "جفت Fastboot آماده است"
+
+msgid "February"
+msgstr "فوریه"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "فدورا / · ‌ ‌ CHROOT قابل نوشتن"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "پرونده‌های Fedora و خانه این حساب. بوت، سخت‌افزار، کلیدهای شناخته شده و مخزن‌های نهان را حذف می‌کند. پرونده‌های شخصی ممکن است حاوی داده‌های حساس باشند."
+
+msgid "Fedora in "
+msgstr "Fedora در "
+
+msgid "Fedora only"
+msgstr "فقط Fedora"
+
+msgid "Fedora packages"
+msgstr "بسته‌های Fedora"
+
+msgid "Fedora repair center"
+msgstr "مرکز تعمیرات Fedora"
+
+msgid "Fedora root"
+msgstr "ریشه‌ی Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root تأیید شد"
+
+msgid "Fedora share"
+msgstr "اشتراک Fedora"
+
+msgid "Fedora share (%)"
+msgstr "اشتراک Fedora (٪)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora از تمام فضای باقی‌مانده پس از اضافات استفاده می‌کند."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · کمترین 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · خواندن و نوشتن"
+
 msgid "Fedora, disk and terminal"
 msgstr "فدورا، دیسک و پایانه"
+
+msgid "Fetching GitHub releases…"
+msgstr "در حال دریافت انتشارهای GitHub…"
+
+msgid "Fetching releases…"
+msgstr "در حال بازیابی انتشارها…"
+
+msgid "File changed. Select it again."
+msgstr "پرونده تغییر کرد. دوباره انتخابش کنید."
+
+msgid "File copy"
+msgstr "رونوشت پرونده"
+
+msgid "File could not be saved"
+msgstr "نتوانست پرونده را ذخیره کند"
+
+msgid "File details"
+msgstr "جزئیات پرونده"
+
+msgid "File integrity"
+msgstr "یکپارچگی پرونده"
+
+msgid "File name"
+msgstr "نام پرونده"
+
+msgid "File operation in progress."
+msgstr "عملیات پرونده در حال انجام است."
+
+msgid "File restored"
+msgstr "پرونده بازگردانده شد"
+
+msgid "File service stopped. Networking is still active."
+msgstr "خدمت پروندۀ متوقف شد. شبکه هنوز فعال است."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "اشتراک‌گذاری فایل و ترمینال نیاز به یک رمز عبور مدیر دارند."
 
 msgid "File system"
 msgstr "سیستم پرونده"
 
+msgid "File systems"
+msgstr "سیستمهای پرونده"
+
+msgid "File transfer · Back to SSH"
+msgstr "انتقال پرونده · برگشت به SSH"
+
 msgid "Files"
 msgstr "پرونده‌ها"
+
+msgid "Files and shell"
+msgstr "پرونده‌ها و پوسته"
+
+msgid "Files extracted"
+msgstr "پرونده‌های استخراج‌شده"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "پرونده‌ها به یک پوشۀ جدید می‌روند Uke-… پوشه در خانه شما. پرونده‌های موجود حفظ می‌شوند."
 
 msgid "Filesystem"
 msgstr "سیستم پرونده"
 
+msgid "Filesystem check"
+msgstr "بررسی سیستم پرونده‌ها"
+
+msgid "Filesystem clean."
+msgstr "سیستم فایل پاک است."
+
+msgid "Filters"
+msgstr "پالایه‌ها"
+
+msgid "First install"
+msgstr "نصب اول"
+
+msgid "First only"
+msgstr "فقط اول"
+
+msgid "Flashlight"
+msgstr "چراغ قوهName"
+
+msgid "Flashlight unavailable."
+msgstr "چراغ برق در دسترس نيست."
+
+msgid "Flashlight · 60 s"
+msgstr "چراغ قوه · 60 s"
+
+msgid "Folder"
+msgstr "پوشه"
+
 msgid "Folders and permissions"
 msgstr "پوشه‌ها و مجوزها"
+
+msgid "For USB, enter Backup from Home."
+msgstr "برای USB، پشتیبان از خانه را وارد کنید."
+
+msgid "Forget"
+msgstr "فراموشش کن"
+
+msgid "Forget saved network?"
+msgstr "شبکه ذخیره‌شده را فراموش می‌کنید؟"
+
+msgid "Forget this computer"
+msgstr "اين کامپیوتر رو فراموش کن"
+
+msgid "Format status unavailable"
+msgstr "وضعیت قالب‌بندی در دسترس نیست"
+
+msgid "Format unverified"
+msgstr "قالب تأیید نشده"
+
+msgid "Formatting ext4"
+msgstr "قالب‌بندی ext4"
+
+msgid "Free space and cache"
+msgstr "فضای آزاد و نهانگاه"
+
+msgid "Friday"
+msgstr "جمعه"
+
+msgid "Full"
+msgstr "شارژ کامل"
+
+msgid "Full + reserve"
+msgstr "کامل + ذخیره"
 
 msgid "Full backup"
 msgstr "پشتیبان کامل"
 
+msgid "Full file backup"
+msgstr "پشتیبان‌گیری کامل پرونده"
+
+msgid "Full or incremental"
+msgstr "کامل یا افزایشی"
+
+msgid "Full stall"
+msgstr "حافظه کاملاً متوقف شده"
+
+msgid "GPT and rollback"
+msgstr "GPT و بازگشت"
+
+msgid "GPT change · Data loss risk"
+msgstr "تغییر GPT · ریسک از دست دادن داده"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "تغییرات GPT می‌تواند داده‌ها را پاک کند. سیستم‌های پرونده‌ای منتقل نمی‌شوند."
+
+msgid "GPT digest failed"
+msgstr "خطای خلاصه‌سازی GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT پرونده‌ها را بازگردانی نمی‌کند. یک پشتیبان شخصی مورد نیاز است."
+
+msgid "GPT header checksum differs"
+msgstr "مجموع چکی سرآیند GPT متفاوت است"
+
+msgid "GPT map and USB edits"
+msgstr "ویرایش نقشه GPT و USB"
+
+msgid "GPT name"
+msgstr "نام GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "خواندن منبع GPT ناتمام بود"
+
+msgid "GPT tools"
+msgstr "ابزارهای GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT تأیید شد. نصب تصاویر سیستم قبل از راه‌اندازی."
+
+msgid "Gateway"
+msgstr "دروازه"
+
+msgid "Generations"
+msgstr "نسلها"
+
+msgid "GitHub access or verification failed."
+msgstr "دسترسی یا احراز هویت GitHub شکست خورد."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub، ZIP محلی و USB"
+
 msgid "Go back"
 msgstr "پس برو"
 
+msgid "Go to path · home / usb"
+msgstr "رفتن به مسیر · home / USB"
+
+msgid "Good"
+msgstr "خوبه"
+
+msgid "Graphics"
+msgstr "گرافیک"
+
+msgid "Grid"
+msgstr "شبکه"
+
 msgid "Group"
 msgstr "گروه"
+
+msgid "Grow…"
+msgstr "رشد…"
 
 msgid "Help"
 msgstr "کمک‌"
@@ -161,35 +1430,236 @@ msgstr "کمک‌"
 msgid "Hidden"
 msgstr "مخفی"
 
+msgid "Hidden SSID"
+msgstr "SSID مخفی"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi مخفی"
+
 msgid "Hide"
 msgstr "نهفتن"
+
+msgid "Hide hidden files"
+msgstr "مخفی کردن پرونده‌های مخفی"
 
 msgid "Hide keyboard"
 msgstr "پنهان کردن صفحه‌کلید"
 
+msgid "History"
+msgstr "تاریخچه"
+
 msgid "Home"
 msgstr "خانه"
+
+msgid "Home files"
+msgstr "پرونده‌های خانه"
+
+msgid "Home files differing between the selected archives"
+msgstr "پرونده‌های خانه بین بایگانی‌های برگزیده متفاوت است"
 
 msgid "Home folder"
 msgstr "پوشهٔ خانه"
 
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "پوشهٔ خانه · پروندۀ تک · 1 GiB حداکثر"
+
+msgid "Hot"
+msgstr "داغ"
+
+msgid "I understand. Continue"
+msgstr "متوجهم ادامه بده"
+
+msgid "I verified my backup and recovery path"
+msgstr "مسیر پشتیبان‌گیری و بازیابی را تأیید کردم"
+
+msgid "I/O error"
+msgstr "خطای I/O"
+
+msgid "Identifiers hidden."
+msgstr "شناسه مخفی شده"
+
+msgid "Idle"
+msgstr "بی‌کار"
+
+msgid "Image"
+msgstr "تصویر دیسک"
+
+msgid "Image exported to USB"
+msgstr "تصویر صادر شده به USB"
+
+msgid "Image overflow"
+msgstr "تصویر بیش از ظرفیت است"
+
+msgid "Image verified"
+msgstr "تصویر تأیید شد"
+
+msgid "Image · Read only"
+msgstr "تصویر · فقط خواندن"
+
+msgid "Incremental"
+msgstr "پشتیبان‌گیری افزایشی"
+
+msgid "Incremental backup"
+msgstr "پشتیبان‌گیری افزایشی"
+
 msgid "Information"
 msgstr "اطلاعات"
+
+msgid "Initramfs"
+msgstr "اینیترامف"
+
+msgid "Input"
+msgstr "ورودی"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "بررسی یا ترمیم در chroot قابل نوشتن"
+
+msgid "Install age"
+msgstr "سن نصب"
+
+msgid "Install stopped · "
+msgstr "نصب متوقف شد · "
+
+msgid "Installation"
+msgstr "نصب سیستم"
 
 msgid "Installation and partitioning"
 msgstr "نصب و پارتیشن‌بندی"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "نصب متوقف شد. بررسی نشست و دیسک."
+
 msgid "Installed"
 msgstr "نصب‌شده"
+
+msgid "Installed · Four partitions verified"
+msgstr "نصب شده · چهار پارتیشن تأیید شد"
+
+msgid "Insufficient free space."
+msgstr "فضای آزاد کافی نیست."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "فضای کافی وجود ندارد. بررسی ظرفیت و پارتیشن‌های اختیاری."
 
 msgid "Interface language"
 msgstr "زبان رابط"
 
+msgid "Interface scale"
+msgstr "مقیاس واسط"
+
+msgid "Internal layout"
+msgstr "طرح‌بندی داخلی"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "بارگیریهای متوقف‌شده به طور خودکار ادامه یابند"
+
+msgid "Invalid compressed data"
+msgstr "داده‌های فشرده نامعتبر"
+
+msgid "Invalid extent"
+msgstr "محدوده دیسک نامعتبر"
+
+msgid "Invalid name"
+msgstr "نام نامعتبر"
+
+msgid "Invalid optional size."
+msgstr "اندازۀ اختیاری نامعتبر."
+
+msgid "Invalid partition"
+msgstr "بخش نامعتبر"
+
+msgid "Invalid signature"
+msgstr "امضای نامعتبر"
+
+msgid "Invalid value. Check the size."
+msgstr "مقدار نامعتبر. اندازه را بررسی کنید."
+
+msgid "Irreversible · Active slot"
+msgstr "برگشت‌ناپذیر · شکاف فعال"
+
+msgid "January"
+msgstr "ژانویه"
+
+msgid "Join Wi-Fi"
+msgstr "پیوستن به Wi-Fi"
+
+msgid "July"
+msgstr "ژوئیه"
+
+msgid "June"
+msgstr "ژوئن"
+
+msgid "KDE and GNOME"
+msgstr "KDE و GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "پرونده‌ها را نگه دارید یا از نو شروع کنید"
+
+msgid "Keep my personal files"
+msgstr "پرونده هاي شخصيم رو نگه دار"
+
+msgid "Keep power and USB connected."
+msgstr "برق و USB رو وصل نگه دار"
+
+msgid "Keep power and storage connected."
+msgstr "برق و ذخیره‌سازی را متصل نگه دارید."
+
+msgid "Keep power on until completion."
+msgstr "تا تکميل شدن برق رو نگه داريد."
+
+msgid "Keep power on until the job completes."
+msgstr "تا زماني که کار تموم بشه برق رو روشن نگه داريد"
+
+msgid "Keep the system"
+msgstr "سيستم رو نگه دار"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "تا زمانی که عملیات به پایان برسد، تبلت را روشن نگه دارید."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "عبارت عبورتان را نگه دارید. نمی‌توان آن را بازیابی کرد."
+
 msgid "Kernel"
 msgstr "هسته"
 
+msgid "Kernel and channel"
+msgstr "هسته و کانال"
+
+msgid "Kernel oops"
+msgstr "اوه هسته"
+
+msgid "Kernel panic"
+msgstr "وحشت هسته"
+
+msgid "Kernel recovery"
+msgstr "بازیابی هسته"
+
+msgid "Kernel · "
+msgstr "هسته · "
+
+msgid "Key exists. Use session only."
+msgstr "کلید وجود دارد. فقط از نشست استفاده کنید."
+
+msgid "Key installation failed."
+msgstr "نصب کلید شکست خورد."
+
+msgid "Keyboard"
+msgstr "صفحه کلید"
+
 msgid "Keyboard layout"
 msgstr "چیدمان صفحه‌کلید"
+
+msgid "Keyboard layout and devices"
+msgstr "طرح‌بندی صفحه‌کلید"
+
+msgid "Keys only"
+msgstr "فقط کلیدها"
+
+msgid "Keys only · 15 min"
+msgstr "فقط کلیدها · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   فقط خواندن"
 
 msgid "Language"
 msgstr "زبان"
@@ -200,38 +1670,359 @@ msgstr "زبان و ورودی"
 msgid "Language name"
 msgstr "فارسی"
 
+msgid "Last byte"
+msgstr "آخرین بایت"
+
+msgid "Latest known local package"
+msgstr "آخرین بسته محلی شناخته شده"
+
+msgid "Layout"
+msgstr "طرح‌بندی"
+
+msgid "Layout changes affect the entire data area."
+msgstr "تغییرات در طراحی بر کل منطقه داده تأثیر می‌گذارد."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "حداقل برو 64 GiB برای Android."
+
+msgid "Leaving cancels the download."
+msgstr "خروج دانلود را لغو می‌کند."
+
+msgid "Light"
+msgstr "نور"
+
+msgid "Lines examined · "
+msgstr "خطوط بررسی‌شده · "
+
+msgid "Linux space"
+msgstr "Linux فضا"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly خلاصه"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly بدون اضافات از موجودی استفاده می‌کند userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · سفارشی"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · بدون گزینش‌گر"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · تقسیم‌های اختیاری"
+
+msgid "List"
+msgstr "فهرست"
+
+msgid "List truncated"
+msgstr "فهرست بریده شده"
+
 msgid "Local "
 msgstr "محلی "
+
+msgid "Local ZIP"
+msgstr "ZIP محلی"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "شبکه محلی   ·   OpenSSH"
 
 msgid "Lock"
 msgstr "قفل کردن"
 
+msgid "Lock and monitor"
+msgstr "قفل کردن و نظارت کردن"
+
+msgid "Lock and session"
+msgstr "قفل و نشست"
+
+msgid "Lock private screens"
+msgstr "قفل کردن پرده‌های خصوصی"
+
+msgid "Lock rotation"
+msgstr "قفل چرخش"
+
+msgid "Lock when idle at home"
+msgstr "قفل کردن هنگام بی‌کار بودن در خانه"
+
+msgid "Locking cancels the paused queue."
+msgstr "قفل کردن صف متوقف شده را لغو می‌کند."
+
+msgid "Locking ends authorization."
+msgstr "قفل کردن اجازه‌ها رو تموم ميکنه."
+
+msgid "Logs"
+msgstr "ثبت"
+
+msgid "Looking for archives…"
+msgstr "جستجو برای آرشیوها…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   پرونده‌های شخصی"
+
+msgid "MTP + serial shell"
+msgstr "پوستۀ MTP + سریال"
+
+msgid "MTP · Read and write"
+msgstr "MTP · خواندن و نوشتن"
+
+msgid "MTP · Read only"
+msgstr "MTP · فقط خواندن"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ایجاد یک رونوشت محلی از root زیرvolume در همان درایو. زیرحجم‌های تودرتو حذف شده‌اند."
+
+msgid "Manage keys"
+msgstr "مدیریت کلیدها"
+
+msgid "Manual"
+msgstr "دسته‌ای"
+
+msgid "Manual capacity"
+msgstr "ظرفیت دستی"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "May"
+msgstr "مه"
+
+msgid "Measured power"
+msgstr "قدرت اندازه‌گیری شده"
+
+msgid "Memory"
+msgstr "حافظه"
+
+msgid "Memory in use"
+msgstr "حافظۀ مورد استفاده"
+
+msgid "Memory pressure · 10 s"
+msgstr "فشار حافظه · 10 s"
+
+msgid "Memory settings"
+msgstr "تنظیمات حافظه"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "انتقال رمزشده Android داده‌ها تأیید نشده‌اند."
+
+msgid "Minimums"
+msgstr "حداقل مقادیر"
+
+msgid "Missing SSH public key."
+msgstr "کلید عمومی SSH گم شده است."
+
+msgid "Missing UFS partition"
+msgstr "تقسیم UFS گمشده"
+
+msgid "Missing signature"
+msgstr "امضای گمشده"
+
 msgid "Mode"
 msgstr "حالت"
+
+msgid "Monday"
+msgstr "دوشنبه"
+
+msgid "More actions  ›"
+msgstr "کنشهای بیشتر ›"
 
 msgid "Mount"
 msgstr "سوار کردن"
 
+msgid "Mount failure"
+msgstr "شکست مونتاژ"
+
+msgid "Mount read-only"
+msgstr "مونتاژ فقط خواندنی"
+
+msgid "Mouse"
+msgstr "موشی"
+
 msgid "Move"
 msgstr "حرکت‌"
+
+msgid "Move to"
+msgstr "حرکت به"
 
 msgid "Moving"
 msgstr "انتقال"
 
+msgid "My files over USB"
+msgstr "پرونده های من از طریق USB"
+
 msgid "Name"
 msgstr "نام"
+
+msgid "Name already exists. Choose a new name."
+msgstr "نام از قبل وجود دارد. لطفاً نام جدیدی را انتخاب کنید."
+
+msgid "Name ↑"
+msgstr "نام ↑"
+
+msgid "Name…"
+msgstr "نام پرونده…"
 
 msgid "Network"
 msgstr "شبکه"
 
+msgid "Network active"
+msgstr "شبکه فعال"
+
+msgid "Network backup"
+msgstr "پشتیبان شبکه"
+
+msgid "Network operation failed"
+msgstr "عملیات شبکه شکست خورد"
+
+msgid "Network profiles"
+msgstr "پروفایلهای شبکه"
+
+msgid "Network removed"
+msgstr "شبکه حذف شد"
+
+msgid "Network session ended."
+msgstr "پایان نشست شبکه."
+
+msgid "Network task"
+msgstr "تکلیف شبکه"
+
+msgid "Network · RX + TX"
+msgstr "شبکه · RX + TX"
+
 msgid "New"
 msgstr "جدید‌"
+
+msgid "New file path"
+msgstr "مسیر پرونده جدید"
 
 msgid "New folder"
 msgstr "پوشهٔ جدید"
 
+msgid "New unencrypted .img file"
+msgstr "پرونده‌ی.img رمزگذاری نشده جدید"
+
+msgid "Next"
+msgstr "بعدی"
+
+msgid "Next RAM terminal"
+msgstr "پایانۀ RAM بعدی"
+
+msgid "Next boot target"
+msgstr "هدف راه‌اندازی بعدی"
+
+msgid "Next boot · "
+msgstr "راه‌اندازی بعدی · "
+
+msgid "No Android data or shared boot state."
+msgstr "نه Android داده یا وضعیت راه‌اندازی مشترک."
+
+msgid "No IPv4"
+msgstr "بدون IPv4"
+
+msgid "No USB data link"
+msgstr "هیچ پیوند داده USB وجود ندارد"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "هیچ تاریخچه USB برای این گزینش پیدا نشد. ابتدا یک پشتیبان کامل ایجاد کنید."
+
+msgid "No adjacent space"
+msgstr "هیچ فضای مجاور"
+
+msgid "No battery"
+msgstr "باطری وجود ندارد"
+
+msgid "No differences in these home files."
+msgstr "هيچ تفاوتي در اين پرونده هاي خونه وجود نداره"
+
+msgid "No disks"
+msgstr "دیسک وجود ندارد"
+
+msgid "No eligible Fedora administrator."
+msgstr "هیچ مدیر واجد شرایط Fedora وجود ندارد."
+
+msgid "No eligible administrator"
+msgstr "مدیر شایسته وجود ندارد"
+
+msgid "No eligible archives."
+msgstr "هیچ آرشیوی مناسبی وجود ندارد."
+
+msgid "No image"
+msgstr "تصویری وجود ندارد"
+
+msgid "No items yet."
+msgstr "هنوز هيچ چيز نيست"
+
+msgid "No matches"
+msgstr "هیچ تطابقی وجود ندارد"
+
+msgid "No matching archives."
+msgstr "هیچ آرشیوی تطبیقی وجود ندارد."
+
+msgid "No networks found. Scan again."
+msgstr "هیچ شبکه ای پیدا نشد. دوباره جستجو کنید."
+
+msgid "No partitions in this view."
+msgstr "در این نمایه هیچ پارتیشنی وجود ندارد."
+
+msgid "No password required"
+msgstr "گذرواژه مورد نیاز نیست"
+
+msgid "No records"
+msgstr "هیچ رکوردی"
+
+msgid "No records available."
+msgstr "هیچ اطلاعاتی در دسترس نیست."
+
+msgid "No records to export."
+msgstr "هیچ رکورد برای صادرات وجود ندارد."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "از رایانه پاسخی دریافت نشد. کابل داده USB را بررسی کنید و دوباره سعی کنید."
+
+msgid "No saved computers"
+msgstr "هیچ رایانه ذخیره‌شده‌ای وجود ندارد"
+
+msgid "No sideload files."
+msgstr "بدون فایل‌های جانبی."
+
+msgid "No signature"
+msgstr "بدون امضاء"
+
+msgid "No split without extra partitions."
+msgstr "بدون تقسيم، بدون قسمت هاي اضافي."
+
+msgid "No trusted keyring"
+msgstr "حلقه کلید قابل اعتمادی وجود ندارد"
+
+msgid "No verified GPT."
+msgstr "GPT تأیید نشده‌است."
+
+msgid "No verified installation path."
+msgstr "مسیر نصب تأیید نشده است."
+
+msgid "No verified reset image available."
+msgstr "هیچ تصویر بازنشانی تأییدشده در دسترس نیست."
+
+msgid "No visible error entries"
+msgstr "هیچ مدخل خطای مرئی وجود ندارد"
+
 msgid "Normal"
 msgstr "عادی"
+
+msgid "Not charging"
+msgstr "شارژ نمی‌شود"
+
+msgid "Not mounted"
+msgstr "سوار نشد"
+
+msgid "November"
+msgstr "نوامبر"
+
+msgid "OK"
+msgstr "باشه"
+
+msgid "October"
+msgstr "اكتبر"
 
 msgid "Off"
 msgstr "خاموش‌"
@@ -239,23 +2030,155 @@ msgstr "خاموش‌"
 msgid "Offline"
 msgstr "نابرخط"
 
+msgid "Offline check"
+msgstr "بررسی خارج از خط"
+
+msgid "On"
+msgstr "فعال‌سازی"
+
+msgid "On-screen keyboard"
+msgstr "صفحه کلید روی صفحه نمایش"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "فقط خلاصه‌های ناشناس به USB نوشته می‌شوند."
+
+msgid "Only empty folders can be deleted."
+msgstr "فقط پوشه‌های خالی می‌توانند حذف شوند."
+
+msgid "Only local package information is shown."
+msgstr "فقط اطلاعات بسته محلی نمایش داده می‌شود."
+
+msgid "Only the code and brief explanation are included."
+msgstr "فقط کد و توضیح مختصر شامل می‌شود."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "تنها به کامپیوتر خود اعتماد کنید. این نشست می‌تواند Wi-Fi، SSH، پرونده‌ها، پشتیبان‌ها و به‌روزرسانی‌ها را از طریق ukerec مدیریت کند. فضای کاری پوسته موقت است."
+
 msgid "Open"
 msgstr "باز کردن‌"
+
+msgid "Open MTP read-only"
+msgstr "باز کردن فقط خواندنی MTP"
+
+msgid "Open USB from Home first."
+msgstr "اول USB رو از خونه باز کن"
+
+msgid "Open folder"
+msgstr "باز کردن پوشه"
+
+msgid "OpenPGP signature verified"
+msgstr "بررسی امضای OpenPGP"
+
+msgid "Operation failed"
+msgstr "عملیات شکست خورد"
+
+msgid "Operation failed."
+msgstr "عملیات شکست خورد."
+
+msgid "Operation failed. Try again."
+msgstr "عملیات شکست خورد. دوباره سعی کنید."
+
+msgid "Operation stopped. "
+msgstr "عملیات متوقف شد. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "عملیات در دسترس نیست. بررسی پیش‌نیازهای راه‌اندازی."
+
+msgid "Optional partitions"
+msgstr "تقسیمات اختیاری"
+
+msgid "Original extent"
+msgstr "محدوده اصلی"
+
+msgid "Original partition table."
+msgstr "جدول تقسیم‌بندی اصلی."
+
+msgid "Original userdata capacity"
+msgstr "اصلی userdata ظرفیت"
 
 msgid "Other"
 msgstr "دیگر"
 
+msgid "Other swap or unsupported kernel"
+msgstr "جایگزینی دیگر یا هسته پشتیبانی نشده"
+
+msgid "Out of memory"
+msgstr "از حافظه خارج شد"
+
+msgid "Over voltage"
+msgstr "ولتاژ بالا"
+
+msgid "Overheat"
+msgstr "بیش از حد گرم شدن"
+
+msgid "Overview"
+msgstr "نمای کلی"
+
+msgid "Overwrite data"
+msgstr "جای‌نوشت داده‌ها"
+
 msgid "Owner"
 msgstr "مالک"
+
+msgid "Owner ID is preserved."
+msgstr "شناسه مالک حفظ شده است."
 
 msgid "Ownership"
 msgstr "مالکیت"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG ذخیره‌شده در پوشۀ خانگی شما."
+
+msgid "Package history"
+msgstr "تاریخچه بسته‌ها"
+
+msgid "Package installation"
+msgstr "نصب بسته"
+
+msgid "Partition backup verified"
+msgstr "پشتیبان‌گیری تقسیم تأیید شد"
+
+msgid "Partition details"
+msgstr "جزئیات تقسیم"
+
+msgid "Partition disk"
+msgstr "دیسک تقسیم"
+
+msgid "Partition manager"
+msgstr "مدیر تقسیمComment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "طرح تقسیم‌بندی · 1 MiB هم‌ترازی"
+
+msgid "Partition sizes"
+msgstr "اندازه‌های تقسیمName"
+
+msgid "Partitioning"
+msgstr "تقسیم‌بندی"
+
+msgid "Partitions"
+msgstr "تقسیم‌ها"
+
+msgid "Passed"
+msgstr "گذرانده شد"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "عبارت مخفی · 8–128 بایت"
+
 msgid "Password"
 msgstr "گذرواژه"
 
+msgid "Password and key · 5 min"
+msgstr "گذرواژه و کلید · 5 min"
+
 msgid "Password required"
 msgstr "گذرواژه لازم است"
+
+msgid "Password · 5 min"
+msgstr "گذرواژه · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "گذرواژه، قفل بی‌کار و اشتراک‌گذاری"
 
 msgid "Paste"
 msgstr "جایگذاری"
@@ -263,23 +2186,230 @@ msgstr "جایگذاری"
 msgid "Pause"
 msgstr "مکث"
 
+msgid "Paused"
+msgstr "متوقف شده"
+
+msgid "Pending"
+msgstr "منتظر"
+
+msgid "Per action"
+msgstr "بر اساس عمل"
+
 msgid "Performance"
 msgstr "کارایی"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "برای همیشه این مورد را حذف کنید؟ این کار را نمی‌توان برگرداند."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "زمان‌بندی احراز هویت 20 ثانیه بدون اتصال. ميتوني دوباره سعي کني."
 
 msgid "Permissions"
 msgstr "مجوزها"
 
+msgid "Personal data and extra apps are shared."
+msgstr "اطلاعات شخصی و برنامه‌های اضافی به اشتراک گذاشته می‌شوند."
+
+msgid "Physical keyboard"
+msgstr "صفحه کلید فیزیکی"
+
+msgid "Physical partitions"
+msgstr "تقسیمات فیزیکی"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "بذار 24 Dec پایدار یا پشتیبانی‌شده Xiaomi سخت‌افزار ZIP در USB گرداننده root يا فرار کنيد adb sideload file.zip بر روی کامپیوتر. این گام فقط پرونده را در RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr ".zip.asc نام دامنه اینترنتی اختصاص داده شده به ZIP است."
+
+msgid "Plan new layout"
+msgstr "برنامه‌ریزی طرحواره جدید"
+
+msgid "Planned · information only"
+msgstr "برنامه‌ریزی · فقط اطلاعات"
+
+msgid "Please wait…"
+msgstr "لطفا صبر کن…"
+
+msgid "Poor"
+msgstr "فقیر"
+
 msgid "Power button · Turn off display"
 msgstr "دکمهٔ روشن و خاموش · خاموش کردن نمایشگر"
+
+msgid "Power or layout changed"
+msgstr "توان یا طرح‌بندی تغییر کرد"
+
+msgid "Power source"
+msgstr "منبع تغذیه"
+
+msgid "Powered"
+msgstr "قدرتمند"
+
+msgid "Preflight changed"
+msgstr "بررسی‌های مقدماتی تغییر کرد"
+
+msgid "Prepares files only. No partition writes."
+msgstr "فقط پرونده‌ها را آماده می‌کند. هیچ قسمتی نوشته نمی‌شود."
+
+msgid "Preparing encrypted backup"
+msgstr "آماده‌سازی پشتیبان رمزگذاری شده"
+
+msgid "Preparing installation"
+msgstr "آماده‌سازی نصب"
+
+msgid "Preparing system files…"
+msgstr "آماده‌سازی پرونده‌های سیستم…"
 
 msgid "Preview"
 msgstr "پیش‌نمایش‌"
 
+msgid "Preview unavailable."
+msgstr "پیش‌نمایش موجود نیست."
+
+msgid "Previous"
+msgstr "پیشین"
+
+msgid "Previous boot"
+msgstr "راه‌اندازی قبلی"
+
+msgid "Privacy"
+msgstr "حریم خصوصی"
+
+msgid "Processes"
+msgstr "فرایندها"
+
+msgid "Processing"
+msgstr "در حال پردازش"
+
+msgid "Processor"
+msgstr "پردازنده"
+
+msgid "Profile permissions"
+msgstr "مجوزهای پروفایل"
+
 msgid "Properties"
 msgstr "ویژگیها"
 
+msgid "Proposed layout"
+msgstr "طرح‌بندی پیشنهادی"
+
+msgid "Protected"
+msgstr "محافظت‌شده"
+
+msgid "Protected partition · Cannot edit"
+msgstr "تقسیم محافظت‌شده · نمی‌توان ویرایش کرد"
+
+msgid "Protective MBR signature differs"
+msgstr "امضای محافظ MBR متفاوت است"
+
+msgid "Queue"
+msgstr "صف"
+
+msgid "RAM copy required"
+msgstr "یک رونوشت در RAM مورد نیاز است"
+
+msgid "RAM only"
+msgstr "RAM فقط"
+
+msgid "RPM database"
+msgstr "پایگاه داده RPM"
+
+msgid "RPM integrity"
+msgstr "یکپارچگی RPM"
+
+msgid "Raw disk access"
+msgstr "دسترسی به دیسک خام"
+
+msgid "Raw partition"
+msgstr "تقسیم خام"
+
+msgid "Read"
+msgstr "قرمز"
+
+msgid "Read USB drive"
+msgstr "خواندن گردانندۀ USB"
+
+msgid "Read only"
+msgstr "فقط خواندن"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "فقط خواندنی · پرونده‌های موجود بدون تغییر باقی می‌مانند."
+
+msgid "Read only · GPT"
+msgstr "GPT فقط خواندنی"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "خواندن تمام حذف‌شده‌ها و ذخیره یک تصویر رمزگذاری‌شده در USB. هر دو شکاف راه‌اندازی بدون تغییر باقی می‌مانند."
+
+msgid "Read-only MTP"
+msgstr "MTP فقط خواندنی"
+
+msgid "Read-only inspection"
+msgstr "بررسی فقط خواندنی"
+
+msgid "Read-only location or access denied."
+msgstr "مکان فقط خواندنی یا دسترسی رد شد."
+
+msgid "Read-only snapshot"
+msgstr "عکس‌العمل فقط خواندنی"
+
+msgid "Read-only snapshot created"
+msgstr "عکس‌العمل فقط خواندنی ایجاد شد"
+
+msgid "Readback mismatch"
+msgstr "احراز هویت پس از نوشتن شکست خورد"
+
+msgid "Reading USB…"
+msgstr "خواندن USB…"
+
+msgid "Reboot system"
+msgstr "بازآغاز سیستم"
+
+msgid "Receive ZIP"
+msgstr "دریافت ZIP"
+
+msgid "Reclaimable"
+msgstr "حافظۀ قابل بازیابی"
+
+msgid "Recovery"
+msgstr "بازیابی"
+
+msgid "Recovery key saved."
+msgstr "کلید بازیابی ذخیره شد."
+
+msgid "Recovery login only"
+msgstr "فقط ورود بازیابی"
+
+msgid "Recovery slots"
+msgstr "شکافهای بازیابی"
+
+msgid "Recovery wizard"
+msgstr "جادوگر بازیابی"
+
+msgid "Redact logs"
+msgstr "ویرایش ثبتها"
+
 msgid "Refresh"
 msgstr "بازآوری"
+
+msgid "Refresh current sizes."
+msgstr "بازآرایی اندازه‌های جاری."
+
+msgid "Regular archive required"
+msgstr "بایگانی عادی مورد نیاز است"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "دوباره Fedora را نصب کنید و حساب‌ها و /home را نگه دارید؟"
+
+msgid "Reject"
+msgstr "رد کردن"
+
+msgid "Rejected · "
+msgstr "رد شد · "
+
+msgid "Release"
+msgstr "آزاد کردن"
 
 msgid "Release to unlock"
 msgstr "برای باز کردن قفل رها کنید"
@@ -287,32 +2417,278 @@ msgstr "برای باز کردن قفل رها کنید"
 msgid "Remove"
 msgstr "حذف"
 
+msgid "Removes extra Linux partitions."
+msgstr "حذف اضافی Linux تقسیم‌ها."
+
 msgid "Rename"
 msgstr "تغییر نام‌"
 
 msgid "Repair"
 msgstr "تعمیر"
 
+msgid "Repair core packages"
+msgstr "تعمیر بسته‌های اصلی"
+
+msgid "Repair system"
+msgstr "سیستم تعمیر"
+
+msgid "Repair with DNF"
+msgstr "اصلاح با DNF"
+
+msgid "Repair…"
+msgstr "ترمیم…"
+
+msgid "Report"
+msgstr "گزارش"
+
+msgid "Requires a known host and key."
+msgstr "نیازمند یک میزبان و کلید شناخته شده است."
+
+msgid "Requires signed installation media."
+msgstr "نیاز به رسانه نصب امضا شده دارد."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "نیازمند پشتیبان اصلی GPT از این دستگاه است."
+
+msgid "Rescue image size"
+msgstr "اندازه تصویر نجات"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "حداقل رزرو کن 40 GiB برای Fedora."
+
 msgid "Reset"
 msgstr "بازنشانی"
+
+msgid "Reset Fedora"
+msgstr "بازنشانی Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP و DNS را به حالت خودکار بازگردانید؟"
+
+msgid "Reset Linux"
+msgstr "بازنشانی Linux"
+
+msgid "Reset complete"
+msgstr "بازنشانی کامل شد"
 
 msgid "Restart"
 msgstr "بازآغازی"
 
+msgid "Restart confirmation"
+msgstr "تأیید دوباره"
+
 msgid "Restart now?"
 msgstr "اکنون راه‌اندازی دوباره شود؟"
+
+msgid "Restore"
+msgstr "بازگرداندن پشتیبان"
+
+msgid "Restore a file from this archive"
+msgstr "بازگرداندن یک پرونده از این آرشیو"
+
+msgid "Restore local kernel"
+msgstr "بازگرداندن هستۀ محلی"
+
+msgid "Restore one file"
+msgstr "بازگرداندن یک پرونده"
+
+msgid "Restore stock"
+msgstr "بازگرداندن موجودی"
+
+msgid "Restore stock layout"
+msgstr "بازگرداندن طرح‌بندی اصلی"
+
+msgid "Restore the original swappiness."
+msgstr "خوشبختي اصلي رو برگردون"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "بازگرداندن vmlinuz از linux.img تطبیقی که توسط RPM تأیید شده است. اصل را نگه دارید. شکاف‌های بوت تغییر نمی‌کنند."
+
+msgid "Restore your primary group"
+msgstr "بازگرداندن گروه اصلی‌تان"
+
+msgid "Restores the Android data partition."
+msgstr "بازگرداندن Android بخش داده."
 
 msgid "Resume"
 msgstr "از سرگرفتن‌"
 
+msgid "Resume chain"
+msgstr "ادامه زنجیره"
+
 msgid "Retry"
 msgstr "تلاش دوباره"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "به خانه برگردید، درایو ext4 یا exFAT را وصل کنید و از طریق Backup باز کنید."
+
+msgid "Review"
+msgstr "بازبینی"
+
+msgid "Review and extract to a folder"
+msgstr "بازنگری و استخراج به پوشه"
+
+msgid "Review errors and export a report"
+msgstr "بررسی خطاها و صادرات یک گزارش"
+
+msgid "Review required"
+msgstr "بازنگری لازم است"
+
+msgid "Review…"
+msgstr "بازبینی…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "خطر از دست دادن اطلاعات هدف رو چک کن"
+
+msgid "Role and state"
+msgstr "نقش و وضعیت"
+
+msgid "Role, speed and power"
+msgstr "نقش، سرعت و قدرت"
+
+msgid "Root digest mismatch"
+msgstr "عدم تطابق مجموع چک سیستم پرونده ریشه"
+
+msgid "Root only"
+msgstr "فقط ریشه"
+
+msgid "Root unverified"
+msgstr "ریشه تأیید نشد"
+
+msgid "Rotation"
+msgstr "چرخش"
+
+msgid "Running kernel"
+msgstr "هستۀ در حال اجرا"
+
+msgid "Rust shell"
+msgstr "پوسته Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "پوسته Rust یا chroot Fedora"
+
+msgid "SELinux labels"
+msgstr "برچسبهای SELinux"
+
+msgid "SHA finish"
+msgstr "نمی‌توان SHA را پایان داد"
+
+msgid "SHA init"
+msgstr "نتوانست SHA را آغاز کند"
+
+msgid "SHA update"
+msgstr "نتوانست SHA را به‌روزرسانی کند"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 بررسی شد. نصب نشده است."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "تطابق SHA-256 · بدون امضا"
+
+msgid "SHA-256 mismatch"
+msgstr "عدم تطابق SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 تأیید شد"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "تأیید شده توسط SHA-256 · بررسی امضای"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 تأیید شد. نوشتن هیچ قسمتی وجود ندارد."
+
+msgid "SSH destination"
+msgstr "مقصد SSH"
+
+msgid "SSH key only"
+msgstr "فقط کلید SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH بر روی Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH با گذرواژه"
+
+msgid "Safety checks"
+msgstr "بررسی امنیتی"
+
+msgid "Safety timer expire"
+msgstr "زمان‌سنج ایمنی به پایان رسید"
+
+msgid "Sample text"
+msgstr "متن نمونه"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "فقط متن نمونه. یک گذرواژه وارد نکنید."
+
+msgid "Saturday"
+msgstr "شنبه"
 
 msgid "Save"
 msgstr "ذخیره"
 
+msgid "Save GPT"
+msgstr "ذخیره‌ی GPT"
+
+msgid "Save GPT to RAM"
+msgstr "ذخیره GPT به RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "ذخیره‌ی GPT در USB و بررسی"
+
+msgid "Save network   ·   Off"
+msgstr "ذخیرۀ شبکه · خاموش"
+
+msgid "Save network   ·   On"
+msgstr "ذخیرۀ شبکه · روشن"
+
+msgid "Save permissions"
+msgstr "ذخیرۀ مجوزها"
+
+msgid "Save · Off"
+msgstr "ذخیره · غیرفعال"
+
+msgid "Save · On"
+msgstr "ذخیره · روشن"
+
+msgid "Saved networks"
+msgstr "شبکه‌های ذخیره‌شده"
+
+msgid "Saved password"
+msgstr "گذرواژه ذخیره شده"
+
+msgid "Saved · Reconnect to apply"
+msgstr "ذخیره شد · برای اعمال مجدداً اتصال دهید"
+
+msgid "Saves a GPT backup on USB."
+msgstr "ذخیره یک پشتیبان GPT در USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "مقیاس، روشنایی، چهره و چرخش"
+
+msgid "Scan"
+msgstr "پویش"
+
+msgid "Scanning"
+msgstr "در حال پویش"
+
+msgid "Scanning…"
+msgstr "در حال پویش…"
+
+msgid "Screen off"
+msgstr "خاموش کردن صفحه نمایش"
+
+msgid "Screenshot"
+msgstr "تصویر صفحه نمایش"
+
 msgid "Search"
 msgstr "جستجو"
+
+msgid "Search folder"
+msgstr "پوشۀ جستجو"
+
+msgid "Second only"
+msgstr "فقط يه ثانيه"
 
 msgid "Security and privacy"
 msgstr "امنیت و حریم خصوصی"
@@ -320,11 +2696,137 @@ msgstr "امنیت و حریم خصوصی"
 msgid "Select"
 msgstr "انتخاب"
 
+msgid "Select USB data partition"
+msgstr "برگزیدن بخش داده USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "ابتدا یک طرح یا بازگردانی پیش‌فرض را انتخاب کنید."
+
 msgid "Select all"
 msgstr "برگزیدن همه‌"
 
+msgid "Select files"
+msgstr "برگزیدن پرونده‌ها"
+
+msgid "Select files and verify the copy"
+msgstr "برگزیدن پرونده‌ها و بررسی رونوشت"
+
+msgid "Select second archive"
+msgstr "برگزیدن دومین آرشیو"
+
+msgid "Select the other slot to verify it."
+msgstr "برای تأیید آن، جای دیگر را انتخاب کنید."
+
+msgid "Select to preview"
+msgstr "برگزیدن برای پیش‌نمایش"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "فایل‌های انتخاب شده به USB کپی و تأیید می‌شوند."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "ارسال یک تصویر امضا شده یا وارد کردن یک درایو USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "ارسال امضای در حالت ADB."
+
+msgid "September"
+msgstr "سپتامبر"
+
+msgid "Serial shell"
+msgstr "پوستۀ سریال"
+
+msgid "Serial shell active"
+msgstr "پوستۀ سریال فعال"
+
+msgid "Server active"
+msgstr "کارگزار فعال"
+
+msgid "Services"
+msgstr "خدمات"
+
+msgid "Session"
+msgstr "نشست"
+
+msgid "Session closed. Sign in again."
+msgstr "نشست بسته شد. دوباره وارد شوید."
+
+msgid "Session key installed."
+msgstr "کلید نشست نصب شد."
+
+msgid "Session only"
+msgstr "فقط نشست"
+
+msgid "Set SSH password"
+msgstr "تنظیم گذرواژه SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "تنظیم یک گذرواژه برای بازیابی. پرونده‌ها و کلیدها هنگام متوقف شدن شبکه ناپدید می‌شوند."
+
+msgid "Set an SSH password"
+msgstr "تنظیم گذرواژه SSH"
+
+msgid "Set password and start SSH"
+msgstr "تنظیم گذرواژه و آغاز SSH"
+
+msgid "Set size"
+msgstr "تنظیم اندازه"
+
+msgid "Set start"
+msgstr "تنظیم آغاز"
+
 msgid "Settings"
 msgstr "تنظیمات‌"
+
+msgid "Settings · Could not save"
+msgstr "تنظیمات · نمی‌توان ذخیره کرد"
+
+msgid "Setup"
+msgstr "برپایی"
+
+msgid "Setup preparation"
+msgstr "آماده‌سازی تنظیمات"
+
+msgid "Share Linux volume"
+msgstr "اشتراک Linux حجم"
+
+msgid "Sharing /home over MTP"
+msgstr "اشتراک‌گذاری /home از طریق MTP"
+
+msgid "Shell"
+msgstr "پوسته"
+
+msgid "Shell and files"
+msgstr "پوسته و پرونده‌ها"
+
+msgid "Short image"
+msgstr "تصویر خیلی کوتاه است"
+
+msgid "Show"
+msgstr "نمایش"
+
+msgid "Show partitions"
+msgstr "نمایش تقسیم‌ها"
+
+msgid "Shrinking disabled"
+msgstr "کاهش غیرفعال شده است"
+
+msgid "Sign in as an administrator"
+msgstr "به عنوان مدیر وارد شوید"
+
+msgid "Sign in to the terminal"
+msgstr "ورود به پایانه"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "با نام کاربری خود وارد شوید Fedora رمز عبور یا ارسال Ed25519 کلید عمومی با ssh-key بر روی سریال."
+
+msgid "Signature check"
+msgstr "بررسی امضا"
+
+msgid "Signature present"
+msgstr "امضای موجود"
+
+msgid "Signed receipts"
+msgstr "دریافت‌های امضا شده"
 
 msgid "Since install "
 msgstr "از زمان نصب "
@@ -332,11 +2834,29 @@ msgstr "از زمان نصب "
 msgid "Size"
 msgstr "اندازه"
 
+msgid "Size "
+msgstr "اندازه: "
+
+msgid "Size ↓"
+msgstr "اندازه ↓"
+
 msgid "Slot"
 msgstr "شیار"
 
 msgid "Slot "
 msgstr "شیار "
+
+msgid "Slot change currently locked."
+msgstr "تغییر محل در حال حاضر قفل شده است."
+
+msgid "Slot unavailable"
+msgstr "شکاف در دسترس نیست"
+
+msgid "Snapshot"
+msgstr "عکس"
+
+msgid "Snapshots"
+msgstr "عکس‌العمل"
 
 msgid "Sorting"
 msgstr "مرتب کردن"
@@ -344,20 +2864,170 @@ msgstr "مرتب کردن"
 msgid "Source"
 msgstr "مبدأ"
 
+msgid "Source or mounted USB drive missing."
+msgstr "منبع یا درایو USB نصب‌شده مفقود است."
+
+msgid "Space"
+msgstr "فضا"
+
+msgid "Space allocation"
+msgstr "تخصیص فضا"
+
+msgid "Space released   ·   "
+msgstr "فضا آزاد شد   ·   "
+
+msgid "Space · "
+msgstr "فضا · "
+
+msgid "Speed / maximum"
+msgstr "سرعت / حداکثر"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "نسخه پایدار · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "در حال اجرا"
+
+msgid "Standalone Recovery"
+msgstr "بازیابی مستقل"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "بازیابی مستقل · PID 1"
+
+msgid "Start"
+msgstr "آغاز"
+
+msgid "Start "
+msgstr "آغاز "
+
+msgid "Start ZRAM"
+msgstr "آغاز ZRAM"
+
+msgid "Start backup"
+msgstr "آغاز پشتیبان‌گیری"
+
+msgid "Start repair"
+msgstr "شروع ترمیم"
+
+msgid "Starting"
+msgstr "آغاز"
+
+msgid "Starting ADB…"
+msgstr "آغاز ADB…"
+
+msgid "Starting network services…"
+msgstr "آغاز خدمات شبکه…"
+
 msgid "Status"
 msgstr "وضعیت"
+
+msgid "Stock images required"
+msgstr "نیاز به تصاویر ذخیره شده"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ذخیره userdata فشرده کردن. تنظیم تقسیم."
 
 msgid "Stop"
 msgstr "ایست"
 
+msgid "Stop SSH"
+msgstr "متوقف کردن SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "متوقف کردن خالی کردن ZRAM"
+
+msgid "Stop network"
+msgstr "متوقف کردن شبکه"
+
+msgid "Stop networking and serial first."
+msgstr "اول شبکه و سریال رو متوقف کن"
+
+msgid "Stop networking before starting ADB."
+msgstr "قبل از شروع ADB شبکه را متوقف کنید."
+
+msgid "Stop networking first."
+msgstr "اول از همه ارتباطات رو قطع کن"
+
+msgid "Stop serial first."
+msgstr "اول از همه، وقفه."
+
+msgid "Stop sharing"
+msgstr "متوقف کردن اشتراک"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "توقف اشتراک‌گذاری پس از انتقال. در Fedora / Xiaomi ZIP بررسی کنید. انتقال فقط به RAM می‌نویسد."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "ابتدا نشست شبکه را در صفحه Wi-Fi متوقف کنید."
+
+msgid "Stopping"
+msgstr "در حال توقف"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "در صورت خطا متوقف می‌شود. رونوشت‌های تکمیل‌شده نگه داشته می‌شوند."
+
+msgid "Storage"
+msgstr "فضای ذخیره‌سازی"
+
+msgid "Storage check"
+msgstr "بررسی ذخیره"
+
+msgid "Storage or system change"
+msgstr "ذخیره یا تغییر سیستم"
+
+msgid "Storage usage"
+msgstr "استفاده از ذخیره"
+
 msgid "Storage —"
 msgstr "ذخیره‌سازی —"
+
+msgid "Stylus"
+msgstr "قلم"
+
+msgid "Summary"
+msgstr "خلاصه"
+
+msgid "Summary exported"
+msgstr "خلاصه صادر شد"
+
+msgid "Sunday"
+msgstr "یکشنبه"
+
+msgid "Super digest mismatch"
+msgstr "مجموع چکیده‌ی نامناسب برای سوپر"
+
+msgid "Supported"
+msgstr "پشتیبانی‌شده"
+
+msgid "Suspended"
+msgstr "تعلیق شده"
+
+msgid "Swap"
+msgstr "حافظۀ جابه‌جایی"
+
+msgid "Swap in use · clears on reboot"
+msgstr "جابه‌جایی در حال استفاده است · هنگام راه‌اندازی مجدد پاک می‌شود"
+
+msgid "Swap · At least 1 GiB"
+msgstr "حافظۀ جابه‌جایی · کمترین 1 GiB"
+
+msgid "Swappiness"
+msgstr "گرایش جابه‌جایی"
 
 msgid "Swipe up to unlock"
 msgstr "برای باز کردن قفل به بالا بکشید"
 
+msgid "Sync failed"
+msgstr "همگام‌سازی شکست خورد"
+
 msgid "System and disk"
 msgstr "سیستم و دیسک"
+
+msgid "System archives"
+msgstr "بایگانیهای سیستم"
+
+msgid "System files can be changed or deleted."
+msgstr "فایل‌های سیستم می‌توانند تغییر یا حذف شوند."
 
 msgid "System health"
 msgstr "سلامت سیستم"
@@ -365,14 +3035,260 @@ msgstr "سلامت سیستم"
 msgid "System repair"
 msgstr "تعمیر سامانه"
 
+msgid "System slot"
+msgstr "شکاف سیستم"
+
+msgid "System slots"
+msgstr "شکافهای راه‌اندازی سیستم"
+
+msgid "System summary"
+msgstr "خلاصۀ سیستم"
+
+msgid "System terminal"
+msgstr "پایانۀ سیستم"
+
+msgid "Tap for SFTP and resume"
+msgstr "برای SFTP ضربه بزنید و ادامه دهید"
+
+msgid "Tap to change a filter"
+msgstr "برای تغییر پالایه ضربه بزنید"
+
+msgid "Target"
+msgstr "هدف"
+
+msgid "Target folder already exists."
+msgstr "پوشۀ هدف از قبل وجود دارد."
+
+msgid "Task"
+msgstr "تکلیف"
+
+msgid "Task session"
+msgstr "نشست کار"
+
+msgid "Temperature"
+msgstr "دما"
+
+msgid "Temporary RAM session"
+msgstr "نشست RAM موقت"
+
+msgid "Temporary files · RAM"
+msgstr "پرونده‌های موقت · RAM"
+
 msgid "Terminal"
 msgstr "پایانه"
+
+msgid "Terminal limit"
+msgstr "محدودیت پایانه"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "تصویر راه‌اندازی و مسیر بازگشت نتوانسته است تأیید شود. شکاف فعال را نگه دارید."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "مقصد با منبع متفاوت است. اصلی را نگه دارید و درایو دیگری را امتحان کنید."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT اصلی نمی‌تواند فایل‌ها را بازیابی کند."
+
+msgid "Thermals"
+msgstr "ترمال"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "این نقش‌ها را نمی‌توان به Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "این پشتیبان پرونده‌های خانگی را حذف می‌کند."
+
+msgid "This control requires an active desktop session."
+msgstr "این کنترل نیازمند یک نشست رومیزی فعال است."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "این عملیات نیازمند یک مدیر Fedora نصب شده است."
+
+msgid "Thursday"
+msgstr "پنجشنبه"
+
+msgid "Timeout"
+msgstr "پایان زمان"
+
+msgid "Total"
+msgstr "مجموع"
+
+msgid "Total DNF cache "
+msgstr "کل نهانگاه DNF "
+
+msgid "Touch to apply"
+msgstr "برای اعمال لمس کنید"
+
+msgid "Trailing image bytes"
+msgstr "بایت اضافی بعد از تصویر"
+
+msgid "Transfer cancelled."
+msgstr "انتقال لغو شد"
+
+msgid "Transfer complete"
+msgstr "انتقال کامل شد"
+
+msgid "Transfer error"
+msgstr "خطای انتقال"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "فقط انتقال · نصب نیازمند امضا است"
+
+msgid "Transfer state unavailable."
+msgstr "وضعیت انتقال در دسترس نیست."
+
+msgid "Truncated ZIP member"
+msgstr "پرونده‌ی ناتمام در ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "کامپیوتر قابل اعتماد · SHA-256"
+
+msgid "Trusted computers"
+msgstr "رایانه‌های قابل اعتماد"
+
+msgid "Tuesday"
+msgstr "سه‌شنبه"
+
+msgid "Turbo charge"
+msgstr "توربو شارژ"
+
+msgid "Turbo charging"
+msgstr "شارژ توربو"
+
+msgid "Two Fedora copies"
+msgstr "دو نسخه از Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "برای تأیید WRITE را تایپ کنید"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "برای تأیید وارد شوید · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS و مالکیت"
+
+msgid "UFS driver"
+msgstr "خطای گردانندۀ UFS"
+
+msgid "UFS free"
+msgstr "UFS آزاد"
+
+msgid "UFS partitions"
+msgstr "تقسیمات UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · بلوک‌های اضافی"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · هر گزینش زنجیره پشتیبان خود را دارد"
+
+msgid "USB + network"
+msgstr "USB + شبکه"
+
+msgid "USB Connection"
+msgstr "اتصال USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB گرداننده دیسک   /   پشتیبان کامل Linux تقسیم"
+
+msgid "USB and downloaded archives"
+msgstr "USB و بایگانیهای بارگیری‌شده"
 
 msgid "USB and snapshots"
 msgstr "یواس‌بی و تصویرهای لحظه‌ای"
 
+msgid "USB backup"
+msgstr "پشتیبان USB"
+
+msgid "USB backups"
+msgstr "پشتیبان USB"
+
+msgid "USB chain verified"
+msgstr "تأیید زنجیره USB"
+
+msgid "USB change · Data loss risk"
+msgstr "USB change · ریسک از دست دادن داده"
+
+msgid "USB configured"
+msgstr "پیکربندی USB"
+
+msgid "USB connection"
+msgstr "اتصال USB"
+
+msgid "USB devices"
+msgstr "دستگاههای USBName"
+
+msgid "USB drive"
+msgstr "گردانندۀ USB"
+
+msgid "USB error"
+msgstr "خطای USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB پوشه   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB آزاد"
+
+msgid "USB image detected"
+msgstr "تصویر USB شناسایی شد"
+
+msgid "USB input is detected automatically."
+msgstr "ورودی USB به صورت خودکار شناسایی می‌شود."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB یا ADB · Original ZIP"
+
+msgid "USB partition written and verified"
+msgstr "تقسیم USB نوشته و تأیید شد"
+
+msgid "USB policy blocks MTP before login."
+msgstr "سیاست USB MTP را قبل از ورود مسدود می‌کند."
+
+msgid "USB policy blocks data before login."
+msgstr "سیاست USB داده‌ها را قبل از ورود مسدود می‌کند."
+
+msgid "USB recovery media"
+msgstr "رسانه بازیابی USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root پوشه · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "تنظیم USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "اشتراک‌گذاری USB منتظر تأیید دستگاه است."
+
+msgid "USB tools"
+msgstr "ابزارهای USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB در دسترس نیست. اشتراک‌گذاری غیرفعال است."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "یواس‌بی، وای‌فای و SSH"
+
+msgid "Unallocated"
+msgstr "تخصیص نیافته"
+
+msgid "Unavailable"
+msgstr "در دسترس نیست"
+
+msgid "Undo"
+msgstr "برگرداندن"
+
+msgid "Undo only the last unused creation"
+msgstr "فقط برگرداندن آخرین ایجاد استفاده نشده"
+
+msgid "Undo…"
+msgstr "برگرداندن…"
+
+msgid "Unexpected UFS extent"
+msgstr "دامنه UFS غیرمنتظره"
+
+msgid "Unexpected shutdown"
+msgstr "خاموشی غیرمنتظره"
 
 msgid "Unknown"
 msgstr "ناشناخته"
@@ -380,17 +3296,260 @@ msgstr "ناشناخته"
 msgid "Unlock"
 msgstr "باز کردن قفل"
 
+msgid "Unlock encrypted storage"
+msgstr "باز کردن قفل ذخیره‌سازی رمزگذاری شده"
+
+msgid "Unlock rotation"
+msgstr "باز کردن چرخش"
+
+msgid "Unlock storage"
+msgstr "باز کردن قفل ذخیره‌سازی"
+
+msgid "Unlock the encrypted disk first."
+msgstr "اول ديسک رمزگذاري شده رو باز کنيد."
+
 msgid "Unmount"
 msgstr "پیاده کردن"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "پیاده کردن Fedora و یک برنامه فقط خواندنی را اجرا کنید e2fsck چک."
+
+msgid "Unsafe device or power state"
+msgstr "دستگاه یا وضعیت توان نامطمئن"
+
+msgid "Unspecified failure"
+msgstr "خطای مشخص نشده"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP سخت‌افزار Uke خراب یا غیر پشتیبانی شده"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP خراب یا پشتیبانی نشده"
+
+msgid "Unsupported payload"
+msgstr "بار پشتیبانی نشده"
+
+msgid "Unsupported sparse chunk"
+msgstr "بلوک تصویر پراکنده پشتیبانی نشده"
+
+msgid "Until reboot"
+msgstr "تا بازآغازی"
+
+msgid "Unverified partition geometry"
+msgstr "هندسه پارتیشن بررسی نشد"
 
 msgid "Update"
 msgstr "به‌روزرسانی"
 
+msgid "Update Fedora"
+msgstr "به‌روزرسانی Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "به‌روزرسانی یا تعمیر با DNF"
+
+msgid "Updating"
+msgstr "به‌روزرسانی"
+
+msgid "Uptime"
+msgstr "زمان پس از راه‌اندازی"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "استفاده از یک ثبت شده SSH کلید برای 15 دقیقه. قفل کردن یا متوقف کردن شبکه دسترسی را پایان می‌دهد."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "فقط از رسانه‌های USB یکبار مصرف استفاده کنید. سیستم پرونده‌ها تغییر نکرده است."
+
+msgid "Use key only"
+msgstr "استفاده از کلید فقط"
+
+msgid "Use the built-in touchscreen."
+msgstr "از صفحه نمایش لمسی استفاده کنید."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "از صفحه لمسي استفاده کن و رمز عبورت رو وارد کن"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "فقط از Wi-Fi مورد اعتماد استفاده کنید. کاربر Fedora برگزیده می‌تواند با یک گذرواژه یا کلید ثبت شده برای پنج دقیقه وارد شود. اثر انگشت میزبان را در رایانه بررسی کنید."
+
+msgid "User session"
+msgstr "نشست کاربر"
+
+msgid "Verified"
+msgstr "تأیید شد"
+
+msgid "Verify"
+msgstr "تأیید"
+
+msgid "Verify ZIP"
+msgstr "تأیید ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "تأیید و گسترش زنجیره در همان مقصد"
+
+msgid "Verify and stage"
+msgstr "تأیید و آماده سازی"
+
+msgid "Verify chain"
+msgstr "تأیید زنجیره"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "تایید چهار تصویر Fedora برای نصب. تایید firmware Xiaomi هرگز پارتیشن‌ها را نمی‌نویسد."
+
+msgid "Verify host key · reget / reput"
+msgstr "تأیید کلید میزبان · reget / reput"
+
+msgid "Verify image"
+msgstr "تصویر را بررسی کنید"
+
+msgid "Verify installer…"
+msgstr "تأیید نصب‌کننده…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "بررسی پروندۀ vmlinuz محلی"
+
+msgid "Verify this host key on your PC."
+msgstr "این کلید میزبان را در کامپیوترتان بررسی کنید."
+
+msgid "Verifying"
+msgstr "در حال بررسی"
+
+msgid "Verifying SHA-256…"
+msgstr "بررسی SHA-256…"
+
+msgid "View contents"
+msgstr "نمایش محتوا"
+
+msgid "View log"
+msgstr "نمایش تاریخچه"
+
 msgid "View logs"
 msgstr "نمایش گزارش‌ها"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "هشدار — دسترسی کامل به دیسک"
+
+msgid "WPA2 password"
+msgstr "گذرواژه WPA2"
+
+msgid "Waiting for PC"
+msgstr "منتظر رایانه"
+
+msgid "Waiting for a computer"
+msgstr "منتظر کامپیوتر"
+
+msgid "Waiting for host"
+msgstr "منتظر میزبان"
+
+msgid "Waiting for the computer"
+msgstr "منتظر کامپیوتر"
+
+msgid "Warm"
+msgstr "گرم"
+
 msgid "Warning"
 msgstr "هشدار"
+
+msgid "Watchdog"
+msgstr "سگ نگهبان"
+
+msgid "Watchdog timer expire"
+msgstr "زمان‌سنج Watchdog به پایان می‌رسد"
+
+msgid "Wear warning"
+msgstr "هشدار پوشیدن"
+
+msgid "Wednesday"
+msgstr "چهارشنبه"
+
+msgid "Wi-Fi device unavailable."
+msgstr "دستگاه Wi-Fi در دسترس نیست."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "دستگاه Wi-Fi مدیریت نشده است."
+
+msgid "Wi-Fi interface missing."
+msgstr "رابط Wi-Fi گم شده است."
+
+msgid "Wi-Fi password"
+msgstr "گذرواژه Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "بدون Fedora, Wi-Fi و SSH وارد شوید RAM."
+
+msgid "Working"
+msgstr "کار"
+
+msgid "Working…"
+msgstr "کار…"
+
+msgid "Writable clone"
+msgstr "شبیه‌سازی قابل نوشتن"
+
+msgid "Writable clone created"
+msgstr "شبیه‌سازی قابل نوشتن ایجاد شد"
+
+msgid "Write"
+msgstr "نوشتن"
+
+msgid "Write and verify"
+msgstr "نوشتن و بررسی"
+
+msgid "Write failed"
+msgstr "خطای نوشتن"
+
+msgid "Write image"
+msgstr "نوشتن تصویر"
+
+msgid "Write not verified. Check disk. "
+msgstr "نوشتن تأیید نشد. دیسک را بررسی کنید. "
+
+msgid "Write to partition…"
+msgstr "نوشتن در بخش…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "نوشتن بدون تأیید. پشتیبان USB خود را حفظ کنید."
+
+msgid "Writeback"
+msgstr "بازنویسی"
+
+msgid "Write…"
+msgstr "نوشتن…"
+
+msgid "Writing image"
+msgstr "نوشتن تصویر"
+
+msgid "Wrong UFS LUN"
+msgstr "واحد منطقی UFS نادرست"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "ميتوني داده ها رو از دست بدي يا جلوي Linux از راه‌اندازی."
+
+msgid "Your Fedora password is required."
+msgstr "گذرواژه Fedora شما لازم است."
+
+msgid "Your home folder is shared over MTP"
+msgstr "پوشۀ خانگی شما از طریق MTP به اشتراک گذاشته می‌شود"
+
+msgid "Your home folder · Read-only commands"
+msgstr "پوشۀ خانگی شما · فرمان‌های فقط خواندنی"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP و .sha256 تطابق ندارند. یک رونوشت تازه بگیرید."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM نیاز به حداقل 1.5 GiB در دسترس دارد."
+
+msgid "ext4 error"
+msgstr "خطای ext4"
+
+msgid "raw"
+msgstr "خام"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "بازیابی · RAM فقط · 5 دقیقه"
+
+msgid "root · Writable"
+msgstr "root · قابل نوشتن"
 
 msgid "‹  Back"
 msgstr "‹  پس‌سو‌"

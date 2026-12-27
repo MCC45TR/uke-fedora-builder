@@ -2,32 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: km\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   បម្រុង​ទុក​ពេញលេញ"
+
+msgid "   Incremental"
+msgstr "   បម្រុង​ទុក​បន្ថែម"
+
+msgid "   Path too long"
+msgstr "   ផ្លូវ​វែង​ពេក"
+
+msgid "   ·   Connected"
+msgstr "   ·   បាន​តភ្ជាប់"
+
+msgid "   ·   First "
+msgstr "   ·   ដំបូង "
+
+msgid "   ·   Saved"
+msgstr "   ·   បាន​រក្សាទុក"
+
+msgid " GB free"
+msgstr " GB ទំនេរ"
+
+msgid " day"
+msgstr " ថ្ងៃ"
+
+msgid " days"
+msgstr " ថ្ងៃ"
+
+msgid " entries   ·   "
+msgstr " ធាតុ   ·   "
+
+msgid " free"
+msgstr " ទំហំ​ទំនេរ"
+
+msgid " items"
+msgstr " ធាតុ"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " networks ·   ជ្រើស​ចំណុច​ចូល​ដំណើរការ"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " បាន​ជ្រើស"
+
+msgid " · Active"
+msgstr " · សកម្ម"
+
+msgid " · External disk"
+msgstr " · ថាស​ខាង​ក្រៅ"
+
+msgid " · Fast"
+msgstr " · ការ​សាក​ថ្ម​លឿន"
+
+msgid " · High"
+msgstr " · ខ្ពស់"
+
+msgid " · Lowest battery"
+msgstr " · ថ្ម​ទាប​បំផុត"
+
+msgid " · No battery data"
+msgstr " · គ្មាន​ទិន្នន័យ​ថ្ម"
+
+msgid " · Standard"
+msgstr " · លំនាំដើម"
+
+msgid " · Trickle"
+msgstr " · ការ​សាកថ្ម​ថ្ម​យឺត"
+
+msgid "+ Folder"
+msgstr "+ ថត​ដែល​បាន​ជ្រើស"
+
 msgid "+ New folder"
 msgstr "+ ថត​ថ្មី"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". យក​តែ​កញ្ចប់ RPM ដែល​បាន​ទាញ​យក​ចេញ​ប៉ុណ្ណោះ ។ កម្មវិធី​ដែល​បានដំឡើង និង​ឯកសារ​ផ្ទាល់ខ្លួន​នៅ​សល់​មិន​ខូច ។"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · អប្បបរមា 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB រក្សាទុក​អប្បបរមា"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB តម្រឹម · super ស្ថិត​នៅ​ជាមួយ Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 ពិនិត្យ · ពិនិត្យឡើងវិញរបាយការណ៍ដំបូង"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · ខាង​ក្រោយ​រក្សា​សែល​រត់"
+
+msgid "32 days"
+msgstr "32 ថ្ងៃ"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "ត្រូវការ​កម្រិត​សំឡេង​រង Btrfs root និង​ការ​គាំទ្រ​រូបថត​អេក្រង់ ។"
+
+msgid "A modified super requires matching stock images."
+msgstr "ការ​កែប្រែ super ត្រូវ​ការ​រូបភាព​ដែល​ផ្គូផ្គង   ។"
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "បាន​រកឃើញ​កំណត់ហេតុ​ខឺណែល​មុន. នាំចេញ pstore មុន​ពេល​ចាប់ផ្ដើម​ឡើង​វិញ."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "កម្រិត​សំឡេង​រង​ដាច់​ដោយ​ឡែក​ត្រូវ​បាន​បង្កើត ។ ប្រព័ន្ធ​ដែល​កំពុង​រត់ និង​ជម្រើស​ចាប់ផ្ដើម​នៅ​តែ​មិន​ផ្លាស់ប្ដូរ​ទេ"
+
+msgid "A single eligible USB drive is required."
+msgstr "មាន​លក្ខណៈ​សម្បត្តិ​តែ​មួយ USB ដ្រាយ​ត្រូវ​ការ."
+
+msgid "A trusted system keyring is required."
+msgstr "រង្វង់​កូនសោ​ប្រព័ន្ធ​ដែល​ទុកចិត្ត​ត្រូវ​បាន​ទាមទារ ។"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB អនុញ្ញាត​ឲ្យ​ផ្ទេរ​ឯកសារ​ផ្ទះ និង​រោគវិនិច្ឆ័យ. ផ្ទៀងផ្ទាត់​កូនសោ​របស់​កុំព្យូទ័រ​ថ្មី​ដោយ​ឡែក. ការ​ផ្ដាច់​បញ្ចប់​សម័យ."
+
+msgid "ADB keys"
+msgstr "គ្រាប់​ចុច ADB"
+
+msgid "About"
+msgstr "អំពី"
+
+msgid "Accent"
+msgstr "វណ្ណយុត្ត"
 
 msgid "Actions"
 msgstr "អំពើ"
 
+msgid "Active slot "
+msgstr "រន្ធ​សកម្ម "
+
+msgid "Active slot  "
+msgstr "រន្ធ​សកម្ម  "
+
+msgid "Active · Manage"
+msgstr "សកម្ម · គ្រប់គ្រង"
+
 msgid "Add"
 msgstr "បន្ថែម"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "បន្ថែម​កូនសោ​របស់​អ្នក​ជា​មុន. ទាំង​អស់ SSH ការ​តភ្ជាប់​នឹង​បិទ ហើយ​ពាក្យ​សម្ងាត់​ចូល​នឹង​​បញ្ឈប់. SSH នៅតែ​បិទ បើ​គ្មាន​គ្រាប់ចុច​ដែល​អាច​ប្រើ​បាន."
+
+msgid "Adjust capacity"
+msgstr "លៃតម្រូវ​សមត្ថភាព"
+
+msgid "Administrator authentication"
+msgstr "ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ​អ្នក​គ្រប់គ្រង"
+
+msgid "Administrator session"
+msgstr "សម័យ​អ្នក​គ្រប់គ្រង"
 
 msgid "Advanced"
 msgstr "កម្រិត​ខ្ពស់"
 
+msgid "Advanced profile required"
+msgstr "ត្រូវការ​ទម្រង់​កម្រិត​ខ្ពស់"
+
+msgid "Advanced roles"
+msgstr "តួនាទី​កម្រិតខ្ពស់"
+
+msgid "After · Android + Fedora"
+msgstr "បន្ទាប់ពី · ប្រព័ន្ធប្រតិបត្តិការ Android + Fedora"
+
+msgid "Alignment"
+msgstr "ការ​តម្រឹម"
+
 msgid "All"
 msgstr "ទាំង​អស់"
+
+msgid "All partitions"
+msgstr "ភាគ​ថាស​ទាំងអស់"
+
+msgid "Allocate space to both systems."
+msgstr "បែងចែក​ទំហំ​ទៅ​ប្រព័ន្ធ​ទាំង​ពីរ   ។"
+
+msgid "Allow ADB access?"
+msgstr "អនុញ្ញាត​ការ​ចូលដំណើរការ ADB?"
+
+msgid "Allow once"
+msgstr "អនុញ្ញាត​ម្ដង"
+
+msgid "Allow serial shell?"
+msgstr "អនុញ្ញាត​សែល​សៀរៀល?"
+
+msgid "Allow this computer?"
+msgstr "អនុញ្ញាត​កុំព្យូទ័រ​នេះ​ឬ?"
+
+msgid "Always allow"
+msgstr "អនុញ្ញាត​ជានិច្ច"
+
+msgid "Ambient light sensor unavailable."
+msgstr "មិន​មាន​ឧបករណ៍​ចាប់​សញ្ញា​ពន្លឺ​បរិស្ថាន   ។"
+
+msgid "An administrator password is required."
+msgstr "ត្រូវ​ការ​ពាក្យ​សម្ងាត់​អ្នក​គ្រប់គ្រង   ។"
+
+msgid "Analyze"
+msgstr "វិភាគ"
+
+msgid "Android and OTA"
+msgstr "ប្រព័ន្ធប្រតិបត្តិការ Android និង OTA"
+
+msgid "Android layout"
+msgstr "ប្លង់ Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · អប្បបរមា 64 GiB"
+
+msgid "Anonymous"
+msgstr "អនាមិក"
+
+msgid "Any"
+msgstr "អ្វី​ទាំងអស់"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "អ្នក​ណា​ម្នាក់​ដែល​មាន​សិទ្ធិ​ចូល​ដំណើរការ​ទៅ​ដ្រាយ​អាច​អាន​ឯកសារ​ថ្មី​នេះ ។ គ្មាន​ភាគ​ថាស​នឹង​ត្រូវ​បាន​សរសេរ​ទេ"
+
+msgid "Applied until reboot"
+msgstr "បាន​អនុវត្ត​រហូត​ដល់​ចាប់ផ្ដើម​ឡើង​វិញ"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "អនុវត្តការជួសជុល e2fsck ដោយស្វ័យប្រវត្តិ។ បម្រុងទុកដំបូង។ បន្ត?"
+
+msgid "Approval pending"
+msgstr "កំពុង​រង់ចាំ​ការ​អនុញ្ញាត"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "អនុញ្ញាត​កុំព្យូទ័រ​ថ្មី​នៅ​លើ​អេក្រង់ ADB   ។"
+
+msgid "April"
+msgstr "មេសា"
+
+msgid "Archive"
+msgstr "ប័ណ្ណសារ"
+
+msgid "Archive already exists."
+msgstr "មាន​ប័ណ្ណសារ​រួច​ហើយ   ។"
+
+msgid "Archive and vault"
+msgstr "ប័ណ្ណសារ និង​ឃ្លាំង"
+
+msgid "Archive operation"
+msgstr "ប្រតិបត្តិការ​ប័ណ្ណសារ"
+
+msgid "Archive operation failed. Retry."
+msgstr "ប្រតិបត្តិការ​ប័ណ្ណសារ​បាន​បរាជ័យ   ។ ព្យាយាម​ម្ដង​ទៀត"
+
+msgid "Archives"
+msgstr "ប័ណ្ណសារ"
+
+msgid "Assume full ZIP"
+msgstr "សន្មត់ ZIP ពេញលេញ"
+
+msgid "At least 12 characters"
+msgstr "អប្បបរមា 12 តួអក្សរ"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "អប្បបរមា 12 តួអក្សរ · ទុកចិត្ត Wi-Fi តែ​ប៉ុណ្ណោះ"
+
+msgid "At least 40 GiB"
+msgstr "អប្បបរមា 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "អប្បបរមា 50 GiB · តែ​ចន្លោះ​ប៉ុណ្ណោះ"
+
+msgid "At least 64 GiB"
+msgstr "អប្បបរមា 64 GiB"
+
+msgid "August"
+msgstr "សីហា"
+
+msgid "Authenticate at startup"
+msgstr "ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ​ពេល​ចាប់ផ្ដើម"
+
+msgid "Authenticate for repair"
+msgstr "ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ​សម្រាប់​ជួសជុល"
+
+msgid "Authentication"
+msgstr "ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ"
+
+msgid "Authentication failed"
+msgstr "ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ​បាន​បរាជ័យ"
+
+msgid "Auto"
+msgstr "ស្វ័យ​ប្រវត្តិ"
+
+msgid "Auto-rotate"
+msgstr "បង្វិល​ដោយ​ស្វ័យ​ប្រវត្តិ"
+
+msgid "Automatic brightness"
+msgstr "ពន្លឺ​ស្វ័យ​ប្រវត្តិ"
+
+msgid "Automatic diagnosis"
+msgstr "ការ​វិនិច្ឆ័យ​ដោយ​ស្វ័យប្រវត្តិ"
+
+msgid "Available"
+msgstr "មាន"
 
 msgid "Back"
 msgstr "ថយ​ក្រោយ"
 
+msgid "Back to partitions"
+msgstr "ត្រឡប់​ទៅ​ភាគ​ថាស​វិញ"
+
+msgid "Back to split"
+msgstr "ត្រឡប់​ទៅ​ពុះ"
+
+msgid "Back up over SSH"
+msgstr "បម្រុង​ទុក​តាម SSH"
+
 msgid "Backup"
 msgstr "បម្រុងទុក"
+
+msgid "Backup acknowledgment"
+msgstr "ការ​អះអាង​បម្រុង​ទុក"
+
+msgid "Backup mismatch"
+msgstr "ការ​បម្រុង​ទុក​មិន​ផ្គូផ្គង"
+
+msgid "Backup passphrase"
+msgstr "ឃ្លា​សម្ងាត់​បម្រុង​ទុក"
+
+msgid "Backup tools"
+msgstr "ឧបករណ៍​បម្រុង​ទុក"
+
+msgid "Backup verified · Review install"
+msgstr "បាន​ផ្ទៀងផ្ទាត់​ការ​បម្រុងទុក · ដំឡើង​ពិនិត្យ​ឡើងវិញ"
+
+msgid "Backups"
+msgstr "បម្រុង​ទុក"
+
+msgid "Bad"
+msgstr "មិន​ល្អ"
+
+msgid "Bad image digest"
+msgstr "ចំនួន​សរុប​ពិនិត្យ​រូបភាព​មិន​ត្រឹមត្រូវ"
+
+msgid "Bad sparse header"
+msgstr "បឋមកថា​រូបភាព​មិន​ត្រឹមត្រូវ"
 
 msgid "Battery"
 msgstr "ថាមពល"
 
+msgid "Battery and temperature"
+msgstr "ថ្ម និង​សីតុណ្ហភាព"
+
+msgid "Battery health"
+msgstr "សុខភាព​ថ្ម"
+
+msgid "Battery temperature"
+msgstr "សីតុណ្ហភាព​ថ្ម"
+
 msgid "Battery, thermals and storage"
 msgstr "ថ្ម សីតុណ្ហភាព និង​ទំហំ​ផ្ទុក"
+
+msgid "Before and after"
+msgstr "មុន និង​ក្រោយ"
+
+msgid "Before · "
+msgstr "មុន · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "មាន​តែ USB ទទេ​ប៉ុណ្ណោះ ។ មិន​អាច​មិន​ធ្វើ​វិញ​បាន​ទេ កុំ​ដោត​ចេញ"
+
+msgid "Blocked"
+msgstr "បាន​ទប់ស្កាត់"
 
 msgid "Boot"
 msgstr "ចាប់ផ្ដើម"
@@ -35,17 +383,350 @@ msgstr "ចាប់ផ្ដើម"
 msgid "Boot and error logs"
 msgstr "កំណត់ហេតុ​ចាប់ផ្ដើម និង​កំហុស"
 
+msgid "Boot and slots"
+msgstr "ចាប់ផ្ដើម និង​រន្ធ"
+
+msgid "Boot chain"
+msgstr "ខ្សែ​បញ្ជូន​ចាប់ផ្ដើម"
+
+msgid "Boot events"
+msgstr "ព្រឹត្តិការណ៍​ចាប់ផ្ដើម"
+
+msgid "Boot logs"
+msgstr "កំណត់​ហេតុ​ចាប់ផ្ដើម"
+
+msgid "Boot rescue"
+msgstr "ការ​សង្គ្រោះ​ចាប់ផ្ដើម"
+
+msgid "Boot rescue?"
+msgstr "សង្គ្រោះ​ការ​ចាប់ផ្ដើម​ឬ?"
+
+msgid "Boot slot A?"
+msgstr "រន្ធ​ចាប់ផ្ដើម A?"
+
+msgid "Boot slot B?"
+msgstr "រន្ធ​ចាប់ផ្ដើម B?"
+
+msgid "Boot slots"
+msgstr "រន្ធ​ចាប់ផ្ដើម"
+
+msgid "Boot state · 4 MiB required"
+msgstr "ស្ថានភាព​ចាប់ផ្ដើម · 4 MiB ត្រូវ​ការ"
+
+msgid "Boot system A"
+msgstr "ចាប់ផ្ដើម​ប្រព័ន្ធ A"
+
+msgid "Boot system B"
+msgstr "ចាប់ផ្ដើម​ប្រព័ន្ធ B"
+
+msgid "Boot timeout"
+msgstr "អស់​ពេល​ចាប់ផ្ដើម"
+
+msgid "Brightness"
+msgstr "ពន្លឺ"
+
+msgid "Brightness control unavailable."
+msgstr "មិន​មាន​ការ​ត្រួត​ពិនិត្យ​ពន្លឺ   ។"
+
+msgid "Browse archives"
+msgstr "រកមើល​ប័ណ្ណសារ"
+
+msgid "Browse files"
+msgstr "រកមើល​ឯកសារ"
+
+msgid "Browse members"
+msgstr "រកមើល​សមាជិក"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · ជ្រើស​ដើម្បី​ក្លូន"
+
+msgid "Btrfs snapshots"
+msgstr "រូបថត​ Snapshot Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "ទិសដៅ​រវល់ ឬ​ស្ទួន"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   បាន​តែ​អាន"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · root · សរសេរ​បាន"
+
+msgid "CHROOT options"
+msgstr "ជម្រើស CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · អ្នក​គ្រប់គ្រង · អាច​សរសេរ​បាន"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF ការ​ស្ដារ​ឡើងវិញ"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · ប្រព័ន្ធជួសជុល"
+
+msgid "CPU auto"
+msgstr "CPU ស្វ័យ​ប្រវត្តិ"
+
+msgid "CPU saver"
+msgstr "CPU កម្មវិធី​រក្សា"
+
+msgid "Cache"
+msgstr "ឃ្លាំង​សម្ងាត់"
+
+msgid "Calibration required"
+msgstr "ការ​ក្រិត​តាម​ខ្នាត​ត្រូវ​ការ"
+
 msgid "Cancel"
 msgstr "បោះបង់"
+
+msgid "Cannot find or mount Fedora."
+msgstr "មិន​អាច​រក​ឃើញ ឬ​ម៉ោន Fedora បាន​ឡើយ ។"
+
+msgid "Cannot inspect files."
+msgstr "មិន​អាច​ពិនិត្យ​ឯកសារ   ។"
+
+msgid "Cannot open file session."
+msgstr "មិន​អាច​បើក​សម័យ​ឯកសារ   ។"
+
+msgid "Cannot open provisioning input"
+msgstr "មិន​អាច​បើក​ធាតុ​បញ្ចូល​ការ​រៀបចំ​បាន​ឡើយ"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "មិនអាច​អាន​ប័ណ្ណសារ​បានទេ. តំណ ឯកសារ​ពិសេស និង​ផ្លូវ​មិន​មាន​សុវត្ថិភាព​ត្រូវ​បាន​បដិសេធ. ដែន​កំណត់ 10,000 ធាតុ និង 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "មិន​អាច​អាន​កូនសោ​បាន​ឡើយ"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "មិន​អាច​ប្រើ​ប័ណ្ណសារ​នេះ​បាន​ឡើយ ។ ពិនិត្យ​មើល​ហត្ថលេខា​របស់​អ្នក​បោះពុម្ព​ផ្សាយ"
 
 msgid "Capacity"
 msgstr "សមត្ថភាព​ផ្ទុក"
 
+msgid "Capacity unknown"
+msgstr "មិន​ស្គាល់​សមត្ថភាព"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "ការ​ចាប់យក​បាន​បរាជ័យ ។ ពិនិត្យ​មើល​ការ​ចូល ថ្ម និង​ការតភ្ជាប់ USB របស់​អ្នក"
+
+msgid "Change GPT"
+msgstr "ផ្លាស់ប្ដូរ GPT"
+
+msgid "Changed"
+msgstr "បាន​ផ្លាស់ប្ដូរ"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "ការ​ផ្លាស់ប្ដូរ​ត្រូវ​បាន​រក្សាទុក​ទៅ​ថាស. ពាក្យ​បញ្ជា​មិន​ត្រឹមត្រូវ​អាច​រារាំង Fedora ពី​ចាប់ផ្ដើម. វាយ​ដូច​ខាង​ក្រោម exit ទៅ​ចេញ."
+
+msgid "Charging"
+msgstr "ការ​សាក​ថ្ម​ថ្ម"
+
+msgid "Check"
+msgstr "ផ្ទៀងផ្ទាត់"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "ពិនិត្យ​មើល​ឧបករណ៍​ប្រើប្រាស់ និង​សិទ្ធិ​របស់ Fedora ។"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "ពិនិត្យ​មើល USB ទំហំ ZIP និង RAM ទំនេរ ។"
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "ពិនិត្យ​មើល Wi-Fi និង​កូនសោ SSH របស់​អ្នក ។"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "ផ្ទៀងផ្ទាត់ Wi-Fi, the SSH ទិសដៅ known_hosts និង id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ពិនិត្យ និង​ជួសជុល ext4"
+
+msgid "Check available memory and session."
+msgstr "ពិនិត្យ​មើល​សតិ និង​សម័យ​ដែល​មាន   ។"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "ពិនិត្យ​មើល​សុខភាព​ថ្ម សាក​ថ្ម (យ៉ាង​ហោច​ណាស់ 40%), Fedora ចន្លោះ (8 GiB) និង​ដែន​កំណត់​ប័ណ្ណសារ. ចេញ 2 GiB ទំនេរ​នៅ​លើ​ទិសដៅ."
+
+msgid "Check battery, packages and storage."
+msgstr "ពិនិត្យ​មើល​ថ្ម កញ្ចប់ និង​ការ​ផ្ទុក ។"
+
+msgid "Check charge and free space."
+msgstr "ពិនិត្យ​មើល​ថាមពល និង​ទំហំ​ទំនេរ   ។"
+
+msgid "Check failed. GPT unchanged."
+msgstr "ការ​ពិនិត្យ​បរាជ័យ ។ GPT មិន​បាន​ផ្លាស់ប្ដូរ ។"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "ពិនិត្យ​បរាជ័យ ។ ផ្ទៀងផ្ទាត់​កម្រិត​សំឡេង និង​ថ្ម ។"
+
+msgid "Check kernel"
+msgstr "ពិនិត្យ​ខឺណែល"
+
+msgid "Check password length"
+msgstr "ពិនិត្យ​មើល​ប្រវែង​ពាក្យ​សម្ងាត់"
+
+msgid "Check space and battery."
+msgstr "ពិនិត្យ​មើល​ទំហំ និង​ថ្ម   ។"
+
+msgid "Check system"
+msgstr "ពិនិត្យ​ប្រព័ន្ធ"
+
+msgid "Check system health"
+msgstr "ពិនិត្យ​មើល​សុខភាព​ប្រព័ន្ធ"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "ពិនិត្យ​មើល​ខ្សែ USB ឃ្លា​សម្ងាត់ ទំហំ និង​ឈ្មោះ​ទិសដៅ ។ ឯកសារ​ដែល​មាន​ស្រាប់​មិន​ត្រូវ​បាន​សរសេរ​ជាន់​លើ​ទេ"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "ពិនិត្យ​មើល​ខ្សែ​ទិន្នន័យ និង​ច្រក USB នៅ​លើ​កុំព្យូទ័រ ។ ព្យាយាម​តភ្ជាប់​ម្ដង​ទៀត"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ពិនិត្យ​មើល​ដ្រាយ ext4 USB និង​ឃ្លា​សម្ងាត់   ។ បាន​តែ​គាំទ្រ ភាគ​ថាស​ទំនេរ​អាច​ត្រូវ​បាន​អាន   ។ ឯកសារ​ដែល​មាន​ស្រាប់​ត្រូវ​បាន​រក្សា​ទុក   ។"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "ពិនិត្យ​មើល​ការ​បម្រុង​ទុក​ពេញលេញ និង​តំណ​ទាំងអស់​នៅ​លើ​ទិសដៅ​ដូចគ្នា ។ ចាប់ផ្ដើម​ប្ដូរ​ប័ណ្ណសារ​ពេញ​លេញ​ថ្មី ប្រសិន​បើ​ចាំបាច់"
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "ពិនិត្យ​មើល​មូលដ្ឋាន​ទិន្នន័យ​កញ្ចប់ ធ្វើ​ឲ្យ Fedora ទាន់សម័យ ឬ​ដំឡើង​កំហុស​កន្ទុយ​ឡើងវិញ ។ ធ្វើ​​ឲ្យ​ស្រស់​ដើម្បី​មើល​​កំណត់ហេតុ DNF ថ្មី ។"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "ពិនិត្យ​មើល​កំណត់​ហេតុ​ចាប់​ផ្ដើម​មុន​សម្រាប់​ពេល​វេលា​ផុត​កំណត់ ។ ផ្ដាច់​ឧបករណ៍ USB ហើយ​ព្យាយាម​ម្ដង​ទៀត ។"
+
+msgid "Check your input."
+msgstr "ពិនិត្យ​មើល​ការ​បញ្ចូល​របស់​អ្នក   ។"
+
+msgid "Check, upgrade or repair"
+msgstr "ពិនិត្យ ធ្វើ​ឲ្យ​ប្រសើរ ឬ​ជួសជុល"
+
+msgid "Checking SSH…"
+msgstr "កំពុង​ពិនិត្យ​មើល SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "កំពុង​ពិនិត្យ​មើល​សេចក្ដី​សង្ខេប ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "ពិនិត្យ​ហត្ថលេខា និង​មាតិកា…"
+
+msgid "Checking system…"
+msgstr "កំពុង​ពិនិត្យ​ប្រព័ន្ធ…"
+
+msgid "Choose a home file to restore"
+msgstr "ជ្រើស​ឯកសារ​ផ្ទះ​ដើម្បី​ស្ដារ​ឡើង​វិញ"
+
+msgid "Choose a new name in an existing folder."
+msgstr "ជ្រើស​ឈ្មោះ​ថ្មី​ក្នុង​ថត​ដែល​មាន​ស្រាប់   ។"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "ជ្រើស​ភាគ​ថាស · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "ការ​ដំឡើង​ស្អាត​លុប​ទិន្នន័យ​អ្នក​ប្រើ​ទាំងអស់. សរសេរ super, userdata និង​សកម្ម dtbo និង​ចាប់ផ្ដើម. ផ្ទៀងផ្ទាត់​ការ​បម្រុង​ទុក និង​ផ្លូវ​ស្ដារ​ខាង​ក្រៅ​របស់​អ្នក."
+
+msgid "Clean packages"
+msgstr "ជម្រះ​កញ្ចប់"
+
+msgid "Cleanup"
+msgstr "ជម្រះ"
+
+msgid "Cleanup plan"
+msgstr "ផែនការ​សម្អាត"
+
+msgid "Clear"
+msgstr "ជម្រះ"
+
+msgid "Clear history"
+msgstr "ជម្រះ​ប្រវត្តិ"
+
+msgid "Clear package cache"
+msgstr "ជម្រះ​ឃ្លាំង​សម្ងាត់​កញ្ចប់"
+
+msgid "Clear sideload files"
+msgstr "ជម្រះ​ឯកសារ​ផ្ទុក​ខាង​ក្រៅ"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "មិន​អាច​ប្រើ​នាឡិកា​បាន​ឡើយ   ។ ធ្វើ​សមកាលកម្ម​ពេល​វេលា​នៅ​ក្នុង Fedora ។"
+
 msgid "Close"
 msgstr "បិទ"
 
+msgid "Close connections first"
+msgstr "បិទ​ការ​តភ្ជាប់​ជា​មុន"
+
+msgid "Close terminal"
+msgstr "បិទ​ស្ថានីយ"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "បិទ​ការ​ផ្ទេរ និង​ប្រើ​សម័យ​អ្នក​គ្រប់គ្រង​មូលដ្ឋាន   ។"
+
+msgid "Close transfers first."
+msgstr "បិទ​ការ​ផ្ទេរ​ជា​មុន   ។"
+
+msgid "Cold"
+msgstr "ត្រជាក់"
+
+msgid "Columns"
+msgstr "ជួរឈរ"
+
+msgid "Compare"
+msgstr "ប្រៀបធៀប"
+
+msgid "Compare home files in two archives"
+msgstr "ប្រៀបធៀប​ឯកសារ​ផ្ទះ​ក្នុង​ប័ណ្ណសារ​ពីរ"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ប្រៀបធៀបសោ ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "ប្រៀបធៀប​ស្នាម​ម្រាម​ដៃ​របស់ PC"
+
+msgid "Completed"
+msgstr "បាន​បញ្ចប់"
+
+msgid "Confirm"
+msgstr "អះអាង"
+
+msgid "Confirm action"
+msgstr "អះអាង​សកម្មភាព"
+
+msgid "Confirm on device"
+msgstr "អះអាង​លើ​ឧបករណ៍"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "អះអាង​លើ​អេក្រង់​ប៉ះ​ដែល​បាន​បង្កប់   ។"
+
+msgid "Confirm operation"
+msgstr "អះអាង​ប្រតិបត្តិការ"
+
+msgid "Confirmation mismatch"
+msgstr "ការ​អះអាង​មិន​ផ្គូផ្គង"
+
+msgid "Confirmed"
+msgstr "បាន​បញ្ជាក់"
+
 msgid "Connect"
 msgstr "តភ្ជាប់​​"
+
+msgid "Connect a USB data cable"
+msgstr "តភ្ជាប់​ខ្សែ​ទិន្នន័យ USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "តភ្ជាប់​ខ្សែ​ទិន្នន័យ USB សម្រាប់ MTP   ។"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "តភ្ជាប់​ខ្សែ​ទិន្នន័យ USB ទៅ​កុំព្យូទ័រ ។"
+
+msgid "Connect from PC"
+msgstr "តភ្ជាប់​ពី PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "តភ្ជាប់ដ្រាយ USB ext4 មួយជាមួយទំហំទំនេរ។ នេះផ្លាស់ប្តូរតែតារាងភាគថាសប៉ុណ្ណោះ។ ឯកសារមិនត្រូវបានផ្លាស់ទីហើយប្រព័ន្ធប្រតិបត្តិការមិនត្រូវបានដំឡើងទេ។ ទិន្នន័យអាចបាត់បង់។"
+
+msgid "Connect to Wi-Fi first."
+msgstr "តភ្ជាប់​ទៅ Wi-Fi ដំបូង   ។"
+
+msgid "Connect with password"
+msgstr "តភ្ជាប់​ជាមួយ​ពាក្យ​សម្ងាត់"
+
+msgid "Connected"
+msgstr "បាន​តភ្ជាប់"
 
 msgid "Connecting"
 msgstr "កំពុង​តភ្ជាប់"
@@ -53,29 +734,185 @@ msgstr "កំពុង​តភ្ជាប់"
 msgid "Connecting…"
 msgstr "កំពុង​តភ្ជាប់…"
 
+msgid "Connection details"
+msgstr "សេចក្ដី​លម្អិត​ការ​តភ្ជាប់"
+
+msgid "Connection failed"
+msgstr "ការ​តភ្ជាប់​បាន​បរាជ័យ"
+
+msgid "Connection failed. Check the password."
+msgstr "ការ​តភ្ជាប់​បាន​បរាជ័យ ។ ពិនិត្យ​មើល​ពាក្យ​សម្ងាត់ ។"
+
 msgid "Connections"
 msgstr "ការតភ្ជាប់"
 
 msgid "Continue"
 msgstr "បន្ត"
 
+msgid "Continue to Fedora"
+msgstr "បន្ត​ទៅ Fedora"
+
+msgid "Cool"
+msgstr "ត្រជាក់"
+
+msgid "Copied and verified"
+msgstr "បាន​ចម្លង និង​ផ្ទៀងផ្ទាត់"
+
 msgid "Copy"
 msgstr "ចម្លង"
+
+msgid "Copy and verify"
+msgstr "ចម្លង និង​ផ្ទៀងផ្ទាត់"
+
+msgid "Copy files to USB"
+msgstr "ចម្លង​ឯកសារ​ទៅ USB"
+
+msgid "Copy first when moving across disks."
+msgstr "ចម្លង​ជា​មុន ពេល​ផ្លាស់ទី​តាម​ថាស   ។"
 
 msgid "Copy here"
 msgstr "ចម្លង​នៅ​ទីនេះ"
 
+msgid "Copy queue"
+msgstr "ចម្លង​ជួរ"
+
+msgid "Copy to"
+msgstr "ចម្លង​ទៅ"
+
 msgid "Copying"
 msgstr "ចម្លង"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "មិនអាច​អនុវត្ត​បានទេ CPU របៀប​ទៅ​កន្ទុយ​ទាំងអស់."
+
+msgid "Could not save. Remove a key."
+msgstr "មិន​អាច​រក្សា​ទុក ។ យក​សោ​ចេញ"
+
+msgid "Create"
+msgstr "បង្កើត"
+
+msgid "Create ZIP"
+msgstr "បង្កើត ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "បង្កើត​រូបថត ឬ​ចម្លង​ដែល​អាច​សរសេរ​បាន"
 
 msgid "Create folder"
 msgstr "បង្កើត​ថត"
 
+msgid "Create…"
+msgstr "បង្កើត…"
+
+msgid "Critical"
+msgstr "សំខាន់"
+
+msgid "Current administrator session"
+msgstr "សម័យ​អ្នក​គ្រប់គ្រង​បច្ចុប្បន្ន"
+
+msgid "Current boot"
+msgstr "ចាប់ផ្ដើម​បច្ចុប្បន្ន"
+
+msgid "Current layout"
+msgstr "ប្លង់​បច្ចុប្បន្ន"
+
+msgid "Current layout and new plan"
+msgstr "ប្លង់​បច្ចុប្បន្ន និង​គម្រោង​ថ្មី"
+
+msgid "Custom names and order"
+msgstr "ឈ្មោះ និង​លំដាប់​ផ្ទាល់ខ្លួន"
+
 msgid "Cut"
 msgstr "កាត់"
 
+msgid "DEFLATE init"
+msgstr "មិន​អាច​ចាប់ផ្ដើម DEFLATE"
+
+msgid "DNF cache"
+msgstr "ឃ្លាំង​សម្ងាត់ DNF"
+
+msgid "DNF check"
+msgstr "ពិនិត្យ​មើល DNF"
+
+msgid "DNF completed."
+msgstr "DNF បាន​បញ្ចប់   ។"
+
+msgid "DNF job running…"
+msgstr "ការងារ DNF ដែល​កំពុង​រត់…"
+
+msgid "DNF packages"
+msgstr "កញ្ចប់ DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ដំឡើង​ឡើង​វិញ bash, coreutils, RPM និង dnf5. រក្សា​ថាមពល​រហូត​ដល់​ការងារ​បញ្ចប់."
+
+msgid "DNF reported an error."
+msgstr "DNF បាន​រាយការណ៍​កំហុស   ។"
+
+msgid "DNF update"
+msgstr "ការ​ធ្វើ​ឲ្យ​ទាន់សម័យ DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ធ្វើ​ឲ្យ​ទាន់សម័យ Fedora ចន្លោះ​អ្នក​ប្រើ. កញ្ចប់​ខឺណែល ការ​ស្ដារ និង​ការ​ចាប់ផ្ដើម​ត្រូវ​បាន​ដក​ចេញ. រក្សា​ថាមពល​រហូត​ដល់​ការងារ​បញ្ចប់."
+
+msgid "Dark"
+msgstr "ងងឹត"
+
+msgid "Data allocation"
+msgstr "ការ​បែងចែក​ទិន្នន័យ"
+
+msgid "Data loss consent"
+msgstr "ការ​យល់ព្រម​បាត់បង់​ទិន្នន័យ"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ទិន្នន័យ​អាច​នឹង​បាត់​បង់ ។ វាយ​ឲ្យ​បាន​ត្រឹមត្រូវ​ដើម្បី​អះអាង"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "ទិន្នន័យ​នៅ​លើ​ភាគថាស​ដែល​បាន​ជ្រើស​អាច​នឹង​បាត់​បង់. ពិនិត្យ​មើល​បម្រុង​ទុក និង​លេខ​ភាគ​ថាស​របស់​អ្នក. មិន​អាច​បោះបង់​ការ​សរសេរ​បាន​ឡើយ."
+
+msgid "Data partitions"
+msgstr "ភាគ​ថាស​ទិន្នន័យ"
+
+msgid "Data · "
+msgstr "កាលបរិច្ឆេទ · "
+
+msgid "Date ↓"
+msgstr "កាលបរិច្ឆេទ ↓"
+
+msgid "Dead"
+msgstr "ស្លាប់"
+
+msgid "December"
+msgstr "ធ្នូ"
+
+msgid "Decrypt"
+msgstr "ឌិគ្រីប"
+
+msgid "Decrypt file"
+msgstr "ឌិគ្រីប​ឯកសារ"
+
 msgid "Delete"
 msgstr "លុប"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "លុប​គណនី ទិន្នន័យ​ផ្ទាល់ខ្លួន និង​កម្មវិធី​ដែល​បាន​បន្ថែម​ឬ?"
+
+msgid "Delete files"
+msgstr "លុប​ឯកសារ"
+
+msgid "Delete staged files?"
+msgstr "លុប​ឯកសារ​ដែល​បាន​ដាក់​ជា​ជំហាន?"
+
+msgid "Delete…"
+msgstr "លុប…"
+
+msgid "Deny"
+msgstr "បដិសេធ"
+
+msgid "Dependencies"
+msgstr "ភាព​អាស្រ័យ"
+
+msgid "Dependencies and core files"
+msgstr "ការ​ពឹងផ្អែក និង​ឯកសារ​គោល"
 
 msgid "Desktop"
 msgstr "ផ្ទៃ​តុ"
@@ -83,17 +920,80 @@ msgstr "ផ្ទៃ​តុ"
 msgid "Details"
 msgstr "សេចក្ដី​លម្អិត"
 
+msgid "Detected"
+msgstr "បាន​រកឃើញ"
+
 msgid "Device"
 msgstr "ឧបករណ៍"
+
+msgid "Device mode"
+msgstr "របៀប​ឧបករណ៍"
+
+msgid "Device status"
+msgstr "ស្ថានភាព​ឧបករណ៍"
+
+msgid "Device, versions and installation"
+msgstr "ឧបករណ៍ កំណែ និង​ការ​ដំឡើង"
 
 msgid "Devices"
 msgstr "ឧបករណ៍"
 
+msgid "Diagnose"
+msgstr "ការ​វិនិច្ឆ័យ"
+
 msgid "Diagnostics"
 msgstr "វិនិច្ឆ័យ"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "ការ​រោគវិនិច្ឆ័យ និង​ភាព​ត្រឹមត្រូវ RPM"
+
 msgid "Disabled"
 msgstr "បិទ"
+
+msgid "Discard RAM copy"
+msgstr "បោះបង់​ច្បាប់​ចម្លង RAM"
+
+msgid "Discharging"
+msgstr "កំពុង​ផ្ទុក​ចេញ"
+
+msgid "Disconnect"
+msgstr "ផ្ដាច់"
+
+msgid "Disconnected"
+msgstr "បាន​ផ្ដាច់"
+
+msgid "Disk"
+msgstr "ថាស"
+
+msgid "Disk & network"
+msgstr "បណ្ដាញ​ថាស"
+
+msgid "Disk check"
+msgstr "ពិនិត្យ​ថាស"
+
+msgid "Disk passphrase"
+msgstr "ឃ្លា​សម្ងាត់​ថាស"
+
+msgid "Disk report"
+msgstr "របាយការណ៍​ថាស"
+
+msgid "Disk response unavailable"
+msgstr "មិន​មាន​ការ​ឆ្លើយតប​ថាស​ទេ"
+
+msgid "Disk usage"
+msgstr "ការ​ប្រើ​ថាស"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "ថាស · UFS + USB / បណ្ដាញ · មិន​រាប់​បញ្ចូល loopback"
+
+msgid "Display"
+msgstr "បង្ហាញ"
+
+msgid "Display and CPU"
+msgstr "បង្ហាញ និង CPU"
+
+msgid "Display and appearance"
+msgstr "បង្ហាញ និង​រូបរាង"
 
 msgid "Display, security and input"
 msgstr "អេក្រង់ សុវត្ថិភាព និង​ការ​បញ្ចូល"
@@ -101,47 +1001,449 @@ msgstr "អេក្រង់ សុវត្ថិភាព និង​កា�
 msgid "Done"
 msgstr "រួចរាល់"
 
+msgid "Download"
+msgstr "ទាញយក"
+
+msgid "Download system archive"
+msgstr "ទាញយក​ប័ណ្ណសារ​ប្រព័ន្ធ"
+
+msgid "Downloading"
+msgstr "ទាញយក"
+
+msgid "Downloading system…"
+msgstr "កំពុង​ទាញយក​ប្រព័ន្ធ…"
+
+msgid "Downloads and ADB sideload"
+msgstr "ការ​ទាញយក និង​ផ្ទុក​ខាង​ក្រៅ ADB"
+
+msgid "Dual"
+msgstr "ប្រព័ន្ធ​ពីរ"
+
+msgid "Duplicate files"
+msgstr "ស្ទួន​ឯកសារ"
+
+msgid "Each account has its own trusted computers."
+msgstr "គណនី​នីមួយៗ​មាន​កុំព្យូទ័រ​ដែល​ទុកចិត្ត​របស់​វា​ផ្ទាល់​ខ្លួន   ។"
+
+msgid "Each system copy matches its boot slot."
+msgstr "ច្បាប់​ចម្លង​ប្រព័ន្ធ​នីមួយៗ​ផ្គូផ្គង​រន្ធ​ចាប់ផ្ដើម​របស់​វា ។"
+
 msgid "Edit"
 msgstr "កែសម្រួល"
+
+msgid "Empty folder"
+msgstr "ថត​ទទេ"
+
+msgid "Enable 5 min"
+msgstr "អនុញ្ញាត 5 min"
+
+msgid "Enabled"
+msgstr "បាន​បើក"
+
+msgid "Encrypt"
+msgstr "អ៊ិនគ្រីប"
+
+msgid "Encrypt and back up"
+msgstr "អ៊ិនគ្រីប និង​បម្រុង​ទុក"
+
+msgid "Encrypt file"
+msgstr "អ៊ិនគ្រីប​ឯកសារ"
+
+msgid "Encrypted USB backup"
+msgstr "បាន​អ៊ិនគ្រីប​ការ​បម្រុង​ទុក USB"
+
+msgid "Encrypted partition backups"
+msgstr "បម្រុង​ទុក​ភាគ​ថាស​ដែល​បាន​អ៊ិនគ្រីប"
+
+msgid "Encrypted remote backup"
+msgstr "បម្រុង​ទុក​ពី​ចម្ងាយ​ដែល​បាន​អ៊ិនគ្រីប"
 
 msgid "Encryption"
 msgstr "ការ​អ៊ិនគ្រីប ៖"
 
+msgid "Enter"
+msgstr "បញ្ចូល"
+
+msgid "Enter the backup passphrase."
+msgstr "បញ្ចូល​ឃ្លា​សម្ងាត់​បម្រុង​ទុក   ។"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "បញ្ចូល​ដើម userdata ការ​កំណត់​រចនាសម្ព័ន្ធ​កម្មវិធី​មើល​ឯកសារ."
+
+msgid "Erase"
+msgstr "លុប​ទិន្នន័យ"
+
+msgid "Erase all data and install"
+msgstr "លុប​ទិន្នន័យ​ទាំងអស់ និង​ដំឡើង"
+
+msgid "Erase and install"
+msgstr "លុប និង​ដំឡើង"
+
+msgid "Error "
+msgstr "កំហុស   ។ "
+
+msgid "Error help"
+msgstr "ជំនួយ​កំហុស"
+
+msgid "Errors"
+msgstr "កំហុស"
+
+msgid "Errors corrected."
+msgstr "បាន​កែ​កំហុស   ។"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "បាន​រក​ឃើញ​កំហុស ។ បម្រុង​ទុក​មុន​នឹង​ព្យាយាម​ជួសជុល​ដោយ​ស្វ័យ​ប្រវត្តិ"
+
+msgid "Estimate"
+msgstr "វាយតម្លៃ"
+
+msgid "Estimate includes excluded files."
+msgstr "ការ​វាយតម្លៃ​រួម​បញ្ចូល​ឯកសារ​ដែល​បាន​លុប   ។"
+
+msgid "Estimate unavailable"
+msgstr "គ្មាន​ការ​ប៉ាន់ស្មាន​ទេ"
+
+msgid "Estimated full in · "
+msgstr "ពេញ​ដែល​បាន​ប៉ាន់​ប្រមាណ · "
+
+msgid "Estimated wear · A"
+msgstr "ការ​ប៉ាន់​ប្រមាណ​ការ​ពាក់ · A"
+
+msgid "Estimated wear · B"
+msgstr "ការ​ប៉ាន់​ប្រមាណ​ការ​ពាក់ · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "មិន​រួម​បញ្ចូល​ការ​ចាប់ផ្ដើម កម្មវិធី​រឹង កូនសោ​ដែល​ស្គាល់ និង​ឃ្លាំង​សម្ងាត់   ។"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "មិន​រាប់​បញ្ចូល​បន្ថែម​ទៀត · 0 – 100%"
+
+msgid "Execute"
+msgstr "ប្រតិបត្តិ"
+
+msgid "Existing dual boot"
+msgstr "ចាប់ផ្ដើម​ទ្វេ​ដង​ដែល​មាន​ស្រាប់"
+
+msgid "Existing files are preserved."
+msgstr "ឯកសារ​ដែល​មាន​ស្រាប់​ត្រូវ​បាន​រក្សា​ទុក   ។"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ភាគ​ថាស​ដែល​មាន​មិន​អាច​រាប់​ពីរ​ដង​បាន​ទេ   ។"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "រំពឹងទុក Uke Fedora manifest.json, SHA256SUMS, boot.img និង linux.img ឬ userdata.img ។"
+
 msgid "Expired"
 msgstr "ផុត​កំណត់"
+
+msgid "Export"
+msgstr "នាំចេញ"
+
+msgid "Export as a file on USB"
+msgstr "នាំចេញ​ជា​ឯកសារ​នៅ​លើ USB"
+
+msgid "Export image"
+msgstr "នាំចេញ​រូបភាព"
+
+msgid "Export to USB"
+msgstr "នាំចេញ​ទៅ USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "នាំចេញ​រូបភាព​ដែល​មិន​បាន​អ៊ិនគ្រីប​ទៅ USB"
+
+msgid "External volume"
+msgstr "កម្រិត​សំឡេង​ខាង​ក្រៅ"
 
 msgid "Extract"
 msgstr "ស្រង់​ចេញ"
 
+msgid "Extract to folder"
+msgstr "ស្រង់​ចេញ​ទៅ​ថត"
+
+msgid "Extraction folder"
+msgstr "ថត​ស្រង់ចេញ"
+
+msgid "Extras"
+msgstr "បន្ថែម"
+
+msgid "Failed service start"
+msgstr "បរាជ័យ​ក្នុង​ការ​ចាប់ផ្ដើម​សេវា"
+
+msgid "Failed services"
+msgstr "សេវា​ដែល​បាន​បរាជ័យ"
+
+msgid "Failed. Check your entries."
+msgstr "បាន​បរាជ័យ ។ ពិនិត្យ​មើល​ធាតុ​របស់​អ្នក"
+
+msgid "Fastboot pair prepared"
+msgstr "បាន​រៀបចំ​គូ Fastboot"
+
+msgid "February"
+msgstr "កុម្ភៈ"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · ​ អាច​សរសេរ​ CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "ឯកសារ Fedora និង​ផ្ទះ​របស់​គណនី​នេះ ។ មិន​រួម​បញ្ចូល​ការ​ចាប់ផ្ដើម កម្មវិធី​រឹង គ្រាប់ចុច​ដែល​ស្គាល់ និង​ឃ្លាំង​សម្ងាត់ ។ ឯកសា​ផ្ទាល់ខ្លួន​អាច​មាន​ទិន្នន័យ​សំខាន់ ។"
+
+msgid "Fedora in "
+msgstr "Fedora នៅ​ក្នុង "
+
+msgid "Fedora only"
+msgstr "តែ Fedora ប៉ុណ្ណោះ"
+
+msgid "Fedora packages"
+msgstr "កញ្ចប់ Fedora"
+
+msgid "Fedora repair center"
+msgstr "មជ្ឈមណ្ឌល​ជួសជុល Fedora"
+
+msgid "Fedora root"
+msgstr "ថត​ឫស Fedora"
+
+msgid "Fedora root verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់ root របស់ Fedora"
+
+msgid "Fedora share"
+msgstr "ការ​ចែក​រំលែក Fedora"
+
+msgid "Fedora share (%)"
+msgstr "ភាគហ៊ុន Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora ប្រើ​ទំហំ​ទាំងអស់​ដែល​នៅ​សល់​បន្ទាប់​ពី​បន្ថែម ។"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · អប្បបរមា 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · អាន និង​សរសេរ"
+
 msgid "Fedora, disk and terminal"
 msgstr "Fedora ថាស និង​ស្ថានីយ"
+
+msgid "Fetching GitHub releases…"
+msgstr "កំពុង​ទៅ​យក​ការ​ចេញ​ផ្សាយ GitHub…"
+
+msgid "Fetching releases…"
+msgstr "កំពុង​ទៅ​យក​កំណែ…"
+
+msgid "File changed. Select it again."
+msgstr "ឯកសារ​បាន​ផ្លាស់ប្ដូរ   ។ ជ្រើស​វា​ម្ដង​ទៀត"
+
+msgid "File copy"
+msgstr "ចម្លង​ឯកសារ"
+
+msgid "File could not be saved"
+msgstr "មិន​អាច​រក្សា​ទុក​ឯកសារ​បាន​ឡើយ"
+
+msgid "File details"
+msgstr "សេចក្ដី​លម្អិត​ឯកសារ"
+
+msgid "File integrity"
+msgstr "ភាព​ត្រឹមត្រូវ​ឯកសារ"
 
 msgid "File name"
 msgstr "ឈ្មោះ​ឯកសារ"
 
+msgid "File operation in progress."
+msgstr "ប្រតិបត្តិការ​ឯកសារ​កំពុង​ដំណើរការ   ។"
+
+msgid "File restored"
+msgstr "បាន​ស្ដារ​ឯកសារ​ឡើងវិញ"
+
+msgid "File service stopped. Networking is still active."
+msgstr "សេវា​ឯកសារ​បាន​បញ្ឈប់ ។ ការ​តភ្ជាប់​បណ្ដាញ​នៅ​តែ​សកម្ម"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ការ​ចែក​រំលែក​ឯកសារ និង​ស្ថានីយ​ទាមទារ​ពាក្យ​សម្ងាត់​អ្នក​គ្រប់គ្រង។"
+
 msgid "File system"
 msgstr "ប្រព័ន្ធ​ឯកសារ ៖"
+
+msgid "File systems"
+msgstr "ប្រព័ន្ធ​ឯកសារ"
+
+msgid "File transfer · Back to SSH"
+msgstr "ផ្ទេរ​ឯកសារ · ត្រឡប់​ទៅ SSH"
 
 msgid "Files"
 msgstr "ឯកសារ"
 
+msgid "Files and shell"
+msgstr "ឯកសារ និង​សែល"
+
+msgid "Files extracted"
+msgstr "បាន​ស្រង់​ឯកសារ​ចេញ"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ឯកសារ​នឹង​ចូល​ទៅ​ក្នុង​ថត​ថ្មី Uke-… ថត​ក្នុង​ផ្ទះ​របស់​អ្នក. ឯកសារ​ដែល​មាន​ស្រាប់​ត្រូវ​បាន​រក្សាទុក."
+
 msgid "Filesystem"
 msgstr "ប្រព័ន្ធ​ឯកសារ ៖"
+
+msgid "Filesystem check"
+msgstr "ពិនិត្យ​ប្រព័ន្ធ​ឯកសារ"
+
+msgid "Filesystem clean."
+msgstr "ប្រព័ន្ធ​ឯកសារ​ស្អាត   ។"
+
+msgid "Filters"
+msgstr "តម្រង"
+
+msgid "First install"
+msgstr "ដំឡើង​ដំបូង"
+
+msgid "First only"
+msgstr "តែ​ដំបូង​ប៉ុណ្ណោះ"
+
+msgid "Flashlight"
+msgstr "អំពូល​ភ្លើង"
+
+msgid "Flashlight unavailable."
+msgstr "អំពូល​ភ្លើង​មិន​អាច​ប្រើ​បាន​ទេ   ។"
+
+msgid "Flashlight · 60 s"
+msgstr "អំពូល​ភ្លើង · 60 s"
+
+msgid "Folder"
+msgstr "ថត​ដែល​បាន​ជ្រើស"
 
 msgid "Folders and permissions"
 msgstr "ថត និង​សិទ្ធិ"
 
+msgid "For USB, enter Backup from Home."
+msgstr "សម្រាប់ USB សូម​បញ្ចូល Backup from Home   ។"
+
+msgid "Forget"
+msgstr "ភ្លេច"
+
+msgid "Forget saved network?"
+msgstr "ភ្លេច​បណ្ដាញ​ដែល​បាន​រក្សា​ទុក?"
+
+msgid "Forget this computer"
+msgstr "ភ្លេច​ម៉ាស៊ីន​នេះ"
+
+msgid "Format status unavailable"
+msgstr "ស្ថានភាព​ទ្រង់ទ្រាយ​មិន​អាច​ប្រើ​បាន"
+
+msgid "Format unverified"
+msgstr "ទ្រង់ទ្រាយ​មិន​បាន​ផ្ទៀងផ្ទាត់"
+
+msgid "Formatting ext4"
+msgstr "ធ្វើ​ទ្រង់ទ្រាយ ext4"
+
+msgid "Free space and cache"
+msgstr "ទំហំ​ទំនេរ និង​ឃ្លាំង​សម្ងាត់"
+
+msgid "Friday"
+msgstr "ថ្ងៃ​សុក្រ"
+
+msgid "Full"
+msgstr "សាកពេញ"
+
+msgid "Full + reserve"
+msgstr "ពេញ + ទុក"
+
+msgid "Full backup"
+msgstr "បម្រុង​ទុក​ពេញលេញ"
+
+msgid "Full file backup"
+msgstr "បម្រុង​ទុក​ឯកសារ​ពេញលេញ"
+
+msgid "Full or incremental"
+msgstr "ពេញលេញ ឬ​កើន"
+
+msgid "Full stall"
+msgstr "សតិ​ពេញ​លេញ​បាន​ជាប់​គាំង"
+
+msgid "GPT and rollback"
+msgstr "GPT និង​ត្រឡប់​ក្រោយ"
+
+msgid "GPT change · Data loss risk"
+msgstr "ការផ្លាស់ប្តូរ GPT · ហានិភ័យបាត់បង់ទិន្នន័យ"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "ការ​ផ្លាស់ប្ដូរ GPT អាច​លុប​ទិន្នន័យ ។ ប្រព័ន្ធ​ឯកសារ​មិន​ត្រូវ​បាន​ផ្ញើ​ទេ"
+
+msgid "GPT digest failed"
+msgstr "បាន​បរាជ័យ​ក្នុង​ការ​សង្ខេប GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT មិន​អាច​ស្ដារ​ឯកសារ​ឡើងវិញ​បាន​ឡើយ ។ បម្រុង​ទុក​ផ្ទាល់ខ្លួន​គឺ​ចាំបាច់ ។"
+
+msgid "GPT header checksum differs"
+msgstr "ចំនួន​សរុប​ពិនិត្យ​បឋមកថា GPT ខុសគ្នា"
+
+msgid "GPT map and USB edits"
+msgstr "ការ​កែសម្រួល​ផែនទី GPT និង USB"
+
+msgid "GPT name"
+msgstr "ឈ្មោះ GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "ការ​អាន​ប្រភព GPT មិន​បាន​បញ្ចប់​ទេ"
+
+msgid "GPT tools"
+msgstr "ឧបករណ៍ GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "បាន​ផ្ទៀងផ្ទាត់ GPT ។ ដំឡើង​រូបភាព​ប្រព័ន្ធ​មុន​ពេល​ចាប់ផ្ដើម ។"
+
+msgid "Gateway"
+msgstr "ច្រកចេញចូល"
+
+msgid "Generations"
+msgstr "ជំនាន់"
+
+msgid "GitHub access or verification failed."
+msgstr "ការ​ចូល​ដំណើរការ GitHub ឬ​ការ​ផ្ទៀងផ្ទាត់​បាន​បរាជ័យ   ។"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP មូលដ្ឋាន និង USB"
+
 msgid "Go back"
 msgstr "ថយក្រោយ"
+
+msgid "Go to path · home / usb"
+msgstr "ទៅ​កាន់​ផ្លូវ · ផ្ទះ / USB"
 
 msgid "Good"
 msgstr "ល្អ"
 
+msgid "Graphics"
+msgstr "ក្រាហ្វិក"
+
+msgid "Grid"
+msgstr "ក្រឡា​ចត្រង្គ"
+
 msgid "Group"
 msgstr "ក្រុម ៖"
 
+msgid "Grow…"
+msgstr "រីក​ធំ​ឡើង…"
+
 msgid "Help"
 msgstr "ជំនួយ"
+
+msgid "Hidden"
+msgstr "បាន​លាក់"
+
+msgid "Hidden SSID"
+msgstr "SSID ដែល​លាក់"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi ដែល​លាក់"
+
+msgid "Hide"
+msgstr "លាក់"
+
+msgid "Hide hidden files"
+msgstr "លាក់​ឯកសារ​ដែល​លាក់"
+
+msgid "Hide keyboard"
+msgstr "លាក់​ក្ដារចុច"
 
 msgid "History"
 msgstr "ប្រវត្តិ ៖"
@@ -149,38 +1451,389 @@ msgstr "ប្រវត្តិ ៖"
 msgid "Home"
 msgstr "ដើម"
 
+msgid "Home files"
+msgstr "ឯកសារ​ផ្ទះ"
+
+msgid "Home files differing between the selected archives"
+msgstr "ឯកសារ​ផ្ទះ​ខុសគ្នា​រវាង​ប័ណ្ណសារ​ដែល​បាន​ជ្រើស"
+
 msgid "Home folder"
 msgstr "ថត​ផ្ទះ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "ថត​ផ្ទះ · ឯកសារ​តែ​មួយ · 1 GiB អតិបរមា"
+
+msgid "Hot"
+msgstr "ក្តៅ"
+
+msgid "I understand. Continue"
+msgstr "ខ្ញុំ​យល់ ។ បន្ត"
+
+msgid "I verified my backup and recovery path"
+msgstr "ខ្ញុំ​បាន​ផ្ទៀងផ្ទាត់​ផ្លូវ​បម្រុងទុក និង​ស្ដារ​របស់​ខ្ញុំ"
+
+msgid "I/O error"
+msgstr "កំហុស I/ O"
+
+msgid "Identifiers hidden."
+msgstr "បាន​លាក់​ឧបករណ៍​កំណត់​អត្តសញ្ញាណ   ។"
+
+msgid "Idle"
+msgstr "ទំនេរ"
+
+msgid "Image"
+msgstr "រូបភាព​ថាស"
+
+msgid "Image exported to USB"
+msgstr "រូបភាព​ដែល​បាន​នាំចេញ​ទៅ USB"
+
+msgid "Image overflow"
+msgstr "រូបភាព​លើស​ទំហំ"
+
+msgid "Image verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់​រូបភាព"
+
+msgid "Image · Read only"
+msgstr "រូបភាព · បាន​តែ​អាន"
+
+msgid "Incremental"
+msgstr "បម្រុង​ទុក​បន្ថែម"
+
+msgid "Incremental backup"
+msgstr "បម្រុង​ទុក​បន្ថែម"
 
 msgid "Information"
 msgstr "ព័ត៌មាន"
 
+msgid "Initramfs"
+msgstr "ចាប់ផ្ដើម   ៖"
+
+msgid "Input"
+msgstr "ការ​បញ្ចូល"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "ពិនិត្យ ឬ​ជួសជុល​ក្នុង chroot ដែល​អាច​សរសេរ​បាន"
+
+msgid "Install age"
+msgstr "អាយុ​ដំឡើង"
+
+msgid "Install stopped · "
+msgstr "បាន​បញ្ឈប់​ការ​ដំឡើង · "
+
+msgid "Installation"
+msgstr "ការ​ដំឡើង"
+
 msgid "Installation and partitioning"
 msgstr "ដំឡើង និង​ចែក​ភាគ​ថាស"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "ការ​ដំឡើង​ត្រូវ​បាន​ទប់ស្កាត់ ។ ពិនិត្យ​មើល​សម័យ និង​ថាស"
+
+msgid "Installed"
+msgstr "បាន​ដំឡើង"
+
+msgid "Installed · Four partitions verified"
+msgstr "បាន​ដំឡើង · បាន​ផ្ទៀងផ្ទាត់​ភាគ​ថាស​បួន"
+
+msgid "Insufficient free space."
+msgstr "ទំហំ​ទំនេរ​មិន​គ្រប់គ្រាន់   ។"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "ទំហំ​មិន​គ្រប់គ្រាន់. ពិនិត្យ​មើល​ទំហំ និង​ភាគ​ថាស​ដែល​បាន​ជ្រើស."
+
+msgid "Interface language"
+msgstr "ភាសា​ចំណុច​ប្រទាក់"
+
+msgid "Interface scale"
+msgstr "មាត្រដ្ឋាន​ចំណុច​ប្រទាក់"
+
+msgid "Internal layout"
+msgstr "ប្លង់​ខាង​ក្នុង"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "បន្ត​ការ​ទាញយក​ដែល​បាន​ផ្អាក​ដោយ​ស្វ័យ​ប្រវត្តិ"
+
+msgid "Invalid compressed data"
+msgstr "ទិន្នន័យ​បាន​បង្ហាប់​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid extent"
+msgstr "ជួរ​ថាស​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid name"
+msgstr "ឈ្មោះ​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid optional size."
+msgstr "ទំហំ​ជម្រើស​មិន​ត្រឹមត្រូវ   ។"
+
+msgid "Invalid partition"
+msgstr "ភាគ​ថាស​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid signature"
+msgstr "ហត្ថលេខា​មិន​ត្រឹមត្រូវ"
+
+msgid "Invalid value. Check the size."
+msgstr "តម្លៃ​មិន​ត្រឹមត្រូវ ។ សូម​ពិនិត្យ​មើល​ទំហំ"
+
+msgid "Irreversible · Active slot"
+msgstr "មិន​អាច​ត្រឡប់​ទៅ​វិញ · រន្ធ​សកម្ម"
+
+msgid "January"
+msgstr "មករា"
+
+msgid "Join Wi-Fi"
+msgstr "ចូល​រួម Wi-Fi"
+
+msgid "July"
+msgstr "កក្កដា"
+
+msgid "June"
+msgstr "មិថុនា"
+
+msgid "KDE and GNOME"
+msgstr "KDE និង GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ទុក​ឯកសារ ឬ​ចាប់ផ្ដើម​ថ្មី"
+
+msgid "Keep my personal files"
+msgstr "ទុក​ឯកសារ​ផ្ទាល់ខ្លួន​របស់​ខ្ញុំ"
+
+msgid "Keep power and USB connected."
+msgstr "រក្សា​ថាមពល និង USB បាន​តភ្ជាប់   ។"
+
+msgid "Keep power and storage connected."
+msgstr "រក្សា​ថាមពល និង​ការ​ផ្ទុក​ដែល​បាន​តភ្ជាប់   ។"
+
+msgid "Keep power on until completion."
+msgstr "រក្សា​ថាមពល​រហូត​ដល់​បញ្ចប់   ។"
+
+msgid "Keep power on until the job completes."
+msgstr "រក្សា​ថាមពល​រហូត​ដល់​ការងារ​បញ្ចប់   ។"
+
+msgid "Keep the system"
+msgstr "រក្សា​ប្រព័ន្ធ"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "រក្សា​ថាមពល​របស់​ថេប្លេត​រហូត​ដល់​ប្រតិបត្តិការ​បញ្ចប់   ។"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "រក្សា​ឃ្លា​សម្ងាត់​របស់​អ្នក ។ វា​មិន​អាច​ត្រូវ​បាន​ស្ដារ​ឡើង​វិញ​បានទេ"
 
 msgid "Kernel"
 msgstr "ខឺណែល"
 
+msgid "Kernel and channel"
+msgstr "ខឺណែល និង​ឆានែល"
+
+msgid "Kernel oops"
+msgstr "ខឺណែល oops"
+
+msgid "Kernel panic"
+msgstr "ការ​ភ័យ​ខ្លាច​ខឺណែល"
+
+msgid "Kernel recovery"
+msgstr "ការ​ស្ដារ​ខឺណែល"
+
+msgid "Kernel · "
+msgstr "ខឺណែល · "
+
+msgid "Key exists. Use session only."
+msgstr "មាន​កូនសោ ។ ប្រើ​តែ​សម័យ​ប៉ុណ្ណោះ"
+
+msgid "Key installation failed."
+msgstr "ការ​ដំឡើង​សោ​បាន​បរាជ័យ   ។"
+
 msgid "Keyboard"
 msgstr "ក្ដារចុច"
+
+msgid "Keyboard layout"
+msgstr "ប្លង់​ក្ដារចុច"
+
+msgid "Keyboard layout and devices"
+msgstr "ប្លង់​ក្ដារចុច និង​ឧបករណ៍"
+
+msgid "Keys only"
+msgstr "តែ​គ្រាប់ចុច​ប៉ុណ្ណោះ"
+
+msgid "Keys only · 15 min"
+msgstr "តែ​គ្រាប់ចុច​ប៉ុណ្ណោះ · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   បាន​តែ​អាន"
 
 msgid "Language"
 msgstr "ភាសា"
 
+msgid "Language and input"
+msgstr "ភាសា និង​បញ្ចូល"
+
 msgid "Language name"
 msgstr "ខ្មែរ"
+
+msgid "Last byte"
+msgstr "បៃ​ចុងក្រោយ"
+
+msgid "Latest known local package"
+msgstr "កញ្ចប់​មូលដ្ឋាន​ដែល​ស្គាល់​ថ្មី​បំផុត"
+
+msgid "Layout"
+msgstr "ប្លង់"
+
+msgid "Layout changes affect the entire data area."
+msgstr "ការ​ផ្លាស់ប្ដូរ​ប្លង់​ប៉ះពាល់​តំបន់​ទិន្នន័យ​ទាំងមូល   ។"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "ទុកឱ្យយ៉ាងហោចណាស់ 64 GiB សម្រាប់ Android ។"
+
+msgid "Leaving cancels the download."
+msgstr "ការ​ចាកចេញ​នឹង​បោះបង់​ការ​ទាញយក   ។"
 
 msgid "Light"
 msgstr "ភ្លឺ"
 
+msgid "Lines examined · "
+msgstr "បន្ទាត់​ដែល​បាន​ពិនិត្យ · "
+
+msgid "Linux space"
+msgstr "Linux ចន្លោះ"
+
+msgid "LinuxOnly summary"
+msgstr "សង្ខេប LinuxOnly   ។"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly គ្មាន​បន្ថែម​ប្រើ​ស្តុក userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · ផ្ទាល់ខ្លួន"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · គ្មាន​កម្មវិធី​ជ្រើស"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · ភាគ​ថាស​ជម្រើស"
+
+msgid "List"
+msgstr "បញ្ជី"
+
+msgid "List truncated"
+msgstr "បាន​កាត់​បញ្ជី"
+
+msgid "Local "
+msgstr "មូលដ្ឋាន "
+
+msgid "Local ZIP"
+msgstr "ZIP មូលដ្ឋាន"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "បណ្ដាញ​មូលដ្ឋាន · OpenSSH"
+
 msgid "Lock"
 msgstr "ចាក់សោ"
+
+msgid "Lock and monitor"
+msgstr "ចាក់សោ និង​ត្រួតពិនិត្យ"
+
+msgid "Lock and session"
+msgstr "ចាក់សោ និង​សម័យ"
+
+msgid "Lock private screens"
+msgstr "ចាក់សោ​អេក្រង់​ឯកជន"
+
+msgid "Lock rotation"
+msgstr "ចាក់សោ​ការ​បង្វិល"
+
+msgid "Lock when idle at home"
+msgstr "ចាក់សោ​ពេល​ទំនេរ​នៅ​ផ្ទះ"
+
+msgid "Locking cancels the paused queue."
+msgstr "ការ​ចាក់សោ​បោះបង់​ជួរ​ដែល​បាន​ផ្អាក   ។"
+
+msgid "Locking ends authorization."
+msgstr "ការ​ចាក់សោ​បញ្ចប់​ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវ   ។"
+
+msgid "Logs"
+msgstr "កំណត់​ហេតុ"
+
+msgid "Looking for archives…"
+msgstr "កំពុង​ស្វែងរក​ប័ណ្ណសារ…"
+
+msgid "MTP   /   Personal files"
+msgstr "ឯកសារ MTP / ផ្ទាល់ខ្លួន"
+
+msgid "MTP + serial shell"
+msgstr "សែល​ស៊េរី MTP +"
+
+msgid "MTP · Read and write"
+msgstr "MTP · អាន និង​សរសេរ"
+
+msgid "MTP · Read only"
+msgstr "MTP · បាន​តែ​អាន"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "បង្កើត​ច្បាប់​ចម្លង​មូលដ្ឋាន​នៃ​កម្រិត​សំឡេង​រង root នៅ​លើ​ដ្រាយ​ដូចគ្នា ។ កម្រិត​សម្លេង​រង​ដែល​បាន​ដាក់​ក្នុង​ប្រអប់​ត្រូវ​បានលុប​ចេញ"
+
+msgid "Manage keys"
+msgstr "គ្រប់គ្រង​កូនសោ"
+
+msgid "Manual"
+msgstr "ដោយ​ដៃ"
+
+msgid "Manual capacity"
+msgstr "សមត្ថភាព​ដោយ​ដៃ"
+
+msgid "March"
+msgstr "មីនា"
+
+msgid "May"
+msgstr "ឧសភា"
+
+msgid "Measured power"
+msgstr "ថាមពល​ដែលបាន​វាស់"
 
 msgid "Memory"
 msgstr "សតិ ៖"
 
+msgid "Memory in use"
+msgstr "សតិ​កំពុង​ប្រើ"
+
+msgid "Memory pressure · 10 s"
+msgstr "សម្ពាធ​សតិ · 10 s"
+
+msgid "Memory settings"
+msgstr "ការ​កំណត់​សតិ"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "ការ​ប្ដូរ​ទីតាំង​ទិន្នន័យ Android ដែល​បាន​អ៊ិនគ្រីប​មិន​ត្រូវ​បាន​​ផ្ទៀងផ្ទាត់​ទេ ។"
+
+msgid "Minimums"
+msgstr "អប្បបរមា"
+
+msgid "Missing SSH public key."
+msgstr "បាត់​កូនសោ​សាធារណៈ SSH   ។"
+
+msgid "Missing UFS partition"
+msgstr "បាត់​ភាគ​ថាស UFS"
+
+msgid "Missing signature"
+msgstr "បាត់​ហត្ថលេខា"
+
 msgid "Mode"
 msgstr "របៀប"
+
+msgid "Monday"
+msgstr "ថ្ងៃ​ច័ន្ទ"
+
+msgid "More actions  ›"
+msgstr "សកម្មភាព​បន្ថែម ›"
+
+msgid "Mount"
+msgstr "ម៉ោន​កម្រិត​សំឡេង"
+
+msgid "Mount failure"
+msgstr "បរាជ័យ​ក្នុង​ការ​ម៉ោន"
+
+msgid "Mount read-only"
+msgstr "ម៉ោន​បាន​តែ​អាន"
 
 msgid "Mouse"
 msgstr "កណ្ដុរ"
@@ -188,44 +1841,344 @@ msgstr "កណ្ដុរ"
 msgid "Move"
 msgstr "ផ្លាស់ទី"
 
+msgid "Move to"
+msgstr "ផ្លាស់ទី​ទៅ"
+
 msgid "Moving"
 msgstr "ផ្លាស់ទី"
+
+msgid "My files over USB"
+msgstr "ឯកសារ​របស់​ខ្ញុំ​តាម USB"
 
 msgid "Name"
 msgstr "ឈ្មោះ"
 
+msgid "Name already exists. Choose a new name."
+msgstr "មាន​ឈ្មោះ​រួច​ហើយ. ជ្រើស​ឈ្មោះ​ថ្មី."
+
+msgid "Name ↑"
+msgstr "ឈ្មោះ ↑"
+
+msgid "Name…"
+msgstr "ឈ្មោះ​ឯកសារ…"
+
 msgid "Network"
 msgstr "បណ្តាញ"
+
+msgid "Network active"
+msgstr "បណ្ដាញ​សកម្ម"
+
+msgid "Network backup"
+msgstr "បម្រុង​ទុក​បណ្ដាញ"
+
+msgid "Network operation failed"
+msgstr "ប្រតិបត្តិការ​បណ្ដាញ​បាន​បរាជ័យ"
+
+msgid "Network profiles"
+msgstr "ទម្រង់​បណ្ដាញ"
+
+msgid "Network removed"
+msgstr "បាន​យក​បណ្ដាញ​ចេញ"
+
+msgid "Network session ended."
+msgstr "សម័យ​បណ្ដាញ​បាន​បញ្ចប់   ។"
+
+msgid "Network task"
+msgstr "ភារកិច្ច​បណ្ដាញ"
+
+msgid "Network · RX + TX"
+msgstr "បណ្ដាញ · RX + TX"
 
 msgid "New"
 msgstr "ថ្មី"
 
+msgid "New file path"
+msgstr "ផ្លូវ​ឯកសារ​ថ្មី"
+
 msgid "New folder"
 msgstr "ថត​ថ្មី"
+
+msgid "New unencrypted .img file"
+msgstr "ឯកសារ .img ថ្មី​ដែល​មិន​បាន​អ៊ិនគ្រីប"
 
 msgid "Next"
 msgstr "បន្ទាប់"
 
+msgid "Next RAM terminal"
+msgstr "ស្ថានីយ RAM បន្ទាប់"
+
+msgid "Next boot target"
+msgstr "គោលដៅ​ចាប់ផ្ដើម​បន្ទាប់"
+
+msgid "Next boot · "
+msgstr "ចាប់ផ្ដើម​បន្ទាប់ · "
+
+msgid "No Android data or shared boot state."
+msgstr "គ្មាន​ទិន្នន័យ Android ឬ​ស្ថានភាព​ចាប់ផ្ដើម​ដែល​បាន​ចែក​រំលែក ។"
+
+msgid "No IPv4"
+msgstr "គ្មាន IPv4"
+
+msgid "No USB data link"
+msgstr "គ្មាន​តំណ​ទិន្នន័យ USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "គ្មាន USB ប្រវត្តិ រក ឃើញ សម្រាប់ ការ ជ្រើស រើស នេះ. ធ្វើ បម្រុង ទុក ពេញលេញ ដំបូង ។"
+
+msgid "No adjacent space"
+msgstr "គ្មាន​ចន្លោះ​ជាប់​គ្នា"
+
+msgid "No battery"
+msgstr "គ្មាន​ថ្ម"
+
+msgid "No differences in these home files."
+msgstr "គ្មាន​ភាព​ខុសគ្នា​ក្នុង​ឯកសារ​ផ្ទះ​ទាំងនេះ​ទេ   ។"
+
+msgid "No disks"
+msgstr "គ្មាន​ថាស"
+
+msgid "No eligible Fedora administrator."
+msgstr "គ្មាន​អ្នក​គ្រប់គ្រង Fedora ដែល​មាន​សិទ្ធិ​ឡើយ ។"
+
+msgid "No eligible administrator"
+msgstr "គ្មាន​អ្នក​គ្រប់គ្រង​ដែល​មាន​សិទ្ធិ"
+
+msgid "No eligible archives."
+msgstr "គ្មាន​ប័ណ្ណសារ​ដែល​អាច​ប្រើ​បាន​ទេ   ។"
+
+msgid "No image"
+msgstr "គ្មាន​រូបភាព"
+
+msgid "No items yet."
+msgstr "គ្មាន​ធាតុ​នៅ​ឡើយ​ទេ   ។"
+
+msgid "No matches"
+msgstr "គ្មាន​ការ​ផ្គូផ្គង"
+
+msgid "No matching archives."
+msgstr "គ្មាន​ប័ណ្ណសារ​ដែល​ផ្គូផ្គង   ។"
+
+msgid "No networks found. Scan again."
+msgstr "រក​មិន​ឃើញ​បណ្ដាញ​ទេ ។ វិភាគ​ម្ដង​ទៀត"
+
+msgid "No partitions in this view."
+msgstr "គ្មាន​ភាគ​ថាស​ក្នុង​ទិដ្ឋភាព​នេះ​ទេ   ។"
+
+msgid "No password required"
+msgstr "គ្មាន​ពាក្យ​សម្ងាត់​ដែល​ត្រូវការ​ទេ"
+
+msgid "No records"
+msgstr "គ្មាន​កំណត់​ហេតុ"
+
+msgid "No records available."
+msgstr "គ្មាន​កំណត់​ហេតុ​ដែល​អាច​រក​បាន​ទេ។"
+
+msgid "No records to export."
+msgstr "គ្មាន​កំណត់​ហេតុ​ត្រូវ​នាំចេញ   ។"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "គ្មាន​ការ​ឆ្លើយតប​ពី​កុំព្យូទ័រ​ឡើយ ។ ពិនិត្យ​មើល​ខ្សែ​ទិន្នន័យ USB ហើយ​ព្យាយាម​ម្ដង​ទៀត"
+
+msgid "No saved computers"
+msgstr "គ្មាន​កុំព្យូទ័រ​ដែល​បាន​រក្សា​ទុក"
+
+msgid "No sideload files."
+msgstr "គ្មាន​ឯកសារ​ផ្ទុក​ខាង​ក្រៅ   ។"
+
+msgid "No signature"
+msgstr "គ្មាន​ហត្ថលេខា"
+
+msgid "No split without extra partitions."
+msgstr "គ្មាន​ការ​ពុះ​ដោយ​គ្មាន​ភាគ​ថាស​បន្ថែម   ។"
+
+msgid "No trusted keyring"
+msgstr "គ្មាន​សោ​ដែល​ជឿ​ទុកចិត្ត"
+
+msgid "No verified GPT."
+msgstr "គ្មាន GPT ដែល​បាន​ផ្ទៀងផ្ទាត់​ទេ   ។"
+
+msgid "No verified installation path."
+msgstr "គ្មាន​ផ្លូវ​ដំឡើង​ដែល​បាន​ផ្ទៀងផ្ទាត់​ទេ   ។"
+
+msgid "No verified reset image available."
+msgstr "គ្មាន​រូបភាព​កំណត់​ឡើង​វិញ​ដែល​បាន​ផ្ទៀងផ្ទាត់​ទេ   ។"
+
+msgid "No visible error entries"
+msgstr "គ្មាន​ធាតុ​កំហុស​ដែល​មើល​ឃើញ​ទេ"
+
 msgid "Normal"
 msgstr "ធម្មតា"
+
+msgid "Not charging"
+msgstr "គ្មាន​ការ​សាក​ថ្ម"
+
+msgid "Not mounted"
+msgstr "មិន​បាន​ម៉ោន"
+
+msgid "November"
+msgstr "វិច្ឆិកា"
+
+msgid "OK"
+msgstr "យល់ព្រម"
+
+msgid "October"
+msgstr "តុលា"
 
 msgid "Off"
 msgstr "បិទ"
 
+msgid "Offline"
+msgstr "ក្រៅ​បណ្ដាញ"
+
+msgid "Offline check"
+msgstr "ពិនិត្យ​ក្រៅ​បណ្ដាញ"
+
+msgid "On"
+msgstr "បាន​បើក"
+
+msgid "On-screen keyboard"
+msgstr "ក្ដារចុច​លើ​អេក្រង់"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "មាន​តែ​សេចក្ដី​សង្ខេប​ដែល​មិន​ស្គាល់​ប៉ុណ្ណោះ​ត្រូវ​បាន​សរសេរ​ទៅ USB   ។"
+
+msgid "Only empty folders can be deleted."
+msgstr "មាន​តែ​ថត​ទទេ​ប៉ុណ្ណោះ​ដែល​អាច​លុប​បាន   ។"
+
+msgid "Only local package information is shown."
+msgstr "មាន​តែ​ព័ត៌មាន​កញ្ចប់​មូលដ្ឋាន​ប៉ុណ្ណោះ​ដែល​ត្រូវ​បាន​បង្ហាញ ។"
+
+msgid "Only the code and brief explanation are included."
+msgstr "មាន​តែ​កូដ និង​ការ​ពន្យល់​ខ្លី​ប៉ុណ្ណោះ​ដែល​បាន​រួម​បញ្ចូល   ។"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "ទុក​ចិត្ត​តែ​កុំព្យូទ័រ​របស់​អ្នក​ប៉ុណ្ណោះ ។ សម័យ​នេះ​អាច​គ្រប់គ្រង Wi-Fi SSH ឯកសារ បម្រុង​ទុក និង​ធ្វើ​ឲ្យ​ទាន់សម័យ​​តាម ukerec ។ ផ្ទៃ​ការងារ​សែល​គឺ​ជា​បណ្ដោះ​អាសន្ន ។"
+
 msgid "Open"
 msgstr "បើក"
+
+msgid "Open MTP read-only"
+msgstr "បើក​តែ​អាន MTP"
+
+msgid "Open USB from Home first."
+msgstr "បើក USB ពី​ផ្ទះ​ដំបូង   ។"
+
+msgid "Open folder"
+msgstr "បើក​ថត"
+
+msgid "OpenPGP signature verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់​ហត្ថលេខា OpenPGP"
+
+msgid "Operation failed"
+msgstr "ប្រតិបត្តិការ​បាន​បរាជ័យ"
+
+msgid "Operation failed."
+msgstr "ប្រតិបត្តិការ​បាន​បរាជ័យ   ។"
+
+msgid "Operation failed. Try again."
+msgstr "ប្រតិបត្តិការ​បាន​បរាជ័យ ។ ព្យាយាម​ម្ដង​ទៀត"
+
+msgid "Operation stopped. "
+msgstr "បាន​បញ្ឈប់​ប្រតិបត្តិការ   ។ "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "ប្រតិបត្តិការ​មិន​អាច​ប្រើ​បាន. ពិនិត្យ​មើល​តម្រូវការ​មុន​ពេល​ចាប់ផ្ដើម."
+
+msgid "Optional partitions"
+msgstr "ភាគ​ថាស​ដែល​បាន​ជ្រើស"
+
+msgid "Original extent"
+msgstr "វិសាលភាព​ដើម"
+
+msgid "Original partition table."
+msgstr "តារាង​ភាគ​ថាស​ដើម   ។"
+
+msgid "Original userdata capacity"
+msgstr "សមត្ថភាព userdata ដើម"
 
 msgid "Other"
 msgstr "ផ្សេងទៀត"
 
+msgid "Other swap or unsupported kernel"
+msgstr "ស្វប​ផ្សេង​ទៀត ឬ​ខឺណែល​ដែល​មិន​គាំទ្រ"
+
+msgid "Out of memory"
+msgstr "អស់​សតិ"
+
+msgid "Over voltage"
+msgstr "លើស​វ៉ុល"
+
+msgid "Overheat"
+msgstr "កំដៅ​លើស​កម្រិត"
+
+msgid "Overview"
+msgstr "ទិដ្ឋភាព​ទូទៅ"
+
+msgid "Overwrite data"
+msgstr "សរសេរ​ជាន់​លើ​ទិន្នន័យ"
+
 msgid "Owner"
 msgstr "ម្ចាស់"
+
+msgid "Owner ID is preserved."
+msgstr "លេខ​សម្គាល់​ម្ចាស់​ត្រូវ​បាន​រក្សា​ទុក   ។"
 
 msgid "Ownership"
 msgstr "ភាពជា​ម្ចាស់"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG ដែល​បាន​រក្សា​ទុក​ទៅ​ថត​ផ្ទះ​របស់​អ្នក   ។"
+
+msgid "Package history"
+msgstr "ប្រវត្តិ​កញ្ចប់"
+
+msgid "Package installation"
+msgstr "ការ​ដំឡើង​កញ្ចប់"
+
+msgid "Partition backup verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់​ការ​បម្រុង​ទុក​ភាគ​ថាស"
+
+msgid "Partition details"
+msgstr "សេចក្ដី​លម្អិត​ភាគ​ថាស"
+
+msgid "Partition disk"
+msgstr "ថាស​ភាគ"
+
+msgid "Partition manager"
+msgstr "កម្មវិធី​គ្រប់គ្រង​ភាគ​ថាស"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "ផែនការ​ភាគ​ថាស · 1 MiB តម្រឹម"
+
+msgid "Partition sizes"
+msgstr "ទំហំ​ភាគ​ថាស"
+
+msgid "Partitioning"
+msgstr "ការ​ចែក​ជា​ភាគ"
+
+msgid "Partitions"
+msgstr "ភាគ​ថាស"
+
+msgid "Passed"
+msgstr "បាន​ឆ្លងកាត់"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "ឃ្លា​សម្ងាត់ · 8–128 បៃ"
+
 msgid "Password"
 msgstr "ពាក្យសម្ងាត់"
+
+msgid "Password and key · 5 min"
+msgstr "ពាក្យ​សម្ងាត់ និង​សោ · 5 min"
+
+msgid "Password required"
+msgstr "ត្រូវ​ការ​ពាក្យ​សម្ងាត់"
+
+msgid "Password · 5 min"
+msgstr "ពាក្យសម្ងាត់ · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "ពាក្យ​សម្ងាត់ ចាក់សោ​ទំនេរ និង​ចែក​រំលែក"
 
 msgid "Paste"
 msgstr "បិទភ្ជាប់"
@@ -233,29 +2186,239 @@ msgstr "បិទភ្ជាប់"
 msgid "Pause"
 msgstr "ផ្អាក"
 
+msgid "Paused"
+msgstr "បាន​ផ្អាក"
+
+msgid "Pending"
+msgstr "កំពុង​រង់ចាំ"
+
+msgid "Per action"
+msgstr "តាម​អំពើ"
+
 msgid "Performance"
 msgstr "ដំណើរការ"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "លុប​ធាតុ​នេះ​ជា​អចិន្ត្រៃយ៍​ឬ? មិន​អាច​មិន​ធ្វើ​វិញ​បាន​ទេ"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "ការអនុញ្ញាតផុតកំណត់បន្ទាប់ពី 20 វិនាទីដោយគ្មានការតភ្ជាប់. អ្នកអាចព្យាយាមម្តងទៀត។"
 
 msgid "Permissions"
 msgstr "សិទ្ធិ"
 
+msgid "Personal data and extra apps are shared."
+msgstr "ទិន្នន័យ​ផ្ទាល់ខ្លួន និង​កម្មវិធី​បន្ថែម​ត្រូវ​បាន​ចែក​រំលែក ។"
+
+msgid "Physical keyboard"
+msgstr "ក្ដារចុច​រូបរាង"
+
+msgid "Physical partitions"
+msgstr "ភាគ​ថាស​រាង​កាយ"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "ដាក់​ 24 Dec ស្ថេរភាព ឬ​បាន​គាំទ្រ Xiaomi កម្មវិធី​រឹង ZIP នៅ​ពេល USB ដ្រាយ root ឬ​រត់ adb sideload file.zip លើ​កុំព្យូទ័រ. ជំហាន​នេះ​ផ្ទុក​តែ​ឯកសារ​ក្នុង RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ដាក់ហត្ថលេខា .zip.asc ផ្គូផ្គងរបស់អ្នកបោះពុម្ពផ្សាយនៅក្បែរ ZIP ។"
+
+msgid "Plan new layout"
+msgstr "រៀបចំ​ប្លង់​ថ្មី"
+
+msgid "Planned · information only"
+msgstr "បាន​គ្រោង​ទុក · ព័ត៌មាន​តែ​ប៉ុណ្ណោះ"
+
+msgid "Please wait…"
+msgstr "សូម​រង់ចាំ…"
+
+msgid "Poor"
+msgstr "ខ្សោយ"
+
+msgid "Power button · Turn off display"
+msgstr "ប៊ូតុង​ភ្លើង · បិទ​ការ​បង្ហាញ"
+
+msgid "Power or layout changed"
+msgstr "បាន​ផ្លាស់ប្ដូរ​ថាមពល ឬ​ប្លង់"
+
+msgid "Power source"
+msgstr "ប្រភព​ថាមពល"
+
+msgid "Powered"
+msgstr "ថាមពល"
+
+msgid "Preflight changed"
+msgstr "ការ​ពិនិត្យ​មុន​បាន​ផ្លាស់ប្ដូរ"
+
+msgid "Prepares files only. No partition writes."
+msgstr "រៀបចំ​តែ​ឯកសារ​ប៉ុណ្ណោះ ។ គ្មាន​ការ​សរសេរ​ភាគ​ថាស​ទេ"
+
+msgid "Preparing encrypted backup"
+msgstr "រៀបចំ​បម្រុង​ទុក​ដែល​បាន​អ៊ិនគ្រីប"
+
+msgid "Preparing installation"
+msgstr "រៀបចំ​ការ​ដំឡើង"
+
+msgid "Preparing system files…"
+msgstr "រៀបចំ​ឯកសារ​ប្រព័ន្ធ…"
+
 msgid "Preview"
 msgstr "មើល​ជា​​​មុន"
+
+msgid "Preview unavailable."
+msgstr "មិន​អាច​មើល​ជាមុន​បាន​ឡើយ   ។"
 
 msgid "Previous"
 msgstr "មុន"
 
+msgid "Previous boot"
+msgstr "ចាប់ផ្ដើម​មុន"
+
+msgid "Privacy"
+msgstr "ភាព​ឯកជន"
+
+msgid "Processes"
+msgstr "ដំណើរការ"
+
+msgid "Processing"
+msgstr "កំពុង​ដំណើរការ"
+
 msgid "Processor"
 msgstr "កម្មវិធី​ដំណើរ​ការ"
+
+msgid "Profile permissions"
+msgstr "សិទ្ធិ​ទម្រង់"
 
 msgid "Properties"
 msgstr "លក្ខណៈ​សម្បត្តិ"
 
+msgid "Proposed layout"
+msgstr "ប្លង់​ដែល​បាន​ស្នើ"
+
+msgid "Protected"
+msgstr "បាន​ការពារ"
+
+msgid "Protected partition · Cannot edit"
+msgstr "ភាគ​ថាស​ដែល​បាន​ការពារ · មិន​អាច​កែសម្រួល​បានទេ"
+
+msgid "Protective MBR signature differs"
+msgstr "ហត្ថលេខា​ការពារ MBR ខុសគ្នា"
+
+msgid "Queue"
+msgstr "ជួរ"
+
+msgid "RAM copy required"
+msgstr "ត្រូវ​ការ​ច្បាប់​ចម្លង​ក្នុង​សតិ"
+
+msgid "RAM only"
+msgstr "RAM តែ​ប៉ុណ្ណោះ"
+
+msgid "RPM database"
+msgstr "មូលដ្ឋាន​ទិន្នន័យ RPM"
+
+msgid "RPM integrity"
+msgstr "ភាព​ត្រឹមត្រូវ RPM"
+
+msgid "Raw disk access"
+msgstr "ការ​ចូល​ដំណើរការ​ថាស​ដើម"
+
+msgid "Raw partition"
+msgstr "ភាគ​ថាស​ដើម"
+
+msgid "Read"
+msgstr "ក្រហម"
+
+msgid "Read USB drive"
+msgstr "អាន​ដ្រាយ USB"
+
+msgid "Read only"
+msgstr "បាន​តែ​អាន"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "បាន​តែ​អាន · ឯកសារ​ដែល​មាន​ស្រាប់​មិន​ត្រូវ​បាន​ផ្លាស់ប្ដូរ​ទេ."
+
+msgid "Read only · GPT"
+msgstr "បាន​តែ​អាន · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "អាន​ភាគ​ថាស​ទាំងមូល និង​រក្សា​ទុក​រូបភាព​ដែល​បាន​អ៊ិនគ្រីប​នៅ​លើ USB. រន្ធ​ចាប់ផ្ដើម​ទាំង​ពីរ​មិន​ផ្លាស់ប្ដូរ​ទេ."
+
+msgid "Read-only MTP"
+msgstr "បាន​តែ​អាន MTP"
+
+msgid "Read-only inspection"
+msgstr "ការ​ពិនិត្យ​តែ​អាន​ប៉ុណ្ណោះ"
+
+msgid "Read-only location or access denied."
+msgstr "បាន​បដិសេធ​ទីតាំង​តែ​អាន ឬ​ការ​ចូល​ដំណើរការ   ។"
+
+msgid "Read-only snapshot"
+msgstr "រូបថត​តែ​អាន​ប៉ុណ្ណោះ"
+
+msgid "Read-only snapshot created"
+msgstr "បាន​បង្កើត​រូបថត​តែ​អាន​ប៉ុណ្ណោះ"
+
+msgid "Readback mismatch"
+msgstr "ការ​ផ្ទៀងផ្ទាត់​បន្ទាប់​ពី​សរសេរ​បាន​បរាជ័យ"
+
+msgid "Reading USB…"
+msgstr "ការ​អាន USB…"
+
+msgid "Reboot system"
+msgstr "ចាប់ផ្ដើម​ប្រព័ន្ធ​ឡើងវិញ"
+
+msgid "Receive ZIP"
+msgstr "ទទួល​យក ZIP"
+
+msgid "Reclaimable"
+msgstr "សតិ​ដែល​អាច​ទាញ​យក​បាន"
+
+msgid "Recovery"
+msgstr "ការ​ស្ដារ​ឡើងវិញ"
+
+msgid "Recovery key saved."
+msgstr "បាន​រក្សា​ទុក​កូនសោ​ស្ដារ​ឡើងវិញ   ។"
+
+msgid "Recovery login only"
+msgstr "ការ​ចូល​ការ​ស្ដារ​តែ​ប៉ុណ្ណោះ"
+
+msgid "Recovery slots"
+msgstr "រន្ធ​ស្ដារ​ឡើង​វិញ"
+
+msgid "Recovery wizard"
+msgstr "អ្នក​ជំនួយការ​ស្ដារ​ឡើង​វិញ"
+
+msgid "Redact logs"
+msgstr "កែសម្រួល​កំណត់ហេតុ"
+
 msgid "Refresh"
 msgstr "ធ្វើ​ឲ្យ​ស្រស់"
 
+msgid "Refresh current sizes."
+msgstr "ធ្វើ​ឲ្យ​ទំហំ​បច្ចុប្បន្ន​ស្រស់   ។"
+
+msgid "Regular archive required"
+msgstr "ត្រូវការ​ប័ណ្ណសារ​ធម្មតា"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "ដំឡើង Fedora ឡើង​វិញ ហើយ​រក្សា​គណនី និង /home?"
+
+msgid "Reject"
+msgstr "បដិសេធ"
+
+msgid "Rejected · "
+msgstr "បាន​បដិសេធ · "
+
+msgid "Release"
+msgstr "កំណែ​ចេញ​ផ្សាយ"
+
+msgid "Release to unlock"
+msgstr "លែង​ដើម្បី​ដោះសោ"
+
 msgid "Remove"
 msgstr "យក​ចេញ​"
+
+msgid "Removes extra Linux partitions."
+msgstr "យក​បន្ថែម​ចេញ Linux ភាគ​ថាស."
 
 msgid "Rename"
 msgstr "ប្តូរឈ្មោះ"
@@ -263,38 +2426,437 @@ msgstr "ប្តូរឈ្មោះ"
 msgid "Repair"
 msgstr "ជួសជុល"
 
+msgid "Repair core packages"
+msgstr "ជួសជុល​កញ្ចប់​គោល"
+
+msgid "Repair system"
+msgstr "ប្រព័ន្ធ​ជួសជុល"
+
+msgid "Repair with DNF"
+msgstr "ជួសជុល​ជាមួយ DNF"
+
+msgid "Repair…"
+msgstr "ជួសជុល…"
+
+msgid "Report"
+msgstr "របាយការណ៍"
+
+msgid "Requires a known host and key."
+msgstr "ត្រូវការ​ម៉ាស៊ីន និង​កូនសោ​ដែល​ស្គាល់   ។"
+
+msgid "Requires signed installation media."
+msgstr "ត្រូវការ​មេឌៀ​ដំឡើង​ដែល​បាន​ចុះហត្ថលេខា ។"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "ត្រូវការ​បម្រុង​ទុក GPT ដើម​ពី​ឧបករណ៍​នេះ   ។"
+
+msgid "Rescue image size"
+msgstr "ទំហំ​រូបភាព​សង្គ្រោះ"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "ទុក​យ៉ាង​ហោច​ណាស់ 40 GiB សម្រាប់ Fedora."
+
 msgid "Reset"
 msgstr "កំណត់​ឡើង​វិញ"
+
+msgid "Reset Fedora"
+msgstr "កំណត់ Fedora ឡើង​វិញ"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "កំណត់​ IP និង DNS ឡើង​វិញ​ដោយ​ស្វ័យ​ប្រវត្តិ?"
+
+msgid "Reset Linux"
+msgstr "កំណត់​ឡើង​វិញ Linux"
+
+msgid "Reset complete"
+msgstr "ការ​កំណត់​ឡើង​វិញ​បាន​បញ្ចប់"
 
 msgid "Restart"
 msgstr "ចាប់ផ្ដើម​ឡើង​វិញ"
 
+msgid "Restart confirmation"
+msgstr "ចាប់ផ្ដើម​ការ​អះអាង​ឡើងវិញ"
+
+msgid "Restart now?"
+msgstr "ចាប់ផ្ដើម​ឡើង​វិញ​ឥឡូវ?"
+
 msgid "Restore"
 msgstr "ស្ដារ"
+
+msgid "Restore a file from this archive"
+msgstr "ស្ដារ​ឯកសារ​ពី​ប័ណ្ណសារ​នេះ"
+
+msgid "Restore local kernel"
+msgstr "ស្ដារ​ខឺណែល​មូលដ្ឋាន​ឡើងវិញ"
+
+msgid "Restore one file"
+msgstr "ស្ដារ​ឯកសារ​មួយ"
+
+msgid "Restore stock"
+msgstr "ស្ដារ​ស្តុក"
+
+msgid "Restore stock layout"
+msgstr "ស្ដារ​ប្លង់​ស្តុក​ឡើងវិញ"
+
+msgid "Restore the original swappiness."
+msgstr "ស្ដារ swappiness ដើម​ឡើង​វិញ   ។"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "ស្ដារ vmlinuz ពី​ការ​ផ្គូផ្គង​ដែល​បាន​ផ្ទៀងផ្ទាត់​ដោយ RPM linux.img ។ រក្សា​ដើម ។ រន្ធ​ចាប់ផ្ដើម​មិន​ផ្លាស់ប្ដូរ​ទេ ។"
+
+msgid "Restore your primary group"
+msgstr "ស្ដារ​ក្រុម​ចម្បង​របស់​អ្នក​ឡើងវិញ"
+
+msgid "Restores the Android data partition."
+msgstr "ស្ដារ​ភាគ​ថាស​ទិន្នន័យ Android ឡើងវិញ   ។ Name"
 
 msgid "Resume"
 msgstr "ធ្វើ​បន្ត"
 
+msgid "Resume chain"
+msgstr "បន្ត​ខ្សែកោង"
+
 msgid "Retry"
 msgstr "ព្យាយាម​ម្ដង​ទៀត"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "ត្រឡប់​ទៅ​ផ្ទះ ភ្ជាប់​ដ្រាយ ext4 ឬ exFAT និង​បើក​តាមរយៈ​ការ​បម្រុង​ទុក ។"
+
+msgid "Review"
+msgstr "ពិនិត្យ​ឡើងវិញ"
+
+msgid "Review and extract to a folder"
+msgstr "ពិនិត្យ​មើល និង​ស្រង់​ចេញ​ទៅ​ថត"
+
+msgid "Review errors and export a report"
+msgstr "ពិនិត្យ​កំហុស និង​នាំចេញ​របាយការណ៍"
+
+msgid "Review required"
+msgstr "ត្រូវ​ការ​ពិនិត្យ​ឡើងវិញ"
+
+msgid "Review…"
+msgstr "ពិនិត្យ​ឡើងវិញ…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "ហានិភ័យនៃការបាត់បង់ទិន្នន័យ។ ពិនិត្យមើលគោលដៅ” ។"
+
+msgid "Role and state"
+msgstr "តួនាទី និង​ស្ថានភាព"
+
+msgid "Role, speed and power"
+msgstr "តួនាទី ល្បឿន និង​ថាមពល"
+
+msgid "Root digest mismatch"
+msgstr "ប្រព័ន្ធ​ឯកសារ root checksum មិន​ផ្គូផ្គង"
+
+msgid "Root only"
+msgstr "តែ Root ប៉ុណ្ណោះ"
+
+msgid "Root unverified"
+msgstr "មិន​បាន​ផ្ទៀងផ្ទាត់ Root"
+
+msgid "Rotation"
+msgstr "ការ​បង្វិល"
+
+msgid "Running kernel"
+msgstr "រត់​ខឺណែល"
+
+msgid "Rust shell"
+msgstr "សែល Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "សែល Rust ឬ Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "ស្លាក SELinux"
+
+msgid "SHA finish"
+msgstr "មិនអាច​បញ្ចប់ SHA បានទេ"
+
+msgid "SHA init"
+msgstr "មិន​អាច​ចាប់ផ្ដើម SHA"
+
+msgid "SHA update"
+msgstr "មិន​អាច​ធ្វើ​ឲ្យ SHA ទាន់សម័យ​បាន​ឡើយ"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 ត្រូវ​បាន​ធីក. គ្មាន​ការ​ដំឡើង."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "ផ្គូផ្គង SHA-256 · មិន​បាន​ចុះហត្ថលេខា"
+
+msgid "SHA-256 mismatch"
+msgstr "មិន​ផ្គូផ្គង SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់ SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "បាន​ផ្ទៀងផ្ទាត់ SHA-256 · ពិនិត្យ​ហត្ថលេខា"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "បាន​ផ្ទៀងផ្ទាត់ SHA-256 ។ គ្មាន​ការ​សរសេរ​ភាគ​ថាស​ទេ"
+
+msgid "SSH destination"
+msgstr "ទិសដៅ SSH"
+
+msgid "SSH key only"
+msgstr "តែ​កូនសោ SSH ប៉ុណ្ណោះ"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH លើ Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH ជាមួយ​ពាក្យ​សម្ងាត់"
+
+msgid "Safety checks"
+msgstr "ការ​ពិនិត្យ​សុវត្ថិភាព"
+
+msgid "Safety timer expire"
+msgstr "អស់​ពេល​កំណត់​សុវត្ថិភាព"
+
+msgid "Sample text"
+msgstr "អត្ថបទ​គំរូ"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "មាន​តែ​អត្ថបទ​គំរូ​ប៉ុណ្ណោះ ។ កុំ​បញ្ចូល​ពាក្យ​សម្ងាត់"
+
+msgid "Saturday"
+msgstr "ថ្ងៃ​សៅរ៍"
 
 msgid "Save"
 msgstr "រក្សាទុក"
 
+msgid "Save GPT"
+msgstr "រក្សាទុក GPT"
+
+msgid "Save GPT to RAM"
+msgstr "រក្សាទុក GPT ទៅ RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "រក្សាទុក GPT ទៅ USB និង​ពិនិត្យ​មើល"
+
+msgid "Save network   ·   Off"
+msgstr "រក្សាទុក​បណ្ដាញ · បិទ"
+
+msgid "Save network   ·   On"
+msgstr "រក្សា​ទុក​បណ្ដាញ ·  បិទ"
+
+msgid "Save permissions"
+msgstr "រក្សាទុក​សិទ្ធិ"
+
+msgid "Save · Off"
+msgstr "រក្សា​ទុក · បិទ"
+
+msgid "Save · On"
+msgstr "រក្សា​ទុក · បើក"
+
+msgid "Saved networks"
+msgstr "បណ្ដាញ​ដែល​បាន​រក្សា​ទុក"
+
+msgid "Saved password"
+msgstr "ពាក្យ​សម្ងាត់​ដែល​បាន​រក្សាទុក"
+
+msgid "Saved · Reconnect to apply"
+msgstr "បាន​រក្សាទុក · តភ្ជាប់​ឡើង​វិញ​ដើម្បី​អនុវត្ត"
+
+msgid "Saves a GPT backup on USB."
+msgstr "រក្សា​ទុក​បម្រុង​ទុក GPT នៅ​លើ USB   ។"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "មាត្រដ្ឋាន ពន្លឺ ស្បែក និង​បង្វិល"
+
+msgid "Scan"
+msgstr "វិភាគ​រក"
+
+msgid "Scanning"
+msgstr "កំពុង​វិភាគ​រក"
+
+msgid "Scanning…"
+msgstr "កំពុង​វិភាគ​រក…"
+
+msgid "Screen off"
+msgstr "បិទ​អេក្រង់"
+
+msgid "Screenshot"
+msgstr "រូបថត​អេក្រង់"
+
 msgid "Search"
 msgstr "ស្វែង​រក"
+
+msgid "Search folder"
+msgstr "ថត​ស្វែងរក"
+
+msgid "Second only"
+msgstr "តែ​វិនាទី​ប៉ុណ្ណោះ"
+
+msgid "Security and privacy"
+msgstr "សុវត្ថិភាព និង​ឯកជន"
 
 msgid "Select"
 msgstr "ជ្រើស"
 
+msgid "Select USB data partition"
+msgstr "ជ្រើស​ភាគ​ថាស​ទិន្នន័យ USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "ជ្រើស​ប្លង់ ឬ​ស្តុក​ស្ដារ​ជា​មុន   ។"
+
 msgid "Select all"
 msgstr "ជ្រើស​ទាំងអស់"
+
+msgid "Select files"
+msgstr "ជ្រើស​ឯកសារ"
+
+msgid "Select files and verify the copy"
+msgstr "ជ្រើស​ឯកសារ និង​ផ្ទៀងផ្ទាត់​ចម្លង"
+
+msgid "Select second archive"
+msgstr "ជ្រើស​ប័ណ្ណសារ​ទីពីរ"
+
+msgid "Select the other slot to verify it."
+msgstr "ជ្រើស​រន្ធ​ផ្សេង​ទៀត​ដើម្បី​ផ្ទៀងផ្ទាត់​វា   ។"
+
+msgid "Select to preview"
+msgstr "ជ្រើស​ដើម្បី​មើល​ជា​មុន"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "ឯកសារ​ដែល​បាន​ជ្រើស​នឹង​ត្រូវ​បានចម្លង​ទៅ USB និង​បាន​ផ្ទៀងផ្ទាត់."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "ផ្ញើ​រូបភាព​ដែល​បាន​ចុះហត្ថលេខា ឬ​បញ្ចូល​ដ្រាយ USB   ។"
+
+msgid "Send the signature in ADB mode."
+msgstr "ផ្ញើ​ហត្ថលេខា​ក្នុង​របៀប ADB   ។"
+
+msgid "September"
+msgstr "កញ្ញា"
+
+msgid "Serial shell"
+msgstr "សែល​ស៊េរី"
+
+msgid "Serial shell active"
+msgstr "សែល​ស៊េរី​សកម្ម"
+
+msgid "Server active"
+msgstr "ម៉ាស៊ីន​បម្រើ​សកម្ម"
+
+msgid "Services"
+msgstr "សេវា"
+
+msgid "Session"
+msgstr "សម័យ"
+
+msgid "Session closed. Sign in again."
+msgstr "សម័យ​បាន​បិទ ។ ចូល​ម្ដង​ទៀត"
+
+msgid "Session key installed."
+msgstr "បាន​ដំឡើង​កូនសោ​សម័យ   ។"
+
+msgid "Session only"
+msgstr "តែ​សម័យ​ប៉ុណ្ណោះ"
+
+msgid "Set SSH password"
+msgstr "កំណត់​ពាក្យ​សម្ងាត់ SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "កំណត់​ពាក្យ​សម្ងាត់​សម្រាប់​ការ​ស្ដារ​ឡើងវិញ ។ ឯកសារ និង​កូនសោ​នឹង​បាត់​ទៅ​វិញ នៅពេល​ដែល​បណ្ដាញ​បញ្ឈប់"
+
+msgid "Set an SSH password"
+msgstr "កំណត់​ពាក្យ​សម្ងាត់ SSH"
+
+msgid "Set password and start SSH"
+msgstr "កំណត់​ពាក្យ​សម្ងាត់ និង​ចាប់ផ្ដើម SSH"
+
+msgid "Set size"
+msgstr "កំណត់​ទំហំ"
+
+msgid "Set start"
+msgstr "កំណត់​ចាប់ផ្ដើម"
 
 msgid "Settings"
 msgstr "ការ​កំណត់"
 
+msgid "Settings · Could not save"
+msgstr "ការ​កំណត់​រចនា​សម្ព័ន្ធ · មិន​អាច​រក្សា​ទុក"
+
+msgid "Setup"
+msgstr "ការ​កំណត់​រចនាសម្ព័ន្ធ"
+
+msgid "Setup preparation"
+msgstr "ការ​រៀបចំ​ការ​ដំឡើង"
+
+msgid "Share Linux volume"
+msgstr "ចែក​រំលែក Linux កម្រិត​សំឡេង"
+
+msgid "Sharing /home over MTP"
+msgstr "ការ​ចែក​រំលែក /home លើ MTP"
+
+msgid "Shell"
+msgstr "សែល"
+
+msgid "Shell and files"
+msgstr "សែល និង​ឯកសារ"
+
+msgid "Short image"
+msgstr "រូបភាព​ខ្លី​ពេក"
+
+msgid "Show"
+msgstr "បង្ហាញ"
+
+msgid "Show partitions"
+msgstr "បង្ហាញ​ភាគ​ថាស"
+
+msgid "Shrinking disabled"
+msgstr "ការ​បង្រួម​មិន​បាន​អនុញ្ញាត"
+
+msgid "Sign in as an administrator"
+msgstr "ចូល​ជា​អ្នក​គ្រប់គ្រង"
+
+msgid "Sign in to the terminal"
+msgstr "ចូល​ទៅ​ស្ថានីយ"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "ចូល​ជាមួយ​របស់​អ្នក Fedora ពាក្យ​សម្ងាត់ ឬ​ផ្ញើ Ed25519 កូនសោ​សាធារណៈ​ជាមួយ ssh-key លើ​ស៊េរី."
+
+msgid "Signature check"
+msgstr "ពិនិត្យ​ហត្ថលេខា"
+
+msgid "Signature present"
+msgstr "បង្ហាញ​ហត្ថលេខា"
+
+msgid "Signed receipts"
+msgstr "បាន​ចុះហត្ថលេខា​លើ​ការ​ទទួល​យក"
+
+msgid "Since install "
+msgstr "ចាប់​តាំង​ពី​ដំឡើង "
+
 msgid "Size"
 msgstr "ទំហំ"
+
+msgid "Size "
+msgstr "ទំហំ "
+
+msgid "Size ↓"
+msgstr "ទំហំ ↓"
+
+msgid "Slot"
+msgstr "រន្ធ​ចាប់ផ្ដើម"
+
+msgid "Slot "
+msgstr "រន្ធ​ចាប់ផ្ដើម "
+
+msgid "Slot change currently locked."
+msgstr "ការ​ផ្លាស់ប្ដូរ​រន្ធ​បច្ចុប្បន្ន​បាន​ចាក់សោ   ។"
+
+msgid "Slot unavailable"
+msgstr "មិន​មាន​រន្ធ"
+
+msgid "Snapshot"
+msgstr "រូបថត​អេក្រង់"
+
+msgid "Snapshots"
+msgstr "រូបថត​អេក្រង់"
 
 msgid "Sorting"
 msgstr "ការ​តម្រៀប ៖"
@@ -302,29 +2864,431 @@ msgstr "ការ​តម្រៀប ៖"
 msgid "Source"
 msgstr "ប្រភព"
 
+msgid "Source or mounted USB drive missing."
+msgstr "បាត់​ដ្រាយ USB ប្រភព ឬ​ម៉ោន   ។"
+
+msgid "Space"
+msgstr "ចន្លោះ"
+
+msgid "Space allocation"
+msgstr "ការ​បែងចែក​ចន្លោះ"
+
+msgid "Space released   ·   "
+msgstr "ទំហំ​ដែល​បាន​ដោះ​លែង   ·   "
+
+msgid "Space · "
+msgstr "ចន្លោះ · "
+
+msgid "Speed / maximum"
+msgstr "ល្បឿន / អតិបរមា"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "កំណែ​ស្ថេរ · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "បាន​ដាក់​ដំណាក់កាល"
+
+msgid "Standalone Recovery"
+msgstr "ការ​ស្ដារ​ឯករាជ្យ"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "ការ​ស្ដារ​ឯករាជ្យ · PID 1"
+
+msgid "Start"
+msgstr "ចាប់ផ្ដើម"
+
+msgid "Start "
+msgstr "ចាប់ផ្ដើម "
+
+msgid "Start ZRAM"
+msgstr "ចាប់ផ្ដើម ZRAM"
+
+msgid "Start backup"
+msgstr "ចាប់ផ្ដើម​បម្រុង​ទុក"
+
+msgid "Start repair"
+msgstr "ចាប់ផ្ដើម​ជួសជុល"
+
+msgid "Starting"
+msgstr "កំពុង​ចាប់ផ្ដើម"
+
+msgid "Starting ADB…"
+msgstr "កំពុង​ចាប់ផ្ដើម ADB…"
+
+msgid "Starting network services…"
+msgstr "ចាប់ផ្ដើម​សេវា​បណ្ដាញ…"
+
 msgid "Status"
 msgstr "ស្ថាន​ភាព"
+
+msgid "Stock images required"
+msgstr "ត្រូវ​ការ​រូបភាព​ស្តុក"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ស្តុក userdata ទំហំ   ៖. លៃតម្រូវ​ការ​ពុះ."
 
 msgid "Stop"
 msgstr "បញ្ឈប់"
 
+msgid "Stop SSH"
+msgstr "បញ្ឈប់ SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "បញ្ឈប់ ZRAM ទទេ"
+
+msgid "Stop network"
+msgstr "បញ្ឈប់​បណ្ដាញ"
+
+msgid "Stop networking and serial first."
+msgstr "បញ្ឈប់​បណ្ដាញ និង​ស៊េរី​ជា​មុន   ។"
+
+msgid "Stop networking before starting ADB."
+msgstr "បញ្ឈប់​បណ្ដាញ​មុន​ពេល​ចាប់ផ្ដើម ADB   ។"
+
+msgid "Stop networking first."
+msgstr "បញ្ឈប់​បណ្ដាញ​ជា​មុន   ។"
+
+msgid "Stop serial first."
+msgstr "បញ្ឈប់​ស៊េរី​ដំបូង   ។"
+
+msgid "Stop sharing"
+msgstr "បញ្ឈប់​ការ​ចែក​រំលែក"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "បញ្ឈប់​ការ​ចែក​រំលែក​បន្ទាប់​ពី​ផ្ទេរ. ពិនិត្យ​មើល​ក្នុង Fedora / Xiaomi ZIP. ការ​ផ្ទេរ​សរសេរ​តែ​ទៅ RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "បញ្ឈប់​សម័យ​បណ្ដាញ​នៅ​លើ​ទំព័រ Wi-Fi ដំបូង   ។"
+
+msgid "Stopping"
+msgstr "បញ្ឈប់"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "បញ្ឈប់​នៅ​ពេល​មាន​កំហុស   ។ ច្បាប់​ចម្លង​ដែល​បាន​បញ្ចប់​ត្រូវ​បានរក្សា​ទុក​ ។"
+
+msgid "Storage"
+msgstr "ទំហំ​ផ្ទុក"
+
+msgid "Storage check"
+msgstr "ពិនិត្យ​ការ​ផ្ទុក"
+
+msgid "Storage or system change"
+msgstr "ការ​ផ្ទុក ឬ​ផ្លាស់ប្ដូរ​ប្រព័ន្ធ"
+
+msgid "Storage usage"
+msgstr "ការ​ប្រើ​ការ​ផ្ទុក"
+
+msgid "Storage —"
+msgstr "ការ​ផ្ទុក —"
+
+msgid "Stylus"
+msgstr "ស្ទីល"
+
+msgid "Summary"
+msgstr "សង្ខេប"
+
+msgid "Summary exported"
+msgstr "បាន​នាំចេញ​សេចក្ដី​សង្ខេប"
+
+msgid "Sunday"
+msgstr "ថ្ងៃ​អាទិត្យ"
+
+msgid "Super digest mismatch"
+msgstr "checksum មិន​ត្រឹមត្រូវ​សម្រាប់ super"
+
+msgid "Supported"
+msgstr "បាន​គាំទ្រ"
+
+msgid "Suspended"
+msgstr "បានផ្អាក"
+
+msgid "Swap"
+msgstr "សតិ​ស្វប"
+
+msgid "Swap in use · clears on reboot"
+msgstr "ស្វប​កំពុង​ប្រើ · ជម្រះ​ពេល​ចាប់ផ្ដើម​ឡើង​វិញ"
+
+msgid "Swap · At least 1 GiB"
+msgstr "សតិ​ស្វប · អប្បបរមា 1 GiB"
+
+msgid "Swappiness"
+msgstr "និន្នាការ​ស្វប"
+
+msgid "Swipe up to unlock"
+msgstr "ផ្លាស់ទី​ឡើង​លើ​ដើម្បី​ដោះសោ"
+
+msgid "Sync failed"
+msgstr "ការ​ធ្វើ​សមកាលកម្ម​បាន​បរាជ័យ"
+
 msgid "System and disk"
 msgstr "ប្រព័ន្ធ និងថាស"
+
+msgid "System archives"
+msgstr "ប័ណ្ណសារ​ប្រព័ន្ធ"
+
+msgid "System files can be changed or deleted."
+msgstr "ឯកសារ​ប្រព័ន្ធ​អាច​ត្រូវ​បាន​ផ្លាស់ប្ដូរ ឬ​លុប   ។"
 
 msgid "System health"
 msgstr "ស្ថានភាពប្រព័ន្ធ"
 
+msgid "System repair"
+msgstr "ការ​ជួសជុល​ប្រព័ន្ធ"
+
+msgid "System slot"
+msgstr "រន្ធ​ប្រព័ន្ធ"
+
+msgid "System slots"
+msgstr "រន្ធ​ចាប់ផ្ដើម​ប្រព័ន្ធ"
+
+msgid "System summary"
+msgstr "សេចក្ដី​សង្ខេប​ប្រព័ន្ធ"
+
+msgid "System terminal"
+msgstr "ស្ថានីយ​ប្រព័ន្ធ"
+
+msgid "Tap for SFTP and resume"
+msgstr "ចុច​សម្រាប់ SFTP និង​បន្ត"
+
+msgid "Tap to change a filter"
+msgstr "ចុច​ដើម្បី​ផ្លាស់ប្ដូរ​តម្រង"
+
+msgid "Target"
+msgstr "គោលដៅ"
+
+msgid "Target folder already exists."
+msgstr "មាន​ថត​ទិសដៅ​រួច​ហើយ   ។"
+
+msgid "Task"
+msgstr "ភារកិច្ច"
+
+msgid "Task session"
+msgstr "សម័យ​ការងារ"
+
 msgid "Temperature"
 msgstr "សីតុណ្ហភាព"
+
+msgid "Temporary RAM session"
+msgstr "សម័យ RAM បណ្ដោះ​អាសន្ន"
+
+msgid "Temporary files · RAM"
+msgstr "ឯកសារ​បណ្ដោះ​អាសន្ន · RAM"
 
 msgid "Terminal"
 msgstr "ស្ថានីយ"
 
+msgid "Terminal limit"
+msgstr "កម្រិត​ស្ថានីយ"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "រូបភាព​ចាប់ផ្ដើម និង​ផ្លូវ​ត្រឡប់​មិន​អាច​ត្រូវ​បាន​ផ្ទៀងផ្ទាត់​ទេ. រក្សា​រន្ធ​សកម្ម."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "ទិសដៅ​ខុស​ពី​ប្រភព. រក្សា​ទុក​ដើម និង​ព្យាយាម​ដ្រាយ​ផ្សេង."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT ដើម​មិន​អាច​ស្ដារ​ឯកសារ​ឡើងវិញ​បាន​ឡើយ ។"
+
+msgid "Thermals"
+msgstr "កំដៅ"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "តួនាទី​ទាំងនេះ​មិន​អាច​បន្ថែម​ទៅ Android + Fedora បាន​ឡើយ ។"
+
+msgid "This backup excludes home files."
+msgstr "បម្រុង​ទុក​នេះ​មិន​រួម​បញ្ចូល​ឯកសារ​ផ្ទះ   ។"
+
+msgid "This control requires an active desktop session."
+msgstr "វត្ថុ​បញ្ជា​នេះ​ត្រូវការ​សម័យ​ផ្ទៃតុ​សកម្ម   ។"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ប្រតិបត្តិការ​នេះ​ទាមទារ​ឲ្យ​ដំឡើង​អ្នក​គ្រប់គ្រង Fedora ។"
+
+msgid "Thursday"
+msgstr "ថ្ងៃ​ព្រហស្បតិ៍"
+
+msgid "Timeout"
+msgstr "អស់​ពេល"
+
+msgid "Total"
+msgstr "សរុប"
+
+msgid "Total DNF cache "
+msgstr "ឃ្លាំង​សម្ងាត់ DNF សរុប "
+
+msgid "Touch to apply"
+msgstr "ចុច​ដើម្បី​អនុវត្ត"
+
+msgid "Trailing image bytes"
+msgstr "បៃ​បន្ថែម​ក្រោយ​រូបភាព"
+
+msgid "Transfer cancelled."
+msgstr "បាន​បោះបង់​ការ​ផ្ទេរ   ។"
+
+msgid "Transfer complete"
+msgstr "ការ​ផ្ទេរ​បាន​បញ្ចប់"
+
+msgid "Transfer error"
+msgstr "កំហុស​ក្នុង​ការ​ផ្ទេរ"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "ផ្ទេរ​តែ​ប៉ុណ្ណោះ · ការ​ដំឡើង​ត្រូវការ​ហត្ថលេខា"
+
+msgid "Transfer state unavailable."
+msgstr "គ្មាន​ស្ថានភាព​ផ្ទេរ​ទេ   ។"
+
+msgid "Truncated ZIP member"
+msgstr "ឯកសារ​មិន​ពេញលេញ​ក្នុង ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "កុំព្យូទ័រ​ដែល​ជឿទុកចិត្ត · SHA-256"
+
+msgid "Trusted computers"
+msgstr "កុំព្យូទ័រ​ដែល​ទុកចិត្ត"
+
+msgid "Tuesday"
+msgstr "ថ្ងៃ​អង្គារ"
+
+msgid "Turbo charge"
+msgstr "ការ​ផ្ទុក Turbo"
+
+msgid "Turbo charging"
+msgstr "ការ​បញ្ចូល​ថាមពល Turbo"
+
+msgid "Two Fedora copies"
+msgstr "ច្បាប់​ចម្លង Fedora ពីរ"
+
+msgid "Type WRITE to confirm"
+msgstr "វាយ WRITE ដើម្បី​អះអាង"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "បញ្ចូល ដើម្បី​អះអាង · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS និង​ភាព​ជា​ម្ចាស់"
+
+msgid "UFS driver"
+msgstr "កំហុស​កម្មវិធី​បញ្ជា UFS"
+
+msgid "UFS free"
+msgstr "UFS ឥតគិតថ្លៃ"
+
+msgid "UFS partitions"
+msgstr "ភាគ​ថាស UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · ប្លុក​ទំនេរ"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·  ការ​ជ្រើស​រើស​នីមួយៗ​មាន​ខ្សែ​បម្រុង​ទុក​ផ្ទាល់​ខ្លួន​របស់​វា"
+
+msgid "USB + network"
+msgstr "USB + បណ្ដាញ"
+
+msgid "USB Connection"
+msgstr "ការ​តភ្ជាប់ USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB ដ្រាយថាស   /   បម្រុង​ទុក​ពេញលេញ Linux ភាគ​ថាស"
+
+msgid "USB and downloaded archives"
+msgstr "USB និង​ប័ណ្ណសារ​ដែល​បាន​ទាញយក"
+
 msgid "USB and snapshots"
 msgstr "USB និង​រូបថត​ស្ថានភាព"
 
+msgid "USB backup"
+msgstr "បម្រុងទុក USB"
+
+msgid "USB backups"
+msgstr "ការ​បម្រុង​ទុក USB"
+
+msgid "USB chain verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់​ខ្សែ USB"
+
+msgid "USB change · Data loss risk"
+msgstr "ការផ្លាស់ប្តូរ USB · ហានិភ័យបាត់បង់ទិន្នន័យ"
+
+msgid "USB configured"
+msgstr "បាន​កំណត់​រចនាសម្ព័ន្ធ USB"
+
+msgid "USB connection"
+msgstr "ការ​តភ្ជាប់ USB"
+
+msgid "USB devices"
+msgstr "ឧបករណ៍ USB"
+
+msgid "USB drive"
+msgstr "ដ្រាយ USB"
+
+msgid "USB error"
+msgstr "កំហុស USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "ថត USB /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ទំនេរ"
+
+msgid "USB image detected"
+msgstr "បាន​រកឃើញ​រូបភាព USB"
+
+msgid "USB input is detected automatically."
+msgstr "ការ​បញ្ចូល USB ត្រូវ​បាន​រក​ឃើញ​ដោយ​ស្វ័យ​ប្រវត្តិ   ។"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ឬ ADB · ZIP ដើម"
+
+msgid "USB partition written and verified"
+msgstr "បាន​សរសេរ និង​ផ្ទៀងផ្ទាត់​ភាគ​ថាស USB"
+
+msgid "USB policy blocks MTP before login."
+msgstr "គោលការណ៍ USB ទប់ស្កាត់ MTP មុន​ពេល​ចូល   ។"
+
+msgid "USB policy blocks data before login."
+msgstr "គោលការណ៍ USB ទប់ស្កាត់​ទិន្នន័យ​មុន​ពេល​ចូល   ។"
+
+msgid "USB recovery media"
+msgstr "ឧបករណ៍​ផ្ទុក​ការ​ស្ដារ USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "ថត root របស់ USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "ការ​រៀបចំ USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "ការ​ចែក​រំលែក USB រង់ចាំ​ការ​ផ្ទៀងផ្ទាត់​ឧបករណ៍   ។"
+
+msgid "USB tools"
+msgstr "ឧបករណ៍ USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "មិន​អាច​ប្រើ USB បាន​ឡើយ ។ ការ​ចែក​រំលែក​បាន​បិទ ."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi និង SSH"
+
+msgid "Unallocated"
+msgstr "មិន​បាន​បម្រុងទុក"
+
+msgid "Unavailable"
+msgstr "មិន​អាច​ប្រើ​បាន"
+
+msgid "Undo"
+msgstr "មិន​ធ្វើ​វិញ"
+
+msgid "Undo only the last unused creation"
+msgstr "មិន​ធ្វើ​វិញ​តែ​ការ​បង្កើត​ដែល​មិន​បាន​ប្រើ​ចុងក្រោយ​ប៉ុណ្ណោះ"
+
+msgid "Undo…"
+msgstr "មិន​ធ្វើ​វិញ…"
+
+msgid "Unexpected UFS extent"
+msgstr "ជួរ UFS ដែល​មិន​រំពឹង​ទុក"
+
+msgid "Unexpected shutdown"
+msgstr "បិទ​ដែល​មិន​រំពឹង​ទុក"
 
 msgid "Unknown"
 msgstr "មិន​ស្គាល់"
@@ -332,8 +3296,260 @@ msgstr "មិន​ស្គាល់"
 msgid "Unlock"
 msgstr "ដោះសោ"
 
+msgid "Unlock encrypted storage"
+msgstr "ដោះសោ​ការ​ផ្ទុក​ដែល​បាន​អ៊ិនគ្រីប"
+
+msgid "Unlock rotation"
+msgstr "ដោះសោ​ការ​បង្វិល"
+
+msgid "Unlock storage"
+msgstr "ដោះសោ​ការ​ផ្ទុក"
+
+msgid "Unlock the encrypted disk first."
+msgstr "ដោះសោ​ថាស​ដែល​បាន​អ៊ិនគ្រីប​ជា​មុន   ។"
+
+msgid "Unmount"
+msgstr "អាន់ម៉ោន​កម្រិត​សំឡេង"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "អាន់ម៉ោន Fedora និង​រត់​ការ​ពិនិត្យ e2fsck បាន​តែ​អាន ។"
+
+msgid "Unsafe device or power state"
+msgstr "ឧបករណ៍ ឬ​ស្ថានភាព​ថាមពល​មិន​មាន​សុវត្ថិភាព"
+
+msgid "Unspecified failure"
+msgstr "បរាជ័យ​ដែល​មិន​បាន​បញ្ជាក់"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "មិន​គាំទ្រ ឬ​ខូច Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "មិន​គាំទ្រ ឬ​ខូច fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "មិន​គាំទ្រ​ការ​ផ្ទុក​អត្ថប្រយោជន៍"
+
+msgid "Unsupported sparse chunk"
+msgstr "មិន​គាំទ្រ​ប្លុក​រូបភាព​ខ្សោយ"
+
+msgid "Until reboot"
+msgstr "រហូត​ដល់​ចាប់ផ្ដើម​ឡើង​វិញ"
+
+msgid "Unverified partition geometry"
+msgstr "ធរណីមាត្រ​ភាគ​ថាស​ដែល​មិន​បាន​ផ្ទៀងផ្ទាត់"
+
+msgid "Update"
+msgstr "ធ្វើ​ឲ្យ​ទាន់សម័យ"
+
+msgid "Update Fedora"
+msgstr "ធ្វើ​ឲ្យ Fedora ទាន់សម័យ"
+
+msgid "Update or repair with DNF"
+msgstr "ធ្វើ​ឲ្យ​ទាន់សម័យ ឬ​ជួសជុល​ជាមួយ DNF"
+
+msgid "Updating"
+msgstr "ធ្វើ​ឲ្យ​ទាន់សម័យ"
+
+msgid "Uptime"
+msgstr "ពេលវេលា​ចាប់​ផ្ដើម"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "ប្រើ​ដែល​បាន​ចុះឈ្មោះ SSH គ្រាប់ចុច​សម្រាប់​រហូត​ដល់ 15 នាទី. ការ​ចាក់សោ ឬ​បញ្ឈប់​បណ្ដាញ​បញ្ចប់​ការ​ចូល​ដំណើរការ."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "ប្រើ​តែ​ឧបករណ៍​ផ្ទុក USB ដែល​អាច​យក​ចេញ​បាន​ប៉ុណ្ណោះ ។ ប្រព័ន្ធ​ឯកសារ​មិន​ផ្លាស់ប្ដូរ ។"
+
+msgid "Use key only"
+msgstr "ប្រើ​តែ​គ្រាប់ចុច​ប៉ុណ្ណោះ"
+
+msgid "Use the built-in touchscreen."
+msgstr "ប្រើ​អេក្រង់​ប៉ះ​ខាង​ក្នុង   ។"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "ប្រើ​អេក្រង់​ប៉ះ និង​បញ្ចូល​ពាក្យ​សម្ងាត់​របស់​អ្នក   ។"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "ប្រើ​តែ Wi-Fi ដែល​ជឿ​ទុកចិត្ត​ប៉ុណ្ណោះ ។ អ្នក​ប្រើ Fedora ដែល​បាន​ជ្រើស​អាច​ចូល​ជាមួយ​ពាក្យ​សម្ងាត់ ឬ​កូនសោ​ដែល​បានចុះឈ្មោះ​ក្នុង​រយៈពេល​ប្រាំ​នាទី ។ ផ្ទៀងផ្ទាត់​ស្នាម​ម្រាម​ដៃ​ម៉ាស៊ីន​នៅ​លើ​កុំព្យូទ័រ ។"
+
+msgid "User session"
+msgstr "សម័យ​អ្នក​ប្រើ"
+
+msgid "Verified"
+msgstr "បាន​ផ្ទៀងផ្ទាត់"
+
+msgid "Verify"
+msgstr "ផ្ទៀងផ្ទាត់"
+
+msgid "Verify ZIP"
+msgstr "ផ្ទៀងផ្ទាត់ ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "ផ្ទៀងផ្ទាត់ និង​ពង្រីក​ខ្សែកោង​នៅ​លើ​ទិសដៅ​ដូចគ្នា"
+
+msgid "Verify and stage"
+msgstr "ផ្ទៀងផ្ទាត់ និង​ដំណាក់កាល"
+
+msgid "Verify chain"
+msgstr "ផ្ទៀងផ្ទាត់​ខ្សែកោង"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "ផ្ទៀងផ្ទាត់​រូបភាព Fedora ៤ សម្រាប់​ដំឡើង ។ ការ​ផ្ទៀង​ផ្ទាត់ Xiaomi firmware មិន​សរសេរ​ភាគ​ថាស​ឡើយ ។"
+
+msgid "Verify host key · reget / reput"
+msgstr "ផ្ទៀងផ្ទាត់​សោ​ម៉ាស៊ីន · បាន​បរាជ័យ / រលួយ"
+
+msgid "Verify image"
+msgstr "ផ្ទៀងផ្ទាត់​រូបភាព"
+
+msgid "Verify installer…"
+msgstr "ផ្ទៀងផ្ទាត់​កម្មវិធី​ដំឡើង…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ផ្ទៀងផ្ទាត់​ឯកសារ vmlinuz មូលដ្ឋាន"
+
+msgid "Verify this host key on your PC."
+msgstr "ផ្ទៀងផ្ទាត់​កូនសោ​ម៉ាស៊ីន​នេះ​នៅ​លើ​កុំព្យូទ័រ​របស់​អ្នក។"
+
+msgid "Verifying"
+msgstr "កំពុង​ផ្ទៀងផ្ទាត់"
+
+msgid "Verifying SHA-256…"
+msgstr "កំពុង​ផ្ទៀងផ្ទាត់ SHA-256…"
+
+msgid "View contents"
+msgstr "មើល​មាតិកា"
+
+msgid "View log"
+msgstr "មើល​កំណត់ហេតុ"
+
+msgid "View logs"
+msgstr "មើល​កំណត់ហេតុ"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ព្រមាន — ចូល​ដំណើរការ​ថាស​ពេញ"
+
+msgid "WPA2 password"
+msgstr "ពាក្យ​សម្ងាត់ WPA2"
+
+msgid "Waiting for PC"
+msgstr "រង់ចាំ​កុំព្យូទ័រ"
+
+msgid "Waiting for a computer"
+msgstr "រង់ចាំ​កុំព្យូទ័រ"
+
+msgid "Waiting for host"
+msgstr "កំពុង​រង់ចាំ​ម៉ាស៊ីន"
+
+msgid "Waiting for the computer"
+msgstr "រង់ចាំ​កុំព្យូទ័រ"
+
+msgid "Warm"
+msgstr "ក្តៅ"
+
 msgid "Warning"
 msgstr "ការ​ព្រមាន ៖"
+
+msgid "Watchdog"
+msgstr "WatchdogName"
+
+msgid "Watchdog timer expire"
+msgstr "កម្មវិធី​កំណត់​ពេល Watchdog ផុត​កំណត់"
+
+msgid "Wear warning"
+msgstr "ការ​ព្រមាន​ពាក់"
+
+msgid "Wednesday"
+msgstr "ថ្ងៃ​ពុធ"
+
+msgid "Wi-Fi device unavailable."
+msgstr "មិន​អាច​ប្រើ​ឧបករណ៍ Wi-Fi   ។"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "មិន​បាន​គ្រប់គ្រង​ឧបករណ៍ Wi-Fi   ។"
+
+msgid "Wi-Fi interface missing."
+msgstr "បាត់​ចំណុច​ប្រទាក់ Wi-Fi   ។"
+
+msgid "Wi-Fi password"
+msgstr "ពាក្យ​សម្ងាត់ Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "ដោយ​គ្មាន Fedora Wi-Fi និង SSH រត់​នៅ​ក្នុង RAM ។"
+
+msgid "Working"
+msgstr "កំពុង​ធ្វើការ"
+
+msgid "Working…"
+msgstr "កំពុង​ធ្វើការ…"
+
+msgid "Writable clone"
+msgstr "ក្លូន​អាច​សរសេរ​បាន"
+
+msgid "Writable clone created"
+msgstr "បាន​បង្កើត​ក្លូន​ដែល​អាច​សរសេរ​បាន"
+
+msgid "Write"
+msgstr "សរសេរ"
+
+msgid "Write and verify"
+msgstr "សរសេរ និង​ផ្ទៀងផ្ទាត់"
+
+msgid "Write failed"
+msgstr "ការ​សរសេរ​បាន​បរាជ័យ"
+
+msgid "Write image"
+msgstr "សរសេរ​រូបភាព"
+
+msgid "Write not verified. Check disk. "
+msgstr "មិន​បាន​ផ្ទៀងផ្ទាត់​ការ​សរសេរ   ។ ពិនិត្យ​ថាស   ។ "
+
+msgid "Write to partition…"
+msgstr "សរសេរ​ទៅ​ភាគ​ថាស…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "សរសេរ​មិន​បាន​ផ្ទៀងផ្ទាត់ ។ រក្សា​ទុក​បម្រុង​ទុក USB របស់​អ្នក"
+
+msgid "Writeback"
+msgstr "សរសេរ​ត្រឡប់​វិញ"
+
+msgid "Write…"
+msgstr "សរសេរ…"
+
+msgid "Writing image"
+msgstr "សរសេរ​រូបភាព"
+
+msgid "Wrong UFS LUN"
+msgstr "ឯកតា​តក្កវិជ្ជា UFS មិន​ត្រឹមត្រូវ"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "អ្នក​អាច​បាត់បង់​ទិន្នន័យ ឬ​ការពារ Linux ពី​ការ​ចាប់ផ្ដើម."
+
+msgid "Your Fedora password is required."
+msgstr "ពាក្យ​សម្ងាត់ Fedora របស់​អ្នក​ត្រូវ​បាន​ទាមទារ ។"
+
+msgid "Your home folder is shared over MTP"
+msgstr "ថត​ផ្ទះ​របស់​អ្នក​ត្រូវ​បាន​ចែក​រំលែក​តាម MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "ថត​ផ្ទះ​របស់​អ្នក · ពាក្យ​បញ្ជា​បាន​តែ​អាន"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP និង .sha256 មិន​ផ្គូផ្គង ។ យក​ច្បាប់​ចម្លង​ថ្មី ។"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM ត្រូវការ​យ៉ាងហោចណាស់ 1.5 GiB អាច​ប្រើ​បាន."
+
+msgid "ext4 error"
+msgstr "កំហុស ext4"
+
+msgid "raw"
+msgstr "ដើម"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "ការស្តារឡើងវិញ · RAM តែប៉ុណ្ណោះ ·5នាទី"
+
+msgid "root · Writable"
+msgstr "root · អាច​សរសេរ​បាន"
 
 msgid "‹  Back"
 msgstr "‹  ថយ​ក្រោយ"

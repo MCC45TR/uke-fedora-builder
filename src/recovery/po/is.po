@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: is\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Fullt öryggisafrit"
+
+msgid "   Incremental"
+msgstr "   Afrita aðeins breytingar"
+
+msgid "   Path too long"
+msgstr "   Slóð of löng"
+
 msgid "   ·   Connected"
 msgstr "   ·   Tengt"
+
+msgid "   ·   First "
+msgstr "   ·   Fyrsta "
+
+msgid "   ·   Saved"
+msgstr "   ·   Vistað"
+
+msgid " GB free"
+msgstr " Laus pláss"
+
+msgid " day"
+msgstr " dagur"
+
+msgid " days"
+msgstr " dagar"
+
+msgid " entries   ·   "
+msgstr " færslur   ·   "
+
+msgid " free"
+msgstr " ókeypis"
+
+msgid " items"
+msgstr " hlutir"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " netkerfi  ·   Veldu aðgangsstað"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Valin atriði"
+
+msgid " · Active"
+msgstr " · Virkt"
+
+msgid " · External disk"
+msgstr " · Ytri diskur"
+
+msgid " · Fast"
+msgstr " · Fljķtur"
+
+msgid " · High"
+msgstr " · Hátt"
+
+msgid " · Lowest battery"
+msgstr " · Lægsta rafhlaða"
+
+msgid " · No battery data"
+msgstr " · Engin gögn um rafhlöðu"
+
+msgid " · Standard"
+msgstr " · Sjálfgefið"
+
+msgid " · Trickle"
+msgstr " · Hægur hleðsla rafhlöðunnar"
 
 msgid "+ Folder"
 msgstr "+ Mappa"
@@ -11,17 +80,98 @@ msgstr "+ Mappa"
 msgid "+ New folder"
 msgstr "+ Ný mappa"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Fjarlægir aðeins niðurhalaða RPM pakka. Uppsett forrit og persónulegar skrár eru óbreyttar."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Að minnsta kosti 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB lágmarks vara"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB samræming · super Verður með Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 athuganir · Skoðaðu skýrsluna fyrst"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Til baka heldur skelinni í gangi"
+
+msgid "32 days"
+msgstr "32 dagar"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Þörf er á Btrfs root subvolume og snapshot stuðningi."
+
+msgid "A modified super requires matching stock images."
+msgstr "Breytt super Krefst samsvarandi safnmynda."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Fyrri kjarnaannáll fannst. Flytja út pstore áður en endurræst er."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Sérstakt undirdiskur er búinn til. Keyrandi kerfi og ræsival eru óbreytt."
+
+msgid "A single eligible USB drive is required."
+msgstr "Einn hæfur USB drif er krafist."
+
+msgid "A trusted system keyring is required."
+msgstr "Þörf er á traustum lyklahring kerfisins."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB gerir heimili skrá flytja og greiningu. Staðfestu lykilinn á nýja tölvu fyrir sig. Aftenging lýkur setu."
+
+msgid "ADB keys"
+msgstr "ADB lyklar"
+
 msgid "About"
 msgstr "Um hugbúnaðinn"
+
+msgid "Accent"
+msgstr "Grein"
 
 msgid "Actions"
 msgstr "Aðgerðir"
 
+msgid "Active slot "
+msgstr "Virkt rifa "
+
+msgid "Active slot  "
+msgstr "Virkt rifa  "
+
+msgid "Active · Manage"
+msgstr "Virkt · Stjórna"
+
 msgid "Add"
 msgstr "Bæta við"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Bættu lyklinum þínum fyrst við. Öllum SSH tengingum verður lokað og innskráning með lykilorði hætt. SSH er óvirkt ef enginn lykill er tiltækur."
+
+msgid "Adjust capacity"
+msgstr "Stilla getu"
+
+msgid "Administrator authentication"
+msgstr "Auðkenning stjórnanda"
+
+msgid "Administrator session"
+msgstr "Seta stjórnanda"
+
 msgid "Advanced"
 msgstr "Ítarlegt"
+
+msgid "Advanced profile required"
+msgstr "Ítarlegrar sniðs þarf"
+
+msgid "Advanced roles"
+msgstr "Ítarleg hlutverk"
+
+msgid "After · Android + Fedora"
+msgstr "Eftir · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Jöfnun"
@@ -29,14 +179,131 @@ msgstr "Jöfnun"
 msgid "All"
 msgstr "Allt"
 
+msgid "All partitions"
+msgstr "Allar skiptingar"
+
+msgid "Allocate space to both systems."
+msgstr "Úthluta pláss fyrir bæði kerfi."
+
+msgid "Allow ADB access?"
+msgstr "Leyfa ADB aðgang?"
+
+msgid "Allow once"
+msgstr "Leyfa einu sinni"
+
+msgid "Allow serial shell?"
+msgstr "Leyfa raðtengda skel?"
+
+msgid "Allow this computer?"
+msgstr "Leyfa þessa tölvu?"
+
+msgid "Always allow"
+msgstr "Alltaf leyfa"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Umhverfisljósskynjari ófáanlegur."
+
+msgid "An administrator password is required."
+msgstr "Lykilorð stjórnanda er krafist."
+
+msgid "Analyze"
+msgstr "Greina"
+
+msgid "Android and OTA"
+msgstr "Android og OTA"
+
+msgid "Android layout"
+msgstr "Android útlit"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Að minnsta kosti 64 GiB"
+
+msgid "Anonymous"
+msgstr "Nafnlaus"
+
+msgid "Any"
+msgstr "Hvert sem er"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Allir sem hafa aðgang að drifinu geta lesið þessa nýju skrá. Engin skipting verður skrifuð."
+
+msgid "Applied until reboot"
+msgstr "Virkt þar til endurræst"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Virkja sjálfvirkar e2fsck lagfæringar. Afritaðu fyrst. Halda áfram?"
+
+msgid "Approval pending"
+msgstr "Samþykki í bið"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Samþykkja nýja tölvu á ADB skjánum."
+
+msgid "April"
+msgstr "apríl"
+
+msgid "Archive"
+msgstr "Skráarsafn"
+
+msgid "Archive already exists."
+msgstr "Skráarsafn er þegar til."
+
+msgid "Archive and vault"
+msgstr "Skjalasafn og hvelfing"
+
+msgid "Archive operation"
+msgstr "Skráarsafn aðgerð"
+
+msgid "Archive operation failed. Retry."
+msgstr "Skráarsafn aðgerð mistókst. Reyndu aftur."
+
 msgid "Archives"
 msgstr "Safnskrár"
+
+msgid "Assume full ZIP"
+msgstr "Gera ráð fyrir fullu ZIP"
+
+msgid "At least 12 characters"
+msgstr "Að minnsta kosti 12 stafir"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Að minnsta kosti 12 stafir · Aðeins traust Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Að minnsta kosti 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Að minnsta kosti 50 GiB · Aðeins pláss"
+
+msgid "At least 64 GiB"
+msgstr "Að minnsta kosti 64 GiB"
+
+msgid "August"
+msgstr "ágúst"
+
+msgid "Authenticate at startup"
+msgstr "Auðkenna við ræsingu"
+
+msgid "Authenticate for repair"
+msgstr "Auðkenna til viðgerðar"
 
 msgid "Authentication"
 msgstr "Auðkenning"
 
+msgid "Authentication failed"
+msgstr "Auðkenning mistókst"
+
 msgid "Auto"
 msgstr "Sjálfvirkt"
+
+msgid "Auto-rotate"
+msgstr "Snúa sjálfkrafa"
+
+msgid "Automatic brightness"
+msgstr "Sjálfvirk birtustig"
+
+msgid "Automatic diagnosis"
+msgstr "Sjálfvirk greining"
 
 msgid "Available"
 msgstr "Tiltækt"
@@ -44,17 +311,68 @@ msgstr "Tiltækt"
 msgid "Back"
 msgstr "Til baka"
 
+msgid "Back to partitions"
+msgstr "Til baka í skiptingar"
+
+msgid "Back to split"
+msgstr "Til baka í skiptingu"
+
+msgid "Back up over SSH"
+msgstr "Afrita yfir SSH"
+
 msgid "Backup"
 msgstr "Öryggisafrit"
+
+msgid "Backup acknowledgment"
+msgstr "Afritun staðfest"
+
+msgid "Backup mismatch"
+msgstr "Afritun mistókst"
+
+msgid "Backup passphrase"
+msgstr "Afrita lykilorð"
+
+msgid "Backup tools"
+msgstr "Afritunartæki"
+
+msgid "Backup verified · Review install"
+msgstr "Afritun staðfest · Endurskoða uppsetningu"
+
+msgid "Backups"
+msgstr "Afritun"
+
+msgid "Bad"
+msgstr "Slæmt"
+
+msgid "Bad image digest"
+msgstr "Röng gátsumma myndar"
+
+msgid "Bad sparse header"
+msgstr "Ógild mynd"
 
 msgid "Battery"
 msgstr "Rafhlaða"
 
+msgid "Battery and temperature"
+msgstr "Rafhlaða og hitastig"
+
 msgid "Battery health"
 msgstr "Ástand rafhlöðu"
 
+msgid "Battery temperature"
+msgstr "Hitastig rafhlöðunnar"
+
 msgid "Battery, thermals and storage"
 msgstr "Rafhlaða, hiti og geymsla"
+
+msgid "Before and after"
+msgstr "Fyrir og eftir"
+
+msgid "Before · "
+msgstr "Áður · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Aðeins tómur USB. Ekki hægt að afturkalla. Einnig ekki aftengja."
 
 msgid "Blocked"
 msgstr "Útilokað"
@@ -65,32 +383,284 @@ msgstr "Ræsing"
 msgid "Boot and error logs"
 msgstr "Ræsi- og villuskrár"
 
+msgid "Boot and slots"
+msgstr "Stígvél og rifa"
+
+msgid "Boot chain"
+msgstr "Ræsikeðja"
+
+msgid "Boot events"
+msgstr "Ræsiviðburðir"
+
+msgid "Boot logs"
+msgstr "Ræsiskrár"
+
+msgid "Boot rescue"
+msgstr "Björgunarbátur"
+
+msgid "Boot rescue?"
+msgstr "Bátabjörgun?"
+
+msgid "Boot slot A?"
+msgstr "Stjķrnborđ A?"
+
+msgid "Boot slot B?"
+msgstr "Stjķrnborđ B?"
+
+msgid "Boot slots"
+msgstr "Ræsispil"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Ræsistaða · 4 MiB þarf"
+
+msgid "Boot system A"
+msgstr "Ræsikerfi A"
+
+msgid "Boot system B"
+msgstr "Ræsikerfi B"
+
+msgid "Boot timeout"
+msgstr "Ræsitímabil"
+
 msgid "Brightness"
 msgstr "Birtustig"
+
+msgid "Brightness control unavailable."
+msgstr "Birtustýring er ekki tiltæk."
+
+msgid "Browse archives"
+msgstr "Skoða skjalasafn"
 
 msgid "Browse files"
 msgstr "Fletta í skrám"
 
+msgid "Browse members"
+msgstr "Skoða meðlimi"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Veldu til að klóna"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs myndskeið"
+
+msgid "Busy or duplicate target"
+msgstr "Áfangastaður upptekinn eða afrit"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Aðeins lestur"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  writeable"
+
+msgid "CHROOT options"
+msgstr "Valkostir CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Stjórnandi · Skrifanlegt"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF endurheimt"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Viðgerðir kerfi"
+
+msgid "CPU auto"
+msgstr "Sjálfvirk CPU"
+
+msgid "CPU saver"
+msgstr "CPU sparnaður"
+
 msgid "Cache"
 msgstr "Biðminni"
+
+msgid "Calibration required"
+msgstr "Kvörðunar þarf"
 
 msgid "Cancel"
 msgstr "Hætta við"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Get ekki fundið eða tengt Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Get ekki skoðað skrár."
+
+msgid "Cannot open file session."
+msgstr "Get ekki opnað skráarsetu."
+
+msgid "Cannot open provisioning input"
+msgstr "Get ekki opnað inntak"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Get ekki lesið skráarsafn. Tenglum, sérstökum skrám og óöruggum slóðum er hafnað. Takmörk 10,000 Færslur og 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Get ekki lesið lykla"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Get ekki notað þetta skráarsafn. Athugaðu undirskrift útgefanda."
+
 msgid "Capacity"
 msgstr "Rýmd"
+
+msgid "Capacity unknown"
+msgstr "Stærð óþekkt"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Handtaka mistókst. Athugaðu innskráningu þína, rafhlöðu og USB tengingu."
+
+msgid "Change GPT"
+msgstr "Breyta GPT"
+
+msgid "Changed"
+msgstr "Breytt"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Breytingar eru vistaðar á disk. Röng skipun getur komið í veg fyrir að Fedora ræsist. Sláðu inn exit til að hætta."
+
+msgid "Charging"
+msgstr "Hleðsla á rafhlöðu"
+
+msgid "Check"
+msgstr "Staðfesta"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Athugaðu Fedora tól og heimildir."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Athugaðu USB, ZIP stærð og ókeypis RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Athugaðu Wi-Fi og SSH lykilinn þinn."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Athugaðu Wi-Fi, SSH áfangastað, known_hosts og id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Athuga og gera við ext4"
+
+msgid "Check available memory and session."
+msgstr "Athugaðu tiltækt minni og setu."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Athugaðu stöðu rafhlöðunnar, hleðslu (að minnsta kosti 40%), Fedora pláss (8 GiB) og skráarsafnsmörk. Skildu eftir 2 GiB á áfangastaðnum."
+
+msgid "Check battery, packages and storage."
+msgstr "Athugaðu rafhlöðu, pakka og geymslu."
+
+msgid "Check charge and free space."
+msgstr "Athugaðu hleðslu og laust pláss."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Athugun mistókst. GPT óbreytt."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Athugaðu hljóðstyrk og rafhlöðu."
+
+msgid "Check kernel"
+msgstr "Athuga kjarna"
+
+msgid "Check password length"
+msgstr "Athuga lengd lykilorðs"
+
+msgid "Check space and battery."
+msgstr "Athugaðu pláss og rafhlöðu."
+
+msgid "Check system"
+msgstr "Athugaðu kerfið"
+
+msgid "Check system health"
+msgstr "Athugaðu stöðu kerfisins"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Athugaðu USB keðju, lykilorð, pláss og mark heiti. Núverandi skrár eru aldrei skrifað yfir."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Athugaðu gagnasnúruna og USB-tengið á tölvunni. Reyndu að tengjast aftur."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Athugaðu ext4 USB drif og lykilorð. Aðeins studdar, óvirkar skiptingar geta verið lesnar. Núverandi skrár eru varðveittar."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Athugaðu fulla öryggisafritun og alla tengla á sama áfangastað. Byrjaðu nýja fulla afritun ef þörf krefur."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Athugaðu pakkagagnagrunninn, uppfærðu Fedora eða endursetja kjarnapakka. Endurnýja til að sjá nýjustu DNF annálinn."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Athugaðu fyrri ræsiskrá fyrir tímamörk. Aftengdu USB tæki og reyndu aftur."
+
+msgid "Check your input."
+msgstr "Athugaðu inntak þitt."
+
+msgid "Check, upgrade or repair"
+msgstr "Athuga, uppfæra eða gera við"
+
+msgid "Checking SSH…"
+msgstr "Athuga SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Athuga ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Athuga undirskrift og innihald…"
+
+msgid "Checking system…"
+msgstr "Athuga kerfi…"
+
+msgid "Choose a home file to restore"
+msgstr "Veldu heimaskrá til að endurheimta"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Veldu nýtt nafn í núverandi möppu."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Veldu skiptingu · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Hrein uppsetning eyðir öllum notendagögnum. Skrifar super, userdata og virkur dtbo og ræsa. Staðfestu öryggisafrit og ytri endurheimtarleið."
+
+msgid "Clean packages"
+msgstr "Hreinsa pakka"
 
 msgid "Cleanup"
 msgstr "Tiltekt"
 
+msgid "Cleanup plan"
+msgstr "Hreinsunaráætlun"
+
+msgid "Clear"
+msgstr "Hreinsa"
+
 msgid "Clear history"
 msgstr "Hreinsa feril"
+
+msgid "Clear package cache"
+msgstr "Hreinsa skyndiminni pakka"
+
+msgid "Clear sideload files"
+msgstr "Hreinsa skrár"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Klukka ekki tiltæk. Samstilltu tíma í Fedora."
 
 msgid "Close"
 msgstr "Loka"
 
+msgid "Close connections first"
+msgstr "Loka tengingunni fyrst"
+
 msgid "Close terminal"
 msgstr "Loka skjáhermi"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Loka flutningum og nota staðbundna stjórnandasetu."
+
+msgid "Close transfers first."
+msgstr "Lokaðu flutningum fyrst."
+
+msgid "Cold"
+msgstr "Kaltweather condition"
 
 msgid "Columns"
 msgstr "Dálkar"
@@ -98,11 +668,62 @@ msgstr "Dálkar"
 msgid "Compare"
 msgstr "Bera saman"
 
+msgid "Compare home files in two archives"
+msgstr "Bera saman heimaskrár í tveimur skráarsafnum"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Bera saman ADB lykilinn · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Bera saman PC fingrafar"
+
+msgid "Completed"
+msgstr "Lokið"
+
 msgid "Confirm"
 msgstr "Staðfesta"
 
+msgid "Confirm action"
+msgstr "Staðfesta aðgerð"
+
+msgid "Confirm on device"
+msgstr "Staðfesta á tæki"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Staðfestu á innbyggðu snertiskjánum."
+
+msgid "Confirm operation"
+msgstr "Staðfesta aðgerð"
+
+msgid "Confirmation mismatch"
+msgstr "Staðfestingar misræmi"
+
+msgid "Confirmed"
+msgstr "Staðfest"
+
 msgid "Connect"
 msgstr "Tengjast"
+
+msgid "Connect a USB data cable"
+msgstr "Tengdu USB gagnasnúru"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Tengdu USB gagnasnúru fyrir MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Tengdu USB gagnasnúru við tölvu."
+
+msgid "Connect from PC"
+msgstr "Tengjast frá tölvu"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Tengdu einn ext4 USB drif með lausu plássi. Þetta breytir aðeins skiptingatöflunni. Skrár eru ekki færðar og ekkert stýrikerfi er sett upp. Gögn geta glatast."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Tengdu við Wi-Fi fyrst."
+
+msgid "Connect with password"
+msgstr "Tengjast með lykilorði"
 
 msgid "Connected"
 msgstr "Tengt"
@@ -119,23 +740,62 @@ msgstr "Upplýsingar um tengingu"
 msgid "Connection failed"
 msgstr "Tenging mistókst"
 
+msgid "Connection failed. Check the password."
+msgstr "Tenging mistókst. Athugaðu lykilorðið."
+
 msgid "Connections"
 msgstr "Tengingar"
 
 msgid "Continue"
 msgstr "Áfram"
 
+msgid "Continue to Fedora"
+msgstr "Halda áfram að Fedora"
+
+msgid "Cool"
+msgstr "Svalt."
+
+msgid "Copied and verified"
+msgstr "Afritað og staðfest"
+
 msgid "Copy"
 msgstr "Afrita"
+
+msgid "Copy and verify"
+msgstr "Afrita og staðfesta"
+
+msgid "Copy files to USB"
+msgstr "Afrita skrár á USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Afrita fyrst þegar farið er yfir diska."
 
 msgid "Copy here"
 msgstr "Afrita hingað"
 
+msgid "Copy queue"
+msgstr "Afrita biðröð"
+
+msgid "Copy to"
+msgstr "Afrita í"
+
 msgid "Copying"
 msgstr "Afrita"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Gat ekki sett CPU ham á allar þyrpur."
+
+msgid "Could not save. Remove a key."
+msgstr "Gat ekki vistað. Fjarlægja lykil."
+
 msgid "Create"
 msgstr "Búa til"
+
+msgid "Create ZIP"
+msgstr "Búa til ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Búa til mynd eða skrifanlegt afrit"
 
 msgid "Create folder"
 msgstr "Búa til möppu"
@@ -143,20 +803,116 @@ msgstr "Búa til möppu"
 msgid "Create…"
 msgstr "Búa til…"
 
+msgid "Critical"
+msgstr "Alvarlegt"
+
+msgid "Current administrator session"
+msgstr "Núverandi setu stjórnanda"
+
+msgid "Current boot"
+msgstr "Núverandi ræsing"
+
+msgid "Current layout"
+msgstr "Núverandi útlit"
+
+msgid "Current layout and new plan"
+msgstr "Núverandi skipulag og ný áætlun"
+
+msgid "Custom names and order"
+msgstr "Sérsniðin nöfn og röð"
+
 msgid "Cut"
 msgstr "Klippa"
+
+msgid "DEFLATE init"
+msgstr "Get ekki ræst DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF skyndiminni"
+
+msgid "DNF check"
+msgstr "DNF athugun"
+
+msgid "DNF completed."
+msgstr "DNF lokið."
+
+msgid "DNF job running…"
+msgstr "DNF verk í gangi…"
+
+msgid "DNF packages"
+msgstr "DNF pakkar"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF endursetur bash, coreutils, RPM og dnf5. Haltu rafmagninu á meðan verkinu lýkur."
+
+msgid "DNF reported an error."
+msgstr "DNF tilkynnti villu."
+
+msgid "DNF update"
+msgstr "DNF uppfærsla"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF uppfærir Fedora notendasvæðið. Kjarni, endurheimt og ræsipakkar eru útilokaðir. Haltu rafmagni á meðan verkinu lýkur."
 
 msgid "Dark"
 msgstr "Dökkt"
 
+msgid "Data allocation"
+msgstr "Gagnaúthlutun"
+
+msgid "Data loss consent"
+msgstr "Samþykki um gagnatapi"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Gögn gætu glatast. Sláðu nákvæmlega inn til að staðfesta."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Gögn á völdu skiptingunni gætu glatast. Athugaðu öryggisafrit þitt og skiptingarnúmer. Ekki er hægt að hætta við skrifun."
+
+msgid "Data partitions"
+msgstr "Gagnaskipting"
+
+msgid "Data · "
+msgstr "Dagsetning · "
+
+msgid "Date ↓"
+msgstr "Dagsetning ↓"
+
+msgid "Dead"
+msgstr "Dauð."
+
+msgid "December"
+msgstr "desember"
+
+msgid "Decrypt"
+msgstr "Afkóðun"
+
+msgid "Decrypt file"
+msgstr "Afkóðun skráar"
+
 msgid "Delete"
 msgstr "Eyða"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Eyða reikningum, persónulegum gögnum og bætt við forritum?"
 
 msgid "Delete files"
 msgstr "Eyða skrám"
 
+msgid "Delete staged files?"
+msgstr "Eyða skrám?"
+
+msgid "Delete…"
+msgstr "Eyða…"
+
 msgid "Deny"
 msgstr "Hafna"
+
+msgid "Dependencies"
+msgstr "Pakkaþörf"
+
+msgid "Dependencies and core files"
+msgstr "Tengsl og kjarnaskrár"
 
 msgid "Desktop"
 msgstr "Skjáborð"
@@ -164,20 +920,41 @@ msgstr "Skjáborð"
 msgid "Details"
 msgstr "Nánar"
 
+msgid "Detected"
+msgstr "Fundið"
+
 msgid "Device"
 msgstr "Tæki"
+
+msgid "Device mode"
+msgstr "Tækjahamur"
 
 msgid "Device status"
 msgstr "Staða tækis"
 
+msgid "Device, versions and installation"
+msgstr "Tæki, útgáfur og uppsetning"
+
 msgid "Devices"
 msgstr "Tæki"
+
+msgid "Diagnose"
+msgstr "Greining"
 
 msgid "Diagnostics"
 msgstr "Greining"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Greining og RPM heilleika"
+
 msgid "Disabled"
 msgstr "Óvirkt"
+
+msgid "Discard RAM copy"
+msgstr "Henda RAM afrit"
+
+msgid "Discharging"
+msgstr "Hleð niður"
 
 msgid "Disconnect"
 msgstr "Aftengjast"
@@ -188,8 +965,35 @@ msgstr "Aftengt"
 msgid "Disk"
 msgstr "Diskur"
 
+msgid "Disk & network"
+msgstr "Diskur & net"
+
+msgid "Disk check"
+msgstr "Diskskoðun"
+
+msgid "Disk passphrase"
+msgstr "Lykilorð fyrir disk"
+
+msgid "Disk report"
+msgstr "Diskskýrsla"
+
+msgid "Disk response unavailable"
+msgstr "Disksvar ófáanlegt"
+
+msgid "Disk usage"
+msgstr "Diskanotkun"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Diskur · UFS + USB  /  Network · Útiloka loopback"
+
 msgid "Display"
 msgstr "Skrautletur"
+
+msgid "Display and CPU"
+msgstr "Skjár og CPU"
+
+msgid "Display and appearance"
+msgstr "Sýna og útlit"
 
 msgid "Display, security and input"
 msgstr "Skjár, öryggi og inntak"
@@ -200,17 +1004,134 @@ msgstr "Lokið"
 msgid "Download"
 msgstr "Sækja"
 
+msgid "Download system archive"
+msgstr "Sækja skráarsafn kerfisins"
+
+msgid "Downloading"
+msgstr "Sæki"
+
+msgid "Downloading system…"
+msgstr "Niðurhalskerfi…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Niðurhal og ADB sideload"
+
+msgid "Dual"
+msgstr "Tvöfaldur"
+
+msgid "Duplicate files"
+msgstr "Afrita skrár"
+
+msgid "Each account has its own trusted computers."
+msgstr "Hver reikningur hefur sínar eigin traustu tölvur."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Hvert kerfisafrit passar við ræsispiluna sína."
+
 msgid "Edit"
 msgstr "Breyta"
+
+msgid "Empty folder"
+msgstr "Tóm mappa"
+
+msgid "Enable 5 min"
+msgstr "Virkja 5 min"
 
 msgid "Enabled"
 msgstr "Virkt"
 
+msgid "Encrypt"
+msgstr "Dulrita"
+
+msgid "Encrypt and back up"
+msgstr "Dulkóða og taka öryggisafrit"
+
+msgid "Encrypt file"
+msgstr "Dulrita skrá"
+
+msgid "Encrypted USB backup"
+msgstr "Dulkóðuð USB afrit"
+
+msgid "Encrypted partition backups"
+msgstr "Dulkóðuð afrit af skiptingu"
+
+msgid "Encrypted remote backup"
+msgstr "Dulkóðuð fjarlægt öryggisafrit"
+
 msgid "Encryption"
 msgstr "Dulritun"
 
+msgid "Enter"
+msgstr "Inn međ ūig"
+
+msgid "Enter the backup passphrase."
+msgstr "Sláðu inn afrit af lykilorðinu."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Sláðu inn upprunalega userdata Geta til að forskoða."
+
+msgid "Erase"
+msgstr "Eyða gögnum"
+
+msgid "Erase all data and install"
+msgstr "Eyða öllum gögnum og setja upp"
+
+msgid "Erase and install"
+msgstr "Eyða og setja upp"
+
+msgid "Error "
+msgstr "Villa "
+
+msgid "Error help"
+msgstr "Hjálp við villu"
+
 msgid "Errors"
 msgstr "Villur"
+
+msgid "Errors corrected."
+msgstr "Villur leiðréttar."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Villur fundust. Afritaðu áður en þú reynir sjálfvirka viðgerð."
+
+msgid "Estimate"
+msgstr "Áætla"
+
+msgid "Estimate includes excluded files."
+msgstr "Áætlunin felur í sér skrár sem eru undantekningar."
+
+msgid "Estimate unavailable"
+msgstr "Áætlun ófáanleg"
+
+msgid "Estimated full in · "
+msgstr "Áætlaður fullur í · "
+
+msgid "Estimated wear · A"
+msgstr "Áætlaður slit · A"
+
+msgid "Estimated wear · B"
+msgstr "Áætlaður slit · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Útiloknar ræsingu, firmware, þekkt lykla og skyndiminni."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Að undanskildum aukahlutum · 0 – 100%"
+
+msgid "Execute"
+msgstr "Keyra"
+
+msgid "Existing dual boot"
+msgstr "Núverandi tvöfaldur ræsa"
+
+msgid "Existing files are preserved."
+msgstr "Núverandi skrár eru varðveittar."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Núverandi skipting er ekki hægt að telja tvisvar."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Bjóst við Uke Fedora manifest.json, SHA256SUMS, boot.img og linux.img eða userdata.img."
 
 msgid "Expired"
 msgstr "Útrunnið"
@@ -218,26 +1139,173 @@ msgstr "Útrunnið"
 msgid "Export"
 msgstr "Flytja út"
 
+msgid "Export as a file on USB"
+msgstr "Flytja út sem skrá á USB"
+
+msgid "Export image"
+msgstr "Flytja út mynd"
+
+msgid "Export to USB"
+msgstr "Flytja út á USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Flytja út ódulritaða mynd á USB"
+
+msgid "External volume"
+msgstr "Ytri rúmmál"
+
 msgid "Extract"
 msgstr "Afþjappa"
+
+msgid "Extract to folder"
+msgstr "Afþjappa í möppu"
+
+msgid "Extraction folder"
+msgstr "Afþjappa möppu"
+
+msgid "Extras"
+msgstr "Aukahlutir"
+
+msgid "Failed service start"
+msgstr "Mistókst að ræsa þjónustu"
+
+msgid "Failed services"
+msgstr "Mistókst þjónusta"
+
+msgid "Failed. Check your entries."
+msgstr "Mistókst. Athugaðu færslurnar."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot par tilbúið"
+
+msgid "February"
+msgstr "febrúar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · Skrifanlegur CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora skrár og heimili þessa aðgangs. Ekki ræsa, fastbúnaður, þekktir lyklar og skyndiminni. Persónulegar skrár geta innihaldið viðkvæm gögn."
+
+msgid "Fedora in "
+msgstr "Fedora í "
+
+msgid "Fedora only"
+msgstr "Aðeins Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora pakkar"
+
+msgid "Fedora repair center"
+msgstr "Fedora viðgerðarmiðstöð"
+
+msgid "Fedora root"
+msgstr "Fedora rót"
+
+msgid "Fedora root verified"
+msgstr "Fedora root Staðfest"
+
+msgid "Fedora share"
+msgstr "Fedora samnýting"
+
+msgid "Fedora share (%)"
+msgstr "Fedora hlutdeild (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora notar allt plássið sem eftir er eftir aukahluti."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Að minnsta kosti 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lesa og skrifa"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, diskur og skjáhermir"
 
+msgid "Fetching GitHub releases…"
+msgstr "Sæki GitHub útgáfur…"
+
+msgid "Fetching releases…"
+msgstr "Sæki útgáfur…"
+
+msgid "File changed. Select it again."
+msgstr "Skrá breytt. Veldu hana aftur."
+
+msgid "File copy"
+msgstr "Afrita skrá"
+
+msgid "File could not be saved"
+msgstr "Gat ekki vistað skrána"
+
+msgid "File details"
+msgstr "Skráaupplýsingar"
+
+msgid "File integrity"
+msgstr "Skráarheilleiki"
+
 msgid "File name"
 msgstr "Skráarheiti"
+
+msgid "File operation in progress."
+msgstr "Skráaðgerð í gangi."
+
+msgid "File restored"
+msgstr "Skrá endurreist"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Skráarþjónusta stöðvuð. Nettenging er enn virk."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Skráarsamnýting og flugstöð krefjast lykilorðs stjórnanda."
 
 msgid "File system"
 msgstr "Skráakerfi"
 
+msgid "File systems"
+msgstr "Skráakerfi"
+
+msgid "File transfer · Back to SSH"
+msgstr "Skráaflutningur · Aftur í SSH"
+
 msgid "Files"
 msgstr "Skrár"
+
+msgid "Files and shell"
+msgstr "Skrár og skel"
+
+msgid "Files extracted"
+msgstr "Skrár afþjappaðar"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Skrárnar munu fara í nýtt Uke-… Möppu í heimili þínu. Núverandi skrár eru varðveittar."
 
 msgid "Filesystem"
 msgstr "Skráakerfi"
 
+msgid "Filesystem check"
+msgstr "Skráakerfisskoðun"
+
+msgid "Filesystem clean."
+msgstr "Skráakerfið er hreint."
+
 msgid "Filters"
 msgstr "Síur"
+
+msgid "First install"
+msgstr "Fyrsta uppsetning"
+
+msgid "First only"
+msgstr "Aðeins fyrsta"
+
+msgid "Flashlight"
+msgstr "VasaljósName"
+
+msgid "Flashlight unavailable."
+msgstr "Vasaljķs ekki tiltækt."
+
+msgid "Flashlight · 60 s"
+msgstr "Vasaljós · 60 s"
 
 msgid "Folder"
 msgstr "Mappa"
@@ -245,14 +1313,101 @@ msgstr "Mappa"
 msgid "Folders and permissions"
 msgstr "Möppur og heimildir"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Fyrir USB, sláðu inn Backup frá Home."
+
 msgid "Forget"
 msgstr "Gleyma"
+
+msgid "Forget saved network?"
+msgstr "Gleymdu vistað net?"
+
+msgid "Forget this computer"
+msgstr "Gleymdu þessari tölvu"
+
+msgid "Format status unavailable"
+msgstr "Sniðsstaða ófáanleg"
+
+msgid "Format unverified"
+msgstr "Snið óstaðfest"
+
+msgid "Formatting ext4"
+msgstr "Forsníða ext4"
+
+msgid "Free space and cache"
+msgstr "Frjáls pláss og skyndiminni"
+
+msgid "Friday"
+msgstr "föstudagur"
+
+msgid "Full"
+msgstr "Fullhlaðin"
+
+msgid "Full + reserve"
+msgstr "Full + vara"
+
+msgid "Full backup"
+msgstr "Fullt öryggisafrit"
+
+msgid "Full file backup"
+msgstr "Fullt öryggisafrit af skrá"
+
+msgid "Full or incremental"
+msgstr "Fullt eða aukið"
+
+msgid "Full stall"
+msgstr "Fullt minni"
+
+msgid "GPT and rollback"
+msgstr "GPT og afturköllun"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT breyting · Hætta á gagnatapi"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT breytingar geta eytt gögnum. Skráarkerfi eru ekki færð."
+
+msgid "GPT digest failed"
+msgstr "GPT digest mistókst"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT endurheimtir ekki skrár. Þarftu persónulegt öryggisafrit."
+
+msgid "GPT header checksum differs"
+msgstr "GPT haus gátsumma er mismunandi"
+
+msgid "GPT map and USB edits"
+msgstr "GPT kort og USB breytingar"
+
+msgid "GPT name"
+msgstr "GPT nafn"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT upprunalestur var ófullkominn"
+
+msgid "GPT tools"
+msgstr "GPT verkfæri"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT staðfest. Setjið inn kerfismynd áður en ræst er."
 
 msgid "Gateway"
 msgstr "Netgátt"
 
+msgid "Generations"
+msgstr "Kynslóð"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub aðgangur eða staðfesting mistókst."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, staðbundin ZIP og USB"
+
 msgid "Go back"
 msgstr "Fara til baka"
+
+msgid "Go to path · home / usb"
+msgstr "Fara á slóð · home / USB"
 
 msgid "Good"
 msgstr "Gott"
@@ -266,14 +1421,29 @@ msgstr "Reitir"
 msgid "Group"
 msgstr "Hópur"
 
+msgid "Grow…"
+msgstr "Vaxa…"
+
 msgid "Help"
 msgstr "Hjálp"
 
 msgid "Hidden"
 msgstr "falið"
 
+msgid "Hidden SSID"
+msgstr "Falinn SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Falinn Wi-Fi"
+
 msgid "Hide"
 msgstr "Fela"
+
+msgid "Hide hidden files"
+msgstr "Fela faldar skrár"
+
+msgid "Hide keyboard"
+msgstr "Fela lyklaborð"
 
 msgid "History"
 msgstr "Ferill"
@@ -281,50 +1451,389 @@ msgstr "Ferill"
 msgid "Home"
 msgstr "Heim"
 
+msgid "Home files"
+msgstr "Heimaskrár"
+
+msgid "Home files differing between the selected archives"
+msgstr "Heimilisskrár eru mismunandi milli völdu skráarsafnanna"
+
 msgid "Home folder"
 msgstr "Heimamappa"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Heimamappa · Ein skrá · Hámark 1 GiB"
+
+msgid "Hot"
+msgstr "Heitt"
+
+msgid "I understand. Continue"
+msgstr "Ég skil. Halda áfram"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ég staðfesti öryggisafrit og endurheimt slóð"
+
+msgid "I/O error"
+msgstr "I/O villa"
+
+msgid "Identifiers hidden."
+msgstr "Auðkenni falin."
 
 msgid "Idle"
 msgstr "Aðgerðalaus"
 
+msgid "Image"
+msgstr "Diskmynd"
+
+msgid "Image exported to USB"
+msgstr "Mynd flutt út á USB"
+
+msgid "Image overflow"
+msgstr "Mynd fer yfir getu"
+
+msgid "Image verified"
+msgstr "Mynd staðfest"
+
+msgid "Image · Read only"
+msgstr "Mynd · Aðeins að lesa"
+
+msgid "Incremental"
+msgstr "Afrita aðeins breytingar"
+
+msgid "Incremental backup"
+msgstr "Afrita aðeins breytingar"
+
 msgid "Information"
 msgstr "Upplýsingar"
+
+msgid "Initramfs"
+msgstr "‚Initramfs‘"
+
+msgid "Input"
+msgstr "Inntak"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Skoða eða gera við í skrifanlegu chroot"
+
+msgid "Install age"
+msgstr "Setja upp aldur"
+
+msgid "Install stopped · "
+msgstr "Uppsetning stöðvuð · "
+
+msgid "Installation"
+msgstr "Uppsetning"
 
 msgid "Installation and partitioning"
 msgstr "Uppsetning og diskskipting"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Lokað fyrir uppsetningu. Athugaðu setu og disk."
+
 msgid "Installed"
 msgstr "Uppsett"
+
+msgid "Installed · Four partitions verified"
+msgstr "Uppsett · Fjórar skiptingar staðfestar"
+
+msgid "Insufficient free space."
+msgstr "Ófullnægjandi laust pláss."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ófullnægjandi pláss. Athugaðu getu og valfrjálsar skiptingar."
+
+msgid "Interface language"
+msgstr "Tungumál viðmóts"
+
+msgid "Interface scale"
+msgstr "Skala viðmóts"
+
+msgid "Internal layout"
+msgstr "Innri uppsetning"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Hætta sjálfkrafa við niðurhal"
+
+msgid "Invalid compressed data"
+msgstr "Ógild þjappað gögn"
+
+msgid "Invalid extent"
+msgstr "Ógilt disksvið"
+
+msgid "Invalid name"
+msgstr "Ógilt nafn"
+
+msgid "Invalid optional size."
+msgstr "Ógild valfrjáls stærð."
+
+msgid "Invalid partition"
+msgstr "Ógild skipting"
+
+msgid "Invalid signature"
+msgstr "Ógild undirskrift"
+
+msgid "Invalid value. Check the size."
+msgstr "Ógilt gildi. Athugaðu stærðina."
+
+msgid "Irreversible · Active slot"
+msgstr "Óafturkræf · Virk rifa"
+
+msgid "January"
+msgstr "janúar"
+
+msgid "Join Wi-Fi"
+msgstr "Taka þátt í Wi-Fi"
+
+msgid "July"
+msgstr "júlí"
+
+msgid "June"
+msgstr "júní"
+
+msgid "KDE and GNOME"
+msgstr "KDE og GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Halda skrám eða byrja á nýju"
+
+msgid "Keep my personal files"
+msgstr "Halda persónulegum skrám mínum"
+
+msgid "Keep power and USB connected."
+msgstr "Haltu rafmagn og USB tengt."
+
+msgid "Keep power and storage connected."
+msgstr "Haltu rafmagn og geymslu tengd."
+
+msgid "Keep power on until completion."
+msgstr "Haltu krafti þar til lokið er."
+
+msgid "Keep power on until the job completes."
+msgstr "Halda máttur á þar til starf er lokið."
+
+msgid "Keep the system"
+msgstr "Halda kerfinu"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Haltu töflunni kveiktri þar til aðgerðinni lýkur."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Geymdu lykilorðið þitt. Það er ekki hægt að endurheimta."
 
 msgid "Kernel"
 msgstr "Kjarni"
 
+msgid "Kernel and channel"
+msgstr "Kjarni og rás"
+
+msgid "Kernel oops"
+msgstr "Kjarnaópa"
+
+msgid "Kernel panic"
+msgstr "Kernel panic"
+
+msgid "Kernel recovery"
+msgstr "Kjarna endurheimt"
+
+msgid "Kernel · "
+msgstr "Kjarni · "
+
+msgid "Key exists. Use session only."
+msgstr "Lykill er til. Notaðu aðeins setu."
+
+msgid "Key installation failed."
+msgstr "Lyklauppsetning mistókst."
+
 msgid "Keyboard"
 msgstr "Lyklaborð"
+
+msgid "Keyboard layout"
+msgstr "Lyklaborðsuppsetning"
+
+msgid "Keyboard layout and devices"
+msgstr "Lyklaborðsuppsetning og tæki"
+
+msgid "Keys only"
+msgstr "Aðeins lyklar"
+
+msgid "Keys only · 15 min"
+msgstr "Aðeins lyklar · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Aðeins lestur"
 
 msgid "Language"
 msgstr "Tungumál"
 
+msgid "Language and input"
+msgstr "Tungumál og inntak"
+
 msgid "Language name"
 msgstr "Íslenska"
+
+msgid "Last byte"
+msgstr "Síðasta bæti"
+
+msgid "Latest known local package"
+msgstr "Nýjasti þekkti staðbundni pakki"
+
+msgid "Layout"
+msgstr "Útlit"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Breytingar á skipulagi hafa áhrif á allt gagnasvæðið."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Skildu að minnsta kosti 64 GiB fyrir Android."
+
+msgid "Leaving cancels the download."
+msgstr "Hætta við niðurhal."
 
 msgid "Light"
 msgstr "Ljóst"
 
+msgid "Lines examined · "
+msgstr "Línur skoðaðar · "
+
+msgid "Linux space"
+msgstr "Linux pláss"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly samantekt"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly án aukahluta notar lager userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Sérsniðið"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Enginn valkostur"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Valfrjálsar skiptingar"
+
 msgid "List"
 msgstr "Listi"
+
+msgid "List truncated"
+msgstr "Listi styttur"
+
+msgid "Local "
+msgstr "Staðbundin "
+
+msgid "Local ZIP"
+msgstr "Staðbundin ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Staðbundin net ·   OpenSSH"
 
 msgid "Lock"
 msgstr "Læsa"
 
+msgid "Lock and monitor"
+msgstr "Læsa og fylgjast með"
+
+msgid "Lock and session"
+msgstr "Læsa og loka"
+
+msgid "Lock private screens"
+msgstr "Læsa einkaskjám"
+
+msgid "Lock rotation"
+msgstr "Læsa snúning"
+
+msgid "Lock when idle at home"
+msgstr "Læsa þegar aðgerðalaus heima"
+
+msgid "Locking cancels the paused queue."
+msgstr "Læsing hættir við biðröðina sem er í bið."
+
+msgid "Locking ends authorization."
+msgstr "Læsing endar heimild."
+
+msgid "Logs"
+msgstr "Annálar"
+
+msgid "Looking for archives…"
+msgstr "Leita að skjalasafni…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /  Persónulegar skrár"
+
+msgid "MTP + serial shell"
+msgstr "MTP + raðtengd skel"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lesa og skrifa"
+
+msgid "MTP · Read only"
+msgstr "MTP · Aðeins lestur"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Gerir staðbundið afrit af skránni root subvolume on the same drive. Nested subvolumes are excluded."
+
+msgid "Manage keys"
+msgstr "Stjórna lyklum"
+
+msgid "Manual"
+msgstr "Handvirkt"
+
+msgid "Manual capacity"
+msgstr "Handvirk getu"
+
+msgid "March"
+msgstr "mars"
+
+msgid "May"
+msgstr "maí"
+
+msgid "Measured power"
+msgstr "Mælt afl"
+
 msgid "Memory"
 msgstr "Minni"
+
+msgid "Memory in use"
+msgstr "Minni í notkun"
+
+msgid "Memory pressure · 10 s"
+msgstr "Minni þrýstingur · 10 s"
+
+msgid "Memory settings"
+msgstr "Minnisstillingar"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Flytja dulkóðuð Android gögn er ósönnuð."
+
+msgid "Minimums"
+msgstr "Lágmark"
+
+msgid "Missing SSH public key."
+msgstr "Vantar SSH dreifilykil."
+
+msgid "Missing UFS partition"
+msgstr "Vantar UFS skiptingu"
+
+msgid "Missing signature"
+msgstr "Vantar undirskrift"
 
 msgid "Mode"
 msgstr "Snið"
 
+msgid "Monday"
+msgstr "mánudagur"
+
+msgid "More actions  ›"
+msgstr "Fleiri aðgerðir ›"
+
 msgid "Mount"
 msgstr "Tengja í skráakerfið"
+
+msgid "Mount failure"
+msgstr "Tengingarvilla"
+
+msgid "Mount read-only"
+msgstr "Tengja leshæft"
 
 msgid "Mouse"
 msgstr "Mús"
@@ -332,35 +1841,188 @@ msgstr "Mús"
 msgid "Move"
 msgstr "Færa"
 
+msgid "Move to"
+msgstr "Færa í"
+
 msgid "Moving"
 msgstr "Færi"
+
+msgid "My files over USB"
+msgstr "Skrárnar mínar yfir USB"
 
 msgid "Name"
 msgstr "Heiti"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nafnið er þegar til. Veldu nýtt nafn."
+
+msgid "Name ↑"
+msgstr "Heiti ↑"
+
+msgid "Name…"
+msgstr "Skráarheiti…"
+
 msgid "Network"
 msgstr "Netkerfi"
+
+msgid "Network active"
+msgstr "Virkt net"
+
+msgid "Network backup"
+msgstr "Netöryggisafrit"
+
+msgid "Network operation failed"
+msgstr "Netkerfa mistókst"
+
+msgid "Network profiles"
+msgstr "Netsnið"
+
+msgid "Network removed"
+msgstr "Net fjarlægt"
+
+msgid "Network session ended."
+msgstr "Netsetu lauk."
+
+msgid "Network task"
+msgstr "Netverk"
+
+msgid "Network · RX + TX"
+msgstr "Net · RX + TX"
 
 msgid "New"
 msgstr "Nýtt"
 
+msgid "New file path"
+msgstr "Ný slóð að skrá"
+
 msgid "New folder"
 msgstr "Ný mappa"
+
+msgid "New unencrypted .img file"
+msgstr "Ný ódulrituð .img skrá"
 
 msgid "Next"
 msgstr "Næsta"
 
+msgid "Next RAM terminal"
+msgstr "Næsta RAM skjáhermi"
+
+msgid "Next boot target"
+msgstr "Næsta ræsimarkmið"
+
+msgid "Next boot · "
+msgstr "Næsta ræsing · "
+
+msgid "No Android data or shared boot state."
+msgstr "Engin Android gögn eða sameiginleg ræsistaða."
+
+msgid "No IPv4"
+msgstr "Engin IPv4"
+
+msgid "No USB data link"
+msgstr "Engin USB gagnatenging"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Enginn USB sögu fannst fyrir þetta val. Gerðu fulla öryggisafritun fyrst."
+
+msgid "No adjacent space"
+msgstr "Engin samliggjandi bil"
+
 msgid "No battery"
 msgstr "Engin rafhlaða"
+
+msgid "No differences in these home files."
+msgstr "Enginn munur í þessum heimaskrám."
+
+msgid "No disks"
+msgstr "Enginn diskur"
+
+msgid "No eligible Fedora administrator."
+msgstr "Enginn réttur Fedora stjórnandi."
+
+msgid "No eligible administrator"
+msgstr "Enginn hæfur stjórnandi"
+
+msgid "No eligible archives."
+msgstr "Engin gild skráarsafn."
+
+msgid "No image"
+msgstr "Engin mynd"
+
+msgid "No items yet."
+msgstr "Engir hlutir ennþá."
 
 msgid "No matches"
 msgstr "Engar samsvaranir"
 
+msgid "No matching archives."
+msgstr "Engar samsvarandi skráarsafn."
+
+msgid "No networks found. Scan again."
+msgstr "Engin net fundust. Leita aftur."
+
+msgid "No partitions in this view."
+msgstr "Engar skiptingar í þessari sýn."
+
+msgid "No password required"
+msgstr "Ekkert lykilorð krafist"
+
+msgid "No records"
+msgstr "Engar færslur"
+
+msgid "No records available."
+msgstr "Engar skrár fundust."
+
+msgid "No records to export."
+msgstr "Engar færslur til að flytja út."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ekkert svar frá tölvunni. Athugaðu USB gagnasnúruna og reyndu aftur."
+
+msgid "No saved computers"
+msgstr "Engar vistaðar tölvur"
+
+msgid "No sideload files."
+msgstr "Engar sideload skrár."
+
+msgid "No signature"
+msgstr "Engin undirskrift"
+
+msgid "No split without extra partitions."
+msgstr "Engin skipting án auka skiptingar."
+
+msgid "No trusted keyring"
+msgstr "Enginn traustur lyklakippa"
+
+msgid "No verified GPT."
+msgstr "Engin staðfest GPT."
+
+msgid "No verified installation path."
+msgstr "Engin staðfest uppsetningarslóð."
+
+msgid "No verified reset image available."
+msgstr "Engin staðfest endurstillingarmynd tiltæk."
+
+msgid "No visible error entries"
+msgstr "Engar sýnilegar villufærslur"
+
 msgid "Normal"
 msgstr "Venjulegt"
 
+msgid "Not charging"
+msgstr "Ekki að hlaða"
+
+msgid "Not mounted"
+msgstr "Ekki tengt"
+
+msgid "November"
+msgstr "nóvember"
+
 msgid "OK"
 msgstr "Í lagi"
+
+msgid "October"
+msgstr "október"
 
 msgid "Off"
 msgstr "Slökkt"
@@ -368,29 +2030,155 @@ msgstr "Slökkt"
 msgid "Offline"
 msgstr "Utan nets"
 
+msgid "Offline check"
+msgstr "Ótengd athugun"
+
 msgid "On"
 msgstr "Kveikt"
+
+msgid "On-screen keyboard"
+msgstr "Lyklaborð á skjánum"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Aðeins nafnlaus samantektir eru skrifaðar á USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Aðeins er hægt að eyða tómum möppum."
+
+msgid "Only local package information is shown."
+msgstr "Aðeins staðbundnar pakkaupplýsingar eru sýndar."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Aðeins kóða og stutt skýring eru innifalin."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Treystu aðeins þinni eigin tölvu. Þessi setu getur stjórnað Wi-Fi, SSH, skrám, öryggisafrit og uppfærslum í gegnum ukerec. Shell vinnusvæðið er tímabundið."
 
 msgid "Open"
 msgstr "Opna"
 
+msgid "Open MTP read-only"
+msgstr "Opna MTP lesa eingöngu"
+
+msgid "Open USB from Home first."
+msgstr "Opna USB frá Home fyrst."
+
 msgid "Open folder"
 msgstr "Opna möppu"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP undirskrift staðfest"
+
+msgid "Operation failed"
+msgstr "Aðgerð mistókst"
+
+msgid "Operation failed."
+msgstr "Aðgerð mistókst."
+
+msgid "Operation failed. Try again."
+msgstr "Aðgerð mistókst. Reyndu aftur."
+
+msgid "Operation stopped. "
+msgstr "Aðgerð stöðvuð. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Aðgerð ekki tiltæk. Athugaðu ræsiforsendur."
+
+msgid "Optional partitions"
+msgstr "Valfrjálsar skiptingar"
+
+msgid "Original extent"
+msgstr "Upprunalegt svið"
+
+msgid "Original partition table."
+msgstr "Upprunalega skipting töflu."
+
+msgid "Original userdata capacity"
+msgstr "Upprunalegt userdata rúmtak"
 
 msgid "Other"
 msgstr "Annað"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Annað skiptipláss eða óstuddur kjarni"
+
+msgid "Out of memory"
+msgstr "Ekki meira minni"
+
+msgid "Over voltage"
+msgstr "Yfir spennu"
+
+msgid "Overheat"
+msgstr "Ofhitnun"
+
 msgid "Overview"
 msgstr "Yfirlit"
+
+msgid "Overwrite data"
+msgstr "Skrifa yfir gögn"
 
 msgid "Owner"
 msgstr "Eigandi"
 
+msgid "Owner ID is preserved."
+msgstr "Eigandi ID er varðveitt."
+
 msgid "Ownership"
 msgstr "Eignarhald"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG vistuð í heimamöppuna þína."
+
+msgid "Package history"
+msgstr "Pökkunarsíða"
+
+msgid "Package installation"
+msgstr "Pakkauppsetning"
+
+msgid "Partition backup verified"
+msgstr "Afritun staðfest"
+
+msgid "Partition details"
+msgstr "Upplýsingar um skiptingu"
+
+msgid "Partition disk"
+msgstr "Skipting á diski"
+
+msgid "Partition manager"
+msgstr "SkiptingarstjóriName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Skiptingaráætlun · 1 MiB samræming"
+
+msgid "Partition sizes"
+msgstr "Stærð skiptingar"
+
+msgid "Partitioning"
+msgstr "Skipting"
+
+msgid "Partitions"
+msgstr "Skiptingar"
+
+msgid "Passed"
+msgstr "Framhjá"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Lykilorð · 8–128 bæti"
+
 msgid "Password"
 msgstr "Lykilorð"
+
+msgid "Password and key · 5 min"
+msgstr "Lykilorð og lykill · 5 min"
+
+msgid "Password required"
+msgstr "Lykilorð krafist"
+
+msgid "Password · 5 min"
+msgstr "Lykilorð · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Lykilorð, aðgerðalaus læsa og deiling"
 
 msgid "Paste"
 msgstr "Líma"
@@ -398,41 +2186,239 @@ msgstr "Líma"
 msgid "Pause"
 msgstr "Á pásu"
 
+msgid "Paused"
+msgstr "Í bið"
+
+msgid "Pending"
+msgstr "Í bið"
+
+msgid "Per action"
+msgstr "Á aðgerð"
+
 msgid "Performance"
 msgstr "Afköst"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Viltu eyða þessum hlut varanlega? Þetta er ekki hægt að afturkalla."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Heimild rennur út eftir 20 sekúndur án tengingar. Þú getur reynt aftur."
 
 msgid "Permissions"
 msgstr "Heimildir"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Persónuleg gögn og aukaforrit eru deilt."
+
+msgid "Physical keyboard"
+msgstr "Lyklaborð"
+
+msgid "Physical partitions"
+msgstr "Líkamlegar skiptingarComment"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Setja inn 24 Dec Stöðugt eða studd Xiaomi vélbúnaður ZIP Á sýningunni USB drif root eða keyra adb sideload file.zip Á tölvunni. Þetta skref hleður aðeins skránni inn í RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Settu samsvarandi .zip.asc undirskrift útgefandans við hliðina á ZIP."
+
+msgid "Plan new layout"
+msgstr "Skipuleggja nýja skipulag"
+
+msgid "Planned · information only"
+msgstr "Fyrirhugað · aðeins til upplýsinga"
+
+msgid "Please wait…"
+msgstr "Vinsamlegast bíddu…"
+
+msgid "Poor"
+msgstr "Lélegt"
+
+msgid "Power button · Turn off display"
+msgstr "Power hnappur · Slökkva á skjánum"
+
+msgid "Power or layout changed"
+msgstr "Kraftur eða útlit breytt"
+
+msgid "Power source"
+msgstr "Aflgjafi"
+
+msgid "Powered"
+msgstr "Kveikt"
+
+msgid "Preflight changed"
+msgstr "Forskoðun breytt"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Undirbýr aðeins skrár. Engar skiptingar skrifaðar."
+
+msgid "Preparing encrypted backup"
+msgstr "Undirbú dulkóðuð öryggisafrit"
+
+msgid "Preparing installation"
+msgstr "Undirbúa uppsetningu"
+
+msgid "Preparing system files…"
+msgstr "Undirbúa kerfisskrár…"
+
 msgid "Preview"
 msgstr "Forskoðun"
+
+msgid "Preview unavailable."
+msgstr "Forskoðun ekki tiltæk."
 
 msgid "Previous"
 msgstr "Fyrra"
 
+msgid "Previous boot"
+msgstr "Fyrri ræsing"
+
 msgid "Privacy"
 msgstr "Gagnaleynd"
+
+msgid "Processes"
+msgstr "Ferli"
+
+msgid "Processing"
+msgstr "Vinnsla"
 
 msgid "Processor"
 msgstr "Örgjörvi"
 
+msgid "Profile permissions"
+msgstr "Aðgangsheimildir að prófíl"
+
 msgid "Properties"
 msgstr "Eiginleikar"
+
+msgid "Proposed layout"
+msgstr "Tillaga að útliti"
+
+msgid "Protected"
+msgstr "Verndað"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Verndað skipting · Get ekki breytt"
+
+msgid "Protective MBR signature differs"
+msgstr "Hlífðar MBR undirskrift er mismunandi"
 
 msgid "Queue"
 msgstr "Prentröð"
 
+msgid "RAM copy required"
+msgstr "Nauðsynlegt er að hafa afrit í RAM"
+
+msgid "RAM only"
+msgstr "Aðeins RAM"
+
+msgid "RPM database"
+msgstr "RPM gagnagrunnur"
+
+msgid "RPM integrity"
+msgstr "RPM heilleiki"
+
+msgid "Raw disk access"
+msgstr "Beinn aðgangur að diski"
+
+msgid "Raw partition"
+msgstr "RAW skipting"
+
+msgid "Read"
+msgstr "Rautt"
+
+msgid "Read USB drive"
+msgstr "Lesa USB drif"
+
 msgid "Read only"
 msgstr "Skrifvarið"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Lesa aðeins · Núverandi skrár eru óbreytt."
+
+msgid "Read only · GPT"
+msgstr "Aðeins lestur · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lestu allan skiptinguna og vistaðu dulkóðuð mynd á USB. Bæði ræsisvæðin eru óbreytt."
+
+msgid "Read-only MTP"
+msgstr "Eingöngu lestur MTP"
+
+msgid "Read-only inspection"
+msgstr "Aðeins-lesanleg skoðun"
+
+msgid "Read-only location or access denied."
+msgstr "Aðgangur hafnaður."
+
+msgid "Read-only snapshot"
+msgstr "Eingöngu lesanleg skjámynd"
+
+msgid "Read-only snapshot created"
+msgstr "Búið til lesanlegt skjámynd"
+
+msgid "Readback mismatch"
+msgstr "Staðfesting eftir skrifun mistókst"
+
+msgid "Reading USB…"
+msgstr "Les USB…"
+
+msgid "Reboot system"
+msgstr "Endurræsa kerfi"
+
+msgid "Receive ZIP"
+msgstr "Sækja ZIP"
+
+msgid "Reclaimable"
+msgstr "Endurheimtanlegt minni"
+
+msgid "Recovery"
+msgstr "Endurheimta"
+
+msgid "Recovery key saved."
+msgstr "Endurheimtarlykill vistaður."
+
+msgid "Recovery login only"
+msgstr "Aðeins endurheimta innskráningu"
+
+msgid "Recovery slots"
+msgstr "Batna rifa"
+
+msgid "Recovery wizard"
+msgstr "Endurheimtuálfur"
+
+msgid "Redact logs"
+msgstr "Breyta annálum"
 
 msgid "Refresh"
 msgstr "Endurhlaða"
 
+msgid "Refresh current sizes."
+msgstr "Endurnýja núverandi stærðir."
+
+msgid "Regular archive required"
+msgstr "Venjulegt skráarsafn krafist"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Endursetja Fedora og halda reikningum og /home?"
+
 msgid "Reject"
 msgstr "Hafna"
 
+msgid "Rejected · "
+msgstr "Hafnað · "
+
+msgid "Release"
+msgstr "Útgáfa"
+
+msgid "Release to unlock"
+msgstr "Sleppa til að opna"
+
 msgid "Remove"
 msgstr "Fjarlægja"
+
+msgid "Removes extra Linux partitions."
+msgstr "Fjarlægir auka Linux skiptingar."
 
 msgid "Rename"
 msgstr "Endurnefna"
@@ -440,29 +2426,248 @@ msgstr "Endurnefna"
 msgid "Repair"
 msgstr "Viðgerð"
 
+msgid "Repair core packages"
+msgstr "Lagfæra kjarnapakka"
+
+msgid "Repair system"
+msgstr "Viðgerð kerfi"
+
+msgid "Repair with DNF"
+msgstr "Laga með DNF"
+
+msgid "Repair…"
+msgstr "Lagfæra…"
+
+msgid "Report"
+msgstr "Skýrsla"
+
+msgid "Requires a known host and key."
+msgstr "Krefst þekkts vélbúnaðar og lykils."
+
+msgid "Requires signed installation media."
+msgstr "Krefst undirritaðs uppsetningarmiðils."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Krefst upprunalega GPT öryggisafrit af þessu tæki."
+
+msgid "Rescue image size"
+msgstr "Stærð myndar"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Áskilja að minnsta kosti 40 GiB fyrir Fedora."
+
 msgid "Reset"
 msgstr "Endurstilla"
+
+msgid "Reset Fedora"
+msgstr "Endurstilla Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Endurstilla IP og DNS sjálfvirkt?"
+
+msgid "Reset Linux"
+msgstr "Endurstilla Linux"
+
+msgid "Reset complete"
+msgstr "Endurstilla lokið"
 
 msgid "Restart"
 msgstr "Endurræsa"
 
+msgid "Restart confirmation"
+msgstr "Endurræsa staðfestingu"
+
+msgid "Restart now?"
+msgstr "Endurræsa?"
+
 msgid "Restore"
 msgstr "Endurheimta"
+
+msgid "Restore a file from this archive"
+msgstr "Endurheimta skrá frá þessu skráarsafni"
+
+msgid "Restore local kernel"
+msgstr "Endurheimta staðbundinn kjarna"
+
+msgid "Restore one file"
+msgstr "Endurheimta eina skrá"
+
+msgid "Restore stock"
+msgstr "Endurheimta stokkinn"
+
+msgid "Restore stock layout"
+msgstr "Endurheimta uppsetningu"
+
+msgid "Restore the original swappiness."
+msgstr "Endurheimta upprunalega swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Endurheimta vmlinuz úr samsvarandi RPM- staðfestri linux.img. Halda upprunalegu. Ræsihólf eru óbreytt."
+
+msgid "Restore your primary group"
+msgstr "Endurheimta aðalhópinn"
+
+msgid "Restores the Android data partition."
+msgstr "Endurheimtir Android gögn skipting."
 
 msgid "Resume"
 msgstr "Halda áfram"
 
+msgid "Resume chain"
+msgstr "Halda áfram keðju"
+
 msgid "Retry"
 msgstr "Reyna aftur"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Fara heim, festa ext4 eða exFAT drif og opna í gegnum Backup."
+
+msgid "Review"
+msgstr "Endurskoða"
+
+msgid "Review and extract to a folder"
+msgstr "Skoða og afþjappa í möppu"
+
+msgid "Review errors and export a report"
+msgstr "Skoða villur og flytja út skýrslu"
+
+msgid "Review required"
+msgstr "Endurskoðunar þarf"
+
+msgid "Review…"
+msgstr "Endurskoða…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Hætta á gagnatapi."
+
+msgid "Role and state"
+msgstr "Hlutverk og staða"
+
+msgid "Role, speed and power"
+msgstr "Hlutverk, hraði og kraftur"
+
+msgid "Root digest mismatch"
+msgstr "Mismunur á gátsumma rótarskráarkerfis"
+
+msgid "Root only"
+msgstr "Aðeins rót"
+
+msgid "Root unverified"
+msgstr "Óstaðfest rót"
 
 msgid "Rotation"
 msgstr "Snúningur"
 
+msgid "Running kernel"
+msgstr "Keyrandi kjarni"
+
+msgid "Rust shell"
+msgstr "Rust skelName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust skel eða Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux merki"
+
+msgid "SHA finish"
+msgstr "Ekki tókst að klára SHA"
+
+msgid "SHA init"
+msgstr "Gat ekki ræst SHA"
+
+msgid "SHA update"
+msgstr "Gat ekki uppfært SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 er athugað. Engin uppsetning."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 samsvörun · Óundirrituð"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 misræmi"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 staðfest"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 staðfest · Athuga undirskrift"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 staðfest. Engin skipting skrifar."
+
+msgid "SSH destination"
+msgstr "SSH áfangastaður"
+
+msgid "SSH key only"
+msgstr "Aðeins SSH lykill"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH yfir Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH með lykilorði"
+
+msgid "Safety checks"
+msgstr "Öryggisskoðanir"
+
+msgid "Safety timer expire"
+msgstr "Öryggistími rennur út"
+
+msgid "Sample text"
+msgstr "Dæmi um texta"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Aðeins sýnishorn af texta. Ekki slá inn lykilorð."
+
+msgid "Saturday"
+msgstr "laugardagur"
+
 msgid "Save"
 msgstr "Vista"
 
+msgid "Save GPT"
+msgstr "Vista GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Vista GPT í RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Vista GPT á USB og athugaðu"
+
+msgid "Save network   ·   Off"
+msgstr "Vista net  ·   Slökkt"
+
+msgid "Save network   ·   On"
+msgstr "Vista net  ·   Á"
+
+msgid "Save permissions"
+msgstr "Vista heimildir"
+
+msgid "Save · Off"
+msgstr "Vista · Slökkt"
+
+msgid "Save · On"
+msgstr "Vista · Á"
+
 msgid "Saved networks"
 msgstr "Vistuð net"
+
+msgid "Saved password"
+msgstr "Vistað lykilorð"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Vistað · Endurtengja til að sækja um"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Vistar GPT öryggisafrit á USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Scale, birtustig, þema og snúningur"
+
+msgid "Scan"
+msgstr "Skanna"
 
 msgid "Scanning"
 msgstr "Skanna"
@@ -470,29 +2675,188 @@ msgstr "Skanna"
 msgid "Scanning…"
 msgstr "Skanna…"
 
+msgid "Screen off"
+msgstr "Slökkt á skjánum"
+
 msgid "Screenshot"
 msgstr "Skjámynd"
 
 msgid "Search"
 msgstr "Leita"
 
+msgid "Search folder"
+msgstr "Leita í möppu"
+
+msgid "Second only"
+msgstr "Aðeins sekúndur"
+
+msgid "Security and privacy"
+msgstr "Öryggi og persónuvernd"
+
 msgid "Select"
 msgstr "Velja"
+
+msgid "Select USB data partition"
+msgstr "Veldu USB gagnaskiptingu"
+
+msgid "Select a layout or stock restore first."
+msgstr "Veldu skipulag eða lager endurheimta fyrst."
 
 msgid "Select all"
 msgstr "Velja allt"
 
+msgid "Select files"
+msgstr "Velja skrár"
+
+msgid "Select files and verify the copy"
+msgstr "Veldu skrár og staðfestu afrit"
+
+msgid "Select second archive"
+msgstr "Veldu annað skráarsafn"
+
+msgid "Select the other slot to verify it."
+msgstr "Veldu aðra raufina til að staðfesta það."
+
+msgid "Select to preview"
+msgstr "Velja til forskoðunar"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Valdar skrár verða afritaðar á USB og staðfestar."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Senda undirritaða mynd eða setja USB drif."
+
+msgid "Send the signature in ADB mode."
+msgstr "Senda undirskrift í ADB ham."
+
+msgid "September"
+msgstr "september"
+
+msgid "Serial shell"
+msgstr "Raðtengd skel"
+
+msgid "Serial shell active"
+msgstr "Raðtenging í gangi"
+
+msgid "Server active"
+msgstr "Þjónninn virkur"
+
+msgid "Services"
+msgstr "Þjónusta"
+
 msgid "Session"
 msgstr "Seta"
+
+msgid "Session closed. Sign in again."
+msgstr "Setu lokað. Skráðu þig aftur inn."
+
+msgid "Session key installed."
+msgstr "Setulykill uppsettur."
+
+msgid "Session only"
+msgstr "Aðeins setur"
+
+msgid "Set SSH password"
+msgstr "Setja SSH lykilorð"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Setja lykilorð fyrir endurheimt. Skrár og lyklar hverfa þegar nettengingu er hætt."
+
+msgid "Set an SSH password"
+msgstr "Setja SSH lykilorð"
+
+msgid "Set password and start SSH"
+msgstr "Stilla lykilorð og ræsa SSH"
+
+msgid "Set size"
+msgstr "Setja stærð"
+
+msgid "Set start"
+msgstr "Setja upphaf"
 
 msgid "Settings"
 msgstr "Stillingar"
 
+msgid "Settings · Could not save"
+msgstr "Stillingar · Ekki tókst að vista"
+
+msgid "Setup"
+msgstr "Setja upp"
+
+msgid "Setup preparation"
+msgstr "Uppsetning undirbúningur"
+
+msgid "Share Linux volume"
+msgstr "Deila Linux tæki"
+
+msgid "Sharing /home over MTP"
+msgstr "Deila /home yfir MTP"
+
+msgid "Shell"
+msgstr "Skelja"
+
+msgid "Shell and files"
+msgstr "Skelja og skrár"
+
+msgid "Short image"
+msgstr "Mynd of stutt"
+
 msgid "Show"
 msgstr "Sýna"
 
+msgid "Show partitions"
+msgstr "Sýna skiptingar"
+
+msgid "Shrinking disabled"
+msgstr "Skráarsamþjöppun óvirk"
+
+msgid "Sign in as an administrator"
+msgstr "Skráðu þig inn sem stjórnandi"
+
+msgid "Sign in to the terminal"
+msgstr "Skráðu þig inn í skjáhermi"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Skráðu þig inn með Fedora Sláðu inn lykilorð eða sendu póst Ed25519 dreifilykill með ssh-key yfir raðnúmer."
+
+msgid "Signature check"
+msgstr "Athuga undirskrift"
+
+msgid "Signature present"
+msgstr "Undirskrift til staðar"
+
+msgid "Signed receipts"
+msgstr "Undirritaðar kvittanir"
+
+msgid "Since install "
+msgstr "Frá uppsetningu "
+
 msgid "Size"
 msgstr "Stærð"
+
+msgid "Size "
+msgstr "Stærð "
+
+msgid "Size ↓"
+msgstr "Stærð ↓"
+
+msgid "Slot"
+msgstr "Ræsispil"
+
+msgid "Slot "
+msgstr "Ræsispil "
+
+msgid "Slot change currently locked."
+msgstr "Breyting á reit er læst."
+
+msgid "Slot unavailable"
+msgstr "Ekki í boði"
+
+msgid "Snapshot"
+msgstr "Myndskeið"
+
+msgid "Snapshots"
+msgstr "Myndskeið"
 
 msgid "Sorting"
 msgstr "Röðun"
@@ -500,50 +2864,431 @@ msgstr "Röðun"
 msgid "Source"
 msgstr "Uppruni"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Uppspretta eða tengt USB drif vantar."
+
+msgid "Space"
+msgstr "Rúmmál"
+
+msgid "Space allocation"
+msgstr "Rýmisdreifing"
+
+msgid "Space released   ·   "
+msgstr "Pláss sleppt   ·   "
+
+msgid "Space · "
+msgstr "Rúmmál · "
+
+msgid "Speed / maximum"
+msgstr "Hraði / hámark"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stöðug útgáfa · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Setja í bið"
+
+msgid "Standalone Recovery"
+msgstr "Sjálfstæður bata"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Standa-einn bata · PID 1"
+
 msgid "Start"
 msgstr "Ræsa"
+
+msgid "Start "
+msgstr "Byrja "
+
+msgid "Start ZRAM"
+msgstr "Ræsa ZRAM"
+
+msgid "Start backup"
+msgstr "Hefja öryggisafrit"
+
+msgid "Start repair"
+msgstr "Hefja viðgerð"
 
 msgid "Starting"
 msgstr "Ræsi"
 
+msgid "Starting ADB…"
+msgstr "Ræsi ADB…"
+
+msgid "Starting network services…"
+msgstr "Ræsa netþjónustu…"
+
 msgid "Status"
 msgstr "Staða"
+
+msgid "Stock images required"
+msgstr "Stock myndir krafist"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock label userdata size conflict. Stilla skiptingu."
 
 msgid "Stop"
 msgstr "Stöðva"
 
+msgid "Stop SSH"
+msgstr "Stöðva SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Stöðva tæmingu ZRAM"
+
+msgid "Stop network"
+msgstr "Stöðva net"
+
+msgid "Stop networking and serial first."
+msgstr "Stöđva net og raðnúmer fyrst."
+
+msgid "Stop networking before starting ADB."
+msgstr "Hættu netkerfi áður en þú byrjar ADB."
+
+msgid "Stop networking first."
+msgstr "Hættu ađ tengjast fyrst."
+
+msgid "Stop serial first."
+msgstr "Stöđvađu röđ fyrst."
+
+msgid "Stop sharing"
+msgstr "Hætta við samnýtingu"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Hættu að deila eftir flutning. Staðfestu í Fedora / Xiaomi ZIP. Flutningur skrifar aðeins í RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Stöðva net setu á Wi-Fi síðu fyrst."
+
 msgid "Stopping"
 msgstr "Stöðva"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Stöðva við villu. Ljúka afrit eru varðveitt."
+
+msgid "Storage"
+msgstr "Geymslurými"
+
+msgid "Storage check"
+msgstr "Geymsluskoðun"
+
+msgid "Storage or system change"
+msgstr "Geymsla eða kerfisbreyting"
+
+msgid "Storage usage"
+msgstr "Geymslunotkun"
+
+msgid "Storage —"
+msgstr "Geymsla —"
+
+msgid "Stylus"
+msgstr "Penni"
+
+msgid "Summary"
+msgstr "Samantekt"
+
+msgid "Summary exported"
+msgstr "Yfirlit flutt út"
+
+msgid "Sunday"
+msgstr "sunnudagur"
+
+msgid "Super digest mismatch"
+msgstr "Ógild gátsumma fyrir super"
+
+msgid "Supported"
+msgstr "Stuðningur"
 
 msgid "Suspended"
 msgstr "Stöðvað"
 
+msgid "Swap"
+msgstr "Skiptiminni"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap í notkun · hreinsast við endurræsingu"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Að minnsta kosti 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap tilhneiging"
+
+msgid "Swipe up to unlock"
+msgstr "Strjúktu upp til að opna"
+
+msgid "Sync failed"
+msgstr "Samstilling mistókst"
+
 msgid "System and disk"
 msgstr "Kerfi og diskur"
+
+msgid "System archives"
+msgstr "Kerfisskráarsafn"
+
+msgid "System files can be changed or deleted."
+msgstr "Kerfi skrár er hægt að breyta eða eyða."
 
 msgid "System health"
 msgstr "Ástand kerfis"
 
+msgid "System repair"
+msgstr "Kerfisviðgerðir"
+
+msgid "System slot"
+msgstr "Kerfisrauf"
+
+msgid "System slots"
+msgstr "Kerfisræsingarraufar"
+
+msgid "System summary"
+msgstr "Kerfisyfirlit"
+
+msgid "System terminal"
+msgstr "Kerfisskjáhermi"
+
+msgid "Tap for SFTP and resume"
+msgstr "Pikkaðu á SFTP og haltu áfram"
+
+msgid "Tap to change a filter"
+msgstr "Bankaðu til að breyta síu"
+
+msgid "Target"
+msgstr "Markmið"
+
+msgid "Target folder already exists."
+msgstr "Viðfangsmöppu er þegar til."
+
 msgid "Task"
 msgstr "Verk"
+
+msgid "Task session"
+msgstr "Verkefnasetur"
 
 msgid "Temperature"
 msgstr "Hitastig"
 
+msgid "Temporary RAM session"
+msgstr "Tímabundin RAM setu"
+
+msgid "Temporary files · RAM"
+msgstr "Tímabundnar skrár · RAM"
+
 msgid "Terminal"
 msgstr "Skjáhermir"
+
+msgid "Terminal limit"
+msgstr "Skjáhermitakmörk"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Ekki tókst að staðfesta ræsimyndina og slóðina til að endurheimta. Halda virku raufinni."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Áfangastaðurinn er frábrugðinn upprunanum. Haltu upprunalega disknum og reyndu annan disk."
+
+msgid "The original GPT cannot restore files."
+msgstr "Upprunalega GPT getur ekki endurheimt skrár."
+
+msgid "Thermals"
+msgstr "Thermal"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ekki er hægt að bæta þessum hlutverkum við Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Þetta öryggisafrit útilokar heimaskrár."
+
+msgid "This control requires an active desktop session."
+msgstr "Þessi stjórn krefst virkrar skjáborðssetu."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Þessi aðgerð krefst þess að Fedora stjórnandi sé uppsettur."
+
+msgid "Thursday"
+msgstr "fimmtudagur"
+
+msgid "Timeout"
+msgstr "Tímamörk"
 
 msgid "Total"
 msgstr "Alls"
 
+msgid "Total DNF cache "
+msgstr "Samtals DNF skyndiminni "
+
+msgid "Touch to apply"
+msgstr "Snerta til að sækja um"
+
+msgid "Trailing image bytes"
+msgstr "Auka bæti eftir mynd"
+
+msgid "Transfer cancelled."
+msgstr "Flutningur hættur."
+
+msgid "Transfer complete"
+msgstr "Flytja til"
+
+msgid "Transfer error"
+msgstr "Flutningsvilla"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Flytja aðeins · Uppsetning þarf undirskrift"
+
+msgid "Transfer state unavailable."
+msgstr "Flutningsstaða er ekki tiltæk."
+
+msgid "Truncated ZIP member"
+msgstr "Ófullkomin skrá í ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Traust tölva · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Traustar tölvur"
+
+msgid "Tuesday"
+msgstr "þriðjudagur"
+
+msgid "Turbo charge"
+msgstr "Turbo hleðsla"
+
+msgid "Turbo charging"
+msgstr "Turbo hleðsla"
+
+msgid "Two Fedora copies"
+msgstr "Tveir Fedora eintök"
+
+msgid "Type WRITE to confirm"
+msgstr "Sláðu inn WRITE til að staðfesta"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Sláðu inn til að staðfesta · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS og eignarhald"
+
+msgid "UFS driver"
+msgstr "UFS rekilvilla"
+
+msgid "UFS free"
+msgstr "UFS ókeypis"
+
+msgid "UFS partitions"
+msgstr "UFS skipting"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Varahlutir blokkir"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Hvert val hefur sína eigin öryggiskeðju"
+
+msgid "USB + network"
+msgstr "USB + net"
+
+msgid "USB Connection"
+msgstr "USB tenging"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB diskur / Full Linux skipting"
+
+msgid "USB and downloaded archives"
+msgstr "USB og sótt skjalasafn"
+
 msgid "USB and snapshots"
 msgstr "USB og skyndimyndir"
+
+msgid "USB backup"
+msgstr "USB öryggisafrit"
+
+msgid "USB backups"
+msgstr "USB afrit"
+
+msgid "USB chain verified"
+msgstr "USB keðja staðfest"
+
+msgid "USB change · Data loss risk"
+msgstr "USB breyting · Hætta á gagnatapi"
+
+msgid "USB configured"
+msgstr "USB stillt"
+
+msgid "USB connection"
+msgstr "USB tenging"
+
+msgid "USB devices"
+msgstr "USB tækiName"
+
+msgid "USB drive"
+msgstr "USB drif"
+
+msgid "USB error"
+msgstr "USB villa"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB möppu   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB laus"
+
+msgid "USB image detected"
+msgstr "USB mynd fannst"
+
+msgid "USB input is detected automatically."
+msgstr "USB inntak er greind sjálfkrafa."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB eða ADB · Upprunalega ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB skipting skrifuð og staðfest"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB stefna lokar MTP fyrir innskráningu."
+
+msgid "USB policy blocks data before login."
+msgstr "USB stefna lokar gögnum fyrir innskráningu."
+
+msgid "USB recovery media"
+msgstr "USB bata miðill"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root mappa · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB stillingar"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-samnýting bíður staðfestingar á tæki."
+
+msgid "USB tools"
+msgstr "USB tólName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ekki tiltækt. Samnýting er óvirk."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi og SSH"
 
+msgid "Unallocated"
+msgstr "Óúthlutað"
+
 msgid "Unavailable"
 msgstr "Ekki tiltækt"
+
+msgid "Undo"
+msgstr "Afturkalla"
+
+msgid "Undo only the last unused creation"
+msgstr "Afturkalla aðeins síðasta ónotaða myndun"
+
+msgid "Undo…"
+msgstr "Afturkalla…"
+
+msgid "Unexpected UFS extent"
+msgstr "Óvænt UFS svið"
+
+msgid "Unexpected shutdown"
+msgstr "Óvænt lokun"
 
 msgid "Unknown"
 msgstr "Óþekkt"
@@ -551,14 +3296,128 @@ msgstr "Óþekkt"
 msgid "Unlock"
 msgstr "Aflæsa"
 
+msgid "Unlock encrypted storage"
+msgstr "Opna dulkóðuð geymsla"
+
+msgid "Unlock rotation"
+msgstr "Aflæsa snúningi"
+
+msgid "Unlock storage"
+msgstr "Opna geymslu"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Opnađu dulritađa diskinn fyrst."
+
 msgid "Unmount"
 msgstr "Aftengja skráakerfinu"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Aftengdu Fedora og keyrðu leshæfa e2fsck skoðun."
+
+msgid "Unsafe device or power state"
+msgstr "Óöruggt tæki eða rafmagnsstaða"
+
+msgid "Unspecified failure"
+msgstr "Ótilgreind bilun"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Óstuddur eða skemmdur Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Óstudd eða skemmd fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Óstudd hleðsla"
+
+msgid "Unsupported sparse chunk"
+msgstr "Óstuddur blokk með litlum myndum"
+
+msgid "Until reboot"
+msgstr "Þar til endurræsa"
+
+msgid "Unverified partition geometry"
+msgstr "Ósönnuð rúmfræði skiptingar"
 
 msgid "Update"
 msgstr "Uppfæra"
 
+msgid "Update Fedora"
+msgstr "Uppfæra Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Uppfærsla eða viðgerð með DNF"
+
+msgid "Updating"
+msgstr "Uppfæri"
+
 msgid "Uptime"
 msgstr "Uppitími"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Notaðu skráðan SSH lykil í allt að 15 mínútur. Að læsa eða stöðva netið lokar aðgangi."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Notaðu eingöngu einnota USB miðla. Skráakerfi óbreytt."
+
+msgid "Use key only"
+msgstr "Nota aðeins lykla"
+
+msgid "Use the built-in touchscreen."
+msgstr "Notaðu innbyggða snertiskjáinn."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Notaðu snertiskjáinn og sláðu inn lykilorðið þitt."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Nota aðeins traust Wi-Fi net. Valinn Fedora notandi getur skráð sig inn með lykilorði eða skráðum lykli í fimm mínútur. Staðfestu fingrafar vélar á tölvunni."
+
+msgid "User session"
+msgstr "Notandasetur"
+
+msgid "Verified"
+msgstr "Staðfest"
+
+msgid "Verify"
+msgstr "Staðfesta"
+
+msgid "Verify ZIP"
+msgstr "Staðfesta ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Staðfesta og lengja keðjuna á sama áfangastað"
+
+msgid "Verify and stage"
+msgstr "Staðfesta og undirbúa"
+
+msgid "Verify chain"
+msgstr "Staðfesta keðju"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Staðfestu fjórar Fedora myndir fyrir uppsetningu. Xiaomi firmware staðfesting skrifar aldrei skiptingar."
+
+msgid "Verify host key · reget / reput"
+msgstr "Staðfesta hýsilslykil · reget / reput"
+
+msgid "Verify image"
+msgstr "Staðfesta mynd"
+
+msgid "Verify installer…"
+msgstr "Staðfesta uppsetningu…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Staðfesta staðbundna vmlinuz skrá"
+
+msgid "Verify this host key on your PC."
+msgstr "Staðfestu þennan hýsingarlykil á tölvunni þinni."
+
+msgid "Verifying"
+msgstr "Staðfesti"
+
+msgid "Verifying SHA-256…"
+msgstr "Staðfesti SHA-256…"
+
+msgid "View contents"
+msgstr "Skoða innihald"
 
 msgid "View log"
 msgstr "Skoða annál"
@@ -566,11 +3425,131 @@ msgstr "Skoða annál"
 msgid "View logs"
 msgstr "Skoða annál"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "VIÐVÖRUN — FULL DISK ACCESS"
+
+msgid "WPA2 password"
+msgstr "WPA2 lykilorð"
+
+msgid "Waiting for PC"
+msgstr "Bíð eftir tölvu"
+
+msgid "Waiting for a computer"
+msgstr "Bíða eftir tölvu"
+
+msgid "Waiting for host"
+msgstr "Bíð eftir vél"
+
+msgid "Waiting for the computer"
+msgstr "Bíð eftir tölvunni"
+
+msgid "Warm"
+msgstr "Hlýtt"
+
 msgid "Warning"
 msgstr "Viðvörun"
 
+msgid "Watchdog"
+msgstr "Varđhundur"
+
+msgid "Watchdog timer expire"
+msgstr "Tími vakthunds rennur út"
+
+msgid "Wear warning"
+msgstr "Wear viðvörun"
+
+msgid "Wednesday"
+msgstr "miðvikudagur"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi tæki ekki tiltækt."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi tæki óstýrt."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi tengi vantar."
+
 msgid "Wi-Fi password"
 msgstr "Wi-Fi lykilorð"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Án Fedora, Wi-Fi og SSH keyra í RAM."
+
+msgid "Working"
+msgstr "Vinna"
+
+msgid "Working…"
+msgstr "Vinna…"
+
+msgid "Writable clone"
+msgstr "Skrifanlegt klón"
+
+msgid "Writable clone created"
+msgstr "Búið til skriflegt klón"
+
+msgid "Write"
+msgstr "Skrifa"
+
+msgid "Write and verify"
+msgstr "Skrifa og staðfesta"
+
+msgid "Write failed"
+msgstr "Skrifa mistókst"
+
+msgid "Write image"
+msgstr "Skrifa mynd"
+
+msgid "Write not verified. Check disk. "
+msgstr "Skrifa ekki staðfest. Athuga disk. "
+
+msgid "Write to partition…"
+msgstr "Skrifa á skiptingu…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Skrifa ósönnuð. Varðveittu USB-afritunartækið þitt."
+
+msgid "Writeback"
+msgstr "Skrifa á disk"
+
+msgid "Write…"
+msgstr "Skrifa…"
+
+msgid "Writing image"
+msgstr "Skrifa mynd"
+
+msgid "Wrong UFS LUN"
+msgstr "Röng UFS rökfræðieining"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Þú gætir tapað gögnum eða komið í veg fyrir að Linux ræsist."
+
+msgid "Your Fedora password is required."
+msgstr "Lykilorð Fedora er nauðsynlegt."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Heimamappan þín er deilt yfir MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Heimilismöppuna þína · Lesa aðeins skipanir"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP og .sha256 passa ekki saman. Fáðu nýtt afrit."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM þarf að minnsta kosti 1.5 GiB í boði."
+
+msgid "ext4 error"
+msgstr "ext4 villa"
+
+msgid "raw"
+msgstr "hrátt"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "bata · RAM aðeins · 5 mínútur"
+
+msgid "root · Writable"
+msgstr "root · Skrifanlegt"
 
 msgid "‹  Back"
 msgstr "‹  Til baka"

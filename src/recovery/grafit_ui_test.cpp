@@ -137,6 +137,15 @@ int main() {
             assert(!demo.turkish);
         }
         assert(demo.setLocale("ja") && demo.L("Dosyalar", "Files") == "ファイル");
+        for (auto &l : i18n::locales) {
+            assert(demo.setLocale(l.code));
+            assert(demo.t("Thursday")==l.lookup("Thursday"));
+            auto language=demo.healthLanguage();
+            assert(language("Şarj oluyor", "Charging")==l.lookup("Charging"));
+            assert(language("Önceki açılış", "Previous boot")==l.lookup("Previous boot"));
+            for (auto &entry : UI::qrData)
+                for (int col : {1,2}) assert(demo.t(entry[col]).data()!=entry[col]);
+        }
         for (auto &m : i18n::masks) {
             assert(i18n::mask(m.text) == &m);
             assert(p.shapedLabel(m.text, 20, 50, 32, 0xffffff, 400, 0));

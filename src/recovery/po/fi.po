@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Täysi varmuuskopiointi"
+
+msgid "   Incremental"
+msgstr "   Varmuuskopioi vain muutokset"
+
+msgid "   Path too long"
+msgstr "   Polku liian pitkä"
+
 msgid "   ·   Connected"
 msgstr "   ·   Yhdistetty"
+
+msgid "   ·   First "
+msgstr "   ·   Ensimmäinen "
+
+msgid "   ·   Saved"
+msgstr "   ·   Tallennettu"
+
+msgid " GB free"
+msgstr " GB vapaa"
+
+msgid " day"
+msgstr " päivä"
+
+msgid " days"
+msgstr " päivää"
+
+msgid " entries   ·   "
+msgstr " merkintöjä   ·   "
+
+msgid " free"
+msgstr " vapaa"
+
+msgid " items"
+msgstr " Kohteet"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Verkot   ·   Valitse tukiasema"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " valittu"
+
+msgid " · Active"
+msgstr " · Aktiivinen"
+
+msgid " · External disk"
+msgstr " · Ulkoinen kiintolevy"
+
+msgid " · Fast"
+msgstr " · Nopea"
+
+msgid " · High"
+msgstr " · Korkea"
+
+msgid " · Lowest battery"
+msgstr " · Alin akku"
+
+msgid " · No battery data"
+msgstr " · Ei akkutietoja"
+
+msgid " · Standard"
+msgstr " · Standardi"
+
+msgid " · Trickle"
+msgstr " · Akun hidas latautuminen"
 
 msgid "+ Folder"
 msgstr "+ Kansio"
@@ -11,17 +80,98 @@ msgstr "+ Kansio"
 msgid "+ New folder"
 msgstr "+ Uusi kansio"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Poistaa vain ladatut RPM-paketit. Asennetut ohjelmat ja henkilökohtaiset tiedostot pysyvät ennallaan."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Minimi 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB vähimmäisvaraus"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB kohdistus · super pysyy Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 tarkistusta · Tarkista raportti ensin"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Takaisin pitää kuoren käynnissä"
+
+msgid "32 days"
+msgstr "32 päivää"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Alitaltion ja tilannekuvan tuki vaaditaan."
+
+msgid "A modified super requires matching stock images."
+msgstr "Muokattu superkuva vaatii vastaavia varastokuvia."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Löytyi aiempi ytimen loki. Vie pstore ennen uudelleenkäynnistystä."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Erillinen alitaltio luodaan. Käynnissä oleva järjestelmä ja käynnistysvalinta pysyvät muuttumattomina."
+
+msgid "A single eligible USB drive is required."
+msgstr "Tarvitaan yksi kelvollinen USB-asema."
+
+msgid "A trusted system keyring is required."
+msgstr "Edellyttää luotettua järjestelmäavainrengasta."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB mahdollistaa tiedostojen siirtämisen ja diagnosoinnin kotiin. Tarkista uuden tietokoneen avain erikseen. Yhteyden katkaiseminen lopettaa istunnon."
+
+msgid "ADB keys"
+msgstr "ADB- avaimet"
+
 msgid "About"
 msgstr "Tietoa"
+
+msgid "Accent"
+msgstr "Aksentit"
 
 msgid "Actions"
 msgstr "Toiminnot"
 
+msgid "Active slot "
+msgstr "Aktiivinen korttipaikka "
+
+msgid "Active slot  "
+msgstr "Aktiivinen korttipaikka  "
+
+msgid "Active · Manage"
+msgstr "Aktiivinen · Hallitse"
+
 msgid "Add"
 msgstr "Lisää"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Lisää avain ensin. Kaikki SSH-yhteydet sulkeutuvat ja salasanakirjautuminen pysähtyy. SSH pysyy pois päältä, jos avainta ei ole käytettävissä."
+
+msgid "Adjust capacity"
+msgstr "Säädä kapasiteettia"
+
+msgid "Administrator authentication"
+msgstr "Järjestelmänvalvojan todennus"
+
+msgid "Administrator session"
+msgstr "Järjestelmänvalvojan istunto"
+
 msgid "Advanced"
 msgstr "Lisäasetukset"
+
+msgid "Advanced profile required"
+msgstr "Laajennettu profiili vaaditaan"
+
+msgid "Advanced roles"
+msgstr "Edistyneet roolit"
+
+msgid "After · Android + Fedora"
+msgstr "Jälkeen · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Tasaus"
@@ -29,14 +179,131 @@ msgstr "Tasaus"
 msgid "All"
 msgstr "Kaikki"
 
+msgid "All partitions"
+msgstr "Kaikki osiot"
+
+msgid "Allocate space to both systems."
+msgstr "Varaa tilaa molemmille järjestelmille."
+
+msgid "Allow ADB access?"
+msgstr "Salli ADB pääsy?"
+
+msgid "Allow once"
+msgstr "Salli kerran"
+
+msgid "Allow serial shell?"
+msgstr "Sallitaanko sarjaliittymä?"
+
+msgid "Allow this computer?"
+msgstr "Salli tämä tietokone?"
+
+msgid "Always allow"
+msgstr "Salli aina"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Ympäristön valotunnistin ei ole käytettävissä."
+
+msgid "An administrator password is required."
+msgstr "Järjestelmänvalvojan salasana vaaditaan."
+
+msgid "Analyze"
+msgstr "Analysoi"
+
+msgid "Android and OTA"
+msgstr "Android ja OTA"
+
+msgid "Android layout"
+msgstr "Android-asettelu"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Vähintään 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonyymi"
+
+msgid "Any"
+msgstr "mikä tahansa"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Kuka tahansa, jolla on pääsy asemaan, voi lukea tämän uuden tiedoston. Osiota ei kirjoiteta."
+
+msgid "Applied until reboot"
+msgstr "Sovelletaan kunnes uudelleenkäynnistys"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Käytä automaattisia e2fsck-korjauksia. Varmuuskopioi ensin. Jatka?"
+
+msgid "Approval pending"
+msgstr "Hyväksyntä vireillä"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Hyväksy uusi tietokone ADB-näytössä."
+
+msgid "April"
+msgstr "huhtikuu"
+
+msgid "Archive"
+msgstr "Arkisto"
+
+msgid "Archive already exists."
+msgstr "Arkisto on jo olemassa."
+
+msgid "Archive and vault"
+msgstr "Arkisto ja holvi"
+
+msgid "Archive operation"
+msgstr "Työskentely arkiston kanssa"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arkistointi epäonnistui. Yritä uudelleen."
+
 msgid "Archives"
 msgstr "Arkistot"
+
+msgid "Assume full ZIP"
+msgstr "Oletetaan täysi ZIP"
+
+msgid "At least 12 characters"
+msgstr "Vähintään 12 merkkiä"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Vähintään 12 merkkiä · Vain luotetut Wi-Fi-verkot"
+
+msgid "At least 40 GiB"
+msgstr "Vähintään 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Vähintään 50 GiB · Vain tilaa"
+
+msgid "At least 64 GiB"
+msgstr "Vähintään 64 GiB"
+
+msgid "August"
+msgstr "elokuu"
+
+msgid "Authenticate at startup"
+msgstr "Todennus käynnistyksen yhteydessä"
+
+msgid "Authenticate for repair"
+msgstr "Todennus korjausta varten"
 
 msgid "Authentication"
 msgstr "Todennus"
 
+msgid "Authentication failed"
+msgstr "Todennus epäonnistui"
+
 msgid "Auto"
 msgstr "Automaattinen"
+
+msgid "Auto-rotate"
+msgstr "Automaattinen kierto"
+
+msgid "Automatic brightness"
+msgstr "Automaattinen kirkkauden säätö"
+
+msgid "Automatic diagnosis"
+msgstr "Automaattinen diagnostiikka"
 
 msgid "Available"
 msgstr "Saatavilla"
@@ -44,17 +311,68 @@ msgstr "Saatavilla"
 msgid "Back"
 msgstr "Takaisin"
 
+msgid "Back to partitions"
+msgstr "Takaisin osioihin"
+
+msgid "Back to split"
+msgstr "Takaisin splittiin"
+
+msgid "Back up over SSH"
+msgstr "Varmuuskopiointi SSH:n kautta"
+
 msgid "Backup"
 msgstr "Varmuuskopiointi"
+
+msgid "Backup acknowledgment"
+msgstr "Varmuuskopiointikuitti"
+
+msgid "Backup mismatch"
+msgstr "Varmuuskopiointi"
+
+msgid "Backup passphrase"
+msgstr "Varmuuskopion salasanalause"
+
+msgid "Backup tools"
+msgstr "Varmuuskopiointityökalut"
+
+msgid "Backup verified · Review install"
+msgstr "Varmuuskopio vahvistettu · Tarkista asennus"
+
+msgid "Backups"
+msgstr "Varmuuskopiot"
+
+msgid "Bad"
+msgstr "Huono"
+
+msgid "Bad image digest"
+msgstr "Virheellinen kuvan tarkistussumma"
+
+msgid "Bad sparse header"
+msgstr "Virheellinen harva kuva otsikko"
 
 msgid "Battery"
 msgstr "Akku"
 
+msgid "Battery and temperature"
+msgstr "Akku ja lämpötila"
+
 msgid "Battery health"
 msgstr "Akun terveys"
 
+msgid "Battery temperature"
+msgstr "Akun lämpötila"
+
 msgid "Battery, thermals and storage"
 msgstr "Akku, lämpötilat ja tallennustila"
+
+msgid "Before and after"
+msgstr "Ennen ja jälkeen"
+
+msgid "Before · "
+msgstr "Ennen · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Vain tyhjä USB. Ei voi peruuttaa. Älä irrota."
 
 msgid "Blocked"
 msgstr "Estetty"
@@ -65,32 +383,284 @@ msgstr "käynnistys"
 msgid "Boot and error logs"
 msgstr "Käynnistys- ja virhelokit"
 
+msgid "Boot and slots"
+msgstr "Boot ja paikat"
+
+msgid "Boot chain"
+msgstr "Saapasketju"
+
+msgid "Boot events"
+msgstr "Käynnistystapahtumat"
+
+msgid "Boot logs"
+msgstr "Käynnistysloki"
+
+msgid "Boot rescue"
+msgstr "Veneen pelastus"
+
+msgid "Boot rescue?"
+msgstr "Venepelastus?"
+
+msgid "Boot slot A?"
+msgstr "Käynnistyspaikka A?"
+
+msgid "Boot slot B?"
+msgstr "Käynnistyspaikka B?"
+
+msgid "Boot slots"
+msgstr "Boot-paikat"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Käynnistystila · 4 MiB vaaditaan"
+
+msgid "Boot system A"
+msgstr "Boot-järjestelmä A"
+
+msgid "Boot system B"
+msgstr "Boot-järjestelmä B"
+
+msgid "Boot timeout"
+msgstr "Käynnistyksen aikakatkaisu"
+
 msgid "Brightness"
 msgstr "Kirkkaus"
+
+msgid "Brightness control unavailable."
+msgstr "Kirkkauden säätö ei ole käytettävissä."
+
+msgid "Browse archives"
+msgstr "Selaa arkistoja »"
 
 msgid "Browse files"
 msgstr "Selaa tiedostoja"
 
+msgid "Browse members"
+msgstr "Selaa jäseniä »"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Valitse kloonattava"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs- snapshotit"
+
+msgid "Busy or duplicate target"
+msgstr "Kohde varattu tai kaksoiskappale"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Vain luku"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  kirjoitettava"
+
+msgid "CHROOT options"
+msgstr "CHROOT-vaihtoehdot"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Järjestelmänvalvoja · Kirjoitettavissa"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF-palautus"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Korjausjärjestelmä"
+
+msgid "CPU auto"
+msgstr "CPU automaattinen"
+
+msgid "CPU saver"
+msgstr "CPU-säästäjä"
+
 msgid "Cache"
 msgstr "Välimuisti"
+
+msgid "Calibration required"
+msgstr "Kalibrointi vaaditaan"
 
 msgid "Cancel"
 msgstr "Peru"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Fedoraa ei löydy tai se ei ole liitetty."
+
+msgid "Cannot inspect files."
+msgstr "Tiedostoja ei voi tarkistaa."
+
+msgid "Cannot open file session."
+msgstr "Tiedostoistuntoa ei voi avata."
+
+msgid "Cannot open provisioning input"
+msgstr "Valmistussyöttöä ei voi avata"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arkistoa ei voi lukea. Linkit, erikoistiedostot ja vaaralliset polut hylätään. Rajoita 10,000 merkintöjä ja 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ei voi lukea avaimia"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Arkistoa ei voi käyttää. Tarkista julkaisijan allekirjoitus."
+
 msgid "Capacity"
 msgstr "Kapasiteetti"
+
+msgid "Capacity unknown"
+msgstr "Kapasiteetti tuntematon"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Kaappaus epäonnistui. Tarkista kirjautuminen, akku ja USB-yhteys."
+
+msgid "Change GPT"
+msgstr "Vaihda GPT"
+
+msgid "Changed"
+msgstr "Muutettu"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Muutokset tallennetaan levylle. Virheellinen komento voi estää Fedoran käynnistymisen. Kirjoita exit poistuaksesi."
+
+msgid "Charging"
+msgstr "Akun lataaminen"
+
+msgid "Check"
+msgstr "Tarkista"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Tarkista Fedoran apuohjelmat ja käyttöoikeudet."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Tarkista USB, ZIP-koko ja vapaa RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Tarkista Wi-Fi ja SSH-avain."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Tarkista Wi-Fi, SSH-kohde, known_hosts ja id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Tarkista ja korjaa ext4"
+
+msgid "Check available memory and session."
+msgstr "Tarkista käytettävissä oleva muisti ja istunto."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Tarkista akun kunto, lataus (vähintään 40%), Fedora avaruus (8 GiB) ja arkistorajoitukset. Poissa 2 GiB Ilmainen määränpäässä."
+
+msgid "Check battery, packages and storage."
+msgstr "Tarkista akku, paketit ja varastointi."
+
+msgid "Check charge and free space."
+msgstr "Tarkista lataus ja vapaa tila."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Tarkistus epäonnistui. GPT muuttumaton."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Tarkista äänenvoimakkuus ja akku."
+
+msgid "Check kernel"
+msgstr "Tarkista ydin"
+
+msgid "Check password length"
+msgstr "Tarkista salasanan pituus"
+
+msgid "Check space and battery."
+msgstr "Tarkista tila ja akku."
+
+msgid "Check system"
+msgstr "Tarkista järjestelmä"
+
+msgid "Check system health"
+msgstr "Tarkista järjestelmän kunto"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Tarkista USB-ketju, salasana, välilyönti ja kohteen nimi. Olemassa olevia tiedostoja ei koskaan korvata."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Tarkista tietokoneen datakaapeli ja USB-portti. Yritä muodostaa yhteys uudelleen."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Tarkista ext4 USB-asema ja salasana. Vain tuettuja, käyttämättömiä osioita voidaan lukea. Olemassa olevat tiedostot säilytetään."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Tarkista täysi varmuuskopio ja kaikki linkit samassa kohteessa ja aloita tarvittaessa uusi täysi varaus."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Tarkista pakettitietokanta, päivitä Fedora tai asenna ydinpaketit uudelleen. Päivitä nähdäksesi viimeisimmän DNF-lokin."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Tarkista aiempi käynnistysloki aikakatkaisujen varalta. Irrota USB-laitteet ja yritä uudelleen."
+
+msgid "Check your input."
+msgstr "Tarkista syötteesi."
+
+msgid "Check, upgrade or repair"
+msgstr "Tarkista, päivitä tai korjaa"
+
+msgid "Checking SSH…"
+msgstr "SSH: n tarkistaminen…"
+
+msgid "Checking ZIP digest…"
+msgstr "Tarkistetaan ZIP-tiivistelmää…"
+
+msgid "Checking signature and contents…"
+msgstr "Allekirjoituksen ja sisällön tarkistaminen…"
+
+msgid "Checking system…"
+msgstr "Tarkastusjärjestelmä…"
+
+msgid "Choose a home file to restore"
+msgstr "Valitse palautettava kotitiedosto"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Valitse uusi nimi olemassa olevasta kansiosta."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Valitse osio · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Puhdas asennus poistaa kaikki käyttäjätiedot. Kirjoittaa super, userdata Vapaa ja aktiivinen dtbo Jalusta ja boot. Varmuuskopioiden ja ulkoisen palautuspolun tarkistaminen."
+
+msgid "Clean packages"
+msgstr "Puhtaat paketit"
 
 msgid "Cleanup"
 msgstr "Siivous"
 
+msgid "Cleanup plan"
+msgstr "Puhdistussuunnitelma"
+
+msgid "Clear"
+msgstr "Puhdista"
+
 msgid "Clear history"
 msgstr "Tyhjennä historia"
+
+msgid "Clear package cache"
+msgstr "Tyhjennä pakettien välimuisti"
+
+msgid "Clear sideload files"
+msgstr "Tyhjennä sideload-tiedostot"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Kello ei ole käytettävissä. Synkronoi aika Fedorassa."
 
 msgid "Close"
 msgstr "Sulje"
 
+msgid "Close connections first"
+msgstr "Sulje yhteydet ensin"
+
 msgid "Close terminal"
 msgstr "Sulje pääte"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Sulje siirrot ja käytä paikallista järjestelmänvalvojan istuntoa."
+
+msgid "Close transfers first."
+msgstr "Sulje siirrot ensin."
+
+msgid "Cold"
+msgstr "Kylmä"
 
 msgid "Columns"
 msgstr "Sarakkeet"
@@ -98,14 +668,62 @@ msgstr "Sarakkeet"
 msgid "Compare"
 msgstr "Vertaa"
 
+msgid "Compare home files in two archives"
+msgstr "Vertaa kotitiedostoja kahdessa arkistossa"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Vertaa ADB-avainta · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Vertaa tietokoneen sormenjälkiä"
+
 msgid "Completed"
 msgstr "Valmiit"
 
 msgid "Confirm"
 msgstr "Vahvista"
 
+msgid "Confirm action"
+msgstr "Vahvista toiminto"
+
+msgid "Confirm on device"
+msgstr "Vahvista laitteessa"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Vahvista sisäänrakennetulla kosketusnäytöllä."
+
+msgid "Confirm operation"
+msgstr "Vahvista toiminto"
+
+msgid "Confirmation mismatch"
+msgstr "Vahvistuksen epäjohdonmukaisuus"
+
+msgid "Confirmed"
+msgstr "Vahvistettu"
+
 msgid "Connect"
 msgstr "Yhdistä"
+
+msgid "Connect a USB data cable"
+msgstr "USB-datakaapelin liittäminen"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Liitä USB-datakaapeli MTP:tä varten."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Liitä USB-datakaapeli tietokoneeseen."
+
+msgid "Connect from PC"
+msgstr "Yhdistä tietokoneesta"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Liitä yksi ext4 USB-asema, jossa on vapaata tilaa. Tämä muuttaa vain osiotaulukon. Tiedostoja ei siirretä eikä käyttöjärjestelmää asenneta. Tietoja voi menettää."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Muodosta ensin yhteys Wi-Fi-verkkoon."
+
+msgid "Connect with password"
+msgstr "Yhdistä salasanalla"
 
 msgid "Connected"
 msgstr "Yhdistetty"
@@ -122,23 +740,62 @@ msgstr "Yhteyden tiedot"
 msgid "Connection failed"
 msgstr "Yhteydenotto epäonnistui"
 
+msgid "Connection failed. Check the password."
+msgstr "Yhteys epäonnistui, tarkista salasana."
+
 msgid "Connections"
 msgstr "Yhteydet"
 
 msgid "Continue"
 msgstr "Jatka"
 
+msgid "Continue to Fedora"
+msgstr "Jatka Fedoraan"
+
+msgid "Cool"
+msgstr "Hienoa."
+
+msgid "Copied and verified"
+msgstr "Kopioitu ja vahvistettu"
+
 msgid "Copy"
 msgstr "Kopioi"
+
+msgid "Copy and verify"
+msgstr "Kopioi ja vahvista"
+
+msgid "Copy files to USB"
+msgstr "Tiedostojen kopioiminen USB:lle"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopioi ensin, kun siirryt levyjen välillä."
 
 msgid "Copy here"
 msgstr "Kopioi tähän"
 
+msgid "Copy queue"
+msgstr "Kopioi jono"
+
+msgid "Copy to"
+msgstr "Kopioi kohteeseen"
+
 msgid "Copying"
 msgstr "Kopioidaan"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU-tilaa ei voitu ottaa käyttöön kaikissa klustereissa."
+
+msgid "Could not save. Remove a key."
+msgstr "Tallennus epäonnistui. Poista avain."
+
 msgid "Create"
 msgstr "Luo"
+
+msgid "Create ZIP"
+msgstr "Luo ZIP-tiedosto"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Tilannevedosten tai kirjoitettavien kopioiden luominen"
 
 msgid "Create folder"
 msgstr "Luo kansio"
@@ -149,20 +806,113 @@ msgstr "Luo…"
 msgid "Critical"
 msgstr "Kriittinen"
 
+msgid "Current administrator session"
+msgstr "Nykyinen järjestelmänvalvojan istunto"
+
+msgid "Current boot"
+msgstr "Nykyinen käynnistys"
+
+msgid "Current layout"
+msgstr "Nykyinen asettelu"
+
+msgid "Current layout and new plan"
+msgstr "Nykyinen pohjapiirros ja uusi suunnitelma"
+
+msgid "Custom names and order"
+msgstr "Mukautetut nimet ja järjestys"
+
 msgid "Cut"
 msgstr "Leikkaa"
+
+msgid "DEFLATE init"
+msgstr "Ei voi käynnistää DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF-välimuisti"
+
+msgid "DNF check"
+msgstr "DNF- tarkistus"
+
+msgid "DNF completed."
+msgstr "DNF suoritettu."
+
+msgid "DNF job running…"
+msgstr "DNF-työ käynnissä…"
+
+msgid "DNF packages"
+msgstr "DNF-paketit"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF asentaa uudelleen bash, coreutils, RPM ja dnf5. Pidä virta päällä kunnes työ on valmis."
+
+msgid "DNF reported an error."
+msgstr "DNF ilmoitti virheestä."
+
+msgid "DNF update"
+msgstr "DNF-päivitys"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF päivittää Fedoran käyttäjätilan. Ydin-, palautus- ja käynnistyspaketit jätetään pois. Pidä virta päällä kunnes työ on valmis."
 
 msgid "Dark"
 msgstr "Tumma"
 
+msgid "Data allocation"
+msgstr "Tietojen jakaminen"
+
+msgid "Data loss consent"
+msgstr "Tietojen menetyksen suostumus"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Tiedot saattavat kadota. Kirjoita täsmälleen vahvistaaksesi."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Tietoja valitulla osiolla saattaa kadota. Tarkista varmuuskopiosi ja osion numero. Kirjoitusta ei voi peruuttaa."
+
+msgid "Data partitions"
+msgstr "Data-osiot"
+
+msgid "Data · "
+msgstr "Päivämäärä · "
+
+msgid "Date ↓"
+msgstr "Päivämäärä ↓"
+
+msgid "Dead"
+msgstr "Kuollut."
+
+msgid "December"
+msgstr "joulukuu"
+
+msgid "Decrypt"
+msgstr "Salauksen purku"
+
+msgid "Decrypt file"
+msgstr "Purkaa tiedosto"
+
 msgid "Delete"
 msgstr "Poista"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Poistaa tilejä, henkilökohtaisia tietoja ja lisättyjä sovelluksia?"
 
 msgid "Delete files"
 msgstr "Poista tiedostot"
 
+msgid "Delete staged files?"
+msgstr "Poistetaanko varastoidut tiedostot?"
+
+msgid "Delete…"
+msgstr "Poista…"
+
 msgid "Deny"
 msgstr "Kiellä"
+
+msgid "Dependencies"
+msgstr "Riippuvuudet"
+
+msgid "Dependencies and core files"
+msgstr "Riippuvuudet ja ydintiedostot"
 
 msgid "Desktop"
 msgstr "Työpöytä"
@@ -170,20 +920,41 @@ msgstr "Työpöytä"
 msgid "Details"
 msgstr "Yksityiskohdat"
 
+msgid "Detected"
+msgstr "Havaittu"
+
 msgid "Device"
 msgstr "Laite"
+
+msgid "Device mode"
+msgstr "Laitetila"
 
 msgid "Device status"
 msgstr "Laitteen tila"
 
+msgid "Device, versions and installation"
+msgstr "Laite, versiot ja asennus"
+
 msgid "Devices"
 msgstr "Laitteet"
+
+msgid "Diagnose"
+msgstr "Diagnoosi"
 
 msgid "Diagnostics"
 msgstr "Diagnostiikka"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostiikka ja RPM eheys"
+
 msgid "Disabled"
 msgstr "Ei käytössä"
+
+msgid "Discard RAM copy"
+msgstr "Hylkää RAM-kopio"
+
+msgid "Discharging"
+msgstr "Purkaminen"
 
 msgid "Disconnect"
 msgstr "Katkaise yhteys"
@@ -194,8 +965,35 @@ msgstr "Ei yhteyttä"
 msgid "Disk"
 msgstr "Levy"
 
+msgid "Disk & network"
+msgstr "Levy & verkko"
+
+msgid "Disk check"
+msgstr "Levyn tarkistus"
+
+msgid "Disk passphrase"
+msgstr "Levyn salasana"
+
+msgid "Disk report"
+msgstr "Levyraportti"
+
+msgid "Disk response unavailable"
+msgstr "Levyn vastaus ei käytettävissä"
+
+msgid "Disk usage"
+msgstr "Levyn käyttö"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Levy · UFS + USB  /  Verkko · Ei sisällä loopbackia"
+
 msgid "Display"
 msgstr "Näyttö"
+
+msgid "Display and CPU"
+msgstr "Näyttö ja ohjaus CPU"
+
+msgid "Display and appearance"
+msgstr "Näyttö ja ulkonäkö"
 
 msgid "Display, security and input"
 msgstr "Näyttö, tietoturva ja syöttö"
@@ -206,20 +1004,134 @@ msgstr "Valmis"
 msgid "Download"
 msgstr "Lataus"
 
+msgid "Download system archive"
+msgstr "Lataa järjestelmäarkisto"
+
 msgid "Downloading"
 msgstr "Ladataan"
+
+msgid "Downloading system…"
+msgstr "Latausjärjestelmä…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Lataukset ja ADB sideload"
+
+msgid "Dual"
+msgstr "Kaksi järjestelmää"
+
+msgid "Duplicate files"
+msgstr "Tiedostojen kaksoiskappaleet"
+
+msgid "Each account has its own trusted computers."
+msgstr "Jokaisella tilillä on omat luotetut tietokoneensa."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Jokainen järjestelmäkopio vastaa käynnistyspaikkaansa."
 
 msgid "Edit"
 msgstr "Muokkaa"
 
+msgid "Empty folder"
+msgstr "Tyhjä kansio"
+
+msgid "Enable 5 min"
+msgstr "Ota käyttöön 5 min"
+
 msgid "Enabled"
 msgstr "Käytössä"
+
+msgid "Encrypt"
+msgstr "Salaa"
+
+msgid "Encrypt and back up"
+msgstr "Salaa ja varmuuskopioi"
+
+msgid "Encrypt file"
+msgstr "Salaa tiedosto"
+
+msgid "Encrypted USB backup"
+msgstr "Salattu USB-varmuuskopiointi"
+
+msgid "Encrypted partition backups"
+msgstr "Salatut osiovarmuuskopiot"
+
+msgid "Encrypted remote backup"
+msgstr "Salattu etävarmuuskopiointi"
 
 msgid "Encryption"
 msgstr "Salaus"
 
+msgid "Enter"
+msgstr "Tule sisään"
+
+msgid "Enter the backup passphrase."
+msgstr "Anna varmuuskopiosalasana."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Syötä alkuperäinen userdata Mahdollisuus esikatsella."
+
+msgid "Erase"
+msgstr "Poista"
+
+msgid "Erase all data and install"
+msgstr "Poista kaikki tiedot ja asenna"
+
+msgid "Erase and install"
+msgstr "Poista ja asenna"
+
+msgid "Error "
+msgstr "Virhe "
+
+msgid "Error help"
+msgstr "Virhe ohje"
+
 msgid "Errors"
 msgstr "Virheet"
+
+msgid "Errors corrected."
+msgstr "Virheet on korjattu."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Virheitä havaittu. Varmuuskopioi ennen automaattisen korjauksen kokeilemista."
+
+msgid "Estimate"
+msgstr "Arvio"
+
+msgid "Estimate includes excluded files."
+msgstr "Arvio sisältää poissuljetut tiedostot."
+
+msgid "Estimate unavailable"
+msgstr "Arvio ei ole saatavilla"
+
+msgid "Estimated full in · "
+msgstr "Arvioitu täysi sisään · "
+
+msgid "Estimated wear · A"
+msgstr "Arvioitu kuluminen · A"
+
+msgid "Estimated wear · B"
+msgstr "Arvioitu kuluminen · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ei sisällä käynnistystä, laiteohjelmistoa, tunnettuja avaimia ja välimuisteja."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ei sisällä lisäpalveluita · 0 – 100%"
+
+msgid "Execute"
+msgstr "Suorita"
+
+msgid "Existing dual boot"
+msgstr "Olemassa oleva kaksoiskäynnistys"
+
+msgid "Existing files are preserved."
+msgstr "Olemassa olevat tiedostot säilytetään."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Olemassa olevia osioita ei voi laskea kahdesti."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Odotettu Uke Fedora manifest.json, SHA256SUMS, boot.img ja linux.img tai userdata.img."
 
 msgid "Expired"
 msgstr "Vanhentunut"
@@ -227,26 +1139,173 @@ msgstr "Vanhentunut"
 msgid "Export"
 msgstr "Vie"
 
+msgid "Export as a file on USB"
+msgstr "Vieminen tiedostona USB:lle"
+
+msgid "Export image"
+msgstr "Vie kuva"
+
+msgid "Export to USB"
+msgstr "Vienti USB-laitteeseen"
+
+msgid "Export unencrypted image to USB"
+msgstr "Vie salaamaton kuva USB:lle"
+
+msgid "External volume"
+msgstr "Ulkoinen äänenvoimakkuus"
+
 msgid "Extract"
 msgstr "Pura"
+
+msgid "Extract to folder"
+msgstr "Pura kansioon"
+
+msgid "Extraction folder"
+msgstr "Pura kansio"
+
+msgid "Extras"
+msgstr "Lisävarusteet"
+
+msgid "Failed service start"
+msgstr "Palvelun käynnistys epäonnistui"
+
+msgid "Failed services"
+msgstr "Epäonnistuneet palvelut"
+
+msgid "Failed. Check your entries."
+msgstr "Epäonnistui. Tarkista merkinnät."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot-pari valmistettu"
+
+msgid "February"
+msgstr "helmikuu"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora  /  ·   Kirjoitettava CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-tiedostot ja tämän tilin koti. Ei sisällä käynnistystiedostoja, laiteohjelmistoja, tunnettuja avaimia ja välimuisteja. Henkilökohtaiset tiedostot saattavat sisältää arkaluonteista tietoa."
+
+msgid "Fedora in "
+msgstr "Fedora Suomessa "
+
+msgid "Fedora only"
+msgstr "Vain Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora-paketit"
+
+msgid "Fedora repair center"
+msgstr "Fedoran korjauskeskus"
+
+msgid "Fedora root"
+msgstr "Fedoran juurihakemisto"
+
+msgid "Fedora root verified"
+msgstr "Fedora root vahvistettu"
+
+msgid "Fedora share"
+msgstr "Fedora-jako"
+
+msgid "Fedora share (%)"
+msgstr "Fedoran osuus (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora käyttää kaiken tilan, joka jää ylimääräisten tiedostojen jälkeen."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Vähintään 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lue ja kirjoita"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, levy ja pääte"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub-julkaisujen hakeminen…"
+
+msgid "Fetching releases…"
+msgstr "Haetaan julkaisuja…"
+
+msgid "File changed. Select it again."
+msgstr "Tiedosto on muuttunut. Valitse se uudelleen."
+
+msgid "File copy"
+msgstr "Tiedoston kopiointi"
+
+msgid "File could not be saved"
+msgstr "Tiedostoa ei voitu tallentaa"
+
+msgid "File details"
+msgstr "Tiedoston tiedot"
+
+msgid "File integrity"
+msgstr "Tiedoston eheys"
+
 msgid "File name"
 msgstr "Tiedostonimi"
+
+msgid "File operation in progress."
+msgstr "Tiedostotoiminto käynnissä."
+
+msgid "File restored"
+msgstr "Tiedosto palautettu"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Tiedostopalvelu on pysäytetty. Verkko on edelleen aktiivinen."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Tiedostojen jakaminen ja päätelaite vaativat järjestelmänvalvojan salasanan."
 
 msgid "File system"
 msgstr "Tiedostojärjestelmä"
 
+msgid "File systems"
+msgstr "Tiedostojärjestelmät"
+
+msgid "File transfer · Back to SSH"
+msgstr "Tiedostonsiirto · Takaisin SSH:hen"
+
 msgid "Files"
 msgstr "Tiedostot"
+
+msgid "Files and shell"
+msgstr "Tiedostot ja kuori"
+
+msgid "Files extracted"
+msgstr "Puratut tiedostot"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Tiedostot siirtyvät kotiisi uuteen Uke-…-kansioon. Olemassa olevat tiedostot säilyvät."
 
 msgid "Filesystem"
 msgstr "Tiedostojärjestelmä"
 
+msgid "Filesystem check"
+msgstr "Tiedostojärjestelmän tarkistus"
+
+msgid "Filesystem clean."
+msgstr "Tiedostojärjestelmä puhdas."
+
 msgid "Filters"
 msgstr "Suodattimet"
+
+msgid "First install"
+msgstr "Ensimmäinen asennus"
+
+msgid "First only"
+msgstr "Vain ensimmäinen"
+
+msgid "Flashlight"
+msgstr "Taskulamppu"
+
+msgid "Flashlight unavailable."
+msgstr "Taskulamppu ei ole käytettävissä."
+
+msgid "Flashlight · 60 s"
+msgstr "Taskulamppu · 60 s"
 
 msgid "Folder"
 msgstr "Kansio"
@@ -254,14 +1313,101 @@ msgstr "Kansio"
 msgid "Folders and permissions"
 msgstr "Kansiot ja oikeudet"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Valitse USB-asetukseksi Backup from Home (Varmuuskopiointi kotoa)."
+
 msgid "Forget"
 msgstr "Unohda"
+
+msgid "Forget saved network?"
+msgstr "Unohditko tallennetun verkon?"
+
+msgid "Forget this computer"
+msgstr "Unohda tämä tietokone"
+
+msgid "Format status unavailable"
+msgstr "Muodon tila ei käytettävissä"
+
+msgid "Format unverified"
+msgstr "Muoto ei ole vahvistettu"
+
+msgid "Formatting ext4"
+msgstr "Muotoilu ext4"
+
+msgid "Free space and cache"
+msgstr "Vapaa tila ja välimuisti"
+
+msgid "Friday"
+msgstr "perjantai"
+
+msgid "Full"
+msgstr "Täyteen ladattu"
+
+msgid "Full + reserve"
+msgstr "Täysi + varaus"
+
+msgid "Full backup"
+msgstr "Täysi varmuuskopiointi"
+
+msgid "Full file backup"
+msgstr "Täysi tiedoston varmuuskopiointi"
+
+msgid "Full or incremental"
+msgstr "Täysi tai lisäys"
+
+msgid "Full stall"
+msgstr "Täysi muisti stall"
+
+msgid "GPT and rollback"
+msgstr "GPT ja rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT-muutokset · Tietojen menetyksen riski"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT-muutokset voivat poistaa tietoja. Tiedostojärjestelmiä ei siirretä."
+
+msgid "GPT digest failed"
+msgstr "GPT digest epäonnistui"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ei palauta tiedostoja. Henkilökohtainen varmuuskopio on tarpeen."
+
+msgid "GPT header checksum differs"
+msgstr "GPT-otsikon tarkistussumma eroaa"
+
+msgid "GPT map and USB edits"
+msgstr "GPT-kartta ja USB-muokkaukset"
+
+msgid "GPT name"
+msgstr "GPT-nimi"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT-lähteen lukeminen oli epätäydellinen"
+
+msgid "GPT tools"
+msgstr "GPT-työkalut"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT vahvistettu. Asenna järjestelmän kuvat ennen käynnistystä."
 
 msgid "Gateway"
 msgstr "Yhdyskäytävä"
 
+msgid "Generations"
+msgstr "Sukupolvet"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub-käyttöoikeus tai todennus epäonnistui."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, paikallinen ZIP ja USB"
+
 msgid "Go back"
 msgstr "Siirry taaksepäin"
+
+msgid "Go to path · home / usb"
+msgstr "Siirry polkuun · koti / USB"
 
 msgid "Good"
 msgstr "hyvä"
@@ -275,14 +1421,29 @@ msgstr "Ruudukko"
 msgid "Group"
 msgstr "Ryhmä"
 
+msgid "Grow…"
+msgstr "Kasva…"
+
 msgid "Help"
 msgstr "Ohje"
 
 msgid "Hidden"
 msgstr "piilotettu"
 
+msgid "Hidden SSID"
+msgstr "Piilotettu SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Piilotettu Wi-Fi -yhteys"
+
 msgid "Hide"
 msgstr "Piilota"
+
+msgid "Hide hidden files"
+msgstr "Piilota piilotetut tiedostot"
+
+msgid "Hide keyboard"
+msgstr "Piilota näppäimistö"
 
 msgid "History"
 msgstr "Historia"
@@ -290,50 +1451,389 @@ msgstr "Historia"
 msgid "Home"
 msgstr "Koti"
 
+msgid "Home files"
+msgstr "Koti tiedostot"
+
+msgid "Home files differing between the selected archives"
+msgstr "Valittujen arkistojen väliset kotitiedostojen erot"
+
 msgid "Home folder"
 msgstr "Kotikansio"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Aloituskansio · Yksi tiedosto · Enintään 1 GiB"
+
+msgid "Hot"
+msgstr "Kuuma"
+
+msgid "I understand. Continue"
+msgstr "Ymmärrän. Jatka"
+
+msgid "I verified my backup and recovery path"
+msgstr "Vahvistin varmuuskopiointi- ja palautuspolkuni"
+
+msgid "I/O error"
+msgstr "I/O-virhe"
+
+msgid "Identifiers hidden."
+msgstr "Tunnisteet piilotettu."
 
 msgid "Idle"
 msgstr "Jouten"
 
+msgid "Image"
+msgstr "Levyn kuva"
+
+msgid "Image exported to USB"
+msgstr "Kuva viedään USB:lle"
+
+msgid "Image overflow"
+msgstr "Kuva ylittää kapasiteetin"
+
+msgid "Image verified"
+msgstr "Kuva vahvistettu"
+
+msgid "Image · Read only"
+msgstr "Kuva · Vain luku"
+
+msgid "Incremental"
+msgstr "Varmuuskopioi vain muutokset"
+
+msgid "Incremental backup"
+msgstr "Varmuuskopioi vain muutokset"
+
 msgid "Information"
 msgstr "Tietoa"
+
+msgid "Initramfs"
+msgstr "”Initramfs"
+
+msgid "Input"
+msgstr "Syöttö"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Tarkista tai korjaa kirjoitettavassa chrootissa"
+
+msgid "Install age"
+msgstr "Asenna ikä"
+
+msgid "Install stopped · "
+msgstr "Asennus pysäytetty · "
+
+msgid "Installation"
+msgstr "Asennus"
 
 msgid "Installation and partitioning"
 msgstr "Asennus ja osiointi"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Asennus estetty. Tarkista istunto ja levy."
+
 msgid "Installed"
 msgstr "Asennetut"
+
+msgid "Installed · Four partitions verified"
+msgstr "Asennettu · Neljä osiota vahvistettu"
+
+msgid "Insufficient free space."
+msgstr "Riittämätön vapaa tila."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Tarkista kapasiteetti ja valinnaiset osiot."
+
+msgid "Interface language"
+msgstr "Käyttöliittymän kieli"
+
+msgid "Interface scale"
+msgstr "Liitäntäasteikko"
+
+msgid "Internal layout"
+msgstr "Sisäinen asettelu"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Keskeytetyt lataukset jatkuvat automaattisesti"
+
+msgid "Invalid compressed data"
+msgstr "Virheellinen pakattu data"
+
+msgid "Invalid extent"
+msgstr "Virheellinen levyalue"
+
+msgid "Invalid name"
+msgstr "Virheellinen nimi"
+
+msgid "Invalid optional size."
+msgstr "Virheellinen valinnainen koko."
+
+msgid "Invalid partition"
+msgstr "Virheellinen osio"
+
+msgid "Invalid signature"
+msgstr "Virheellinen allekirjoitus"
+
+msgid "Invalid value. Check the size."
+msgstr "Virheellinen arvo. Tarkista koko."
+
+msgid "Irreversible · Active slot"
+msgstr "Peruuttamaton · Aktiivinen paikka"
+
+msgid "January"
+msgstr "tammikuu"
+
+msgid "Join Wi-Fi"
+msgstr "Liity Wi-Fi-verkkoon"
+
+msgid "July"
+msgstr "heinäkuu"
+
+msgid "June"
+msgstr "kesäkuu"
+
+msgid "KDE and GNOME"
+msgstr "KDE ja GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Säilytä tiedostot tai aloita alusta"
+
+msgid "Keep my personal files"
+msgstr "Säilytä henkilökohtaiset tiedostoni"
+
+msgid "Keep power and USB connected."
+msgstr "Pidä virta ja USB kytkettynä."
+
+msgid "Keep power and storage connected."
+msgstr "Pidä virta ja tallennus yhdistettyinä."
+
+msgid "Keep power on until completion."
+msgstr "Pidä virta päällä, kunnes se on valmis."
+
+msgid "Keep power on until the job completes."
+msgstr "Pidä virta päällä, kunnes työ on valmis."
+
+msgid "Keep the system"
+msgstr "Pidä järjestelmä"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Pidä tabletti päällä, kunnes toiminto on valmis."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Säilytä salasanasi, sitä ei voi palauttaa."
 
 msgid "Kernel"
 msgstr "Ydin"
 
+msgid "Kernel and channel"
+msgstr "Ydin ja kanava"
+
+msgid "Kernel oops"
+msgstr "”Kernel oops"
+
+msgid "Kernel panic"
+msgstr "Kernel paniikki"
+
+msgid "Kernel recovery"
+msgstr "Ytimen palauttaminen"
+
+msgid "Kernel · "
+msgstr "Ydin · "
+
+msgid "Key exists. Use session only."
+msgstr "Avain on olemassa. Käytä vain istuntoa."
+
+msgid "Key installation failed."
+msgstr "Avaimen asennus epäonnistui."
+
 msgid "Keyboard"
 msgstr "Näppäimistö"
+
+msgid "Keyboard layout"
+msgstr "Näppäimistön asettelu"
+
+msgid "Keyboard layout and devices"
+msgstr "Näppäimistöasettelu ja laitteet"
+
+msgid "Keys only"
+msgstr "Vain avaimet"
+
+msgid "Keys only · 15 min"
+msgstr "Vain avaimet · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Vain luku"
 
 msgid "Language"
 msgstr "Kieli"
 
+msgid "Language and input"
+msgstr "Kieli ja syöttö"
+
 msgid "Language name"
 msgstr "Suomi"
+
+msgid "Last byte"
+msgstr "Viimeinen tavu"
+
+msgid "Latest known local package"
+msgstr "Viimeisin tunnettu paikallinen paketti"
+
+msgid "Layout"
+msgstr "Asettelu"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Asettelumuutokset vaikuttavat koko tietoalueeseen."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Jätä vähintään 64 GiB Androidille."
+
+msgid "Leaving cancels the download."
+msgstr "Poistuminen peruuttaa latauksen."
 
 msgid "Light"
 msgstr "Vaalea"
 
+msgid "Lines examined · "
+msgstr "Tarkastetut linjat · "
+
+msgid "Linux space"
+msgstr "Linux-avaruus"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly yhteenveto"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Ilman lisävarusteita käyttää varastoa userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Mukautettu"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Ei valitsinta"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Valinnaiset osiot"
+
 msgid "List"
 msgstr "Luettelo"
+
+msgid "List truncated"
+msgstr "Luettelo katkaistu"
+
+msgid "Local "
+msgstr "Paikallinen "
+
+msgid "Local ZIP"
+msgstr "Paikallinen ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Paikallisverkko · OpenSSH"
 
 msgid "Lock"
 msgstr "Lukitse"
 
+msgid "Lock and monitor"
+msgstr "Lukitse ja valvo"
+
+msgid "Lock and session"
+msgstr "Lukko ja istunto"
+
+msgid "Lock private screens"
+msgstr "Lukitse yksityiset näytöt"
+
+msgid "Lock rotation"
+msgstr "Lukitse kierto"
+
+msgid "Lock when idle at home"
+msgstr "Lukitse, kun et ole kotona"
+
+msgid "Locking cancels the paused queue."
+msgstr "Lukitus peruuttaa keskeytetyn jonon."
+
+msgid "Locking ends authorization."
+msgstr "Lukitseminen lopettaa valtuutuksen."
+
+msgid "Logs"
+msgstr "Lokit"
+
+msgid "Looking for archives…"
+msgstr "Arkistojen etsiminen…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Henkilökohtaiset tiedostot"
+
+msgid "MTP + serial shell"
+msgstr "MTP + sarjakuori"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lue ja kirjoita"
+
+msgid "MTP · Read only"
+msgstr "MTP · Vain luku"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Luo paikallisen kopion root Alitaltio samalla asemalla. Sisäkkäiset alitaltiot jätetään pois."
+
+msgid "Manage keys"
+msgstr "Avainten hallinta"
+
+msgid "Manual"
+msgstr "Manuaalinen"
+
+msgid "Manual capacity"
+msgstr "Manuaalinen kapasiteetti"
+
+msgid "March"
+msgstr "maaliskuu"
+
+msgid "May"
+msgstr "toukokuu"
+
+msgid "Measured power"
+msgstr "Mitattu teho"
+
 msgid "Memory"
 msgstr "Muisti"
+
+msgid "Memory in use"
+msgstr "Käytössä oleva muisti"
+
+msgid "Memory pressure · 10 s"
+msgstr "Muistin paine · 10 s"
+
+msgid "Memory settings"
+msgstr "Muistiasetukset"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Salattujen Android-tietojen siirto on varmentamaton."
+
+msgid "Minimums"
+msgstr "Vähimmäismäärät"
+
+msgid "Missing SSH public key."
+msgstr "Puuttuva julkinen SSH-avain."
+
+msgid "Missing UFS partition"
+msgstr "Puuttuva UFS-osio"
+
+msgid "Missing signature"
+msgstr "Puuttuva allekirjoitus"
 
 msgid "Mode"
 msgstr "Tila"
 
+msgid "Monday"
+msgstr "maanantai"
+
+msgid "More actions  ›"
+msgstr "Lisää toimintoja ›"
+
 msgid "Mount"
 msgstr "Liitä"
+
+msgid "Mount failure"
+msgstr "Mount-virhe"
+
+msgid "Mount read-only"
+msgstr "Liitä vain luku -tilaan"
 
 msgid "Mouse"
 msgstr "Hiiri"
@@ -341,35 +1841,188 @@ msgstr "Hiiri"
 msgid "Move"
 msgstr "Siirrä"
 
+msgid "Move to"
+msgstr "Siirrä"
+
 msgid "Moving"
 msgstr "Siirretään"
+
+msgid "My files over USB"
+msgstr "Omat tiedostot USB:n kautta"
 
 msgid "Name"
 msgstr "Nimi"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nimi on jo olemassa. Valitse uusi nimi."
+
+msgid "Name ↑"
+msgstr "Nimi ↑"
+
+msgid "Name…"
+msgstr "Tiedoston nimi…"
+
 msgid "Network"
 msgstr "Verkko"
+
+msgid "Network active"
+msgstr "Verkko aktiivinen"
+
+msgid "Network backup"
+msgstr "Verkkovarmuuskopiointi"
+
+msgid "Network operation failed"
+msgstr "Verkkotoiminto epäonnistui"
+
+msgid "Network profiles"
+msgstr "Verkkoprofiilit"
+
+msgid "Network removed"
+msgstr "Verkko on poistettu"
+
+msgid "Network session ended."
+msgstr "Verkkoistunto päättyi."
+
+msgid "Network task"
+msgstr "Verkkotehtävä"
+
+msgid "Network · RX + TX"
+msgstr "Verkko · RX + TX"
 
 msgid "New"
 msgstr "Uusi"
 
+msgid "New file path"
+msgstr "Uusi tiedostopolku"
+
 msgid "New folder"
 msgstr "Uusi kansio"
+
+msgid "New unencrypted .img file"
+msgstr "Uusi salaamaton .img-tiedosto"
 
 msgid "Next"
 msgstr "Seuraava"
 
+msgid "Next RAM terminal"
+msgstr "Seuraava RAM-terminaali"
+
+msgid "Next boot target"
+msgstr "Seuraava käynnistyskohde"
+
+msgid "Next boot · "
+msgstr "Seuraava käynnistys · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ei Android-tietoja tai jaettua käynnistystilaa."
+
+msgid "No IPv4"
+msgstr "Ei IPv4:ää"
+
+msgid "No USB data link"
+msgstr "Ei USB-datayhteyttä"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Tälle valinnalle ei löytynyt USB-historiaa. Tee ensin täydellinen varmuuskopio."
+
+msgid "No adjacent space"
+msgstr "Ei vierekkäistä tilaa"
+
 msgid "No battery"
 msgstr "Ei akkua"
+
+msgid "No differences in these home files."
+msgstr "Ei eroja näissä koti tiedostoissa."
+
+msgid "No disks"
+msgstr "Ei levyä"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ei kelvollista Fedora-järjestelmänvalvojaa."
+
+msgid "No eligible administrator"
+msgstr "Ei kelpuutettua järjestelmänvalvojaa"
+
+msgid "No eligible archives."
+msgstr "Ei kelvollisia arkistoja."
+
+msgid "No image"
+msgstr "Ei kuvaa"
+
+msgid "No items yet."
+msgstr "Ei kohteita vielä."
 
 msgid "No matches"
 msgstr "Ei osumia"
 
+msgid "No matching archives."
+msgstr "Ei vastaavia arkistoja."
+
+msgid "No networks found. Scan again."
+msgstr "Verkkoja ei löytynyt. Tarkista uudelleen."
+
+msgid "No partitions in this view."
+msgstr "Tässä näkymässä ei ole osioita."
+
+msgid "No password required"
+msgstr "Salasanaa ei tarvita"
+
+msgid "No records"
+msgstr "Ei ennätyksiä"
+
+msgid "No records available."
+msgstr "Ei tietueita saatavilla."
+
+msgid "No records to export."
+msgstr "Ei vietäviä tietoja."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Tietokone ei vastaa. Tarkista USB-datakaapeli ja yritä uudelleen."
+
+msgid "No saved computers"
+msgstr "Ei tallennettuja tietokoneita"
+
+msgid "No sideload files."
+msgstr "Ei sideload tiedostoja."
+
+msgid "No signature"
+msgstr "Ei allekirjoitusta"
+
+msgid "No split without extra partitions."
+msgstr "Ei split ilman ylimääräisiä osiot."
+
+msgid "No trusted keyring"
+msgstr "Ei luotettua avainrengasta"
+
+msgid "No verified GPT."
+msgstr "Ei vahvistettua GPT:tä."
+
+msgid "No verified installation path."
+msgstr "Ei vahvistettua asennuspolkua."
+
+msgid "No verified reset image available."
+msgstr "Vahvistettua palautuskuvaa ei ole saatavilla."
+
+msgid "No visible error entries"
+msgstr "Ei näkyviä virhemerkintöjä"
+
 msgid "Normal"
 msgstr "Tavallinen"
 
+msgid "Not charging"
+msgstr "Ei lataudu"
+
+msgid "Not mounted"
+msgstr "Ei asennettu"
+
+msgid "November"
+msgstr "marraskuu"
+
 msgid "OK"
 msgstr "OK"
+
+msgid "October"
+msgstr "lokakuu"
 
 msgid "Off"
 msgstr "Ei käytössä"
@@ -377,32 +2030,155 @@ msgstr "Ei käytössä"
 msgid "Offline"
 msgstr "Ei verkossa"
 
+msgid "Offline check"
+msgstr "Offline-tarkistus"
+
 msgid "On"
 msgstr "Käytössä"
 
 msgid "On-screen keyboard"
 msgstr "Näyttönäppäimistö"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "Vain anonyymit yhteenvedot kirjoitetaan USB:lle."
+
+msgid "Only empty folders can be deleted."
+msgstr "Vain tyhjiä kansioita voidaan poistaa."
+
+msgid "Only local package information is shown."
+msgstr "Näytetään vain paikalliset pakettitiedot."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Vain koodi ja lyhyt selitys ovat mukana."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Luota vain omaan tietokoneeseesi. Tämä istunto voi hallita Wi-Fi-yhteyttä, SSH:ta, tiedostoja, varmuuskopioita ja päivityksiä ukerecin kautta."
+
 msgid "Open"
 msgstr "Avaa"
+
+msgid "Open MTP read-only"
+msgstr "Avaa MTP vain luku -tilassa"
+
+msgid "Open USB from Home first."
+msgstr "Avaa USB Home ensin."
 
 msgid "Open folder"
 msgstr "Avaa kansio"
 
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP- allekirjoitus vahvistettu"
+
+msgid "Operation failed"
+msgstr "Toiminto epäonnistui"
+
+msgid "Operation failed."
+msgstr "Toiminto epäonnistui."
+
+msgid "Operation failed. Try again."
+msgstr "Toiminto epäonnistui. Yritä uudelleen."
+
+msgid "Operation stopped. "
+msgstr "Operaatio pysäytetty. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Tarkista käynnistysvaatimukset."
+
+msgid "Optional partitions"
+msgstr "Valinnaiset osiot"
+
+msgid "Original extent"
+msgstr "Alkuperäinen laajuus"
+
+msgid "Original partition table."
+msgstr "Alkuperäinen osiotaulukko."
+
+msgid "Original userdata capacity"
+msgstr "Alkuperäinen userdata kapasiteetti"
+
 msgid "Other"
 msgstr "Muu"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Muu välimuisti tai ei-tuettu ydin"
+
+msgid "Out of memory"
+msgstr "Muisti loppuu"
+
+msgid "Over voltage"
+msgstr "Ylijännite"
+
+msgid "Overheat"
+msgstr "Ylikuumeneminen"
 
 msgid "Overview"
 msgstr "Yleiskuva"
 
+msgid "Overwrite data"
+msgstr "Korvaa tiedot"
+
 msgid "Owner"
 msgstr "Omistaja"
+
+msgid "Owner ID is preserved."
+msgstr "Omistajan tunnus säilyy."
 
 msgid "Ownership"
 msgstr "Omistajuus"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG tallennettu kotikansioon."
+
+msgid "Package history"
+msgstr "Pakettihistoria"
+
+msgid "Package installation"
+msgstr "Paketin asennus"
+
+msgid "Partition backup verified"
+msgstr "Osioiden varmuuskopiointi vahvistettu"
+
+msgid "Partition details"
+msgstr "Osion tiedot"
+
+msgid "Partition disk"
+msgstr "Osiolevy"
+
+msgid "Partition manager"
+msgstr "Osioiden hallinta"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Osiointisuunnitelma · 1 MiB kohdistus"
+
+msgid "Partition sizes"
+msgstr "Osioiden koot"
+
+msgid "Partitioning"
+msgstr "Osiointi"
+
+msgid "Partitions"
+msgstr "Osiot"
+
+msgid "Passed"
+msgstr "Hyväksytty"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Salasana · 8–128 tavua"
+
 msgid "Password"
 msgstr "Salasana"
+
+msgid "Password and key · 5 min"
+msgstr "Salasana ja avain · 5 min"
+
+msgid "Password required"
+msgstr "Salasana vaaditaan"
+
+msgid "Password · 5 min"
+msgstr "Salasana · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Salasana, tyhjäkäyntilukitus ja jakaminen"
 
 msgid "Paste"
 msgstr "Liitä"
@@ -410,44 +2186,239 @@ msgstr "Liitä"
 msgid "Pause"
 msgstr "Tauko"
 
+msgid "Paused"
+msgstr "Keskeytetty"
+
 msgid "Pending"
 msgstr "Jonossa"
+
+msgid "Per action"
+msgstr "Toimintaa kohti"
 
 msgid "Performance"
 msgstr "Suorituskykyinen"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Poistetaanko tämä kohde pysyvästi? Tätä ei voi peruuttaa."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Lupa vanhenee 20 sekunnin kuluttua ilman yhteyttä. Voit yrittää uudelleen."
+
 msgid "Permissions"
 msgstr "Oikeudet"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Henkilökohtaiset tiedot ja ylimääräiset sovellukset jaetaan."
+
+msgid "Physical keyboard"
+msgstr "Fyysinen näppäimistö"
+
+msgid "Physical partitions"
+msgstr "Fyysiset osiot"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Aseta laite 24 Dec Vakaa tai tuettu Xiaomi laiteohjelmisto ZIP Yhteenveto USB Asema root Tai juokse adb sideload file.zip Tietokoneella. Tämä vaihe vain lataa tiedoston RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Sijoita julkaisijan vastaava .zip.asc-allekirjoitus ZIP-tiedoston viereen."
+
+msgid "Plan new layout"
+msgstr "Suunnittele uusi asettelu"
+
+msgid "Planned · information only"
+msgstr "Suunniteltu · vain tietoa"
+
+msgid "Please wait…"
+msgstr "Ole hyvä ja odota…"
+
+msgid "Poor"
+msgstr "Huono"
+
+msgid "Power button · Turn off display"
+msgstr "Virtapainike · Sammuta näyttö"
+
+msgid "Power or layout changed"
+msgstr "Virta tai asettelu muuttunut"
+
+msgid "Power source"
+msgstr "Virtalähde"
+
+msgid "Powered"
+msgstr "Virtalähde"
+
+msgid "Preflight changed"
+msgstr "Ennakkotarkastukset muuttuivat"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Valmistelee vain tiedostoja. Ei kirjoita osioita."
+
+msgid "Preparing encrypted backup"
+msgstr "Salatun varmuuskopion valmistelu"
+
+msgid "Preparing installation"
+msgstr "Asennuksen valmistelu"
+
+msgid "Preparing system files…"
+msgstr "Järjestelmätiedostojen valmistelu…"
 
 msgid "Preview"
 msgstr "Esikatselu"
 
+msgid "Preview unavailable."
+msgstr "Esikatselu ei ole käytettävissä."
+
 msgid "Previous"
 msgstr "Edellinen"
+
+msgid "Previous boot"
+msgstr "Edellinen käynnistys"
 
 msgid "Privacy"
 msgstr "Yksityisyys"
 
+msgid "Processes"
+msgstr "Prosessit"
+
+msgid "Processing"
+msgstr "Käsittely"
+
 msgid "Processor"
 msgstr "Suoritin"
+
+msgid "Profile permissions"
+msgstr "Profiilin käyttöoikeudet"
 
 msgid "Properties"
 msgstr "Ominaisuudet"
 
+msgid "Proposed layout"
+msgstr "Ehdotettu ulkoasu"
+
+msgid "Protected"
+msgstr "Suojattu"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Suojattu osio · Ei voi muokata"
+
+msgid "Protective MBR signature differs"
+msgstr "Suojaava MBR-allekirjoitus eroaa"
+
 msgid "Queue"
 msgstr "Jono"
+
+msgid "RAM copy required"
+msgstr "Kopio RAM-muistissa vaaditaan"
+
+msgid "RAM only"
+msgstr "Vain RAM-muisti"
+
+msgid "RPM database"
+msgstr "RPM-tietokanta"
+
+msgid "RPM integrity"
+msgstr "RPM-integriteetti"
+
+msgid "Raw disk access"
+msgstr "Raaka levy pääsy"
+
+msgid "Raw partition"
+msgstr "Raaka osio"
+
+msgid "Read"
+msgstr "Lue"
+
+msgid "Read USB drive"
+msgstr "Lue USB-asema"
 
 msgid "Read only"
 msgstr "Vain luku"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Vain luku · Olemassa olevat tiedostot pysyvät muuttumattomina."
+
+msgid "Read only · GPT"
+msgstr "Vain luku -tila · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lue koko osio ja tallenna salattu kuva USB:lle. Molemmat käynnistyspaikat pysyvät muuttumattomina."
+
+msgid "Read-only MTP"
+msgstr "Vain luku - MTP"
+
+msgid "Read-only inspection"
+msgstr "Vain luku -tarkastus"
+
+msgid "Read-only location or access denied."
+msgstr "Vain luku -sijainti tai käyttö estetty."
+
+msgid "Read-only snapshot"
+msgstr "Vain luku -tilannekuva"
+
+msgid "Read-only snapshot created"
+msgstr "Vain luku -tilannekuva luotu"
+
+msgid "Readback mismatch"
+msgstr "Vahvistus kirjoituksen jälkeen epäonnistui"
+
+msgid "Reading USB…"
+msgstr "USB-laitteen lukeminen…"
+
+msgid "Reboot system"
+msgstr "Käynnistä järjestelmä uudelleen"
+
+msgid "Receive ZIP"
+msgstr "Vastaanota ZIP-tiedosto"
+
+msgid "Reclaimable"
+msgstr "Palautettava muisti"
+
+msgid "Recovery"
+msgstr "Toipuminen"
+
+msgid "Recovery key saved."
+msgstr "Palautusavain tallennettu."
+
+msgid "Recovery login only"
+msgstr "Vain palautuskirjautuminen"
+
+msgid "Recovery slots"
+msgstr "Palautuspaikat"
+
+msgid "Recovery wizard"
+msgstr "Ohjattu palautustoiminto"
+
+msgid "Redact logs"
+msgstr "Muokkaa lokeja"
+
 msgid "Refresh"
 msgstr "Virkistä"
+
+msgid "Refresh current sizes."
+msgstr "Päivitä nykyiset koot."
+
+msgid "Regular archive required"
+msgstr "Säännöllinen arkisto vaaditaan"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Asenna Fedora uudelleen ja säilytä tilit ja /home?"
 
 msgid "Reject"
 msgstr "Hylkää"
 
+msgid "Rejected · "
+msgstr "Hylätty · "
+
+msgid "Release"
+msgstr "Vapautus"
+
+msgid "Release to unlock"
+msgstr "Vapauta avataksesi"
+
 msgid "Remove"
 msgstr "Poista"
+
+msgid "Removes extra Linux partitions."
+msgstr "Poistaa ylimääräiset Linux-osiot."
 
 msgid "Rename"
 msgstr "Muuta nimeä"
@@ -455,32 +2426,248 @@ msgstr "Muuta nimeä"
 msgid "Repair"
 msgstr "Korjaus"
 
+msgid "Repair core packages"
+msgstr "Korjaa ydinpaketit"
+
 msgid "Repair system"
 msgstr "Korjaa järjestelmä"
+
+msgid "Repair with DNF"
+msgstr "Korjaus DNF:llä"
+
+msgid "Repair…"
+msgstr "Korjaus…"
+
+msgid "Report"
+msgstr "Kertomus"
+
+msgid "Requires a known host and key."
+msgstr "Edellyttää tunnettua isäntää ja avainta."
+
+msgid "Requires signed installation media."
+msgstr "Edellyttää allekirjoitettua asennustietovälinettä."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Vaatii alkuperäisen GPT-varmuuskopion tästä laitteesta."
+
+msgid "Rescue image size"
+msgstr "Rescue kuvan koko"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Varaa vähintään 40 GiB Fedoralle."
 
 msgid "Reset"
 msgstr "Palauta"
 
+msgid "Reset Fedora"
+msgstr "Nollaa Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Palauta IP ja DNS automaattisesti?"
+
+msgid "Reset Linux"
+msgstr "Palauta Linux"
+
+msgid "Reset complete"
+msgstr "Nollaus valmis"
+
 msgid "Restart"
 msgstr "Käynnistä uudelleen"
+
+msgid "Restart confirmation"
+msgstr "Käynnistä uudelleen vahvistus"
+
+msgid "Restart now?"
+msgstr "Käynnistetäänkö nyt uudelleen?"
 
 msgid "Restore"
 msgstr "Palauta"
 
+msgid "Restore a file from this archive"
+msgstr "Palauta tiedosto tästä arkistosta"
+
+msgid "Restore local kernel"
+msgstr "Palauta paikallinen ydin"
+
+msgid "Restore one file"
+msgstr "Palauta yksi tiedosto"
+
+msgid "Restore stock"
+msgstr "Palauta varasto"
+
+msgid "Restore stock layout"
+msgstr "Varastoasettelun palauttaminen"
+
+msgid "Restore the original swappiness."
+msgstr "Palauta alkuperäinen swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Palauta vmlinuz vastaavasta RPM-varmistetusta linux.img-tiedostosta. Säilytä alkuperäinen. Käynnistyspaikat pysyvät muuttumattomina."
+
+msgid "Restore your primary group"
+msgstr "Palauta ensisijainen ryhmäsi"
+
+msgid "Restores the Android data partition."
+msgstr "Palauttaa Android-tietoosio."
+
 msgid "Resume"
 msgstr "Jatka"
+
+msgid "Resume chain"
+msgstr "Jatka ketjua"
 
 msgid "Retry"
 msgstr "Yritä uudelleen"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Palaa kotiin, liitä ext4- tai exFAT-asema ja avaa Backup."
+
+msgid "Review"
+msgstr "Uudelleentarkastelu"
+
+msgid "Review and extract to a folder"
+msgstr "Tarkista ja purkaa kansioon"
+
+msgid "Review errors and export a report"
+msgstr "Virheiden tarkistaminen ja raportin vieminen"
+
+msgid "Review required"
+msgstr "Arvostelu vaaditaan"
+
+msgid "Review…"
+msgstr "Uudelleentarkastelu…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Tietojen menetyksen vaara. Tarkista kohde."
+
+msgid "Role and state"
+msgstr "Rooli ja tila"
+
+msgid "Role, speed and power"
+msgstr "Rooli, nopeus ja voima"
+
+msgid "Root digest mismatch"
+msgstr "Root-tiedostojärjestelmän tarkistussumman epätasaisuus"
+
+msgid "Root only"
+msgstr "Vain root"
+
+msgid "Root unverified"
+msgstr "Root ei ole vahvistettu"
+
 msgid "Rotation"
 msgstr "Kierto"
+
+msgid "Running kernel"
+msgstr "Käynnissä oleva ydin"
+
+msgid "Rust shell"
+msgstr "Ruostekuori"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell tai Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux-tunnisteet"
+
+msgid "SHA finish"
+msgstr "SHA:ta ei voitu lopettaa"
+
+msgid "SHA init"
+msgstr "SHA:n käynnistäminen epäonnistui"
+
+msgid "SHA update"
+msgstr "SHA:ta ei voitu päivittää"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 on valittu. Ei asennusta."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 osumat · Allekirjoittamaton"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256-epäyhteensopivuus"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 vahvistettu"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 vahvistettu · Tarkista allekirjoitus"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 vahvistettu. Ei osion kirjoitusta."
+
+msgid "SSH destination"
+msgstr "SSH- kohde"
+
+msgid "SSH key only"
+msgstr "Vain SSH-avain"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi-yhteyden kautta"
+
+msgid "SSH with password"
+msgstr "SSH salasanalla"
+
+msgid "Safety checks"
+msgstr "Turvallisuustarkastukset"
+
+msgid "Safety timer expire"
+msgstr "Turvaajastin päättyy"
+
+msgid "Sample text"
+msgstr "Esimerkkiteksti"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Vain esimerkkiteksti. Älä kirjoita salasanaa."
+
+msgid "Saturday"
+msgstr "lauantai"
 
 msgid "Save"
 msgstr "Tallenna"
 
+msgid "Save GPT"
+msgstr "Tallenna GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Tallenna GPT RAM-muistiin"
+
+msgid "Save GPT to USB and check"
+msgstr "Tallenna GPT USB ja tarkista"
+
+msgid "Save network   ·   Off"
+msgstr "Tallenna verkko  ·   Pois päältä"
+
+msgid "Save network   ·   On"
+msgstr "Tallenna verkko  ·   Päällä"
+
+msgid "Save permissions"
+msgstr "Tallenna käyttöoikeudet"
+
+msgid "Save · Off"
+msgstr "Tallenna · Pois päältä"
+
+msgid "Save · On"
+msgstr "Tallenna · Päällä"
+
 msgid "Saved networks"
 msgstr "Tallennetut verkot"
+
+msgid "Saved password"
+msgstr "Tallennettu salasana unohtunut"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Tallennettu · Yhdistä uudelleen hakeaksesi"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Tallentaa GPT-varmuuskopion USB:lle."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skaalaus, kirkkaus, teema ja kierto"
+
+msgid "Scan"
+msgstr "Skannaus"
 
 msgid "Scanning"
 msgstr "Etsitään"
@@ -488,29 +2675,188 @@ msgstr "Etsitään"
 msgid "Scanning…"
 msgstr "Etsitään…"
 
+msgid "Screen off"
+msgstr "Näyttö pois päältä"
+
 msgid "Screenshot"
 msgstr "Kuvakaappaus"
 
 msgid "Search"
 msgstr "Etsi"
 
+msgid "Search folder"
+msgstr "Etsi kansio"
+
+msgid "Second only"
+msgstr "Vain toinen"
+
+msgid "Security and privacy"
+msgstr "Turvallisuus ja yksityisyys"
+
 msgid "Select"
 msgstr "Valitse"
+
+msgid "Select USB data partition"
+msgstr "Valitse USB-tietoosio"
+
+msgid "Select a layout or stock restore first."
+msgstr "Valitse ensin taitto tai varaston palauttaminen."
 
 msgid "Select all"
 msgstr "Valitse kaikki"
 
+msgid "Select files"
+msgstr "Valitse tiedostot"
+
+msgid "Select files and verify the copy"
+msgstr "Valitse tiedostot ja tarkista kopio"
+
+msgid "Select second archive"
+msgstr "Valitse toinen arkisto"
+
+msgid "Select the other slot to verify it."
+msgstr "Valitse toinen paikka vahvistaaksesi sen."
+
+msgid "Select to preview"
+msgstr "Valitse esikatseltavaksi"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Valitut tiedostot kopioidaan USB-laitteeseen ja tarkistetaan."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Lähetä allekirjoitettu kuva tai aseta USB-asema."
+
+msgid "Send the signature in ADB mode."
+msgstr "Lähetä allekirjoitus ADB-tilassa."
+
+msgid "September"
+msgstr "syyskuu"
+
+msgid "Serial shell"
+msgstr "Sarjaliittymä"
+
+msgid "Serial shell active"
+msgstr "Serial shell aktiivinen"
+
+msgid "Server active"
+msgstr "Palvelin on aktiivinen"
+
+msgid "Services"
+msgstr "Palvelut"
+
 msgid "Session"
 msgstr "Istunto"
+
+msgid "Session closed. Sign in again."
+msgstr "Istunto on suljettu. Kirjaudu uudelleen sisään."
+
+msgid "Session key installed."
+msgstr "Istuntoavain asennettu."
+
+msgid "Session only"
+msgstr "Vain istunto"
+
+msgid "Set SSH password"
+msgstr "Aseta SSH-salasana"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Aseta salasana palauttamista varten. Tiedostot ja avaimet katoavat, kun verkko katkeaa."
+
+msgid "Set an SSH password"
+msgstr "SSH-salasanan asettaminen"
+
+msgid "Set password and start SSH"
+msgstr "Aseta salasana ja käynnistä SSH"
+
+msgid "Set size"
+msgstr "Aseta koko"
+
+msgid "Set start"
+msgstr "Aseta aloitus"
 
 msgid "Settings"
 msgstr "Asetukset"
 
+msgid "Settings · Could not save"
+msgstr "Asetukset · Ei voitu tallentaa"
+
+msgid "Setup"
+msgstr "Asetukset"
+
+msgid "Setup preparation"
+msgstr "Asetuksen valmistelu"
+
+msgid "Share Linux volume"
+msgstr "Jaa Linux-asema"
+
+msgid "Sharing /home over MTP"
+msgstr "/home-tiedoston jakaminen MTP:n kautta"
+
+msgid "Shell"
+msgstr "Kuori"
+
+msgid "Shell and files"
+msgstr "Kuori ja tiedostot"
+
+msgid "Short image"
+msgstr "Kuva liian lyhyt"
+
 msgid "Show"
 msgstr "Näytä"
 
+msgid "Show partitions"
+msgstr "Näytä osiot"
+
+msgid "Shrinking disabled"
+msgstr "Kutistuminen pois käytöstä"
+
+msgid "Sign in as an administrator"
+msgstr "Kirjaudu sisään järjestelmänvalvojana"
+
+msgid "Sign in to the terminal"
+msgstr "Kirjaudu sisään päätelaitteeseen"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Kirjaudu sisään käyttäjätunnuksellasi Fedora Unohditko salasanan tai käyttäjätunnuksen? Ed25519 Julkinen avain ssh-key Yli sarja."
+
+msgid "Signature check"
+msgstr "Allekirjoituksen tarkistaminen"
+
+msgid "Signature present"
+msgstr "Allekirjoituslahja"
+
+msgid "Signed receipts"
+msgstr "Allekirjoitetut kuitit"
+
+msgid "Since install "
+msgstr "Koska asentaa "
+
 msgid "Size"
 msgstr "Koko"
+
+msgid "Size "
+msgstr "Koko "
+
+msgid "Size ↓"
+msgstr "Koko ↓"
+
+msgid "Slot"
+msgstr "Käynnistyspaikka"
+
+msgid "Slot "
+msgstr "Käynnistyspaikka "
+
+msgid "Slot change currently locked."
+msgstr "Slotin vaihto on tällä hetkellä lukittu."
+
+msgid "Slot unavailable"
+msgstr "Slot ei ole käytettävissä"
+
+msgid "Snapshot"
+msgstr "Tilannekuva"
+
+msgid "Snapshots"
+msgstr "Tilannekuvat"
 
 msgid "Sorting"
 msgstr "Lajittelu"
@@ -518,47 +2864,407 @@ msgstr "Lajittelu"
 msgid "Source"
 msgstr "Lähde"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Lähde tai liitetty USB-asema puuttuu."
+
+msgid "Space"
+msgstr "Avaruus"
+
+msgid "Space allocation"
+msgstr "Tilan jakaminen"
+
+msgid "Space released   ·   "
+msgstr "Avaruus vapautui   ·   "
+
+msgid "Space · "
+msgstr "Avaruus · "
+
+msgid "Speed / maximum"
+msgstr "Nopeus / maksimi"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Vakaa versio · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Käynnissä"
+
+msgid "Standalone Recovery"
+msgstr "Standalone Recovery -ohjelma"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Erillinen palautus · PID 1"
+
 msgid "Start"
 msgstr "Käynnistä"
+
+msgid "Start "
+msgstr "Aloita "
+
+msgid "Start ZRAM"
+msgstr "Käynnistä ZRAM"
+
+msgid "Start backup"
+msgstr "Aloita varmuuskopiointi"
+
+msgid "Start repair"
+msgstr "Aloita korjaus"
 
 msgid "Starting"
 msgstr "Käynnistetään"
 
+msgid "Starting ADB…"
+msgstr "ADB: n käynnistäminen…"
+
+msgid "Starting network services…"
+msgstr "Verkkopalveluiden käynnistäminen…"
+
 msgid "Status"
 msgstr "Tila"
+
+msgid "Stock images required"
+msgstr "Varastokuvat vaaditaan"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Varasto userdata Kokokonflikti. Säädä jakoa."
 
 msgid "Stop"
 msgstr "Pysäytä"
 
+msgid "Stop SSH"
+msgstr "Pysäytä SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Pysäytä tyhjä ZRAM"
+
+msgid "Stop network"
+msgstr "Pysäytä verkko"
+
+msgid "Stop networking and serial first."
+msgstr "Lopeta verkko ja sarja ensin."
+
+msgid "Stop networking before starting ADB."
+msgstr "Lopeta verkkoyhteys ennen ADB:n käynnistämistä."
+
+msgid "Stop networking first."
+msgstr "Lopeta verkostoituminen ensin."
+
+msgid "Stop serial first."
+msgstr "Pysäytä sarja ensin."
+
+msgid "Stop sharing"
+msgstr "Lopeta jakaminen"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Lopeta jakaminen siirron jälkeen. Tarkista Fedora / Xiaomi ZIP. Siirto vain kirjoittaa RAM-muistiin."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Lopeta verkkoistunto ensin Wi-Fi-sivulla."
+
 msgid "Stopping"
 msgstr "Pysähtyy"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Pysähtyy virheen sattuessa. Valmiit kopiot säilytetään."
+
+msgid "Storage"
+msgstr "Säilytystilaa"
+
+msgid "Storage check"
+msgstr "Varastoinnin tarkistus"
+
+msgid "Storage or system change"
+msgstr "Varastointi tai järjestelmän vaihto"
+
+msgid "Storage usage"
+msgstr "Tallennustilan käyttö"
+
+msgid "Storage —"
+msgstr "Varastointi —"
+
+msgid "Stylus"
+msgstr "Kynä"
 
 msgid "Summary"
 msgstr "Yhteenveto"
 
+msgid "Summary exported"
+msgstr "Yhteenveto viety"
+
+msgid "Sunday"
+msgstr "sunnuntai"
+
+msgid "Super digest mismatch"
+msgstr "Virheellinen tarkistussumma superille"
+
+msgid "Supported"
+msgstr "Tuettu"
+
 msgid "Suspended"
 msgstr "Keskeytetty"
+
+msgid "Swap"
+msgstr "Swap-muisti"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap käytössä · tyhjentää uudelleenkäynnistyksen yhteydessä"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Vähintään 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap-suuntaus"
+
+msgid "Swipe up to unlock"
+msgstr "Pyyhkäise ylös avataksesi lukituksen"
+
+msgid "Sync failed"
+msgstr "Synkronointi epäonnistui"
 
 msgid "System and disk"
 msgstr "Järjestelmä ja levy"
 
+msgid "System archives"
+msgstr "Järjestelmäarkistot"
+
+msgid "System files can be changed or deleted."
+msgstr "Järjestelmätiedostoja voidaan muuttaa tai poistaa."
+
 msgid "System health"
 msgstr "Järjestelmän tila"
+
+msgid "System repair"
+msgstr "Järjestelmän korjaus"
+
+msgid "System slot"
+msgstr "Järjestelmäpaikka"
+
+msgid "System slots"
+msgstr "Järjestelmän käynnistyspaikat"
+
+msgid "System summary"
+msgstr "Järjestelmän yhteenveto"
+
+msgid "System terminal"
+msgstr "Järjestelmäpääte"
+
+msgid "Tap for SFTP and resume"
+msgstr "Napauta SFTP ja jatka"
+
+msgid "Tap to change a filter"
+msgstr "Vaihda suodatin napauttamalla"
+
+msgid "Target"
+msgstr "Kohde"
+
+msgid "Target folder already exists."
+msgstr "Kohdekansio on jo olemassa."
 
 msgid "Task"
 msgstr "Tehtävä"
 
+msgid "Task session"
+msgstr "Tehtäväistunto"
+
 msgid "Temperature"
 msgstr "Lämpötila"
+
+msgid "Temporary RAM session"
+msgstr "Väliaikainen RAM-istunto"
+
+msgid "Temporary files · RAM"
+msgstr "Väliaikaiset tiedostot · RAM"
 
 msgid "Terminal"
 msgstr "Pääte"
 
+msgid "Terminal limit"
+msgstr "Terminaaliraja"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Käynnistyskuvaa ja palautuspolkua ei voitu tarkistaa. Pidä aktiivinen paikka."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Kohde on eri kuin lähde. Pidä alkuperäinen ja yritä toista asemaa."
+
+msgid "The original GPT cannot restore files."
+msgstr "Alkuperäinen GPT ei voi palauttaa tiedostoja."
+
+msgid "Thermals"
+msgstr "Lämpö"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Näitä rooleja ei voi lisätä Android + Fedoraan."
+
+msgid "This backup excludes home files."
+msgstr "Tämä varmuuskopio ei sisällä kotitiedostoja."
+
+msgid "This control requires an active desktop session."
+msgstr "Tämä ohjausobjekti edellyttää aktiivista työpöytäistuntoa."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Tämä toiminto vaatii asennetun Fedora-järjestelmänvalvojan."
+
+msgid "Thursday"
+msgstr "torstai"
+
+msgid "Timeout"
+msgstr "Aikakatkaisu"
+
 msgid "Total"
 msgstr "yhteensä"
 
+msgid "Total DNF cache "
+msgstr "DNF-välimuisti yhteensä "
+
+msgid "Touch to apply"
+msgstr "Kosketa soveltaaksesi"
+
+msgid "Trailing image bytes"
+msgstr "Ylimääräisiä tavuja kuvan jälkeen"
+
+msgid "Transfer cancelled."
+msgstr "Siirto peruutettu."
+
+msgid "Transfer complete"
+msgstr "Siirto valmis"
+
+msgid "Transfer error"
+msgstr "Siirtovirhe"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Vain siirto · Asennus vaatii allekirjoituksen"
+
+msgid "Transfer state unavailable."
+msgstr "Siirtotila ei ole käytettävissä."
+
+msgid "Truncated ZIP member"
+msgstr "Epätäydellinen tiedosto ZIP-muodossa"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Luotettu tietokone · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Luotetut tietokoneet"
+
+msgid "Tuesday"
+msgstr "tiistai"
+
+msgid "Turbo charge"
+msgstr "Turbocharger"
+
+msgid "Turbo charging"
+msgstr "Turbo-lataus"
+
+msgid "Two Fedora copies"
+msgstr "Kaksi Fedora-kopiota"
+
+msgid "Type WRITE to confirm"
+msgstr "Kirjoita WRITE vahvistaaksesi"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Syötä vahvistaaksesi · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ja omistajuus"
+
+msgid "UFS driver"
+msgstr "UFS-ohjaimen virhe"
+
+msgid "UFS free"
+msgstr "UFS-vapaa"
+
+msgid "UFS partitions"
+msgstr "UFS-osiot"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Varaosat"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Jokaisella valinnalla on oma varmuuskopioketju"
+
+msgid "USB + network"
+msgstr "USB + verkko"
+
+msgid "USB Connection"
+msgstr "USB-liitäntä"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB-levy / Täysi Linux-osio"
+
+msgid "USB and downloaded archives"
+msgstr "USB ja ladatut arkistot"
+
 msgid "USB and snapshots"
 msgstr "USB ja tilannevedokset"
+
+msgid "USB backup"
+msgstr "USB-varmuuskopiointi"
+
+msgid "USB backups"
+msgstr "USB-varmuuskopiot"
+
+msgid "USB chain verified"
+msgstr "USB-ketju vahvistettu"
+
+msgid "USB change · Data loss risk"
+msgstr "USB-vaihto · Tietojen menetyksen vaara"
+
+msgid "USB configured"
+msgstr "USB on määritetty"
+
+msgid "USB connection"
+msgstr "USB-liitäntä"
+
+msgid "USB devices"
+msgstr "USB-laitteet"
+
+msgid "USB drive"
+msgstr "USB-asema"
+
+msgid "USB error"
+msgstr "USB-virhe"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB-kansio  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB vapaa"
+
+msgid "USB image detected"
+msgstr "USB-kuva havaittu"
+
+msgid "USB input is detected automatically."
+msgstr "USB-tulo havaitaan automaattisesti."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB tai ADB · Alkuperäinen ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB-osio kirjoitettu ja vahvistettu"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-käytäntö estää MTP:n ennen kirjautumista."
+
+msgid "USB policy blocks data before login."
+msgstr "USB-käytäntö estää tiedot ennen kirjautumista."
+
+msgid "USB recovery media"
+msgstr "USB-palautusväline"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root hakemisto · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB-asetukset"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-jako odottaa laitteen vahvistusta."
+
+msgid "USB tools"
+msgstr "USB-työkalut"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ei ole käytettävissä. Jakaminen on pois päältä."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi ja SSH"
@@ -569,17 +3275,77 @@ msgstr "varaamaton"
 msgid "Unavailable"
 msgstr "Ei käytettävissä"
 
+msgid "Undo"
+msgstr "Muutosten kumoaminen"
+
+msgid "Undo only the last unused creation"
+msgstr "Kumoa vain viimeisin käyttämätön luomus"
+
+msgid "Undo…"
+msgstr "Muutosten kumoaminen…"
+
+msgid "Unexpected UFS extent"
+msgstr "Odottamaton UFS-alue"
+
+msgid "Unexpected shutdown"
+msgstr "Odottamaton sammutus"
+
 msgid "Unknown"
 msgstr "Tuntematon"
 
 msgid "Unlock"
 msgstr "Avaa lukitus"
 
+msgid "Unlock encrypted storage"
+msgstr "Salatun tallennustilan avaaminen"
+
+msgid "Unlock rotation"
+msgstr "Avaa kierron lukitus"
+
+msgid "Unlock storage"
+msgstr "Avaa tallennustilan lukitus"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Avaa ensin salattu levy."
+
 msgid "Unmount"
 msgstr "Irrota"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Irrota Fedora ja suorita vain luku -e2fsck-tarkistus."
+
+msgid "Unsafe device or power state"
+msgstr "Epäluotettava laite tai virtatila"
+
+msgid "Unspecified failure"
+msgstr "Määrittelemätön virhe"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Tukematon tai korruptoitunut Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Tukematon tai vioittunut fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Tukematon hyötykuorma"
+
+msgid "Unsupported sparse chunk"
+msgstr "Tukematon harvakuvalohko"
+
+msgid "Until reboot"
+msgstr "Kunnes uudelleenkäynnistys"
+
+msgid "Unverified partition geometry"
+msgstr "Tarkistamaton osiogeometria"
+
 msgid "Update"
 msgstr "Päivitä"
+
+msgid "Update Fedora"
+msgstr "Päivitä Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Päivitä tai korjaa DNF:llä"
 
 msgid "Updating"
 msgstr "Päivitetään"
@@ -587,17 +3353,203 @@ msgstr "Päivitetään"
 msgid "Uptime"
 msgstr "Käynnissäoloaika"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Käytä rekisteröityä SSH-avainta enintään 15 minuutin ajan.Verkon lukitseminen tai pysäyttäminen lopettaa käyttöoikeuden."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Käytä vain kertakäyttöisiä USB-tallennusvälineitä. Tiedostojärjestelmä muuttumaton."
+
+msgid "Use key only"
+msgstr "Käytä vain avainta"
+
+msgid "Use the built-in touchscreen."
+msgstr "Käytä sisäänrakennettua kosketusnäyttöä."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Käytä kosketusnäyttöä ja anna salasanasi."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Käytä vain luotettuja Wi-Fi-yhteyksiä. Valittu Fedora-käyttäjä voi kirjautua sisään salasanalla tai rekisteröidyllä avaimella viiden minuutin ajan. Tarkista tietokoneen isäntäsormenjälki."
+
+msgid "User session"
+msgstr "Käyttäjän istunto"
+
+msgid "Verified"
+msgstr "Vahvistettu"
+
+msgid "Verify"
+msgstr "Tarkista"
+
+msgid "Verify ZIP"
+msgstr "Vahvista ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Tarkista ja laajenna ketjua samassa kohteessa"
+
+msgid "Verify and stage"
+msgstr "Tarkista ja valmistaudu"
+
+msgid "Verify chain"
+msgstr "Vahvista ketju"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Tarkista neljä Fedora-kuvaa asennusta varten. Xiaomi-laiteohjelmiston tarkistaminen ei koskaan kirjoita osioita."
+
+msgid "Verify host key · reget / reput"
+msgstr "Vahvista isäntäavain · reget / reput"
+
+msgid "Verify image"
+msgstr "Tarkista kuva"
+
+msgid "Verify installer…"
+msgstr "Tarkista asennusohjelma…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Tarkista paikallinen vmlinuz-tiedosto"
+
+msgid "Verify this host key on your PC."
+msgstr "Vahvista tämä isäntäavain tietokoneessasi."
+
+msgid "Verifying"
+msgstr "Tarkistetaan"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256:n vahvistaminen…"
+
+msgid "View contents"
+msgstr "Näytä sisältö"
+
 msgid "View log"
 msgstr "Näytä loki"
 
 msgid "View logs"
 msgstr "Näytä loki"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "VAROITUS — TÄYDEN LEVYN KÄYTTÖ"
+
+msgid "WPA2 password"
+msgstr "WPA2 salasana"
+
+msgid "Waiting for PC"
+msgstr "PC:tä odotellaan"
+
+msgid "Waiting for a computer"
+msgstr "Odotetaan tietokonetta"
+
+msgid "Waiting for host"
+msgstr "Odotetaan isäntää"
+
+msgid "Waiting for the computer"
+msgstr "Odotetaan tietokonetta"
+
+msgid "Warm"
+msgstr "Lämmin"
+
 msgid "Warning"
 msgstr "Varoitus"
 
+msgid "Watchdog"
+msgstr "Valvontakoira"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog-ajastin vanhenee"
+
+msgid "Wear warning"
+msgstr "Kulumisen varoitus"
+
+msgid "Wednesday"
+msgstr "keskiviikko"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-laite ei ole käytettävissä."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-laite on hallitsematon."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi-liitäntä puuttuu."
+
 msgid "Wi-Fi password"
 msgstr "Langattoman verkon salasana"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Ilman Fedoraa Wi-Fi ja SSH toimivat RAM-muistissa."
+
+msgid "Working"
+msgstr "Työskentely"
+
+msgid "Working…"
+msgstr "Työskentely…"
+
+msgid "Writable clone"
+msgstr "Kirjoitettava klooni"
+
+msgid "Writable clone created"
+msgstr "Kirjoitettava klooni luotu"
+
+msgid "Write"
+msgstr "Kirjoita"
+
+msgid "Write and verify"
+msgstr "Kirjoita ja vahvista"
+
+msgid "Write failed"
+msgstr "Kirjoitus epäonnistui"
+
+msgid "Write image"
+msgstr "Kirjoita kuva"
+
+msgid "Write not verified. Check disk. "
+msgstr "Kirjoitusta ei vahvistettu. Tarkista levy. "
+
+msgid "Write to partition…"
+msgstr "Kirjoita osioon…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Säilytä USB-varmuuskopiosi."
+
+msgid "Writeback"
+msgstr "Kirjoita levylle"
+
+msgid "Write…"
+msgstr "Kirjoita…"
+
+msgid "Writing image"
+msgstr "Kuvan kirjoittaminen"
+
+msgid "Wrong UFS LUN"
+msgstr "Väärä UFS-looginen yksikkö"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Voit menettää tietoja tai estää Linuxin käynnistymisen."
+
+msgid "Your Fedora password is required."
+msgstr "Fedora-salasanasi vaaditaan."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Kotikansiosi on jaettu MTP:n kautta"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Oma kotikansiosi · Vain luku -komennot"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP- ja .sha256-tiedostot eivät vastaa toisiaan. Hanki uusi kopio."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM tarvitsee vähintään 1.5 GiB vapaata tilaa."
+
+msgid "ext4 error"
+msgstr "ext4-virhe"
+
+msgid "raw"
+msgstr "raaka"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Recovery · Vain RAM · 5 minuuttia"
+
+msgid "root · Writable"
+msgstr "root · Kirjoitettavissa"
 
 msgid "‹  Back"
 msgstr "‹  Takaisin"

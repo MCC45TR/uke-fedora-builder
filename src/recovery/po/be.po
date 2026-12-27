@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: be\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Поўная рэзервовая копія"
+
+msgid "   Incremental"
+msgstr "   Рэзервовая копія"
+
+msgid "   Path too long"
+msgstr "   Шлях занадта доўгі"
+
 msgid "   ·   Connected"
 msgstr "   ·   Падлучана"
+
+msgid "   ·   First "
+msgstr "   ·   Першы "
+
+msgid "   ·   Saved"
+msgstr "   ·   Захаваны"
+
+msgid " GB free"
+msgstr " Вольны ГБ"
+
+msgid " day"
+msgstr " дзень"
+
+msgid " days"
+msgstr " дзён"
+
+msgid " entries   ·   "
+msgstr " запісы   ·   "
+
+msgid " free"
+msgstr " Вольнае месца"
+
+msgid " items"
+msgstr " Элементы"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " сеткі   ·   Вылучыце кропку доступу"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " вылучаны"
+
+msgid " · Active"
+msgstr " · Актыўная"
+
+msgid " · External disk"
+msgstr " · Знешні дыск"
+
+msgid " · Fast"
+msgstr " · Хуткае зарадка"
+
+msgid " · High"
+msgstr " · Вышэй"
+
+msgid " · Lowest battery"
+msgstr " · Найменш зараджаная батарэя"
+
+msgid " · No battery data"
+msgstr " · Няма дадзеных аб батарэі"
+
+msgid " · Standard"
+msgstr " · Прадвызначаны"
+
+msgid " · Trickle"
+msgstr " · Павольны зарад батарэі"
 
 msgid "+ Folder"
 msgstr "+ Каталог"
@@ -11,26 +80,230 @@ msgstr "+ Каталог"
 msgid "+ New folder"
 msgstr "+ Новы каталог"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Выдаляе толькі загружаныя пакеты RPM. Усталяваныя праграмы і асабістыя файлы застаюцца нязменным."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Мінімум 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB Мінімальны рэзерв"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB Выраўнаванне · super застаецца з Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 праверак · Спачатку прагледзець справаздачу"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back падтрымлівае выкананне абалонкі"
+
+msgid "32 days"
+msgstr "32 дзён"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "А- З Btrfs root патрабуецца падтрымка падтомаў і здымак экрана."
+
+msgid "A modified super requires matching stock images."
+msgstr "Зменены super патрабуе адпаведных малюнкаў."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Знойдзены папярэдні часопіс ядра. Экспартаваць pstore перад перазагрузкай."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Адзінкавы падтом будзе створаны. Запушчаная сістэма і выбар загрузніка застануцца нязменнымі."
+
+msgid "A single eligible USB drive is required."
+msgstr "Неабходны адзін дазволены USB- прылада."
+
+msgid "A trusted system keyring is required."
+msgstr "Неабходны давераны сістэмны ключ."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB дазваляе перанос хатніх файлаў і дыягностыку. Праверце ключ новага камп' ютэру асобна. Адключэнне спыняе сеанс."
+
+msgid "ADB keys"
+msgstr "Ключы ADB"
+
 msgid "About"
 msgstr "Пра праграму"
+
+msgid "Accent"
+msgstr "Акцэнт"
 
 msgid "Actions"
 msgstr "Дзеянні"
 
+msgid "Active slot "
+msgstr "Актыўны слот "
+
+msgid "Active slot  "
+msgstr "Актыўны слот  "
+
+msgid "Active · Manage"
+msgstr "Актыўная · Кіраванне"
+
 msgid "Add"
 msgstr "Дадаць"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Спачатку дадайце свой ключ. Усе злучэння SSH будуць зачыненыя, а ўваход у сістэму праз пароль будзе спынены. SSH застаецца выключаным, калі ключ не даступны."
+
+msgid "Adjust capacity"
+msgstr "Наладзіць магутнасць"
+
+msgid "Administrator authentication"
+msgstr "Аўтарызацыя адміністратара"
+
+msgid "Administrator session"
+msgstr "Адміністратар"
 
 msgid "Advanced"
 msgstr "Дадатковыя"
 
+msgid "Advanced profile required"
+msgstr "Неабходны адмысловы профіль"
+
+msgid "Advanced roles"
+msgstr "Адмысловыя ролі"
+
+msgid "After · Android + Fedora"
+msgstr "Пасля · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Выраўнаванне"
+
 msgid "All"
 msgstr "Усе"
+
+msgid "All partitions"
+msgstr "Усе раздзелы"
+
+msgid "Allocate space to both systems."
+msgstr "Выдзяляйце месца для абедзвюх сістэм."
+
+msgid "Allow ADB access?"
+msgstr "Дазволіць доступ да ADB?"
+
+msgid "Allow once"
+msgstr "Дазволіць адзін раз"
+
+msgid "Allow serial shell?"
+msgstr "Дазволіць паслядоўную абалонку?"
+
+msgid "Allow this computer?"
+msgstr "Дазволіць гэтаму камп' ютэру?"
+
+msgid "Always allow"
+msgstr "Заўсёды дазволіць"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Недаступны сэнсар асяродзьдзя."
+
+msgid "An administrator password is required."
+msgstr "Неабходны пароль адміністратара."
+
+msgid "Analyze"
+msgstr "Аналізаваць"
+
+msgid "Android and OTA"
+msgstr "Android і OTA"
+
+msgid "Android layout"
+msgstr "Раскладка Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Мінімум 64 GiB"
+
+msgid "Anonymous"
+msgstr "Анонс"
+
+msgid "Any"
+msgstr "Любы"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Любы, хто мае доступ да прылады, можа прачытаць гэты новы файл. Раздзел не будзе запісаны."
+
+msgid "Applied until reboot"
+msgstr "Ужываецца да перазагрузкі"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Ужыць аўтаматычныя выпраўленні e2fsck. Спачатку стварыце рэзервовую копію. Працягнуць?"
+
+msgid "Approval pending"
+msgstr "Неабходна пацверджанне"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Дазволіць новы камп' ютэр на экране ADB."
+
+msgid "April"
+msgstr "красавіка"
+
+msgid "Archive"
+msgstr "Архіў"
+
+msgid "Archive already exists."
+msgstr "Архіў ужо існуе."
+
+msgid "Archive and vault"
+msgstr "Архіў і сховішча"
+
+msgid "Archive operation"
+msgstr "Аперацыя архівавання"
+
+msgid "Archive operation failed. Retry."
+msgstr "Памылка архівавання. Паспрабуйце зноў."
 
 msgid "Archives"
 msgstr "Архівы"
 
+msgid "Assume full ZIP"
+msgstr "Прымаць поўны ZIP"
+
+msgid "At least 12 characters"
+msgstr "Не менш за 12 знакаў"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Не менш за 12 знакаў · Толькі давераныя Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Мінімум 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Мінімум 50 GiB · Толькі прабел"
+
+msgid "At least 64 GiB"
+msgstr "Мінімум 64 GiB"
+
+msgid "August"
+msgstr "жніўня"
+
+msgid "Authenticate at startup"
+msgstr "Аўтарызацыя пры запуску"
+
+msgid "Authenticate for repair"
+msgstr "Аўтарызацыя для аднаўлення"
+
 msgid "Authentication"
 msgstr "Аўтэнтыфікацыя"
+
+msgid "Authentication failed"
+msgstr "Памылка аўтарызацыі"
+
+msgid "Auto"
+msgstr "Аўтаматычна"
+
+msgid "Auto-rotate"
+msgstr "Аўтаматычнае вяртанне"
+
+msgid "Automatic brightness"
+msgstr "Аўтаматычная яскравасць"
+
+msgid "Automatic diagnosis"
+msgstr "Аўтаматычная дыягностыка"
 
 msgid "Available"
 msgstr "Даступны"
@@ -38,17 +311,68 @@ msgstr "Даступны"
 msgid "Back"
 msgstr "Назад"
 
+msgid "Back to partitions"
+msgstr "Назад да раздзелаў"
+
+msgid "Back to split"
+msgstr "Назад да падзелу"
+
+msgid "Back up over SSH"
+msgstr "Рэзервовая копія праз SSH"
+
 msgid "Backup"
 msgstr "Рэзервовая копія"
+
+msgid "Backup acknowledgment"
+msgstr "Паведамленне аб рэзервовай копіі"
+
+msgid "Backup mismatch"
+msgstr "Неадпаведнасць рэзервовай копіі"
+
+msgid "Backup passphrase"
+msgstr "Рэзервовая парольная фраза"
+
+msgid "Backup tools"
+msgstr "Начынне для стварэння рэзервовых копій"
+
+msgid "Backup verified · Review install"
+msgstr "Рэзервовая копія праверана · Праверка ўстаноўкі"
+
+msgid "Backups"
+msgstr "Рэзервовыя копіі"
+
+msgid "Bad"
+msgstr "Памылка"
+
+msgid "Bad image digest"
+msgstr "Няслушны кантрольны лік малюнка"
+
+msgid "Bad sparse header"
+msgstr "Недапушчальны загаловак малюнка"
 
 msgid "Battery"
 msgstr "Батарэя"
 
+msgid "Battery and temperature"
+msgstr "Тэмпература і тэмпература"
+
 msgid "Battery health"
 msgstr "Узровень зараду батарэі"
 
+msgid "Battery temperature"
+msgstr "Тэмпература батарэі"
+
 msgid "Battery, thermals and storage"
 msgstr "Батарэя, тэмпература і сховішча"
+
+msgid "Before and after"
+msgstr "Да і пасля"
+
+msgid "Before · "
+msgstr "Перад · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Толькі пустыя USB. Немагчыма вярнуць. Не адлучайце."
 
 msgid "Blocked"
 msgstr "Заблакіраванае"
@@ -59,32 +383,347 @@ msgstr "Загрузка"
 msgid "Boot and error logs"
 msgstr "Журналы загрузкі і памылак"
 
+msgid "Boot and slots"
+msgstr "Загрузіць і слоты"
+
+msgid "Boot chain"
+msgstr "Ланцуг загрузкі"
+
+msgid "Boot events"
+msgstr "Паданні загрузкіComment"
+
+msgid "Boot logs"
+msgstr "Часопісы загрузкі"
+
+msgid "Boot rescue"
+msgstr "Загрузіць спасылку"
+
+msgid "Boot rescue?"
+msgstr "Рэабілітаваны."
+
+msgid "Boot slot A?"
+msgstr "Загрузіць у слот A?"
+
+msgid "Boot slot B?"
+msgstr "Загрузіць у слот B?"
+
+msgid "Boot slots"
+msgstr "Загрузныя слоты"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Стан загрузкі · 4 MiB Неабходны"
+
+msgid "Boot system A"
+msgstr "Загрузіць сістэму A"
+
+msgid "Boot system B"
+msgstr "Загрузіць сістэму B"
+
+msgid "Boot timeout"
+msgstr "Тэрмін чакання загрузкі"
+
 msgid "Brightness"
 msgstr "Яркасць"
+
+msgid "Brightness control unavailable."
+msgstr "Рэгуляванне яркасці недаступнае."
+
+msgid "Browse archives"
+msgstr "Прагляд архіваў"
+
+msgid "Browse files"
+msgstr "Прагляд файлаў"
+
+msgid "Browse members"
+msgstr "Прагляд членаў"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Вылучыць для клону"
+
+msgid "Btrfs snapshots"
+msgstr "Здымкі Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Адрасная кніга занятая або дублікат"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Толькі чытанне"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  запіс"
+
+msgid "CHROOT options"
+msgstr "Параметры CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Адміністратар · Запіс"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF аднаўленне"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Выправіць сістэму"
+
+msgid "CPU auto"
+msgstr "CPU аўтаматычна"
+
+msgid "CPU saver"
+msgstr "CPU Захоўванне"
+
+msgid "Cache"
+msgstr "Кэш"
+
+msgid "Calibration required"
+msgstr "Неабходная каліброўка"
 
 msgid "Cancel"
 msgstr "Скасаваць"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Немагчыма знайсці або мантаваць Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Немагчыма праверыць файлы."
+
+msgid "Cannot open file session."
+msgstr "Немагчыма адкрыць файл сесіі."
+
+msgid "Cannot open provisioning input"
+msgstr "Немагчыма адкрыць файл усталявання"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Немагчыма прачытаць архіў. Спасылкі, спецыяльныя файлы і небяспечныя шляхі адхіляюцца. Абмежаванне 10,000 запісы і 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Немагчыма прачытаць ключы"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Немагчыма выкарыстоўваць гэты архіў. Праверце подпіс выдаўца."
+
 msgid "Capacity"
 msgstr "Ёмістасць"
 
+msgid "Capacity unknown"
+msgstr "Невядомая магутнасць"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Памылка захопу. Праверце ўліковы запіс, акумулятар і USB- злучэнне."
+
+msgid "Change GPT"
+msgstr "Змяніць GPT"
+
+msgid "Changed"
+msgstr "Зменены"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Змены будуць запісаныя на дыск. Недапушчальная каманда можа перашкодзіць запуску Fedora. Націсніце exit, каб выйсці."
+
+msgid "Charging"
+msgstr "Зарадка батарэі"
+
+msgid "Check"
+msgstr "Праверка"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Праверка начыння і правоў Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Праверце USB, памер ZIP і вольную памяць."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Праверце Wi-Fi і ваш ключ SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Праверце Wi-Fi, прызначэнне SSH, known_hosts і id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Праверка і аднаўленьне ext4"
+
+msgid "Check available memory and session."
+msgstr "Праверка даступнай памяці і сеансаў."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Праверка стану батарэі, зарадка (найменш 40%), Fedora прабел (8 GiBАбмежаванні архіва. Выйсці 2 GiB вольны на месцы прызначэння."
+
+msgid "Check battery, packages and storage."
+msgstr "Праверка акумулятара, пакетаў і сховішча."
+
+msgid "Check charge and free space."
+msgstr "Праверка зарада і вольнага месца."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Памылка праверкі. GPT не зменены."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Памылка праверкі. Праверце гучнасць і ўзровень зарада батарэі."
+
+msgid "Check kernel"
+msgstr "Праверка ядра"
+
+msgid "Check password length"
+msgstr "Праверка даўжыні пароля"
+
+msgid "Check space and battery."
+msgstr "Праверка месца і акумулятара."
+
+msgid "Check system"
+msgstr "Праверка сістэмы"
+
+msgid "Check system health"
+msgstr "Праверка стану сістэмы"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Праверце USB- ланцужкі, паролі, прабелы і імя мэты. Існуючыя файлы не перазапісваюцца."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Праверце кабель перадачы дадзеных і USB- порт камп' ютэра. Паспрабуйце злучыцца зноў."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Праверце USB- прылада і пароль ext4. Падтрымліваюцца толькі пустыя раздзелы. Існуюць файлы захоўваюцца."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Праверка поўнай рэзервовай копіі і ўсіх спасылак на тое ж месца прызначэння. Пачаць новую поўную рэзерўную копію, калі неабходна."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Праверце базу дадзеных пакетаў, абнавіце Fedora або перасталюйце асноўныя пакеты. Абнавіць, каб убачыць апошні часопіс DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Праверце журнал загрузкі на наяўнасць тэрмінаў чакання. Адлучыце прылады USB і паспрабуйце зноў."
+
+msgid "Check your input."
+msgstr "Праверце ўвод."
+
+msgid "Check, upgrade or repair"
+msgstr "Праверка, абнаўленне ці рамонт"
+
+msgid "Checking SSH…"
+msgstr "Праверка SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Праверка ZIP- зваротнай сувязі…"
+
+msgid "Checking signature and contents…"
+msgstr "Праверка подпісу і зместу…"
+
+msgid "Checking system…"
+msgstr "Праверка сістэмы…"
+
+msgid "Choose a home file to restore"
+msgstr "Вылучыце файл хатняга каталога для аднаўлення"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Выберыце новую назву ў існуючай тэчцы."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Вылучыце раздзел   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Чыстая ўстаноўка выдаляе ўсе дадзеныя карыстальніка. Запісвае super, userdata, актыўнае dtbo і boot. Праверце вашыя рэзервовыя копіі і знешні шлях аднаўлення."
+
+msgid "Clean packages"
+msgstr "Ачысціць пакункі"
+
 msgid "Cleanup"
+msgstr "Ачысціць"
+
+msgid "Cleanup plan"
+msgstr "План чысткі"
+
+msgid "Clear"
 msgstr "Ачысціць"
 
 msgid "Clear history"
 msgstr "Ачысціць гісторыю"
 
+msgid "Clear package cache"
+msgstr "Ачысціць кэш пакункаў"
+
+msgid "Clear sideload files"
+msgstr "Ачысціць файлы"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Гадзіннік недаступны. Сінхранізаваць час у Fedora."
+
 msgid "Close"
 msgstr "Закрыць"
+
+msgid "Close connections first"
+msgstr "Спачатку зачыніць злучэнне"
 
 msgid "Close terminal"
 msgstr "Закрыць тэрмінал"
 
+msgid "Close transfers and use a local administrator session."
+msgstr "Зачыніць перадачы і выкарыстаць сеанс мясцовага адміністратара."
+
+msgid "Close transfers first."
+msgstr "Спачатку зачыніце перадачы."
+
+msgid "Cold"
+msgstr "Халодная"
+
+msgid "Columns"
+msgstr "Слупкі"
+
 msgid "Compare"
 msgstr "Параўнаць"
 
+msgid "Compare home files in two archives"
+msgstr "Параўнаньне хатніх файлаў у двух архівах"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Параўнаць ключ ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Параўнаць адбіткі пальцаў ПК"
+
+msgid "Completed"
+msgstr "Выканана"
+
+msgid "Confirm"
+msgstr "Пацвердзіць"
+
+msgid "Confirm action"
+msgstr "Пацвердзіць дзеянне"
+
+msgid "Confirm on device"
+msgstr "Пацвердзіць на прыладзе"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Пацвердзіце на ўбудаваным сэнсарным экране."
+
+msgid "Confirm operation"
+msgstr "Пацвердзіць аперацыю"
+
+msgid "Confirmation mismatch"
+msgstr "Неадпаведнасць пацверджання"
+
+msgid "Confirmed"
+msgstr "Пацверджаны"
+
 msgid "Connect"
 msgstr "Падлучыцца"
+
+msgid "Connect a USB data cable"
+msgstr "Падлучыць кабель USB для перадачы дадзеных"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Падлучыць USB кабель для перадачы дадзеных для MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Падлучыце кабель USB да ПК."
+
+msgid "Connect from PC"
+msgstr "Злучыцца з камп' ютэрам"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Падлучыць USB- прыладу ext4 з вольнай прасторы. Гэта зменіць толькі табліцу раздзелаў. Файл не будзе перамяшчацца і не будзе ўстаноўлена OS. Дадзеныя могуць быць страчаныя."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Спачатку падлучыцеся да Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Злучыцца з паролем"
 
 msgid "Connected"
 msgstr "Падлучана"
@@ -95,8 +734,14 @@ msgstr "Злучэнне"
 msgid "Connecting…"
 msgstr "Злучэнне…"
 
+msgid "Connection details"
+msgstr "Падрабязнасці злучэння"
+
 msgid "Connection failed"
 msgstr "Не ўдалося падлучыцца"
+
+msgid "Connection failed. Check the password."
+msgstr "Памылка злучэння. Праверце пароль."
 
 msgid "Connections"
 msgstr "Злучэнні"
@@ -104,17 +749,53 @@ msgstr "Злучэнні"
 msgid "Continue"
 msgstr "Працягнуць"
 
+msgid "Continue to Fedora"
+msgstr "Працягнуць да Fedora"
+
+msgid "Cool"
+msgstr "Цёплае"
+
+msgid "Copied and verified"
+msgstr "Скапіравана і праверана"
+
 msgid "Copy"
 msgstr "Скапіяваць"
+
+msgid "Copy and verify"
+msgstr "Скапіраваць і праверыць"
+
+msgid "Copy files to USB"
+msgstr "Скапіраваць файлы на USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Спачатку капіяваць пры перамяшчэнні па дыскавых дысках."
 
 msgid "Copy here"
 msgstr "Скапіяваць сюды"
 
+msgid "Copy queue"
+msgstr "Капіяваць чаргу"
+
+msgid "Copy to"
+msgstr "Скапіраваць у"
+
 msgid "Copying"
 msgstr "Капіяванне"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Немагчыма ўжыць CPU Паказаць усе кластары."
+
+msgid "Could not save. Remove a key."
+msgstr "Немагчыма захаваць. Выдаліць ключ."
+
 msgid "Create"
 msgstr "Стварыць"
+
+msgid "Create ZIP"
+msgstr "Стварыць ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Стварыць здымак экрана або запісную копію"
 
 msgid "Create folder"
 msgstr "Стварыць каталог"
@@ -122,17 +803,116 @@ msgstr "Стварыць каталог"
 msgid "Create…"
 msgstr "Стварыць…"
 
+msgid "Critical"
+msgstr "Крытычны"
+
+msgid "Current administrator session"
+msgstr "Бягучы сеанс"
+
+msgid "Current boot"
+msgstr "Бягучая загружанасць"
+
+msgid "Current layout"
+msgstr "Бягучая раскладка"
+
+msgid "Current layout and new plan"
+msgstr "Бягучая раскладка і новы план"
+
+msgid "Custom names and order"
+msgstr "Нестандартныя імёны і парадак"
+
 msgid "Cut"
 msgstr "Выразаць"
+
+msgid "DEFLATE init"
+msgstr "Немагчыма запусціць DEFLATE"
+
+msgid "DNF cache"
+msgstr "Кэш DNF"
+
+msgid "DNF check"
+msgstr "Праверка DNF"
+
+msgid "DNF completed."
+msgstr "DNF завершана."
+
+msgid "DNF job running…"
+msgstr "Выкананне заданьня DNF…"
+
+msgid "DNF packages"
+msgstr "Пакеты DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF перасталёўвае bash, coreutils, RPM і dnf5. Захоўвайце сілкаванне, пакуль задача не будзе завершана."
+
+msgid "DNF reported an error."
+msgstr "DNF паведаміў пра памылку."
+
+msgid "DNF update"
+msgstr "Абнавіць DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF абнаўляе прастору карыстальніка Fedora. Пакет ядра, аднаўлення і загрузкі выключаны. Захоўвайце сілкаванне да заканчэння задання."
+
+msgid "Dark"
+msgstr "Цёмны"
+
+msgid "Data allocation"
+msgstr "Выдзяленне дадзеных"
+
+msgid "Data loss consent"
+msgstr "Дазволіць страту дадзеных"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Дадзеныя могуць быць страчаныя. Увядзіце дакладны тэкст для пацверджання."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Дадзеныя на выбраным раздзеле могуць быць страчаныя. Праверце нумар рэзервовай копіі і раздзела. Запіс не можа быць адменены."
+
+msgid "Data partitions"
+msgstr "Раздзелы з дадзеныміName"
+
+msgid "Data · "
+msgstr "Дата · "
+
+msgid "Date ↓"
+msgstr "Дата ↓"
+
+msgid "Dead"
+msgstr "Смерць"
+
+msgid "December"
+msgstr "снежня"
+
+msgid "Decrypt"
+msgstr "Расшыфроўка"
+
+msgid "Decrypt file"
+msgstr "Расшыфраваць файл"
 
 msgid "Delete"
 msgstr "Выдаліць"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Выдаліць рахункі, асабістыя дадзеныя і дададзеныя праграмы?"
+
 msgid "Delete files"
 msgstr "Выдаліць файлы"
 
+msgid "Delete staged files?"
+msgstr "Выдаліць файлы?"
+
+msgid "Delete…"
+msgstr "& Выдаліць…"
+
 msgid "Deny"
 msgstr "Адхіліць"
+
+msgid "Dependencies"
+msgstr "Залежнасьці"
+
+msgid "Dependencies and core files"
+msgstr "Файлы залежнасцяў і ядра"
 
 msgid "Desktop"
 msgstr "Працоўны стол"
@@ -140,20 +920,41 @@ msgstr "Працоўны стол"
 msgid "Details"
 msgstr "Падрабязнасці"
 
+msgid "Detected"
+msgstr "Знойдзена"
+
 msgid "Device"
 msgstr "Прылада"
+
+msgid "Device mode"
+msgstr "Рэжым працы прылады"
 
 msgid "Device status"
 msgstr "Стан прылады"
 
+msgid "Device, versions and installation"
+msgstr "Прылада, версія і ўстаноўка"
+
 msgid "Devices"
 msgstr "Прылады"
+
+msgid "Diagnose"
+msgstr "Дыягностыка"
 
 msgid "Diagnostics"
 msgstr "Дыягностыка"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Дыягностыка і цэласнасьць RPM"
+
 msgid "Disabled"
 msgstr "Адключана"
+
+msgid "Discard RAM copy"
+msgstr "Адхіліць копію RAM"
+
+msgid "Discharging"
+msgstr "Разрадка"
 
 msgid "Disconnect"
 msgstr "Адлучыцца"
@@ -164,26 +965,173 @@ msgstr "Адлучана"
 msgid "Disk"
 msgstr "Дыск"
 
+msgid "Disk & network"
+msgstr "Дыскавая сетка"
+
+msgid "Disk check"
+msgstr "Праверка дыска"
+
+msgid "Disk passphrase"
+msgstr "Пароль дыска"
+
+msgid "Disk report"
+msgstr "Справаздача аб дыску"
+
+msgid "Disk response unavailable"
+msgstr "Адказ дыска недаступны"
+
+msgid "Disk usage"
+msgstr "Выкарыстанне дыска"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Дыск · UFS + USB / Сетка · Не ўключае зваротную сувязь"
+
+msgid "Display"
+msgstr "Дысплей"
+
+msgid "Display and CPU"
+msgstr "Паказваць і CPU"
+
+msgid "Display and appearance"
+msgstr "Паказваць і выглядаць"
+
 msgid "Display, security and input"
 msgstr "Экран, бяспека і ўвод"
 
 msgid "Done"
 msgstr "Завершана"
 
+msgid "Download"
+msgstr "Сцягнуць"
+
+msgid "Download system archive"
+msgstr "Сцягнуць сістэмны архіў"
+
 msgid "Downloading"
 msgstr "Спампоўванне"
+
+msgid "Downloading system…"
+msgstr "Сцягванне…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Сцягванні і загрузка з ADB"
+
+msgid "Dual"
+msgstr "Падвойны"
+
+msgid "Duplicate files"
+msgstr "Дубляваць файлы"
+
+msgid "Each account has its own trusted computers."
+msgstr "Кожны рахунак мае свае давераныя камп'ютары."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Кожная сістэмная копія адпавядае свайму загрузнаму слоту."
 
 msgid "Edit"
 msgstr "Рэдагаванне"
 
+msgid "Empty folder"
+msgstr "Пустая тэчка"
+
+msgid "Enable 5 min"
+msgstr "& Уключыць 5 min"
+
 msgid "Enabled"
 msgstr "Уключана"
+
+msgid "Encrypt"
+msgstr "Зашыфраваць"
+
+msgid "Encrypt and back up"
+msgstr "Зашыфраваць і стварыць рэзервовую копію"
+
+msgid "Encrypt file"
+msgstr "Зашыфраваць файл"
+
+msgid "Encrypted USB backup"
+msgstr "Зашыфраваная рэзервовая копія USB"
+
+msgid "Encrypted partition backups"
+msgstr "Рэзервовыя копіі зашыфраванага раздзела"
+
+msgid "Encrypted remote backup"
+msgstr "Зашыфраванае аддаленае рэзервовае капіраванне"
 
 msgid "Encryption"
 msgstr "Шыфраванне"
 
+msgid "Enter"
+msgstr "& Увод"
+
+msgid "Enter the backup passphrase."
+msgstr "Увядзіце пароль рэзервовай копіі."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Увядзіце арыгінал userdata Памер файла."
+
+msgid "Erase"
+msgstr "Ачысціць дадзеныя"
+
+msgid "Erase all data and install"
+msgstr "Ачысціць усе дадзеныя і ўсталяваць"
+
+msgid "Erase and install"
+msgstr "Выдаліць і ўсталяваць"
+
+msgid "Error "
+msgstr "Памылка "
+
+msgid "Error help"
+msgstr "Дапамога па памылцы"
+
 msgid "Errors"
 msgstr "Памылкі"
+
+msgid "Errors corrected."
+msgstr "Памылкі выпраўлены."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Знойдзеныя памылкі. Зрабіце рэзервовую копію перад спробай аўтаматычнага выпраўлення."
+
+msgid "Estimate"
+msgstr "Ацэнка"
+
+msgid "Estimate includes excluded files."
+msgstr "Прагноз уключае выключаныя файлы."
+
+msgid "Estimate unavailable"
+msgstr "Прагноз недаступны"
+
+msgid "Estimated full in · "
+msgstr "Ацэначная поўная · "
+
+msgid "Estimated wear · A"
+msgstr "Прыблізнае выкарыстанне · А- З"
+
+msgid "Estimated wear · B"
+msgstr "Прыблізнае выкарыстанне · Б"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Выключаюць загрузнік, праграмнае забеспячэнне, вядомыя ключы і кэшы."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Выключыць дадатковыя · 0 – 100%"
+
+msgid "Execute"
+msgstr "Выканаць"
+
+msgid "Existing dual boot"
+msgstr "Існуючая падвойная загрузка"
+
+msgid "Existing files are preserved."
+msgstr "Існуюць файлы захоўваюцца."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Існуючыя раздзелы не могуць быць падлічаныя двойчы."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Прагнозаваны тыдзень Fedora manifest.json, SHA256SUMS, boot.img і linux.img або userdata.img."
 
 msgid "Expired"
 msgstr "Састарэла"
@@ -191,23 +1139,173 @@ msgstr "Састарэла"
 msgid "Export"
 msgstr "Экспартаванне"
 
+msgid "Export as a file on USB"
+msgstr "Экспартаваць як файл на USB"
+
+msgid "Export image"
+msgstr "Экспартаваць малюнак"
+
+msgid "Export to USB"
+msgstr "Экспартаваць на USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Экспартаваць незашыфраваныя адбіткі на USB"
+
+msgid "External volume"
+msgstr "Знешні том"
+
 msgid "Extract"
 msgstr "Распакаваць"
+
+msgid "Extract to folder"
+msgstr "Выразаць у тэчку"
+
+msgid "Extraction folder"
+msgstr "Тэчка для распакавання"
+
+msgid "Extras"
+msgstr "Дадатковыя"
+
+msgid "Failed service start"
+msgstr "Немагчыма запусціць сервіс"
+
+msgid "Failed services"
+msgstr "Памылка сервісу"
+
+msgid "Failed. Check your entries."
+msgstr "Памылка. Праверце запісы."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot пара падрыхтаваная"
+
+msgid "February"
+msgstr "лютага"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   · Запіс CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Файл Fedora і хатні рахунак. Выключаецца загрузная праграма, пратакол, вядомыя ключы і кэшы. Персанальныя файлы могуць утрымліваць асабістыя дадзеныя."
+
+msgid "Fedora in "
+msgstr "Fedora ў "
+
+msgid "Fedora only"
+msgstr "Толькі Fedora"
+
+msgid "Fedora packages"
+msgstr "Пакеты Fedora"
+
+msgid "Fedora repair center"
+msgstr "Цэнтр рамонту Fedora"
+
+msgid "Fedora root"
+msgstr "Галоўная"
+
+msgid "Fedora root verified"
+msgstr "Fedora root праверана"
+
+msgid "Fedora share"
+msgstr "Рэсурс Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Частка Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora выкарыстоўвае ўсё месца, якое засталося пасля дадатковых."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Мінімум 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Чытанне і запіс"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, дыск і тэрмінал"
 
+msgid "Fetching GitHub releases…"
+msgstr "Атрыманне выпускаў GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Атрыманне выпускаў…"
+
+msgid "File changed. Select it again."
+msgstr "Файл зменены. Вылучыце яго зноў."
+
+msgid "File copy"
+msgstr "Скапіраваць файл"
+
+msgid "File could not be saved"
+msgstr "Немагчыма запісаць файл"
+
+msgid "File details"
+msgstr "Падрабязнасці файла"
+
+msgid "File integrity"
+msgstr "Цэласць файла"
+
+msgid "File name"
+msgstr "Імя файла"
+
+msgid "File operation in progress."
+msgstr "Адбываецца аперацыя з файлам."
+
+msgid "File restored"
+msgstr "Файл вярнуты"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Файлавы сервіс спынены. Сетка ўсё яшчэ актыўная."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Абмен файламі і тэрмінал патрабуюць пароль адміністратара."
+
 msgid "File system"
 msgstr "Файлавая сістэма"
+
+msgid "File systems"
+msgstr "Файлавыя сістэмы"
+
+msgid "File transfer · Back to SSH"
+msgstr "Перадача файлаў · Назад да SSH"
 
 msgid "Files"
 msgstr "Файлы"
 
+msgid "Files and shell"
+msgstr "Файлы і абалонка"
+
+msgid "Files extracted"
+msgstr "Файлы выдаленыя"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Файлы будуць перанесеныя ў новы Uke-… у хатняй тэчцы. Існуючыя файлы захоўваюцца."
+
 msgid "Filesystem"
 msgstr "Файлавая сістэма"
 
+msgid "Filesystem check"
+msgstr "Праверка файлавай сістэмы"
+
+msgid "Filesystem clean."
+msgstr "Файловая сістэма чыстая."
+
 msgid "Filters"
 msgstr "Фільтры"
+
+msgid "First install"
+msgstr "Першая ўстаноўка"
+
+msgid "First only"
+msgstr "Толькі першая"
+
+msgid "Flashlight"
+msgstr "Фонавая лямпаComment"
+
+msgid "Flashlight unavailable."
+msgstr "Фанер недаступны."
+
+msgid "Flashlight · 60 s"
+msgstr "Фонавая лямпаComment · 60 s"
 
 msgid "Folder"
 msgstr "Каталог"
@@ -215,11 +1313,101 @@ msgstr "Каталог"
 msgid "Folders and permissions"
 msgstr "Папкі і правы доступу"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Для USB увядзіце Рэзервовая копія з хатняга."
+
+msgid "Forget"
+msgstr "Забыць"
+
+msgid "Forget saved network?"
+msgstr "Забыць запісаную сетку?"
+
+msgid "Forget this computer"
+msgstr "Забыць гэты камп' ютэр"
+
+msgid "Format status unavailable"
+msgstr "Стан фарматавання недаступны"
+
+msgid "Format unverified"
+msgstr "Фармат не правераны"
+
+msgid "Formatting ext4"
+msgstr "Фарматаванне ext4"
+
+msgid "Free space and cache"
+msgstr "Вольнае месца і кэш"
+
+msgid "Friday"
+msgstr "Пятніца"
+
+msgid "Full"
+msgstr "Зараджана"
+
+msgid "Full + reserve"
+msgstr "Запаўненне і рэзерв"
+
+msgid "Full backup"
+msgstr "Поўная рэзервовая копія"
+
+msgid "Full file backup"
+msgstr "Рэзервовая копія файлаў"
+
+msgid "Full or incremental"
+msgstr "Поўнае або павялічанае"
+
+msgid "Full stall"
+msgstr "Засталося поўнай памяці"
+
+msgid "GPT and rollback"
+msgstr "GPT і вяртанне"
+
+msgid "GPT change · Data loss risk"
+msgstr "Змена GPT · рызыка страты дадзеных"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Змены GPT могуць выдаліць дадзеныя. Файловыя сістэмы не перамяшчаюцца."
+
+msgid "GPT digest failed"
+msgstr "Памылка падліку GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT не можа аднавіць файлы. Неабходная асабістая рэзервовая копія."
+
+msgid "GPT header checksum differs"
+msgstr "Кантрольная сума загалоўка GPT адрозніваецца"
+
+msgid "GPT map and USB edits"
+msgstr "Рэдагаваньне мапы GPT і USB"
+
+msgid "GPT name"
+msgstr "Імя GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Чытанне зыходнага коду GPT не завершана"
+
+msgid "GPT tools"
+msgstr "Праграмы GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT правераны. Усталюйце сыстэмны вобраз перад загрузкай."
+
 msgid "Gateway"
 msgstr "Шлюз"
 
+msgid "Generations"
+msgstr "Пакаленне"
+
+msgid "GitHub access or verification failed."
+msgstr "Памылка доступу або праверкі на GitHub."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, мясцовы ZIP і USB"
+
 msgid "Go back"
 msgstr "Назад"
+
+msgid "Go to path · home / usb"
+msgstr "Перайсці да шляху · хатні / USB"
 
 msgid "Good"
 msgstr "Добрая"
@@ -233,14 +1421,29 @@ msgstr "Сетка"
 msgid "Group"
 msgstr "Група"
 
+msgid "Grow…"
+msgstr "Павялічыць…"
+
 msgid "Help"
 msgstr "Даведка"
 
 msgid "Hidden"
 msgstr "Схаваны"
 
+msgid "Hidden SSID"
+msgstr "Схаваны SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Схаваны Wi-Fi"
+
 msgid "Hide"
 msgstr "Схаваць"
+
+msgid "Hide hidden files"
+msgstr "Схаваць утоеныя файлы"
+
+msgid "Hide keyboard"
+msgstr "Клавіятура"
 
 msgid "History"
 msgstr "Гісторыя"
@@ -248,50 +1451,389 @@ msgstr "Гісторыя"
 msgid "Home"
 msgstr "Хатняя старонка"
 
+msgid "Home files"
+msgstr "Хатнія файлы"
+
+msgid "Home files differing between the selected archives"
+msgstr "Хатнія файлы адрозніваюцца паміж выбранымі архівамі"
+
 msgid "Home folder"
 msgstr "Хатні каталог"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Хатні каталог · Адзін файл · 1 GiB максімальная"
+
+msgid "Hot"
+msgstr "Гарачая"
+
+msgid "I understand. Continue"
+msgstr "Я разумею. Працяг"
+
+msgid "I verified my backup and recovery path"
+msgstr "Я праверыў свой шлях рэзервовага капіявання і аднаўлення"
+
+msgid "I/O error"
+msgstr "Памылка I/ O"
+
+msgid "Identifiers hidden."
+msgstr "Ідэнтыфікатар схаваны."
 
 msgid "Idle"
 msgstr "Бяздзейнічае"
 
+msgid "Image"
+msgstr "Выява дыска"
+
+msgid "Image exported to USB"
+msgstr "Выява экспартаваная на USB"
+
+msgid "Image overflow"
+msgstr "Малюнак перавышае магутнасць"
+
+msgid "Image verified"
+msgstr "Малюнак правераны"
+
+msgid "Image · Read only"
+msgstr "Малюнак · Толькі чытанне"
+
+msgid "Incremental"
+msgstr "Рэзервовая копія"
+
+msgid "Incremental backup"
+msgstr "Рэзервовая копія"
+
 msgid "Information"
 msgstr "Інфармацыя"
+
+msgid "Initramfs"
+msgstr "Інтэрфейс"
+
+msgid "Input"
+msgstr "Увод"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Праверка ці аднаўленьне ў запісным chroot"
+
+msgid "Install age"
+msgstr "Час устаноўкі"
+
+msgid "Install stopped · "
+msgstr "Устаноўка спыненая · "
+
+msgid "Installation"
+msgstr "Устаноўка"
 
 msgid "Installation and partitioning"
 msgstr "Усталяванне і разметка дыска"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Устаноўка заблакавана. Праверце сеанс і дыск."
+
 msgid "Installed"
 msgstr "Усталявана"
+
+msgid "Installed · Four partitions verified"
+msgstr "Устаноўлены · Правераныя чатыры раздзелы"
+
+msgid "Insufficient free space."
+msgstr "Недастаткова вольнага месца."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Недастаткова месца. Праверце магутнасць і дадатковыя раздзелы."
+
+msgid "Interface language"
+msgstr "Мова інтэрфейсу"
+
+msgid "Interface scale"
+msgstr "Інтэрфейс"
+
+msgid "Internal layout"
+msgstr "Унутраная раскладка"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Сцягванне скончана."
+
+msgid "Invalid compressed data"
+msgstr "Недапушчальныя сціснутыя дадзеныя"
+
+msgid "Invalid extent"
+msgstr "Недапушчальны дыяпазон дыска"
+
+msgid "Invalid name"
+msgstr "Няслушнае імя"
+
+msgid "Invalid optional size."
+msgstr "Няслушны дадатковы памер."
+
+msgid "Invalid partition"
+msgstr "Недапушчальны раздзел"
+
+msgid "Invalid signature"
+msgstr "Няслушны подпіс"
+
+msgid "Invalid value. Check the size."
+msgstr "Няслушнае значэнне. Праверце памер."
+
+msgid "Irreversible · Active slot"
+msgstr "Незваротны · Актыўны слот"
+
+msgid "January"
+msgstr "студзеня"
+
+msgid "Join Wi-Fi"
+msgstr "Падлучыцца да Wi-Fi"
+
+msgid "July"
+msgstr "ліпеня"
+
+msgid "June"
+msgstr "чэрвеня"
+
+msgid "KDE and GNOME"
+msgstr "KDE і GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Захаваць файлы або пачаць зноўку"
+
+msgid "Keep my personal files"
+msgstr "Захоўваць асабістыя файлы"
+
+msgid "Keep power and USB connected."
+msgstr "Не адключайце харчаванне і USB."
+
+msgid "Keep power and storage connected."
+msgstr "Захоўваць падлучаныя сілкаванне і сховішча."
+
+msgid "Keep power on until completion."
+msgstr "Захоўваць сілкаванне да завяршэння."
+
+msgid "Keep power on until the job completes."
+msgstr "Захоўваць сілкаванне, пакуль заданне не будзе завершана."
+
+msgid "Keep the system"
+msgstr "Захаваць сістэму"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Захоўваць планшэт уключаным, пакуль аперацыя не будзе завершана."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Захоўвайце пароль. Ён не можа быць аднаўлены."
 
 msgid "Kernel"
 msgstr "Ядро"
 
+msgid "Kernel and channel"
+msgstr "Ядро і канал"
+
+msgid "Kernel oops"
+msgstr "Ядра"
+
+msgid "Kernel panic"
+msgstr "Паніка ядра"
+
+msgid "Kernel recovery"
+msgstr "Аднаўленне ядра"
+
+msgid "Kernel · "
+msgstr "Ядро · "
+
+msgid "Key exists. Use session only."
+msgstr "Ключ існуе. Выкарыстоўваць толькі сеанс."
+
+msgid "Key installation failed."
+msgstr "Немагчыма ўсталяваць ключ."
+
 msgid "Keyboard"
 msgstr "Клавіятура"
+
+msgid "Keyboard layout"
+msgstr "Раскладка клавіятуры"
+
+msgid "Keyboard layout and devices"
+msgstr "Клавіятурныя раскладкі і прыладыName"
+
+msgid "Keys only"
+msgstr "Толькі клавішы"
+
+msgid "Keys only · 15 min"
+msgstr "Толькі клавішы · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Толькі чытанне"
 
 msgid "Language"
 msgstr "Мова"
 
+msgid "Language and input"
+msgstr "Мова і ўвод"
+
 msgid "Language name"
 msgstr "Беларуская"
+
+msgid "Last byte"
+msgstr "Апошні байт"
+
+msgid "Latest known local package"
+msgstr "Апошні вядомы лакальны пакет"
+
+msgid "Layout"
+msgstr "Раскладка раздзелаў"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Змены раскладкі ўплываюць на ўсю вобласць дадзеных."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Пакінуць як мінімум 64 GiB для Android."
+
+msgid "Leaving cancels the download."
+msgstr "Сцягванне скончана."
 
 msgid "Light"
 msgstr "Светлы"
 
+msgid "Lines examined · "
+msgstr "Правераныя радкі · "
+
+msgid "Linux space"
+msgstr "Прастора Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly кароткае апісанне"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly без дадатковых элементаў выкарыстоўваецца стандартны userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Нестандартны"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Няма вылучальніка"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Дадатковыя раздзелы"
+
 msgid "List"
 msgstr "Спіс"
+
+msgid "List truncated"
+msgstr "Спіс абрэзаны"
+
+msgid "Local "
+msgstr "Лакальныя "
+
+msgid "Local ZIP"
+msgstr "Лакальны ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Лакальная сеткаName   ·   OpenSSHComment"
 
 msgid "Lock"
 msgstr "Заблакаваць"
 
+msgid "Lock and monitor"
+msgstr "Блакаваць і назіраць"
+
+msgid "Lock and session"
+msgstr "Заблакаваць сеанс"
+
+msgid "Lock private screens"
+msgstr "Заблакаваць прыватныя экраны"
+
+msgid "Lock rotation"
+msgstr "Заблакаваць кручэнне"
+
+msgid "Lock when idle at home"
+msgstr "Заблакаваць пры бяздзейнасці ў доме"
+
+msgid "Locking cancels the paused queue."
+msgstr "Блакаванне адмяняе прыпыненую чаргу."
+
+msgid "Locking ends authorization."
+msgstr "Блакаванне спыняе аўтарызацыю."
+
+msgid "Logs"
+msgstr "Часопісы"
+
+msgid "Looking for archives…"
+msgstr "Пошук архіваў…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Асабістыя файлыName"
+
+msgid "MTP + serial shell"
+msgstr "MTP + Пасьлядоўная абалонка"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Чытанне і запіс"
+
+msgid "MTP · Read only"
+msgstr "MTP · Толькі чытанне"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Стварыць мясцовую копію root падтом на тым жа дыску. Убудаваныя падтомы выключаюцца."
+
+msgid "Manage keys"
+msgstr "Кіраванне ключамі"
+
+msgid "Manual"
+msgstr "Ручная"
+
+msgid "Manual capacity"
+msgstr "Ручная ёмістасць"
+
+msgid "March"
+msgstr "сакавіка"
+
+msgid "May"
+msgstr "мая"
+
+msgid "Measured power"
+msgstr "Вымераная магутнасць"
+
 msgid "Memory"
 msgstr "Памяць"
+
+msgid "Memory in use"
+msgstr "Выкарыстаная памяць"
+
+msgid "Memory pressure · 10 s"
+msgstr "Націск памяці · 10 s"
+
+msgid "Memory settings"
+msgstr "Настаўленні памяці"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Міграцыя зашыфраваны Android дадзеныя не правераныя."
+
+msgid "Minimums"
+msgstr "Мінімальны"
+
+msgid "Missing SSH public key."
+msgstr "Адсутнічае публічны ключ SSH."
+
+msgid "Missing UFS partition"
+msgstr "Адсутнічае раздзел UFS"
+
+msgid "Missing signature"
+msgstr "Адсутнічае подпіс"
 
 msgid "Mode"
 msgstr "Рэжым"
 
+msgid "Monday"
+msgstr "Панядзелак"
+
+msgid "More actions  ›"
+msgstr "Больш дзеянняў ›"
+
 msgid "Mount"
 msgstr "Прымантаваць"
+
+msgid "Mount failure"
+msgstr "Памылка мантавання"
+
+msgid "Mount read-only"
+msgstr "Прымацаваць толькі для чытання"
 
 msgid "Mouse"
 msgstr "Мыш"
@@ -299,32 +1841,188 @@ msgstr "Мыш"
 msgid "Move"
 msgstr "Перамясціць"
 
+msgid "Move to"
+msgstr "Перанесці ў"
+
 msgid "Moving"
 msgstr "Перамяшчэнне"
+
+msgid "My files over USB"
+msgstr "Мае файлы праз USB"
 
 msgid "Name"
 msgstr "Назва"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Назва ўжо існуе. Выберыце новую назву."
+
+msgid "Name ↑"
+msgstr "Назва ↑"
+
+msgid "Name…"
+msgstr "Імя файла…"
+
 msgid "Network"
 msgstr "Сетка"
+
+msgid "Network active"
+msgstr "Актыўная сетка"
+
+msgid "Network backup"
+msgstr "Сеткавая рэзервовая копія"
+
+msgid "Network operation failed"
+msgstr "Памылка сеткавай аперацыі"
+
+msgid "Network profiles"
+msgstr "Сеткавыя профілі"
+
+msgid "Network removed"
+msgstr "Сетка выдаленая"
+
+msgid "Network session ended."
+msgstr "Сеанс скончаны."
+
+msgid "Network task"
+msgstr "Сеткавая задача"
+
+msgid "Network · RX + TX"
+msgstr "Сетка · Паказваць слупкі"
 
 msgid "New"
 msgstr "Стварыць"
 
+msgid "New file path"
+msgstr "Новы шлях да файла"
+
 msgid "New folder"
 msgstr "Новы каталог"
+
+msgid "New unencrypted .img file"
+msgstr "Новы незашыфраваны файл .img"
 
 msgid "Next"
 msgstr "Далей"
 
+msgid "Next RAM terminal"
+msgstr "Наступны тэрмінал RAM"
+
+msgid "Next boot target"
+msgstr "Наступная мэта загрузкі"
+
+msgid "Next boot · "
+msgstr "Наступная загрузка · "
+
+msgid "No Android data or shared boot state."
+msgstr "Няма дадзеных пра Android або агульнае стан загрузкі."
+
+msgid "No IPv4"
+msgstr "Няма IPv4"
+
+msgid "No USB data link"
+msgstr "Няма спасылкі USB на дадзеныя"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Не знойдзена гісторыі USB для гэтага выбару. Спачатку стварыце поўную рэзервовую копію."
+
+msgid "No adjacent space"
+msgstr "Без суседніх прабелаў"
+
+msgid "No battery"
+msgstr "Няма батарэі"
+
+msgid "No differences in these home files."
+msgstr "Няма адрозненняў у гэтых хатніх файлах."
+
+msgid "No disks"
+msgstr "Няма дыска"
+
+msgid "No eligible Fedora administrator."
+msgstr "Адміністратар Fedora."
+
+msgid "No eligible administrator"
+msgstr "Адсутнічае адпаведны адміністратар"
+
+msgid "No eligible archives."
+msgstr "Няма дазволеных архіваў."
+
+msgid "No image"
+msgstr "Няма малюнка"
+
+msgid "No items yet."
+msgstr "Элементаў яшчэ няма."
+
 msgid "No matches"
 msgstr "Няма супадзенняў"
+
+msgid "No matching archives."
+msgstr "Няма адпаведных архіваў."
+
+msgid "No networks found. Scan again."
+msgstr "Сеткі не знойдзеныя. Сканаваць зноў."
+
+msgid "No partitions in this view."
+msgstr "Няма раздзелаў у гэтым выглядзе"
+
+msgid "No password required"
+msgstr "Пароль не патрабуецца"
+
+msgid "No records"
+msgstr "Няма запісаў"
+
+msgid "No records available."
+msgstr "Няма запісаў."
+
+msgid "No records to export."
+msgstr "Няма запісаў для экспарту."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Няма адказу з камп' ютэру. Праверце кабель USB і паспрабуйце зноў."
+
+msgid "No saved computers"
+msgstr "Няма захаваных камп' ютэраў"
+
+msgid "No sideload files."
+msgstr "Не загружаць файлы."
+
+msgid "No signature"
+msgstr "Няма подпісу"
+
+msgid "No split without extra partitions."
+msgstr "Нельга падзяляць без дадатковых раздзелаў."
+
+msgid "No trusted keyring"
+msgstr "Не давераны ключ"
+
+msgid "No verified GPT."
+msgstr "Няма праверанага GPT."
+
+msgid "No verified installation path."
+msgstr "Няма праверанага шляху ўстаноўкі."
+
+msgid "No verified reset image available."
+msgstr "Немагчыма знайсці правераны вобраз скіду."
+
+msgid "No visible error entries"
+msgstr "Няма запісаў памылак"
 
 msgid "Normal"
 msgstr "Звычайны"
 
+msgid "Not charging"
+msgstr "Не зараджаецца"
+
+msgid "Not mounted"
+msgstr "Не змацавана"
+
+msgid "November"
+msgstr "лістапада"
+
 msgid "OK"
 msgstr "Добра"
+
+msgid "October"
+msgstr "кастрычніка"
 
 msgid "Off"
 msgstr "Адключана"
@@ -332,29 +2030,155 @@ msgstr "Адключана"
 msgid "Offline"
 msgstr "Па-за сецівам"
 
+msgid "Offline check"
+msgstr "Праверка аўтаномнасці"
+
 msgid "On"
 msgstr "Уключана"
+
+msgid "On-screen keyboard"
+msgstr "Экранная клавіятура"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Некаторыя з іх былі запісаны на USB-назапашвальнікі."
+
+msgid "Only empty folders can be deleted."
+msgstr "Можна выдаліць толькі пустыя тэчкі."
+
+msgid "Only local package information is shown."
+msgstr "Паказваюцца толькі звесткі пра мясцовыя пакеты."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Уключаны толькі код і кароткае тлумачэнне."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Давярайце толькі вашаму камп' ютэру. Гэты сеанс можа кіраваць Wi-Fi, SSH, файламі, рэзервовымі копіямі і абнаўленнямі праз ukerec. Рабочая прастора абалонкі часовая."
 
 msgid "Open"
 msgstr "Адкрыць"
 
+msgid "Open MTP read-only"
+msgstr "Адкрыць MTP толькі для чытання"
+
+msgid "Open USB from Home first."
+msgstr "Спачатку адкрыйце USB з хатняга каталога."
+
 msgid "Open folder"
 msgstr "Адкрыць каталог"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP подпіс правераны"
+
+msgid "Operation failed"
+msgstr "Памылка аперацыі"
+
+msgid "Operation failed."
+msgstr "Памылка аперацыі."
+
+msgid "Operation failed. Try again."
+msgstr "Памылка аперацыі. Паспрабуйце зноў."
+
+msgid "Operation stopped. "
+msgstr "Аперацыя спынена. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Аперацыя недаступная. Праверце патрабаванні да загрузкі."
+
+msgid "Optional partitions"
+msgstr "Дадатковыя раздзелы"
+
+msgid "Original extent"
+msgstr "Пачатковы аб' ект"
+
+msgid "Original partition table."
+msgstr "Пачатковы табліцу раздзелаў."
+
+msgid "Original userdata capacity"
+msgstr "Пачатковая ёмістасць для userdata"
 
 msgid "Other"
 msgstr "Іншае"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Іншая памяць swap або непадтрымліваемае ядра"
+
+msgid "Out of memory"
+msgstr "Нядосыць памяці"
+
+msgid "Over voltage"
+msgstr "Перавышэнне напружання"
+
+msgid "Overheat"
+msgstr "Перагрэў"
+
 msgid "Overview"
 msgstr "Агляд"
+
+msgid "Overwrite data"
+msgstr "Перазапісаць дадзеныя"
 
 msgid "Owner"
 msgstr "Уласнік"
 
+msgid "Owner ID is preserved."
+msgstr "Ідэнтыфікатар уладальніка захаваны."
+
 msgid "Ownership"
 msgstr "Валоданне"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG захаваны ў хатняй тэчцы."
+
+msgid "Package history"
+msgstr "Гісторыя пакункаў"
+
+msgid "Package installation"
+msgstr "Устаноўка пакетаў"
+
+msgid "Partition backup verified"
+msgstr "Name=Рэзервовая копія раздзела праверана"
+
+msgid "Partition details"
+msgstr "Падрабязнасці раздзела"
+
+msgid "Partition disk"
+msgstr "Раздзел дыска"
+
+msgid "Partition manager"
+msgstr "Кіраўнік раздзелаўName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Планы раздзелаў · 1 MiB Выраўнаванне"
+
+msgid "Partition sizes"
+msgstr "Памеры раздзелаўName"
+
+msgid "Partitioning"
+msgstr "РаздзяленнеName"
+
+msgid "Partitions"
+msgstr "Раздзелы"
+
+msgid "Passed"
+msgstr "Прайшоў"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Пароль · 8–128 байтаў"
+
 msgid "Password"
 msgstr "Пароль"
+
+msgid "Password and key · 5 min"
+msgstr "Пароль і ключ · 5 min"
+
+msgid "Password required"
+msgstr "Неабходны пароль"
+
+msgid "Password · 5 min"
+msgstr "Пароль · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Пароль, блакаванне неактыўнасці і абмен"
 
 msgid "Paste"
 msgstr "Уставіць"
@@ -362,38 +2186,239 @@ msgstr "Уставіць"
 msgid "Pause"
 msgstr "Прыпыніць"
 
+msgid "Paused"
+msgstr "Прыпынена"
+
+msgid "Pending"
+msgstr "Адкрыць файл"
+
+msgid "Per action"
+msgstr "На дзеянне"
+
 msgid "Performance"
 msgstr "Прадукцыйны"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Выдаліць гэты элемент на ўсё жыццё? Гэтае дзеянне нельга адмяніць."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Перыяд дзеяння дазволу скончыцца праз 20 секунд без злучэння. Вы можаце паспрабаваць зноў."
 
 msgid "Permissions"
 msgstr "Правы доступу"
 
+msgid "Personal data and extra apps are shared."
+msgstr "Дадзеныя і дадатковыя праграмы падзяляюцца."
+
+msgid "Physical keyboard"
+msgstr "КлавіятураName"
+
+msgid "Physical partitions"
+msgstr "Фізічныя раздзелы"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Пакінуць 24 Dec Стабільная або падтрымліваемая Xiaomi пратакол ZIP у USB прылада root або запусціць adb sideload file.zip на ПК. Гэты крок толькі загружае файл у RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Уставіць адпаведнасць выдаўца .zip.asc падпіс каля ZIP."
+
+msgid "Plan new layout"
+msgstr "Планаваць новую раскладку"
+
+msgid "Planned · information only"
+msgstr "Запланавана · толькі інфармацыя"
+
+msgid "Please wait…"
+msgstr "Калі ласка, чакайце…"
+
+msgid "Poor"
+msgstr "Слабы"
+
+msgid "Power button · Turn off display"
+msgstr "Кнопка харчавання · Выключыць экран"
+
+msgid "Power or layout changed"
+msgstr "Змененае сілкаванне або раскладка"
+
+msgid "Power source"
+msgstr "Крыніца сілкавання"
+
+msgid "Powered"
+msgstr "Задзейнічана"
+
+msgid "Preflight changed"
+msgstr "Папярэднія праверкі змененыя"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Падрыхтоўвае толькі файлы. Не запісвае ў раздзелы."
+
+msgid "Preparing encrypted backup"
+msgstr "Падрыхтоўка зашыфраванай рэзервовай копіі"
+
+msgid "Preparing installation"
+msgstr "Падрыхтоўка ўстаноўкі"
+
+msgid "Preparing system files…"
+msgstr "Прыгатаванне сістэмных файлаў…"
+
 msgid "Preview"
 msgstr "Папярэдні прагляд"
+
+msgid "Preview unavailable."
+msgstr "Прагляд недаступны."
 
 msgid "Previous"
 msgstr "Назад"
 
+msgid "Previous boot"
+msgstr "Папярэдняя загрузка"
+
 msgid "Privacy"
 msgstr "Прыватнасць"
+
+msgid "Processes"
+msgstr "Працэсы"
+
+msgid "Processing"
+msgstr "Апрацоўка"
 
 msgid "Processor"
 msgstr "Працэсар"
 
+msgid "Profile permissions"
+msgstr "Правы доступу да профіля"
+
 msgid "Properties"
 msgstr "Уласцівасці"
+
+msgid "Proposed layout"
+msgstr "Прапанаваны расклад"
+
+msgid "Protected"
+msgstr "Захаваны"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Захаваны раздзел · Немагчыма рэдагаваць"
+
+msgid "Protective MBR signature differs"
+msgstr "Адрозніваецца ахоўны подпіс MBR"
 
 msgid "Queue"
 msgstr "Чарга"
 
+msgid "RAM copy required"
+msgstr "Неабходная копія ў памяці"
+
+msgid "RAM only"
+msgstr "Толькі RAM"
+
+msgid "RPM database"
+msgstr "База дадзеных RPM"
+
+msgid "RPM integrity"
+msgstr "Цэласць RPM"
+
+msgid "Raw disk access"
+msgstr "Прамы доступ да дыска"
+
+msgid "Raw partition"
+msgstr "Name=Дыскавы раздзел без файлавай сістэмы"
+
+msgid "Read"
+msgstr "Чырвоны"
+
+msgid "Read USB drive"
+msgstr "Прачытаць USB- прыладу"
+
 msgid "Read only"
 msgstr "Толькі чытанне"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Толькі чытанне · Існуючыя файлы застаюцца нязменнымі."
+
+msgid "Read only · GPT"
+msgstr "Толькі для чытання · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Прачытаць увесь раздзел і захаваць зашыфраванае адлюстраванне на USB. Абедзве загрузныя слот не змяняюцца."
+
+msgid "Read-only MTP"
+msgstr "MTP толькі для чытання"
+
+msgid "Read-only inspection"
+msgstr "Праверка толькі для чытання"
+
+msgid "Read-only location or access denied."
+msgstr "Адрас толькі для чытання або доступ забаронены."
+
+msgid "Read-only snapshot"
+msgstr "Здымкі толькі для чытання"
+
+msgid "Read-only snapshot created"
+msgstr "Ствараны здымак экрана толькі для чытання"
+
+msgid "Readback mismatch"
+msgstr "Памылка праверкі пасля запісу"
+
+msgid "Reading USB…"
+msgstr "Чытанне з USB…"
+
+msgid "Reboot system"
+msgstr "Перазагрузіць сістэму"
+
+msgid "Receive ZIP"
+msgstr "Атрымаць ZIP"
+
+msgid "Reclaimable"
+msgstr "Памяць"
+
+msgid "Recovery"
+msgstr "Аднаўленне"
+
+msgid "Recovery key saved."
+msgstr "Ключ аднаўлення запісаны."
+
+msgid "Recovery login only"
+msgstr "Толькі аднаўленне ўваходу"
+
+msgid "Recovery slots"
+msgstr "Слоты аднаўлення"
+
+msgid "Recovery wizard"
+msgstr "Майстар аднаўлення"
+
+msgid "Redact logs"
+msgstr "Рэдагаваць часопісы"
 
 msgid "Refresh"
 msgstr "Абнавіць"
 
+msgid "Refresh current sizes."
+msgstr "Абнавіць бягучыя памеры."
+
+msgid "Regular archive required"
+msgstr "Неабходны звычайны архіў"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Перазапісаць Fedora і захаваць рахункі і /home?"
+
+msgid "Reject"
+msgstr "Адхіліць"
+
+msgid "Rejected · "
+msgstr "Адхіленая · "
+
+msgid "Release"
+msgstr "Выпуск"
+
+msgid "Release to unlock"
+msgstr "Адпусціць, каб разблакаваць"
+
 msgid "Remove"
 msgstr "Выдаліць"
+
+msgid "Removes extra Linux partitions."
+msgstr "Выдаліць дадатковыя раздзелы Linux."
 
 msgid "Rename"
 msgstr "Змяніць назву"
@@ -401,50 +2426,437 @@ msgstr "Змяніць назву"
 msgid "Repair"
 msgstr "Рамонт"
 
+msgid "Repair core packages"
+msgstr "Адрамантаваць асноўныя пакеты"
+
 msgid "Repair system"
 msgstr "Выправіць сістэму"
+
+msgid "Repair with DNF"
+msgstr "Адрамантаваць з DNF"
+
+msgid "Repair…"
+msgstr "Адрэдагаваць…"
+
+msgid "Report"
+msgstr "Справаздача"
+
+msgid "Requires a known host and key."
+msgstr "Неабходны вядомы вузел і ключ."
+
+msgid "Requires signed installation media."
+msgstr "Неабходны падпісаны ўстаноўчы носьбіт."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Неабходная арыгінальная рэзервовая копія GPT з гэтай прылады."
+
+msgid "Rescue image size"
+msgstr "Памер малюнка"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Захаваць як мінімум 40 GiB для Fedora."
 
 msgid "Reset"
 msgstr "Скінуць"
 
+msgid "Reset Fedora"
+msgstr "Скінуць Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Скінуць IP і DNS у аўтаматычны рэжым?"
+
+msgid "Reset Linux"
+msgstr "Скінуць Linux"
+
+msgid "Reset complete"
+msgstr "Скінуць завершана"
+
 msgid "Restart"
 msgstr "Перазапусціць"
+
+msgid "Restart confirmation"
+msgstr "Перазагрузіць пацверджанне"
+
+msgid "Restart now?"
+msgstr "Перазагрузіць зараз?"
 
 msgid "Restore"
 msgstr "Аднавіць"
 
+msgid "Restore a file from this archive"
+msgstr "Вярнуць файл з гэтага архіва"
+
+msgid "Restore local kernel"
+msgstr "Аднаўленне мясцовага ядра"
+
+msgid "Restore one file"
+msgstr "Адрабіць копію файла"
+
+msgid "Restore stock"
+msgstr "Вярнуць запас"
+
+msgid "Restore stock layout"
+msgstr "Вярнуць старую раскладку"
+
+msgid "Restore the original swappiness."
+msgstr "Аднаўляе першапачатковы выгляд."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Аднавіць vmlinuz з адпаведнага файла linux.img, праверанага RPM. Захоўваць арыгінальны файл. Загрузныя слоты застаюцца нязменным."
+
+msgid "Restore your primary group"
+msgstr "Аднавіць асноўную групу"
+
+msgid "Restores the Android data partition."
+msgstr "Аднаўляе раздзел дадзеных Android."
+
 msgid "Resume"
 msgstr "Узнавіць"
+
+msgid "Resume chain"
+msgstr "Паўтарыць ланцужкі"
 
 msgid "Retry"
 msgstr "Паўтарыць"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Выйсці ў дом, падлучыць прывад ext4 або exFAT і адкрыць з дапамогай рэзервовага капіявання."
+
+msgid "Review"
+msgstr "Прагляд"
+
+msgid "Review and extract to a folder"
+msgstr "Праглядзець і выдаліць у тэчку"
+
+msgid "Review errors and export a report"
+msgstr "Прагляд памылак і экспарту справаздачы"
+
+msgid "Review required"
+msgstr "Неабходны перагляд"
+
+msgid "Review…"
+msgstr "Прагляд…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Рызыка страты дадзеных. Праверце мэту."
+
+msgid "Role and state"
+msgstr "Роля і стан"
+
+msgid "Role, speed and power"
+msgstr "Роля, хуткасць і сіла"
+
+msgid "Root digest mismatch"
+msgstr "Неадпаведнасць кантрольнай сумы карэннай файлавай сістэмы"
+
+msgid "Root only"
+msgstr "Толькі root"
+
+msgid "Root unverified"
+msgstr "Адміністратар не правераны"
+
 msgid "Rotation"
 msgstr "Паварочванне"
+
+msgid "Running kernel"
+msgstr "Запушчанае ядро"
+
+msgid "Rust shell"
+msgstr "Арбіта Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Растовая абалонка ці Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Значкі SELinux"
+
+msgid "SHA finish"
+msgstr "Немагчыма завяршыць SHA"
+
+msgid "SHA init"
+msgstr "Немагчыма запусціць SHA"
+
+msgid "SHA update"
+msgstr "Немагчыма абнавіць SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 праверана. Не ўсталёўваецца."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Суадносіны SHA-256 · Непадпісаныя"
+
+msgid "SHA-256 mismatch"
+msgstr "Неадпаведнасць SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "Праверка SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 праверана · Праверка подпісу"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 правераны. Запіс у раздзел не дазваляецца."
+
+msgid "SSH destination"
+msgstr "Адрас SSH"
+
+msgid "SSH key only"
+msgstr "Толькі ключ SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH праз Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH з паролем"
+
+msgid "Safety checks"
+msgstr "Праверкі бяспекі"
+
+msgid "Safety timer expire"
+msgstr "Таймер бяспекі"
+
+msgid "Sample text"
+msgstr "Прыкладны тэкст"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Толькі прыкладны тэкст. Не ўводзіце пароль."
+
+msgid "Saturday"
+msgstr "Субота"
 
 msgid "Save"
 msgstr "Захаваць"
 
+msgid "Save GPT"
+msgstr "Захаваць GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Захаваць GPT у RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Захаваць GPT на USB і праверыць"
+
+msgid "Save network   ·   Off"
+msgstr "Захаваць сетку   ·   Выключыць"
+
+msgid "Save network   ·   On"
+msgstr "Захаваць сетку   ·   Уключана"
+
+msgid "Save permissions"
+msgstr "Правы доступу"
+
+msgid "Save · Off"
+msgstr "& Запісаць · Выключыць"
+
+msgid "Save · On"
+msgstr "& Запісаць · Уключана"
+
+msgid "Saved networks"
+msgstr "Захаваныя сеткі"
+
+msgid "Saved password"
+msgstr "Захаваны пароль"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Захаваны · Злучыцца зноўку для выкарыстання"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Захоўвае рэзервовую копію GPT на USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Маштабаванне, яркасць, тэма і кручэнне"
+
+msgid "Scan"
+msgstr "Сканаваць"
+
+msgid "Scanning"
+msgstr "Сканаванне"
+
+msgid "Scanning…"
+msgstr "Сканаванне…"
+
+msgid "Screen off"
+msgstr "Экран выключаны"
+
+msgid "Screenshot"
+msgstr "Здымкі экрана"
+
 msgid "Search"
 msgstr "Пошук"
+
+msgid "Search folder"
+msgstr "Тэчка пошуку"
+
+msgid "Second only"
+msgstr "Толькі секунды"
+
+msgid "Security and privacy"
+msgstr "Бяспека і прыватнасць"
 
 msgid "Select"
 msgstr "Абраць"
 
+msgid "Select USB data partition"
+msgstr "Name=Выбраць USB- дыск"
+
+msgid "Select a layout or stock restore first."
+msgstr "Спачатку выберыце раскладку або аднаўленне."
+
 msgid "Select all"
 msgstr "Абраць усё"
+
+msgid "Select files"
+msgstr "Вылучыць файлы"
+
+msgid "Select files and verify the copy"
+msgstr "Вылучыць файлы і праверыць копію"
+
+msgid "Select second archive"
+msgstr "Вылучыць другі архіў"
+
+msgid "Select the other slot to verify it."
+msgstr "Вылучыце іншы слот для праверкі."
+
+msgid "Select to preview"
+msgstr "Вылучыць для прагляду"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Вылучаныя файлы будуць скапіраваныя на USB і правераны."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Даслаць падпісаны вобраз або ўстаўце USB- прыладу."
+
+msgid "Send the signature in ADB mode."
+msgstr "Даслаць подпіс у рэжыме ADB."
+
+msgid "September"
+msgstr "верасня"
+
+msgid "Serial shell"
+msgstr "Паслядоўная абалонка"
+
+msgid "Serial shell active"
+msgstr "Актыўная паслядоўная абалонка"
+
+msgid "Server active"
+msgstr "Сервер уключаны"
+
+msgid "Services"
+msgstr "СервісыComment"
 
 msgid "Session"
 msgstr "Сеанс"
 
+msgid "Session closed. Sign in again."
+msgstr "Сеанс зачынены. Увайдзіце зноў."
+
+msgid "Session key installed."
+msgstr "Ключ сеансу ўсталяваны."
+
+msgid "Session only"
+msgstr "Толькі сеанс"
+
+msgid "Set SSH password"
+msgstr "Усталяваць пароль SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Усталюйце пароль для аднаўлення. Файл і ключы знікнуць пры спыненні сеткі."
+
+msgid "Set an SSH password"
+msgstr "Усталяваць пароль SSH"
+
+msgid "Set password and start SSH"
+msgstr "Усталяваць пароль і запусціць SSH"
+
+msgid "Set size"
+msgstr "Усталяваць памер"
+
+msgid "Set start"
+msgstr "Уставіць пачатак"
+
 msgid "Settings"
 msgstr "Налады"
+
+msgid "Settings · Could not save"
+msgstr "& Настаўленні · Немагчыма запісаць"
+
+msgid "Setup"
+msgstr "Настаўленні"
+
+msgid "Setup preparation"
+msgstr "Падрыхтоўка настаўлення"
+
+msgid "Share Linux volume"
+msgstr "Агульны том Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Агульны доступ да /home праз MTP"
+
+msgid "Shell"
+msgstr "Абсалютна"
+
+msgid "Shell and files"
+msgstr "Арбіта і файлы"
+
+msgid "Short image"
+msgstr "Малюнак занадта кароткі"
 
 msgid "Show"
 msgstr "Паказваць"
 
+msgid "Show partitions"
+msgstr "Паказаць раздзелы"
+
+msgid "Shrinking disabled"
+msgstr "Змяншэнне выключана"
+
+msgid "Sign in as an administrator"
+msgstr "Увайсці як адміністратар"
+
+msgid "Sign in to the terminal"
+msgstr "Увайсці ў тэрмінал"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Увайсці з Fedora Пароль або даслаць Ed25519 адкрыты ключ з ssh-key праз серыю."
+
+msgid "Signature check"
+msgstr "Праверка подпісу"
+
+msgid "Signature present"
+msgstr "Падпіс уключаны"
+
+msgid "Signed receipts"
+msgstr "Падпісаныя атрыманні"
+
+msgid "Since install "
+msgstr "З моманту ўстаноўкі "
+
 msgid "Size"
 msgstr "Памер"
+
+msgid "Size "
+msgstr "Памер "
+
+msgid "Size ↓"
+msgstr "Памер ↓"
+
+msgid "Slot"
+msgstr "Загрузны слот"
+
+msgid "Slot "
+msgstr "Загрузны слот "
+
+msgid "Slot change currently locked."
+msgstr "Змена слота заблакаваная."
+
+msgid "Slot unavailable"
+msgstr "Слот недаступны"
+
+msgid "Snapshot"
+msgstr "Здымкі"
+
+msgid "Snapshots"
+msgstr "Здымкі"
 
 msgid "Sorting"
 msgstr "Сартаванне"
@@ -452,50 +2864,431 @@ msgstr "Сартаванне"
 msgid "Source"
 msgstr "Зыходны элемент"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Адсутнічае крыніца або змонтаваны USB- прылада."
+
+msgid "Space"
+msgstr "Прастора"
+
+msgid "Space allocation"
+msgstr "Выдзяленне прасторы"
+
+msgid "Space released   ·   "
+msgstr "Вызваленае месца   ·   "
+
+msgid "Space · "
+msgstr "Прастора · "
+
+msgid "Speed / maximum"
+msgstr "Хуткасць / максімальная"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Стабільная версія · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Папярэджанне"
+
+msgid "Standalone Recovery"
+msgstr "Аўтаматычнае аднаўленне"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Аўтаматычнае аднаўленне · PID 1"
+
 msgid "Start"
 msgstr "Запусціць"
+
+msgid "Start "
+msgstr "Пачаць "
+
+msgid "Start ZRAM"
+msgstr "Стартаванне ZRAM"
+
+msgid "Start backup"
+msgstr "Пачаць рэзервовую копію"
+
+msgid "Start repair"
+msgstr "Пачаць аднаўленне"
 
 msgid "Starting"
 msgstr "Запуск"
 
+msgid "Starting ADB…"
+msgstr "Запуск ADB…"
+
+msgid "Starting network services…"
+msgstr "Запуск сеткавых сервісаў…"
+
 msgid "Status"
 msgstr "Стан"
+
+msgid "Stock images required"
+msgstr "Неабходныя малюнкі"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Захоўваць userdata Змяніць памер. Наладзіць падзяленні."
 
 msgid "Stop"
 msgstr "Спыніць"
 
+msgid "Stop SSH"
+msgstr "Спыніць SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Спыніць ачышчэнне ZRAM"
+
+msgid "Stop network"
+msgstr "Спыніць сетку"
+
+msgid "Stop networking and serial first."
+msgstr "Перш за ўсё спыніце сеткавую і паслядоўную сувязь."
+
+msgid "Stop networking before starting ADB."
+msgstr "Спыніць сеткавую сувязь перад запускам ADB."
+
+msgid "Stop networking first."
+msgstr "Спачатку спыніце сеткавую сувязь."
+
+msgid "Stop serial first."
+msgstr "Спачатку спыніць серыю."
+
+msgid "Stop sharing"
+msgstr "Спыніць агульны доступ"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Спыніць агульны доступ пасля перадачы. Праверыць у Fedora / Xiaomi ZIP. Перадача толькі для запісу RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Спыніць сеткавы сеанс на старонцы Wi-Fi."
+
 msgid "Stopping"
 msgstr "Спыненне"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Спыняецца пры памылцы. Завершаныя копіі захоўваюцца."
+
+msgid "Storage"
+msgstr "Месца для захоўвання"
+
+msgid "Storage check"
+msgstr "Праверка захоўвання"
+
+msgid "Storage or system change"
+msgstr "Змена сховішча або сістэмы"
+
+msgid "Storage usage"
+msgstr "Выкарыстанне памяці"
+
+msgid "Storage —"
+msgstr "Захоўванне"
+
+msgid "Stylus"
+msgstr "Стыль"
 
 msgid "Summary"
 msgstr "Зводка"
 
+msgid "Summary exported"
+msgstr "Кароткае апісанне экспарту"
+
+msgid "Sunday"
+msgstr "Нядзеля"
+
+msgid "Super digest mismatch"
+msgstr "Недапушчальны кантрольны лік для super"
+
+msgid "Supported"
+msgstr "Падтрымліваецца"
+
 msgid "Suspended"
 msgstr "Прыпынена"
+
+msgid "Swap"
+msgstr "Памяць swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Выкарыстаная памяць swap · Ачышчае пры перазагрузцы"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Памяць swap · Мінімум 1 GiB"
+
+msgid "Swappiness"
+msgstr "Тэндэнцыя абмену"
+
+msgid "Swipe up to unlock"
+msgstr "Перайсці ўверх для разблакавання"
+
+msgid "Sync failed"
+msgstr "Памылка сінхранізацыі"
 
 msgid "System and disk"
 msgstr "Сістэма і дыск"
 
+msgid "System archives"
+msgstr "Сістэмныя архівы"
+
+msgid "System files can be changed or deleted."
+msgstr "Сістэмныя файлы могуць быць зменены або выдаленыя."
+
 msgid "System health"
 msgstr "Стан сістэмы"
+
+msgid "System repair"
+msgstr "Сістэмнае аднаўленне"
+
+msgid "System slot"
+msgstr "Сістэмны слот"
+
+msgid "System slots"
+msgstr "Сістэмныя загрузныя слоты"
+
+msgid "System summary"
+msgstr "Сістэмнае кароткае апісаннеName"
+
+msgid "System terminal"
+msgstr "Сістэмны тэрмінал"
+
+msgid "Tap for SFTP and resume"
+msgstr "Націсніце для SFTP і працягніце"
+
+msgid "Tap to change a filter"
+msgstr "Націсніце, каб змяніць фільтр"
+
+msgid "Target"
+msgstr "Адрасная кніга"
+
+msgid "Target folder already exists."
+msgstr "Тэчка прызначэння ўжо існуе."
 
 msgid "Task"
 msgstr "Задача"
 
+msgid "Task session"
+msgstr "Сесія задач"
+
 msgid "Temperature"
 msgstr "Тэмпература"
+
+msgid "Temporary RAM session"
+msgstr "Часовая сесія RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Часовыя файлы · RAM"
 
 msgid "Terminal"
 msgstr "Тэрмінал"
 
+msgid "Terminal limit"
+msgstr "Абмежаванне тэрміналу"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Немагчыма праверыць загрузны вобраз і шлях вяртання. Захоўваць у актыўным слоце."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Месца прызначэння адрозніваецца ад зыходнага. Захоўвайце арыгінал і паспрабуйце з іншым прыладай."
+
+msgid "The original GPT cannot restore files."
+msgstr "Пачатковы GPT не можа аднавіць файлы."
+
+msgid "Thermals"
+msgstr "Тэмпература"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Гэтыя ролі не могуць быць дададзеныя да Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Гэтая рэзервовая копія не ўключае хатнія файлы."
+
+msgid "This control requires an active desktop session."
+msgstr "Гэтае кіраванне патрабуе актыўнай сесіі працоўнага стала."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Гэтая аперацыя патрабуе ўстаноўкі адміністратара Fedora."
+
+msgid "Thursday"
+msgstr "Чацвер"
+
+msgid "Timeout"
+msgstr "Тэрмін чакання"
+
+msgid "Total"
+msgstr "Агулам"
+
+msgid "Total DNF cache "
+msgstr "Усяго кэша DNF "
+
+msgid "Touch to apply"
+msgstr "Націск для ўжывання"
+
+msgid "Trailing image bytes"
+msgstr "Дадатковыя байты пасля малюнка"
+
+msgid "Transfer cancelled."
+msgstr "Перадача скасавана."
+
+msgid "Transfer complete"
+msgstr "Перадача завершана"
+
+msgid "Transfer error"
+msgstr "Памылка перадавання"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Толькі перанос · Устаноўка патрабуе подпісу"
+
+msgid "Transfer state unavailable."
+msgstr "Перадача стану недаступная."
+
+msgid "Truncated ZIP member"
+msgstr "Непаўнавартасны файл у ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Давераны камп' ютэр · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Давераныя камп' ютэры"
+
+msgid "Tuesday"
+msgstr "Аўторак"
+
+msgid "Turbo charge"
+msgstr "Турбо- зарадка"
+
+msgid "Turbo charging"
+msgstr "Турбо- зарадка"
+
+msgid "Two Fedora copies"
+msgstr "Два копіі Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Націсніце WRITE для пацверджання"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Увядзіце для пацверджання · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS і ўласнасць"
+
+msgid "UFS driver"
+msgstr "Памылка драйвера UFS"
+
+msgid "UFS free"
+msgstr "Вольнае месца на UFS"
+
+msgid "UFS partitions"
+msgstr "UFS Раздзелы"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Запасныя блокі"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·    Кожнае вылучэнне мае свой уласны рэзервовы ланцуг"
+
+msgid "USB + network"
+msgstr "USB і сетка"
+
+msgid "USB Connection"
+msgstr "Злучэнне USBName"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB- дыск / поўны раздзел Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB і сцягнутыя архівыName"
+
 msgid "USB and snapshots"
 msgstr "USB і здымкі"
+
+msgid "USB backup"
+msgstr "USB рэзервовая копія"
+
+msgid "USB backups"
+msgstr "Рэзервовыя копіі USB"
+
+msgid "USB chain verified"
+msgstr "USB- ланцуг правераны"
+
+msgid "USB change · Data loss risk"
+msgstr "Змена USB · рызыка страты дадзеных"
+
+msgid "USB configured"
+msgstr "USB настаўлены"
+
+msgid "USB connection"
+msgstr "Злучэнне USB"
+
+msgid "USB devices"
+msgstr "Прылады USBName"
+
+msgid "USB drive"
+msgstr "USB- прылада"
+
+msgid "USB error"
+msgstr "Памылка USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Тэчка USB /uke-linux/"
+
+msgid "USB free"
+msgstr "USB вольны"
+
+msgid "USB image detected"
+msgstr "Адбітак USB знойдзены"
+
+msgid "USB input is detected automatically."
+msgstr "USB- ўвод вызначаецца аўтаматычна."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB або ADB · арыгінальны ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Comment=USB- раздзел запісаны і правераны"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB- палітыка блакуе MTP перад уваходам."
+
+msgid "USB policy blocks data before login."
+msgstr "USB- палітыка блакуе дадзеныя перад уваходам."
+
+msgid "USB recovery media"
+msgstr "USB носьбіт аднаўлення"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root тэчка · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Настаўленні USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB share waits for device verification."
+
+msgid "USB tools"
+msgstr "Начынне USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB недаступны. Абмен выключаны."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi і SSH"
 
+msgid "Unallocated"
+msgstr "Не вылучана"
+
 msgid "Unavailable"
 msgstr "Недаступна"
+
+msgid "Undo"
+msgstr "Адмяніць змены"
+
+msgid "Undo only the last unused creation"
+msgstr "Адмяніць толькі апошняе невыкарыстанае стварэнне"
+
+msgid "Undo…"
+msgstr "Адмяніць змены…"
+
+msgid "Unexpected UFS extent"
+msgstr "Нечаканы дыяпазон UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Нечаканае выключэнне"
 
 msgid "Unknown"
 msgstr "Невядома"
@@ -503,14 +3296,128 @@ msgstr "Невядома"
 msgid "Unlock"
 msgstr "Разблакіраваць"
 
+msgid "Unlock encrypted storage"
+msgstr "Разблакаваць зашыфраванае захоўванне"
+
+msgid "Unlock rotation"
+msgstr "Разбіць кручэнне"
+
+msgid "Unlock storage"
+msgstr "Адблакаваць сховішча"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Перш за ўсё разбярыце зашыфраваны дыск."
+
 msgid "Unmount"
 msgstr "Адмантаваць"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Адмантаваць Fedora і праверыць e2fsck толькі для чытання."
+
+msgid "Unsafe device or power state"
+msgstr "Небяспечная прылада або стан сілкавання"
+
+msgid "Unspecified failure"
+msgstr "Невызначаная памылка"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Непадтрымліваемы ці пашкоджаны ZIP-файл пратакола Uke"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Непадтрымліваемы або пашкоджаны файл fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Непадтрымліваецца"
+
+msgid "Unsupported sparse chunk"
+msgstr "Непадтрымліваемы блок малюнкаў"
+
+msgid "Until reboot"
+msgstr "Да перазагрузкі"
+
+msgid "Unverified partition geometry"
+msgstr "Неправераная геаметрыя раздзела"
 
 msgid "Update"
 msgstr "Абнавіць"
 
+msgid "Update Fedora"
+msgstr "Абнавіць Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Абнавіць або адрэдагаваць з DNF"
+
 msgid "Updating"
 msgstr "Абнаўленне"
+
+msgid "Uptime"
+msgstr "Час працы"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Выкарыстоўваць зарэгістраваны ключ SSH на працягу 15 хвілін. Заблакаванне або спыненне сеткі спыняе доступ."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Выкарыстоўваць толькі аднаразовыя USB- носьбіты. Файловая сістэма не змяняецца."
+
+msgid "Use key only"
+msgstr "Выкарыстоўваць толькі ключ"
+
+msgid "Use the built-in touchscreen."
+msgstr "Выкарыстоўвае ўбудаваны сэнсарны экран."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Выкарыстоўвайце сэнсарны экран і ўвядзіце свой пароль."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Выкарыстоўваць толькі давераныя сеткі Wi-Fi. Выбраны карыстач Fedora можа ўвайсці ў сістэму з дапамогай пароля або зарэгістраванага ключа на працягу пяці хвілін. Праверце адбітак пальца вузла на камп' ютары."
+
+msgid "User session"
+msgstr "Сесія карыстальніка"
+
+msgid "Verified"
+msgstr "Праверыць"
+
+msgid "Verify"
+msgstr "Праверыць"
+
+msgid "Verify ZIP"
+msgstr "Праверыць ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Праверка і пашырэнне ланцугу ў тым жа месцы прызначэння"
+
+msgid "Verify and stage"
+msgstr "Праверка і падрыхтоўка"
+
+msgid "Verify chain"
+msgstr "Праверка ланцугу"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Праверыць чатыры вобразы Fedora для ўстаноўкі. Праверка пратакола Xiaomi ніколі не запісвае раздзелы."
+
+msgid "Verify host key · reget / reput"
+msgstr "Праверыць ключ вузла · reget / reput"
+
+msgid "Verify image"
+msgstr "Праверыць малюнак"
+
+msgid "Verify installer…"
+msgstr "Праверка ўстаноўкі…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Праверыць мясцовы файл vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Праверце гэты ключ вузла на вашым камп' ютары."
+
+msgid "Verifying"
+msgstr "Праверка"
+
+msgid "Verifying SHA-256…"
+msgstr "Праверка SHA-256…"
+
+msgid "View contents"
+msgstr "Паказаць змест"
 
 msgid "View log"
 msgstr "Праглядзець журнал"
@@ -518,8 +3425,131 @@ msgstr "Праглядзець журнал"
 msgid "View logs"
 msgstr "Праглядзець журнал"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "УВАГА - ПОЎНЫ ДОСТУП ДА ДЫСКА"
+
+msgid "WPA2 password"
+msgstr "WPA2 пароль"
+
+msgid "Waiting for PC"
+msgstr "Чаканне на камп' ютэр"
+
+msgid "Waiting for a computer"
+msgstr "Чаканне камп' ютэру"
+
+msgid "Waiting for host"
+msgstr "Чаканне вузла"
+
+msgid "Waiting for the computer"
+msgstr "Чаканне камп' ютэру"
+
+msgid "Warm"
+msgstr "Цёплае"
+
 msgid "Warning"
 msgstr "Увага"
+
+msgid "Watchdog"
+msgstr "Назіральнік"
+
+msgid "Watchdog timer expire"
+msgstr "Тэрмін чакання watchdog"
+
+msgid "Wear warning"
+msgstr "Папярэджанне аб выкарыстанні"
+
+msgid "Wednesday"
+msgstr "Серада"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Прылада Wi-Fi недаступная."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Прылада Wi-Fi не кіруецца."
+
+msgid "Wi-Fi interface missing."
+msgstr "Інтэрфейс Wi-Fi адсутнічае."
+
+msgid "Wi-Fi password"
+msgstr "Пароль Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Без Fedora, Wi-Fi і SSH працуюць у RAM."
+
+msgid "Working"
+msgstr "Працоўны"
+
+msgid "Working…"
+msgstr "Працоўны…"
+
+msgid "Writable clone"
+msgstr "Запісны клон"
+
+msgid "Writable clone created"
+msgstr "Створаны запісны клон"
+
+msgid "Write"
+msgstr "Запісаць"
+
+msgid "Write and verify"
+msgstr "Запіс і праверка"
+
+msgid "Write failed"
+msgstr "Памылка запісу"
+
+msgid "Write image"
+msgstr "Запісаць малюнак"
+
+msgid "Write not verified. Check disk. "
+msgstr "Запіс не правераны. Праверце дыск. "
+
+msgid "Write to partition…"
+msgstr "Запісаць у раздзел…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Запіс не правераны. Захоўвайце рэзервовую копію USB."
+
+msgid "Writeback"
+msgstr "Зваротны запіс"
+
+msgid "Write…"
+msgstr "Запісаць…"
+
+msgid "Writing image"
+msgstr "Запіс малюнка"
+
+msgid "Wrong UFS LUN"
+msgstr "Недапушчальная лагічная адзінка UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Вы можаце страціць дадзеныя або перашкодзіць загрузку Linux."
+
+msgid "Your Fedora password is required."
+msgstr "Неабходны ваш пароль Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Ваша хатняя тэчка падзеленая праз MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Ваша хатняя тэчка · Каманда толькі для чытання"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP і .sha256 не супадаюць. Атрымаць новую копію."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM патрабуецца не менш 1.5 GiB даступны."
+
+msgid "ext4 error"
+msgstr "Памылка ext4"
+
+msgid "raw"
+msgstr "сырая"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "аднаўленне · толькі RAM · 5 хвілін"
+
+msgid "root · Writable"
+msgstr "root · магчымы запіс"
 
 msgid "‹  Back"
 msgstr "‹  Назад"

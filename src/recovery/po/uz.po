@@ -2,26 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: uz\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   toʻliq zahira nusxasi"
+
+msgid "   Incremental"
+msgstr "   Inkremental zahira nusxasi"
+
+msgid "   Path too long"
+msgstr "   Yoʻl juda uzun"
+
+msgid "   ·   Connected"
+msgstr "   ·   Ulangan"
+
+msgid "   ·   First "
+msgstr "   ·   Birinchi "
+
+msgid "   ·   Saved"
+msgstr "   ·   Saqlangan"
+
+msgid " GB free"
+msgstr " Bosh GB"
+
+msgid " day"
+msgstr " kun"
+
+msgid " days"
+msgstr " kun"
+
+msgid " entries   ·   "
+msgstr " kiritmalar   ·   "
+
+msgid " free"
+msgstr " ozod"
+
+msgid " items"
+msgstr " elementlar"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Tarmoqlar ·   Qoʻngʻiroq nuqtasini tanlang"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " tanlangan"
+
+msgid " · Active"
+msgstr " · Faol"
+
+msgid " · External disk"
+msgstr " · Tashqi disk"
+
+msgid " · Fast"
+msgstr " · Tez toʻldirish"
+
+msgid " · High"
+msgstr " · Yuqori"
+
+msgid " · Lowest battery"
+msgstr " · Eng past batareya"
+
+msgid " · No battery data"
+msgstr " · Batareya maʼlumotlari yoʻq"
+
+msgid " · Standard"
+msgstr " · Standart"
+
+msgid " · Trickle"
+msgstr " · Batareya tez quvvatlanmoqda"
+
+msgid "+ Folder"
+msgstr "+ Jildlar"
+
 msgid "+ New folder"
 msgstr "+ Yangi jild"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Faqat yuklab olingan RPM paketlarini olib tashlaydi. Oʻrnatilgan dasturlar va shaxsiy fayllar oʻzgarmaydi."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Kamida 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimal zaxira"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB toʻgʻrilash · super Android bilan qoladi."
+
+msgid "18 checks · Review the report first"
+msgstr "18 tekshiruv · Avval hisobotni koʻrib chiqing"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back shell ishlashini davom ettiradi"
+
+msgid "32 days"
+msgstr "32 kun"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M Btrfs root subvolume va snapshot qoʻllab-quvvatlashi kerak."
+
+msgid "A modified super requires matching stock images."
+msgstr "oʻzgartirilgan super mos tushadigan rasmlar talab etiladi."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Oldingi yadro jurnali topildi. Qayta boshlashdan oldin pstore'ga eksport qiling."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ayrim sub-disk yaratiladi. Yuklab olish va ishlayotgan tizim oʻzgarmasdan qoladi."
+
+msgid "A single eligible USB drive is required."
+msgstr "Bir martalik mos USB diski kerak."
+
+msgid "A trusted system keyring is required."
+msgstr "ishonchli tizim kalitlari kerak."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB uy fayllarini koʻchirish va diagnostika qilish imkonini beradi. Yangi kompyuterning kalitini alohida tekshiring. Aloqani uzish sessiyani tugatadi."
+
+msgid "ADB keys"
+msgstr "ADB kalitlari"
 
 msgid "About"
 msgstr "Haqida"
 
+msgid "Accent"
+msgstr "Aktsent"
+
 msgid "Actions"
 msgstr "Amallar"
+
+msgid "Active slot "
+msgstr "Faol slot "
+
+msgid "Active slot  "
+msgstr "Faol slot  "
+
+msgid "Active · Manage"
+msgstr "Faol · Idora qilish"
 
 msgid "Add"
 msgstr "Qoʻshish"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Avval oʻz qulfingizni qoʻshing. Barcha SSH aloqalari yopiladi va maxfiy soʻz kirishi toʻxtatiladi. Agar qulfi mavjud boʻlmasa, SSH oʻchirib qoʻyiladi."
+
+msgid "Adjust capacity"
+msgstr "Iqtidorni toʻgʻrilash"
+
+msgid "Administrator authentication"
+msgstr "Administrator autentifikatsiyasi"
+
+msgid "Administrator session"
+msgstr "Administrator seansi"
+
+msgid "Advanced"
+msgstr "Oldingi"
+
+msgid "Advanced profile required"
+msgstr "Oldingi profil talab etiladi"
+
+msgid "Advanced roles"
+msgstr "Oldingi rollar"
+
+msgid "After · Android + Fedora"
+msgstr "Keyin · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Diskni toʻgʻrilash"
+
+msgid "All"
+msgstr "Hammasi"
+
+msgid "All partitions"
+msgstr "Barcha boʻlimlar"
+
+msgid "Allocate space to both systems."
+msgstr "Har ikkala tizimga joy ajratish."
+
+msgid "Allow ADB access?"
+msgstr "ADB'ga kirishga ruxsat berish?"
+
+msgid "Allow once"
+msgstr "Bir marta ruxsat berish"
+
+msgid "Allow serial shell?"
+msgstr "Seriyali shell'ga ruxsat beriladimi?"
+
+msgid "Allow this computer?"
+msgstr "Ushbu kompyuterga ruxsat berish?"
+
+msgid "Always allow"
+msgstr "Doimo ruxsat berish"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Atrof-muhit yorugʻligi sensori yoʻq."
+
+msgid "An administrator password is required."
+msgstr "Administrator maxfiy soʻzi kerak."
+
+msgid "Analyze"
+msgstr "Tahlil qilish"
+
+msgid "Android and OTA"
+msgstr "Android va OTA"
+
+msgid "Android layout"
+msgstr "Android koʻrinishi"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Kamida 64 GiB"
+
+msgid "Anonymous"
+msgstr "Nomaʼlum"
+
+msgid "Any"
+msgstr "Har qanday"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Diskga kirish huquqiga ega boʻlgan har kim bu yangi faylni oʻqishi mumkin. Hech qanday boʻlim yozilmaydi."
+
+msgid "Applied until reboot"
+msgstr "Qayta ishga tushguncha qoʻllaniladi"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Avtomatik e2fsck tuzatishlarini qoʻllash. Avval saqlov nusxasini olish. Davom etmoqchimisiz?"
+
+msgid "Approval pending"
+msgstr "Maʼqullash kutilmoqda"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB ekranida yangi kompyuterni tasdiqlash."
+
+msgid "April"
+msgstr "Aprel"
+
+msgid "Archive"
+msgstr "Arxiv"
+
+msgid "Archive already exists."
+msgstr "Arxiv allaqachon mavjud"
+
+msgid "Archive and vault"
+msgstr "Arxiv va seyf"
+
+msgid "Archive operation"
+msgstr "Arxivlash amaliyoti"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arxivlash amaliyoti muvaffaqiyatsiz yakunlandi. Qayta urining."
+
+msgid "Archives"
+msgstr "Arxivlar"
+
+msgid "Assume full ZIP"
+msgstr "toʻliq ZIP deb hisoblash"
+
+msgid "At least 12 characters"
+msgstr "Kamida 12 harf"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Kamida 12 harf · Faqat ishonchli Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Kamida 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Kamida 50 GiB · Faqat joy"
+
+msgid "At least 64 GiB"
+msgstr "Kamida 64 GiB"
+
+msgid "August"
+msgstr "Avgust"
+
+msgid "Authenticate at startup"
+msgstr "Ishga tushganda autentifikatsiya qilish"
+
+msgid "Authenticate for repair"
+msgstr "Taʼmirlash uchun autentifikatsiya"
+
+msgid "Authentication"
+msgstr "Tasdiqlash"
+
+msgid "Authentication failed"
+msgstr "Autentifikatsiya muvaffaqiyatsiz yakunlandi"
+
+msgid "Auto"
+msgstr "Avto"
+
+msgid "Auto-rotate"
+msgstr "Avto aylanish"
+
+msgid "Automatic brightness"
+msgstr "Avto yorugʻlik"
+
+msgid "Automatic diagnosis"
+msgstr "Avtodiagnostika"
+
+msgid "Available"
+msgstr "Aloqada"
+
 msgid "Back"
 msgstr "Orqaga"
+
+msgid "Back to partitions"
+msgstr "Partitsiyalarga qaytish"
+
+msgid "Back to split"
+msgstr "Taqsimlashga qaytish"
+
+msgid "Back up over SSH"
+msgstr "SSH orqali zahira nusxasini olish"
 
 msgid "Backup"
 msgstr "Zaxira nusxa"
 
+msgid "Backup acknowledgment"
+msgstr "Zaxira nusxasini tasdiqlash"
+
+msgid "Backup mismatch"
+msgstr "Zahira nusxasi mos kelmaydi"
+
+msgid "Backup passphrase"
+msgstr "Zaxira maxfiy soʻz"
+
+msgid "Backup tools"
+msgstr "Zaxiralash asboblari"
+
+msgid "Backup verified · Review install"
+msgstr "Zaxira nusxasi tekshirildi · Oʻrnatishni koʻrib chiqish"
+
+msgid "Backups"
+msgstr "Zaxira nusxalari"
+
+msgid "Bad"
+msgstr "Yomon"
+
+msgid "Bad image digest"
+msgstr "Rasmning xato nazorat summasi"
+
+msgid "Bad sparse header"
+msgstr "Noloyiq tasvir boshi"
+
+msgid "Battery"
+msgstr "Batareya"
+
+msgid "Battery and temperature"
+msgstr "Batareya va harorat"
+
+msgid "Battery health"
+msgstr "Batareya holati"
+
+msgid "Battery temperature"
+msgstr "Batareya harorati"
+
 msgid "Battery, thermals and storage"
 msgstr "Batareya, harorat va xotira"
+
+msgid "Before and after"
+msgstr "Oldin va keyin"
+
+msgid "Before · "
+msgstr "Oldin · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Faqat boʻsh USB. Qaytib olish mumkin emas. Uni bogʻlamang."
+
+msgid "Blocked"
+msgstr "Bloklangan"
 
 msgid "Boot"
 msgstr "Yuklash"
@@ -29,14 +383,350 @@ msgstr "Yuklash"
 msgid "Boot and error logs"
 msgstr "Yuklash va xatolar jurnallari"
 
+msgid "Boot and slots"
+msgstr "Byut va slotlar"
+
+msgid "Boot chain"
+msgstr "Yuklash zanjiri"
+
+msgid "Boot events"
+msgstr "Yuklash hodisalari"
+
+msgid "Boot logs"
+msgstr "Byuting jurnallari"
+
+msgid "Boot rescue"
+msgstr "Yuklab olishni saqlash"
+
+msgid "Boot rescue?"
+msgstr "Qutqarish?"
+
+msgid "Boot slot A?"
+msgstr "A slotiga yuklash?"
+
+msgid "Boot slot B?"
+msgstr "B slotiga yuklash"
+
+msgid "Boot slots"
+msgstr "Yuklash sloti"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Yuklash holati · 4 MiB talab etiladi"
+
+msgid "Boot system A"
+msgstr "But-sistema A"
+
+msgid "Boot system B"
+msgstr "B tizimini yuklash"
+
+msgid "Boot timeout"
+msgstr "Oʻchirish vaqti tugadi"
+
+msgid "Brightness"
+msgstr "Yorugʻlik"
+
+msgid "Brightness control unavailable."
+msgstr "Yorugʻlik nazorati mavjud emas."
+
+msgid "Browse archives"
+msgstr "Arxivlarni koʻrish"
+
+msgid "Browse files"
+msgstr "Fayllarni kuzatish"
+
+msgid "Browse members"
+msgstr "Aʼzolarni koʻrish"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Klonlash uchun tanlang"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs suratlar"
+
+msgid "Busy or duplicate target"
+msgstr "Maqsad band yoki dublikat"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Faqat oʻqish uchun"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·  root ·  yozish mumkin"
+
+msgid "CHROOT options"
+msgstr "CHROOT parametrlari"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Yozilishi mumkin"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF tiklash"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Taʼmirlash tizimi"
+
+msgid "CPU auto"
+msgstr "Avto-CPU"
+
+msgid "CPU saver"
+msgstr "CPU saqlagich"
+
+msgid "Cache"
+msgstr "Kesh"
+
+msgid "Calibration required"
+msgstr "Kalibrlash talab etiladi"
+
 msgid "Cancel"
 msgstr "Bekor qiliş"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora topilmadi yoki oʻrnatilmadi."
+
+msgid "Cannot inspect files."
+msgstr "Fayllar tekshirilmadi."
+
+msgid "Cannot open file session."
+msgstr "Fayl seansini ochib boʻlmadi."
+
+msgid "Cannot open provisioning input"
+msgstr "Taʼminot kiritmasini ochib boʻlmadi"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arxiv oʻqilmadi. Ulanishlar, maxsus fayllar va xavfsiz yoʻllar rad qilindi. 10,000 kirish va 8 GiB chegarasi."
+
+msgid "Cannot read keys"
+msgstr "Algoritmlar oʻqilmaydi"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ushbu arxivdan foydalanish mumkin emas. Chop qiluvchi imzosini tekshiring."
+
+msgid "Capacity"
+msgstr "Iqtidor"
+
+msgid "Capacity unknown"
+msgstr "Iqtidori nomaʼlum"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Qoʻlga olish muvaffaqiyatsiz yakunlandi. Sizning kirishingiz, batareya va USB aloqasini tekshiring."
+
+msgid "Change GPT"
+msgstr "GPT'ni oʻzgartirish"
+
+msgid "Changed"
+msgstr "Oʻzgartirilgan"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Oʻzgartirishlar diskka saqlanmoqda. Xato buyruq Fedora ishga tushishiga toʻsqinlik qilishi mumkin. Chiqish uchun exit ni bosing."
+
+msgid "Charging"
+msgstr "Batareya quvvatlanmoqda"
+
+msgid "Check"
+msgstr "Tekshirish"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Fedora utilitalari va ruxsatlarini tekshiring."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP hajmini va boʻsh RAM'ni tekshiring."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi va SSH kalitingizni tekshiring."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH manzili, known_hosts va id_ed25519'ni tekshiring."
+
+msgid "Check and repair ext4"
+msgstr "ext4'ni tekshirish va tuzatish"
+
+msgid "Check available memory and session."
+msgstr "Xotira va seanslar mavjudligini tekshirish."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Batareya holatini tekshiring, quvvatni toʻldirish (kamida 40%), Fedora joyi (8 GiB) va arxiv chegaralarini tekshiring. Maqsadda 2 GiB boʻsh joy qoldiring."
+
+msgid "Check battery, packages and storage."
+msgstr "Batareya, paketlar va saqlash joyini tekshiring."
+
+msgid "Check charge and free space."
+msgstr "Zaryad va boʻsh joyni tekshiring."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Tekshirish muvaffaqiyatsiz yakunlandi. GPT oʻzgarmagan."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Tekshirish muvaffaqiyatsiz yakunlandi. Ovoz va batareyani tekshiring."
+
+msgid "Check kernel"
+msgstr "Yadroni tekshirish"
+
+msgid "Check password length"
+msgstr "Maxfiy soʻz uzunligini tekshirish"
+
+msgid "Check space and battery."
+msgstr "Xona va batareyani tekshiring."
+
+msgid "Check system"
+msgstr "Sistemani tekshirish"
+
+msgid "Check system health"
+msgstr "Sistema holatini tekshirish"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB zanjirini, maxfiy soʻzni, boʻshliqni va maqsad nomini tekshiring. Fayllar hech qachon ustidan yozilmaydi."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kompyuterdagi maʼlumotlar kabeli va USB portini tekshiring. Qayta ulanish uchun harakat qiling."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "_Tashxislash ext4 USB Drayv va parol. Faqat qoʻllab-quvvatlanadi, boʻsh boʻlimlar oʻqilishi mumkin. Hozirgi fayllar saqlanib qoladi."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Barcha zahira nusxasini va bir manzildagi barcha aloqalarni tekshiring. Agar zarur boʻlsa, yangi toʻliq zahirani boshlash."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Paket bazasini tekshiring, Fedora'ni yangilang yoki asosiy paketlarni qayta oʻrnating. Yangi DNF jurnalini koʻrish uchun yangilang."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Oldingi ishga tushirish jurnalini vaqt oʻtish uchun tekshiring. USB qurilmalarini uzib qoʻying va yana urining."
+
+msgid "Check your input."
+msgstr "Elementni tekshiring."
+
+msgid "Check, upgrade or repair"
+msgstr "Sinab koʻrish, yangilash yoki tuzatish"
+
+msgid "Checking SSH…"
+msgstr "SSH tekshirilmoqda…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP dijesti tekshirilmoqda…"
+
+msgid "Checking signature and contents…"
+msgstr "Imzo va mazmun tekshirilmoqda…"
+
+msgid "Checking system…"
+msgstr "Sistema tekshirilmoqda…"
+
+msgid "Choose a home file to restore"
+msgstr "Qayta tiklash uchun uy faylini tanlang"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Iltimos, mavjud boʻlgan jildda yangi nomni tanlang."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Partitsiyani tanlang · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Taza oʻrnatish barcha foydalanuvchi maʼlumotlarini oʻchiradi. Yozadi super, userdata va faol dtbo va yuklash. Zahira nusxalari va tashqi tiklash yoʻlini tekshiring."
+
+msgid "Clean packages"
+msgstr "Paketlarni tozalash"
+
+msgid "Cleanup"
+msgstr "Tazalash"
+
+msgid "Cleanup plan"
+msgstr "Tazalash rejasi"
+
+msgid "Clear"
+msgstr "Ochistit"
+
+msgid "Clear history"
+msgstr "Tarixni tozalash"
+
+msgid "Clear package cache"
+msgstr "Paketlar keshni tozalash"
+
+msgid "Clear sideload files"
+msgstr "Fayllarni tozalash"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Soat mavjud emas. Fedora'da vaqtni sinxronlashtirish."
 
 msgid "Close"
 msgstr "Yopiş"
 
+msgid "Close connections first"
+msgstr "Avval aloqalarni yopish"
+
+msgid "Close terminal"
+msgstr "Terminalni yopish"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Transferlarni yopish va mahalliy administrator seansini qoʻllash."
+
+msgid "Close transfers first."
+msgstr "Oʻtkazib berishlar avval yopilishi kerak."
+
+msgid "Cold"
+msgstr "Sovuq"
+
 msgid "Columns"
 msgstr "Ustunlar"
+
+msgid "Compare"
+msgstr "Taqqosla"
+
+msgid "Compare home files in two archives"
+msgstr "Ikkita arxivdagi uy fayllarini taqqoslash"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB kalitini solishtirish · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC barmoq izlarini solishtirish"
+
+msgid "Completed"
+msgstr "Tugatildi"
+
+msgid "Confirm"
+msgstr "Tasdiqlash"
+
+msgid "Confirm action"
+msgstr "Amaliyotni tasdiqlash"
+
+msgid "Confirm on device"
+msgstr "Uskunada tasdiqlash"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Ichki sensor ekranda tasdiqlash."
+
+msgid "Confirm operation"
+msgstr "Amaliyotni tasdiqlash"
+
+msgid "Confirmation mismatch"
+msgstr "Tasdiqlash xatosi"
+
+msgid "Confirmed"
+msgstr "Tasdiqlandi"
+
+msgid "Connect"
+msgstr "Ulanish"
+
+msgid "Connect a USB data cable"
+msgstr "USB maʼlumotlar kabelini ulash"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP uchun USB maʼlumotlar kabelini ulash."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "USB maʼlumotlar kabeli orqali kompyuterga ulanish."
+
+msgid "Connect from PC"
+msgstr "PC'dan ulanish"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Birta boʻsh joyi bor ext4 USB diskini ulash. Bu faqatgina boʻlimlar jadvalini oʻzgartiradi. Fayllar koʻchirilmaydi va OS oʻrnatilmaydi. Maʼlumot yoʻqolib ketishi mumkin."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Avval Wi-Fi'ga ulanish."
+
+msgid "Connect with password"
+msgstr "Maxfiy soʻz bilan ulanish"
+
+msgid "Connected"
+msgstr "Ulangan"
 
 msgid "Connecting"
 msgstr "Aloqa oʻrnatilmoqda"
@@ -44,23 +734,68 @@ msgstr "Aloqa oʻrnatilmoqda"
 msgid "Connecting…"
 msgstr "Aloqa oʻrnatilmoqda…"
 
+msgid "Connection details"
+msgstr "Aloqa tafsilotlari"
+
+msgid "Connection failed"
+msgstr "Aloqa buzildi"
+
+msgid "Connection failed. Check the password."
+msgstr "Aloqa buzildi. Maxfiy soʻzni tekshiring."
+
 msgid "Connections"
 msgstr "Ulanishlar"
 
 msgid "Continue"
 msgstr "Davom etiş"
 
+msgid "Continue to Fedora"
+msgstr "Fedora'ga davom ettirish"
+
+msgid "Cool"
+msgstr "sovuq"
+
+msgid "Copied and verified"
+msgstr "Nusxa olingan va tekshirilgan"
+
 msgid "Copy"
 msgstr "Nusxalaş"
+
+msgid "Copy and verify"
+msgstr "Nusxa olish va tekshirish"
+
+msgid "Copy files to USB"
+msgstr "Fayllarni USB'ga nusxalash"
+
+msgid "Copy first when moving across disks."
+msgstr "Disklar orasida yurganda avval nusxa koʻchirish."
 
 msgid "Copy here"
 msgstr "Bu yerga nusxalaş"
 
+msgid "Copy queue"
+msgstr "Navbatni nusxalash"
+
+msgid "Copy to"
+msgstr "Nusxa olish"
+
 msgid "Copying"
 msgstr "Nusxalanmoqda"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Barcha klasterlarga CPU rejimini qoʻllab boʻlmadi."
+
+msgid "Could not save. Remove a key."
+msgstr "Zahiraga olinmadi. Aloqani olib tashlang."
+
 msgid "Create"
 msgstr "Yaratiş"
+
+msgid "Create ZIP"
+msgstr "ZIP yaratish"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Fotosurat yoki yozib olinadigan nusxa yaratish"
 
 msgid "Create folder"
 msgstr "Jild yaratiş"
@@ -68,11 +803,116 @@ msgstr "Jild yaratiş"
 msgid "Create…"
 msgstr "Yaratiş…"
 
+msgid "Critical"
+msgstr "Juda muhim"
+
+msgid "Current administrator session"
+msgstr "Joriy administrator seansi"
+
+msgid "Current boot"
+msgstr "Joriy yuklash"
+
+msgid "Current layout"
+msgstr "Joriy koʻrinish"
+
+msgid "Current layout and new plan"
+msgstr "Joriy koʻrinish va yangi reja"
+
+msgid "Custom names and order"
+msgstr "Boshqa nomlar va tartib"
+
 msgid "Cut"
 msgstr "Kesiş"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE ishga tushirilmadi"
+
+msgid "DNF cache"
+msgstr "DNF keshi"
+
+msgid "DNF check"
+msgstr "DNF tekshiruvi"
+
+msgid "DNF completed."
+msgstr "DNF tugatildi."
+
+msgid "DNF job running…"
+msgstr "DNF vazifasi bajarilyapti…"
+
+msgid "DNF packages"
+msgstr "DNF paketlari"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash, coreutils, RPM va dnf5'ni qayta oʻrnatadi. Ish tugaguncha quvvatni yoqib turing."
+
+msgid "DNF reported an error."
+msgstr "DNF xato haqida xabar berdi."
+
+msgid "DNF update"
+msgstr "DNF yangilanishi"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF Fedora'ning foydalanuvchi maydonini yangilaydi. Yadro, tiklash va yuklash paketlari bundan mustasno. Ish tugaguncha quvvatni yoqib turing."
+
+msgid "Dark"
+msgstr "qorongʻu"
+
+msgid "Data allocation"
+msgstr "Maʼlumotlar taqsimlanishi"
+
+msgid "Data loss consent"
+msgstr "Maʼlumot yoʻqolishiga ruxsat berish"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Maʼlumot yoʻqolishi mumkin. Tasdiqlash uchun toʻgʻri yozing."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Tanlangan boʻlimda maʼlumotlar yoʻqolib qolishi mumkin. Zahira nusxasi va boʻlim raqamini tekshiring. Yozish bekor qilinmaydi."
+
+msgid "Data partitions"
+msgstr "Maʼlumot boʻlimlari"
+
+msgid "Data · "
+msgstr "Sana · "
+
+msgid "Date ↓"
+msgstr "Sana ↓"
+
+msgid "Dead"
+msgstr "Oʻlgan"
+
+msgid "December"
+msgstr "Dekabr"
+
+msgid "Decrypt"
+msgstr "Shifrni ochish"
+
+msgid "Decrypt file"
+msgstr "Faylni shifrlash"
+
 msgid "Delete"
 msgstr "Öçiriş"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Hisoblar, shaxsiy maʼlumotlar va qoʻshilgan dasturlarni oʻchirmoqchimisiz?"
+
+msgid "Delete files"
+msgstr "Fayllarni oʻchirib tashlash"
+
+msgid "Delete staged files?"
+msgstr "Fayllarni oʻchirish"
+
+msgid "Delete…"
+msgstr "Olib tashlash…"
+
+msgid "Deny"
+msgstr "Rad etish"
+
+msgid "Dependencies"
+msgstr "Taʼsirlar"
+
+msgid "Dependencies and core files"
+msgstr "Taʼsirlar va asosiy fayllar"
 
 msgid "Desktop"
 msgstr "Ish stoli"
@@ -80,17 +920,80 @@ msgstr "Ish stoli"
 msgid "Details"
 msgstr "Tafsilotlar"
 
+msgid "Detected"
+msgstr "Topildi"
+
 msgid "Device"
 msgstr "Uskuna"
+
+msgid "Device mode"
+msgstr "Uskuna rejimi"
+
+msgid "Device status"
+msgstr "Uskuna holati"
+
+msgid "Device, versions and installation"
+msgstr "Uskuna, versiya va oʻrnatish"
 
 msgid "Devices"
 msgstr "Uskunalar"
 
+msgid "Diagnose"
+msgstr "Diagnostika"
+
 msgid "Diagnostics"
 msgstr "Tashxis"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika va RPM butunligi"
+
 msgid "Disabled"
 msgstr "Öçirilgan"
+
+msgid "Discard RAM copy"
+msgstr "RAM nusxasini tashlash"
+
+msgid "Discharging"
+msgstr "Oqibat"
+
+msgid "Disconnect"
+msgstr "Aloqani uzish"
+
+msgid "Disconnected"
+msgstr "Aloqa uzilgan"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk & network"
+msgstr "Tarmoq diski"
+
+msgid "Disk check"
+msgstr "Diskni tekshirish"
+
+msgid "Disk passphrase"
+msgstr "Disk maxfiy soʻzi"
+
+msgid "Disk report"
+msgstr "Disk hisoboti"
+
+msgid "Disk response unavailable"
+msgstr "Disk javobi mavjud emas"
+
+msgid "Disk usage"
+msgstr "Disk ishlatilishi"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Tarmoq · Lopbekni chiqarib tashlaydi"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Display and CPU"
+msgstr "Namoyish va CPU"
+
+msgid "Display and appearance"
+msgstr "Displey va koʻrinish"
 
 msgid "Display, security and input"
 msgstr "Ekran, xavfsizlik va kiritish"
@@ -98,32 +1001,428 @@ msgstr "Ekran, xavfsizlik va kiritish"
 msgid "Done"
 msgstr "Tayyor"
 
+msgid "Download"
+msgstr "Yuklab olish"
+
+msgid "Download system archive"
+msgstr "Sistema arxivini yuklab olish"
+
+msgid "Downloading"
+msgstr "Yuklab olindi"
+
+msgid "Downloading system…"
+msgstr "Sistema yuklab olinmoqda…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Yuklab olishlar va ADB yon yuklashlar"
+
+msgid "Dual"
+msgstr "Ikkita tizim"
+
+msgid "Duplicate files"
+msgstr "Fayllarni takrorlash"
+
+msgid "Each account has its own trusted computers."
+msgstr "Har bir hisobning oʻz ishonchli kompyuterlari bor."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Har bir tizim nusxasi uning yuklash slotiga mos keladi."
+
 msgid "Edit"
 msgstr "Tahrirlaş"
+
+msgid "Empty folder"
+msgstr "Jildni boʻshatish"
+
+msgid "Enable 5 min"
+msgstr "Faollashtirish 5 min"
+
+msgid "Enabled"
+msgstr "Faollashtirilgan"
+
+msgid "Encrypt"
+msgstr "Shifrlash"
+
+msgid "Encrypt and back up"
+msgstr "Shifrlash va zahira nusxasini olish"
+
+msgid "Encrypt file"
+msgstr "Faylni shifrlash"
+
+msgid "Encrypted USB backup"
+msgstr "Shifrlangan USB zahira nusxasi"
+
+msgid "Encrypted partition backups"
+msgstr "Shifrlanmagan disk qismlarining zahira nusxalari"
+
+msgid "Encrypted remote backup"
+msgstr "Shifrlangan uzoqdagi zahira nusxasi"
 
 msgid "Encryption"
 msgstr "Şifrlaş"
 
+msgid "Enter"
+msgstr "Kirib borish"
+
+msgid "Enter the backup passphrase."
+msgstr "Zaxira maxfiy soʻzini kiriting."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Aslini kiriting userdata Qayta ishlash."
+
+msgid "Erase"
+msgstr "Olib tashlash"
+
+msgid "Erase all data and install"
+msgstr "Barcha maʼlumotlarni oʻchirib qoʻyish va oʻrnatish"
+
+msgid "Erase and install"
+msgstr "Olib tashlash va oʻrnatish"
+
+msgid "Error "
+msgstr "Xato "
+
+msgid "Error help"
+msgstr "Xato yordami"
+
+msgid "Errors"
+msgstr "Xatolar"
+
+msgid "Errors corrected."
+msgstr "Xatolar tuzatildi."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Xatolar aniqlandi. Avtomatik tuzatishdan oldin repozitsiya qiling."
+
+msgid "Estimate"
+msgstr "Taxminiy"
+
+msgid "Estimate includes excluded files."
+msgstr "Taxminiy hisobda chetlatilgan fayllar ham mavjud."
+
+msgid "Estimate unavailable"
+msgstr "Taxminiy qiymat mavjud emas"
+
+msgid "Estimated full in · "
+msgstr "Taxminan toʻliq · "
+
+msgid "Estimated wear · A"
+msgstr "Taxminiy ishlatilishi · A"
+
+msgid "Estimated wear · B"
+msgstr "Taxminiy ishlatilishi · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Buut, frmver, maʼlum qulflar va keshni chiqarib tashlaydi."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ekstralarni chiqarib tashlash · 0 – 100%"
+
+msgid "Execute"
+msgstr "Ishlatish"
+
+msgid "Existing dual boot"
+msgstr "Hozirgi ikkilamchi yuklash"
+
+msgid "Existing files are preserved."
+msgstr "Hozirgi fayllar saqlanib qoladi."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Mavjud boʻlimlar ikki marta hisoblanmaydi."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora manifest.json, SHA256SUMS, boot.img va linux.img yoki userdata.img kutilgan."
+
+msgid "Expired"
+msgstr "Saqlangan"
+
+msgid "Export"
+msgstr "Eksport"
+
+msgid "Export as a file on USB"
+msgstr "USB'ga fayl sifatida eksport qilish"
+
+msgid "Export image"
+msgstr "Rasmni eksport qilish"
+
+msgid "Export to USB"
+msgstr "USB'ga eksport qilish"
+
+msgid "Export unencrypted image to USB"
+msgstr "Shifrlanmagan tasvirni USB'ga eksport qilish"
+
+msgid "External volume"
+msgstr "Tashqi tomchi"
+
+msgid "Extract"
+msgstr "Ochish"
+
+msgid "Extract to folder"
+msgstr "Jildga ajratish"
+
+msgid "Extraction folder"
+msgstr "Jildni ajratish"
+
+msgid "Extras"
+msgstr "Qoʻshimcha"
+
+msgid "Failed service start"
+msgstr "Xizmatni boshlash muvaffaqiyatsiz yakunlandi"
+
+msgid "Failed services"
+msgstr "Xizmatlar muvaffaqiyatsiz tugadi"
+
+msgid "Failed. Check your entries."
+msgstr "Xato. Elementlaringizni tekshiring."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot juftligi tayyorlandi"
+
+msgid "February"
+msgstr "Fevral"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Yozilishi mumkin CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora fayllari va bu hisobning uy sahifasi. Butu, flagman, maʼlum qulflar va keshlar bundan mustasno. Shaxsiy fayllar sezgir maʼlumotlarni saqlashi mumkin."
+
+msgid "Fedora in "
+msgstr "Fedora ichida "
+
+msgid "Fedora only"
+msgstr "Faqat Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora paketlari"
+
+msgid "Fedora repair center"
+msgstr "Fedora tuzatish markazi"
+
+msgid "Fedora root"
+msgstr "Fedora илдизи"
+
+msgid "Fedora root verified"
+msgstr "Fedora root tasdiqlangan"
+
+msgid "Fedora share"
+msgstr "Fedora ulushlari"
+
+msgid "Fedora share (%)"
+msgstr "Fedora hissasi (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora qoʻshimchalardan keyin qolgan barcha joyni foydalanadi."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Kamida 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Oʻqish va yozish"
+
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disk va terminal"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub tarqatmalarini olish…"
+
+msgid "Fetching releases…"
+msgstr "Chop etishlar olinmoqda…"
+
+msgid "File changed. Select it again."
+msgstr "Fayl oʻzgartirildi. Uni yana tanlang."
+
+msgid "File copy"
+msgstr "Fayl nusxasi"
+
+msgid "File could not be saved"
+msgstr "Fayl saqlanmadi"
+
+msgid "File details"
+msgstr "Fayl maʼlumotlari"
+
+msgid "File integrity"
+msgstr "Fayl birligi"
+
+msgid "File name"
+msgstr "Fayl nomi"
+
+msgid "File operation in progress."
+msgstr "Fayl operatsiyasi davom etmoqda."
+
+msgid "File restored"
+msgstr "Fayl qayta tiklandi"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Fayl xizmat toʻxtatildi. Tarmoq hali ham faol."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Fayllarni oʻrtoqlash va terminal uchun administrator maxfiy soʻzi kerak."
 
 msgid "File system"
 msgstr "Fayl tizimi"
 
+msgid "File systems"
+msgstr "Fayl tizimlari"
+
+msgid "File transfer · Back to SSH"
+msgstr "Fayl koʻchirish · SSHga qaytish"
+
 msgid "Files"
 msgstr "Fayllar"
+
+msgid "Files and shell"
+msgstr "Fayllar va shell"
+
+msgid "Files extracted"
+msgstr "Fayllar ajratilgan"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Fayllar uyingizdagi yangi Uke-… jildiga koʻchiriladi. Fayllarning mavjud boʻlganlari saqlanib qolinadi."
 
 msgid "Filesystem"
 msgstr "Fayl tizimi"
 
+msgid "Filesystem check"
+msgstr "Fayl tizimini tekshirish"
+
+msgid "Filesystem clean."
+msgstr "Fayl tizimi toza."
+
+msgid "Filters"
+msgstr "Filtrlar"
+
+msgid "First install"
+msgstr "Birinchi oʻrnatish"
+
+msgid "First only"
+msgstr "Faqat birinchi"
+
+msgid "Flashlight"
+msgstr "Yorugʻlik"
+
+msgid "Flashlight unavailable."
+msgstr "Fleshka mavjud emas."
+
+msgid "Flashlight · 60 s"
+msgstr "Yorugʻlik · 60 s"
+
+msgid "Folder"
+msgstr "Jildlar"
+
 msgid "Folders and permissions"
 msgstr "Jildlar va ruxsatlar"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB uchun, uydan nusxa koʻchirish kiriting."
+
+msgid "Forget"
+msgstr "Esdan chiqarish"
+
+msgid "Forget saved network?"
+msgstr "Saqlangan tarmoq unutilsinmi?"
+
+msgid "Forget this computer"
+msgstr "Ushbu kompyuterni unutish"
+
+msgid "Format status unavailable"
+msgstr "Formatlash holati mavjud emas"
+
+msgid "Format unverified"
+msgstr "Format tekshirilmadi"
+
+msgid "Formatting ext4"
+msgstr "ext4 formatlanmoqda"
+
+msgid "Free space and cache"
+msgstr "Obod joy va kesh"
+
+msgid "Friday"
+msgstr "Juma"
+
+msgid "Full"
+msgstr "Toʻliq quvvatlangan"
+
+msgid "Full + reserve"
+msgstr "toʻliq + zaxira"
+
+msgid "Full backup"
+msgstr "toʻliq zahira nusxasi"
+
+msgid "Full file backup"
+msgstr "Faylning toʻliq zahira nusxasini olish"
+
+msgid "Full or incremental"
+msgstr "toʻliq yoki qoʻshimcha"
+
+msgid "Full stall"
+msgstr "Xotira toʻliq toʻsilgan"
+
+msgid "GPT and rollback"
+msgstr "GPT va qaytish"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT oʻzgarishi · Maʼlumot yoʻqotish xavfi"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT oʻzgarishlari maʼlumotlarni oʻchirishi mumkin. Fayl tizimlari koʻchirilmaydi."
+
+msgid "GPT digest failed"
+msgstr "GPT qisqachasi muvaffaqiyatsiz yakunlandi"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT fayllarni tiklamaydi. Shaxsiy zahira nusxasi kerak."
+
+msgid "GPT header checksum differs"
+msgstr "GPT sarlavhasi nazorat yigʻindisi farq qiladi"
+
+msgid "GPT map and USB edits"
+msgstr "GPT xaritasi va USB oʻzgartirishlari"
+
+msgid "GPT name"
+msgstr "GPT nomi"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT manbasini oʻqish tugallanmagan"
+
+msgid "GPT tools"
+msgstr "GPT asboblari"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT tekshirildi. Oʻchirishdan oldin tizim tasvirini oʻrnating."
+
+msgid "Gateway"
+msgstr "Port"
+
+msgid "Generations"
+msgstr "Avlodlar"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub'ga kirish yoki tasdiqlash muvaffaqiyatsiz yakunlandi."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, mahalliy ZIP va USB"
 
 msgid "Go back"
 msgstr "Orqaga qaytiş"
 
+msgid "Go to path · home / usb"
+msgstr "Yoʻlga oʻtish · uy / USB"
+
+msgid "Good"
+msgstr "Yaxshi"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Tuzilma"
+
 msgid "Group"
 msgstr "Guruh"
+
+msgid "Grow…"
+msgstr "Oʻsishi…"
 
 msgid "Help"
 msgstr "Yordam"
@@ -131,77 +1430,755 @@ msgstr "Yordam"
 msgid "Hidden"
 msgstr "yarişirilgan"
 
+msgid "Hidden SSID"
+msgstr "Yashirilgan SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Yashirilgan Wi-Fi"
+
 msgid "Hide"
 msgstr "Yaşiriş"
+
+msgid "Hide hidden files"
+msgstr "Yopiq fayllarni yashirish"
+
+msgid "Hide keyboard"
+msgstr "Klaviaturani yashirish"
+
+msgid "History"
+msgstr "Tarix"
 
 msgid "Home"
 msgstr "Uy"
 
+msgid "Home files"
+msgstr "Uy fayllari"
+
+msgid "Home files differing between the selected archives"
+msgstr "Tanlangan arxivlar orasida uy fayllari farq qiladi"
+
 msgid "Home folder"
 msgstr "Uy jildi"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Uy jildlari · Bir fayl · 1 GiB gacha"
+
+msgid "Hot"
+msgstr "Yoqimli"
+
+msgid "I understand. Continue"
+msgstr "Maʼlum."
+
+msgid "I verified my backup and recovery path"
+msgstr "Zahira nusxasi va tiklash yoʻlini tekshirdim"
+
+msgid "I/O error"
+msgstr "I/O xatosi"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatorlar yashiringan."
+
+msgid "Idle"
+msgstr "Xom"
+
+msgid "Image"
+msgstr "Disk tasviri"
+
+msgid "Image exported to USB"
+msgstr "Rasm USB'ga eksport qilindi"
+
+msgid "Image overflow"
+msgstr "Rasm sigʻimidan oshdi"
+
+msgid "Image verified"
+msgstr "Rasm tekshirildi"
+
+msgid "Image · Read only"
+msgstr "Rasm · Faqat oʻqish uchun"
+
+msgid "Incremental"
+msgstr "Inkremental zahira nusxasi"
+
+msgid "Incremental backup"
+msgstr "Inkremental zahira nusxasi"
 
 msgid "Information"
 msgstr "Malumot"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Kirim"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Yoziladigan chroot'da tekshirish yoki tuzatish"
+
+msgid "Install age"
+msgstr "Oʻrnatish yoshi"
+
+msgid "Install stopped · "
+msgstr "Oʻrnatish toʻxtatildi · "
+
+msgid "Installation"
+msgstr "Oʻrnatish"
+
 msgid "Installation and partitioning"
 msgstr "Oʻrnatish va diskni boʻlish"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Oʻrnatish toʻxtatildi. Seans va diskni tekshiring."
+
+msgid "Installed"
+msgstr "Oʻrnatilgan"
+
+msgid "Installed · Four partitions verified"
+msgstr "Oʻrnatildi · Toʻrtta boʻlim tekshirildi"
+
+msgid "Insufficient free space."
+msgstr "Yetarli boʻsh joy yoʻq."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Yetarli joy yoʻq. Iqtidor va ixtiyoriy boʻlimlarni tekshiring."
+
+msgid "Interface language"
+msgstr "Interfeys tili"
+
+msgid "Interface scale"
+msgstr "Interfeys oʻlchamlari"
+
+msgid "Internal layout"
+msgstr "Ichki koʻrinish"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Oʻchirilgan yuklab olishlar avtomatik ravishda davom ettiriladi"
+
+msgid "Invalid compressed data"
+msgstr "Noloyiq siqilgan maʼlumotlar"
+
+msgid "Invalid extent"
+msgstr "Nodurust disk diapazoni"
+
+msgid "Invalid name"
+msgstr "Noloyiq nom"
+
+msgid "Invalid optional size."
+msgstr "Noloyiq ixtiyoriy oʻlcham."
+
+msgid "Invalid partition"
+msgstr "Noloyiq boʻlim"
+
+msgid "Invalid signature"
+msgstr "Noloyiq imzo"
+
+msgid "Invalid value. Check the size."
+msgstr "Nodurust qiymat. Oʻlchamni tekshiring."
+
+msgid "Irreversible · Active slot"
+msgstr "Qaytarilmaydigan · Faol slot"
+
+msgid "January"
+msgstr "Yanvar"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi'ga ulanish"
+
+msgid "July"
+msgstr "Iyul"
+
+msgid "June"
+msgstr "Iyun"
+
+msgid "KDE and GNOME"
+msgstr "KDE va GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Fayllarni saqlash yoki yangidan boshlash"
+
+msgid "Keep my personal files"
+msgstr "Shaxsiy fayllarimni saqlash"
+
+msgid "Keep power and USB connected."
+msgstr "quvvat va USB ulangan holda saqlang."
+
+msgid "Keep power and storage connected."
+msgstr "Quvvat va saqlovchini ulangan holda saqlang."
+
+msgid "Keep power on until completion."
+msgstr "Toki tugaguncha quvvatni ushlab turing."
+
+msgid "Keep power on until the job completes."
+msgstr "Ish tugaguncha quvvatni yoqib turing."
+
+msgid "Keep the system"
+msgstr "Sistemani saqlab qolish"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Operatsiya tugaguncha planshetni quvvatlantirib turing."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Maxfiy soʻzni saqlab qoling. U qayta tiklanmaydi."
 
 msgid "Kernel"
 msgstr "Kernel"
 
+msgid "Kernel and channel"
+msgstr "Yadro va kanal"
+
+msgid "Kernel oops"
+msgstr "Kernel · Xato (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel panikasi"
+
+msgid "Kernel recovery"
+msgstr "Yadroni tiklash"
+
+msgid "Kernel · "
+msgstr "Yadro · "
+
+msgid "Key exists. Use session only."
+msgstr "Kalit mavjud. Faqat seans uchun ishlating."
+
+msgid "Key installation failed."
+msgstr "Kalit oʻrnatish muvaffaqiyatsiz yakunlandi."
+
+msgid "Keyboard"
+msgstr "Klaviatura"
+
+msgid "Keyboard layout"
+msgstr "Klaviatura koʻrinishi"
+
+msgid "Keyboard layout and devices"
+msgstr "Klaviatura koʻrinishi va qurilmalar"
+
+msgid "Keys only"
+msgstr "Faqat klavishlar"
+
+msgid "Keys only · 15 min"
+msgstr "Faqat klavishlar · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Faqat oʻqish uchun"
+
 msgid "Language"
 msgstr "Til"
+
+msgid "Language and input"
+msgstr "Til va kiritish"
 
 msgid "Language name"
 msgstr "Oʻzbekcha"
 
+msgid "Last byte"
+msgstr "Soʻnggi bayt"
+
+msgid "Latest known local package"
+msgstr "Yaqinda maʼlum boʻlgan mahalliy paket"
+
+msgid "Layout"
+msgstr "Tarkibi"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Tarkib oʻzgarishlari butun maʼlumotlar maydoniga taʼsir qiladi."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android uchun kamida 64 GiB qoldiring."
+
+msgid "Leaving cancels the download."
+msgstr "Chiqish yuklab olishni bekor qiladi."
+
+msgid "Light"
+msgstr "Yorugʻlik"
+
+msgid "Lines examined · "
+msgstr "Tekshirilgan satrlar · "
+
+msgid "Linux space"
+msgstr "Linux boʻshliq"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly rezyumesi"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly qoʻshimchalarsiz zaxiradan foydalanadi userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Boshqa"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · tanlovchi yoʻq"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Ijobiy boʻlimlar"
+
+msgid "List"
+msgstr "Roʻyxat"
+
+msgid "List truncated"
+msgstr "Roʻyxat qisqartirildi"
+
+msgid "Local "
+msgstr "Mahalliy "
+
+msgid "Local ZIP"
+msgstr "Lokal ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Mahalliy tarmoq · OpenSSH"
+
 msgid "Lock"
 msgstr "Qulflash"
+
+msgid "Lock and monitor"
+msgstr "Qoʻllab-quvvatlash va kuzatish"
+
+msgid "Lock and session"
+msgstr "Seansni qulflash"
+
+msgid "Lock private screens"
+msgstr "Hususiy ekranlarni qulflash"
+
+msgid "Lock rotation"
+msgstr "Qurilishni qulflash"
+
+msgid "Lock when idle at home"
+msgstr "Uyda boʻsh vaqtda qulflash"
+
+msgid "Locking cancels the paused queue."
+msgstr "Qoplash toʻxtatilgan navbatni bekor qiladi."
+
+msgid "Locking ends authorization."
+msgstr "Qoplash ruxsat berishni tugatadi."
+
+msgid "Logs"
+msgstr "Jurnallar"
+
+msgid "Looking for archives…"
+msgstr "Arxivlar qidirilmoqda…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Shaxsiy fayllar"
+
+msgid "MTP + serial shell"
+msgstr "MTP + seriyali shell"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Oʻqish va yozish"
+
+msgid "MTP · Read only"
+msgstr "MTP · Faqat oʻqish uchun"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Faylning mahalliy nusxasini yaratadi root Xuddi shu diskdagi sub-kitob. Nishonlangan sub-kitoblar chiqarib tashlandi."
+
+msgid "Manage keys"
+msgstr "Aloqalarni boshqarish"
+
+msgid "Manual"
+msgstr "Qoʻllab-quvvatlash"
+
+msgid "Manual capacity"
+msgstr "Qoʻlda quvvatlash"
+
+msgid "March"
+msgstr "Mart"
+
+msgid "May"
+msgstr "May"
+
+msgid "Measured power"
+msgstr "Oʻlchangan quvvat"
 
 msgid "Memory"
 msgstr "Xotira"
 
+msgid "Memory in use"
+msgstr "Xotira ishlatilmoqda"
+
+msgid "Memory pressure · 10 s"
+msgstr "Xotira bosimi · 10 s"
+
+msgid "Memory settings"
+msgstr "Xotira parametrlari"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Shifrlanmagan Android maʼlumotlarini koʻchirish tekshirilmagan."
+
+msgid "Minimums"
+msgstr "Minimumlar"
+
+msgid "Missing SSH public key."
+msgstr "SSH ochiq kaliti yoʻq."
+
+msgid "Missing UFS partition"
+msgstr "Yoʻq UFS boʻlimi"
+
+msgid "Missing signature"
+msgstr "Imzo yoʻq"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Monday"
+msgstr "Dushanba"
+
+msgid "More actions  ›"
+msgstr "Koʻproq harakatlar ›"
+
 msgid "Mount"
 msgstr "Ulaş"
+
+msgid "Mount failure"
+msgstr "Ulash muvaffaqiyatsiz tugadi"
+
+msgid "Mount read-only"
+msgstr "Faqat oʻqish uchun oʻrnatish"
+
+msgid "Mouse"
+msgstr "Sichqoncha"
 
 msgid "Move"
 msgstr "Koʻchirish"
 
+msgid "Move to"
+msgstr "Bu yerga koʻchirish"
+
 msgid "Moving"
 msgstr "Köçirilmoqda"
+
+msgid "My files over USB"
+msgstr "Mening fayllarim USB orqali"
 
 msgid "Name"
 msgstr "Nomi"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nom allaqachon mavjud. Yangi nom tanlang."
+
+msgid "Name ↑"
+msgstr "Ism ↑"
+
+msgid "Name…"
+msgstr "Fayl nomi…"
+
 msgid "Network"
 msgstr "Tarmoq"
+
+msgid "Network active"
+msgstr "Tarmoq faol"
+
+msgid "Network backup"
+msgstr "Tarmoq saqlov nusxasi"
+
+msgid "Network operation failed"
+msgstr "Tarmoq operatsiyasi muvaffaqiyatsiz yakunlandi"
+
+msgid "Network profiles"
+msgstr "Tarmoq profillari"
+
+msgid "Network removed"
+msgstr "Tarmoq olib tashlandi"
+
+msgid "Network session ended."
+msgstr "Tarmoq seansi tugadi."
+
+msgid "Network task"
+msgstr "Tarmoq vazifasi"
+
+msgid "Network · RX + TX"
+msgstr "Tarmoq · RX + TX"
 
 msgid "New"
 msgstr "Yangi"
 
+msgid "New file path"
+msgstr "Yangi fayl yoʻli"
+
 msgid "New folder"
 msgstr "Yangi jild"
+
+msgid "New unencrypted .img file"
+msgstr "Yangi shifrlanmagan .img fayli"
+
+msgid "Next"
+msgstr "Keyingi"
+
+msgid "Next RAM terminal"
+msgstr "Keyingi RAM terminali"
+
+msgid "Next boot target"
+msgstr "Keyingi yuklash maqsadi"
+
+msgid "Next boot · "
+msgstr "Keyingi yuklash · "
+
+msgid "No Android data or shared boot state."
+msgstr "Android maʼlumotlari yoki oʻrtoqlashilgan ishga tushirish holati yoʻq."
+
+msgid "No IPv4"
+msgstr "IPv4 yoʻq"
+
+msgid "No USB data link"
+msgstr "USB maʼlumotlar aloqasi yoʻq"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Ushbu tanlov uchun USB tarixi topilmadi. Avval toʻliq zahira nusxasini oling."
+
+msgid "No adjacent space"
+msgstr "Qoʻshma boʻshliq yoʻq"
+
+msgid "No battery"
+msgstr "Batareya yoʻq"
+
+msgid "No differences in these home files."
+msgstr "Ushbu uy fayllarida farq yoʻq."
+
+msgid "No disks"
+msgstr "Disk yoʻq"
+
+msgid "No eligible Fedora administrator."
+msgstr "Qodir Fedora administratori yoʻq."
+
+msgid "No eligible administrator"
+msgstr "Huquqli administrator yoʻq"
+
+msgid "No eligible archives."
+msgstr "Qonunga muvofiq arxivlar yoʻq."
+
+msgid "No image"
+msgstr "Rasm yoʻq"
+
+msgid "No items yet."
+msgstr "Hech narsa yoʻq."
+
+msgid "No matches"
+msgstr "Muvofiqlik yoʻq"
+
+msgid "No matching archives."
+msgstr "Muvofiq arxivlar yoʻq."
+
+msgid "No networks found. Scan again."
+msgstr "Tarmoq topilmadi. Yana tekshiring."
+
+msgid "No partitions in this view."
+msgstr "Ushbu koʻrinishda boʻlimlar yoʻq."
+
+msgid "No password required"
+msgstr "Maxfiy soʻz talab etilmaydi"
+
+msgid "No records"
+msgstr "Yozuvlar yoʻq"
+
+msgid "No records available."
+msgstr "Yozuvlar mavjud emas."
+
+msgid "No records to export."
+msgstr "Eksport qilish uchun yozuvlar yoʻq."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Kompyuterdan javob yoʻq. USB maʼlumotlar kabelini tekshiring va yana urining."
+
+msgid "No saved computers"
+msgstr "Kompyuterlar saqlanmagan"
+
+msgid "No sideload files."
+msgstr "Fayllarni yondan yuklash yoʻq."
+
+msgid "No signature"
+msgstr "Imzo yoʻq"
+
+msgid "No split without extra partitions."
+msgstr "Qoʻshimcha boʻlimlarsiz boʻlinmaydi."
+
+msgid "No trusted keyring"
+msgstr "ishonchli kalitlar toʻplami yoʻq"
+
+msgid "No verified GPT."
+msgstr "GPT tasdiqlanmagan."
+
+msgid "No verified installation path."
+msgstr "Oʻrnatish yoʻli tekshirilmadi."
+
+msgid "No verified reset image available."
+msgstr "Tekshirilgan qayta tiklash tasviri yoʻq."
+
+msgid "No visible error entries"
+msgstr "Koʻrinadigan xato kiritmalari yoʻq"
 
 msgid "Normal"
 msgstr "Oddiy"
 
+msgid "Not charging"
+msgstr "Zaryadlanmoqda emas"
+
+msgid "Not mounted"
+msgstr "Montirlanmagan"
+
+msgid "November"
+msgstr "Noyabr"
+
+msgid "OK"
+msgstr "Yoʻq"
+
+msgid "October"
+msgstr "Oktabr"
+
 msgid "Off"
 msgstr "Oʻchirilgan"
+
+msgid "Offline"
+msgstr "Oflayn"
+
+msgid "Offline check"
+msgstr "Oflayn tekshirish"
+
+msgid "On"
+msgstr "Faollashtirilgan"
+
+msgid "On-screen keyboard"
+msgstr "Ekrandagi klaviatura"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Faqat anonim rezyumelar USB'ga yoziladi."
+
+msgid "Only empty folders can be deleted."
+msgstr "Faqat boʻsh jildlar oʻchirilishi mumkin."
+
+msgid "Only local package information is shown."
+msgstr "Faqat mahalliy paket maʼlumotlari koʻrsatiladi."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Faqat kod va qisqa izoh kiritilgan."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Faqat oʻz kompyuteringizga ishoning. Bu seans Wi-Fi, SSH, fayllar, nusxa koʻchirish va ukerec orqali yangilanishlarni boshqara oladi. Shell ish joyi vaqtinchalik."
 
 msgid "Open"
 msgstr "Oçiş"
 
+msgid "Open MTP read-only"
+msgstr "Faqat oʻqish uchun MTP'ni ochish"
+
+msgid "Open USB from Home first."
+msgstr "Avval USB'ni uydan oching."
+
+msgid "Open folder"
+msgstr "Jildni ochish"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP imzosi tekshirildi"
+
+msgid "Operation failed"
+msgstr "Amaliyot muvaffaqiyatsiz yakunlandi"
+
+msgid "Operation failed."
+msgstr "Amaliyot muvaffaqiyatsiz yakunlandi."
+
+msgid "Operation failed. Try again."
+msgstr "Amaliyot muvaffaqiyatsiz yakunlandi. Qayta urining."
+
+msgid "Operation stopped. "
+msgstr "Amaliyot toʻxtatildi. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Amaliyot mavjud emas. Byuting talablarini tekshiring."
+
+msgid "Optional partitions"
+msgstr "Ilovaiy boʻlimlar"
+
+msgid "Original extent"
+msgstr "Avvalgi doira"
+
+msgid "Original partition table."
+msgstr "Avvalgi boʻlimlar jadvali."
+
+msgid "Original userdata capacity"
+msgstr "Original userdata hajmi"
+
 msgid "Other"
 msgstr "Boşqa"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Boshqa swap yoki qoʻllanilmaydigan yadroviy tizim"
+
+msgid "Out of memory"
+msgstr "Yoddan chiqdi"
+
+msgid "Over voltage"
+msgstr "Voltajdan ortiq"
+
+msgid "Overheat"
+msgstr "Yuqori harorat"
+
+msgid "Overview"
+msgstr "Koʻrsatma"
+
+msgid "Overwrite data"
+msgstr "Maʼlumotni qayta yozish"
 
 msgid "Owner"
 msgstr "Egasi"
 
+msgid "Owner ID is preserved."
+msgstr "Ega ID saqlanib qolindi."
+
 msgid "Ownership"
 msgstr "Egalik"
 
+msgid "PNG saved to your home folder."
+msgstr "Mehnat jildingizga saqlangan PNG."
+
+msgid "Package history"
+msgstr "Paket tarixi"
+
+msgid "Package installation"
+msgstr "Paketni oʻrnatish"
+
+msgid "Partition backup verified"
+msgstr "Partitsiyaning zahira nusxasi tekshirildi"
+
+msgid "Partition details"
+msgstr "Partitsiya tafsilotlari"
+
+msgid "Partition disk"
+msgstr "Diskni boʻlinish"
+
+msgid "Partition manager"
+msgstr "Partiya boshqaruvchisi"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partitsiya rejasi · 1 MiB toʻgʻrilash"
+
+msgid "Partition sizes"
+msgstr "Partiya hajmi"
+
+msgid "Partitioning"
+msgstr "Qismlarga ajratish"
+
+msgid "Partitions"
+msgstr "Qismlar"
+
+msgid "Passed"
+msgstr "Oʻtkazilgan"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Maxfiy soʻz · 8–128 bayt"
+
 msgid "Password"
 msgstr "Parol"
+
+msgid "Password and key · 5 min"
+msgstr "Maxfiy soʻz va kalit · 5 min"
+
+msgid "Password required"
+msgstr "Maxfiy soʻz talab etiladi"
+
+msgid "Password · 5 min"
+msgstr "Parol · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Maxfiy soʻz, boʻsh vaqt qulfi va oʻrtoqlashish"
 
 msgid "Paste"
 msgstr "Qöyiş"
@@ -209,20 +2186,239 @@ msgstr "Qöyiş"
 msgid "Pause"
 msgstr "vaqtinça töxtatiş"
 
+msgid "Paused"
+msgstr "Toʻxtatildi"
+
+msgid "Pending"
+msgstr "Oʻtkazib yuborilgan"
+
+msgid "Per action"
+msgstr "Har bir harakat uchun"
+
+msgid "Performance"
+msgstr "Ishlab chiqarish"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Ushbu elementni doimiy ravishda oʻchirib tashlaysizmi? Bu ishdan qaytib boʻlmaydi."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Hujjat 20 soniyadan keyin uzaytiriladi. Siz yana urinishingiz mumkin."
+
 msgid "Permissions"
 msgstr "Ruxsatlar"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Shaxsiy maʼlumotlar va qoʻshimcha dasturlar ulashiladi."
+
+msgid "Physical keyboard"
+msgstr "Fizik klaviatura"
+
+msgid "Physical partitions"
+msgstr "Fizik boʻlimlar"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Oʻrinlash 24 Dec Barqaror yoki qoʻllab-quvvatlangan Xiaomi Firmware ZIP dan USB Drayv root yoki ishga tushirish adb sideload file.zip PKda. Bu bosqich faylni faqatgina yuklaydi RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIPning yoniga nashrchining mos keluvchi .zip.asc imzosini qoʻying."
+
+msgid "Plan new layout"
+msgstr "Yangi koʻrinishni rejalashtirish"
+
+msgid "Planned · information only"
+msgstr "Boʻlim: · Faqat axborot"
+
+msgid "Please wait…"
+msgstr "Iltimos, kuting…"
+
+msgid "Poor"
+msgstr "Yomon"
+
+msgid "Power button · Turn off display"
+msgstr "quvvat tugmasi · displeyni oʻchirish"
+
+msgid "Power or layout changed"
+msgstr "Quvvat yoki koʻrinish oʻzgardi"
+
+msgid "Power source"
+msgstr "quvvat manbai"
+
+msgid "Powered"
+msgstr "quvvatlantirilgan"
+
+msgid "Preflight changed"
+msgstr "Avvalgi tekshiruvlar oʻzgartirildi"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Faqat fayllarni tayyorlaydi. Partitsiya yozilmaydi."
+
+msgid "Preparing encrypted backup"
+msgstr "Shifrlanmagan zahira nusxasi tayyorlanmoqda"
+
+msgid "Preparing installation"
+msgstr "Oʻrnatish tayyorlanmoqda"
+
+msgid "Preparing system files…"
+msgstr "Sistema fayllari tayyorlanmoqda…"
 
 msgid "Preview"
 msgstr "Oldindan köriş"
 
+msgid "Preview unavailable."
+msgstr "Oldin koʻrish mavjud emas."
+
+msgid "Previous"
+msgstr "Oldingi"
+
+msgid "Previous boot"
+msgstr "Oldingi yuklash"
+
+msgid "Privacy"
+msgstr "Shaxsiylik"
+
+msgid "Processes"
+msgstr "Protsesslar"
+
+msgid "Processing"
+msgstr "Ishlab chiqilmoqda"
+
+msgid "Processor"
+msgstr "Protsessor"
+
+msgid "Profile permissions"
+msgstr "Profil ruxsatlari"
+
 msgid "Properties"
 msgstr "Xususiyatlar"
+
+msgid "Proposed layout"
+msgstr "Taqdim etilgan koʻrinish"
+
+msgid "Protected"
+msgstr "Mudofaalangan"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Mudofaalangan boʻlim · Tahrirlash mumkin emas"
+
+msgid "Protective MBR signature differs"
+msgstr "Mudofaaviy MBR imzosi farq qiladi"
+
+msgid "Queue"
+msgstr "Qator"
+
+msgid "RAM copy required"
+msgstr "RAM'dagi nusxa talab etiladi"
+
+msgid "RAM only"
+msgstr "Faqat RAM"
+
+msgid "RPM database"
+msgstr "RPM maʼlumotlar bazasi"
+
+msgid "RPM integrity"
+msgstr "RPM integralligi"
+
+msgid "Raw disk access"
+msgstr "Diskga toʻgʻridan-toʻgʻri kirish"
+
+msgid "Raw partition"
+msgstr "Roʻyxatdan oʻtmagan boʻlim"
+
+msgid "Read"
+msgstr "Qizil"
+
+msgid "Read USB drive"
+msgstr "USB diskini oʻqish"
+
+msgid "Read only"
+msgstr "Faqat oʻqish uchun"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Faqat oʻqish · Fayllar oʻzgartirilmaydi."
+
+msgid "Read only · GPT"
+msgstr "Faqat oʻqish · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Barcha boʻlimlarni oʻqish va USB'ga shifrlangan tasvirni saqlash. Ikkala yuklash sloti oʻzgarmasdan qoladi."
+
+msgid "Read-only MTP"
+msgstr "Faqat oʻqish uchun MTP"
+
+msgid "Read-only inspection"
+msgstr "Faqat oʻqish uchun tekshirish"
+
+msgid "Read-only location or access denied."
+msgstr "Faqat oʻqish joyi yoki kirish rad etildi."
+
+msgid "Read-only snapshot"
+msgstr "Faqat oʻqish uchun surat"
+
+msgid "Read-only snapshot created"
+msgstr "Faqat oʻqish uchun surat yaratildi"
+
+msgid "Readback mismatch"
+msgstr "Yozishdan keyin tekshirish muvaffaqiyatsiz yakunlandi"
+
+msgid "Reading USB…"
+msgstr "USB oʻqish…"
+
+msgid "Reboot system"
+msgstr "Sistemani qayta ishga tushirish"
+
+msgid "Receive ZIP"
+msgstr "ZIP qabul qilish"
+
+msgid "Reclaimable"
+msgstr "Qayta tiklanuvchi xotira"
+
+msgid "Recovery"
+msgstr "Qayta olish"
+
+msgid "Recovery key saved."
+msgstr "Takrorlash qulfi saqlandi."
+
+msgid "Recovery login only"
+msgstr "Faqat kirishni tiklash"
+
+msgid "Recovery slots"
+msgstr "Qayta tiklash sloti"
+
+msgid "Recovery wizard"
+msgstr "Qayta tiklash sehrgari"
+
+msgid "Redact logs"
+msgstr "Jurnalni tahrirlash"
 
 msgid "Refresh"
 msgstr "Yangilaş"
 
+msgid "Refresh current sizes."
+msgstr "Joriy hajmlarni yangilash."
+
+msgid "Regular archive required"
+msgstr "Oddiy arxiv kerak"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora'ni qayta oʻrnatish va hisoblar va /home'ni saqlab qolish?"
+
+msgid "Reject"
+msgstr "Rad etish"
+
+msgid "Rejected · "
+msgstr "Rad etildi · "
+
+msgid "Release"
+msgstr "Chop etish"
+
+msgid "Release to unlock"
+msgstr "Qulfni ochish uchun qoʻyib yuborish"
+
 msgid "Remove"
 msgstr "Olib taşlaş"
+
+msgid "Removes extra Linux partitions."
+msgstr "Koʻproq Linux boʻlimlarini olib tashlaydi."
 
 msgid "Rename"
 msgstr "Qayta nomlaş"
@@ -230,35 +2426,437 @@ msgstr "Qayta nomlaş"
 msgid "Repair"
 msgstr "Tuzatish"
 
+msgid "Repair core packages"
+msgstr "Asosiy paketlarni tuzatish"
+
+msgid "Repair system"
+msgstr "Taʼmirlash tizimi"
+
+msgid "Repair with DNF"
+msgstr "DNF bilan tuzatish"
+
+msgid "Repair…"
+msgstr "Dastlabki holatga qaytarish…"
+
+msgid "Report"
+msgstr "Xabarnoma"
+
+msgid "Requires a known host and key."
+msgstr "Maʼlum xost va kalit talab etiladi."
+
+msgid "Requires signed installation media."
+msgstr "Imzolangan oʻrnatish mediasi kerak."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Ushbu qurilmadan asl GPT zahira nusxasini talab qiladi."
+
+msgid "Rescue image size"
+msgstr "Rasm hajmini saqlash"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Fedora uchun kamida 40 GiBni ajratib qoʻying."
+
 msgid "Reset"
 msgstr "Tiklaş"
+
+msgid "Reset Fedora"
+msgstr "Fedora'ni qayta ishga tushirish"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP va DNS'ni avtomatik holatga qaytarish?"
+
+msgid "Reset Linux"
+msgstr "Linux'ni qayta ishga tushirish"
+
+msgid "Reset complete"
+msgstr "Qayta tiklash yakunlandi"
 
 msgid "Restart"
 msgstr "Qayta ishga tushirish"
 
+msgid "Restart confirmation"
+msgstr "Tasdiqlashni qayta ishga tushirish"
+
+msgid "Restart now?"
+msgstr "Endi qayta ishga tushirish?"
+
+msgid "Restore"
+msgstr "Zaxira nusxasini tiklash"
+
+msgid "Restore a file from this archive"
+msgstr "Ushbu arxivdan faylni tiklash"
+
+msgid "Restore local kernel"
+msgstr "Lokal yadroni tiklash"
+
+msgid "Restore one file"
+msgstr "Bir faylni tiklash"
+
+msgid "Restore stock"
+msgstr "Stokni tiklash"
+
+msgid "Restore stock layout"
+msgstr "Stok koʻrinishini tiklash"
+
+msgid "Restore the original swappiness."
+msgstr "Avvalgi yaxshilikni qaytaring."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Qayta tiklash vmlinuz mos keluvchidan RPM-tekshirilgan linux.img. Aslini saqlab qolish. Yuklash slotlari oʻzgarmasdan qoladi."
+
+msgid "Restore your primary group"
+msgstr "Sizning asosiy guruhingizni tiklash"
+
+msgid "Restores the Android data partition."
+msgstr "Android maʼlumotlari boʻlimlarini tiklaydi."
+
 msgid "Resume"
 msgstr "Davom ettiriş"
+
+msgid "Resume chain"
+msgstr "Tarmoqni davom ettirish"
 
 msgid "Retry"
 msgstr "Qayta uriniş"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Uyga qaytish, ext4 yoki exFAT diskini ulash va Zahiradan ochish."
+
+msgid "Review"
+msgstr "Taqrirlash"
+
+msgid "Review and extract to a folder"
+msgstr "Oʻtkazib yuborish va jildga ajratish"
+
+msgid "Review errors and export a report"
+msgstr "Xatolarni koʻrib chiqish va hisobotni eksport qilish"
+
+msgid "Review required"
+msgstr "Taftish talab etiladi"
+
+msgid "Review…"
+msgstr "Taqrirlash…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Maʼlumot yoʻqolishi xavfi bor. Maqsadni tekshiring."
+
+msgid "Role and state"
+msgstr "Rol va holat"
+
+msgid "Role, speed and power"
+msgstr "Rol, tezlik va quvvat"
+
+msgid "Root digest mismatch"
+msgstr "Resha fayl tizimining nazorat summasi mos kelmaydi"
+
+msgid "Root only"
+msgstr "Faqat root"
+
+msgid "Root unverified"
+msgstr "Root tekshirilmadi"
+
+msgid "Rotation"
+msgstr "Agʻdarish"
+
+msgid "Running kernel"
+msgstr "Ishlayotgan yadro"
+
+msgid "Rust shell"
+msgstr "Rust buyruq qobigʻi"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell yoki Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux belgilari"
+
+msgid "SHA finish"
+msgstr "SHA tugatilmadi"
+
+msgid "SHA init"
+msgstr "SHA ishga tushirilmadi"
+
+msgid "SHA update"
+msgstr "SHA yangilanmadi"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 tekshirilgan. Oʻrnatish yoʻq."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 mos keladi · Imzolanmagan"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 mos kelmaydi"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 tekshirilgan"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 tasdiqlandi · Imzoni tekshiring"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 tekshirildi. Partitsiya yozilmaydi."
+
+msgid "SSH destination"
+msgstr "SSH manzili"
+
+msgid "SSH key only"
+msgstr "Faqat SSH kaliti"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi orqali SSH"
+
+msgid "SSH with password"
+msgstr "Maxfiy soʻz bilan SSH"
+
+msgid "Safety checks"
+msgstr "Xavfsizlik tekshiruvlari"
+
+msgid "Safety timer expire"
+msgstr "Xavfsizlik taymeri tugadi"
+
+msgid "Sample text"
+msgstr "Namuna matni"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Faqat namuna matni. Maxfiy soʻz kiritmang."
+
+msgid "Saturday"
+msgstr "Shanba"
+
 msgid "Save"
 msgstr "Saqlash"
+
+msgid "Save GPT"
+msgstr "GPT saqlash"
+
+msgid "Save GPT to RAM"
+msgstr "GPT'ni RAM'ga saqlash"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT'ni USB'ga saqlash va tekshirish"
+
+msgid "Save network   ·   Off"
+msgstr "Tarmoqni saqlash · Oʻchirib qoʻyish"
+
+msgid "Save network   ·   On"
+msgstr "Tarmoqni saqlash   ·   Oʻn"
+
+msgid "Save permissions"
+msgstr "Huquqlarni saqlash"
+
+msgid "Save · Off"
+msgstr "Zaxiralash · Oʻchirib qoʻyish"
+
+msgid "Save · On"
+msgstr "Zaxiralash · Oʻn"
+
+msgid "Saved networks"
+msgstr "Saqlangan tarmoqlar"
+
+msgid "Saved password"
+msgstr "Saqlangan maxfiy soʻz"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Saqlangan · Qoʻllash uchun qayta ulanish"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB'ga GPT zahira nusxasini saqlaydi."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Masshtablash, yorqinlik, mavzu va aylanish"
+
+msgid "Scan"
+msgstr "Skan qilish"
+
+msgid "Scanning"
+msgstr "Skan qilinmoqda"
+
+msgid "Scanning…"
+msgstr "Skan qilinmoqda…"
+
+msgid "Screen off"
+msgstr "Ekran oʻchirilgan"
+
+msgid "Screenshot"
+msgstr "Ekran surati"
 
 msgid "Search"
 msgstr "Qidiriş"
 
+msgid "Search folder"
+msgstr "Jildni qidirish"
+
+msgid "Second only"
+msgstr "Faqat ikkinchisi"
+
+msgid "Security and privacy"
+msgstr "Xavfsizlik va maxfiylik"
+
 msgid "Select"
 msgstr "Tanlang"
+
+msgid "Select USB data partition"
+msgstr "USB maʼlumotlar boʻlimini tanlang"
+
+msgid "Select a layout or stock restore first."
+msgstr "Avval koʻrinishni tanlang yoki eskisini tiklang."
 
 msgid "Select all"
 msgstr "Hammasini tanlash"
 
+msgid "Select files"
+msgstr "Fayllarni tanlash"
+
+msgid "Select files and verify the copy"
+msgstr "Fayllarni tanlash va nusxani tekshirish"
+
+msgid "Select second archive"
+msgstr "Ikkinchi arxivni tanlash"
+
+msgid "Select the other slot to verify it."
+msgstr "Uni tekshirish uchun boshqa slotni tanlang."
+
+msgid "Select to preview"
+msgstr "Avval koʻrish uchun tanlash"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Tanlangan fayllar USB'ga koʻchiriladi va tekshiriladi."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Imzolangan tasvirni joʻnating yoki USB diskini oʻrnating."
+
+msgid "Send the signature in ADB mode."
+msgstr "Imzoni ADB rejimida joʻnatish."
+
+msgid "September"
+msgstr "Sentabr"
+
+msgid "Serial shell"
+msgstr "Seriyali Shell"
+
+msgid "Serial shell active"
+msgstr "Seriyali shell faol"
+
+msgid "Server active"
+msgstr "Server faol"
+
+msgid "Services"
+msgstr "Xizmatlar"
+
+msgid "Session"
+msgstr "Seans"
+
+msgid "Session closed. Sign in again."
+msgstr "Seans yopildi. Qayta kirish."
+
+msgid "Session key installed."
+msgstr "Seans kaliti oʻrnatildi."
+
+msgid "Session only"
+msgstr "Faqat seans"
+
+msgid "Set SSH password"
+msgstr "SSH maxfiy soʻzini oʻrnatish"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Qayta tiklash uchun maxfiy soʻzni belgilang. Tarmoq toʻxtaganda fayllar va qulflar yoʻqoladi."
+
+msgid "Set an SSH password"
+msgstr "SSH maxfiy soʻzini oʻrnatish"
+
+msgid "Set password and start SSH"
+msgstr "Maxfiy soʻzni oʻrnatish va SSH'ni boshlash"
+
+msgid "Set size"
+msgstr "Oʻlchamini belgilash"
+
+msgid "Set start"
+msgstr "Boshlangʻichni oʻrnatish"
+
 msgid "Settings"
 msgstr "Moslamalar"
 
+msgid "Settings · Could not save"
+msgstr "Parametrlar · Zaxira qilinmadi"
+
+msgid "Setup"
+msgstr "Oʻrnatish"
+
+msgid "Setup preparation"
+msgstr "Oʻrnatish tayyorgarligi"
+
+msgid "Share Linux volume"
+msgstr "Linux tomini ulash"
+
+msgid "Sharing /home over MTP"
+msgstr "MTP orqali /home'ni oʻrtoqlash"
+
+msgid "Shell"
+msgstr "Qoplama"
+
+msgid "Shell and files"
+msgstr "Shell va fayllar"
+
+msgid "Short image"
+msgstr "Rasm juda qisqa"
+
+msgid "Show"
+msgstr "Koʻrsatish"
+
+msgid "Show partitions"
+msgstr "Partiyalarni koʻrsatish"
+
+msgid "Shrinking disabled"
+msgstr "Qisqartirish oʻchirilgan"
+
+msgid "Sign in as an administrator"
+msgstr "Administrator sifatida kirish"
+
+msgid "Sign in to the terminal"
+msgstr "Terminalga kirish"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Oʻzingiz bilan kiring Fedora Maxfiy soʻzni kiriting Ed25519 bilan ochiq qulf ssh-key seriyali."
+
+msgid "Signature check"
+msgstr "Imzo tekshiruvi"
+
+msgid "Signature present"
+msgstr "Imzo mavjud"
+
+msgid "Signed receipts"
+msgstr "Imzolangan qabul qilishlar"
+
+msgid "Since install "
+msgstr "Oʻrnatishdan buyon "
+
 msgid "Size"
 msgstr "Ölçami"
+
+msgid "Size "
+msgstr "Oʻlchami "
+
+msgid "Size ↓"
+msgstr "Oʻlcham ↓"
+
+msgid "Slot"
+msgstr "Yuklash sloti"
+
+msgid "Slot "
+msgstr "Yuklash sloti "
+
+msgid "Slot change currently locked."
+msgstr "Slot oʻzgarishi hozirda qulflangan."
+
+msgid "Slot unavailable"
+msgstr "Slot mavjud emas"
+
+msgid "Snapshot"
+msgstr "Fotosurat"
+
+msgid "Snapshots"
+msgstr "Fotosuratlar"
 
 msgid "Sorting"
 msgstr "Saralaş"
@@ -266,26 +2864,431 @@ msgstr "Saralaş"
 msgid "Source"
 msgstr "Manba"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Manba yoki oʻrnatilgan USB diski yoʻq."
+
+msgid "Space"
+msgstr "Fosilot"
+
+msgid "Space allocation"
+msgstr "Fazo ajratish"
+
+msgid "Space released   ·   "
+msgstr "Boshqa joy boʻsh   ·   "
+
+msgid "Space · "
+msgstr "Fosilot · "
+
+msgid "Speed / maximum"
+msgstr "Tezlik/maksimum"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabil versiya · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Taqsimlangan"
+
+msgid "Standalone Recovery"
+msgstr "Oʻz-oʻzidan tiklash"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Avtonom tiklash · PID 1"
+
+msgid "Start"
+msgstr "_Boshlash"
+
+msgid "Start "
+msgstr "_Boshlash "
+
+msgid "Start ZRAM"
+msgstr "ZRAMni boshlash"
+
+msgid "Start backup"
+msgstr "Zaxira nusxasini olishni boshlash"
+
+msgid "Start repair"
+msgstr "Taʼmirlashni boshlash"
+
+msgid "Starting"
+msgstr "Boshlanmoqda"
+
+msgid "Starting ADB…"
+msgstr "ADB ishga tushirilmoqda…"
+
+msgid "Starting network services…"
+msgstr "Tarmoq xizmatlari ishga tushirilmoqda…"
+
 msgid "Status"
 msgstr "Holat"
+
+msgid "Stock images required"
+msgstr "Stok suratlar talab etiladi"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stok userdata %s'ni ochish imkoni yoʻq. Taqsimlashni toʻgʻrilash."
 
 msgid "Stop"
 msgstr "Töxtatiş"
 
+msgid "Stop SSH"
+msgstr "SSH toʻxtatish"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM boʻshligini toʻxtatish"
+
+msgid "Stop network"
+msgstr "Tarmoqni toʻxtatish"
+
+msgid "Stop networking and serial first."
+msgstr "Avval tarmoqni va seriyani toʻxtating."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB ishga tushirishdan oldin tarmoqni toʻxtatish."
+
+msgid "Stop networking first."
+msgstr "Avval tarmoqni toʻxtating."
+
+msgid "Stop serial first."
+msgstr "Avval seriyani toʻxtating."
+
+msgid "Stop sharing"
+msgstr "Umumiylashtirishni toʻxtatish"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Transferdan keyin oʻrtoqlashishni toʻxtatish. Fedora / Xiaomi ZIP'da tekshiring. Transformatsiya faqat RAM'ga yoziladi."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Avval Wi-Fi sahifasida tarmoq seansini toʻxtating."
+
+msgid "Stopping"
+msgstr "toʻxtatilmoqda"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Xato tufayli toʻxtatildi. Tugatilgan nusxalar saqlanib qoladi."
+
+msgid "Storage"
+msgstr "Hujjatxona"
+
+msgid "Storage check"
+msgstr "Saqlash tekshiruvi"
+
+msgid "Storage or system change"
+msgstr "Hujjatxona yoki tizim oʻzgarishi"
+
+msgid "Storage usage"
+msgstr "Hujjat saqlash"
+
+msgid "Storage —"
+msgstr "Hujjatxona —"
+
+msgid "Stylus"
+msgstr "Stilus"
+
+msgid "Summary"
+msgstr "Iqtibos"
+
+msgid "Summary exported"
+msgstr "Iqtibos eksport qilindi"
+
+msgid "Sunday"
+msgstr "Yakshanba"
+
+msgid "Super digest mismatch"
+msgstr "Super uchun xato nazorat summasi"
+
+msgid "Supported"
+msgstr "Qoplangan"
+
+msgid "Suspended"
+msgstr "Toʻxtatib qoʻyilgan"
+
+msgid "Swap"
+msgstr "Svop xotirasi"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap ishlatilmoqda · qayta ishga tushirishda tozalanadi"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Kamida 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap tendentsiyasi"
+
+msgid "Swipe up to unlock"
+msgstr "Qulfni ochish uchun yuqoriga silkiting"
+
+msgid "Sync failed"
+msgstr "Hamkorlik muvaffaqiyatsiz yakunlandi"
+
 msgid "System and disk"
 msgstr "Tizim va disk"
+
+msgid "System archives"
+msgstr "Sistema arxivlari"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistema fayllari oʻzgartirilishi yoki oʻchirilishi mumkin."
 
 msgid "System health"
 msgstr "Tizim holati"
 
+msgid "System repair"
+msgstr "Sistema tuzatish"
+
+msgid "System slot"
+msgstr "Sistema sloti"
+
+msgid "System slots"
+msgstr "Sistema yuklash slotlari"
+
+msgid "System summary"
+msgstr "Sistema qisqacha"
+
+msgid "System terminal"
+msgstr "Sistema terminali"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP uchun bosing va davom ettiring"
+
+msgid "Tap to change a filter"
+msgstr "Filtrni oʻzgartirish uchun bosing"
+
+msgid "Target"
+msgstr "Maqsad"
+
+msgid "Target folder already exists."
+msgstr "Maqsad jild mavjud."
+
+msgid "Task"
+msgstr "Maqsad"
+
+msgid "Task session"
+msgstr "Ishlar seansi"
+
+msgid "Temperature"
+msgstr "Harorat"
+
+msgid "Temporary RAM session"
+msgstr "Vaqtinchalik RAM seansi"
+
+msgid "Temporary files · RAM"
+msgstr "Vaqtinchalik fayllar · RAM"
+
 msgid "Terminal"
 msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Terminal chegarasi"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Byuting tasviri va ortga qaytish yoʻli tekshirilmadi. Faol slotni saqlab qoling."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Maqsad manbadan farq qiladi. Avvalgisini saqlab qoling va boshqa drayvni sinab koʻring."
+
+msgid "The original GPT cannot restore files."
+msgstr "Avvalgi GPT fayllarni tiklay olmaydi."
+
+msgid "Thermals"
+msgstr "Termallar"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ushbu rollar Android + Fedora'ga qoʻshilmaydi."
+
+msgid "This backup excludes home files."
+msgstr "Bu zahira nusxasi uy fayllarini chiqarib tashlaydi."
+
+msgid "This control requires an active desktop session."
+msgstr "Bu boshqaruv faol ish stoli seansini talab qiladi."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Bu operatsiya uchun Fedora administratori oʻrnatilgan boʻlishi kerak."
+
+msgid "Thursday"
+msgstr "Payshanba"
+
+msgid "Timeout"
+msgstr "Taym-aut"
+
+msgid "Total"
+msgstr "Jami"
+
+msgid "Total DNF cache "
+msgstr "Jami DNF keshi "
+
+msgid "Touch to apply"
+msgstr "Qoʻllash uchun bosing"
+
+msgid "Trailing image bytes"
+msgstr "Rasmdan keyingi qoʻshimcha baytlar"
+
+msgid "Transfer cancelled."
+msgstr "Transfer bekor qilindi."
+
+msgid "Transfer complete"
+msgstr "Transfer yakunlandi"
+
+msgid "Transfer error"
+msgstr "Transfer xatosi"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Faqat oʻtkazib yuborish · Oʻrnatish imzo talab qiladi"
+
+msgid "Transfer state unavailable."
+msgstr "Transfer holati mavjud emas."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP'da toʻliq boʻlmagan fayl"
+
+msgid "Trusted computer · SHA-256"
+msgstr "ishonchli kompyuter · SHA-256"
+
+msgid "Trusted computers"
+msgstr "ishonchli kompyuterlar"
+
+msgid "Tuesday"
+msgstr "Seshanba"
+
+msgid "Turbo charge"
+msgstr "Turbo toʻldirish"
+
+msgid "Turbo charging"
+msgstr "Turbo toʻldirish"
+
+msgid "Two Fedora copies"
+msgstr "Ikkita Fedora nusxasi"
+
+msgid "Type WRITE to confirm"
+msgstr "Tasdiqlash uchun WRITE tugmasini bosing"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Tasdiqlash uchun kiriting · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS va egalik"
+
+msgid "UFS driver"
+msgstr "UFS drayveri xatosi"
+
+msgid "UFS free"
+msgstr "UFS Obod joy"
+
+msgid "UFS partitions"
+msgstr "UFS boʻlimlar"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Zaxira bloklar"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Har bir tanlov oʻz nusxa koʻchirish zanjiriga ega"
+
+msgid "USB + network"
+msgstr "USB + tarmoq"
+
+msgid "USB Connection"
+msgstr "USB aloqasi"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB diski / toʻliq Linux boʻlimi"
+
+msgid "USB and downloaded archives"
+msgstr "USB va yuklab olingan arxivlar"
 
 msgid "USB and snapshots"
 msgstr "USB va holat nusxalari"
 
+msgid "USB backup"
+msgstr "USB zahira nusxasi"
+
+msgid "USB backups"
+msgstr "USB zahira nusxalari"
+
+msgid "USB chain verified"
+msgstr "USB zanjiri tekshirildi"
+
+msgid "USB change · Data loss risk"
+msgstr "USB oʻzgarishi · Maʼlumot yoʻqotish xavfi"
+
+msgid "USB configured"
+msgstr "USB konfiguratsiya qilingan"
+
+msgid "USB connection"
+msgstr "USB aloqasi"
+
+msgid "USB devices"
+msgstr "USB uskunalari"
+
+msgid "USB drive"
+msgstr "USB diski"
+
+msgid "USB error"
+msgstr "USB xato"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB katalogi  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB boʻsh"
+
+msgid "USB image detected"
+msgstr "USB tasviri topildi"
+
+msgid "USB input is detected automatically."
+msgstr "USB kirishi avtomatik ravishda aniqlandi."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB yoki ADB · Original ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB boʻlimi yozilgan va tekshirilgan"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB siyosati kirishdan oldin MTP'ni bloklaydi."
+
+msgid "USB policy blocks data before login."
+msgstr "USB siyosati kirishdan oldin maʼlumotlarni bloklaydi."
+
+msgid "USB recovery media"
+msgstr "USB qayta tiklash vositasi"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root katalog · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB oʻrnatish"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB tarqatish qurilma tasdiqlanishini kutmoqda."
+
+msgid "USB tools"
+msgstr "USB asboblari"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB mavjud emas. Uni oʻrtoqlash oʻchirib qoʻyilgan."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi va SSH"
+
+msgid "Unallocated"
+msgstr "Taqsimlanmagan"
+
+msgid "Unavailable"
+msgstr "Iloji yoʻq"
+
+msgid "Undo"
+msgstr "Bekor qilish"
+
+msgid "Undo only the last unused creation"
+msgstr "Faqat oxirgi ishlatilmagan yaratishni bekor qilish"
+
+msgid "Undo…"
+msgstr "Bekor qilish…"
+
+msgid "Unexpected UFS extent"
+msgstr "Ishonchsiz UFS diapazoni"
+
+msgid "Unexpected shutdown"
+msgstr "Taxminiy toʻxtatish"
 
 msgid "Unknown"
 msgstr "Nomaʼlum"
@@ -293,11 +3296,260 @@ msgstr "Nomaʼlum"
 msgid "Unlock"
 msgstr "Qulfni ochish"
 
+msgid "Unlock encrypted storage"
+msgstr "Shifrlanmagan saqlashni qulfdan chiqarish"
+
+msgid "Unlock rotation"
+msgstr "Oʻrnashni qulfdan chiqarish"
+
+msgid "Unlock storage"
+msgstr "Hujjatxonani qulfdan chiqarish"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Avval shifrlangan diskni qulfdan chiqaring."
+
 msgid "Unmount"
 msgstr "Uziş"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Fedora'ni montajdan chiqaring va faqat oʻqish uchun e2fsck tekshiruvini bajaring."
+
+msgid "Unsafe device or power state"
+msgstr "Xavfsiz boʻlmagan qurilma yoki quvvat holati"
+
+msgid "Unspecified failure"
+msgstr "Belgilanmagan xato"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Yordam berilmaydigan yoki buzilgan Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Yordam berilmaydigan yoki buzilgan tezkor ishga tushirish ZIP"
+
+msgid "Unsupported payload"
+msgstr "Yordam berilmaydigan yuklama"
+
+msgid "Unsupported sparse chunk"
+msgstr "Yordam berilmaydigan tarqalgan tasvir bloki"
+
+msgid "Until reboot"
+msgstr "Qayta ishga tushguncha"
+
+msgid "Unverified partition geometry"
+msgstr "Partiya geometriyasi tekshirilmadi"
+
+msgid "Update"
+msgstr "Yangilash"
+
+msgid "Update Fedora"
+msgstr "Fedora yangilash"
+
+msgid "Update or repair with DNF"
+msgstr "DNF bilan yangilash yoki tuzatish"
+
+msgid "Updating"
+msgstr "Yangilanmoqda"
+
+msgid "Uptime"
+msgstr "Ish vaqti"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Registrlangan SSH kalitini 15 daqiqagacha ishlating. Tarmoqni qulflash yoki toʻxtatish kirishni tugatadi."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Faqat olib tashlanadigan USB vositalaridan foydalaning. Fayl tizimi oʻzgartirilmagan."
+
+msgid "Use key only"
+msgstr "Faqat qulfdan foydalanish"
+
+msgid "Use the built-in touchscreen."
+msgstr "Ichki sensor ekrandan foydalanish."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Tezkor ekrandan foydalaning va maxfiy soʻzingizni kiriting."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Faqat ishonchli Wi-Fi dan foydalaning. Tanlangan Fedora foydalanuvchisi besh daqiqa davomida maxfiy soʻz yoki roʻyxatdan oʻtgan kalit bilan kirishi mumkin. PCda xost barmoq izini tekshiring."
+
+msgid "User session"
+msgstr "Foydalanuvchi sessiyasi"
+
+msgid "Verified"
+msgstr "Tekshirilgan"
+
+msgid "Verify"
+msgstr "Tekshirish"
+
+msgid "Verify ZIP"
+msgstr "ZIP'ni tekshirish"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Zanjirni bir xil manzilda tekshirish va kengaytirish"
+
+msgid "Verify and stage"
+msgstr "Tekshirish va tayyorlash"
+
+msgid "Verify chain"
+msgstr "Zanjirni tekshirish"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Oʻrnatish uchun toʻrtta Fedora tasvirini tekshiring. Xiaomi firmware tekshiruvi hech qachon boʻlimlarni yozmaydi."
+
+msgid "Verify host key · reget / reput"
+msgstr "Xost kalitini tekshirish · reget / reput"
+
+msgid "Verify image"
+msgstr "Rasmni tekshirish"
+
+msgid "Verify installer…"
+msgstr "Oʻrnatuvchini tekshirish…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Lokal vmlinuz faylini tekshirish"
+
+msgid "Verify this host key on your PC."
+msgstr "PC'ngizdagi bu xost kalitini tekshiring."
+
+msgid "Verifying"
+msgstr "Tekshirilmoqda"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 tekshirilmoqda…"
+
+msgid "View contents"
+msgstr "Mazmunni koʻrish"
+
+msgid "View log"
+msgstr "Jurnalni koʻrish"
+
+msgid "View logs"
+msgstr "Jurnalni koʻrish"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "EʼTIBOR - DISKGA QOʻShILISh BOShLANDI"
+
+msgid "WPA2 password"
+msgstr "WPA2 maxfiy soʻz"
+
+msgid "Waiting for PC"
+msgstr "PC kutmoqda"
+
+msgid "Waiting for a computer"
+msgstr "Kompyuter kutilmoqda"
+
+msgid "Waiting for host"
+msgstr "Xost kutilmoqda"
+
+msgid "Waiting for the computer"
+msgstr "Kompyuter kutilmoqda"
+
+msgid "Warm"
+msgstr "Issiq"
+
 msgid "Warning"
 msgstr "Ogohlantiriş"
+
+msgid "Watchdog"
+msgstr "Koʻrib turuvchi"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog taymeri tugadi"
+
+msgid "Wear warning"
+msgstr "Ogohlantirishni kiyish"
+
+msgid "Wednesday"
+msgstr "Chorshanba"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi qurilmasi mavjud emas."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi qurilmasi boshqarilmaydi."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi interfeysi yoʻq."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi maxfiy soʻz"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedorasiz, Wi-Fi va SSH RAMda ishlaydi."
+
+msgid "Working"
+msgstr "Ishlayotgan"
+
+msgid "Working…"
+msgstr "Ishlayotgan…"
+
+msgid "Writable clone"
+msgstr "Yoziladigan klon"
+
+msgid "Writable clone created"
+msgstr "Yoziladigan klon yaratildi"
+
+msgid "Write"
+msgstr "Yozish"
+
+msgid "Write and verify"
+msgstr "Yozish va tekshirish"
+
+msgid "Write failed"
+msgstr "Yozish muvaffaqiyatsiz boʻldi"
+
+msgid "Write image"
+msgstr "Rasmni yozish"
+
+msgid "Write not verified. Check disk. "
+msgstr "Yozish tasdiqlanmagan. Diskni tekshiring. "
+
+msgid "Write to partition…"
+msgstr "Partitsiyaga yozish…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Yozish tasdiqlanmagan. USB zahira nusxasini saqlang."
+
+msgid "Writeback"
+msgstr "Qayta yozish"
+
+msgid "Write…"
+msgstr "Yozish…"
+
+msgid "Writing image"
+msgstr "Rasm yozilmoqda"
+
+msgid "Wrong UFS LUN"
+msgstr "Yomon UFS mantiqiy birligi"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Siz maʼlumotlarni yoʻqotishingiz yoki Linuxni ishga tushirilishini toʻxtatishingiz mumkin."
+
+msgid "Your Fedora password is required."
+msgstr "Sizning Fedora maxfiy soʻzingiz kerak."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Mehnat jildingiz MTP orqali oʻrtoqlashilgan"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Mehnat jildingiz · Faqat oʻqish buyruqlari"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP va .sha256 mos kelmaydi. Yangi nusxani oling."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM uchun kamida 1.5 GiB mavjud boʻlishi kerak."
+
+msgid "ext4 error"
+msgstr "ext4 xatosi"
+
+msgid "raw"
+msgstr "xomashyo"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "tiklash · faqat RAM · 5 daqiqa"
+
+msgid "root · Writable"
+msgstr "root · Yozilishi mumkin"
 
 msgid "‹  Back"
 msgstr "‹  Orqaga"

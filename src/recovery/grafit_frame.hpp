@@ -262,7 +262,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.11.0",
+                      : "Uke Recovery   ·   3.12.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -322,18 +322,25 @@ void lockFace() {
     if (known)
         strftime(buffer, sizeof(buffer), "%H:%M", &current);
     label({left, H * 36 / 100 - offset, W - 2 * left, H / 5}, known ? buffer : "—:—", 160, fg, 1);
-    static const char *months[] = {"Ocak",   "Şubat",   "Mart",  "Nisan", "Mayıs", "Haziran",
-                                   "Temmuz", "Ağustos", "Eylül", "Ekim",  "Kasım", "Aralık"};
-    static const char *days[] = {"Pazar",    "Pazartesi", "Salı",     "Çarşamba",
-                                 "Perşembe", "Cuma",      "Cumartesi"};
+    static constexpr const char *months[] = {
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"};
+    static constexpr const char *days[] = {
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    string date = "—";
     if (known) {
+        string day(t(days[current.tm_wday])), month(t(months[current.tm_mon]));
+        auto number = to_string(current.tm_mday);
         if (tr)
-            snprintf(buffer, sizeof(buffer), "%d %s %s", current.tm_mday, months[current.tm_mon],
-                     days[current.tm_wday]);
+            date = number + " " + month + " " + day;
+        else if (localeCode()=="en")
+            date = day + ", " + month + " " + (current.tm_mday<10 ? "0" : "") + number;
+        else if (localeCode().starts_with("zh") || localeCode()=="ja" || localeCode()=="ko")
+            date = month + " " + number + (localeCode()=="ko" ? "일 " : "日 ") + day;
         else
-            strftime(buffer, sizeof(buffer), "%A, %B %d", &current);
+            date = day + " " + number + " " + month;
     }
-    label({left, H * 56 / 100 - offset, W - 2 * left, H / 16}, known ? buffer : "—", 29, fg, 1);
+    label({left, H * 56 / 100 - offset, W - 2 * left, H / 16}, date, 29, fg, 1);
     auto battery = powerIndicator();
     auto size = min(u(36), H / 22);
     int cy = H * 66 / 100 - offset;

@@ -2,35 +2,731 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ku\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Temam"
+
+msgid "   Incremental"
+msgstr "   Tenê guhertin"
+
+msgid "   Path too long"
+msgstr "   Rê pir dirêj e"
+
+msgid "   ·   Connected"
+msgstr "   ·   Girêdayî"
+
+msgid "   ·   First "
+msgstr "   ·   Yekem "
+
+msgid "   ·   Saved"
+msgstr "   ·   Tomarkirî"
+
+msgid " GB free"
+msgstr " GB vala"
+
+msgid " day"
+msgstr " roj"
+
+msgid " days"
+msgstr " roj"
+
+msgid " entries   ·   "
+msgstr " tomar   ·   "
+
+msgid " free"
+msgstr " vala"
+
+msgid " items"
+msgstr " hêman"
+
+msgid " min"
+msgstr " deq"
+
+msgid " networks   ·   Select an access point"
+msgstr " tor   ·   Xalekê ya gihîştinê hilbijêre"
+
+msgid " s"
+msgstr " ç"
+
+msgid " selected"
+msgstr " hatin hilbijartin"
+
+msgid " · Active"
+msgstr " · Çalak"
+
+msgid " · External disk"
+msgstr " · Dîska derveyî"
+
+msgid " · Fast"
+msgstr " · Bilez"
+
+msgid " · High"
+msgstr " · Bilind"
+
+msgid " · Lowest battery"
+msgstr " · Asta herî nizim a pîlê"
+
+msgid " · No battery data"
+msgstr " · Agahiyên pîlê tune ne"
+
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Herikîna kêm"
+
+msgid "+ Folder"
+msgstr "+ Peldank"
+
+msgid "+ New folder"
+msgstr "+ Peldanka nû"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Tenê pakêtên RPM yên daxistî radike. Sepanên sazkirî û pelên kesane wek xwe dimînin."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Herî kêm 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Herî kêm 1 GiB cihê veqetandî"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Rêzkirina 1 MiB · super bi Android re dimîne."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontrol · Pêşî raporê binirxîne"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Bi Paşve re qalik berdewam dike"
+
+msgid "32 days"
+msgstr "32 roj"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Jêrqebareya kokê ya Btrfs û piştgiriya wêneyên gavê pêwîst in."
+
+msgid "A modified super requires matching stock images."
+msgstr "Ger super hatibe guhertin, wêneyên resen ên lihevhatî pêwîst in."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Tomareke kakilê ya berê hat dîtin. Berî destpêkirina ji nû ve pstore derxe derve."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Jêrqebareyeke cuda tê afirandin. Pergala dixebite û hilbijartina bootkirinê naguherin."
+
+msgid "A single eligible USB drive is required."
+msgstr "Tenê yek ajokera USB ya guncaw pêwîst e."
+
+msgid "A trusted system keyring is required."
+msgstr "Komeke kilîtên pergalê ya pêbawer pêwîst e."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB rê dide veguhastina pelên malê û teşxîsê. Kilîta kompîtureke nû cuda piştrast bike. Qutkirina girêdanê danişînê bi dawî dike."
+
+msgid "ADB keys"
+msgstr "Kilîtên ADB"
+
+msgid "About"
+msgstr "Derbarê"
+
+msgid "Accent"
+msgstr "Rengê balkêş"
+
+msgid "Actions"
+msgstr "Kiryar"
+
+msgid "Active slot "
+msgstr "Hêlîna çalak "
+
+msgid "Active slot  "
+msgstr "Hêlîna çalak  "
+
+msgid "Active · Manage"
+msgstr "Çalak · Birêve bibe"
+
 msgid "Add"
-msgstr "Têxe"
+msgstr "Lê zêde bike"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Pêşî kilîta xwe lê zêde bike. Hemû girêdanên SSH dê bên girtin û têketina bi şîfreyê dê raweste. Ger kilît tune be, SSH girtî dimîne."
+
+msgid "Adjust capacity"
+msgstr "Kapasîteyê eyar bike"
+
+msgid "Administrator authentication"
+msgstr "Piştrastkirina nasnameya rêveber"
+
+msgid "Administrator session"
+msgstr "Danişîna rêveber"
 
 msgid "Advanced"
 msgstr "Pêşketî"
 
+msgid "Advanced profile required"
+msgstr "Profîla pêşketî pêwîst e"
+
+msgid "Advanced roles"
+msgstr "Rolên pêşketî"
+
+msgid "After · Android + Fedora"
+msgstr "Paşê · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Rêzkirin"
+
 msgid "All"
 msgstr "Hemû"
+
+msgid "All partitions"
+msgstr "Hemû beş"
+
+msgid "Allocate space to both systems."
+msgstr "Ji bo her du pergalan cih veqetîne."
+
+msgid "Allow ADB access?"
+msgstr "Destûra gihîştina ADB bê dayîn?"
+
+msgid "Allow once"
+msgstr "Carekê destûrê bide"
+
+msgid "Allow serial shell?"
+msgstr "Destûr ji qalika rêzî re bê dayîn?"
+
+msgid "Allow this computer?"
+msgstr "Destûr ji vê kompîturê re bê dayîn?"
+
+msgid "Always allow"
+msgstr "Her dem destûrê bide"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Hestkara ronahiya derdorê ne berdest e."
+
+msgid "An administrator password is required."
+msgstr "Şîfreya rêveber pêwîst e."
+
+msgid "Analyze"
+msgstr "Analîz bike"
+
+msgid "Android and OTA"
+msgstr "Android û OTA"
+
+msgid "Android layout"
+msgstr "Plana Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Herî kêm 64 GiB"
+
+msgid "Anonymous"
+msgstr "Bênav"
+
+msgid "Any"
+msgstr "Her kîjan"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Her kesê ku digihîje ajokerê dikare vî pelê nû bixwîne. Dê tiştek li ser tu beşê neyê nivîsandin."
+
+msgid "Applied until reboot"
+msgstr "Heta destpêkirina ji nû ve tê sepandin"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Sererastkirinên bixweber ên e2fsck bisepîne. Pêşî kopiyeke ewlehiyê çêke. Berdewam bikî?"
+
+msgid "Approval pending"
+msgstr "Li benda erêkirinê ye"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Di ekrana ADB de kompîtureke nû erê bike."
+
+msgid "April"
+msgstr "Nîsan"
+
+msgid "Archive"
+msgstr "Arşîv"
+
+msgid "Archive already exists."
+msgstr "Arşîv ji berê ve heye."
+
+msgid "Archive and vault"
+msgstr "Arşîv û sindoqa ewle"
+
+msgid "Archive operation"
+msgstr "Karê arşîvê"
+
+msgid "Archive operation failed. Retry."
+msgstr "Karê arşîvê bi ser neket. Dîsa biceribîne."
+
+msgid "Archives"
+msgstr "Arşîv"
+
+msgid "Assume full ZIP"
+msgstr "ZIP wekî temam bihesibîne"
+
+msgid "At least 12 characters"
+msgstr "Herî kêm 12 tîp"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Herî kêm 12 tîp · Tenê Wi-Fi ya pêbawer"
+
+msgid "At least 40 GiB"
+msgstr "Herî kêm 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Herî kêm 50 GiB · Tenê cih"
+
+msgid "At least 64 GiB"
+msgstr "Herî kêm 64 GiB"
+
+msgid "August"
+msgstr "Tebax"
+
+msgid "Authenticate at startup"
+msgstr "Di destpêkê de nasnameyê piştrast bike"
+
+msgid "Authenticate for repair"
+msgstr "Ji bo tamîrê nasnameyê piştrast bike"
+
+msgid "Authentication"
+msgstr "Piştrastkirina nasnameyê"
+
+msgid "Authentication failed"
+msgstr "Nasname nehat piştrastkirin"
+
+msgid "Auto"
+msgstr "Bixweber"
+
+msgid "Auto-rotate"
+msgstr "Zivirandina bixweber"
+
+msgid "Automatic brightness"
+msgstr "Ronahiya bixweber"
+
+msgid "Automatic diagnosis"
+msgstr "Teşxîsa bixweber"
+
+msgid "Available"
+msgstr "Berdest"
 
 msgid "Back"
 msgstr "Paşve"
 
+msgid "Back to partitions"
+msgstr "Vegere beşan"
+
+msgid "Back to split"
+msgstr "Vegere dabeşkirinê"
+
+msgid "Back up over SSH"
+msgstr "Bi SSH kopiyeke ewlehiyê çêke"
+
 msgid "Backup"
-msgstr "Piştgirî"
+msgstr "Kopiya ewlehiyê"
+
+msgid "Backup acknowledgment"
+msgstr "Erêkirina kopiya ewlehiyê"
+
+msgid "Backup mismatch"
+msgstr "Kopiya ewlehiyê li hev nayê"
+
+msgid "Backup passphrase"
+msgstr "Hevoka şîfreya kopiya ewlehiyê"
+
+msgid "Backup tools"
+msgstr "Amûrên kopiya ewlehiyê"
+
+msgid "Backup verified · Review install"
+msgstr "Kopiya ewlehiyê hat piştrastkirin · Sazkirinê binirxîne"
+
+msgid "Backups"
+msgstr "Kopiyên ewlehiyê"
+
+msgid "Bad"
+msgstr "Xerab"
+
+msgid "Bad image digest"
+msgstr "Kurteya wêneyî şaş e"
+
+msgid "Bad sparse header"
+msgstr "Sernivîsa wêneyê bi valahî şaş e"
+
+msgid "Battery"
+msgstr "Pîl"
+
+msgid "Battery and temperature"
+msgstr "Pîl û germahî"
+
+msgid "Battery health"
+msgstr "Tenduristiya pîlê"
+
+msgid "Battery temperature"
+msgstr "Germahiya pîlê"
 
 msgid "Battery, thermals and storage"
 msgstr "Pîl, germahî û cihê hilanînê"
+
+msgid "Before and after"
+msgstr "Berî û piştî"
+
+msgid "Before · "
+msgstr "Berê · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Tenê USB ya vala. Veger tune ye. Girêdanê qut neke."
+
+msgid "Blocked"
+msgstr "Astengkirî"
 
 msgid "Boot"
 msgstr "Bootkirin"
 
 msgid "Boot and error logs"
-msgstr "Tomarên boot û çewtiyan"
+msgstr "Tomarên bootkirinê û çewtiyan"
+
+msgid "Boot and slots"
+msgstr "Bootkirin û hêlîn"
+
+msgid "Boot chain"
+msgstr "Zincîra bootkirinê"
+
+msgid "Boot events"
+msgstr "Bûyerên bootkirinê"
+
+msgid "Boot logs"
+msgstr "Tomarên bootkirinê"
+
+msgid "Boot rescue"
+msgstr "Pergala rizgarkirinê bide destpêkirin"
+
+msgid "Boot rescue?"
+msgstr "Pergala rizgarkirinê bê destpêkirin?"
+
+msgid "Boot slot A?"
+msgstr "Ji hêlîna A bê bootkirin?"
+
+msgid "Boot slot B?"
+msgstr "Ji hêlîna B bê bootkirin?"
+
+msgid "Boot slots"
+msgstr "Hêlînên bootkirinê"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Rewşa bootkirinê · 4 MiB pêwîst e"
+
+msgid "Boot system A"
+msgstr "Pergala A bide destpêkirin"
+
+msgid "Boot system B"
+msgstr "Pergala B bide destpêkirin"
+
+msgid "Boot timeout"
+msgstr "Dema bootkirinê derbas bû"
+
+msgid "Brightness"
+msgstr "Ronahî"
+
+msgid "Brightness control unavailable."
+msgstr "Kontrola ronahiyê ne berdest e."
+
+msgid "Browse archives"
+msgstr "Li arşîvan bigere"
+
+msgid "Browse files"
+msgstr "Li pelan bigere"
+
+msgid "Browse members"
+msgstr "Li endaman bigere"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Ji bo klonkirinê hilbijêre"
+
+msgid "Btrfs snapshots"
+msgstr "Wêneyên gavê yên Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Armanc tê bikaranîn an dubare ye"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Tenê xwendin"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Nivîsandin gengaz e"
+
+msgid "CHROOT options"
+msgstr "Vebijêrkên CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Rêveber · Nivîsandin gengaz e"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Vegerandina DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Pergalê tamîr bike"
+
+msgid "CPU auto"
+msgstr "CPU bixweber"
+
+msgid "CPU saver"
+msgstr "Teserûfa CPU"
+
+msgid "Cache"
+msgstr "Pêşbîr"
+
+msgid "Calibration required"
+msgstr "Kalîbrasyon pêwîst e"
 
 msgid "Cancel"
-msgstr "Betalkirin"
+msgstr "Betal bike"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora nayê dîtin an girêdan."
+
+msgid "Cannot inspect files."
+msgstr "Pel nayên venêrîn."
+
+msgid "Cannot open file session."
+msgstr "Danişîna pelan nayê vekirin."
+
+msgid "Cannot open provisioning input"
+msgstr "Daneyên amadekirinê nayên vekirin"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arşîv nayê xwendin. Lînk, pelên taybet û rêyên neewle nayên qebûlkirin. Sînor 10,000 tomar û 8 GiB e."
+
+msgid "Cannot read keys"
+msgstr "Kilît nayên xwendin"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ev arşîv nayê bikaranîn. Îmzeya weşanger piştrast bike."
+
+msgid "Capacity"
+msgstr "Kapasîte"
+
+msgid "Capacity unknown"
+msgstr "Kapasîte nenas e"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Girtin bi ser neket. Têketin, pîl û girêdana USB kontrol bike."
+
+msgid "Change GPT"
+msgstr "GPT biguhere"
+
+msgid "Changed"
+msgstr "Hat guhertin"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Guhertin li dîskê tên tomarkirin. Fermana şaş dikare pêşî li destpêkirina Fedora bigire. Ji bo derketinê exit binivîse."
+
+msgid "Charging"
+msgstr "Tê barkirin"
+
+msgid "Check"
+msgstr "Kontrol bike"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Amûr û destûrên Fedora kontrol bike."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, mezinahiya ZIP û RAM-a vala kontrol bike."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi û kilîta xwe ya SSH kontrol bike."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, armanca SSH, known_hosts û id_ed25519 kontrol bike."
+
+msgid "Check and repair ext4"
+msgstr "ext4 kontrol û tamîr bike"
+
+msgid "Check available memory and session."
+msgstr "Bîra berdest û danişînê kontrol bike."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Tenduristiya pîlê, astê (herî kêm 40%), cihê Fedora (8 GiB) û sînorên arşîvê kontrol bike. Li cihê armancê 2 GiB vala bihêle."
+
+msgid "Check battery, packages and storage."
+msgstr "Pîl, pakêt û cihê hilanînê kontrol bike."
+
+msgid "Check charge and free space."
+msgstr "Asta pîlê û cihê vala kontrol bike."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontrol bi ser neket. GPT neguherî."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrol bi ser neket. Qebare û pîlê kontrol bike."
+
+msgid "Check kernel"
+msgstr "Kakilê kontrol bike"
+
+msgid "Check password length"
+msgstr "Dirêjahiya şîfreyê kontrol bike"
+
+msgid "Check space and battery."
+msgstr "Cih û pîlê kontrol bike."
+
+msgid "Check system"
+msgstr "Pergalê kontrol bike"
+
+msgid "Check system health"
+msgstr "Rewşa pergalê kontrol bike"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Zincîra USB, hevoka şîfreyê, cih û navê armancê kontrol bike. Qet li ser pelên heyî nayê nivîsandin."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kabloya daneyan û porta USB ya kompîturê kontrol bike. Dîsa girêdanê biceribîne."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Ajokera USB ya ext4 û hevoka şîfreyê kontrol bike. Tenê beşên bi piştgirî û bêkar tên xwendin. Pelên heyî tên parastin."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Kopiya ewlehiyê ya temam û her xeleka zincîrê li heman armancê kontrol bike. Ger pêwîst be, kopiyeke ewlehiyê ya temam û nû çêke."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Danegeha pakêtan kontrol bike, Fedora nû bike an pakêtên bingehîn ji nû ve saz bike. Ji bo dîtina tomara dawî ya DNF nû bike."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Li tomara bootkirina berê binêre ka dem derbas bûye an na. Girêdana cîhazên USB qut bike û dîsa biceribîne."
+
+msgid "Check your input."
+msgstr "Têketina xwe kontrol bike."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontrol, nûkirin an tamîr"
+
+msgid "Checking SSH…"
+msgstr "SSH tê kontrolkirin…"
+
+msgid "Checking ZIP digest…"
+msgstr "Kurteya ZIP tê kontrolkirin…"
+
+msgid "Checking signature and contents…"
+msgstr "Îmze û naverok tên kontrolkirin…"
+
+msgid "Checking system…"
+msgstr "Pergal tê kontrolkirin…"
+
+msgid "Choose a home file to restore"
+msgstr "Pelekî malê ji bo vegerandinê hilbijêre"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Di peldankeke heyî de navekî nû hilbijêre."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Beşekê hilbijêre   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Sazkirina paqij hemû daneyên bikarhêner jê dibe. Li ser super, userdata û dtbo û boot ên çalak dinivîse. Kopiyên ewlehiyê û rêya vegerandina derveyî piştrast bike."
+
+msgid "Clean packages"
+msgstr "Pakêtan paqij bike"
+
+msgid "Cleanup"
+msgstr "Paqijkirin"
+
+msgid "Cleanup plan"
+msgstr "Plana paqijkirinê"
+
+msgid "Clear"
+msgstr "Vala bike"
+
+msgid "Clear history"
+msgstr "Dîrokê paqij bike"
+
+msgid "Clear package cache"
+msgstr "Pêşbîra pakêtan vala bike"
+
+msgid "Clear sideload files"
+msgstr "Pelên sideload jê bibe"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Demjimêr ne berdest e. Li Fedora demê hevdem bike."
 
 msgid "Close"
-msgstr "Dadan"
+msgstr "Bigire"
+
+msgid "Close connections first"
+msgstr "Pêşî girêdanan bigire"
+
+msgid "Close terminal"
+msgstr "Termînalê bigire"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Veguhastinan bi dawî bike û danişîneke herêmî ya rêveber bi kar bîne."
+
+msgid "Close transfers first."
+msgstr "Pêşî veguhastinan bi dawî bike."
+
+msgid "Cold"
+msgstr "Sar"
+
+msgid "Columns"
+msgstr "Stûn"
+
+msgid "Compare"
+msgstr "Berawird bike"
+
+msgid "Compare home files in two archives"
+msgstr "Pelên malê yên di du arşîvan de berawird bike"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Kilîta ADB berawird bike · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Şopa tiliya PC berawird bike"
+
+msgid "Completed"
+msgstr "Qediya"
+
+msgid "Confirm"
+msgstr "Piştrast bike"
+
+msgid "Confirm action"
+msgstr "Kiryarê piştrast bike"
+
+msgid "Confirm on device"
+msgstr "Li ser cîhazê piştrast bike"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Li ser ekrana destdanê ya navxweyî piştrast bike."
+
+msgid "Confirm operation"
+msgstr "Kar piştrast bike"
+
+msgid "Confirmation mismatch"
+msgstr "Piştrastkirin li hev nayê"
+
+msgid "Confirmed"
+msgstr "Hat piştrastkirin"
+
+msgid "Connect"
+msgstr "Girê bide"
+
+msgid "Connect a USB data cable"
+msgstr "Kabloyeke daneyan a USB girê bide"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Ji bo MTP kabloyeke daneyan a USB girê bide."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Kabloyeke daneyan a USB bi PC ve girê bide."
+
+msgid "Connect from PC"
+msgstr "Ji PC ve girê bide"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Tenê yek ajokera USB ya ext4 bi cihê vala girê bide. Tenê tabloya beşan diguhere. Pel nayên veguhastin û tu pergala xebitandinê nayê sazkirin. Dibe ku dane winda bibin."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Pêşî bi Wi-Fi ve girê bide."
+
+msgid "Connect with password"
+msgstr "Bi şîfreyê girê bide"
+
+msgid "Connected"
+msgstr "Girêdayî"
 
 msgid "Connecting"
 msgstr "Tê girêdan"
@@ -38,44 +734,266 @@ msgstr "Tê girêdan"
 msgid "Connecting…"
 msgstr "Tê girêdan…"
 
+msgid "Connection details"
+msgstr "Hûrgiliyên girêdanê"
+
+msgid "Connection failed"
+msgstr "Girêdan bi ser neket"
+
+msgid "Connection failed. Check the password."
+msgstr "Girêdan bi ser neket. Şîfreyê kontrol bike."
+
 msgid "Connections"
 msgstr "Girêdan"
 
 msgid "Continue"
-msgstr "Berdewam"
+msgstr "Berdewam bike"
+
+msgid "Continue to Fedora"
+msgstr "Berdewam bike û derbasî Fedora bibe"
+
+msgid "Cool"
+msgstr "Hênik"
+
+msgid "Copied and verified"
+msgstr "Hat jibergirtin û piştrastkirin"
 
 msgid "Copy"
-msgstr "Jibergirtin"
+msgstr "Ji ber bigire"
+
+msgid "Copy and verify"
+msgstr "Ji ber bigire û piştrast bike"
+
+msgid "Copy files to USB"
+msgstr "Pelan li ser USB ji ber bigire"
+
+msgid "Copy first when moving across disks."
+msgstr "Dema pelan di navbera dîskan de vediguhêzî, pêşî ji ber bigire."
 
 msgid "Copy here"
-msgstr "Ji Ber Bigire Li Vir"
+msgstr "Li vir ji ber bigire"
+
+msgid "Copy queue"
+msgstr "Dora jibergirtinê"
+
+msgid "Copy to"
+msgstr "Ji ber bigire bo"
+
+msgid "Copying"
+msgstr "Tê jibergirtin"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Moda CPU li ser hemû koman nehat sepandin."
+
+msgid "Could not save. Remove a key."
+msgstr "Nehat tomarkirin. Kilîtekê rake."
+
+msgid "Create"
+msgstr "Biafirîne"
+
+msgid "Create ZIP"
+msgstr "ZIP biafirîne"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Wêneyekî gavê an kopiyeke ku dikarî lê binivîsî biafirîne"
 
 msgid "Create folder"
-msgstr "Peldank Biafirîne"
+msgstr "Peldankê biafirîne"
+
+msgid "Create…"
+msgstr "Biafirîne…"
+
+msgid "Critical"
+msgstr "Krîtîk"
+
+msgid "Current administrator session"
+msgstr "Danişîna heyî ya rêveber"
+
+msgid "Current boot"
+msgstr "Bootkirina heyî"
+
+msgid "Current layout"
+msgstr "Plana heyî"
+
+msgid "Current layout and new plan"
+msgstr "Plana heyî û plana nû"
+
+msgid "Custom names and order"
+msgstr "Nav û rêza taybet"
 
 msgid "Cut"
-msgstr "Jêkirin"
+msgstr "Jê bike"
+
+msgid "DEFLATE init"
+msgstr "Destpêkirina DEFLATE"
+
+msgid "DNF cache"
+msgstr "Pêşbîra DNF"
+
+msgid "DNF check"
+msgstr "Kontrola DNF"
+
+msgid "DNF completed."
+msgstr "DNF qediya."
+
+msgid "DNF job running…"
+msgstr "Karê DNF berdewam e…"
+
+msgid "DNF packages"
+msgstr "Pakêtên DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF dê bash, coreutils, rpm û dnf5 ji nû ve saz bike. Heta kar biqede cîhazê venemirîne."
+
+msgid "DNF reported an error."
+msgstr "DNF çewtiyek ragihand."
+
+msgid "DNF update"
+msgstr "Nûkirina bi DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF qada bikarhêner a Fedora nû dike. Pakêtên kakilê, rizgarkirinê û bootkirinê tê de nînin. Heta kar biqede cîhazê venemirîne."
+
+msgid "Dark"
+msgstr "Tarî"
+
+msgid "Data allocation"
+msgstr "Veqetandina cihê daneyan"
+
+msgid "Data loss consent"
+msgstr "Razîbûna bi windabûna daneyan"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Dibe ku dane winda bibin. Ji bo piştrastkirinê nivîsê wek xwe binivîse."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Dibe ku daneyên li beşa hilbijartî winda bibin. Kopiya ewlehiyê û hejmara beşê kontrol bike. Nivîsandin nayê betalkirin."
+
+msgid "Data partitions"
+msgstr "Beşên daneyan"
+
+msgid "Data · "
+msgstr "Dane · "
+
+msgid "Date ↓"
+msgstr "Dîrok ↓"
+
+msgid "Dead"
+msgstr "Mirî"
+
+msgid "December"
+msgstr "Kanûn"
+
+msgid "Decrypt"
+msgstr "Şîfreyê veke"
+
+msgid "Decrypt file"
+msgstr "Şîfreya pelî veke"
 
 msgid "Delete"
 msgstr "Jê bibe"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Hesab, daneyên kesane û sepanên lêzêdekirî bên jêbirin?"
+
+msgid "Delete files"
+msgstr "Pelan jê bibe"
+
+msgid "Delete staged files?"
+msgstr "Pelên amadekirî bên jêbirin?"
+
+msgid "Delete…"
+msgstr "Jê bibe…"
+
+msgid "Deny"
+msgstr "Destûrê nede"
+
+msgid "Dependencies"
+msgstr "Girêdayîn"
+
+msgid "Dependencies and core files"
+msgstr "Girêdayîn û pelên bingehîn"
 
 msgid "Desktop"
 msgstr "Sermase"
 
 msgid "Details"
-msgstr "Kîtekît"
+msgstr "Hûrgilî"
+
+msgid "Detected"
+msgstr "Hat dîtin"
 
 msgid "Device"
 msgstr "Cîhaz"
 
+msgid "Device mode"
+msgstr "Moda cîhazê"
+
+msgid "Device status"
+msgstr "Rewşa cîhazê"
+
+msgid "Device, versions and installation"
+msgstr "Cîhaz, guherto û sazkirin"
+
 msgid "Devices"
 msgstr "Cîhaz"
+
+msgid "Diagnose"
+msgstr "Teşxîs bike"
 
 msgid "Diagnostics"
 msgstr "Teşxîs"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Teşxîs û yekparebûna RPM"
+
 msgid "Disabled"
 msgstr "Neçalak"
+
+msgid "Discard RAM copy"
+msgstr "Kopiya di RAM de bavêje"
+
+msgid "Discharging"
+msgstr "Barê pîlê kêm dibe"
+
+msgid "Disconnect"
+msgstr "Girêdanê qut bike"
+
+msgid "Disconnected"
+msgstr "Girêdan qut bû"
+
+msgid "Disk"
+msgstr "Dîsk"
+
+msgid "Disk & network"
+msgstr "Dîsk û tor"
+
+msgid "Disk check"
+msgstr "Kontrola dîskê"
+
+msgid "Disk passphrase"
+msgstr "Hevoka şîfreya dîskê"
+
+msgid "Disk report"
+msgstr "Rapora dîskê"
+
+msgid "Disk response unavailable"
+msgstr "Bersiva dîskê ne berdest e"
+
+msgid "Disk usage"
+msgstr "Bikaranîna dîskê"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Dîsk · UFS + USB   /   Tor · Girêdana vegerê tê de nîne"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Display and CPU"
+msgstr "Ekran û CPU"
+
+msgid "Display and appearance"
+msgstr "Ekran û xuyang"
 
 msgid "Display, security and input"
 msgstr "Ekran, ewlehî û têketin"
@@ -83,164 +1001,2555 @@ msgstr "Ekran, ewlehî û têketin"
 msgid "Done"
 msgstr "Qediya"
 
+msgid "Download"
+msgstr "Daxe"
+
+msgid "Download system archive"
+msgstr "Arşîva pergalê daxe"
+
+msgid "Downloading"
+msgstr "Tê daxistin"
+
+msgid "Downloading system…"
+msgstr "Pergal tê daxistin…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Daxistin û sideload a ADB"
+
+msgid "Dual"
+msgstr "Cot"
+
+msgid "Duplicate files"
+msgstr "Pelên dubare"
+
+msgid "Each account has its own trusted computers."
+msgstr "Her hesab kompîturên xwe yên pêbawer hene."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Her kopiya pergalê li hêlîna xwe ya bootkirinê tê."
+
 msgid "Edit"
-msgstr "Sererastkirin"
+msgstr "Sererast bike"
+
+msgid "Empty folder"
+msgstr "Peldanka vala"
+
+msgid "Enable 5 min"
+msgstr "Ji bo 5 deq çalak bike"
+
+msgid "Enabled"
+msgstr "Çalak"
+
+msgid "Encrypt"
+msgstr "Şîfre bike"
+
+msgid "Encrypt and back up"
+msgstr "Şîfre bike û kopiya ewlehiyê çêke"
+
+msgid "Encrypt file"
+msgstr "Pelî şîfre bike"
+
+msgid "Encrypted USB backup"
+msgstr "Kopiya ewlehiyê ya şîfrekirî li ser USB"
+
+msgid "Encrypted partition backups"
+msgstr "Kopiyên ewlehiyê yên şîfrekirî yên beşan"
+
+msgid "Encrypted remote backup"
+msgstr "Kopiya ewlehiyê ya ji dûr ve û şîfrekirî"
+
+msgid "Encryption"
+msgstr "Şîfrekirin"
+
+msgid "Enter"
+msgstr "Têkeve"
+
+msgid "Enter the backup passphrase."
+msgstr "Hevoka şîfreya kopiya ewlehiyê binivîse."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Ji bo pêşdîtinê kapasîteya resen a userdata binivîse."
+
+msgid "Erase"
+msgstr "Jê bibe"
+
+msgid "Erase all data and install"
+msgstr "Hemû daneyan jê bibe û saz bike"
+
+msgid "Erase and install"
+msgstr "Jê bibe û saz bike"
+
+msgid "Error "
+msgstr "Çewtî "
+
+msgid "Error help"
+msgstr "Alîkariya çewtiyan"
+
+msgid "Errors"
+msgstr "Çewtî"
+
+msgid "Errors corrected."
+msgstr "Çewtî hatin sererastkirin."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Çewtî hatin dîtin. Berî ceribandina tamîra bixweber kopiyeke ewlehiyê çêke."
+
+msgid "Estimate"
+msgstr "Texmîn"
+
+msgid "Estimate includes excluded files."
+msgstr "Pelên dervehiştî jî di texmînê de ne."
+
+msgid "Estimate unavailable"
+msgstr "Texmîn ne berdest e"
+
+msgid "Estimated full in · "
+msgstr "Dema texmînkirî heta tije bibe · "
+
+msgid "Estimated wear · A"
+msgstr "Kevnbûna texmînkirî · A"
+
+msgid "Estimated wear · B"
+msgstr "Kevnbûna texmînkirî · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Bootkirin, firmware, kilîtên naskirî û pêşbîr tê de nînin."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Zêde tê de nînin · 0 – 100%"
+
+msgid "Execute"
+msgstr "Bixebitîne"
+
+msgid "Existing dual boot"
+msgstr "Bootkirina dualî ya heyî"
+
+msgid "Existing files are preserved."
+msgstr "Pelên heyî tên parastin."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Beşên heyî du caran nayên jimartin."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Ji Uke Fedora re manifest.json, SHA256SUMS, boot.img û linux.img an userdata.img pêwîst in."
+
+msgid "Expired"
+msgstr "Dema wê derbas bû"
+
+msgid "Export"
+msgstr "Derxe derve"
+
+msgid "Export as a file on USB"
+msgstr "Wek pel li ser USB derxe derve"
+
+msgid "Export image"
+msgstr "Wêneyî derxe derve"
+
+msgid "Export to USB"
+msgstr "Li ser USB derxe derve"
+
+msgid "Export unencrypted image to USB"
+msgstr "Wêneyê bêşîfre li ser USB derxe derve"
+
+msgid "External volume"
+msgstr "Qebareya derveyî"
+
+msgid "Extract"
+msgstr "Derxe"
+
+msgid "Extract to folder"
+msgstr "Derxe peldankê"
+
+msgid "Extraction folder"
+msgstr "Peldanka derxistinê"
+
+msgid "Extras"
+msgstr "Zêde"
+
+msgid "Failed service start"
+msgstr "Destpêkirina xizmetê bi ser neket"
+
+msgid "Failed services"
+msgstr "Xizmetên têkçûyî"
+
+msgid "Failed. Check your entries."
+msgstr "Bi ser neket. Têketinên xwe kontrol bike."
+
+msgid "Fastboot pair prepared"
+msgstr "Cotê Fastboot hat amadekirin"
+
+msgid "February"
+msgstr "Sibat"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT bi destûra nivîsandinê"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Pelên Fedora û peldanka malê ya vî hesabî. Bootkirin, firmware, kilîtên naskirî û pêşbîr tê de nînin. Dibe ku di pelên kesane de daneyên hestiyar hebin."
+
+msgid "Fedora in "
+msgstr "Fedora piştî "
+
+msgid "Fedora only"
+msgstr "Tenê Fedora"
+
+msgid "Fedora packages"
+msgstr "Pakêtên Fedora"
+
+msgid "Fedora repair center"
+msgstr "Navenda tamîra Fedora"
+
+msgid "Fedora root"
+msgstr "Koka Fedora"
+
+msgid "Fedora root verified"
+msgstr "Koka Fedora hat piştrastkirin"
+
+msgid "Fedora share"
+msgstr "Para Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Para Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora hemû cihê ku piştî zêdeyan dimîne bi kar tîne."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Herî kêm 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Xwendin û nivîsandin"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, dîsk û termînal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Guhertoyên GitHub tên anîn…"
+
+msgid "Fetching releases…"
+msgstr "Guherto tên anîn…"
+
+msgid "File changed. Select it again."
+msgstr "Pel guherî. Dîsa hilbijêre."
+
+msgid "File copy"
+msgstr "Jibergirtina pelî"
+
+msgid "File could not be saved"
+msgstr "Pel nehat tomarkirin"
+
+msgid "File details"
+msgstr "Hûrgiliyên pelî"
+
+msgid "File integrity"
+msgstr "Yekparebûna pelî"
+
+msgid "File name"
+msgstr "Navê pelî"
+
+msgid "File operation in progress."
+msgstr "Karê pelî berdewam e."
+
+msgid "File restored"
+msgstr "Pel hat vegerandin"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Xizmeta pelan rawestiya. Tor hê jî çalak e."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Ji bo parvekirina pelan û termînalê şîfreya rêveber pêwîst e."
+
 msgid "File system"
 msgstr "Pergala pelan"
+
+msgid "File systems"
+msgstr "Pergalên pelan"
+
+msgid "File transfer · Back to SSH"
+msgstr "Veguhastina pelan · Vegere SSH"
 
 msgid "Files"
 msgstr "Pel"
 
+msgid "Files and shell"
+msgstr "Pel û qalik"
+
+msgid "Files extracted"
+msgstr "Pel hatin derxistin"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Dê pel di peldankeke nû ya Uke-… de di peldanka te ya malê de bên bicihkirin. Pelên heyî tên parastin."
+
 msgid "Filesystem"
 msgstr "Pergala pelan"
+
+msgid "Filesystem check"
+msgstr "Kontrola pergala pelan"
+
+msgid "Filesystem clean."
+msgstr "Pergala pelan paqij e."
+
+msgid "Filters"
+msgstr "Parzûn"
+
+msgid "First install"
+msgstr "Sazkirina yekem"
+
+msgid "First only"
+msgstr "Tenê yekem"
+
+msgid "Flashlight"
+msgstr "Çiraya destan"
+
+msgid "Flashlight unavailable."
+msgstr "Çiraya destan ne berdest e."
+
+msgid "Flashlight · 60 s"
+msgstr "Çiraya destan · 60 ç"
+
+msgid "Folder"
+msgstr "Peldank"
 
 msgid "Folders and permissions"
 msgstr "Peldank û destûr"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Ji bo USB ji Malê Kopiya ewlehiyê veke."
+
+msgid "Forget"
+msgstr "Ji bîr bike"
+
+msgid "Forget saved network?"
+msgstr "Tora tomarkirî ji bîr bikî?"
+
+msgid "Forget this computer"
+msgstr "Vê kompîturê ji bîr bike"
+
+msgid "Format status unavailable"
+msgstr "Rewşa formatê ne berdest e"
+
+msgid "Format unverified"
+msgstr "Format nehat piştrastkirin"
+
+msgid "Formatting ext4"
+msgstr "ext4 tê formatkirin"
+
+msgid "Free space and cache"
+msgstr "Cihê vala û pêşbîr"
+
+msgid "Friday"
+msgstr "înî"
+
+msgid "Full"
+msgstr "Tije"
+
+msgid "Full + reserve"
+msgstr "Temam + cihê veqetandî"
+
+msgid "Full backup"
+msgstr "Kopiya ewlehiyê ya temam"
+
+msgid "Full file backup"
+msgstr "Kopiya ewlehiyê ya temam a pelan"
+
+msgid "Full or incremental"
+msgstr "Temam an tenê guhertin"
+
+msgid "Full stall"
+msgstr "Rawestana temam"
+
+msgid "GPT and rollback"
+msgstr "GPT û vegera rewşa berê"
+
+msgid "GPT change · Data loss risk"
+msgstr "Guhertina GPT · Xetera windabûna daneyan"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Guhertinên GPT dikarin daneyan jê bibin. Pergalên pelan nayên veguhastin."
+
+msgid "GPT digest failed"
+msgstr "Hesabkirina kurteya GPT bi ser neket"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT pelan venagerîne. Kopiya ewlehiyê ya kesane pêwîst e."
+
+msgid "GPT header checksum differs"
+msgstr "Koma kontrolê ya sernivîsa GPT cuda ye"
+
+msgid "GPT map and USB edits"
+msgstr "Nexşeya GPT û guhertinên USB"
+
+msgid "GPT name"
+msgstr "Navê GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Çavkaniya GPT bi temamî nehat xwendin"
+
+msgid "GPT tools"
+msgstr "Amûrên GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT hat piştrastkirin. Berî bootkirinê wêneyên pergalê saz bike."
+
+msgid "Gateway"
+msgstr "Dergeh"
+
+msgid "Generations"
+msgstr "Nifş"
+
+msgid "GitHub access or verification failed."
+msgstr "Gihîştina GitHub an piştrastkirin bi ser neket."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP ya herêmî û USB"
+
+msgid "Go back"
+msgstr "Vegere"
+
+msgid "Go to path · home / usb"
+msgstr "Biçe rêyê · home / usb"
+
+msgid "Good"
+msgstr "Baş"
+
+msgid "Graphics"
+msgstr "Grafîk"
+
+msgid "Grid"
+msgstr "Torgilok"
+
 msgid "Group"
 msgstr "Kom"
+
+msgid "Grow…"
+msgstr "Mezin bike…"
 
 msgid "Help"
 msgstr "Alîkarî"
 
+msgid "Hidden"
+msgstr "Veşartî"
+
+msgid "Hidden SSID"
+msgstr "SSID ya veşartî"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi ya veşartî"
+
+msgid "Hide"
+msgstr "Veşêre"
+
+msgid "Hide hidden files"
+msgstr "Pelên veşartî veşêre"
+
+msgid "Hide keyboard"
+msgstr "Klavyeyê veşêre"
+
+msgid "History"
+msgstr "Dîrok"
+
 msgid "Home"
 msgstr "Mal"
 
+msgid "Home files"
+msgstr "Pelên malê"
+
+msgid "Home files differing between the selected archives"
+msgstr "Pelên malê yên ku di arşîvên hilbijartî de ji hev cuda ne"
+
 msgid "Home folder"
-msgstr "Peldanka Malê"
+msgstr "Peldanka malê"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Peldanka malê · Tenê yek pel · Herî zêde 1 GiB"
+
+msgid "Hot"
+msgstr "Germ"
+
+msgid "I understand. Continue"
+msgstr "Min fêm kir. Berdewam bike"
+
+msgid "I verified my backup and recovery path"
+msgstr "Min kopiya xwe ya ewlehiyê û rêya vegerandinê piştrast kirin"
+
+msgid "I/O error"
+msgstr "Çewtiya têketin/derketinê"
+
+msgid "Identifiers hidden."
+msgstr "Nasname hatin veşartin."
+
+msgid "Idle"
+msgstr "Bêkar"
+
+msgid "Image"
+msgstr "Wêne"
+
+msgid "Image exported to USB"
+msgstr "Wêne li ser USB hat derxistin"
+
+msgid "Image overflow"
+msgstr "Mezinahiya wêneyî ji sînor derbas dibe"
+
+msgid "Image verified"
+msgstr "Wêne hat piştrastkirin"
+
+msgid "Image · Read only"
+msgstr "Wêne · Tenê xwendin"
+
+msgid "Incremental"
+msgstr "Tenê guhertin"
+
+msgid "Incremental backup"
+msgstr "Kopiya ewlehiyê ya tenê guhertinan"
 
 msgid "Information"
 msgstr "Agahî"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Têketin"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Di chroot a bi destûra nivîsandinê de binêre an tamîr bike"
+
+msgid "Install age"
+msgstr "Temenê sazkirinê"
+
+msgid "Install stopped · "
+msgstr "Sazkirin rawestiya · "
+
+msgid "Installation"
+msgstr "Sazkirin"
+
 msgid "Installation and partitioning"
 msgstr "Sazkirin û dabeşkirina dîskê"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Sazkirin hat astengkirin. Danişîn û dîskê kontrol bike."
+
+msgid "Installed"
+msgstr "Sazkirî"
+
+msgid "Installed · Four partitions verified"
+msgstr "Saz bû · Çar beş hatin piştrastkirin"
+
+msgid "Insufficient free space."
+msgstr "Cihê vala têrê nake."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Cih têrê nake. Kapasîte û beşên vebijêrkî kontrol bike."
+
+msgid "Interface language"
+msgstr "Zimanê navrûyê"
+
+msgid "Interface scale"
+msgstr "Pîvana navrûyê"
+
+msgid "Internal layout"
+msgstr "Plana navxweyî"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Daxistinên qutbûyî bixweber berdewam dikin"
+
+msgid "Invalid compressed data"
+msgstr "Daneyên pêçayî nederbasdar in"
+
+msgid "Invalid extent"
+msgstr "Navber nederbasdar e"
+
+msgid "Invalid name"
+msgstr "Nav nederbasdar e"
+
+msgid "Invalid optional size."
+msgstr "Mezinahiya vebijêrkî nederbasdar e."
+
+msgid "Invalid partition"
+msgstr "Beş nederbasdar e"
+
+msgid "Invalid signature"
+msgstr "Îmze nederbasdar e"
+
+msgid "Invalid value. Check the size."
+msgstr "Nirx nederbasdar e. Mezinahiyê kontrol bike."
+
+msgid "Irreversible · Active slot"
+msgstr "Bêveger · Hêlîna çalak"
+
+msgid "January"
+msgstr "Çile"
+
+msgid "Join Wi-Fi"
+msgstr "Bi Wi-Fi ve girê bide"
+
+msgid "July"
+msgstr "Tîrmeh"
+
+msgid "June"
+msgstr "Hezîran"
+
+msgid "KDE and GNOME"
+msgstr "KDE û GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Pelan biparêze an ji sifirê dest pê bike"
+
+msgid "Keep my personal files"
+msgstr "Pelên min ên kesane biparêze"
+
+msgid "Keep power and USB connected."
+msgstr "Elektrîk û USB girêdayî bihêle."
+
+msgid "Keep power and storage connected."
+msgstr "Elektrîk û cîhaza hilanînê girêdayî bihêle."
+
+msgid "Keep power on until completion."
+msgstr "Heta biqede cîhazê venemirîne."
+
+msgid "Keep power on until the job completes."
+msgstr "Heta kar biqede cîhazê venemirîne."
+
+msgid "Keep the system"
+msgstr "Pergalê biparêze"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Heta kar biqede tabletê vekirî bihêle."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Hevoka şîfreya xwe biparêze. Ew nayê vegerandin."
+
 msgid "Kernel"
-msgstr "Kernel"
+msgstr "Kakil"
+
+msgid "Kernel and channel"
+msgstr "Kakil û kanal"
+
+msgid "Kernel oops"
+msgstr "Çewtiya kakilê (oops)"
+
+msgid "Kernel panic"
+msgstr "Panîka kakilê"
+
+msgid "Kernel recovery"
+msgstr "Vegerandina kakilê"
+
+msgid "Kernel · "
+msgstr "Kakil · "
+
+msgid "Key exists. Use session only."
+msgstr "Kilît ji berê ve heye. Tenê ji bo vê danişînê bi kar bîne."
+
+msgid "Key installation failed."
+msgstr "Sazkirina kilîtê bi ser neket."
+
+msgid "Keyboard"
+msgstr "Klavye"
+
+msgid "Keyboard layout"
+msgstr "Rêza klavyeyê"
+
+msgid "Keyboard layout and devices"
+msgstr "Rêza klavyeyê û cîhaz"
+
+msgid "Keys only"
+msgstr "Tenê kilît"
+
+msgid "Keys only · 15 min"
+msgstr "Tenê kilît · 15 deq"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Tenê xwendin"
 
 msgid "Language"
 msgstr "Ziman"
 
+msgid "Language and input"
+msgstr "Ziman û têketin"
+
 msgid "Language name"
 msgstr "Kurdî"
+
+msgid "Last byte"
+msgstr "Bayta dawî"
+
+msgid "Latest known local package"
+msgstr "Pakêta herêmî ya herî nû ya naskirî"
+
+msgid "Layout"
+msgstr "Plan"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Guhertinên planê bandorê li hemû qada daneyan dikin."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Ji bo Android herî kêm 64 GiB bihêle."
+
+msgid "Leaving cancels the download."
+msgstr "Heke derkevî, daxistin betal dibe."
+
+msgid "Light"
+msgstr "Ronî"
+
+msgid "Lines examined · "
+msgstr "Rêzên hatine kontrolkirin · "
+
+msgid "Linux space"
+msgstr "Cihê Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Kurteya LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly bê zêdeyan userdata ya resen bi kar tîne."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Taybet"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Bê hilbijêr"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Beşên vebijêrkî"
+
+msgid "List"
+msgstr "Lîste"
+
+msgid "List truncated"
+msgstr "Lîste hat kurtkirin"
+
+msgid "Local "
+msgstr "Li vê derê "
+
+msgid "Local ZIP"
+msgstr "ZIP ya herêmî"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Tora herêmî   ·   OpenSSH"
 
 msgid "Lock"
 msgstr "Kilît bike"
 
+msgid "Lock and monitor"
+msgstr "Kilît bike û bişopîne"
+
+msgid "Lock and session"
+msgstr "Kilît û danişîn"
+
+msgid "Lock private screens"
+msgstr "Ekranên taybet kilît bike"
+
+msgid "Lock rotation"
+msgstr "Zivirandinê kilît bike"
+
+msgid "Lock when idle at home"
+msgstr "Dema li Malê bêkar be kilît bike"
+
+msgid "Locking cancels the paused queue."
+msgstr "Kilîtkirin dora rawestandî betal dike."
+
+msgid "Locking ends authorization."
+msgstr "Kilîtkirin destûrê bi dawî dike."
+
+msgid "Logs"
+msgstr "Tomar"
+
+msgid "Looking for archives…"
+msgstr "Li arşîvan tê gerîn…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Pelên kesane"
+
+msgid "MTP + serial shell"
+msgstr "MTP + qalika rêzî"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Xwendin û nivîsandin"
+
+msgid "MTP · Read only"
+msgstr "MTP · Tenê xwendin"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Li ser heman ajokerê kopiyeke herêmî ya jêrqebareya kokê çêdike. Jêrqebareyên di hundirê wê de tê de nînin."
+
+msgid "Manage keys"
+msgstr "Kilîtan birêve bibe"
+
+msgid "Manual"
+msgstr "Bi destan"
+
+msgid "Manual capacity"
+msgstr "Kapasîteya bi destan"
+
+msgid "March"
+msgstr "Adar"
+
+msgid "May"
+msgstr "Gulan"
+
+msgid "Measured power"
+msgstr "Hêza pîvandî"
+
+msgid "Memory"
+msgstr "Bîr"
+
+msgid "Memory in use"
+msgstr "Bîra ku tê bikaranîn"
+
+msgid "Memory pressure · 10 s"
+msgstr "Zexta bîrê · 10 ç"
+
+msgid "Memory settings"
+msgstr "Mîhengên bîrê"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Veguhastina daneyên şîfrekirî yên Android nehatiye piştrastkirin."
+
+msgid "Minimums"
+msgstr "Sînorên herî kêm"
+
+msgid "Missing SSH public key."
+msgstr "Kilîta giştî ya SSH tune ye."
+
+msgid "Missing UFS partition"
+msgstr "Beşa UFS tune ye"
+
+msgid "Missing signature"
+msgstr "Îmze tune ye"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Monday"
+msgstr "dusêm"
+
+msgid "More actions  ›"
+msgstr "Kiryarên din  ›"
+
+msgid "Mount"
+msgstr "Girê bide"
+
+msgid "Mount failure"
+msgstr "Girêdan bi ser neket"
+
+msgid "Mount read-only"
+msgstr "Tenê ji bo xwendinê girê bide"
+
+msgid "Mouse"
+msgstr "Mişk"
+
 msgid "Move"
-msgstr "Guhestin"
+msgstr "Veguhêze"
+
+msgid "Move to"
+msgstr "Veguhêze bo"
 
 msgid "Moving"
-msgstr "Tê guhestin"
+msgstr "Tê veguhastin"
+
+msgid "My files over USB"
+msgstr "Pelên min bi USB"
 
 msgid "Name"
 msgstr "Nav"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Nav ji berê ve heye. Navekî nû hilbijêre."
+
+msgid "Name ↑"
+msgstr "Nav ↑"
+
+msgid "Name…"
+msgstr "Nav…"
+
+msgid "Network"
+msgstr "Tor"
+
+msgid "Network active"
+msgstr "Tor çalak e"
+
+msgid "Network backup"
+msgstr "Kopiya ewlehiyê li ser torê"
+
+msgid "Network operation failed"
+msgstr "Karê torê bi ser neket"
+
+msgid "Network profiles"
+msgstr "Profîlên torê"
+
+msgid "Network removed"
+msgstr "Tor hat rakirin"
+
+msgid "Network session ended."
+msgstr "Danişîna torê bi dawî bû."
+
+msgid "Network task"
+msgstr "Karê torê"
+
+msgid "Network · RX + TX"
+msgstr "Tor · RX + TX"
+
 msgid "New"
 msgstr "Nû"
 
+msgid "New file path"
+msgstr "Rêya nû ya pelî"
+
+msgid "New folder"
+msgstr "Peldanka nû"
+
+msgid "New unencrypted .img file"
+msgstr "Pelê nû yê .img yê bêşîfre"
+
 msgid "Next"
-msgstr "Pêş"
+msgstr "Pêşve"
+
+msgid "Next RAM terminal"
+msgstr "Termînala pêş a RAM"
+
+msgid "Next boot target"
+msgstr "Armanca bootkirina pêş"
+
+msgid "Next boot · "
+msgstr "Bootkirina pêş · "
+
+msgid "No Android data or shared boot state."
+msgstr "Daneyên Android an rewşa bootkirina hevpar tune ne."
+
+msgid "No IPv4"
+msgstr "Bê IPv4"
+
+msgid "No USB data link"
+msgstr "Girêdana daneyan a USB tune ye"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Ji bo vê hilbijartinê dîroka USB nehat dîtin. Pêşî kopiyeke ewlehiyê ya temam çêke."
+
+msgid "No adjacent space"
+msgstr "Cihê vala yê cîran tune ye"
+
+msgid "No battery"
+msgstr "Pîl tune ye"
+
+msgid "No differences in these home files."
+msgstr "Di van pelên malê de cudahî tune ye."
+
+msgid "No disks"
+msgstr "Dîsk tune ne"
+
+msgid "No eligible Fedora administrator."
+msgstr "Rêveberê guncaw ê Fedora tune ye."
+
+msgid "No eligible administrator"
+msgstr "Rêveberê guncaw tune ye"
+
+msgid "No eligible archives."
+msgstr "Arşîvên guncaw tune ne."
+
+msgid "No image"
+msgstr "Wêne tune ye"
+
+msgid "No items yet."
+msgstr "Hîn hêman tune ne."
+
+msgid "No matches"
+msgstr "Tu encam tune ye"
+
+msgid "No matching archives."
+msgstr "Arşîvên lihevhatî tune ne."
+
+msgid "No networks found. Scan again."
+msgstr "Tu tor nehat dîtin. Dîsa bigere."
+
+msgid "No partitions in this view."
+msgstr "Di vê dîtinê de beş tune ne."
+
+msgid "No password required"
+msgstr "Şîfre ne pêwîst e"
+
+msgid "No records"
+msgstr "Tomar tune ne"
+
+msgid "No records available."
+msgstr "Tomarên berdest tune ne."
+
+msgid "No records to export."
+msgstr "Tomarên ji bo derxistinê tune ne."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ji kompîturê bersiv nehat. Kabloya daneyan a USB kontrol bike û dîsa biceribîne."
+
+msgid "No saved computers"
+msgstr "Kompîturên tomarkirî tune ne"
+
+msgid "No sideload files."
+msgstr "Pelên sideload tune ne."
+
+msgid "No signature"
+msgstr "Îmze tune ye"
+
+msgid "No split without extra partitions."
+msgstr "Bê beşên zêde dabeşkirin nayê kirin."
+
+msgid "No trusted keyring"
+msgstr "Koma kilîtên pêbawer tune ye"
+
+msgid "No verified GPT."
+msgstr "GPT ya piştrastkirî tune ye."
+
+msgid "No verified installation path."
+msgstr "Rêya sazkirinê ya piştrastkirî tune ye."
+
+msgid "No verified reset image available."
+msgstr "Wêneyê vesazkirinê yê piştrastkirî ne berdest e."
+
+msgid "No visible error entries"
+msgstr "Tomarên çewtiyan ên xuya tune ne"
 
 msgid "Normal"
 msgstr "Asayî"
 
+msgid "Not charging"
+msgstr "Nayê barkirin"
+
+msgid "Not mounted"
+msgstr "Ne girêdayî ye"
+
+msgid "November"
+msgstr "Mijdar"
+
+msgid "OK"
+msgstr "Temam"
+
+msgid "October"
+msgstr "Cotmeh"
+
 msgid "Off"
 msgstr "Girtî"
+
+msgid "Offline"
+msgstr "Derhêl"
+
+msgid "Offline check"
+msgstr "Kontrola derhêl"
+
+msgid "On"
+msgstr "Vekirî"
+
+msgid "On-screen keyboard"
+msgstr "Klavyeya li ser ekranê"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Tenê kurteyên bênav li ser USB tên nivîsandin."
+
+msgid "Only empty folders can be deleted."
+msgstr "Tenê peldankên vala dikarin bên jêbirin."
+
+msgid "Only local package information is shown."
+msgstr "Tenê agahiyên herêmî yên pakêtan tên nîşandan."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Tenê kod û ravekirina kurt tê de ne."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Tenê bi PC ya xwe bawer be. Ev danişîn bi ukerec dikare Wi-Fi, SSH, pel, kopiyên ewlehiyê û nûkirinan birêve bibe. Qada xebatê ya qalikê demkî ye."
 
 msgid "Open"
 msgstr "Veke"
 
+msgid "Open MTP read-only"
+msgstr "MTP tenê ji bo xwendinê veke"
+
+msgid "Open USB from Home first."
+msgstr "Pêşî ji Malê USB veke."
+
+msgid "Open folder"
+msgstr "Peldankê veke"
+
+msgid "OpenPGP signature verified"
+msgstr "Îmzeya OpenPGP hat piştrastkirin"
+
+msgid "Operation failed"
+msgstr "Kar bi ser neket"
+
+msgid "Operation failed."
+msgstr "Kar bi ser neket."
+
+msgid "Operation failed. Try again."
+msgstr "Kar bi ser neket. Dîsa biceribîne."
+
+msgid "Operation stopped. "
+msgstr "Kar rawestiya. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Kar ne berdest e. Pêşmercên bootkirinê kontrol bike."
+
+msgid "Optional partitions"
+msgstr "Beşên vebijêrkî"
+
+msgid "Original extent"
+msgstr "Sînorên resen"
+
+msgid "Original partition table."
+msgstr "Tabloya resen a beşan."
+
+msgid "Original userdata capacity"
+msgstr "Kapasîteya resen a userdata"
+
+msgid "Other"
+msgstr "Yên din"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Cihê din ê guherînê an kakilê bê piştgirî"
+
+msgid "Out of memory"
+msgstr "Bîr têrê nake"
+
+msgid "Over voltage"
+msgstr "Voltaja zêde"
+
+msgid "Overheat"
+msgstr "Zêdegermbûn"
+
+msgid "Overview"
+msgstr "Dîtina giştî"
+
+msgid "Overwrite data"
+msgstr "Li ser daneyan binivîse"
+
 msgid "Owner"
 msgstr "Xwedî"
 
+msgid "Owner ID is preserved."
+msgstr "Nasnameya xwedî tê parastin."
+
 msgid "Ownership"
-msgstr "Xwedî"
+msgstr "Xwedîtî"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG li peldanka te ya malê hat tomarkirin."
+
+msgid "Package history"
+msgstr "Dîroka pakêtan"
+
+msgid "Package installation"
+msgstr "Sazkirina pakêtan"
+
+msgid "Partition backup verified"
+msgstr "Kopiya ewlehiyê ya beşê hat piştrastkirin"
+
+msgid "Partition details"
+msgstr "Hûrgiliyên beşê"
+
+msgid "Partition disk"
+msgstr "Dîskê dabeş bike"
+
+msgid "Partition manager"
+msgstr "Rêveberê beşan"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plana beşan · Rêzkirina 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Mezinahiyên beşan"
+
+msgid "Partitioning"
+msgstr "Dabeşkirin"
+
+msgid "Partitions"
+msgstr "Beş"
+
+msgid "Passed"
+msgstr "Derbas bû"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Hevoka şîfreyê · 8–128 bayt"
 
 msgid "Password"
 msgstr "Şîfre"
 
+msgid "Password and key · 5 min"
+msgstr "Şîfre û kilît · 5 deq"
+
+msgid "Password required"
+msgstr "Şîfre pêwîst e"
+
+msgid "Password · 5 min"
+msgstr "Şîfre · 5 deq"
+
+msgid "Password, idle lock and sharing"
+msgstr "Şîfre, kilîta dema bêkariyê û parvekirin"
+
 msgid "Paste"
-msgstr "Pêvekirin"
+msgstr "Pê ve bike"
+
+msgid "Pause"
+msgstr "Rawestîne"
+
+msgid "Paused"
+msgstr "Hatiye rawestandin"
+
+msgid "Pending"
+msgstr "Li bendê"
+
+msgid "Per action"
+msgstr "Ji bo her kiryarê"
 
 msgid "Performance"
 msgstr "Performans"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Ev hêman bi temamî bê jêbirin? Ev nayê vegerandin."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Ger 20 çirke girêdan çênebe destûr bi dawî dibe. Dikarî dîsa biceribînî."
+
 msgid "Permissions"
 msgstr "Destûr"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Daneyên kesane û sepanên zêde hevpar in."
+
+msgid "Physical keyboard"
+msgstr "Klavyeya fîzîkî"
+
+msgid "Physical partitions"
+msgstr "Beşên fîzîkî"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "ZIP ya Stable a 24ê Kanûna Pêşîn an ya firmware ya Xiaomi ya bi piştgirî li koka ajokera USB bi cih bike an li ser PC fermana adb sideload file.zip bixebitîne. Ev gav tenê pelî li RAM bar dike."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Îmzeya .zip.asc ya lihevhatî ya weşanger li kêleka ZIP bi cih bike."
+
+msgid "Plan new layout"
+msgstr "Plana nû çêke"
+
+msgid "Planned · information only"
+msgstr "Hat plankirin · Tenê ji bo agahiyê"
+
+msgid "Please wait…"
+msgstr "Ji kerema xwe raweste…"
+
+msgid "Poor"
+msgstr "Lawaz"
+
+msgid "Power button · Turn off display"
+msgstr "Bişkoka hêzê · Ekranê bigire"
+
+msgid "Power or layout changed"
+msgstr "Elektrîk an plan guherî"
+
+msgid "Power source"
+msgstr "Çavkaniya hêzê"
+
+msgid "Powered"
+msgstr "Bi elektrîkê ve girêdayî"
+
+msgid "Preflight changed"
+msgstr "Encama kontrola pêşîn guherî"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Tenê pelan amade dike. Li tu beşê nayê nivîsandin."
+
+msgid "Preparing encrypted backup"
+msgstr "Kopiya ewlehiyê ya şîfrekirî tê amadekirin"
+
+msgid "Preparing installation"
+msgstr "Sazkirin tê amadekirin"
+
+msgid "Preparing system files…"
+msgstr "Pelên pergalê tên amadekirin…"
 
 msgid "Preview"
 msgstr "Pêşdîtin"
 
+msgid "Preview unavailable."
+msgstr "Pêşdîtin ne berdest e."
+
 msgid "Previous"
-msgstr "Paş"
+msgstr "Berê"
+
+msgid "Previous boot"
+msgstr "Bootkirina berê"
+
+msgid "Privacy"
+msgstr "Nepenîtî"
+
+msgid "Processes"
+msgstr "Pêvajo"
+
+msgid "Processing"
+msgstr "Tê xebitandin"
+
+msgid "Processor"
+msgstr "Pêvajoker"
+
+msgid "Profile permissions"
+msgstr "Destûrên profîlê"
 
 msgid "Properties"
 msgstr "Taybetmendî"
 
+msgid "Proposed layout"
+msgstr "Plana pêşniyarkirî"
+
+msgid "Protected"
+msgstr "Parastî"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Beşa parastî · Nayê guhertin"
+
+msgid "Protective MBR signature differs"
+msgstr "Îmzeya MBR ya parêzvan cuda ye"
+
+msgid "Queue"
+msgstr "Dor"
+
+msgid "RAM copy required"
+msgstr "Kopiyek di RAM de pêwîst e"
+
+msgid "RAM only"
+msgstr "Tenê RAM"
+
+msgid "RPM database"
+msgstr "Danegeha RPM"
+
+msgid "RPM integrity"
+msgstr "Yekparebûna RPM"
+
+msgid "Raw disk access"
+msgstr "Gihîştina rasterast a dîskê"
+
+msgid "Raw partition"
+msgstr "Beşa xav"
+
+msgid "Read"
+msgstr "Bixwîne"
+
+msgid "Read USB drive"
+msgstr "Ajokera USB bixwîne"
+
+msgid "Read only"
+msgstr "Tenê xwendin"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Tenê xwendin · Pelên heyî naguherin."
+
+msgid "Read only · GPT"
+msgstr "Tenê xwendin · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Beşê bi temamî bixwîne û wêneyekî şîfrekirî li ser USB tomar bike. Her du hêlînên bootkirinê wek xwe dimînin."
+
+msgid "Read-only MTP"
+msgstr "MTP tenê ji bo xwendinê"
+
+msgid "Read-only inspection"
+msgstr "Lêkolîna tenê bi xwendinê"
+
+msgid "Read-only location or access denied."
+msgstr "Cih tenê ji bo xwendinê ye an gihîştin hat redkirin."
+
+msgid "Read-only snapshot"
+msgstr "Wêneyê gavê yê tenê ji bo xwendinê"
+
+msgid "Read-only snapshot created"
+msgstr "Wêneyê gavê yê tenê ji bo xwendinê hat afirandin"
+
+msgid "Readback mismatch"
+msgstr "Daneyên ji nû ve xwendî li hev nayên"
+
+msgid "Reading USB…"
+msgstr "USB tê xwendin…"
+
+msgid "Reboot system"
+msgstr "Pergalê ji nû ve bide destpêkirin"
+
+msgid "Receive ZIP"
+msgstr "ZIP bistîne"
+
+msgid "Reclaimable"
+msgstr "Dikare vala bibe"
+
+msgid "Recovery"
+msgstr "Rizgarkirin"
+
+msgid "Recovery key saved."
+msgstr "Kilîta rizgarkirinê hat tomarkirin."
+
+msgid "Recovery login only"
+msgstr "Tenê têketina rizgarkirinê"
+
+msgid "Recovery slots"
+msgstr "Hêlînên rizgarkirinê"
+
+msgid "Recovery wizard"
+msgstr "Alîkarê rizgarkirinê"
+
+msgid "Redact logs"
+msgstr "Agahiyên hestiyar di tomaran de veşêre"
+
+msgid "Refresh"
+msgstr "Nû bike"
+
+msgid "Refresh current sizes."
+msgstr "Mezinahiyên heyî nû bike."
+
+msgid "Regular archive required"
+msgstr "Arşîv divê pelekî asayî be"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora ji nû ve saz bibe û hesab û /home bên parastin?"
+
+msgid "Reject"
+msgstr "Red bike"
+
+msgid "Rejected · "
+msgstr "Hat redkirin · "
+
+msgid "Release"
+msgstr "Guherto"
+
+msgid "Release to unlock"
+msgstr "Ji bo vekirina kilîtê berde"
+
 msgid "Remove"
-msgstr "Rakirin"
+msgstr "Rake"
+
+msgid "Removes extra Linux partitions."
+msgstr "Beşên zêde yên Linux radike."
 
 msgid "Rename"
 msgstr "Nav biguhere"
 
 msgid "Repair"
-msgstr "Tamîr"
+msgstr "Tamîr bike"
+
+msgid "Repair core packages"
+msgstr "Pakêtên bingehîn tamîr bike"
+
+msgid "Repair system"
+msgstr "Pergalê tamîr bike"
+
+msgid "Repair with DNF"
+msgstr "Bi DNF tamîr bike"
+
+msgid "Repair…"
+msgstr "Tamîr bike…"
+
+msgid "Report"
+msgstr "Rapor"
+
+msgid "Requires a known host and key."
+msgstr "Mêvandarekî naskirî û kilît pêwîst in."
+
+msgid "Requires signed installation media."
+msgstr "Medyaya sazkirinê ya îmzekirî pêwîst e."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Kopiya ewlehiyê ya resen a GPT ya vê cîhazê pêwîst e."
+
+msgid "Rescue image size"
+msgstr "Mezinahiya wêneyê rizgarkirinê"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Ji bo Fedora herî kêm 40 GiB veqetîne."
 
 msgid "Reset"
-msgstr "Vesazkirin"
+msgstr "Vesaz bike"
+
+msgid "Reset Fedora"
+msgstr "Fedora vesaz bike"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP û DNS vegerin mîhenga bixweber?"
+
+msgid "Reset Linux"
+msgstr "Linux vesaz bike"
+
+msgid "Reset complete"
+msgstr "Vesazkirin qediya"
 
 msgid "Restart"
-msgstr "Ji Nû Ve Bide Destpêkirin"
+msgstr "Ji nû ve bide destpêkirin"
+
+msgid "Restart confirmation"
+msgstr "Piştrastkirina destpêkirina ji nû ve"
+
+msgid "Restart now?"
+msgstr "Niha ji nû ve dest pê bike?"
+
+msgid "Restore"
+msgstr "Vegerîne"
+
+msgid "Restore a file from this archive"
+msgstr "Ji vê arşîvê pelekî vegerîne"
+
+msgid "Restore local kernel"
+msgstr "Kakilê herêmî vegerîne"
+
+msgid "Restore one file"
+msgstr "Pelekî vegerîne"
+
+msgid "Restore stock"
+msgstr "Vegerîne rewşa resen"
+
+msgid "Restore stock layout"
+msgstr "Plana resen vegerîne"
+
+msgid "Restore the original swappiness."
+msgstr "Nirxê resen ê swappiness vegerîne."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Ji linux.img ya lihevhatî ku bi RPM hatiye piştrastkirin vmlinuz vegerîne. Ya resen biparêze. Hêlînên bootkirinê naguherin."
+
+msgid "Restore your primary group"
+msgstr "Koma xwe ya sereke vegerîne"
+
+msgid "Restores the Android data partition."
+msgstr "Beşa daneyan a Android vedigerîne."
 
 msgid "Resume"
-msgstr "Domandin"
+msgstr "Berdewam bike"
+
+msgid "Resume chain"
+msgstr "Zincîrê bidomîne"
+
+msgid "Retry"
+msgstr "Dîsa biceribîne"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Vegere Malê, ajokereke ext4 an exFAT girê bide û bi Kopiya ewlehiyê veke."
+
+msgid "Review"
+msgstr "Binirxîne"
+
+msgid "Review and extract to a folder"
+msgstr "Binirxîne û derxe peldankekê"
+
+msgid "Review errors and export a report"
+msgstr "Çewtiyan binirxîne û raporekê derxe derve"
+
+msgid "Review required"
+msgstr "Nirxandin pêwîst e"
+
+msgid "Review…"
+msgstr "Binirxîne…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Xetera windabûna daneyan heye. Armancê kontrol bike."
+
+msgid "Role and state"
+msgstr "Rol û rewş"
+
+msgid "Role, speed and power"
+msgstr "Rol, lez û hêz"
+
+msgid "Root digest mismatch"
+msgstr "Kurteya kokê li hev nayê"
+
+msgid "Root only"
+msgstr "Tenê kok"
+
+msgid "Root unverified"
+msgstr "Kok nehat piştrastkirin"
+
+msgid "Rotation"
+msgstr "Zivirandin"
+
+msgid "Running kernel"
+msgstr "Kakilê ku dixebite"
+
+msgid "Rust shell"
+msgstr "Qalika Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Qalika Rust an chroot a Fedora"
+
+msgid "SELinux labels"
+msgstr "Etîketên SELinux"
+
+msgid "SHA finish"
+msgstr "Dawîkirina hesabkirina SHA"
+
+msgid "SHA init"
+msgstr "Destpêkirina SHA"
+
+msgid "SHA update"
+msgstr "Nûkirina SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 tê kontrolkirin. Sazkirin tune ye."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 li hev tê · Bê îmze"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 li hev nayê"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 hat piştrastkirin"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 hat piştrastkirin · Îmzeyê kontrol bike"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 hat piştrastkirin. Li tu beşê nayê nivîsandin."
+
+msgid "SSH destination"
+msgstr "Armanca SSH"
+
+msgid "SSH key only"
+msgstr "Tenê kilîta SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH li ser Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH bi şîfreyê"
+
+msgid "Safety checks"
+msgstr "Kontrolên ewlehiyê"
+
+msgid "Safety timer expire"
+msgstr "Dema demjimêra ewlehiyê derbas bû"
+
+msgid "Sample text"
+msgstr "Nivîsa nimûne"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Tenê nivîsa nimûne ye. Şîfreyê nenivîse."
+
+msgid "Saturday"
+msgstr "sept"
 
 msgid "Save"
 msgstr "Tomar bike"
 
+msgid "Save GPT"
+msgstr "GPT tomar bike"
+
+msgid "Save GPT to RAM"
+msgstr "GPT li RAM tomar bike"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT li USB tomar bike û kontrol bike"
+
+msgid "Save network   ·   Off"
+msgstr "Torê tomar bike   ·   Girtî"
+
+msgid "Save network   ·   On"
+msgstr "Torê tomar bike   ·   Vekirî"
+
+msgid "Save permissions"
+msgstr "Destûran tomar bike"
+
+msgid "Save · Off"
+msgstr "Tomar bike · Girtî"
+
+msgid "Save · On"
+msgstr "Tomar bike · Vekirî"
+
+msgid "Saved networks"
+msgstr "Torên tomarkirî"
+
+msgid "Saved password"
+msgstr "Şîfreya tomarkirî"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Hat tomarkirin · Ji bo sepandinê dîsa girê bide"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Kopiyeke ewlehiyê ya GPT li ser USB tomar dike."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Pîvan, ronahî, dirb û zivirandin"
+
+msgid "Scan"
+msgstr "Bigere"
+
+msgid "Scanning"
+msgstr "Tê gerîn"
+
+msgid "Scanning…"
+msgstr "Tê gerîn…"
+
+msgid "Screen off"
+msgstr "Ekran girtî ye"
+
+msgid "Screenshot"
+msgstr "Wêneyê ekranê"
+
 msgid "Search"
 msgstr "Lêgerîn"
 
+msgid "Search folder"
+msgstr "Li peldankê bigere"
+
+msgid "Second only"
+msgstr "Tenê duyem"
+
+msgid "Security and privacy"
+msgstr "Ewlehî û nepenîtî"
+
+msgid "Select"
+msgstr "Hilbijêre"
+
+msgid "Select USB data partition"
+msgstr "Beşa daneyan a USB hilbijêre"
+
+msgid "Select a layout or stock restore first."
+msgstr "Pêşî planekê an vegera rewşa resen hilbijêre."
+
 msgid "Select all"
-msgstr "Tevî Hilbijêre"
+msgstr "Hemûyan hilbijêre"
+
+msgid "Select files"
+msgstr "Pelan hilbijêre"
+
+msgid "Select files and verify the copy"
+msgstr "Pelan hilbijêre û kopiyê piştrast bike"
+
+msgid "Select second archive"
+msgstr "Arşîva duyem hilbijêre"
+
+msgid "Select the other slot to verify it."
+msgstr "Ji bo piştrastkirinê hêlîna din hilbijêre."
+
+msgid "Select to preview"
+msgstr "Ji bo pêşdîtinê hilbijêre"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Dê pelên hilbijartî li ser USB bên jibergirtin û piştrastkirin."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Wêneyekî îmzekirî bişîne an ajokereke USB têxe."
+
+msgid "Send the signature in ADB mode."
+msgstr "Di moda ADB de îmzeyê bişîne."
+
+msgid "September"
+msgstr "Îlon"
+
+msgid "Serial shell"
+msgstr "Qalika rêzî"
+
+msgid "Serial shell active"
+msgstr "Qalika rêzî çalak e"
+
+msgid "Server active"
+msgstr "Pêşkêşker çalak e"
+
+msgid "Services"
+msgstr "Xizmet"
+
+msgid "Session"
+msgstr "Danişîn"
+
+msgid "Session closed. Sign in again."
+msgstr "Danişîn hat girtin. Dîsa têkeve."
+
+msgid "Session key installed."
+msgstr "Kilîta danişînê hat sazkirin."
+
+msgid "Session only"
+msgstr "Tenê vê danişînê"
+
+msgid "Set SSH password"
+msgstr "Şîfreya SSH diyar bike"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Ji bo rizgarkirinê şîfreyekê diyar bike. Dema tor radiweste pel û kilît winda dibin."
+
+msgid "Set an SSH password"
+msgstr "Şîfreyeke SSH diyar bike"
+
+msgid "Set password and start SSH"
+msgstr "Şîfreyê diyar bike û SSH bide destpêkirin"
+
+msgid "Set size"
+msgstr "Mezinahiyê diyar bike"
+
+msgid "Set start"
+msgstr "Destpêkê diyar bike"
 
 msgid "Settings"
 msgstr "Mîheng"
 
+msgid "Settings · Could not save"
+msgstr "Mîheng · Nehat tomarkirin"
+
+msgid "Setup"
+msgstr "Rêkxistin"
+
+msgid "Setup preparation"
+msgstr "Amadekirina rêkxistinê"
+
+msgid "Share Linux volume"
+msgstr "Qebareya Linux parve bike"
+
+msgid "Sharing /home over MTP"
+msgstr "/home bi MTP tê parvekirin"
+
+msgid "Shell"
+msgstr "Qalik"
+
+msgid "Shell and files"
+msgstr "Qalik û pel"
+
+msgid "Short image"
+msgstr "Wêne ji ya bendewar kurtir e"
+
+msgid "Show"
+msgstr "Nîşan bide"
+
+msgid "Show partitions"
+msgstr "Beşan nîşan bide"
+
+msgid "Shrinking disabled"
+msgstr "Biçûkkirin neçalak e"
+
+msgid "Sign in as an administrator"
+msgstr "Wek rêveber têkeve"
+
+msgid "Sign in to the terminal"
+msgstr "Têkeve termînalê"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Bi şîfreya xwe ya Fedora têkeve an bi ssh-key li ser girêdana rêzî kilîteke giştî ya Ed25519 bişîne."
+
+msgid "Signature check"
+msgstr "Kontrola îmzeyê"
+
+msgid "Signature present"
+msgstr "Îmze heye"
+
+msgid "Signed receipts"
+msgstr "Meqbûzên îmzekirî"
+
+msgid "Since install "
+msgstr "Ji dema sazkirinê ve "
+
 msgid "Size"
 msgstr "Mezinahî"
+
+msgid "Size "
+msgstr "Mezinahî "
+
+msgid "Size ↓"
+msgstr "Mezinahî ↓"
+
+msgid "Slot"
+msgstr "Hêlîn"
+
+msgid "Slot "
+msgstr "Hêlîn "
+
+msgid "Slot change currently locked."
+msgstr "Niha guhertina hêlînê kilîtkirî ye."
+
+msgid "Slot unavailable"
+msgstr "Hêlîn ne berdest e"
+
+msgid "Snapshot"
+msgstr "Wêneyê gavê"
+
+msgid "Snapshots"
+msgstr "Wêneyên gavê"
 
 msgid "Sorting"
 msgstr "Rêzkirin"
 
+msgid "Source"
+msgstr "Çavkanî"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Çavkanî an ajokera USB ya girêdayî tune ye."
+
+msgid "Space"
+msgstr "Cih"
+
+msgid "Space allocation"
+msgstr "Veqetandina cihê vala"
+
+msgid "Space released   ·   "
+msgstr "Cihê valakirî   ·   "
+
+msgid "Space · "
+msgstr "Cih · "
+
+msgid "Speed / maximum"
+msgstr "Lez / herî zêde"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24ê Kanûna Pêşîn"
+
+msgid "Staged"
+msgstr "Amadekirî"
+
+msgid "Standalone Recovery"
+msgstr "Rizgarkirina serbixwe"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Rizgarkirina serbixwe · PID 1"
+
+msgid "Start"
+msgstr "Dest pê bike"
+
+msgid "Start "
+msgstr "Destpêk "
+
+msgid "Start ZRAM"
+msgstr "ZRAM bide destpêkirin"
+
+msgid "Start backup"
+msgstr "Dest bi kopiya ewlehiyê bike"
+
+msgid "Start repair"
+msgstr "Dest bi tamîrê bike"
+
+msgid "Starting"
+msgstr "Dest pê dike"
+
+msgid "Starting ADB…"
+msgstr "ADB dest pê dike…"
+
+msgid "Starting network services…"
+msgstr "Xizmetên torê dest pê dikin…"
+
+msgid "Status"
+msgstr "Rewş"
+
+msgid "Stock images required"
+msgstr "Wêneyên resen pêwîst in"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Mezinahiya userdata ya resen li hev nayê. Dabeşkirinê eyar bike."
+
 msgid "Stop"
-msgstr "Sekinandin"
+msgstr "Rawestîne"
+
+msgid "Stop SSH"
+msgstr "SSH rawestîne"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM-a vala rawestîne"
+
+msgid "Stop network"
+msgstr "Torê rawestîne"
+
+msgid "Stop networking and serial first."
+msgstr "Pêşî tor û qalika rêzî rawestîne."
+
+msgid "Stop networking before starting ADB."
+msgstr "Berî ku ADB dest pê bike torê rawestîne."
+
+msgid "Stop networking first."
+msgstr "Pêşî torê rawestîne."
+
+msgid "Stop serial first."
+msgstr "Pêşî qalika rêzî rawestîne."
+
+msgid "Stop sharing"
+msgstr "Parvekirinê rawestîne"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Piştî veguhastinê parvekirinê rawestîne. Di Fedora / Xiaomi ZIP de piştrast bike. Veguhastin tenê li RAM dinivîse."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Pêşî li rûpela Wi-Fi danişîna torê bi dawî bike."
+
+msgid "Stopping"
+msgstr "Tê rawestandin"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Li ser çewtiyê radiweste. Kopiyên qediyayî tên parastin."
+
+msgid "Storage"
+msgstr "Cihê hilanînê"
+
+msgid "Storage check"
+msgstr "Kontrola cihê hilanînê"
+
+msgid "Storage or system change"
+msgstr "Guhertina cihê hilanînê an pergalê"
+
+msgid "Storage usage"
+msgstr "Bikaranîna cihê hilanînê"
+
+msgid "Storage —"
+msgstr "Cihê hilanînê —"
+
+msgid "Stylus"
+msgstr "Pênûsa dîjîtal"
+
+msgid "Summary"
+msgstr "Kurte"
+
+msgid "Summary exported"
+msgstr "Kurte hat derxistin"
+
+msgid "Sunday"
+msgstr "yêksêm"
+
+msgid "Super digest mismatch"
+msgstr "Kurteya super li hev nayê"
+
+msgid "Supported"
+msgstr "Piştgirî heye"
+
+msgid "Suspended"
+msgstr "Hat hilawîstin"
+
+msgid "Swap"
+msgstr "Cihê guherînê"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Cihê guherînê tê bikaranîn · Bi destpêkirina ji nû ve vala dibe"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Cihê guherînê · Herî kêm 1 GiB"
+
+msgid "Swappiness"
+msgstr "Meyla bikaranîna cihê guherînê"
+
+msgid "Swipe up to unlock"
+msgstr "Ji bo vekirina kilîtê tiliya xwe ber bi jor ve bikişîne"
+
+msgid "Sync failed"
+msgstr "Hevdemkirin bi ser neket"
 
 msgid "System and disk"
 msgstr "Pergal û dîsk"
 
+msgid "System archives"
+msgstr "Arşîvên pergalê"
+
+msgid "System files can be changed or deleted."
+msgstr "Pelên pergalê dikarin bên guhertin an jêbirin."
+
 msgid "System health"
 msgstr "Rewşa pergalê"
+
+msgid "System repair"
+msgstr "Tamîra pergalê"
+
+msgid "System slot"
+msgstr "Hêlîna pergalê"
+
+msgid "System slots"
+msgstr "Hêlînên pergalê"
+
+msgid "System summary"
+msgstr "Kurteya pergalê"
+
+msgid "System terminal"
+msgstr "Termînala pergalê"
+
+msgid "Tap for SFTP and resume"
+msgstr "Ji bo SFTP û domandinê dest lê bide"
+
+msgid "Tap to change a filter"
+msgstr "Ji bo guhertina parzûnê dest lê bide"
+
+msgid "Target"
+msgstr "Armanc"
+
+msgid "Target folder already exists."
+msgstr "Peldanka armancê ji berê ve heye."
+
+msgid "Task"
+msgstr "Kar"
+
+msgid "Task session"
+msgstr "Danişîna karê"
+
+msgid "Temperature"
+msgstr "Germahî"
+
+msgid "Temporary RAM session"
+msgstr "Danişîna demkî ya RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Pelên demkî · RAM"
 
 msgid "Terminal"
 msgstr "Termînal"
 
+msgid "Terminal limit"
+msgstr "Sînorê termînalê"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Wêneyê bootkirinê û rêya vegera rewşa berê nehatin piştrastkirin. Hêlîna çalak biparêze."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Armanc û çavkanî ji hev cuda ne. Ya resen biparêze û ajokereke din biceribîne."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT ya resen nikare pelan vegerîne."
+
+msgid "Thermals"
+msgstr "Germahî"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ev rol nikarin li Android + Fedora bên zêdekirin."
+
+msgid "This backup excludes home files."
+msgstr "Pelên malê di vê kopiya ewlehiyê de nînin."
+
+msgid "This control requires an active desktop session."
+msgstr "Ji bo vê kontrolê danişîneke çalak a sermaseyê pêwîst e."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ji bo vî karî rêveberê Fedora ya sazkirî pêwîst e."
+
+msgid "Thursday"
+msgstr "pêncsêm"
+
+msgid "Timeout"
+msgstr "Sînorê demê"
+
+msgid "Total"
+msgstr "Tevahî"
+
+msgid "Total DNF cache "
+msgstr "Tevahiya pêşbîra DNF "
+
+msgid "Touch to apply"
+msgstr "Ji bo sepandinê dest lê bide"
+
+msgid "Trailing image bytes"
+msgstr "Li dawiya wêneyî baytên zêde hene"
+
+msgid "Transfer cancelled."
+msgstr "Veguhastin hat betalkirin."
+
+msgid "Transfer complete"
+msgstr "Veguhastin qediya"
+
+msgid "Transfer error"
+msgstr "Çewtiya veguhastinê"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Tenê veguhastin · Ji bo sazkirinê îmze pêwîst e"
+
+msgid "Transfer state unavailable."
+msgstr "Rewşa veguhastinê ne berdest e."
+
+msgid "Truncated ZIP member"
+msgstr "Hêmana ZIP kêm e"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Kompîtura pêbawer · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Kompîturên pêbawer"
+
+msgid "Tuesday"
+msgstr "sêsêm"
+
+msgid "Turbo charge"
+msgstr "Barkirina turbo"
+
+msgid "Turbo charging"
+msgstr "Bi turbo tê barkirin"
+
+msgid "Two Fedora copies"
+msgstr "Du kopiyên Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Ji bo piştrastkirinê WRITE binivîse"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Ji bo piştrastkirinê binivîse · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS û xwedîtî"
+
+msgid "UFS driver"
+msgstr "Ajokarê UFS"
+
+msgid "UFS free"
+msgstr "Cihê vala yê UFS"
+
+msgid "UFS partitions"
+msgstr "Beşên UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blokên ji bo dema pêwîstiyê"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Her hilbijartin zincîra xwe ya kopiyên ewlehiyê heye"
+
+msgid "USB + network"
+msgstr "USB + tor"
+
+msgid "USB Connection"
+msgstr "Girêdana USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Dîska USB   /   Tevahiya beşa Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB û arşîvên daxistî"
+
 msgid "USB and snapshots"
 msgstr "USB û wêneyên gavê"
 
+msgid "USB backup"
+msgstr "Kopiya ewlehiyê li ser USB"
+
+msgid "USB backups"
+msgstr "Kopiyên ewlehiyê li ser USB"
+
+msgid "USB chain verified"
+msgstr "Zincîra USB hat piştrastkirin"
+
+msgid "USB change · Data loss risk"
+msgstr "Guhertina USB · Xetera windabûna daneyan"
+
+msgid "USB configured"
+msgstr "USB hat mîhengkirin"
+
+msgid "USB connection"
+msgstr "Girêdana USB"
+
+msgid "USB devices"
+msgstr "Cîhazên USB"
+
+msgid "USB drive"
+msgstr "Ajokera USB"
+
+msgid "USB error"
+msgstr "Çewtiya USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Peldanka USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "Cihê vala yê USB"
+
+msgid "USB image detected"
+msgstr "Wêneyê USB hat dîtin"
+
+msgid "USB input is detected automatically."
+msgstr "Têketina USB bixweber tê dîtin."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB an ADB · ZIP ya resen"
+
+msgid "USB partition written and verified"
+msgstr "Beşa USB hat nivîsandin û piştrastkirin"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Siyaseta USB berî têketinê MTP asteng dike."
+
+msgid "USB policy blocks data before login."
+msgstr "Siyaseta USB berî têketinê daneyan asteng dike."
+
+msgid "USB recovery media"
+msgstr "Medyaya rizgarkirinê ya USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Peldanka kokê ya USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Rêkxistina USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Parvekirina USB li benda piştrastkirina cîhazê ye."
+
+msgid "USB tools"
+msgstr "Amûrên USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ne berdest e. Parvekirin girtî ye."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi û SSH"
+
+msgid "Unallocated"
+msgstr "Nehat veqetandin"
+
+msgid "Unavailable"
+msgstr "Ne berdest e"
+
+msgid "Undo"
+msgstr "Vegerîne"
+
+msgid "Undo only the last unused creation"
+msgstr "Tenê afirandina beşa dawî ya nebikaranî vegerîne"
+
+msgid "Undo…"
+msgstr "Vegerîne…"
+
+msgid "Unexpected UFS extent"
+msgstr "Navbera UFS ya nedihate hêvîkirin"
+
+msgid "Unexpected shutdown"
+msgstr "Vemirîna ji nişka ve"
 
 msgid "Unknown"
 msgstr "Nenas"
 
 msgid "Unlock"
 msgstr "Kilîtê veke"
+
+msgid "Unlock encrypted storage"
+msgstr "Kilîta cihê hilanînê yê şîfrekirî veke"
+
+msgid "Unlock rotation"
+msgstr "Kilîta zivirandinê veke"
+
+msgid "Unlock storage"
+msgstr "Kilîta cihê hilanînê veke"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Pêşî kilîta dîska şîfrekirî veke."
+
+msgid "Unmount"
+msgstr "Girêdanê rake"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Girêdana Fedora rake û kontrola e2fsck ya tenê bi xwendinê bixebitîne."
+
+msgid "Unsafe device or power state"
+msgstr "Rewşa cîhazê an elektrîkê ne ewle ye"
+
+msgid "Unspecified failure"
+msgstr "Têkçûna nediyar"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP ya firmware ya Uke bê piştgirî ye an xerab bûye"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP ya fastboot bê piştgirî ye an xerab bûye"
+
+msgid "Unsupported payload"
+msgstr "Pakêta daneyan a bê piştgirî"
+
+msgid "Unsupported sparse chunk"
+msgstr "Piştgiriya vê parçeya wêneyê bi valahî tune ye"
+
+msgid "Until reboot"
+msgstr "Heta destpêkirina ji nû ve"
+
+msgid "Unverified partition geometry"
+msgstr "Geometriya beşê nehatiye piştrastkirin"
+
+msgid "Update"
+msgstr "Nû bike"
+
+msgid "Update Fedora"
+msgstr "Fedora nû bike"
+
+msgid "Update or repair with DNF"
+msgstr "Bi DNF nû an tamîr bike"
+
+msgid "Updating"
+msgstr "Tê nûkirin"
+
+msgid "Uptime"
+msgstr "Dema xebatê"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Kilîteke SSH ya tomarkirî herî zêde 15 deqeyan bi kar bîne. Kilîtkirin an rawestandina torê gihîştinê bi dawî dike."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Tenê medyaya USB ya ku dikarî bavêjî bi kar bîne. Pergala pelan wek xwe dimîne."
+
+msgid "Use key only"
+msgstr "Tenê kilîtê bi kar bîne"
+
+msgid "Use the built-in touchscreen."
+msgstr "Ekrana destdanê ya navxweyî bi kar bîne."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Ekrana destdanê bi kar bîne û şîfreya xwe binivîse."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Tenê Wi-Fi ya pêbawer bi kar bîne. Bikarhênerê hilbijartî yê Fedora dikare pênc deqeyan bi şîfre an kilîta tomarkirî têkeve. Şopa tiliya mêvandar li ser PC piştrast bike."
+
+msgid "User session"
+msgstr "Danişîna bikarhêner"
+
+msgid "Verified"
+msgstr "Hat piştrastkirin"
+
+msgid "Verify"
+msgstr "Piştrast bike"
+
+msgid "Verify ZIP"
+msgstr "ZIP piştrast bike"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Li heman armancê zincîrê piştrast bike û dirêj bike"
+
+msgid "Verify and stage"
+msgstr "Piştrast bike û amade bike"
+
+msgid "Verify chain"
+msgstr "Zincîrê piştrast bike"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Ji bo sazkirinê çar wêneyên Fedora piştrast bike. Piştrastkirina firmware ya Xiaomi qet li ser beşan nanivîse."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kilîta mêvandar piştrast bike · reget / reput"
+
+msgid "Verify image"
+msgstr "Wêneyî piştrast bike"
+
+msgid "Verify installer…"
+msgstr "Sazker piştrast bike…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Pelê herêmî yê vmlinuz piştrast bike"
+
+msgid "Verify this host key on your PC."
+msgstr "Vê kilîta mêvandar li ser PC ya xwe piştrast bike."
+
+msgid "Verifying"
+msgstr "Tê piştrastkirin"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 tê piştrastkirin…"
+
+msgid "View contents"
+msgstr "Naverokê nîşan bide"
+
+msgid "View log"
+msgstr "Tomarê nîşan bide"
+
+msgid "View logs"
+msgstr "Tomaran nîşan bide"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "HIŞYARÎ — GIHÎŞTINA TAM A DÎSKÊ"
+
+msgid "WPA2 password"
+msgstr "Şîfreya WPA2"
+
+msgid "Waiting for PC"
+msgstr "Li benda PC ye"
+
+msgid "Waiting for a computer"
+msgstr "Li benda kompîturekê ye"
+
+msgid "Waiting for host"
+msgstr "Li benda mêvandar e"
+
+msgid "Waiting for the computer"
+msgstr "Li benda kompîturê ye"
+
+msgid "Warm"
+msgstr "Germik"
+
+msgid "Warning"
+msgstr "Hişyarî"
+
+msgid "Watchdog"
+msgstr "Demjimêra çavdêriyê"
+
+msgid "Watchdog timer expire"
+msgstr "Dema demjimêra çavdêriyê derbas bû"
+
+msgid "Wear warning"
+msgstr "Hişyariya kevnbûnê"
+
+msgid "Wednesday"
+msgstr "çarsêm"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Cîhaza Wi-Fi ne berdest e."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Cîhaza Wi-Fi nayê birêvebirin."
+
+msgid "Wi-Fi interface missing."
+msgstr "Navrûya Wi-Fi tune ye."
+
+msgid "Wi-Fi password"
+msgstr "Şîfreya Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Bê Fedora, Wi-Fi û SSH di RAM de dixebitin."
+
+msgid "Working"
+msgstr "Dixebite"
+
+msgid "Working…"
+msgstr "Dixebite…"
+
+msgid "Writable clone"
+msgstr "Klona bi destûra nivîsandinê"
+
+msgid "Writable clone created"
+msgstr "Klona bi destûra nivîsandinê hat afirandin"
+
+msgid "Write"
+msgstr "Binivîse"
+
+msgid "Write and verify"
+msgstr "Binivîse û piştrast bike"
+
+msgid "Write failed"
+msgstr "Nivîsandin bi ser neket"
+
+msgid "Write image"
+msgstr "Wêneyî binivîse"
+
+msgid "Write not verified. Check disk. "
+msgstr "Nivîsandin nehat piştrastkirin. Dîskê kontrol bike. "
+
+msgid "Write to partition…"
+msgstr "Li ser beşê binivîse…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Nivîsandin nehat piştrastkirin. Kopiya xwe ya ewlehiyê ya USB biparêze."
+
+msgid "Writeback"
+msgstr "Nivîsandina paşdem"
+
+msgid "Write…"
+msgstr "Binivîse…"
+
+msgid "Writing image"
+msgstr "Wêne tê nivîsandin"
+
+msgid "Wrong UFS LUN"
+msgstr "UFS LUN şaş e"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Dibe ku tu daneyan winda bikî an pêşî li bootkirina Linux bigirî."
+
+msgid "Your Fedora password is required."
+msgstr "Şîfreya te ya Fedora pêwîst e."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Peldanka te ya malê bi MTP tê parvekirin"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Peldanka te ya malê · Fermanên tenê ji bo xwendinê"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP û .sha256 li hev nayên. Kopiyeke nû bistîne."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "Ji bo ZRAM herî kêm 1.5 GiB cihê berdest pêwîst e."
+
+msgid "ext4 error"
+msgstr "Çewtiya ext4"
+
+msgid "raw"
+msgstr "xav"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "rizgarkirin · tenê RAM · 5 deqe"
+
+msgid "root · Writable"
+msgstr "root · Nivîsandin gengaz e"
 
 msgid "‹  Back"
 msgstr "‹  Paşve"

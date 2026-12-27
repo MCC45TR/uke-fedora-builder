@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: eu\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Babeskopia osoa"
+
+msgid "   Incremental"
+msgstr "   Babes-kopia inkrementala"
+
+msgid "   Path too long"
+msgstr "   Bide-izena luzeegia"
+
 msgid "   ·   Connected"
 msgstr "   ·   Konektatuta"
+
+msgid "   ·   First "
+msgstr "   ·   Lehenengoa "
+
+msgid "   ·   Saved"
+msgstr "   ·   Gordea"
+
+msgid " GB free"
+msgstr " GB librea"
+
+msgid " day"
+msgstr " egun"
+
+msgid " days"
+msgstr " egun"
+
+msgid " entries   ·   "
+msgstr " sarrerak   ·   "
+
+msgid " free"
+msgstr " libre"
+
+msgid " items"
+msgstr " elementuak"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " sareak · Hautatu sarbide-puntu bat"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Hautatutako elementuak"
+
+msgid " · Active"
+msgstr " · Aktiboa"
+
+msgid " · External disk"
+msgstr " · Kanpoko diskoa"
+
+msgid " · Fast"
+msgstr " · Karga azkarra"
+
+msgid " · High"
+msgstr " · Altua"
+
+msgid " · Lowest battery"
+msgstr " · Bateriarik baxuena"
+
+msgid " · No battery data"
+msgstr " · Ez dago bateriaren daturik"
+
+msgid " · Standard"
+msgstr " · Lehenetsia"
+
+msgid " · Trickle"
+msgstr " · Bateria motel kargatzen"
 
 msgid "+ Folder"
 msgstr "+ Karpeta"
@@ -11,17 +80,98 @@ msgstr "+ Karpeta"
 msgid "+ New folder"
 msgstr "+ Karpeta berria"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Deskargatutako RPM paketeak bakarrik kentzen ditu. Instalatutako aplikazioak eta fitxategi pertsonalak ez dira aldatuko."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Gutxienez 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB gutxieneko erreserba"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB lerrokadura · super Android-ekin geratzen da."
+
+msgid "18 checks · Review the report first"
+msgstr "18 egiaztapen · Berrikusi txostena lehenik"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back-ek shell-a exekutatzen jarraitzen du"
+
+msgid "32 days"
+msgstr "32 egun"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Ingelesa Btrfs root azpibolumena eta snapshot euskarria behar dira."
+
+msgid "A modified super requires matching stock images."
+msgstr "Aldatutako super batek stock irudiak behar ditu."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Aurreko kernel egunkaria aurkitu da. Esportatu pstore berrabiarazi aurretik."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Azpibolumen bereizia sortuko da. Exekutatzen ari den sistema eta abio-hautapena ez dira aldatuko."
+
+msgid "A single eligible USB drive is required."
+msgstr "USB unitate bat behar da."
+
+msgid "A trusted system keyring is required."
+msgstr "Sistemaren gako-sorta fidagarria behar da."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB-k etxeko fitxategien transferentziak eta diagnostikoak onartzen ditu. Egiaztatu ordenagailu berri baten gakoa bereizita. Deskonektatzean saioa amaitzen da."
+
+msgid "ADB keys"
+msgstr "ADB gakoak"
+
 msgid "About"
 msgstr "Honi buruz"
+
+msgid "Accent"
+msgstr "Azentua"
 
 msgid "Actions"
 msgstr "Ekintzak"
 
+msgid "Active slot "
+msgstr "Errebote aktiboa "
+
+msgid "Active slot  "
+msgstr "Errebote aktiboa  "
+
+msgid "Active · Manage"
+msgstr "Aktiboa · Kudeatu"
+
 msgid "Add"
 msgstr "Gehitu"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Gehitu zure gakoa lehenik. SSH konexio guztiak itxiko dira eta pasahitza saioa hasteko geldituko da. SSH desgaituta egongo da gakorik ez badago."
+
+msgid "Adjust capacity"
+msgstr "Doitu edukiera"
+
+msgid "Administrator authentication"
+msgstr "Administratzailearen autentifikazioa"
+
+msgid "Administrator session"
+msgstr "Administratzailearen saioa"
+
 msgid "Advanced"
 msgstr "Aurreratua"
+
+msgid "Advanced profile required"
+msgstr "Profil aurreratua behar da"
+
+msgid "Advanced roles"
+msgstr "Rol aurreratuak"
+
+msgid "After · Android + Fedora"
+msgstr "Ondoren · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Lerrokatzea"
@@ -29,14 +179,131 @@ msgstr "Lerrokatzea"
 msgid "All"
 msgstr "Guztiak"
 
+msgid "All partitions"
+msgstr "Partizio guztiak"
+
+msgid "Allocate space to both systems."
+msgstr "Esleitu lekua bi sistemari."
+
+msgid "Allow ADB access?"
+msgstr "Baimendu ADB sarbidetzea?"
+
+msgid "Allow once"
+msgstr "Baimendu behin"
+
+msgid "Allow serial shell?"
+msgstr "Baimendu serieko shell- a?"
+
+msgid "Allow this computer?"
+msgstr "Baimendu ordenagailu hau?"
+
+msgid "Always allow"
+msgstr "Beti baimendu"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Inguruko argiaren sentsorea ez dago erabilgarri."
+
+msgid "An administrator password is required."
+msgstr "Administratzailearen pasahitza behar da."
+
+msgid "Analyze"
+msgstr "Analisatu"
+
+msgid "Android and OTA"
+msgstr "Android eta OTA"
+
+msgid "Android layout"
+msgstr "Android diseinua"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Gutxienez 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonimoa"
+
+msgid "Any"
+msgstr "Edozein"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Unitatea atzitzeko eskubidea duen edonork irakur dezake fitxategi berri hau. Ez da partiziorik idatziko."
+
+msgid "Applied until reboot"
+msgstr "Berrabiarazi arte aplikatuko da"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Aplikatu e2fsck konponketa automatikoak. Babeskopiatu lehenik. Jarraitu?"
+
+msgid "Approval pending"
+msgstr "Onarpenaren zain"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Onar ezazu ordenagailu berri bat ADB pantailan."
+
+msgid "April"
+msgstr "apirila"
+
+msgid "Archive"
+msgstr "Artxiboa"
+
+msgid "Archive already exists."
+msgstr "Artxiboa badago lehendik ere."
+
+msgid "Archive and vault"
+msgstr "Artxiboa eta gordailua"
+
+msgid "Archive operation"
+msgstr "Artxibo-eragiketa"
+
+msgid "Archive operation failed. Retry."
+msgstr "Artxibo-eragiketak huts egin du. Saiatu berriro."
+
 msgid "Archives"
 msgstr "Artxiboak"
+
+msgid "Assume full ZIP"
+msgstr "Hartu ZIP osoa"
+
+msgid "At least 12 characters"
+msgstr "Gutxienez 12 karaktere"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Gutxienez 12 karaktere · Wi-Fi fidagarria bakarrik"
+
+msgid "At least 40 GiB"
+msgstr "Gutxienez 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Gutxienez 50 GiB · Leku soilik"
+
+msgid "At least 64 GiB"
+msgstr "Gutxienez 64 GiB"
+
+msgid "August"
+msgstr "abuztua"
+
+msgid "Authenticate at startup"
+msgstr "Autentifikatu abioan"
+
+msgid "Authenticate for repair"
+msgstr "Autentifikatu konpontzeko"
 
 msgid "Authentication"
 msgstr "Autentifikazioa"
 
+msgid "Authentication failed"
+msgstr "Huts egin du autentifikazioak"
+
 msgid "Auto"
 msgstr "Automatikoa"
+
+msgid "Auto-rotate"
+msgstr "Biratu automatikoki"
+
+msgid "Automatic brightness"
+msgstr "Distira automatikoa"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnostiko automatikoa"
 
 msgid "Available"
 msgstr "Erabilgarri"
@@ -44,17 +311,68 @@ msgstr "Erabilgarri"
 msgid "Back"
 msgstr "Atzera"
 
+msgid "Back to partitions"
+msgstr "Itzuli partizioetara"
+
+msgid "Back to split"
+msgstr "Itzuli zatitzera"
+
+msgid "Back up over SSH"
+msgstr "Babes-kopia SSH bidez"
+
 msgid "Backup"
 msgstr "Babeskopia"
+
+msgid "Backup acknowledgment"
+msgstr "Babeskopiaren baieztapena"
+
+msgid "Backup mismatch"
+msgstr "Babeskopiaren bat ez etortzea"
+
+msgid "Backup passphrase"
+msgstr "Babeskopiako pasaesaldia"
+
+msgid "Backup tools"
+msgstr "Babeskopia egiteko tresnak"
+
+msgid "Backup verified · Review install"
+msgstr "Babeskopiaren egiaztapena · Instalazioa berrikusi"
+
+msgid "Backups"
+msgstr "Babeskopiak"
+
+msgid "Bad"
+msgstr "Gaizki"
+
+msgid "Bad image digest"
+msgstr "Irudiaren kontrol-batura okerra"
+
+msgid "Bad sparse header"
+msgstr "Baliogabeko irudi-goiburu txikia"
 
 msgid "Battery"
 msgstr "Bateria"
 
+msgid "Battery and temperature"
+msgstr "Bateria eta tenperatura"
+
 msgid "Battery health"
 msgstr "Bateriaren osasuna"
 
+msgid "Battery temperature"
+msgstr "Bateriaren tenperatura"
+
 msgid "Battery, thermals and storage"
 msgstr "Bateria, tenperatura eta biltegiratzea"
+
+msgid "Before and after"
+msgstr "Aurretik eta ondoren"
+
+msgid "Before · "
+msgstr "Aurrekoa · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB hutsa soilik. Ezin da desegin. Ez deskonektatu."
 
 msgid "Blocked"
 msgstr "Blokeatua"
@@ -65,32 +383,284 @@ msgstr "abio"
 msgid "Boot and error logs"
 msgstr "Abioko eta erroreetako egunkariak"
 
+msgid "Boot and slots"
+msgstr "Abioa eta erretiluak"
+
+msgid "Boot chain"
+msgstr "Abio katea"
+
+msgid "Boot events"
+msgstr "Abioko gertaerak"
+
+msgid "Boot logs"
+msgstr "Abioko egunkariak"
+
+msgid "Boot rescue"
+msgstr "Abio erreskate"
+
+msgid "Boot rescue?"
+msgstr "Ontzi erreskatea?"
+
+msgid "Boot slot A?"
+msgstr "Abioko A erretilua?"
+
+msgid "Boot slot B?"
+msgstr "B erretilua?"
+
+msgid "Boot slots"
+msgstr "Abioko erretiluak"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Abio-egoera · 4 MiB behar dira"
+
+msgid "Boot system A"
+msgstr "Abio-sistema A"
+
+msgid "Boot system B"
+msgstr "Abio-sistema B"
+
+msgid "Boot timeout"
+msgstr "Abioko denbora- muga"
+
 msgid "Brightness"
 msgstr "Distira"
+
+msgid "Brightness control unavailable."
+msgstr "Distira-kontrola ez dago erabilgarri."
+
+msgid "Browse archives"
+msgstr "Arakatu artxiboak"
 
 msgid "Browse files"
 msgstr "Arakatu fitxategiak"
 
+msgid "Browse members"
+msgstr "Arakatu kideak"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Hautatu klonatzeko"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs snapshotak"
+
+msgid "Busy or duplicate target"
+msgstr "Helburua lanpetuta edo bikoiztua"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   Irakurtzeko soilik"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root · Idazgarria"
+
+msgid "CHROOT options"
+msgstr "CHROOT aukerak"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administratzailea · Idazgarria"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF berreskuratzea"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Konponketa sistema"
+
+msgid "CPU auto"
+msgstr "CPU automatikoa"
+
+msgid "CPU saver"
+msgstr "CPU babeslea"
+
 msgid "Cache"
 msgstr "Cachea"
+
+msgid "Calibration required"
+msgstr "Kalibrazioa behar da"
 
 msgid "Cancel"
 msgstr "Utzi"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Ezin da Fedora aurkitu edo muntatu."
+
+msgid "Cannot inspect files."
+msgstr "Ezin da fitxategiak aztertu."
+
+msgid "Cannot open file session."
+msgstr "Ezin da fitxategiaren saioa ireki."
+
+msgid "Cannot open provisioning input"
+msgstr "Ezin da provisioning sarrera ireki"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Ezin da artxiboa irakurri. Estekak, fitxategi bereziak eta bide seguruak baztertu egiten dira. Muga 10,000 sarrerak eta 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ezin da gakoa irakurri"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ezin da artxibo hau erabili. Egiaztatu argitaratzailearen sinadura."
+
 msgid "Capacity"
 msgstr "Edukiera"
 
+msgid "Capacity unknown"
+msgstr "Edukiera ezezaguna"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Huts egin du kapturatzean. Egiaztatu saio-hasiera, bateria eta USB konexioa."
+
+msgid "Change GPT"
+msgstr "Aldatu GPT"
+
+msgid "Changed"
+msgstr "Aldatuta"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Aldaketak diskoan gordetzen dira. Komando okerrak Fedora abiaraztea galaraz dezake. Idatzi exit irteteko."
+
+msgid "Charging"
+msgstr "Bateria kargatzen"
+
+msgid "Check"
+msgstr "Egiaztatu"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Egiaztatu Fedora utilitateak eta baimenak."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Egiaztatu USB, ZIP tamaina eta RAM librea."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Egiaztatu Wi-Fi eta zure SSH gakoa."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Egiaztatu Wi-Fi, the SSH helmuga, known_hosts eta id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Egiaztatu eta konpondu ext4"
+
+msgid "Check available memory and session."
+msgstr "Egiaztatu memoria eta saio erabilgarriak."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Egiaztatu bateriaren osasuna, karga (gutxienez 40%), Fedora lekua (8 GiB) eta artxiboen mugak. Utzi 2 GiB libre helburuan."
+
+msgid "Check battery, packages and storage."
+msgstr "Egiaztatu bateria, paketeak eta biltegiratzea."
+
+msgid "Check charge and free space."
+msgstr "Egiaztatu karga eta leku librea."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Egiaztapenak huts egin du. GPT ez da aldatu."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Egiaztapenak huts egin du. Ziurtatu bolumena eta bateria."
+
+msgid "Check kernel"
+msgstr "Egiaztatu nukleoa"
+
+msgid "Check password length"
+msgstr "Egiaztatu pasahitza"
+
+msgid "Check space and battery."
+msgstr "Egiaztatu lekua eta bateria."
+
+msgid "Check system"
+msgstr "Egiaztatu sistema"
+
+msgid "Check system health"
+msgstr "Egiaztatu sistemaren osasuna"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Egiaztatu USB katea, pasaesaldia, tartea eta helburuaren izena. Lehendik dauden fitxategiak ez dira inoiz gainidatziko."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Egiaztatu ordenagailuko datu-kablea eta USB ataka. Saiatu berriro konektatzen."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Egiaztatu ext4 USB unitatea eta pasaesaldia. Soilik onartzen da, hutsik dauden partizioak irakur daitezke. Lehenengo fitxategiak gordetzen dira."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Egiaztatu babeskopia osoa eta helburu berean dauden esteka guztiak. Hasi babeskopiaren kopia oso berria behar bada."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Egiaztatu paketeen datu-basea, eguneratu Fedora edo birinstalatu oinarrizko paketeak. Freskatu azken DNF egunkaria ikusteko."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Egiaztatu aurreko abio-egunkarian denbora-mugarik dagoen. Deskonektatu USB gailuak eta saiatu berriro."
+
+msgid "Check your input."
+msgstr "Egiaztatu zure sarrera."
+
+msgid "Check, upgrade or repair"
+msgstr "Egiaztatu, bertsio-berritu edo konpondu"
+
+msgid "Checking SSH…"
+msgstr "SSH egiaztatzen…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP laburpena egiaztatzen…"
+
+msgid "Checking signature and contents…"
+msgstr "Sinadura eta edukia egiaztatzen…"
+
+msgid "Checking system…"
+msgstr "Sistema egiaztatzen…"
+
+msgid "Choose a home file to restore"
+msgstr "Aukeratu etxeko fitxategia leheneratzeko"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Aukeratu izen berria lehendik dagoen karpeta batean."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Aukeratu partizio bat · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Instalazio garbiak erabiltzaile-datu guztiak ezabatzen ditu. Idazten du super, userdata eta aktiboa dtbo eta abiarazi. Egiaztatu babeskopiak eta kanpoko berreskuratze-bide-izena."
+
+msgid "Clean packages"
+msgstr "Garbitu paketeak"
+
 msgid "Cleanup"
+msgstr "Garbitu"
+
+msgid "Cleanup plan"
+msgstr "Garbiketa-plana"
+
+msgid "Clear"
 msgstr "Garbitu"
 
 msgid "Clear history"
 msgstr "Garbitu historia"
 
+msgid "Clear package cache"
+msgstr "Garbitu paketeen cache-a"
+
+msgid "Clear sideload files"
+msgstr "Garbitu alboko kargako fitxategiak"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Erlojua ez dago erabilgarri. Sinkronizatu ordua Fedoran."
+
 msgid "Close"
 msgstr "Itxi"
 
+msgid "Close connections first"
+msgstr "Itxi konexioak lehenik"
+
 msgid "Close terminal"
 msgstr "Itxi terminala"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Itxi transferentziak eta erabili administratzaile lokalaren saioa."
+
+msgid "Close transfers first."
+msgstr "Itxi transferentziak lehenik."
+
+msgid "Cold"
+msgstr "Hotza"
 
 msgid "Columns"
 msgstr "Zutabeak"
@@ -98,14 +668,62 @@ msgstr "Zutabeak"
 msgid "Compare"
 msgstr "Konparatu"
 
+msgid "Compare home files in two archives"
+msgstr "Konparatu bi artxiboetako etxeko fitxategiak"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Konparatu ADB gakoa · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Konparatu PCaren hatz-marka"
+
 msgid "Completed"
 msgstr "Osatutakoak"
 
 msgid "Confirm"
 msgstr "Baieztatu"
 
+msgid "Confirm action"
+msgstr "Berretsi ekintza"
+
+msgid "Confirm on device"
+msgstr "Berretsi gailuan"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Berretsi ukipen-pantailan."
+
+msgid "Confirm operation"
+msgstr "Berretsi eragiketa"
+
+msgid "Confirmation mismatch"
+msgstr "Konfirmazio-desadostasuna"
+
+msgid "Confirmed"
+msgstr "Berretsi"
+
 msgid "Connect"
 msgstr "Konektatu"
+
+msgid "Connect a USB data cable"
+msgstr "Konektatu USB datu-kable bat"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Konektatu USB datu-kable bat MTPrako."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Konektatu USB datu-kable bat ordenagailu batera."
+
+msgid "Connect from PC"
+msgstr "Konektatu PCtik"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Konektatu leku librea duen ext4 USB unitate bat. Honek partizio-taula bakarrik aldatuko du. Fitxategiak ez dira mugituko eta ez da sistema eragilerik instalatuko. Datuak gal daitezke."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Konektatu lehenik Wi-Fi-ra."
+
+msgid "Connect with password"
+msgstr "Konektatu pasahitza erabiliz"
 
 msgid "Connected"
 msgstr "Konektatuta"
@@ -122,23 +740,62 @@ msgstr "Konexioaren xehetasunak"
 msgid "Connection failed"
 msgstr "Konexioak huts egin du"
 
+msgid "Connection failed. Check the password."
+msgstr "Konexioak huts egin du. Egiaztatu pasahitza."
+
 msgid "Connections"
 msgstr "Konexioak"
 
 msgid "Continue"
 msgstr "Jarraitu"
 
+msgid "Continue to Fedora"
+msgstr "Jarraitu Fedorara"
+
+msgid "Cool"
+msgstr "Beroa"
+
+msgid "Copied and verified"
+msgstr "Kopiatu eta egiaztatu"
+
 msgid "Copy"
 msgstr "Kopiatu"
+
+msgid "Copy and verify"
+msgstr "Kopiatu eta egiaztatu"
+
+msgid "Copy files to USB"
+msgstr "Kopiatu fitxategiak USBan"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopiatu lehenik diskoen artean mugitzean."
 
 msgid "Copy here"
 msgstr "Kopiatu hemen"
 
+msgid "Copy queue"
+msgstr "Kopiatu ilara"
+
+msgid "Copy to"
+msgstr "Kopiatu hona"
+
 msgid "Copying"
 msgstr "Kopiatzen"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Ezin izan da aplikatu CPU modua kluster guztiei."
+
+msgid "Could not save. Remove a key."
+msgstr "Ezin izan da gorde. Kendu gako bat."
+
 msgid "Create"
 msgstr "Sortu"
+
+msgid "Create ZIP"
+msgstr "Sortu ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Sortu argazki bat edo kopia idazgarria"
 
 msgid "Create folder"
 msgstr "Sortu karpeta"
@@ -149,20 +806,113 @@ msgstr "Sortu…"
 msgid "Critical"
 msgstr "Kritikoa"
 
+msgid "Current administrator session"
+msgstr "Uneko administratzailearen saioa"
+
+msgid "Current boot"
+msgstr "Uneko abioa"
+
+msgid "Current layout"
+msgstr "Uneko diseinua"
+
+msgid "Current layout and new plan"
+msgstr "Uneko diseinua eta plan berria"
+
+msgid "Custom names and order"
+msgstr "Izen pertsonalizatuak eta ordena"
+
 msgid "Cut"
 msgstr "Ebaki"
+
+msgid "DEFLATE init"
+msgstr "Ezin da DEFLATE abiarazi"
+
+msgid "DNF cache"
+msgstr "DNF cache-a"
+
+msgid "DNF check"
+msgstr "DNF egiaztapena"
+
+msgid "DNF completed."
+msgstr "DNF osatu da."
+
+msgid "DNF job running…"
+msgstr "DNF lana exekutatzen…"
+
+msgid "DNF packages"
+msgstr "DNF paketeak"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF-k bash, coreutils, RPM eta dnf5 birinstalatzen ditu. Mantendu piztuta lan hori amaitu arte."
+
+msgid "DNF reported an error."
+msgstr "DNFk errore baten berri eman du."
+
+msgid "DNF update"
+msgstr "DNF eguneraketa"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNFk Fedora erabiltzaile-espazioa eguneratzen du. Kernelak, berreskuratzeak eta abio-paketeak kanpoan geratzen dira. Mantendu energia piztuta lana amaitu arte."
 
 msgid "Dark"
 msgstr "Iluna"
 
+msgid "Data allocation"
+msgstr "Datuen esleipena"
+
+msgid "Data loss consent"
+msgstr "Datuen galera baimena"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Baliteke datuak galtzea. Idatzi zehazki baieztatzeko."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Hautatutako partizioaren datuak galdu daitezke. Egiaztatu babeskopia eta partizioaren zenbakia. Idazketa ezin da bertan behera utzi."
+
+msgid "Data partitions"
+msgstr "Datuen partizioak"
+
+msgid "Data · "
+msgstr "Datuak · "
+
+msgid "Date ↓"
+msgstr "Data ↓"
+
+msgid "Dead"
+msgstr "Hilda"
+
+msgid "December"
+msgstr "abendua"
+
+msgid "Decrypt"
+msgstr "Deszifratu"
+
+msgid "Decrypt file"
+msgstr "Deszifratu fitxategia"
+
 msgid "Delete"
 msgstr "Ezabatu"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Ezabatu kontuak, datu pertsonalak eta gehituriko aplikazioak?"
 
 msgid "Delete files"
 msgstr "Ezabatu fitxategiak"
 
+msgid "Delete staged files?"
+msgstr "Ezabatu prestatutako fitxategiak?"
+
+msgid "Delete…"
+msgstr "Ezabatu…"
+
 msgid "Deny"
 msgstr "Ukatu"
+
+msgid "Dependencies"
+msgstr "Mendekotasunak"
+
+msgid "Dependencies and core files"
+msgstr "Mendekotasunak eta nukleo-fitxategiak"
 
 msgid "Desktop"
 msgstr "Mahaigaina"
@@ -170,20 +920,41 @@ msgstr "Mahaigaina"
 msgid "Details"
 msgstr "Xehetasunak"
 
+msgid "Detected"
+msgstr "Detektatuta"
+
 msgid "Device"
 msgstr "Gailua"
+
+msgid "Device mode"
+msgstr "Gailuaren modua"
 
 msgid "Device status"
 msgstr "Gailuaren egoera"
 
+msgid "Device, versions and installation"
+msgstr "Gailua, bertsioak eta instalazioa"
+
 msgid "Devices"
 msgstr "Gailuak"
+
+msgid "Diagnose"
+msgstr "Diagnostikoa"
 
 msgid "Diagnostics"
 msgstr "Diagnostikoa"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostikoa eta RPM osotasuna"
+
 msgid "Disabled"
 msgstr "Desgaituta"
+
+msgid "Discard RAM copy"
+msgstr "Baztertu RAM kopia"
+
+msgid "Discharging"
+msgstr "Deskargatzen"
 
 msgid "Disconnect"
 msgstr "Deskonektatu"
@@ -194,8 +965,35 @@ msgstr "Deskonektatuta"
 msgid "Disk"
 msgstr "Diskoa"
 
+msgid "Disk & network"
+msgstr "Disko & sarea"
+
+msgid "Disk check"
+msgstr "Diskoaren egiaztapena"
+
+msgid "Disk passphrase"
+msgstr "Diskoaren pasaesaldia"
+
+msgid "Disk report"
+msgstr "Diskoaren txostena"
+
+msgid "Disk response unavailable"
+msgstr "Diskoaren erantzuna ez dago erabilgarri"
+
+msgid "Disk usage"
+msgstr "Disko-erabilera"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Diskoa · UFS + USB  /  Sarea · loopback-a baztertzen du"
+
 msgid "Display"
 msgstr "Pantaila"
+
+msgid "Display and CPU"
+msgstr "Bistaratu eta CPU"
+
+msgid "Display and appearance"
+msgstr "Bistaratu eta itxura"
 
 msgid "Display, security and input"
 msgstr "Pantaila, segurtasuna eta sarrera"
@@ -206,20 +1004,134 @@ msgstr "Eginda"
 msgid "Download"
 msgstr "Zama-jaitsi"
 
+msgid "Download system archive"
+msgstr "Deskargatu sistemaren artxiboa"
+
 msgid "Downloading"
 msgstr "Deskargatzen"
+
+msgid "Downloading system…"
+msgstr "Sistema deskargatzen…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Deskarga eta ADB alboko karga"
+
+msgid "Dual"
+msgstr "Bikoitza"
+
+msgid "Duplicate files"
+msgstr "Bikoiztu fitxategiak"
+
+msgid "Each account has its own trusted computers."
+msgstr "Kontu bakoitzak bere konfiantzazko ordenagailuak ditu."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Sistemaren kopia bakoitzak bere abio-lekuarekin bat egiten du."
 
 msgid "Edit"
 msgstr "Editatu"
 
+msgid "Empty folder"
+msgstr "Karpeta hutsa"
+
+msgid "Enable 5 min"
+msgstr "Gaitu 5 min"
+
 msgid "Enabled"
 msgstr "Gaituta"
+
+msgid "Encrypt"
+msgstr "Enkriptatu"
+
+msgid "Encrypt and back up"
+msgstr "Enkriptatu eta babeskopia egin"
+
+msgid "Encrypt file"
+msgstr "Enkriptatu fitxategia"
+
+msgid "Encrypted USB backup"
+msgstr "Enkriptatutako USB babeskopia"
+
+msgid "Encrypted partition backups"
+msgstr "Enkriptatutako partizioen babeskopiak"
+
+msgid "Encrypted remote backup"
+msgstr "Urruneko babeskopia enkriptatua"
 
 msgid "Encryption"
 msgstr "Zifratzea"
 
+msgid "Enter"
+msgstr "Sartu"
+
+msgid "Enter the backup passphrase."
+msgstr "Sartu babeskopiako pasaesaldia."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Sartu jatorrizko erabiltzaile-datuen edukiera aurrebistarako."
+
+msgid "Erase"
+msgstr "Ezabatu datuak"
+
+msgid "Erase all data and install"
+msgstr "Ezabatu datu guztiak eta instalatu"
+
+msgid "Erase and install"
+msgstr "Ezabatu eta instalatu"
+
+msgid "Error "
+msgstr "Errorea "
+
+msgid "Error help"
+msgstr "Errorearen laguntza"
+
 msgid "Errors"
 msgstr "Erroreak"
+
+msgid "Errors corrected."
+msgstr "Erroreak zuzenduta."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Erroreak detektatu dira. Egin babeskopia konponketa automatikoa saiatu aurretik."
+
+msgid "Estimate"
+msgstr "Estimazioa"
+
+msgid "Estimate includes excluded files."
+msgstr "Estimazioak kanpoan utzitako fitxategiak barne hartzen ditu."
+
+msgid "Estimate unavailable"
+msgstr "Estimazioa ez dago erabilgarri"
+
+msgid "Estimated full in · "
+msgstr "Estimatutako sarrera osoa · "
+
+msgid "Estimated wear · A"
+msgstr "Estimatutako higadura · A"
+
+msgid "Estimated wear · B"
+msgstr "Estimatutako higadura · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Abiarazi, firmwarea, gako ezagunak eta cacheak baztertzen ditu."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Gehigarriak baztertzen ditu · 0 – 100%"
+
+msgid "Execute"
+msgstr "Exekutatu"
+
+msgid "Existing dual boot"
+msgstr "Abio bikoitzeko lehendik dagoena"
+
+msgid "Existing files are preserved."
+msgstr "Lehenengo fitxategiak gordetzen dira."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ezin dira lehendik dauden partizioak bi aldiz zenbatu."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora manifest.json, SHA256SUMS, boot.img eta linux.img edo userdata.img espero ziren."
 
 msgid "Expired"
 msgstr "Iraungitua"
@@ -227,26 +1139,173 @@ msgstr "Iraungitua"
 msgid "Export"
 msgstr "Esportatu"
 
+msgid "Export as a file on USB"
+msgstr "Esportatu fitxategi gisa USBan"
+
+msgid "Export image"
+msgstr "Esportatu irudia"
+
+msgid "Export to USB"
+msgstr "Esportatu USBra"
+
+msgid "Export unencrypted image to USB"
+msgstr "Esportatu enkriptatu gabeko irudia USBra"
+
+msgid "External volume"
+msgstr "Kanpoko bolumena"
+
 msgid "Extract"
 msgstr "Erauzi"
+
+msgid "Extract to folder"
+msgstr "Erauzi karpetara"
+
+msgid "Extraction folder"
+msgstr "Erauzteko karpeta"
+
+msgid "Extras"
+msgstr "Gehigarriak"
+
+msgid "Failed service start"
+msgstr "Huts egin du zerbitzua abiaraztean"
+
+msgid "Failed services"
+msgstr "Huts egin du zerbitzuak"
+
+msgid "Failed. Check your entries."
+msgstr "Huts egin du. Egiaztatu sarrerak."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot bikotea prestatuta"
+
+msgid "February"
+msgstr "otsaila"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / ·   idazgarria CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora fitxategiak eta kontu honen etxeko fitxategi-zerrenda. Abioa, firmwarea, gako ezagunak eta cacheak kanpoan uzten ditu. Fitxategi pertsonalek datu sentikorrak eduki ditzakete."
+
+msgid "Fedora in "
+msgstr "Fedora "
+
+msgid "Fedora only"
+msgstr "Fedora soilik"
+
+msgid "Fedora packages"
+msgstr "Fedora paketeak"
+
+msgid "Fedora repair center"
+msgstr "Fedora konponketa zentroa"
+
+msgid "Fedora root"
+msgstr "Fedoraren erroa"
+
+msgid "Fedora root verified"
+msgstr "Fedora root egiaztatuta"
+
+msgid "Fedora share"
+msgstr "Fedora partekatzea"
+
+msgid "Fedora share (%)"
+msgstr "Fedora partekatzea (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedorak gehigarrien ondoren geratzen den leku guztia erabiltzen du."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Gutxienez 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Irakurri eta idatzi"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, diskoa eta terminala"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub argitalpenak eskuratzen…"
+
+msgid "Fetching releases…"
+msgstr "Irteerak eskuratzen…"
+
+msgid "File changed. Select it again."
+msgstr "Fitxategia aldatu da. Hautatu berriro."
+
+msgid "File copy"
+msgstr "Fitxategiaren kopia"
+
+msgid "File could not be saved"
+msgstr "Ezin izan da fitxategia gorde"
+
+msgid "File details"
+msgstr "Fitxategiaren xehetasunak"
+
+msgid "File integrity"
+msgstr "Fitxategiaren osotasuna"
+
 msgid "File name"
 msgstr "Fitxategi izena"
+
+msgid "File operation in progress."
+msgstr "Fitxategi-eragiketa burutzen."
+
+msgid "File restored"
+msgstr "Fitxategia leheneratu da"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Fitxategi-zerbitzua gelditu da. Sarea oraindik aktibo dago."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Fitxategiak partekatzeak eta terminalak administratzailearen pasahitza behar dute."
 
 msgid "File system"
 msgstr "Fitxategi-sistema"
 
+msgid "File systems"
+msgstr "Fitxategi-sistemak"
+
+msgid "File transfer · Back to SSH"
+msgstr "Fitxategi-transferentzia · Itzuli SSHra"
+
 msgid "Files"
 msgstr "Fitxategiak"
+
+msgid "Files and shell"
+msgstr "Fitxategiak eta shell-a"
+
+msgid "Files extracted"
+msgstr "Fitxategiak erauzi dira"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Fitxategiak fitxategi berri batean sartuko dira Uke-… zure etxeko karpeta. Dagoeneko dauden fitxategiak mantentzen dira."
 
 msgid "Filesystem"
 msgstr "Fitxategi-sistema"
 
+msgid "Filesystem check"
+msgstr "Fitxategi-sistemaren egiaztapena"
+
+msgid "Filesystem clean."
+msgstr "Fitxategi-sistema garbia."
+
 msgid "Filters"
 msgstr "Iragazkiak"
+
+msgid "First install"
+msgstr "Lehenengo instalazioa"
+
+msgid "First only"
+msgstr "Lehenengoa soilik"
+
+msgid "Flashlight"
+msgstr "Linterna"
+
+msgid "Flashlight unavailable."
+msgstr "Linterna ez dago erabilgarri."
+
+msgid "Flashlight · 60 s"
+msgstr "Linterna · 60 seg"
 
 msgid "Folder"
 msgstr "Karpeta"
@@ -254,14 +1313,101 @@ msgstr "Karpeta"
 msgid "Folders and permissions"
 msgstr "Karpetak eta baimenak"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USBrako, sartu Etxeko babeskopia."
+
 msgid "Forget"
 msgstr "Ahaztu"
+
+msgid "Forget saved network?"
+msgstr "Ahaztu gordetako sarea?"
+
+msgid "Forget this computer"
+msgstr "Ahaztu ordenagailu hau"
+
+msgid "Format status unavailable"
+msgstr "Formatu-egoera ez dago erabilgarri"
+
+msgid "Format unverified"
+msgstr "Formatua egiaztatu gabe"
+
+msgid "Formatting ext4"
+msgstr "Formateatzea ext4"
+
+msgid "Free space and cache"
+msgstr "Leku librea eta cache-a"
+
+msgid "Friday"
+msgstr "ostirala"
+
+msgid "Full"
+msgstr "Guztiz kargatuta"
+
+msgid "Full + reserve"
+msgstr "Bete + erreserba"
+
+msgid "Full backup"
+msgstr "Babeskopia osoa"
+
+msgid "Full file backup"
+msgstr "Fitxategiaren babeskopia osoa"
+
+msgid "Full or incremental"
+msgstr "Osoa edo inkrementala"
+
+msgid "Full stall"
+msgstr "Memoria osoa geldituta"
+
+msgid "GPT and rollback"
+msgstr "GPT eta atzera egitea"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT aldaketa · Datuen galera arriskua"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT aldaketak datuak ezaba ditzake. Fitxategi-sistemak ez dira mugitzen."
+
+msgid "GPT digest failed"
+msgstr "Huts egin du GPTren laburpenak"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPTk ez du fitxategiak leheneratzen. Babes-kopia pertsonala behar da."
+
+msgid "GPT header checksum differs"
+msgstr "GPT goiburuaren kontrol-batura desberdina da"
+
+msgid "GPT map and USB edits"
+msgstr "GPT mapa eta USB edizioak"
+
+msgid "GPT name"
+msgstr "GPT izena"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT iturburuaren irakurketa ez da osatu"
+
+msgid "GPT tools"
+msgstr "GPT tresnak"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT egiaztatuta. Instalatu sistemaren irudiak abioa hasi aurretik."
 
 msgid "Gateway"
 msgstr "Atebidea"
 
+msgid "Generations"
+msgstr "Belaunaldiak"
+
+msgid "GitHub access or verification failed."
+msgstr "Huts egin du GitHub-en atzipenak edo egiaztapenak."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP lokala eta USBa"
+
 msgid "Go back"
 msgstr "Joan atzera"
+
+msgid "Go to path · home / usb"
+msgstr "Joan bidera · etxean / USB"
 
 msgid "Good"
 msgstr "Ona"
@@ -275,14 +1421,29 @@ msgstr "Sareta"
 msgid "Group"
 msgstr "Taldea"
 
+msgid "Grow…"
+msgstr "Hazi…"
+
 msgid "Help"
 msgstr "Laguntza"
 
 msgid "Hidden"
 msgstr "Ezkutuan"
 
+msgid "Hidden SSID"
+msgstr "Ezkutuko SSIDa"
+
+msgid "Hidden Wi-Fi"
+msgstr "Ezkutuko Wi-Fi"
+
 msgid "Hide"
 msgstr "Ezkutatu"
+
+msgid "Hide hidden files"
+msgstr "Ezkutatu ezkutuko fitxategiak"
+
+msgid "Hide keyboard"
+msgstr "Ezkutatu teklatua"
 
 msgid "History"
 msgstr "Historia"
@@ -290,50 +1451,389 @@ msgstr "Historia"
 msgid "Home"
 msgstr "Hasiera"
 
+msgid "Home files"
+msgstr "Etxeko fitxategiak"
+
+msgid "Home files differing between the selected archives"
+msgstr "Etxeko fitxategiak desberdinak dira hautatutako artxiboen artean"
+
 msgid "Home folder"
 msgstr "Etxeko karpeta"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Etxeko karpeta · Fitxategi bakarra · 1 GiB gehienez"
+
+msgid "Hot"
+msgstr "Beroa"
+
+msgid "I understand. Continue"
+msgstr "Ulertzen dut."
+
+msgid "I verified my backup and recovery path"
+msgstr "Babeskopiaren eta berreskurapenaren bide-izena egiaztatu dut"
+
+msgid "I/O error"
+msgstr "S/I errorea"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatzaileak ezkutatu dira."
 
 msgid "Idle"
 msgstr "Ez aktibo"
 
+msgid "Image"
+msgstr "Disko-irudia"
+
+msgid "Image exported to USB"
+msgstr "USBra esportatutako irudia"
+
+msgid "Image overflow"
+msgstr "Irudiak edukiera gainditzen du"
+
+msgid "Image verified"
+msgstr "Irudia egiaztatuta"
+
+msgid "Image · Read only"
+msgstr "Irudia · Irakurtzeko soilik"
+
+msgid "Incremental"
+msgstr "Babes-kopia inkrementala"
+
+msgid "Incremental backup"
+msgstr "Babes-kopia inkrementala"
+
 msgid "Information"
 msgstr "Informazioa"
+
+msgid "Initramfs"
+msgstr "Hasiera"
+
+msgid "Input"
+msgstr "Sarrera"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Ikuskatu edo konpondu chroot idazgarrian"
+
+msgid "Install age"
+msgstr "Instalatzeko adina"
+
+msgid "Install stopped · "
+msgstr "Instalazioa gelditu da · "
+
+msgid "Installation"
+msgstr "Instalazioa"
 
 msgid "Installation and partitioning"
 msgstr "Instalazioa eta partizioak"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalazioa blokeatuta. Egiaztatu saioa eta diskoa."
+
 msgid "Installed"
 msgstr "Instalatuta"
+
+msgid "Installed · Four partitions verified"
+msgstr "Instalatuta · Lau partizio egiaztatuta"
+
+msgid "Insufficient free space."
+msgstr "Leku libre nahikorik ez."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Leku nahikorik ez. Egiaztatu edukiera eta aukerako partizioak."
+
+msgid "Interface language"
+msgstr "Interfazearen hizkuntza"
+
+msgid "Interface scale"
+msgstr "Interfazearen eskala"
+
+msgid "Internal layout"
+msgstr "Barneko diseinua"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Etendako deskargak automatikoki berregin"
+
+msgid "Invalid compressed data"
+msgstr "Konprimitutako datu baliogabeak"
+
+msgid "Invalid extent"
+msgstr "Disko-barruti baliogabea"
+
+msgid "Invalid name"
+msgstr "Izen baliogabea"
+
+msgid "Invalid optional size."
+msgstr "Baliogabeko aukerako tamaina."
+
+msgid "Invalid partition"
+msgstr "Partizio baliogabea"
+
+msgid "Invalid signature"
+msgstr "Sinadura baliogabea"
+
+msgid "Invalid value. Check the size."
+msgstr "Balio okerra. Egiaztatu tamaina."
+
+msgid "Irreversible · Active slot"
+msgstr "Atzeraezina · Erretilu aktiboa"
+
+msgid "January"
+msgstr "urtarrila"
+
+msgid "Join Wi-Fi"
+msgstr "Bateratu Wi-Fi-rekin"
+
+msgid "July"
+msgstr "uztaila"
+
+msgid "June"
+msgstr "ekaina"
+
+msgid "KDE and GNOME"
+msgstr "KDE eta GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Mantendu fitxategiak edo hasi berriro"
+
+msgid "Keep my personal files"
+msgstr "Mantendu nire fitxategi pertsonalak"
+
+msgid "Keep power and USB connected."
+msgstr "Mantendu energia eta USB konektaturik."
+
+msgid "Keep power and storage connected."
+msgstr "Mantendu energia eta biltegiratzea konektaturik."
+
+msgid "Keep power on until completion."
+msgstr "Mantendu energia piztuta bukatu arte."
+
+msgid "Keep power on until the job completes."
+msgstr "Mantendu energia piztuta lana amaitu arte."
+
+msgid "Keep the system"
+msgstr "Mantendu sistema"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Mantendu tableta piztuta eragiketa amaitu arte."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Gorde zure pasaesaldia. Ezin da berreskuratu."
 
 msgid "Kernel"
 msgstr "Muina"
 
+msgid "Kernel and channel"
+msgstr "Nukleoa eta kanala"
+
+msgid "Kernel oops"
+msgstr "Muina · Errorea (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel panikoa"
+
+msgid "Kernel recovery"
+msgstr "Kernelaren berreskurapena"
+
+msgid "Kernel · "
+msgstr "Nukleoa · "
+
+msgid "Key exists. Use session only."
+msgstr "Gakoa badago. Saioa soilik erabili."
+
+msgid "Key installation failed."
+msgstr "Huts egin du gakoa instalatzean."
+
 msgid "Keyboard"
 msgstr "Teklatua"
+
+msgid "Keyboard layout"
+msgstr "Teklatuaren diseinua"
+
+msgid "Keyboard layout and devices"
+msgstr "Teklatuaren diseinua eta gailuak"
+
+msgid "Keys only"
+msgstr "Gakoak soilik"
+
+msgid "Keys only · 15 min"
+msgstr "Gakoak bakarrik · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Irakurtzeko soilik"
 
 msgid "Language"
 msgstr "Hizkuntza"
 
+msgid "Language and input"
+msgstr "Hizkuntza eta sarrera"
+
 msgid "Language name"
 msgstr "Euskara"
+
+msgid "Last byte"
+msgstr "Azken bytea"
+
+msgid "Latest known local package"
+msgstr "Ezagutzen den azken pakete lokala"
+
+msgid "Layout"
+msgstr "Diseinua"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Diseinua aldatzeak datuen eremu osoari eragiten dio."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Utzi gutxienez 64 GiB Androiderako."
+
+msgid "Leaving cancels the download."
+msgstr "Irteteak deskarga bertan behera uzten du."
 
 msgid "Light"
 msgstr "Argia"
 
+msgid "Lines examined · "
+msgstr "Lerroak aztertu dira · "
+
+msgid "Linux space"
+msgstr "Linux espazioa"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly laburpena"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly gehigarririk gabe stocka erabiltzen du userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Pertsonalizatua"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Hautatzailerik ez"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Aukerazko partizioak"
+
 msgid "List"
 msgstr "Zerrenda"
+
+msgid "List truncated"
+msgstr "Zerrenda moztua"
+
+msgid "Local "
+msgstr "Lokala "
+
+msgid "Local ZIP"
+msgstr "ZIP lokala"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Sare lokala · OpenSSH"
 
 msgid "Lock"
 msgstr "Giltzatu"
 
+msgid "Lock and monitor"
+msgstr "Blokeatu eta monitorizatu"
+
+msgid "Lock and session"
+msgstr "Blokeatu eta saioa"
+
+msgid "Lock private screens"
+msgstr "Blokeatu pantaila pribatuak"
+
+msgid "Lock rotation"
+msgstr "Blokeatu biraketa"
+
+msgid "Lock when idle at home"
+msgstr "Blokeatu etxean inaktiboa denean"
+
+msgid "Locking cancels the paused queue."
+msgstr "Blokeatzeak bertan behera uzten du pausaturiko ilara."
+
+msgid "Locking ends authorization."
+msgstr "Blokeatzeak baimentzea amaitzen du."
+
+msgid "Logs"
+msgstr "Egunkariak"
+
+msgid "Looking for archives…"
+msgstr "Artxiboak bilatzen…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /  Fitxategi pertsonalak"
+
+msgid "MTP + serial shell"
+msgstr "MTP + serieko shella"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Irakurri eta idatzi"
+
+msgid "MTP · Read only"
+msgstr "MTP · Irakurri soilik"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Fitxategiaren kopia lokala egiten du root azpibolumena unitate berean. Habiatutako azpibolumenak kanpoan geratzen dira."
+
+msgid "Manage keys"
+msgstr "Kudeatu gakoak"
+
+msgid "Manual"
+msgstr "Eskuliburua"
+
+msgid "Manual capacity"
+msgstr "Eskuzko edukiera"
+
+msgid "March"
+msgstr "martxoa"
+
+msgid "May"
+msgstr "maiatza"
+
+msgid "Measured power"
+msgstr "Neurtutako potentzia"
+
 msgid "Memory"
 msgstr "Memoria"
+
+msgid "Memory in use"
+msgstr "Memoria erabiltzen"
+
+msgid "Memory pressure · 10 s"
+msgstr "Memoriaren presioa · 10 s"
+
+msgid "Memory settings"
+msgstr "Memoriaren ezarpenak"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Enkriptatutako Android datuen migrazioa egiaztatu gabe dago."
+
+msgid "Minimums"
+msgstr "Gutxieneko balioak"
+
+msgid "Missing SSH public key."
+msgstr "SSH gako publikoa falta da."
+
+msgid "Missing UFS partition"
+msgstr "UFS partizioa falta da"
+
+msgid "Missing signature"
+msgstr "Sinadura falta da"
 
 msgid "Mode"
 msgstr "Modua"
 
+msgid "Monday"
+msgstr "astelehena"
+
+msgid "More actions  ›"
+msgstr "Ekintza gehiago ›"
+
 msgid "Mount"
 msgstr "Muntatu"
+
+msgid "Mount failure"
+msgstr "Huts egin du muntatzean"
+
+msgid "Mount read-only"
+msgstr "Muntatu irakurtzeko soilik"
 
 msgid "Mouse"
 msgstr "Sagua"
@@ -341,35 +1841,188 @@ msgstr "Sagua"
 msgid "Move"
 msgstr "Mugitu"
 
+msgid "Move to"
+msgstr "Eraman hona"
+
 msgid "Moving"
 msgstr "Lekuz aldatzen"
+
+msgid "My files over USB"
+msgstr "Nire fitxategiak USB bidez"
 
 msgid "Name"
 msgstr "Izena"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Izen hau badago lehendik ere. Aukeratu izen berria."
+
+msgid "Name ↑"
+msgstr "Izena ↑"
+
+msgid "Name…"
+msgstr "Fitxategi-izena…"
+
 msgid "Network"
 msgstr "Sarea"
+
+msgid "Network active"
+msgstr "Sare aktiboa"
+
+msgid "Network backup"
+msgstr "Sareko babeskopia"
+
+msgid "Network operation failed"
+msgstr "Huts egin du sareko eragiketak"
+
+msgid "Network profiles"
+msgstr "Sareko profilak"
+
+msgid "Network removed"
+msgstr "Sarea kendu da"
+
+msgid "Network session ended."
+msgstr "Sareko saioa amaitu da."
+
+msgid "Network task"
+msgstr "Sareko zeregina"
+
+msgid "Network · RX + TX"
+msgstr "Sarea · RX + TX"
 
 msgid "New"
 msgstr "Berria"
 
+msgid "New file path"
+msgstr "Fitxategiaren bide-izena berria"
+
 msgid "New folder"
 msgstr "Karpeta berria"
+
+msgid "New unencrypted .img file"
+msgstr "Enkriptatu gabeko .img fitxategi berria"
 
 msgid "Next"
 msgstr "Hurrengoa"
 
+msgid "Next RAM terminal"
+msgstr "Hurrengo RAM terminala"
+
+msgid "Next boot target"
+msgstr "Hurrengo abio-helburua"
+
+msgid "Next boot · "
+msgstr "Hurrengo abioa · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ez dago Android daturik edo abio egoera partekaturik."
+
+msgid "No IPv4"
+msgstr "IPv4rik ez"
+
+msgid "No USB data link"
+msgstr "Ez dago USB datu-estekarik"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Ez da USB historiarik aurkitu hautapen honentzat. Egin babeskopia osoa lehenik."
+
+msgid "No adjacent space"
+msgstr "Alboko tarterik ez"
+
 msgid "No battery"
 msgstr "Bateria gabe"
+
+msgid "No differences in these home files."
+msgstr "Ez dago desberdintasunik etxeko fitxategi hauetan."
+
+msgid "No disks"
+msgstr "Diskorik ez"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ez dago Fedora administratzaile egokirik."
+
+msgid "No eligible administrator"
+msgstr "Ez dago administratzaile egokirik"
+
+msgid "No eligible archives."
+msgstr "Ez dago artxibo erabilgarririk."
+
+msgid "No image"
+msgstr "Irudirik ez"
+
+msgid "No items yet."
+msgstr "Elementurik ez oraindik."
 
 msgid "No matches"
 msgstr "Ez dago bat datorrenik"
 
+msgid "No matching archives."
+msgstr "Ez dago bat datorren artxiborik."
+
+msgid "No networks found. Scan again."
+msgstr "Ez da sarerik aurkitu. Eskaneatu berriro."
+
+msgid "No partitions in this view."
+msgstr "Ez dago partiziorik ikuspegi honetan."
+
+msgid "No password required"
+msgstr "Ez da pasahitzik behar"
+
+msgid "No records"
+msgstr "Oroigarririk ez"
+
+msgid "No records available."
+msgstr "Ez dago erregistro erabilgarririk."
+
+msgid "No records to export."
+msgstr "Ez dago esportatzeko erregistrorik."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ordenagailuak ez du erantzunik eman. Egiaztatu USB datu-kablea eta saiatu berriro."
+
+msgid "No saved computers"
+msgstr "Ez dago gordetako ordenagailurik"
+
+msgid "No sideload files."
+msgstr "Fitxategirik ez alboko kargatzeko."
+
+msgid "No signature"
+msgstr "Sinadurarik ez"
+
+msgid "No split without extra partitions."
+msgstr "Ez dago zatiketarik partizio gehigarririk gabe."
+
+msgid "No trusted keyring"
+msgstr "Ez dago konfiantzazko gako-sortarik"
+
+msgid "No verified GPT."
+msgstr "Ez dago egiaztatutako GPTrik."
+
+msgid "No verified installation path."
+msgstr "Ez dago egiaztatutako instalazio-bide-izenik."
+
+msgid "No verified reset image available."
+msgstr "Ez dago berrabiarazteko egiaztatutako irudirik erabilgarri."
+
+msgid "No visible error entries"
+msgstr "Errore-sarrerarik ez ikusgai"
+
 msgid "Normal"
 msgstr "Arrunta"
 
+msgid "Not charging"
+msgstr "Ez da kargatzen"
+
+msgid "Not mounted"
+msgstr "Ez dago muntatuta"
+
+msgid "November"
+msgstr "azaroa"
+
 msgid "OK"
 msgstr "Ados"
+
+msgid "October"
+msgstr "urria"
 
 msgid "Off"
 msgstr "Itzalita"
@@ -377,32 +2030,155 @@ msgstr "Itzalita"
 msgid "Offline"
 msgstr "Lerroz kanpo"
 
+msgid "Offline check"
+msgstr "Lineaz kanpoko egiaztapena"
+
 msgid "On"
 msgstr "Piztuta"
 
 msgid "On-screen keyboard"
 msgstr "Pantailako teklatua"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "Laburpen anonimoak bakarrik idazten dira USBan."
+
+msgid "Only empty folders can be deleted."
+msgstr "Karpeta hutsak bakarrik ezaba daitezke."
+
+msgid "Only local package information is shown."
+msgstr "Pakete lokalaren informazioa bakarrik erakusten da."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Kodea eta azalpen laburra bakarrik sartzen dira."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Zure ordenagailuaz bakarrik fidatu. Saio honek Wi-Fi, SSH, fitxategiak, babeskopiak eta eguneraketak kudeatu ditzake ukerec-en bidez. Shell-aren laneko area aldi baterakoa da."
+
 msgid "Open"
 msgstr "Ireki"
+
+msgid "Open MTP read-only"
+msgstr "Ireki MTP irakurtzeko soilik"
+
+msgid "Open USB from Home first."
+msgstr "Ireki USBa etxetik lehenik."
 
 msgid "Open folder"
 msgstr "Ireki karpeta"
 
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP sinadura egiaztatuta"
+
+msgid "Operation failed"
+msgstr "Eragiketak huts egin du"
+
+msgid "Operation failed."
+msgstr "Eragiketak huts egin du."
+
+msgid "Operation failed. Try again."
+msgstr "Eragiketak huts egin du. Saiatu berriro."
+
+msgid "Operation stopped. "
+msgstr "Eragiketa gelditu da. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Eragiketa ez dago erabilgarri. Egiaztatu abioko baldintzak."
+
+msgid "Optional partitions"
+msgstr "Aukerazko partizioak"
+
+msgid "Original extent"
+msgstr "Jatorrizko eremua"
+
+msgid "Original partition table."
+msgstr "Jatorrizko partizio taula."
+
+msgid "Original userdata capacity"
+msgstr "Jatorrizkoa userdata gaitasuna"
+
 msgid "Other"
 msgstr "Bestelakoa"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Beste swap bat edo onartzen ez den kernela"
+
+msgid "Out of memory"
+msgstr "Memoriarik ez"
+
+msgid "Over voltage"
+msgstr "Gehiegizko tentsioa"
+
+msgid "Overheat"
+msgstr "Gehiegi berotu"
 
 msgid "Overview"
 msgstr "Ikuspegi orokorra"
 
+msgid "Overwrite data"
+msgstr "Gainidatzi datuak"
+
 msgid "Owner"
 msgstr "Jabea"
+
+msgid "Owner ID is preserved."
+msgstr "Jabearen IDa gordetzen da."
 
 msgid "Ownership"
 msgstr "Jabetza"
 
+msgid "PNG saved to your home folder."
+msgstr "Zure etxeko karpetan gordetako PNG."
+
+msgid "Package history"
+msgstr "Paketeen historia"
+
+msgid "Package installation"
+msgstr "Paketearen instalazioa"
+
+msgid "Partition backup verified"
+msgstr "Partizioaren babeskopia egiaztatu da"
+
+msgid "Partition details"
+msgstr "Partizioaren xehetasunak"
+
+msgid "Partition disk"
+msgstr "Partizio-diskoa"
+
+msgid "Partition manager"
+msgstr "Partizio kudeatzailea"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partizio-plana · 1 MiB lerrokatzea"
+
+msgid "Partition sizes"
+msgstr "Partizioaren tamaina"
+
+msgid "Partitioning"
+msgstr "Partizionatzea"
+
+msgid "Partitions"
+msgstr "Partizioak"
+
+msgid "Passed"
+msgstr "Pasatu da"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Pasahitza · 8–128 byte"
+
 msgid "Password"
 msgstr "Pasahitza"
+
+msgid "Password and key · 5 min"
+msgstr "Pasahitza eta gakoa · 5 min"
+
+msgid "Password required"
+msgstr "Pasahitza behar da"
+
+msgid "Password · 5 min"
+msgstr "Pasahitza · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Pasahitza, blokeo inaktiboa eta partekatzea"
 
 msgid "Paste"
 msgstr "Itsatsi"
@@ -410,44 +2186,239 @@ msgstr "Itsatsi"
 msgid "Pause"
 msgstr "Eten"
 
+msgid "Paused"
+msgstr "Pausatuta"
+
 msgid "Pending"
 msgstr "Egiteko"
+
+msgid "Per action"
+msgstr "Ekintza bakoitzeko"
 
 msgid "Performance"
 msgstr "Errendimendua"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Elementu hau betirako ezabatu? Ezin da desegin."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Baimenak 20 segundoz iraungiko dira konexiorik gabe. Berriro saiatu zaitezke."
+
 msgid "Permissions"
 msgstr "Baimenak"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Datu pertsonalak eta aplikazio gehigarriak partekatzen dira."
+
+msgid "Physical keyboard"
+msgstr "Teklatu fisikoa"
+
+msgid "Physical partitions"
+msgstr "Partizio fisikoak"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Kokatu 24 Dec Egonkorra edo onartutakoa Xiaomi firmwarea ZIP unean USB unitatea root edo exekutatu adb sideload file.zip PCan. Urrats honek soilik kargatzen du fitxategia RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Jarri argitaratzailearen bat datorren .zip.asc sinadura ZIP-aren ondoan."
+
+msgid "Plan new layout"
+msgstr "Planifikatu diseinu berria"
+
+msgid "Planned · information only"
+msgstr "Planifikatuta · informazioa soilik"
+
+msgid "Please wait…"
+msgstr "Itxaron, mesedez…"
+
+msgid "Poor"
+msgstr "Pobrea"
+
+msgid "Power button · Turn off display"
+msgstr "Pizteko botoia · Itzali pantaila"
+
+msgid "Power or layout changed"
+msgstr "Energia edo diseinua aldatu da"
+
+msgid "Power source"
+msgstr "Energia-iturria"
+
+msgid "Powered"
+msgstr "Energia"
+
+msgid "Preflight changed"
+msgstr "Aurretiko egiaztapenak aldatuta"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Fitxategiak soilik prestatzen ditu. Ez da partiziorik idazten."
+
+msgid "Preparing encrypted backup"
+msgstr "Enkriptatutako babeskopia prestatzen"
+
+msgid "Preparing installation"
+msgstr "Instalazioa prestatzen"
+
+msgid "Preparing system files…"
+msgstr "Sistemako fitxategiak prestatzen…"
 
 msgid "Preview"
 msgstr "Aurreikuspegia"
 
+msgid "Preview unavailable."
+msgstr "Aurrebista ez dago erabilgarri."
+
 msgid "Previous"
 msgstr "Aurrekoa"
+
+msgid "Previous boot"
+msgstr "Aurreko abioa"
 
 msgid "Privacy"
 msgstr "Pribatutasuna"
 
+msgid "Processes"
+msgstr "Prozesuak"
+
+msgid "Processing"
+msgstr "Prozesatzen"
+
 msgid "Processor"
 msgstr "Prozesatzailea"
+
+msgid "Profile permissions"
+msgstr "Profilaren baimenak"
 
 msgid "Properties"
 msgstr "Propietateak"
 
+msgid "Proposed layout"
+msgstr "Proposatutako diseinua"
+
+msgid "Protected"
+msgstr "Babestua"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Babestutako partizioa · Ezin da editatu"
+
+msgid "Protective MBR signature differs"
+msgstr "MBR babeslearen sinadura desberdina da"
+
 msgid "Queue"
 msgstr "Ilara"
+
+msgid "RAM copy required"
+msgstr "RAMean kopia bat behar da"
+
+msgid "RAM only"
+msgstr "RAM soilik"
+
+msgid "RPM database"
+msgstr "RPM datu-basea"
+
+msgid "RPM integrity"
+msgstr "RPM osotasuna"
+
+msgid "Raw disk access"
+msgstr "Disko gordinaren atzipena"
+
+msgid "Raw partition"
+msgstr "Partizio gordina"
+
+msgid "Read"
+msgstr "Gorria"
+
+msgid "Read USB drive"
+msgstr "Irakurri USB unitatea"
 
 msgid "Read only"
 msgstr "Irakurtzeko soilik"
 
+msgid "Read only · Existing files remain unchanged."
+msgstr "Irakurri soilik · Lehenengo fitxategiak ez dira aldatuko."
+
+msgid "Read only · GPT"
+msgstr "Irakurri soilik · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Irakurri partizio osoa eta gorde irudi enkriptatu bat USBan. Abioko bi slotak aldatu gabe geratuko dira."
+
+msgid "Read-only MTP"
+msgstr "Irakurri soilik MTP"
+
+msgid "Read-only inspection"
+msgstr "Irakurtzeko soilik azterketa"
+
+msgid "Read-only location or access denied."
+msgstr "Irakurri soilik kokalekua edo sarbide ukatua."
+
+msgid "Read-only snapshot"
+msgstr "Irakurtzeko soilik den argazkia"
+
+msgid "Read-only snapshot created"
+msgstr "Irakurtzeko soilik den argazkia sortu da"
+
+msgid "Readback mismatch"
+msgstr "Huts egin du idazketaren ondorengo egiaztapenak"
+
+msgid "Reading USB…"
+msgstr "USB irakurtzen…"
+
+msgid "Reboot system"
+msgstr "Sistema berrabiarazi"
+
+msgid "Receive ZIP"
+msgstr "Jaso ZIP"
+
+msgid "Reclaimable"
+msgstr "Memoria berreskuragarria"
+
+msgid "Recovery"
+msgstr "Berreskuratu"
+
+msgid "Recovery key saved."
+msgstr "Berreskuratze-gakoa gorde da."
+
+msgid "Recovery login only"
+msgstr "Berreskuratu saio-hasiera bakarrik"
+
+msgid "Recovery slots"
+msgstr "Berreskuratze-eremuak"
+
+msgid "Recovery wizard"
+msgstr "Berreskuratze morroia"
+
+msgid "Redact logs"
+msgstr "Editatu egunkariak"
+
 msgid "Refresh"
 msgstr "Berritu"
+
+msgid "Refresh current sizes."
+msgstr "Freskatu uneko tamainak."
+
+msgid "Regular archive required"
+msgstr "Artxibo arrunta behar da"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora berriro instalatu eta kontuak eta /home gorde?"
 
 msgid "Reject"
 msgstr "Errefusatu"
 
+msgid "Rejected · "
+msgstr "Baztertua · "
+
+msgid "Release"
+msgstr "Argitalpen bertsioa"
+
+msgid "Release to unlock"
+msgstr "Askatu desblokeatzeko"
+
 msgid "Remove"
 msgstr "Kendu"
+
+msgid "Removes extra Linux partitions."
+msgstr "Linux partizio gehigarriak kentzen ditu."
 
 msgid "Rename"
 msgstr "Berrizendatu"
@@ -455,32 +2426,248 @@ msgstr "Berrizendatu"
 msgid "Repair"
 msgstr "Konpondu"
 
+msgid "Repair core packages"
+msgstr "Konpondu oinarrizko paketeak"
+
 msgid "Repair system"
 msgstr "Konpondu sistema"
+
+msgid "Repair with DNF"
+msgstr "Konpondu DNF-rekin"
+
+msgid "Repair…"
+msgstr "Konpondu…"
+
+msgid "Report"
+msgstr "Txostena"
+
+msgid "Requires a known host and key."
+msgstr "Ostalari eta gako ezaguna behar du."
+
+msgid "Requires signed installation media."
+msgstr "Sinatutako instalazio euskarria behar du."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Gailu honetako jatorrizko GPT babeskopia behar du."
+
+msgid "Rescue image size"
+msgstr "Erreskate-irudiaren tamaina"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Erreserbatu gutxienez 40 GiB Fedorarentzat."
 
 msgid "Reset"
 msgstr "Berrezarri"
 
+msgid "Reset Fedora"
+msgstr "Berrasieratu Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Berrasieratu IP eta DNS automatikoki?"
+
+msgid "Reset Linux"
+msgstr "Berrasieratu Linux"
+
+msgid "Reset complete"
+msgstr "Berrasieratu osatu da"
+
 msgid "Restart"
 msgstr "Berrabiarazi"
+
+msgid "Restart confirmation"
+msgstr "Berrabiarazi baieztapena"
+
+msgid "Restart now?"
+msgstr "Berrabiarazi orain?"
 
 msgid "Restore"
 msgstr "Lehengoratu"
 
+msgid "Restore a file from this archive"
+msgstr "Leheneratu fitxategi bat artxibo honetatik"
+
+msgid "Restore local kernel"
+msgstr "Leheneratu kernel lokala"
+
+msgid "Restore one file"
+msgstr "Leheneratu fitxategi bat"
+
+msgid "Restore stock"
+msgstr "Leheneratu sorta"
+
+msgid "Restore stock layout"
+msgstr "Leheneratu stock-aren diseinua"
+
+msgid "Restore the original swappiness."
+msgstr "Leheneratu jatorrizko swap-a."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Leheneratu vmlinuz bat datorren RPM-ekin egiaztatutako linux.img fitxategitik. Mantendu jatorrizko fitxategia. Abioko slotak ez dira aldatuko."
+
+msgid "Restore your primary group"
+msgstr "Leheneratu zure talde nagusia"
+
+msgid "Restores the Android data partition."
+msgstr "Android datuen partizioa leheneratu."
+
 msgid "Resume"
 msgstr "Berrekin"
+
+msgid "Resume chain"
+msgstr "Jarraitu katea"
 
 msgid "Retry"
 msgstr "Berriz saiatu"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Etxera itzuli, ext4 edo exFAT unitatea konektatu eta Backup-etik ireki."
+
+msgid "Review"
+msgstr "Berrikuspena"
+
+msgid "Review and extract to a folder"
+msgstr "Berrikusi eta erauzi karpeta batera"
+
+msgid "Review errors and export a report"
+msgstr "Begiratu erroreak eta esportatu txostena"
+
+msgid "Review required"
+msgstr "Berrikuspena behar da"
+
+msgid "Review…"
+msgstr "Berrikuspena…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Datuen galera arriskua. Egiaztatu helburua."
+
+msgid "Role and state"
+msgstr "Rol eta egoera"
+
+msgid "Role, speed and power"
+msgstr "Funtzio, abiadura eta potentzia"
+
+msgid "Root digest mismatch"
+msgstr "Erro-fitxategi-sistemaren kontrol-batura ez dator bat"
+
+msgid "Root only"
+msgstr "Root soilik"
+
+msgid "Root unverified"
+msgstr "Erroa egiaztatu gabe"
+
 msgid "Rotation"
 msgstr "Errotazioa"
+
+msgid "Running kernel"
+msgstr "Nukleoa exekutatzen"
+
+msgid "Rust shell"
+msgstr "Rust shella"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell edo Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux etiketak"
+
+msgid "SHA finish"
+msgstr "Ezin izan da SHA amaitu"
+
+msgid "SHA init"
+msgstr "Ezin izan da SHA abiarazi"
+
+msgid "SHA update"
+msgstr "Ezin izan da SHA eguneratu"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 egiaztatuta. Ez da instalatuko."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 bat dator · Sinatu gabea"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ez dator bat"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 egiaztatua"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 egiaztatua · Egiaztatu sinadura"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 egiaztatuta. Ez dago partizioan idazteko aukerarik."
+
+msgid "SSH destination"
+msgstr "SSH helburua"
+
+msgid "SSH key only"
+msgstr "SSH gakoa bakarrik"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi bidez"
+
+msgid "SSH with password"
+msgstr "SSH pasahitzarekin"
+
+msgid "Safety checks"
+msgstr "Segurtasun-egiaztapenak"
+
+msgid "Safety timer expire"
+msgstr "Segurtasuneko denbora-muga amaitu da"
+
+msgid "Sample text"
+msgstr "Testu adibidea"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Testu lagina soilik. Ez sartu pasahitzik."
+
+msgid "Saturday"
+msgstr "larunbata"
 
 msgid "Save"
 msgstr "Gorde"
 
+msgid "Save GPT"
+msgstr "Gorde GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Gorde GPT bi RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Gorde GPT USBan eta egiaztatu"
+
+msgid "Save network   ·   Off"
+msgstr "Gorde sarea · Desgaituta"
+
+msgid "Save network   ·   On"
+msgstr "Gorde sarea ·  Aktibatuta"
+
+msgid "Save permissions"
+msgstr "Gorde baimenak"
+
+msgid "Save · Off"
+msgstr "Gorde · Desgaitu"
+
+msgid "Save · On"
+msgstr "Gorde · Aktibatuta"
+
 msgid "Saved networks"
 msgstr "Gordetako sareak"
+
+msgid "Saved password"
+msgstr "Pasahitza gorde da"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Gordea · Berrabiarazi aplikatzeko"
+
+msgid "Saves a GPT backup on USB."
+msgstr "GPT babeskopia USBan gordetzen du."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Eskalatu, distira, gaia eta biraketa"
+
+msgid "Scan"
+msgstr "Eskaneatu"
 
 msgid "Scanning"
 msgstr "Aztertzen"
@@ -488,29 +2675,188 @@ msgstr "Aztertzen"
 msgid "Scanning…"
 msgstr "Aztertzen…"
 
+msgid "Screen off"
+msgstr "Pantaila itzalita"
+
 msgid "Screenshot"
 msgstr "Pantaila-argazkia"
 
 msgid "Search"
 msgstr "Bilatu"
 
+msgid "Search folder"
+msgstr "Bilatu karpeta"
+
+msgid "Second only"
+msgstr "Bigarrena soilik"
+
+msgid "Security and privacy"
+msgstr "Segurtasuna eta pribatutasuna"
+
 msgid "Select"
 msgstr "Hautatu"
+
+msgid "Select USB data partition"
+msgstr "Hautatu USB datuen partizioa"
+
+msgid "Select a layout or stock restore first."
+msgstr "Hautatu diseinu bat edo stock-a lehenetsi lehenik."
 
 msgid "Select all"
 msgstr "Hautatu denak"
 
+msgid "Select files"
+msgstr "Hautatu fitxategiak"
+
+msgid "Select files and verify the copy"
+msgstr "Hautatu fitxategiak eta egiaztatu kopia"
+
+msgid "Select second archive"
+msgstr "Hautatu bigarren artxiboa"
+
+msgid "Select the other slot to verify it."
+msgstr "Hautatu beste erretilua egiaztatzeko."
+
+msgid "Select to preview"
+msgstr "Hautatu aurrebistarako"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Hautatutako fitxategiak USBan kopiatu eta egiaztatu egingo dira."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Bidali sinatutako irudia edo sartu USB unitatea."
+
+msgid "Send the signature in ADB mode."
+msgstr "Bidali sinadura ADB moduan."
+
+msgid "September"
+msgstr "iraila"
+
+msgid "Serial shell"
+msgstr "Serieko shell-a"
+
+msgid "Serial shell active"
+msgstr "Serieko shell aktiboa"
+
+msgid "Server active"
+msgstr "Zerbitzari aktiboa"
+
+msgid "Services"
+msgstr "Zerbitzuak"
+
 msgid "Session"
 msgstr "Saioa"
+
+msgid "Session closed. Sign in again."
+msgstr "Saioa itxita. Saio-hasi berriro."
+
+msgid "Session key installed."
+msgstr "Saio-gakoa instalatuta."
+
+msgid "Session only"
+msgstr "Saioa soilik"
+
+msgid "Set SSH password"
+msgstr "Ezarri SSH pasahitza"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Ezarri berreskuratzeko pasahitza. Fitxategiak eta gakoak desagertuko dira sarea gelditzen denean."
+
+msgid "Set an SSH password"
+msgstr "Ezarri SSH pasahitza"
+
+msgid "Set password and start SSH"
+msgstr "Ezarri pasahitza eta abiarazi SSH"
+
+msgid "Set size"
+msgstr "Ezarri tamaina"
+
+msgid "Set start"
+msgstr "Ezarri hasiera"
 
 msgid "Settings"
 msgstr "Ezarpenak"
 
+msgid "Settings · Could not save"
+msgstr "Ezarpenak · Ezin izan da gorde"
+
+msgid "Setup"
+msgstr "Konfigurazioa"
+
+msgid "Setup preparation"
+msgstr "Konfigurazioa prestatzen"
+
+msgid "Share Linux volume"
+msgstr "Partekatu Linux bolumena"
+
+msgid "Sharing /home over MTP"
+msgstr "/home partekatzea MTP bidez"
+
+msgid "Shell"
+msgstr "Shella"
+
+msgid "Shell and files"
+msgstr "Shella eta fitxategiak"
+
+msgid "Short image"
+msgstr "Irudia laburregia da"
+
 msgid "Show"
 msgstr "Erakutsi"
 
+msgid "Show partitions"
+msgstr "Erakutsi partizioak"
+
+msgid "Shrinking disabled"
+msgstr "Txikitzea desgaituta"
+
+msgid "Sign in as an administrator"
+msgstr "Saioa administratzaile gisa hasi"
+
+msgid "Sign in to the terminal"
+msgstr "Saioa hasi terminalean"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Saioa hasi zure kontuarekin Fedora pasahitza edo bidali mezu bat Ed25519 gako publikoa honekin: ssh-key seriean."
+
+msgid "Signature check"
+msgstr "Sinadura egiaztatu"
+
+msgid "Signature present"
+msgstr "Sinadura aurkezten da"
+
+msgid "Signed receipts"
+msgstr "Sinatutako ordainagiriak"
+
+msgid "Since install "
+msgstr "Instalatu zenetik "
+
 msgid "Size"
 msgstr "Neurria"
+
+msgid "Size "
+msgstr "Tamaina "
+
+msgid "Size ↓"
+msgstr "Tamaina ↓"
+
+msgid "Slot"
+msgstr "Abioko erretena"
+
+msgid "Slot "
+msgstr "Abioko erretena "
+
+msgid "Slot change currently locked."
+msgstr "Slot aldaketa blokeatuta dago."
+
+msgid "Slot unavailable"
+msgstr "Erretena ez dago erabilgarri"
+
+msgid "Snapshot"
+msgstr "Momentu-argazkia"
+
+msgid "Snapshots"
+msgstr "Argazkiak"
 
 msgid "Sorting"
 msgstr "Sailkatzea"
@@ -518,47 +2864,407 @@ msgstr "Sailkatzea"
 msgid "Source"
 msgstr "Iturburua"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Iturburua edo muntatutako USB unitatea falta da."
+
+msgid "Space"
+msgstr "Espazioa"
+
+msgid "Space allocation"
+msgstr "Lekuaren esleipena"
+
+msgid "Space released   ·   "
+msgstr "Leku librea   ·   "
+
+msgid "Space · "
+msgstr "Espazioa · "
+
+msgid "Speed / maximum"
+msgstr "Abiadura / gehienezkoa"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Bertsio egonkorra · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Estadioa"
+
+msgid "Standalone Recovery"
+msgstr "Bakarkako berreskurapena"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Bakarkako berreskurapena · PID 1"
+
 msgid "Start"
 msgstr "Hasi"
+
+msgid "Start "
+msgstr "Hasiera "
+
+msgid "Start ZRAM"
+msgstr "Hasi ZRAM"
+
+msgid "Start backup"
+msgstr "Hasi babeskopia"
+
+msgid "Start repair"
+msgstr "Hasi konponketa"
 
 msgid "Starting"
 msgstr "Abiarazten"
 
+msgid "Starting ADB…"
+msgstr "ADB abiarazten…"
+
+msgid "Starting network services…"
+msgstr "Sareko zerbitzuak abiarazten…"
+
 msgid "Status"
 msgstr "Egoera"
+
+msgid "Stock images required"
+msgstr "Stock irudiak behar dira"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock userdata tamaina gatazka. Doitu zatiketa."
 
 msgid "Stop"
 msgstr "Gelditu"
 
+msgid "Stop SSH"
+msgstr "Gelditu SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Gelditu ZRAM hustea"
+
+msgid "Stop network"
+msgstr "Gelditu sarea"
+
+msgid "Stop networking and serial first."
+msgstr "Gelditu sarea eta seriea lehenik."
+
+msgid "Stop networking before starting ADB."
+msgstr "Gelditu sarea ADB abiarazi aurretik."
+
+msgid "Stop networking first."
+msgstr "Gelditu sarea lehenik."
+
+msgid "Stop serial first."
+msgstr "Gelditu seriea lehenik."
+
+msgid "Stop sharing"
+msgstr "Gelditu partekatzea"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Gelditu partekatzea transferentzia egin ondoren. Egiaztatu Fedora / Xiaomi ZIP-en. Transferentziak RAM-ean bakarrik idazten du."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Gelditu sareko saioa Wi-Fi orrian lehenik."
+
 msgid "Stopping"
 msgstr "Geldiarazten"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Errorean gelditzen da. Osaturiko kopiak gordetzen dira."
+
+msgid "Storage"
+msgstr "Biltegiratze-lekua"
+
+msgid "Storage check"
+msgstr "Biltegiratze-egiaztapena"
+
+msgid "Storage or system change"
+msgstr "Biltegiratze- edo sistema-aldaketa"
+
+msgid "Storage usage"
+msgstr "Biltegiratze-erabilera"
+
+msgid "Storage —"
+msgstr "Biltegiratzea —"
+
+msgid "Stylus"
+msgstr "Estilo-papera"
 
 msgid "Summary"
 msgstr "Laburpena"
 
+msgid "Summary exported"
+msgstr "Laburpena esportatu da"
+
+msgid "Sunday"
+msgstr "igandea"
+
+msgid "Super digest mismatch"
+msgstr "Super-en kontrol-batura okerra"
+
+msgid "Supported"
+msgstr "Onartutakoa"
+
 msgid "Suspended"
 msgstr "Esekita"
+
+msgid "Swap"
+msgstr "Swap memoria"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap-a erabiltzean · garbitzen da berrabiaratzean"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Gutxienez 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap joera"
+
+msgid "Swipe up to unlock"
+msgstr "Korritu gora desblokeatzeko"
+
+msgid "Sync failed"
+msgstr "Huts egin du sinkronizazioan"
 
 msgid "System and disk"
 msgstr "Sistema eta diskoa"
 
+msgid "System archives"
+msgstr "Sistemako artxiboak"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistemaren fitxategiak aldatu edo ezabatu daitezke."
+
 msgid "System health"
 msgstr "Sistemaren egoera"
+
+msgid "System repair"
+msgstr "Sistemaren konponketa"
+
+msgid "System slot"
+msgstr "Sistemaren erretilua"
+
+msgid "System slots"
+msgstr "Sistemaren abio-eremuak"
+
+msgid "System summary"
+msgstr "Sistemaren laburpena"
+
+msgid "System terminal"
+msgstr "Sistemaren terminala"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tap for SFTP eta jarraitu"
+
+msgid "Tap to change a filter"
+msgstr "Ikutu iragazki bat aldatzeko"
+
+msgid "Target"
+msgstr "Helburua"
+
+msgid "Target folder already exists."
+msgstr "Helburuko karpeta badago lehendik ere."
 
 msgid "Task"
 msgstr "Ataza"
 
+msgid "Task session"
+msgstr "Zeregin-saioa"
+
 msgid "Temperature"
 msgstr "Tenperatura"
+
+msgid "Temporary RAM session"
+msgstr "Aldi baterako RAM saioa"
+
+msgid "Temporary files · RAM"
+msgstr "Aldi baterako fitxategiak · RAM"
 
 msgid "Terminal"
 msgstr "Terminala"
 
+msgid "Terminal limit"
+msgstr "Terminalaren muga"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Abioko irudia eta itzulera bide-izena ezin izan dira egiaztatu. Mantendu erretilu aktiboa."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Helburua eta iturburua desberdinak dira. Mantendu jatorrizkoa eta saiatu beste unitate batekin."
+
+msgid "The original GPT cannot restore files."
+msgstr "Jatorrizko GPT-k ezin ditu fitxategiak leheneratu."
+
+msgid "Thermals"
+msgstr "Termikoak"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Rol hauek ezin dira Android + Fedorari gehitu."
+
+msgid "This backup excludes home files."
+msgstr "Babes-kopia honek etxeko fitxategiak baztertzen ditu."
+
+msgid "This control requires an active desktop session."
+msgstr "Kontrol honek mahaigaineko saio aktiboa behar du."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Eragiketa honek Fedora administratzaile bat instalatu behar du."
+
+msgid "Thursday"
+msgstr "osteguna"
+
+msgid "Timeout"
+msgstr "Denbora- muga"
+
 msgid "Total"
 msgstr "Guztira"
 
+msgid "Total DNF cache "
+msgstr "DNF cache osoa "
+
+msgid "Touch to apply"
+msgstr "Ikutu aplikatzeko"
+
+msgid "Trailing image bytes"
+msgstr "Byte gehigarriak irudiaren ondoren"
+
+msgid "Transfer cancelled."
+msgstr "Transferentzia bertan behera utzi da."
+
+msgid "Transfer complete"
+msgstr "Transferentzia osatu da"
+
+msgid "Transfer error"
+msgstr "Transferentziaren errorea"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Transferentzia soilik · Instalazioak sinadura behar du"
+
+msgid "Transfer state unavailable."
+msgstr "Transferentziaren egoera ez dago erabilgarri."
+
+msgid "Truncated ZIP member"
+msgstr "Osatu gabeko fitxategia ZIP formatuan"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Fidagarria den ordenagailua · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Konfiantzazko ordenagailuak"
+
+msgid "Tuesday"
+msgstr "asteartea"
+
+msgid "Turbo charge"
+msgstr "Turbo karga"
+
+msgid "Turbo charging"
+msgstr "Turbo kargatzea"
+
+msgid "Two Fedora copies"
+msgstr "Fedoraren bi kopia"
+
+msgid "Type WRITE to confirm"
+msgstr "Idatzi WRITE baieztatzeko"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Sartu baieztatzeko · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS eta jabetza"
+
+msgid "UFS driver"
+msgstr "UFS kontrolatzailearen errorea"
+
+msgid "UFS free"
+msgstr "UFS librea"
+
+msgid "UFS partitions"
+msgstr "UFS partizioak"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Erreserbako blokeak"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Hautapen bakoitzak bere babeskopia katea du"
+
+msgid "USB + network"
+msgstr "USB + sarea"
+
+msgid "USB Connection"
+msgstr "USB konexioa"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB diskoa / Linux partizio osoa"
+
+msgid "USB and downloaded archives"
+msgstr "USB eta deskargatutako artxiboak"
+
 msgid "USB and snapshots"
 msgstr "USB eta bat-bateko argazkiak"
+
+msgid "USB backup"
+msgstr "USB babeskopia"
+
+msgid "USB backups"
+msgstr "USB babeskopiak"
+
+msgid "USB chain verified"
+msgstr "USB katea egiaztatuta"
+
+msgid "USB change · Data loss risk"
+msgstr "USB aldaketa · Datuen galera arriskua"
+
+msgid "USB configured"
+msgstr "USB konfiguratuta"
+
+msgid "USB connection"
+msgstr "USB konexioa"
+
+msgid "USB devices"
+msgstr "USB gailuak"
+
+msgid "USB drive"
+msgstr "USB unitatea"
+
+msgid "USB error"
+msgstr "USB errorea"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB karpeta  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB librea"
+
+msgid "USB image detected"
+msgstr "USB irudia detektatu da"
+
+msgid "USB input is detected automatically."
+msgstr "USB sarrera automatikoki detektatzen da."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB edo ADB · Jatorrizko ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB partizioa idatzi eta egiaztatu da"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB politikak MTP blokeatzen du saioa hasi aurretik."
+
+msgid "USB policy blocks data before login."
+msgstr "USB politikak datuak blokeatzen ditu saioa hasi aurretik."
+
+msgid "USB recovery media"
+msgstr "USB berreskuratzeko euskarria"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root direktorioa · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB konfigurazioa"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB partekatzea gailuaren egiaztapenaren zain dago."
+
+msgid "USB tools"
+msgstr "USB tresnak"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ez dago erabilgarri. Partekatzea desgaituta dago."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi eta SSH"
@@ -569,17 +3275,77 @@ msgstr "alokatu gabea"
 msgid "Unavailable"
 msgstr "Eskuraezina"
 
+msgid "Undo"
+msgstr "Desegin aldaketak"
+
+msgid "Undo only the last unused creation"
+msgstr "Desegin erabili gabeko azken sorrera soilik"
+
+msgid "Undo…"
+msgstr "Desegin aldaketak…"
+
+msgid "Unexpected UFS extent"
+msgstr "Ustegabeko UFS barrutia"
+
+msgid "Unexpected shutdown"
+msgstr "Ustekabeko itxiera"
+
 msgid "Unknown"
 msgstr "Ezezaguna"
 
 msgid "Unlock"
 msgstr "Giltzapetik askatu"
 
+msgid "Unlock encrypted storage"
+msgstr "Desblokeatu enkriptatutako biltegia"
+
+msgid "Unlock rotation"
+msgstr "Desblokeatu biraketa"
+
+msgid "Unlock storage"
+msgstr "Desblokeatu biltegia"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Desblokeatu enkriptatutako diskoa lehenik."
+
 msgid "Unmount"
 msgstr "Desmuntatu"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Desmuntatu Fedora eta exekutatu irakurtzeko soilik den e2fsck egiaztapena."
+
+msgid "Unsafe device or power state"
+msgstr "Gailu edo energia-egoera ez segurua"
+
+msgid "Unspecified failure"
+msgstr "Zehaztu gabeko errorea"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Onartzen ez den edo hondatuta dagoen Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Onartzen ez den edo hondatutako fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Onartu gabeko karga"
+
+msgid "Unsupported sparse chunk"
+msgstr "Onartzen ez den irudi gutxiko blokea"
+
+msgid "Until reboot"
+msgstr "Berrabiarazi arte"
+
+msgid "Unverified partition geometry"
+msgstr "Egiaztatu gabeko partizioaren geometria"
+
 msgid "Update"
 msgstr "Eguneratu"
+
+msgid "Update Fedora"
+msgstr "Fedora eguneratu"
+
+msgid "Update or repair with DNF"
+msgstr "Eguneratu edo konpondu DNF-rekin"
 
 msgid "Updating"
 msgstr "Eguneratzen"
@@ -587,17 +3353,203 @@ msgstr "Eguneratzen"
 msgid "Uptime"
 msgstr "Jardun-denbora"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Erabili erregistratutako SSH gakoa 15 minutu arte. Sarea blokeatzeak edo gelditzeak sarbideari amaiera ematen dio."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Erabili USB euskarri erabilgarriak soilik. Fitxategi-sistema ez da aldatu."
+
+msgid "Use key only"
+msgstr "Erabili gakoa soilik"
+
+msgid "Use the built-in touchscreen."
+msgstr "Erabili barruko ukipen-pantaila."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Erabili ukipen-pantaila eta sartu zure pasahitza."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Erabili konfiantzazko Wi-Fi soilik. Hautatutako Fedora erabiltzaileak pasahitza edo erregistratutako gakoa erabiliz saioa hasi dezake bost minutuz. Egiaztatu ostalariaren hatz-marka PCan."
+
+msgid "User session"
+msgstr "Erabiltzailearen saioa"
+
+msgid "Verified"
+msgstr "Egiaztatuta"
+
+msgid "Verify"
+msgstr "Egiaztatu"
+
+msgid "Verify ZIP"
+msgstr "Egiaztatu ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Egiaztatu eta hedatu katea helburu berean"
+
+msgid "Verify and stage"
+msgstr "Egiaztatu eta prestatu"
+
+msgid "Verify chain"
+msgstr "Egiaztatu katea"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Egiaztatu lau Fedora irudi instalatzeko. Xiaomi firmwarearen egiaztapenak ez du inoiz partizioak idazten."
+
+msgid "Verify host key · reget / reput"
+msgstr "Egiaztatu ostalariaren gakoa · reget / reput"
+
+msgid "Verify image"
+msgstr "Egiaztatu irudia"
+
+msgid "Verify installer…"
+msgstr "Egiaztatu instalatzailea…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Egiaztatu vmlinuz fitxategi lokala"
+
+msgid "Verify this host key on your PC."
+msgstr "Egiaztatu ostalari-gako hau zure PCan."
+
+msgid "Verifying"
+msgstr "Egiaztatzen"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 egiaztatzen…"
+
+msgid "View contents"
+msgstr "Ikusi edukia"
+
 msgid "View log"
 msgstr "Ikusi egunkaria"
 
 msgid "View logs"
 msgstr "Ikusi egunkaria"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "KONTUZ — DISKOA OSOA DA"
+
+msgid "WPA2 password"
+msgstr "WPA2 pasahitza"
+
+msgid "Waiting for PC"
+msgstr "PCaren zain"
+
+msgid "Waiting for a computer"
+msgstr "Ordenagailu baten zain"
+
+msgid "Waiting for host"
+msgstr "Ostalariaren zain"
+
+msgid "Waiting for the computer"
+msgstr "Ordenagailuaren zain"
+
+msgid "Warm"
+msgstr "Beroa"
+
 msgid "Warning"
 msgstr "Abisua"
 
+msgid "Watchdog"
+msgstr "Zaintza-txakurra"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog denbora-muga iraungi da"
+
+msgid "Wear warning"
+msgstr "Erabiltzeko abisua"
+
+msgid "Wednesday"
+msgstr "asteazkena"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi gailua ez dago erabilgarri."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi gailua kudeatu gabe dago."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi interfazea falta da."
+
 msgid "Wi-Fi password"
 msgstr "Wi-Fi pasahitza"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora gabe, Wi-Fi eta SSH RAM memorian exekutatzen dira."
+
+msgid "Working"
+msgstr "Lanean"
+
+msgid "Working…"
+msgstr "Lanean…"
+
+msgid "Writable clone"
+msgstr "Klon idazgarria"
+
+msgid "Writable clone created"
+msgstr "Klon idazgarria sortu da"
+
+msgid "Write"
+msgstr "Idatzi"
+
+msgid "Write and verify"
+msgstr "Idatzi eta egiaztatu"
+
+msgid "Write failed"
+msgstr "Idazteak huts egin du"
+
+msgid "Write image"
+msgstr "Grabatu irudia"
+
+msgid "Write not verified. Check disk. "
+msgstr "Idazketa ez da egiaztatu. Egiaztatu diskoa. "
+
+msgid "Write to partition…"
+msgstr "Idatzi partizioan…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Idatzi egiaztatu gabe. Mantendu USB babeskopia."
+
+msgid "Writeback"
+msgstr "Atzera-idazketa"
+
+msgid "Write…"
+msgstr "Idatzi…"
+
+msgid "Writing image"
+msgstr "Irudia idazten"
+
+msgid "Wrong UFS LUN"
+msgstr "UFS unitate logiko okerra"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Datuak gal ditzakezu edo Linux ez abiaraztea eragotzi."
+
+msgid "Your Fedora password is required."
+msgstr "Zure Fedora pasahitza behar da."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Zure etxeko karpeta MTP bidez partekatzen da"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Zure etxeko karpeta · Irakurri soilik komandoak"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP eta .sha256 ez datoz bat. Eskuratu kopia berria."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAMak gutxienez 1.5 GiB eskuragarri behar ditu."
+
+msgid "ext4 error"
+msgstr "ext4 errorea"
+
+msgid "raw"
+msgstr "gordina"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "berreskuratzea · RAM bakarrik · 5 minutu"
+
+msgid "root · Writable"
+msgstr "root · Idazgarria"
 
 msgid "‹  Back"
 msgstr "‹  Atzera"

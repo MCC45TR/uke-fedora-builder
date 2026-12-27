@@ -2,26 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: csb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Fùlnô"
+
+msgid "   Incremental"
+msgstr "   Przërostowô"
+
+msgid "   Path too long"
+msgstr "   Stegna je za dłëgô"
+
+msgid "   ·   Connected"
+msgstr "   ·   Sparłãczoné"
+
+msgid "   ·   First "
+msgstr "   ·   Pierszé "
+
+msgid "   ·   Saved"
+msgstr "   ·   Zapisóné"
+
+msgid " GB free"
+msgstr " GB wòlné"
+
+msgid " day"
+msgstr " dzéń"
+
+msgid " days"
+msgstr " dniów"
+
+msgid " entries   ·   "
+msgstr " wpisów   ·   "
+
+msgid " free"
+msgstr " wòlné"
+
+msgid " items"
+msgstr " elementów"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " séców   ·   Wëbierzë pùnkt przëstãpù"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " wëbróné"
+
+msgid " · Active"
+msgstr " · Aktiwné"
+
+msgid " · External disk"
+msgstr " · Bùtnowi disk"
+
+msgid " · Fast"
+msgstr " · Chùtkò"
+
+msgid " · High"
+msgstr " · Wësokò"
+
+msgid " · Lowest battery"
+msgstr " · Nôniższi stón bateriji"
+
+msgid " · No battery data"
+msgstr " · Felënk pòdôwków ò bateriji"
+
+msgid " · Standard"
+msgstr " · Sztandardowò"
+
+msgid " · Trickle"
+msgstr " · Pòdtrzëmiwanié"
+
+msgid "+ Folder"
+msgstr "+ Katalog"
+
+msgid "+ New folder"
+msgstr "+ Nowi katalog"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Rëmô le zladóné paczétë RPM. Instalowóné aplikacëje i òsobisté lopczi òstaną nietkniãté."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Co nômni 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Rezerwa co nômni 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Wërównanié do 1 MiB · super òstôwô przë systemie Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 sprôwdzeniów · Nôprzód przejrzë rapòrt"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Nazôd nie zatrzimùje pòwłoczi"
+
+msgid "32 days"
+msgstr "32 dni"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Brëkòwny je główny pòdwòlumin Btrfs i òbsłëga òbrôzków stónu."
+
+msgid "A modified super requires matching stock images."
+msgstr "Zmieniôné super brëkùje pasownëch òriginalnëch òbrôzów."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Nalazłi dzénnik pòprzédnégò jądra. Przed zrëszenim znowa ekspòrtëjë pstore."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ùsôdzô sã òsóbny pòdwòlumin. Dzejającô systema i wëbiérk zrëszaniô òstaną bez zmianë."
+
+msgid "A single eligible USB drive is required."
+msgstr "Je brëkòwny jeden pasowny disk USB."
+
+msgid "A trusted system keyring is required."
+msgstr "Je brëkòwny dowierzony systemòwi zestôwk kluczów."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB zezwôlô na przesélanié domôcëch lopków i diagnòstikã. Sprôwdzë klucz nowégò kòmpùtra òsóbno. Rozparłãczenié kùńczi sesëjã."
+
+msgid "ADB keys"
+msgstr "Klucze ADB"
+
+msgid "About"
+msgstr "Ò programie"
+
+msgid "Accent"
+msgstr "Farwa wëprzédnieniô"
+
 msgid "Actions"
 msgstr "Dzejania"
+
+msgid "Active slot "
+msgstr "Aktiwny slot "
+
+msgid "Active slot  "
+msgstr "Aktiwny slot  "
+
+msgid "Active · Manage"
+msgstr "Aktiwné · Sprôwiôj"
 
 msgid "Add"
 msgstr "Dodôj"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Nôprzód dodôj swój klucz. Wszëtczé sparłãczenia SSH òstaną zamkłé i logòwanié parolą przestónie dzejac. Bez klucza SSH òstónie wëłączoné."
+
+msgid "Adjust capacity"
+msgstr "Dopasëjë pòjãtnotã"
+
+msgid "Administrator authentication"
+msgstr "Ùdowierzanié sprôwnika"
+
+msgid "Administrator session"
+msgstr "Sesëjô sprôwnika"
+
 msgid "Advanced"
 msgstr "Awansowóné"
+
+msgid "Advanced profile required"
+msgstr "Je brëkòwny awansowóny profil"
+
+msgid "Advanced roles"
+msgstr "Awansowóné role"
+
+msgid "After · Android + Fedora"
+msgstr "Pò · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Wërównanié"
 
 msgid "All"
 msgstr "Wszëtkò"
 
+msgid "All partitions"
+msgstr "Wszëtczé partiëje"
+
+msgid "Allocate space to both systems."
+msgstr "Przëdzélë môl òbù systemóm."
+
+msgid "Allow ADB access?"
+msgstr "Zezwòlëc na przëstãp ADB?"
+
+msgid "Allow once"
+msgstr "Zezwòlë rôz"
+
+msgid "Allow serial shell?"
+msgstr "Zezwòlëc na szeregòwą pòwłokã?"
+
+msgid "Allow this computer?"
+msgstr "Zezwòlëc témù kòmpùtrowi?"
+
+msgid "Always allow"
+msgstr "Wiedno zezwòlë"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Czëjnik òkrãżnégò widu je niedostãpny."
+
+msgid "An administrator password is required."
+msgstr "Je brëkòwnô parola sprôwnika."
+
+msgid "Analyze"
+msgstr "Analizëjë"
+
+msgid "Android and OTA"
+msgstr "Android i OTA"
+
+msgid "Android layout"
+msgstr "Ùkłôd systemë Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Co nômni 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonimòwi"
+
+msgid "Any"
+msgstr "Jaczikòlwiek"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Kòżdi z przëstãpã do diskù mòże czëtac nen nowi lopk. Na niją partiëjã nie bãdze zapisu."
+
+msgid "Applied until reboot"
+msgstr "Wôżné do nowégò zrëszeniô"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Brëkòwac aùtomatnëch pòprôwków e2fsck. Nôprzód zrëchtëjë zapasną kòpijã. Jisc dali?"
+
+msgid "Approval pending"
+msgstr "Żdô na pòtwierdzenié"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Pòtwierdzë nowi kòmpùter na ekranie ADB."
+
+msgid "April"
+msgstr "łżëkwiata"
+
+msgid "Archive"
+msgstr "Archiw"
+
+msgid "Archive already exists."
+msgstr "Archiw ju je."
+
+msgid "Archive and vault"
+msgstr "Archiw i skarbnicô"
+
+msgid "Archive operation"
+msgstr "Dzejanié na archiwie"
+
+msgid "Archive operation failed. Retry."
+msgstr "Dzejanié na archiwie nie darzëło sã. Spróbùjë znowa."
+
+msgid "Archives"
+msgstr "Archiwa"
+
+msgid "Assume full ZIP"
+msgstr "Przëjmi fùlny ZIP"
+
+msgid "At least 12 characters"
+msgstr "Co nômni 12 céchów"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Co nômni 12 céchów · Le dowierzonô séc Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Co nômni 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Co nômni 50 GiB · Le môl"
+
+msgid "At least 64 GiB"
+msgstr "Co nômni 64 GiB"
+
+msgid "August"
+msgstr "zélnika"
+
+msgid "Authenticate at startup"
+msgstr "Ùdowierzë przë zrëszanim"
+
+msgid "Authenticate for repair"
+msgstr "Ùdowierzë do naprawë"
+
+msgid "Authentication"
+msgstr "Ùdowierzanié"
+
+msgid "Authentication failed"
+msgstr "Ùdowierzanié nie darzëło sã"
+
+msgid "Auto"
+msgstr "Aùtomatno"
+
+msgid "Auto-rotate"
+msgstr "Aùtomatné òbrôcanié"
+
+msgid "Automatic brightness"
+msgstr "Aùtomatnô jasnosc"
+
+msgid "Automatic diagnosis"
+msgstr "Aùtomatnô diagnòza"
+
+msgid "Available"
+msgstr "Przëstãpné"
+
 msgid "Back"
 msgstr "Nazôd"
+
+msgid "Back to partitions"
+msgstr "Nazôd do partiëjów"
+
+msgid "Back to split"
+msgstr "Nazôd do dzélënkù"
+
+msgid "Back up over SSH"
+msgstr "Zrëchtëjë kòpijã przez SSH"
 
 msgid "Backup"
 msgstr "Zapasnô kòpijô"
 
+msgid "Backup acknowledgment"
+msgstr "Pòtwierdzenié zapasny kòpiji"
+
+msgid "Backup mismatch"
+msgstr "Zapasnô kòpijô nie pasëje"
+
+msgid "Backup passphrase"
+msgstr "Parola zapasny kòpiji"
+
+msgid "Backup tools"
+msgstr "Nôrzãdza zapasnëch kòpijów"
+
+msgid "Backup verified · Review install"
+msgstr "Kòpijô sprôwdzonô · Przejrzë instalacëjã"
+
+msgid "Backups"
+msgstr "Zapasné kòpije"
+
+msgid "Bad"
+msgstr "Lëchi"
+
+msgid "Bad image digest"
+msgstr "Lëchô kùntrólnô suma òbrôzu"
+
+msgid "Bad sparse header"
+msgstr "Lëchi nôdgłówk òbrôzu sparse"
+
+msgid "Battery"
+msgstr "Baterijô"
+
+msgid "Battery and temperature"
+msgstr "Baterijô i temperatura"
+
+msgid "Battery health"
+msgstr "Stón bateriji"
+
+msgid "Battery temperature"
+msgstr "Temperatura bateriji"
+
 msgid "Battery, thermals and storage"
 msgstr "Baterijô, temperatura i pamiãc"
+
+msgid "Before and after"
+msgstr "Przed i pò"
+
+msgid "Before · "
+msgstr "Przed · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Le pùsti disk USB. Nie jidze cofnąc. Nie rozłączë."
+
+msgid "Blocked"
+msgstr "Zablokòwóné"
 
 msgid "Boot"
 msgstr "Zrëszanié"
@@ -29,14 +383,350 @@ msgstr "Zrëszanié"
 msgid "Boot and error logs"
 msgstr "Dniowniczi zrëszaniô i felów"
 
+msgid "Boot and slots"
+msgstr "Zrëszanié i slotë"
+
+msgid "Boot chain"
+msgstr "Lińcuch zrëszaniô"
+
+msgid "Boot events"
+msgstr "Zdôrzenia zrëszaniô"
+
+msgid "Boot logs"
+msgstr "Dniowniczi zrëszaniô"
+
+msgid "Boot rescue"
+msgstr "Zrëszë ratënk"
+
+msgid "Boot rescue?"
+msgstr "Zrëszëc ratënk?"
+
+msgid "Boot slot A?"
+msgstr "Zrëszëc slot A?"
+
+msgid "Boot slot B?"
+msgstr "Zrëszëc slot B?"
+
+msgid "Boot slots"
+msgstr "Slotë zrëszaniô"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Stón zrëszaniô · Brëkòwné 4 MiB"
+
+msgid "Boot system A"
+msgstr "Zrëszë systemã A"
+
+msgid "Boot system B"
+msgstr "Zrëszë systemã B"
+
+msgid "Boot timeout"
+msgstr "Limit czasu zrëszaniô"
+
+msgid "Brightness"
+msgstr "Jasnosc"
+
+msgid "Brightness control unavailable."
+msgstr "Regùlacëjô jasnoscë je niedostãpnô."
+
+msgid "Browse archives"
+msgstr "Przezérôj archiwa"
+
+msgid "Browse files"
+msgstr "Przezérôj lopczi"
+
+msgid "Browse members"
+msgstr "Przezérôj elementë"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Wëbierzë do klonowaniô"
+
+msgid "Btrfs snapshots"
+msgstr "Òbrôzczi stónu Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Cél zajãty abò pòdwòjny"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Le do czëtaniô"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Z prawã zapisu"
+
+msgid "CHROOT options"
+msgstr "Òptacëje CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Sprôwnik · Z prawã zapisu"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Òdzwëskanié DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Naprawi systemã"
+
+msgid "CPU auto"
+msgstr "CPU aùtomatno"
+
+msgid "CPU saver"
+msgstr "Òbszczãdzanié CPU"
+
+msgid "Cache"
+msgstr "Pòdrãcznô pamiãc"
+
+msgid "Calibration required"
+msgstr "Brëkòwnô kalibracëjô"
+
 msgid "Cancel"
 msgstr "Anulëjë"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Nie jidze nalezc ani zamòntowac systemë Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Nie jidze sprôwdzëc lopków."
+
+msgid "Cannot open file session."
+msgstr "Nie jidze òtemknąc sesëji lopków."
+
+msgid "Cannot open provisioning input"
+msgstr "Nie jidze òtemknąc pòdôwków do przërëchtowaniô"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Nie jidze przeczëtac archiwa. Lënczi, specjalné lopczi i niebezpieczné stegnë są òdcësniãté. Limit to 10,000 wpisów i 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nie jidze przeczëtac kluczów"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Nie jidze brëkòwac negò archiwa. Sprôwdzë pòdpis wëdôwcë."
+
+msgid "Capacity"
+msgstr "Pòjãtnota"
+
+msgid "Capacity unknown"
+msgstr "Nieznónô pòjãtnota"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Zapis nie darzëł sã. Sprôwdzë logòwanié, baterijã i sparłãczenié USB."
+
+msgid "Change GPT"
+msgstr "Zmieni GPT"
+
+msgid "Changed"
+msgstr "Zmienioné"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Zmianë zapisëją sã na diskù. Lëchi pòlét mòże zablokòwac zrëszenié systemë Fedora. Wpiszë exit, żebë wińc."
+
+msgid "Charging"
+msgstr "Ladowanié"
+
+msgid "Check"
+msgstr "Sprôwdzë"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Sprôwdzë nôrzãdza i prawa systemë Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Sprôwdzë USB, wiôlgòsc ZIP i wòlną pamiãc RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Sprôwdzë Wi-Fi i swój klucz SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Sprôwdzë Wi-Fi, cél SSH, known_hosts i id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Sprôwdzë i naprawi ext4"
+
+msgid "Check available memory and session."
+msgstr "Sprôwdzë przëstãpną pamiãc i sesëjã."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Sprôwdzë stón bateriji, naladowanié (co nômni 40%), môl systemë Fedora (8 GiB) i limitë archiwa. Òstôwi 2 GiB wòlnégò môlu na célu."
+
+msgid "Check battery, packages and storage."
+msgstr "Sprôwdzë baterijã, paczétë i pamiãc."
+
+msgid "Check charge and free space."
+msgstr "Sprôwdzë naladowanié i wòlny môl."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Sprôwdzenié nie darzëło sã. GPT bez zmianë."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Sprôwdzenié nie darzëło sã. Sprôwdzë wòlumin i baterijã."
+
+msgid "Check kernel"
+msgstr "Sprôwdzë jądro"
+
+msgid "Check password length"
+msgstr "Sprôwdzë dłëgòtã parolë"
+
+msgid "Check space and battery."
+msgstr "Sprôwdzë môl i baterijã."
+
+msgid "Check system"
+msgstr "Sprôwdzë systemã"
+
+msgid "Check system health"
+msgstr "Sprôwdzë stón systemë"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Sprôwdzë lińcuch USB, parolã, môl i célowé miono. Istniejącé lopczi nigdë nie są nadpisëwóné."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Sprôwdzë kabel pòdôwków i pòrt USB kòmpùtra. Spróbùjë sparłãczëc znowa."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Sprôwdzë disk USB ext4 i parolã. Le wspiéróné, niebrëkòwóné partiëje mòże czëtac. Istniejącé lopczi òstaną."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Sprôwdzë fùlną kòpijã i kòżdé ògniwò na tim samim célu. Jak je trzeba, zrëchtëjë nową fùlną kòpijã."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Sprôwdzë bazã paczétów, zaktualnizëjë systemã Fedora abò instalëjë znowa spòdlowé paczétë. Òdswiéżë, żebë òbôczëc nônowszi dzénnik DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Sprôwdzë dzénnik pòprzédnégò zrëszeniô za przekroczenim czasu. Òdłączë ùrządzenia USB i spróbùjë znowa."
+
+msgid "Check your input."
+msgstr "Sprôwdzë swòje pòdôwczi."
+
+msgid "Check, upgrade or repair"
+msgstr "Sprôwdzë, zaktualnizëjë abò naprawi"
+
+msgid "Checking SSH…"
+msgstr "Sprôwdzanié SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Sprôwdzanié kùntrólny sumë ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Sprôwdzanié pòdpisu i zamkłoscë…"
+
+msgid "Checking system…"
+msgstr "Sprôwdzanié systemë…"
+
+msgid "Choose a home file to restore"
+msgstr "Wëbierzë domôcy lopk do òdzwëskaniô"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Wëbierzë nowé miono w istniejącym katalogù."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Wëbierzë partiëjã   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Czëstô instalacëjô rëmô wszëtczé pòdôwczi brëkòwnika. Zapisëje super, userdata i aktiwné dtbo i boot. Sprôwdzë zapasné kòpije i bùtnową stegnã òdzwëskaniô."
+
+msgid "Clean packages"
+msgstr "Wëczëszczë paczétë"
+
+msgid "Cleanup"
+msgstr "Czëszczenié"
+
+msgid "Cleanup plan"
+msgstr "Plôn czëszczeniô"
+
+msgid "Clear"
+msgstr "Wëczëszczë"
+
+msgid "Clear history"
+msgstr "Wëczëszczë historëjã"
+
+msgid "Clear package cache"
+msgstr "Wëczëszczë pòdrãczną pamiãc paczétów"
+
+msgid "Clear sideload files"
+msgstr "Wëczëszczë lopczi sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Zédżer je niedostãpny. Zsynchronizëjë czas w systemie Fedora."
 
 msgid "Close"
 msgstr "Zamkni"
 
+msgid "Close connections first"
+msgstr "Nôprzód zamkni sparłãczenia"
+
+msgid "Close terminal"
+msgstr "Zamkni terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Zakùńczë przesélania i brëkùjë môlowi sesëji sprôwnika."
+
+msgid "Close transfers first."
+msgstr "Nôprzód zakùńczë przesélania."
+
+msgid "Cold"
+msgstr "Zëmné"
+
 msgid "Columns"
 msgstr "Kòlumnë"
+
+msgid "Compare"
+msgstr "Przërównôj"
+
+msgid "Compare home files in two archives"
+msgstr "Przërównôj domôcé lopczi w dwùch archiwach"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Przërównôj klucz ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Przërównôj òdcësk PC"
+
+msgid "Completed"
+msgstr "Skùńczoné"
+
+msgid "Confirm"
+msgstr "Pòtwierdzë"
+
+msgid "Confirm action"
+msgstr "Pòtwierdzë dzejanié"
+
+msgid "Confirm on device"
+msgstr "Pòtwierdzë na ùrządzenim"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Pòtwierdzë na wbùdowónym dotikòwim ekranie."
+
+msgid "Confirm operation"
+msgstr "Pòtwierdzë òperacëjã"
+
+msgid "Confirmation mismatch"
+msgstr "Pòtwierdzenié nie pasëje"
+
+msgid "Confirmed"
+msgstr "Pòtwierdzoné"
+
+msgid "Connect"
+msgstr "Sparłãczë"
+
+msgid "Connect a USB data cable"
+msgstr "Przëłączë kabel pòdôwków USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Przëłączë kabel pòdôwków USB dlô MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Przëłączë kabel pòdôwków USB do PC."
+
+msgid "Connect from PC"
+msgstr "Sparłãczë z PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Przëłączë jeden disk USB ext4 z wòlnym môlã. To zmieniwô le tabelã partiëjów. Lopczi nie są przenoszoné i systema nie je instalowónô. Mòżesz stracëc pòdôwczi."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Nôprzód sparłãczë z Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Sparłãczë z parolą"
+
+msgid "Connected"
+msgstr "Sparłãczoné"
 
 msgid "Connecting"
 msgstr "Sparłãczenié"
@@ -44,35 +734,266 @@ msgstr "Sparłãczenié"
 msgid "Connecting…"
 msgstr "Sparłãczenié…"
 
+msgid "Connection details"
+msgstr "Detale sparłãczeniô"
+
+msgid "Connection failed"
+msgstr "Sparłãczenié nie darzëło sã"
+
+msgid "Connection failed. Check the password."
+msgstr "Sparłãczenié nie darzëło sã. Sprôwdzë parolã."
+
 msgid "Connections"
 msgstr "Pòłączenia"
 
 msgid "Continue"
 msgstr "Biéj dali"
 
+msgid "Continue to Fedora"
+msgstr "Biéj dali do systemë Fedora"
+
+msgid "Cool"
+msgstr "Chłódné"
+
+msgid "Copied and verified"
+msgstr "Skòpérowóné i sprôwdzoné"
+
 msgid "Copy"
 msgstr "Kòpérëjë"
+
+msgid "Copy and verify"
+msgstr "Kòpérëjë i sprôwdzë"
+
+msgid "Copy files to USB"
+msgstr "Kòpérëjë lopczi na USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Przë przenoszenim midzë diskama nôprzód skòpérëjë."
+
+msgid "Copy here"
+msgstr "Kòpérëjë tu"
+
+msgid "Copy queue"
+msgstr "Rëga kòpérowaniô"
+
+msgid "Copy to"
+msgstr "Kòpérëjë do"
 
 msgid "Copying"
 msgstr "Kòpérowanié"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nie dało sã ùstawic tribù CPU dlô wszëtczich karen."
+
+msgid "Could not save. Remove a key."
+msgstr "Nie dało sã zapisac. Rëmôj klucz."
+
+msgid "Create"
+msgstr "Ùsôdzë"
+
+msgid "Create ZIP"
+msgstr "Ùsôdzë ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Ùsôdzë òbrôzk stónu abò kòpijã z prawã zapisu"
+
+msgid "Create folder"
+msgstr "Ùsôdzë katalog"
+
+msgid "Create…"
+msgstr "Ùsôdzë…"
+
+msgid "Critical"
+msgstr "Kriticzné"
+
+msgid "Current administrator session"
+msgstr "Aktualnô sesëjô sprôwnika"
+
+msgid "Current boot"
+msgstr "Aktualné zrëszenié"
+
+msgid "Current layout"
+msgstr "Aktualny ùkłôd"
+
+msgid "Current layout and new plan"
+msgstr "Aktualny ùkłôd i nowi plôn"
+
+msgid "Custom names and order"
+msgstr "Swòje miona i pòsobicô"
+
 msgid "Cut"
 msgstr "Wëtni"
+
+msgid "DEFLATE init"
+msgstr "Inicjalizacëjô DEFLATE"
+
+msgid "DNF cache"
+msgstr "Pòdrãcznô pamiãc DNF"
+
+msgid "DNF check"
+msgstr "Sprôwdzenié DNF"
+
+msgid "DNF completed."
+msgstr "DNF zakùńcził robòtã."
+
+msgid "DNF job running…"
+msgstr "Zadanié DNF dzeje…"
+
+msgid "DNF packages"
+msgstr "Paczétë DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF instalëje znowa bash, coreutils, rpm i dnf5. Nie wëłączëj zasilaniô do kùńca zadaniô."
+
+msgid "DNF reported an error."
+msgstr "DNF zgłosył felã."
+
+msgid "DNF update"
+msgstr "Aktualizacëjô DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF aktualizëje programë brëkòwnika systemë Fedora. Òmijô paczétë jądra, Recovery i zrëszaniô. Nie wëłączëj zasilaniô do kùńca zadaniô."
+
+msgid "Dark"
+msgstr "Cëmnë"
+
+msgid "Data allocation"
+msgstr "Przëdzélënk pòdôwków"
+
+msgid "Data loss consent"
+msgstr "Zgòda na ùtratã pòdôwków"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Mòżesz stracëc pòdôwczi. Wpiszë dokładno, żebë pòtwierdzëc."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Pòdôwczi na wëbróny partiëji mògą zginąc. Sprôwdzë zapasną kòpijã i numer partiëji. Zapisu nie jidze anulowac."
+
+msgid "Data partitions"
+msgstr "Partiëje pòdôwków"
+
+msgid "Data · "
+msgstr "Pòdôwczi · "
+
+msgid "Date ↓"
+msgstr "Datum ↓"
+
+msgid "Dead"
+msgstr "Rozladowónô"
+
+msgid "December"
+msgstr "gòdnika"
+
+msgid "Decrypt"
+msgstr "Rozszifrëjë"
+
+msgid "Decrypt file"
+msgstr "Rozszifrëjë lopk"
 
 msgid "Delete"
 msgstr "Rëmôj"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Rëmnąc kònta, òsobisté pòdôwczi i dodóné aplikacëje?"
+
+msgid "Delete files"
+msgstr "Rëmôj lopczi"
+
+msgid "Delete staged files?"
+msgstr "Rëmnąc przërëchtowóné lopczi?"
+
+msgid "Delete…"
+msgstr "Rëmôj…"
+
+msgid "Deny"
+msgstr "Òdcësni"
+
+msgid "Dependencies"
+msgstr "Zanôleżnoscë"
+
+msgid "Dependencies and core files"
+msgstr "Zanôleżnoscë i spòdlowé lopczi"
+
+msgid "Desktop"
+msgstr "Pùlt"
+
 msgid "Details"
 msgstr "Detale"
+
+msgid "Detected"
+msgstr "Wëkrëté"
 
 msgid "Device"
 msgstr "Ùrzãdzenie"
 
+msgid "Device mode"
+msgstr "Trib ùrządzeniô"
+
+msgid "Device status"
+msgstr "Stón ùrządzeniô"
+
+msgid "Device, versions and installation"
+msgstr "Ùrządzenié, wersëje i instalacëjô"
+
 msgid "Devices"
 msgstr "Ùrządzenia"
 
+msgid "Diagnose"
+msgstr "Diagnòzëjë"
+
 msgid "Diagnostics"
 msgstr "Diagnòstika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnòstika i całosc RPM"
+
+msgid "Disabled"
+msgstr "Wëłączoné"
+
+msgid "Discard RAM copy"
+msgstr "Òdcësni kòpijã RAM"
+
+msgid "Discharging"
+msgstr "Rozladowanié"
+
+msgid "Disconnect"
+msgstr "Rozłączë"
+
+msgid "Disconnected"
+msgstr "Rozłączoné"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk & network"
+msgstr "Disk i séc"
+
+msgid "Disk check"
+msgstr "Sprôwdzenié diskù"
+
+msgid "Disk passphrase"
+msgstr "Parola diskù"
+
+msgid "Disk report"
+msgstr "Rapòrt diskù"
+
+msgid "Disk response unavailable"
+msgstr "Felënk òdpòwiescë diskù"
+
+msgid "Disk usage"
+msgstr "Wëbrëkòwanié diskù"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB   /   Séc · Bez loopback"
+
+msgid "Display"
+msgstr "Ekran"
+
+msgid "Display and CPU"
+msgstr "Ekran i CPU"
+
+msgid "Display and appearance"
+msgstr "Ekran i wëzdrzatk"
 
 msgid "Display, security and input"
 msgstr "Ekran, bezpiek i wéńdzenié"
@@ -80,86 +1001,1424 @@ msgstr "Ekran, bezpiek i wéńdzenié"
 msgid "Done"
 msgstr "Gotowé"
 
+msgid "Download"
+msgstr "Zladëjë"
+
+msgid "Download system archive"
+msgstr "Zladëjë archiw systemë"
+
+msgid "Downloading"
+msgstr "Zladowanié"
+
+msgid "Downloading system…"
+msgstr "Zladowanié systemë…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Zladowania i ADB sideload"
+
+msgid "Dual"
+msgstr "Dwòjny"
+
+msgid "Duplicate files"
+msgstr "Pòdwòjné lopczi"
+
+msgid "Each account has its own trusted computers."
+msgstr "Kòżdé kònto mô swòje dowierzoné kòmpùtrë."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Kòżdô kòpijô systemë pasëje do swòjégò slotu zrëszaniô."
+
 msgid "Edit"
 msgstr "Editëjë"
+
+msgid "Empty folder"
+msgstr "Pùsti katalog"
+
+msgid "Enable 5 min"
+msgstr "Włączë na 5 min"
+
+msgid "Enabled"
+msgstr "Włączoné"
+
+msgid "Encrypt"
+msgstr "Zaszifrëjë"
+
+msgid "Encrypt and back up"
+msgstr "Zaszifrëjë i zrëchtëjë kòpijã"
+
+msgid "Encrypt file"
+msgstr "Zaszifrëjë lopk"
+
+msgid "Encrypted USB backup"
+msgstr "Zaszifrowónô kòpijô USB"
+
+msgid "Encrypted partition backups"
+msgstr "Zaszifrowóné kòpije partiëjów"
+
+msgid "Encrypted remote backup"
+msgstr "Zaszifrowónô dalekô kòpijô"
+
+msgid "Encryption"
+msgstr "Szifrowanié"
+
+msgid "Enter"
+msgstr "Wpiszë"
+
+msgid "Enter the backup passphrase."
+msgstr "Wpiszë parolã zapasny kòpiji."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Wpiszë òriginalną pòjãtnotã userdata dlô pòdzérkù."
+
+msgid "Erase"
+msgstr "Wëmazë"
+
+msgid "Erase all data and install"
+msgstr "Wëmazë wszëtczé pòdôwczi i instalëjë"
+
+msgid "Erase and install"
+msgstr "Wëmazë i instalëjë"
+
+msgid "Error "
+msgstr "Fela "
+
+msgid "Error help"
+msgstr "Pòmòc przë felach"
+
+msgid "Errors"
+msgstr "Fele"
+
+msgid "Errors corrected."
+msgstr "Fele naprawioné."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Wëkrëté fele. Zrëchtëjë kòpijã przed aùtomatną naprawą."
+
+msgid "Estimate"
+msgstr "Òbszacowanié"
+
+msgid "Estimate includes excluded files."
+msgstr "Òbszacowanié zamikô téż òminiãté lopczi."
+
+msgid "Estimate unavailable"
+msgstr "Òbszacowanié niedostãpné"
+
+msgid "Estimated full in · "
+msgstr "Przewidëwóny czas do naladowaniô · "
+
+msgid "Estimated wear · A"
+msgstr "Òbszacowóné zużëcé · A"
+
+msgid "Estimated wear · B"
+msgstr "Òbszacowóné zużëcé · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Òmijô zrëszanié, firmware, znóné klucze i pòdrãczné pamiãce."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Bez dodôwków · 0 – 100%"
+
+msgid "Execute"
+msgstr "Wëkònôj"
+
+msgid "Existing dual boot"
+msgstr "Istniejącé dwòjné zrëszanié"
+
+msgid "Existing files are preserved."
+msgstr "Istniejącé lopczi òstaną."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Istniejącëch partiëjów nie jidze rechòwac dwa razë."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Spòdzéwóné Uke Fedora manifest.json, SHA256SUMS, boot.img i linux.img abò userdata.img."
+
+msgid "Expired"
+msgstr "Minãło"
+
+msgid "Export"
+msgstr "Ekspòrtëjë"
+
+msgid "Export as a file on USB"
+msgstr "Ekspòrtëjë jakno lopk na USB"
+
+msgid "Export image"
+msgstr "Ekspòrtëjë òbrôz"
+
+msgid "Export to USB"
+msgstr "Ekspòrtëjë na USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Ekspòrtëjë niezaszifrowóny òbrôz na USB"
+
+msgid "External volume"
+msgstr "Bùtnowi wòlumin"
+
+msgid "Extract"
+msgstr "Rozpakùjë"
+
+msgid "Extract to folder"
+msgstr "Rozpakùjë do katalogù"
+
+msgid "Extraction folder"
+msgstr "Katalog rozpakòwaniô"
+
+msgid "Extras"
+msgstr "Dodôwczi"
+
+msgid "Failed service start"
+msgstr "Nieùdałé zrëszenié ùsłëdżi"
+
+msgid "Failed services"
+msgstr "Ùsłëdżi z felama"
+
+msgid "Failed. Check your entries."
+msgstr "Nie darzëło sã. Sprôwdzë wpisë."
+
+msgid "Fastboot pair prepared"
+msgstr "Pôra Fastboot przërëchtowónô"
+
+msgid "February"
+msgstr "gromicznika"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT z prawã zapisu"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Lopczi systemë Fedora i domôcy katalog negò kònta. Òmijô zrëszanié, firmware, znóné klucze i pòdrãczné pamiãce. Òsobisté lopczi mògą zamikac wrazlëwé pòdôwczi."
+
+msgid "Fedora in "
+msgstr "Fedora w "
+
+msgid "Fedora only"
+msgstr "Le Fedora"
+
+msgid "Fedora packages"
+msgstr "Paczétë systemë Fedora"
+
+msgid "Fedora repair center"
+msgstr "Centrum naprawë systemë Fedora"
+
+msgid "Fedora root"
+msgstr "Główny katalog systemë Fedora"
+
+msgid "Fedora root verified"
+msgstr "Kòrzeń systemë Fedora sprôwdzony"
+
+msgid "Fedora share"
+msgstr "Dzél systemë Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Dzél systemë Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora brëkùje całégò môlu pò dodôwkach."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Co nômni 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Czëtanié i zapis"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disk i terminal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Pòbiéranié wëdaniów z GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Pòbiéranié wëdaniów…"
+
+msgid "File changed. Select it again."
+msgstr "Lopk sã zmienił. Wëbierzë gò znowa."
+
+msgid "File copy"
+msgstr "Kòpijô lopka"
+
+msgid "File could not be saved"
+msgstr "Nie dało sã zapisac lopka"
+
+msgid "File details"
+msgstr "Detale lopka"
+
+msgid "File integrity"
+msgstr "Całosc lopka"
+
+msgid "File name"
+msgstr "Miono lopka"
+
+msgid "File operation in progress."
+msgstr "Dzejanié na lopkù w cëgù."
+
+msgid "File restored"
+msgstr "Lopk òdzwëskóny"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Ùsłëga lopków zatrzimónô. Séc je dali aktiwnô."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Dzélenié lopków i terminal brëkùją parolë sprôwnika."
+
+msgid "File system"
+msgstr "Systema lopków"
+
+msgid "File systems"
+msgstr "Systemë lopków"
+
+msgid "File transfer · Back to SSH"
+msgstr "Przesélanié lopków · Nazôd do SSH"
+
 msgid "Files"
 msgstr "Lopczi"
+
+msgid "Files and shell"
+msgstr "Lopczi i pòwłoka"
+
+msgid "Files extracted"
+msgstr "Lopczi rozpakòwóné"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Lopczi trafią do nowégò katalogù Uke-… w twòjim domôcym katalogù. Istniejącé lopczi òstaną."
+
+msgid "Filesystem"
+msgstr "Systema lopków"
+
+msgid "Filesystem check"
+msgstr "Sprôwdzenié systemë lopków"
+
+msgid "Filesystem clean."
+msgstr "Systema lopków czëstô."
+
+msgid "Filters"
+msgstr "Filtrë"
+
+msgid "First install"
+msgstr "Pierszô instalacëjô"
+
+msgid "First only"
+msgstr "Le pierszé"
+
+msgid "Flashlight"
+msgstr "Latarka"
+
+msgid "Flashlight unavailable."
+msgstr "Latarka je niedostãpnô."
+
+msgid "Flashlight · 60 s"
+msgstr "Latarka · 60 s"
+
+msgid "Folder"
+msgstr "Katalog"
 
 msgid "Folders and permissions"
 msgstr "Katalogë i prawa"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Dlô USB òtemkni Zapasnô kòpijô z domôcy starnë."
+
+msgid "Forget"
+msgstr "Zabôczë"
+
+msgid "Forget saved network?"
+msgstr "Zabôczëc zapisóną séc?"
+
+msgid "Forget this computer"
+msgstr "Zabôczë nen kòmpùter"
+
+msgid "Format status unavailable"
+msgstr "Stón fòrmatu niedostãpny"
+
+msgid "Format unverified"
+msgstr "Fòrmat niesprôwdzony"
+
+msgid "Formatting ext4"
+msgstr "Fòrmatowanié ext4"
+
+msgid "Free space and cache"
+msgstr "Wòlny môl i pòdrãcznô pamiãc"
+
+msgid "Friday"
+msgstr "piątk"
+
+msgid "Full"
+msgstr "Naładowónô"
+
+msgid "Full + reserve"
+msgstr "Fùlnô + rezerwa"
+
+msgid "Full backup"
+msgstr "Fùlnô zapasnô kòpijô"
+
+msgid "Full file backup"
+msgstr "Fùlnô kòpijô lopków"
+
+msgid "Full or incremental"
+msgstr "Fùlnô abò przërostowô"
+
+msgid "Full stall"
+msgstr "Całowné zatrzimanié"
+
+msgid "GPT and rollback"
+msgstr "GPT i cofniãcé"
+
+msgid "GPT change · Data loss risk"
+msgstr "Zmiana GPT · Rizykò ùtratë pòdôwków"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Zmianë GPT mògą wëmazac pòdôwczi. Systemë lopków nie są przenoszoné."
+
+msgid "GPT digest failed"
+msgstr "Rechòwanié kùntrólny sumë GPT nie darzëło sã"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT nie òdzwëskùje lopków. Brëkòwnô je òsobistô zapasnô kòpijô."
+
+msgid "GPT header checksum differs"
+msgstr "Kùntrólnô suma nôdgłówka GPT sã różni"
+
+msgid "GPT map and USB edits"
+msgstr "Karta GPT i zmianë USB"
+
+msgid "GPT name"
+msgstr "Miono GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Nie przeczëtano całégò zdroju GPT"
+
+msgid "GPT tools"
+msgstr "Nôrzãdza GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT sprôwdzony. Przed zrëszenim instalëjë òbrôzë systemë."
+
+msgid "Gateway"
+msgstr "Bróma"
+
+msgid "Generations"
+msgstr "Generacëje"
+
+msgid "GitHub access or verification failed."
+msgstr "Przëstãp do GitHub abò sprôwdzenié nie darzëło sã."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, môlowi ZIP i USB"
+
 msgid "Go back"
 msgstr "Biéj nazôd"
+
+msgid "Go to path · home / usb"
+msgstr "Biéj do stegnë · home / usb"
 
 msgid "Good"
 msgstr "Dobrze"
 
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Kratka"
+
 msgid "Group"
 msgstr "Karno"
+
+msgid "Grow…"
+msgstr "Zwiãkszë…"
 
 msgid "Help"
 msgstr "Pòmòc"
 
+msgid "Hidden"
+msgstr "Zataconé"
+
+msgid "Hidden SSID"
+msgstr "Zatacony SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Zataconé Wi-Fi"
+
+msgid "Hide"
+msgstr "Zatacë"
+
+msgid "Hide hidden files"
+msgstr "Zatacë zataconé lopczi"
+
+msgid "Hide keyboard"
+msgstr "Zatacë klawiaturã"
+
+msgid "History"
+msgstr "Historëjô"
+
 msgid "Home"
 msgstr "Domôcô starna"
+
+msgid "Home files"
+msgstr "Domôcé lopczi"
+
+msgid "Home files differing between the selected archives"
+msgstr "Domôcé lopczi, co sã różnią w wëbrónëch archiwach"
 
 msgid "Home folder"
 msgstr "Domôcy katalog"
 
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Domôcy katalog · Jeden lopk · Nôwicy 1 GiB"
+
+msgid "Hot"
+msgstr "Gòrącé"
+
+msgid "I understand. Continue"
+msgstr "Rozmiejã. Biéj dali"
+
+msgid "I verified my backup and recovery path"
+msgstr "Sprôwdzył jem zapasną kòpijã i stegnã òdzwëskaniô"
+
+msgid "I/O error"
+msgstr "Fela wéńdzeniô i wińdzeniô"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatorë zataconé."
+
+msgid "Idle"
+msgstr "Bezczinné"
+
+msgid "Image"
+msgstr "Òbrôz"
+
+msgid "Image exported to USB"
+msgstr "Òbrôz ekspòrtowóny na USB"
+
+msgid "Image overflow"
+msgstr "Òbrôz przekrôczô limit wiôlgòscë"
+
+msgid "Image verified"
+msgstr "Òbrôz sprôwdzony"
+
+msgid "Image · Read only"
+msgstr "Òbrôz · Le do czëtaniô"
+
+msgid "Incremental"
+msgstr "Przërostowô"
+
+msgid "Incremental backup"
+msgstr "Przërostowô zapasnô kòpijô"
+
 msgid "Information"
 msgstr "Wëdowiédzô"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Wéńdzenié"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Sprôwdzë abò naprawi w chroot z prawã zapisu"
+
+msgid "Install age"
+msgstr "Czas òd instalacëji"
+
+msgid "Install stopped · "
+msgstr "Instalacëjô zatrzimónô · "
+
+msgid "Installation"
+msgstr "Instalacëjô"
 
 msgid "Installation and partitioning"
 msgstr "Instalacëjô i dzélënk disku"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalacëjô zablokòwónô. Sprôwdzë sesëjã i disk."
+
+msgid "Installed"
+msgstr "Instalowóné"
+
+msgid "Installed · Four partitions verified"
+msgstr "Instalowóné · Sztërë partiëje sprôwdzoné"
+
+msgid "Insufficient free space."
+msgstr "Za mało wòlnégò môlu."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Za mało môlu. Sprôwdzë pòjãtnotã i òptacjonalné partiëje."
+
+msgid "Interface language"
+msgstr "Jãzëk interfejsu"
+
+msgid "Interface scale"
+msgstr "Skala interfejsu"
+
+msgid "Internal layout"
+msgstr "Binnowi ùkłôd"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Przerwóné zladowania sã aùtomatno znôwiają"
+
+msgid "Invalid compressed data"
+msgstr "Lëché skòmpresowóné pòdôwczi"
+
+msgid "Invalid extent"
+msgstr "Lëchi òbrãb"
+
+msgid "Invalid name"
+msgstr "Lëché miono"
+
+msgid "Invalid optional size."
+msgstr "Lëchô òptacjonalnô wiôlgòsc."
+
+msgid "Invalid partition"
+msgstr "Lëchô partiëjô"
+
+msgid "Invalid signature"
+msgstr "Lëchi pòdpis"
+
+msgid "Invalid value. Check the size."
+msgstr "Lëchô wôrtnota. Sprôwdzë wiôlgòsc."
+
+msgid "Irreversible · Active slot"
+msgstr "Nie jidze cofnąc · Aktiwny slot"
+
+msgid "January"
+msgstr "stëcznika"
+
+msgid "Join Wi-Fi"
+msgstr "Sparłãczë z Wi-Fi"
+
+msgid "July"
+msgstr "lëpińca"
+
+msgid "June"
+msgstr "czerwińca"
+
+msgid "KDE and GNOME"
+msgstr "KDE i GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Òstôwi lopczi abò zaczni òd nowa"
+
+msgid "Keep my personal files"
+msgstr "Òstôwi mòje òsobisté lopczi"
+
+msgid "Keep power and USB connected."
+msgstr "Nie òdłączëj zasilaniô ani USB."
+
+msgid "Keep power and storage connected."
+msgstr "Nie òdłączëj zasilaniô ani pamiãcë."
+
+msgid "Keep power on until completion."
+msgstr "Nie wëłączëj zasilaniô do kùńca."
+
+msgid "Keep power on until the job completes."
+msgstr "Nie wëłączëj zasilaniô do kùńca zadaniô."
+
+msgid "Keep the system"
+msgstr "Òstôwi systemã"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Nie wëłączëj tabletu do kùńca òperacëji."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Zachòwôj parolã. Nie jidze ji òdzwëskac."
+
 msgid "Kernel"
 msgstr "Jądro"
+
+msgid "Kernel and channel"
+msgstr "Jądro i kanał"
+
+msgid "Kernel oops"
+msgstr "Fela jądra oops"
+
+msgid "Kernel panic"
+msgstr "Panika jądra"
+
+msgid "Kernel recovery"
+msgstr "Òdzwëskanié jądra"
+
+msgid "Kernel · "
+msgstr "Jądro · "
+
+msgid "Key exists. Use session only."
+msgstr "Klucz ju je. Brëkùjë le sesëji."
+
+msgid "Key installation failed."
+msgstr "Instalacëjô klucza nie darzëła sã."
+
+msgid "Keyboard"
+msgstr "Klawiatura"
+
+msgid "Keyboard layout"
+msgstr "Ùkłôd klawiaturë"
+
+msgid "Keyboard layout and devices"
+msgstr "Ùkłôd klawiaturë i ùrządzenia"
+
+msgid "Keys only"
+msgstr "Le klucze"
+
+msgid "Keys only · 15 min"
+msgstr "Le klucze · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Le do czëtaniô"
 
 msgid "Language"
 msgstr "Jãzëk"
 
+msgid "Language and input"
+msgstr "Jãzëk i wéńdzenié"
+
 msgid "Language name"
 msgstr "Kaszëbsczi"
+
+msgid "Last byte"
+msgstr "Slédny bajt"
+
+msgid "Latest known local package"
+msgstr "Nônowszi znóny môlowi paczét"
+
+msgid "Layout"
+msgstr "Ùkłôd"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Zmianë ùkłôdu tikają sã całégò òbéńdzeniô pòdôwków."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Òstôwi co nômni 64 GiB dlô systemë Android."
+
+msgid "Leaving cancels the download."
+msgstr "Wińdzenié anulëje zladowanié."
+
+msgid "Light"
+msgstr "Jasnë"
+
+msgid "Lines examined · "
+msgstr "Sprôwdzoné réżczi · "
+
+msgid "Linux space"
+msgstr "Môl systemë Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Pòdrechòwanié LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly bez dodôwków brëkùje òriginalny userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Swój"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Bez wëbiérkù"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Òptacjonalné partiëje"
+
+msgid "List"
+msgstr "Lësta"
+
+msgid "List truncated"
+msgstr "Lësta skróconô"
+
+msgid "Local "
+msgstr "Môlowi "
+
+msgid "Local ZIP"
+msgstr "Môlowi ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Môlowô séc   ·   OpenSSH"
 
 msgid "Lock"
 msgstr "Zablokùjë"
 
+msgid "Lock and monitor"
+msgstr "Zablokùjë i dozérôj"
+
+msgid "Lock and session"
+msgstr "Blokada i sesëjô"
+
+msgid "Lock private screens"
+msgstr "Zablokùjë priwatné ekranë"
+
+msgid "Lock rotation"
+msgstr "Zablokùjë òbrôcanié"
+
+msgid "Lock when idle at home"
+msgstr "Blokùjë przë bezczinnoscë na domôcy starnie"
+
+msgid "Locking cancels the paused queue."
+msgstr "Blokada anulëje wstrzimóną rëgã."
+
+msgid "Locking ends authorization."
+msgstr "Blokada kùńczi aùtorizacëjã."
+
+msgid "Logs"
+msgstr "Dniowniczi"
+
+msgid "Looking for archives…"
+msgstr "Szëkanié archiwów…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Òsobisté lopczi"
+
+msgid "MTP + serial shell"
+msgstr "MTP + szeregòwô pòwłoka"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Czëtanié i zapis"
+
+msgid "MTP · Read only"
+msgstr "MTP · Le do czëtaniô"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Ùsôdzô môlową kòpijã głównégò pòdwòluminu na tim samim diskù. Òmijô zagnieżdżoné pòdwòluminë."
+
+msgid "Manage keys"
+msgstr "Sprôwiôj kluczama"
+
+msgid "Manual"
+msgstr "Rãczno"
+
+msgid "Manual capacity"
+msgstr "Rãcznô pòjãtnota"
+
+msgid "March"
+msgstr "strëmiannika"
+
+msgid "May"
+msgstr "maja"
+
+msgid "Measured power"
+msgstr "Zmierzónô mòc"
+
+msgid "Memory"
+msgstr "Pamiãc"
+
+msgid "Memory in use"
+msgstr "Brëkòwónô pamiãc"
+
+msgid "Memory pressure · 10 s"
+msgstr "Òbcążenié pamiãcë · 10 s"
+
+msgid "Memory settings"
+msgstr "Nastôwë pamiãcë"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Przenoszenié zaszifrowónëch pòdôwków systemë Android je niesprôwdzoné."
+
+msgid "Minimums"
+msgstr "Minimalné wôrtnotë"
+
+msgid "Missing SSH public key."
+msgstr "Felëje pùblicznegò klucza SSH."
+
+msgid "Missing UFS partition"
+msgstr "Felëje partiëji UFS"
+
+msgid "Missing signature"
+msgstr "Felëje pòdpisu"
+
+msgid "Mode"
+msgstr "Trib"
+
+msgid "Monday"
+msgstr "pòniedzôłk"
+
+msgid "More actions  ›"
+msgstr "Wiãcy dzejaniów  ›"
+
+msgid "Mount"
+msgstr "Zamòntëjë"
+
+msgid "Mount failure"
+msgstr "Felô mòntowaniô"
+
+msgid "Mount read-only"
+msgstr "Zamòntëjë le do czëtaniô"
+
+msgid "Mouse"
+msgstr "Mësz"
+
 msgid "Move"
 msgstr "Przeniesë"
+
+msgid "Move to"
+msgstr "Przeniesë do"
 
 msgid "Moving"
 msgstr "Przenoszenié"
 
+msgid "My files over USB"
+msgstr "Mòje lopczi przez USB"
+
 msgid "Name"
 msgstr "Miono"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Miono ju je. Wëbierzë nowé miono."
+
+msgid "Name ↑"
+msgstr "Miono ↑"
+
+msgid "Name…"
+msgstr "Miono…"
+
+msgid "Network"
+msgstr "Séc"
+
+msgid "Network active"
+msgstr "Séc aktiwnô"
+
+msgid "Network backup"
+msgstr "Zapasnô kòpijô w sécë"
+
+msgid "Network operation failed"
+msgstr "Sécowé dzejanié nie darzëło sã"
+
+msgid "Network profiles"
+msgstr "Profile sécë"
+
+msgid "Network removed"
+msgstr "Séc rëmniãtô"
+
+msgid "Network session ended."
+msgstr "Sesëjô sécë zakùńczonô."
+
+msgid "Network task"
+msgstr "Sécowé zadanié"
+
+msgid "Network · RX + TX"
+msgstr "Séc · RX + TX"
 
 msgid "New"
 msgstr "Nowi"
 
+msgid "New file path"
+msgstr "Nowô stegna lopka"
+
+msgid "New folder"
+msgstr "Nowi katalog"
+
+msgid "New unencrypted .img file"
+msgstr "Nowi niezaszifrowóny lopk .img"
+
+msgid "Next"
+msgstr "Dali"
+
+msgid "Next RAM terminal"
+msgstr "Pòstãpny terminal RAM"
+
+msgid "Next boot target"
+msgstr "Cél pòstãpnégò zrëszeniô"
+
+msgid "Next boot · "
+msgstr "Pòstãpné zrëszenié · "
+
+msgid "No Android data or shared boot state."
+msgstr "Felëje pòdôwków systemë Android abò wspólnégò stónu zrëszaniô."
+
+msgid "No IPv4"
+msgstr "Felëje IPv4"
+
+msgid "No USB data link"
+msgstr "Felëje sparłãczeniô pòdôwków USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Nie nalazłi historëji USB dlô negò wëbiérkù. Nôprzód zrëchtëjë fùlną zapasną kòpijã."
+
+msgid "No adjacent space"
+msgstr "Felëje przëległégò môlu"
+
+msgid "No battery"
+msgstr "Felëje bateriji"
+
+msgid "No differences in these home files."
+msgstr "W nëch domôcëch lopkach ni ma różniców."
+
+msgid "No disks"
+msgstr "Felëje disków"
+
+msgid "No eligible Fedora administrator."
+msgstr "Felëje pasownégò sprôwnika systemë Fedora."
+
+msgid "No eligible administrator"
+msgstr "Felëje pasownégò sprôwnika"
+
+msgid "No eligible archives."
+msgstr "Felëje pasownëch archiwów."
+
+msgid "No image"
+msgstr "Felëje òbrôzu"
+
+msgid "No items yet."
+msgstr "Jesz ni ma elementów."
+
+msgid "No matches"
+msgstr "Felëje dopasowaniów"
+
+msgid "No matching archives."
+msgstr "Felëje pasownëch archiwów."
+
+msgid "No networks found. Scan again."
+msgstr "Nie nalazłi séców. Szëkôj znowa."
+
+msgid "No partitions in this view."
+msgstr "W tim wëzdrzatkù ni ma partiëjów."
+
+msgid "No password required"
+msgstr "Parola nie je brëkòwnô"
+
+msgid "No records"
+msgstr "Felëje wpisów"
+
+msgid "No records available."
+msgstr "Ni ma przëstãpnëch wpisów."
+
+msgid "No records to export."
+msgstr "Ni ma wpisów do ekspòrtu."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Kòmpùter nie òdpòwiôdô. Sprôwdzë kabel pòdôwków USB i spróbùjë znowa."
+
+msgid "No saved computers"
+msgstr "Felëje zapisónëch kòmpùtrów"
+
+msgid "No sideload files."
+msgstr "Ni ma lopków sideload."
+
+msgid "No signature"
+msgstr "Felëje pòdpisu"
+
+msgid "No split without extra partitions."
+msgstr "Bez dodôwnëch partiëjów ni ma dzélënkù."
+
+msgid "No trusted keyring"
+msgstr "Felëje dowierzonégò zestôwka kluczów"
+
+msgid "No verified GPT."
+msgstr "Felëje sprôwdzonégò GPT."
+
+msgid "No verified installation path."
+msgstr "Felëje sprôwdzony stegnë instalacëji."
+
+msgid "No verified reset image available."
+msgstr "Ni ma sprôwdzonégò òbrôzu do przëwrócenia."
+
+msgid "No visible error entries"
+msgstr "Nie widac wpisów felów"
+
 msgid "Normal"
-msgstr "zwëczajno"
+msgstr "Zwëczajno"
+
+msgid "Not charging"
+msgstr "Nie ladëje"
+
+msgid "Not mounted"
+msgstr "Niezamòntowóné"
+
+msgid "November"
+msgstr "lëstopadnika"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "October"
+msgstr "rujana"
+
+msgid "Off"
+msgstr "Wëłączoné"
+
+msgid "Offline"
+msgstr "Bez sécë"
+
+msgid "Offline check"
+msgstr "Sprôwdzenié bez sécë"
+
+msgid "On"
+msgstr "Włączoné"
+
+msgid "On-screen keyboard"
+msgstr "Klawiatura ekranowô"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Na USB są zapisëwóné le zanonimizowóné pòdrechòwania."
+
+msgid "Only empty folders can be deleted."
+msgstr "Le pùsté katalogë jidze rëmnąc."
+
+msgid "Only local package information is shown."
+msgstr "Pòkazywónô je le môlowô wëdowiédzô ò paczétach."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Zamkłosc to le kòd i krótczi wëjasnënk."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Dowierzôj le swòjémù PC. Na sesëjô mòże sprôwiac Wi-Fi, SSH, lopkama, zapasnyma kòpijama i aktualizacëjama przez ukerec. Robòczy môl pòwłoczi je timczasny."
 
 msgid "Open"
 msgstr "Òtemkni"
 
+msgid "Open MTP read-only"
+msgstr "Òtemkni MTP le do czëtaniô"
+
+msgid "Open USB from Home first."
+msgstr "Nôprzód òtemkni USB z domôcy starnë."
+
+msgid "Open folder"
+msgstr "Òtemkni katalog"
+
+msgid "OpenPGP signature verified"
+msgstr "Pòdpis OpenPGP sprôwdzony"
+
+msgid "Operation failed"
+msgstr "Òperacëjô nie darzëła sã"
+
+msgid "Operation failed."
+msgstr "Òperacëjô nie darzëła sã."
+
+msgid "Operation failed. Try again."
+msgstr "Òperacëjô nie darzëła sã. Spróbùjë znowa."
+
+msgid "Operation stopped. "
+msgstr "Òperacëjô zatrzimónô. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Òperacëjô niedostãpnô. Sprôwdzë warënczi zrëszeniô."
+
+msgid "Optional partitions"
+msgstr "Òptacjonalné partiëje"
+
+msgid "Original extent"
+msgstr "Òriginalny òbrãb"
+
+msgid "Original partition table."
+msgstr "Òriginalnô tabela partiëjów."
+
+msgid "Original userdata capacity"
+msgstr "Òriginalnô pòjãtnota userdata"
+
+msgid "Other"
+msgstr "Jiné"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Jinô pamiãc wëmianë abò niewspiéróné jądro"
+
+msgid "Out of memory"
+msgstr "Felëje pamiãcë"
+
+msgid "Over voltage"
+msgstr "Za wësoczé napiãcé"
+
+msgid "Overheat"
+msgstr "Przegrzanié"
+
+msgid "Overview"
+msgstr "Przezérk"
+
+msgid "Overwrite data"
+msgstr "Nadpiszë pòdôwczi"
+
+msgid "Owner"
+msgstr "Miéwca"
+
+msgid "Owner ID is preserved."
+msgstr "ID miéwcë òstôwô."
+
+msgid "Ownership"
+msgstr "Miénié"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG zapisóny w domôcym katalogù."
+
+msgid "Package history"
+msgstr "Historëjô paczétów"
+
+msgid "Package installation"
+msgstr "Instalacëjô paczétów"
+
+msgid "Partition backup verified"
+msgstr "Zapasnô kòpijô partiëji sprôwdzonô"
+
+msgid "Partition details"
+msgstr "Detale partiëji"
+
+msgid "Partition disk"
+msgstr "Pòdzélë disk"
+
+msgid "Partition manager"
+msgstr "Sprôwnik partiëjów"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plôn partiëjów · Wërównanié do 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Wiôlgòscë partiëjów"
+
+msgid "Partitioning"
+msgstr "Dzélënk diskù"
+
+msgid "Partitions"
+msgstr "Partiëje"
+
+msgid "Passed"
+msgstr "Zaliczoné"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Parola · 8–128 bajtów"
+
 msgid "Password"
 msgstr "Parola"
+
+msgid "Password and key · 5 min"
+msgstr "Parola i klucz · 5 min"
+
+msgid "Password required"
+msgstr "Brëkòwnô parola"
+
+msgid "Password · 5 min"
+msgstr "Parola · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Parola, blokada bezczinnoscë i dzélenié"
 
 msgid "Paste"
 msgstr "Wlepi"
 
+msgid "Pause"
+msgstr "Wstrzimôj"
+
+msgid "Paused"
+msgstr "Wstrzimóné"
+
+msgid "Pending"
+msgstr "Żdô"
+
+msgid "Per action"
+msgstr "Na dzejanié"
+
+msgid "Performance"
+msgstr "Sprawnosc"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Rëmnąc nen element na wiedno? Nie jidze tegò cofnąc."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Zezwòlenié minie pò 20 sekùndach bez sparłãczeniô. Mòżesz spróbòwac znowa."
+
+msgid "Permissions"
+msgstr "Prawa"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Òsobisté pòdôwczi i dodôwné aplikacëje są dzéloné."
+
+msgid "Physical keyboard"
+msgstr "Fizycznô klawiatura"
+
+msgid "Physical partitions"
+msgstr "Fizyczné partiëje"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Włożë ZIP Stable z 24 gòdnika abò wspiéróny ZIP firmware Xiaomi do głównégò katalogù diskù USB abò zrëszë adb sideload file.zip na PC. Nen krok le ladëje lopk do RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Włożë pasowny pòdpis .zip.asc wëdôwcë kòl ZIP."
+
+msgid "Plan new layout"
+msgstr "Zaplónëjë nowi ùkłôd"
+
+msgid "Planned · information only"
+msgstr "Zaplónowóné · le wëdowiédzô"
+
+msgid "Please wait…"
+msgstr "Proszã żdac…"
+
+msgid "Poor"
+msgstr "Słabé"
+
+msgid "Power button · Turn off display"
+msgstr "Knąpa zasilaniô · Wëłączë ekran"
+
+msgid "Power or layout changed"
+msgstr "Zasilanié abò ùkłôd sã zmienił"
+
+msgid "Power source"
+msgstr "Zdrój zasilaniô"
+
+msgid "Powered"
+msgstr "Zasilóné"
+
+msgid "Preflight changed"
+msgstr "Wënik wstãpnégò sprôwdzeniô sã zmienił"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Przërëchtowùje le lopczi. Bez zapisu na partiëjach."
+
+msgid "Preparing encrypted backup"
+msgstr "Przërëchtowanié zaszifrowóny kòpiji"
+
+msgid "Preparing installation"
+msgstr "Przërëchtowanié instalacëji"
+
+msgid "Preparing system files…"
+msgstr "Przërëchtowanié lopków systemë…"
+
 msgid "Preview"
 msgstr "Pòdzérk"
+
+msgid "Preview unavailable."
+msgstr "Pòdzérk niedostãpny."
+
+msgid "Previous"
+msgstr "Pòprzédny"
+
+msgid "Previous boot"
+msgstr "Pòprzédné zrëszenié"
+
+msgid "Privacy"
+msgstr "Priwatnosc"
+
+msgid "Processes"
+msgstr "Procesë"
+
+msgid "Processing"
+msgstr "Przetwôrzanié"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Profile permissions"
+msgstr "Prawa profilu"
 
 msgid "Properties"
 msgstr "Swòjizna"
 
+msgid "Proposed layout"
+msgstr "Proponowóny ùkłôd"
+
+msgid "Protected"
+msgstr "Zabezpieczoné"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Zabezpieczonô partiëjô · Nie jidze edytowac"
+
+msgid "Protective MBR signature differs"
+msgstr "Pòdpis òchronnégò MBR sã różni"
+
+msgid "Queue"
+msgstr "Rëga"
+
+msgid "RAM copy required"
+msgstr "Brëkòwnô kòpijô w RAM"
+
+msgid "RAM only"
+msgstr "Le RAM"
+
+msgid "RPM database"
+msgstr "Baza pòdôwków RPM"
+
+msgid "RPM integrity"
+msgstr "Całosc RPM"
+
+msgid "Raw disk access"
+msgstr "Prosti przëstãp do diskù"
+
+msgid "Raw partition"
+msgstr "Sërowô partiëjô"
+
+msgid "Read"
+msgstr "Czëtôj"
+
+msgid "Read USB drive"
+msgstr "Czëtôj disk USB"
+
+msgid "Read only"
+msgstr "Le do czëtaniô"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Le do czëtaniô · Istniejącé lopczi òstaną bez zmianë."
+
+msgid "Read only · GPT"
+msgstr "Le do czëtaniô · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Przeczëtôj całą partiëjã i zapiszë zaszifrowóny òbrôz na USB. Òba slotë zrëszaniô òstaną bez zmianë."
+
+msgid "Read-only MTP"
+msgstr "MTP le do czëtaniô"
+
+msgid "Read-only inspection"
+msgstr "Sprôwdzenié le do czëtaniô"
+
+msgid "Read-only location or access denied."
+msgstr "Môl le do czëtaniô abò przëstãp òdmówiony."
+
+msgid "Read-only snapshot"
+msgstr "Òbrôzk stónu le do czëtaniô"
+
+msgid "Read-only snapshot created"
+msgstr "Ùsôdzony òbrôzk stónu le do czëtaniô"
+
+msgid "Readback mismatch"
+msgstr "Pòdôwczi czëtóné nazôd nie pasëją"
+
+msgid "Reading USB…"
+msgstr "Czëtanié USB…"
+
+msgid "Reboot system"
+msgstr "Zrëszë systemã znowa"
+
+msgid "Receive ZIP"
+msgstr "Przëjmi ZIP"
+
+msgid "Reclaimable"
+msgstr "Do òdzwëskaniô"
+
+msgid "Recovery"
+msgstr "Òdzwëskanié"
+
+msgid "Recovery key saved."
+msgstr "Klucz òdzwëskaniô zapisóny."
+
+msgid "Recovery login only"
+msgstr "Le logòwanié do òdzwëskaniô"
+
+msgid "Recovery slots"
+msgstr "Slotë òdzwëskaniô"
+
+msgid "Recovery wizard"
+msgstr "Asystent òdzwëskaniô"
+
+msgid "Redact logs"
+msgstr "Anonimizëjë dniowniczi"
+
+msgid "Refresh"
+msgstr "Òdswiéżë"
+
+msgid "Refresh current sizes."
+msgstr "Òdswiéżë aktualné wiôlgòscë."
+
+msgid "Regular archive required"
+msgstr "Archiw mùszi bëc zwëczajnym lopkã"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Instalowac systemã Fedora znowa i òstawic kònta i /home?"
+
+msgid "Reject"
+msgstr "Òdcësni"
+
+msgid "Rejected · "
+msgstr "Òdcësniãté · "
+
+msgid "Release"
+msgstr "Wëdanié"
+
+msgid "Release to unlock"
+msgstr "Pùszczë, żebë òdblokòwac"
+
 msgid "Remove"
 msgstr "Rëmôj"
+
+msgid "Removes extra Linux partitions."
+msgstr "Rëmô dodôwné partiëje systemë Linux."
 
 msgid "Rename"
 msgstr "Zmieni miono"
@@ -167,29 +2426,437 @@ msgstr "Zmieni miono"
 msgid "Repair"
 msgstr "Naprawa"
 
+msgid "Repair core packages"
+msgstr "Naprawi spòdlowé paczétë"
+
+msgid "Repair system"
+msgstr "Naprawi systemã"
+
+msgid "Repair with DNF"
+msgstr "Naprawi z DNF"
+
+msgid "Repair…"
+msgstr "Naprawi…"
+
+msgid "Report"
+msgstr "Rapòrt"
+
+msgid "Requires a known host and key."
+msgstr "Brëkùje znónégò hòsta i klucza."
+
+msgid "Requires signed installation media."
+msgstr "Brëkùje pòdpisónëch nosników instalacëji."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Brëkùje òriginalny zapasny kòpiji GPT z negò ùrządzeniô."
+
+msgid "Rescue image size"
+msgstr "Wiôlgòsc ratënkòwégò òbrôzu"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Zarezerwëjë co nômni 40 GiB dlô systemë Fedora."
+
 msgid "Reset"
 msgstr "Doprowôdzë nazôd"
+
+msgid "Reset Fedora"
+msgstr "Przëwrócë systemã Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Przëwrócëc aùtomatné IP i DNS?"
+
+msgid "Reset Linux"
+msgstr "Przëwrócë Linux"
+
+msgid "Reset complete"
+msgstr "Przëwracanié skùńczoné"
 
 msgid "Restart"
 msgstr "Zrëszë znowa"
 
+msgid "Restart confirmation"
+msgstr "Pòtwierdzenié nowégò zrëszeniô"
+
+msgid "Restart now?"
+msgstr "Zrëszëc terô znowa?"
+
+msgid "Restore"
+msgstr "Òdzwëskôj"
+
+msgid "Restore a file from this archive"
+msgstr "Òdzwëskôj lopk z negò archiwa"
+
+msgid "Restore local kernel"
+msgstr "Òdzwëskôj môlowé jądro"
+
+msgid "Restore one file"
+msgstr "Òdzwëskôj jeden lopk"
+
+msgid "Restore stock"
+msgstr "Przëwrócë òriginalny stón"
+
+msgid "Restore stock layout"
+msgstr "Przëwrócë òriginalny ùkłôd"
+
+msgid "Restore the original swappiness."
+msgstr "Przëwrócë òriginalną wôrtnotã swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Òdzwëskôj vmlinuz z pasownégò linux.img sprôwdzonégò przez RPM. Òstôwi òriginôł. Slotë zrëszaniô òstaną bez zmianë."
+
+msgid "Restore your primary group"
+msgstr "Przëwrócë swòje główné karno"
+
+msgid "Restores the Android data partition."
+msgstr "Przëwrôcô partiëjã pòdôwków systemë Android."
+
 msgid "Resume"
 msgstr "Znowi"
+
+msgid "Resume chain"
+msgstr "Znowi lińcuch"
+
+msgid "Retry"
+msgstr "Spróbùjë znowa"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Biéj na domôcą starnã, przëłączë disk ext4 abò exFAT i òtemkni przez Zapasną kòpijã."
+
+msgid "Review"
+msgstr "Przejrzë"
+
+msgid "Review and extract to a folder"
+msgstr "Przejrzë i rozpakùjë do katalogù"
+
+msgid "Review errors and export a report"
+msgstr "Przejrzë fele i ekspòrtëjë rapòrt"
+
+msgid "Review required"
+msgstr "Brëkòwny przezérk"
+
+msgid "Review…"
+msgstr "Przejrzë…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Rizykò ùtratë pòdôwków. Sprôwdzë cél."
+
+msgid "Role and state"
+msgstr "Rola i stón"
+
+msgid "Role, speed and power"
+msgstr "Rola, chùtkòsc i mòc"
+
+msgid "Root digest mismatch"
+msgstr "Kùntrólnô suma kòrzenia nie pasëje"
+
+msgid "Root only"
+msgstr "Le root"
+
+msgid "Root unverified"
+msgstr "Kòrzeń niesprôwdzony"
+
+msgid "Rotation"
+msgstr "Òbrôcanié"
+
+msgid "Running kernel"
+msgstr "Dzejającé jądro"
+
+msgid "Rust shell"
+msgstr "Pòwłoka Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Pòwłoka Rust abò chroot systemë Fedora"
+
+msgid "SELinux labels"
+msgstr "Etiketë SELinux"
+
+msgid "SHA finish"
+msgstr "Zakùńczenié SHA"
+
+msgid "SHA init"
+msgstr "Inicjalizacëjô SHA"
+
+msgid "SHA update"
+msgstr "Aktualizacëjô SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "Sprôwdzô sã SHA-256. Bez instalacëji."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 pasëje · Niepòdpisóné"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 nie pasëje"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 sprôwdzoné"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 sprôwdzoné · Sprôwdzë pòdpis"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 sprôwdzoné. Bez zapisu na partiëjach."
+
+msgid "SSH destination"
+msgstr "Cél SSH"
+
+msgid "SSH key only"
+msgstr "Le klucz SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH przez Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH z parolą"
+
+msgid "Safety checks"
+msgstr "Sprôwdzenia bezpiekù"
+
+msgid "Safety timer expire"
+msgstr "Minął czas timera bezpiekù"
+
+msgid "Sample text"
+msgstr "Przikładowi tekst"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Le przikładowi tekst. Nie wpisëjë parolë."
+
+msgid "Saturday"
+msgstr "sobòta"
 
 msgid "Save"
 msgstr "Zapiszë"
 
+msgid "Save GPT"
+msgstr "Zapiszë GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Zapiszë GPT w RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Zapiszë GPT na USB i sprôwdzë"
+
+msgid "Save network   ·   Off"
+msgstr "Zapiszë séc   ·   Wëłączoné"
+
+msgid "Save network   ·   On"
+msgstr "Zapiszë séc   ·   Włączoné"
+
+msgid "Save permissions"
+msgstr "Zapiszë prawa"
+
+msgid "Save · Off"
+msgstr "Zapiszë · Wëłączoné"
+
+msgid "Save · On"
+msgstr "Zapiszë · Włączoné"
+
+msgid "Saved networks"
+msgstr "Zapisóné séce"
+
+msgid "Saved password"
+msgstr "Zapisónô parola"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Zapisóné · Sparłãczë znowa, żebë ùżëc"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Zapisëje zapasną kòpijã GPT na USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skala, jasnosc, mòtiw i òbrôcanié"
+
+msgid "Scan"
+msgstr "Skanëjë"
+
+msgid "Scanning"
+msgstr "Skanowanié"
+
+msgid "Scanning…"
+msgstr "Skanowanié…"
+
+msgid "Screen off"
+msgstr "Ekran wëłączony"
+
+msgid "Screenshot"
+msgstr "Zdrzucënk ekranu"
+
 msgid "Search"
 msgstr "Szëkba"
+
+msgid "Search folder"
+msgstr "Przeszëkôj katalog"
+
+msgid "Second only"
+msgstr "Le drëdzé"
+
+msgid "Security and privacy"
+msgstr "Bezpiek i priwatnosc"
 
 msgid "Select"
 msgstr "Wëbierzë"
 
+msgid "Select USB data partition"
+msgstr "Wëbierzë partiëjã pòdôwków USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Nôprzód wëbierzë ùkłôd abò przëwrócenié òriginalnégò stónu."
+
 msgid "Select all"
 msgstr "Wëbierzë wszëtkò"
 
+msgid "Select files"
+msgstr "Wëbierzë lopczi"
+
+msgid "Select files and verify the copy"
+msgstr "Wëbierzë lopczi i sprôwdzë kòpijã"
+
+msgid "Select second archive"
+msgstr "Wëbierzë drëdzé archiw"
+
+msgid "Select the other slot to verify it."
+msgstr "Wëbierzë drëdżi slot, żebë gò sprôwdzëc."
+
+msgid "Select to preview"
+msgstr "Wëbierzë do pòdzérkù"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Wëbróné lopczi bãdą skòpérowóné na USB i sprôwdzoné."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Wëslë pòdpisóny òbrôz abò włożë disk USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Wëslë pòdpis w tribie ADB."
+
+msgid "September"
+msgstr "séwnika"
+
+msgid "Serial shell"
+msgstr "Szeregòwô pòwłoka"
+
+msgid "Serial shell active"
+msgstr "Szeregòwô pòwłoka aktiwnô"
+
+msgid "Server active"
+msgstr "Serwer aktiwny"
+
+msgid "Services"
+msgstr "Ùsłëdżi"
+
+msgid "Session"
+msgstr "Sesëjô"
+
+msgid "Session closed. Sign in again."
+msgstr "Sesëjô zamkłô. Zalogùjë sã znowa."
+
+msgid "Session key installed."
+msgstr "Klucz sesëji zainstalowóny."
+
+msgid "Session only"
+msgstr "Le sesëjô"
+
+msgid "Set SSH password"
+msgstr "Ùstawi parolã SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Ùstawi parolã òdzwëskaniô. Lopczi i klucze znikną, czej séc òstónie zatrzimónô."
+
+msgid "Set an SSH password"
+msgstr "Ùstawi parolã SSH"
+
+msgid "Set password and start SSH"
+msgstr "Ùstawi parolã i zrëszë SSH"
+
+msgid "Set size"
+msgstr "Ùstawi wiôlgòsc"
+
+msgid "Set start"
+msgstr "Ùstawi pòczątk"
+
 msgid "Settings"
 msgstr "Nastôwë"
+
+msgid "Settings · Could not save"
+msgstr "Nastôwë · Nie dało sã zapisac"
+
+msgid "Setup"
+msgstr "Kònfigùracëjô"
+
+msgid "Setup preparation"
+msgstr "Przërëchtowanié kònfigùracëji"
+
+msgid "Share Linux volume"
+msgstr "Ùprzëstãpni wòlumin systemë Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Dzélenié /home przez MTP"
+
+msgid "Shell"
+msgstr "Pòwłoka"
+
+msgid "Shell and files"
+msgstr "Pòwłoka i lopczi"
+
+msgid "Short image"
+msgstr "Òbrôz je za krótczi"
+
+msgid "Show"
+msgstr "Pòkôżë"
+
+msgid "Show partitions"
+msgstr "Pòkôżë partiëje"
+
+msgid "Shrinking disabled"
+msgstr "Zmniészanié wëłączoné"
+
+msgid "Sign in as an administrator"
+msgstr "Zalogùjë sã jakno sprôwnik"
+
+msgid "Sign in to the terminal"
+msgstr "Zalogùjë sã do terminala"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Zalogùjë sã swòją parolą systemë Fedora abò wëslë pùbliczny klucz Ed25519 pòlétã ssh-key przez szeregòwé sparłãczenié."
+
+msgid "Signature check"
+msgstr "Sprôwdzenié pòdpisu"
+
+msgid "Signature present"
+msgstr "Pòdpis je przëtomny"
+
+msgid "Signed receipts"
+msgstr "Pòdpisóné pòtwierdzenia"
+
+msgid "Since install "
+msgstr "Òd instalacëji "
+
+msgid "Size"
+msgstr "Wiôlgòsc"
+
+msgid "Size "
+msgstr "Wiôlgòsc "
+
+msgid "Size ↓"
+msgstr "Wiôlgòsc ↓"
+
+msgid "Slot"
+msgstr "Slot zrëszaniô"
+
+msgid "Slot "
+msgstr "Slot zrëszaniô "
+
+msgid "Slot change currently locked."
+msgstr "Zmiana slotu je terô zablokòwónô."
+
+msgid "Slot unavailable"
+msgstr "Slot niedostãpny"
+
+msgid "Snapshot"
+msgstr "Òbrôzk stónu"
+
+msgid "Snapshots"
+msgstr "Òbrôzczi stónu"
 
 msgid "Sorting"
 msgstr "Zortowanié"
@@ -197,29 +2864,692 @@ msgstr "Zortowanié"
 msgid "Source"
 msgstr "Zdrój"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Felëje zdroju abò zamòntowónégò diskù USB."
+
+msgid "Space"
+msgstr "Môl"
+
+msgid "Space allocation"
+msgstr "Przëdzélënk môlu"
+
+msgid "Space released   ·   "
+msgstr "Zwòlniony môl   ·   "
+
+msgid "Space · "
+msgstr "Môl · "
+
+msgid "Speed / maximum"
+msgstr "Chùtkòsc / maksymalnô"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24 gòd"
+
+msgid "Staged"
+msgstr "Przërëchtowóné"
+
+msgid "Standalone Recovery"
+msgstr "Samòstójné òdzwëskanié"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Samòstójné òdzwëskanié · PID 1"
+
+msgid "Start"
+msgstr "Zrëszë"
+
+msgid "Start "
+msgstr "Pòczątk "
+
+msgid "Start ZRAM"
+msgstr "Zrëszë ZRAM"
+
+msgid "Start backup"
+msgstr "Zrëszë zapasną kòpijã"
+
+msgid "Start repair"
+msgstr "Zrëszë naprawã"
+
+msgid "Starting"
+msgstr "Zrëszanié"
+
+msgid "Starting ADB…"
+msgstr "Zrëszanié ADB…"
+
+msgid "Starting network services…"
+msgstr "Zrëszanié ùsłëgów sécë…"
+
+msgid "Status"
+msgstr "Stón"
+
+msgid "Stock images required"
+msgstr "Brëkòwné òriginalné òbrôzë"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Kònflikt òriginalny wiôlgòscë userdata. Dopasëjë dzélënk."
+
 msgid "Stop"
-msgstr "Stop"
+msgstr "Zatrzimôj"
+
+msgid "Stop SSH"
+msgstr "Zatrzimôj SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Zatrzimôj pùsté ZRAM"
+
+msgid "Stop network"
+msgstr "Zatrzimôj séc"
+
+msgid "Stop networking and serial first."
+msgstr "Nôprzód zatrzimôj séc i szeregòwé sparłãczenié."
+
+msgid "Stop networking before starting ADB."
+msgstr "Zatrzimôj séc przed zrëszenim ADB."
+
+msgid "Stop networking first."
+msgstr "Nôprzód zatrzimôj séc."
+
+msgid "Stop serial first."
+msgstr "Nôprzód zatrzimôj szeregòwé sparłãczenié."
+
+msgid "Stop sharing"
+msgstr "Zatrzimôj dzélenié"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Pò przesłanim zatrzimôj dzélenié. Sprôwdzë w Fedora / Xiaomi ZIP. Przesélanié zapisëje le w RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Nôprzód zatrzimôj sesëjã sécë na starnie Wi-Fi."
+
+msgid "Stopping"
+msgstr "Zatrzimiwanié"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Zatrzimùje sã przë feli. Skùńczoné kòpije òstaną."
+
+msgid "Storage"
+msgstr "Pamiãc"
+
+msgid "Storage check"
+msgstr "Sprôwdzenié pamiãcë"
+
+msgid "Storage or system change"
+msgstr "Zmiana pamiãcë abò systemë"
+
+msgid "Storage usage"
+msgstr "Wëbrëkòwanié pamiãcë"
+
+msgid "Storage —"
+msgstr "Pamiãc —"
+
+msgid "Stylus"
+msgstr "Rësëk"
+
+msgid "Summary"
+msgstr "Pòdrechòwanié"
+
+msgid "Summary exported"
+msgstr "Pòdrechòwanié ekspòrtowóné"
+
+msgid "Sunday"
+msgstr "niedzela"
+
+msgid "Super digest mismatch"
+msgstr "Kùntrólnô suma super nie pasëje"
+
+msgid "Supported"
+msgstr "Wspiéróné"
+
+msgid "Suspended"
+msgstr "Zawieszoné"
+
+msgid "Swap"
+msgstr "Pamiãc wëmianë"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Pamiãc wëmianë w ùżëcym · czëszczonô przë zrëszenim znowa"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Pamiãc wëmianë · Co nômni 1 GiB"
+
+msgid "Swappiness"
+msgstr "Skłónnota do wëmianë"
+
+msgid "Swipe up to unlock"
+msgstr "Przesëni w górã, żebë òdblokòwac"
+
+msgid "Sync failed"
+msgstr "Synchronizacëjô nie darzëła sã"
 
 msgid "System and disk"
 msgstr "Systema i disk"
 
+msgid "System archives"
+msgstr "Archiwa systemë"
+
+msgid "System files can be changed or deleted."
+msgstr "Lopczi systemë mòże zmienic abò rëmnąc."
+
 msgid "System health"
 msgstr "Stón systemë"
+
+msgid "System repair"
+msgstr "Naprawa systemë"
+
+msgid "System slot"
+msgstr "Slot systemë"
+
+msgid "System slots"
+msgstr "Slotë systemë"
+
+msgid "System summary"
+msgstr "Pòdrechòwanié systemë"
+
+msgid "System terminal"
+msgstr "Terminal systemë"
+
+msgid "Tap for SFTP and resume"
+msgstr "Dotkni, żebë ùżëc SFTP i znowic"
+
+msgid "Tap to change a filter"
+msgstr "Dotkni, żebë zmienic filter"
+
+msgid "Target"
+msgstr "Cél"
+
+msgid "Target folder already exists."
+msgstr "Célowi katalog ju je."
+
+msgid "Task"
+msgstr "Zadanié"
+
+msgid "Task session"
+msgstr "Sesëjô zadaniô"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Temporary RAM session"
+msgstr "Timczasnô sesëjô RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Timczasné lopczi · RAM"
 
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Limit terminala"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Nie dało sã sprôwdzëc òbrôzu zrëszaniô i stegnë cofniãcô. Òstôwi aktiwny slot."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Cél sã różni òd zdroju. Òstôwi òriginôł i spróbùjë jinégò diskù."
+
+msgid "The original GPT cannot restore files."
+msgstr "Òriginalné GPT nie mòże òdzwëskac lopków."
+
+msgid "Thermals"
+msgstr "Temperaturë"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Nëch rolów nie jidze dodac do Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Na zapasnô kòpijô òmijô domôcé lopczi."
+
+msgid "This control requires an active desktop session."
+msgstr "Na kòntrólka brëkùje aktiwny sesëji pùltu."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Na òperacëjô brëkùje zainstalowónégò sprôwnika systemë Fedora."
+
+msgid "Thursday"
+msgstr "czwiôrtk"
+
+msgid "Timeout"
+msgstr "Limit czasu"
+
+msgid "Total"
+msgstr "Razã"
+
+msgid "Total DNF cache "
+msgstr "Całô pòdrãcznô pamiãc DNF "
+
+msgid "Touch to apply"
+msgstr "Dotkni, żebë ùżëc"
+
+msgid "Trailing image bytes"
+msgstr "Dodôwné bajtë na kùńcu òbrôzu"
+
+msgid "Transfer cancelled."
+msgstr "Przesélanié anulowóné."
+
+msgid "Transfer complete"
+msgstr "Przesélanié skùńczoné"
+
+msgid "Transfer error"
+msgstr "Fela przesélaniô"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Le przesélanié · Instalacëjô brëkùje pòdpisu"
+
+msgid "Transfer state unavailable."
+msgstr "Stón przesélaniô niedostãpny."
+
+msgid "Truncated ZIP member"
+msgstr "Skrócony element ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Dowierzony kòmpùter · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Dowierzoné kòmpùtrë"
+
+msgid "Tuesday"
+msgstr "wtórk"
+
+msgid "Turbo charge"
+msgstr "Ladowanié turbo"
+
+msgid "Turbo charging"
+msgstr "Ladowanié turbo"
+
+msgid "Two Fedora copies"
+msgstr "Dwie kòpije systemë Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Wpiszë WRITE, żebë pòtwierdzëc"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Wpiszë, żebë pòtwierdzëc · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS i miénié"
+
+msgid "UFS driver"
+msgstr "Sterownik UFS"
+
+msgid "UFS free"
+msgstr "Wòlné UFS"
+
+msgid "UFS partitions"
+msgstr "Partiëje UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Zapasné blóczi"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Kòżdi wëbiérk mô swój lińcuch zapasnëch kòpijów"
+
+msgid "USB + network"
+msgstr "USB + séc"
+
+msgid "USB Connection"
+msgstr "Sparłãczenié USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Disk USB   /   Całô partiëjô systemë Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB i zladóné archiwa"
+
 msgid "USB and snapshots"
 msgstr "USB i òbrôzczi stónu"
+
+msgid "USB backup"
+msgstr "Zapasnô kòpijô USB"
+
+msgid "USB backups"
+msgstr "Zapasné kòpije USB"
+
+msgid "USB chain verified"
+msgstr "Lińcuch USB sprôwdzony"
+
+msgid "USB change · Data loss risk"
+msgstr "Zmiana USB · Rizykò ùtratë pòdôwków"
+
+msgid "USB configured"
+msgstr "USB skònfigùrowóné"
+
+msgid "USB connection"
+msgstr "Sparłãczenié USB"
+
+msgid "USB devices"
+msgstr "Ùrządzenia USB"
+
+msgid "USB drive"
+msgstr "Disk USB"
+
+msgid "USB error"
+msgstr "Fela USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Katalog USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "Wòlné USB"
+
+msgid "USB image detected"
+msgstr "Wëkrëty òbrôz USB"
+
+msgid "USB input is detected automatically."
+msgstr "Wéńdzenié USB je wëkrëwóné aùtomatno."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB abò ADB · Òriginalny ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Partiëjô USB zapisónô i sprôwdzonô"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Prôwidła USB blokùją MTP przed logòwanim."
+
+msgid "USB policy blocks data before login."
+msgstr "Prôwidła USB blokùją pòdôwczi przed logòwanim."
+
+msgid "USB recovery media"
+msgstr "Nosnik òdzwëskaniô USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Główny katalog USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Kònfigùracëjô USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Dzélenié USB żdô na sprôwdzenié ùrządzeniô."
+
+msgid "USB tools"
+msgstr "Nôrzãdza USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB niedostãpné. Dzélenié wëłączoné."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi i SSH"
 
+msgid "Unallocated"
+msgstr "Nieprzëdzéloné"
+
+msgid "Unavailable"
+msgstr "Niedostãpné"
+
+msgid "Undo"
+msgstr "Cofni"
+
+msgid "Undo only the last unused creation"
+msgstr "Cofni le slédné niebrëkòwóné ùsôdzenié"
+
+msgid "Undo…"
+msgstr "Cofni…"
+
+msgid "Unexpected UFS extent"
+msgstr "Niespòdzajny òbrãb UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Niespòdzajné wëłączenié"
+
 msgid "Unknown"
-msgstr "NIeznóny"
+msgstr "Nieznóny"
 
 msgid "Unlock"
 msgstr "Òdblokùjë"
+
+msgid "Unlock encrypted storage"
+msgstr "Òdblokùjë zaszifrowóną pamiãc"
+
+msgid "Unlock rotation"
+msgstr "Òdblokùjë òbrôcanié"
+
+msgid "Unlock storage"
+msgstr "Òdblokùjë pamiãc"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Nôprzód òdblokùjë zaszifrowóny disk."
+
+msgid "Unmount"
+msgstr "Òdmòntëjë"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Òdmòntëjë systemã Fedora i zrëszë sprôwdzenié e2fsck le do czëtaniô."
+
+msgid "Unsafe device or power state"
+msgstr "Niebezpieczny stón ùrządzeniô abò zasilaniô"
+
+msgid "Unspecified failure"
+msgstr "Nieòpisónô fela"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Niewspiéróny abò ùszkòdzony ZIP firmware Uke"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Niewspiéróny abò ùszkòdzony ZIP fastboot"
+
+msgid "Unsupported payload"
+msgstr "Niewspiérónô zamkłosc"
+
+msgid "Unsupported sparse chunk"
+msgstr "Niewspiéróny dzél òbrôzu sparse"
+
+msgid "Until reboot"
+msgstr "Do nowégò zrëszeniô"
+
+msgid "Unverified partition geometry"
+msgstr "Niesprôwdzonô geòmetrijô partiëji"
+
+msgid "Update"
+msgstr "Zaktualnizëjë"
+
+msgid "Update Fedora"
+msgstr "Zaktualnizëjë systemã Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Zaktualnizëjë abò naprawi z DNF"
+
+msgid "Updating"
+msgstr "Aktualizowanié"
+
+msgid "Uptime"
+msgstr "Czas dzejaniô"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Brëkùjë zaregistrowónégò klucza SSH do 15 minutów. Blokada abò zatrzimanié sécë kùńczi przëstãp."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Brëkùjë le jednórôzowégò nosnika USB. Systema lopków bez zmianë."
+
+msgid "Use key only"
+msgstr "Brëkùjë le klucza"
+
+msgid "Use the built-in touchscreen."
+msgstr "Brëkùjë wbùdowónégò dotikòwégò ekranu."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Brëkùjë dotikòwégò ekranu i wpiszë swòją parolã."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Brëkùjë le dowierzony sécë Wi-Fi. Wëbróny brëkòwnik systemë Fedora mòże przez piãc minutów zalogòwac sã parolą abò zaregistrowónym kluczã. Sprôwdzë òdcësk hòsta na PC."
+
+msgid "User session"
+msgstr "Sesëjô brëkòwnika"
+
+msgid "Verified"
+msgstr "Sprôwdzoné"
+
+msgid "Verify"
+msgstr "Sprôwdzë"
+
+msgid "Verify ZIP"
+msgstr "Sprôwdzë ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Sprôwdzë i przedłëżë lińcuch na tim samim célu"
+
+msgid "Verify and stage"
+msgstr "Sprôwdzë i przërëchtëjë"
+
+msgid "Verify chain"
+msgstr "Sprôwdzë lińcuch"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Sprôwdzë sztërë òbrôzë systemë Fedora do instalacëji. Sprôwdzenié firmware Xiaomi nigdë nie zapisëje na partiëjach."
+
+msgid "Verify host key · reget / reput"
+msgstr "Sprôwdzë klucz hòsta · reget / reput"
+
+msgid "Verify image"
+msgstr "Sprôwdzë òbrôz"
+
+msgid "Verify installer…"
+msgstr "Sprôwdzë instalatora…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Sprôwdzë môlowi lopk vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Sprôwdzë nen klucz hòsta na swòjim PC."
+
+msgid "Verifying"
+msgstr "Sprôwdzanié"
+
+msgid "Verifying SHA-256…"
+msgstr "Sprôwdzanié SHA-256…"
+
+msgid "View contents"
+msgstr "Òbôczë zamkłosc"
+
+msgid "View log"
+msgstr "Òbôczë dzénnik"
+
+msgid "View logs"
+msgstr "Òbôczë dniowniczi"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "BÔCZËNK — FÙLNY PRZËSTÃP DO DISKÙ"
+
+msgid "WPA2 password"
+msgstr "Parola WPA2"
+
+msgid "Waiting for PC"
+msgstr "Żdanié na PC"
+
+msgid "Waiting for a computer"
+msgstr "Żdanié na kòmpùter"
+
+msgid "Waiting for host"
+msgstr "Żdanié na hòsta"
+
+msgid "Waiting for the computer"
+msgstr "Żdanié na kòmpùter"
+
+msgid "Warm"
+msgstr "Cepłé"
+
+msgid "Warning"
+msgstr "Bôczënk"
+
+msgid "Watchdog"
+msgstr "Dozérnik"
+
+msgid "Watchdog timer expire"
+msgstr "Minął czas dozérnika"
+
+msgid "Wear warning"
+msgstr "Òstrzéga ò zużëcym"
+
+msgid "Wednesday"
+msgstr "strzoda"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Ùrządzenié Wi-Fi niedostãpné."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Ùrządzenié Wi-Fi niesprôwióné."
+
+msgid "Wi-Fi interface missing."
+msgstr "Felëje interfejsu Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Parola Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Bez systemë Fedora Wi-Fi i SSH dzejają w RAM."
+
+msgid "Working"
+msgstr "Robòta w cëgù"
+
+msgid "Working…"
+msgstr "Robòta w cëgù…"
+
+msgid "Writable clone"
+msgstr "Klon z prawã zapisu"
+
+msgid "Writable clone created"
+msgstr "Ùsôdzony klon z prawã zapisu"
+
+msgid "Write"
+msgstr "Zapiszë"
+
+msgid "Write and verify"
+msgstr "Zapiszë i sprôwdzë"
+
+msgid "Write failed"
+msgstr "Zapis nie darzëł sã"
+
+msgid "Write image"
+msgstr "Zapiszë òbrôz"
+
+msgid "Write not verified. Check disk. "
+msgstr "Zapis niesprôwdzony. Sprôwdzë disk. "
+
+msgid "Write to partition…"
+msgstr "Zapiszë na partiëji…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Zapis niesprôwdzony. Zachòwôj zapasną kòpijã USB."
+
+msgid "Writeback"
+msgstr "Zapis nazôd"
+
+msgid "Write…"
+msgstr "Zapiszë…"
+
+msgid "Writing image"
+msgstr "Zapis òbrôzu"
+
+msgid "Wrong UFS LUN"
+msgstr "Lëchi LUN UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Mòżesz stracëc pòdôwczi abò zablokòwac zrëszenié systemë Linux."
+
+msgid "Your Fedora password is required."
+msgstr "Brëkòwnô je twòja parola systemë Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Twój domôcy katalog je dzélony przez MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Twój domôcy katalog · Pòlétë le do czëtaniô"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP i .sha256 nie pasëją. Pòbierzë nową kòpijã."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM brëkùje co nômni 1.5 GiB wòlnégò môlu."
+
+msgid "ext4 error"
+msgstr "Fela ext4"
+
+msgid "raw"
+msgstr "sërowi"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "òdzwëskanié · le RAM · 5 minutów"
+
+msgid "root · Writable"
+msgstr "root · Z prawã zapisu"
 
 msgid "‹  Back"
 msgstr "‹  Nazôd"

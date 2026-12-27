@@ -40,8 +40,9 @@ struct Locale {
         return key;
     }
 };
+struct Glyph { unsigned offset; uint8_t width, height; };
 struct Mask {
-    std::string_view text;
+    const char *text;
     unsigned width, height, offset, size;
     bool rightToLeft = false;
 };
@@ -54,7 +55,7 @@ constexpr const Locale *find(std::string_view code) {
 inline const Mask *mask(std::string_view text) {
     auto last = std::end(masks);
     auto it = std::lower_bound(std::begin(masks), last, text,
-                               [](auto &m, auto s) { return m.text < s; });
+                               [](auto &m, auto s) { return std::string_view(m.text) < s; });
     return it != last && it->text == text ? it : nullptr;
 }
 // Match Fedora's language[_territory][.encoding][@modifier] before using

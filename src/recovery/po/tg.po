@@ -2,8 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: tg\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Нусхаи эҳтиётии пурра"
+
+msgid "   Incremental"
+msgstr "   Нусхаи эҳтиётии афзоянда"
+
+msgid "   Path too long"
+msgstr "   Роҳча аз ҳад дароз аст"
+
 msgid "   ·   Connected"
 msgstr "   ·   Пайваст шуд"
+
+msgid "   ·   First "
+msgstr "   ·   Аввал "
+
+msgid "   ·   Saved"
+msgstr "   ·   Нигоҳ дошта шуд"
+
+msgid " GB free"
+msgstr " ГБ озод"
+
+msgid " day"
+msgstr " рӯз"
+
+msgid " days"
+msgstr " рӯз"
+
+msgid " entries   ·   "
+msgstr " навиштаҷот   ·   "
+
+msgid " free"
+msgstr " озод"
+
+msgid " items"
+msgstr " Мавзӯъҳо"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Шабакаҳо   ·   Нуқтаи дастрасиро интихоб кунед"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Интихобшуда"
+
+msgid " · Active"
+msgstr " · Фаъол"
+
+msgid " · External disk"
+msgstr " · Диски берунӣ"
+
+msgid " · Fast"
+msgstr " · Пурборкунии тез"
+
+msgid " · High"
+msgstr " · Баланд"
+
+msgid " · Lowest battery"
+msgstr " · Батареяи паст"
+
+msgid " · No battery data"
+msgstr " · Ягон маълумот дар бораи батарея нест"
+
+msgid " · Standard"
+msgstr " · & Стандартӣ"
+
+msgid " · Trickle"
+msgstr " · Зарядкунии суст"
 
 msgid "+ Folder"
 msgstr "+ Ҷузвадон"
@@ -11,35 +80,302 @@ msgstr "+ Ҷузвадон"
 msgid "+ New folder"
 msgstr "+ Феҳристи Нав"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Танҳо бастаҳои RPM-ро, ки боргирӣ шудаанд, тоза мекунад. Барномаҳои насбшуда ва файлҳои шахсӣ бе тағйир мемонанд."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Минимум 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB захираи минималӣ"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB росткунҷа · super бо Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 санҷишҳо · Аввал гузоришро баррасӣ кунед"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Ба қафо нигоҳ доштани коркарди муҳаррик"
+
+msgid "32 days"
+msgstr "32 рӯз"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "А- М Btrfs root дастгирии зерҳаҷмҳо ва суратҳо лозим аст."
+
+msgid "A modified super requires matching stock images."
+msgstr "Тағйирёфта super Тасвири мувофиқро талаб мекунад."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Журнали пешинаи ядро ёфт шуд. Пеш аз аз нав оғоз намудан, pstore- ро содир кунед."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Зерҳаҷми алоҳида эҷод карда мешавад. Системаи корӣ ва интихоби пурборкунӣ тағйир намеёбанд."
+
+msgid "A single eligible USB drive is required."
+msgstr "Як гардонандаи USB- и мувофиқ лозим аст."
+
+msgid "A trusted system keyring is required."
+msgstr "Системаи калидҳои боэътимод лозим аст."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB иҷозат медиҳад, ки файлҳои хонагиро интиқол диҳед ва диагностика кунед. Калиди компютери навро ҷудо тафтиш кунед. Хомӯш кардани пайвастшавӣ сеансро хотима медиҳад."
+
+msgid "ADB keys"
+msgstr "Калидҳои ADB"
+
 msgid "About"
 msgstr "Дар бораи барнома"
+
+msgid "Accent"
+msgstr "& Забон:"
 
 msgid "Actions"
 msgstr "Амалиётҳо"
 
+msgid "Active slot "
+msgstr "Ҷойгиршавии фаъол "
+
+msgid "Active slot  "
+msgstr "Ҷойгиршавии фаъол  "
+
+msgid "Active · Manage"
+msgstr "Фаъол · Идоракунӣ"
+
 msgid "Add"
 msgstr "Илова кардан"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Дар аввал калиди худро илова кунед. Ҳамаи пайвастшавии SSH баста мешавад ва воридшавии гузарвожа боздошта мешавад. Агар калид дастрас набошад, SSH хомӯш мемонад."
+
+msgid "Adjust capacity"
+msgstr "Танзими ғунҷоиш"
+
+msgid "Administrator authentication"
+msgstr "Аслшиносии администратор"
+
+msgid "Administrator session"
+msgstr "Сессия администратора"
 
 msgid "Advanced"
 msgstr "Ботафсил"
 
+msgid "Advanced profile required"
+msgstr "Тахассуси иловагӣ лозим аст"
+
+msgid "Advanced roles"
+msgstr "Ролҳои иловагӣ"
+
+msgid "After · Android + Fedora"
+msgstr "Пас аз · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Тарҳбандии диск"
+
 msgid "All"
 msgstr "Ҳама"
+
+msgid "All partitions"
+msgstr "Ҳамаи қисмбандӣ"
+
+msgid "Allocate space to both systems."
+msgstr "Фазоро барои ҳарду система ҷудо кунед."
+
+msgid "Allow ADB access?"
+msgstr "Иҷозат додани дастрасӣ ба ADB?"
+
+msgid "Allow once"
+msgstr "Як маротиба иҷозат додан"
+
+msgid "Allow serial shell?"
+msgstr "Иҷозат диҳед, ки қуттии сериявӣ истифода шавад?"
+
+msgid "Allow this computer?"
+msgstr "Ба ин компютер иҷозат диҳам?"
+
+msgid "Always allow"
+msgstr "Ҳамеша иҷозат диҳед"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Сенсори равшании атроф дастрас нест."
+
+msgid "An administrator password is required."
+msgstr "Гузарвожаи администратор лозим аст."
+
+msgid "Analyze"
+msgstr "Таҳлил"
+
+msgid "Android and OTA"
+msgstr "Android ва OTA"
+
+msgid "Android layout"
+msgstr "Андозаи Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Минимум 64 GiB"
+
+msgid "Anonymous"
+msgstr "Номаълум"
+
+msgid "Any"
+msgstr "Ҳар як"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Ҳар касе, ки ба диск дастрасӣ дорад, метавонад ин файли навро хонад. Ягон қисмбандӣ навишта намешавад."
+
+msgid "Applied until reboot"
+msgstr "Ба кор даровардан то оғозёбии дубора"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Истифода бурдани ислоҳоти худкори e2fsck. Аввал нусхаи эҳтиётӣ созед. Идома диҳед?"
+
+msgid "Approval pending"
+msgstr "Тасдиқот"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Тасдиқ кардани компютери нав дар экрани ADB"
+
+msgid "April"
+msgstr "Апреля"
+
+msgid "Archive"
+msgstr "Бойгонӣ"
+
+msgid "Archive already exists."
+msgstr "Бойгонӣ аллакай вуҷуд дорад."
+
+msgid "Archive and vault"
+msgstr "Бойгонӣ ва сақф"
+
+msgid "Archive operation"
+msgstr "Амалиёти бойгонӣ"
+
+msgid "Archive operation failed. Retry."
+msgstr "Амалиёти бойгонӣ қатъ карда шуд. Аз нав кӯшиш кунед."
+
+msgid "Archives"
+msgstr "Архивҳо"
+
+msgid "Assume full ZIP"
+msgstr "Фаъолсозии ZIP пурра"
+
+msgid "At least 12 characters"
+msgstr "На камтар аз 12 аломат"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "На камтар аз 12 аломат · Танҳо Wi-Fi-и боэътимод"
+
+msgid "At least 40 GiB"
+msgstr "Минимум 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Минимум 50 GiB · Фақат фазо"
+
+msgid "At least 64 GiB"
+msgstr "Минимум 64 GiB"
+
+msgid "August"
+msgstr "Августа"
+
+msgid "Authenticate at startup"
+msgstr "Аслшиносӣ ҳангоми оғозёбӣ"
+
+msgid "Authenticate for repair"
+msgstr "Аутентификация для восстановления"
 
 msgid "Authentication"
 msgstr "Санҷиши ҳаққоният"
 
+msgid "Authentication failed"
+msgstr "Хатои аслшиносӣ"
+
+msgid "Auto"
+msgstr "Худкор"
+
+msgid "Auto-rotate"
+msgstr "Гузаронидани худкор"
+
+msgid "Automatic brightness"
+msgstr "Равшании худкор"
+
+msgid "Automatic diagnosis"
+msgstr "Диагностикаи худкор"
+
+msgid "Available"
+msgstr "Дастрас"
+
 msgid "Back"
 msgstr "Ба қафо"
+
+msgid "Back to partitions"
+msgstr "Бозгашт ба қисмбандӣ"
+
+msgid "Back to split"
+msgstr "Бозгашт ба тақсимкунӣ"
+
+msgid "Back up over SSH"
+msgstr "Захираи нусха бардорӣ дар SSH"
 
 msgid "Backup"
 msgstr "Нусхаи эҳтиётӣ"
 
+msgid "Backup acknowledgment"
+msgstr "Тасдиқи захираи нусхаи эҳтиётӣ"
+
+msgid "Backup mismatch"
+msgstr "Намунаи нусхаи эҳтиётӣ"
+
+msgid "Backup passphrase"
+msgstr "Гузарвожаи гузарвожа"
+
+msgid "Backup tools"
+msgstr "Абзорҳои захираи нусха бардорӣ"
+
+msgid "Backup verified · Review install"
+msgstr "Нусхаи эҳтиётӣ тасдиқ карда шуд · Санҷиши насбкунӣ"
+
+msgid "Backups"
+msgstr "Захираи нусхаи эҳтиётӣ"
+
+msgid "Bad"
+msgstr "Нодуруст"
+
+msgid "Bad image digest"
+msgstr "Ҷамъи санҷишии тасвири нодуруст"
+
+msgid "Bad sparse header"
+msgstr "Сарлавҳаи тасвири нодуруст"
+
 msgid "Battery"
 msgstr "Батарея"
 
+msgid "Battery and temperature"
+msgstr "Батарея ва ҳарорат"
+
+msgid "Battery health"
+msgstr "Саломатии батарея"
+
+msgid "Battery temperature"
+msgstr "Ҳарорати батарея"
+
 msgid "Battery, thermals and storage"
 msgstr "Батарея, ҳарорат ва захирагоҳ"
+
+msgid "Before and after"
+msgstr "Пеш аз ва баъд аз"
+
+msgid "Before · "
+msgstr "Пеш аз · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Танҳо USB- и холӣ. Барҳам дода намешавад. Пайвастшавӣ қатъ накунед."
+
+msgid "Blocked"
+msgstr "Ғайри фаъол"
 
 msgid "Boot"
 msgstr "Боркунӣ"
@@ -47,20 +383,347 @@ msgstr "Боркунӣ"
 msgid "Boot and error logs"
 msgstr "Сабтҳои боркунӣ ва хатоҳо"
 
+msgid "Boot and slots"
+msgstr "Пурборкунӣ ва ҷойгоҳҳо"
+
+msgid "Boot chain"
+msgstr "Занҷири пурборкунӣ"
+
+msgid "Boot events"
+msgstr "Воқеаҳои пурборкунӣ"
+
+msgid "Boot logs"
+msgstr "Журнали пурборкунӣ"
+
+msgid "Boot rescue"
+msgstr "Наҷоти пурборкунӣ"
+
+msgid "Boot rescue?"
+msgstr "Наҷотдиҳии киштӣ?"
+
+msgid "Boot slot A?"
+msgstr "Пурборкунии slot A?"
+
+msgid "Boot slot B?"
+msgstr "Пурборкунии slot B?"
+
+msgid "Boot slots"
+msgstr "Гузаргоҳҳои пурборкунӣ"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Ҳолати пурборкунӣ · 4 MiB Дархостӣ"
+
+msgid "Boot system A"
+msgstr "Системаи пурборкунии A"
+
+msgid "Boot system B"
+msgstr "Системаи пурборкунии B"
+
+msgid "Boot timeout"
+msgstr "Вақти пурборкунӣ"
+
+msgid "Brightness"
+msgstr "Равшанӣ"
+
+msgid "Brightness control unavailable."
+msgstr "Идоракунии равшанӣ дастрас нест."
+
+msgid "Browse archives"
+msgstr "Кушодани бойгониҳо"
+
 msgid "Browse files"
 msgstr "Тамошо кардани файлҳо"
+
+msgid "Browse members"
+msgstr "Намоиши аъзо"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs ·   Интихоб барои клонкунӣ"
+
+msgid "Btrfs snapshots"
+msgstr "Суратҳои Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Мақсад банд ё дубора"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Танҳо барои хондан"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  writeable"
+
+msgid "CHROOT options"
+msgstr "Интихобҳои CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Администратор · Захирашаванда"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF барқароркунӣ"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Системаи таъмиркунӣ"
+
+msgid "CPU auto"
+msgstr "Худкор CPU"
+
+msgid "CPU saver"
+msgstr "Муҳофизи CPU"
+
+msgid "Cache"
+msgstr "Кэш"
+
+msgid "Calibration required"
+msgstr "Калибрченкунӣ лозим аст"
 
 msgid "Cancel"
 msgstr "Бекор кардан"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Наметавонам Fedora-ро ёбам ё насб кунам."
+
+msgid "Cannot inspect files."
+msgstr "Наметавонам файлҳоро тафтиш кунам."
+
+msgid "Cannot open file session."
+msgstr "Кушодани файли сеанс имконнопазир аст."
+
+msgid "Cannot open provisioning input"
+msgstr "Наметавонам вурудотро кушоям"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Бойгонӣ хонда намешавад. Пайвандҳо, файлҳои махсус ва роҳчаҳои хатарнок рад карда мешаванд. Маҳдудият 10,000 воридот ва 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Калидҳо хонда намешаванд"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Ин бойгонӣ истифода бурда намешавад. Имзои нашркунандаро тафтиш кунед."
+
+msgid "Capacity"
+msgstr "Иҷозат"
+
+msgid "Capacity unknown"
+msgstr "Неизвестная емкость"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Хатои гирифтани тасвир. Санҷиши воридшавӣ, батарея ва пайвастшавии USB."
+
+msgid "Change GPT"
+msgstr "Тағйир додани GPT"
+
+msgid "Changed"
+msgstr "Дигаргун карда шуд"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Тағйиротҳо ба диск нигоҳ дошта мешаванд. Фармони нодуруст метавонад оғозёбии Fedora-ро боздорад. Барои баромадан exit-ро ворид кунед."
+
+msgid "Charging"
+msgstr "Пурборкунии батарея"
+
+msgid "Check"
+msgstr "Санҷиш"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Баррасии асбобҳо ва иҷозатномаҳои Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Санҷидани USB, андозаи ZIP ва хотираи озод."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Озмоиши Wi-Fi ва калиди SSH-и шумо."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Тасдиқ кардан Wi-Fi, ин SSH Мақсад, known_hosts ва id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Санҷиш ва ислоҳи ext4"
+
+msgid "Check available memory and session."
+msgstr "Озмоиши хотираи дастрас ва сеанс."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Санҷиши саломатии батарея, пур кардан (на камтар аз 40%), Fedora фосила (8 GiB) ва маҳдудиятҳои бойгонӣ. Хомӯш кардан 2 GiB озод дар ҷои таъиншуда."
+
+msgid "Check battery, packages and storage."
+msgstr "Озмоиши батарея, бастаҳо ва захиракунӣ."
+
+msgid "Check charge and free space."
+msgstr "Озмоиши заряд ва фазои озод."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Санҷиш қатъ карда шуд. GPT тағйир наёфтааст."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Санҷиш қатъ карда шуд. Баландии овоз ва батареяро тафтиш кунед."
+
+msgid "Check kernel"
+msgstr "Санҷиши ядро"
+
+msgid "Check password length"
+msgstr "Санҷидани дарозии гузарвожа"
+
+msgid "Check space and battery."
+msgstr "Озмоиши фазо ва батарея."
+
+msgid "Check system"
+msgstr "Санҷиши система"
+
+msgid "Check system health"
+msgstr "Санҷиши саломатии система"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Занҷири USB, гузарвожа, фосила ва номи ҳадафро санҷед. Файлҳои мавҷудбуда ҳеҷ гоҳ рӯиҳам навишта намешаванд."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Кабели додаҳо ва порти USB- ро дар компютер санҷед. Аз нав пайвастшавиро кӯшиш кунед."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Санҷидани ext4 USB гардонанда ва гузарвожа. Танҳо дастгирӣ карда мешавад, қисмбандӣҳои хомӯш метавонанд хонда шаванд. Файлҳои мавҷудбуда нигоҳ дошта мешаванд."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Санҷиши нусхаи эҳтиётии пурра ва ҳамаи пайвандҳо дар як ҷои таъиншуда. Агар лозим бошад, нусхаҳои эҳтиёти пурраи нав оғоз кунед."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Санҷиши базаи маълумотҳои бастаҳо, навсозии Fedora ё аз нав насб кардани бастаҳои асосӣ. Барои дидани журнали охирини DNF навсозӣ кунед."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Тафтиши пешинаи журнали пурборкуниро барои вақти тамомшуда санҷед. Дастгоҳҳои USB- ро ҷудо кунед ва аз нав кӯшиш кунед."
+
+msgid "Check your input."
+msgstr "Санҷиши воридот."
+
+msgid "Check, upgrade or repair"
+msgstr "Санҷиш, навсозӣ ё ислоҳ"
+
+msgid "Checking SSH…"
+msgstr "Озмоиши SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Санҷиши маҷмӯи ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Озмоиши имзо ва мундариҷа…"
+
+msgid "Checking system…"
+msgstr "Санҷиши система…"
+
+msgid "Choose a home file to restore"
+msgstr "Интихоби файли хона барои барқароркунӣ"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Номи нав барои папкаи мавҷудбуда интихоб кунед."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Интихоби қисмбандӣ   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Насбкунии тоза ҳамаи маълумотҳои корбарро нест мекунад. Навиштанҳо super, userdata ва фаъол dtbo ва пурборкунӣ. Санҷидани нусхаи эҳтиётии шумо ва роҳчаи барқароркунии берунӣ."
+
+msgid "Clean packages"
+msgstr "Поккунии бастаҳо"
+
+msgid "Cleanup"
+msgstr "Тозакунӣ"
+
+msgid "Cleanup plan"
+msgstr "Барномаи тозакунӣ"
+
+msgid "Clear"
+msgstr "Тоза кардан"
+
+msgid "Clear history"
+msgstr "Поккунии таърих"
+
+msgid "Clear package cache"
+msgstr "Тоза кардани кеши бастаҳо"
+
+msgid "Clear sideload files"
+msgstr "Тоза кардани файлҳои боркунии тараф"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Соат дастрас нест. Вақтро дар Fedora синхронизатсия кунед."
+
 msgid "Close"
 msgstr "Пӯшидан"
+
+msgid "Close connections first"
+msgstr "Пӯшидани пайвастшавӣ"
+
+msgid "Close terminal"
+msgstr "Пӯшидани терминал"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Пӯшидани интиқолҳо ва истифода бурдани сеанси идоракунии маҳаллӣ."
+
+msgid "Close transfers first."
+msgstr "Гузаронидани иттилоот"
+
+msgid "Cold"
+msgstr "хунук"
 
 msgid "Columns"
 msgstr "Сутунҳо"
 
 msgid "Compare"
 msgstr "Муқоиса"
+
+msgid "Compare home files in two archives"
+msgstr "Муқоиса кардани файлҳои хонагии ду бойгонӣ"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Муқоисаи калиди ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Муқоисаи дастнависҳои компютер"
+
+msgid "Completed"
+msgstr "Иҷро шуд"
+
+msgid "Confirm"
+msgstr "Тасдиқот"
+
+msgid "Confirm action"
+msgstr "Тасдиқи амал"
+
+msgid "Confirm on device"
+msgstr "Тасдиқот дар дастгоҳ"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Тасдиқот дар экрани дастӣ."
+
+msgid "Confirm operation"
+msgstr "Тасдиқи амалиёт"
+
+msgid "Confirmation mismatch"
+msgstr "Несоответствие подтверждения"
+
+msgid "Confirmed"
+msgstr "Тасдиқ карда шуд"
+
+msgid "Connect"
+msgstr "Пайвастшавӣ"
+
+msgid "Connect a USB data cable"
+msgstr "Пайвастшавии кабели иттилооти USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Кабели иттилооти USB- ро барои MTP пайваст кунед."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Кабели иттилооти USB- ро ба компютер пайваст кунед."
+
+msgid "Connect from PC"
+msgstr "Пайвастшавӣ аз компютер"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Як диски USB-и ext4-ро бо фазои озод пайваст кунед. Ин танҳо ҷадвали тақсимотро тағйир медиҳад. Файлҳо гузаронида намешаванд ва ягон системаи оператсионӣ насб нашудааст."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Ба Wi-Fi пайваст шавед."
+
+msgid "Connect with password"
+msgstr "Пайвастшавӣ бо гузарвожа"
 
 msgid "Connected"
 msgstr "Пайваст шуд"
@@ -71,32 +734,185 @@ msgstr "Пайвастшавӣ"
 msgid "Connecting…"
 msgstr "Пайвастшавӣ…"
 
+msgid "Connection details"
+msgstr "Тафсилоти пайвастшавӣ"
+
+msgid "Connection failed"
+msgstr "Пайвастшавӣ қатъ карда шуд"
+
+msgid "Connection failed. Check the password."
+msgstr "Пайвастшавӣ қатъ карда шуд. Гузарвожаро санҷед."
+
 msgid "Connections"
 msgstr "Пайвастҳо"
 
 msgid "Continue"
 msgstr "Идома"
 
+msgid "Continue to Fedora"
+msgstr "Идома додан ба Fedora"
+
+msgid "Cool"
+msgstr "хунук"
+
+msgid "Copied and verified"
+msgstr "Нусхабардорӣ ва санҷиш"
+
 msgid "Copy"
 msgstr "Нусха бардоштан"
+
+msgid "Copy and verify"
+msgstr "Нусхабардорӣ ва санҷиш"
+
+msgid "Copy files to USB"
+msgstr "Нусха бардоштани файлҳо ба USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Нусха бардоштани аввал ҳангоми ҳаракат дар дискҳо."
 
 msgid "Copy here"
 msgstr "Ба ин ҷо нусха бардоштан"
 
+msgid "Copy queue"
+msgstr "Нусха бардоштани навбат"
+
+msgid "Copy to"
+msgstr "Нусха бардоштан ба"
+
 msgid "Copying"
 msgstr "Дар ҳоли нусхабардорӣ"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Наметавонам ҳолати CPU- ро барои ҳамаи кластерҳо истифода барам."
+
+msgid "Could not save. Remove a key."
+msgstr "Наметавонам файлро захира кунам. Калид нобуд карда шуд."
+
+msgid "Create"
+msgstr "Эҷод кардан"
+
+msgid "Create ZIP"
+msgstr "Эҷод кардани ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Эҷод кардани сурат ё нусхаи сабтшаванда"
+
+msgid "Create folder"
+msgstr "Сохтани феҳрист"
+
+msgid "Create…"
+msgstr "Эҷод кардан…"
+
+msgid "Critical"
+msgstr "Муҳим"
+
+msgid "Current administrator session"
+msgstr "Сессия администратора"
+
+msgid "Current boot"
+msgstr "Пурборкунии ҷорӣ"
+
+msgid "Current layout"
+msgstr "Тарҳбандии ҷорӣ"
+
+msgid "Current layout and new plan"
+msgstr "Тарҳбандии ҷорӣ ва нақшаи нав"
+
+msgid "Custom names and order"
+msgstr "Номи оддӣ ва тартибот"
 
 msgid "Cut"
 msgstr "Буридан"
 
+msgid "DEFLATE init"
+msgstr "Наметавонам DEFLATE- ро оғоз кунам"
+
+msgid "DNF cache"
+msgstr "Кэши DNF"
+
+msgid "DNF check"
+msgstr "Санҷиши DNF"
+
+msgid "DNF completed."
+msgstr "DNF ба итмом расид."
+
+msgid "DNF job running…"
+msgstr "Иҷрои вазифаи DNF…"
+
+msgid "DNF packages"
+msgstr "Бастаҳои DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF bash, coreutils, RPM ва dnf5- ро аз нав насб мекунад. То анҷоми кор барқро пайваст кунед."
+
+msgid "DNF reported an error."
+msgstr "DNF хатогиро хабар дод."
+
+msgid "DNF update"
+msgstr "Навсозии DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF фазои корбарии Fedora-ро навсозӣ мекунад. Ядро, барқароркунӣ ва бастаҳои боркунӣ хориҷ карда мешаванд. То ба итмом расидани кор барқро пайваст кунед."
+
+msgid "Dark"
+msgstr "Торик"
+
+msgid "Data allocation"
+msgstr "Тақсимкунии маълумот"
+
+msgid "Data loss consent"
+msgstr "Иҷозат барои гум шудани маълумот"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Мумкин аст, ки маълумот гум шавад. Барои тасдиқкунӣ ба таври дақиқ ворид кунед."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Маълумот дар қисмбандии интихобшуда метавонад гум шавад. Нусхаи эҳтиётӣ ва рақами қисмбандиро тафтиш кунед. Сабткунӣ бекор карда намешавад."
+
+msgid "Data partitions"
+msgstr "Тақсимкуниҳои маълумот"
+
+msgid "Data · "
+msgstr "& Таърих · "
+
+msgid "Date ↓"
+msgstr "& Таърих ↓"
+
+msgid "Dead"
+msgstr "Гузарондан"
+
+msgid "December"
+msgstr "Декабря"
+
+msgid "Decrypt"
+msgstr "Рамзкушоӣ"
+
+msgid "Decrypt file"
+msgstr "Рамзкушоии файл"
+
 msgid "Delete"
 msgstr "Нест кардан"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Ҳузфи ҳисобҳо, маълумоти шахсӣ ва замимаҳои иловашуда?"
 
 msgid "Delete files"
 msgstr "Файлҳо нест карда шаванд"
 
+msgid "Delete staged files?"
+msgstr "Нобуд кардани файлҳои гузаронидашуда?"
+
+msgid "Delete…"
+msgstr "& Ҳузф кардан…"
+
 msgid "Deny"
 msgstr "Рад кардан"
+
+msgid "Dependencies"
+msgstr "Вобастагиҳо"
+
+msgid "Dependencies and core files"
+msgstr "Вобастагиҳо ва файлҳои асосӣ"
 
 msgid "Desktop"
 msgstr "Мизи корӣ"
@@ -104,20 +920,80 @@ msgstr "Мизи корӣ"
 msgid "Details"
 msgstr "Тафсилот"
 
+msgid "Detected"
+msgstr "Муайян карда шуд"
+
 msgid "Device"
 msgstr "Дастгоҳ"
+
+msgid "Device mode"
+msgstr "Ҳолати дастгоҳ"
+
+msgid "Device status"
+msgstr "Ҳолати дастгоҳ"
+
+msgid "Device, versions and installation"
+msgstr "Дастгоҳ, версияҳо ва насбкунӣ"
 
 msgid "Devices"
 msgstr "Дастгоҳҳо"
 
+msgid "Diagnose"
+msgstr "Диагностика"
+
 msgid "Diagnostics"
 msgstr "Ташхис"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Диагностика ва яклухтии RPM"
 
 msgid "Disabled"
 msgstr "Ғайрифаъол"
 
+msgid "Discard RAM copy"
+msgstr "Нусхаи RAM- ро рад кунед"
+
+msgid "Discharging"
+msgstr "Пурборкунӣ"
+
+msgid "Disconnect"
+msgstr "& Ҷудо кардан"
+
 msgid "Disconnected"
 msgstr "Пайваст ҷудо шуд"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Disk & network"
+msgstr "Диски & шабақа"
+
+msgid "Disk check"
+msgstr "Санҷиши диск"
+
+msgid "Disk passphrase"
+msgstr "Гузарвожаи диск"
+
+msgid "Disk report"
+msgstr "Гузориши диск"
+
+msgid "Disk response unavailable"
+msgstr "Ҷавоби диск дастрас нест"
+
+msgid "Disk usage"
+msgstr "Истифодабарии диск"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Диск · UFS + USB  /  Шабака · Хомӯш кардани loopback"
+
+msgid "Display"
+msgstr "Намоиш"
+
+msgid "Display and CPU"
+msgstr "Намоиш ва CPU"
+
+msgid "Display and appearance"
+msgstr "Намоиш ва намуд"
 
 msgid "Display, security and input"
 msgstr "Экран, амният ва вуруд"
@@ -125,20 +1001,311 @@ msgstr "Экран, амният ва вуруд"
 msgid "Done"
 msgstr "Тайёр"
 
+msgid "Download"
+msgstr "Боркунӣ"
+
+msgid "Download system archive"
+msgstr "Боргирии бойгонии система"
+
+msgid "Downloading"
+msgstr "Боргирӣ шуда истодааст"
+
+msgid "Downloading system…"
+msgstr "Системаи боркунӣ…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Боркунӣ ва боркунии ADB"
+
+msgid "Dual"
+msgstr "Ду система"
+
+msgid "Duplicate files"
+msgstr "Файлҳои дубора"
+
+msgid "Each account has its own trusted computers."
+msgstr "Ҳар як ҳисоб компютерҳои боваринок дорад."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Ҳар як нусхаи система ба ҷойгоҳи пурборкунии худ мувофиқат мекунад."
+
 msgid "Edit"
 msgstr "Таҳрир кардан"
+
+msgid "Empty folder"
+msgstr "Папкаи холӣ"
+
+msgid "Enable 5 min"
+msgstr "& Фаъол кардан 5 min"
 
 msgid "Enabled"
 msgstr "Фаъол"
 
+msgid "Encrypt"
+msgstr "Рамзгузорӣ"
+
+msgid "Encrypt and back up"
+msgstr "Рамзгузорӣ ва нусхаи эҳтиётӣ"
+
+msgid "Encrypt file"
+msgstr "Рамзгузории файл"
+
+msgid "Encrypted USB backup"
+msgstr "Захираи нусхаи эҳтиётии рамзгузошташудаи USB"
+
+msgid "Encrypted partition backups"
+msgstr "Нусхаи эҳтиётии қисмбандии рамзгузошташуда"
+
+msgid "Encrypted remote backup"
+msgstr "Нусхаи эҳтиётии рамзгузошташудаи дурдаст"
+
 msgid "Encryption"
 msgstr "Рамзгузорӣ"
+
+msgid "Enter"
+msgstr "Ввод"
+
+msgid "Enter the backup passphrase."
+msgstr "Гузарвожаи нусхаи эҳтиётиро ворид кунед."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Барои пешнамоиш, ҳаҷми ибтидоии иттилооти корвандро ворид кунед."
+
+msgid "Erase"
+msgstr "& Нобуд кардан"
+
+msgid "Erase all data and install"
+msgstr "Поккунии ҳамаи маълумотҳо ва насбкунӣ"
+
+msgid "Erase and install"
+msgstr "Поккунӣ ва насбкунӣ"
+
+msgid "Error "
+msgstr "Хатогӣ "
+
+msgid "Error help"
+msgstr "Ёрии хатогӣ"
+
+msgid "Errors"
+msgstr "Хатогиҳо"
+
+msgid "Errors corrected."
+msgstr "Хатогиҳо ислоҳ карда шуданд."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Хатогиҳо ёфт шуданд. Пеш аз кӯшиш кардани ислоҳи худкор нусхаи эҳтиётӣ созед."
+
+msgid "Estimate"
+msgstr "Тахминӣ"
+
+msgid "Estimate includes excluded files."
+msgstr "Ҳисобкунӣ файлҳои хориҷшударо дар бар мегирад."
+
+msgid "Estimate unavailable"
+msgstr "Тақсимот дастрас нест"
+
+msgid "Estimated full in · "
+msgstr "Тақрибан пурра дар · "
+
+msgid "Estimated wear · A"
+msgstr "Истифодаи тахминӣ · А- М"
+
+msgid "Estimated wear · B"
+msgstr "Истифодаи тахминӣ · & Иловаи забон"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Барои пурборкунӣ, firmware, калидҳои шинос ва кешҳо истисно мекунад."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Иловагиҳоро хориҷ мекунад · 0 – 100%"
+
+msgid "Execute"
+msgstr "Иҷро кардан"
+
+msgid "Existing dual boot"
+msgstr "Ду боркунии мавҷудбуда"
+
+msgid "Existing files are preserved."
+msgstr "Файлҳои мавҷудбуда нигоҳ дошта мешаванд."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Қисматҳои мавҷудбуда дубора ҳисоб карда намешаванд."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Интизори Uke Fedora manifest.json, SHA256SUMS, boot.img ва linux.img ё userdata.img."
+
+msgid "Expired"
+msgstr "Мӯҳлати амал гузаштааст"
+
+msgid "Export"
+msgstr "& Содирот"
+
+msgid "Export as a file on USB"
+msgstr "Содирот ҳамчун файл ба USB"
+
+msgid "Export image"
+msgstr "Содироти тасвир"
+
+msgid "Export to USB"
+msgstr "Содирот ба USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Содироти тасвири рамзгузоштанашуда ба USB"
+
+msgid "External volume"
+msgstr "Андозаи садои зоҳирӣ"
+
+msgid "Extract"
+msgstr "Баровардани файл"
+
+msgid "Extract to folder"
+msgstr "Баровардани папка"
+
+msgid "Extraction folder"
+msgstr "Кушодани ҷузвдон"
+
+msgid "Extras"
+msgstr "Иловаҳо"
+
+msgid "Failed service start"
+msgstr "Оғози хизмат қатъ карда шуд"
+
+msgid "Failed services"
+msgstr "Хатогӣ дар хизматҳо"
+
+msgid "Failed. Check your entries."
+msgstr "Хатогӣ. Воридотҳоро тафтиш кунед."
+
+msgid "Fastboot pair prepared"
+msgstr "Ҷуфти Fastboot омода аст"
+
+msgid "February"
+msgstr "Февраля"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Сабтшаванда CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Файлҳои Fedora ва хонаи ин ҳисоби корбар. Аз рӯи пурборкунӣ, firmware, калидҳои шинос ва кешҳо ҷудо карда шудааст. Файлҳо шахсӣ метавонанд дорои маълумоти ҳассос бошанд."
+
+msgid "Fedora in "
+msgstr "Fedora дар "
+
+msgid "Fedora only"
+msgstr "Танҳо Fedora"
+
+msgid "Fedora packages"
+msgstr "Бастаҳои Fedora"
+
+msgid "Fedora repair center"
+msgstr "Маркази таъмири Fedora"
+
+msgid "Fedora root"
+msgstr "Решаи Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root санҷиш"
+
+msgid "Fedora share"
+msgstr "Тақсимкунии Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Мубодилаи Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora ҳамаи фазои боқимонда баъди иловагиро истифода мебарад."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Минимум 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Хондан ва навиштан"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, диск ва терминал"
 
+msgid "Fetching GitHub releases…"
+msgstr "Гирифтани нусхаҳои GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Гирифтани версияҳо…"
+
+msgid "File changed. Select it again."
+msgstr "Файли тағйирёфта. Аз нав интихоб кунед."
+
+msgid "File copy"
+msgstr "Нусхабардории файл"
+
+msgid "File could not be saved"
+msgstr "Файл нигоҳ дошта нашуд"
+
+msgid "File details"
+msgstr "Тафсилоти файл"
+
+msgid "File integrity"
+msgstr "Яклухтии файл"
+
+msgid "File name"
+msgstr "Номи файл"
+
+msgid "File operation in progress."
+msgstr "Амалиёти файл идома дорад."
+
+msgid "File restored"
+msgstr "Файли барқароршуда"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Файли хизматгоҳ боздошта шуд. Шабака ҳанӯз фаъол аст."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Мубодилаи файл ва терминал гузарвожаи администраторро талаб мекунад."
+
+msgid "File system"
+msgstr "Системаи файлҳо"
+
+msgid "File systems"
+msgstr "Системаи файлҳо"
+
+msgid "File transfer · Back to SSH"
+msgstr "Интиқоли файл · Бозгашт ба SSH"
+
 msgid "Files"
 msgstr "Файлҳо"
+
+msgid "Files and shell"
+msgstr "Файлҳо ва муҳаррик"
+
+msgid "Files extracted"
+msgstr "Файлҳо бароварда шуданд"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Файлҳо ба файли нав мегузаранд Uke-… ҷузвдони хонагии шумо. Файлҳои мавҷудбуда нигоҳ дошта мешаванд."
+
+msgid "Filesystem"
+msgstr "Системаи файлҳо"
+
+msgid "Filesystem check"
+msgstr "Санҷиши системаи файлӣ"
+
+msgid "Filesystem clean."
+msgstr "Системаи файлӣ тоза аст."
+
+msgid "Filters"
+msgstr "Филтрҳо"
+
+msgid "First install"
+msgstr "Коргузории якум"
+
+msgid "First only"
+msgstr "Танҳо якум"
+
+msgid "Flashlight"
+msgstr "Лампаи барқӣ"
+
+msgid "Flashlight unavailable."
+msgstr "Фаъолсозии чароғаки барқӣ"
+
+msgid "Flashlight · 60 s"
+msgstr "Лампаи барқӣ · 60 s"
 
 msgid "Folder"
 msgstr "Ҷузвадон"
@@ -146,14 +1313,116 @@ msgstr "Ҷузвадон"
 msgid "Folders and permissions"
 msgstr "Ҷузвдонҳо ва иҷозатҳо"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Барои USB, нусхаи эҳтиётиро аз хона ворид кунед."
+
+msgid "Forget"
+msgstr "& Гузарондан"
+
+msgid "Forget saved network?"
+msgstr "Шабакаи захирашударо фаромӯш кунам?"
+
+msgid "Forget this computer"
+msgstr "Ин компютерро фаромӯш кунед"
+
+msgid "Format status unavailable"
+msgstr "Ҳолати андозагирии дастрас нест"
+
+msgid "Format unverified"
+msgstr "Формати санҷишнашуда"
+
+msgid "Formatting ext4"
+msgstr "Андозагирии ext4"
+
+msgid "Free space and cache"
+msgstr "Фазои озод ва кеш"
+
+msgid "Friday"
+msgstr "Пятница"
+
+msgid "Full"
+msgstr "Пурра барқ гирифтааст"
+
+msgid "Full + reserve"
+msgstr "Пур + захира"
+
+msgid "Full backup"
+msgstr "Нусхаи эҳтиётии пурра"
+
+msgid "Full file backup"
+msgstr "Захиракунии файли пурра"
+
+msgid "Full or incremental"
+msgstr "Пурра ё афзоянда"
+
+msgid "Full stall"
+msgstr "Хотираи пур"
+
+msgid "GPT and rollback"
+msgstr "GPT ва баргардонидан"
+
+msgid "GPT change · Data loss risk"
+msgstr "Тағйироти GPT · Хатари гум шудани маълумот"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Тағйиротҳои GPT метавонанд додаҳоро нест кунанд. Системаҳои файлӣ гузаронида намешаванд."
+
+msgid "GPT digest failed"
+msgstr "Натавонистам GPT-ро эҷод кунам"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT файлҳоро барқарор намекунад. Нусхаи эҳтиётии шахсӣ лозим аст."
+
+msgid "GPT header checksum differs"
+msgstr "Ҷамъи санҷишии сарлавҳаи GPT фарқ мекунад"
+
+msgid "GPT map and USB edits"
+msgstr "Таҳрири харита ва USB-и GPT"
+
+msgid "GPT name"
+msgstr "GPT ном"
+
+msgid "GPT source read was incomplete"
+msgstr "Хондани манбаъи GPT нопурра буд"
+
+msgid "GPT tools"
+msgstr "Абзорҳои GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT санҷида шуд. Тасвирҳои системаро пеш аз пурборкунӣ насб кунед."
+
 msgid "Gateway"
 msgstr "Нишонии шабакаи дарича"
+
+msgid "Generations"
+msgstr "Генератсияҳо"
+
+msgid "GitHub access or verification failed."
+msgstr "Хатогӣ ҳангоми дастрасӣ ба GitHub ё санҷиш."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP ва USB-и маҳаллӣ"
 
 msgid "Go back"
 msgstr "Ба ақиб"
 
+msgid "Go to path · home / usb"
+msgstr "Гузаштан ба роҳча · хона / USB"
+
+msgid "Good"
+msgstr "Хуб"
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "& Шабака"
+
 msgid "Group"
 msgstr "Гурӯҳ"
+
+msgid "Grow…"
+msgstr "Дарозӣ:…"
 
 msgid "Help"
 msgstr "Кумак"
@@ -161,65 +1430,599 @@ msgstr "Кумак"
 msgid "Hidden"
 msgstr "ноаён"
 
+msgid "Hidden SSID"
+msgstr "SSID- и пинҳонӣ"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi-и пинҳонӣ"
+
+msgid "Hide"
+msgstr "& Пинҳон кардан"
+
+msgid "Hide hidden files"
+msgstr "Пинҳон кардани файлҳои пинҳонӣ"
+
+msgid "Hide keyboard"
+msgstr "Пинҳон кардани клавиатура"
+
 msgid "History"
 msgstr "Таърих"
 
 msgid "Home"
 msgstr "Асосӣ"
 
+msgid "Home files"
+msgstr "Файлҳои хона"
+
+msgid "Home files differing between the selected archives"
+msgstr "Файлҳои хонагии байни бойгониҳои интихобшуда фарқ мекунанд"
+
 msgid "Home folder"
 msgstr "Ҷузвадони хонагӣ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Ҷузвадони хонагӣ · Файли ягона · 1 GiB максималӣ"
+
+msgid "Hot"
+msgstr "Ҳарорат"
+
+msgid "I understand. Continue"
+msgstr "Ман инро мефаҳмам."
+
+msgid "I verified my backup and recovery path"
+msgstr "Ман роҳчаи захираи нусхаи эҳтиётӣ ва барқароркуниро санҷидам"
+
+msgid "I/O error"
+msgstr "Хатогии I/O"
+
+msgid "Identifiers hidden."
+msgstr "Идентификаторҳо пинҳон карда шудаанд."
+
+msgid "Idle"
+msgstr "Хомӯш"
+
+msgid "Image"
+msgstr "Тасвири диск"
+
+msgid "Image exported to USB"
+msgstr "Тасвирро ба USB содир кунед"
+
+msgid "Image overflow"
+msgstr "Тасвир аз ғунҷоиш зиёд аст"
+
+msgid "Image verified"
+msgstr "Тасвири тасдиқшуда"
+
+msgid "Image · Read only"
+msgstr "Тасвирот · Танҳо барои хондан"
+
+msgid "Incremental"
+msgstr "Нусхаи эҳтиётии афзоянда"
+
+msgid "Incremental backup"
+msgstr "Нусхаи эҳтиётии афзоянда"
 
 msgid "Information"
 msgstr "Иттилоот"
 
+msgid "Initramfs"
+msgstr "Интихоб"
+
+msgid "Input"
+msgstr "Ввод"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Тафтиш ё ислоҳ дар chroot-и сабтшаванда"
+
+msgid "Install age"
+msgstr "Таърихи насб"
+
+msgid "Install stopped · "
+msgstr "Насбкунӣ қатъ карда шуд · "
+
+msgid "Installation"
+msgstr "Насбкунӣ"
+
 msgid "Installation and partitioning"
 msgstr "Насб ва тақсимоти диск"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Коргузорӣ боздошта шуд. Санҷиши сеанс ва диск."
 
 msgid "Installed"
 msgstr "Насбшуда"
 
+msgid "Installed · Four partitions verified"
+msgstr "Коргузорӣ шудааст · Чор қисмбандии санҷишӣ"
+
+msgid "Insufficient free space."
+msgstr "Фосилаи озод кофӣ нест."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Фазои нокифоя. Санҷиши ҳаҷм ва қисмбандиҳои ихтиёрӣ."
+
+msgid "Interface language"
+msgstr "Забони интерфейс"
+
+msgid "Interface scale"
+msgstr "Масштаби интерфейс"
+
+msgid "Internal layout"
+msgstr "Тарҳбандии дохилӣ"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Боркунӣ идома дода шуд"
+
+msgid "Invalid compressed data"
+msgstr "Маълумоти фишурдашудаи нодуруст"
+
+msgid "Invalid extent"
+msgstr "Диапазони диски нодуруст"
+
+msgid "Invalid name"
+msgstr "Номи нодуруст"
+
+msgid "Invalid optional size."
+msgstr "Андозаи ғайрифаъол нодуруст аст."
+
+msgid "Invalid partition"
+msgstr "Қисмати нодуруст"
+
+msgid "Invalid signature"
+msgstr "Имзои нодуруст"
+
+msgid "Invalid value. Check the size."
+msgstr "Маънои нодуруст. Андозаро тафтиш кунед."
+
+msgid "Irreversible · Active slot"
+msgstr "Бебозгашт · Ҷойгиршавии фаъол"
+
+msgid "January"
+msgstr "Января"
+
+msgid "Join Wi-Fi"
+msgstr "Пайвастшавӣ ба Wi-Fi"
+
+msgid "July"
+msgstr "Июля"
+
+msgid "June"
+msgstr "Июня"
+
+msgid "KDE and GNOME"
+msgstr "KDE ва GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Файлҳоро нигоҳ доред ё аз нав оғоз кунед"
+
+msgid "Keep my personal files"
+msgstr "Файлҳои шахсӣ нигоҳ доред"
+
+msgid "Keep power and USB connected."
+msgstr "Барқи пайвастшуда ва USB- ро нигоҳ доред."
+
+msgid "Keep power and storage connected."
+msgstr "Пайвастшавии барқ ва захиракунӣ нигоҳ доред."
+
+msgid "Keep power on until completion."
+msgstr "То ба итмом расидани кор, барқро пайваст нигоҳ доред."
+
+msgid "Keep power on until the job completes."
+msgstr "То ба итмом расидани кор барқро даргиронед."
+
+msgid "Keep the system"
+msgstr "Системаро нигоҳ доред"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "То ба итмом расидани амалиёт планшетро дар ҳолати фаъол нигоҳ доред."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Гузарвожаи худро нигоҳ доред. Он барқарор карда намешавад."
+
 msgid "Kernel"
 msgstr "Кернел"
+
+msgid "Kernel and channel"
+msgstr "Ядро ва канал"
+
+msgid "Kernel oops"
+msgstr "Ядрои oops"
+
+msgid "Kernel panic"
+msgstr "Хатар дар ядро"
+
+msgid "Kernel recovery"
+msgstr "Барқарорсозии ядро"
+
+msgid "Kernel · "
+msgstr "Ядро · "
+
+msgid "Key exists. Use session only."
+msgstr "Калид мавҷуд аст. Танҳо сеансро истифода баред."
+
+msgid "Key installation failed."
+msgstr "Калид насб карда нашуд."
+
+msgid "Keyboard"
+msgstr "Клавиатура"
+
+msgid "Keyboard layout"
+msgstr "Тарҳбандии клавиатура"
+
+msgid "Keyboard layout and devices"
+msgstr "Тарҳбандии клавиатура ва дастгоҳҳо"
+
+msgid "Keys only"
+msgstr "Танҳо калидҳо"
+
+msgid "Keys only · 15 min"
+msgstr "Танҳо калидҳо · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 ·   Танҳо хондан"
 
 msgid "Language"
 msgstr "Забон"
 
+msgid "Language and input"
+msgstr "Забон ва воридот"
+
 msgid "Language name"
 msgstr "Тоҷикӣ"
+
+msgid "Last byte"
+msgstr "Байти охирин"
+
+msgid "Latest known local package"
+msgstr "Бастаи локалии охирини маълум"
+
+msgid "Layout"
+msgstr "Тарҳбандии қисмбандӣ"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Дигаргуниҳои тарҳбандӣ ба тамоми минтақаи маълумот таъсир мерасонанд."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "На камтар аз 64 GiB барои Android."
+
+msgid "Leaving cancels the download."
+msgstr "Боркунӣ идома дода шуд"
+
+msgid "Light"
+msgstr "Равшанӣ"
+
+msgid "Lines examined · "
+msgstr "Хатҳои санҷидашуда · "
+
+msgid "Linux space"
+msgstr "Фазои Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly ҷамъбаст"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly бе иловагӣ истифодаи захира userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Тасвири & оддӣ"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Интихобкунанда нест"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Қисматҳои иловагӣ"
+
+msgid "List"
+msgstr "& Рӯйхат"
+
+msgid "List truncated"
+msgstr "Рӯйхати кӯтоҳшуда"
+
+msgid "Local "
+msgstr "Маҳаллӣ "
+
+msgid "Local ZIP"
+msgstr "ZIP- и маҳаллӣ"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Шабакаи локалӣName   ·   OpenSSHComment"
 
 msgid "Lock"
 msgstr "Қулф кардани низом"
 
+msgid "Lock and monitor"
+msgstr "Қулф кардан ва назорат кардан"
+
+msgid "Lock and session"
+msgstr "Бастани сеанс"
+
+msgid "Lock private screens"
+msgstr "Қулфи экранҳои хусусӣ"
+
+msgid "Lock rotation"
+msgstr "Боздоштани даврзанӣ"
+
+msgid "Lock when idle at home"
+msgstr "Дар вақти хомӯшӣ дар хона қулф кардан"
+
+msgid "Locking cancels the paused queue."
+msgstr "Бастани навбати таъхиршударо бекор мекунад."
+
+msgid "Locking ends authorization."
+msgstr "Ба итмом расонидани қулфкунӣ."
+
+msgid "Logs"
+msgstr "Номнавис"
+
+msgid "Looking for archives…"
+msgstr "Ҷустуҷӯи бойгонӣ…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Файлҳои шахсӣName"
+
+msgid "MTP + serial shell"
+msgstr "Муқоваи MTP + қаторӣ"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Хондан ва навиштан"
+
+msgid "MTP · Read only"
+msgstr "MTP · Танҳо барои хондан"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Сохтани нусхаи маҳаллӣ root зерҳаҷм дар ҳамон гардонанда. Зерҳаҷмҳои дарунсохт истисно карда шудаанд."
+
+msgid "Manage keys"
+msgstr "Идоракунии калидҳо"
+
+msgid "Manual"
+msgstr "Дастӣ"
+
+msgid "Manual capacity"
+msgstr "Қувваи дастӣ"
+
+msgid "March"
+msgstr "Марта"
+
+msgid "May"
+msgstr "Мая"
+
+msgid "Measured power"
+msgstr "Қувваи ченшуда"
+
 msgid "Memory"
 msgstr "Хотира"
+
+msgid "Memory in use"
+msgstr "Хотираи истифодашуда"
+
+msgid "Memory pressure · 10 s"
+msgstr "Тасвири хотира · 10 s"
+
+msgid "Memory settings"
+msgstr "Танзимоти хотира"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Гузаронидани маълумотҳои рамзгузошташудаи Android санҷида нашудааст."
+
+msgid "Minimums"
+msgstr "Минимумҳо"
+
+msgid "Missing SSH public key."
+msgstr "Калиди SSH- и умумӣ нест."
+
+msgid "Missing UFS partition"
+msgstr "Қисмати UFS-и гумшуда"
+
+msgid "Missing signature"
+msgstr "Имзои гумшуда"
+
+msgid "Mode"
+msgstr "& Ҳолат"
+
+msgid "Monday"
+msgstr "Понедельник"
+
+msgid "More actions  ›"
+msgstr "Амалиётҳо ›"
 
 msgid "Mount"
 msgstr "Васл кардан"
 
+msgid "Mount failure"
+msgstr "Хатои насбкунӣ"
+
+msgid "Mount read-only"
+msgstr "Танҳо барои хондан васл кунед"
+
+msgid "Mouse"
+msgstr "Муш"
+
 msgid "Move"
 msgstr "Таҳвил"
+
+msgid "Move to"
+msgstr "Гузарондан ба"
 
 msgid "Moving"
 msgstr "Дар ҳоли интиқолдиҳӣ"
 
+msgid "My files over USB"
+msgstr "Файлҳои ман дар USB"
+
 msgid "Name"
 msgstr "Ном"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Ин ном аллакай мавҷуд аст. Номи навро интихоб кунед."
+
+msgid "Name ↑"
+msgstr "Ном ↑"
+
+msgid "Name…"
+msgstr "Номи файл…"
 
 msgid "Network"
 msgstr "Шабака"
 
+msgid "Network active"
+msgstr "Шабакаи фаъол"
+
+msgid "Network backup"
+msgstr "Нусхаи эҳтиётии шабака"
+
+msgid "Network operation failed"
+msgstr "Амалиёти шабака қатъ карда шуд"
+
+msgid "Network profiles"
+msgstr "Тахассусҳои шабака"
+
+msgid "Network removed"
+msgstr "Шабака нест карда шуд"
+
+msgid "Network session ended."
+msgstr "Сеанси шабақа ба итмом расид."
+
+msgid "Network task"
+msgstr "Масъалаи шабака"
+
+msgid "Network · RX + TX"
+msgstr "Шабака · RX + TX"
+
 msgid "New"
 msgstr "Нав"
+
+msgid "New file path"
+msgstr "Роҳчаи файли нав"
 
 msgid "New folder"
 msgstr "Феҳристи Нав"
 
+msgid "New unencrypted .img file"
+msgstr "Файли нави рамзгузоштанашудаи .img"
+
 msgid "Next"
 msgstr "Навбатӣ"
 
+msgid "Next RAM terminal"
+msgstr "Терминали навбатии RAM"
+
+msgid "Next boot target"
+msgstr "Мақсади пурборкунии навбатӣ"
+
+msgid "Next boot · "
+msgstr "Пурборкунии навбатӣ · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ягон маълумоти Android ё ҳолати боркунии муштарак нест."
+
+msgid "No IPv4"
+msgstr "IPv4 нест"
+
+msgid "No USB data link"
+msgstr "Пайвастшавии иттилооти USB нест"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Барои ин интихоб таърихи USB ёфт нашуд. Аввал нусхаи эҳтиётии пурра созед."
+
+msgid "No adjacent space"
+msgstr "Фосилаи ҳамсоя нест"
+
+msgid "No battery"
+msgstr "Батарея нест"
+
+msgid "No differences in these home files."
+msgstr "Ягон фарқият дар ин файлҳои хона нест."
+
+msgid "No disks"
+msgstr "Диск нест"
+
+msgid "No eligible Fedora administrator."
+msgstr "Нет администратора Fedora."
+
+msgid "No eligible administrator"
+msgstr "Администратор нест"
+
+msgid "No eligible archives."
+msgstr "Архивҳои мувофиқ нестанд."
+
+msgid "No image"
+msgstr "Тасвир нест"
+
+msgid "No items yet."
+msgstr "Ҳоло ягон элемент нест."
+
+msgid "No matches"
+msgstr "Мувофиқат нест"
+
+msgid "No matching archives."
+msgstr "Ягон бойгонии мувофиқ нест."
+
+msgid "No networks found. Scan again."
+msgstr "Ягон шабака ёфт нашуд. Аз нав ҷустуҷӯ кунед."
+
+msgid "No partitions in this view."
+msgstr "Ягон қисмбандӣ дар ин намоиш нест."
+
+msgid "No password required"
+msgstr "Гузарвожа лозим нест"
+
+msgid "No records"
+msgstr "Ягон сабт нест"
+
+msgid "No records available."
+msgstr "Ягон сабт дастрас нест."
+
+msgid "No records to export."
+msgstr "Ягон сабт барои содирот нест."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Аз компютер ҷавоб наомадааст. Кабели USB- ро санҷед ва боз кӯшиш кунед."
+
+msgid "No saved computers"
+msgstr "Компютерҳои захирашуда нестанд"
+
+msgid "No sideload files."
+msgstr "Файлҳои боркунӣ нест."
+
+msgid "No signature"
+msgstr "Имзо нест"
+
+msgid "No split without extra partitions."
+msgstr "На ҷудокунӣ бе тақсимкуниҳои иловагӣ."
+
+msgid "No trusted keyring"
+msgstr "Доираи калидҳои боваринок нест"
+
+msgid "No verified GPT."
+msgstr "Ягон GPT- и тасдиқшуда нест."
+
+msgid "No verified installation path."
+msgstr "Роҳчаи насбкунӣ тасдиқ нашудааст."
+
+msgid "No verified reset image available."
+msgstr "Тасвири барқароркунии тасдиқшуда дастрас нест."
+
+msgid "No visible error entries"
+msgstr "Ягон хатои дидашаванда нест"
+
 msgid "Normal"
 msgstr "Муқаррар"
+
+msgid "Not charging"
+msgstr "Пурбор намешавад"
+
+msgid "Not mounted"
+msgstr "Монт нашудааст"
+
+msgid "November"
+msgstr "Ноября"
+
+msgid "OK"
+msgstr "& Барқарор кардан"
+
+msgid "October"
+msgstr "Октября"
 
 msgid "Off"
 msgstr "Ғайри фаъол"
@@ -227,20 +2030,155 @@ msgstr "Ғайри фаъол"
 msgid "Offline"
 msgstr "Дар алоқа нест"
 
+msgid "Offline check"
+msgstr "Санҷиши худмухтор"
+
+msgid "On"
+msgstr "Фаъол"
+
+msgid "On-screen keyboard"
+msgstr "Клавиатураи экран"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Танҳо ҷамъбасти номаълум ба USB навишта мешавад."
+
+msgid "Only empty folders can be deleted."
+msgstr "Танҳо папкаҳои холӣ нест карда мешаванд."
+
+msgid "Only local package information is shown."
+msgstr "Танҳо иттилооти бастаи маҳаллӣ нишон дода мешавад."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Танҳо рамз ва шарҳи кӯтоҳ дар бар гирифта шудаанд."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Танҳо ба компютери худ боварӣ кунед. Ин сеанс метавонад Wi-Fi, SSH, файлҳо, нусхаҳои эҳтиётӣ ва навсозиҳоро тавассути ukerec идора кунад. Муваққатан фазои кории Shell аст."
+
 msgid "Open"
 msgstr "Кушодан"
+
+msgid "Open MTP read-only"
+msgstr "Кушодани MTP танҳо барои хондан"
+
+msgid "Open USB from Home first."
+msgstr "Аввал USB- ро аз хона кушоед."
+
+msgid "Open folder"
+msgstr "Кушодани ҷузвдон"
+
+msgid "OpenPGP signature verified"
+msgstr "Имзои OpenPGP санҷида шуд"
+
+msgid "Operation failed"
+msgstr "Хатогӣ дар амалиёт"
+
+msgid "Operation failed."
+msgstr "Амалиёт қатъ карда шуд."
+
+msgid "Operation failed. Try again."
+msgstr "Амалиёт қатъ карда шуд. Аз нав кӯшиш кунед."
+
+msgid "Operation stopped. "
+msgstr "Амалиёт қатъ карда шуд. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Амалиёт дастрас нест. Талаботҳои пурборкуниро тафтиш кунед."
+
+msgid "Optional partitions"
+msgstr "Қисматҳои ихтиёрӣ"
+
+msgid "Original extent"
+msgstr "Масоҳати аслӣ"
+
+msgid "Original partition table."
+msgstr "Ҷадвали тақсимкунии аслӣ"
+
+msgid "Original userdata capacity"
+msgstr "Иҷозатномаи аслӣ"
 
 msgid "Other"
 msgstr "Дигар"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Дигар ҷои мубодила ё ядрои пуштибонӣ нашуда"
+
+msgid "Out of memory"
+msgstr "Аз хотира баромадан"
+
+msgid "Over voltage"
+msgstr "Аз ҳад зиёд шиддат"
+
+msgid "Overheat"
+msgstr "Аз ҳад гарм шудан"
+
+msgid "Overview"
+msgstr "Намоиши умумӣ"
+
+msgid "Overwrite data"
+msgstr "Таърихи рӯиҳамнависӣ"
+
 msgid "Owner"
 msgstr "Соҳиб"
+
+msgid "Owner ID is preserved."
+msgstr "Идентификатори соҳиб нигоҳ дошта мешавад."
 
 msgid "Ownership"
 msgstr "Соҳиб ва гурӯҳ"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG дар феҳристи хонагии шумо захира шудааст."
+
+msgid "Package history"
+msgstr "Таърихи бастаҳо"
+
+msgid "Package installation"
+msgstr "Насбкунии баста"
+
+msgid "Partition backup verified"
+msgstr "Нусхаи эҳтиётии қисмбандӣ санҷида шуд"
+
+msgid "Partition details"
+msgstr "Тафсилоти қисмбандӣ"
+
+msgid "Partition disk"
+msgstr "Диски қисмбандӣ"
+
+msgid "Partition manager"
+msgstr "Мудири қисмбандӣComment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Нақшаи қисмбандӣ · 1 MiB росткунҷа"
+
+msgid "Partition sizes"
+msgstr "Андозаи қисмбандӣ"
+
+msgid "Partitioning"
+msgstr "Тақсимкунӣ"
+
+msgid "Partitions"
+msgstr "Қисматҳо"
+
+msgid "Passed"
+msgstr "Гузаштан"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Ибораи махфӣ · 8–128 байт"
+
 msgid "Password"
 msgstr "Ниҳонвожа"
+
+msgid "Password and key · 5 min"
+msgstr "Гузарвожа ва калид · 5 min"
+
+msgid "Password required"
+msgstr "Гузарвожа лозим аст"
+
+msgid "Password · 5 min"
+msgstr "Ниҳонвожа · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Гузарвожа, қулфи беамалӣ ва тақсимкунӣ"
 
 msgid "Paste"
 msgstr "Гузоштан"
@@ -248,23 +2186,239 @@ msgstr "Гузоштан"
 msgid "Pause"
 msgstr "Таваққуф кардан"
 
+msgid "Paused"
+msgstr "Таваққуф"
+
+msgid "Pending"
+msgstr "Дар ҳоли иҷро"
+
+msgid "Per action"
+msgstr "Ба ҳар як амал"
+
+msgid "Performance"
+msgstr "Амалкарди системаComment"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Оё мехоҳед, ки ин элементро ба таври доимӣ ҳузф кунед? Ин амал барҳам дода намешавад."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Ҳуқуқи дастрасӣ баъди 20 сония бе пайвастшавӣ ба итмом мерасад. Шумо метавонед аз нав кӯшиш кунед."
+
 msgid "Permissions"
 msgstr "Дастрасӣ"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Маълумоти шахсӣ ва барномаҳои иловагӣ ба ҳамдигар тақсим карда мешаванд."
+
+msgid "Physical keyboard"
+msgstr "Клавиатураи физикӣ"
+
+msgid "Physical partitions"
+msgstr "Қисматҳои физикӣComment"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Ҷойгиркунӣ 24 Dec Стабильный или поддерживаемый Xiaomi нармафзор ZIP дар USB Драйв root ё иҷро кунед adb sideload file.zip дар компютер. Ин қадам танҳо файлро ба RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Ҷойгиркунии мутобиқсозии нашркунанда .zip.asc имзо ZIP."
+
+msgid "Plan new layout"
+msgstr "Нақшаи нави тарҳ"
+
+msgid "Planned · information only"
+msgstr "Барнома · Танҳо иттилоот"
+
+msgid "Please wait…"
+msgstr "Лутфан интизор шавед…"
+
+msgid "Poor"
+msgstr "Беҳбудӣ"
+
+msgid "Power button · Turn off display"
+msgstr "Кнопкаи барқ · хомӯш кардани экран"
+
+msgid "Power or layout changed"
+msgstr "Барқи ё тарҳбандии тағйирёфта"
+
+msgid "Power source"
+msgstr "Манбаъи барқ"
+
+msgid "Powered"
+msgstr "Барқи барқӣ"
+
+msgid "Preflight changed"
+msgstr "Санҷишҳои пешакӣ тағйир ёфтанд"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Танҳо файлҳоро омода мекунад. Ягон қисмбандӣ навишта намешавад."
+
+msgid "Preparing encrypted backup"
+msgstr "Омодасозии нусхаи захиравии рамзгузошташуда"
+
+msgid "Preparing installation"
+msgstr "Омодасозии насбкунӣ"
+
+msgid "Preparing system files…"
+msgstr "Омодасозии файлҳои система…"
 
 msgid "Preview"
 msgstr "Пешнамоиш"
 
+msgid "Preview unavailable."
+msgstr "Пешнамоиш дастрас нест."
+
+msgid "Previous"
+msgstr "& Пешина"
+
+msgid "Previous boot"
+msgstr "Пурборкунии қаблӣ"
+
+msgid "Privacy"
+msgstr "Махфият"
+
+msgid "Processes"
+msgstr "Ҷараёнҳо"
+
+msgid "Processing"
+msgstr "Иҷро кардан"
+
+msgid "Processor"
+msgstr "Процессор"
+
+msgid "Profile permissions"
+msgstr "Иҷозатҳои профил"
+
 msgid "Properties"
 msgstr "Хусусиятҳо"
+
+msgid "Proposed layout"
+msgstr "Тарҳбандии пешниҳодшуда"
+
+msgid "Protected"
+msgstr "Муҳофизатшуда"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Қисмати муҳофизатшуда · Таҳрир карда намешавад"
+
+msgid "Protective MBR signature differs"
+msgstr "Имзои муҳофизатии MBR фарқ мекунад"
+
+msgid "Queue"
+msgstr "Навбат"
+
+msgid "RAM copy required"
+msgstr "Нусха дар хотира лозим аст"
+
+msgid "RAM only"
+msgstr "Танҳо RAM"
+
+msgid "RPM database"
+msgstr "Асоси маълумотҳои RPM"
+
+msgid "RPM integrity"
+msgstr "Яклухтии RPM"
+
+msgid "Raw disk access"
+msgstr "Дастрасии диски хом"
+
+msgid "Raw partition"
+msgstr "Қисмбандии Raw"
+
+msgid "Read"
+msgstr "Сурхcolor"
+
+msgid "Read USB drive"
+msgstr "Хондани диски USB"
+
+msgid "Read only"
+msgstr "Танҳо барои хондан"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Танҳо барои хондан · Файлҳои мавҷудбуда тағйир намеёбанд."
+
+msgid "Read only · GPT"
+msgstr "Танҳо барои хондан · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Хондани қисмбандии пурра ва нигоҳ доштани тасвири рамзгузошташуда дар USB. Ҳарду ҷойгоҳи пурборкунӣ тағйир наёфта мемонанд."
+
+msgid "Read-only MTP"
+msgstr "Танҳо хондани MTP"
+
+msgid "Read-only inspection"
+msgstr "Тафтиши танҳо- хондан"
+
+msgid "Read-only location or access denied."
+msgstr "Ҷойгиршавии танҳо барои хондан ё дастрасӣ манъ аст."
+
+msgid "Read-only snapshot"
+msgstr "Танҳо барои хондан"
+
+msgid "Read-only snapshot created"
+msgstr "Тасвири танҳо барои хондан сохта шудааст"
+
+msgid "Readback mismatch"
+msgstr "Тафтиши баъди сабт ноком шуд"
+
+msgid "Reading USB…"
+msgstr "Хондани USB…"
+
+msgid "Reboot system"
+msgstr "Системаро аз нав оғоз кунед"
+
+msgid "Receive ZIP"
+msgstr "Гирифтани ZIP"
+
+msgid "Reclaimable"
+msgstr "Хотираи барқароршаванда"
+
+msgid "Recovery"
+msgstr "Барқарор кардан"
+
+msgid "Recovery key saved."
+msgstr "Калиди барқароркунӣ нигоҳ дошта шуд."
+
+msgid "Recovery login only"
+msgstr "Танҳо воридшавии барқароркунӣ"
+
+msgid "Recovery slots"
+msgstr "Ҷойҳои барқарорсозӣ"
+
+msgid "Recovery wizard"
+msgstr "Устоди барқарорсозӣ"
+
+msgid "Redact logs"
+msgstr "Муҳаррири журнал"
 
 msgid "Refresh"
 msgstr "Нав кардан"
 
+msgid "Refresh current sizes."
+msgstr "Бозсозии андозаҳои ҷорӣ."
+
+msgid "Regular archive required"
+msgstr "Бойгонии муқаррарӣ лозим аст"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Аз нав насб кардани Fedora ва нигоҳ доштани ҳисобҳо ва /home?"
+
 msgid "Reject"
 msgstr "Рад кардан"
 
+msgid "Rejected · "
+msgstr "Рад карда шуд · "
+
+msgid "Release"
+msgstr "Версия"
+
+msgid "Release to unlock"
+msgstr "Барои кушодани қулф озод кунед"
+
 msgid "Remove"
 msgstr "Тоза кардан"
+
+msgid "Removes extra Linux partitions."
+msgstr "Нест кардани қисмбандиҳои иловагии Linux."
 
 msgid "Rename"
 msgstr "Номро иваз кардан"
@@ -272,35 +2426,437 @@ msgstr "Номро иваз кардан"
 msgid "Repair"
 msgstr "Таъмир"
 
+msgid "Repair core packages"
+msgstr "Таъмир кардани бастаҳои асосӣ"
+
+msgid "Repair system"
+msgstr "Системаи таъмир"
+
+msgid "Repair with DNF"
+msgstr "Таъмир кардан бо DNF"
+
+msgid "Repair…"
+msgstr "Таъмир кардан…"
+
+msgid "Report"
+msgstr "АхборотComment"
+
+msgid "Requires a known host and key."
+msgstr "Хомӯш ва калиди маълумро талаб мекунад."
+
+msgid "Requires signed installation media."
+msgstr "Медиаи насбкунии имзошуда лозим аст."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Нусхаи эҳтиётии аслӣ GPT аз ин дастгоҳ лозим аст."
+
+msgid "Rescue image size"
+msgstr "Андозаи тасвир"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "На камтар аз 40 GiB барои Fedora."
+
 msgid "Reset"
 msgstr "Бозсозӣ кардан"
+
+msgid "Reset Fedora"
+msgstr "Бозсозии Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Бозсозии IP ва DNS ба таври худкор?"
+
+msgid "Reset Linux"
+msgstr "Бозсозии Linux"
+
+msgid "Reset complete"
+msgstr "Бозсозии пурра"
 
 msgid "Restart"
 msgstr "Аз нав оғоз кардан"
 
+msgid "Restart confirmation"
+msgstr "Тасдиқи аз нав оғозёбӣ"
+
+msgid "Restart now?"
+msgstr "Ҳоло аз нав оғоз кардан?"
+
 msgid "Restore"
 msgstr "Барқарор кардан"
+
+msgid "Restore a file from this archive"
+msgstr "Барқарор кардани файл аз ин бойгонӣ"
+
+msgid "Restore local kernel"
+msgstr "Барқарорсозии ядрои маҳаллӣ"
+
+msgid "Restore one file"
+msgstr "Барқарор кардани як файл"
+
+msgid "Restore stock"
+msgstr "Барқарор кардани захира"
+
+msgid "Restore stock layout"
+msgstr "Барқарор кардани тарҳбандии асосӣ"
+
+msgid "Restore the original swappiness."
+msgstr "Барқарор кардани swappiness аслӣ."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Барқароркунии vmlinuz аз linux.img-и мувофиқи RPM-и санҷидашуда. Аввалинро нигоҳ доред. Ҷойҳои пурборкунӣ тағйир намеёбанд."
+
+msgid "Restore your primary group"
+msgstr "Бозсозии гурӯҳи асосӣ"
+
+msgid "Restores the Android data partition."
+msgstr "Барқарор кардани тақсимкунии маълумотҳои Android"
 
 msgid "Resume"
 msgstr "Идома додан"
 
+msgid "Resume chain"
+msgstr "Идомаи раванд"
+
+msgid "Retry"
+msgstr "Аз нав кӯшиш кунед"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Ба хона баргардед, диски ext4 ё exFAT-ро пайваст кунед ва аз нусхаи эҳтиётӣ кушоед."
+
+msgid "Review"
+msgstr "Таҳқиқот"
+
+msgid "Review and extract to a folder"
+msgstr "Баррасӣ ва баровардани файл ба ҷузвдон"
+
+msgid "Review errors and export a report"
+msgstr "Баррасии хатогиҳо ва содироти гузориш"
+
+msgid "Review required"
+msgstr "Тафтишот лозим аст"
+
+msgid "Review…"
+msgstr "Таҳқиқот…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Риски гум шудани маълумот. Мақсадро санҷед."
+
+msgid "Role and state"
+msgstr "Рол ва вазъият"
+
+msgid "Role, speed and power"
+msgstr "Рол, суръат ва қудрат"
+
+msgid "Root digest mismatch"
+msgstr "Несоответствие сумм проверки файловой системы корня"
+
+msgid "Root only"
+msgstr "Танҳо реша"
+
+msgid "Root unverified"
+msgstr "Реша тафтиш нашудааст"
+
+msgid "Rotation"
+msgstr "Тобхурӣ"
+
+msgid "Running kernel"
+msgstr "Ядрои иҷрошаванда"
+
+msgid "Rust shell"
+msgstr "Муқоваи Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Муқоваи Rust ё chroot-и Fedora"
+
+msgid "SELinux labels"
+msgstr "SELinux нишонаҳо"
+
+msgid "SHA finish"
+msgstr "Натавонистам SHA- ро ба итмом расонам"
+
+msgid "SHA init"
+msgstr "Натавонистам SHA- ро оғоз кунам"
+
+msgid "SHA update"
+msgstr "Натавонистам SHA- ро нав кунам"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 санҷида шудааст. Коргузорӣ нашудааст."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Мувофиқати SHA-256 · Имзо нашуда"
+
+msgid "SHA-256 mismatch"
+msgstr "Намунаи SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 санҷида шуд"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 санҷида шуд · Санҷидани имзо"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 санҷида шуд. Ягон тақсимот навишта намешавад."
+
+msgid "SSH destination"
+msgstr "Мақсади SSH"
+
+msgid "SSH key only"
+msgstr "Танҳо калиди SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH тавассути Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH бо гузарвожа"
+
+msgid "Safety checks"
+msgstr "Санҷиши бехатарӣ"
+
+msgid "Safety timer expire"
+msgstr "Вақти бехатарӣ ба итмом расид"
+
+msgid "Sample text"
+msgstr "Матни мисол"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Танҳо намунаи матн. Гузарвожаро ворид накунед."
+
+msgid "Saturday"
+msgstr "Суббота"
+
 msgid "Save"
 msgstr "Нигоҳ доштан"
+
+msgid "Save GPT"
+msgstr "Нигоҳ доштани GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Нигоҳ доштани GPT дар RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Нигоҳ доштани GPT ба USB ва санҷиш"
+
+msgid "Save network   ·   Off"
+msgstr "Нигоҳ доштани шабака ·   Хомӯш"
+
+msgid "Save network   ·   On"
+msgstr "Нигоҳ доштани шабака ·   Дар"
+
+msgid "Save permissions"
+msgstr "Нигоҳ доштани иҷозатҳо"
+
+msgid "Save · Off"
+msgstr "Захира кардан · Хомӯш кардан"
+
+msgid "Save · On"
+msgstr "& Нигоҳ доштан · Фаъол"
+
+msgid "Saved networks"
+msgstr "Шабакаҳои захирашуда"
+
+msgid "Saved password"
+msgstr "Гузарвожа нигоҳ дошта шуд"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Нигоҳ доштан · Пайвастшавӣ барои истифодабарӣ"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Захиракунии нусхаи эҳтиётии GPT дар USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Масштаб, равшанӣ, мавзӯъ ва даврзанӣ"
+
+msgid "Scan"
+msgstr "Скан кардан"
+
+msgid "Scanning"
+msgstr "Сканкунӣ"
+
+msgid "Scanning…"
+msgstr "Сканкунӣ…"
+
+msgid "Screen off"
+msgstr "Экран хомӯш аст"
+
+msgid "Screenshot"
+msgstr "Сурати экран"
 
 msgid "Search"
 msgstr "Ҷустуҷӯ"
 
+msgid "Search folder"
+msgstr "Ҷустуҷӯи ҷузвдон"
+
+msgid "Second only"
+msgstr "Танҳо дуюм"
+
+msgid "Security and privacy"
+msgstr "Амният ва махфият"
+
+msgid "Select"
+msgstr "Интихоб кардан"
+
+msgid "Select USB data partition"
+msgstr "Интихоби қисмбандии иттилооти USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Интихоби тарҳ ё барқароркунии захираи аввал."
+
 msgid "Select all"
 msgstr "Ҳамаро интихоб кардан"
+
+msgid "Select files"
+msgstr "Интихоби файлҳо"
+
+msgid "Select files and verify the copy"
+msgstr "Интихоби файлҳо ва санҷиши нусха"
+
+msgid "Select second archive"
+msgstr "Интихоби бойгонии дуюм"
+
+msgid "Select the other slot to verify it."
+msgstr "Барои санҷиши он дигар ҷойро интихоб кунед."
+
+msgid "Select to preview"
+msgstr "Интихоб барои пешнамоиш"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Файлҳои интихобшуда ба USB нусхабардорӣ карда мешаванд ва санҷида мешаванд."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Фиристодани тасвири имзошуда ё ворид кардани диски USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Фиристодани имзо дар ҳолати ADB."
+
+msgid "September"
+msgstr "Сентября"
+
+msgid "Serial shell"
+msgstr "Муқоваи қаторӣ"
+
+msgid "Serial shell active"
+msgstr "Муқоваи қатори фаъол"
+
+msgid "Server active"
+msgstr "Сервери фаъол"
+
+msgid "Services"
+msgstr "Хизматҳо"
+
+msgid "Session"
+msgstr "Сессия"
+
+msgid "Session closed. Sign in again."
+msgstr "Сеанс пӯшида шуд. Аз нав ворид шавед."
+
+msgid "Session key installed."
+msgstr "Калиди сеанс насб карда шуд."
+
+msgid "Session only"
+msgstr "Танҳо сеанс"
+
+msgid "Set SSH password"
+msgstr "Гузарвожаи SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Гузарвожаро барои барқароркунӣ таъин кунед. Файлҳо ва калидҳо ҳангоми қатъи шабака нест мешаванд."
+
+msgid "Set an SSH password"
+msgstr "Танзими гузарвожаи SSH"
+
+msgid "Set password and start SSH"
+msgstr "Гузарвожаро насб кунед ва SSH- ро оғоз кунед"
+
+msgid "Set size"
+msgstr "Танзими андоза"
+
+msgid "Set start"
+msgstr "Танзими оғоз"
 
 msgid "Settings"
 msgstr "Танзимот"
 
+msgid "Settings · Could not save"
+msgstr "Танзимотҳо · Захира карда нашуд"
+
+msgid "Setup"
+msgstr "Танзимот"
+
+msgid "Setup preparation"
+msgstr "Омодасозии танзимот"
+
+msgid "Share Linux volume"
+msgstr "Истифодаи муштараки Linux Volume"
+
+msgid "Sharing /home over MTP"
+msgstr "Мубодилаи /home тавассути MTP"
+
+msgid "Shell"
+msgstr "Муқова"
+
+msgid "Shell and files"
+msgstr "Муқова ва файлҳо"
+
+msgid "Short image"
+msgstr "Тасвири хеле кӯтоҳ"
+
 msgid "Show"
 msgstr "Намоиш додан"
 
+msgid "Show partitions"
+msgstr "Намоиши қисмбандӣ"
+
+msgid "Shrinking disabled"
+msgstr "Хурдкунӣ ғайрифаъол аст"
+
+msgid "Sign in as an administrator"
+msgstr "Ба ҳайси администратор ворид шавед"
+
+msgid "Sign in to the terminal"
+msgstr "Ба терминал ворид шавед"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Бо номи корбар ворид шавед Fedora Гузарвожа ё фиристед Ed25519 калиди оммавӣ бо ssh-key дар рӯйхати навбатӣ."
+
+msgid "Signature check"
+msgstr "Санҷиши имзо"
+
+msgid "Signature present"
+msgstr "Имзоот мавҷуд аст"
+
+msgid "Signed receipts"
+msgstr "Имзо кардани тасдиқнома"
+
+msgid "Since install "
+msgstr "Аз замони насб "
+
 msgid "Size"
 msgstr "Андоза"
+
+msgid "Size "
+msgstr "& Андоза "
+
+msgid "Size ↓"
+msgstr "Андоза ↓"
+
+msgid "Slot"
+msgstr "Ҷойгиршавии пурборкунӣ"
+
+msgid "Slot "
+msgstr "Ҷойгиршавии пурборкунӣ "
+
+msgid "Slot change currently locked."
+msgstr "Тағйири ҷойгоҳ қулф шудааст."
+
+msgid "Slot unavailable"
+msgstr "Ҷойгиршавӣ дастрас нест"
+
+msgid "Snapshot"
+msgstr "Тасвир"
+
+msgid "Snapshots"
+msgstr "Суратҳо"
 
 msgid "Sorting"
 msgstr "Тартибдиҳӣ"
@@ -308,32 +2864,431 @@ msgstr "Тартибдиҳӣ"
 msgid "Source"
 msgstr "Манбаъ"
 
+msgid "Source or mounted USB drive missing."
+msgstr "Манбаъ ё гардонандаи USB- и васлшуда мавҷуд нест."
+
+msgid "Space"
+msgstr "Фосила"
+
+msgid "Space allocation"
+msgstr "Тақсимкунии фазо"
+
+msgid "Space released   ·   "
+msgstr "Фазои озодшуда   ·   "
+
+msgid "Space · "
+msgstr "Фосила · "
+
+msgid "Speed / maximum"
+msgstr "Суръати максималӣ"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Версияи устувор · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Дар марҳила"
+
+msgid "Standalone Recovery"
+msgstr "Барқароркунии мустақил"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Барқароркунии мустақил · PID 1"
+
+msgid "Start"
+msgstr "Оғоз"
+
+msgid "Start "
+msgstr "Оғоз "
+
+msgid "Start ZRAM"
+msgstr "Оғози ZRAM"
+
+msgid "Start backup"
+msgstr "Оғоз кардани захираи нусха бардорӣ"
+
+msgid "Start repair"
+msgstr "Оғоз кардани таъмир"
+
+msgid "Starting"
+msgstr "Оғоз кардан"
+
+msgid "Starting ADB…"
+msgstr "Оғози ADB…"
+
+msgid "Starting network services…"
+msgstr "Оғози хидматҳои шабака…"
+
 msgid "Status"
 msgstr "Вазъият"
+
+msgid "Stock images required"
+msgstr "Тасвирҳои захиравӣ лозим аст"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Андозаи иттилооти истифодакунандаи захиравӣ зиддият дорад. Тақсимотро танзим кунед."
 
 msgid "Stop"
 msgstr "Истодан"
 
+msgid "Stop SSH"
+msgstr "Боздоштани SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Боздоштани холии ZRAM"
+
+msgid "Stop network"
+msgstr "Боздоштани шабака"
+
+msgid "Stop networking and serial first."
+msgstr "Пеш аз ҳама қатъ кардани шабака ва сериявӣ."
+
+msgid "Stop networking before starting ADB."
+msgstr "Пеш аз оғозёбии ADB шабакаро хомӯш кунед."
+
+msgid "Stop networking first."
+msgstr "Пеш аз ҳама қатъ кардани шабака."
+
+msgid "Stop serial first."
+msgstr "Остановка серии."
+
+msgid "Stop sharing"
+msgstr "Боздоштани истифодаи муштарак"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Тақсимкуниро баъди интиқол қатъ кунед. Санҷиш дар Fedora / Xiaomi ZIP. Интиқол танҳо дар ин ҷо навишта мешавад RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Сеанси шабакаро дар саҳифаи Wi-Fi аввал қатъ кунед."
+
+msgid "Stopping"
+msgstr "Боздоштан"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Ҳангоми хатогӣ бозистод. Нусхаҳои ба итмомрасида нигоҳ дошта мешаванд."
+
+msgid "Storage"
+msgstr "Фазои захиракунӣ"
+
+msgid "Storage check"
+msgstr "Озмоиши захирагоҳ"
+
+msgid "Storage or system change"
+msgstr "Ивази захирагоҳ ё система"
+
+msgid "Storage usage"
+msgstr "Истифодабарии захирагоҳ"
+
+msgid "Storage —"
+msgstr "Захирагоҳ —"
+
+msgid "Stylus"
+msgstr "СтилусName"
+
+msgid "Summary"
+msgstr "Ҷамъбаст"
+
+msgid "Summary exported"
+msgstr "Ҷамъбасти содиротшуда"
+
+msgid "Sunday"
+msgstr "Воскресенье"
+
+msgid "Super digest mismatch"
+msgstr "Неправильная контрольная сумма для super"
+
+msgid "Supported"
+msgstr "Пуштибонӣ мешавад"
+
+msgid "Suspended"
+msgstr "Боздошта шуд"
+
+msgid "Swap"
+msgstr "Хотираи Swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap дар истифода аст · ҳангоми аз нав оғоз кардан тоза карда мешавад"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Хотираи Swap · Минимум 1 GiB"
+
+msgid "Swappiness"
+msgstr "Мавҷудияти мубодила"
+
+msgid "Swipe up to unlock"
+msgstr "Барои кушодани қулф ба боло ҳаракат кунед"
+
+msgid "Sync failed"
+msgstr "Хатои синхронизатсия"
+
 msgid "System and disk"
 msgstr "Система ва диск"
+
+msgid "System archives"
+msgstr "Бойгониҳои системавӣ"
+
+msgid "System files can be changed or deleted."
+msgstr "Системаи файлҳо метавонад тағйир ё нест карда шавад."
 
 msgid "System health"
 msgstr "Ҳолати система"
 
+msgid "System repair"
+msgstr "Барқарорсозии система"
+
+msgid "System slot"
+msgstr "Системный слот"
+
+msgid "System slots"
+msgstr "Системаи пурборкунии slot"
+
+msgid "System summary"
+msgstr "Ҷамъбасти система"
+
+msgid "System terminal"
+msgstr "Системаи терминал"
+
+msgid "Tap for SFTP and resume"
+msgstr "Барои SFTP пахш кунед ва идома диҳед"
+
+msgid "Tap to change a filter"
+msgstr "Барои иваз кардани филтр пахш кунед"
+
+msgid "Target"
+msgstr "Мақсад"
+
+msgid "Target folder already exists."
+msgstr "Феҳристи ҳадаф аллакай вуҷуд дорад."
+
 msgid "Task"
 msgstr "Вазифа"
+
+msgid "Task session"
+msgstr "Сеанс"
 
 msgid "Temperature"
 msgstr "Ҳарорат"
 
+msgid "Temporary RAM session"
+msgstr "Сеанси муваққатии RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Файлҳои муваққатӣ · RAM"
+
 msgid "Terminal"
 msgstr "Терминал"
+
+msgid "Terminal limit"
+msgstr "Маҳдудияти терминал"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Тасвири пурборкунӣ ва роҳчаи баргардонидан санҷида нашуд. Ҷойи фаъолро нигоҳ доред."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Мақсад аз манбаъ фарқ мекунад. Манбаъро нигоҳ доред ва гардонандаи дигарро кӯшиш кунед."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT-и аслӣ наметавонад файлҳоро барқарор кунад."
+
+msgid "Thermals"
+msgstr "Термалҳо"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ин нақшҳо ба Android + Fedora илова карда намешаванд."
+
+msgid "This backup excludes home files."
+msgstr "Ин нусхаи эҳтиётӣ файлҳои хонагиро хориҷ мекунад."
+
+msgid "This control requires an active desktop session."
+msgstr "Ин идоракунӣ сеанси мизи кории фаъолро талаб мекунад."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ин амалиёт ба администратори насбшудаи Fedora ниёз дорад."
+
+msgid "Thursday"
+msgstr "Четверг"
+
+msgid "Timeout"
+msgstr "Вақти тамом"
+
+msgid "Total"
+msgstr "Ҳамагӣ"
+
+msgid "Total DNF cache "
+msgstr "Ҳамаи кеши DNF "
+
+msgid "Touch to apply"
+msgstr "Барои истифодабарӣ пахш кунед"
+
+msgid "Trailing image bytes"
+msgstr "Байтҳои иловагӣ баъди тасвир"
+
+msgid "Transfer cancelled."
+msgstr "Интиқол бекор карда шуд."
+
+msgid "Transfer complete"
+msgstr "Интиқол ба итмом расид"
+
+msgid "Transfer error"
+msgstr "Хатои интиқол"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Танҳо интиқолдиҳӣ · Насбкунӣ имзоро талаб мекунад"
+
+msgid "Transfer state unavailable."
+msgstr "Ҳолати интиқол дастрас нест."
+
+msgid "Truncated ZIP member"
+msgstr "Файли нопурра дар ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Компютери боваринок · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Компютерҳои боэътимод"
+
+msgid "Tuesday"
+msgstr "Вторник"
+
+msgid "Turbo charge"
+msgstr "Пурборкунии турбо"
+
+msgid "Turbo charging"
+msgstr "Пурборкунии турбо"
+
+msgid "Two Fedora copies"
+msgstr "Ду нусхаи Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Барои тасдиқкунӣ WRITE- ро пахш кунед"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Барои тасдиқкунӣ ворид кунед · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ва соҳибӣ"
+
+msgid "UFS driver"
+msgstr "Хатогии драйвери UFS"
+
+msgid "UFS free"
+msgstr "UFS озод"
+
+msgid "UFS partitions"
+msgstr "Қисматҳои UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Блоки захиравӣ"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Ҳар як ҷудокунӣ зинаи захираи худ дорад"
+
+msgid "USB + network"
+msgstr "USB + шабака"
+
+msgid "USB Connection"
+msgstr "Пайвастшавии USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Диски USB / қисмбандии пурраи Linux"
+
+msgid "USB and downloaded archives"
+msgstr "Архивҳои USB ва боргирӣшуда"
 
 msgid "USB and snapshots"
 msgstr "USB ва нусхаҳои лаҳзавӣ"
 
+msgid "USB backup"
+msgstr "Нусхаи захиравии USB"
+
+msgid "USB backups"
+msgstr "Нусхаи эҳтиётии USB"
+
+msgid "USB chain verified"
+msgstr "Санҷиши занҷири USB"
+
+msgid "USB change · Data loss risk"
+msgstr "Тағйироти USB · Хатари гум шудани маълумот"
+
+msgid "USB configured"
+msgstr "USB танзим шудааст"
+
+msgid "USB connection"
+msgstr "Пайвастшавии USB"
+
+msgid "USB devices"
+msgstr "Дастгоҳҳои USBName"
+
+msgid "USB drive"
+msgstr "Гардонандаи USB"
+
+msgid "USB error"
+msgstr "Хатогии USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Феҳристи USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB озод"
+
+msgid "USB image detected"
+msgstr "Тасвири USB ёфт шуд"
+
+msgid "USB input is detected automatically."
+msgstr "Ввод USB автоматически обнаружен."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ё ADB · Оригинали ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Қисмати USB навишта ва санҷида шудааст"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB- қоидаҳо MTP- ро пеш аз воридшавӣ маҳдуд мекунанд."
+
+msgid "USB policy blocks data before login."
+msgstr "Қоидаҳои USB пеш аз воридшавӣ маълумотро маҳкам мекунанд."
+
+msgid "USB recovery media"
+msgstr "Медиаи барқароркунии USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root каталог · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Танзимоти USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Мубодилаи USB дар интизори санҷиши дастгоҳ аст."
+
+msgid "USB tools"
+msgstr "Асбобҳои USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB дастрас нест. Муштараккунӣ хомӯш аст."
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi ва SSH"
+
+msgid "Unallocated"
+msgstr "Тақсимнашуда"
+
+msgid "Unavailable"
+msgstr "Дастрас нест"
+
+msgid "Undo"
+msgstr "& Бекор кардан"
+
+msgid "Undo only the last unused creation"
+msgstr "Танҳо барҳам додани эҷоди охирини истифоданашуда"
+
+msgid "Undo…"
+msgstr "& Бекор кардан…"
+
+msgid "Unexpected UFS extent"
+msgstr "Диапазони UFS- и ғайричашмдошт"
+
+msgid "Unexpected shutdown"
+msgstr "Хомӯшкунии ногаҳонӣ"
 
 msgid "Unknown"
 msgstr "Номаълум"
@@ -341,8 +3296,260 @@ msgstr "Номаълум"
 msgid "Unlock"
 msgstr "Кушодани қулф"
 
+msgid "Unlock encrypted storage"
+msgstr "Кушодани захираи рамзгузошташуда"
+
+msgid "Unlock rotation"
+msgstr "Боз кардани қулфи даврзанӣ"
+
+msgid "Unlock storage"
+msgstr "Кушодани захирагоҳ"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Аввал диски рамзгузошташударо кушоед."
+
+msgid "Unmount"
+msgstr "Ғайрифаъол кардани баландии садо"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Ҷудокунии Fedora ва иҷрои санҷиши e2fsck танҳо барои хондан."
+
+msgid "Unsafe device or power state"
+msgstr "Дастгоҳ ё ҳолати нерӯи ғайри бехатар"
+
+msgid "Unspecified failure"
+msgstr "Хатои номаълум"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP-и firmware-и Uke-и дастгирнашуда ё вайроншуда"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Файлҳои fastboot ZIP-и дастгирнашуда ё вайроншуда"
+
+msgid "Unsupported payload"
+msgstr "Боркунии пуштибонӣ нашуда"
+
+msgid "Unsupported sparse chunk"
+msgstr "Блоки тасвири нопурра дастгирӣ намешавад"
+
+msgid "Until reboot"
+msgstr "То аз нав оғозёбӣ"
+
+msgid "Unverified partition geometry"
+msgstr "Геометрияи ҷудокунӣ санҷида нашудааст"
+
+msgid "Update"
+msgstr "Навсозӣ"
+
+msgid "Update Fedora"
+msgstr "Навсозии Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Навсозӣ ё ислоҳ бо DNF"
+
+msgid "Updating"
+msgstr "Навсозӣ"
+
+msgid "Uptime"
+msgstr "Вақти корӣ"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Калиди SSH-и сабти номшударо то 15 дақиқа истифода баред. Қулфкунӣ ё боздоштани шабака дастрасиро қатъ мекунад."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Танҳо воситаҳои USB- и якдафъаинаро истифода баред. Системаи файлӣ тағйир наёфтааст."
+
+msgid "Use key only"
+msgstr "Танҳо калид истифода кунед"
+
+msgid "Use the built-in touchscreen."
+msgstr "Истифода бурдани экрани тамос."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Истифодаи экрани сенсорӣ ва ворид кардани гузарвожаи худ."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Танҳо Wi-Fi-и боэътимодро истифода баред. Корванди интихобшудаи Fedora метавонад бо гузарвожа ё калиди сабтшуда барои 5 дақиқа ворид шавад. Азназаргузаронии дастнависро дар компютер санҷед."
+
+msgid "User session"
+msgstr "Сеансҳои корбар"
+
+msgid "Verified"
+msgstr "Тасдиқ карда шуд"
+
+msgid "Verify"
+msgstr "Тасдиқ кардан"
+
+msgid "Verify ZIP"
+msgstr "Тафтиши ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Муайян кардани ва васеъ кардани занҷир дар ҳамон мақсад"
+
+msgid "Verify and stage"
+msgstr "Санҷиш ва гузарондан"
+
+msgid "Verify chain"
+msgstr "Тафтиши зина"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Тафтиш кардани чаҳор тасвири Fedora барои насбкунӣ. Тафтиши нармафзори Xiaomi ҳеҷ гоҳ қисмбандиҳоро менависад."
+
+msgid "Verify host key · reget / reput"
+msgstr "Тафтиши калиди соҳиб · reget / reput"
+
+msgid "Verify image"
+msgstr "Тасвирро тафтиш кунед"
+
+msgid "Verify installer…"
+msgstr "Санҷиши насбкунӣ…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Санҷиши файли vmlinuz- и маҳаллӣ"
+
+msgid "Verify this host key on your PC."
+msgstr "Ин калиди соҳибро дар компютери шумо санҷед."
+
+msgid "Verifying"
+msgstr "Тафтишот"
+
+msgid "Verifying SHA-256…"
+msgstr "Тафтиши SHA-256…"
+
+msgid "View contents"
+msgstr "Намоиши мундариҷа"
+
+msgid "View log"
+msgstr "Намоиши журнал"
+
+msgid "View logs"
+msgstr "Намоиши журнал"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ОГОҲӢ — ДАСТУРИ ПУЛӢ БА ДИСК"
+
+msgid "WPA2 password"
+msgstr "WPA2 Гузарвожа"
+
+msgid "Waiting for PC"
+msgstr "Дар ҳоли интизори компютер"
+
+msgid "Waiting for a computer"
+msgstr "Интизори компютер"
+
+msgid "Waiting for host"
+msgstr "Дар ҳоли интизори соҳиб"
+
+msgid "Waiting for the computer"
+msgstr "Интизори компютер"
+
+msgid "Warm"
+msgstr "Гарм"
+
 msgid "Warning"
 msgstr "Огоҳӣ"
+
+msgid "Watchdog"
+msgstr "Нигаҳбон"
+
+msgid "Watchdog timer expire"
+msgstr "Вақти тамомшавии Watchdog"
+
+msgid "Wear warning"
+msgstr "Огоҳӣ оиди пӯшидан"
+
+msgid "Wednesday"
+msgstr "Среда"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Дастгоҳи Wi-Fi дастрас нест."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Дастгоҳи Wi-Fi идора карда намешавад."
+
+msgid "Wi-Fi interface missing."
+msgstr "Интерфейси Wi-Fi нест."
+
+msgid "Wi-Fi password"
+msgstr "Пароли Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Бе Fedora, Wi-Fi ва SSH дар RAM кор мекунанд."
+
+msgid "Working"
+msgstr "Корӣ"
+
+msgid "Working…"
+msgstr "Корӣ…"
+
+msgid "Writable clone"
+msgstr "Клонҳои навишташаванда"
+
+msgid "Writable clone created"
+msgstr "Клони навишташаванда эҷод шудааст"
+
+msgid "Write"
+msgstr "Навиштан"
+
+msgid "Write and verify"
+msgstr "Навиштан ва санҷиш"
+
+msgid "Write failed"
+msgstr "Хатогӣ дар навиштан"
+
+msgid "Write image"
+msgstr "Сабткунии тасвир"
+
+msgid "Write not verified. Check disk. "
+msgstr "Сабткунӣ санҷида нашудааст. Дискро санҷед. "
+
+msgid "Write to partition…"
+msgstr "Сабт кардан ба қисмбандӣ…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Навиштан бе санҷиш. Захираи нусхаи эҳтиётии USB- ро нигоҳ доред."
+
+msgid "Writeback"
+msgstr "Бознависӣ"
+
+msgid "Write…"
+msgstr "Навиштан…"
+
+msgid "Writing image"
+msgstr "Сабткунии тасвир"
+
+msgid "Wrong UFS LUN"
+msgstr "Якияти мантиқии UFS нодуруст"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Шумо метавонед маълумотро гум кунед ё аз пурборкунии Linux пешгирӣ кунед."
+
+msgid "Your Fedora password is required."
+msgstr "Гузарвожаи Fedora-и шумо лозим аст."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Феҳристи хонагии шумо тавассути MTP ба муштариён тақсим шудааст"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Феҳристи хонагии шумо · Фармонҳои танҳо- хондан"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ва .sha256 мувофиқат намекунанд. Нусхаи нав гиред."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM камаш 1.5 GiB дастрас аст."
+
+msgid "ext4 error"
+msgstr "хатои ext4"
+
+msgid "raw"
+msgstr "хом"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "барқароркунӣ · танҳо RAM · 5 дақиқа"
+
+msgid "root · Writable"
+msgstr "root · Сабтшаванда"
 
 msgid "‹  Back"
 msgstr "‹  Ба қафо"

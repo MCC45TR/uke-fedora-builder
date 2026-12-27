@@ -2,29 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: my\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   လုံခြုံရေး သိမ်းဆည်းမှု"
+
+msgid "   Incremental"
+msgstr "   အပြောင်းအလဲများကိုသာ バックアップယူပါ"
+
+msgid "   Path too long"
+msgstr "   လမ်းကြောင်း သိပ်ရှည်လွန်းတယ်"
+
+msgid "   ·   Connected"
+msgstr "   ·   ဆက်သွယ်ထားသည်"
+
+msgid "   ·   First "
+msgstr "   ·   ပထမ "
+
+msgid "   ·   Saved"
+msgstr "   ·   သိမ်းထားသည်"
+
+msgid " GB free"
+msgstr " လွတ်တဲ့ GB"
+
+msgid " day"
+msgstr " ရက်"
+
+msgid " days"
+msgstr " ရက်"
+
+msgid " entries   ·   "
+msgstr " ထည့်သွင်းချက်များ   ·   "
+
+msgid " free"
+msgstr " နေရာလွတ်"
+
+msgid " items"
+msgstr " ပစ္စည်းများ"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " ကွန်ယက်များ ·  ဝင်ရောက်နိုင်သည့် နေရာကို ရွေးပါ"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " ရွေးချယ်ထားသည်"
+
+msgid " · Active"
+msgstr " · လုပ်ဆောင်နေသည်"
+
+msgid " · External disk"
+msgstr " · ပြင်ပခွေ"
+
+msgid " · Fast"
+msgstr " · မြန်နှုန်းမြင့်အားသွင်းခြင်း"
+
+msgid " · High"
+msgstr " · အမြင့်"
+
+msgid " · Lowest battery"
+msgstr " · အနည်းဆုံး ဘက်ထရီ"
+
+msgid " · No battery data"
+msgstr " · ဘက်ထရီဒေတာမရှိ"
+
+msgid " · Standard"
+msgstr " · စံ"
+
+msgid " · Trickle"
+msgstr " · ဘက်ထရီအားအားနည်းစွာအားသွင်းနေသည်"
+
+msgid "+ Folder"
+msgstr "+ ဖိုင်တွဲ"
+
 msgid "+ New folder"
 msgstr "+ ဖိုင်တွဲအသစ်"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". downloaded RPM packages only removes. ထည့်သွင်းထားသော application များနှင့်ကိုယ်ရေးဖိုင်များကိုမထိခိုက်စေပါ။"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · အနည်းဆုံး 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB အနည်းဆုံးသိမ်းဆည်း"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB တန်းစီခြင်း · super Android နဲ့အတူနေထိုင်."
+
+msgid "18 checks · Review the report first"
+msgstr "18 စစ်ဆေး · အစီရင်ခံစာကို ပထမဆုံး ပြန်လည်သုံးသပ်ပါ"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM ကို ·နောက်ကျော shell ကို running ကိုထိန်းသိမ်းထား"
+
+msgid "32 days"
+msgstr "32 ရက်"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Btrfs root subvolume နှင့် snapshot ထောက်ပံ့မှုလိုအပ်သည်"
+
+msgid "A modified super requires matching stock images."
+msgstr "ပြုပြင်ခဲ့သည် super တူညီတဲ့ stock ရုပ်ပုံများလိုအပ်သည်."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "အရင်က kernel log တစ်ခုတွေ့ရှိသည်။ ပြန်စမည့်အချိန်တွင် pstore ကို ထုတ်ယူပါ"
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "သီးခြား subvolume တစ်ခုဖန်တီးသည်။ လုပ်ဆောင်နေသောစနစ်နှင့် boot ရွေးချယ်မှုသည်မပြောင်းလဲပါ"
+
+msgid "A single eligible USB drive is required."
+msgstr "တစ်ခုတည်းသော USB drive ကိုလိုအပ်သည်"
+
+msgid "A trusted system keyring is required."
+msgstr "ယုံကြည်စိတ်ချရသော စနစ် ကီးဘုတ်လိုအပ်သည်"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB အိမ်မှာဖိုင်လွှဲပြောင်းခြင်းနှင့်ရောဂါရှာဖွေရေးခွင့်ပြု. အသစ်ကွန်ပျူတာတစ်ဦးသီးခြား key ကိုစစ်ဆေး. Disconnecting the session ends."
+
+msgid "ADB keys"
+msgstr "ADB ကီးများ"
 
 msgid "About"
 msgstr "အကြောင်း"
 
+msgid "Accent"
+msgstr "အသံထွက်"
+
 msgid "Actions"
 msgstr "Aလုပ်ဆောင်ချက်များ"
+
+msgid "Active slot "
+msgstr "သက်ဝင်နေသော နေရာ "
+
+msgid "Active slot  "
+msgstr "သက်ဝင်နေသော နေရာ  "
+
+msgid "Active · Manage"
+msgstr "တက်ကြွ · စီမံခန့်ခွဲ"
 
 msgid "Add"
 msgstr "ထည့်"
 
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "သင့်ရဲ့ key ကိုပထမဦးဆုံးထည့်ပါ. အားလုံး SSH ဆက်သွယ်မှုပိတ်ဆို့မည်နှင့်စကားဝှက်ကိုဝင်ရောက်ခွင့်ရပ်တန့်သွားလိမ့်မည်. SSH ထွက်ရပ်တည်မည်မဟုတ်လျှင် key ကိုရရှိနိုင်."
+
+msgid "Adjust capacity"
+msgstr "စွမ်းဆောင်ရည်ကို ချိန်ညှိပါ"
+
+msgid "Administrator authentication"
+msgstr "စီမံခန့်ခွဲသူ အတည်ပြုချက်"
+
+msgid "Administrator session"
+msgstr "စီမံခန့်ခွဲမှု ဆက်ရှင်"
+
+msgid "Advanced"
+msgstr "အဆင့်မြင့်"
+
+msgid "Advanced profile required"
+msgstr "အဆင့်မြင့် ပရိုဖိုင်လိုအပ်သည်"
+
+msgid "Advanced roles"
+msgstr "အဆင့်မြင့် အခန်းကဏ္ဍများ"
+
+msgid "After · Android + Fedora"
+msgstr "နောက်ပိုင်း · Android + Fedora"
+
+msgid "Alignment"
+msgstr "တန်းစီခြင်း"
+
 msgid "All"
 msgstr "အားလုံး"
+
+msgid "All partitions"
+msgstr "ဖိုင်တွဲအားလုံး"
+
+msgid "Allocate space to both systems."
+msgstr "စနစ်နှစ်ခုစလုံးအတွက်နေရာချထား"
+
+msgid "Allow ADB access?"
+msgstr "ADB ဝင်ရောက်ခွင့် ခွင့်ပြုပါ"
+
+msgid "Allow once"
+msgstr "တစ်ကြိမ်ခွင့်ပြုပါ"
+
+msgid "Allow serial shell?"
+msgstr "serial shell ကိုခွင့်ပြုပါ"
+
+msgid "Allow this computer?"
+msgstr "ဒီကွန်ပျူတာကို ခွင့်ပြုပါ"
+
+msgid "Always allow"
+msgstr "အမြဲခွင့်ပြုပါ"
+
+msgid "Ambient light sensor unavailable."
+msgstr "ပတ်ဝန်းကျင်အလင်းအာရုံခံကိရိယာ မရရှိနိုင်ပါ။"
+
+msgid "An administrator password is required."
+msgstr "စီမံခန့်ခွဲသူ စကားဝှက်လိုအပ်သည်"
+
+msgid "Analyze"
+msgstr "ဆန်းစစ်ပါ"
+
+msgid "Android and OTA"
+msgstr "Android နှင့် OTA"
+
+msgid "Android layout"
+msgstr "Android ပုံစံ"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · အနည်းဆုံး 64 GiB"
+
+msgid "Anonymous"
+msgstr "အမည်မဲ့"
+
+msgid "Any"
+msgstr "မည်သည့်အရာမဆို"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ဒရိုက်ဗ်ကိုအသုံးပြုခွင့်ရှိသူတိုင်း ဒီဖိုင်အသစ်ကိုဖတ်နိုင်သည်"
+
+msgid "Applied until reboot"
+msgstr "ပြန်လည်စတင်သည်အထိ အသုံးပြုသည်"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "အလိုအလျောက် e2fsck ပြင်ဆင်ချက်များကို အသုံးပြုပါ။ ပထမဆုံး バックアップယူပါ။ ဆက်လုပ်ပါ"
+
+msgid "Approval pending"
+msgstr "ခွင့်ပြုချက် စောင့်ဆိုင်းနေသည်"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB မျက်နှာပြင်ပေါ်တွင်ကွန်ပျူတာအသစ်ကိုခွင့်ပြုပါ"
+
+msgid "April"
+msgstr "ဧပြီ"
+
+msgid "Archive"
+msgstr "ဖိုင်ထုပ်"
+
+msgid "Archive already exists."
+msgstr "ဖိုင်ထုပ်ရှိပြီးပြီ"
+
+msgid "Archive and vault"
+msgstr "ဖိုင်ထုပ်နှင့်သိမ်းဆည်းမှု"
+
+msgid "Archive operation"
+msgstr "ဖိုင်ထုပ်လုပ်ဆောင်ချက်"
+
+msgid "Archive operation failed. Retry."
+msgstr "ဖိုင်ထုပ်လုပ်ဆောင်ချက် မအောင်မြင်ပါ၊ ထပ်ကြိုးစားပါ"
+
+msgid "Archives"
+msgstr "ဖိုင်ထုပ်"
+
+msgid "Assume full ZIP"
+msgstr "ZIP အပြည့်ဟု ယူဆပါ"
+
+msgid "At least 12 characters"
+msgstr "အနည်းဆုံး 12 အက္ခရာ"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "အနည်းဆုံး 12 အက္ခရာများ · ယုံကြည်စိတ်ချရသော Wi-Fi ကိုသာ"
+
+msgid "At least 40 GiB"
+msgstr "အနည်းဆုံး 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "အနည်းဆုံး 50 GiB · Space ကိုသာ"
+
+msgid "At least 64 GiB"
+msgstr "အနည်းဆုံး 64 GiB"
+
+msgid "August"
+msgstr "ဩဂုတ်"
+
+msgid "Authenticate at startup"
+msgstr "စတင်ချိန်တွင် အတည်ပြုပါ"
+
+msgid "Authenticate for repair"
+msgstr "ပြုပြင်ရန်အတွက် အတည်ပြုပါ"
+
+msgid "Authentication"
+msgstr "အတည်ပြုချက်"
+
+msgid "Authentication failed"
+msgstr "အတည်ပြုမှု မအောင်မြင်ပါ"
+
+msgid "Auto"
+msgstr "အလိုအလျောက်"
+
+msgid "Auto-rotate"
+msgstr "အလိုအလျောက်လှည့်ပါ"
+
+msgid "Automatic brightness"
+msgstr "အလိုအလျောက် အလင်းရောင်"
+
+msgid "Automatic diagnosis"
+msgstr "အလိုအလျောက်ရောဂါရှာဖွေခြင်း"
+
+msgid "Available"
+msgstr "ရရှိနိုင်"
 
 msgid "Back"
 msgstr "နောက်သို့"
 
+msgid "Back to partitions"
+msgstr "ခွဲခြမ်းမှုသို့ပြန်သွားပါ"
+
+msgid "Back to split"
+msgstr "ခွဲခြမ်းရန် ပြန်သွားပါ"
+
+msgid "Back up over SSH"
+msgstr "SSH ဖြင့် バックアップယူပါ"
+
 msgid "Backup"
 msgstr "အရန်သိမ်းခြင်း"
 
+msgid "Backup acknowledgment"
+msgstr "バックアップ အသိအမှတ်ပြုချက်"
+
+msgid "Backup mismatch"
+msgstr "バックアップ မတူညီမှု"
+
+msgid "Backup passphrase"
+msgstr "လုံခြုံရေးအတွက် စကားဝှက်"
+
+msgid "Backup tools"
+msgstr "Backup ကိရိယာများ"
+
+msgid "Backup verified · Review install"
+msgstr "Backup ကိုအတည်ပြု ·ပြန်လည်သုံးသပ် install"
+
+msgid "Backups"
+msgstr "バックアップများ"
+
+msgid "Bad"
+msgstr "မကောင်းဘူး"
+
+msgid "Bad image digest"
+msgstr "မမှန်တဲ့ ရုပ်ပုံ စစ်ဆေးချက် စုစုပေါင်း"
+
+msgid "Bad sparse header"
+msgstr "မမှန်တဲ့ ရုပ်ပုံ ခေါင်းစီး"
+
+msgid "Battery"
+msgstr "ဘက်ထရီ"
+
+msgid "Battery and temperature"
+msgstr "ဘက်ထရီနှင့်အပူချိန်"
+
+msgid "Battery health"
+msgstr "ဘက်ထရီ ကျန်းမာရေး"
+
+msgid "Battery temperature"
+msgstr "ဘက်ထရီအပူချိန်"
+
 msgid "Battery, thermals and storage"
 msgstr "ဘက်ထရီ၊ အပူချိန်နှင့် သိုလှောင်မှု"
+
+msgid "Before and after"
+msgstr "အရင်နဲ့နောက်"
+
+msgid "Before · "
+msgstr "မတိုင်မီ · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "အလွတ် USB ကိုသာ။ မပြုပြင်နိုင်ပါ။ မပိတ်ပါ"
+
+msgid "Blocked"
+msgstr "ပိတ်ထားသည်"
 
 msgid "Boot"
 msgstr "စက်ဖွင့်ရန်"
@@ -32,17 +383,365 @@ msgstr "စက်ဖွင့်ရန်"
 msgid "Boot and error logs"
 msgstr "စက်ဖွင့်မှုနှင့် အမှားမှတ်တမ်းများ"
 
+msgid "Boot and slots"
+msgstr "boot နှင့် slot များ"
+
+msgid "Boot chain"
+msgstr "boot chain များ"
+
+msgid "Boot events"
+msgstr "စတင်မှုဖြစ်ရပ်များ"
+
+msgid "Boot logs"
+msgstr "စတင်မှတ်တမ်းများ"
+
+msgid "Boot rescue"
+msgstr "boot rescue များ"
+
+msgid "Boot rescue?"
+msgstr "Boot ကယ်ဆယ်ရေး?"
+
+msgid "Boot slot A?"
+msgstr "boot slot A ကို"
+
+msgid "Boot slot B?"
+msgstr "boot slot B ကို"
+
+msgid "Boot slots"
+msgstr "စနစ်စတင်ရန်နေရာ"
+
+msgid "Boot state · 4 MiB required"
+msgstr "စတင်မှု အခြေအနေ · 4 MiB လိုအပ်သည်"
+
+msgid "Boot system A"
+msgstr "စနစ် A ကို စတင်ပါ"
+
+msgid "Boot system B"
+msgstr "စနစ် B ကို စတင်ပါ"
+
+msgid "Boot timeout"
+msgstr "စတင်ချိန် ကုန်သွားသည်"
+
+msgid "Brightness"
+msgstr "အလင်းရောင်"
+
+msgid "Brightness control unavailable."
+msgstr "အလင်းရောင် ထိန်းချုပ်မှု မရရှိနိုင်ပါ။"
+
+msgid "Browse archives"
+msgstr "ဖိုင်ထုပ်များကိုရှာဖွေပါ"
+
+msgid "Browse files"
+msgstr "ဖိုင်များကိုရှာဖွေပါ"
+
+msgid "Browse members"
+msgstr "အဖွဲ့ဝင်များကို ရှာဖွေ"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   ကူးယူရန် ရွေးချယ်ပါ"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs ပုံရိပ်များ"
+
+msgid "Busy or duplicate target"
+msgstr "ရည်ရွယ်ချက် အလုပ်ရှုပ်နေသည်"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   ဖတ်ရန်သာ"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   ရေးယူနိုင်သည်"
+
+msgid "CHROOT options"
+msgstr "CHROOT ရွေးစရာများ"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · အုပ်ချုပ်ရေးမှူး · Writable"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF ပြန်လည်နာလန်ထူ"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT ·ပြုပြင်ထိန်းသိမ်းရေးစနစ်"
+
+msgid "CPU auto"
+msgstr "CPU အလိုအလျောက်"
+
+msgid "CPU saver"
+msgstr "CPU လျှော့ချခြင်း"
+
+msgid "Cache"
+msgstr "သိမ်းဆည်းမှု"
+
+msgid "Calibration required"
+msgstr "ချိန်ညှိမှု လိုအပ်သည်"
+
 msgid "Cancel"
 msgstr "ပယ်ဖျက်"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora ကိုရှာမတွေ့ပါ"
+
+msgid "Cannot inspect files."
+msgstr "ဖိုင်တွေကိုစစ်ဆေးလို့မရဘူး"
+
+msgid "Cannot open file session."
+msgstr "ဖိုင်ဆက်ရှင်ကိုမဖွင့်နိုင်ပါ"
+
+msgid "Cannot open provisioning input"
+msgstr "ပံ့ပိုးမှု ထည့်သွင်းချက်ကို ဖွင့်လို့မရဘူး"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "ဖိုင်ထုပ်ကိုမဖတ်နိုင်ပါ။ လင့်များ၊ အထူးဖိုင်များနှင့် မလုံခြုံသောလမ်းကြောင်းများကိုငြင်းပယ်သည်။ 10,000 ဝင်ရောက်မှုနှင့် 8 GiB ၏အကန့်အသတ်။"
+
+msgid "Cannot read keys"
+msgstr "ကီးများကို မဖတ်နိုင်ဘူး"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ဖိုင်ထုပ်ကိုမသုံးနိုင်ဘူး၊ ထုတ်ဝေသူလက်မှတ်ကိုစစ်ဆေးပါ"
+
+msgid "Capacity"
+msgstr "စွမ်းဆောင်ရည်"
+
+msgid "Capacity unknown"
+msgstr "အမည်မသိ စွမ်းဆောင်ရည်"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Capture failed. သင့်ရဲ့ login, ဘက်ထရီနှင့် USB ဆက်သွယ်မှုကိုစစ်ဆေးပါ။"
+
+msgid "Change GPT"
+msgstr "GPT ပြောင်းပါ"
+
+msgid "Changed"
+msgstr "ပြောင်းလဲခဲ့သည်"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "အပြောင်းအလဲများကိုခွေတွင်သိမ်းဆည်းပါမည်။ မှားယွင်းသော အမိန့်ပေးချက်သည် Fedora ကိုစတင်ခြင်းမှတားဆီးနိုင်သည်။ ထွက်ရန် exit ကိုရိုက်ပါ"
+
+msgid "Charging"
+msgstr "ဘက်ထရီအားသွင်းခြင်း"
+
+msgid "Check"
+msgstr "စစ်ဆေးပါ"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Fedora အသုံးအဆောင်များနှင့်ခွင့်ပြုချက်များကိုစစ်ဆေးပါ"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB ကိုစစ်ဆေးပါ, ZIP အရွယ်အစားနှင့်အခမဲ့ RAM ကို."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi နှင့်သင်၏ SSH key ကိုစစ်ဆေးပါ။"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi ကိုစစ်ဆေးပါ, အဆိုပါ SSH ရည်မှန်းချက်, known_hosts နှင့် id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ext4 ကိုစစ်ဆေးပြီးပြုပြင်ပါ"
+
+msgid "Check available memory and session."
+msgstr "အသုံးပြုနိုင်သော မှတ်ဉာဏ်နှင့် ဆက်ရှင်ကို စစ်ဆေးပါ"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "ဘက်ထရီကျန်းမာရေးကိုစစ်ဆေးပါ, charge (အနည်းဆုံး 40%), Fedora နေရာလွတ် (8 GiB) နှင့်ဖိုင်တွဲအကန့်အသတ်များ. ထွက်သွားပါ 2 GiB ရည်ရွယ်ချက်အပေါ်အခမဲ့."
+
+msgid "Check battery, packages and storage."
+msgstr "ဘက်ထရီစစ်ဆေး, packages နှင့်သိုလှောင်မှု။"
+
+msgid "Check charge and free space."
+msgstr "ငွေပေးချေမှုနှင့်နေရာလွတ်ကိုစစ်ဆေးပါ။"
+
+msgid "Check failed. GPT unchanged."
+msgstr "စစ်ဆေးမှု မအောင်မြင်ပါ။ GPT မပြောင်းလဲပါ"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "မအောင်မြင်ပါ။ အသံနှင့် ဘက်ထရီကို စစ်ဆေးပါ။"
+
+msgid "Check kernel"
+msgstr "kernel ကိုစစ်ဆေးပါ"
+
+msgid "Check password length"
+msgstr "စကားဝှက်အရှည်ကို စစ်ဆေးပါ"
+
+msgid "Check space and battery."
+msgstr "နေရာနှင့်ဘက်ထရီကိုစစ်ဆေးပါ။"
+
+msgid "Check system"
+msgstr "စနစ်စစ်ဆေးပါ"
+
+msgid "Check system health"
+msgstr "စနစ်ကျန်းမာရေးစစ်ဆေးပါ"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB chain ကိုစစ်ဆေးပါ, passphrase, အခန်းနှင့်ရည်မှန်းချက်အမည်. ရှိပြီးသားဖိုင်များကိုမပြင်ဆင်ပါ."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "ကွန်ပျူတာပေါ်တွင် data cable နှင့် USB port ကိုစစ်ဆေးပါ။ ထပ်မံဆက်သွယ်ရန်ကြိုးစားပါ။"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB drive နှင့် passphrase ကိုစစ်ဆေးပါ။ ထောက်ပံ့မှုသာရှိသည်။ အသုံးမပြုသော partitions များကိုဖတ်နိုင်သည်။ ရှိပြီးသားဖိုင်များကိုထိန်းသိမ်းထားသည်။"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "အပြည့်အဝ backup ကိုစစ်ဆေးပါနှင့်အလားတူရည်ရွယ်ချက်ပေါ်တွင် link ကိုတိုင်း. လိုအပ်လျှင်အသစ်တစ်ခုအပြည့်အဝ Backup ကိုစတင်ပါ."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "ပက်ကေ့ချ်ဒေတာဘေ့စ်ကိုစစ်ဆေးပါ၊ Fedora ကို update လုပ်ပါ၊ core packs များကိုပြန်ထည့်သွင်းပါ၊ နောက်ဆုံး DNF log ကိုကြည့်ရန် refresh လုပ်ပါ"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "timeouts များအတွက်အရင် boot log ကိုစစ်ဆေးပါ။ USB devices များကိုချိတ်ဆက်ပြီးထပ်မံကြိုးစားပါ။"
+
+msgid "Check your input."
+msgstr "သင်၏ input ကိုစစ်ဆေးပါ။"
+
+msgid "Check, upgrade or repair"
+msgstr "စစ်ဆေးခြင်း၊ မြှင့်တင်ခြင်း သို့မဟုတ် ပြင်ဆင်ခြင်း"
+
+msgid "Checking SSH…"
+msgstr "SSH ကိုစစ်ဆေးနေသည်…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP အတိုကောက်ကို စစ်ဆေးနေသည်…"
+
+msgid "Checking signature and contents…"
+msgstr "လက်မှတ်နှင့် အကြောင်းအရာများကို စစ်ဆေးနေသည်…"
+
+msgid "Checking system…"
+msgstr "စနစ်စစ်ဆေးခြင်း…"
+
+msgid "Choose a home file to restore"
+msgstr "ပြန်တည်ဆောက်ရန် အိမ်ဖိုင်ကို ရွေးပါ"
+
+msgid "Choose a new name in an existing folder."
+msgstr "ရှိပြီးသားဖိုင်တွဲတွင်အမည်အသစ်ရွေးပါ"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "ဖိုင်တွဲတစ်ခုရွေးပါ   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Clean installation all user data erases. super writes, userdata and active dtbo and boot. Your backups and external recovery path verify."
+
+msgid "Clean packages"
+msgstr "ပက်ကေ့ချ်များကိုရှင်းလင်းပါ"
 
 msgid "Cleanup"
 msgstr "ရှင်းလင်းရေး -"
 
+msgid "Cleanup plan"
+msgstr "ရှင်းလင်းရေး အစီအစဉ်"
+
+msgid "Clear"
+msgstr "ရှင်းလင်းပါ"
+
+msgid "Clear history"
+msgstr "မှတ်တမ်းကိုရှင်းလင်းပါ"
+
+msgid "Clear package cache"
+msgstr "ပက်ကေ့ချ် cache ကိုရှင်းလင်းပါ"
+
+msgid "Clear sideload files"
+msgstr "ဘေးဘက်မှဖိုင်များကိုရှင်းလင်းပါ"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Fedora တွင်အချိန်ကိုချိန်ညှိပါ"
+
 msgid "Close"
 msgstr "ပိတ်မည်"
 
+msgid "Close connections first"
+msgstr "ဆက်သွယ်မှုများကိုပိတ်ပါ"
+
+msgid "Close terminal"
+msgstr "terminal ကိုပိတ်ပါ"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "လွှဲပြောင်းမှုများကိုပိတ်ပြီး ဒေသတွင်း အုပ်ချုပ်ရေးမှူး ဆက်ရှင်ကိုသုံးပါ"
+
+msgid "Close transfers first."
+msgstr "လွှဲပြောင်းမှုများကိုပိတ်ပါ"
+
+msgid "Cold"
+msgstr "အအေး"
+
+msgid "Columns"
+msgstr "ကော်လံများ"
+
 msgid "Compare"
 msgstr "နှိုင်းယှဉ်"
+
+msgid "Compare home files in two archives"
+msgstr "ဖိုင်ထုပ်နှစ်ခုတွင်အိမ်ဖိုင်များကိုနှိုင်းယှဉ်ပါ"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB key ကိုနှိုင်းယှဉ် · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC လက်ဗွေကိုနှိုင်းယှဉ်"
+
+msgid "Completed"
+msgstr "ပြီးပြီ"
+
+msgid "Confirm"
+msgstr "အတည်ပြုပါ"
+
+msgid "Confirm action"
+msgstr "လုပ်ဆောင်ချက်ကို သက်သေပြပါ"
+
+msgid "Confirm on device"
+msgstr "ကိရိယာပေါ်တွင် အတည်ပြုပါ"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "built-in ကိုထိတွေ့မျက်နှာပြင်ပေါ်တွင်အတည်ပြုပါ။"
+
+msgid "Confirm operation"
+msgstr "လုပ်ဆောင်ချက်ကိုသေချာစေ"
+
+msgid "Confirmation mismatch"
+msgstr "အတည်ပြုချက် မတူညီမှု"
+
+msgid "Confirmed"
+msgstr "အတည်ပြု"
+
+msgid "Connect"
+msgstr "ဆက်သွယ်ပါ"
+
+msgid "Connect a USB data cable"
+msgstr "USB data cable ကိုချိတ်ဆက်ပါ"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP အတွက် USB data cable ကိုချိတ်ဆက်ပါ။"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "PC ကို USB data cable ကိုချိတ်ဆက်ပါ။"
+
+msgid "Connect from PC"
+msgstr "PC မှချိတ်ဆက်ပါ"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "နေရာလွတ်နှင့်အတူတစ် ext4 USB drive ကိုချိတ်ဆက်. ဤ partition table ကိုသာပြောင်းလဲ. ဖိုင်များကိုမရွှေ့နှင့် OS ကို install လုပ်ထားသည်မဟုတ်. Data ကိုဆုံးရှုံးနိုင်သည်"
+
+msgid "Connect to Wi-Fi first."
+msgstr "Wi-Fi ကိုပထမဆုံးချိတ်ဆက်ပါ"
+
+msgid "Connect with password"
+msgstr "စကားဝှက်ဖြင့် ဆက်သွယ်ပါ"
+
+msgid "Connected"
+msgstr "ဆက်သွယ်မှု"
+
+msgid "Connecting"
+msgstr "ဆက်သွယ်နေသည်"
+
+msgid "Connecting…"
+msgstr "ဆက်သွယ်နေသည်…"
+
+msgid "Connection details"
+msgstr "ဆက်သွယ်မှု အသေးစိတ်များ"
+
+msgid "Connection failed"
+msgstr "ဆက်သွယ်မှု မအောင်မြင်ပါ"
+
+msgid "Connection failed. Check the password."
+msgstr "ဆက်သွယ်မှု မအောင်မြင်ပါ။ စကားဝှက်ကို စစ်ဆေးပါ။"
 
 msgid "Connections"
 msgstr "ချိတ်ဆက်မှုများ"
@@ -50,26 +749,170 @@ msgstr "ချိတ်ဆက်မှုများ"
 msgid "Continue"
 msgstr "oဆက်ရန်"
 
+msgid "Continue to Fedora"
+msgstr "Fedora သို့ဆက်လက်သွားပါ"
+
+msgid "Cool"
+msgstr "အေးဆေးပါ"
+
+msgid "Copied and verified"
+msgstr "မိတ္တူကူးပြီး စစ်ဆေး"
+
 msgid "Copy"
 msgstr "ကူးယူ"
+
+msgid "Copy and verify"
+msgstr "မိတ္တူကူးပြီး စစ်ဆေးပါ"
+
+msgid "Copy files to USB"
+msgstr "USB သို့ဖိုင်များကိုကူးယူပါ"
+
+msgid "Copy first when moving across disks."
+msgstr "ခွေများအကြား ပြောင်းရွှေ့စဉ် ပထမဆုံးကူးယူပါ"
 
 msgid "Copy here"
 msgstr "Cဤနေရာသို့ကူးယူရန်"
 
+msgid "Copy queue"
+msgstr "တန်းကို မိတ္တူကူးပါ"
+
+msgid "Copy to"
+msgstr "မိတ္တူကူးရန်"
+
 msgid "Copying"
 msgstr "ကူးယူနေသည်"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU mode ကို cluster အားလုံးအတွက် မသုံးနိုင်ဘူး"
+
+msgid "Could not save. Remove a key."
+msgstr "သိမ်းဆည်းလို့မရဘူး၊ ကီးကို ထုတ်ပစ်ပါ"
 
 msgid "Create"
 msgstr "ဖန်တီးမည်"
 
+msgid "Create ZIP"
+msgstr "ZIP ဖိုင်ကိုဖန်တီးပါ"
+
+msgid "Create a snapshot or writable copy"
+msgstr "ဓာတ်ပုံတစ်ပုံ သို့မဟုတ် ရေးယူနိုင်သော မိတ္တူတစ်ခု ဖန်တီးပါ"
+
+msgid "Create folder"
+msgstr "ဖိုင်တွဲတစ်ခုဖန်တီးပါ"
+
 msgid "Create…"
 msgstr "ဖန်တီးမည်…"
+
+msgid "Critical"
+msgstr "အရေးကြီး"
+
+msgid "Current administrator session"
+msgstr "လက်ရှိ စီမံခန့်ခွဲမှု ဆက်ရှင်"
+
+msgid "Current boot"
+msgstr "လက်ရှိ စတင်"
+
+msgid "Current layout"
+msgstr "လက်ရှိ ပုံစံ"
+
+msgid "Current layout and new plan"
+msgstr "လက်ရှိ layout နှင့် စီမံကိန်းအသစ်"
+
+msgid "Custom names and order"
+msgstr "ကိုယ်ပိုင်အမည်များနှင့်အစဉ်"
 
 msgid "Cut"
 msgstr "ဖြတ်ယူ"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE ကိုမစတင်နိုင်ပါ"
+
+msgid "DNF cache"
+msgstr "DNF သိမ်းဆည်းမှု"
+
+msgid "DNF check"
+msgstr "DNF စစ်ဆေးခြင်း"
+
+msgid "DNF completed."
+msgstr "DNF ပြီးပြီ။"
+
+msgid "DNF job running…"
+msgstr "DNF အလုပ် လုပ်ဆောင်နေသည်…"
+
+msgid "DNF packages"
+msgstr "DNF packages များ"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF reinstalls bash, coreutils, RPM နှင့် dnf5. အလုပ်ပြီးဆုံးသည်အထိ power ကိုထားပါ။"
+
+msgid "DNF reported an error."
+msgstr "ချို့ယွင်းချက်ကို DNF က ထုတ်ပြန်သည်"
+
+msgid "DNF update"
+msgstr "DNF အသစ်တင်"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF သည် Fedora userspace ကို update လုပ်သည်။ Kernel, Recovery နှင့် boot packages များကို ထုတ်ပယ်ထားသည်။ အလုပ်ပြီးဆုံးသည်အထိ power on ထားပါ။"
+
+msgid "Dark"
+msgstr "အနက်ရောင်"
+
+msgid "Data allocation"
+msgstr "ဒေတာခွဲဝေမှု"
+
+msgid "Data loss consent"
+msgstr "ဒေတာဆုံးရှုံးမှုသဘောတူ"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "ဒေတာဆုံးရှုံးနိုင်သည်၊ အတည်ပြုရန် တိကျစွာရိုက်ပါ"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "ရွေးချယ်ထားသောဖိုင်တွဲပေါ်ရှိဒေတာများဆုံးရှုံးသွားနိုင်သည်။ သင့် backup နှင့်ဖိုင်တစ်ွဲအရေအတွက်ကိုစစ်ဆေးပါ။ ရေးယူခြင်းကိုရပ်ဆိုင်းလို့မရပါ။"
+
+msgid "Data partitions"
+msgstr "ဒေတာခွဲခြမ်းမှု"
+
+msgid "Data · "
+msgstr "နေ့စွဲ · "
+
+msgid "Date ↓"
+msgstr "နေ့စွဲ ↓"
+
+msgid "Dead"
+msgstr "သေပြီ"
+
+msgid "December"
+msgstr "ဒီဇင်ဘာ"
+
+msgid "Decrypt"
+msgstr "လျှို့ဝှက်ချက်ဖျောက်ပါ"
+
+msgid "Decrypt file"
+msgstr "ဖိုင်ကို လျှို့ဝှက်ချက်ဖယ်ရှားပါ"
+
 msgid "Delete"
 msgstr "ဖျက်မည်"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "အကောင့်များ၊ ကိုယ်ရေးအချက်အလက်များနှင့် ထည့်သွင်းထားသော အက်ပလီကေးရှင်းများကို ပယ်ဖျက်ပါ"
+
+msgid "Delete files"
+msgstr "ဖိုင်များကိုဖျက်ပါ"
+
+msgid "Delete staged files?"
+msgstr "စီစဉ်ထားသောဖိုင်များကိုဖျက်ပါ"
+
+msgid "Delete…"
+msgstr "ဖျက်ပစ်ပါ…"
+
+msgid "Deny"
+msgstr "ငြင်းပယ်"
+
+msgid "Dependencies"
+msgstr "လိုက်လျောညီထွေမှု"
+
+msgid "Dependencies and core files"
+msgstr "အခြေခံဖိုင်များနှင့် လိုက်လျောညီထွေမှု"
 
 msgid "Desktop"
 msgstr "ဒက်စ်တော့ပ်"
@@ -77,14 +920,80 @@ msgstr "ဒက်စ်တော့ပ်"
 msgid "Details"
 msgstr "အသေးစိတ်"
 
+msgid "Detected"
+msgstr "တွေ့ရှိ"
+
 msgid "Device"
 msgstr "စက်"
+
+msgid "Device mode"
+msgstr "ကိရိယာပုံစံ"
+
+msgid "Device status"
+msgstr "ကိရိယာ အခြေအနေ"
+
+msgid "Device, versions and installation"
+msgstr "Device, ဗားရှင်းနှင့် တပ်ဆင်ခြင်း"
 
 msgid "Devices"
 msgstr "စက်များ"
 
+msgid "Diagnose"
+msgstr "ရောဂါလက္ခဏာ"
+
 msgid "Diagnostics"
 msgstr "စစ်ဆေးခြင်း"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "ရောဂါရှာဖွေရေးနှင့် RPM integrity ကို"
+
+msgid "Disabled"
+msgstr "အလိုအလျောက်"
+
+msgid "Discard RAM copy"
+msgstr "RAM မိတ္တူကို စွန့်ပစ်ပါ"
+
+msgid "Discharging"
+msgstr "ထုတ်ယူခြင်း"
+
+msgid "Disconnect"
+msgstr "ဆက်သွယ်မှုကို ရပ်တန့်ပါ"
+
+msgid "Disconnected"
+msgstr "ဆက်သွယ်မှု ပြတ်သွားသည်"
+
+msgid "Disk"
+msgstr "ခွေ"
+
+msgid "Disk & network"
+msgstr "ဒစ်ဂျစ်တယ်ကွန်ယက်"
+
+msgid "Disk check"
+msgstr "ခွေစစ်ဆေးခြင်း"
+
+msgid "Disk passphrase"
+msgstr "ခွေစကားဝှက်"
+
+msgid "Disk report"
+msgstr "ခွေအစီရင်ခံစာ"
+
+msgid "Disk response unavailable"
+msgstr "ခွေတုံ့ပြန်မှု မရရှိနိုင်ပါ"
+
+msgid "Disk usage"
+msgstr "ခွေအသုံးပြုမှု"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "ဒစ်ဂျစ်တယ် · UFS + USB / ကွန်ယက် · loopback အပါအဝင်"
+
+msgid "Display"
+msgstr "ဖော်ပြချက်"
+
+msgid "Display and CPU"
+msgstr "မျက်နှာပြင်နှင့် CPU"
+
+msgid "Display and appearance"
+msgstr "မျက်နှာပြင်နှင့်ပုံသဏ္ဍာန်"
 
 msgid "Display, security and input"
 msgstr "မျက်နှာပြင်၊ လုံခြုံရေးနှင့် ထည့်သွင်းမှု"
@@ -92,29 +1001,428 @@ msgstr "မျက်နှာပြင်၊ လုံခြုံရေးန�
 msgid "Done"
 msgstr "ပြီးပါပြီ"
 
+msgid "Download"
+msgstr "ဒေါင်းလုဒ်လုပ်"
+
+msgid "Download system archive"
+msgstr "စနစ်ဖိုင်ထုပ်ကိုဒေါင်းလုပ်လုပ်ပါ"
+
+msgid "Downloading"
+msgstr "ဒေါင်းလုပ်ဆွဲနေသည်"
+
+msgid "Downloading system…"
+msgstr "ဆွဲချခြင်းစနစ်…"
+
+msgid "Downloads and ADB sideload"
+msgstr "ဒေါင်းလုပ်များနှင့် ADB sideload"
+
+msgid "Dual"
+msgstr "နှစ်ကြိမ်"
+
+msgid "Duplicate files"
+msgstr "ဖိုင်များကိုပုံတူပွားပါ"
+
+msgid "Each account has its own trusted computers."
+msgstr "အကောင့်တိုင်းတွင် ယုံကြည်စိတ်ချရသော ကွန်ပျူတာများရှိသည်။"
+
+msgid "Each system copy matches its boot slot."
+msgstr "စနစ်ကူးယူမှုတိုင်းသည် boot slot နှင့်ကိုက်ညီသည်"
+
 msgid "Edit"
 msgstr "Eတည်းဖြတ်"
+
+msgid "Empty folder"
+msgstr "ဖိုင်တွဲအလွတ်"
+
+msgid "Enable 5 min"
+msgstr "ခွင့်ပြုပါ 5 min"
+
+msgid "Enabled"
+msgstr "ခွင့်ပြုထား"
+
+msgid "Encrypt"
+msgstr "လျှို့ဝှက်စာသား"
+
+msgid "Encrypt and back up"
+msgstr "လျှို့ဝှက်စာဝှက်တာနှင့် backup လုပ်ခြင်း"
+
+msgid "Encrypt file"
+msgstr "ဖိုင်ကို လျှို့ဝှက်ရေးယူပါ"
+
+msgid "Encrypted USB backup"
+msgstr "လျှို့ဝှက်ထားသော USB backup"
+
+msgid "Encrypted partition backups"
+msgstr "လျှို့ဝှက်ထားသော partition backups"
+
+msgid "Encrypted remote backup"
+msgstr "လျှို့ဝှက်စာဝှက်တာ"
 
 msgid "Encryption"
 msgstr "ဝှက်စာဖွက်ခြင်း -"
 
+msgid "Enter"
+msgstr "ဝင်ပါ"
+
+msgid "Enter the backup passphrase."
+msgstr "သိမ်းဆည်းထားသော စကားဝှက်ကို ရိုက်ထည့်ပါ"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "မူရင်းကို ထည့်ပါ userdata နမူနာကြည့်ရန်အရည်အသွေး."
+
+msgid "Erase"
+msgstr "ဖျက်ပစ်"
+
+msgid "Erase all data and install"
+msgstr "ဒေတာအားလုံးကိုပယ်ဖျက်ပြီး သွင်းပါ"
+
+msgid "Erase and install"
+msgstr "ဖယ်ရှားပြီး ထည့်သွင်းပါ"
+
+msgid "Error "
+msgstr "အမှား "
+
+msgid "Error help"
+msgstr "ချို့ယွင်းချက် အကူအညီ"
+
 msgid "Errors"
 msgstr "အမှား"
+
+msgid "Errors corrected."
+msgstr "အမှားများပြင်ဆင်ထားသည်။"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "အမှားများ တွေ့ရှိရသည်။ အလိုအလျောက် ပြုပြင်ရန် မကြိုးစားမီ バックアップယူပါ။"
+
+msgid "Estimate"
+msgstr "ခန့်မှန်းချက်"
+
+msgid "Estimate includes excluded files."
+msgstr "ခန့်မှန်းချက်တွင် ဖိုင်များ မပါဝင်ပါ"
+
+msgid "Estimate unavailable"
+msgstr "ခန့်မှန်းချက် မရရှိနိုင်ပါ"
+
+msgid "Estimated full in · "
+msgstr "တွင်ခန့်မှန်းပြည့်စုံ · "
+
+msgid "Estimated wear · A"
+msgstr "ခန့်မှန်း wear · A"
+
+msgid "Estimated wear · B"
+msgstr "ခန့်မှန်း wear · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "boot, firmware, အသိအမှတ်ပြု key များနှင့် caches များကိုဖယ်ရှားသည်။"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "အပိုပစ္စည်းများကို မထည့်ပါ · 0 – 100%"
+
+msgid "Execute"
+msgstr "လုပ်ဆောင်ချက်"
+
+msgid "Existing dual boot"
+msgstr "ရှိပြီးသား dual boot"
+
+msgid "Existing files are preserved."
+msgstr "ရှိပြီးသားဖိုင်များကိုသိမ်းထားသည်"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ရှိပြီးသား ပိုင်းများကို နှစ်ကြိမ်မရေနိုင်ဘူး"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "မျှော်လင့် Uke Fedora manifest.json, SHA256SUMS, boot.img နှင့် linux.img သို့မဟုတ် userdata.img."
+
+msgid "Expired"
+msgstr "သက်တမ်းကုန်ပြီ"
+
+msgid "Export"
+msgstr "ထုတ်ပို့ပါ"
+
+msgid "Export as a file on USB"
+msgstr "USB ပေါ်တွင်ဖိုင်အဖြစ်ပို့ပါ"
+
+msgid "Export image"
+msgstr "ရုပ်ပုံကို ထုတ်ယူပါ"
+
+msgid "Export to USB"
+msgstr "USB သို့ပို့ပါ"
+
+msgid "Export unencrypted image to USB"
+msgstr "USB ထဲသို့ လျှို့ဝှက်မထားသည့် ပုံရိပ်ဖိုင်ကို ထုတ်ယူပါ"
+
+msgid "External volume"
+msgstr "ပြင်ပ အသံဖိုင်"
+
+msgid "Extract"
+msgstr "ထုတ်ယူပါ"
+
+msgid "Extract to folder"
+msgstr "ဖိုင်တွဲသို့ထုတ်ယူပါ"
+
+msgid "Extraction folder"
+msgstr "ဖိုင်တွဲကိုထုတ်ယူပါ"
+
+msgid "Extras"
+msgstr "အပိုပစ္စည်းများ"
+
+msgid "Failed service start"
+msgstr "ဝန်ဆောင်မှု စတင်မှု မအောင်မြင်ပါ"
+
+msgid "Failed services"
+msgstr "ဝန်ဆောင်မှုများ မအောင်မြင်ပါ"
+
+msgid "Failed. Check your entries."
+msgstr "မအောင်မြင်ပါ။ သင့်ရဲ့ ထည့်သွင်းချက်များကို စစ်ဆေးပါ။"
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot စုံတွဲကိုပြင်ဆင်ထားသည်"
+
+msgid "February"
+msgstr "ဖေဖော်ဝါရီ"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / ရေးယူနိုင်သော CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora ဖိုင်များနှင့်ဤအကောင့်၏အိမ်. boot ကိုမပါဘဲ, firmware ကို, သိသောခလုတ်များနှင့် caches. ပုဂ္ဂလိကဖိုင်များကို sensitive data ပါဝင်နိုင်သည်။"
+
+msgid "Fedora in "
+msgstr "Fedora တွင် "
+
+msgid "Fedora only"
+msgstr "Fedora သက်သက်"
+
+msgid "Fedora packages"
+msgstr "Fedora Packages များ"
+
+msgid "Fedora repair center"
+msgstr "Fedora ပြင်ဆင်ရေးစင်တာ"
+
+msgid "Fedora root"
+msgstr "Fedora Root များ"
+
+msgid "Fedora root verified"
+msgstr "Fedora root ကိုစစ်ဆေး"
+
+msgid "Fedora share"
+msgstr "Fedora မျှဝေခြင်း"
+
+msgid "Fedora share (%)"
+msgstr "Fedora မျှဝေ (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora သည် အပိုပစ္စည်းများနောက်တွင်ကျန်ရှိသောနေရာအားလုံးကိုအသုံးပြုသည်"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · အနည်းဆုံး 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora ·ဖတ်ရန်နှင့်ရေးရန်"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora၊ ဒစ်နှင့် တာမီနယ်"
 
+msgid "Fetching GitHub releases…"
+msgstr "GitHub ဖြန့်ချိချက်ရယူခြင်း…"
+
+msgid "Fetching releases…"
+msgstr "ထုတ်ဝေမှုများကိုယူနေသည်…"
+
+msgid "File changed. Select it again."
+msgstr "ဖိုင်ပြောင်းသွားပြီ။ ထပ်ရွေးပါ"
+
+msgid "File copy"
+msgstr "ဖိုင်ကူးယူ"
+
+msgid "File could not be saved"
+msgstr "ဖိုင်ကို သိမ်းဆည်းလို့မရဘူး"
+
+msgid "File details"
+msgstr "ဖိုင်အသေးစိတ်"
+
+msgid "File integrity"
+msgstr "ဖိုင်တည်မြဲမှု"
+
+msgid "File name"
+msgstr "ဖိုင်အမည်"
+
+msgid "File operation in progress."
+msgstr "ဖိုင် လုပ်ဆောင်ချက် လုပ်ဆောင်နေသည်"
+
+msgid "File restored"
+msgstr "ဖိုင်ကို ပြန်တည်ဆောက်"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ဖိုင်ဝန်ဆောင်မှု ရပ်တန့်သွားသည်။ ကွန်ယက်ဆက်သွယ်မှု လုပ်ဆောင်နေဆဲ"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ဖိုင်မျှဝေခြင်းနှင့် တာမင်နယ်အတွက် အုပ်ချုပ်သူစကားဝှက်လိုအပ်သည်။"
+
+msgid "File system"
+msgstr "ဖိုင်စနစ်"
+
+msgid "File systems"
+msgstr "ဖိုင်စနစ်များ"
+
+msgid "File transfer · Back to SSH"
+msgstr "file transfer · SSH ကိုပြန်သွားပါ"
+
 msgid "Files"
 msgstr "ဖိုင်များ"
+
+msgid "Files and shell"
+msgstr "ဖိုင်များနှင့် shell"
+
+msgid "Files extracted"
+msgstr "ဖိုင်များကိုထုတ်ယူ"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ဖိုင်များကိုအသစ်တစ်ခုသို့သွားမည် Uke-… သင့်ရဲ့အိမ်မှာဖိုင်တွဲ. ရှိပြီးသားဖိုင်များကိုသိမ်းထားသည်."
+
+msgid "Filesystem"
+msgstr "ဖိုင်စနစ်"
+
+msgid "Filesystem check"
+msgstr "ဖိုင်စနစ်စစ်ဆေးခြင်း"
+
+msgid "Filesystem clean."
+msgstr "ဖိုင်စနစ်ကိုရှင်းလင်းပါ"
+
+msgid "Filters"
+msgstr "အစစ်များ"
+
+msgid "First install"
+msgstr "ပထမဆုံး သွင်းပါ"
+
+msgid "First only"
+msgstr "ပထမဆုံးသာ"
+
+msgid "Flashlight"
+msgstr "လျှပ်စစ်မီး"
+
+msgid "Flashlight unavailable."
+msgstr "လျှပ်စစ်မီး မရနိုင်ပါ။"
+
+msgid "Flashlight · 60 s"
+msgstr "လျှပ်စစ်မီး · 60 s"
+
+msgid "Folder"
+msgstr "ဖိုင်တွဲ"
 
 msgid "Folders and permissions"
 msgstr "ဖိုင်တွဲနှင့် ခွင့်ပြုချက်များ"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB အတွက်, အိမ်မှ Backup ကိုဝင်ရောက်."
+
+msgid "Forget"
+msgstr "မေ့ထား"
+
+msgid "Forget saved network?"
+msgstr "သိမ်းဆည်းထားသော ကွန်ရက်ကို မေ့သွားပါသလား။"
+
+msgid "Forget this computer"
+msgstr "ဒီကွန်ပျူတာကို မေ့ထား"
+
+msgid "Format status unavailable"
+msgstr "ဖိုင်စနစ် အခြေအနေ မရရှိနိုင်ပါ"
+
+msgid "Format unverified"
+msgstr "ပုံစံကို မစစ်ဆေးပါ"
+
+msgid "Formatting ext4"
+msgstr "ext4 ပုံစံချခြင်း"
+
+msgid "Free space and cache"
+msgstr "နေရာလွတ်နှင့် cache"
+
+msgid "Friday"
+msgstr "သောကြာ"
+
+msgid "Full"
+msgstr "အားပြည့်ပြီ"
+
+msgid "Full + reserve"
+msgstr "ပြည့်စုံ + စီမံခန့်ခွဲ"
+
+msgid "Full backup"
+msgstr "လုံခြုံရေး သိမ်းဆည်းမှု"
+
+msgid "Full file backup"
+msgstr "ဖိုင်ကို backup လုပ်ပါ"
+
+msgid "Full or incremental"
+msgstr "အပြည့်အစုံ ဒါမှမဟုတ် တိုးမြှင့်"
+
+msgid "Full stall"
+msgstr "မှတ်ဉာဏ် လုံးဝ ကုန်သွားသည်"
+
+msgid "GPT and rollback"
+msgstr "GPT နှင့်ပြန်သွားပါ"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT ပြောင်းလဲခြင်း · ဒေတာဆုံးရှုံးမှုအန္တရာယ်"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT ပြောင်းလဲမှုများသည်ဒေတာများကိုပယ်ဖျက်နိုင်သည်။ဖိုင်စနစ်များကိုမရွှေ့ပါ"
+
+msgid "GPT digest failed"
+msgstr "GPT ကောက်နှုတ်ချက် မအောင်မြင်ပါ"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT သည်ဖိုင်များကိုပြန်မသိမ်းပါ၊ကိုယ်ပိုင် backup လိုအပ်သည်"
+
+msgid "GPT header checksum differs"
+msgstr "GPT header checksum ကွဲပြားသည်"
+
+msgid "GPT map and USB edits"
+msgstr "GPT မြေပုံနှင့် USB တည်းဖြတ်"
+
+msgid "GPT name"
+msgstr "GPT နာမည်"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT ရင်းမြစ်ဖတ်ခြင်း မပြီးဆုံးသေးပါ"
+
+msgid "GPT tools"
+msgstr "GPT ကိရိယာ"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT ကိုစစ်ဆေးပြီးပြီ။ စနစ်ပုံရိပ်များကိုမစတင်မီ သွင်းပါ"
+
+msgid "Gateway"
+msgstr "ဝင်ပေါက်"
+
+msgid "Generations"
+msgstr "မျိုးဆက်များ"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub ဝင်ရောက်ခွင့်သို့မဟုတ်အတည်ပြုမှုပျက်ကွက်။"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ဒေသခံ ZIP နှင့် USB"
+
 msgid "Go back"
 msgstr "ပြန်လှည့်ရန်"
 
+msgid "Go to path · home / usb"
+msgstr "လမ်းကြောင်းကိုသွားပါ ·အိမ် / USB"
+
+msgid "Good"
+msgstr "ကောင်းတယ်"
+
+msgid "Graphics"
+msgstr "ဂရပ်ဖစ်"
+
+msgid "Grid"
+msgstr "ဂရစ်ကတ်"
+
 msgid "Group"
 msgstr "အုပ်စု"
+
+msgid "Grow…"
+msgstr "ကြီးထွားမှု…"
 
 msgid "Help"
 msgstr "အကူအညီ"
@@ -122,35 +1430,410 @@ msgstr "အကူအညီ"
 msgid "Hidden"
 msgstr "ဖွက်ထား"
 
+msgid "Hidden SSID"
+msgstr "SSID ပျောက်နေသည်"
+
+msgid "Hidden Wi-Fi"
+msgstr "ပုန်းကွယ်နေသော Wi-Fi"
+
 msgid "Hide"
 msgstr "Hဖွက်မည်"
+
+msgid "Hide hidden files"
+msgstr "ပုန်းနေသောဖိုင်များကိုဖုံးကွယ်ပါ"
+
+msgid "Hide keyboard"
+msgstr "ကီးဘုတ်ကို ဖုံးကွယ်ပါ"
+
+msgid "History"
+msgstr "မှတ်တမ်း"
 
 msgid "Home"
 msgstr "အိမ်"
 
+msgid "Home files"
+msgstr "အိမ်ဖိုင်များ"
+
+msgid "Home files differing between the selected archives"
+msgstr "ရွေးချယ်ထားသောဖိုင်ထုပ်များအကြားတွင်အိမ်ဖိုင်များကွဲပြားနေသည်"
+
 msgid "Home folder"
 msgstr "အိမ်ဖိုင်တွဲ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "အိမ်ဖိုင်တွဲ · တစ်ခုတည်းဖိုင် · 1 GiB အများဆုံး"
+
+msgid "Hot"
+msgstr "အပူ"
+
+msgid "I understand. Continue"
+msgstr "ငါနားလည်. ဆက်လက်"
+
+msgid "I verified my backup and recovery path"
+msgstr "ကျွန်ုပ်၏ backup နှင့် restore path ကိုစစ်ဆေးခဲ့သည်"
+
+msgid "I/O error"
+msgstr "I/O ချို့ယွင်းချက်"
+
+msgid "Identifiers hidden."
+msgstr "အသိအမှတ်ပြုသူများပုန်းကွယ်နေသည်"
+
+msgid "Idle"
+msgstr "အသုံးမပြု"
+
+msgid "Image"
+msgstr "ခွေပုံရိပ်"
+
+msgid "Image exported to USB"
+msgstr "ရုပ်ပုံကို USB သို့ ပို့လိုက်တယ်"
+
+msgid "Image overflow"
+msgstr "ရုပ်ပုံ စွမ်းဆောင်ရည် ကျော်လွန်သွားတယ်"
+
+msgid "Image verified"
+msgstr "ရုပ်ပုံကို စစ်ဆေး"
+
+msgid "Image · Read only"
+msgstr "ပုံရိပ် · ဖတ်ရန်သာ"
+
+msgid "Incremental"
+msgstr "အပြောင်းအလဲများကိုသာ バックアップယူပါ"
+
+msgid "Incremental backup"
+msgstr "အပြောင်းအလဲများကိုသာ バックアップယူပါ"
 
 msgid "Information"
 msgstr "သတင်းအချက်အလက်"
 
+msgid "Initramfs"
+msgstr "အင်တီထရမ်ဖ်"
+
+msgid "Input"
+msgstr "သွင်းပါ"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "ရေးယူနိုင်သော chroot တွင် စစ်ဆေးခြင်း သို့မဟုတ် ပြင်ဆင်ခြင်း"
+
+msgid "Install age"
+msgstr "ထည့်သွင်းမှုအသက်"
+
+msgid "Install stopped · "
+msgstr "သွင်းမှုရပ်တန့်သွားသည် · "
+
+msgid "Installation"
+msgstr "ထည့်သွင်းခြင်း"
+
 msgid "Installation and partitioning"
 msgstr "ထည့်သွင်းခြင်းနှင့် ဒစ်ခွဲခြင်း"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "ထည့်သွင်းခြင်းကိုပိတ်ထားသည်။ ဆက်ရှင်နှင့်ခွေကိုစစ်ဆေးပါ။"
 
 msgid "Installed"
 msgstr "Iတပ်ဆင်ပြီး"
 
+msgid "Installed · Four partitions verified"
+msgstr "Installed · လေး partitions ကိုစစ်ဆေး"
+
+msgid "Insufficient free space."
+msgstr "နေရာလွတ် မလုံလောက်ပါ"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "နေရာမလုံလောက်ပါ။ စွမ်းဆောင်ရည်နှင့် ရွေးချယ်နိုင်သော ပိုင်းများကို စစ်ဆေးပါ"
+
+msgid "Interface language"
+msgstr "ကြားခံ ဘာသာစကား"
+
+msgid "Interface scale"
+msgstr "ကြားခံစကေး"
+
+msgid "Internal layout"
+msgstr "အတွင်းပိုင်း ပုံစံ"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "ရပ်တန့်သွားသောဒေါင်းလုပ်များကို အလိုအလျောက် ဆက်လုပ်မည်"
+
+msgid "Invalid compressed data"
+msgstr "ဖိသိပ်ထားသော ဒေတာသည် မမှန်ကန်ပါ"
+
+msgid "Invalid extent"
+msgstr "မမှန်ကန်သော ခွေအကွာအဝေး"
+
+msgid "Invalid name"
+msgstr "မမှန်ကန်သော အမည်"
+
+msgid "Invalid optional size."
+msgstr "မမှန်တဲ့ ရွေးချယ်စရာ အရွယ်အစား"
+
+msgid "Invalid partition"
+msgstr "မမှန်ကန်သော ဖိုင်တွဲ"
+
+msgid "Invalid signature"
+msgstr "မမှန်ကန်တဲ့ လက်မှတ်"
+
+msgid "Invalid value. Check the size."
+msgstr "မမှန်ကန်တဲ့ တန်ဖိုး။ အရွယ်အစားကို စစ်ဆေးပါ။"
+
+msgid "Irreversible · Active slot"
+msgstr "မပြန်နိုင်ဘူး · သက်ဝင်နေသော နေရာ"
+
+msgid "January"
+msgstr "ဇန်နဝါရီ"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi တွင် ပါဝင်ပါ"
+
+msgid "July"
+msgstr "ဇူလိုင်"
+
+msgid "June"
+msgstr "ဇွန်"
+
+msgid "KDE and GNOME"
+msgstr "KDE နှင့် GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ဖိုင်များကို သိမ်းဆည်းပါသို့မဟုတ် အသစ်စတင်ပါ"
+
+msgid "Keep my personal files"
+msgstr "ကိုယ်ရေးဖိုင်များကို သိမ်းဆည်း"
+
+msgid "Keep power and USB connected."
+msgstr "စွမ်းအင်နှင့် USB ကိုချိတ်ဆက်ထားပါ။"
+
+msgid "Keep power and storage connected."
+msgstr "စွမ်းအင်နှင့်သိုလှောင်မှုဆက်သွယ်ထားပါ။"
+
+msgid "Keep power on until completion."
+msgstr "ပြီးဆုံးသည်အထိ စွမ်းအင်ကို ဖွင့်ထားပါ။"
+
+msgid "Keep power on until the job completes."
+msgstr "အလုပ်ပြီးဆုံးသည်အထိ စွမ်းအင်ကို ဖွင့်ထားပါ။"
+
+msgid "Keep the system"
+msgstr "စနစ်ကို ထိန်းသိမ်းပါ"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "လုပ်ဆောင်ချက်ပြီးဆုံးသည်အထိ တက်ဘလက်အား ဖွင့်ထားပါ။"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "သင်၏စကားဝှက်ကိုသိမ်းထားပါ။ ပြန်လည်မရနိုင်ပါ။"
+
+msgid "Kernel"
+msgstr "ကင်နယ်"
+
+msgid "Kernel and channel"
+msgstr "ကင်နယ်နှင့် ချာနယ်"
+
+msgid "Kernel oops"
+msgstr "ကင်နယ် အိုကေ"
+
+msgid "Kernel panic"
+msgstr "kernel စိုးရိမ်မှု"
+
+msgid "Kernel recovery"
+msgstr "kernel ပြန်လည်တည်ဆောက်ခြင်း"
+
+msgid "Kernel · "
+msgstr "ကင်နယ် · "
+
+msgid "Key exists. Use session only."
+msgstr "ကီးရှိပါသည် ဆက်ရှင်ကိုသာ အသုံးပြုပါ"
+
+msgid "Key installation failed."
+msgstr "ကီးထည့်သွင်းမှု မအောင်မြင်ပါ"
+
+msgid "Keyboard"
+msgstr "ကီးဘုတ်"
+
+msgid "Keyboard layout"
+msgstr "ကီးဘုတ် ပုံစံ"
+
+msgid "Keyboard layout and devices"
+msgstr "ကီးဘုတ် ပုံစံနှင့် ကိရိယာများ"
+
+msgid "Keys only"
+msgstr "ကီးများသာ"
+
+msgid "Keys only · 15 min"
+msgstr "ကီးများသာ · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · ဖတ်ရန်သာ"
+
 msgid "Language"
 msgstr "ဘာသာစကား"
+
+msgid "Language and input"
+msgstr "ဘာသာစကားနှင့် ထည့်သွင်းမှု"
 
 msgid "Language name"
 msgstr "မြန်မာ"
 
+msgid "Last byte"
+msgstr "နောက်ဆုံး ဘိုက်"
+
+msgid "Latest known local package"
+msgstr "နောက်ဆုံးသိရှိသော ဒေသတွင်းပက်ကေ့ချ်"
+
+msgid "Layout"
+msgstr "ပုံစံ"
+
+msgid "Layout changes affect the entire data area."
+msgstr "ပုံစံပြောင်းခြင်းက အချက်အလက်ကြမ်း ဧရိယာတစ်ခုလုံးကို သက်ရောက်မှုရှိတယ်။"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android အတွက်အနည်းဆုံး 64 GiB ထားလိုက်ပါ။"
+
+msgid "Leaving cancels the download."
+msgstr "ထွက်သွားခြင်းဖြင့် ဒေါင်းလုဒ်ကို ရပ်တန့်မည်"
+
+msgid "Light"
+msgstr "အလင်း"
+
+msgid "Lines examined · "
+msgstr "လိုင်းများ စစ်ဆေးခဲ့သည် · "
+
+msgid "Linux space"
+msgstr "Linux အခန်း"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly အကျဉ်းချုပ်"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly extras မရှိဘဲစတော့ userdata ကိုအသုံးပြုသည်။"
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Custom ကို"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · ရွေးချယ်သူမရှိ"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · ရွေးချယ်စရာ partitions"
+
+msgid "List"
+msgstr "စာရင်း"
+
+msgid "List truncated"
+msgstr "စာရင်းကို ဖြတ်တောက်ထားသည်"
+
+msgid "Local "
+msgstr "ဒေသတွင်း "
+
+msgid "Local ZIP"
+msgstr "ဒေသတွင်း ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "ဒေသတွင်းကွန်ယက် · OpenSSH"
+
 msgid "Lock"
 msgstr "သော့ခတ်ရန်"
 
+msgid "Lock and monitor"
+msgstr "Lock and Monitor လုပ်ပါ"
+
+msgid "Lock and session"
+msgstr "လော့ခ်နှင့်ဆက်ရှင်"
+
+msgid "Lock private screens"
+msgstr "ပုဂ္ဂလိက မျက်နှာပြင်များကိုပိတ်ပါ"
+
+msgid "Lock rotation"
+msgstr "လည်ပတ်မှုကို ပိတ်ပါ"
+
+msgid "Lock when idle at home"
+msgstr "အိမ်မှာ အနားယူနေချိန်မှာ ပိတ်ပါ"
+
+msgid "Locking cancels the paused queue."
+msgstr "ခေတ္တရပ်နားထားသော တန်းကို ပိတ်လိုက်သည်"
+
+msgid "Locking ends authorization."
+msgstr "ခွင့်ပြုချက်ကိုပိတ်လိုက်သည်"
+
+msgid "Logs"
+msgstr "မှတ်တမ်းများ"
+
+msgid "Looking for archives…"
+msgstr "ဖိုင်ထုပ်များကိုရှာနေသည်…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / ကိုယ်ရေးဖိုင်များ"
+
+msgid "MTP + serial shell"
+msgstr "MTP + စီးရီး shell ကို"
+
+msgid "MTP · Read and write"
+msgstr "MTP ·ဖတ်ရန်နှင့်ရေးရန်"
+
+msgid "MTP · Read only"
+msgstr "MTP ·ဖတ်ရန်သာ"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "တူညီသောဒရိုင်ဗ်ပေါ်တွင် root subvolume ၏ ဒေသတွင်းမိတ္တူကိုပြုလုပ်ပါ"
+
+msgid "Manage keys"
+msgstr "ကီးများကို စီမံပါ"
+
+msgid "Manual"
+msgstr "လက်စွဲ"
+
+msgid "Manual capacity"
+msgstr "လက်စွဲ စွမ်းဆောင်ရည်"
+
+msgid "March"
+msgstr "မတ်"
+
+msgid "May"
+msgstr "မေ"
+
+msgid "Measured power"
+msgstr "တိုင်းတာထားသော စွမ်းအား"
+
+msgid "Memory"
+msgstr "မှတ်ဉာဏ်"
+
+msgid "Memory in use"
+msgstr "မှတ်ဉာဏ်အသုံးပြုမှု"
+
+msgid "Memory pressure · 10 s"
+msgstr "မှတ်ဉာဏ်ဖိအား · 10 s"
+
+msgid "Memory settings"
+msgstr "မှတ်ဉာဏ် သတ်မှတ်ချက်များ"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "လျှို့ဝှက်ထားသော Android data ၏ပြောင်းရွှေ့မှု unverified ဖြစ်ပါသည်."
+
+msgid "Minimums"
+msgstr "အနည်းဆုံး"
+
+msgid "Missing SSH public key."
+msgstr "SSH အများသုံး လျှို့ဝှက်စကားဝှက်မပါ"
+
+msgid "Missing UFS partition"
+msgstr "UFS ခွဲခြမ်းမှု ပျောက်နေသည်"
+
+msgid "Missing signature"
+msgstr "လက်မှတ် မပါ"
+
+msgid "Mode"
+msgstr "နည်းလမ်း"
+
+msgid "Monday"
+msgstr "တနင်္လာ"
+
+msgid "More actions  ›"
+msgstr "ပိုပြီးလုပ်ဆောင်ချက်များကို ›"
+
 msgid "Mount"
 msgstr "တပ်ဆင်"
+
+msgid "Mount failure"
+msgstr "မောင်းနှင်မှု မအောင်မြင်ပါ"
+
+msgid "Mount read-only"
+msgstr "ဖတ်ရန်သာ ပေါင်းထည့်ပါ"
 
 msgid "Mouse"
 msgstr "မောက်"
@@ -158,38 +1841,344 @@ msgstr "မောက်"
 msgid "Move"
 msgstr "Mရွေ့"
 
+msgid "Move to"
+msgstr "နေရာသို့ ရွှေ့ပါ"
+
 msgid "Moving"
 msgstr "ရွေ့နေသည်"
+
+msgid "My files over USB"
+msgstr "USB ပေါ်တွင်ကျွန်ုပ်၏ဖိုင်များ"
 
 msgid "Name"
 msgstr "အမည်"
 
+msgid "Name already exists. Choose a new name."
+msgstr "အမည်ရှိပြီးသားပါ၊ အမည်အသစ် ရွေးပါ"
+
+msgid "Name ↑"
+msgstr "နာမည် ↑"
+
+msgid "Name…"
+msgstr "ဖိုင်အမည်…"
+
 msgid "Network"
 msgstr "ကွန်ရက်"
+
+msgid "Network active"
+msgstr "ကွန်ယက် သက်ဝင်နေသည်"
+
+msgid "Network backup"
+msgstr "ကွန်ယက် バックアップ"
+
+msgid "Network operation failed"
+msgstr "ကွန်ရက် လုပ်ဆောင်ချက် မအောင်မြင်ဘူး"
+
+msgid "Network profiles"
+msgstr "ကွန်ယက်အမည်စာရင်းများ"
+
+msgid "Network removed"
+msgstr "ကွန်ယက်ကို ဖယ်ရှားလိုက်သည်"
+
+msgid "Network session ended."
+msgstr "ကွန်ရက် ဆက်ရှင် ပြီးဆုံးသွားသည်"
+
+msgid "Network task"
+msgstr "ကွန်ယက်လုပ်ငန်း"
+
+msgid "Network · RX + TX"
+msgstr "ကွန်ယက် · RX + TX"
+
+msgid "New"
+msgstr "အသစ်"
+
+msgid "New file path"
+msgstr "ဖိုင်လမ်းကြောင်းအသစ်"
 
 msgid "New folder"
 msgstr "ဖိုင်တွဲအသစ်"
 
+msgid "New unencrypted .img file"
+msgstr "လျှို့ဝှက်ချက်မထားသည့် .img ဖိုင်အသစ်"
+
+msgid "Next"
+msgstr "နောက်စာမျက်နှာ"
+
+msgid "Next RAM terminal"
+msgstr "နောက်ထပ် RAM တာမင်နယ်"
+
+msgid "Next boot target"
+msgstr "နောက်ထပ် စတင်ရန် ရည်ရွယ်ချက်"
+
+msgid "Next boot · "
+msgstr "နောက်ထပ် စတင်ပါ · "
+
+msgid "No Android data or shared boot state."
+msgstr "Android data သို့မဟုတ် shared boot state မရှိပါ။"
+
+msgid "No IPv4"
+msgstr "IPv4 မရှိပါ"
+
+msgid "No USB data link"
+msgstr "USB ဒေတာချိတ်ဆက်မှုမရှိပါ"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ဒီရွေးချယ်မှုအတွက် USB မှတ်တမ်းမရှိပါ။ ပထမဆုံး လုံခြုံရေး သိမ်းဆည်းပါ"
+
+msgid "No adjacent space"
+msgstr "အနီးနားမှာ နေရာလွတ်မရှိ"
+
+msgid "No battery"
+msgstr "ဘက်ထရီမရှိ"
+
+msgid "No differences in these home files."
+msgstr "ဒီအိမ်ဖိုင်တွေမှာ ကွဲပြားမှုမရှိဘူး"
+
+msgid "No disks"
+msgstr "ခွေမရှိပါ"
+
+msgid "No eligible Fedora administrator."
+msgstr "Fedora စီမံခန့်ခွဲသူ မရှိပါ"
+
+msgid "No eligible administrator"
+msgstr "စီမံခန့်ခွဲသူမရှိ"
+
+msgid "No eligible archives."
+msgstr "ဖိုင်ထုပ်များမရရှိနိုင်ပါ"
+
+msgid "No image"
+msgstr "ရုပ်ပုံမရှိ"
+
+msgid "No items yet."
+msgstr "အရာများမရှိသေးပါ"
+
+msgid "No matches"
+msgstr "အံဝင်ခွင်ကျမရှိ"
+
+msgid "No matching archives."
+msgstr "ဖိုင်ထုပ်များ မတူညီပါ"
+
+msgid "No networks found. Scan again."
+msgstr "ကွန်ယက်များ မတွေ့ပါ"
+
+msgid "No partitions in this view."
+msgstr "ဒီမြင်ကွင်းမှာ ခွဲခြမ်းမှုမရှိပါ"
+
+msgid "No password required"
+msgstr "စကားဝှက်မလိုပါ"
+
+msgid "No records"
+msgstr "မှတ်တမ်းမရှိ"
+
+msgid "No records available."
+msgstr "မှတ်တမ်းမရှိပါ"
+
+msgid "No records to export."
+msgstr "ပို့ရန်မှတ်တမ်းမရှိပါ"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "ကွန်ပျူတာမှတုံ့ပြန်မှုမရှိပါ. USB data cable ကိုစစ်ဆေးပြီးထပ်မံကြိုးစားပါ။"
+
+msgid "No saved computers"
+msgstr "သိမ်းဆည်းထားသော ကွန်ပျူတာမရှိပါ"
+
+msgid "No sideload files."
+msgstr "ဘေးဘက်မှဖိုင်များကိုမတင်ပါ"
+
+msgid "No signature"
+msgstr "လက်မှတ်မရှိ"
+
+msgid "No split without extra partitions."
+msgstr "အပိုပိုင်းခြားခြင်းမရှိဘဲခွဲဝေခြင်းမရှိပါ"
+
+msgid "No trusted keyring"
+msgstr "ယုံကြည်စိတ်ချရသော ကီးဘုတ်မရှိ"
+
+msgid "No verified GPT."
+msgstr "GPT ကိုစစ်ဆေးခြင်းမရှိပါ"
+
+msgid "No verified installation path."
+msgstr "ထည့်သွင်းမှုလမ်းကြောင်းကိုစစ်ဆေးခြင်းမရှိပါ"
+
+msgid "No verified reset image available."
+msgstr "အတည်ပြုထားတဲ့ ပြန်ချိန်တဲ့ ရုပ်ပုံ မရှိဘူး"
+
+msgid "No visible error entries"
+msgstr "မြင်နိုင်သောအမှားဝင်ရောက်မှုမရှိပါ"
+
+msgid "Normal"
+msgstr "ပုံမှန်"
+
+msgid "Not charging"
+msgstr "မအားသွင်းပါ"
+
+msgid "Not mounted"
+msgstr "မတပ်ဆင်ပါ"
+
+msgid "November"
+msgstr "နိုဝင်ဘာ"
+
+msgid "OK"
+msgstr "ကောင်းပြီ"
+
+msgid "October"
+msgstr "အောက်တိုဘာ"
+
+msgid "Off"
+msgstr "အလိုအလျောက်"
+
 msgid "Offline"
 msgstr "အော့ဖ်လိုင်း"
+
+msgid "Offline check"
+msgstr "လိုင်းပြင်ပ စစ်ဆေးခြင်း"
+
+msgid "On"
+msgstr "ခွင့်ပြုထား"
+
+msgid "On-screen keyboard"
+msgstr "မျက်နှာပြင်ပေါ်ရှိ ကီးဘုတ်"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "အမည်မဲ့ အကျဉ်းချုပ်များသာ USB သို့ရေးသားသည်။"
+
+msgid "Only empty folders can be deleted."
+msgstr "အလွတ်ဖြစ်သော ဖိုင်တွဲများသာ ဖယ်ရှားနိုင်သည်"
+
+msgid "Only local package information is shown."
+msgstr "ဒေသတွင်းပက်ကေ့ချ်အချက်အလက်များကိုသာပြသသည်"
+
+msgid "Only the code and brief explanation are included."
+msgstr "တစ်ခုတည်းကိုသာကုဒ်နှင့်အတိုချုပ်ရှင်းပြချက်ပါဝင်သည်။"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "သင့်ရဲ့ကိုယ်ပိုင် PC ကိုသာယုံကြည်. ဒီ session ကို Wi-Fi ကိုစီမံခန့်ခွဲနိုင်ပါတယ်, SSH, ဖိုင်များ, ukerec မှတဆင့် backups နှင့် update ကို. Shell အလုပ်အခန်းကဏ္ဍသည်ယာယီဖြစ်ပါသည်."
 
 msgid "Open"
 msgstr "ဖွင့်"
 
+msgid "Open MTP read-only"
+msgstr "MTP ဖတ်ရန်သာဖွင့်ပါ"
+
+msgid "Open USB from Home first."
+msgstr "ပထမဦးဆုံးအိမ်မှ USB ကိုဖွင့်ပါ."
+
 msgid "Open folder"
 msgstr "ဖိုင်တွဲဖွင့်"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP လက်မှတ်ကို စစ်ဆေး"
+
+msgid "Operation failed"
+msgstr "လုပ်ဆောင်ချက် မအောင်မြင်ပါ"
+
+msgid "Operation failed."
+msgstr "လုပ်ဆောင်ချက် မအောင်မြင်ပါ"
+
+msgid "Operation failed. Try again."
+msgstr "လုပ်ဆောင်ချက် မအောင်မြင်ပါ၊ ထပ်ကြိုးစားပါ"
+
+msgid "Operation stopped. "
+msgstr "လုပ်ဆောင်ချက်ရပ်တန့်သွားသည် "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "လုပ်ဆောင်ချက် မရရှိနိုင်ပါ။ boot လိုအပ်ချက်များကို စစ်ဆေးပါ"
+
+msgid "Optional partitions"
+msgstr "ရွေးချယ်စရာ ပိုင်းခြားခြင်းများ"
+
+msgid "Original extent"
+msgstr "မူရင်း အကျယ်အဝန်း"
+
+msgid "Original partition table."
+msgstr "မူရင်း partition table"
+
+msgid "Original userdata capacity"
+msgstr "မူရင်း userdata စွမ်းဆောင်ရည်"
 
 msgid "Other"
 msgstr "အခြား"
 
+msgid "Other swap or unsupported kernel"
+msgstr "အခြား swap သို့မဟုတ် မထောက်ပံ့သော kernel"
+
+msgid "Out of memory"
+msgstr "မှတ်ဉာဏ် ကုန်ပြီ"
+
+msgid "Over voltage"
+msgstr "ကျော်ဗို့အား"
+
+msgid "Overheat"
+msgstr "အပူလွန်ကဲ"
+
+msgid "Overview"
+msgstr "အကျဉ်းချုပ်"
+
+msgid "Overwrite data"
+msgstr "ဒေတာများကို ထပ်ရေးပါ"
+
 msgid "Owner"
 msgstr "ပိုင်ရှင်"
+
+msgid "Owner ID is preserved."
+msgstr "ပိုင်ရှင် ID ကိုထိန်းသိမ်းထားသည်။"
 
 msgid "Ownership"
 msgstr "ပိုင်ဆိုင်မှု"
 
+msgid "PNG saved to your home folder."
+msgstr "အိမ်ဖိုင်တွဲထဲကို သိမ်းဆည်းထားတဲ့ PNG"
+
+msgid "Package history"
+msgstr "ပက်ကေ့ချ်သမိုင်း"
+
+msgid "Package installation"
+msgstr "ပက်ကေ့ချ် ထည့်သွင်းခြင်း"
+
+msgid "Partition backup verified"
+msgstr "ခွဲခြမ်းမှု バックアップစစ်ဆေးပြီးပြီ"
+
+msgid "Partition details"
+msgstr "ဖိုင်တွဲအသေးစိတ်များ"
+
+msgid "Partition disk"
+msgstr "ဖိုင်တွဲခွေ"
+
+msgid "Partition manager"
+msgstr "ဖိုင်တွဲစီမံခန့်ခွဲမှု"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partition စီမံကိန်း · 1 MiB အညီအမျှ"
+
+msgid "Partition sizes"
+msgstr "ဖိုင်တွဲအရွယ်အစားများ"
+
+msgid "Partitioning"
+msgstr "ဖိုင်တွဲခွဲခြင်း"
+
+msgid "Partitions"
+msgstr "ခွဲခြမ်းမှု"
+
+msgid "Passed"
+msgstr "ပြီးပြီ"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "စကားဝှက် · 8–128 ဘိုက်စ်"
+
 msgid "Password"
 msgstr "စကားဝှက်"
+
+msgid "Password and key · 5 min"
+msgstr "စကားဝှက်နှင့် ကီး · 5 min"
+
+msgid "Password required"
+msgstr "စကားဝှက်လိုအပ်သည်"
+
+msgid "Password · 5 min"
+msgstr "စကားဝှက် · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "စကားဝှက်၊ အသုံးမပြုသော Lock နှင့် မျှဝေခြင်း"
 
 msgid "Paste"
 msgstr "ပွား"
@@ -197,20 +2186,239 @@ msgstr "ပွား"
 msgid "Pause"
 msgstr "ခေတ္တရပ်မည်"
 
+msgid "Paused"
+msgstr "ခဏရပ်ထားသည်"
+
+msgid "Pending"
+msgstr "စောင့်နေသည်"
+
+msgid "Per action"
+msgstr "လုပ်ဆောင်ချက်အလိုက်"
+
+msgid "Performance"
+msgstr "စွမ်းဆောင်ရည်"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "ဒီအရာကိုအမြဲတမ်းပယ်ဖျက်ပါ"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "ခွင့်ပြုချက် ကုန်ဆုံးချိန် 20 ဆက်သွယ်မှုမရှိသော စက္ကန့်များ. သင်ပြန်စမ်းကြည့်နိုင်သည်."
+
 msgid "Permissions"
 msgstr "ခွင့်ပြုချက်များ"
+
+msgid "Personal data and extra apps are shared."
+msgstr "ပုဂ္ဂလိကဒေတာနှင့်အပို apps များမျှဝေကြသည်။"
+
+msgid "Physical keyboard"
+msgstr "ရုပ်ပိုင်းဆိုင်ရာ ကီးဘုတ်"
+
+msgid "Physical partitions"
+msgstr "ရုပ်ပိုင်းဆိုင်ရာ ခွဲခြမ်းမှု"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "နေရာချပါ 24 Dec တည်ငြိမ်သော သို့မဟုတ် ထောက်ပံ့ထားသော Xiaomi firmware ကို ZIP တွင် USB ဒရိုက်ဗ် root သို့မဟုတ် လုပ်ဆောင်ပါ adb sideload file.zip PC ပေါ်မှာ. ဒီအဆင့်က ဖိုင်ကို ထဲသို့သာ ထည့်သွင်းသည် RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ထုတ်ဝေသူရဲ့ကိုက်ညီ .zip.asc လက်မှတ် ZIP ဘေးမှာနေရာချ."
+
+msgid "Plan new layout"
+msgstr "ပုံစံအသစ်ကို စီစဉ်ပါ"
+
+msgid "Planned · information only"
+msgstr "စီစဉ်ထား · information only"
+
+msgid "Please wait…"
+msgstr "စောင့်ပါ…"
+
+msgid "Poor"
+msgstr "မကောင်းဘူး"
+
+msgid "Power button · Turn off display"
+msgstr "Power Button · မျက်နှာပြင်ပိတ်"
+
+msgid "Power or layout changed"
+msgstr "စွမ်းအား သို့မဟုတ် ပုံစံပြောင်း"
+
+msgid "Power source"
+msgstr "စွမ်းအင်အရင်းအမြစ်"
+
+msgid "Powered"
+msgstr "စွမ်းအင်သုံး"
+
+msgid "Preflight changed"
+msgstr "အစပိုင်း စစ်ဆေးမှုများ ပြောင်းလဲသွားသည်"
+
+msgid "Prepares files only. No partition writes."
+msgstr "ဖိုင်များကိုသာပြင်ဆင်သည်။ ပိုင်းခြားရေးသားခြင်းမရှိပါ"
+
+msgid "Preparing encrypted backup"
+msgstr "လျှို့ဝှက်ထားသော backup ကိုပြင်ဆင်နေသည်"
+
+msgid "Preparing installation"
+msgstr "သွင်းရန်ပြင်ဆင်နေသည်"
+
+msgid "Preparing system files…"
+msgstr "စနစ်ဖိုင်များကိုပြင်ဆင်နေသည်…"
 
 msgid "Preview"
 msgstr "အကြိုမြင်ကွင်း"
 
+msgid "Preview unavailable."
+msgstr "နမူနာကြည့်ရန် မရရှိနိုင်ပါ။"
+
+msgid "Previous"
+msgstr "ရှေ့က"
+
+msgid "Previous boot"
+msgstr "ရှေ့က စတင်မှု"
+
+msgid "Privacy"
+msgstr "ပုဂ္ဂလိက"
+
+msgid "Processes"
+msgstr "လုပ်ငန်းစဉ်များ"
+
+msgid "Processing"
+msgstr "လုပ်ဆောင်နေသည်"
+
+msgid "Processor"
+msgstr "စီပီယူ"
+
+msgid "Profile permissions"
+msgstr "ခွင့်ပြုချက်"
+
 msgid "Properties"
 msgstr "ကိုယ်ပိုင်လက္ခဏာများ"
+
+msgid "Proposed layout"
+msgstr "အကြံပြုထားသော ပုံစံ"
+
+msgid "Protected"
+msgstr "ကာကွယ်ထားသည်"
+
+msgid "Protected partition · Cannot edit"
+msgstr "ကာကွယ်ထားသော partition · တည်းဖြတ်လို့မရဘူး"
+
+msgid "Protective MBR signature differs"
+msgstr "ကာကွယ်ရေး MBR လက်မှတ်ကွဲပြားသည်"
+
+msgid "Queue"
+msgstr "တန်းစီ"
+
+msgid "RAM copy required"
+msgstr "RAM တွင် မိတ္တူတစ်ခုလိုအပ်သည်"
+
+msgid "RAM only"
+msgstr "RAM သက်သက်"
+
+msgid "RPM database"
+msgstr "RPM ဒေတာဘေ့စ်"
+
+msgid "RPM integrity"
+msgstr "RPM တည်ငြိမ်မှု"
+
+msgid "Raw disk access"
+msgstr "ဒစ်ဂျစ်တယ်အရင်းအမြစ်များ"
+
+msgid "Raw partition"
+msgstr "ဖိုင်စနစ်မရှိသော ခွေပိုင်း"
+
+msgid "Read"
+msgstr "အဖြူရောင်"
+
+msgid "Read USB drive"
+msgstr "USB drive ကိုဖတ်ပါ"
+
+msgid "Read only"
+msgstr "ဖတ်ရန်သာ"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "·ရှိပြီးသားဖိုင်များကိုမပြောင်းလဲကျန်ရစ်။"
+
+msgid "Read only · GPT"
+msgstr "ဖတ်ရန်သာ · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "ပြီးပြည့်စုံသော partition ကိုဖတ်ပြီး USB ပေါ်တွင် encrypted image ကိုသိမ်းဆည်းပါ။ နှစ်ခုစလုံး boot slots များပြောင်းလဲခြင်းမရှိဘဲနေပါလိမ့်မည်။"
+
+msgid "Read-only MTP"
+msgstr "ဖတ်ရန်သာ MTP"
+
+msgid "Read-only inspection"
+msgstr "ဖတ်ရန်သာ စစ်ဆေးခြင်း"
+
+msgid "Read-only location or access denied."
+msgstr "ဖတ်ရန်သာ တည်နေရာ သို့မဟုတ် ဝင်ရောက်ခွင့် ပိတ်ပင်ထားသည်"
+
+msgid "Read-only snapshot"
+msgstr "ဖတ်ရန်သာ ဓာတ်ပုံ"
+
+msgid "Read-only snapshot created"
+msgstr "ဖတ်ရန်သာ ဓာတ်ပုံကို ဖန်တီးသည်"
+
+msgid "Readback mismatch"
+msgstr "ရေးယူပြီးနောက် စစ်ဆေးခြင်း မအောင်မြင်ပါ"
+
+msgid "Reading USB…"
+msgstr "USB ဖတ်ရှုခြင်း…"
+
+msgid "Reboot system"
+msgstr "စနစ်ကိုပြန်စတင်ပါ"
+
+msgid "Receive ZIP"
+msgstr "ZIP ကိုလက်ခံ"
+
+msgid "Reclaimable"
+msgstr "မှတ်ဉာဏ်"
+
+msgid "Recovery"
+msgstr "ပြန်လည်သိမ်းဆည်း"
+
+msgid "Recovery key saved."
+msgstr "ပြန်လည်သိမ်းဆည်းသည့် ကီး"
+
+msgid "Recovery login only"
+msgstr "ပြန်လည်သိမ်းဆည်းခြင်း ဝင်ရောက်ခွင့်သာ"
+
+msgid "Recovery slots"
+msgstr "ပြန်လည်သိမ်းဆည်းခြင်း slot များ"
+
+msgid "Recovery wizard"
+msgstr "ပြန်လည်သိမ်းဆည်းမှု ကူညီသူ"
+
+msgid "Redact logs"
+msgstr "မှတ်တမ်းများကို တည်းဖြတ်ပါ"
 
 msgid "Refresh"
 msgstr "အသစ်တင်မည်"
 
+msgid "Refresh current sizes."
+msgstr "လက်ရှိ အရွယ်ကို ပြန်ပြင်ပါ"
+
+msgid "Regular archive required"
+msgstr "ပုံမှန်ဖိုင်ထုပ်လိုအပ်သည်"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora ကိုပြန်လည်ထည့်သွင်းပြီး အကောင့်များနှင့် /home ကိုထိန်းသိမ်းပါ"
+
+msgid "Reject"
+msgstr "ငြင်းပယ်"
+
+msgid "Rejected · "
+msgstr "ငြင်းပယ် · "
+
+msgid "Release"
+msgstr "လွှတ်ပေး"
+
+msgid "Release to unlock"
+msgstr "ဖွင့်ရန် လွှတ်ချပါ"
+
 msgid "Remove"
 msgstr "ဖယ်ရှား"
+
+msgid "Removes extra Linux partitions."
+msgstr "Linux partitions များကိုဖယ်ရှားပါ"
 
 msgid "Rename"
 msgstr "အမည်ပြောင်း"
@@ -218,38 +2426,437 @@ msgstr "အမည်ပြောင်း"
 msgid "Repair"
 msgstr "ပြုပြင်ရန်"
 
+msgid "Repair core packages"
+msgstr "core packages များကိုပြင်ဆင်ပါ"
+
+msgid "Repair system"
+msgstr "ပြင်ဆင်ရေးစနစ်"
+
+msgid "Repair with DNF"
+msgstr "DNF နှင့်အတူပြင်ဆင်"
+
+msgid "Repair…"
+msgstr "ပြင်ဆင်ပါ…"
+
+msgid "Report"
+msgstr "အစီရင်ခံစာ"
+
+msgid "Requires a known host and key."
+msgstr "အသိအမှတ်ပြုထားသော ဟိုတယ်နှင့် ကီးလိုအပ်သည်"
+
+msgid "Requires signed installation media."
+msgstr "မှတ်ပုံတင်ထားသော သွင်းယူသည့် မီဒီယာလိုအပ်သည်"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "ကိရိယာမှ မူလ GPT バックアップလိုအပ်သည်"
+
+msgid "Rescue image size"
+msgstr "ရုပ်ပုံ အရွယ်အစားကို ကယ်ဆယ်ပါ"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Fedora အတွက် အနည်းဆုံး 40 GiB စီစဉ်ထားပါ။"
+
 msgid "Reset"
 msgstr "ရီဆက်"
+
+msgid "Reset Fedora"
+msgstr "Fedora ကိုပြန်ချိန်ပါ"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "အလိုအလျောက် IP ကိုနှင့် DNS ကိုပြန်လည်သတ်မှတ်ပါ"
+
+msgid "Reset Linux"
+msgstr "Linux ကိုပြန်ချိန်ပါ"
+
+msgid "Reset complete"
+msgstr "ပြန်ချိန်ပြီးပြီ"
 
 msgid "Restart"
 msgstr "ပြန်စရန်"
 
+msgid "Restart confirmation"
+msgstr "အတည်ပြုချက်ကို ပြန်စတင်ပါ"
+
+msgid "Restart now?"
+msgstr "အခုပြန်စမလား"
+
 msgid "Restore"
 msgstr "မူလအတိုင်း"
+
+msgid "Restore a file from this archive"
+msgstr "ဖိုင်ထုပ်မှဖိုင်ကိုပြန်ယူပါ"
+
+msgid "Restore local kernel"
+msgstr "ဒေသတွင်းကော်နက်ရှင်ကို ပြန်တည်ဆောက်ပါ"
+
+msgid "Restore one file"
+msgstr "ဖိုင်တစ်ဖိုင်ကို ပြန်တည်ဆောက်ပါ"
+
+msgid "Restore stock"
+msgstr "သိုလှောင်မှုကို ပြန်တည်ဆောက်ပါ"
+
+msgid "Restore stock layout"
+msgstr "အရင်းအမြစ် ပုံစံကို ပြန်တည်ဆောက်ပါ"
+
+msgid "Restore the original swappiness."
+msgstr "မူလ swappiness ကို ပြန်တည်ဆောက်ပါ"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "မူလအတိုင်း vmlinuz ကိုက်ညီမှုမှ RPM-စစ်ဆေး linux.img. မူရင်းကို ထိန်းသိမ်းပါ. boot slot များ မပြောင်းလဲပါ."
+
+msgid "Restore your primary group"
+msgstr "သင်၏အဓိကအုပ်စုကိုပြန်တည်ဆောက်ပါ"
+
+msgid "Restores the Android data partition."
+msgstr "Android data partition ကို restore လုပ်ပါ"
 
 msgid "Resume"
 msgstr "Rပြန်၍စတင်မည်"
 
+msgid "Resume chain"
+msgstr "ဆက်လက်လုပ်ဆောင်ပါ"
+
 msgid "Retry"
 msgstr "ပြန်ကြိုးစား"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "အိမ်ပြန်, ext4 သို့မဟုတ် exFAT drive ကို attach နှင့် Backup ကိုမှတဆင့်ဖွင့်."
+
+msgid "Review"
+msgstr "ပြန်လည်သုံးသပ်"
+
+msgid "Review and extract to a folder"
+msgstr "ဖိုင်တွဲထဲသို့ပြန်လည်ဆန်းစစ်ပြီးထုတ်ယူပါ"
+
+msgid "Review errors and export a report"
+msgstr "အမှားများကို ပြန်လည်ဆန်းစစ်ပြီး အစီရင်ခံစာကို ထုတ်ပို့ပါ"
+
+msgid "Review required"
+msgstr "ပြန်လည်သုံးသပ်ရန်လိုအပ်သည်"
+
+msgid "Review…"
+msgstr "ပြန်လည်သုံးသပ်…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "ဒေတာဆုံးရှုံးမှုအန္တရာယ်။ ရည်မှန်းချက်ကိုစစ်ဆေးပါ။"
+
+msgid "Role and state"
+msgstr "အခန်းကဏ္ဍနှင့်အခြေအနေ"
+
+msgid "Role, speed and power"
+msgstr "အခန်းကဏ္ဍ, အမြန်နှုန်းနှင့်စွမ်းအား"
+
+msgid "Root digest mismatch"
+msgstr "root ဖိုင်စနစ် checksum မတူ"
+
+msgid "Root only"
+msgstr "root သက်သက်"
+
+msgid "Root unverified"
+msgstr "root ကိုမစစ်ဆေးသေးပါ"
+
+msgid "Rotation"
+msgstr "လည်ပတ်မှု"
+
+msgid "Running kernel"
+msgstr "လုပ်ဆောင်နေသော kernel"
+
+msgid "Rust shell"
+msgstr "Rust ဆဲလ်"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell သို့မဟုတ် Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux အမှတ်အသားများ"
+
+msgid "SHA finish"
+msgstr "SHA ကိုမပြီးစီးနိုင်ဘူး"
+
+msgid "SHA init"
+msgstr "SHA ကိုမစတင်နိုင်ဘူး"
+
+msgid "SHA update"
+msgstr "SHA ကိုမအသစ်တင်နိုင်ဘူး"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 ကို စစ်ဆေးထားသည်။ ထည့်သွင်းခြင်းမရှိပါ။"
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 ချိန်းတွေ့ ·လက်မှတ်မထိုး"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 မတူညီ"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 စစ်ဆေးပြီး"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 စစ်ဆေးပြီး · လက်မှတ်ကို စစ်ဆေးပါ"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 ကိုစစ်ဆေးပြီးပြီ။ ခွဲခြမ်းစိတ်ဖြာရေးသားခြင်းမရှိပါ"
+
+msgid "SSH destination"
+msgstr "SSH ရည်ရွယ်ချက်"
+
+msgid "SSH key only"
+msgstr "SSH ကီးများသာ"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi မှတဆင့် SSH"
+
+msgid "SSH with password"
+msgstr "စကားဝှက်ဖြင့် SSH"
+
+msgid "Safety checks"
+msgstr "လုံခြုံရေးစစ်ဆေးမှုများ"
+
+msgid "Safety timer expire"
+msgstr "လုံခြုံရေးအချိန်ဇယား ကုန်ဆုံး"
+
+msgid "Sample text"
+msgstr "နမူနာ စာသား"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "နမူနာ စာသားသာ။ စကားဝှက် မထည့်ပါ"
+
+msgid "Saturday"
+msgstr "စနေ"
+
+msgid "Save"
+msgstr "သိမ်းဆည်းပါ"
+
+msgid "Save GPT"
+msgstr "GPT ကိုသိမ်းဆည်းပါ"
+
+msgid "Save GPT to RAM"
+msgstr "GPT ကို RAM တွင်သိမ်းပါ"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT ကို USB သို့သိမ်းဆည်းပြီးစစ်ဆေးပါ"
+
+msgid "Save network   ·   Off"
+msgstr "ကွန်ရက်ကို သိမ်းဆည်းပါ   ·   ပိတ်ထားသည်"
+
+msgid "Save network   ·   On"
+msgstr "ကွန်ရက်ကို သိမ်းဆည်းပါ   ·   ဖွင့်ပါ"
+
+msgid "Save permissions"
+msgstr "ခွင့်ပြုချက်ကိုသိမ်းပါ"
+
+msgid "Save · Off"
+msgstr "သိမ်းဆည်းပါ · ပိတ်ထားသည်"
+
+msgid "Save · On"
+msgstr "သိမ်းဆည်းပါ · ဖွင့်ပါ"
+
+msgid "Saved networks"
+msgstr "သိမ်းဆည်းထားသော ကွန်ယက်များ"
+
+msgid "Saved password"
+msgstr "စကားဝှက်ကို သိမ်းထားသည်"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Saved · လျှောက်ထားရန်ပြန်လည်ချိတ်ဆက်"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB ပေါ်တွင် GPT バックアップကိုသိမ်းဆည်းပါ"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "စကေး၊ အလင်းရောင်၊ အကြောင်းအရာနှင့် လှည့်ခြင်း"
+
+msgid "Scan"
+msgstr "စကင်ဖတ်ပါ"
+
+msgid "Scanning"
+msgstr "စကင်ဖတ်နေသည်"
+
+msgid "Scanning…"
+msgstr "စကင်ဖတ်နေသည်…"
+
+msgid "Screen off"
+msgstr "မျက်နှာပြင် ပိတ်ထား"
+
+msgid "Screenshot"
+msgstr "မျက်နှာပြင်ပုံ"
 
 msgid "Search"
 msgstr "ရှာရန်"
 
+msgid "Search folder"
+msgstr "ဖိုင်တွဲကို ရှာပါ"
+
+msgid "Second only"
+msgstr "ဒုတိယ သက်သက်"
+
+msgid "Security and privacy"
+msgstr "လုံခြုံရေးနှင့်ပုဂ္ဂလိက"
+
 msgid "Select"
 msgstr "ရွေးချယ်မည်"
+
+msgid "Select USB data partition"
+msgstr "USB ဒေတာပိုင်းကိုရွေးပါ"
+
+msgid "Select a layout or stock restore first."
+msgstr "ပထမဆုံး ပုံစံတစ်မျိုး ဒါမှမဟုတ် စတော့ ပြန်တည်ဆောက်မှုကို ရွေးပါ။"
 
 msgid "Select all"
 msgstr "အားလုံးရွေး"
 
+msgid "Select files"
+msgstr "ဖိုင်များကိုရွေးချယ်ပါ"
+
+msgid "Select files and verify the copy"
+msgstr "ဖိုင်များကိုရွေးပြီး မိတ္တူကိုစစ်ဆေးပါ"
+
+msgid "Select second archive"
+msgstr "ဒုတိယဖိုင်ထုပ်ကိုရွေးပါ"
+
+msgid "Select the other slot to verify it."
+msgstr "အခြား slot ကို ရွေးပါ"
+
+msgid "Select to preview"
+msgstr "နမူနာကြည့်ရန် ရွေးချယ်ပါ"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "ရွေးချယ်ထားသောဖိုင်များကို USB သို့ကူးယူပြီးစစ်ဆေးမည်"
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "မှတ်ပုံတင်ထားတဲ့ ရုပ်ပုံကို ပို့ပါ (သို့) USB drive ကို ထည့်ပါ"
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB နည်းလမ်းဖြင့် လက်မှတ်ကို ပို့ပါ"
+
+msgid "September"
+msgstr "စက်တင်ဘာ"
+
+msgid "Serial shell"
+msgstr "စီးရီးရှယ်လ်"
+
+msgid "Serial shell active"
+msgstr "စီးရီးရှယ်လ် လုပ်ဆောင်နေသည်"
+
+msgid "Server active"
+msgstr "ဆာဗာ လုပ်ဆောင်နေသည်"
+
+msgid "Services"
+msgstr "ဝန်ဆောင်မှုများ"
+
 msgid "Session"
 msgstr "ဆက်ရှင်"
+
+msgid "Session closed. Sign in again."
+msgstr "ဆက်ရှင်ပိတ်သွားပြီ။ ထပ်ဝင်ပါ"
+
+msgid "Session key installed."
+msgstr "ဆက်ရှင် ကီး ထည့်သွင်းထားသည်"
+
+msgid "Session only"
+msgstr "ဆက်ရှင်သာ"
+
+msgid "Set SSH password"
+msgstr "SSH စကားဝှက် သတ်မှတ်"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "ပြန်လည်ရယူရန်စကားဝှက်ကိုသတ်မှတ်ပါ။ ကွန်ရက်ချိတ်ဆက်မှုရပ်တန့်လျှင်ဖိုင်များနှင့် ကီးများပျောက်ကွယ်သွားမည်"
+
+msgid "Set an SSH password"
+msgstr "SSH စကားဝှက်ကို သတ်မှတ်ပါ"
+
+msgid "Set password and start SSH"
+msgstr "စကားဝှက်သတ်မှတ်ပြီး SSH ကိုစတင်ပါ"
+
+msgid "Set size"
+msgstr "အရွယ်အစား သတ်မှတ်ပါ"
+
+msgid "Set start"
+msgstr "စတင်ချိန်"
 
 msgid "Settings"
 msgstr "ဆက်တင်"
 
+msgid "Settings · Could not save"
+msgstr "သတ်မှတ်ချက်များ · သိမ်းဆည်းလို့မရဘူး"
+
+msgid "Setup"
+msgstr "တည်ဆောက်"
+
+msgid "Setup preparation"
+msgstr "တည်ဆောက်မှု ပြင်ဆင်ခြင်း"
+
+msgid "Share Linux volume"
+msgstr "Linux volume ကိုမျှဝေပါ"
+
+msgid "Sharing /home over MTP"
+msgstr "မျှဝေခြင်း /home အထက် MTP"
+
+msgid "Shell"
+msgstr "ရှယ်လ်"
+
+msgid "Shell and files"
+msgstr "ဖိုင်များနှင့် Shell"
+
+msgid "Short image"
+msgstr "ရုပ်ပုံ အတိုလွန်းတယ်"
+
+msgid "Show"
+msgstr "ပြပါ"
+
+msgid "Show partitions"
+msgstr "ခွဲခြမ်းမှုတွေကိုပြပါ"
+
+msgid "Shrinking disabled"
+msgstr "ချုံ့ခြင်းကို ပိတ်ထားသည်"
+
+msgid "Sign in as an administrator"
+msgstr "စီမံခန့်ခွဲသူအဖြစ်ဝင်ရောက်ပါ"
+
+msgid "Sign in to the terminal"
+msgstr "တာမင်နယ်သို့ဝင်ပါ"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "သင်၏ Fedora စကားဝှက်ဖြင့် ဝင်ရောက်ပါသို့မဟုတ် Ed25519 အများသုံး ကီးကို ssh-key ဖြင့် serial ပေါ်တွင် ပေးပို့ပါ"
+
+msgid "Signature check"
+msgstr "လက်မှတ်စစ်ဆေးခြင်း"
+
+msgid "Signature present"
+msgstr "လက်မှတ် ရှိနေသည်"
+
+msgid "Signed receipts"
+msgstr "လက်မှတ်ရေးထိုးထားသောလက်ခံရရှိမှု"
+
+msgid "Since install "
+msgstr "Install လုပ်ပြီးကတည်းက "
+
 msgid "Size"
 msgstr "အရွယ်အစား"
+
+msgid "Size "
+msgstr "အရွယ်အစား "
+
+msgid "Size ↓"
+msgstr "အရွယ်အစား ↓"
+
+msgid "Slot"
+msgstr "စနစ်စတင်ရန်နေရာ"
+
+msgid "Slot "
+msgstr "စနစ်စတင်ရန်နေရာ "
+
+msgid "Slot change currently locked."
+msgstr "နေရာပြောင်းမှု လက်ရှိပိတ်ထားသည်"
+
+msgid "Slot unavailable"
+msgstr "နေရာလွတ် မရှိပါ"
+
+msgid "Snapshot"
+msgstr "ပုံရိပ်ဖိုင်"
+
+msgid "Snapshots"
+msgstr "ချက်ချင်းပုံများ"
 
 msgid "Sorting"
 msgstr "စီသည် -"
@@ -257,23 +2864,431 @@ msgstr "စီသည် -"
 msgid "Source"
 msgstr "မူလဇစ်မြစ်"
 
+msgid "Source or mounted USB drive missing."
+msgstr "ရင်းမြစ် သို့မဟုတ် တပ်ဆင်ထားသော USB ဒရိုက်ဗ် ပျောက်နေသည်"
+
+msgid "Space"
+msgstr "နေရာလွတ်"
+
+msgid "Space allocation"
+msgstr "နေရာခွဲဝေခြင်း"
+
+msgid "Space released   ·   "
+msgstr "နေရာလွတ်   ·   "
+
+msgid "Space · "
+msgstr "နေရာလွတ် · "
+
+msgid "Speed / maximum"
+msgstr "အမြန်နှုန်း / အများဆုံး"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "တည်ငြိမ်သောဗားရှင်း · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "စီစဉ်ထားသည်"
+
+msgid "Standalone Recovery"
+msgstr "Standalone ပြန်လည်နာလန်ထူ"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Standalone ပြန်လည်ထူထောင်ရေး · PID 1"
+
+msgid "Start"
+msgstr "စတင်ပါ"
+
+msgid "Start "
+msgstr "စတင်ပါ "
+
+msgid "Start ZRAM"
+msgstr "ZRAM စတင်"
+
+msgid "Start backup"
+msgstr "バックアップကို စတင်ပါ"
+
+msgid "Start repair"
+msgstr "ပြုပြင်ခြင်းကိုစတင်ပါ"
+
+msgid "Starting"
+msgstr "စတင်နေသည်"
+
+msgid "Starting ADB…"
+msgstr "ADB ကို စတင်နေသည်…"
+
+msgid "Starting network services…"
+msgstr "ကွန်ယက်ဝန်ဆောင်မှုများကို စတင်နေသည်…"
+
+msgid "Status"
+msgstr "အခြေအနေ"
+
+msgid "Stock images required"
+msgstr "ရုပ်ပုံများလိုအပ်သည်"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ကုန်ပစ္စည်း userdata အရွယ်အစား မညီညွတ်ပါ။ ခွဲခြမ်းမှုကို ချိန်ညှိပါ။"
+
 msgid "Stop"
 msgstr "ရပ်မည်"
+
+msgid "Stop SSH"
+msgstr "SSH ကိုရပ်တန့်ပါ"
+
+msgid "Stop empty ZRAM"
+msgstr "ZRAM အလွတ်ထားခြင်းကိုရပ်တန့်"
+
+msgid "Stop network"
+msgstr "ကွန်ယက်ကိုရပ်တန့်ပါ"
+
+msgid "Stop networking and serial first."
+msgstr "Networking နှင့် serial ကိုပထမဆုံးရပ်တန့်ပါ။"
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB မစတင်မီ ကွန်ရက်ချိတ်ဆက်မှုကိုရပ်တန့်ပါ"
+
+msgid "Stop networking first."
+msgstr "Networking ကိုပထမဆုံးရပ်တန့်ပါ။"
+
+msgid "Stop serial first."
+msgstr "serial ကိုပထမဆုံးရပ်တန့်ပါ"
+
+msgid "Stop sharing"
+msgstr "မျှဝေခြင်းကိုရပ်တန့်ပါ"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Fedora / Xiaomi ZIP တွင်စစ်ဆေး. အဆိုပါလွှဲပြောင်း RAM ကိုသာရေးသား."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Wi-Fi စာမျက်နှာတွင် ကွန်ရက် ဆက်ရှင်ကို ပထမဆုံးရပ်တန့်ပါ။"
+
+msgid "Stopping"
+msgstr "ရပ်တန့်နေသည်"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "ချို့ယွင်းချက်ပေါ်တွင်ရပ်တန့်သည်။ ပြီးဆုံးသောမိတ္တူများကိုသိမ်းထားသည်"
+
+msgid "Storage"
+msgstr "သိုလှောင်မှုနေရာ"
+
+msgid "Storage check"
+msgstr "သိုလှောင်မှုစစ်ဆေးခြင်း"
+
+msgid "Storage or system change"
+msgstr "သိုလှောင်မှု သို့မဟုတ် စနစ်အပြောင်းအလဲ"
+
+msgid "Storage usage"
+msgstr "သိုလှောင်မှုအသုံးပြုမှု"
+
+msgid "Storage —"
+msgstr "သိုလှောင်မှု -"
+
+msgid "Stylus"
+msgstr "စတိုင်လ်"
+
+msgid "Summary"
+msgstr "အကျဉ်းချုပ်"
+
+msgid "Summary exported"
+msgstr "အကျဉ်းချုပ်ကို ပို့လိုက်သည်"
+
+msgid "Sunday"
+msgstr "တနင်္ဂနွေ"
+
+msgid "Super digest mismatch"
+msgstr "super အတွက် မမှန်တဲ့ စစ်ဆေးချက်ပေါင်း"
+
+msgid "Supported"
+msgstr "ထောက်ခံသည်"
+
+msgid "Suspended"
+msgstr "ရပ်ဆိုင်းထားသည်"
+
+msgid "Swap"
+msgstr "ပြောင်းပြန်မှတ်ဉာဏ်"
+
+msgid "Swap in use · clears on reboot"
+msgstr "အသုံးပြုနေသော swap · reboot တွင်ရှင်းလင်း"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap မှတ်ဉာဏ် · အနည်းဆုံး 1 GiB"
+
+msgid "Swappiness"
+msgstr "ရွှေ့ပြောင်းမှု"
+
+msgid "Swipe up to unlock"
+msgstr "ဖွင့်ရန် အပေါ်သို့ ဆွဲတင်ပါ"
+
+msgid "Sync failed"
+msgstr "ချိန်ညှိခြင်း မအောင်မြင်ပါ"
 
 msgid "System and disk"
 msgstr "စနစ်နှင့် ဒစ်"
 
+msgid "System archives"
+msgstr "စနစ်ဖိုင်ထုပ်"
+
+msgid "System files can be changed or deleted."
+msgstr "စနစ်ဖိုင်များကိုပြောင်းလဲနိုင်သည်သို့မဟုတ်ဖျက်နိုင်သည်"
+
 msgid "System health"
 msgstr "စနစ်အခြေအနေ"
+
+msgid "System repair"
+msgstr "စနစ်ပြင်ဆင်ခြင်း"
+
+msgid "System slot"
+msgstr "စနစ် slot"
+
+msgid "System slots"
+msgstr "စနစ်စတင်ရန်နေရာများ"
+
+msgid "System summary"
+msgstr "စနစ် အကျဉ်းချုပ်"
+
+msgid "System terminal"
+msgstr "စနစ် တာမင်နယ်"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP အတွက်နှိပ်ပါနှင့်ဆက်လက်"
+
+msgid "Tap to change a filter"
+msgstr "အစစ်ကို ပြောင်းရန် ကလစ်ပါ"
+
+msgid "Target"
+msgstr "ရည်ရွယ်ချက်"
+
+msgid "Target folder already exists."
+msgstr "ရည်ရွယ်တဲ့ဖိုင်တွဲရှိပြီးသားပါ"
+
+msgid "Task"
+msgstr "အလုပ်"
+
+msgid "Task session"
+msgstr "အလုပ်ဆက်ရှင်"
+
+msgid "Temperature"
+msgstr "အပူချိန်"
+
+msgid "Temporary RAM session"
+msgstr "ယာယီ RAM ဆက်ရှင်"
+
+msgid "Temporary files · RAM"
+msgstr "ယာယီဖိုင်များ · RAM"
 
 msgid "Terminal"
 msgstr "တာမီနယ်"
 
+msgid "Terminal limit"
+msgstr "တာမင်နယ် အဆုံးသတ်"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "boot image နဲ့ rollback path ကိုစစ်ဆေးလို့မရဘူး၊ သက်ဝင်နေတဲ့ slot ကိုထား"
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "ရည်ရွယ်ချက်သည် ရင်းမြစ်နှင့်မတူပါ။ မူရင်းကို သိမ်းဆည်းပြီး အခြားဒေါင်းလုပ်ကို စမ်းကြည့်ပါ"
+
+msgid "The original GPT cannot restore files."
+msgstr "မူရင်း GPT ကဖိုင်တွေကိုပြန်မသိမ်းနိုင်ပါ"
+
+msgid "Thermals"
+msgstr "အပူပိုင်း"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ဒီအခန်းကဏ္ဍများ Android + Fedora ကိုထည့်သွင်းလို့မရပါဘူး။"
+
+msgid "This backup excludes home files."
+msgstr "ဤ backup သည် အိမ်ဖိုင်များကို မထည့်သွင်းပါ"
+
+msgid "This control requires an active desktop session."
+msgstr "ဤထိန်းချုပ်မှုသည် သက်ဝင်နေသော desktop ဆက်ရှင်တစ်ခုလိုအပ်သည်။"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ဤလုပ်ဆောင်ချက်အတွက် Fedora အုပ်ချုပ်သူ သွင်းထားရန်လိုအပ်သည်။"
+
+msgid "Thursday"
+msgstr "ကြာသပတေး"
+
+msgid "Timeout"
+msgstr "အချိန်ကုန်"
+
+msgid "Total"
+msgstr "စုစုပေါင်း"
+
+msgid "Total DNF cache "
+msgstr "စုစုပေါင်း DNF cache "
+
+msgid "Touch to apply"
+msgstr "အသုံးချရန်ထိပါ"
+
+msgid "Trailing image bytes"
+msgstr "ရုပ်ပုံအပြီး ထပ်တိုး ဘိုင်စ်များ"
+
+msgid "Transfer cancelled."
+msgstr "လွှဲပြောင်းမှု ရပ်ဆိုင်းသွားသည်"
+
+msgid "Transfer complete"
+msgstr "လွှဲပြောင်းမှု ပြီးပြီ"
+
+msgid "Transfer error"
+msgstr "လွှဲပြောင်းမှုမှားယွင်းမှု"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "လွှဲပြောင်းခြင်းသာ · Installation လက်မှတ်လိုအပ်သည်"
+
+msgid "Transfer state unavailable."
+msgstr "လွှဲပြောင်းမှု အခြေအနေ မရရှိနိုင်ပါ"
+
+msgid "Truncated ZIP member"
+msgstr "ZIP ဖိုင်တွင် မပြီးဆုံးသေးသော ဖိုင်"
+
+msgid "Trusted computer · SHA-256"
+msgstr "ယုံကြည်စိတ်ချရသောကွန်ပျူတာ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "ယုံကြည်ရသော ကွန်ပျူတာများ"
+
+msgid "Tuesday"
+msgstr "အင်္ဂါ"
+
+msgid "Turbo charge"
+msgstr "Turbo အားသွင်း"
+
+msgid "Turbo charging"
+msgstr "Turbo အားသွင်း"
+
+msgid "Two Fedora copies"
+msgstr "Fedora မိတ္တူနှစ်ခု"
+
+msgid "Type WRITE to confirm"
+msgstr "သေချာစေရန် WRITE ကိုရိုက်ပါ"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "အတည်ပြုရန် Type ကို · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS နှင့်ပိုင်ဆိုင်မှု"
+
+msgid "UFS driver"
+msgstr "UFS ယာဉ်မောင်းအမှား"
+
+msgid "UFS free"
+msgstr "UFS အခမဲ့"
+
+msgid "UFS partitions"
+msgstr "UFS ခွဲခြမ်းမှု"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS ·အပို blocks"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · ရွေးချယ်မှုတစ်ခုစီသည်၎င်း၏ကိုယ်ပိုင် backup chain ရှိသည်။"
+
+msgid "USB + network"
+msgstr "USB + ကွန်ယက်"
+
+msgid "USB Connection"
+msgstr "USB ဆက်သွယ်မှု"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB ခွေ / Linux ခွဲခြမ်းမှုအပြည့်"
+
+msgid "USB and downloaded archives"
+msgstr "USB နှင့်ဒေါင်းလုပ်လုပ်ထားသောဖိုင်ထုပ်များ"
+
 msgid "USB and snapshots"
 msgstr "USB နှင့် အခြေအနေမိတ္တူများ"
 
+msgid "USB backup"
+msgstr "USB backup ကို"
+
+msgid "USB backups"
+msgstr "USB バックアップများ"
+
+msgid "USB chain verified"
+msgstr "USB chain ကိုစစ်ဆေး"
+
+msgid "USB change · Data loss risk"
+msgstr "USB အပြောင်းအလဲ ·ဒေတာဆုံးရှုံးမှုအန္တရာယ်"
+
+msgid "USB configured"
+msgstr "USB တည်ဆောက်ထားသည်"
+
+msgid "USB connection"
+msgstr "USB ဆက်သွယ်မှု"
+
+msgid "USB devices"
+msgstr "USB ကိရိယာ"
+
+msgid "USB drive"
+msgstr "USB ဒရိုက်ဗ်"
+
+msgid "USB error"
+msgstr "USB ချို့ယွင်းချက်"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB ဖိုင်တွဲ /uke-linux/"
+
+msgid "USB free"
+msgstr "USB အလွတ်"
+
+msgid "USB image detected"
+msgstr "USB ပုံရိပ်ဖိုင် တွေ့ရှိ"
+
+msgid "USB input is detected automatically."
+msgstr "USB input ကိုအလိုအလျောက်ရှာဖွေတွေ့ရှိသည်။"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB သို့မဟုတ် ADB · မူရင်း ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB partition ကိုရေးပြီးစစ်ဆေး"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB စည်းမျဉ်းစည်းကမ်းများ MTP ကို log in မလုပ်မီပိတ်ဆို့သည်။"
+
+msgid "USB policy blocks data before login."
+msgstr "USB စည်းမျဉ်းစည်းကမ်းများ ဝင်ရောက်မှုမပြုမီ ဒေတာများကို ပိတ်ဆို့သည်"
+
+msgid "USB recovery media"
+msgstr "USB Recovery မီဒီယာ"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root directory ကို · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB တည်ဆောက်မှု"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB မျှဝေခြင်းသည် ကိရိယာစစ်ဆေးခြင်းကိုစောင့်နေသည်"
+
+msgid "USB tools"
+msgstr "USB ကိရိယာ"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB မရနိုင်ပါ။ မျှဝေခြင်းသည် ပိတ်ထားသည်။"
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB၊ Wi-Fi နှင့် SSH"
+
+msgid "Unallocated"
+msgstr "မခွဲဝေပါ"
+
+msgid "Unavailable"
+msgstr "မရရှိနိုင်ပါ"
+
+msgid "Undo"
+msgstr "မလုပ်တော့ဘူး"
+
+msgid "Undo only the last unused creation"
+msgstr "နောက်ဆုံး အသုံးမပြုတဲ့ ဖန်တီးမှုကိုသာ ပြန်လုပ်ပါ"
+
+msgid "Undo…"
+msgstr "မလုပ်တော့ဘူး…"
+
+msgid "Unexpected UFS extent"
+msgstr "မမျှော်လင့်တဲ့ UFS အကွာအဝေး"
+
+msgid "Unexpected shutdown"
+msgstr "မျှော်လင့်မထားသည့် ပိတ်ဆို့မှု"
 
 msgid "Unknown"
 msgstr "မသိ"
@@ -281,11 +3296,260 @@ msgstr "မသိ"
 msgid "Unlock"
 msgstr "သော့ဖွင့်ရန်"
 
+msgid "Unlock encrypted storage"
+msgstr "လျှို့ဝှက်ထားသောသိုလှောင်မှုဖွင့်ပါ"
+
+msgid "Unlock rotation"
+msgstr "လှည့်ခြင်းကို ဖွင့်ပါ"
+
+msgid "Unlock storage"
+msgstr "သိုလှောင်မှုဖွင့်ပါ"
+
+msgid "Unlock the encrypted disk first."
+msgstr "လျှို့ဝှက်ထားသောခွေကိုပိတ်ပါ"
+
 msgid "Unmount"
 msgstr "Uဖြုတ်ရန်"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Fedora ကို unmount လုပ်ပြီး read-only e2fsck စစ်ဆေးခြင်းကို လုပ်ဆောင်ပါ။"
+
+msgid "Unsafe device or power state"
+msgstr "မလုံခြုံသော ကိရိယာ သို့မဟုတ် စွမ်းအင် အခြေအနေ"
+
+msgid "Unspecified failure"
+msgstr "မသတ်မှတ်ထားသော ချို့ယွင်းမှု"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "မထောက်ပံ့သို့မဟုတ်ပျက်စီး Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "မထောက်ပံ့သောသို့မဟုတ်ပျက်စီးနေသော fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "မထောက်ပံ့သော payload"
+
+msgid "Unsupported sparse chunk"
+msgstr "မထောက်ပံ့တဲ့ သေးငယ်တဲ့ ရုပ်ပုံ အပိုင်း"
+
+msgid "Until reboot"
+msgstr "ပြန်လည်စတင်မှီ"
+
+msgid "Unverified partition geometry"
+msgstr "မစစ်ဆေးထားသော ခွဲခြမ်းမှု တည်ဆောက်ပုံ"
+
+msgid "Update"
+msgstr "အသစ်တင်"
+
+msgid "Update Fedora"
+msgstr "Fedora ကိုအဆင့်မြှင့်ပါ"
+
+msgid "Update or repair with DNF"
+msgstr "DNF နှင့်အတူအသစ်သို့မဟုတ်ပြင်ဆင်"
+
+msgid "Updating"
+msgstr "အသစ်တင်နေသည်"
+
+msgid "Uptime"
+msgstr "စတင်ချိန်မှ အချိန်"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "အထိ 15 မိနစ်များအတွက်မှတ်ပုံတင်ထားသော SSH key ကိုအသုံးပြုပါ. network ကို lock သို့မဟုတ်ရပ်တန့် access ကိုအဆုံးသတ်."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "အသုံးမပြုနိုင်သော USB မီဒီယာကိုသာ အသုံးပြုပါ။ ဖိုင်စနစ် မပြောင်းလဲပါ"
+
+msgid "Use key only"
+msgstr "ကီးကိုသာသုံးပါ"
+
+msgid "Use the built-in touchscreen."
+msgstr "built-in touchscreen ကိုသုံးပါ။"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Touchscreen ကိုသုံးပြီး သင်၏စကားဝှက်ကိုထည့်ပါ။"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "ယုံကြည်စိတ်ချရသော Wi-Fi ကိုသာအသုံးပြုပါ။ ရွေးချယ်ထားသော Fedora သုံးစွဲသူသည် စကားဝှက် သို့မဟုတ် မှတ်ပုံတင်ထားသော ကီးဖြင့် ငါးမိနစ်ကြာဝင်ရောက်နိုင်သည်။ PC ပေါ်တွင် host လက်ဗွေကိုစစ်ဆေးပါ။"
+
+msgid "User session"
+msgstr "သုံးစွဲသူ ဆက်ရှင်"
+
+msgid "Verified"
+msgstr "အတည်ပြု"
+
+msgid "Verify"
+msgstr "စစ်ဆေးပါ"
+
+msgid "Verify ZIP"
+msgstr "ZIP ကိုစစ်ဆေးပါ"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "တူညီတဲ့ ရည်ရွယ်ချက်မှာ ကြိုးကို စစ်ဆေးပြီး တိုးချဲ့ပါ"
+
+msgid "Verify and stage"
+msgstr "စစ်ဆေးခြင်းနှင့်စတင်ခြင်း"
+
+msgid "Verify chain"
+msgstr "ကြိုးကို စစ်ဆေးပါ"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Fedora ပုံရိပ်ဖိုင်များကို ထည့်သွင်းရန် စစ်ဆေးပါ Xiaomi firmware ကိုစစ်ဆေးခြင်း partitions ကိုမရေးသား."
+
+msgid "Verify host key · reget / reput"
+msgstr "Host ကို key ကိုစစ်ဆေး · reget / reput"
+
+msgid "Verify image"
+msgstr "ရုပ်ပုံကို စစ်ဆေးပါ"
+
+msgid "Verify installer…"
+msgstr "ထည့်သွင်းမှုကိုစစ်ဆေးပါ…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ဒေသတွင်း vmlinuz ဖိုင်ကို စစ်ဆေးပါ"
+
+msgid "Verify this host key on your PC."
+msgstr "သင့် PC ပေါ်တွင် host key ကိုစစ်ဆေးပါ"
+
+msgid "Verifying"
+msgstr "စစ်ဆေးနေသည်"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 ကိုစစ်ဆေးနေသည်…"
+
+msgid "View contents"
+msgstr "အကြောင်းအရာများကိုကြည့်ရန်"
+
+msgid "View log"
+msgstr "မှတ်တမ်းကိုကြည့်ပါ"
+
+msgid "View logs"
+msgstr "မှတ်တမ်းများကိုကြည့်ရန်"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "သတိပေးချက် — ပြည့်စုံသော disk ကို access ကို"
+
+msgid "WPA2 password"
+msgstr "WPA2 စကားဝှက်"
+
+msgid "Waiting for PC"
+msgstr "PC အတွက်စောင့်နေသည်"
+
+msgid "Waiting for a computer"
+msgstr "ကွန်ပျူတာအတွက်စောင့်နေသည်"
+
+msgid "Waiting for host"
+msgstr "ဟိုတယ်အတွက် စောင့်နေသည်"
+
+msgid "Waiting for the computer"
+msgstr "ကွန်ပျူတာအတွက်စောင့်နေသည်"
+
+msgid "Warm"
+msgstr "နွေးထွေးမှု"
+
 msgid "Warning"
 msgstr "သတိ"
+
+msgid "Watchdog"
+msgstr "စောင့်ကြည့်သူ"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog ချိန်ညှိချက် ကုန်ဆုံး"
+
+msgid "Wear warning"
+msgstr "သတိပေးချက်ကို ဝတ်ဆင်ပါ"
+
+msgid "Wednesday"
+msgstr "ဗုဒ္ဓဟူး"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi ကိရိယာ မရရှိနိုင်ပါ"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi ကိရိယာကို မစီမံပါ"
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi ဆက်သွယ်မှု ပျောက်နေသည်"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi စကားဝှက်"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora မပါဘဲ Wi-Fi နှင့် SSH RAM တွင် run ။"
+
+msgid "Working"
+msgstr "အလုပ်လုပ်"
+
+msgid "Working…"
+msgstr "အလုပ်လုပ်…"
+
+msgid "Writable clone"
+msgstr "ရေးယူနိုင်သော ခိုးယူမှု"
+
+msgid "Writable clone created"
+msgstr "ရေးယူနိုင်သော ကူးယူမှုပြုလုပ်"
+
+msgid "Write"
+msgstr "ရေးပါ"
+
+msgid "Write and verify"
+msgstr "ရေးပြီး စစ်ဆေးပါ"
+
+msgid "Write failed"
+msgstr "ရေးယူခြင်း မအောင်မြင်ပါ"
+
+msgid "Write image"
+msgstr "ပုံရိပ်ဖိုင်ကို ရေးယူပါ"
+
+msgid "Write not verified. Check disk. "
+msgstr "ရေးယူမှု မစစ်ဆေးရသေးပါ၊ ခွေကိုစစ်ဆေးပါ "
+
+msgid "Write to partition…"
+msgstr "ဖိုင်တွဲသို့ရေးပါ…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. သင့်ရဲ့ USB backup ကိုထိန်းသိမ်းထားပါ။"
+
+msgid "Writeback"
+msgstr "ပြန်ရေးပါ"
+
+msgid "Write…"
+msgstr "ရေးပါ…"
+
+msgid "Writing image"
+msgstr "ပုံရိပ်ဖိုင်ရေးယူခြင်း"
+
+msgid "Wrong UFS LUN"
+msgstr "မှားတဲ့ UFS လောဂျစ်ယူနစ်"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "သင်သည် အချက်အလက်များကို ဆုံးရှုံးနိုင်သည် သို့မဟုတ် Linux ကို စတင်ခြင်းမှ တားဆီးနိုင်သည်"
+
+msgid "Your Fedora password is required."
+msgstr "Fedora စကားဝှက်လိုအပ်သည်"
+
+msgid "Your home folder is shared over MTP"
+msgstr "သင်၏အိမ်ဖိုင်တွဲကို MTP ဖြင့် မျှဝေသည်"
+
+msgid "Your home folder · Read-only commands"
+msgstr "သင့်ရဲ့အိမ်ဖိုင်တွဲ ·ဖတ်-သာအမိန့်များ"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP နှင့် .sha256 မတူညီပါ. အသစ်တစ်ခုကို copy ကိုရယူပါ."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM အနည်းဆုံး 1.5 GiB လိုအပ်သည်။"
+
+msgid "ext4 error"
+msgstr "ext4 မှားယွင်းမှု"
+
+msgid "raw"
+msgstr "ရင်းမြစ်"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "recovery · RAM ကိုသာ ·5မိနစ်"
+
+msgid "root · Writable"
+msgstr "root ·ရေးသားနိုင်"
 
 msgid "‹  Back"
 msgstr "‹  နောက်သို့"

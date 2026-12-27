@@ -2,11 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: fr\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Complète"
+
+msgid "   Incremental"
+msgstr "   Incrémentielle"
+
+msgid "   Path too long"
+msgstr "   Chemin trop long"
+
 msgid "   ·   Connected"
 msgstr "   ·   Connecté"
 
+msgid "   ·   First "
+msgstr "   ·   Premier "
+
+msgid "   ·   Saved"
+msgstr "   ·   Enregistré avec succès"
+
 msgid " GB free"
 msgstr " Go libres"
+
+msgid " day"
+msgstr " Journée"
+
+msgid " days"
+msgstr " jours"
+
+msgid " entries   ·   "
+msgstr " Entrées   ·   "
+
+msgid " free"
+msgstr " Espace libre"
+
+msgid " items"
+msgstr " Articles"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " réseaux   ·   Sélectionner un point d'accès"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Éléments sélectionnés"
+
+msgid " · Active"
+msgstr " · Actif"
+
+msgid " · External disk"
+msgstr " · Disque dur externe"
+
+msgid " · Fast"
+msgstr " · Rapide"
+
+msgid " · High"
+msgstr " · Élevée"
+
+msgid " · Lowest battery"
+msgstr " · La batterie la plus basse"
+
+msgid " · No battery data"
+msgstr " · Aucune donnée de batterie"
+
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Charge lente"
 
 msgid "+ Folder"
 msgstr "+ Dossier"
@@ -14,20 +80,98 @@ msgstr "+ Dossier"
 msgid "+ New folder"
 msgstr "+ Nouveau dossier"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Supprime uniquement les packages RPM téléchargés. Les applications installées et les fichiers personnels restent intacts."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Minimum 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Réserve minimale de 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alignement · super reste avec Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 vérifications · Examinez d'abord le rapport"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Le dos maintient la coquille en marche"
+
+msgid "32 days"
+msgstr "32 jours"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Prise en charge des sous-volumes et des snapshots requise."
+
+msgid "A modified super requires matching stock images."
+msgstr "Un super modifié nécessite des images de stock correspondantes."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Un journal du noyau précédent a été trouvé. Exporter pstore avant de redémarrer."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Un sous-volume séparé est créé. Le système en cours d'exécution et la sélection de démarrage restent inchangés."
+
+msgid "A single eligible USB drive is required."
+msgstr "Une seule clé USB éligible est requise."
+
+msgid "A trusted system keyring is required."
+msgstr "Un trousseau de clés de système approuvé est requis."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB permet les transferts de fichiers à domicile et les diagnostics. Vérifiez la clé d'un nouvel ordinateur séparément. La déconnexion met fin à la session."
+
+msgid "ADB keys"
+msgstr "Clés ADB"
+
 msgid "About"
 msgstr "À propos"
+
+msgid "Accent"
+msgstr "Accent"
 
 msgid "Actions"
 msgstr "Actions"
 
+msgid "Active slot "
+msgstr "Emplacement actif "
+
+msgid "Active slot  "
+msgstr "Emplacement actif  "
+
+msgid "Active · Manage"
+msgstr "Actif · Gérer le compte"
+
 msgid "Add"
 msgstr "Ajouter"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Ajoutez d'abord votre clé. Toutes les connexions SSH seront fermées et la connexion par mot de passe s'arrêtera. SSH reste désactivé si aucune clé n'est disponible."
+
+msgid "Adjust capacity"
+msgstr "Ajuster la capacité"
 
 msgid "Administrator authentication"
 msgstr "Authentification de l’administrateur"
 
+msgid "Administrator session"
+msgstr "Session d'administrateur"
+
 msgid "Advanced"
 msgstr "Avancé"
+
+msgid "Advanced profile required"
+msgstr "Profil avancé requis"
+
+msgid "Advanced roles"
+msgstr "Rôles avancés"
+
+msgid "After · Android + Fedora"
+msgstr "Après · Android + Fedora"
 
 msgid "Alignment"
 msgstr "Alignement"
@@ -35,8 +179,113 @@ msgstr "Alignement"
 msgid "All"
 msgstr "Tout"
 
+msgid "All partitions"
+msgstr "Toutes les partitions"
+
+msgid "Allocate space to both systems."
+msgstr "Allouez de l'espace aux deux systèmes."
+
+msgid "Allow ADB access?"
+msgstr "Autoriser l'accès ADB?"
+
+msgid "Allow once"
+msgstr "Autoriser une fois"
+
+msgid "Allow serial shell?"
+msgstr "Autoriser le shell sériel?"
+
+msgid "Allow this computer?"
+msgstr "Autoriser cet ordinateur?"
+
+msgid "Always allow"
+msgstr "Toujours autoriser"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Capteur de lumière ambiante non disponible."
+
+msgid "An administrator password is required."
+msgstr "Un mot de passe administrateur est requis."
+
+msgid "Analyze"
+msgstr "Analyser"
+
+msgid "Android and OTA"
+msgstr "Android et OTA"
+
+msgid "Android layout"
+msgstr "Mise en page Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Au moins 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonyme"
+
+msgid "Any"
+msgstr "N'importe lequel"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Toute personne ayant accès au disque peut lire ce nouveau fichier, aucune partition ne sera écrite."
+
+msgid "Applied until reboot"
+msgstr "Appliqué jusqu'au redémarrage"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Appliquer les correctifs automatiques e2fsck. Sauvegarder d'abord. Continuer?"
+
+msgid "Approval pending"
+msgstr "Approbation en attente"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Approuver un nouvel ordinateur sur l'écran ADB."
+
+msgid "April"
+msgstr "avril"
+
+msgid "Archive"
+msgstr "Archives"
+
+msgid "Archive already exists."
+msgstr "L'archive existe déjà."
+
+msgid "Archive and vault"
+msgstr "Archives et coffre-fort"
+
+msgid "Archive operation"
+msgstr "Opération d'archive"
+
+msgid "Archive operation failed. Retry."
+msgstr "L'opération d'archivage a échoué."
+
 msgid "Archives"
 msgstr "Archives"
+
+msgid "Assume full ZIP"
+msgstr "Supposez un ZIP complet"
+
+msgid "At least 12 characters"
+msgstr "Au moins 12 caractères"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Au moins 12 caractères · Trusted Wi-Fi uniquement"
+
+msgid "At least 40 GiB"
+msgstr "Au moins 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Au moins 50 GiB · Espace uniquement"
+
+msgid "At least 64 GiB"
+msgstr "Au moins 64 GiB"
+
+msgid "August"
+msgstr "août"
+
+msgid "Authenticate at startup"
+msgstr "Authentifier au démarrage"
+
+msgid "Authenticate for repair"
+msgstr "Authentification pour réparation"
 
 msgid "Authentication"
 msgstr "Authentification"
@@ -44,29 +293,92 @@ msgstr "Authentification"
 msgid "Authentication failed"
 msgstr "Échec de l’authentification"
 
+msgid "Auto"
+msgstr "La voiture"
+
+msgid "Auto-rotate"
+msgstr "Auto-rotation"
+
+msgid "Automatic brightness"
+msgstr "Luminosité automatique"
+
+msgid "Automatic diagnosis"
+msgstr "Le diagnostic automatique"
+
 msgid "Available"
 msgstr "Disponible"
 
 msgid "Back"
 msgstr "Précédent"
 
+msgid "Back to partitions"
+msgstr "Retour aux partitions"
+
+msgid "Back to split"
+msgstr "Retour à split"
+
+msgid "Back up over SSH"
+msgstr "Sauvegarder sur SSH"
+
 msgid "Backup"
 msgstr "Sauvegarde"
+
+msgid "Backup acknowledgment"
+msgstr "Accusé de réception de sauvegarde"
+
+msgid "Backup mismatch"
+msgstr "Incohérence de sauvegarde"
+
+msgid "Backup passphrase"
+msgstr "Mot de passe de sauvegarde"
+
+msgid "Backup tools"
+msgstr "Outils de sauvegarde"
+
+msgid "Backup verified · Review install"
+msgstr "Sauvegarde vérifiée · Réviser l'installation"
+
+msgid "Backups"
+msgstr "Sauvegardes"
+
+msgid "Bad"
+msgstr "C'est mauvais"
+
+msgid "Bad image digest"
+msgstr "Mauvais image checksum"
+
+msgid "Bad sparse header"
+msgstr "Invalid sparse image header"
 
 msgid "Battery"
 msgstr "Batterie"
 
+msgid "Battery and temperature"
+msgstr "Batterie et température"
+
 msgid "Battery health"
 msgstr "Santé de la batterie"
 
+msgid "Battery temperature"
+msgstr "Température de la batterie"
+
 msgid "Battery, thermals and storage"
 msgstr "Batterie, températures et stockage"
+
+msgid "Before and after"
+msgstr "Avant et après"
+
+msgid "Before · "
+msgstr "Avant · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB vide uniquement. Impossible d'annuler. Ne pas débrancher."
 
 msgid "Blocked"
 msgstr "Bloqué"
 
 msgid "Boot"
-msgstr "amorçage"
+msgstr "Démarrage"
 
 msgid "Boot and error logs"
 msgstr "Journaux de démarrage et d’erreurs"
@@ -74,32 +386,281 @@ msgstr "Journaux de démarrage et d’erreurs"
 msgid "Boot and slots"
 msgstr "Démarrage et emplacements"
 
+msgid "Boot chain"
+msgstr "Chaîne de boot"
+
+msgid "Boot events"
+msgstr "Événements de boot"
+
 msgid "Boot logs"
 msgstr "Journaux de démarrage"
+
+msgid "Boot rescue"
+msgstr "Bateau de sauvetage"
+
+msgid "Boot rescue?"
+msgstr "Sauvetage de bateau?"
+
+msgid "Boot slot A?"
+msgstr "Démarrer sur le slot A ?"
+
+msgid "Boot slot B?"
+msgstr "Démarrer sur le slot B ?"
+
+msgid "Boot slots"
+msgstr "Emplacements de boot"
+
+msgid "Boot state · 4 MiB required"
+msgstr "État de démarrage · 4 MiB requis"
+
+msgid "Boot system A"
+msgstr "Système de démarrage A"
+
+msgid "Boot system B"
+msgstr "Système de démarrage B"
+
+msgid "Boot timeout"
+msgstr "Délai d'attente de démarrage"
 
 msgid "Brightness"
 msgstr "Luminosité"
 
+msgid "Brightness control unavailable."
+msgstr "Contrôle de luminosité indisponible."
+
+msgid "Browse archives"
+msgstr "Parcourir les archives"
+
 msgid "Browse files"
 msgstr "Explorer des fichiers"
+
+msgid "Browse members"
+msgstr "Parcourir les membres"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Sélectionner pour cloner"
+
+msgid "Btrfs snapshots"
+msgstr "Snapshots de Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Destination occupée ou en double"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Lecture seule"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   en écriture"
+
+msgid "CHROOT options"
+msgstr "Options de CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrateur · En écriture"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Récupération de DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Système de réparation"
+
+msgid "CPU auto"
+msgstr "CPU automatique"
+
+msgid "CPU saver"
+msgstr "Économiseur de CPU"
+
+msgid "Cache"
+msgstr "Mémoire cache"
+
+msgid "Calibration required"
+msgstr "Calibration requise"
 
 msgid "Cancel"
 msgstr "Annuler"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Impossible de trouver ou de monter Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Impossible d'inspecter les fichiers."
+
+msgid "Cannot open file session."
+msgstr "Impossible d'ouvrir la session de fichier."
+
+msgid "Cannot open provisioning input"
+msgstr "Impossible d'ouvrir l'entrée de provisioning"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Impossible de lire l'archive. Les liens, les fichiers spéciaux et les chemins non sécurisés sont rejetés. Limite de 10,000 entrées et 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Impossible de lire les clés"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Impossible d'utiliser cette archive. Vérifiez la signature de l'éditeur."
+
 msgid "Capacity"
 msgstr "Capacité"
+
+msgid "Capacity unknown"
+msgstr "Capacité inconnue"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Vérifiez votre identifiant, la batterie et la connexion USB."
+
+msgid "Change GPT"
+msgstr "Changer de GPT"
+
+msgid "Changed"
+msgstr "Changé"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Les modifications sont sauvegardées sur le disque. Une commande incorrecte peut empêcher Fedora de démarrer. Tapez exit pour quitter."
+
+msgid "Charging"
+msgstr "En charge"
+
+msgid "Check"
+msgstr "Vérifier"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Vérifiez les utilitaires et les permissions de Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Vérifiez l'USB, la taille ZIP et la RAM libre."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Vérifiez le Wi-Fi et votre clé SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Vérifiez Wi-Fi, la destination SSH, known_hosts et id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Vérifier et réparer ext4"
+
+msgid "Check available memory and session."
+msgstr "Vérifiez la mémoire disponible et la session."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Vérifiez l'état de la batterie, la charge (au moins 40%), l'espace de Fedora (8 GiB) et les limites de l'archive.Laissez 2 GiB libres sur la destination."
+
+msgid "Check battery, packages and storage."
+msgstr "Vérifiez la batterie, les emballages et le stockage."
+
+msgid "Check charge and free space."
+msgstr "Vérifiez la charge et l'espace libre."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Vérification échouée. GPT inchangé."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Vérifiez le volume et la batterie."
+
+msgid "Check kernel"
+msgstr "Vérifier le noyau"
+
+msgid "Check password length"
+msgstr "Vérifier la longueur du mot de passe"
+
+msgid "Check space and battery."
+msgstr "Vérifiez l'espace et la batterie."
+
+msgid "Check system"
+msgstr "Système de vérification"
+
+msgid "Check system health"
+msgstr "Vérifier la santé du système"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Vérifiez la chaîne USB, la phrase de passe, l'espace et le nom de la cible."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Vérifiez le câble de données et le port USB de l'ordinateur. Essayez de vous reconnecter."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Vérifiez le lecteur USB ext4 et la phrase secrète. Seules les partitions prises en charge et inutilisées peuvent être lues. Les fichiers existants sont préservés."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Vérifiez la sauvegarde complète et tous les liens sur la même destination et démarrez une nouvelle sauvegardes complète si nécessaire."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Vérifiez la base de données des paquets, mettez Fedora à jour ou réinstallez les paquet de base. Actualisez pour afficher le dernier journal DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Vérifiez le journal de démarrage précédent pour les délais d'attente. Déconnectez les périphériques USB et réessayez."
+
+msgid "Check your input."
+msgstr "Vérifiez votre entrée."
+
+msgid "Check, upgrade or repair"
+msgstr "Vérifier, mettre à niveau ou réparer"
+
+msgid "Checking SSH…"
+msgstr "Vérification de SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Vérification du ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Vérification de la signature et du contenu…"
+
+msgid "Checking system…"
+msgstr "Système de vérification…"
+
+msgid "Choose a home file to restore"
+msgstr "Choisissez un fichier d'accueil à restaurer"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Choisissez un nouveau nom dans un dossier existant."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Choisissez une partition  ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "L'installation propre efface toutes les données utilisateur, écrit super, userdata et active dtbo et boot. Vérifiez vos sauvegardes et chemin de récupération externe."
+
+msgid "Clean packages"
+msgstr "Nettoyer les paquets"
 
 msgid "Cleanup"
 msgstr "Nettoyage"
 
+msgid "Cleanup plan"
+msgstr "Plan de nettoyage"
+
+msgid "Clear"
+msgstr "Dégagez"
+
 msgid "Clear history"
 msgstr "Effacer l'historique"
+
+msgid "Clear package cache"
+msgstr "Effacer le cache des paquets"
+
+msgid "Clear sideload files"
+msgstr "Effacer les fichiers sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Horloge indisponible. Synchronisation de l'heure dans Fedora."
 
 msgid "Close"
 msgstr "Fermer"
 
+msgid "Close connections first"
+msgstr "Fermer les connexions en premier"
+
 msgid "Close terminal"
 msgstr "Fermer le terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Fermez les transferts et utilisez une session d'administrateur local."
+
+msgid "Close transfers first."
+msgstr "Fermez les transferts en premier."
+
+msgid "Cold"
+msgstr "Froid"
 
 msgid "Columns"
 msgstr "Colonnes"
@@ -107,14 +668,62 @@ msgstr "Colonnes"
 msgid "Compare"
 msgstr "Comparer"
 
+msgid "Compare home files in two archives"
+msgstr "Comparer les fichiers d'accueil dans deux archives"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Comparer la clé ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Comparer l'empreinte PC"
+
 msgid "Completed"
 msgstr "Terminé"
 
 msgid "Confirm"
 msgstr "Confirmer"
 
+msgid "Confirm action"
+msgstr "Confirmer l'action"
+
+msgid "Confirm on device"
+msgstr "Confirmer sur l'appareil"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Confirmez sur l'écran tactile intégré."
+
+msgid "Confirm operation"
+msgstr "Confirmer l'opération"
+
+msgid "Confirmation mismatch"
+msgstr "Incohérence de confirmation"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
 msgid "Connect"
 msgstr "Connecter"
+
+msgid "Connect a USB data cable"
+msgstr "Connecter un câble de données USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Connectez un câble de données USB pour MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Connectez un câble de données USB à un PC."
+
+msgid "Connect from PC"
+msgstr "Se connecter depuis PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Connectez une clé USB ext4 avec de l'espace libre. Cela change uniquement la table de partition. Les fichiers ne sont pas déplacés et aucun OS n'est installé. Les données peuvent être perdues."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Connectez-vous d'abord au Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Se connecter avec mot de passe"
 
 msgid "Connected"
 msgstr "Connecté"
@@ -131,26 +740,62 @@ msgstr "Détails de connexion"
 msgid "Connection failed"
 msgstr "Échec de la connexion"
 
+msgid "Connection failed. Check the password."
+msgstr "Veuillez vérifier le mot de passe."
+
 msgid "Connections"
 msgstr "Connexions"
 
 msgid "Continue"
 msgstr "Continuer"
 
+msgid "Continue to Fedora"
+msgstr "Continuer vers Fedora"
+
+msgid "Cool"
+msgstr "C'est cool"
+
+msgid "Copied and verified"
+msgstr "Copié et vérifié"
+
 msgid "Copy"
 msgstr "Copier"
+
+msgid "Copy and verify"
+msgstr "Copier et vérifier"
 
 msgid "Copy files to USB"
 msgstr "Copier des fichiers sur USB"
 
+msgid "Copy first when moving across disks."
+msgstr "Copier d'abord lors du déplacement entre les disques."
+
 msgid "Copy here"
 msgstr "Copier ici"
+
+msgid "Copy queue"
+msgstr "Copier la file d'attente"
+
+msgid "Copy to"
+msgstr "Copier à"
 
 msgid "Copying"
 msgstr "Copie"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Impossible d'appliquer le mode CPU à tous les clusters."
+
+msgid "Could not save. Remove a key."
+msgstr "Impossible d'enregistrer. Supprimer une clé."
+
 msgid "Create"
 msgstr "Créer"
+
+msgid "Create ZIP"
+msgstr "Créer un ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Créer un instantané ou une copie inscriptible"
 
 msgid "Create folder"
 msgstr "Créer un dossier"
@@ -161,20 +806,113 @@ msgstr "Créer…"
 msgid "Critical"
 msgstr "Critiques"
 
+msgid "Current administrator session"
+msgstr "Session actuelle de l'administrateur"
+
+msgid "Current boot"
+msgstr "Boot actuel"
+
+msgid "Current layout"
+msgstr "Disposition actuelle"
+
+msgid "Current layout and new plan"
+msgstr "Aménagement actuel et nouveau plan"
+
+msgid "Custom names and order"
+msgstr "Noms et ordre personnalisés"
+
 msgid "Cut"
 msgstr "Couper"
+
+msgid "DEFLATE init"
+msgstr "Impossible de commencer DEFLATE"
+
+msgid "DNF cache"
+msgstr "Cache DNF"
+
+msgid "DNF check"
+msgstr "Vérification DNF"
+
+msgid "DNF completed."
+msgstr "DNF terminé."
+
+msgid "DNF job running…"
+msgstr "Job DNF en cours d'exécution…"
+
+msgid "DNF packages"
+msgstr "Paquets DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF réinstalle bash, coreutils, RPM et dnf5. Gardez l'alimentation allumée jusqu'à ce que la tâche soit terminée."
+
+msgid "DNF reported an error."
+msgstr "DNF a signalé une erreur."
+
+msgid "DNF update"
+msgstr "Mise à jour DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF met à jour l'espace utilisateur de Fedora. Le noyau, la récupération et les paquets de démarrage sont exclus."
 
 msgid "Dark"
 msgstr "Sombre"
 
+msgid "Data allocation"
+msgstr "Répartition des données"
+
+msgid "Data loss consent"
+msgstr "Consentement à la perte de données"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Les données peuvent être perdues. Tapez exactement pour confirmer."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Les données sur la partition sélectionnée peuvent être perdues. Vérifiez votre sauvegarde et le numéro de partition. L'écriture ne peut être annulée."
+
+msgid "Data partitions"
+msgstr "Partitions de données"
+
+msgid "Data · "
+msgstr "Données · "
+
+msgid "Date ↓"
+msgstr "Date ↓"
+
+msgid "Dead"
+msgstr "Mort"
+
+msgid "December"
+msgstr "décembre"
+
+msgid "Decrypt"
+msgstr "Décryptage"
+
+msgid "Decrypt file"
+msgstr "Décrypter le fichier"
+
 msgid "Delete"
 msgstr "Supprimer"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Supprimer des comptes, des données personnelles et des applications ajoutées?"
 
 msgid "Delete files"
 msgstr "Supprimer des fichiers"
 
+msgid "Delete staged files?"
+msgstr "Supprimer les fichiers en attente?"
+
+msgid "Delete…"
+msgstr "Supprimer…"
+
 msgid "Deny"
 msgstr "Refuser"
+
+msgid "Dependencies"
+msgstr "Dépendances"
+
+msgid "Dependencies and core files"
+msgstr "Dépendances et fichiers principaux"
 
 msgid "Desktop"
 msgstr "Bureau"
@@ -182,20 +920,41 @@ msgstr "Bureau"
 msgid "Details"
 msgstr "Détails"
 
+msgid "Detected"
+msgstr "Détecté"
+
 msgid "Device"
 msgstr "Périphérique"
+
+msgid "Device mode"
+msgstr "Mode de périphérique"
 
 msgid "Device status"
 msgstr "État de périphérique"
 
+msgid "Device, versions and installation"
+msgstr "Appareil, versions et installation"
+
 msgid "Devices"
 msgstr "Périphériques"
+
+msgid "Diagnose"
+msgstr "Diagnostic"
 
 msgid "Diagnostics"
 msgstr "Diagnostic"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostics et intégrité RPM"
+
 msgid "Disabled"
 msgstr "Désactivé"
+
+msgid "Discard RAM copy"
+msgstr "Jeter la copie RAM"
+
+msgid "Discharging"
+msgstr "Déchargement"
 
 msgid "Disconnect"
 msgstr "Déconnecter"
@@ -206,8 +965,32 @@ msgstr "Déconnecté"
 msgid "Disk"
 msgstr "Disque"
 
+msgid "Disk & network"
+msgstr "Disque & réseau"
+
+msgid "Disk check"
+msgstr "Vérification du disque"
+
+msgid "Disk passphrase"
+msgstr "Mot de passe du disque"
+
+msgid "Disk report"
+msgstr "Rapport de disque"
+
+msgid "Disk response unavailable"
+msgstr "Disque de réponse indisponible"
+
+msgid "Disk usage"
+msgstr "Utilisation du disque"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disque · UFS + USB  /  Réseau · Exclut la boucle de retour"
+
 msgid "Display"
 msgstr "Écran"
+
+msgid "Display and CPU"
+msgstr "Affichage et CPU"
 
 msgid "Display and appearance"
 msgstr "Écran et apparence"
@@ -221,20 +1004,134 @@ msgstr "Terminé"
 msgid "Download"
 msgstr "Télécharger"
 
+msgid "Download system archive"
+msgstr "Télécharger l'archive du système"
+
 msgid "Downloading"
 msgstr "Téléchargement"
+
+msgid "Downloading system…"
+msgstr "Système de téléchargement…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Téléchargements et sideload ADB"
+
+msgid "Dual"
+msgstr "Deux systèmes"
+
+msgid "Duplicate files"
+msgstr "Fichiers en double"
+
+msgid "Each account has its own trusted computers."
+msgstr "Chaque compte possède ses propres ordinateurs de confiance."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Chaque copie du système correspond à son emplacement de démarrage."
 
 msgid "Edit"
 msgstr "Modifier"
 
+msgid "Empty folder"
+msgstr "Dossier vide"
+
+msgid "Enable 5 min"
+msgstr "Activer 5 min"
+
 msgid "Enabled"
 msgstr "Activé"
+
+msgid "Encrypt"
+msgstr "Chiffrer"
+
+msgid "Encrypt and back up"
+msgstr "Chiffrer et sauvegarder"
+
+msgid "Encrypt file"
+msgstr "Chiffrer le fichier"
+
+msgid "Encrypted USB backup"
+msgstr "Sauvegarde USB chiffrée"
+
+msgid "Encrypted partition backups"
+msgstr "Sauvegardes de partition chiffrées"
+
+msgid "Encrypted remote backup"
+msgstr "Sauvegarde à distance chiffrée"
 
 msgid "Encryption"
 msgstr "Chiffrement"
 
+msgid "Enter"
+msgstr "Entrée"
+
+msgid "Enter the backup passphrase."
+msgstr "Entrez la phrase secrète de sauvegarde."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Entrez l'original userdata Capacité à prévisualiser."
+
+msgid "Erase"
+msgstr "Effacer"
+
+msgid "Erase all data and install"
+msgstr "Effacer toutes les données et installer"
+
+msgid "Erase and install"
+msgstr "Effacer et installer"
+
+msgid "Error "
+msgstr "Erreur "
+
+msgid "Error help"
+msgstr "Erreur d'aide"
+
 msgid "Errors"
 msgstr "Erreurs"
+
+msgid "Errors corrected."
+msgstr "Erreurs corrigées."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Erreurs détectées. Sauvegardez avant d'essayer la réparation automatique."
+
+msgid "Estimate"
+msgstr "Estimation"
+
+msgid "Estimate includes excluded files."
+msgstr "L'estimation inclut les fichiers exclus."
+
+msgid "Estimate unavailable"
+msgstr "Estimation non disponible"
+
+msgid "Estimated full in · "
+msgstr "Montant estimatif · "
+
+msgid "Estimated wear · A"
+msgstr "Usure estimée · A"
+
+msgid "Estimated wear · B"
+msgstr "Usure estimée · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Exclut le boot, le firmware, les clés connues et les caches."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Exclut les extras · 0 – 100%"
+
+msgid "Execute"
+msgstr "Exécuter"
+
+msgid "Existing dual boot"
+msgstr "Dual boot existant"
+
+msgid "Existing files are preserved."
+msgstr "Les fichiers existants sont préservés."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Les partitions existantes ne peuvent pas être comptées deux fois."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json, SHA256SUMS, boot.img et linux.img ou userdata.img."
 
 msgid "Expired"
 msgstr "Expiré"
@@ -242,26 +1139,173 @@ msgstr "Expiré"
 msgid "Export"
 msgstr "Exporter"
 
+msgid "Export as a file on USB"
+msgstr "Exporter en tant que fichier sur USB"
+
+msgid "Export image"
+msgstr "Exporter l'image"
+
+msgid "Export to USB"
+msgstr "Exporter vers USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Exporter une image non cryptée vers USB"
+
+msgid "External volume"
+msgstr "Volume externe"
+
 msgid "Extract"
 msgstr "Extraire"
+
+msgid "Extract to folder"
+msgstr "Extraire dans le dossier"
+
+msgid "Extraction folder"
+msgstr "Dossier d'extraction"
+
+msgid "Extras"
+msgstr "Suppléments"
+
+msgid "Failed service start"
+msgstr "Démarrage du service échoué"
+
+msgid "Failed services"
+msgstr "Services échoués"
+
+msgid "Failed. Check your entries."
+msgstr "Échec. Vérifiez vos saisies."
+
+msgid "Fastboot pair prepared"
+msgstr "Paire Fastboot préparée"
+
+msgid "February"
+msgstr "février"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT en écriture"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Les fichiers Fedora et la maison de ce compte. Exclut le boot, le firmware, les clés connues et les caches."
+
+msgid "Fedora in "
+msgstr "Fedora en français "
+
+msgid "Fedora only"
+msgstr "Fedora uniquement"
+
+msgid "Fedora packages"
+msgstr "Paquets de Fedora"
+
+msgid "Fedora repair center"
+msgstr "Centre de réparation Fedora"
+
+msgid "Fedora root"
+msgstr "Racine de Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root vérifié"
+
+msgid "Fedora share"
+msgstr "Partage de Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Part de Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora utilise tout l'espace laissé après les extras."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Au moins 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lire et écrire"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, disque et terminal"
 
+msgid "Fetching GitHub releases…"
+msgstr "Récupérer les releases GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Récupération des releases…"
+
+msgid "File changed. Select it again."
+msgstr "Sélectionnez-le à nouveau."
+
+msgid "File copy"
+msgstr "Copie de fichier"
+
+msgid "File could not be saved"
+msgstr "Le fichier n'a pas pu être sauvegardé"
+
+msgid "File details"
+msgstr "Détails du fichier"
+
+msgid "File integrity"
+msgstr "Intégrité des fichiers"
+
 msgid "File name"
 msgstr "Nom de fichier"
+
+msgid "File operation in progress."
+msgstr "Opération de fichier en cours."
+
+msgid "File restored"
+msgstr "Fichier restauré"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Le service de fichiers a été arrêté. La mise en réseau est toujours active."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Le partage de fichiers et le terminal nécessitent un mot de passe administrateur."
 
 msgid "File system"
 msgstr "Système de fichiers"
 
+msgid "File systems"
+msgstr "Systèmes de fichiers"
+
+msgid "File transfer · Back to SSH"
+msgstr "Transfert de fichiers · Retour à SSH"
+
 msgid "Files"
 msgstr "Fichiers"
+
+msgid "Files and shell"
+msgstr "Fichiers et shell"
+
+msgid "Files extracted"
+msgstr "Fichiers extraits"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Les fichiers seront placés dans un nouveau dossier Uke-… dans votre foyer. Les fichierς existants sont conservés."
 
 msgid "Filesystem"
 msgstr "Système de fichiers"
 
+msgid "Filesystem check"
+msgstr "Vérification du système de fichiers"
+
+msgid "Filesystem clean."
+msgstr "Système de fichiers propre."
+
 msgid "Filters"
 msgstr "Filtres"
+
+msgid "First install"
+msgstr "Première installation"
+
+msgid "First only"
+msgstr "Première seule"
+
+msgid "Flashlight"
+msgstr "Lampe de poche"
+
+msgid "Flashlight unavailable."
+msgstr "Lampe de poche indisponible."
+
+msgid "Flashlight · 60 s"
+msgstr "Lampe de poche · 60 s"
 
 msgid "Folder"
 msgstr "Dossier"
@@ -269,17 +1313,101 @@ msgstr "Dossier"
 msgid "Folders and permissions"
 msgstr "Dossiers et permissions"
 
+msgid "For USB, enter Backup from Home."
+msgstr "Pour USB, entrez Sauvegarde depuis la maison."
+
 msgid "Forget"
 msgstr "Oublier"
+
+msgid "Forget saved network?"
+msgstr "Oublier le réseau enregistré?"
+
+msgid "Forget this computer"
+msgstr "Oublier cet ordinateur"
+
+msgid "Format status unavailable"
+msgstr "État du format non disponible"
+
+msgid "Format unverified"
+msgstr "Format non vérifié"
+
+msgid "Formatting ext4"
+msgstr "Formatage de ext4"
+
+msgid "Free space and cache"
+msgstr "Espace libre et cache"
+
+msgid "Friday"
+msgstr "vendredi"
+
+msgid "Full"
+msgstr "Charge complète"
+
+msgid "Full + reserve"
+msgstr "Plein + réserve"
 
 msgid "Full backup"
 msgstr "Sauvegarde complète"
 
+msgid "Full file backup"
+msgstr "Sauvegarde complète des fichiers"
+
+msgid "Full or incremental"
+msgstr "Plein ou incrémentiel"
+
+msgid "Full stall"
+msgstr "Plein stall de mémoire"
+
+msgid "GPT and rollback"
+msgstr "GPT et rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Changement de GPT · Risque de perte de données"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Les changements GPT peuvent effacer les données. Les systèmes de fichiers ne sont pas déplacés."
+
+msgid "GPT digest failed"
+msgstr "GPT digest a échoué"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ne restaure pas les fichiers. Une sauvegarde personnelle est requise."
+
+msgid "GPT header checksum differs"
+msgstr "La somme de contrôle de l'en-tête GPT diffère"
+
+msgid "GPT map and USB edits"
+msgstr "Modification de la carte GPT et USB"
+
+msgid "GPT name"
+msgstr "Nom du GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "La lecture de la source GPT était incomplète"
+
+msgid "GPT tools"
+msgstr "Outils de GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT vérifié. Installez les images système avant le démarrage."
+
 msgid "Gateway"
 msgstr "Passerelle"
 
+msgid "Generations"
+msgstr "Des générations"
+
+msgid "GitHub access or verification failed."
+msgstr "L'accès à GitHub ou la vérification ont échoué."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP local et USB"
+
 msgid "Go back"
 msgstr "Revenir en arrière"
+
+msgid "Go to path · home / usb"
+msgstr "Aller au chemin · home / USB"
 
 msgid "Good"
 msgstr "bon"
@@ -293,14 +1421,26 @@ msgstr "Grille"
 msgid "Group"
 msgstr "Groupe"
 
+msgid "Grow…"
+msgstr "Grandir…"
+
 msgid "Help"
 msgstr "Aide"
 
 msgid "Hidden"
 msgstr "Caché"
 
+msgid "Hidden SSID"
+msgstr "SSID caché"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi caché"
+
 msgid "Hide"
 msgstr "Masquer"
+
+msgid "Hide hidden files"
+msgstr "Masquer les fichiers cachés"
 
 msgid "Hide keyboard"
 msgstr "Masquer le clavier"
@@ -309,34 +1449,217 @@ msgid "History"
 msgstr "Historique"
 
 msgid "Home"
-msgstr "Début"
+msgstr "Accueil"
+
+msgid "Home files"
+msgstr "Accueil des fichiers"
+
+msgid "Home files differing between the selected archives"
+msgstr "Fichiers d'accueil différents entre les archives sélectionnées"
 
 msgid "Home folder"
 msgstr "Dossier personnel"
 
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Dossier d'accueil · Fichier unique · 1 GiB maximum"
+
+msgid "Hot"
+msgstr "Chaude"
+
+msgid "I understand. Continue"
+msgstr "Je comprends. Continuer"
+
+msgid "I verified my backup and recovery path"
+msgstr "J'ai vérifié mon chemin de sauvegarde et de récupération"
+
+msgid "I/O error"
+msgstr "Erreur d'E/S"
+
+msgid "Identifiers hidden."
+msgstr "Les identifiants sont cachés."
+
 msgid "Idle"
 msgstr "Inactif"
+
+msgid "Image"
+msgstr "Image de disque"
+
+msgid "Image exported to USB"
+msgstr "Image exportée sur USB"
+
+msgid "Image overflow"
+msgstr "L'image dépasse la capacité"
+
+msgid "Image verified"
+msgstr "Image vérifiée"
+
+msgid "Image · Read only"
+msgstr "Image · En lecture seule"
+
+msgid "Incremental"
+msgstr "Sauvegarde incrémentielle"
+
+msgid "Incremental backup"
+msgstr "Sauvegarde incrémentielle"
 
 msgid "Information"
 msgstr "Informations"
 
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Entrées"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Inspecter ou réparer dans un chroot écritureable"
+
+msgid "Install age"
+msgstr "Installer l'âge"
+
+msgid "Install stopped · "
+msgstr "Installation arrêtée · "
+
+msgid "Installation"
+msgstr "Installation du système"
+
 msgid "Installation and partitioning"
 msgstr "Installation et partitionnement"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Vérifiez la session et le disque."
 
 msgid "Installed"
 msgstr "Installé(s)"
 
+msgid "Installed · Four partitions verified"
+msgstr "Installé · Quatre partitions vérifiées"
+
+msgid "Insufficient free space."
+msgstr "Espace libre insuffisant."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Espace insuffisant. Vérifiez la capacité et les partitions facultatives."
+
 msgid "Interface language"
 msgstr "Langue de l’interface"
 
+msgid "Interface scale"
+msgstr "Échelle d'interface"
+
+msgid "Internal layout"
+msgstr "Disposition interne"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Les téléchargements interrompus reprennent automatiquement"
+
+msgid "Invalid compressed data"
+msgstr "Données compressées invalides"
+
+msgid "Invalid extent"
+msgstr "Plage de disque invalide"
+
+msgid "Invalid name"
+msgstr "Nom invalide"
+
+msgid "Invalid optional size."
+msgstr "Taille optionnelle invalide."
+
+msgid "Invalid partition"
+msgstr "Partition invalide"
+
+msgid "Invalid signature"
+msgstr "Signature invalide"
+
+msgid "Invalid value. Check the size."
+msgstr "Valeur invalide. Vérifiez la taille."
+
+msgid "Irreversible · Active slot"
+msgstr "Irréversible · Emplacement actif"
+
+msgid "January"
+msgstr "janvier"
+
+msgid "Join Wi-Fi"
+msgstr "Rejoindre le Wi-Fi"
+
+msgid "July"
+msgstr "juillet"
+
+msgid "June"
+msgstr "juin"
+
+msgid "KDE and GNOME"
+msgstr "KDE et GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Gardez les fichiers ou commencez à zéro"
+
+msgid "Keep my personal files"
+msgstr "Conserver mes fichiers personnels"
+
+msgid "Keep power and USB connected."
+msgstr "Gardez l'alimentation et l'USB connectés."
+
+msgid "Keep power and storage connected."
+msgstr "Gardez l'alimentation et le stockage connectés."
+
+msgid "Keep power on until completion."
+msgstr "Gardez l'alimentation jusqu'à l'achèvement."
+
+msgid "Keep power on until the job completes."
+msgstr "Gardez l'alimentation jusqu'à ce que la tâche soit terminée."
+
+msgid "Keep the system"
+msgstr "Gardez le système"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Gardez la tablette allumée jusqu'à la fin de l'opération."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Gardez votre mot de passe, il ne peut pas être récupéré."
+
 msgid "Kernel"
 msgstr "Noyau"
+
+msgid "Kernel and channel"
+msgstr "Noyau et canal"
+
+msgid "Kernel oops"
+msgstr "Le noyau oups"
+
+msgid "Kernel panic"
+msgstr "Panique du noyau"
+
+msgid "Kernel recovery"
+msgstr "Récupération du noyau"
+
+msgid "Kernel · "
+msgstr "Noyau · "
+
+msgid "Key exists. Use session only."
+msgstr "La clé existe. Utiliser la session uniquement."
+
+msgid "Key installation failed."
+msgstr "L'installation de la clé a échoué."
 
 msgid "Keyboard"
 msgstr "Clavier"
 
 msgid "Keyboard layout"
 msgstr "Disposition du clavier"
+
+msgid "Keyboard layout and devices"
+msgstr "Claviers et périphériques"
+
+msgid "Keys only"
+msgstr "Les clés seulement"
+
+msgid "Keys only · 15 min"
+msgstr "Clés seulement · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Lecture seule"
 
 msgid "Language"
 msgstr "Langue"
@@ -347,23 +1670,170 @@ msgstr "Langue et saisie"
 msgid "Language name"
 msgstr "Français"
 
+msgid "Last byte"
+msgstr "Dernier octet"
+
+msgid "Latest known local package"
+msgstr "Dernier paquet local connu"
+
+msgid "Layout"
+msgstr "Mise en page"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Les modifications de mise en page affectent l’ensemble de la zone de données."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Laissez au moins 64 GiB pour Android."
+
+msgid "Leaving cancels the download."
+msgstr "Quitter annule le téléchargement."
+
 msgid "Light"
 msgstr "Clair"
+
+msgid "Lines examined · "
+msgstr "Lignes examinées · "
+
+msgid "Linux space"
+msgstr "L'espace Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Résumé de LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Sans extras utilise le stock userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Personnalisé"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Aucun sélecteur"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Partitions facultatives"
 
 msgid "List"
 msgstr "Liste"
 
+msgid "List truncated"
+msgstr "Liste tronquée"
+
 msgid "Local "
 msgstr "Local "
+
+msgid "Local ZIP"
+msgstr "ZIP local"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Réseau local ·   OpenSSH"
 
 msgid "Lock"
 msgstr "Verrouiller"
 
+msgid "Lock and monitor"
+msgstr "Verrouiller et surveiller"
+
+msgid "Lock and session"
+msgstr "Verrouillage et session"
+
+msgid "Lock private screens"
+msgstr "Verrouiller les écrans privés"
+
+msgid "Lock rotation"
+msgstr "Verrouiller la rotation"
+
+msgid "Lock when idle at home"
+msgstr "Verrouillage lorsque vous êtes inactif à la maison"
+
+msgid "Locking cancels the paused queue."
+msgstr "Le verrouillage annule la file d'attente en pause."
+
+msgid "Locking ends authorization."
+msgstr "Le verrouillage met fin à l'autorisation."
+
+msgid "Logs"
+msgstr "Journaux"
+
+msgid "Looking for archives…"
+msgstr "Recherche d'archives…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Fichiers personnels"
+
+msgid "MTP + serial shell"
+msgstr "MTP + coque série"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lire et écrire"
+
+msgid "MTP · Read only"
+msgstr "MTP · En lecture seule"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Crée une copie locale du fichier root Sous-volume sur le même disque. Les sous-volumes imbriqués sont exclus."
+
+msgid "Manage keys"
+msgstr "Gérer les clés"
+
+msgid "Manual"
+msgstr "Manuel"
+
+msgid "Manual capacity"
+msgstr "Capacité manuelle"
+
+msgid "March"
+msgstr "mars"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Measured power"
+msgstr "Puissance mesurée"
+
 msgid "Memory"
 msgstr "Mémoire"
 
+msgid "Memory in use"
+msgstr "Mémoire en cours d'utilisation"
+
+msgid "Memory pressure · 10 s"
+msgstr "Pression mémoire · 10 s"
+
+msgid "Memory settings"
+msgstr "Paramètres de mémoire"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "La migration des données Android chiffrées n'est pas vérifiée."
+
+msgid "Minimums"
+msgstr "Valeurs minimales"
+
+msgid "Missing SSH public key."
+msgstr "Clé publique SSH manquante."
+
+msgid "Missing UFS partition"
+msgstr "Partition UFS manquante"
+
+msgid "Missing signature"
+msgstr "Signature manquante"
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Monday"
+msgstr "lundi"
+
+msgid "More actions  ›"
+msgstr "Plus d'actions ›"
+
 msgid "Mount"
 msgstr "Monter"
+
+msgid "Mount failure"
+msgstr "Échec de montage"
+
+msgid "Mount read-only"
+msgstr "Monter en lecture seule"
 
 msgid "Mouse"
 msgstr "Souris"
@@ -371,35 +1841,188 @@ msgstr "Souris"
 msgid "Move"
 msgstr "Déplacer"
 
+msgid "Move to"
+msgstr "Déplacer vers"
+
 msgid "Moving"
 msgstr "Déplacement"
+
+msgid "My files over USB"
+msgstr "Mes fichiers sur USB"
 
 msgid "Name"
 msgstr "Nom"
 
+msgid "Name already exists. Choose a new name."
+msgstr "Le nom existe déjà. Choisissez un nouveau nom."
+
+msgid "Name ↑"
+msgstr "Nom ↑"
+
+msgid "Name…"
+msgstr "Nom du fichier…"
+
 msgid "Network"
 msgstr "Réseau"
+
+msgid "Network active"
+msgstr "Réseau actif"
+
+msgid "Network backup"
+msgstr "Sauvegarde du réseau"
+
+msgid "Network operation failed"
+msgstr "Opération réseau échouée"
+
+msgid "Network profiles"
+msgstr "Profils de réseau"
+
+msgid "Network removed"
+msgstr "Réseau supprimé"
+
+msgid "Network session ended."
+msgstr "Session de réseau terminée."
+
+msgid "Network task"
+msgstr "Tâche de réseau"
+
+msgid "Network · RX + TX"
+msgstr "Réseau · RX + TX"
 
 msgid "New"
 msgstr "Nouveau"
 
+msgid "New file path"
+msgstr "Nouveau chemin de fichier"
+
 msgid "New folder"
 msgstr "Nouveau dossier"
+
+msgid "New unencrypted .img file"
+msgstr "Nouveau fichier .img non crypté"
 
 msgid "Next"
 msgstr "Suivant"
 
+msgid "Next RAM terminal"
+msgstr "Prochain terminal RAM"
+
+msgid "Next boot target"
+msgstr "Prochaine cible de démarrage"
+
+msgid "Next boot · "
+msgstr "Prochain démarrage · "
+
+msgid "No Android data or shared boot state."
+msgstr "Pas de données Android ou d'état de démarrage partagé."
+
+msgid "No IPv4"
+msgstr "Aucun IPv4"
+
+msgid "No USB data link"
+msgstr "Pas de liaison de données USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Aucun historique USB trouvé pour cette sélection. Faites d'abord une sauvegarde complète."
+
+msgid "No adjacent space"
+msgstr "Aucun espace adjacent"
+
 msgid "No battery"
 msgstr "Aucune batterie"
+
+msgid "No differences in these home files."
+msgstr "Aucune différence dans ces fichiers d'accueil."
+
+msgid "No disks"
+msgstr "Pas de disque"
+
+msgid "No eligible Fedora administrator."
+msgstr "Aucun administrateur Fedora éligible."
+
+msgid "No eligible administrator"
+msgstr "Aucun administrateur admissible"
+
+msgid "No eligible archives."
+msgstr "Aucune archive éligible."
+
+msgid "No image"
+msgstr "Aucune image disponible"
+
+msgid "No items yet."
+msgstr "Pas d'articles encore."
 
 msgid "No matches"
 msgstr "Aucune correspondance"
 
+msgid "No matching archives."
+msgstr "Aucune archive correspondante."
+
+msgid "No networks found. Scan again."
+msgstr "Aucun réseau n'a été trouvé."
+
+msgid "No partitions in this view."
+msgstr "Aucune partition dans cette vue."
+
+msgid "No password required"
+msgstr "Aucun mot de passe requis"
+
+msgid "No records"
+msgstr "Aucun enregistrement"
+
+msgid "No records available."
+msgstr "Aucun enregistrement disponible."
+
+msgid "No records to export."
+msgstr "Aucun enregistrement à exporter."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Aucune réponse de l'ordinateur. Vérifiez le câble de données USB et réessayez."
+
+msgid "No saved computers"
+msgstr "Aucun ordinateur enregistré"
+
+msgid "No sideload files."
+msgstr "Pas de fichiers sideload."
+
+msgid "No signature"
+msgstr "Pas de signature"
+
+msgid "No split without extra partitions."
+msgstr "Pas de scission sans partitions supplémentaires."
+
+msgid "No trusted keyring"
+msgstr "Pas de trousseau de clés fiable"
+
+msgid "No verified GPT."
+msgstr "Pas de GPT vérifié."
+
+msgid "No verified installation path."
+msgstr "Aucun chemin d'installation vérifié."
+
+msgid "No verified reset image available."
+msgstr "Aucune image de réinitialisation vérifiée disponible."
+
+msgid "No visible error entries"
+msgstr "Aucune entrée d'erreur visible"
+
 msgid "Normal"
 msgstr "Normale"
 
+msgid "Not charging"
+msgstr "Pas de chargement"
+
+msgid "Not mounted"
+msgstr "Non monté"
+
+msgid "November"
+msgstr "novembre"
+
 msgid "OK"
 msgstr "Ok"
+
+msgid "October"
+msgstr "octobre"
 
 msgid "Off"
 msgstr "Désactivé"
@@ -407,35 +2030,155 @@ msgstr "Désactivé"
 msgid "Offline"
 msgstr "Déconnecté"
 
+msgid "Offline check"
+msgstr "Vérification hors ligne"
+
 msgid "On"
 msgstr "Activé"
 
 msgid "On-screen keyboard"
 msgstr "Clavier virtuel"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "Seuls les résumés anonymisés sont écrits sur USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Seuls les dossiers vides peuvent être supprimés."
+
+msgid "Only local package information is shown."
+msgstr "Seules les informations sur les paquets locaux sont affichées."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Seul le code et une brève explication sont inclus."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Cette session peut gérer le Wi-Fi, SSH, les fichiers, les sauvegardes et les mises à jour via ukerec. L'espace de travail Shell est temporaire."
+
 msgid "Open"
 msgstr "Ouvrir"
+
+msgid "Open MTP read-only"
+msgstr "Ouvrir MTP en lecture seule"
+
+msgid "Open USB from Home first."
+msgstr "Ouvrez d'abord USB à partir de Home."
 
 msgid "Open folder"
 msgstr "Ouvrir un dossier"
 
+msgid "OpenPGP signature verified"
+msgstr "Signature OpenPGP vérifiée"
+
+msgid "Operation failed"
+msgstr "Opération a échoué"
+
+msgid "Operation failed."
+msgstr "L'opération a échoué."
+
+msgid "Operation failed. Try again."
+msgstr "Opération échouée. Essayez à nouveau."
+
+msgid "Operation stopped. "
+msgstr "Opération arrêtée. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Opération indisponible. Vérifiez les prérequis de démarrage."
+
+msgid "Optional partitions"
+msgstr "Partitions facultatives"
+
+msgid "Original extent"
+msgstr "Étendue initiale"
+
+msgid "Original partition table."
+msgstr "Table de partition originale."
+
+msgid "Original userdata capacity"
+msgstr "Capacité originale de userdata"
+
 msgid "Other"
 msgstr "Autre"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Autre swap ou noyau non supporté"
+
+msgid "Out of memory"
+msgstr "Rupture de mémoire"
+
+msgid "Over voltage"
+msgstr "Sur tension"
+
+msgid "Overheat"
+msgstr "Surchauffe"
 
 msgid "Overview"
 msgstr "Aperçu"
 
+msgid "Overwrite data"
+msgstr "Écraser les données"
+
 msgid "Owner"
 msgstr "Propriétaire"
+
+msgid "Owner ID is preserved."
+msgstr "L'ID du propriétaire est préservé."
 
 msgid "Ownership"
 msgstr "Propriété"
 
+msgid "PNG saved to your home folder."
+msgstr "PNG enregistré dans votre dossier personnel."
+
+msgid "Package history"
+msgstr "Historique des paquets"
+
+msgid "Package installation"
+msgstr "Installation du paquet"
+
+msgid "Partition backup verified"
+msgstr "Sauvegarde de partition vérifiée"
+
+msgid "Partition details"
+msgstr "Détails de partition"
+
+msgid "Partition disk"
+msgstr "Disque de partition"
+
+msgid "Partition manager"
+msgstr "Gestionnaire de partition"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plan de partition · 1 MiB d'alignement"
+
+msgid "Partition sizes"
+msgstr "Tailles de partition"
+
+msgid "Partitioning"
+msgstr "Partitionnement"
+
+msgid "Partitions"
+msgstr "Partitions"
+
+msgid "Passed"
+msgstr "Passé"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Mot de passe · 8–128 octets"
+
 msgid "Password"
 msgstr "Mot de passe"
 
+msgid "Password and key · 5 min"
+msgstr "Mot de passe et clé · 5 min"
+
 msgid "Password required"
 msgstr "Mot de passe requis"
+
+msgid "Password · 5 min"
+msgstr "Mot de passe · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Mot de passe, verrouillage d'inactivité et partage"
 
 msgid "Paste"
 msgstr "Coller"
@@ -443,44 +2186,230 @@ msgstr "Coller"
 msgid "Pause"
 msgstr "Mettre en pause"
 
+msgid "Paused"
+msgstr "Suspendu"
+
 msgid "Pending"
 msgstr "En attente"
+
+msgid "Per action"
+msgstr "Par action"
 
 msgid "Performance"
 msgstr "Performances"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Supprimer définitivement cet élément? Cette action ne peut pas être annulée."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "L'autorisation expire après 20 secondes sans connexion. Vous pouvez réessayer."
+
 msgid "Permissions"
 msgstr "Droits d'accès"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Les données personnelles et les applications supplémentaires sont partagées."
+
+msgid "Physical keyboard"
+msgstr "Clavier physique"
+
+msgid "Physical partitions"
+msgstr "Partitions physiques"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Placez le 24 Dec Stable ou soutenu Xiaomi micrologiciel ZIP à la USB Drive root ou courir adb sideload file.zip Sur le PC. Cette étape ne charge que le fichier dans RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Placez la signature .zip.asc correspondante de l’éditeur à côté du ZIP."
+
+msgid "Plan new layout"
+msgstr "Planifier un nouvel aménagement"
+
+msgid "Planned · information only"
+msgstr "Planifié · information seulement"
+
+msgid "Please wait…"
+msgstr "S'il vous plaît attendre…"
+
+msgid "Poor"
+msgstr "Pauvre"
 
 msgid "Power button · Turn off display"
 msgstr "Bouton d’alimentation · Éteindre l’écran"
 
+msgid "Power or layout changed"
+msgstr "Alimentation ou disposition modifiée"
+
+msgid "Power source"
+msgstr "Source d'alimentation"
+
+msgid "Powered"
+msgstr "Alimenté"
+
+msgid "Preflight changed"
+msgstr "Changement des vérifications préliminaires"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Prépare uniquement les fichiers. Aucune partition n'est écrite."
+
+msgid "Preparing encrypted backup"
+msgstr "Préparation d'une sauvegarde chiffrée"
+
+msgid "Preparing installation"
+msgstr "Préparation de l'installation"
+
+msgid "Preparing system files…"
+msgstr "Préparation des fichiers système…"
+
 msgid "Preview"
 msgstr "Aperçu"
+
+msgid "Preview unavailable."
+msgstr "Ce site est indisponible."
 
 msgid "Previous"
 msgstr "Précédent"
 
+msgid "Previous boot"
+msgstr "Précédent boot"
+
 msgid "Privacy"
 msgstr "Confidentialité"
+
+msgid "Processes"
+msgstr "Processus"
+
+msgid "Processing"
+msgstr "Traitement"
 
 msgid "Processor"
 msgstr "Processeur"
 
+msgid "Profile permissions"
+msgstr "Autorisations du profil"
+
 msgid "Properties"
 msgstr "Propriétés"
+
+msgid "Proposed layout"
+msgstr "Disposition proposée"
+
+msgid "Protected"
+msgstr "Protégé"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Partition protégée · Impossible de modifier"
+
+msgid "Protective MBR signature differs"
+msgstr "La signature protectrice MBR diffère"
 
 msgid "Queue"
 msgstr "File d'impression"
 
+msgid "RAM copy required"
+msgstr "Une copie en RAM est requise"
+
+msgid "RAM only"
+msgstr "RAM seulement"
+
+msgid "RPM database"
+msgstr "Base de données RPM"
+
+msgid "RPM integrity"
+msgstr "Intégrité du RPM"
+
+msgid "Raw disk access"
+msgstr "Accès au disque brut"
+
+msgid "Raw partition"
+msgstr "Partition brute"
+
+msgid "Read"
+msgstr "Lire"
+
+msgid "Read USB drive"
+msgstr "Lire le lecteur USB"
+
 msgid "Read only"
 msgstr "Lecture seule"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Lecture seule · Les fichiers existants restent inchangés."
+
+msgid "Read only · GPT"
+msgstr "En lecture seule · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lisez la partition complète et sauvegardez une image chiffrée sur une clé USB.Les deux emplacements de démarrage restent inchangés."
+
+msgid "Read-only MTP"
+msgstr "MTP en lecture seule"
+
+msgid "Read-only inspection"
+msgstr "Inspection en lecture seule"
+
+msgid "Read-only location or access denied."
+msgstr "Emplacement en lecture seule ou accès refusé."
+
+msgid "Read-only snapshot"
+msgstr "Snapshot en lecture seule"
+
+msgid "Read-only snapshot created"
+msgstr "Snapshot en lecture seule créé"
+
+msgid "Readback mismatch"
+msgstr "Vérification après écriture échouée"
+
+msgid "Reading USB…"
+msgstr "Lecture de USB…"
+
+msgid "Reboot system"
+msgstr "Redémarrer le système"
+
+msgid "Receive ZIP"
+msgstr "Recevoir un ZIP"
+
+msgid "Reclaimable"
+msgstr "Mémoire récupérable"
+
+msgid "Recovery"
+msgstr "Récupération"
+
+msgid "Recovery key saved."
+msgstr "Clé de récupération enregistrée."
+
+msgid "Recovery login only"
+msgstr "Connexion de récupération seulement"
+
+msgid "Recovery slots"
+msgstr "Fenêtres de récupération"
+
+msgid "Recovery wizard"
+msgstr "Assistant de récupération"
+
+msgid "Redact logs"
+msgstr "Rédiger les journaux"
 
 msgid "Refresh"
 msgstr "Rafraichir"
 
+msgid "Refresh current sizes."
+msgstr "Actualiser les tailles actuelles."
+
+msgid "Regular archive required"
+msgstr "Archives régulières requises"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Réinstaller Fedora et conserver les comptes et /home?"
+
 msgid "Reject"
 msgstr "Rejeter"
+
+msgid "Rejected · "
+msgstr "Rejeté · "
+
+msgid "Release"
+msgstr "Relâchez"
 
 msgid "Release to unlock"
 msgstr "Relâcher pour déverrouiller"
@@ -488,20 +2417,65 @@ msgstr "Relâcher pour déverrouiller"
 msgid "Remove"
 msgstr "Supprimer"
 
+msgid "Removes extra Linux partitions."
+msgstr "Supprime les partitions Linux supplémentaires."
+
 msgid "Rename"
 msgstr "Renommer"
 
 msgid "Repair"
 msgstr "Réparation"
 
+msgid "Repair core packages"
+msgstr "Réparation des paquets de base"
+
 msgid "Repair system"
 msgstr "Réparer le système"
+
+msgid "Repair with DNF"
+msgstr "Réparation avec DNF"
+
+msgid "Repair…"
+msgstr "Réparation…"
+
+msgid "Report"
+msgstr "RAPPORT"
+
+msgid "Requires a known host and key."
+msgstr "Nécessite un hôte et une clé connus."
+
+msgid "Requires signed installation media."
+msgstr "Nécessite un support d'installation signé."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Nécessite la sauvegarde GPT originale de ce périphérique."
+
+msgid "Rescue image size"
+msgstr "Taille de l'image de secours"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Réservez au moins 40 GiB pour Fedora."
 
 msgid "Reset"
 msgstr "Réinitialiser"
 
+msgid "Reset Fedora"
+msgstr "Réinitialiser Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Réinitialiser IP et DNS à automatique?"
+
+msgid "Reset Linux"
+msgstr "Réinitialiser Linux"
+
+msgid "Reset complete"
+msgstr "Réinitialisation complète"
+
 msgid "Restart"
 msgstr "Redémarrer"
+
+msgid "Restart confirmation"
+msgstr "Confirmation de redémarrage"
 
 msgid "Restart now?"
 msgstr "Redémarrer maintenant ?"
@@ -509,17 +2483,191 @@ msgstr "Redémarrer maintenant ?"
 msgid "Restore"
 msgstr "Restaurer"
 
+msgid "Restore a file from this archive"
+msgstr "Restaurer un fichier depuis cette archive"
+
+msgid "Restore local kernel"
+msgstr "Restaurer le noyau local"
+
+msgid "Restore one file"
+msgstr "Restaurer un fichier"
+
+msgid "Restore stock"
+msgstr "Restaurer le stock"
+
+msgid "Restore stock layout"
+msgstr "Restaurer la mise en page stock"
+
+msgid "Restore the original swappiness."
+msgstr "Restaurer le swappiness d'origine."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Restaurez vmlinuz à partir du linux.img correspondant vérifié par RPM. Gardez l'original. Les emplacements de démarrage restent inchangés."
+
+msgid "Restore your primary group"
+msgstr "Restaurer votre groupe principal"
+
+msgid "Restores the Android data partition."
+msgstr "Restaure la partition de données Android."
+
 msgid "Resume"
 msgstr "Reprendre"
+
+msgid "Resume chain"
+msgstr "Chaîne de résumé"
 
 msgid "Retry"
 msgstr "Réessayer"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Retournez à la maison, connectez un lecteur ext4 ou exFAT et ouvrez via Backup."
+
+msgid "Review"
+msgstr "Examen"
+
+msgid "Review and extract to a folder"
+msgstr "Révision et extraction dans un dossier"
+
+msgid "Review errors and export a report"
+msgstr "Examiner les erreurs et exporter un rapport"
+
+msgid "Review required"
+msgstr "Examen requis"
+
+msgid "Review…"
+msgstr "Examen…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Risque de perte de données. Vérifiez la cible."
+
+msgid "Role and state"
+msgstr "Rôle et statut"
+
+msgid "Role, speed and power"
+msgstr "Rôle, vitesse et puissance"
+
+msgid "Root digest mismatch"
+msgstr "Mismatch de somme de contrôle du système de fichiers racine"
+
+msgid "Root only"
+msgstr "Root uniquement"
+
+msgid "Root unverified"
+msgstr "Root non vérifié"
+
+msgid "Rotation"
+msgstr "Rotation"
+
+msgid "Running kernel"
+msgstr "Exécution du noyau"
+
+msgid "Rust shell"
+msgstr "Coquille de rouille"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell ou Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Étiquettes de SELinux"
+
+msgid "SHA finish"
+msgstr "Impossible de terminer SHA"
+
+msgid "SHA init"
+msgstr "Impossible de démarrer SHA"
+
+msgid "SHA update"
+msgstr "Impossible de mettre à jour SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 est coché. Aucune installation."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 correspond · Non signé"
+
+msgid "SHA-256 mismatch"
+msgstr "Non-concordance SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 vérifié"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 vérifié · Vérifier la signature"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 vérifié. Aucune écriture de partition."
+
+msgid "SSH destination"
+msgstr "Destination SSH"
+
+msgid "SSH key only"
+msgstr "Clé SSH uniquement"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH sur Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH avec mot de passe"
+
+msgid "Safety checks"
+msgstr "Contrôles de sécurité"
+
+msgid "Safety timer expire"
+msgstr "Minuterie de sécurité expire"
+
+msgid "Sample text"
+msgstr "Exemple de texte"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Exemple de texte uniquement. Ne saisissez pas de mot de passe."
+
+msgid "Saturday"
+msgstr "samedi"
+
 msgid "Save"
 msgstr "Enregistrer"
 
+msgid "Save GPT"
+msgstr "Enregistrer GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Enregistrer GPT à la RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Enregistrer GPT sur USB et vérifier"
+
+msgid "Save network   ·   Off"
+msgstr "Enregistrer le réseau  ·   Désactivé"
+
+msgid "Save network   ·   On"
+msgstr "Enregistrer le réseau  ·   Sur"
+
+msgid "Save permissions"
+msgstr "Enregistrer les autorisations"
+
+msgid "Save · Off"
+msgstr "Sauvegarder · Désactivé"
+
+msgid "Save · On"
+msgstr "Enregistrer · Sur la carte"
+
 msgid "Saved networks"
 msgstr "Réseaux enregistrés"
+
+msgid "Saved password"
+msgstr "Mot de passe sauvegardé"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Sauvegardé · Reconnectez-vous pour postuler"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Enregistre une sauvegarde GPT sur USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Échelle, luminosité, thème et rotation"
+
+msgid "Scan"
+msgstr "Rechercher"
 
 msgid "Scanning"
 msgstr "Analyse en cours"
@@ -527,11 +2675,20 @@ msgstr "Analyse en cours"
 msgid "Scanning…"
 msgstr "Analyse en cours…"
 
+msgid "Screen off"
+msgstr "Écran hors tension"
+
 msgid "Screenshot"
 msgstr "Capture d'écran"
 
 msgid "Search"
 msgstr "Rechercher"
+
+msgid "Search folder"
+msgstr "Dossier de recherche"
+
+msgid "Second only"
+msgstr "Deuxième seulement"
 
 msgid "Security and privacy"
 msgstr "Sécurité et confidentialité"
@@ -539,17 +2696,137 @@ msgstr "Sécurité et confidentialité"
 msgid "Select"
 msgstr "Sélectionner"
 
+msgid "Select USB data partition"
+msgstr "Sélectionnez la partition de données USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Sélectionnez d'abord une mise en page ou une restauration de stock."
+
 msgid "Select all"
 msgstr "Tout sélectionner"
+
+msgid "Select files"
+msgstr "Sélectionner les fichiers"
+
+msgid "Select files and verify the copy"
+msgstr "Sélectionnez les fichiers et vérifiez la copie"
+
+msgid "Select second archive"
+msgstr "Sélectionner la deuxième archive"
+
+msgid "Select the other slot to verify it."
+msgstr "Sélectionnez l'autre emplacement pour le vérifier."
+
+msgid "Select to preview"
+msgstr "Sélectionner pour prévisualiser"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Les fichiers sélectionnés seront copiés sur USB et vérifiés."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Envoyez une image signée ou insérez une clé USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Envoyer la signature en mode ADB."
+
+msgid "September"
+msgstr "septembre"
+
+msgid "Serial shell"
+msgstr "Shell de série"
+
+msgid "Serial shell active"
+msgstr "Shell sériel actif"
+
+msgid "Server active"
+msgstr "Le serveur actif"
+
+msgid "Services"
+msgstr "Services"
 
 msgid "Session"
 msgstr "Session"
 
+msgid "Session closed. Sign in again."
+msgstr "Session fermée. Connectez-vous à nouveau."
+
+msgid "Session key installed."
+msgstr "Clé de session installée."
+
+msgid "Session only"
+msgstr "Session uniquement"
+
+msgid "Set SSH password"
+msgstr "Définir le mot de passe SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Définissez un mot de passe pour la récupération. Les fichiers et les clés disparaissent lorsque le réseau s'arrête."
+
+msgid "Set an SSH password"
+msgstr "Définir un mot de passe SSH"
+
+msgid "Set password and start SSH"
+msgstr "Définir le mot de passe et démarrer SSH"
+
+msgid "Set size"
+msgstr "Définir la taille"
+
+msgid "Set start"
+msgstr "Définir le début"
+
 msgid "Settings"
 msgstr "Configuration"
 
+msgid "Settings · Could not save"
+msgstr "Paramètres · Impossible d'enregistrer"
+
+msgid "Setup"
+msgstr "Installation"
+
+msgid "Setup preparation"
+msgstr "Préparation de l'installation"
+
+msgid "Share Linux volume"
+msgstr "Partager un volume Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Partager /home sur MTP"
+
+msgid "Shell"
+msgstr "Interpréteur de commandes"
+
+msgid "Shell and files"
+msgstr "Shell et fichiers"
+
+msgid "Short image"
+msgstr "Image trop courte"
+
 msgid "Show"
 msgstr "Afficher"
+
+msgid "Show partitions"
+msgstr "Afficher les partitions"
+
+msgid "Shrinking disabled"
+msgstr "Réduction des handicapés"
+
+msgid "Sign in as an administrator"
+msgstr "Connectez-vous en tant qu'administrateur"
+
+msgid "Sign in to the terminal"
+msgstr "Connectez-vous au terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Connectez-vous avec votre mot de passe Fedora ou envoyez une clé publique Ed25519 avec ssh-key sur série."
+
+msgid "Signature check"
+msgstr "Vérification de la signature"
+
+msgid "Signature present"
+msgstr "Signature présente"
+
+msgid "Signed receipts"
+msgstr "Reçus signés"
 
 msgid "Since install "
 msgstr "Depuis l’installation "
@@ -557,44 +2834,200 @@ msgstr "Depuis l’installation "
 msgid "Size"
 msgstr "Taille"
 
+msgid "Size "
+msgstr "Taille "
+
+msgid "Size ↓"
+msgstr "Taille ↓"
+
 msgid "Slot"
 msgstr "Emplacement"
 
 msgid "Slot "
 msgstr "Emplacement "
 
+msgid "Slot change currently locked."
+msgstr "Le changement de créneau est actuellement verrouillé."
+
+msgid "Slot unavailable"
+msgstr "Emplacement non disponible"
+
+msgid "Snapshot"
+msgstr "Instantané"
+
+msgid "Snapshots"
+msgstr "Instantanés"
+
 msgid "Sorting"
 msgstr "Tri"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Lecteur USB source ou monté manquant."
+
+msgid "Space"
+msgstr "Espace"
+
+msgid "Space allocation"
+msgstr "Répartition des espaces"
+
+msgid "Space released   ·   "
+msgstr "Espace libéré   ·   "
+
+msgid "Space · "
+msgstr "Espace · "
+
+msgid "Speed / maximum"
+msgstr "Vitesse / maximum"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "La version stable · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Mise en scène"
+
+msgid "Standalone Recovery"
+msgstr "Récupération autonome"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Récupération autonome · PID 1"
 
 msgid "Start"
 msgstr "Démarrer"
 
+msgid "Start "
+msgstr "Démarrage "
+
+msgid "Start ZRAM"
+msgstr "Démarrer la ZRAM"
+
+msgid "Start backup"
+msgstr "Démarrer la sauvegarde"
+
+msgid "Start repair"
+msgstr "Commencer la réparation"
+
 msgid "Starting"
 msgstr "Démarrage"
+
+msgid "Starting ADB…"
+msgstr "Démarrage de l'ADB…"
+
+msgid "Starting network services…"
+msgstr "Démarrage des services réseau…"
 
 msgid "Status"
 msgstr "État"
 
+msgid "Stock images required"
+msgstr "Images stock requises"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock userdata size conflict. Ajuster la division."
+
 msgid "Stop"
 msgstr "Arrêter"
+
+msgid "Stop SSH"
+msgstr "Arrêter SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Arrêter ZRAM vide"
+
+msgid "Stop network"
+msgstr "Arrêter le réseau"
+
+msgid "Stop networking and serial first."
+msgstr "Arrêtez d'abord la mise en réseau et la série."
+
+msgid "Stop networking before starting ADB."
+msgstr "Arrêtez le réseau avant de démarrer ADB."
+
+msgid "Stop networking first."
+msgstr "Arrêtez de réseauter d'abord."
+
+msgid "Stop serial first."
+msgstr "Arrêtez la série d'abord."
+
+msgid "Stop sharing"
+msgstr "Arrêter de partager"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Arrêtez le partage après le transfert. Vérifiez dans Fedora / Xiaomi ZIP. Le transfert n'écrit que dans la RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Arrêtez d'abord la session réseau sur la page Wi-Fi."
 
 msgid "Stopping"
 msgstr "En cours d'arrêt"
 
+msgid "Stops on error. Completed copies are retained."
+msgstr "Arrêt en cas d'erreur. Les copies complétées sont conservées."
+
+msgid "Storage"
+msgstr "Espace de stockage"
+
+msgid "Storage check"
+msgstr "Vérification du stockage"
+
+msgid "Storage or system change"
+msgstr "Changement de stockage ou de système"
+
+msgid "Storage usage"
+msgstr "Utilisation du stockage"
+
 msgid "Storage —"
 msgstr "Stockage —"
+
+msgid "Stylus"
+msgstr "Stylet"
 
 msgid "Summary"
 msgstr "Résumé"
 
+msgid "Summary exported"
+msgstr "Résumé exporté"
+
+msgid "Sunday"
+msgstr "dimanche"
+
+msgid "Super digest mismatch"
+msgstr "Somme de contrôle incorrecte pour super"
+
+msgid "Supported"
+msgstr "Appuyé"
+
 msgid "Suspended"
 msgstr "Suspendu"
+
+msgid "Swap"
+msgstr "Mémoire d’échange"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap en cours d'utilisation · effacé au redémarrage"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Au moins 1 GiB"
+
+msgid "Swappiness"
+msgstr "Tendances de swap"
 
 msgid "Swipe up to unlock"
 msgstr "Balayer vers le haut pour déverrouiller"
 
+msgid "Sync failed"
+msgstr "La synchronisation a échoué"
+
 msgid "System and disk"
 msgstr "Système et disque"
+
+msgid "System archives"
+msgstr "Archives du système"
+
+msgid "System files can be changed or deleted."
+msgstr "Les fichiers système peuvent être modifiés ou supprimés."
 
 msgid "System health"
 msgstr "État du système"
@@ -602,17 +3035,236 @@ msgstr "État du système"
 msgid "System repair"
 msgstr "Réparation du système"
 
+msgid "System slot"
+msgstr "Emplacement du système"
+
+msgid "System slots"
+msgstr "Système boot slots"
+
+msgid "System summary"
+msgstr "Résumé du système"
+
+msgid "System terminal"
+msgstr "Terminal du système"
+
+msgid "Tap for SFTP and resume"
+msgstr "Touchez pour SFTP et reprendre"
+
+msgid "Tap to change a filter"
+msgstr "Touchez pour modifier un filtre"
+
+msgid "Target"
+msgstr "Objectif"
+
+msgid "Target folder already exists."
+msgstr "Le dossier cible existe déjà."
+
 msgid "Task"
 msgstr "Tâche"
+
+msgid "Task session"
+msgstr "Session de travail"
 
 msgid "Temperature"
 msgstr "Température"
 
+msgid "Temporary RAM session"
+msgstr "Session temporaire du RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Fichiers temporaires · RAM"
+
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Limite terminale"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "L'image d'initialisation et le chemin de restauration n'ont pas pu être vérifiés. Gardez l'emplacement actif."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "La destination diffère de la source. Gardez l'original et essayez un autre lecteur."
+
+msgid "The original GPT cannot restore files."
+msgstr "Le GPT d'origine ne peut pas restaurer les fichiers."
+
+msgid "Thermals"
+msgstr "Thermique"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ces rôles ne peuvent pas être ajoutés à Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Cette sauvegarde exclut les fichiers personnels."
+
+msgid "This control requires an active desktop session."
+msgstr "Ce contrôle nécessite une session de bureau active."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Cette opération nécessite un administrateur Fedora installé."
+
+msgid "Thursday"
+msgstr "jeudi"
+
+msgid "Timeout"
+msgstr "Délai dépassé"
+
+msgid "Total"
+msgstr "Total :"
+
+msgid "Total DNF cache "
+msgstr "Cache DNF total "
+
+msgid "Touch to apply"
+msgstr "Toucher pour appliquer"
+
+msgid "Trailing image bytes"
+msgstr "Octets supplémentaires après image"
+
+msgid "Transfer cancelled."
+msgstr "Transfert annulé."
+
+msgid "Transfer complete"
+msgstr "Transfert complet"
+
+msgid "Transfer error"
+msgstr "Erreur de transfert"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Transfert uniquement · L'installation nécessite une signature"
+
+msgid "Transfer state unavailable."
+msgstr "État de transfert indisponible."
+
+msgid "Truncated ZIP member"
+msgstr "Fichier incomplet dans ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Ordinateur de confiance · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Ordinateurs de confiance"
+
+msgid "Tuesday"
+msgstr "mardi"
+
+msgid "Turbo charge"
+msgstr "Charge turbo"
+
+msgid "Turbo charging"
+msgstr "Turbo de chargement"
+
+msgid "Two Fedora copies"
+msgstr "Deux copies de Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Tapez WRITE pour confirmer"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Entrez pour confirmer · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS et propriété"
+
+msgid "UFS driver"
+msgstr "Erreur de pilote UFS"
+
+msgid "UFS free"
+msgstr "UFS libre"
+
+msgid "UFS partitions"
+msgstr "Partitions UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blocs de rechange"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Chaque sélection a sa propre chaîne de sauvegarde"
+
+msgid "USB + network"
+msgstr "USB + réseau"
+
+msgid "USB Connection"
+msgstr "USB Connexion"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Disque USB / Partition Linux complète"
+
+msgid "USB and downloaded archives"
+msgstr "USB et archives téléchargées"
+
 msgid "USB and snapshots"
 msgstr "USB et instantanés"
+
+msgid "USB backup"
+msgstr "Sauvegarde USB"
+
+msgid "USB backups"
+msgstr "Sauvegardes USB"
+
+msgid "USB chain verified"
+msgstr "Chaîne USB vérifiée"
+
+msgid "USB change · Data loss risk"
+msgstr "Changement USB · Risque de perte de données"
+
+msgid "USB configured"
+msgstr "USB configuré"
+
+msgid "USB connection"
+msgstr "Connexion USB"
+
+msgid "USB devices"
+msgstr "Périphériques USB"
+
+msgid "USB drive"
+msgstr "Lecteur USB"
+
+msgid "USB error"
+msgstr "Erreur USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Dossier USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB libre"
+
+msgid "USB image detected"
+msgstr "Image USB détectée"
+
+msgid "USB input is detected automatically."
+msgstr "L'entrée USB est détectée automatiquement."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ou ADB · ZIP d'origine"
+
+msgid "USB partition written and verified"
+msgstr "Partition USB écrite et vérifiée"
+
+msgid "USB policy blocks MTP before login."
+msgstr "La stratégie USB bloque MTP avant la connexion."
+
+msgid "USB policy blocks data before login."
+msgstr "La politique USB bloque les données avant la connexion."
+
+msgid "USB recovery media"
+msgstr "Support de récupération USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root Répertoire · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Configuration USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Le partage USB attend la vérification de l'appareil."
+
+msgid "USB tools"
+msgstr "Outils USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB indisponible. Le partage est désactivé."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi et SSH"
@@ -623,17 +3275,77 @@ msgstr "non allouée"
 msgid "Unavailable"
 msgstr "Indisponible"
 
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Undo only the last unused creation"
+msgstr "Annuler uniquement la dernière création inutilisée"
+
+msgid "Undo…"
+msgstr "Annuler…"
+
+msgid "Unexpected UFS extent"
+msgstr "Gamme UFS inattendue"
+
+msgid "Unexpected shutdown"
+msgstr "Arrêt inattendu"
+
 msgid "Unknown"
 msgstr "Inconnu"
 
 msgid "Unlock"
 msgstr "Déverrouiller"
 
+msgid "Unlock encrypted storage"
+msgstr "Déverrouiller le stockage chiffré"
+
+msgid "Unlock rotation"
+msgstr "Déverrouiller la rotation"
+
+msgid "Unlock storage"
+msgstr "Déverrouiller le stockage"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Déverrouillez d'abord le disque chiffré."
+
 msgid "Unmount"
 msgstr "Libérer"
 
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Démontez Fedora et exécutez une vérification e2fsck en lecture seule."
+
+msgid "Unsafe device or power state"
+msgstr "Appareil ou état d'alimentation dangereux"
+
+msgid "Unspecified failure"
+msgstr "Défaillance non spécifiée"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Firmware Uke non pris en charge ou corrompu ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP fastboot non pris en charge ou endommagé"
+
+msgid "Unsupported payload"
+msgstr "Charge utile non supportée"
+
+msgid "Unsupported sparse chunk"
+msgstr "Bloc d'image sparse non pris en charge"
+
+msgid "Until reboot"
+msgstr "Jusqu'au redémarrage"
+
+msgid "Unverified partition geometry"
+msgstr "Géométrie de partition non vérifiée"
+
 msgid "Update"
 msgstr "Mise à jour"
+
+msgid "Update Fedora"
+msgstr "Mettre à jour Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Mise à jour ou réparation avec DNF"
 
 msgid "Updating"
 msgstr "Mise à jour"
@@ -641,17 +3353,203 @@ msgstr "Mise à jour"
 msgid "Uptime"
 msgstr "Temps d'utilisation"
 
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Utilisez une clé SSH enregistrée pendant 15 minutes maximum.Verrouiller ou arrêter le réseau met fin à l'accès."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Utilisez uniquement des supports USB jetables. Système de fichiers inchangé."
+
+msgid "Use key only"
+msgstr "Utiliser la clé uniquement"
+
+msgid "Use the built-in touchscreen."
+msgstr "Utilisez l'écran tactile intégré."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Utilisez l'écran tactile et entrez votre mot de passe."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Utilisez uniquement les réseaux Wi-Fi de confiance. L'utilisateur Fedora sélectionné peut se connecter avec un mot de passe ou une clé enregistrée pendant cinq minutes."
+
+msgid "User session"
+msgstr "Session de l'utilisateur"
+
+msgid "Verified"
+msgstr "Vérifié"
+
+msgid "Verify"
+msgstr "Vérifier"
+
+msgid "Verify ZIP"
+msgstr "Vérifier ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Vérifier et étendre la chaîne sur la même destination"
+
+msgid "Verify and stage"
+msgstr "Vérifier et préparer"
+
+msgid "Verify chain"
+msgstr "Vérifier la chaîne"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Vérifiez quatre images Fedora pour l'installation. La vérification du firmware Xiaomi n'écrit jamais les partitions."
+
+msgid "Verify host key · reget / reput"
+msgstr "Vérifier la clé hôte · reget / reput"
+
+msgid "Verify image"
+msgstr "Vérifier l'image"
+
+msgid "Verify installer…"
+msgstr "Vérifier l'installateur…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Vérifier le fichier vmlinuz local"
+
+msgid "Verify this host key on your PC."
+msgstr "Vérifiez cette clé hôte sur votre PC."
+
+msgid "Verifying"
+msgstr "Vérification"
+
+msgid "Verifying SHA-256…"
+msgstr "Vérification de SHA-256…"
+
+msgid "View contents"
+msgstr "Voir le contenu"
+
 msgid "View log"
 msgstr "Afficher le journal"
 
 msgid "View logs"
 msgstr "Afficher les journaux"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "AVERTISSEMENT — ACCÈS AU DISQUE COMPLET"
+
+msgid "WPA2 password"
+msgstr "Mot de passe WPA2"
+
+msgid "Waiting for PC"
+msgstr "En attente de PC"
+
+msgid "Waiting for a computer"
+msgstr "En attente d'un ordinateur"
+
+msgid "Waiting for host"
+msgstr "En attente d'hôte"
+
+msgid "Waiting for the computer"
+msgstr "En attente de l'ordinateur"
+
+msgid "Warm"
+msgstr "Chaude"
+
 msgid "Warning"
 msgstr "Avertissement"
 
+msgid "Watchdog"
+msgstr "Chien de garde"
+
+msgid "Watchdog timer expire"
+msgstr "Expiration du chien de garde"
+
+msgid "Wear warning"
+msgstr "Avertissement d'usure"
+
+msgid "Wednesday"
+msgstr "mercredi"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Appareil Wi-Fi indisponible."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Appareil Wi-Fi non géré."
+
+msgid "Wi-Fi interface missing."
+msgstr "Interface Wi-Fi manquante."
+
 msgid "Wi-Fi password"
 msgstr "Mot de passe pour le Wifi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Sans Fedora, le Wi-Fi et SSH fonctionnent en RAM."
+
+msgid "Working"
+msgstr "Travailler"
+
+msgid "Working…"
+msgstr "Travailler…"
+
+msgid "Writable clone"
+msgstr "Clone en écriture"
+
+msgid "Writable clone created"
+msgstr "Clone inscriptible créé"
+
+msgid "Write"
+msgstr "Écrivez"
+
+msgid "Write and verify"
+msgstr "Écrire et vérifier"
+
+msgid "Write failed"
+msgstr "L'écriture a échoué"
+
+msgid "Write image"
+msgstr "Écrire une image"
+
+msgid "Write not verified. Check disk. "
+msgstr "Écriture non vérifiée. Vérifier le disque. "
+
+msgid "Write to partition…"
+msgstr "Écrire sur la partition…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Préservez votre sauvegarde USB."
+
+msgid "Writeback"
+msgstr "Écrire sur le disque"
+
+msgid "Write…"
+msgstr "Écrivez…"
+
+msgid "Writing image"
+msgstr "Écrire une image"
+
+msgid "Wrong UFS LUN"
+msgstr "Unité logique UFS incorrecte"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Vous pourriez perdre des données ou empêcher Linux de démarrer."
+
+msgid "Your Fedora password is required."
+msgstr "Votre mot de passe Fedora est requis."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Votre dossier personnel est partagé via MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Votre dossier personnel · Commandes en lecture seule"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "Les fichiers ZIP et .sha256 ne correspondent pas. Obtenez une nouvelle copie."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM a besoin d'au moins 1.5 GiB disponibles."
+
+msgid "ext4 error"
+msgstr "Erreur ext4"
+
+msgid "raw"
+msgstr "brut"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Récupération · RAM seulement · 5 minutes"
+
+msgid "root · Writable"
+msgstr "root · En écriture"
 
 msgid "‹  Back"
 msgstr "‹  Précédent"

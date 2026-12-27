@@ -2,17 +2,380 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: hy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   Ամբողջական պահպանում"
+
+msgid "   Incremental"
+msgstr "   Արխիվացնել միայն փոփոխությունները"
+
+msgid "   Path too long"
+msgstr "   Տարբերակ"
+
+msgid "   ·   Connected"
+msgstr "   ·   Աշխատանք"
+
+msgid "   ·   First "
+msgstr "   ·   Առաջին "
+
+msgid "   ·   Saved"
+msgstr "   ·   Փաստաթուղթ"
+
+msgid " GB free"
+msgstr " ազատ GB"
+
+msgid " day"
+msgstr " օր"
+
+msgid " days"
+msgstr " օրեր"
+
+msgid " entries   ·   "
+msgstr " գրառումներ   ·   "
+
+msgid " free"
+msgstr " ազատ"
+
+msgid " items"
+msgstr " տարրեր"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " ցանցեր   ·   Ընտրել հասանելիության կետը"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " ընտրված"
+
+msgid " · Active"
+msgstr " · Աշխատող"
+
+msgid " · External disk"
+msgstr " · Արտաքին սկավառակ"
+
+msgid " · Fast"
+msgstr " · Օգտագործող"
+
+msgid " · High"
+msgstr " · Բարձր"
+
+msgid " · Lowest battery"
+msgstr " · Էլեկտրական վահանակ"
+
+msgid " · No battery data"
+msgstr " · Բջջայինի տվյալներ չկան"
+
+msgid " · Standard"
+msgstr " · Լանդշաֆտ"
+
+msgid " · Trickle"
+msgstr " · Բջջայինի դանդաղ լիցքավորում"
+
+msgid "+ Folder"
+msgstr "+ Ծածկագիր"
+
+msgid "+ New folder"
+msgstr "+ Նոր փաստաթուղթ"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Հեռացնում է միայն ներբեռնված RPM փաթեթները։ Տեղադրված ծրագրերը և անձնական ֆայլերը մնում են անփոփոխ։"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · նվազագույն 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB նվազագույն պահեստ"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alignment · super stays with Android Վիքիպահեստում"
+
+msgid "18 checks · Review the report first"
+msgstr "18 ստուգումներ · Առաջին հերթին ուսումնասիրել զեկույցը"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back- ը պահում է շերտը գործող"
+
+msgid "32 days"
+msgstr "32 օր"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Ա Btrfs root Պահանջվում է subvolume և snapshot աջակցություն."
+
+msgid "A modified super requires matching stock images."
+msgstr "Փոխվել է super պահանջում է համապատասխան պատկերներ."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Գտնվել է kernel- ի նախորդ գրանցումը։ Արտահանել pstore- ը մինչև վերսկսումը։"
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Կստեղծվի առանձին ենթախմբագրություն։ Աշխատող համակարգը և բեռնման ընտրությունը կմնան անփոփոխ։"
+
+msgid "A single eligible USB drive is required."
+msgstr "Պահանջվում է մեկ հավասարաչափ USB սկավառակ։"
+
+msgid "A trusted system keyring is required."
+msgstr "Պահանջվում է վստահված համակարգի կողպեք"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB- ն թույլ է տալիս ընտանեկան ֆայլերի փոխանցում և դիագնոզի իրականացում։ Ստուգեք նոր համակարգչի կոդը առանձին։ Ազատվելը ավարտում է նստաշրջանը։"
+
+msgid "ADB keys"
+msgstr "ADB կոճակներ"
+
+msgid "About"
+msgstr "Ընդհանուր"
+
+msgid "Accent"
+msgstr "Ակցիա"
+
+msgid "Actions"
+msgstr "Գործողություններ"
+
+msgid "Active slot "
+msgstr "Աշխատող սեղան "
+
+msgid "Active slot  "
+msgstr "Աշխատող սեղան  "
+
+msgid "Active · Manage"
+msgstr "Աշխատող · Կառավարել"
+
+msgid "Add"
+msgstr "Ավելացնել"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Առաջին հերթին ավելացրեք ձեր կոդը։ Բոլոր SSH կապերը կփակվեն և գաղտնաբառը կդադարեցվի։ SSH-ն անջատվում է, եթե կոդ չկա։"
+
+msgid "Adjust capacity"
+msgstr "Փոխել հզորությունը"
+
+msgid "Administrator authentication"
+msgstr "Աղբյուրի ավտոմատացում"
+
+msgid "Administrator session"
+msgstr "Աղբյուր"
+
+msgid "Advanced"
+msgstr "Հատուկ"
+
+msgid "Advanced profile required"
+msgstr "Պահանջվում է լրացուցիչ պրոֆիլ"
+
+msgid "Advanced roles"
+msgstr "Հիմնական դերեր"
+
+msgid "After · Android + Fedora"
+msgstr "Հետո · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Հատկություն"
+
 msgid "All"
 msgstr "Բոլորը"
+
+msgid "All partitions"
+msgstr "Բոլոր կտորաբաժանումները"
+
+msgid "Allocate space to both systems."
+msgstr "Ընդգրկել տարածքը երկու համակարգերի համար։"
+
+msgid "Allow ADB access?"
+msgstr "Թույլ տալ ADB մուտք"
+
+msgid "Allow once"
+msgstr "Թույլ տալ մեկ անգամ"
+
+msgid "Allow serial shell?"
+msgstr "Թույլ տալ շարային շերտը"
+
+msgid "Allow this computer?"
+msgstr "Թույլ տալ այս համակարգչին"
+
+msgid "Always allow"
+msgstr "Միշտ թույլ տալ"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Չկա շրջակա լույսի սենսոր։"
+
+msgid "An administrator password is required."
+msgstr "Պահանջվում է ադմինիստրատորի գաղտնաբառը։"
+
+msgid "Analyze"
+msgstr "Տարբերակ"
+
+msgid "Android and OTA"
+msgstr "Android և OTA"
+
+msgid "Android layout"
+msgstr "Android-ի դասավորություն"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · նվազագույն 64 GiB"
+
+msgid "Anonymous"
+msgstr "Անանուն"
+
+msgid "Any"
+msgstr "Որևէ"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Բոլոր նրանք, ովքեր մուտք են գործում սկավառակ, կարող են կարդալ այս նոր ֆայլը։ Ոչ մի բաժանում չի գրվի։"
+
+msgid "Applied until reboot"
+msgstr "Կիրառվում է մինչև վերբեռնում"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Օգտագործել ավտոմատ e2fsck բարելավումները։ Առաջին հերթին ապահովագրել։ Աշխատանք շարունակել։"
+
+msgid "Approval pending"
+msgstr "Ընդունելություն"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Ավելացնել նոր համակարգիչ ADB էկրանին։"
+
+msgid "April"
+msgstr "ապրիլի"
+
+msgid "Archive"
+msgstr "Արխիվ"
+
+msgid "Archive already exists."
+msgstr "Արխիվը արդեն գոյություն ունի։"
+
+msgid "Archive and vault"
+msgstr "Արխիվ և պահեստ"
+
+msgid "Archive operation"
+msgstr "Արխիվացման գործողություն"
+
+msgid "Archive operation failed. Retry."
+msgstr "Արխիվացման գործողությունը ձախողվեց։ Փորձեք կրկին։"
+
+msgid "Archives"
+msgstr "Արխիվ"
+
+msgid "Assume full ZIP"
+msgstr "Պատկերացնել ամբողջական ZIP"
+
+msgid "At least 12 characters"
+msgstr "Ավելի քիչ քան 12 այբուբեն"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Ամենայն հավանականությամբ 12 նշան · Միայն վստահված Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "նվազագույն 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Ավելի քիչ քան 50 GiB · միայն տարածք"
+
+msgid "At least 64 GiB"
+msgstr "նվազագույն 64 GiB"
+
+msgid "August"
+msgstr "օգոստոսի"
+
+msgid "Authenticate at startup"
+msgstr "Ավտոմատացնել սկսելիս"
+
+msgid "Authenticate for repair"
+msgstr "Ավտոմատացնել բարելավման համար"
+
+msgid "Authentication"
+msgstr "Ավտոմատացում"
+
+msgid "Authentication failed"
+msgstr "Ավտոմատացումը ձախողվեց"
+
+msgid "Auto"
+msgstr "Ավտոմատ"
+
+msgid "Auto-rotate"
+msgstr "Ավտոմատորեն պտտվել"
+
+msgid "Automatic brightness"
+msgstr "Ավտոմատ լուսավորություն"
+
+msgid "Automatic diagnosis"
+msgstr "Ավտոմատ ախտորոշում"
+
+msgid "Available"
+msgstr "Գոյություն ունի"
 
 msgid "Back"
 msgstr "Հետ"
 
+msgid "Back to partitions"
+msgstr "Վերադարձնել բաժանորդներին"
+
+msgid "Back to split"
+msgstr "Վերադարձնել բաժանմանը"
+
+msgid "Back up over SSH"
+msgstr "Արխիվացնել SSH- ի միջոցով"
+
 msgid "Backup"
 msgstr "Պահուստային պատճեն"
 
+msgid "Backup acknowledgment"
+msgstr "Առաջարկի հաստատում"
+
+msgid "Backup mismatch"
+msgstr "Արխիվացման սխալ"
+
+msgid "Backup passphrase"
+msgstr "Բացառիկ գաղտնաբառ"
+
+msgid "Backup tools"
+msgstr "Արխիվացման գործիքներ"
+
+msgid "Backup verified · Review install"
+msgstr "Արխիվացման փաստաթուղթը ստուգվել է · Տեղադրման վերլուծություն"
+
+msgid "Backups"
+msgstr "Արխիվացնել"
+
+msgid "Bad"
+msgstr "վատ"
+
+msgid "Bad image digest"
+msgstr "Սխալ պատկերի ստուգողական գումար"
+
+msgid "Bad sparse header"
+msgstr "Օգտագործված նկարի գլխամաս"
+
+msgid "Battery"
+msgstr "Բջջային"
+
+msgid "Battery and temperature"
+msgstr "Բջջային և ջերմաստիճան"
+
+msgid "Battery health"
+msgstr "Բջջայինի առողջություն"
+
+msgid "Battery temperature"
+msgstr "Բջջայինի ջերմաստիճան"
+
 msgid "Battery, thermals and storage"
 msgstr "Մարտկոց, ջերմաստիճան և պահեստ"
+
+msgid "Before and after"
+msgstr "Նախքան և հետո"
+
+msgid "Before · "
+msgstr "Նախքան · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Միայն դատարկ USB- ն է։ Չի կարելի վերացնել։ Օգտագործել միայն USB- ը։"
+
+msgid "Blocked"
+msgstr "Բացակայում է"
 
 msgid "Boot"
 msgstr "Բեռնում"
@@ -20,11 +383,350 @@ msgstr "Բեռնում"
 msgid "Boot and error logs"
 msgstr "Բեռնման և սխալների մատյաններ"
 
+msgid "Boot and slots"
+msgstr "Բեռնել և սեղմել"
+
+msgid "Boot chain"
+msgstr "Բեռնման շարք"
+
+msgid "Boot events"
+msgstr "Բեռնման իրադարձություններ"
+
+msgid "Boot logs"
+msgstr "Բեռնման գրանցումներ"
+
+msgid "Boot rescue"
+msgstr "Բեռնման փրկում"
+
+msgid "Boot rescue?"
+msgstr "Փրկարարական նավա՞կ։"
+
+msgid "Boot slot A?"
+msgstr "Բեռնման սեղան A"
+
+msgid "Boot slot B?"
+msgstr "Բեռնման սեղան B"
+
+msgid "Boot slots"
+msgstr "Բեռնման սեղաններ"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Բեռնել · 4 MiB Պահանջվում է"
+
+msgid "Boot system A"
+msgstr "Բեռնման համակարգ A"
+
+msgid "Boot system B"
+msgstr "Բեռնման համակարգ B"
+
+msgid "Boot timeout"
+msgstr "Գործարկման ժամանակահատված"
+
+msgid "Brightness"
+msgstr "Լույս"
+
+msgid "Brightness control unavailable."
+msgstr "Արևի լույսի կառավարումը հասանելի չէ։"
+
+msgid "Browse archives"
+msgstr "Արխիվների որոնում"
+
+msgid "Browse files"
+msgstr "Փնտրել ֆայլերը"
+
+msgid "Browse members"
+msgstr "Ներբեռնել..."
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Ընտրել կլոոնավորելու համար"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs նկարներ"
+
+msgid "Busy or duplicate target"
+msgstr "Տեղակայությունը զբաղված է կամ կրկնօրինակված"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   միայն կարդալու համար"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Գրանցելի"
+
+msgid "CHROOT options"
+msgstr "CHROOT ընտրանքներ"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · ադմինիստրատոր · գրելի"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF վերականգնում"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Վերականգնման համակարգ"
+
+msgid "CPU auto"
+msgstr "CPU ավտոմատ"
+
+msgid "CPU saver"
+msgstr "CPU պահպանում"
+
+msgid "Cache"
+msgstr "Քաղցրալուր հիշողություն"
+
+msgid "Calibration required"
+msgstr "Պահանջվում է կաղապարել"
+
 msgid "Cancel"
 msgstr "Չեղարկել"
 
+msgid "Cannot find or mount Fedora."
+msgstr "Չի հաջողվում գտնել կամ տեղադրել Fedora-ն։"
+
+msgid "Cannot inspect files."
+msgstr "Չի կարելի ստուգել ֆայլերը։"
+
+msgid "Cannot open file session."
+msgstr "Չի կարող բացել ֆայլի նիստ"
+
+msgid "Cannot open provisioning input"
+msgstr "Չի կարելի բացել մուտքագրումը"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Չի կարող կարդալ արխիվը։ Հղումները, հատուկ ֆայլերը և վտանգավոր ուղիները մերժվում են։ 10,000 մուտքերի սահմանափակում և 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Չի կարող կարդալ կոճակները"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Չի կարելի օգտագործել այս արխիվը։ Ստուգեք հրատարակիչի ստորագրությունը։"
+
+msgid "Capacity"
+msgstr "Ծավալ"
+
+msgid "Capacity unknown"
+msgstr "Անհայտ ծավալը"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Անհաջողվեց գրանցվել։ Ստուգեք ձեր մուտքագրումը, էներգիայի պաշարն ու USB կապը։"
+
+msgid "Change GPT"
+msgstr "Փոխել GPT"
+
+msgid "Changed"
+msgstr "Փոխվել է"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Փոփոխությունները պահպանվում են սկավառակի վրա։ Սխալ հրամանը կարող է խոչընդոտել Fedora-ի սկզբնական սկիզբը։ Տեղադրեք exit՝ դուրս գալու համար։"
+
+msgid "Charging"
+msgstr "Բջջայինի լիցքավորում"
+
+msgid "Check"
+msgstr "Ստուգել"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Ստուգել Fedora-ի գործիքները և թույլտվությունները։"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Ստուգել USB-ն, ZIP-ի չափը և ազատ RAM-ը։"
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Ստուգեք Wi-Fi-ն և ձեր SSH կոդը։"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Ստուգել Wi-Fi, the SSH նպատակակետ known_hosts և id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Ստուգել և բարելավել ext4"
+
+msgid "Check available memory and session."
+msgstr "Ստուգել հասանելի հիշողությունը և սեանսը։"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Ստուգել แบթերի առողջությունը, լիցքավորել (նվազագույնը 40%), Fedora հեռավորություն (8 GiB) և արխիվացման սահմանափակումներ. Թողնել 2 GiB անվճար."
+
+msgid "Check battery, packages and storage."
+msgstr "Ստուգել แบթերը, փաթեթները և պահեստը։"
+
+msgid "Check charge and free space."
+msgstr "Ստուգել էներգիայի և ազատ տարածքի մակարդակը։"
+
+msgid "Check failed. GPT unchanged."
+msgstr "Ստուգումը ձախողվեց։ GPT-ն չի փոխվել։"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Ստուգումը ձախողվել է։ Ստուգեք ձայնի ծավալը և แบթերը։"
+
+msgid "Check kernel"
+msgstr "Ստուգել kernel- ը"
+
+msgid "Check password length"
+msgstr "Ստուգել գաղտնաբառի երկարությունը"
+
+msgid "Check space and battery."
+msgstr "Ստուգել տարածքը և バッテրիան։"
+
+msgid "Check system"
+msgstr "Սարքի ստուգում"
+
+msgid "Check system health"
+msgstr "Ստուգել համակարգի առողջությունը"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Ստուգել USB- ի ալիքը, գաղտնաբառը, տարածությունը և նպատակային անունը։ Գոյություն ունեցող ֆայլերը երբեք չեն փոխարինվում։"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Ստուգեք համակարգչի տվյալների կայանները և USB պորտը։ Կրկին փորձեք կապվել։"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Ստուգեք ext4 USB սկավառակը և գաղտնաբառը։ Պահպանվում են միայն աջակցված, անաշխատունակ բաժանորդները, որոնք կարող են կարդալ։ Կազմված ֆայլերը պահպանվում է։"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Ստուգել ամբողջական ապահովագրությունը և նույն նպատակակետի բոլոր հղումները։ Եթե անհրաժեշտ է, սկսել նոր ամբողջական պահպանում։"
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Ստուգեք փաթեթների տվյալների բազան, նորացրեք Fedora-ն կամ վերատեղադրեք հիմնական փաթեթները։ Նորացնել՝ տեսնելու համար վերջին DNF գրանցումը։"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Ստուգեք նախորդ բեռնման երթևեկությունը ժամանակի սահմանափակումների համար։ Ազատեք USB սարքը և փորձեք նորից։"
+
+msgid "Check your input."
+msgstr "Ստուգեք ձեր գրանցումը։"
+
+msgid "Check, upgrade or repair"
+msgstr "Ստուգել, բարելավել կամ վերականգնել"
+
+msgid "Checking SSH…"
+msgstr "SSH ստուգում…"
+
+msgid "Checking ZIP digest…"
+msgstr "Ստուգվում է ZIP-ի բովանդակությունը…"
+
+msgid "Checking signature and contents…"
+msgstr "Ստուգել ստորագրությունը և բովանդակությունը…"
+
+msgid "Checking system…"
+msgstr "Սահմանափակումներ…"
+
+msgid "Choose a home file to restore"
+msgstr "Ընտրեք վերականգնելու համար տնային ֆայլը"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Ընտրեք նոր անուն ՝ գոյություն ունեցող պանակում։"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Ընտրեք կտորաբաժանում   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Ընդհանուր տեղադրումը ջնջում է օգտագործողի բոլոր տվյալները։ Գրում է super, userdata և ակտիվ dtbo և boot։ Ստուգեք ձեր պահեստային կոդերը և արտաքին վերականգնման ուղին։"
+
+msgid "Clean packages"
+msgstr "Փոխել փաթեթները"
+
+msgid "Cleanup"
+msgstr "Պահպանել"
+
+msgid "Cleanup plan"
+msgstr "Տեղադրում"
+
+msgid "Clear"
+msgstr "Փոխարինել"
+
+msgid "Clear history"
+msgstr "Փակել պատմությունը"
+
+msgid "Clear package cache"
+msgstr "Փակել փաթեթների քեշը"
+
+msgid "Clear sideload files"
+msgstr "Ընդհանուր ֆայլեր"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Ժամացույցը հասանելի չէ։ Սինխրոնիզացնել ժամանակը Fedora-ում։"
+
 msgid "Close"
 msgstr "Փակել"
+
+msgid "Close connections first"
+msgstr "Առաջին հերթին փակել կապերը"
+
+msgid "Close terminal"
+msgstr "Ապահովել տերմինալը"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "փակել փոխանցումները և օգտագործել տեղական ադմինիստրատորի նստաշրջանը"
+
+msgid "Close transfers first."
+msgstr "Առաջին հերթին փակեք փոխանցումները։"
+
+msgid "Cold"
+msgstr "Սառը"
+
+msgid "Columns"
+msgstr "Սյուներ"
+
+msgid "Compare"
+msgstr "Համեմատել"
+
+msgid "Compare home files in two archives"
+msgstr "Համեմատել երկու արխիվների տնային ֆայլերը"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Համեմատել ADB կոդը · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Համեմատել համակարգչային մատի տառատեսակը"
+
+msgid "Completed"
+msgstr "Ավարտվել է"
+
+msgid "Confirm"
+msgstr "Հաստատել"
+
+msgid "Confirm action"
+msgstr "Հաստատել գործողությունը"
+
+msgid "Confirm on device"
+msgstr "Հաստատել սարքում"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Հաստատել ներկառուցված սեղմման էկրանի վրա։"
+
+msgid "Confirm operation"
+msgstr "Հաստատել գործողությունը"
+
+msgid "Confirmation mismatch"
+msgstr "Պարզաբանման անհամապատասխանություն"
+
+msgid "Confirmed"
+msgstr "Հաստատվել"
+
+msgid "Connect"
+msgstr "Կապել"
+
+msgid "Connect a USB data cable"
+msgstr "Կապել USB տվյալների կայան"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Կապել USB տվյալների կայան MTP- ի համար"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Կապել USB տվյալների կայանը համակարգչի հետ։"
+
+msgid "Connect from PC"
+msgstr "Կապվել համակարգչին"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Կապել մեկ ext4 USB սկավառակ ազատ տարածքով։ Սա փոխում է միայն բաժանման աղյուսակը։ Ֆայլերը չեն տեղափոխվում և ՕՊ-ը տեղադրված չէ։ Դուք կարող եք կորցնել տվյալները։"
+
+msgid "Connect to Wi-Fi first."
+msgstr "Առաջին հերթին միացեք Wi-Fi-ին։"
+
+msgid "Connect with password"
+msgstr "Կապվել գաղտնաբառով"
+
+msgid "Connected"
+msgstr "Աշխատանք"
 
 msgid "Connecting"
 msgstr "Կապի հաստատում"
@@ -32,20 +734,266 @@ msgstr "Կապի հաստատում"
 msgid "Connecting…"
 msgstr "Կապի հաստատում…"
 
+msgid "Connection details"
+msgstr "Կապման մանրամասներ"
+
+msgid "Connection failed"
+msgstr "Հաղորդակցությունը ձախողվեց"
+
+msgid "Connection failed. Check the password."
+msgstr "Հաղորդակցությունը ձախողվել է։ Ստուգեք գաղտնաբառը։"
+
 msgid "Connections"
 msgstr "Կապեր"
+
+msgid "Continue"
+msgstr "Հաջորդել"
+
+msgid "Continue to Fedora"
+msgstr "Հաջորդել Fedora-ին"
+
+msgid "Cool"
+msgstr "Լավ"
+
+msgid "Copied and verified"
+msgstr "Կապված և ստուգված"
 
 msgid "Copy"
 msgstr "Կրկնօրինակել"
 
+msgid "Copy and verify"
+msgstr "Կապել և ստուգել"
+
+msgid "Copy files to USB"
+msgstr "Փաստաթղթերը պատճենել USB- ին"
+
+msgid "Copy first when moving across disks."
+msgstr "Կապել սկզբում սկավառակների միջև շարժվելիս"
+
+msgid "Copy here"
+msgstr "Կոպտել այստեղ"
+
+msgid "Copy queue"
+msgstr "Կոպտել ընթացքը"
+
+msgid "Copy to"
+msgstr "Կոպտել"
+
+msgid "Copying"
+msgstr "Կապում"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Չի կարելի կիրառել CPU Տեղեկություն աղյուսակի մասին."
+
+msgid "Could not save. Remove a key."
+msgstr "Չի կարող պահպանել: Հեռացնել կոդը:"
+
+msgid "Create"
+msgstr "Կերտել"
+
+msgid "Create ZIP"
+msgstr "Կերտել ZIP ֆայլ"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Կերտել լուսանկար կամ գրելի պատճեն"
+
+msgid "Create folder"
+msgstr "Կերտել փաստաթուղթ"
+
+msgid "Create…"
+msgstr "Կերտել…"
+
+msgid "Critical"
+msgstr "Չափազանց կարևոր"
+
+msgid "Current administrator session"
+msgstr "Ընդհանուր ադմինիստրատոր"
+
+msgid "Current boot"
+msgstr "Ընդհանուր"
+
+msgid "Current layout"
+msgstr "Ընդհանուր"
+
+msgid "Current layout and new plan"
+msgstr "Ընդհանուր"
+
+msgid "Custom names and order"
+msgstr "Ընդհանուր անուններ և կարգ"
+
 msgid "Cut"
 msgstr "Կտրել"
+
+msgid "DEFLATE init"
+msgstr "Չի կարելի սկսել DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF պահոց"
+
+msgid "DNF check"
+msgstr "DNF ստուգում"
+
+msgid "DNF completed."
+msgstr "DNF ավարտված է։"
+
+msgid "DNF job running…"
+msgstr "DNF աշխատանքը ընթանում է…"
+
+msgid "DNF packages"
+msgstr "DNF փաթեթներ"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF-ն կրկին տեղադրում է bash, coreutils, RPM և dnf5-ը։ Պահպանեք էներգիան մինչև աշխատանքի ավարտը։"
+
+msgid "DNF reported an error."
+msgstr "DNF- ը սխալ է հաղորդել։"
+
+msgid "DNF update"
+msgstr "DNF թարմացում"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF-ն նորացնում է Fedora-ի օգտագործողի տարածքը։ Ներառված չեն kernel, recovery և boot փաթեթները։ Մտցրեք էներգիան մինչև աշխատանքը ավարտվի։"
+
+msgid "Dark"
+msgstr "Սև"
+
+msgid "Data allocation"
+msgstr "Տվյալների բաժանում"
+
+msgid "Data loss consent"
+msgstr "Ես ընդունում եմ տվյալների կորստի ռիսկը"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Դուք կարող եք կորցնել տվյալները։ Տպեք ճիշտ՝ հաստատելու համար։"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Ընտրված կտորաբաժնի տվյալները կարող են կորչել։ Ստուգեք ձեր ապահովագրությունը և կտորաբաշխության համարը։ Գրումը չի կարող չեղարկվել։"
+
+msgid "Data partitions"
+msgstr "Տվյալների բաժանումներ"
+
+msgid "Data · "
+msgstr "Տարբերակ · "
+
+msgid "Date ↓"
+msgstr "Տարբերակ ↓"
+
+msgid "Dead"
+msgstr "Մահացել է"
+
+msgid "December"
+msgstr "դեկտեմբերի"
+
+msgid "Decrypt"
+msgstr "Ընդհանուր"
+
+msgid "Decrypt file"
+msgstr "Ֆայլի ծածկագիրը բացել"
 
 msgid "Delete"
 msgstr "Ջնջել"
 
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Չեղարկել հաշիվները, անձնական տվյալները և ավելացված ծրագրերը"
+
+msgid "Delete files"
+msgstr "Հեռացնել ֆայլերը"
+
+msgid "Delete staged files?"
+msgstr "Ընտրեք ֆայլը"
+
+msgid "Delete…"
+msgstr "Հեռացնել…"
+
+msgid "Deny"
+msgstr "Չեղարկել"
+
+msgid "Dependencies"
+msgstr "Կախվածություններ"
+
+msgid "Dependencies and core files"
+msgstr "Կախվածություններ և հիմնական ֆայլեր"
+
+msgid "Desktop"
+msgstr "Աշխատանքային սեղան"
+
+msgid "Details"
+msgstr "մանրամասներ"
+
+msgid "Detected"
+msgstr "Գտնվել է"
+
+msgid "Device"
+msgstr "Ապրանք"
+
+msgid "Device mode"
+msgstr "Ապրանք"
+
+msgid "Device status"
+msgstr "Ապրանքի վիճակ"
+
+msgid "Device, versions and installation"
+msgstr "Ապրանք, տարբերակներ և տեղադրում"
+
+msgid "Devices"
+msgstr "Ապրանքներ"
+
+msgid "Diagnose"
+msgstr "Դիտարկում"
+
 msgid "Diagnostics"
 msgstr "Ախտորոշում"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Դինագոգիա և RPM ամբողջականություն"
+
+msgid "Disabled"
+msgstr "Անջատված է"
+
+msgid "Discard RAM copy"
+msgstr "Չեղարկել RAM պատճենը"
+
+msgid "Discharging"
+msgstr "Բեռնում"
+
+msgid "Disconnect"
+msgstr "Բացակայել"
+
+msgid "Disconnected"
+msgstr "Բացակայում է"
+
+msgid "Disk"
+msgstr "սկավառակ"
+
+msgid "Disk & network"
+msgstr "Ցանցային սկավառակ"
+
+msgid "Disk check"
+msgstr "Դիսկերի ստուգում"
+
+msgid "Disk passphrase"
+msgstr "սկավառակի գաղտնաբառ"
+
+msgid "Disk report"
+msgstr "Ցուցակ"
+
+msgid "Disk response unavailable"
+msgstr "սկավառակի պատասխանը հասանելի չէ"
+
+msgid "Disk usage"
+msgstr "սկավառակի օգտագործում"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "սկավառակ · UFS + USB / ցանցի · բացառվում է loopback"
+
+msgid "Display"
+msgstr "Ցույց տալ"
+
+msgid "Display and CPU"
+msgstr "Ցույց տալ և CPU"
+
+msgid "Display and appearance"
+msgstr "Ցույց տալ և տեսք"
 
 msgid "Display, security and input"
 msgstr "Էկրան, անվտանգություն և մուտք"
@@ -53,89 +1001,2555 @@ msgstr "Էկրան, անվտանգություն և մուտք"
 msgid "Done"
 msgstr "Պատրաստ է"
 
+msgid "Download"
+msgstr "Տեղադրել"
+
+msgid "Download system archive"
+msgstr "Տեղադրել համակարգային արխիվը"
+
+msgid "Downloading"
+msgstr "Բեռնում"
+
+msgid "Downloading system…"
+msgstr "Լրացուցիչ տեղեկություններ…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Տեղադրումներ և ADB sideload"
+
+msgid "Dual"
+msgstr "Երկու համակարգեր"
+
+msgid "Duplicate files"
+msgstr "Ֆայլեր"
+
+msgid "Each account has its own trusted computers."
+msgstr "Յուրաքանչյուր հաշիվ ունի իր սեփական վստահված համակարգիչները։"
+
+msgid "Each system copy matches its boot slot."
+msgstr "Յուրաքանչյուր համակարգային պատճեն համապատասխանում է իր բեռնման սեղանի համար։"
+
 msgid "Edit"
 msgstr "Տեղեկություն"
+
+msgid "Empty folder"
+msgstr "Խորը պանակ"
+
+msgid "Enable 5 min"
+msgstr "Օգտագործել 5 min"
+
+msgid "Enabled"
+msgstr "Օգտագործված"
+
+msgid "Encrypt"
+msgstr "Գաղտնագրել"
+
+msgid "Encrypt and back up"
+msgstr "Գաղտնագրել և ապահովագրել"
+
+msgid "Encrypt file"
+msgstr "Գաղտնագրել ֆայլը"
+
+msgid "Encrypted USB backup"
+msgstr "Գաղտնագրված USB ապահովագրություն"
+
+msgid "Encrypted partition backups"
+msgstr "Գաղտնագրված բաժանորդի պահեստային սկավառակներ"
+
+msgid "Encrypted remote backup"
+msgstr "Գաղտնագրված հեռավոր պահպանում"
+
+msgid "Encryption"
+msgstr "Գաղտնագրում"
+
+msgid "Enter"
+msgstr "Տեղադրել"
+
+msgid "Enter the backup passphrase."
+msgstr "Տեղադրեք պահպանման փակագծերը։"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Տեղադրել սկզբնական userdata Օգտագործված."
+
+msgid "Erase"
+msgstr "Հեռացնել"
+
+msgid "Erase all data and install"
+msgstr "Չեղարկել բոլոր տվյալները և տեղադրել"
+
+msgid "Erase and install"
+msgstr "Չեղարկել և տեղադրել"
+
+msgid "Error "
+msgstr "Սխալ "
+
+msgid "Error help"
+msgstr "Խափանում օգնություն"
+
+msgid "Errors"
+msgstr "Սխալներ"
+
+msgid "Errors corrected."
+msgstr "Սխալները վերացվել են։"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Սխալներ են հայտնաբերվել։ Առաջին հերթին ապահովագրեք տվյալները, ապա փորձեք ավտոմատ վերականգնել դրանք։"
+
+msgid "Estimate"
+msgstr "Հաշվարկ"
+
+msgid "Estimate includes excluded files."
+msgstr "Հաշվարկը ներառում է բացառված ֆայլերը։"
+
+msgid "Estimate unavailable"
+msgstr "Հաշվարկ չկա"
+
+msgid "Estimated full in · "
+msgstr "Ընդհանուր · "
+
+msgid "Estimated wear · A"
+msgstr "Հաշվարկված օգտագործումը · A"
+
+msgid "Estimated wear · B"
+msgstr "Հաշվարկված օգտագործումը · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Անգրկում է սկավառակի բեռնումը, ծրագրային ապահովումը, հայտնի կոճակները և քեշը։"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Չառաջարկել հավելյալները · 0 – 100%"
+
+msgid "Execute"
+msgstr "Աշխատանք"
+
+msgid "Existing dual boot"
+msgstr "Գոյություն ունեցող երկակի բեռնում"
+
+msgid "Existing files are preserved."
+msgstr "Գոյություն ունեցող ֆայլերը պահպանվում են։"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Գոյություն ունեցող բաժանորդները չեն կարող հաշվարկվել երկու անգամ։"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Ընդունված է Uke Fedora manifest.json, SHA256SUMS, boot.img և linux.img կամ userdata.img."
+
+msgid "Expired"
+msgstr "Ավելացնել..."
+
+msgid "Export"
+msgstr "Արտադրել"
+
+msgid "Export as a file on USB"
+msgstr "Էքսպորտել USB- ի վրա որպես ֆայլ"
+
+msgid "Export image"
+msgstr "Արտադրել պատկեր"
+
+msgid "Export to USB"
+msgstr "Արտահանել USB- ի մեջ"
+
+msgid "Export unencrypted image to USB"
+msgstr "Էքսպորտել անծածկագրված պատկերը USB- ի"
+
+msgid "External volume"
+msgstr "Արտասահմանյան ձայնագրություն"
+
+msgid "Extract"
+msgstr "Բացել"
+
+msgid "Extract to folder"
+msgstr "Բացել պանակում"
+
+msgid "Extraction folder"
+msgstr "Բացել պանակը"
+
+msgid "Extras"
+msgstr "Ավելի շատ"
+
+msgid "Failed service start"
+msgstr "Անհաջողվեց ծառայություն սկսել"
+
+msgid "Failed services"
+msgstr "Ծառայություններ"
+
+msgid "Failed. Check your entries."
+msgstr "Անհաջողվեց. Ստուգեք ձեր գրառումները։"
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot պատրաստված է"
+
+msgid "February"
+msgstr "փետրվարի"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Գրանցելի CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-ի ֆայլերը և այս հաշվի տնային ֆայլը։ Այն չի ներառում բեռնման, ֆրագմենտային, հայտնի կոճակները և քեշերը։ Պատասխանատու ֆայլերն կարող են պարունակել գաղտնի տվյալներ։"
+
+msgid "Fedora in "
+msgstr "Fedora-ում "
+
+msgid "Fedora only"
+msgstr "Միայն Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora փաթեթներ"
+
+msgid "Fedora repair center"
+msgstr "Fedora բարելավման կենտրոն"
+
+msgid "Fedora root"
+msgstr "Fedora root-ը"
+
+msgid "Fedora root verified"
+msgstr "Fedora root ստուգված է"
+
+msgid "Fedora share"
+msgstr "Fedora-ի կիսում"
+
+msgid "Fedora share (%)"
+msgstr "Fedora բաժին (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora-ն օգտագործում է հավելյալներից հետո մնացած ամբողջ տարածքը։"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · նվազագույն 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Կարդալ և գրել"
 
 msgid "Fedora, disk and terminal"
 msgstr "Fedora, սկավառակ և տերմինալ"
 
+msgid "Fetching GitHub releases…"
+msgstr "Գրանցում GitHub-ում…"
+
+msgid "Fetching releases…"
+msgstr "Վերցրվում է թողարկում…"
+
+msgid "File changed. Select it again."
+msgstr "Ֆայլը փոխվել է։ Ընտրեք այն կրկին։"
+
+msgid "File copy"
+msgstr "Ֆայլի պատճենում"
+
+msgid "File could not be saved"
+msgstr "Չի կարող պահպանել ֆայլը"
+
+msgid "File details"
+msgstr "Ֆայլի մանրամասներ"
+
+msgid "File integrity"
+msgstr "Ֆայլի ամբողջականությունը"
+
+msgid "File name"
+msgstr "Ֆայլի անուն"
+
+msgid "File operation in progress."
+msgstr "Ֆայլի գործողությունը շարունակվում է։"
+
+msgid "File restored"
+msgstr "Ֆայլը վերականգնվել է"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Ֆայլի ծառայությունը դադարեցվել է։ Ցանցը դեռ ակտիվ է։"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Ֆայլերի կիսում և տերմինալ պահանջում են ադմինիստրատորի գաղտնաբառ։"
+
+msgid "File system"
+msgstr "Ֆայլի համակարգ"
+
+msgid "File systems"
+msgstr "Ֆայլային համակարգեր"
+
+msgid "File transfer · Back to SSH"
+msgstr "Ֆայլի փոխանցում · Վերադարձ SSH- ին"
+
 msgid "Files"
 msgstr "Ֆայլեր"
+
+msgid "Files and shell"
+msgstr "Ֆայլեր և շերտեր"
+
+msgid "Files extracted"
+msgstr "Բացել ֆայլերը"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Փաստաթղթերը կտեղադրվեն նոր Uke-… պանակը ձեր տնային պանակում. Գոյություն ունեցող ֆայլերը պահպանվում են."
+
+msgid "Filesystem"
+msgstr "Ֆայլային համակարգ"
+
+msgid "Filesystem check"
+msgstr "Ֆայլային համակարգի ստուգում"
+
+msgid "Filesystem clean."
+msgstr "Ֆայլային համակարգը մաքուր է։"
+
+msgid "Filters"
+msgstr "Ֆիլտրեր"
+
+msgid "First install"
+msgstr "Առաջին տեղադրում"
+
+msgid "First only"
+msgstr "Միայն առաջինը"
+
+msgid "Flashlight"
+msgstr "Լամպ"
+
+msgid "Flashlight unavailable."
+msgstr "Լամպը հասանելի չէ։"
+
+msgid "Flashlight · 60 s"
+msgstr "Լամպ · 60 s"
+
+msgid "Folder"
+msgstr "Ծածկագիր"
 
 msgid "Folders and permissions"
 msgstr "Պանակներ և թույլտվություններ"
 
+msgid "For USB, enter Backup from Home."
+msgstr "USB-ի համար, մուտքագրեք ապահովագրություն տնից:"
+
+msgid "Forget"
+msgstr "մոռանալ"
+
+msgid "Forget saved network?"
+msgstr "Անհիշել պահպանված ցանցը"
+
+msgid "Forget this computer"
+msgstr "Չհիշել այս համակարգիչը"
+
+msgid "Format status unavailable"
+msgstr "Ֆորմատի վիճակը հասանելի չէ"
+
+msgid "Format unverified"
+msgstr "ձևաչափը չի ստուգվել"
+
+msgid "Formatting ext4"
+msgstr "Արձանագրություն ext4"
+
+msgid "Free space and cache"
+msgstr "Ազատ տարածություն և կեղծ պահեստ"
+
+msgid "Friday"
+msgstr "Ուրբաթ"
+
+msgid "Full"
+msgstr "Լիցքավորված"
+
+msgid "Full + reserve"
+msgstr "Պահպանել"
+
+msgid "Full backup"
+msgstr "Ամբողջական պահպանում"
+
+msgid "Full file backup"
+msgstr "Փաստաթղթի ամբողջական պահպանում"
+
+msgid "Full or incremental"
+msgstr "Ամբողջական կամ աճողական"
+
+msgid "Full stall"
+msgstr "Հիշողությունը լցված է"
+
+msgid "GPT and rollback"
+msgstr "GPT և վերադարձնել"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT փոփոխություն · տվյալների կորստի ռիսկ"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT-ի փոփոխությունները կարող են տվյալները ոչնչացնել։ Ֆայլային համակարգերը չեն տեղափոխվում։"
+
+msgid "GPT digest failed"
+msgstr "Չի հաջողվել GPT-ի ընդգրկումը"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT-ն չի վերականգնում ֆայլերը։ Պահանջվում է անձնական ապահովագրություն։"
+
+msgid "GPT header checksum differs"
+msgstr "GPT գլխամասերի ստուգողական գումարը տարբերվում է"
+
+msgid "GPT map and USB edits"
+msgstr "GPT քարտեզ և USB խմբագրումներ"
+
+msgid "GPT name"
+msgstr "GPT անուն"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT աղբյուրի կարդալ չավարտվեց"
+
+msgid "GPT tools"
+msgstr "GPT գործիքներ"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT-ն ստուգվել է։ Տեղադրել համակարգի պատկերները մինչև բեռնումը։"
+
+msgid "Gateway"
+msgstr "Դռներ"
+
+msgid "Generations"
+msgstr "Գործողություն"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub-ի մուտք կամ ստուգումը ձախողվեց։"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, տեղական ZIP և USB"
+
+msgid "Go back"
+msgstr "Վերադարձնել"
+
+msgid "Go to path · home / usb"
+msgstr "Գնալ դեպի · home / USB ուղի"
+
+msgid "Good"
+msgstr "Լավ"
+
+msgid "Graphics"
+msgstr "Գրաֆիկա"
+
+msgid "Grid"
+msgstr "Գործողություն"
+
+msgid "Group"
+msgstr "խումբ"
+
+msgid "Grow…"
+msgstr "Մեծացնել…"
+
 msgid "Help"
 msgstr "Օգնություն"
+
+msgid "Hidden"
+msgstr "թաքնված"
+
+msgid "Hidden SSID"
+msgstr "Գործողություն"
+
+msgid "Hidden Wi-Fi"
+msgstr "Խորտակված Wi-Fi"
+
+msgid "Hide"
+msgstr "Գործողություն"
+
+msgid "Hide hidden files"
+msgstr "Փակել թաքնված ֆայլերը"
+
+msgid "Hide keyboard"
+msgstr "Ցուցադրել ստեղնաշարը"
+
+msgid "History"
+msgstr "Տեսագրություն"
 
 msgid "Home"
 msgstr "Տուն"
 
+msgid "Home files"
+msgstr "Ընդհանուր ֆայլեր"
+
+msgid "Home files differing between the selected archives"
+msgstr "Ընտրված արխիվների միջև տարբերվող տնային ֆայլերը"
+
+msgid "Home folder"
+msgstr "Ընդհանուր պանակ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Ընտանեկան պանակ · Միայն մեկ ֆայլ · առավելագույնը 1 GiB"
+
+msgid "Hot"
+msgstr "Ջերմաստիճան"
+
+msgid "I understand. Continue"
+msgstr "Գիտեմ, շարունակեք։"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ես ստուգել եմ իմ պահպանման և վերականգնման ուղին"
+
+msgid "I/O error"
+msgstr "I/O սխալ"
+
+msgid "Identifiers hidden."
+msgstr "Իդենտիֆիկատորները թաքցված են։"
+
+msgid "Idle"
+msgstr "Անգործ"
+
+msgid "Image"
+msgstr "Ցուցադրել պատկերը"
+
+msgid "Image exported to USB"
+msgstr "Տեսահոլովակի արտահանում USB- ի մեջ"
+
+msgid "Image overflow"
+msgstr "Տեսահոլովակը գերազանցում է թողունակությունը"
+
+msgid "Image verified"
+msgstr "Տեսահոլովակը ստուգվել է"
+
+msgid "Image · Read only"
+msgstr "Տեսանյութ · միայն կարդալու համար"
+
+msgid "Incremental"
+msgstr "Արխիվացնել միայն փոփոխությունները"
+
+msgid "Incremental backup"
+msgstr "Արխիվացնել միայն փոփոխությունները"
+
+msgid "Information"
+msgstr "Տեղեկություն"
+
+msgid "Initramfs"
+msgstr "Ինտերֆես"
+
+msgid "Input"
+msgstr "Տեղադրում"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Ստուգել կամ բարելավել գրելի chroot-ում"
+
+msgid "Install age"
+msgstr "Տեղադրման տարիք"
+
+msgid "Install stopped · "
+msgstr "Տեղադրումը դադարեցվել է · "
+
+msgid "Installation"
+msgstr "Տեղադրում"
+
 msgid "Installation and partitioning"
 msgstr "Տեղադրում և սկավառակի բաժանում"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Տեղադրումը կասեցվել է։ Ստուգեք սեզոնը և սկավառակը։"
+
+msgid "Installed"
+msgstr "Տեղադրված է"
+
+msgid "Installed · Four partitions verified"
+msgstr "Տեղադրված է · Չորս բաժանում ստուգված է"
+
+msgid "Insufficient free space."
+msgstr "Անբավարար ազատ տարածք։"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Բավարար տեղ չկա։ Ստուգեք թողունակությունը և հավելյալ կտորները։"
+
+msgid "Interface language"
+msgstr "Ինտերֆեյսի լեզու"
+
+msgid "Interface scale"
+msgstr "Ինտերֆեյսի չափ"
+
+msgid "Internal layout"
+msgstr "Ընդհանուր"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Ավտոմատ վերսկսել արգելափակված ներբեռնումները"
+
+msgid "Invalid compressed data"
+msgstr "Ոչ ճիշտ սեղմված տվյալներ"
+
+msgid "Invalid extent"
+msgstr "Ձախողված սկավառակի շրջան"
+
+msgid "Invalid name"
+msgstr "Օգտագործողի անուն"
+
+msgid "Invalid optional size."
+msgstr "Սխալ ընտրելի չափ."
+
+msgid "Invalid partition"
+msgstr "Ոչ ճիշտ կտորաբաժանում"
+
+msgid "Invalid signature"
+msgstr "Օգտագործված ստորագրություն"
+
+msgid "Invalid value. Check the size."
+msgstr "Անօրինական արժեք. Ստուգեք չափը։"
+
+msgid "Irreversible · Active slot"
+msgstr "Անվերադարձելի · Աշխատող սեղան"
+
+msgid "January"
+msgstr "հունվարի"
+
+msgid "Join Wi-Fi"
+msgstr "Միանալ Wi-Fi-ին"
+
+msgid "July"
+msgstr "հուլիսի"
+
+msgid "June"
+msgstr "հունիսի"
+
+msgid "KDE and GNOME"
+msgstr "KDE և GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Պահել ֆայլերը կամ նորից սկսել"
+
+msgid "Keep my personal files"
+msgstr "Պահպանել անձնական ֆայլերը"
+
+msgid "Keep power and USB connected."
+msgstr "Պահպանեք էներգիայի և USB-ի կապը։"
+
+msgid "Keep power and storage connected."
+msgstr "Պահպանել էներգիայի և պահպանման կապը։"
+
+msgid "Keep power on until completion."
+msgstr "Էլեկտրականությունը միացրեք մինչև ավարտը։"
+
+msgid "Keep power on until the job completes."
+msgstr "Էլեկտրաէներգիայի պաշարները պահել մինչև աշխատանքի ավարտը։"
+
+msgid "Keep the system"
+msgstr "Պահպանել համակարգը"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Թողնել սարքերը միացված մինչև գործողության ավարտ։"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Պահպանեք ձեր գաղտնաբառը։ Այն չի կարող վերականգնվել։"
+
+msgid "Kernel"
+msgstr "Կարմիր"
+
+msgid "Kernel and channel"
+msgstr "Նյութ և ալիք"
+
+msgid "Kernel oops"
+msgstr "Կարմիր"
+
+msgid "Kernel panic"
+msgstr "Կարմիր գիծ"
+
+msgid "Kernel recovery"
+msgstr "Կարմիր գիծ"
+
+msgid "Kernel · "
+msgstr "Կարմիր · "
+
+msgid "Key exists. Use session only."
+msgstr "Կապը գոյություն ունի։ Կիրառել միայն նստաշրջանը։"
+
+msgid "Key installation failed."
+msgstr "Կապիկի տեղադրումը ձախողվեց։"
+
+msgid "Keyboard"
+msgstr "Ստեղնաշար"
+
+msgid "Keyboard layout"
+msgstr "Ստեղնաշարի դասավորություն"
+
+msgid "Keyboard layout and devices"
+msgstr "Ստեղնաշարի դասավորություն և սարքավորումներ"
+
+msgid "Keys only"
+msgstr "Միայն կոճակներ"
+
+msgid "Keys only · 15 min"
+msgstr "Միայն կոճակներ · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   միայն կարդալու համար"
 
 msgid "Language"
 msgstr "Լեզու"
 
+msgid "Language and input"
+msgstr "Լեզու և մուտքագրում"
+
 msgid "Language name"
 msgstr "Հայերեն"
+
+msgid "Last byte"
+msgstr "Վերջին բայտը"
+
+msgid "Latest known local package"
+msgstr "Վերջին հայտնի տեղական փաթեթը"
+
+msgid "Layout"
+msgstr "Տեղադրություն"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Տեղադրման փոփոխությունները ազդում են տվյալների ամբողջ տարածքի վրա։"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android-ի համար թողնել առնվազն 64 GiB."
+
+msgid "Leaving cancels the download."
+msgstr "Հեռանալու դեպքում վերսկսվում է ներբեռնումը։"
+
+msgid "Light"
+msgstr "Լույս"
+
+msgid "Lines examined · "
+msgstr "Ընթերցված տողերը · "
+
+msgid "Linux space"
+msgstr "Linux տարածություն"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly ամփոփում"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly առանց հավելյալների օգտագործում է սկզբնական userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Ընդհանուր"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Ոչ մի ընտրող"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Ընտրական բաժանումներ"
+
+msgid "List"
+msgstr "Լուսանկություն"
+
+msgid "List truncated"
+msgstr "Ցուցակը կտրվել է"
+
+msgid "Local "
+msgstr "Լեզու "
+
+msgid "Local ZIP"
+msgstr "Տեղական ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Լոկալ ցանց   ·   OpenSSHName"
 
 msgid "Lock"
 msgstr "Կողպել"
 
+msgid "Lock and monitor"
+msgstr "Կապել և վերահսկել"
+
+msgid "Lock and session"
+msgstr "Ապահովել և փակել սեանսը"
+
+msgid "Lock private screens"
+msgstr "Կապել անձնական էկրանները"
+
+msgid "Lock rotation"
+msgstr "Կապել պտտումը"
+
+msgid "Lock when idle at home"
+msgstr "Բաց թողնել տնային անաշխատունակության ժամանակ"
+
+msgid "Locking cancels the paused queue."
+msgstr "Լռելյայն փակելը ջնջում է դադարեցված հերթը։"
+
+msgid "Locking ends authorization."
+msgstr "Լռելյայն արգելափակումը ավարտում է վավերացումը։"
+
+msgid "Logs"
+msgstr "Գործողություն"
+
+msgid "Looking for archives…"
+msgstr "Արխիվների որոնում…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / անձնական ֆայլեր"
+
+msgid "MTP + serial shell"
+msgstr "MTP + շարահյուսական շերտեր"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Կարդալ և գրել"
+
+msgid "MTP · Read only"
+msgstr "MTP · միայն կարդալու համար"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Կատարում է տեղական պատճեն root նույն սկավառակի ենթախմբագրում. Ընդգրկված ենթախմբագրերը բացառված են."
+
+msgid "Manage keys"
+msgstr "Կառավարել կոճակներ"
+
+msgid "Manual"
+msgstr "Ձեռնարկ"
+
+msgid "Manual capacity"
+msgstr "Աշխատանք"
+
+msgid "March"
+msgstr "մարտի"
+
+msgid "May"
+msgstr "մայիսի"
+
+msgid "Measured power"
+msgstr "Օգտագործված էներգիա"
+
+msgid "Memory"
+msgstr "Հիշողություն"
+
+msgid "Memory in use"
+msgstr "Օգտագործվող հիշողություն"
+
+msgid "Memory pressure · 10 s"
+msgstr "Հիշողության ճնշում · 10 s"
+
+msgid "Memory settings"
+msgstr "Հիշողության պարամետրեր"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Android-ի գաղտնագրված տվյալների տեղաշարժը չի ստուգվել։"
+
+msgid "Minimums"
+msgstr "Միջին"
+
+msgid "Missing SSH public key."
+msgstr "Խափանված է SSH հանրային կոդը։"
+
+msgid "Missing UFS partition"
+msgstr "Հաշվի չառնված UFS կտորաբաժանում"
+
+msgid "Missing signature"
+msgstr "Չկա ստորագրություն"
+
+msgid "Mode"
+msgstr "Տարբերակ"
+
+msgid "Monday"
+msgstr "Երկուշաբթի"
+
+msgid "More actions  ›"
+msgstr "Ավելի շատ գործողություններ ›"
+
+msgid "Mount"
+msgstr "Տեղադրել ձայնագրությունը"
+
+msgid "Mount failure"
+msgstr "Տեղադրման ձախողում"
+
+msgid "Mount read-only"
+msgstr "Տեղադրել միայն կարդալու համար"
+
+msgid "Mouse"
+msgstr "Մկնիկ"
+
 msgid "Move"
 msgstr "Քայլ"
+
+msgid "Move to"
+msgstr "Տեղաշարժել"
+
+msgid "Moving"
+msgstr "Գործողություն"
+
+msgid "My files over USB"
+msgstr "Իմ ֆայլերը USB- ի միջոցով"
+
+msgid "Name"
+msgstr "Ֆայլի անուն"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Անունը արդեն գոյություն ունի։ Ընտրեք նոր անուն։"
+
+msgid "Name ↑"
+msgstr "Անուն ↑"
+
+msgid "Name…"
+msgstr "Ֆայլի անուն…"
+
+msgid "Network"
+msgstr "Ցանց"
+
+msgid "Network active"
+msgstr "Ցանցի ակտիվացում"
+
+msgid "Network backup"
+msgstr "Ցանցային պահպանում"
+
+msgid "Network operation failed"
+msgstr "Ցանցային գործողությունը ձախողվեց"
+
+msgid "Network profiles"
+msgstr "Ցանցային պրոֆիլներ"
+
+msgid "Network removed"
+msgstr "Ցանցը հեռացվել է"
+
+msgid "Network session ended."
+msgstr "Ցանցային սեանսը ավարտվել է։"
+
+msgid "Network task"
+msgstr "Ցանցային գործառույթ"
+
+msgid "Network · RX + TX"
+msgstr "Ցանց · Ընդհանուր"
 
 msgid "New"
 msgstr "Նոր"
 
+msgid "New file path"
+msgstr "Նոր փաստաթղթի ուղի"
+
+msgid "New folder"
+msgstr "Նոր փաստաթուղթ"
+
+msgid "New unencrypted .img file"
+msgstr "Նոր անծածկագրված .img ֆայլ"
+
+msgid "Next"
+msgstr "Հաջորդ"
+
+msgid "Next RAM terminal"
+msgstr "Հաջորդ RAM տերմինալ"
+
+msgid "Next boot target"
+msgstr "Հաջորդ բեռնման նպատակ"
+
+msgid "Next boot · "
+msgstr "Հաջորդ բեռնում · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ոչ մի Android տվյալներ կամ կիսում բեռնման վիճակ."
+
+msgid "No IPv4"
+msgstr "IPv4-ի բացակայություն"
+
+msgid "No USB data link"
+msgstr "USB տվյալների կապ չկա"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Այս ընտրության համար USB պատմություն չի հայտնաբերվել։ Առաջին հերթին կատարեք ամբողջական ապահովագրություն։"
+
+msgid "No adjacent space"
+msgstr "Չկա հարևան վայրէջք"
+
+msgid "No battery"
+msgstr "Բջջային կապ չկա"
+
+msgid "No differences in these home files."
+msgstr "Ոչ մի տարբերություն այս տնային ֆայլերում։"
+
+msgid "No disks"
+msgstr "Ցուցակ չկա"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ոչ մի համապատասխան Fedora ադմինիստրատոր։"
+
+msgid "No eligible administrator"
+msgstr "Ոչ մի ադմինիստրատոր"
+
+msgid "No eligible archives."
+msgstr "Ոչ մի արխիվ չի համապատասխանում։"
+
+msgid "No image"
+msgstr "Չկա պատկեր"
+
+msgid "No items yet."
+msgstr "Դեռ ոչ մի տարր չկա։"
+
+msgid "No matches"
+msgstr "Ոչ մի համապատասխանություն"
+
+msgid "No matching archives."
+msgstr "Ոչ մի համապատասխան արխիվ չկա։"
+
+msgid "No networks found. Scan again."
+msgstr "Ոչ մի ցանց չի հայտնաբերվել։ Կրկին որոնել։"
+
+msgid "No partitions in this view."
+msgstr "Այս տեսանկյունում բաժանումներ չկան։"
+
+msgid "No password required"
+msgstr "Գաղտնաբառը պահանջվում է"
+
+msgid "No records"
+msgstr "Չկա արձանագրություն"
+
+msgid "No records available."
+msgstr "Ոչ մի գրանցում չկա։"
+
+msgid "No records to export."
+msgstr "Չկա արտահանելու համար գրառում։"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Համակարգիչը պատասխան չի տալիս։ Ստուգեք USB տվյալների կայանը և կրկին փորձեք։"
+
+msgid "No saved computers"
+msgstr "Չկա պահպանված համակարգիչ"
+
+msgid "No sideload files."
+msgstr "Ոչ մի ֆայլեր չեն ներբեռնվում"
+
+msgid "No signature"
+msgstr "Չկա ստորագրություն"
+
+msgid "No split without extra partitions."
+msgstr "Ոչ մի բաժանում առանց հավելյալ բաժանումների։"
+
+msgid "No trusted keyring"
+msgstr "Ոչ մի վստահելի ակոս"
+
+msgid "No verified GPT."
+msgstr "Ոչ մի ստուգված GPT."
+
+msgid "No verified installation path."
+msgstr "Չկա ստուգված տեղադրման ուղի։"
+
+msgid "No verified reset image available."
+msgstr "Ոչ մի ստուգված վերականգնման պատկեր չկա։"
+
+msgid "No visible error entries"
+msgstr "Ոչ մի տեսանելի սխալ"
+
+msgid "Normal"
+msgstr "Նորմալ"
+
+msgid "Not charging"
+msgstr "Չբեռնվում է"
+
+msgid "Not mounted"
+msgstr "Չտեղադրված"
+
+msgid "November"
+msgstr "նոյեմբերի"
+
+msgid "OK"
+msgstr "Լավ"
+
+msgid "October"
+msgstr "հոկտեմբերի"
+
+msgid "Off"
+msgstr "Անջատված է"
+
+msgid "Offline"
+msgstr "Անջատված է"
+
+msgid "Offline check"
+msgstr "Օֆլայն ստուգում"
+
+msgid "On"
+msgstr "Օգտագործված"
+
+msgid "On-screen keyboard"
+msgstr "Էկրանային ստեղնաշար"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "USB- ին գրվում են միայն անանուն ամփոփումները։"
+
+msgid "Only empty folders can be deleted."
+msgstr "Կարող է ոչնչացվել միայն դատարկ պանակներ։"
+
+msgid "Only local package information is shown."
+msgstr "Ցույց է տրվում միայն տեղական փաթեթների տեղեկատվությունը։"
+
+msgid "Only the code and brief explanation are included."
+msgstr "Ընդգրկված է միայն կոդը և կարճ բացատրությունը։"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Վստահեք միայն ձեր սեփական համակարգչին։ Այս գործընթացը կարող է կառավարել Wi-Fi, SSH, ֆայլեր, պահպանումներ և նորացումներ ukerec-ի միջոցով։ Shell-ի աշխատանքային տարածքը ժամանակավոր է։"
+
+msgid "Open"
+msgstr "Բացել"
+
+msgid "Open MTP read-only"
+msgstr "Բացել MTP միայն կարդալու համար"
+
+msgid "Open USB from Home first."
+msgstr "Առաջին հերթին բացել USB- ն տնային սկավառակից։"
+
+msgid "Open folder"
+msgstr "Բացել պանակը"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP ստորագրությունը ստուգվել է"
+
+msgid "Operation failed"
+msgstr "Օպերացիան ձախողվեց"
+
+msgid "Operation failed."
+msgstr "Օպերացիան ձախողվեց։"
+
+msgid "Operation failed. Try again."
+msgstr "Օպերացիան ձախողվեց։ Փորձեք կրկին։"
+
+msgid "Operation stopped. "
+msgstr "գործողությունը դադարեցվել է։ "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Օպերացիան հասանելի չէ։ Ստուգեք բեռնման նախադրյալները։"
+
+msgid "Optional partitions"
+msgstr "Ընտրանքային բաժանումներ"
+
+msgid "Original extent"
+msgstr "Արդյունք"
+
+msgid "Original partition table."
+msgstr "Օգտագործված սկզբնական դասավորությունը"
+
+msgid "Original userdata capacity"
+msgstr "Առաջին userdata հզորություն"
+
+msgid "Other"
+msgstr "Այլ"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Այլ swap կամ աջակցված kernel"
+
+msgid "Out of memory"
+msgstr "Հիշողությունից դուրս"
+
+msgid "Over voltage"
+msgstr "Չափից շատ ջերմաստիճան"
+
+msgid "Overheat"
+msgstr "Ավելի շատ տաքանալ"
+
+msgid "Overview"
+msgstr "Ներածություն"
+
+msgid "Overwrite data"
+msgstr "Տվյալները փոխարինել"
+
+msgid "Owner"
+msgstr "Ընկեր"
+
+msgid "Owner ID is preserved."
+msgstr "Օգտագործողի ID- ն պահպանված է։"
+
+msgid "Ownership"
+msgstr "Ընկերություն"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG-ն պահպանվել է ձեր տնային պանակում։"
+
+msgid "Package history"
+msgstr "Փաթեթների պատմություն"
+
+msgid "Package installation"
+msgstr "Փաթեթի տեղադրում"
+
+msgid "Partition backup verified"
+msgstr "Համակարգի բաժանման պահպանման սկավառակը ստուգվել է"
+
+msgid "Partition details"
+msgstr "Տեղեկություններ կտորաբաժանման մասին"
+
+msgid "Partition disk"
+msgstr "սկավառակ"
+
+msgid "Partition manager"
+msgstr "Հատվածների կառավարիչName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Հատվածների ծրագիր · 1 MiB ճշգրտում"
+
+msgid "Partition sizes"
+msgstr "Տեղամասի չափեր"
+
+msgid "Partitioning"
+msgstr "ՏեղամասերComment"
+
+msgid "Partitions"
+msgstr "Հատվածներ"
+
+msgid "Passed"
+msgstr "Ավելացնել..."
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Գաղտնաբառ · 8–128 Բայթ"
+
 msgid "Password"
 msgstr "Գաղտնաբառ"
+
+msgid "Password and key · 5 min"
+msgstr "Գաղտնաբառ և կոդ · 5 min"
+
+msgid "Password required"
+msgstr "Պահանջվում է գաղտնաբառ"
+
+msgid "Password · 5 min"
+msgstr "Գաղտնաբառ · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Գաղտնաբառ, անաշխատունակության արգելակ և կիսում"
 
 msgid "Paste"
 msgstr "Տեղադրել"
 
+msgid "Pause"
+msgstr "Դադար"
+
+msgid "Paused"
+msgstr "Դադար"
+
+msgid "Pending"
+msgstr "Ընդունել"
+
+msgid "Per action"
+msgstr "Ըստ գործողության"
+
+msgid "Performance"
+msgstr "Աշխատողություն"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Անշարժորեն ջնջել այս տարրը ՞ : Սա չի կարող վերադառնալ :"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Ազատությունը դադարում է 20 վայրկյան անց առանց կապի։ Դուք կարող եք կրկին փորձել։"
+
+msgid "Permissions"
+msgstr "Իրավունքներ"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Ընդհանուր են անձնական տվյալները և հավելյալ ծրագրերը։"
+
+msgid "Physical keyboard"
+msgstr "Ֆիզիկական ստեղնաշար"
+
+msgid "Physical partitions"
+msgstr "Ֆիզիկական բաժանումներ"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Տեղադրել 24 Dec Անշարժ կամ աջակցված Xiaomi ծրագրային ապահովում ZIP ըստ USB սկավառակ root կամ աշխատեցնել adb sideload file.zip համակարգչում. Այս քայլը միայն ֆայլը ներբեռնում է RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Տեղադրել հրատարակիչի համապատասխանությունը .zip.asc ստորագրություն ZIP."
+
+msgid "Plan new layout"
+msgstr "Նոր դասավորություն ծրագրել"
+
+msgid "Planned · information only"
+msgstr "Դադար · միայն տեղեկատվություն"
+
+msgid "Please wait…"
+msgstr "Խնդրում ենք սպասել…"
+
+msgid "Poor"
+msgstr "վատ"
+
+msgid "Power button · Turn off display"
+msgstr "Օգտագործման կոճակ · Անջատել ցուցադրումը"
+
+msgid "Power or layout changed"
+msgstr "Էլեկտրականություն կամ կառույցը փոխվել է"
+
+msgid "Power source"
+msgstr "Հզորության աղբյուր"
+
+msgid "Powered"
+msgstr "Օգտագործված"
+
+msgid "Preflight changed"
+msgstr "Փոխվել են նախնական ստուգումները"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Պատրաստում է միայն ֆայլերը։ Ոչ մի բաժանում չի գրվում։"
+
+msgid "Preparing encrypted backup"
+msgstr "Պատրաստում եմ ծածկագրված պահեստային սկավառակը"
+
+msgid "Preparing installation"
+msgstr "Տեղադրման պատրաստում"
+
+msgid "Preparing system files…"
+msgstr "Ստեղծվում են համակարգային ֆայլեր…"
+
+msgid "Preview"
+msgstr "Ներկայացնել"
+
+msgid "Preview unavailable."
+msgstr "Ներկայացումը հասանելի չէ։"
+
+msgid "Previous"
+msgstr "Նախորդ"
+
+msgid "Previous boot"
+msgstr "Նախորդ բեռնում"
+
+msgid "Privacy"
+msgstr "Անանունություն"
+
+msgid "Processes"
+msgstr "Պարունակություն"
+
+msgid "Processing"
+msgstr "Աշխատանք"
+
+msgid "Processor"
+msgstr "պրոցեսոր"
+
+msgid "Profile permissions"
+msgstr "Պրոֆիլի իրավունքներ"
+
+msgid "Properties"
+msgstr "Հատկություններ"
+
+msgid "Proposed layout"
+msgstr "Պայմանավորված դասավորություն"
+
+msgid "Protected"
+msgstr "Անվտանգ"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Պաշտպանված բաժանում · Չի կարելի փոփոխել"
+
+msgid "Protective MBR signature differs"
+msgstr "MBR-ի պաշտպանիչ ստորագրությունը տարբերվում է"
+
+msgid "Queue"
+msgstr "Ընթացք"
+
+msgid "RAM copy required"
+msgstr "Պահանջվում է պատճեն RAM- ում"
+
+msgid "RAM only"
+msgstr "Միայն RAM"
+
+msgid "RPM database"
+msgstr "RPM տվյալների բազա"
+
+msgid "RPM integrity"
+msgstr "RPM ամբողջականություն"
+
+msgid "Raw disk access"
+msgstr "սկզբնական սկավառակի օգտագործում"
+
+msgid "Raw partition"
+msgstr "Չոր բաժանում"
+
+msgid "Read"
+msgstr "Կարմիր"
+
+msgid "Read USB drive"
+msgstr "Կարդալ USB սկավառակը"
+
+msgid "Read only"
+msgstr "միայն կարդալու համար"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Միայն կարդալու համար · Գոյություն ունեցող ֆայլերը մնալու են անփոփոխ։"
+
+msgid "Read only · GPT"
+msgstr "միայն կարդալու համար · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Կարդալ ամբողջական կտորահատումը և պահպանել ծածկագրված պատկերը USB-ի վրա։ Երկու բեռնման սեղանները մնալու են անփոփոխ։"
+
+msgid "Read-only MTP"
+msgstr "միայն կարդալու MTP"
+
+msgid "Read-only inspection"
+msgstr "Ընդունել միայն կարդալ"
+
+msgid "Read-only location or access denied."
+msgstr "Ընդամենը կարդալու համար հասանելի տեղակայություն կամ արգելված մուտք."
+
+msgid "Read-only snapshot"
+msgstr "միայն կարդալու համար"
+
+msgid "Read-only snapshot created"
+msgstr "Ստեղծվել է միայն կարդալու համար նախատեսված նկար"
+
+msgid "Readback mismatch"
+msgstr "Փաստաթուղթը գրելուց հետո ստուգումը ձախողվեց"
+
+msgid "Reading USB…"
+msgstr "Կարդալ USB- ից…"
+
+msgid "Reboot system"
+msgstr "Վերբեռնել համակարգը"
+
+msgid "Receive ZIP"
+msgstr "Ստացել ZIP"
+
+msgid "Reclaimable"
+msgstr "Հիշողություն"
+
+msgid "Recovery"
+msgstr "Վերականգնել"
+
+msgid "Recovery key saved."
+msgstr "Վերականգնման կոդը պահպանվել է։"
+
+msgid "Recovery login only"
+msgstr "Միայն վերականգնել մուտքագրումը"
+
+msgid "Recovery slots"
+msgstr "Վերականգնման վայրեր"
+
+msgid "Recovery wizard"
+msgstr "Վերականգնման աստղագուշակ"
+
+msgid "Redact logs"
+msgstr "Փոխել գրանցման տվյալները"
+
+msgid "Refresh"
+msgstr "Վերափոխել"
+
+msgid "Refresh current sizes."
+msgstr "Վերափոխել ընթացիկ չափերը։"
+
+msgid "Regular archive required"
+msgstr "Պահանջվում է սովորական արխիվ"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Վերանորոգել Fedora-ն և պահպանել հաշիվները և /home ֆայլը։"
+
+msgid "Reject"
+msgstr "Չեղարկել"
+
+msgid "Rejected · "
+msgstr "Ընդունված չէ · "
+
+msgid "Release"
+msgstr "Հրապարակել"
+
+msgid "Release to unlock"
+msgstr "Ազատել բացելու համար"
+
+msgid "Remove"
+msgstr "Հեռացնել"
+
+msgid "Removes extra Linux partitions."
+msgstr "Հեռացնում է Linux-ի ավելորդ բաժանումները։"
+
+msgid "Rename"
+msgstr "Փոխել անվանումը"
+
 msgid "Repair"
 msgstr "Վերանորոգում"
+
+msgid "Repair core packages"
+msgstr "Վերականգնել հիմնական փաթեթները"
+
+msgid "Repair system"
+msgstr "Վերականգնել համակարգը"
+
+msgid "Repair with DNF"
+msgstr "Վերականգնել DNF- ի միջոցով"
+
+msgid "Repair…"
+msgstr "Փոխարինել…"
+
+msgid "Report"
+msgstr "Տեղեկություն"
+
+msgid "Requires a known host and key."
+msgstr "Պահանջվում է հայտնի սերվեր և կոդ"
+
+msgid "Requires signed installation media."
+msgstr "Պահանջվում է ստորագրված տեղադրման սկավառակ"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Պահանջվում է այս սարքի սկզբնական GPT ապահովագրությունը։"
+
+msgid "Rescue image size"
+msgstr "Տեսահոլովակի չափը"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Պահպանել առնվազն 40 GiB համար Fedora."
 
 msgid "Reset"
 msgstr "Վերականգնել"
 
+msgid "Reset Fedora"
+msgstr "Վերականգնել Fedora-ն"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Վերականգնել IP և DNS- ը ավտոմատ կերպով"
+
+msgid "Reset Linux"
+msgstr "Վերականգնել Linux-ը"
+
+msgid "Reset complete"
+msgstr "Վերականգնել ավարտվել է"
+
 msgid "Restart"
 msgstr "Վերագործարկել"
+
+msgid "Restart confirmation"
+msgstr "Վերասկսել հաստատում"
+
+msgid "Restart now?"
+msgstr "Նորից սկսել հիմա:"
+
+msgid "Restore"
+msgstr "Վերականգնել ապահովագրությունը"
+
+msgid "Restore a file from this archive"
+msgstr "Վերականգնել ֆայլը այս արխիվից"
+
+msgid "Restore local kernel"
+msgstr "Վերականգնել տեղական kernel- ը"
+
+msgid "Restore one file"
+msgstr "Վերականգնել մեկ ֆայլ"
+
+msgid "Restore stock"
+msgstr "Վերականգնել սկզբնական վիճակը"
+
+msgid "Restore stock layout"
+msgstr "Վերականգնել սկզբնական կառույցը"
+
+msgid "Restore the original swappiness."
+msgstr "Վերականգնել սկզբնական երջանկությունը։"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Վերականգնել vmlinuz-ը համապատասխանող RPM-ով ստուգված linux.img-ից։ Պահպանել սկզբնականը։ Բեռնման սլաքները մնալու են անփոփոխ։"
+
+msgid "Restore your primary group"
+msgstr "Վերականգնել ձեր հիմնական խումբը"
+
+msgid "Restores the Android data partition."
+msgstr "Վերականգնում է Android-ի տվյալների բաժանորդը։"
+
+msgid "Resume"
+msgstr "Վերսկսել"
+
+msgid "Resume chain"
+msgstr "Հաշվի չառնել"
+
+msgid "Retry"
+msgstr "Փորձել կրկին"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Վերադարձեք տուն, միացրեք ext4 կամ exFAT սկավառակ և բացեք ապահովագրության միջոցով։"
+
+msgid "Review"
+msgstr "Հաշվետվություն"
+
+msgid "Review and extract to a folder"
+msgstr "Դիտարկել և բեռնել պանակի մեջ"
+
+msgid "Review errors and export a report"
+msgstr "Սխալների վերլուծություն և զեկույցի արտահանում"
+
+msgid "Review required"
+msgstr "Պահանջվում է վերլուծություն"
+
+msgid "Review…"
+msgstr "Հաշվետվություն…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Տվյալների կորստի ռիսկ կա, ստուգեք նպատակը։"
+
+msgid "Role and state"
+msgstr "Տեսակ և վիճակ"
+
+msgid "Role, speed and power"
+msgstr "Տեսակ, արագություն և ուժ"
+
+msgid "Root digest mismatch"
+msgstr "root ֆայլային համակարգի ստուգողական գումարի անհամապատասխանություն"
+
+msgid "Root only"
+msgstr "Միայն root"
+
+msgid "Root unverified"
+msgstr "Root չստուգված"
+
+msgid "Rotation"
+msgstr "Կրկնապատկել"
+
+msgid "Running kernel"
+msgstr "Աշխատող kernel"
+
+msgid "Rust shell"
+msgstr "Rust ծածկագիր"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell կամ Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux նշաններ"
+
+msgid "SHA finish"
+msgstr "Չի հաջողվել ավարտել SHA"
+
+msgid "SHA init"
+msgstr "Չի հաջողվել սկսել SHA"
+
+msgid "SHA update"
+msgstr "Չի հաջողվել թարմացնել SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256-ը ստուգված է։ Տեղադրում չի կատարվել։"
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 համապատասխանություն · Անստորագրված"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 անհամապատասխանություն"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 ստուգված է"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 ստուգված · Ստուգել ստորագրությունը"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 ստուգված է։ Ոչ մի բաժանում չի գրվում։"
+
+msgid "SSH destination"
+msgstr "SSH նպատակակետ"
+
+msgid "SSH key only"
+msgstr "Միայն SSH կոդ"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi-ով"
+
+msgid "SSH with password"
+msgstr "SSH գաղտնաբառով"
+
+msgid "Safety checks"
+msgstr "Անվտանգության ստուգումներ"
+
+msgid "Safety timer expire"
+msgstr "Անվտանգության ժամացույցի ժամկետը լրանում է"
+
+msgid "Sample text"
+msgstr "Օրինակ գրառում"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Ընդամենը օրինակի տեքստ։ Չմուտքագրել գաղտնաբառ։"
+
+msgid "Saturday"
+msgstr "Շաբաթ"
 
 msgid "Save"
 msgstr "Պահպանել"
 
+msgid "Save GPT"
+msgstr "Խմբագրել GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Գրանցել GPT-ն RAM-ում"
+
+msgid "Save GPT to USB and check"
+msgstr "Ստեղծել GPT USB-ում և ստուգել"
+
+msgid "Save network   ·   Off"
+msgstr "Ստեղծել ցանց   ·   Անջատված է"
+
+msgid "Save network   ·   On"
+msgstr "Ստեղծել ցանց   ·   Օգտագործել"
+
+msgid "Save permissions"
+msgstr "Խմբագրել իրավունքները"
+
+msgid "Save · Off"
+msgstr "Խմբագրել · Անջատված է"
+
+msgid "Save · On"
+msgstr "Խմբագրել · Օգտագործել"
+
+msgid "Saved networks"
+msgstr "Ստեղծված ցանցեր"
+
+msgid "Saved password"
+msgstr "Գաղտնաբառ"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Փաստաթուղթ · Վերահաղորդվել գործածելու համար"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Գրանցում է GPT ապահովագրությունը USB-ի վրա։"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Մեծացում, լուսավորություն, թեման և պտտման ուղղություն"
+
+msgid "Scan"
+msgstr "Սկանել"
+
+msgid "Scanning"
+msgstr "Սկանավորում"
+
+msgid "Scanning…"
+msgstr "Սկանավորում…"
+
+msgid "Screen off"
+msgstr "Եկրան անջատել"
+
+msgid "Screenshot"
+msgstr "Էկրանի պատկեր"
+
 msgid "Search"
 msgstr "Որոնում"
+
+msgid "Search folder"
+msgstr "Փաստաթուղթ որոնել"
+
+msgid "Second only"
+msgstr "Միայն երկրորդ"
+
+msgid "Security and privacy"
+msgstr "Անվտանգություն և գաղտնիություն"
+
+msgid "Select"
+msgstr "Ընտրել"
+
+msgid "Select USB data partition"
+msgstr "Ընտրել USB տվյալների բաժանիչ"
+
+msgid "Select a layout or stock restore first."
+msgstr "Սկզբում ընտրեք կառույց կամ վերականգնեք սկզբնականը։"
 
 msgid "Select all"
 msgstr "Նշել ամբողջը"
 
+msgid "Select files"
+msgstr "Ընտրել ֆայլերը"
+
+msgid "Select files and verify the copy"
+msgstr "Ընտրել ֆայլերը և ստուգել պատճենը"
+
+msgid "Select second archive"
+msgstr "Ընտրել երկրորդ արխիվը"
+
+msgid "Select the other slot to verify it."
+msgstr "Ընտրեք մյուս սեղանը` ստուգելու համար։"
+
+msgid "Select to preview"
+msgstr "Ընտրել նախապատմությունը"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Ընտրված ֆայլերը կկպցվեն USB- ին և կստուգվեն։"
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Առաջարկել ստորագրված նկար կամ տեղադրել USB սկավառակ"
+
+msgid "Send the signature in ADB mode."
+msgstr "Առաջարկել ստորագրությունը ADB ռեժիմով։"
+
+msgid "September"
+msgstr "սեպտեմբերի"
+
+msgid "Serial shell"
+msgstr "Հաջորդական շերտեր"
+
+msgid "Serial shell active"
+msgstr "Աշխատող շարային օղակ"
+
+msgid "Server active"
+msgstr "սերվերի գործողություն"
+
+msgid "Services"
+msgstr "Ծառայություններ"
+
+msgid "Session"
+msgstr "Ստուգող"
+
+msgid "Session closed. Sign in again."
+msgstr "Ցուցադրությունը փակվել է։ Նորից մտեք համակարգ։"
+
+msgid "Session key installed."
+msgstr "Սենսոնի կոդը տեղադրված է։"
+
+msgid "Session only"
+msgstr "Ընդամենը սեզոն"
+
+msgid "Set SSH password"
+msgstr "Դադար SSH գաղտնաբառ"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Ստեղծել գաղտնաբառ վերականգնման համար։ Ֆայլերը և կոճակները անհետանում են, երբ ցանցը դադարում է։"
+
+msgid "Set an SSH password"
+msgstr "Ստեղծել SSH գաղտնաբառ"
+
+msgid "Set password and start SSH"
+msgstr "Ստեղծել գաղտնաբառ և սկսել SSH"
+
+msgid "Set size"
+msgstr "Տեղադրել չափը"
+
+msgid "Set start"
+msgstr "Տեղադրել սկիզբ"
+
 msgid "Settings"
 msgstr "Կարգավորում"
+
+msgid "Settings · Could not save"
+msgstr "Կարգավորումներ · Չի կարող պահպանել"
+
+msgid "Setup"
+msgstr "Տեղադրել"
+
+msgid "Setup preparation"
+msgstr "Կառավարման պատրաստում"
+
+msgid "Share Linux volume"
+msgstr "Կիսվել Linux-ի ձայնագրությամբ"
+
+msgid "Sharing /home over MTP"
+msgstr "Ընկերակցել /home-ին MTP-ի միջոցով"
+
+msgid "Shell"
+msgstr "Ծածկագիր"
+
+msgid "Shell and files"
+msgstr "Կապույտ և ֆայլեր"
+
+msgid "Short image"
+msgstr "Տեսահոլովակը չափազանց կարճ է"
+
+msgid "Show"
+msgstr "Ցույց տալ"
+
+msgid "Show partitions"
+msgstr "Ցույց տալ բաժանումները"
+
+msgid "Shrinking disabled"
+msgstr "Սեղմումը անջատված է"
+
+msgid "Sign in as an administrator"
+msgstr "Գրանցվել որպես ադմինիստրատոր"
+
+msgid "Sign in to the terminal"
+msgstr "Գրանցվել տերմինալում"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Գրանցվել Ձեր անունով Fedora գաղտնաբառ կամ ուղարկեք Ed25519 հանրային կոդ ssh-key Ընդհանուր."
+
+msgid "Signature check"
+msgstr "Ցուցադրել ստորագրությունը"
+
+msgid "Signature present"
+msgstr "Ցուցադրել ստորագրությունը"
+
+msgid "Signed receipts"
+msgstr "Տեղեկություն փաստաթղթի մասին"
+
+msgid "Since install "
+msgstr "Տեղադրումից ի վեր "
+
+msgid "Size"
+msgstr "Մեծություն"
+
+msgid "Size "
+msgstr "Մեծություն "
+
+msgid "Size ↓"
+msgstr "Մեծություն ↓"
+
+msgid "Slot"
+msgstr "Բեռնման սեղան"
+
+msgid "Slot "
+msgstr "Բեռնման սեղան "
+
+msgid "Slot change currently locked."
+msgstr "Սպասարկիչի փոփոխությունը այժմ փակված է։"
+
+msgid "Slot unavailable"
+msgstr "Ստեղնաշար հասանելի չէ"
+
+msgid "Snapshot"
+msgstr "Տեսահոլովակ"
+
+msgid "Snapshots"
+msgstr "Տեսանյութեր"
+
+msgid "Sorting"
+msgstr "Տարբերակ"
+
+msgid "Source"
+msgstr "աղբյուր"
+
+msgid "Source or mounted USB drive missing."
+msgstr "USB սկզբնաղբյուրը կամ կցված սկավառակը բացակայում է։"
+
+msgid "Space"
+msgstr "Տեղաշարժ"
+
+msgid "Space allocation"
+msgstr "Տարբերակ"
+
+msgid "Space released   ·   "
+msgstr "ազատ տարածություն   ·   "
+
+msgid "Space · "
+msgstr "Տեղաշարժ · "
+
+msgid "Speed / maximum"
+msgstr "արագություն / առավելագույն"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Անշարժ տարբերակ · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Տեղադրված է"
+
+msgid "Standalone Recovery"
+msgstr "Անկախ վերականգնում"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Անկախ վերականգնում · PID 1"
+
+msgid "Start"
+msgstr "Սկսել"
+
+msgid "Start "
+msgstr "Սկսել "
+
+msgid "Start ZRAM"
+msgstr "Աշխատեցնել ZRAM"
+
+msgid "Start backup"
+msgstr "Առաջարկել պահպանման սկիզբը"
+
+msgid "Start repair"
+msgstr "Սկսել բարելավումը"
+
+msgid "Starting"
+msgstr "Սկսվում է"
+
+msgid "Starting ADB…"
+msgstr "Աշխատեցնել ADB…"
+
+msgid "Starting network services…"
+msgstr "Աշխատացնել ցանցային ծառայությունները…"
+
+msgid "Status"
+msgstr "Դադար"
+
+msgid "Stock images required"
+msgstr "Պահանջվում են նկարներ"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Ընդհանուր userdata չափ. Փոխել բաժանումը."
 
 msgid "Stop"
 msgstr "Վերջացնել"
 
+msgid "Stop SSH"
+msgstr "Դադարեցնել SSH- ն"
+
+msgid "Stop empty ZRAM"
+msgstr "Դադարեցնել ZRAM- ի դատարկումը"
+
+msgid "Stop network"
+msgstr "Դադարեցնել ցանցը"
+
+msgid "Stop networking and serial first."
+msgstr "Առաջին հերթին դադարեցրեք ցանցային և շարային կապը։"
+
+msgid "Stop networking before starting ADB."
+msgstr "Դադարեցնել ցանցային կապը մինչև ADB-ի մեկնարկը։"
+
+msgid "Stop networking first."
+msgstr "Առաջին հերթին դադարեցրեք ցանցային կապը։"
+
+msgid "Stop serial first."
+msgstr "Առաջին հերթին դադարեցրեք շարքը։"
+
+msgid "Stop sharing"
+msgstr "Դադարեցնել կիսում"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Դադարեցնել կիսում փոխանցումից հետո։ Ստուգեք Fedora / Xiaomi ZIP-ում։ Տեղեկությունը փոխանցվում է միայն RAM-ում գրելու համար։"
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Առաջին հերթին դադարեցնել ցանցային սեանսը Wi-Fi էջում։"
+
+msgid "Stopping"
+msgstr "Դադար"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Դադարեցնում է սխալի դեպքում։ Ավարտված պատճենները պահվում են։"
+
+msgid "Storage"
+msgstr "Գործողություն"
+
+msgid "Storage check"
+msgstr "Գործողության ստուգում"
+
+msgid "Storage or system change"
+msgstr "Ընդհանուր պահեստ կամ համակարգի փոփոխություն"
+
+msgid "Storage usage"
+msgstr "Սպանման օգտագործումը"
+
+msgid "Storage —"
+msgstr "Փոխադրում"
+
+msgid "Stylus"
+msgstr "Ստեղնաշար"
+
+msgid "Summary"
+msgstr "Հոդված"
+
+msgid "Summary exported"
+msgstr "Ընդհանուր վերլուծություն"
+
+msgid "Sunday"
+msgstr "Կիրակի"
+
+msgid "Super digest mismatch"
+msgstr "super- ի համար սխալ ստուգողական գումար"
+
+msgid "Supported"
+msgstr "աջակցվում է"
+
+msgid "Suspended"
+msgstr "Դադարեցված"
+
+msgid "Swap"
+msgstr "Սովետական հիշողություն"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap-ը օգտագործվում է · մաքրում է վերբեռնման ժամանակ"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Ցուցադրում · Ավելի քիչ քան 1 GiB"
+
+msgid "Swappiness"
+msgstr "Սովորական ընթացք"
+
+msgid "Swipe up to unlock"
+msgstr "Սեղմել վերև՝ բացելու համար"
+
+msgid "Sync failed"
+msgstr "Սինխրոնիզացիան ձախողվեց"
+
 msgid "System and disk"
 msgstr "Համակարգ և սկավառակ"
+
+msgid "System archives"
+msgstr "Սարքային արխիվներ"
+
+msgid "System files can be changed or deleted."
+msgstr "Սարքային ֆայլերը կարող են փոխվել կամ ոչնչացվել։"
 
 msgid "System health"
 msgstr "Համակարգի վիճակ"
 
+msgid "System repair"
+msgstr "Սարքի վերականգնում"
+
+msgid "System slot"
+msgstr "Սարքային սեղան"
+
+msgid "System slots"
+msgstr "Սարքի բեռնման վայրեր"
+
+msgid "System summary"
+msgstr "Սարքի ամփոփում"
+
+msgid "System terminal"
+msgstr "Սարքային տերմինալ"
+
+msgid "Tap for SFTP and resume"
+msgstr "Սեղմել SFTP-ի համար և շարունակել"
+
+msgid "Tap to change a filter"
+msgstr "Սեղմել ֆիլտրը փոխելու համար"
+
+msgid "Target"
+msgstr "Տարբերակ"
+
+msgid "Target folder already exists."
+msgstr "Օգտագործված պանակը արդեն գոյություն ունի։"
+
+msgid "Task"
+msgstr "Գործ"
+
+msgid "Task session"
+msgstr "Գործողություն"
+
+msgid "Temperature"
+msgstr "ջերմաստիճան"
+
+msgid "Temporary RAM session"
+msgstr "Ժամանակավոր RAM նիստ"
+
+msgid "Temporary files · RAM"
+msgstr "Վերջնական ֆայլեր · RAM"
+
 msgid "Terminal"
 msgstr "Տերմինալ"
+
+msgid "Terminal limit"
+msgstr "տերմինալի սահմանափակում"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Բեռնման պատկերը և վերադարձի ուղին չկարողացան ստուգվել։ Պահպանեք ակտիվ սեղանը։"
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Գործողության վայրը տարբերվում է սկզբնականից։ Պահպանեք սկիզբը և փորձեք այլ սկավառակ։"
+
+msgid "The original GPT cannot restore files."
+msgstr "Օգտագործված GPT-ն չի կարող վերականգնել ֆայլերը։"
+
+msgid "Thermals"
+msgstr "Ջերմային"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Այս դերերը չեն կարող ավելացվել Android + Fedora-ին։"
+
+msgid "This backup excludes home files."
+msgstr "Այս պահպանումը բացառում է տնային ֆայլերը։"
+
+msgid "This control requires an active desktop session."
+msgstr "Այս վերահսկողությունը պահանջում է ակտիվ աշխատասեղանի սեանս։"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Այս գործողությունը պահանջում է տեղադրված Fedora ադմինիստրատոր։"
+
+msgid "Thursday"
+msgstr "Հինգշաբթի"
+
+msgid "Timeout"
+msgstr "Ժամանակահատված"
+
+msgid "Total"
+msgstr "ընդհանուր"
+
+msgid "Total DNF cache "
+msgstr "Ընդհանուր DNF կեղծ պահոց "
+
+msgid "Touch to apply"
+msgstr "Սեղմել, որպեսզի կիրառվի"
+
+msgid "Trailing image bytes"
+msgstr "Ընդլայնել պատկերը"
+
+msgid "Transfer cancelled."
+msgstr "Տեղեկությունը փոխանցվել է։"
+
+msgid "Transfer complete"
+msgstr "Տեղեկատվության փոխանցում"
+
+msgid "Transfer error"
+msgstr "Տեղաշարժման սխալ"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Միայն փոխանցում · Տեղադրումը պահանջում է ստորագրություն"
+
+msgid "Transfer state unavailable."
+msgstr "Տեղեկատվության փոխանցում"
+
+msgid "Truncated ZIP member"
+msgstr "ZIP ֆայլում անավարտ ֆայլ"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Վստահված համակարգիչ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Վստահված համակարգիչներ"
+
+msgid "Tuesday"
+msgstr "Երեքշաբթի"
+
+msgid "Turbo charge"
+msgstr "Տուրբոբեռնում"
+
+msgid "Turbo charging"
+msgstr "Թուրբոբեռնում"
+
+msgid "Two Fedora copies"
+msgstr "Fedora-ի երկու պատճեն"
+
+msgid "Type WRITE to confirm"
+msgstr "Տպեք WRITE հաստատելու համար"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Տեղադրել հաստատելու համար · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS և սեփականություն"
+
+msgid "UFS driver"
+msgstr "UFS վարորդի սխալ"
+
+msgid "UFS free"
+msgstr "UFS ազատ"
+
+msgid "UFS partitions"
+msgstr "UFS բաժանումներ"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Առաջարկվող բլոկներ"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·  Յուրաքանչյուր ընտրություն ունի իր սեփական պահպանման շղթան"
+
+msgid "USB + network"
+msgstr "USB + ցանց"
+
+msgid "USB Connection"
+msgstr "USB կապ"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB սկավառակ   /   Ամբողջական արխիվացում Linux բաժանում"
+
+msgid "USB and downloaded archives"
+msgstr "USB և ներբեռնված արխիվներ"
 
 msgid "USB and snapshots"
 msgstr "USB և ակնթարթային պատճեններ"
 
+msgid "USB backup"
+msgstr "USB պահեստային սկավառակ"
+
+msgid "USB backups"
+msgstr "USB պահեստային կրկնօրինակ"
+
+msgid "USB chain verified"
+msgstr "USB ցանցը ստուգվել է։"
+
+msgid "USB change · Data loss risk"
+msgstr "USB-ի փոփոխություն · տվյալների կորստի ռիսկեր"
+
+msgid "USB configured"
+msgstr "USB- ն կիրառված է"
+
+msgid "USB connection"
+msgstr "USB կապ"
+
+msgid "USB devices"
+msgstr "USB սարքեր"
+
+msgid "USB drive"
+msgstr "USB սկավառակ"
+
+msgid "USB error"
+msgstr "USB սխալ"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB պանակ /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ազատ"
+
+msgid "USB image detected"
+msgstr "USB պատկերի հայտնաբերում"
+
+msgid "USB input is detected automatically."
+msgstr "USB մուտքագրումը ավտոմատորեն հայտնաբերվում է։"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB կամ ADB · Առաջին ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB բաժանորդը գրվել և ստուգվել է"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB քաղաքականությունը MTP- ն արգելափակում է մուտք գործելուց առաջ։"
+
+msgid "USB policy blocks data before login."
+msgstr "USB- ի քաղաքականությունը արգելափակում է տվյալները մուտք գործելուց առաջ։"
+
+msgid "USB recovery media"
+msgstr "USB վերականգնման սկավառակ"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root պանակը · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB- ի տեղադրում"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB կիսում սպասում է սարքերի ստուգմանը։"
+
+msgid "USB tools"
+msgstr "USB գործիքներ"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB հասանելի չէ։ Համագործակցությունը անջատված է։"
+
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB, Wi-Fi և SSH"
 
+msgid "Unallocated"
+msgstr "Չբաժանված"
+
+msgid "Unavailable"
+msgstr "Չկա"
+
+msgid "Undo"
+msgstr "Անկանխել"
+
+msgid "Undo only the last unused creation"
+msgstr "Վերականգնել միայն վերջին չօգտագործված ստեղծումը"
+
+msgid "Undo…"
+msgstr "Անկանխել…"
+
+msgid "Unexpected UFS extent"
+msgstr "Անկանխատեսելի UFS շրջանակ"
+
+msgid "Unexpected shutdown"
+msgstr "Անսպասելի փակում"
+
+msgid "Unknown"
+msgstr "Անհայտ"
+
 msgid "Unlock"
 msgstr "Ապակողպել"
+
+msgid "Unlock encrypted storage"
+msgstr "Անջատել գաղտնագրված պահեստը"
+
+msgid "Unlock rotation"
+msgstr "Անջատել պտտումը"
+
+msgid "Unlock storage"
+msgstr "Անջատել պահեստը"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Առաջին հերթին բացել ծածկագրված սկավառակը։"
+
+msgid "Unmount"
+msgstr "Անջատել ձայնագրությունը"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Անջատել Fedora-ն և իրականացնել միայն կարդալու e2fsck ստուգում։"
+
+msgid "Unsafe device or power state"
+msgstr "Չապահովված սարք կամ էներգիայի վիճակ"
+
+msgid "Unspecified failure"
+msgstr "Չնշված սխալ"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Չաջակցվող կամ կոտրված Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Չաջակցվող կամ կոտրված fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Չաջակցվող բեռնվածք"
+
+msgid "Unsupported sparse chunk"
+msgstr "Ոչ աջակցվող նկարի բլոկ"
+
+msgid "Until reboot"
+msgstr "Մինչև վերբեռնումը"
+
+msgid "Unverified partition geometry"
+msgstr "Ոչ ստուգված կտորաբաժանման երկրաչափություն"
+
+msgid "Update"
+msgstr "Ավելացնել"
+
+msgid "Update Fedora"
+msgstr "Նորացնել Fedora-ն"
+
+msgid "Update or repair with DNF"
+msgstr "Ավելացնել կամ բարելավել DNF- ի միջոցով"
+
+msgid "Updating"
+msgstr "Ավելացնել..."
+
+msgid "Uptime"
+msgstr "Օգտագործման ժամանակ"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Օգտագործել գրանցված SSH կոդը մինչև 15 րոպե։ Ցանցը արգելափակելը կամ դադարեցնելը կարող է հանգեցնել մուտք գործելու հնարավորությունից զրկվելու։"
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Օգտագործել միայն միանգամից օգտագործվող USB սկավառակներ։ Ֆայլային համակարգը չի փոխվել։"
+
+msgid "Use key only"
+msgstr "Օգտագործել միայն կոճակը"
+
+msgid "Use the built-in touchscreen."
+msgstr "Օգտագործել ներկառուցված զգայուն էկրանը։"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Օգտագործեք սեղմման էկրանը և գրեք ձեր գաղտնաբառը։"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Օգտագործել վստահելի Wi-Fi Միայն. Ընտրված Fedora օգտվողը կարող է մուտք գործել գաղտնաբառով կամ գրանցված կոդով հինգ րոպե. Ստուգել սերվերի մատնանշումը համակարգչում."
+
+msgid "User session"
+msgstr "Գործողություն"
+
+msgid "Verified"
+msgstr "Ստուգվել է"
+
+msgid "Verify"
+msgstr "Ստուգել"
+
+msgid "Verify ZIP"
+msgstr "Ստուգել ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Ստուգել և ընդլայնել շղթան նույն նպատակակետում"
+
+msgid "Verify and stage"
+msgstr "Ստուգել և պատրաստել"
+
+msgid "Verify chain"
+msgstr "Ստուգել շղթան"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Պարզել չորս Fedora տեղադրման համար պատկերներ. Xiaomi firmware- ի ստուգումը երբեք չի գրում կտորներ."
+
+msgid "Verify host key · reget / reput"
+msgstr "Ստուգել սերվերի կոդը · reget / reput"
+
+msgid "Verify image"
+msgstr "Ստուգել պատկերը"
+
+msgid "Verify installer…"
+msgstr "Ստուգել տեղադրումը…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Ստուգել vmlinuz ֆայլը"
+
+msgid "Verify this host key on your PC."
+msgstr "Ստուգեք այս սերվերի կոդը ձեր համակարգչում։"
+
+msgid "Verifying"
+msgstr "Պարզաբանում"
+
+msgid "Verifying SHA-256…"
+msgstr "Վերահսկում SHA-256…"
+
+msgid "View contents"
+msgstr "Դիտել բովանդակությունը"
+
+msgid "View log"
+msgstr "Տեսահոլովակ"
+
+msgid "View logs"
+msgstr "Դիտել գրանցագրերը"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ՕԳՏԱԳՈՐԾՈՒԹՅՈՒՆ — ՑԱՆԿԱԿԱՆ ՑՈՒՑԱԿ"
+
+msgid "WPA2 password"
+msgstr "WPA2 գաղտնաբառ"
+
+msgid "Waiting for PC"
+msgstr "սպասում եմ համակարգչին"
+
+msgid "Waiting for a computer"
+msgstr "Ձգտում եմ համակարգիչին"
+
+msgid "Waiting for host"
+msgstr "սպասում եմ սերվերին"
+
+msgid "Waiting for the computer"
+msgstr "Ընթացիկ համակարգչի սպասում"
+
+msgid "Warm"
+msgstr "Սառը"
+
+msgid "Warning"
+msgstr "զգուշացում"
+
+msgid "Watchdog"
+msgstr "Հաշվի առնել"
+
+msgid "Watchdog timer expire"
+msgstr "Օգտագործողի անուն"
+
+msgid "Wear warning"
+msgstr "Օգտագործման զգուշացում"
+
+msgid "Wednesday"
+msgstr "Չորեքշաբթի"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi սարքը հասանելի չէ։"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi սարք չի կառավարվում։"
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi ինտերֆեյսը բացակայում է։"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi գաղտնաբառ"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Ոչ Fedora, Wi-Fi և SSH աշխատում RAM."
+
+msgid "Working"
+msgstr "Աշխատանք"
+
+msgid "Working…"
+msgstr "Աշխատանք…"
+
+msgid "Writable clone"
+msgstr "Գրանցելի կլոուն"
+
+msgid "Writable clone created"
+msgstr "Ստեղծվել է գրելի կլոուն"
+
+msgid "Write"
+msgstr "Գրել"
+
+msgid "Write and verify"
+msgstr "Գրել և ստուգել"
+
+msgid "Write failed"
+msgstr "Սխալ գրելիս"
+
+msgid "Write image"
+msgstr "Ստեղծել պատկեր"
+
+msgid "Write not verified. Check disk. "
+msgstr "Գրելու թույլտվությունը չի ստուգվել։ Ստուգեք սկավառակը։ "
+
+msgid "Write to partition…"
+msgstr "Գրել կտորաբաժանման մեջ…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Գրել չստուգված. Պահպանեք USB պահեստային սկավառակը։"
+
+msgid "Writeback"
+msgstr "Գրել սկավառակի վրա"
+
+msgid "Write…"
+msgstr "Գրել…"
+
+msgid "Writing image"
+msgstr "Տեսահոլովակի գրում"
+
+msgid "Wrong UFS LUN"
+msgstr "Սխալ UFS տրամաբանական միավոր"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Դուք կարող եք կորցնել տվյալներ կամ կանխել Linux-ի սկզբնական սկիզբը։"
+
+msgid "Your Fedora password is required."
+msgstr "Ձեր Fedora գաղտնաբառը պարտադիր է։"
+
+msgid "Your home folder is shared over MTP"
+msgstr "Ձեր սեփական պանակը MTP- ի միջոցով կիսում է"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Ձեր սեփական պանակը · միայն կարդալու հրամաններ"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP և .sha256 ֆայլերը չեն համընկնում։ Ստացեք նոր պատճեն։"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM-ը պետք է ունենա առնվազն 1.5 GiB-ի հասանելիություն։"
+
+msgid "ext4 error"
+msgstr "ext4 սխալ"
+
+msgid "raw"
+msgstr "սկզբնական"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "վերականգնում · միայն RAM · 5 րոպե"
+
+msgid "root · Writable"
+msgstr "root · գրելի"
 
 msgid "‹  Back"
 msgstr "‹  Հետ"

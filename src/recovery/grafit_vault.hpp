@@ -124,7 +124,7 @@ void vaultReply(int op, int code, const string &data) {
                 "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved.");
         else if (data == "offline")
             vaultNote = L(
-                "Wi-Fi, SSH adresi, kayıtlı sunucu anahtarı ve id_ed25519 dosyasını kontrol edin.",
+                "Wi-Fi, SSH adresi, known_hosts ve id_ed25519 dosyalarını kontrol edin.",
                 "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519.");
         else if (op == 42 || op == 44)
             vaultNote = L("Aynı hedefteki tam yedeği ve zincirdeki dosyaları kontrol edin. "

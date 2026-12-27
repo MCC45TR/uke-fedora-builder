@@ -2,11 +2,77 @@
 msgid ""
 msgstr "Project-Id-Version: Uke Recovery\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
 
+msgid "   Full"
+msgstr "   النسخ الاحتياطي الكامل"
+
+msgid "   Incremental"
+msgstr "   النسخ الاحتياطي التدريجي"
+
+msgid "   Path too long"
+msgstr "   الطريق طويل جداً"
+
 msgid "   ·   Connected"
 msgstr "   ·   متّصل"
 
+msgid "   ·   First "
+msgstr "   ·   البند الأول "
+
+msgid "   ·   Saved"
+msgstr "   ·   تم حفظها بنجاح"
+
 msgid " GB free"
 msgstr " غيغابايت متاحة"
+
+msgid " day"
+msgstr " يوم واحد"
+
+msgid " days"
+msgstr " أيام"
+
+msgid " entries   ·   "
+msgstr " المدخلات   ·   "
+
+msgid " free"
+msgstr " مجاني"
+
+msgid " items"
+msgstr " البنود"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " الشبكات   ·   اختار نقطة وصول"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " بنود مختارة"
+
+msgid " · Active"
+msgstr " · نشطة"
+
+msgid " · External disk"
+msgstr " · قرص خارجي"
+
+msgid " · Fast"
+msgstr " · سريع"
+
+msgid " · High"
+msgstr " · مرتفع"
+
+msgid " · Lowest battery"
+msgstr " · أقل بطارية"
+
+msgid " · No battery data"
+msgstr " · لا توجد بيانات عن البطارية"
+
+msgid " · Standard"
+msgstr " · المعيارية"
+
+msgid " · Trickle"
+msgstr " · بطء شحن البطارية"
 
 msgid "+ Folder"
 msgstr "+ المجلد"
@@ -14,20 +80,98 @@ msgstr "+ المجلد"
 msgid "+ New folder"
 msgstr "+ مجلّد جديد"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". يزيل حزم RPM المحمولة فقط. التطبيقات والملفات الشخصية المركبة تبقى سليمة."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · الحد الأدنى 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB الحد الأدنى للاحتياطي"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB المواءمة · super يقيم مع Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 عملية تفتيش · استعراض التقرير أولا"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · الخلف يبقي القشرة تعمل"
+
+msgid "32 days"
+msgstr "32 يوما"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "ألف - Btrfs root يلزم دعم المجلدات الفرعية والصور الفوتوغرافية."
+
+msgid "A modified super requires matching stock images."
+msgstr "ألف معدّل super يتطلب صوراً متطابقة."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "تم العثور على سجل نواة سابق. تصدير pstore قبل إعادة التشغيل."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "يتم إنشاء مجلد فرعي منفصل، ويبقى النظام الجاري واختيار الإطلاق دون تغيير."
+
+msgid "A single eligible USB drive is required."
+msgstr "ويلزم استخدام محرك أقراص USB واحد مؤهل."
+
+msgid "A trusted system keyring is required."
+msgstr "ويلزم وجود حلقة مفاتيح نظام موثوق بها."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "يتيح ADB نقل الملفات المنزلية والتشخيص. تحقق من مفتاح الحاسوب الجديد بصورة منفصلة. إن قطع الاتصال ينتهي الجلسة."
+
+msgid "ADB keys"
+msgstr "مفاتيح ADB"
+
 msgid "About"
 msgstr "عن"
+
+msgid "Accent"
+msgstr "التشديد"
 
 msgid "Actions"
 msgstr "الإجراءات"
 
+msgid "Active slot "
+msgstr "المكان النشط "
+
+msgid "Active slot  "
+msgstr "المكان النشط  "
+
+msgid "Active · Manage"
+msgstr "نشطة · الإدارة"
+
 msgid "Add"
 msgstr "أضف"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "أضف مفتاحك أولاً. ستغلق جميع اتصالات SSH وستتوقف كلمة المرور للدخول. يبقى SSH مطفأ إذا لم يكن المفتاح متاحاً."
+
+msgid "Adjust capacity"
+msgstr "تعديل القدرة"
 
 msgid "Administrator authentication"
 msgstr "مصادقة المسؤول"
 
+msgid "Administrator session"
+msgstr "دورة مدير البرنامج"
+
 msgid "Advanced"
 msgstr "متقدّم"
+
+msgid "Advanced profile required"
+msgstr "مطلوب تكوين متقدم"
+
+msgid "Advanced roles"
+msgstr "الأدوار المتقدمة"
+
+msgid "After · Android + Fedora"
+msgstr "بعد · Android + Fedora"
 
 msgid "Alignment"
 msgstr "المحاذاة"
@@ -35,8 +179,113 @@ msgstr "المحاذاة"
 msgid "All"
 msgstr "الكل"
 
+msgid "All partitions"
+msgstr "جميع التقسيمات"
+
+msgid "Allocate space to both systems."
+msgstr "تخصيص حيز لكلا النظامين."
+
+msgid "Allow ADB access?"
+msgstr "السماح ADB إمكانية الوصول?"
+
+msgid "Allow once"
+msgstr "السماح مرة واحدة"
+
+msgid "Allow serial shell?"
+msgstr "السماح بالقشرة التسلسلية؟"
+
+msgid "Allow this computer?"
+msgstr "هل تسمح لهذا الحاسوب؟"
+
+msgid "Always allow"
+msgstr "السماح دائماً"
+
+msgid "Ambient light sensor unavailable."
+msgstr "جهاز استشعار الضوء المحيط غير متوفر."
+
+msgid "An administrator password is required."
+msgstr "كلمة مرور المدير مطلوبة."
+
+msgid "Analyze"
+msgstr "تحليل"
+
+msgid "Android and OTA"
+msgstr "Android ووكالات السفر"
+
+msgid "Android layout"
+msgstr "Android التخطيط"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · الحد الأدنى 64 GiB"
+
+msgid "Anonymous"
+msgstr "مجهول"
+
+msgid "Any"
+msgstr "أي"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "أي شخص لديه إمكانية الوصول إلى المحرك يمكنه قراءة هذا الملف الجديد. لن يتم كتابة أي تقسيم."
+
+msgid "Applied until reboot"
+msgstr "تطبيقه حتى إعادة التشغيل"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "تطبيق إصلاحات e2fsck التلقائية. النسخ الاحتياطي أولاً. مواصلة؟"
+
+msgid "Approval pending"
+msgstr "في انتظار الموافقة"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "الموافقة على حاسوب جديد على شاشة ADB."
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "Archive"
+msgstr "المحفوظات"
+
+msgid "Archive already exists."
+msgstr "الأرشيف موجود بالفعل."
+
+msgid "Archive and vault"
+msgstr "المحفوظات والخزانة"
+
+msgid "Archive operation"
+msgstr "تشغيل المحفوظات"
+
+msgid "Archive operation failed. Retry."
+msgstr "فشلت عملية الأرشيف. حاول مرة أخرى."
+
 msgid "Archives"
 msgstr "الأرشيفات"
+
+msgid "Assume full ZIP"
+msgstr "افترض ZIP كاملا"
+
+msgid "At least 12 characters"
+msgstr "12 حرفاً على الأقل"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "12 حرفاً على الأقل · Wi-Fi الموثوقة فقط"
+
+msgid "At least 40 GiB"
+msgstr "الحد الأدنى 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "الحد الأدنى 50 GiB · الحيز فقط"
+
+msgid "At least 64 GiB"
+msgstr "الحد الأدنى 64 GiB"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "Authenticate at startup"
+msgstr "التوثيق عند البدء"
+
+msgid "Authenticate for repair"
+msgstr "التوثيق من أجل الإصلاح"
 
 msgid "Authentication"
 msgstr "الاستيثاق"
@@ -47,23 +296,83 @@ msgstr "فشلت المصادقة"
 msgid "Auto"
 msgstr "آليّ"
 
+msgid "Auto-rotate"
+msgstr "التناوب التلقائي"
+
+msgid "Automatic brightness"
+msgstr "السطوع الآلي"
+
+msgid "Automatic diagnosis"
+msgstr "التشخيص الآلي"
+
 msgid "Available"
 msgstr "متوفّرة"
 
 msgid "Back"
 msgstr "عُد"
 
+msgid "Back to partitions"
+msgstr "العودة إلى التقسيمات"
+
+msgid "Back to split"
+msgstr "عودة إلى الانقسام"
+
+msgid "Back up over SSH"
+msgstr "النسخ الاحتياطي عبر SSH"
+
 msgid "Backup"
 msgstr "نسخة احتياطية"
+
+msgid "Backup acknowledgment"
+msgstr "الإقرار بالاحتياطي"
+
+msgid "Backup mismatch"
+msgstr "عدم توافق النسخ الاحتياطي"
+
+msgid "Backup passphrase"
+msgstr "كلمة المرور الاحتياطية"
+
+msgid "Backup tools"
+msgstr "أدوات النسخ الاحتياطي"
+
+msgid "Backup verified · Review install"
+msgstr "التحقق من النسخ الاحتياطي · استعراض التركيب"
+
+msgid "Backups"
+msgstr "النسخ الاحتياطية"
+
+msgid "Bad"
+msgstr "سيئة"
+
+msgid "Bad image digest"
+msgstr "مجموع التحقق من الصورة خاطئ"
+
+msgid "Bad sparse header"
+msgstr "عنوان صورة غير صحيح"
 
 msgid "Battery"
 msgstr "البطارية"
 
+msgid "Battery and temperature"
+msgstr "البطارية ودرجة الحرارة"
+
 msgid "Battery health"
 msgstr "صحة البطارية"
 
+msgid "Battery temperature"
+msgstr "درجة حرارة البطارية"
+
 msgid "Battery, thermals and storage"
 msgstr "البطارية والحرارة والتخزين"
+
+msgid "Before and after"
+msgstr "قبل وبعد"
+
+msgid "Before · "
+msgstr "قبل · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "ذاكرة USB فارغة فقط لا يمكن التراجع عنها لا تفصلها"
 
 msgid "Blocked"
 msgstr "حظر"
@@ -77,35 +386,281 @@ msgstr "سجلات الإقلاع والأخطاء"
 msgid "Boot and slots"
 msgstr "الإقلاع والفتحات"
 
+msgid "Boot chain"
+msgstr "سلسلة الأحذية"
+
+msgid "Boot events"
+msgstr "أحداث بدء التشغيل"
+
 msgid "Boot logs"
 msgstr "سجلات الإقلاع"
+
+msgid "Boot rescue"
+msgstr "إنقاذ الزوارق"
+
+msgid "Boot rescue?"
+msgstr "إنقاذ القارب؟"
+
+msgid "Boot slot A?"
+msgstr "مقصورة ’أ’؟"
+
+msgid "Boot slot B?"
+msgstr "مدخل ’بي’؟"
+
+msgid "Boot slots"
+msgstr "فتحات تحميل"
+
+msgid "Boot state · 4 MiB required"
+msgstr "حالة الإقلاع · 4 MiB المطلوبة"
+
+msgid "Boot system A"
+msgstr "نظام الحزمة ألف"
+
+msgid "Boot system B"
+msgstr "نظام الحزمة باء"
+
+msgid "Boot timeout"
+msgstr "انتهى وقت البدء"
 
 msgid "Brightness"
 msgstr "السّطوع"
 
+msgid "Brightness control unavailable."
+msgstr "التحكم في السطوع غير متاح."
+
+msgid "Browse archives"
+msgstr "تصفح المحفوظات"
+
 msgid "Browse files"
 msgstr "تصفّح الملفّات"
+
+msgid "Browse members"
+msgstr "تصفح الأعضاء"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   انتقِ للاستنساخ"
+
+msgid "Btrfs snapshots"
+msgstr "لقطات Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "الوجهة مشغولة أو مزدوجة"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   للقراءة فقط"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   قابلة للكتابة"
+
+msgid "CHROOT options"
+msgstr "خيارات CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · مدير · قابلة للكتابة"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF الإنعاش"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · نظام الإصلاح"
+
+msgid "CPU auto"
+msgstr "CPU آلي"
+
+msgid "CPU saver"
+msgstr "CPU المحافظة"
 
 msgid "Cache"
 msgstr "الخبيئة"
 
+msgid "Calibration required"
+msgstr "المعايرة مطلوبة"
+
 msgid "Cancel"
 msgstr "ألغِ"
+
+msgid "Cannot find or mount Fedora."
+msgstr "لا يمكن العثور على أو ربط Fedora."
+
+msgid "Cannot inspect files."
+msgstr "لا يمكن تفتيش الملفات."
+
+msgid "Cannot open file session."
+msgstr "لا يمكن فتح جلسة الملف."
+
+msgid "Cannot open provisioning input"
+msgstr "لا يمكن فتح مدخل الإمداد"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "لا يمكن قراءة الأرشيف. الروابط والملفات الخاصة والمسارات غير الآمنة مرفوضة. الحد الأقصى 10,000 قيد و 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "لا يمكن قراءة المفاتيح"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "لا يمكن استخدام هذا الأرشيف. تحقق من توقيع الناشر."
 
 msgid "Capacity"
 msgstr "السعة"
 
+msgid "Capacity unknown"
+msgstr "القدرة غير معروفة"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "فشل الإلتقاط، تحقق من تسجيل الدخول، البطارية، وصلة USB."
+
+msgid "Change GPT"
+msgstr "التغيير GPT"
+
+msgid "Changed"
+msgstr "تغيرت"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "تُحفظ التغييرات على القرص. أمر خاطئ يمكن أن يمنع Fedora منذ البدء. اكتب ما يلي exit إلى المغادرة."
+
+msgid "Charging"
+msgstr "شحن البطاريات"
+
+msgid "Check"
+msgstr "التحقق"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "التحقق Fedora المرافق والتصاريح."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "تحقق من USB، حجم ZIP و RAM الحرة."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "التحقق Wi-Fi وأنت SSH المفتاح."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "تحقق من Wi-Fi، SSH المقصد، known_hosts و id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "فحص وإصلاح ext4"
+
+msgid "Check available memory and session."
+msgstr "تحقق من الذاكرة المتاحة والدورة."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "تحقق من صحة البطارية وشحنها (على الأقل 40%), Fedora الفضاء الخارجي (8 GiB() وحدود المحفوظات. الإجازة 2 GiB عارية في المكان المقصود."
+
+msgid "Check battery, packages and storage."
+msgstr "تفحص البطاريات، العبوات والتخزين."
+
+msgid "Check charge and free space."
+msgstr "تحقق من الشحن والحيز الحر."
+
+msgid "Check failed. GPT unchanged."
+msgstr "فشل التحقق. GPT لم يتغير."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "فشل التحقق، تحقق من الصوت والبطارية."
+
+msgid "Check kernel"
+msgstr "تحقق من النواة"
+
+msgid "Check password length"
+msgstr "تحقق من طول كلمة المرور"
+
+msgid "Check space and battery."
+msgstr "تحقق من المساحة والبطارية."
+
+msgid "Check system"
+msgstr "نظام المراقبة"
+
+msgid "Check system health"
+msgstr "التحقق من صحة النظام"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "تحقق من سلسلة USB، كلمة المرور، الفراغ و اسم الهدف. الملفات القائمة لا تكتب أبداً."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "تحقق من كابل البيانات ومنفذ USB على الحاسوب. حاول الاتصال مرة أخرى."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "تحقق من محرك الأقراص USB وكلمة المرور ext4. لا يمكن قراءة سوى التقسيمات الخاملة المدعومة. الملفات القائمة محفوظة."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "تحقق من النسخ الاحتياطي الكامل وكل رابط على نفس المقصد. بدء نسخ احتياطي كامل جديد إذا لزم الأمر."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "تحقق من قاعدة بيانات الترتيبات، تحديث Fedora أو إعادة تثبيت الحزم الأساسية. تحديث لرؤية آخر DNF لوغاريتم."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "تحقق من سجل الإقلاع السابق لمعرفة ما إذا كان قد انتهى وقته. أفصل أجهزة USB وحاول مرة أخرى."
+
+msgid "Check your input."
+msgstr "تحقق من مدخلاتك"
+
+msgid "Check, upgrade or repair"
+msgstr "الفحص أو التحسين أو الإصلاح"
+
+msgid "Checking SSH…"
+msgstr "التحقق من SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "التحقق من ملخص ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "التحقق من التوقيع والمحتويات…"
+
+msgid "Checking system…"
+msgstr "نظام التحقق…"
+
+msgid "Choose a home file to restore"
+msgstr "اختار ملف منزلي لاستعادته"
+
+msgid "Choose a new name in an existing folder."
+msgstr "اختار اسم جديد في مجلد موجود."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "اختار تقسيماً   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "تثبيت نظيف يحذف كل بيانات المستخدم. يكتب super, userdata و active dtbo و boot. تحقق من النسخ الاحتياطية ومسار الاستعادة الخارجية."
+
+msgid "Clean packages"
+msgstr "حزم نظيفة"
+
 msgid "Cleanup"
 msgstr "نظف"
+
+msgid "Cleanup plan"
+msgstr "خطة التنظيف"
+
+msgid "Clear"
+msgstr "-مطهر."
 
 msgid "Clear history"
 msgstr "امحُ التاريخ"
 
+msgid "Clear package cache"
+msgstr "إزالة مخزن الحزم"
+
+msgid "Clear sideload files"
+msgstr "إزالة ملفات تحميل جانبي"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "الساعة غير متاحة. تزامن الوقت في Fedora."
+
 msgid "Close"
 msgstr "أغلق"
 
+msgid "Close connections first"
+msgstr "إغلاق الوصلات أولا"
+
 msgid "Close terminal"
 msgstr "أغلق الطرفية"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "إغلاق عمليات النقل واستخدام جلسة إدارية محلية."
+
+msgid "Close transfers first."
+msgstr "إغلق النقل أولاً."
+
+msgid "Cold"
+msgstr "بارد"
 
 msgid "Columns"
 msgstr "الأعمدة"
@@ -113,14 +668,62 @@ msgstr "الأعمدة"
 msgid "Compare"
 msgstr "قارن"
 
+msgid "Compare home files in two archives"
+msgstr "مقارنة ملفات المنزل في محفوظتين"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "مقارنة المفتاح ADB · شفرة SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "مقارنة بصمة الحاسوب الشخصي"
+
 msgid "Completed"
 msgstr "مكتملة"
 
 msgid "Confirm"
 msgstr "أكّد"
 
+msgid "Confirm action"
+msgstr "تأكيد الإجراء"
+
+msgid "Confirm on device"
+msgstr "تأكيد على الجهاز"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "تأكّد على الشاشة اللمسية المدمجة."
+
+msgid "Confirm operation"
+msgstr "تأكيد العملية"
+
+msgid "Confirmation mismatch"
+msgstr "عدم مطابقة التأكيد"
+
+msgid "Confirmed"
+msgstr "مؤكدة"
+
 msgid "Connect"
 msgstr "اتّصل"
+
+msgid "Connect a USB data cable"
+msgstr "توصيل كابل بيانات USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "توصيل كابل بيانات USB لـ MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "توصيل كابل بيانات USB إلى جهاز كمبيوتر."
+
+msgid "Connect from PC"
+msgstr "اتصال من الحاسوب الشخصي"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "ربط محرك أقراص USB ext4 واحد مع مساحة حرة. هذا يغير جدول التقسيم فقط. لا تنقل الملفات ولا يتم تثبيت نظام التشغيل. قد تفقد البيانات."
+
+msgid "Connect to Wi-Fi first."
+msgstr "الاتصال بـ Wi-Fi أولا."
+
+msgid "Connect with password"
+msgstr "كلمة السر"
 
 msgid "Connected"
 msgstr "متّصل"
@@ -137,26 +740,62 @@ msgstr "تفاصيل الاتصال"
 msgid "Connection failed"
 msgstr "فشل الاتّصال"
 
+msgid "Connection failed. Check the password."
+msgstr "فشل الاتصال، تحقق من كلمة المرور."
+
 msgid "Connections"
 msgstr "الاتصالات"
 
 msgid "Continue"
 msgstr "تابع"
 
+msgid "Continue to Fedora"
+msgstr "مواصلة إلى Fedora"
+
+msgid "Cool"
+msgstr "رائع"
+
+msgid "Copied and verified"
+msgstr "نُسخت وصدقت عليها"
+
 msgid "Copy"
 msgstr "انسخ"
+
+msgid "Copy and verify"
+msgstr "نسخ وتحقق"
 
 msgid "Copy files to USB"
 msgstr "نسخ الملفات إلى USB"
 
+msgid "Copy first when moving across disks."
+msgstr "نسخ أولاً عند التنقل عبر الأقراص."
+
 msgid "Copy here"
 msgstr "انسخ هنا"
+
+msgid "Copy queue"
+msgstr "صف النسخ"
+
+msgid "Copy to"
+msgstr "نسخة إلى"
 
 msgid "Copying"
 msgstr "ينسخ"
 
+msgid "Could not apply CPU mode to all clusters."
+msgstr "لم يكن من الممكن تطبيقها CPU إلى جميع المجموعات."
+
+msgid "Could not save. Remove a key."
+msgstr "لم يكن بالإمكان حفظه، أزيل المفتاح."
+
 msgid "Create"
 msgstr "أنشئ"
+
+msgid "Create ZIP"
+msgstr "إنشاء ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "إنشاء صورة سريعة أو نسخة قابلة للكتابة"
 
 msgid "Create folder"
 msgstr "أنشئ مجلدًا"
@@ -167,20 +806,113 @@ msgstr "أنشئ…"
 msgid "Critical"
 msgstr "الحرج"
 
+msgid "Current administrator session"
+msgstr "جلسة المدير الحالي"
+
+msgid "Current boot"
+msgstr "الحزمة الحالية"
+
+msgid "Current layout"
+msgstr "الشكل الحالي"
+
+msgid "Current layout and new plan"
+msgstr "الشكل الحالي والخطة الجديدة"
+
+msgid "Custom names and order"
+msgstr "الأسماء والترتيب العرفيان"
+
 msgid "Cut"
 msgstr "قصّ"
+
+msgid "DEFLATE init"
+msgstr "لا يمكن بدء DEFLATE"
+
+msgid "DNF cache"
+msgstr "ذاكرة التخزين المؤقت DNF"
+
+msgid "DNF check"
+msgstr "تحقق من DNF"
+
+msgid "DNF completed."
+msgstr "تم الانتهاء من DNF."
+
+msgid "DNF job running…"
+msgstr "مهمة DNF جارية…"
+
+msgid "DNF packages"
+msgstr "حزم DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF يعيد تثبيت bash, coreutils, RPM و dnf5. إبقي على الطاقة حتى تنتهي المهمة."
+
+msgid "DNF reported an error."
+msgstr "أبلغ DNF عن خطأ."
+
+msgid "DNF update"
+msgstr "تحديث DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF آخر المستجدات Fedora مساحة المستخدم. استُبعدت النواة والإنعاش وحزم البدء. إبقي على الطاقة حتى الانتهاء من المهمة."
 
 msgid "Dark"
 msgstr "مظلم"
 
+msgid "Data allocation"
+msgstr "توزيع البيانات"
+
+msgid "Data loss consent"
+msgstr "الموافقة على فقدان البيانات"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "قد تفقد البيانات، أكتب بالضبط للتأكيد."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "قد تفقد البيانات على القسمة المختارة. تحقق من النسخ الاحتياطي ورقم القسم. لا يمكن إلغاء الكتابة."
+
+msgid "Data partitions"
+msgstr "تقسيمات البيانات"
+
+msgid "Data · "
+msgstr "البيانات · "
+
+msgid "Date ↓"
+msgstr "التاريخ↓"
+
+msgid "Dead"
+msgstr "ميتة"
+
+msgid "December"
+msgstr "ديسمبر"
+
+msgid "Decrypt"
+msgstr "فك التشفير"
+
+msgid "Decrypt file"
+msgstr "فك تشفير الملف"
+
 msgid "Delete"
 msgstr "احذف"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "حذف الحسابات والبيانات الشخصية والتطبيقات المضافة؟"
 
 msgid "Delete files"
 msgstr "احذف الملفات"
 
+msgid "Delete staged files?"
+msgstr "هل تريد حذف الملفات المؤقتة؟"
+
+msgid "Delete…"
+msgstr "تحذف…"
+
 msgid "Deny"
 msgstr "امنع"
+
+msgid "Dependencies"
+msgstr "الوحدات"
+
+msgid "Dependencies and core files"
+msgstr "الوحدات والملفات الأساسية"
 
 msgid "Desktop"
 msgstr "سطح المكتب"
@@ -188,20 +920,41 @@ msgstr "سطح المكتب"
 msgid "Details"
 msgstr "التّفاصيل"
 
+msgid "Detected"
+msgstr "تم الكشف عنها"
+
 msgid "Device"
 msgstr "الجهاز"
+
+msgid "Device mode"
+msgstr "نمط الجهاز"
 
 msgid "Device status"
 msgstr "حالة الأجهزة"
 
+msgid "Device, versions and installation"
+msgstr "الجهاز والنسخ والتركيب"
+
 msgid "Devices"
 msgstr "الأجهزة"
+
+msgid "Diagnose"
+msgstr "التشخيص"
 
 msgid "Diagnostics"
 msgstr "التشخيص"
 
+msgid "Diagnostics and RPM integrity"
+msgstr "التشخيص والعﻻج RPM النزاهة"
+
 msgid "Disabled"
 msgstr "معطّل"
+
+msgid "Discard RAM copy"
+msgstr "التخلي RAM نسخة"
+
+msgid "Discharging"
+msgstr "الإفراج عن السجناء"
 
 msgid "Disconnect"
 msgstr "اقطع الاتصال"
@@ -212,8 +965,32 @@ msgstr "قطع الاتصال"
 msgid "Disk"
 msgstr "القرص"
 
+msgid "Disk & network"
+msgstr "القرص والشبكة"
+
+msgid "Disk check"
+msgstr "فحص القرص"
+
+msgid "Disk passphrase"
+msgstr "عبارة كلمة المرور للقرص"
+
+msgid "Disk report"
+msgstr "تقرير القرص"
+
+msgid "Disk response unavailable"
+msgstr "استجابة القرص غير متاحة"
+
+msgid "Disk usage"
+msgstr "استخدام القرص"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "القرص · UFS + USB  /   الشبكة · يستبعد حلقة العودة"
+
 msgid "Display"
 msgstr "العرض"
+
+msgid "Display and CPU"
+msgstr "العرض والتوزيع CPU"
 
 msgid "Display and appearance"
 msgstr "الشاشة والمظهر"
@@ -227,17 +1004,134 @@ msgstr "تمّ"
 msgid "Download"
 msgstr "التنزيل"
 
+msgid "Download system archive"
+msgstr "تنزيل محفوظات النظام"
+
+msgid "Downloading"
+msgstr "تنزيل"
+
+msgid "Downloading system…"
+msgstr "نظام التنزيل…"
+
+msgid "Downloads and ADB sideload"
+msgstr "عمليات التنـزيل والنشر ADB حمولة جانبية"
+
+msgid "Dual"
+msgstr "مزدوجة"
+
+msgid "Duplicate files"
+msgstr "الملفات المزدوجة"
+
+msgid "Each account has its own trusted computers."
+msgstr "ولكل حساب حواسيبه الموثوق بها الخاصة."
+
+msgid "Each system copy matches its boot slot."
+msgstr "كل نسخة من النظام تتطابق مع مقصورة البدء."
+
 msgid "Edit"
 msgstr "حرّر"
+
+msgid "Empty folder"
+msgstr "المجلد الفارغ"
+
+msgid "Enable 5 min"
+msgstr "تمكين 5 min"
 
 msgid "Enabled"
 msgstr "ممكّن"
 
+msgid "Encrypt"
+msgstr "التشفير"
+
+msgid "Encrypt and back up"
+msgstr "التشفير والنسخ الاحتياطي"
+
+msgid "Encrypt file"
+msgstr "تشفير الملف"
+
+msgid "Encrypted USB backup"
+msgstr "نسخة احتياطية مشفرة من جهاز USB"
+
+msgid "Encrypted partition backups"
+msgstr "نسخ احتياطية مشفرة للتقسيمات"
+
+msgid "Encrypted remote backup"
+msgstr "النسخ الاحتياطي المشفر عن بعد"
+
 msgid "Encryption"
 msgstr "التّعمية"
 
+msgid "Enter"
+msgstr "إدخل"
+
+msgid "Enter the backup passphrase."
+msgstr "أدخل كلمة المرور الاحتياطية."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "أدخل العنوان الأصلي userdata القدرة على التنبؤ."
+
+msgid "Erase"
+msgstr "حذف"
+
+msgid "Erase all data and install"
+msgstr "حذف جميع البيانات وتثبيت"
+
+msgid "Erase and install"
+msgstr "حذف وتثبيت"
+
+msgid "Error "
+msgstr "خطأ "
+
+msgid "Error help"
+msgstr "مساعدة الخطأ"
+
 msgid "Errors"
 msgstr "الأخطاء"
+
+msgid "Errors corrected."
+msgstr "صححت الأخطاء."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "أخطاء اكتشفت، احتفظ بنسخة احتياطية قبل محاولة الإصلاح الآلي."
+
+msgid "Estimate"
+msgstr "التقديرات"
+
+msgid "Estimate includes excluded files."
+msgstr "ويشمل التقدير الملفات المستبعدة."
+
+msgid "Estimate unavailable"
+msgstr "التقدير غير متاح"
+
+msgid "Estimated full in · "
+msgstr "التقديرات الكاملة في · "
+
+msgid "Estimated wear · A"
+msgstr "البلى المقدر · ألف -"
+
+msgid "Estimated wear · B"
+msgstr "البلى المقدر · باء"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "لا يشمل برامجيات البدء والبرامجيات الثابتة والمفاتيح المعروفة والمخزونات المؤقتة."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "باستثناء الإضافات · 0 – 100%"
+
+msgid "Execute"
+msgstr "تنفيذ"
+
+msgid "Existing dual boot"
+msgstr "نظام التشغيل المزدوج القائم"
+
+msgid "Existing files are preserved."
+msgstr "ويجري الحفاظ على الملفات القائمة."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ولا يمكن حساب التقسيمات القائمة مرتين."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "يتوقع Uke Fedora manifest.json، SHA256SUMS، boot.img وlinux.img أو userdata.img."
 
 msgid "Expired"
 msgstr "منتهي"
@@ -245,26 +1139,173 @@ msgstr "منتهي"
 msgid "Export"
 msgstr "صدّر"
 
+msgid "Export as a file on USB"
+msgstr "تصدير كملف على USB"
+
+msgid "Export image"
+msgstr "تصدير الصورة"
+
+msgid "Export to USB"
+msgstr "التصدير إلى USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "تصدير صورة غير مشفرة إلى USB"
+
+msgid "External volume"
+msgstr "حجم خارجي"
+
 msgid "Extract"
 msgstr "استخراج"
+
+msgid "Extract to folder"
+msgstr "استخرج إلى المجلد"
+
+msgid "Extraction folder"
+msgstr "مجلد الاستخراج"
+
+msgid "Extras"
+msgstr "الإضافات"
+
+msgid "Failed service start"
+msgstr "فشل بدء الخدمة"
+
+msgid "Failed services"
+msgstr "الخدمات المعطلة"
+
+msgid "Failed. Check your entries."
+msgstr "فشل، تحقق من مدخلاتك."
+
+msgid "Fastboot pair prepared"
+msgstr "زوج من أجهزة Fastboot تم إعداده"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   قابلة للكتابة CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora الملفات وموطن هذا الحساب. يستثنى منها بدء التشغيل، والبرامجيات الثابتة، والمفاتيح المعروفة والمخزونات المؤقتة. قد تحتوي الملفات الشخصية على بيانات حساسة."
+
+msgid "Fedora in "
+msgstr "Fedora في "
+
+msgid "Fedora only"
+msgstr "Fedora فقط"
+
+msgid "Fedora packages"
+msgstr "حزم Fedora"
+
+msgid "Fedora repair center"
+msgstr "Fedora مركز إصلاح"
+
+msgid "Fedora root"
+msgstr "جذر Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root متحقق منها"
+
+msgid "Fedora share"
+msgstr "Fedora الحصة"
+
+msgid "Fedora share (%)"
+msgstr "Fedora حصة التخزين (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora تستخدم كل المساحة المتبقية بعد الإضافات."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · الحد الأدنى 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · القراءة والكتابة"
 
 msgid "Fedora, disk and terminal"
 msgstr "فيدورا والقرص والطرفية"
 
+msgid "Fetching GitHub releases…"
+msgstr "استعادة إصدارات GitHub…"
+
+msgid "Fetching releases…"
+msgstr "استخلاص الإصدارات…"
+
+msgid "File changed. Select it again."
+msgstr "الملف تم تغييره, اختره مجدداً"
+
+msgid "File copy"
+msgstr "نسخة من الملف"
+
+msgid "File could not be saved"
+msgstr "لم يكن من الممكن حفظ الملف"
+
+msgid "File details"
+msgstr "تفاصيل الملف"
+
+msgid "File integrity"
+msgstr "سلامة الملفات"
+
 msgid "File name"
 msgstr "اسم الملفّ"
+
+msgid "File operation in progress."
+msgstr "عملية الملف جارية."
+
+msgid "File restored"
+msgstr "استعيد الملف"
+
+msgid "File service stopped. Networking is still active."
+msgstr "توقفت خدمة الملف، والشبكة لا تزال نشطة."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "يتطلب تقاسم الملفات والطرفية كلمة سر للمدير."
 
 msgid "File system"
 msgstr "نظام الملفات"
 
+msgid "File systems"
+msgstr "نظم الملفات"
+
+msgid "File transfer · Back to SSH"
+msgstr "نقل الملفات · العودة إلى SSH"
+
 msgid "Files"
 msgstr "الملفات"
+
+msgid "Files and shell"
+msgstr "الملفات والغطاء"
+
+msgid "Files extracted"
+msgstr "الملفات المستخرجة"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "وستوضع الملفات في مكتب جديد Uke-… مجلد في منزلك. الاحتفاظ بالملفات القائمة."
 
 msgid "Filesystem"
 msgstr "نظام الملفات"
 
+msgid "Filesystem check"
+msgstr "فحص نظام الملفات"
+
+msgid "Filesystem clean."
+msgstr "نظام الملفات نظيف"
+
 msgid "Filters"
 msgstr "المرشّحات"
+
+msgid "First install"
+msgstr "أول تركيب"
+
+msgid "First only"
+msgstr "الأولى فقط"
+
+msgid "Flashlight"
+msgstr "مصباح كهربائي"
+
+msgid "Flashlight unavailable."
+msgstr "لا يوجد مصباح"
+
+msgid "Flashlight · 60 s"
+msgstr "مصباح كهربائي · 60 s"
 
 msgid "Folder"
 msgstr "المجلد"
@@ -272,17 +1313,101 @@ msgstr "المجلد"
 msgid "Folders and permissions"
 msgstr "المجلدات والأذونات"
 
+msgid "For USB, enter Backup from Home."
+msgstr "بالنسبة لـ USB، أدخل نسخة احتياطية من المنزل."
+
 msgid "Forget"
 msgstr "انسَه"
+
+msgid "Forget saved network?"
+msgstr "نسيت الشبكة المحفوظة؟"
+
+msgid "Forget this computer"
+msgstr "أنسى هذا الحاسوب"
+
+msgid "Format status unavailable"
+msgstr "حالة الشكل غير متاحة"
+
+msgid "Format unverified"
+msgstr "لم يتم التحقق من الشكل"
+
+msgid "Formatting ext4"
+msgstr "تنسيق ext4"
+
+msgid "Free space and cache"
+msgstr "المساحة الحرة والذاكرة المؤقتة"
+
+msgid "Friday"
+msgstr "الجمعة"
+
+msgid "Full"
+msgstr "مكتملة الشحن"
+
+msgid "Full + reserve"
+msgstr "كامل + احتياطي"
 
 msgid "Full backup"
 msgstr "نسخة احتياطية كاملة"
 
+msgid "Full file backup"
+msgstr "النسخ الاحتياطي الكامل للملفات"
+
+msgid "Full or incremental"
+msgstr "كامل أو تدريجي"
+
+msgid "Full stall"
+msgstr "توقف كامل للذاكرة"
+
+msgid "GPT and rollback"
+msgstr "GPT والرجوع إلى السابق"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT التغيير · مخاطر فقدان البيانات"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "التغييرات في GPT يمكن أن تمحو البيانات. لا يتم نقل أنظمة الملفات."
+
+msgid "GPT digest failed"
+msgstr "فشل ملخص GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT لا يسترد الملفات. احتياطي شخصي مطلوب."
+
+msgid "GPT header checksum differs"
+msgstr "يختلف المجموع التحققي لرأس GPT"
+
+msgid "GPT map and USB edits"
+msgstr "خرائط GPT وتحرير USB"
+
+msgid "GPT name"
+msgstr "اسم GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "المصدر GPT قراءة غير كاملة"
+
+msgid "GPT tools"
+msgstr "أدوات GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "تم التحقق من GPT. قم بتركيب صور النظام قبل البدء."
+
 msgid "Gateway"
 msgstr "البوّابة"
 
+msgid "Generations"
+msgstr "الأجيال"
+
+msgid "GitHub access or verification failed."
+msgstr "فشل الوصول إلى GitHub أو التحقق."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub، وZIP المحلي، وUSB"
+
 msgid "Go back"
 msgstr "عُد"
+
+msgid "Go to path · home / usb"
+msgstr "اذهب إلى المسار · home / USB"
 
 msgid "Good"
 msgstr "جيّد"
@@ -296,14 +1421,26 @@ msgstr "شبكة"
 msgid "Group"
 msgstr "المجموعة"
 
+msgid "Grow…"
+msgstr "النمو…"
+
 msgid "Help"
 msgstr "مساعدة"
 
 msgid "Hidden"
 msgstr "مخفي"
 
+msgid "Hidden SSID"
+msgstr "اسم الخدمة المخفي"
+
+msgid "Hidden Wi-Fi"
+msgstr "شبكة Wi-Fi مخفية"
+
 msgid "Hide"
 msgstr "أخفِ"
+
+msgid "Hide hidden files"
+msgstr "إخفاء الملفات المخفية"
 
 msgid "Hide keyboard"
 msgstr "إخفاء لوحة المفاتيح"
@@ -314,32 +1451,215 @@ msgstr "التاريخ"
 msgid "Home"
 msgstr "المنزل"
 
+msgid "Home files"
+msgstr "الملفات المنزلية"
+
+msgid "Home files differing between the selected archives"
+msgstr "الملفات المنزلية تختلف بين المحفوظات المختارة"
+
 msgid "Home folder"
 msgstr "مجلّد المنزل"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "مجلّد المنزل · ملف واحد · 1 GiB الحد الأقصى"
+
+msgid "Hot"
+msgstr "ساخن"
+
+msgid "I understand. Continue"
+msgstr "أنا أفهم."
+
+msgid "I verified my backup and recovery path"
+msgstr "لقد تحققت من مسار النسخ الاحتياطي والاستعادة"
+
+msgid "I/O error"
+msgstr "خطأ إدخال/إخراج"
+
+msgid "Identifiers hidden."
+msgstr "الهوية مخفية."
 
 msgid "Idle"
 msgstr "خامل"
 
+msgid "Image"
+msgstr "صورة القرص"
+
+msgid "Image exported to USB"
+msgstr "التصدير إلى USB"
+
+msgid "Image overflow"
+msgstr "الصورة تتجاوز السعة"
+
+msgid "Image verified"
+msgstr "تم التحقق من الصورة"
+
+msgid "Image · Read only"
+msgstr "الصورة · القراءة فقط"
+
+msgid "Incremental"
+msgstr "النسخ الاحتياطي التدريجي"
+
+msgid "Incremental backup"
+msgstr "النسخ الاحتياطي التدريجي"
+
 msgid "Information"
 msgstr "معلومات"
+
+msgid "Initramfs"
+msgstr "إنيترامف"
+
+msgid "Input"
+msgstr "المدخلات"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "التفتيش أو الإصلاح في chroot قابل للكتابة"
+
+msgid "Install age"
+msgstr "عمر المرفق"
+
+msgid "Install stopped · "
+msgstr "تم إيقاف التركيب · "
+
+msgid "Installation"
+msgstr "تركيب النظام"
 
 msgid "Installation and partitioning"
 msgstr "التثبيت وتقسيم القرص"
 
+msgid "Installation blocked. Check session and disk."
+msgstr "التثبيت متوقف، تحقق من الدورة والقرص."
+
 msgid "Installed"
 msgstr "المثبّتة"
+
+msgid "Installed · Four partitions verified"
+msgstr "المركبة · تم التحقق من أربعة تقسيمات"
+
+msgid "Insufficient free space."
+msgstr "عدم كفاية المساحة الحرة."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "عدم كفاية المساحة - تحقق من السعة والتقسيمات الاختيارية."
 
 msgid "Interface language"
 msgstr "لغة الواجهة"
 
+msgid "Interface scale"
+msgstr "مقياس الوصلة البينية"
+
+msgid "Internal layout"
+msgstr "التخطيط الداخلي"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "استئناف عمليات التنزيل المتوقفة تلقائيا"
+
+msgid "Invalid compressed data"
+msgstr "بيانات مضغوطة غير صحيحة"
+
+msgid "Invalid extent"
+msgstr "نطاق القرص غير صحيح"
+
+msgid "Invalid name"
+msgstr "الاسم غير صحيح"
+
+msgid "Invalid optional size."
+msgstr "حجم اختياري غير صحيح."
+
+msgid "Invalid partition"
+msgstr "تقسيم غير صحيح"
+
+msgid "Invalid signature"
+msgstr "توقيع غير صحيح"
+
+msgid "Invalid value. Check the size."
+msgstr "قيمة غير صحيحة، تحقق من الحجم."
+
+msgid "Irreversible · Active slot"
+msgstr "لا رجعة فيه · موقع نشط"
+
+msgid "January"
+msgstr "يناير"
+
+msgid "Join Wi-Fi"
+msgstr "الانضمام إلى Wi-Fi"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "KDE and GNOME"
+msgstr "KDE و GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "الاحتفاظ بالملفات أو البدء من جديد"
+
+msgid "Keep my personal files"
+msgstr "احتفظ بملفاتي الشخصية"
+
+msgid "Keep power and USB connected."
+msgstr "إبقي الطاقة و USB متصلة."
+
+msgid "Keep power and storage connected."
+msgstr "إبقي الطاقة والتخزين متصلين."
+
+msgid "Keep power on until completion."
+msgstr "إبقي على الطاقة حتى الانتهاء."
+
+msgid "Keep power on until the job completes."
+msgstr "إبقي على الطاقة حتى تكتمل المهمة."
+
+msgid "Keep the system"
+msgstr "احتفظ بالنظام"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "إبقي اللوحة تعمل إلى أن تنتهي العملية."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "احتفظ بكلمة المرور الخاصة بك، لا يمكن استردادها."
+
 msgid "Kernel"
 msgstr "النواة"
+
+msgid "Kernel and channel"
+msgstr "النواة والقناة"
+
+msgid "Kernel oops"
+msgstr "نواة أوبس"
+
+msgid "Kernel panic"
+msgstr "ذعر النواة"
+
+msgid "Kernel recovery"
+msgstr "استرداد النواة"
+
+msgid "Kernel · "
+msgstr "النواة · "
+
+msgid "Key exists. Use session only."
+msgstr "المفتاح موجود، استخدم الجلسة فقط."
+
+msgid "Key installation failed."
+msgstr "فشل تركيب المفتاح."
 
 msgid "Keyboard"
 msgstr "لوحة المفاتيح"
 
 msgid "Keyboard layout"
 msgstr "تخطيط لوحة المفاتيح"
+
+msgid "Keyboard layout and devices"
+msgstr "ترتيب لوحات المفاتيح والأجهزة"
+
+msgid "Keys only"
+msgstr "المفاتيح فقط"
+
+msgid "Keys only · 15 min"
+msgstr "المفاتيح فقط · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   للقراءة فقط"
 
 msgid "Language"
 msgstr "اللغة"
@@ -350,26 +1670,170 @@ msgstr "اللغة والإدخال"
 msgid "Language name"
 msgstr "العربيّة"
 
+msgid "Last byte"
+msgstr "البايت الأخير"
+
+msgid "Latest known local package"
+msgstr "آخر حزمة محلية معروفة"
+
+msgid "Layout"
+msgstr "التصميم"
+
+msgid "Layout changes affect the entire data area."
+msgstr "وتؤثر التغييرات في التصميم على كامل منطقة البيانات."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "إجازة على الأقل 64 GiB لفترة السنتين Android."
+
+msgid "Leaving cancels the download."
+msgstr "الخروج يلغي التنزيل."
+
 msgid "Light"
 msgstr "فاتح"
+
+msgid "Lines examined · "
+msgstr "البنود التي جرى فحصها · "
+
+msgid "Linux space"
+msgstr "Linux الفضاء"
+
+msgid "LinuxOnly summary"
+msgstr "موجز LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly استخدامات المخزون userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · مخصص"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · لا يوجد مختار"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · تقسيمات إضافية"
 
 msgid "List"
 msgstr "قائمة"
 
+msgid "List truncated"
+msgstr "القائمة مقطوعة"
+
 msgid "Local "
 msgstr "محلي "
+
+msgid "Local ZIP"
+msgstr "محلية ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "شبكة محلية   ·   أوبن إس إس إتش"
 
 msgid "Lock"
 msgstr "اقفل"
 
+msgid "Lock and monitor"
+msgstr "قفل ورصد"
+
+msgid "Lock and session"
+msgstr "القفل والدورة"
+
+msgid "Lock private screens"
+msgstr "قفل الشاشات الخاصة"
+
+msgid "Lock rotation"
+msgstr "تناوب القفل"
+
+msgid "Lock when idle at home"
+msgstr "قفل عندما يكون غير نشط في المنزل"
+
+msgid "Locking cancels the paused queue."
+msgstr "القفل يلغي الصف المتوقف."
+
+msgid "Locking ends authorization."
+msgstr "القفل ينتهي الإذن."
+
+msgid "Logs"
+msgstr "السجلات"
+
+msgid "Looking for archives…"
+msgstr "البحث عن محفوظات…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   الملفات الشخصية"
+
+msgid "MTP + serial shell"
+msgstr "MTP + shell متسلسل"
+
+msgid "MTP · Read and write"
+msgstr "MTP · القراءة والكتابة"
+
+msgid "MTP · Read only"
+msgstr "MTP · للقراءة فقط"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "يصنع نسخة محلية من الملف root مجلد فرعي على نفس المحرك. المجلدات الفرعية المتداخلة مستبعدة."
+
+msgid "Manage keys"
+msgstr "إدارة المفاتيح"
+
+msgid "Manual"
+msgstr "دليل"
+
+msgid "Manual capacity"
+msgstr "القدرة اليدوية"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "Measured power"
+msgstr "القدرة المقيسة"
+
 msgid "Memory"
 msgstr "الذاكرة"
+
+msgid "Memory in use"
+msgstr "الذاكرة المستخدمة"
+
+msgid "Memory pressure · 10 s"
+msgstr "ضغط الذاكرة · 10 s"
+
+msgid "Memory settings"
+msgstr "إعدادات الذاكرة"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "نقل البيانات المشفرة Android البيانات غير متحقق منها."
+
+msgid "Minimums"
+msgstr "الحد الأدنى"
+
+msgid "Missing SSH public key."
+msgstr "المفتاح العام SSH مفقود."
+
+msgid "Missing UFS partition"
+msgstr "تقسيم UFS المفقود"
+
+msgid "Missing signature"
+msgstr "توقيع مفقود"
 
 msgid "Mode"
 msgstr "الوضع"
 
+msgid "Monday"
+msgstr "الاثنين"
+
+msgid "More actions  ›"
+msgstr "المزيد من الإجراءات ›"
+
 msgid "Mount"
 msgstr "صِل"
+
+msgid "Mount failure"
+msgstr "فشل الدعم"
+
+msgid "Mount read-only"
+msgstr "تثبيت قراءة فقط"
 
 msgid "Mouse"
 msgstr "الفأرة"
@@ -377,35 +1841,188 @@ msgstr "الفأرة"
 msgid "Move"
 msgstr "انقل"
 
+msgid "Move to"
+msgstr "انتقل إلى"
+
 msgid "Moving"
 msgstr "ينقل"
+
+msgid "My files over USB"
+msgstr "ملفاتي عبر USB"
 
 msgid "Name"
 msgstr "الاسم"
 
+msgid "Name already exists. Choose a new name."
+msgstr "الاسم موجود بالفعل. اختر اسماً جديداً."
+
+msgid "Name ↑"
+msgstr "الاسم ↑"
+
+msgid "Name…"
+msgstr "اسم الملف…"
+
 msgid "Network"
 msgstr "الشبكة"
+
+msgid "Network active"
+msgstr "الشبكة النشطة"
+
+msgid "Network backup"
+msgstr "النسخ الاحتياطي للشبكة"
+
+msgid "Network operation failed"
+msgstr "فشل تشغيل الشبكة"
+
+msgid "Network profiles"
+msgstr "بيانات الشبكة"
+
+msgid "Network removed"
+msgstr "أزيلت الشبكة"
+
+msgid "Network session ended."
+msgstr "انتهت جلسة الشبكة."
+
+msgid "Network task"
+msgstr "مهمة الشبكة"
+
+msgid "Network · RX + TX"
+msgstr "الشبكة · RX + TX"
 
 msgid "New"
 msgstr "جديد"
 
+msgid "New file path"
+msgstr "مسار ملف جديد"
+
 msgid "New folder"
 msgstr "مجلّد جديد"
+
+msgid "New unencrypted .img file"
+msgstr "ملف جديد غير مشفر .img"
 
 msgid "Next"
 msgstr "التالي"
 
+msgid "Next RAM terminal"
+msgstr "المحطة الطرفية RAM التالية"
+
+msgid "Next boot target"
+msgstr "هدف الإقلاع التالي"
+
+msgid "Next boot · "
+msgstr "البدء التالي · "
+
+msgid "No Android data or shared boot state."
+msgstr "لا Android البيانات أو حالة الإقلاع المشتركة."
+
+msgid "No IPv4"
+msgstr "لا IPv4"
+
+msgid "No USB data link"
+msgstr "لا توجد وصلة بيانات USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "لم يوجد تاريخ USB لهذا الاختيار. اصنع نسخة احتياطية كاملة أولاً."
+
+msgid "No adjacent space"
+msgstr "لا توجد مساحة متاخمة"
+
 msgid "No battery"
 msgstr "بلا بطارية"
+
+msgid "No differences in these home files."
+msgstr "لا توجد اختلافات في هذه الملفات المنزلية"
+
+msgid "No disks"
+msgstr "لا يوجد قرص"
+
+msgid "No eligible Fedora administrator."
+msgstr "غير مؤهلة Fedora مدير."
+
+msgid "No eligible administrator"
+msgstr "لا يوجد مدير مؤهل"
+
+msgid "No eligible archives."
+msgstr "لا محفوظات مؤهلة."
+
+msgid "No image"
+msgstr "لا توجد صورة"
+
+msgid "No items yet."
+msgstr "لا توجد بنود بعد."
 
 msgid "No matches"
 msgstr "لا يوجد متطابقات"
 
+msgid "No matching archives."
+msgstr "لا توجد محفوظات متطابقة."
+
+msgid "No networks found. Scan again."
+msgstr "لا توجد شبكات تم العثور عليها, حاول مرة أخرى"
+
+msgid "No partitions in this view."
+msgstr "لا توجد تقسيمات في هذا العرض."
+
+msgid "No password required"
+msgstr "لا كلمة سر مطلوبة"
+
+msgid "No records"
+msgstr "لا توجد سجلات"
+
+msgid "No records available."
+msgstr "لا توجد سجلات متاحة."
+
+msgid "No records to export."
+msgstr "لا توجد سجلات للتصدير."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "لا يوجد رد من الحاسوب، تحقق من كابل البيانات USB وحاول مرة أخرى."
+
+msgid "No saved computers"
+msgstr "لا توجد حواسيب محفوظة"
+
+msgid "No sideload files."
+msgstr "لا ملفات تحميل جانبي."
+
+msgid "No signature"
+msgstr "لا توقيع"
+
+msgid "No split without extra partitions."
+msgstr "لا تقسيم بدون تقسيمات إضافية."
+
+msgid "No trusted keyring"
+msgstr "لا يوجد حلقة مفاتيح موثوق بها"
+
+msgid "No verified GPT."
+msgstr "لم يتم التحقق من GPT."
+
+msgid "No verified installation path."
+msgstr "لا يوجد مسار تركيب متحقق منه."
+
+msgid "No verified reset image available."
+msgstr "لا توجد صورة إعادة ضبط متحققة متاحة."
+
+msgid "No visible error entries"
+msgstr "لا توجد قيودات خطأ مرئية"
+
 msgid "Normal"
 msgstr "عادي"
 
+msgid "Not charging"
+msgstr "لا تشحن"
+
+msgid "Not mounted"
+msgstr "غير مركبة"
+
+msgid "November"
+msgstr "نوفمبر"
+
 msgid "OK"
 msgstr "حسنًا"
+
+msgid "October"
+msgstr "أكتوبر"
 
 msgid "Off"
 msgstr "مغلق"
@@ -413,35 +2030,155 @@ msgstr "مغلق"
 msgid "Offline"
 msgstr "غير متّصل"
 
+msgid "Offline check"
+msgstr "التحقق خارج الشبكة"
+
 msgid "On"
 msgstr "يعمل"
 
 msgid "On-screen keyboard"
 msgstr "لوحة مفاتيح على الشاشة"
 
+msgid "Only anonymized summaries are written to USB."
+msgstr "ولا تُكتب إلا الموجزات المجهولة الهوية إلى: USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "لا يمكن حذف سوى المجلدات الفارغة."
+
+msgid "Only local package information is shown."
+msgstr "معلومات الحزمة المحلية فقط هي التي تظهر."
+
+msgid "Only the code and brief explanation are included."
+msgstr "ولم يدرج سوى الرمز والتفسير الموجز."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "لا تثق إلا في حاسوبك الشخصي. هذه الجلسة يمكنها إدارة Wi-Fi، SSH، الملفات، النسخ الاحتياطي والتحديثات من خلال ukerec. منطقة عمل Shell مؤقتة."
+
 msgid "Open"
 msgstr "افتح"
+
+msgid "Open MTP read-only"
+msgstr "مفتوح MTP قراءة فقط"
+
+msgid "Open USB from Home first."
+msgstr "افتح USB من المنزل أولاً."
 
 msgid "Open folder"
 msgstr "افتح مجلّدًا"
 
+msgid "OpenPGP signature verified"
+msgstr "تم التحقق من توقيع OpenPGP"
+
+msgid "Operation failed"
+msgstr "فشلت العملية"
+
+msgid "Operation failed."
+msgstr "فشلت العملية."
+
+msgid "Operation failed. Try again."
+msgstr "فشلت العملية، حاول مرة أخرى"
+
+msgid "Operation stopped. "
+msgstr "توقفت العملية. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "العملية غير متوفرة، تحقق من متطلبات الإقلاع."
+
+msgid "Optional partitions"
+msgstr "تقسيمات اختيارية"
+
+msgid "Original extent"
+msgstr "النطاق الأصلي"
+
+msgid "Original partition table."
+msgstr "جدول التقسيم الأصلي."
+
+msgid "Original userdata capacity"
+msgstr "الأصلية userdata القدرة"
+
 msgid "Other"
 msgstr "أخرى"
+
+msgid "Other swap or unsupported kernel"
+msgstr "مساحة تبادل أخرى أو نواة غير مدعومة"
+
+msgid "Out of memory"
+msgstr "ذاكرة غير كافية"
+
+msgid "Over voltage"
+msgstr "تجاوز الجهد"
+
+msgid "Overheat"
+msgstr "الإفراط في الحرارة"
 
 msgid "Overview"
 msgstr "نظرة عامة"
 
+msgid "Overwrite data"
+msgstr "استبدال البيانات"
+
 msgid "Owner"
 msgstr "المالك"
+
+msgid "Owner ID is preserved."
+msgstr "يتم الحفاظ على هوية المالك."
 
 msgid "Ownership"
 msgstr "الملكيّة"
 
+msgid "PNG saved to your home folder."
+msgstr "تم حفظ PNG في مجلد منزلك."
+
+msgid "Package history"
+msgstr "تاريخ الحزمة"
+
+msgid "Package installation"
+msgstr "تركيب الحزمة"
+
+msgid "Partition backup verified"
+msgstr "التحقق من النسخ الاحتياطي للتقسيمات"
+
+msgid "Partition details"
+msgstr "تفاصيل التقسيم"
+
+msgid "Partition disk"
+msgstr "قرص تقسيم"
+
+msgid "Partition manager"
+msgstr "مدير التقسيم"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "خطة التقسيم · 1 MiB المواءمة"
+
+msgid "Partition sizes"
+msgstr "أحجام التقسيمات"
+
+msgid "Partitioning"
+msgstr "التقسيم"
+
+msgid "Partitions"
+msgstr "التقسيمات الفرعية"
+
+msgid "Passed"
+msgstr "الناجحون"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "عبارة سرية · 8–128 بايت"
+
 msgid "Password"
 msgstr "كلمة السر"
 
+msgid "Password and key · 5 min"
+msgstr "كلمة السر والمفتاح · 5 min"
+
 msgid "Password required"
 msgstr "كلمة السر مطلوبة"
+
+msgid "Password · 5 min"
+msgstr "كلمة السر · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "كلمة السر، وقفل حالة عدم النشاط، والتشارك"
 
 msgid "Paste"
 msgstr "ألصق"
@@ -449,44 +2186,230 @@ msgstr "ألصق"
 msgid "Pause"
 msgstr "ألبث"
 
+msgid "Paused"
+msgstr "موقوفة"
+
 msgid "Pending"
 msgstr "ينتظر"
+
+msgid "Per action"
+msgstr "لكل سهم"
 
 msgid "Performance"
 msgstr "الأداء"
 
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "هل تحذف هذا البند بصورة دائمة؟ لا يمكن إلغاء ذلك."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "تنتهي صلاحية الإذن بعد 20 ثانية بدون اتصال. يمكنك محاولة مرة أخرى."
+
 msgid "Permissions"
 msgstr "الأذون"
+
+msgid "Personal data and extra apps are shared."
+msgstr "يتم تقاسم البيانات الشخصية والتطبيقات الإضافية."
+
+msgid "Physical keyboard"
+msgstr "لوحة مفاتيح مادية"
+
+msgid "Physical partitions"
+msgstr "التقسيمات المادية"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "ضع 24 Dec مستقرة أو مدعومة Xiaomi البرامجيات الثابتة ZIP في الدورة USB قيادة root أو الركض adb sideload file.zip على الحاسوب الشخصي. هذه الخطوة فقط تحميل الملف في RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ضع توقيع الناشر المطابق .zip.asc بجانب ZIP."
+
+msgid "Plan new layout"
+msgstr "تخطيط تصميم جديد"
+
+msgid "Planned · information only"
+msgstr "مخطط لها · للعلم فقط"
+
+msgid "Please wait…"
+msgstr "أرجوك انتظر…"
+
+msgid "Poor"
+msgstr "الفقراء"
 
 msgid "Power button · Turn off display"
 msgstr "زر التشغيل · إطفاء الشاشة"
 
+msgid "Power or layout changed"
+msgstr "تغيير الطاقة أو التصميم"
+
+msgid "Power source"
+msgstr "مصدر الطاقة"
+
+msgid "Powered"
+msgstr "مزود بالطاقة"
+
+msgid "Preflight changed"
+msgstr "تغير عمليات التحقق الأولية"
+
+msgid "Prepares files only. No partition writes."
+msgstr "يعد الملفات فقط، لا يكتب أي تقسيمات."
+
+msgid "Preparing encrypted backup"
+msgstr "إعداد نسخة احتياطية مشفرة"
+
+msgid "Preparing installation"
+msgstr "إعداد التركيب"
+
+msgid "Preparing system files…"
+msgstr "إعداد ملفات النظام…"
+
 msgid "Preview"
 msgstr "عاين"
+
+msgid "Preview unavailable."
+msgstr "العرض المسبق غير متاح."
 
 msgid "Previous"
 msgstr "السابق"
 
+msgid "Previous boot"
+msgstr "البدء السابق"
+
 msgid "Privacy"
 msgstr "الخصوصية"
+
+msgid "Processes"
+msgstr "العمليات"
+
+msgid "Processing"
+msgstr "التجهيز"
 
 msgid "Processor"
 msgstr "المعالج"
 
+msgid "Profile permissions"
+msgstr "أذون الوصف الوظيفي"
+
 msgid "Properties"
 msgstr "خصائص"
+
+msgid "Proposed layout"
+msgstr "الشكل المقترح"
+
+msgid "Protected"
+msgstr "محمية"
+
+msgid "Protected partition · Cannot edit"
+msgstr "تقسيم محمي · لا يمكن تحريره"
+
+msgid "Protective MBR signature differs"
+msgstr "يختلف توقيع MBR الوقائي"
 
 msgid "Queue"
 msgstr "الطابور"
 
+msgid "RAM copy required"
+msgstr "مطلوب نسخة في إدارة السجلات والمحفوظات"
+
+msgid "RAM only"
+msgstr "RAM فقط"
+
+msgid "RPM database"
+msgstr "قاعدة بيانات RPM"
+
+msgid "RPM integrity"
+msgstr "RPM النزاهة"
+
+msgid "Raw disk access"
+msgstr "الوصول إلى الأقراص الخام"
+
+msgid "Raw partition"
+msgstr "التقسيم الخام"
+
+msgid "Read"
+msgstr "قراءة"
+
+msgid "Read USB drive"
+msgstr "قراءة محرك USB"
+
 msgid "Read only"
 msgstr "للقراءة فقط"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "القراءة فقط · تظل الملفات القائمة دون تغيير."
+
+msgid "Read only · GPT"
+msgstr "للقراءة فقط · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "قراءة القسمة الكاملة وحفظ صورة مشفرة على USB. تبقى كل من شقتي الإطلاق دون تغيير."
+
+msgid "Read-only MTP"
+msgstr "قراءة فقط MTP"
+
+msgid "Read-only inspection"
+msgstr "التفتيش القراءة فقط"
+
+msgid "Read-only location or access denied."
+msgstr "موقع قراءة فقط أو منع الدخول."
+
+msgid "Read-only snapshot"
+msgstr "لقطة قراءة فقط"
+
+msgid "Read-only snapshot created"
+msgstr "أنشئت صورة سريعة للقراءة فقط"
+
+msgid "Readback mismatch"
+msgstr "فشل التحقق بعد الكتابة"
+
+msgid "Reading USB…"
+msgstr "قراءة USB…"
+
+msgid "Reboot system"
+msgstr "إعادة تشغيل النظام"
+
+msgid "Receive ZIP"
+msgstr "المستلمة ZIP"
+
+msgid "Reclaimable"
+msgstr "ذاكرة قابلة للاستعادة"
+
+msgid "Recovery"
+msgstr "التعافي"
+
+msgid "Recovery key saved."
+msgstr "مفتاح الإستعادة محفوظ"
+
+msgid "Recovery login only"
+msgstr "استعادة الدخول فقط"
+
+msgid "Recovery slots"
+msgstr "فترات الاسترداد"
+
+msgid "Recovery wizard"
+msgstr "أداة استعادة البيانات"
+
+msgid "Redact logs"
+msgstr "تحرير السجلات"
 
 msgid "Refresh"
 msgstr "حدّث"
 
+msgid "Refresh current sizes."
+msgstr "تجديد الأحجام الحالية."
+
+msgid "Regular archive required"
+msgstr "الاحتياج إلى محفوظات منتظمة"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "إعادة التركيب Fedora والاحتفاظ بالحسابات /home?"
+
 msgid "Reject"
 msgstr "ارفض"
+
+msgid "Rejected · "
+msgstr "مرفوضة · "
+
+msgid "Release"
+msgstr "الإفراج"
 
 msgid "Release to unlock"
 msgstr "اترك الشاشة لفتح القفل"
@@ -494,17 +2417,65 @@ msgstr "اترك الشاشة لفتح القفل"
 msgid "Remove"
 msgstr "أزل"
 
+msgid "Removes extra Linux partitions."
+msgstr "يحذف الإضافي Linux تقسيمات."
+
 msgid "Rename"
 msgstr "غيّر الاسم"
 
 msgid "Repair"
 msgstr "إصلاح"
 
+msgid "Repair core packages"
+msgstr "إصلاح مجموعات أساسية"
+
+msgid "Repair system"
+msgstr "نظام الإصلاح"
+
+msgid "Repair with DNF"
+msgstr "الإصلاح مع DNF"
+
+msgid "Repair…"
+msgstr "الإصلاح…"
+
+msgid "Report"
+msgstr "التقرير"
+
+msgid "Requires a known host and key."
+msgstr "يتطلب مضيفاً ومفتاحاً معروفين."
+
+msgid "Requires signed installation media."
+msgstr "يتطلب وسائط تركيب موقعة."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "يتطلب النسخ الاحتياطي الأصلي GPT من هذا الجهاز."
+
+msgid "Rescue image size"
+msgstr "حجم صورة الإنقاذ"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "الاحتياطي على الأقل 40 GiB لفترة السنتين Fedora."
+
 msgid "Reset"
 msgstr "صفّر"
 
+msgid "Reset Fedora"
+msgstr "صفّر Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "هل تريد إعادة إعداد IP و DNS إلى الوضع التلقائي؟"
+
+msgid "Reset Linux"
+msgstr "صفّر Linux"
+
+msgid "Reset complete"
+msgstr "استعادة كاملة"
+
 msgid "Restart"
 msgstr "أعد التّشغيل"
+
+msgid "Restart confirmation"
+msgstr "تأكيد إعادة البدء"
 
 msgid "Restart now?"
 msgstr "هل تريد إعادة التشغيل الآن؟"
@@ -512,20 +2483,191 @@ msgstr "هل تريد إعادة التشغيل الآن؟"
 msgid "Restore"
 msgstr "استعد"
 
+msgid "Restore a file from this archive"
+msgstr "استعادة ملف من هذا الأرشيف"
+
+msgid "Restore local kernel"
+msgstr "استعادة النواة المحلية"
+
+msgid "Restore one file"
+msgstr "استعادة ملف واحد"
+
+msgid "Restore stock"
+msgstr "استعادة المخزون"
+
+msgid "Restore stock layout"
+msgstr "إعادة وضع المخزون"
+
+msgid "Restore the original swappiness."
+msgstr "استعادة السعادة الأصلية"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "استعادة vmlinuz من المطابقة RPM-تحقق linux.img. الاحتفاظ الأصلي. تبقى مساحات الإقلاع دون تغيير."
+
+msgid "Restore your primary group"
+msgstr "استعادة مجموعتك الرئيسية"
+
+msgid "Restores the Android data partition."
+msgstr "يستعيد Android تقسيم البيانات."
+
 msgid "Resume"
 msgstr "استكمل"
+
+msgid "Resume chain"
+msgstr "سلسلة السير الذاتية"
 
 msgid "Retry"
 msgstr "أعِد المحاولة"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "العودة إلى البيت، وصل محرك ext4 أو exFAT وفتح من خلال النسخ الاحتياطي."
+
+msgid "Review"
+msgstr "استعراض"
+
+msgid "Review and extract to a folder"
+msgstr "استعراض واستخلاص إلى مجلد"
+
+msgid "Review errors and export a report"
+msgstr "استعراض الأخطاء وتصدير تقرير"
+
+msgid "Review required"
+msgstr "يلزم استعراضها"
+
+msgid "Review…"
+msgstr "استعراض…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "خطر فقدان البيانات تحقق من الهدف"
+
+msgid "Role and state"
+msgstr "الدور والحالة"
+
+msgid "Role, speed and power"
+msgstr "الدور والسرعة والقوة"
+
+msgid "Root digest mismatch"
+msgstr "عدم مطابقة مجموع التحقق لنظام الملفات الجذري"
+
+msgid "Root only"
+msgstr "الجذر فقط"
+
+msgid "Root unverified"
+msgstr "جذر غير متحقق منه"
+
 msgid "Rotation"
 msgstr "التّدوير"
+
+msgid "Running kernel"
+msgstr "النواة الجاري تشغيلها"
+
+msgid "Rust shell"
+msgstr "قشرة صدأ"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "قشرة Rust أو Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "علامات SELinux"
+
+msgid "SHA finish"
+msgstr "لم يكن من الممكن إنهاء SHA"
+
+msgid "SHA init"
+msgstr "لم يكن بالإمكان بدء SHA"
+
+msgid "SHA update"
+msgstr "لم يكن بالإمكان تحديث SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "تم التحقق من SHA-256 لا يوجد تركيب."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "مطابقات SHA-256 · غير موقعة"
+
+msgid "SHA-256 mismatch"
+msgstr "عدم مطابقة SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "تم التحقق من SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "تم التحقق من SHA-256 · تحقق من التوقيع"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "تم التحقق من SHA-256 لا يوجد كتابة تقسيم."
+
+msgid "SSH destination"
+msgstr "الوجهة SSH"
+
+msgid "SSH key only"
+msgstr "مفتاح SSH فقط"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH عبر Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH مع كلمة السر"
+
+msgid "Safety checks"
+msgstr "عمليات التفتيش الأمني"
+
+msgid "Safety timer expire"
+msgstr "انتهاء الوقت المحدد للسلامة"
+
+msgid "Sample text"
+msgstr "نص نموذجي"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "نص عينة فقط، لا تدخل كلمة سر."
+
+msgid "Saturday"
+msgstr "السبت"
 
 msgid "Save"
 msgstr "احفظ"
 
+msgid "Save GPT"
+msgstr "حفظ GPT"
+
+msgid "Save GPT to RAM"
+msgstr "حفظ GPT إلى RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "حفظ GPT إلى USB وتحقق"
+
+msgid "Save network   ·   Off"
+msgstr "حفظ الشبكة   ·   معطلة"
+
+msgid "Save network   ·   On"
+msgstr "حفظ الشبكة   ·   على"
+
+msgid "Save permissions"
+msgstr "حفظ الإذن"
+
+msgid "Save · Off"
+msgstr "حفظ · معطلة"
+
+msgid "Save · On"
+msgstr "حفظ · على"
+
 msgid "Saved networks"
 msgstr "الشبكات المحفوظة"
+
+msgid "Saved password"
+msgstr "كلمة السر المخزنة"
+
+msgid "Saved · Reconnect to apply"
+msgstr "المودعة · إعادة الاتصال للتطبيق"
+
+msgid "Saves a GPT backup on USB."
+msgstr "يحفظ نسخة احتياطية GPT على USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "الحجم والسطوع والموضوع والدوران"
+
+msgid "Scan"
+msgstr "المسح الضوئي"
 
 msgid "Scanning"
 msgstr "يكتشف"
@@ -533,11 +2675,20 @@ msgstr "يكتشف"
 msgid "Scanning…"
 msgstr "يكتشف…"
 
+msgid "Screen off"
+msgstr "إطفاء الشاشة"
+
 msgid "Screenshot"
 msgstr "لقطة شاشة"
 
 msgid "Search"
 msgstr "ابحث"
+
+msgid "Search folder"
+msgstr "مجلد البحث"
+
+msgid "Second only"
+msgstr "الثانية فقط"
 
 msgid "Security and privacy"
 msgstr "الأمان والخصوصية"
@@ -545,17 +2696,137 @@ msgstr "الأمان والخصوصية"
 msgid "Select"
 msgstr "اختر"
 
+msgid "Select USB data partition"
+msgstr "انتقِ تقسيم البيانات USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "انتقِ التصميم أو استعادة الرصيد أولاً."
+
 msgid "Select all"
 msgstr "حدّد الكلّ"
+
+msgid "Select files"
+msgstr "انتقِ الملفات"
+
+msgid "Select files and verify the copy"
+msgstr "اختيار الملفات والتحقق من النسخة"
+
+msgid "Select second archive"
+msgstr "اختار المحفوظة الثانية"
+
+msgid "Select the other slot to verify it."
+msgstr "اختر المكان الآخر للتحقق منه."
+
+msgid "Select to preview"
+msgstr "انتقِ للعرض المسبق"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "وستنسخ الملفات المختارة إلى وحدة تخزين USB وسيجري التحقق منها."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "أرسل صورة موقعة أو أدخل محرك USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "إرسال التوقيع في طريقة ADB."
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "Serial shell"
+msgstr "قشرة متسلسلة"
+
+msgid "Serial shell active"
+msgstr "قشرة متسلسلة نشطة"
+
+msgid "Server active"
+msgstr "خادوم نشط"
+
+msgid "Services"
+msgstr "الخدمات"
 
 msgid "Session"
 msgstr "الجلسة"
 
+msgid "Session closed. Sign in again."
+msgstr "الجلسة مغلقة، دخل مجدداً"
+
+msgid "Session key installed."
+msgstr "مفتاح الدورة مركّب."
+
+msgid "Session only"
+msgstr "الدورة فقط"
+
+msgid "Set SSH password"
+msgstr "مجموعة SSH كلمة المرور"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "حدد كلمة مرور للاستعادة. الملفات والمفاتيح تختفي عندما تتوقف الشبكات."
+
+msgid "Set an SSH password"
+msgstr "حدد كلمة مرور SSH"
+
+msgid "Set password and start SSH"
+msgstr "حدد كلمة المرور وبدأ SSH"
+
+msgid "Set size"
+msgstr "الحجم المحدد"
+
+msgid "Set start"
+msgstr "حدد البداية"
+
 msgid "Settings"
 msgstr "إعدادات"
 
+msgid "Settings · Could not save"
+msgstr "الإعدادات · لم يكن بالإمكان حفظ"
+
+msgid "Setup"
+msgstr "إعداد"
+
+msgid "Setup preparation"
+msgstr "إعداد الإنشاءات"
+
+msgid "Share Linux volume"
+msgstr "الحصة Linux الحجم"
+
+msgid "Sharing /home over MTP"
+msgstr "التقاسم /home المتأخرة MTP"
+
+msgid "Shell"
+msgstr "قشرة"
+
+msgid "Shell and files"
+msgstr "الغلاف والملفات"
+
+msgid "Short image"
+msgstr "الصورة قصيرة جداً"
+
 msgid "Show"
 msgstr "أظهر"
+
+msgid "Show partitions"
+msgstr "أظهر التقسيمات"
+
+msgid "Shrinking disabled"
+msgstr "انخفاض عدد المعوقين"
+
+msgid "Sign in as an administrator"
+msgstr "تسجيل الدخول كمدير"
+
+msgid "Sign in to the terminal"
+msgstr "الدخول إلى المحطة الطرفية"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "تسجيل الدخول Fedora كلمة السر أو إرسال Ed25519 المفتاح العام مع ssh-key عن السنة السابقة."
+
+msgid "Signature check"
+msgstr "التحقق من التوقيع"
+
+msgid "Signature present"
+msgstr "التوقيع حاضر"
+
+msgid "Signed receipts"
+msgstr "الإيصالات الموقعة"
 
 msgid "Since install "
 msgstr "منذ التثبيت "
@@ -563,11 +2834,29 @@ msgstr "منذ التثبيت "
 msgid "Size"
 msgstr "الحجم"
 
+msgid "Size "
+msgstr "الحجم "
+
+msgid "Size ↓"
+msgstr "حجم ↓"
+
 msgid "Slot"
 msgstr "الفتحة"
 
 msgid "Slot "
 msgstr "الفتحة "
+
+msgid "Slot change currently locked."
+msgstr "التغيير في المواعيد مقفل حالياً."
+
+msgid "Slot unavailable"
+msgstr "الوقت غير المتاح"
+
+msgid "Snapshot"
+msgstr "صورة سريعة"
+
+msgid "Snapshots"
+msgstr "لقطات سريعة"
 
 msgid "Sorting"
 msgstr "الفرز"
@@ -575,32 +2864,170 @@ msgstr "الفرز"
 msgid "Source"
 msgstr "المصدر"
 
+msgid "Source or mounted USB drive missing."
+msgstr "المصدر أو محرك أقراص USB المركب مفقود."
+
+msgid "Space"
+msgstr "الفضاء"
+
+msgid "Space allocation"
+msgstr "تخصيص الحيز"
+
+msgid "Space released   ·   "
+msgstr "الحيز المفرج عنه   ·   "
+
+msgid "Space · "
+msgstr "الفضاء · "
+
+msgid "Speed / maximum"
+msgstr "السرعة/الحد الأقصى"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "النسخة المستقرة · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "مرحلة واحدة"
+
+msgid "Standalone Recovery"
+msgstr "استعادة قائمة بذاتها"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "استرداد ذاتي · PID 1"
+
 msgid "Start"
 msgstr "ابدأ"
+
+msgid "Start "
+msgstr "البدء "
+
+msgid "Start ZRAM"
+msgstr "بدء ZRAM"
+
+msgid "Start backup"
+msgstr "بدء النسخ الاحتياطي"
+
+msgid "Start repair"
+msgstr "بدء الإصلاح"
 
 msgid "Starting"
 msgstr "يبدأ"
 
+msgid "Starting ADB…"
+msgstr "يبدأ ADB…"
+
+msgid "Starting network services…"
+msgstr "بدء خدمات الشبكة…"
+
 msgid "Status"
 msgstr "الحالة"
+
+msgid "Stock images required"
+msgstr "صور مخزنية مطلوبة"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "المخزون userdata التضارب في الحجم. تعديل التقسيم."
 
 msgid "Stop"
 msgstr "أوقف"
 
+msgid "Stop SSH"
+msgstr "إيقاف SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "إيقاف فارغ ZRAM"
+
+msgid "Stop network"
+msgstr "شبكة إيقاف"
+
+msgid "Stop networking and serial first."
+msgstr "توقّف الشبكات والتسلسل أولاً."
+
+msgid "Stop networking before starting ADB."
+msgstr "توقف الشبكات قبل بدء ADB."
+
+msgid "Stop networking first."
+msgstr "توقف عن التواصل أولاً"
+
+msgid "Stop serial first."
+msgstr "أوقف المسلسل أولاً"
+
+msgid "Stop sharing"
+msgstr "توقف عن المشاركة"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "وقف التقاسم بعد النقل. التحقق في Fedora / Xiaomi ZIP. التحويل يكتب فقط إلى RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "أوقف جلسة الشبكة على صفحة Wi-Fi أولاً."
+
 msgid "Stopping"
 msgstr "جارٍ الإيقاف"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "ويجري التوقف عند حدوث خطأ، ويحتفظ بالنسخ المستكملة."
+
+msgid "Storage"
+msgstr "حيز التخزين"
+
+msgid "Storage check"
+msgstr "فحص التخزين"
+
+msgid "Storage or system change"
+msgstr "تغيير التخزين أو النظام"
+
+msgid "Storage usage"
+msgstr "استخدام التخزين"
 
 msgid "Storage —"
 msgstr "التخزين —"
 
+msgid "Stylus"
+msgstr "قلم"
+
+msgid "Summary"
+msgstr "موجز"
+
+msgid "Summary exported"
+msgstr "موجز المصدَّر"
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid "Super digest mismatch"
+msgstr "مجموع تدقيقي غير صحيح لـ super"
+
+msgid "Supported"
+msgstr "مدعوم"
+
 msgid "Suspended"
 msgstr "مُعلَّق"
+
+msgid "Swap"
+msgstr "ذاكرة تبادلية"
+
+msgid "Swap in use · clears on reboot"
+msgstr "مساحة التبادل قيد الاستخدام · تمحى عند إعادة التشغيل"
+
+msgid "Swap · At least 1 GiB"
+msgstr "ذاكرة التبادل · الحد الأدنى 1 GiB"
+
+msgid "Swappiness"
+msgstr "اتجاه المقايضة"
 
 msgid "Swipe up to unlock"
 msgstr "اسحب لأعلى لفتح القفل"
 
+msgid "Sync failed"
+msgstr "فشل التزامن"
+
 msgid "System and disk"
 msgstr "النظام والقرص"
+
+msgid "System archives"
+msgstr "محفوظات النظام"
+
+msgid "System files can be changed or deleted."
+msgstr "يمكن تغيير ملفات النظام أو حذفها."
 
 msgid "System health"
 msgstr "حالة النظام"
@@ -608,20 +3035,236 @@ msgstr "حالة النظام"
 msgid "System repair"
 msgstr "إصلاح النظام"
 
+msgid "System slot"
+msgstr "فتحة النظام"
+
+msgid "System slots"
+msgstr "فتحات لبدء تشغيل النظام"
+
+msgid "System summary"
+msgstr "موجز النظام"
+
+msgid "System terminal"
+msgstr "محطة طرفية للنظام"
+
+msgid "Tap for SFTP and resume"
+msgstr "انقر لـ SFTP واستئناف"
+
+msgid "Tap to change a filter"
+msgstr "النقر لتغيير المرشح"
+
+msgid "Target"
+msgstr "الهدف"
+
+msgid "Target folder already exists."
+msgstr "المجلد المستهدف موجود بالفعل."
+
 msgid "Task"
 msgstr "المهمّة"
+
+msgid "Task session"
+msgstr "جلسة عمل"
 
 msgid "Temperature"
 msgstr "درجة الحرارة"
 
+msgid "Temporary RAM session"
+msgstr "مؤقتة RAM الدورة التاسعة والخمسون"
+
+msgid "Temporary files · RAM"
+msgstr "الملفات المؤقتة · RAM"
+
 msgid "Terminal"
 msgstr "الطرفية"
+
+msgid "Terminal limit"
+msgstr "الحد النهائي"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "لم يكن من الممكن التحقق من صورة الإطلاق ومسار التراجع. احتفظ بالمساحة النشطة."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "المقصد يختلف عن المصدر. احتفظ بالأصلي وحاول محرك أقراص آخر."
+
+msgid "The original GPT cannot restore files."
+msgstr "لا يستطيع GPT الأصلي استعادة الملفات."
+
+msgid "Thermals"
+msgstr "الحرارية"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ولا يمكن إضافة هذه الأدوار إلى Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "وهذا النسخ الاحتياطي يستبعد الملفات المنزلية."
+
+msgid "This control requires an active desktop session."
+msgstr "يتطلب هذا التحكم جلسة مكتبية نشطة."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "وتتطلب هذه العملية جهازاً مركَّباً Fedora مدير."
+
+msgid "Thursday"
+msgstr "الخميس"
+
+msgid "Timeout"
+msgstr "انتهى الوقت المحدد"
 
 msgid "Total"
 msgstr "المجموع"
 
+msgid "Total DNF cache "
+msgstr "مجموع مخزن DNF "
+
+msgid "Touch to apply"
+msgstr "لمس للتطبيق"
+
+msgid "Trailing image bytes"
+msgstr "بايت إضافي بعد الصورة"
+
+msgid "Transfer cancelled."
+msgstr "ألغي النقل."
+
+msgid "Transfer complete"
+msgstr "اكتمل النقل"
+
+msgid "Transfer error"
+msgstr "خطأ في التحويل"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "النقل فقط · يتطلب التركيب التوقيع"
+
+msgid "Transfer state unavailable."
+msgstr "حالة النقل غير متاحة."
+
+msgid "Truncated ZIP member"
+msgstr "ملف غير كامل في ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "حاسوب موثوق به · شفرة SHA-256"
+
+msgid "Trusted computers"
+msgstr "حواسيب موثوقة"
+
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgid "Turbo charge"
+msgstr "شحنة توربينية"
+
+msgid "Turbo charging"
+msgstr "شحن توربيني"
+
+msgid "Two Fedora copies"
+msgstr "نسختان من Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "اكتب WRITE للتأكيد"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "ادخل للتأكيد · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS والملكية"
+
+msgid "UFS driver"
+msgstr "خطأ في محرك UFS"
+
+msgid "UFS free"
+msgstr "UFS الحيز الحر"
+
+msgid "UFS partitions"
+msgstr "تقسيمات UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · وحدات احتياطية"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · كل اختيار له سلسلة احتياطية خاصة به"
+
+msgid "USB + network"
+msgstr "USB + شبكة"
+
+msgid "USB Connection"
+msgstr "وصلة USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB القرص   /   النسخ الاحتياطي الكامل Linux التقسيم"
+
+msgid "USB and downloaded archives"
+msgstr "USB والمحفوظات المنقولة"
+
 msgid "USB and snapshots"
 msgstr "USB واللقطات"
+
+msgid "USB backup"
+msgstr "النسخ الاحتياطي USB"
+
+msgid "USB backups"
+msgstr "أجهزة USB احتياطية"
+
+msgid "USB chain verified"
+msgstr "سلسلة USB تم التحقق منها"
+
+msgid "USB change · Data loss risk"
+msgstr "التغيير في مكتبة USB · مخاطر فقدان البيانات"
+
+msgid "USB configured"
+msgstr "جهاز USB تم تشكيله"
+
+msgid "USB connection"
+msgstr "وصلة USB"
+
+msgid "USB devices"
+msgstr "أجهزة USB"
+
+msgid "USB drive"
+msgstr "محرك أقراص USB"
+
+msgid "USB error"
+msgstr "خطأ USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "مجلد USB /uke-linux/"
+
+msgid "USB free"
+msgstr "USB مجاني"
+
+msgid "USB image detected"
+msgstr "تم اكتشاف صورة USB"
+
+msgid "USB input is detected automatically."
+msgstr "يتم الكشف عن مدخل USB تلقائيا."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB أو ADB · ZIP الأصلي"
+
+msgid "USB partition written and verified"
+msgstr "قراءة وتحقق من تقسيمات USB"
+
+msgid "USB policy blocks MTP before login."
+msgstr "سياسة USB تمنع MTP قبل الدخول."
+
+msgid "USB policy blocks data before login."
+msgstr "سياسة USB تمنع البيانات قبل الدخول."
+
+msgid "USB recovery media"
+msgstr "وسائط استعادة البيانات USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root الدليل · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "تثبيت USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "تقاسم USB ينتظر التحقق من الجهاز."
+
+msgid "USB tools"
+msgstr "أدوات USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB غير متاح، المشاركة معطلة."
 
 msgid "USB, Wi-Fi and SSH"
 msgstr "USB وواي فاي وSSH"
@@ -632,20 +3275,149 @@ msgstr "غير مخصّص"
 msgid "Unavailable"
 msgstr "غير متوفّر"
 
+msgid "Undo"
+msgstr "إلغاء التغييرات"
+
+msgid "Undo only the last unused creation"
+msgstr "إلغاء آخر إنشاء غير مستعمل فقط"
+
+msgid "Undo…"
+msgstr "إلغاء التغييرات…"
+
+msgid "Unexpected UFS extent"
+msgstr "نطاق UFS غير متوقع"
+
+msgid "Unexpected shutdown"
+msgstr "إغلاق غير متوقع"
+
 msgid "Unknown"
 msgstr "مجهول"
 
 msgid "Unlock"
 msgstr "فكّ القفل"
 
+msgid "Unlock encrypted storage"
+msgstr "تحرير التخزين المشفر"
+
+msgid "Unlock rotation"
+msgstr "تحرير التناوب"
+
+msgid "Unlock storage"
+msgstr "تحرير التخزين"
+
+msgid "Unlock the encrypted disk first."
+msgstr "إفتح القرص المشفر أولاً"
+
 msgid "Unmount"
 msgstr "أزل الوصل"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "أزل الوصل Fedora وتشغيل قراءة فقط e2fsck تحقق."
+
+msgid "Unsafe device or power state"
+msgstr "جهاز غير مأمون أو حالة طاقة غير آمنة"
+
+msgid "Unspecified failure"
+msgstr "فشل غير محدد"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "برامجيات Uke غير المدعومة أو التالفة"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP غير مدعوم أو معطوب Fastboot"
+
+msgid "Unsupported payload"
+msgstr "الحمولة غير المدعومة"
+
+msgid "Unsupported sparse chunk"
+msgstr "كتل صورة متفرقة غير مدعومة"
+
+msgid "Until reboot"
+msgstr "حتى إعادة التشغيل"
+
+msgid "Unverified partition geometry"
+msgstr "هندسة التقسيم غير المتحقق منها"
 
 msgid "Update"
 msgstr "حدّث"
 
+msgid "Update Fedora"
+msgstr "حدّث Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "تحديث أو إصلاح مع DNF"
+
+msgid "Updating"
+msgstr "تحديث البيانات"
+
 msgid "Uptime"
 msgstr "زمن التشغيل"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "استخدام مفتاح SSH مسجل لمدة تصل إلى 15 دقيقة. إقفال أو إيقاف الشبكة ينتهي الوصول."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "استخدام وسائط USB المتاحة فقط. نظام الملفات دون تغيير."
+
+msgid "Use key only"
+msgstr "استخدام المفتاح فقط"
+
+msgid "Use the built-in touchscreen."
+msgstr "إستخدم الشاشة اللمسية المدمجة"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "استخدم الشاشة اللمسية وأدخل كلمة المرور الخاصة بك."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "استخدام موثوق به Wi-Fi فقط. باء - البلدان المختارة Fedora يمكن للمستخدم الدخول بكلمة سر أو مفتاح مسجل لمدة خمس دقائق. التحقق من بصمة المضيف على الحاسوب الشخصي."
+
+msgid "User session"
+msgstr "جلسة المستخدم"
+
+msgid "Verified"
+msgstr "متحقق منها"
+
+msgid "Verify"
+msgstr "التحقق"
+
+msgid "Verify ZIP"
+msgstr "التحقق ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "التحقق من السلسلة وتوسيع نطاقها في نفس الوجهة"
+
+msgid "Verify and stage"
+msgstr "التحقق والمراحل"
+
+msgid "Verify chain"
+msgstr "التحقق من السلسلة"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "التحقق من أربعة Fedora صور للتركيب. Xiaomi التحقق من البرامجيات الثابتة لا يكتب أبداً على التقسيمات."
+
+msgid "Verify host key · reget / reput"
+msgstr "التحقق من مفتاح المضيف · reget / reput"
+
+msgid "Verify image"
+msgstr "التحقق من الصورة"
+
+msgid "Verify installer…"
+msgstr "التحقق من المرفق…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "التحقق من ملف vmlinuz المحلي"
+
+msgid "Verify this host key on your PC."
+msgstr "تحقق من مفتاح المضيف هذا على حاسوبك."
+
+msgid "Verifying"
+msgstr "التحقق"
+
+msgid "Verifying SHA-256…"
+msgstr "التحقق من SHA-256…"
+
+msgid "View contents"
+msgstr "عرض المحتويات"
 
 msgid "View log"
 msgstr "اعرض السجلّ"
@@ -653,11 +3425,131 @@ msgstr "اعرض السجلّ"
 msgid "View logs"
 msgstr "عرض السجلات"
 
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "تحذير - الوصول الكامل للقرص"
+
+msgid "WPA2 password"
+msgstr "WPA2 كلمة المرور"
+
+msgid "Waiting for PC"
+msgstr "في انتظار الحاسوب الشخصي"
+
+msgid "Waiting for a computer"
+msgstr "في انتظار الحاسوب"
+
+msgid "Waiting for host"
+msgstr "في انتظار المضيف"
+
+msgid "Waiting for the computer"
+msgstr "إنتظار الحاسوب"
+
+msgid "Warm"
+msgstr "دافئ"
+
 msgid "Warning"
 msgstr "تحذير"
 
+msgid "Watchdog"
+msgstr "كلب الرصد"
+
+msgid "Watchdog timer expire"
+msgstr "انتهاء مهلة التوقيت لـ Watchdog"
+
+msgid "Wear warning"
+msgstr "تحذير من البلى"
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Wi-Fi device unavailable."
+msgstr "جهاز Wi-Fi غير متاح."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "جهاز Wi-Fi غير مدارة."
+
+msgid "Wi-Fi interface missing."
+msgstr "واجهة Wi-Fi مفقودة."
+
 msgid "Wi-Fi password"
 msgstr "كلمة سر واي-فاي"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "بدون Fedora, Wi-Fi و SSH يجري في RAM."
+
+msgid "Working"
+msgstr "العمل"
+
+msgid "Working…"
+msgstr "العمل…"
+
+msgid "Writable clone"
+msgstr "نسخة قابلة للكتابة"
+
+msgid "Writable clone created"
+msgstr "تم إنشاء نسخة قابلة للكتابة"
+
+msgid "Write"
+msgstr "كتابة"
+
+msgid "Write and verify"
+msgstr "الكتابة والتحقق"
+
+msgid "Write failed"
+msgstr "فشل الكتابة"
+
+msgid "Write image"
+msgstr "كتابة صورة"
+
+msgid "Write not verified. Check disk. "
+msgstr "الكتابة غير مؤكدة، تحقق من القرص. "
+
+msgid "Write to partition…"
+msgstr "كتابة إلى القسمة…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "كتابة غير مؤكدة، حافظ على نسختك الاحتياطية من USB."
+
+msgid "Writeback"
+msgstr "كتابة على القرص"
+
+msgid "Write…"
+msgstr "كتابة…"
+
+msgid "Writing image"
+msgstr "كتابة الصورة"
+
+msgid "Wrong UFS LUN"
+msgstr "وحدة منطقية خاطئة في نظام التشغيل UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "يمكنك أن تفقد البيانات أو تمنع Linux من البدء."
+
+msgid "Your Fedora password is required."
+msgstr "أنت Fedora كلمة السر مطلوبة."
+
+msgid "Your home folder is shared over MTP"
+msgstr "مجلد منزلك مشترك عبر MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "مجلد منزلك · أوامر القراءة فقط"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP و .sha256 لا يتطابقان خذ نسخة جديدة"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM تحتاج على الأقل 1.5 GiB متاحة."
+
+msgid "ext4 error"
+msgstr "ext4 خطأ"
+
+msgid "raw"
+msgstr "خام"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "الإنعاش · RAM فقط · 5 دقائق"
+
+msgid "root · Writable"
+msgstr "root · قابلة للكتابة"
 
 msgid "‹  Back"
 msgstr "‹  عُد"

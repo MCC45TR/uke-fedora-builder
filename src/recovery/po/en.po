@@ -23,6 +23,12 @@ msgstr "   ·   Saved"
 msgid " GB free"
 msgstr " GB free"
 
+msgid " day"
+msgstr " day"
+
+msgid " days"
+msgstr " days"
+
 msgid " entries   ·   "
 msgstr " entries   ·   "
 
@@ -50,6 +56,9 @@ msgstr " · Active"
 msgid " · External disk"
 msgstr " · External disk"
 
+msgid " · Fast"
+msgstr " · Fast"
+
 msgid " · High"
 msgstr " · High"
 
@@ -59,14 +68,29 @@ msgstr " · Lowest battery"
 msgid " · No battery data"
 msgstr " · No battery data"
 
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Trickle"
+
 msgid "+ Folder"
 msgstr "+ Folder"
 
 msgid "+ New folder"
 msgstr "+ New folder"
 
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+
 msgid "/boot · At least 512 MB"
 msgstr "/boot · At least 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimum reserve"
 
 msgid "1 MiB alignment · super stays with Android."
 msgstr "1 MiB alignment · super stays with Android."
@@ -85,6 +109,12 @@ msgstr "A Btrfs root subvolume and snapshot support are required."
 
 msgid "A modified super requires matching stock images."
 msgstr "A modified super requires matching stock images."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "A previous kernel log was found. Export pstore before restarting."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "A separate subvolume is created. The running system and boot selection stay unchanged."
 
 msgid "A single eligible USB drive is required."
 msgstr "A single eligible USB drive is required."
@@ -182,17 +212,38 @@ msgstr "Analyze"
 msgid "Android and OTA"
 msgstr "Android and OTA"
 
+msgid "Android layout"
+msgstr "Android layout"
+
 msgid "Android · At least 64 GiB"
 msgstr "Android · At least 64 GiB"
 
+msgid "Anonymous"
+msgstr "Anonymous"
+
 msgid "Any"
 msgstr "Any"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Anyone with access to the drive can read this new file. No partition will be written."
+
+msgid "Applied until reboot"
+msgstr "Applied until reboot"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Apply automatic e2fsck fixes. Back up first. Continue?"
 
 msgid "Approval pending"
 msgstr "Approval pending"
 
 msgid "Approve a new computer on the ADB screen."
 msgstr "Approve a new computer on the ADB screen."
+
+msgid "April"
+msgstr "April"
+
+msgid "Archive"
+msgstr "Archive"
 
 msgid "Archive already exists."
 msgstr "Archive already exists."
@@ -226,6 +277,9 @@ msgstr "At least 50 GiB · Space only"
 
 msgid "At least 64 GiB"
 msgstr "At least 64 GiB"
+
+msgid "August"
+msgstr "August"
 
 msgid "Authenticate at startup"
 msgstr "Authenticate at startup"
@@ -272,6 +326,9 @@ msgstr "Backup"
 msgid "Backup acknowledgment"
 msgstr "Backup acknowledgment"
 
+msgid "Backup mismatch"
+msgstr "Backup mismatch"
+
 msgid "Backup passphrase"
 msgstr "Backup passphrase"
 
@@ -280,6 +337,18 @@ msgstr "Backup tools"
 
 msgid "Backup verified · Review install"
 msgstr "Backup verified · Review install"
+
+msgid "Backups"
+msgstr "Backups"
+
+msgid "Bad"
+msgstr "Bad"
+
+msgid "Bad image digest"
+msgstr "Bad image digest"
+
+msgid "Bad sparse header"
+msgstr "Bad sparse header"
 
 msgid "Battery"
 msgstr "Battery"
@@ -302,6 +371,9 @@ msgstr "Before and after"
 msgid "Before · "
 msgstr "Before · "
 
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Blank USB only. Cannot undo. Do not unplug."
+
 msgid "Blocked"
 msgstr "Blocked"
 
@@ -313,6 +385,9 @@ msgstr "Boot and error logs"
 
 msgid "Boot and slots"
 msgstr "Boot and slots"
+
+msgid "Boot chain"
+msgstr "Boot chain"
 
 msgid "Boot events"
 msgstr "Boot events"
@@ -344,6 +419,9 @@ msgstr "Boot system A"
 msgid "Boot system B"
 msgstr "Boot system B"
 
+msgid "Boot timeout"
+msgstr "Boot timeout"
+
 msgid "Brightness"
 msgstr "Brightness"
 
@@ -364,6 +442,9 @@ msgstr "Btrfs   ·   Select to clone"
 
 msgid "Btrfs snapshots"
 msgstr "Btrfs snapshots"
+
+msgid "Busy or duplicate target"
+msgstr "Busy or duplicate target"
 
 msgid "CHROOT   ·   Read only"
 msgstr "CHROOT   ·   Read only"
@@ -392,14 +473,26 @@ msgstr "CPU saver"
 msgid "Cache"
 msgstr "Cache"
 
+msgid "Calibration required"
+msgstr "Calibration required"
+
 msgid "Cancel"
 msgstr "Cancel"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Cannot find or mount Fedora."
 
 msgid "Cannot inspect files."
 msgstr "Cannot inspect files."
 
 msgid "Cannot open file session."
 msgstr "Cannot open file session."
+
+msgid "Cannot open provisioning input"
+msgstr "Cannot open provisioning input"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
 
 msgid "Cannot read keys"
 msgstr "Cannot read keys"
@@ -422,6 +515,12 @@ msgstr "Change GPT"
 msgid "Changed"
 msgstr "Changed"
 
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+
+msgid "Charging"
+msgstr "Charging"
+
 msgid "Check"
 msgstr "Check"
 
@@ -439,6 +538,12 @@ msgstr "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
 
 msgid "Check and repair ext4"
 msgstr "Check and repair ext4"
+
+msgid "Check available memory and session."
+msgstr "Check available memory and session."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
 
 msgid "Check battery, packages and storage."
 msgstr "Check battery, packages and storage."
@@ -470,6 +575,21 @@ msgstr "Check system health"
 msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
 msgstr "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
 
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Check the data cable and USB port on the computer. Try connecting again."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Check the full backup and every link on the same destination. Start a new full backup if needed."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+
 msgid "Check your input."
 msgstr "Check your input."
 
@@ -494,6 +614,9 @@ msgstr "Choose a home file to restore"
 msgid "Choose a new name in an existing folder."
 msgstr "Choose a new name in an existing folder."
 
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Choose a partition   ·   ext4 USB"
+
 msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
 msgstr "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
 
@@ -502,6 +625,9 @@ msgstr "Clean packages"
 
 msgid "Cleanup"
 msgstr "Cleanup"
+
+msgid "Cleanup plan"
+msgstr "Cleanup plan"
 
 msgid "Clear"
 msgstr "Clear"
@@ -515,6 +641,9 @@ msgstr "Clear package cache"
 msgid "Clear sideload files"
 msgstr "Clear sideload files"
 
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Clock unavailable. Sync time in Fedora."
+
 msgid "Close"
 msgstr "Close"
 
@@ -526,6 +655,12 @@ msgstr "Close terminal"
 
 msgid "Close transfers and use a local administrator session."
 msgstr "Close transfers and use a local administrator session."
+
+msgid "Close transfers first."
+msgstr "Close transfers first."
+
+msgid "Cold"
+msgstr "Cold"
 
 msgid "Columns"
 msgstr "Columns"
@@ -581,6 +716,9 @@ msgstr "Connect a USB data cable to a PC."
 msgid "Connect from PC"
 msgstr "Connect from PC"
 
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+
 msgid "Connect to Wi-Fi first."
 msgstr "Connect to Wi-Fi first."
 
@@ -614,6 +752,9 @@ msgstr "Continue"
 msgid "Continue to Fedora"
 msgstr "Continue to Fedora"
 
+msgid "Cool"
+msgstr "Cool"
+
 msgid "Copied and verified"
 msgstr "Copied and verified"
 
@@ -640,6 +781,9 @@ msgstr "Copy to"
 
 msgid "Copying"
 msgstr "Copying"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Could not apply CPU mode to all clusters."
 
 msgid "Could not save. Remove a key."
 msgstr "Could not save. Remove a key."
@@ -680,6 +824,9 @@ msgstr "Custom names and order"
 msgid "Cut"
 msgstr "Cut"
 
+msgid "DEFLATE init"
+msgstr "DEFLATE init"
+
 msgid "DNF cache"
 msgstr "DNF cache"
 
@@ -695,11 +842,17 @@ msgstr "DNF job running…"
 msgid "DNF packages"
 msgstr "DNF packages"
 
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+
 msgid "DNF reported an error."
 msgstr "DNF reported an error."
 
 msgid "DNF update"
 msgstr "DNF update"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
 
 msgid "Dark"
 msgstr "Dark"
@@ -725,6 +878,12 @@ msgstr "Data · "
 msgid "Date ↓"
 msgstr "Date ↓"
 
+msgid "Dead"
+msgstr "Dead"
+
+msgid "December"
+msgstr "December"
+
 msgid "Decrypt"
 msgstr "Decrypt"
 
@@ -743,8 +902,14 @@ msgstr "Delete files"
 msgid "Delete staged files?"
 msgstr "Delete staged files?"
 
+msgid "Delete…"
+msgstr "Delete…"
+
 msgid "Deny"
 msgstr "Deny"
+
+msgid "Dependencies"
+msgstr "Dependencies"
 
 msgid "Dependencies and core files"
 msgstr "Dependencies and core files"
@@ -788,6 +953,9 @@ msgstr "Disabled"
 msgid "Discard RAM copy"
 msgstr "Discard RAM copy"
 
+msgid "Discharging"
+msgstr "Discharging"
+
 msgid "Disconnect"
 msgstr "Disconnect"
 
@@ -800,6 +968,9 @@ msgstr "Disk"
 msgid "Disk & network"
 msgstr "Disk & network"
 
+msgid "Disk check"
+msgstr "Disk check"
+
 msgid "Disk passphrase"
 msgstr "Disk passphrase"
 
@@ -809,11 +980,17 @@ msgstr "Disk report"
 msgid "Disk response unavailable"
 msgstr "Disk response unavailable"
 
+msgid "Disk usage"
+msgstr "Disk usage"
+
 msgid "Disk · UFS + USB   /   Network · Excludes loopback"
 msgstr "Disk · UFS + USB   /   Network · Excludes loopback"
 
 msgid "Display"
 msgstr "Display"
+
+msgid "Display and CPU"
+msgstr "Display and CPU"
 
 msgid "Display and appearance"
 msgstr "Display and appearance"
@@ -875,6 +1052,9 @@ msgstr "Encrypt file"
 msgid "Encrypted USB backup"
 msgstr "Encrypted USB backup"
 
+msgid "Encrypted partition backups"
+msgstr "Encrypted partition backups"
+
 msgid "Encrypted remote backup"
 msgstr "Encrypted remote backup"
 
@@ -883,6 +1063,9 @@ msgstr "Encryption"
 
 msgid "Enter"
 msgstr "Enter"
+
+msgid "Enter the backup passphrase."
+msgstr "Enter the backup passphrase."
 
 msgid "Enter the original userdata capacity to preview."
 msgstr "Enter the original userdata capacity to preview."
@@ -947,14 +1130,26 @@ msgstr "Existing files are preserved."
 msgid "Existing partitions cannot be counted twice."
 msgstr "Existing partitions cannot be counted twice."
 
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+
 msgid "Expired"
 msgstr "Expired"
 
 msgid "Export"
 msgstr "Export"
 
+msgid "Export as a file on USB"
+msgstr "Export as a file on USB"
+
+msgid "Export image"
+msgstr "Export image"
+
 msgid "Export to USB"
 msgstr "Export to USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Export unencrypted image to USB"
 
 msgid "External volume"
 msgstr "External volume"
@@ -971,14 +1166,26 @@ msgstr "Extraction folder"
 msgid "Extras"
 msgstr "Extras"
 
+msgid "Failed service start"
+msgstr "Failed service start"
+
+msgid "Failed services"
+msgstr "Failed services"
+
 msgid "Failed. Check your entries."
 msgstr "Failed. Check your entries."
 
 msgid "Fastboot pair prepared"
 msgstr "Fastboot pair prepared"
 
+msgid "February"
+msgstr "February"
+
 msgid "Fedora   /   ·   Writable CHROOT"
 msgstr "Fedora   /   ·   Writable CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
 
 msgid "Fedora in "
 msgstr "Fedora in "
@@ -1055,6 +1262,9 @@ msgstr "File sharing and terminal require an administrator password."
 msgid "File system"
 msgstr "File system"
 
+msgid "File systems"
+msgstr "File systems"
+
 msgid "File transfer · Back to SSH"
 msgstr "File transfer · Back to SSH"
 
@@ -1066,6 +1276,9 @@ msgstr "Files and shell"
 
 msgid "Files extracted"
 msgstr "Files extracted"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Files will go into a new Uke-… folder in your home. Existing files are preserved."
 
 msgid "Filesystem"
 msgstr "Filesystem"
@@ -1112,11 +1325,23 @@ msgstr "Forget saved network?"
 msgid "Forget this computer"
 msgstr "Forget this computer"
 
+msgid "Format status unavailable"
+msgstr "Format status unavailable"
+
 msgid "Format unverified"
 msgstr "Format unverified"
 
+msgid "Formatting ext4"
+msgstr "Formatting ext4"
+
 msgid "Free space and cache"
 msgstr "Free space and cache"
+
+msgid "Friday"
+msgstr "Friday"
+
+msgid "Full"
+msgstr "Full"
 
 msgid "Full + reserve"
 msgstr "Full + reserve"
@@ -1130,6 +1355,9 @@ msgstr "Full file backup"
 msgid "Full or incremental"
 msgstr "Full or incremental"
 
+msgid "Full stall"
+msgstr "Full stall"
+
 msgid "GPT and rollback"
 msgstr "GPT and rollback"
 
@@ -1139,11 +1367,26 @@ msgstr "GPT change · Data loss risk"
 msgid "GPT changes can erase data. Filesystems are not moved."
 msgstr "GPT changes can erase data. Filesystems are not moved."
 
+msgid "GPT digest failed"
+msgstr "GPT digest failed"
+
 msgid "GPT does not restore files. A personal backup is required."
 msgstr "GPT does not restore files. A personal backup is required."
 
+msgid "GPT header checksum differs"
+msgstr "GPT header checksum differs"
+
 msgid "GPT map and USB edits"
 msgstr "GPT map and USB edits"
+
+msgid "GPT name"
+msgstr "GPT name"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT source read was incomplete"
+
+msgid "GPT tools"
+msgstr "GPT tools"
 
 msgid "GPT verified. Install system images before boot."
 msgstr "GPT verified. Install system images before boot."
@@ -1177,6 +1420,9 @@ msgstr "Grid"
 
 msgid "Group"
 msgstr "Group"
+
+msgid "Grow…"
+msgstr "Grow…"
 
 msgid "Help"
 msgstr "Help"
@@ -1217,11 +1463,17 @@ msgstr "Home folder"
 msgid "Home folder · Single file · 1 GiB maximum"
 msgstr "Home folder · Single file · 1 GiB maximum"
 
+msgid "Hot"
+msgstr "Hot"
+
 msgid "I understand. Continue"
 msgstr "I understand. Continue"
 
 msgid "I verified my backup and recovery path"
 msgstr "I verified my backup and recovery path"
+
+msgid "I/O error"
+msgstr "I/O error"
 
 msgid "Identifiers hidden."
 msgstr "Identifiers hidden."
@@ -1231,6 +1483,15 @@ msgstr "Idle"
 
 msgid "Image"
 msgstr "Image"
+
+msgid "Image exported to USB"
+msgstr "Image exported to USB"
+
+msgid "Image overflow"
+msgstr "Image overflow"
+
+msgid "Image verified"
+msgstr "Image verified"
 
 msgid "Image · Read only"
 msgstr "Image · Read only"
@@ -1243,6 +1504,9 @@ msgstr "Incremental backup"
 
 msgid "Information"
 msgstr "Information"
+
+msgid "Initramfs"
+msgstr "Initramfs"
 
 msgid "Input"
 msgstr "Input"
@@ -1289,11 +1553,20 @@ msgstr "Internal layout"
 msgid "Interrupted downloads resume automatically"
 msgstr "Interrupted downloads resume automatically"
 
+msgid "Invalid compressed data"
+msgstr "Invalid compressed data"
+
+msgid "Invalid extent"
+msgstr "Invalid extent"
+
 msgid "Invalid name"
 msgstr "Invalid name"
 
 msgid "Invalid optional size."
 msgstr "Invalid optional size."
+
+msgid "Invalid partition"
+msgstr "Invalid partition"
 
 msgid "Invalid signature"
 msgstr "Invalid signature"
@@ -1304,8 +1577,20 @@ msgstr "Invalid value. Check the size."
 msgid "Irreversible · Active slot"
 msgstr "Irreversible · Active slot"
 
+msgid "January"
+msgstr "January"
+
 msgid "Join Wi-Fi"
 msgstr "Join Wi-Fi"
+
+msgid "July"
+msgstr "July"
+
+msgid "June"
+msgstr "June"
+
+msgid "KDE and GNOME"
+msgstr "KDE and GNOME"
 
 msgid "Keep files or start fresh"
 msgstr "Keep files or start fresh"
@@ -1340,8 +1625,17 @@ msgstr "Kernel"
 msgid "Kernel and channel"
 msgstr "Kernel and channel"
 
+msgid "Kernel oops"
+msgstr "Kernel oops"
+
+msgid "Kernel panic"
+msgstr "Kernel panic"
+
 msgid "Kernel recovery"
 msgstr "Kernel recovery"
+
+msgid "Kernel · "
+msgstr "Kernel · "
 
 msgid "Key exists. Use session only."
 msgstr "Key exists. Use session only."
@@ -1397,6 +1691,9 @@ msgstr "Leaving cancels the download."
 msgid "Light"
 msgstr "Light"
 
+msgid "Lines examined · "
+msgstr "Lines examined · "
+
 msgid "Linux space"
 msgstr "Linux space"
 
@@ -1405,6 +1702,9 @@ msgstr "LinuxOnly summary"
 
 msgid "LinuxOnly without extras uses stock userdata."
 msgstr "LinuxOnly without extras uses stock userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Custom"
 
 msgid "LinuxOnly · No selector"
 msgstr "LinuxOnly · No selector"
@@ -1432,6 +1732,9 @@ msgstr "Lock"
 
 msgid "Lock and monitor"
 msgstr "Lock and monitor"
+
+msgid "Lock and session"
+msgstr "Lock and session"
 
 msgid "Lock private screens"
 msgstr "Lock private screens"
@@ -1466,6 +1769,9 @@ msgstr "MTP · Read and write"
 msgid "MTP · Read only"
 msgstr "MTP · Read only"
 
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+
 msgid "Manage keys"
 msgstr "Manage keys"
 
@@ -1474,6 +1780,12 @@ msgstr "Manual"
 
 msgid "Manual capacity"
 msgstr "Manual capacity"
+
+msgid "March"
+msgstr "March"
+
+msgid "May"
+msgstr "May"
 
 msgid "Measured power"
 msgstr "Measured power"
@@ -1484,6 +1796,12 @@ msgstr "Memory"
 msgid "Memory in use"
 msgstr "Memory in use"
 
+msgid "Memory pressure · 10 s"
+msgstr "Memory pressure · 10 s"
+
+msgid "Memory settings"
+msgstr "Memory settings"
+
 msgid "Migration of encrypted Android data is unverified."
 msgstr "Migration of encrypted Android data is unverified."
 
@@ -1493,17 +1811,26 @@ msgstr "Minimums"
 msgid "Missing SSH public key."
 msgstr "Missing SSH public key."
 
+msgid "Missing UFS partition"
+msgstr "Missing UFS partition"
+
 msgid "Missing signature"
 msgstr "Missing signature"
 
 msgid "Mode"
 msgstr "Mode"
 
+msgid "Monday"
+msgstr "Monday"
+
 msgid "More actions  ›"
 msgstr "More actions  ›"
 
 msgid "Mount"
 msgstr "Mount"
+
+msgid "Mount failure"
+msgstr "Mount failure"
 
 msgid "Mount read-only"
 msgstr "Mount read-only"
@@ -1532,6 +1859,9 @@ msgstr "Name already exists. Choose a new name."
 msgid "Name ↑"
 msgstr "Name ↑"
 
+msgid "Name…"
+msgstr "Name…"
+
 msgid "Network"
 msgstr "Network"
 
@@ -1543,6 +1873,9 @@ msgstr "Network backup"
 
 msgid "Network operation failed"
 msgstr "Network operation failed"
+
+msgid "Network profiles"
+msgstr "Network profiles"
 
 msgid "Network removed"
 msgstr "Network removed"
@@ -1565,8 +1898,14 @@ msgstr "New file path"
 msgid "New folder"
 msgstr "New folder"
 
+msgid "New unencrypted .img file"
+msgstr "New unencrypted .img file"
+
 msgid "Next"
 msgstr "Next"
+
+msgid "Next RAM terminal"
+msgstr "Next RAM terminal"
 
 msgid "Next boot target"
 msgstr "Next boot target"
@@ -1580,8 +1919,14 @@ msgstr "No Android data or shared boot state."
 msgid "No IPv4"
 msgstr "No IPv4"
 
+msgid "No USB data link"
+msgstr "No USB data link"
+
 msgid "No USB history found for this selection. Make a full backup first."
 msgstr "No USB history found for this selection. Make a full backup first."
+
+msgid "No adjacent space"
+msgstr "No adjacent space"
 
 msgid "No battery"
 msgstr "No battery"
@@ -1591,6 +1936,9 @@ msgstr "No differences in these home files."
 
 msgid "No disks"
 msgstr "No disks"
+
+msgid "No eligible Fedora administrator."
+msgstr "No eligible Fedora administrator."
 
 msgid "No eligible administrator"
 msgstr "No eligible administrator"
@@ -1655,14 +2003,26 @@ msgstr "No verified installation path."
 msgid "No verified reset image available."
 msgstr "No verified reset image available."
 
+msgid "No visible error entries"
+msgstr "No visible error entries"
+
 msgid "Normal"
 msgstr "Normal"
+
+msgid "Not charging"
+msgstr "Not charging"
 
 msgid "Not mounted"
 msgstr "Not mounted"
 
+msgid "November"
+msgstr "November"
+
 msgid "OK"
 msgstr "OK"
+
+msgid "October"
+msgstr "October"
 
 msgid "Off"
 msgstr "Off"
@@ -1739,6 +2099,18 @@ msgstr "Original userdata capacity"
 msgid "Other"
 msgstr "Other"
 
+msgid "Other swap or unsupported kernel"
+msgstr "Other swap or unsupported kernel"
+
+msgid "Out of memory"
+msgstr "Out of memory"
+
+msgid "Over voltage"
+msgstr "Over voltage"
+
+msgid "Overheat"
+msgstr "Overheat"
+
 msgid "Overview"
 msgstr "Overview"
 
@@ -1757,8 +2129,14 @@ msgstr "Ownership"
 msgid "PNG saved to your home folder."
 msgstr "PNG saved to your home folder."
 
+msgid "Package history"
+msgstr "Package history"
+
 msgid "Package installation"
 msgstr "Package installation"
+
+msgid "Partition backup verified"
+msgstr "Partition backup verified"
 
 msgid "Partition details"
 msgstr "Partition details"
@@ -1853,14 +2231,23 @@ msgstr "Planned · information only"
 msgid "Please wait…"
 msgstr "Please wait…"
 
+msgid "Poor"
+msgstr "Poor"
+
 msgid "Power button · Turn off display"
 msgstr "Power button · Turn off display"
+
+msgid "Power or layout changed"
+msgstr "Power or layout changed"
 
 msgid "Power source"
 msgstr "Power source"
 
 msgid "Powered"
 msgstr "Powered"
+
+msgid "Preflight changed"
+msgstr "Preflight changed"
 
 msgid "Prepares files only. No partition writes."
 msgstr "Prepares files only. No partition writes."
@@ -1898,6 +2285,9 @@ msgstr "Processing"
 msgid "Processor"
 msgstr "Processor"
 
+msgid "Profile permissions"
+msgstr "Profile permissions"
+
 msgid "Properties"
 msgstr "Properties"
 
@@ -1910,14 +2300,29 @@ msgstr "Protected"
 msgid "Protected partition · Cannot edit"
 msgstr "Protected partition · Cannot edit"
 
+msgid "Protective MBR signature differs"
+msgstr "Protective MBR signature differs"
+
 msgid "Queue"
 msgstr "Queue"
+
+msgid "RAM copy required"
+msgstr "RAM copy required"
 
 msgid "RAM only"
 msgstr "RAM only"
 
+msgid "RPM database"
+msgstr "RPM database"
+
+msgid "RPM integrity"
+msgstr "RPM integrity"
+
 msgid "Raw disk access"
 msgstr "Raw disk access"
+
+msgid "Raw partition"
+msgstr "Raw partition"
 
 msgid "Read"
 msgstr "Read"
@@ -1934,6 +2339,9 @@ msgstr "Read only · Existing files remain unchanged."
 msgid "Read only · GPT"
 msgstr "Read only · GPT"
 
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+
 msgid "Read-only MTP"
 msgstr "Read-only MTP"
 
@@ -1949,6 +2357,9 @@ msgstr "Read-only snapshot"
 msgid "Read-only snapshot created"
 msgstr "Read-only snapshot created"
 
+msgid "Readback mismatch"
+msgstr "Readback mismatch"
+
 msgid "Reading USB…"
 msgstr "Reading USB…"
 
@@ -1957,6 +2368,9 @@ msgstr "Reboot system"
 
 msgid "Receive ZIP"
 msgstr "Receive ZIP"
+
+msgid "Reclaimable"
+msgstr "Reclaimable"
 
 msgid "Recovery"
 msgstr "Recovery"
@@ -1981,6 +2395,9 @@ msgstr "Refresh"
 
 msgid "Refresh current sizes."
 msgstr "Refresh current sizes."
+
+msgid "Regular archive required"
+msgstr "Regular archive required"
 
 msgid "Reinstall Fedora and retain accounts and /home?"
 msgstr "Reinstall Fedora and retain accounts and /home?"
@@ -2081,6 +2498,12 @@ msgstr "Restore stock"
 msgid "Restore stock layout"
 msgstr "Restore stock layout"
 
+msgid "Restore the original swappiness."
+msgstr "Restore the original swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+
 msgid "Restore your primary group"
 msgstr "Restore your primary group"
 
@@ -2096,6 +2519,9 @@ msgstr "Resume chain"
 msgid "Retry"
 msgstr "Retry"
 
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Return home, attach an ext4 or exFAT drive and open through Backup."
+
 msgid "Review"
 msgstr "Review"
 
@@ -2108,6 +2534,9 @@ msgstr "Review errors and export a report"
 msgid "Review required"
 msgstr "Review required"
 
+msgid "Review…"
+msgstr "Review…"
+
 msgid "Risk of data loss. Check the target."
 msgstr "Risk of data loss. Check the target."
 
@@ -2116,6 +2545,9 @@ msgstr "Role and state"
 
 msgid "Role, speed and power"
 msgstr "Role, speed and power"
+
+msgid "Root digest mismatch"
+msgstr "Root digest mismatch"
 
 msgid "Root only"
 msgstr "Root only"
@@ -2134,6 +2566,18 @@ msgstr "Rust shell"
 
 msgid "Rust shell or Fedora chroot"
 msgstr "Rust shell or Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux labels"
+
+msgid "SHA finish"
+msgstr "SHA finish"
+
+msgid "SHA init"
+msgstr "SHA init"
+
+msgid "SHA update"
+msgstr "SHA update"
 
 msgid "SHA-256 is checked. No installation."
 msgstr "SHA-256 is checked. No installation."
@@ -2168,17 +2612,26 @@ msgstr "SSH with password"
 msgid "Safety checks"
 msgstr "Safety checks"
 
+msgid "Safety timer expire"
+msgstr "Safety timer expire"
+
 msgid "Sample text"
 msgstr "Sample text"
 
 msgid "Sample text only. Do not enter a password."
 msgstr "Sample text only. Do not enter a password."
 
+msgid "Saturday"
+msgstr "Saturday"
+
 msgid "Save"
 msgstr "Save"
 
 msgid "Save GPT"
 msgstr "Save GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Save GPT to RAM"
 
 msgid "Save GPT to USB and check"
 msgstr "Save GPT to USB and check"
@@ -2276,6 +2729,9 @@ msgstr "Send a signed image or insert a USB drive."
 msgid "Send the signature in ADB mode."
 msgstr "Send the signature in ADB mode."
 
+msgid "September"
+msgstr "September"
+
 msgid "Serial shell"
 msgstr "Serial shell"
 
@@ -2315,6 +2771,9 @@ msgstr "Set password and start SSH"
 msgid "Set size"
 msgstr "Set size"
 
+msgid "Set start"
+msgstr "Set start"
+
 msgid "Settings"
 msgstr "Settings"
 
@@ -2338,6 +2797,9 @@ msgstr "Shell"
 
 msgid "Shell and files"
 msgstr "Shell and files"
+
+msgid "Short image"
+msgstr "Short image"
 
 msgid "Show"
 msgstr "Show"
@@ -2372,6 +2834,9 @@ msgstr "Since install "
 msgid "Size"
 msgstr "Size"
 
+msgid "Size "
+msgstr "Size "
+
 msgid "Size ↓"
 msgstr "Size ↓"
 
@@ -2383,6 +2848,9 @@ msgstr "Slot "
 
 msgid "Slot change currently locked."
 msgstr "Slot change currently locked."
+
+msgid "Slot unavailable"
+msgstr "Slot unavailable"
 
 msgid "Snapshot"
 msgstr "Snapshot"
@@ -2429,6 +2897,12 @@ msgstr "Standalone Recovery · PID 1"
 msgid "Start"
 msgstr "Start"
 
+msgid "Start "
+msgstr "Start "
+
+msgid "Start ZRAM"
+msgstr "Start ZRAM"
+
 msgid "Start backup"
 msgstr "Start backup"
 
@@ -2458,6 +2932,9 @@ msgstr "Stop"
 
 msgid "Stop SSH"
 msgstr "Stop SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Stop empty ZRAM"
 
 msgid "Stop network"
 msgstr "Stop network"
@@ -2513,6 +2990,12 @@ msgstr "Summary"
 msgid "Summary exported"
 msgstr "Summary exported"
 
+msgid "Sunday"
+msgstr "Sunday"
+
+msgid "Super digest mismatch"
+msgstr "Super digest mismatch"
+
 msgid "Supported"
 msgstr "Supported"
 
@@ -2522,11 +3005,20 @@ msgstr "Suspended"
 msgid "Swap"
 msgstr "Swap"
 
+msgid "Swap in use · clears on reboot"
+msgstr "Swap in use · clears on reboot"
+
 msgid "Swap · At least 1 GiB"
 msgstr "Swap · At least 1 GiB"
 
+msgid "Swappiness"
+msgstr "Swappiness"
+
 msgid "Swipe up to unlock"
 msgstr "Swipe up to unlock"
+
+msgid "Sync failed"
+msgstr "Sync failed"
 
 msgid "System and disk"
 msgstr "System and disk"
@@ -2585,6 +3077,15 @@ msgstr "Temporary files · RAM"
 msgid "Terminal"
 msgstr "Terminal"
 
+msgid "Terminal limit"
+msgstr "Terminal limit"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "The boot image and rollback path could not be verified. Keep the active slot."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "The destination differs from the source. Keep the original and try another drive."
+
 msgid "The original GPT cannot restore files."
 msgstr "The original GPT cannot restore files."
 
@@ -2603,6 +3104,9 @@ msgstr "This control requires an active desktop session."
 msgid "This operation requires an installed Fedora administrator."
 msgstr "This operation requires an installed Fedora administrator."
 
+msgid "Thursday"
+msgstr "Thursday"
+
 msgid "Timeout"
 msgstr "Timeout"
 
@@ -2614,6 +3118,9 @@ msgstr "Total DNF cache "
 
 msgid "Touch to apply"
 msgstr "Touch to apply"
+
+msgid "Trailing image bytes"
+msgstr "Trailing image bytes"
 
 msgid "Transfer cancelled."
 msgstr "Transfer cancelled."
@@ -2630,11 +3137,17 @@ msgstr "Transfer only · Installation requires signature"
 msgid "Transfer state unavailable."
 msgstr "Transfer state unavailable."
 
+msgid "Truncated ZIP member"
+msgstr "Truncated ZIP member"
+
 msgid "Trusted computer · SHA-256"
 msgstr "Trusted computer · SHA-256"
 
 msgid "Trusted computers"
 msgstr "Trusted computers"
+
+msgid "Tuesday"
+msgstr "Tuesday"
 
 msgid "Turbo charge"
 msgstr "Turbo charge"
@@ -2653,6 +3166,9 @@ msgstr "Type to confirm · ERASE USERDATA"
 
 msgid "UFS and ownership"
 msgstr "UFS and ownership"
+
+msgid "UFS driver"
+msgstr "UFS driver"
 
 msgid "UFS free"
 msgstr "UFS free"
@@ -2690,11 +3206,17 @@ msgstr "USB backups"
 msgid "USB chain verified"
 msgstr "USB chain verified"
 
+msgid "USB change · Data loss risk"
+msgstr "USB change · Data loss risk"
+
 msgid "USB configured"
 msgstr "USB configured"
 
 msgid "USB connection"
 msgstr "USB connection"
+
+msgid "USB devices"
+msgstr "USB devices"
 
 msgid "USB drive"
 msgstr "USB drive"
@@ -2753,11 +3275,20 @@ msgstr "Unallocated"
 msgid "Unavailable"
 msgstr "Unavailable"
 
+msgid "Undo"
+msgstr "Undo"
+
 msgid "Undo only the last unused creation"
 msgstr "Undo only the last unused creation"
 
 msgid "Undo…"
 msgstr "Undo…"
+
+msgid "Unexpected UFS extent"
+msgstr "Unexpected UFS extent"
+
+msgid "Unexpected shutdown"
+msgstr "Unexpected shutdown"
 
 msgid "Unknown"
 msgstr "Unknown"
@@ -2774,14 +3305,38 @@ msgstr "Unlock rotation"
 msgid "Unlock storage"
 msgstr "Unlock storage"
 
+msgid "Unlock the encrypted disk first."
+msgstr "Unlock the encrypted disk first."
+
 msgid "Unmount"
 msgstr "Unmount"
 
 msgid "Unmount Fedora and run a read-only e2fsck check."
 msgstr "Unmount Fedora and run a read-only e2fsck check."
 
+msgid "Unsafe device or power state"
+msgstr "Unsafe device or power state"
+
+msgid "Unspecified failure"
+msgstr "Unspecified failure"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Unsupported or corrupt Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Unsupported or damaged fastboot ZIP"
+
 msgid "Unsupported payload"
 msgstr "Unsupported payload"
+
+msgid "Unsupported sparse chunk"
+msgstr "Unsupported sparse chunk"
+
+msgid "Until reboot"
+msgstr "Until reboot"
+
+msgid "Unverified partition geometry"
+msgstr "Unverified partition geometry"
 
 msgid "Update"
 msgstr "Update"
@@ -2797,6 +3352,12 @@ msgstr "Updating"
 
 msgid "Uptime"
 msgstr "Uptime"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Use disposable USB media only. Filesystem unchanged."
 
 msgid "Use key only"
 msgstr "Use key only"
@@ -2816,6 +3377,9 @@ msgstr "User session"
 msgid "Verified"
 msgstr "Verified"
 
+msgid "Verify"
+msgstr "Verify"
+
 msgid "Verify ZIP"
 msgstr "Verify ZIP"
 
@@ -2833,6 +3397,9 @@ msgstr "Verify four Fedora images for installation. Xiaomi firmware verification
 
 msgid "Verify host key · reget / reput"
 msgstr "Verify host key · reget / reput"
+
+msgid "Verify image"
+msgstr "Verify image"
 
 msgid "Verify installer…"
 msgstr "Verify installer…"
@@ -2876,11 +3443,23 @@ msgstr "Waiting for host"
 msgid "Waiting for the computer"
 msgstr "Waiting for the computer"
 
+msgid "Warm"
+msgstr "Warm"
+
 msgid "Warning"
 msgstr "Warning"
 
+msgid "Watchdog"
+msgstr "Watchdog"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog timer expire"
+
 msgid "Wear warning"
 msgstr "Wear warning"
+
+msgid "Wednesday"
+msgstr "Wednesday"
 
 msgid "Wi-Fi device unavailable."
 msgstr "Wi-Fi device unavailable."
@@ -2915,6 +3494,9 @@ msgstr "Write"
 msgid "Write and verify"
 msgstr "Write and verify"
 
+msgid "Write failed"
+msgstr "Write failed"
+
 msgid "Write image"
 msgstr "Write image"
 
@@ -2927,11 +3509,17 @@ msgstr "Write to partition…"
 msgid "Write unverified. Preserve your USB backup."
 msgstr "Write unverified. Preserve your USB backup."
 
+msgid "Writeback"
+msgstr "Writeback"
+
 msgid "Write…"
 msgstr "Write…"
 
 msgid "Writing image"
 msgstr "Writing image"
+
+msgid "Wrong UFS LUN"
+msgstr "Wrong UFS LUN"
 
 msgid "You could lose data or prevent Linux from booting."
 msgstr "You could lose data or prevent Linux from booting."
@@ -2947,6 +3535,12 @@ msgstr "Your home folder · Read-only commands"
 
 msgid "ZIP and .sha256 do not match. Get a fresh copy."
 msgstr "ZIP and .sha256 do not match. Get a fresh copy."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM needs at least 1.5 GiB available."
+
+msgid "ext4 error"
+msgstr "ext4 error"
 
 msgid "raw"
 msgstr "raw"
