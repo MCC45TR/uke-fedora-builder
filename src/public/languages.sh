@@ -72,7 +72,8 @@ public_language_audit() {
     local -A directories=()
     case $desktop in
         core) required='';;
-        kde|nextkde|plasma-mobile) required='org.kde.plasmasetup.mo plasma_login.mo plasmashell.mo';;
+        plasma-mobile) required='plasma_login.mo plasmashell.mo';;
+        kde|nextkde) required='org.kde.plasmasetup.mo plasma_login.mo plasmashell.mo';;
         gnome) required='gnome-initial-setup.mo gnome-shell.mo gdm.mo';;
         cutefish)
             # shellcheck source=cutefish-profile.sh
@@ -142,7 +143,8 @@ public_language_audit() {
     done
     case $desktop in
         kde|nextkde|plasma-mobile)
-            (( ${#directories[@]} >= 80 && shell >= 40 && setup >= 30 && login >= 30 )) || {
+            [[ $desktop == plasma-mobile ]] || (( setup >= 30 )) || return 1
+            (( ${#directories[@]} >= 80 && shell >= 40 && login >= 30 )) || {
                 echo 'KDE language breadth below the retained multilingual policy' >&2; return 1;
             };;
     esac

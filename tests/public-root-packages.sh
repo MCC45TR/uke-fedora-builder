@@ -52,7 +52,9 @@ for channel in stable dev; do
             if contains uke-additional || contains uke-core || contains uke-hw || contains uke-power || contains uke-sensors; then exit 1; fi
             if contains uke-pipewire || contains uke-pipewire-pulseaudio; then exit 1; fi
             if [[ $desktop == kde || $desktop == plasma-mobile || $desktop == nextkde ]]; then
-                contains plasma-setup
+                if [[ $desktop == plasma-mobile ]];then
+                    if contains plasma-setup || contains uke-kde-mobile-meta;then exit 1;fi
+                else contains plasma-setup;fi
                 [[ $desktop != nextkde ]] || { contains nextkde; contains quickshell; }
                 if [[ $desktop == plasma-mobile ]]; then contains plasma-mobile; contains plasma-settings; contains plasma-keyboard; contains qmlkonsole; if contains uke-kde-plasma-meta; then exit 1; fi; fi
                 if contains gdm; then exit 1; fi

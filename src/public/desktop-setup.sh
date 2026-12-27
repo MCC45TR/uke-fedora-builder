@@ -55,31 +55,44 @@ public_desktop_setup() {
             printf '{"account_setup":"deferred-to-desktop","credentials_included":false}\n' > "$receipt"
             return;;
         kde|plasma-mobile|nextkde)
-            rpm --root "$root" -q plasma-setup plasma-keyboard plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
+            rpm --root "$root" -q plasma-keyboard plasma-login-manager kde-settings-plasmalogin kio-admin >/dev/null
             rpm --root "$root" -ql kio-admin > /job/artifacts/kio-admin-files.txt
             grep -E '/kio/.*admin.*\.so$' /job/artifacts/kio-admin-files.txt
             grep -E '/polkit-1/actions/.*kio.*admin.*\.policy$' /job/artifacts/kio-admin-files.txt
             grep -E '/libexec/.*kio.*admin' /job/artifacts/kio-admin-files.txt
             rpm --root "$root" -q polkit >/dev/null
             [[ ! -e $root/etc/plasma-setup-done ]]
-            chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
-            chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
+            if [[ $desktop != plasma-mobile ]]; then
+                rpm --root "$root" -q plasma-setup >/dev/null || return 1
+                chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/plasmasetuprc --group Accounts --key UserGroups wheel
+                chroot "$root" /usr/bin/systemd-sysusers /usr/lib/sysusers.d/plasma-setup-sysuser.conf
+            fi
             if [[ ${4:-stable} == dev || ${5:-} =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
+                if [[ $desktop == plasma-mobile ]];then
+                    rpm --root "$root" -q --whatprovides "uke-control-gui-qt >= 1.82.0" >/dev/null || return 1
+                    rpm --root "$root" -q --whatprovides "uke-plasma-keyboard-rs >= 6.32.1" >/dev/null || return 1
+                fi
                 local provider=/usr/share/applications/org.uke.PlasmaKeyboardRust.desktop
                 rpm --root "$root" -q uke-plasma-keyboard-rs >/dev/null || return
                 [[ -x $root/usr/bin/uke-plasma-keyboard-rs &&
                    $(rpm --root "$root" -qf --qf "%{NAME}" "$provider") == uke-plasma-keyboard-rs &&
                    $(chroot "$root" /usr/bin/kreadconfig6 --file /etc/xdg/kwinrc --group Wayland --key InputMethod) == "$provider" ]] || return 1
-                public_plasma_setup_apps "$root" || return
+                if [[ $desktop != plasma-mobile ]]; then public_plasma_setup_apps "$root" || return; fi
             fi
-            public_plasma_setup_keyboard "$root" "${4:-stable}" "${5:-}" || return
-            systemctl --root="$root" enable plasma-setup.service plasmalogin.service
+
+            systemctl --root="$root" enable plasmalogin.service
+            if [[ $desktop != plasma-mobile ]]; then
+                public_plasma_setup_keyboard "$root" "${4:-stable}" "${5:-}" || return
+                systemctl --root="$root" enable plasma-setup.service || return 1
+            fi
             if [[ $desktop == plasma-mobile ]]; then
                 rpm --root "$root" -q plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile >/dev/null
                 [[ -f $root/usr/share/wayland-sessions/plasma-mobile.desktop ]]
                 [[ -f $root/usr/share/plasma/look-and-feel/org.fedoraproject.fedora.mobile/metadata.json ]]
                 chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage org.fedoraproject.fedora.mobile
                 chroot "$root" /usr/bin/kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --key PreselectedSession /usr/share/wayland-sessions/plasma-mobile.desktop
+                [[ ! -e $root/usr/lib/systemd/system/plasma-setup.service ]] || return 1
+                printf '{"account_setup":"recovery","credentials_included":false,"autologin_enabled":false}\n' > "$receipt"
             fi
             if [[ $desktop == nextkde ]]; then
                 rpm --root "$root" -q nextkde quickshell >/dev/null
@@ -97,7 +110,7 @@ OnlyShowIn=KDE;
 X-KDE-autostart-phase=2
 AUTOSTART
             fi
-            printf '{"account_setup":"plasma-setup","credentials_included":false}\n' > "$receipt";;
+            [[ $desktop == plasma-mobile ]] || printf '{"account_setup":"plasma-setup","credentials_included":false}\n' > "$receipt";;
         gnome)
             rpm --root "$root" -q gdm gnome-initial-setup gnome-shell >/dev/null
             mkdir -p "$root/etc/gdm"

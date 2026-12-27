@@ -63,7 +63,9 @@ Package assembly never falls back to source compilation. `dev` selects
 `--kernel-rpm` can freeze an exact published kernel release. Kernel source options
 require `--build-from-source` for image builds. Plasma Mobile uses the original
 Fedora mobile environment and application groups from the November 14 reference
-compose, with original Plasma Setup, touch keyboard and mobile look-and-feel.
+compose, with the touch keyboard and mobile look-and-feel. The Mobile profile
+requires account provisioning in compatible Recovery before login. It has no
+preset user and omits Plasma Setup. Do not flash it without an account provisioning path.
 See the [current profiles and installation limits](docs/IMAGE-PROFILES.md).
 Existing release assets retain their original compatibility records.
 

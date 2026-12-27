@@ -63,6 +63,7 @@ jq -e --slurpfile rescue "$seed/rescue-source/kernel-info.json" --arg channel "$
     (if $desktop=="cutefish" then .account_setup=="uke-cutefish-firstboot" and
       .firstboot_backend_input_tests and .systemd_units_verified and .root_password_locked and
       .autologin_enabled==false else true end) and
+    (if $desktop=="plasma-mobile" then .account_setup=="recovery" and .credentials_included==false else true end) and
     (if $desktop=="gnome" then .account_setup=="gnome-initial-setup" else true end) and
     .kernel_release==$release and (.rpm_version_release+.rpm_dist)==$evr and .kernel_source_commit==$source and
     .kernel_profile==$kernel_profile and .kernel_rpm_signature=="verified COPR signature" and
@@ -232,17 +233,27 @@ if [[ $channel == dev || $release =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
             fi
         done
     else
-        # Verify the serialized filesystem, including the systemd activation link.
-        # shellcheck source=../public/first-encryption.sh
-        # shellcheck disable=SC1091
-        source "$repo/src/public/first-encryption.sh"
-        public_encryption_readback "$work/userdata.raw"
-        enrollment=true
-        support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
-            /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
-            /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy
-            /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
-            /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+        if [[ $desktop_profile == plasma-mobile ]];then
+            for path in /usr/lib/systemd/system/plasma-setup.service /usr/libexec/plasma-setup /etc/uke-first-encryption;do
+                info=$(LC_ALL=C debugfs -R "stat $path" "$work/userdata.raw" 2>&1) || exit 1
+                grep -Fq "File not found" <<<"$info" || exit 1
+            done
+            support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
+                /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
+                /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy)
+        else
+            # Verify the serialized filesystem, including the systemd activation link.
+            # shellcheck source=../public/first-encryption.sh
+            # shellcheck disable=SC1091
+            source "$repo/src/public/first-encryption.sh"
+            public_encryption_readback "$work/userdata.raw"
+            enrollment=true
+            support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
+                /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
+                /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy
+                /usr/share/plasma/packages/org.uke.plasmasetup.encryption/contents/ui/main.qml
+                /usr/libexec/uke-control-qt/first-setup-ready /etc/uke-first-encryption)
+        fi
     fi
     if [[ $both_slots == true ]]; then
         support+=(/usr/lib/systemd/system/uke-managed-firmware.service /usr/lib/modprobe.d/uke-managed-firmware.conf)
@@ -251,7 +262,7 @@ if [[ $channel == dev || $release =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
         debugfs -R "stat $path" "$work/userdata.raw" | grep -E '^Inode: +[0-9]+ +Type: regular ' ||
             { echo "Missing disk encryption input in userdata: $path" >&2; exit 1; }
     done
-    encryption=$(jq -nc --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:$setup,control_gtk:($setup|not),
+    encryption=$(jq -nc --arg desktop "$desktop_profile" --argjson setup "$enrollment" '{encrypted_at_install:false,control_qt:($desktop!="gnome"),control_gtk:($desktop=="gnome"),
         plasma_setup:$setup,automatic_unlock:"hwkm",requires_compatible_slots:true}')
     debugfs -R "stat /etc/systemd/system/graphical.target.wants/uke-userdata-accept.service" "$work/userdata.raw" |
         grep -F 'Fast link dest: "/usr/lib/systemd/system/uke-userdata-accept.service"'
@@ -471,6 +482,8 @@ another operating system running on this tablet.
 TEXT
     if [[ $enrollment == true ]]; then
         echo 'Choose encryption in Plasma Setup or open Storage in Uke Control (Qt) later.' >> "$work/README.txt"
+    elif [[ $desktop_profile == plasma-mobile ]];then
+        echo "Create the first account in compatible Recovery before login. Choose Storage in Uke Control (Qt) for encryption after login." >> "$work/README.txt"
     else
         echo 'In Uke Control (GTK), select Status > Encrypt Linux disk and confirm with your account password.' >> "$work/README.txt"
     fi

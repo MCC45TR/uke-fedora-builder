@@ -11,7 +11,7 @@ packages() { printf '%s-0:1-1.fc46.aarch64\n' "$@" | sort; }
 for desktop in kde plasma-mobile gnome cutefish nextkde; do
     case $desktop in
         kde) packages plasma-workspace plasma-setup libplasma > "$work/$desktop";;
-        plasma-mobile) packages plasma-workspace plasma-setup plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile > "$work/$desktop";;
+        plasma-mobile) packages plasma-workspace plasma-login-manager plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile > "$work/$desktop";;
         gnome) packages gnome-shell gdm gnome-initial-setup libplasma plasma-workspace-common > "$work/$desktop";;
         cutefish) mapfile -t selected < <(jq -r '.required_packages[]' "$builder/configs/images/cutefish-rawhide.json"); packages "${selected[@]}" gnome-keyring qt6-qtbase > "$work/$desktop";;
         nextkde) packages plasma-workspace plasma-setup nextkde quickshell > "$work/$desktop";;
@@ -33,6 +33,8 @@ for desktop in kde plasma-mobile gnome cutefish nextkde; do
     done
     mv "$work/selected" "$work/$desktop"
 done
+packages plasma-setup >> "$work/plasma-mobile"
+if public_desktop_isolation "$work/plasma-mobile" plasma-mobile >/dev/null 2>&1;then exit 1;fi
 packages plasma-workspace >> "$work/gnome"
 if public_desktop_isolation "$work/gnome" gnome > /dev/null 2>&1; then exit 1; fi
 packages gnome-shell >> "$work/kde"

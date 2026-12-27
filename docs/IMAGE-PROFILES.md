@@ -27,7 +27,12 @@ inside the worker. Its key and repository stay outside the Dev root.
 
 ### Root encryption on Dev
 
-The ext4 Fastboot images start unencrypted. Plasma Setup offers encryption
+Plasma Mobile omits Plasma Setup. It requires a compatible account provisioning
+step in Recovery before first login. The image has no default credentials.
+Do not install Mobile without that step. Encryption remains available in
+Uke Control (Qt) after login.
+
+The ext4 Fastboot images start unencrypted. On desktop Plasma, Plasma Setup offers encryption
 when creating the first account. To enable it later, use **Storage** in
 Uke Control (Qt) on Plasma or **Status → Encrypt Linux disk** in Uke Control
 (GTK) on GNOME. Back up your data, connect power

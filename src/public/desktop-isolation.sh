@@ -11,8 +11,8 @@ public_desktop_isolation() {
             source /builder/src/public/shared-core.sh
             public_core_desktop_free "$inventory" || return;;
         plasma-mobile)
-            required=(plasma-workspace plasma-setup plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile)
-            forbidden=(gnome-shell gdm cutefish-desktop nextkde uke-kde-plasma-meta);;
+            required=(plasma-workspace plasma-login-manager plasma-mobile plasma-settings plasma-keyboard plasma-lookandfeel-fedora-mobile)
+            forbidden=(gnome-shell gdm cutefish-desktop nextkde uke-kde-plasma-meta plasma-setup);;
         kde)
             required=(plasma-workspace plasma-setup)
             forbidden=(gnome-shell gdm cutefish-desktop nextkde);;

@@ -25,7 +25,8 @@ for desktop in core kde nextkde plasma-mobile gnome cutefish; do
     cp "$work/base.tsv" "$work/$desktop.tsv"
     case $desktop in
         core) catalogs='';;
-        kde|nextkde|plasma-mobile) catalogs='org.kde.plasmasetup.mo plasma_login.mo plasmashell.mo';;
+        plasma-mobile) catalogs='plasma_login.mo plasmashell.mo';;
+        kde|nextkde) catalogs='org.kde.plasmasetup.mo plasma_login.mo plasmashell.mo';;
         gnome) catalogs='gnome-initial-setup.mo gnome-shell.mo gdm.mo';;
         cutefish) catalogs='';;
     esac
@@ -39,6 +40,7 @@ for desktop in core kde nextkde plasma-mobile gnome cutefish; do
                 dir=/usr/share/locale/fixture_$n/LC_MESSAGES
                 mkdir -p "$work/$desktop$dir"
                 for catalog in plasmashell.mo org.kde.plasmasetup.mo plasma_login.mo; do
+                    if [[ $desktop == plasma-mobile && $catalog == org.kde.plasmasetup.mo ]];then continue;fi
                     printf 'catalog\n' > "$work/$desktop$dir/$catalog"
                     printf '%s/%s\t0\tfixture\n' "$dir" "$catalog" >> "$work/$desktop.tsv"
                 done

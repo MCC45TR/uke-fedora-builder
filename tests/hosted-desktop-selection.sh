@@ -26,7 +26,7 @@ for desktop in kde-plasma gnome kde-mobile; do
     [[ $status == 77 ]]
     grep -Fx "$desktop" "$fixture/arguments" > /dev/null
     grep -Fx -- '--kernel-profile' "$fixture/arguments" > /dev/null
-    grep -Fx 'unstable' "$fixture/arguments" > /dev/null
+    grep -A1 -Fx -- '--kernel-profile' "$fixture/arguments" | grep -Fx 'dev' > /dev/null
     grep -Fx '7.3.3-28.fc46' "$fixture/arguments" > /dev/null
 done
 status=0

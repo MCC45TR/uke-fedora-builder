@@ -54,7 +54,9 @@ public_root_packages() {
                 fi;;
         esac
         [[ $desktop != kde ]] || selection+=(uke-kstage)
-        [[ $desktop != plasma-mobile ]] || selection+=(uke-kde-mobile-meta)
+        # The published mobile meta depends on plasma-setup. Use the explicit
+        # mobile profile until the meta can be selected without a second wizard.
+        [[ $desktop != plasma-mobile ]] || selection+=(plasma-login-manager)
     fi
     if [[ $desktop == plasma-mobile ]]; then
         local mobile_profile mobile_selection

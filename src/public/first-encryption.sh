@@ -52,6 +52,11 @@ public_first_encryption() {
         done
         return 0
     fi
+    # Mobile keeps Qt storage encryption after login, without Plasma Setup.
+    if [[ $desktop == plasma-mobile ]]; then
+        [[ ! -e $root/etc/uke-first-encryption && ! -L $root/etc/uke-first-encryption ]] || return 1
+        return 0
+    fi
     for path in etc etc/systemd etc/systemd/system etc/systemd/system/plasma-setup.service.wants \
                 usr usr/share usr/share/plasma usr/share/plasma/packages; do
         [[ ! -L $root/$path && ( ! -e $root/$path || -d $root/$path ) ]] || return 1

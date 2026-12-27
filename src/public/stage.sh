@@ -412,6 +412,7 @@ if jq -e '.kernel_rpm_signature == "verified COPR signature"' /job/artifacts/ker
 fi
 # Source-built local RPMs are unsigned. Remote RPM signature checks stay enabled.
 excluded=$(public_root_exclusions "$KERNEL_PROFILE")
+[[ $desktop != plasma-mobile ]] || excluded+=,plasma-setup,uke-kde-mobile-meta
 dnf=(dnf5 "${cache_flags[@]}" ${arch_flags[@]+"${arch_flags[@]}"} --use-host-config --installroot="$root" --releasever="$fedora_release"
     --disable-repo='*' --enable-repo=uke-selected
     --setopt=cachedir="/cache/dnf-$channel" --setopt=keepcache=True
@@ -577,7 +578,7 @@ if [[ $filesystem == ext4 ]]; then
     # shellcheck source=first-boot-policy.sh
     # shellcheck disable=SC1091
     source /builder/src/public/first-boot-policy.sh
-    public_first_boot_policy "$root" /job/artifacts/first-boot-policy.json "$root_source"
+    public_first_boot_policy "$root" /job/artifacts/first-boot-policy.json "$root_source" "$desktop"
     for boot_partition in userdata linux; do
         generated=/job/fstab-generated/$boot_partition
         mkdir -p "$generated"/{normal,early,late}

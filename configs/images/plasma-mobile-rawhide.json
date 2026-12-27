@@ -23,7 +23,8 @@
   "packages": [
     "plasma-mobile",
     "plasma-mobile-sounds",
-    "plasma-setup",
+    "plasma-workspace",
+    "qt6-qtimageformats",
     "bluedevil",
     "fedora-flathub-remote",
     "fedora-workstation-repositories",
@@ -64,7 +65,7 @@
   ],
   "session": "/usr/share/wayland-sessions/plasma-mobile.desktop",
   "look_and_feel": "org.fedoraproject.fedora.mobile",
-  "account_setup": "plasma-setup",
+  "account_setup": "recovery",
   "credentials_included": false,
   "hardware_tested": false
 }
