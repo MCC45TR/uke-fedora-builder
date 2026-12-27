@@ -309,8 +309,7 @@ fn open_writer(f: &File) -> io::Result<File> {
     size(&writer)?;
     Ok(writer)
 }
-pub(super) fn update(op: &str, slot: i32) -> io::Result<()> {
-    need(matches!(slot, 1 | 2), "Unproven boot slot")?;
+pub(super) fn update(op: &str, slot: impl FnOnce() -> io::Result<i32>) -> io::Result<()> {
     let auto = op == "--recovery-sync";
     let apply = op != "--recovery-plan";
     let lock = File::open(LOCK)?;
@@ -320,7 +319,11 @@ pub(super) fn update(op: &str, slot: i32) -> io::Result<()> {
             && Path::new(LOCK).canonicalize()? == Path::new(LOCK),
         "Untrusted kernel lock",
     )?;
-    protect_slots(&lock)?;
+    if !protect_slots(&lock, auto)? {
+        return Ok(());
+    }
+    let slot = slot()?;
+    need(matches!(slot, 1 | 2), "Unproven boot slot")?;
     let parts = [probes::block(LABELS[0])?, probes::block(LABELS[1])?];
     need(
         parts[0].metadata()?.rdev() != parts[1].metadata()?.rdev(),
@@ -351,7 +354,9 @@ pub(super) fn update(op: &str, slot: i32) -> io::Result<()> {
             "Install the runtime-capable first stage once on both slots",
         );
     }
-    firmware::guards()?;
+    if !ready_to_write(firmware::guards(), auto)? {
+        return Ok(());
+    }
     let runtime = Runtime::installed()?;
     runtime_boot::validate(&runtime)?;
     println!("recovery_target={}", super::VERSION);
@@ -468,9 +473,48 @@ mod tests {
 // deploy::command holds the exclusive Recovery directory lock. Kernel
 // staging needs LOCK_EX on the kernel lock, while ukectl status, including
 // the transaction guard, opens its own descriptor and needs LOCK_SH.
-fn protect_slots(lock: &File) -> io::Result<()> {
-    lock.try_lock_shared()
-        .map_err(|_| io::Error::other("Boot update in progress"))
+fn protect_slots(lock: &File, auto: bool) -> io::Result<bool> {
+    acquire(lock.try_lock_shared(), auto, "boot_update")
+}
+
+pub(super) fn acquire(
+    result: Result<(), fs::TryLockError>,
+    auto: bool,
+    reason: &'static str,
+) -> io::Result<bool> {
+    ready_to_write(
+        result.map_err(|error| match error {
+            fs::TryLockError::WouldBlock => io::Error::new(io::ErrorKind::WouldBlock, reason),
+            fs::TryLockError::Error(error) => error,
+        }),
+        auto,
+    )
+}
+
+fn ready_to_write(result: io::Result<()>, auto: bool) -> io::Result<bool> {
+    match result {
+        Ok(()) => Ok(true),
+        Err(error) if auto && error.kind() == io::ErrorKind::WouldBlock => {
+            println!("recovery_pair=deferred reason={error}");
+            Ok(false)
+        }
+        Err(error) => Err(error),
+    }
+}
+
+#[test]
+fn auto_sync_only_defers_when_busy() {
+    for auto in [true, false] {
+        let denied = fs::TryLockError::Error(io::ErrorKind::PermissionDenied.into());
+        assert_eq!(
+            acquire(Err(denied), auto, "busy").unwrap_err().kind(),
+            io::ErrorKind::PermissionDenied
+        );
+        assert!(ready_to_write(Err(io::Error::other("invalid status")), auto).is_err());
+        assert!(ready_to_write(Ok(()), auto).unwrap());
+    }
+    assert!(!ready_to_write(Err(io::ErrorKind::WouldBlock.into()), true).unwrap());
+    assert!(ready_to_write(Err(io::ErrorKind::WouldBlock.into()), false).is_err());
 }
 
 #[test]
@@ -479,13 +523,14 @@ fn allows_slot_inspection_and_excludes_staging() {
     fs::create_dir(&dir).unwrap();
     let open = || File::open(&dir).unwrap();
     let (sync, status, stage) = (open(), open(), open());
-    protect_slots(&sync).unwrap();
+    assert!(protect_slots(&sync, false).unwrap());
     status.try_lock_shared().unwrap();
     assert!(stage.try_lock().is_err());
     drop(status);
     assert!(stage.try_lock().is_err());
     drop(sync);
     stage.try_lock().unwrap();
-    assert!(protect_slots(&open()).is_err());
+    assert!(protect_slots(&open(), false).is_err());
+    assert!(!protect_slots(&open(), true).unwrap());
     fs::remove_dir(dir).unwrap();
 }

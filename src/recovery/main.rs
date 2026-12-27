@@ -140,7 +140,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.22.1";
+const VERSION: &str = "3.22.2";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1760,6 +1760,8 @@ fn settings_require_same_unlocked_network_owner(){
     b.guest_active=true;
     assert!(!b.preferences_session());
     b.guest_active=false;
+    // A parallel test may fork before exec. Disconnect even if it inherited the fd.
+    peer.shutdown(std::net::Shutdown::Both).unwrap();
     drop(peer);
     assert!(!b.preferences_session());
 }

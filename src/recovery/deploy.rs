@@ -144,19 +144,24 @@ pub fn command(op: &str) -> io::Result<()> {
         meta.is_dir() && meta.uid() == 0 && meta.mode() & 0o077 == 0 && dir.canonicalize()? == dir,
     )?;
     let lock = File::open(dir)?;
-    lock.try_lock()
-        .map_err(|_| io::Error::other("Recovery transaction busy"))?;
+    if !super::runtime_ab::acquire(lock.try_lock(), op == "--recovery-sync", "recovery_busy")? {
+        return Ok(());
+    }
     let boot = verified_boot()?;
-    let slot = fedora_slot(
+    let slot = || fedora_slot(
         &super::read("/proc/cmdline"),
         &super::read("/proc/bootconfig"),
         running_image_slot,
-    )?;
-    match op {
-        "--recovery-plan" | "--recovery-update" | "--recovery-sync" => {
-            require(!dir.join("firmware-request").try_exists()?)?;
-            super::runtime_ab::update(op, slot)
+    );
+    if matches!(op, "--recovery-plan" | "--recovery-update" | "--recovery-sync") {
+        if dir.join("firmware-request").try_exists()? {
+            println!("recovery_pair=firmware_pending");
+            return require(op == "--recovery-sync");
         }
+        return super::runtime_ab::update(op, slot);
+    }
+    let slot = slot()?;
+    match op {
         "--firmware-update" => super::firmware::stage(dir, &boot),
         "--firmware-apply" => super::firmware::apply(dir, &boot),
         "--firmware-audit" => super::firmware::audit(),

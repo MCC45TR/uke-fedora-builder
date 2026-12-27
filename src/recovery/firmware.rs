@@ -35,14 +35,21 @@ fn query(bin: &str, args: &[&str]) -> io::Result<String> {
     need(o.status.success(), bin)?;
     String::from_utf8(o.stdout).map_err(|_| io::Error::other("Invalid output"))
 }
+fn available(ok: bool, reason: &'static str) -> io::Result<()> {
+    if ok {
+        Ok(())
+    } else {
+        Err(io::Error::new(io::ErrorKind::WouldBlock, reason))
+    }
+}
 pub(super) fn guards() -> io::Result<()> {
-    need(
+    available(
         super::battery() >= 36
             && super::read("/sys/class/power_supply/qcom-battmgr-bat/health") == "Good"
             && super::fedora::dry(),
         "Charge protection or power check failed",
     )?;
-    need(
+    available(
         !Path::new("/system-update").is_symlink()
             && !Path::new("/etc/system-update").is_symlink()
             && !Path::new(TOP).join("request").try_exists()?,
@@ -52,10 +59,11 @@ pub(super) fn guards() -> io::Result<()> {
     let mut check=tool("jq").args(["-e",r#".issues==[] and .kernel_approval.phase=="stable" and .kernel_approval.running_kernel_approved and .kernel_approval.accepted_kernel_verified and .current_slot==.next_boot_slot and .current_slot==.gpt_selected_slot and .update_policy.automatic_fallback and (.current_slot as $running | any(.slots[]; .slot!=$running and .bootable and .boot_successful))"#])
         .stdin(Stdio::piped()).stdout(Stdio::null()).spawn()?;
     check.stdin.take().unwrap().write_all(state.as_bytes())?;
-    need(
-        check.wait()?.success(),
-        "Kernel or rollback state is not ready",
-    )?;
+    match check.wait()?.code() {
+        Some(0) => (),
+        Some(1) => available(false, "Kernel or rollback state is not ready")?,
+        _ => return Err(io::Error::other("Invalid kernel status response")),
+    }
     need(
         unsafe { super::storage(3) } > 4 * 1024 * 1024 * 1024,
         "Insufficient installation reserve",
