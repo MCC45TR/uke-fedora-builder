@@ -1,4 +1,12 @@
-# Recovery 3.21.0 command guide
+# Recovery 3.22.0 command guide
+
+On the installed tablet, use `sudo uke-recoveryctl recovery-plan` to inspect
+both Recovery partitions without writing. Updating the signed
+`uke-recoveryctl` package schedules both slots. Use
+`sudo uke-recoveryctl recovery-update` to retry immediately and
+`journalctl -u uke-recovery-sync.service` to see the result.
+`pending_bootstrap` means at least one boot archive needs a one-time
+runtime-capable first stage. Both partitions stay untouched in that case.
 
 Use `ukerec display hz` for the panel's current rate and available modes.
 Choose a listed mode with e.g. `ukerec display hz 90`. Changes last until

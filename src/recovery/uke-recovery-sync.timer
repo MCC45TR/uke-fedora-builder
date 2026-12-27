@@ -1,0 +1,8 @@
+[Unit]
+Description=Check both Uke Recovery slots once after boot
+ConditionArchitecture=arm64
+ConditionPathExists=/proc/device-tree/compatible
+
+[Timer]
+OnBootSec=4min
+AccuracySec=30s

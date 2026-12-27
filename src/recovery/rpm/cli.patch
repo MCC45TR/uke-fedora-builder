@@ -4,14 +4,20 @@
                   "       uke-recoveryctl plan-mount esp|linux|linux-btrfs PARTUUID [SYSFS_ROOT]\n"
                   "       uke-recoveryctl mount-ro esp|linux|linux-btrfs PARTUUID\n"
                   "       uke-recoveryctl unmount esp|linux|linux-btrfs PARTUUID\n"
-+                 "       uke-recoveryctl reboot recovery|recovery-status|recovery-log|firmware-update|firmware-audit\n"
++                 "       uke-recoveryctl reboot recovery|recovery-status|recovery-plan|recovery-update|recovery-log|firmware-update|firmware-audit\n"
                   "       uke-recoveryctl rotation show|0|90|180|270\n";
      return 2;
  }
-@@ -160,6 +161,27 @@
+@@ -160,6 +161,33 @@
          }
          if (argc < 2) return usage();
          const std::string_view command = argv[1];
++        if (argc == 2 && (command == "recovery-plan" || command == "recovery-update")) {
++            const char* tool = "/usr/libexec/uke-recovery/recovery";
++            const char* arg = command == "recovery-plan" ? "--recovery-plan" : "--recovery-update";
++            execl(tool, tool, arg, static_cast<char*>(nullptr));
++            return 1;
++        }
 +        if (argc == 2 && (command == "firmware-update" || command == "firmware-audit")) {
 +            const char* tool = "/usr/libexec/uke-recovery/recovery";
 +            const char* arg = command == "firmware-update" ? "--firmware-update" : "--firmware-audit";

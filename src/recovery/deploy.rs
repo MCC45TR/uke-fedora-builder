@@ -153,6 +153,10 @@ pub fn command(op: &str) -> io::Result<()> {
         running_image_slot,
     )?;
     match op {
+        "--recovery-plan" | "--recovery-update" | "--recovery-sync" => {
+            require(!dir.join("firmware-request").try_exists()?)?;
+            super::runtime_ab::update(op, slot)
+        }
         "--firmware-update" => super::firmware::stage(dir, &boot),
         "--firmware-apply" => super::firmware::apply(dir, &boot),
         "--firmware-audit" => super::firmware::audit(),
@@ -203,7 +207,7 @@ fn valid_slot_or_unique_image_required() {
 // Recovery boot for the approved Image that pins these exact zstd bytes.
 // The in-kernel selector repeats the check before unpacking anything.
 const SELECTOR: &[u8] = b"Uke: verified recovery ramdisk, skipping embedded root";
-fn recovery_archive(mut input: impl io::Read) -> io::Result<Vec<u8>> {
+pub(super) fn recovery_archive(mut input: impl io::Read) -> io::Result<Vec<u8>> {
     let mut h = [0u8; 4096];
     input.read_exact(&mut h)?;
     let word = |i: usize| u32::from_le_bytes(h[i..i + 4].try_into().unwrap()) as usize;
@@ -223,6 +227,9 @@ fn recovery_archive(mut input: impl io::Read) -> io::Result<Vec<u8>> {
 }
 pub(crate) fn recovery_digest(input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
     let data = recovery_archive(input)?;
+    archive_digest(&data)
+}
+pub(super) fn archive_digest(data: &[u8]) -> io::Result<(u32, [u8; 32])> {
     let len = data.len();
     #[link(name = "crypto")]
     unsafe extern "C" {

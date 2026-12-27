@@ -10,6 +10,9 @@ mod care;
 mod compose;
 mod console;
 mod deploy;
+mod runtime_rpm;
+mod runtime_ab;
+mod runtime_boot;
 mod encrypted;
 mod fedora;
 mod files;
@@ -137,7 +140,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.21.0";
+const VERSION: &str = "3.22.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1385,6 +1388,13 @@ fn boot() {
         recovery_log::note(&format!("module {name} present={}", Path::new("/sys/module").join(name).is_dir()));
     }
     recovery_log::flush("modules loaded");
+    recovery_log::stage("checking signed runtime");
+    if let Err(error) = runtime_boot::activate() {
+        boot_note(&format!("using embedded recovery: {error}"));
+    }
+    start_interface();
+}
+fn start_interface() {
     if !date_ready() {
         run("/bin/hwclock", &["--hctosys", "--utc", "--noadjfile"]);
     }
@@ -1429,7 +1439,22 @@ fn boot() {
 }
 fn main() {
     if std::process::id() == 1 {
-        boot();
+        if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--runtime-v1"))
+            && Path::new("/.uke-runtime/activated").is_file()
+            && board_matches(&read("/proc/device-tree/compatible"))
+            && supported_model(&read("/proc/device-tree/model"))
+        {
+            unsafe { prctl(4, 0usize, 0usize, 0usize, 0usize); }
+            if !recovery_log::watchdog(Duration::from_secs(WATCHDOG_SECONDS)) {
+                abort_start("E_BOOT_WATCHDOG");
+            }
+            recovery_log::begin(format!("Uke Recovery {VERSION} signed runtime kernel={} base={} slot={} battery={}%",
+                read("/proc/sys/kernel/osrelease"), read("/.uke-runtime-base"),
+                observed(&read("/proc/cmdline"), &read("/proc/bootconfig")), battery()));
+            start_interface();
+        } else {
+            boot();
+        }
         loop {
             std::thread::park()
         }
@@ -1501,7 +1526,7 @@ fn main() {
         }
         Some(
             op @ ("--firmware-update" | "--firmware-apply" | "--firmware-audit" | "--check"
-            | "--reboot-recovery" | "--status"),
+            | "--recovery-plan" | "--recovery-update" | "--recovery-sync" | "--reboot-recovery" | "--status"),
         ) if args.len() == 2 => {
             if let Err(err) = deploy::command(op) {
                 eprintln!("Uke Recovery {op} failed. {err}");

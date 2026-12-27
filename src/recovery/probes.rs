@@ -65,7 +65,7 @@ fn boot_reason() -> String {
         field(&cfg, "androidboot.bootreason=")
     )
 }
-fn block(label: &str) -> io::Result<File> {
+pub(super) fn block(label: &str) -> io::Result<File> {
     let mut found = None;
     for node in paths("/sys/class/block") {
         let info = read(node.join("uevent"));
@@ -105,7 +105,7 @@ fn block(label: &str) -> io::Result<File> {
 fn word(h: &[u8], at: usize) -> u32 {
     u32::from_le_bytes(h[at..at + 4].try_into().unwrap())
 }
-fn kernel_len(h: &[u8; 4096]) -> io::Result<u64> {
+pub(super) fn kernel_len(h: &[u8; 4096]) -> io::Result<u64> {
     let size = word(h, 8);
     if !h.starts_with(b"ANDROID!")
         || !(3..=4).contains(&word(h, 40))

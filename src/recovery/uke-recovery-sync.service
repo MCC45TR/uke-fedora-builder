@@ -1,0 +1,16 @@
+[Unit]
+Description=Synchronize the signed Uke Recovery runtime on A and B
+ConditionArchitecture=arm64
+ConditionPathExists=/proc/device-tree/compatible
+ConditionPathExists=/var/lib/senemos/kernel-update/lock
+ConditionPathExists=!/var/lib/uke-recovery/firmware-request
+After=local-fs.target uke-usb-protection.service uke-recovery-firmware.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/uke-recovery/recovery --recovery-sync
+TimeoutStartSec=5min
+UMask=0077
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6

@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.21.0
+Version:        3.22.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -20,6 +20,7 @@ BuildRequires:  NetworkManager NetworkManager-wifi wpa_supplicant dbus-daemon ip
 BuildRequires:  openssh openssh-server openssh-clients crypto-policies pam
 Requires:       google-noto-sans-fonts
 Requires:       /usr/bin/sha256sum
+Requires:       /usr/bin/base64
 Requires:       /usr/bin/jq /usr/bin/systemctl /usr/bin/rpm
 Requires:       /usr/bin/rpmkeys /usr/bin/dnf5 /usr/bin/bash /usr/bin/lsblk
 # recovery --compose adds the target kernel's modules on the device.
@@ -55,6 +56,9 @@ install -Dm0644 linux-recovery/uke-recovery-firmware.service %{buildroot}%{_pref
 install -d -m0700 %{buildroot}%{_localstatedir}/lib/uke-recovery
 install -d %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants
 ln -s ../uke-recovery-firmware.service %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
+install -Dm0644 -t %{buildroot}%{_prefix}/lib/systemd/system linux-recovery/uke-recovery-sync.service linux-recovery/uke-recovery-sync.timer
+install -d %{buildroot}%{_prefix}/lib/systemd/system/timers.target.wants
+ln -s ../uke-recovery-sync.timer %{buildroot}%{_prefix}/lib/systemd/system/timers.target.wants/uke-recovery-sync.timer
 
 ln -s ../libexec/uke-recovery/recovery %{buildroot}%{_bindir}/ukerec
 
@@ -73,7 +77,7 @@ recovery-out/install-test
 recovery-out/ui-test
 UKE_REQUIRE_CODECS=1 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.21.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.22.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for lib in libturbojpeg.so.0 libwebp.so.7; do
     grep -Fxq "lib64/$lib" runtime-out/files
@@ -112,6 +116,11 @@ case "$(stat -f -c '%%T' "$TMPDIR")" in
         ;;
 esac
 
+%posttrans
+if [ -d /run/systemd/system ] && [ -e /proc/device-tree/compatible ] && [ -f /var/lib/senemos/kernel-update/lock ]; then
+    /usr/bin/systemctl daemon-reload && /usr/bin/systemctl --no-block start uke-recovery-sync.service || :
+fi
+
 %files
 %{_bindir}/ukerec
 %license linux-recovery/LICENSE
@@ -121,12 +130,18 @@ esac
 %dir %attr(0700,root,root) %{_localstatedir}/lib/uke-recovery
 %{_prefix}/lib/systemd/system/uke-recovery-firmware.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
+%{_prefix}/lib/systemd/system/uke-recovery-sync.service
+%{_prefix}/lib/systemd/system/uke-recovery-sync.timer
+%{_prefix}/lib/systemd/system/timers.target.wants/uke-recovery-sync.timer
 %license %{control_dir}/LICENSE-APACHE vendor/jsoncpp/LICENSE
 %doc SOURCE-REVISIONS linux-recovery/COMMANDS.md linux-recovery/RESCUE.md linux-recovery/SHELL.md linux-recovery/DIAGNOSTICS.md linux-recovery/FILETOOLS.md linux-recovery/DISKS.md linux-recovery/RAW.md linux-recovery/MEMORY.md
 %{_bindir}/uke-recoveryctl
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.22.0-1
+- Synchronize signed Recovery userspace across both compatible boot slots.
+
 * Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.21.0-1
 - Keep Wi-Fi active for ADB, file sharing and sideload.
 

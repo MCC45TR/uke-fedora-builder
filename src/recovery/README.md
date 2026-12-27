@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.21.0
+# Uke Linux Recovery 3.22.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -652,6 +652,23 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.22.0
+
+After both slots have a V1 first stage, updating the signed Fedora
+`uke-recoveryctl` package updates the Recovery application, shell, tools,
+libraries and network environment on both slots. The slots can run different
+Senemos releases. Each keeps its own boot archive, firmware and modules.
+Older archives require the normal signed A/B transition once per slot.
+
+Run `sudo uke-recoveryctl recovery-plan` for a read-only check. The package
+schedules synchronization after installation and once after each boot.
+To retry use `sudo uke-recoveryctl recovery-update`. Both partitions are
+checked before writing. The inactive slot is written and verified first.
+The sync leaves the boot selection unchanged. Interruptions can be retried.
+At boot the first stage verifies the COPR signature, package identity and
+runtime digest before switching to the updated files. If the runtime is
+missing, incomplete or invalid, the embedded environment remains available.
 
 ### Recovery 3.21.0
 

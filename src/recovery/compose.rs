@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! Compose an independent Uke Recovery carrier.
 //!
-//! The kernel no longer pins Recovery, but Recovery's modules belong to one
-//! kernel release. The carrier is therefore two zstd frames behind a
+//! For selectors accepting a composed image, the carrier has two zstd frames behind a
 //! kernel-less Android v4 header:
 //!   1. the runtime archive built with this package (application, libraries,
 //!      tools, font and module list), independent of the kernel;
@@ -142,16 +141,20 @@ fn filter(args: &[&str], data: &[u8]) -> io::Result<Vec<u8>> {
     let data = data.to_vec();
     let feeder = std::thread::spawn(move || input.write_all(&data));
     let mut out = Vec::new();
-    child.stdout.take().unwrap().read_to_end(&mut out)?;
-    feeder.join().map_err(|_| invalid("zstd input failed"))??;
-    if !child.wait()?.success() {
+    let limit=256*1024*1024;
+    let read=child.stdout.take().unwrap().take(limit+1).read_to_end(&mut out);
+    let fed=feeder.join();
+    let status=child.wait()?;
+    read?;
+    fed.map_err(|_| invalid("zstd input failed"))??;
+    if !status.success() || out.len() as u64>limit {
         return Err(invalid("zstd failed"));
     }
     Ok(out)
 }
 
 pub(crate) fn unzstd(data: &[u8]) -> io::Result<Vec<u8>> {
-    filter(&["-q", "-d", "-c"], data)
+    filter(&["-q", "-d", "-c", "--memory=64MB"], data)
 }
 
 /// Build time: the kernel-independent runtime archive, console node first.
