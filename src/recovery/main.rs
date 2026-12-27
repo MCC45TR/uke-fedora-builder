@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.15.0";
+const VERSION: &str = "3.15.1";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1108,24 +1108,59 @@ fn boot_note(note: &str) {
     }
     recovery_log::note(note);
 }
+// An early return must not strand PID 1 before the first-frame watchdog.
+// Only the two supported board compatibles can take this path. Never
+// mount a data volume, start services or infer an SKU on an identity error.
+fn board_matches(compat: &str) -> bool {
+    ["xiaomi,uke", "qcom,sm7675"]
+        .iter().all(|expected| compat.split('\0').any(|c| c == *expected))
+}
+fn supported_model(model: &str) -> bool {
+    matches!(model, "POCO Pad X1" | "Xiaomi Pad 7")
+}
+fn boot_summary(get: impl Fn(&str) -> String) -> String {
+    let number = |k| get(k).parse::<i32>().unwrap_or(-1);
+    format!("identity={} selected={} raw={} nodes={} gap={} tail={} error={}",
+        number("identity_valid"), number("recovery_selected"), number("bootconfig_raw_size"),
+        number("bootconfig_nodes"), number("bootconfig_gap_offset"),
+        number("bootconfig_tail_bytes"), number("bootconfig_error_offset"))
+}
+fn handoff_summary() -> String {
+    boot_summary(|k| read(Path::new("/sys/firmware/uke").join(k)))
+}
+fn abort_start(reason: &str) -> ! {
+    use std::io::Write;
+    // PMSG is volatile and optional. Never print boot arguments or read
+    // identifiers, and never create a file when a device node is absent.
+    let message = format!("Uke Recovery {VERSION} {reason} {}\n", handoff_summary());
+    for path in ["/dev/kmsg", "/dev/pmsg0", "/dev/console"] {
+        if fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_char_device()) {
+            if let Ok(mut f) = fs::OpenOptions::new().write(true).open(path) {
+                let _ = f.write_all(message.as_bytes());
+            }
+        }
+    }
+    loop {
+        unsafe { reboot(0x01234567); }
+        std::thread::sleep(Duration::from_secs(10));
+    }
+}
 fn boot() {
-    if !mount_fs("devtmpfs", "/dev", "devtmpfs", 2, "mode=0755")
-        || !mount_fs("proc", "/proc", "proc", 14, "")
-        || !mount_fs("sysfs", "/sys", "sysfs", 14, "")
-    {
+    let dev = mount_fs("devtmpfs", "/dev", "devtmpfs", 2, "mode=0755");
+    let proc_ok = mount_fs("proc", "/proc", "proc", 14, "");
+    let sys = mount_fs("sysfs", "/sys", "sysfs", 14, "");
+    let compat = if proc_ok { read("/proc/device-tree/compatible") }
+        else { read("/sys/firmware/devicetree/base/compatible") };
+    let board = board_matches(&compat);
+    if !dev || !proc_ok || !sys {
+        if board { abort_start("E_BOOT_MOUNT"); }
         return;
     }
     unsafe {
         prctl(4, 0usize, 0usize, 0usize, 0usize);
     }
-    let compat = read("/proc/device-tree/compatible");
-    if !compat.split('\0').any(|v| v == "xiaomi,uke")
-        || !compat.split('\0').any(|v| v == "qcom,sm7675")
-        || !matches!(
-            read("/proc/device-tree/model").as_str(),
-            "POCO Pad X1" | "Xiaomi Pad 7"
-        )
-    {
+    if !board || !supported_model(&read("/proc/device-tree/model")) {
+        if board { abort_start("E_BOOT_IDENTITY"); }
         if compat.contains("linux,dummy-virt") && preview(99, c"/font.ttf") == 0 {
             if !has_display_chain(&read("/modules"))
                 || !Path::new("/lib/firmware/qca6750/wpss.mdt").is_file()
@@ -1171,7 +1206,10 @@ fn boot() {
         battery()
     ));
     // A hang before the first frame restarts to Fedora with a record.
-    recovery_log::watchdog(std::time::Duration::from_secs(WATCHDOG_SECONDS));
+    if !recovery_log::watchdog(Duration::from_secs(WATCHDOG_SECONDS)) {
+        abort_start("E_BOOT_WATCHDOG");
+    }
+    boot_note(&format!("handoff: {}", handoff_summary()));
     let modules_started = Instant::now();
     let (mut loaded, mut failed, mut early) = (0, 0, false);
     for name in read("/modules").lines() {
@@ -1371,6 +1409,24 @@ fn main() {
 }
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn early_identity_guard_is_exact() {
+        assert!(board_matches("xiaomi,uke\0qcom,sm7675"));
+        for id in ["", "xiaomi,uke", "xiaomi,uke2\0qcom,sm7675", "xiaomi,uke\0qcom,sm76750"] {
+            assert!(!board_matches(id));
+        }
+        assert!(!supported_model("Uke"));
+        assert!(!supported_model(""));
+        assert!(supported_model("POCO Pad X1") && supported_model("Xiaomi Pad 7"));
+    }
+    #[test]
+    fn early_record_is_numeric_only() {
+        let s=boot_summary(|key| match key {
+            "bootconfig_raw_size"=>"815", "bootconfig_gap_offset"=>"812",
+            "bootconfig_error_offset"=>"813", "identity_valid"=>"0", _=>"private\nvalue",
+        }.to_owned());
+        assert_eq!(s,"identity=0 selected=-1 raw=815 nodes=-1 gap=812 tail=-1 error=813");
+    }
     use super::*;
     #[test]
     fn panel_failure_only_restarts_before_first_frame() {

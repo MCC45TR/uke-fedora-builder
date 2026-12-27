@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.15.0
+# Uke Linux Recovery 3.15.1
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -624,6 +624,10 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.15.1
+
+On a supported tablet, a missing model or a failed early mount now requests a normal restart before any user volume is opened. The diagnostic includes numeric bootconfig status only.
 
 ### Recovery 3.15.0
 

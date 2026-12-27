@@ -147,7 +147,7 @@ pub(crate) fn diagnostics() -> String {
     let state = LOG.lock().unwrap_or_else(|e|e.into_inner());
     let Some(log)=state.as_ref() else {return String::new()};
     let mut rows=log.events.iter().rev().filter(|e|
-        ["modules:", "SSC ", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
+        ["handoff:", "modules:", "SSC ", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
             .iter().any(|p| e.text.starts_with(p))).take(24)
         .map(|e|format!("+{}ms {}",e.at,e.text)).collect::<Vec<_>>();
     rows.reverse();
@@ -249,9 +249,9 @@ pub(crate) fn flush(reason: &str) -> bool {
 /// Restart to Fedora if the interface has not drawn within `limit`, so a
 /// hang before the first frame neither needs a forced restart nor loses
 /// the record of where Recovery stopped.
-pub(crate) fn watchdog(limit: Duration) {
+pub(crate) fn watchdog(limit: Duration) -> bool {
     let started = Instant::now();
-    let _ = std::thread::Builder::new().name("watchdog".into()).spawn(move || {
+    std::thread::Builder::new().name("watchdog".into()).spawn(move || {
         std::thread::sleep(limit);
         if READY.load(Ordering::SeqCst) {
             return;
@@ -287,7 +287,7 @@ pub(crate) fn watchdog(limit: Duration) {
             crate::sync();
             crate::reboot(0x01234567);
         }
-    });
+    }).is_ok()
 }
 
 fn uevent_field<'a>(values: &'a str, name: &str) -> Option<&'a str> {
