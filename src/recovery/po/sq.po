@@ -1,0 +1,3555 @@
+# Uke Recovery, sq. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sq\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Backup i plotë"
+
+msgid "   Incremental"
+msgstr "   Backup incremental"
+
+msgid "   Path too long"
+msgstr "   Pozicioni është tepër i gjatë"
+
+msgid "   ·   Connected"
+msgstr "   ·   Lidhur"
+
+msgid "   ·   First "
+msgstr "   ·   E para "
+
+msgid "   ·   Saved"
+msgstr "   ·   Ruaj"
+
+msgid " GB free"
+msgstr " GB e lirë"
+
+msgid " day"
+msgstr " ditë"
+
+msgid " days"
+msgstr " ditë"
+
+msgid " entries   ·   "
+msgstr " hyrje   ·   "
+
+msgid " free"
+msgstr " i lirë"
+
+msgid " items"
+msgstr " elementë"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Rrjeti   ·   Zgjidh një pikë aksesi"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " e zgjedhur"
+
+msgid " · Active"
+msgstr " · Aktive"
+
+msgid " · External disk"
+msgstr " · Disku i jashtëm"
+
+msgid " · Fast"
+msgstr " · E shpejtë"
+
+msgid " · High"
+msgstr " · E lartë"
+
+msgid " · Lowest battery"
+msgstr " · Bateria më e ulët"
+
+msgid " · No battery data"
+msgstr " · Nuk ka të dhëna baterie"
+
+msgid " · Standard"
+msgstr " · Standardi"
+
+msgid " · Trickle"
+msgstr " · Ngarko baterinë ngadalë"
+
+msgid "+ Folder"
+msgstr "+ Skedar"
+
+msgid "+ New folder"
+msgstr "+ Dosje e Re"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Hiq vetëm paketat RPM të shkarkuara. Programet e instaluara dhe skedarët personalë mbeten të paprekur."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Së paku 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB rezervë minimale"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alignment · super qëndron me Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontrolle · Shiko raportin së pari"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back mban shell në funksionim"
+
+msgid "32 days"
+msgstr "32 ditë"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Nevoitet një nënvolum root Btrfs dhe mbështetja e snapshot."
+
+msgid "A modified super requires matching stock images."
+msgstr "Një super i modifikuar kërkon imazhe të përshtatshme."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "U gjet një log i mëparshëm kernel. Eksporto pstore para se të rinisësh."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Krijohet një nënvolum i veçantë. Sistemi në ekzekutim dhe zgjedhja e boot mbetet e pandryshuar."
+
+msgid "A single eligible USB drive is required."
+msgstr "Një USB drive i vetëm i përshtatshëm është i nevojshëm."
+
+msgid "A trusted system keyring is required."
+msgstr "Nevoitet një çelës i besuar sistemi."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB lejon transferimin dhe diagnostikimin e file në shtëpi. Kontrollo çelësin e një kompjuteri të ri më vete. Shkëputja përfundon seancën."
+
+msgid "ADB keys"
+msgstr "Kyçet ADB"
+
+msgid "About"
+msgstr "Rreth"
+
+msgid "Accent"
+msgstr "Akcenti"
+
+msgid "Actions"
+msgstr "Veprime"
+
+msgid "Active slot "
+msgstr "slot aktiv "
+
+msgid "Active slot  "
+msgstr "slot aktiv  "
+
+msgid "Active · Manage"
+msgstr "Aktive · Menazho"
+
+msgid "Add"
+msgstr "Shto"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Shto çelësin tënd së pari. Të gjitha lidhjet SSH do të mbyllen dhe hyrja me fjalëkalim do të ndalet. SSH mbetet i mbyllur nëse nuk ka kyç në dispozicion."
+
+msgid "Adjust capacity"
+msgstr "Rregullo kapacitetin"
+
+msgid "Administrator authentication"
+msgstr "Autentifikim administratori"
+
+msgid "Administrator session"
+msgstr "Seanca administratori"
+
+msgid "Advanced"
+msgstr "Të Avancuara"
+
+msgid "Advanced profile required"
+msgstr "Duhet profil i avancuar"
+
+msgid "Advanced roles"
+msgstr "Role të avancuara"
+
+msgid "After · Android + Fedora"
+msgstr "Pas · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Rregullimi"
+
+msgid "All"
+msgstr "Të Gjitha"
+
+msgid "All partitions"
+msgstr "Të gjitha particionet"
+
+msgid "Allocate space to both systems."
+msgstr "Përcakto hapësirë për të dy sistemet."
+
+msgid "Allow ADB access?"
+msgstr "Lejo hyrjen në ADB?"
+
+msgid "Allow once"
+msgstr "Lejo një herë"
+
+msgid "Allow serial shell?"
+msgstr "Lejo shell seriale?"
+
+msgid "Allow this computer?"
+msgstr "Lejon këtë kompjuter?"
+
+msgid "Always allow"
+msgstr "Gjithmonë"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Sensori i dritës së ambientit nuk është në dispozicion."
+
+msgid "An administrator password is required."
+msgstr "Duhet një fjalëkalim administratori."
+
+msgid "Analyze"
+msgstr "Analizo"
+
+msgid "Android and OTA"
+msgstr "Android dhe OTA"
+
+msgid "Android layout"
+msgstr "Dispozita Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Së paku 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonim"
+
+msgid "Any"
+msgstr "Çdo"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Gjithkush që ka akses tek drive mund ta lexojë këtë file të ri. Asnjë particion nuk do të shkruhet."
+
+msgid "Applied until reboot"
+msgstr "E aplikuar deri në rinisje"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Apliko rregullimet automatike të e2fsck. Bëj backup së pari. Vazhdo?"
+
+msgid "Approval pending"
+msgstr "Në pritje miratimi"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Aprovo një kompjuter të ri në ekranin ADB."
+
+msgid "April"
+msgstr "prill"
+
+msgid "Archive"
+msgstr "Arkivi"
+
+msgid "Archive already exists."
+msgstr "Arkivi ekziston."
+
+msgid "Archive and vault"
+msgstr "Arkiv dhe depo"
+
+msgid "Archive operation"
+msgstr "Operacioni i arkivimit"
+
+msgid "Archive operation failed. Retry."
+msgstr "Operacioni i arkivimit dështoi. Riprovo."
+
+msgid "Archives"
+msgstr "Arkiva"
+
+msgid "Assume full ZIP"
+msgstr "Supozoj ZIP të plotë"
+
+msgid "At least 12 characters"
+msgstr "Të paktën 12 gërma"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Të paktën 12 gërma · Vetëm Wi-Fi e besuar"
+
+msgid "At least 40 GiB"
+msgstr "Së paku 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Së paku 50 GiB · Vetëm hapësirë"
+
+msgid "At least 64 GiB"
+msgstr "Së paku 64 GiB"
+
+msgid "August"
+msgstr "gusht"
+
+msgid "Authenticate at startup"
+msgstr "Autentiko në nisje"
+
+msgid "Authenticate for repair"
+msgstr "Autentiko për riparimin"
+
+msgid "Authentication"
+msgstr "Autentifikim"
+
+msgid "Authentication failed"
+msgstr "Autentifikimi dështoi"
+
+msgid "Auto"
+msgstr "Automatike"
+
+msgid "Auto-rotate"
+msgstr "Rrotullo automatikisht"
+
+msgid "Automatic brightness"
+msgstr "Drita automatike"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnoza automatike"
+
+msgid "Available"
+msgstr "Të gatshme"
+
+msgid "Back"
+msgstr "Mbrapsht"
+
+msgid "Back to partitions"
+msgstr "Kthehu tek particioni"
+
+msgid "Back to split"
+msgstr "Kthehu tek ndarja"
+
+msgid "Back up over SSH"
+msgstr "Backup mbi SSH"
+
+msgid "Backup"
+msgstr "Kopje rezervë"
+
+msgid "Backup acknowledgment"
+msgstr "Konfirmimi backup"
+
+msgid "Backup mismatch"
+msgstr "Backup i papërputhshëm"
+
+msgid "Backup passphrase"
+msgstr "Fjalëkalimi backup"
+
+msgid "Backup tools"
+msgstr "Instrumentet e backup"
+
+msgid "Backup verified · Review install"
+msgstr "Backup verifikuar · Shiko instalimin"
+
+msgid "Backups"
+msgstr "Backup"
+
+msgid "Bad"
+msgstr "E keqe"
+
+msgid "Bad image digest"
+msgstr "Figurë e gabuar checksum"
+
+msgid "Bad sparse header"
+msgstr "Figurë e pavlefshme"
+
+msgid "Battery"
+msgstr "Bateri"
+
+msgid "Battery and temperature"
+msgstr "Bateria dhe temperatura"
+
+msgid "Battery health"
+msgstr "Gjendja e baterisë"
+
+msgid "Battery temperature"
+msgstr "Temperatura e baterisë"
+
+msgid "Battery, thermals and storage"
+msgstr "Bateria, temperatura dhe hapësira"
+
+msgid "Before and after"
+msgstr "Para dhe pas"
+
+msgid "Before · "
+msgstr "Para · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Vetëm USB bosh. Nuk mund të anullohet. Mos e shkarko."
+
+msgid "Blocked"
+msgstr "Të bllokuara"
+
+msgid "Boot"
+msgstr "Nisja"
+
+msgid "Boot and error logs"
+msgstr "Regjistrat e nisjes dhe gabimeve"
+
+msgid "Boot and slots"
+msgstr "Boot dhe slotet"
+
+msgid "Boot chain"
+msgstr "Zinxhirin e çizmës"
+
+msgid "Boot events"
+msgstr "Eventet e boot"
+
+msgid "Boot logs"
+msgstr "Logët e boot-it"
+
+msgid "Boot rescue"
+msgstr "Shpëtimi i boot"
+
+msgid "Boot rescue?"
+msgstr "Shpëtimi i anijes?"
+
+msgid "Boot slot A?"
+msgstr "Hapësirë A?"
+
+msgid "Boot slot B?"
+msgstr "Hapësirë B?"
+
+msgid "Boot slots"
+msgstr "Fushat e boot"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Gjendja e boot · Nevoitet 4 MiB"
+
+msgid "Boot system A"
+msgstr "Nis sistemin A"
+
+msgid "Boot system B"
+msgstr "Nis sistemin B"
+
+msgid "Boot timeout"
+msgstr "Kohëzgjatja e boot"
+
+msgid "Brightness"
+msgstr "Drita"
+
+msgid "Brightness control unavailable."
+msgstr "Kontrolli i dritës nuk është në dispozicion."
+
+msgid "Browse archives"
+msgstr "Shfleto arkivat"
+
+msgid "Browse files"
+msgstr "Shfleto file"
+
+msgid "Browse members"
+msgstr "Shfleto anëtarët"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Zgjidh për të klonuar"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs Momente"
+
+msgid "Busy or duplicate target"
+msgstr "Destinacioni është i zënë ose i dyfishuar"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Vetëm në lexim"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · root · shkruhet"
+
+msgid "CHROOT options"
+msgstr "Opsionet e CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administratori · Mund të shkruhet"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF ripërtëritja"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Ndreqe Sistemin"
+
+msgid "CPU auto"
+msgstr "CPU automatike"
+
+msgid "CPU saver"
+msgstr "Kurse CPU"
+
+msgid "Cache"
+msgstr "Kujtesa cache"
+
+msgid "Calibration required"
+msgstr "Kalibrimi është i nevojshëm"
+
+msgid "Cancel"
+msgstr "Anuloje"
+
+msgid "Cannot find or mount Fedora."
+msgstr "E pamundur gjetja apo montimi i Fedora."
+
+msgid "Cannot inspect files."
+msgstr "E pamundur inspektimi i file."
+
+msgid "Cannot open file session."
+msgstr "E pamundur hapja e seancës së file."
+
+msgid "Cannot open provisioning input"
+msgstr "E pamundur hapja e input provisioning"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "E pamundur leximi i arkivit. Lidhjet, file të posaçëm dhe pozicionet e pasigurta do të refuzohen. Kufiri i 10,000 hyrjeve dhe 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "E pamundur leximi i kyçeve"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "E pamundur përdorimi i këtij arkivi. Kontrollo firmën e botuesit."
+
+msgid "Capacity"
+msgstr "Kapaciteti"
+
+msgid "Capacity unknown"
+msgstr "Kapacitet i panjohur"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Kaptimi dështoi. Kontrollo hyrjen, baterinë dhe lidhjen USB."
+
+msgid "Change GPT"
+msgstr "Ndrysho GPT"
+
+msgid "Changed"
+msgstr "Ndryshuar"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Ndryshimet janë ruajtur në disk. Një komandë e gabuar mund të pengojë nisjen e Fedora. Shtyp exit për të dalë."
+
+msgid "Charging"
+msgstr "Ngarko baterinë"
+
+msgid "Check"
+msgstr "Kontrollo"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Kontrollo utilitet dhe të drejtat e Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Kontrollo USB, madhësinë e ZIP dhe RAM-in e lirë."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Kontrollo Wi-Fi dhe çelësin tënd SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Kontrollo Wi-Fi, the SSH Destinacioni known_hosts dhe id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Kontrollo dhe riparo ext4"
+
+msgid "Check available memory and session."
+msgstr "Kontrollo kujtesën dhe seancën në dispozicion."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Kontrollo gjendjen e baterisë, ngarkimin (së paku 40%), hapësirën e Fedora (8 GiB) dhe kufijtë e arkivit. Lëre 2 GiB të lirë në destinacion."
+
+msgid "Check battery, packages and storage."
+msgstr "Kontrolloni baterinë, paketat dhe depozitimin."
+
+msgid "Check charge and free space."
+msgstr "Kontrollo ngarkimin dhe hapësirën e lirë."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontrolli dështoi. GPT nuk ndryshoi."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrolli dështoi. Kontrolloni volumin dhe baterinë."
+
+msgid "Check kernel"
+msgstr "Kontrollo kernelin"
+
+msgid "Check password length"
+msgstr "Kontrollo gjatësinë e fjalëkalimit"
+
+msgid "Check space and battery."
+msgstr "Kontrollo hapësirën dhe baterinë."
+
+msgid "Check system"
+msgstr "Kontrollo sistemin"
+
+msgid "Check system health"
+msgstr "Kontrollo gjendjen e sistemit"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Kontrollo zinxhirin USB, fjalëkalimin, hapësirën dhe emrin e destinacionit. Filet ekzistuese nuk mbishkruhen kurrë."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kontrollo kabllin e të dhënave dhe portin USB në kompjuter. Provo të lidhesh përsëri."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Kontrollo drive USB ext4 dhe fjalëkalimin. Vetëm particionet e paaktivuara mund të lexohen. File ekzistues do të ruhen."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Kontrollo backup e plotë dhe çdo lidhje në të njëjtin destinacion. Fillo një backup të ri të plotë nëse është e nevojshme."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Kontrollo bazë të dhënave të paketave, përditëso Fedora ose riinstalo paketat bazë. Rifresko për të parë log e fundit të DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Kontrollo log-in e mëparshëm të boot për kohëzgjatje. Shkëput dispozitivët USB dhe provo përsëri."
+
+msgid "Check your input."
+msgstr "Kontrollo hyrjen tënde."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontrollo, përmirëso ose riparo"
+
+msgid "Checking SSH…"
+msgstr "Duke kontrolluar SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Duke kontrolluar përmbledhjen ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Duke kontrolluar firmën dhe përmbajtjen…"
+
+msgid "Checking system…"
+msgstr "Duke kontrolluar sistemin…"
+
+msgid "Choose a home file to restore"
+msgstr "Zgjidh një file home për t'a rikthyer"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Zgjidh një emër të ri në një kartelë ekzistuese."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Zgjidh një particion   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Instalacioni i pastër fshin të gjitha të dhënat e përdoruesit. Shkruan super, userdata dhe dtbo aktive dhe boot. Verifikon backup-et dhe rrugën e jashtme të rikthimit."
+
+msgid "Clean packages"
+msgstr "Pastro paketat"
+
+msgid "Cleanup"
+msgstr "Pastro"
+
+msgid "Cleanup plan"
+msgstr "Plani i pastrimit"
+
+msgid "Clear"
+msgstr "Pastro"
+
+msgid "Clear history"
+msgstr "Pastro kronollogjinë"
+
+msgid "Clear package cache"
+msgstr "Pastro cache e paketave"
+
+msgid "Clear sideload files"
+msgstr "Pastro file"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Ora nuk është në dispozicion. Sinkronizo kohën në Fedora."
+
+msgid "Close"
+msgstr "Mbylle"
+
+msgid "Close connections first"
+msgstr "Mbyll lidhjet"
+
+msgid "Close terminal"
+msgstr "Mbyll terminalin"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Mbyll transferimet dhe përdor një seancë administratori lokale."
+
+msgid "Close transfers first."
+msgstr "Mbylle transferat së pari."
+
+msgid "Cold"
+msgstr "Ftohtë"
+
+msgid "Columns"
+msgstr "Shtyllat"
+
+msgid "Compare"
+msgstr "Krahaso"
+
+msgid "Compare home files in two archives"
+msgstr "Krahaso file home në dy arkiva"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Krahaso kyçin ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Krahaso shenjat e gishtave të PC"
+
+msgid "Completed"
+msgstr "U plotësua"
+
+msgid "Confirm"
+msgstr "Konfirmo"
+
+msgid "Confirm action"
+msgstr "Konfirmo veprimin"
+
+msgid "Confirm on device"
+msgstr "Konfirmo tek dispozitivi"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Konfirmo në ekranin me prekje të ndërtuar."
+
+msgid "Confirm operation"
+msgstr "Konfirmo veprimin"
+
+msgid "Confirmation mismatch"
+msgstr "Konfirmimi nuk përputhet"
+
+msgid "Confirmed"
+msgstr "Konfirmuar"
+
+msgid "Connect"
+msgstr "Lidhja"
+
+msgid "Connect a USB data cable"
+msgstr "Lidh kabllot e të dhënave USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Lidh një kabllo të dhënash USB për MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Lidh një kabllo të dhënash USB në PC."
+
+msgid "Connect from PC"
+msgstr "Lidhja nga PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Lidh një drive USB ext4 me hapësirë të lirë. Kjo ndryshon vetëm tabelën e particioneve. File-t nuk lëvizen dhe nuk instalohet OS. Të dhënat mund të humbasin."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Lidhu me Wi-Fi së pari."
+
+msgid "Connect with password"
+msgstr "Lidhja me fjalëkalimin"
+
+msgid "Connected"
+msgstr "Lidhur"
+
+msgid "Connecting"
+msgstr "Duke u lidhur..."
+
+msgid "Connecting…"
+msgstr "Duke u lidhur…"
+
+msgid "Connection details"
+msgstr "Detajet e lidhjes"
+
+msgid "Connection failed"
+msgstr "Lidhja dështoi"
+
+msgid "Connection failed. Check the password."
+msgstr "Lidhja dështoi. Kontrollo fjalëkalimin."
+
+msgid "Connections"
+msgstr "Lidhjet"
+
+msgid "Continue"
+msgstr "Vazhdo"
+
+msgid "Continue to Fedora"
+msgstr "Vazhdo tek Fedora"
+
+msgid "Cool"
+msgstr "Bukur."
+
+msgid "Copied and verified"
+msgstr "Kopjuar dhe verifikuar"
+
+msgid "Copy"
+msgstr "Kopjo"
+
+msgid "Copy and verify"
+msgstr "Kopjo dhe verifiko"
+
+msgid "Copy files to USB"
+msgstr "Kopjo file në USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopjo së pari kur lëviz nëpër disk."
+
+msgid "Copy here"
+msgstr "Kopjoje Këtu"
+
+msgid "Copy queue"
+msgstr "Kopjo në radhë"
+
+msgid "Copy to"
+msgstr "Kopjo tek"
+
+msgid "Copying"
+msgstr "Po kopjohet"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "E pamundur aplikimi i modalitetit CPU tek të gjithë clusters."
+
+msgid "Could not save. Remove a key."
+msgstr "E pamundur ruajtja. Hiq një kyç."
+
+msgid "Create"
+msgstr "Krijoni"
+
+msgid "Create ZIP"
+msgstr "Krijo ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Krijo një imazh ose kopje të shkruajtshme"
+
+msgid "Create folder"
+msgstr "Krijo Dosje"
+
+msgid "Create…"
+msgstr "Krijoni…"
+
+msgid "Critical"
+msgstr "Kritike"
+
+msgid "Current administrator session"
+msgstr "Seanca aktuale e administratorit"
+
+msgid "Current boot"
+msgstr "Boot aktuale"
+
+msgid "Current layout"
+msgstr "Dispozita aktuale"
+
+msgid "Current layout and new plan"
+msgstr "Dispozitiv aktual dhe plan i ri"
+
+msgid "Custom names and order"
+msgstr "Emrat dhe renditja e personalizuar"
+
+msgid "Cut"
+msgstr "Prije"
+
+msgid "DEFLATE init"
+msgstr "E pamundur hapja e DEFLATE"
+
+msgid "DNF cache"
+msgstr "Cache DNF"
+
+msgid "DNF check"
+msgstr "Kontrolli DNF"
+
+msgid "DNF completed."
+msgstr "DNF përfundoi."
+
+msgid "DNF job running…"
+msgstr "Aktiviteti DNF në ekzekutim…"
+
+msgid "DNF packages"
+msgstr "Paketat DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF riinstalon bash, coreutils, RPM dhe dnf5. Mbaje energjinë e ndezur deri sa puna të përfundojë."
+
+msgid "DNF reported an error."
+msgstr "DNF raportoi një gabim."
+
+msgid "DNF update"
+msgstr "Rifresko DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF përditëson hapësirën e përdoruesit të Fedora. Kernel, Recovery dhe paketat e boot janë përjashtuar. Mbaje energjinë e ndezur deri sa puna të përfundojë."
+
+msgid "Dark"
+msgstr "Errët"
+
+msgid "Data allocation"
+msgstr "Shpërndarja e të dhënave"
+
+msgid "Data loss consent"
+msgstr "Humbja e të dhënave"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Të dhënat mund të humbasin. Shkruaj saktësisht për të konfirmuar."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Të dhënat në particionin e zgjedhur mund të humbasin. Kontrolloni numrin e backup dhe të particionit. Shkrimi nuk mund të anullohet."
+
+msgid "Data partitions"
+msgstr "Particioni i të dhënave"
+
+msgid "Data · "
+msgstr "Të dhënat · "
+
+msgid "Date ↓"
+msgstr "Data ↓"
+
+msgid "Dead"
+msgstr "E vdekur."
+
+msgid "December"
+msgstr "dhjetor"
+
+msgid "Decrypt"
+msgstr "Dekripto"
+
+msgid "Decrypt file"
+msgstr "Dekripto file"
+
+msgid "Delete"
+msgstr "Fshije"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Eleminon llogaritë, të dhënat personale dhe aplikativët e shtuar?"
+
+msgid "Delete files"
+msgstr "Elemino file"
+
+msgid "Delete staged files?"
+msgstr "Eleminon file?"
+
+msgid "Delete…"
+msgstr "Elemino…"
+
+msgid "Deny"
+msgstr "Mos prano"
+
+msgid "Dependencies"
+msgstr "Varësitë e paketave"
+
+msgid "Dependencies and core files"
+msgstr "Vartësitë dhe file kryesorë"
+
+msgid "Desktop"
+msgstr "Desktopi"
+
+msgid "Details"
+msgstr "Detajet"
+
+msgid "Detected"
+msgstr "Zbulim"
+
+msgid "Device"
+msgstr "Pajisja"
+
+msgid "Device mode"
+msgstr "Dispozitivi"
+
+msgid "Device status"
+msgstr "Gjendja e dispozitivit"
+
+msgid "Device, versions and installation"
+msgstr "Dispozitivi, versionet dhe instalimi"
+
+msgid "Devices"
+msgstr "Pajisje"
+
+msgid "Diagnose"
+msgstr "Diagnoza"
+
+msgid "Diagnostics"
+msgstr "Diagnostikim"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika dhe integriteti i RPM"
+
+msgid "Disabled"
+msgstr "Çaktivizuar"
+
+msgid "Discard RAM copy"
+msgstr "Hiq kopjen e RAM"
+
+msgid "Discharging"
+msgstr "Duke shkarkuar"
+
+msgid "Disconnect"
+msgstr "Shkëput"
+
+msgid "Disconnected"
+msgstr "Shkëputur"
+
+msgid "Disk"
+msgstr "Disku"
+
+msgid "Disk & network"
+msgstr "Disku i rrjetit"
+
+msgid "Disk check"
+msgstr "Kontrolli i diskës"
+
+msgid "Disk passphrase"
+msgstr "Fjalëkalimi disk"
+
+msgid "Disk report"
+msgstr "Raporti disk"
+
+msgid "Disk response unavailable"
+msgstr "Përgjigja e disk-it nuk është në dispozicion"
+
+msgid "Disk usage"
+msgstr "Përdorimi disk"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB / rrjet · Përjashton loopback"
+
+msgid "Display"
+msgstr "Shfaqja"
+
+msgid "Display and CPU"
+msgstr "Ekrani dhe CPU"
+
+msgid "Display and appearance"
+msgstr "Shfaqja dhe paraqitja"
+
+msgid "Display, security and input"
+msgstr "Ekrani, siguria dhe hyrja"
+
+msgid "Done"
+msgstr "U krye"
+
+msgid "Download"
+msgstr "Shkarko"
+
+msgid "Download system archive"
+msgstr "Shkarko arkivin e sistemit"
+
+msgid "Downloading"
+msgstr "Po shkarkohet"
+
+msgid "Downloading system…"
+msgstr "Duke shkarkuar sistemin…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Shkarko dhe ngarko ADB"
+
+msgid "Dual"
+msgstr "Dyfish"
+
+msgid "Duplicate files"
+msgstr "Dupliko file"
+
+msgid "Each account has its own trusted computers."
+msgstr "Çdo llogari ka kompjuterat e vet të besuar."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Çdo kopje e sistemit përputhet me slotin e boot."
+
+msgid "Edit"
+msgstr "Modifiko"
+
+msgid "Empty folder"
+msgstr "Kartela bosh"
+
+msgid "Enable 5 min"
+msgstr "Aktivo 5 min"
+
+msgid "Enabled"
+msgstr "I Aktivizuar"
+
+msgid "Encrypt"
+msgstr "Kriptimi"
+
+msgid "Encrypt and back up"
+msgstr "Kripto dhe backup"
+
+msgid "Encrypt file"
+msgstr "Kripto file"
+
+msgid "Encrypted USB backup"
+msgstr "Backup i kriptuar USB"
+
+msgid "Encrypted partition backups"
+msgstr "Backup i kriptuar i particionit"
+
+msgid "Encrypted remote backup"
+msgstr "Backup i kriptuar remote"
+
+msgid "Encryption"
+msgstr "Fshehtëzim"
+
+msgid "Enter"
+msgstr "Hyr brenda"
+
+msgid "Enter the backup passphrase."
+msgstr "Shkruaj fjalëkalimin backup."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Shkruaj origjinalin userdata kapaciteti për parashikimin."
+
+msgid "Erase"
+msgstr "Fshi të dhënat"
+
+msgid "Erase all data and install"
+msgstr "Fshi të gjitha të dhënat dhe instalo"
+
+msgid "Erase and install"
+msgstr "Fshi dhe instalo"
+
+msgid "Error "
+msgstr "Gabim "
+
+msgid "Error help"
+msgstr "Gabim ndihmë"
+
+msgid "Errors"
+msgstr "Gabime"
+
+msgid "Errors corrected."
+msgstr "Gabimet janë korrigjuar."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Gabim i zbuluar. Bëj backup para se të provosh riparimin automatik."
+
+msgid "Estimate"
+msgstr "Përllogaritje"
+
+msgid "Estimate includes excluded files."
+msgstr "Përllogaritja përfshin file të përjashtuar."
+
+msgid "Estimate unavailable"
+msgstr "Përllogaritja nuk është në dispozicion"
+
+msgid "Estimated full in · "
+msgstr "Përllogaritur i plotë në · "
+
+msgid "Estimated wear · A"
+msgstr "Përllogaritja e përdorimit · A"
+
+msgid "Estimated wear · B"
+msgstr "Shpërdorimi i vlerësuar · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Përjashton boot, firmware, kyçet e njohura dhe cache."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Përjashton ekstrat · 0 – 100%"
+
+msgid "Execute"
+msgstr "Ekzekuto"
+
+msgid "Existing dual boot"
+msgstr "Ekzistues dual boot"
+
+msgid "Existing files are preserved."
+msgstr "File ekzistues janë ruajtur."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Particionet ekzistuese nuk mund të numërohen dy herë."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Pritej Uke Fedora manifest.json, SHA256SUMS, boot.img dhe linux.img ose userdata.img."
+
+msgid "Expired"
+msgstr "Skadimi"
+
+msgid "Export"
+msgstr "Eksporti"
+
+msgid "Export as a file on USB"
+msgstr "Eksporto si file në USB"
+
+msgid "Export image"
+msgstr "Eksporto figurën"
+
+msgid "Export to USB"
+msgstr "Eksporto në USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksporto figurën e pakriptuar tek USB"
+
+msgid "External volume"
+msgstr "Volume i jashtëm"
+
+msgid "Extract"
+msgstr "Shpaketo"
+
+msgid "Extract to folder"
+msgstr "Nxirr në kartelë"
+
+msgid "Extraction folder"
+msgstr "Kartela e nxjerrjes"
+
+msgid "Extras"
+msgstr "Ekstra"
+
+msgid "Failed service start"
+msgstr "Fillimi i shërbimit dështoi"
+
+msgid "Failed services"
+msgstr "Shërbimet dështuan"
+
+msgid "Failed. Check your entries."
+msgstr "Kontrollo hyrjet."
+
+msgid "Fastboot pair prepared"
+msgstr "Përgatit çiftin e Fastboot"
+
+msgid "February"
+msgstr "shkurt"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / ····CHROOT i shkruajtshëm"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Filet e Fedora dhe shtëpia e këtij llogarie. Përjashton boot, firmware, kyçet e njohur dhe cache. Filet personale mund të përmbajnë të dhëna të ndjeshme."
+
+msgid "Fedora in "
+msgstr "Fedora "
+
+msgid "Fedora only"
+msgstr "Fedora vetëm"
+
+msgid "Fedora packages"
+msgstr "Paketa Fedora"
+
+msgid "Fedora repair center"
+msgstr "Qendra e riparimit të Fedora"
+
+msgid "Fedora root"
+msgstr "Rrënja e Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root verifikuar"
+
+msgid "Fedora share"
+msgstr "Shpërndarja Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Aksionet e Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora përdor të gjithë hapësirën e mbetur pas ekstrave."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Së paku 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lexo dhe shkruaj"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disku dhe terminali"
+
+msgid "Fetching GitHub releases…"
+msgstr "Duke marrë lëshimet e GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Duke marrë lëshimet…"
+
+msgid "File changed. Select it again."
+msgstr "File u ndryshua. Zgjidh përsëri."
+
+msgid "File copy"
+msgstr "Kopjo file"
+
+msgid "File could not be saved"
+msgstr "File nuk mund të ruhet"
+
+msgid "File details"
+msgstr "Detaje file"
+
+msgid "File integrity"
+msgstr "Integriteti i file"
+
+msgid "File name"
+msgstr "Emri file"
+
+msgid "File operation in progress."
+msgstr "Operacioni i file është në proces."
+
+msgid "File restored"
+msgstr "File u rikthye"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Shërbimi i file u ndalua. Rrjeti është ende aktiv."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Shpërndarja e file dhe terminali kërkojnë një fjalëkalim administratori."
+
+msgid "File system"
+msgstr "Sistemi i Skedave"
+
+msgid "File systems"
+msgstr "File sistemet"
+
+msgid "File transfer · Back to SSH"
+msgstr "Transferimi i file · Kthehu tek SSH"
+
+msgid "Files"
+msgstr "Skedarët"
+
+msgid "Files and shell"
+msgstr "File dhe shell"
+
+msgid "Files extracted"
+msgstr "File të nxjerrë"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Files do të shkojnë në një Uke-… kartela. File ekzistues janë ruajtur."
+
+msgid "Filesystem"
+msgstr "Sistemi i Skedave"
+
+msgid "Filesystem check"
+msgstr "Kontrolli i filesystem"
+
+msgid "Filesystem clean."
+msgstr "Filesystem i pastër."
+
+msgid "Filters"
+msgstr "Filtra"
+
+msgid "First install"
+msgstr "Instalimi i parë"
+
+msgid "First only"
+msgstr "Vetëm e para"
+
+msgid "Flashlight"
+msgstr "Bateri"
+
+msgid "Flashlight unavailable."
+msgstr "Lampa nuk është në dispozicion."
+
+msgid "Flashlight · 60 s"
+msgstr "Flashlight · 60 sekonda"
+
+msgid "Folder"
+msgstr "Skedar"
+
+msgid "Folders and permissions"
+msgstr "Dosje dhe leje"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Për USB, shkruaj Backup nga Home."
+
+msgid "Forget"
+msgstr "Harroje"
+
+msgid "Forget saved network?"
+msgstr "Harro rrjetin e ruajtur?"
+
+msgid "Forget this computer"
+msgstr "Harroje këtë kompjuter"
+
+msgid "Format status unavailable"
+msgstr "Gjendja e formatit nuk është në dispozicion"
+
+msgid "Format unverified"
+msgstr "Formati i pakontrolluar"
+
+msgid "Formatting ext4"
+msgstr "Duke formatuar ext4"
+
+msgid "Free space and cache"
+msgstr "Hapësirë e lirë dhe cache"
+
+msgid "Friday"
+msgstr "e premte"
+
+msgid "Full"
+msgstr "Plotësisht e karikuar"
+
+msgid "Full + reserve"
+msgstr "Plot + rezervë"
+
+msgid "Full backup"
+msgstr "Backup i plotë"
+
+msgid "Full file backup"
+msgstr "Backup i plotë file"
+
+msgid "Full or incremental"
+msgstr "E plotë apo incremental"
+
+msgid "Full stall"
+msgstr "Kujtesë e plotë"
+
+msgid "GPT and rollback"
+msgstr "GPT dhe rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Ndryshimi GPT · Rreziku i humbjes së të dhënave"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Ndryshimet GPT mund të fshijnë të dhënat. Filesystems nuk lëvizin."
+
+msgid "GPT digest failed"
+msgstr "Përmbledhja GPT dështoi"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT nuk rivendos file. Duhet një backup personal."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrolli i header GPT ndryshon"
+
+msgid "GPT map and USB edits"
+msgstr "Ndrysho hartën GPT dhe USB"
+
+msgid "GPT name"
+msgstr "Emri GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Burimi i GPT ishte i paplotë"
+
+msgid "GPT tools"
+msgstr "Instrumentet GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT verifikuar. Instalo imazhet e sistemit para se të fillosh."
+
+msgid "Gateway"
+msgstr "Porti"
+
+msgid "Generations"
+msgstr "Gjeneratat"
+
+msgid "GitHub access or verification failed."
+msgstr "Hyrja apo verifikimi i GitHub dështoi."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP lokale dhe USB"
+
+msgid "Go back"
+msgstr "Shko mbrapa"
+
+msgid "Go to path · home / usb"
+msgstr "Shko tek pozicioni · shtëpia / USB"
+
+msgid "Good"
+msgstr "E Mirë"
+
+msgid "Graphics"
+msgstr "Grafikët"
+
+msgid "Grid"
+msgstr "Matricë"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Grow…"
+msgstr "Rrite…"
+
+msgid "Help"
+msgstr "Ndihmë"
+
+msgid "Hidden"
+msgstr "E fshehur"
+
+msgid "Hidden SSID"
+msgstr "SSID e fshehtë"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi i fshehtë"
+
+msgid "Hide"
+msgstr "Fshihe"
+
+msgid "Hide hidden files"
+msgstr "Fshih file të fshehtë"
+
+msgid "Hide keyboard"
+msgstr "Fshih tastierat"
+
+msgid "History"
+msgstr "Historia"
+
+msgid "Home"
+msgstr "Shtëpi"
+
+msgid "Home files"
+msgstr "Files Home"
+
+msgid "Home files differing between the selected archives"
+msgstr "File home ndryshon midis arkivëve të zgjedhur"
+
+msgid "Home folder"
+msgstr "Dosja Shtëpi"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Kartela home · File i vetëm · Maksimum 1 GiB"
+
+msgid "Hot"
+msgstr "Nxehtë"
+
+msgid "I understand. Continue"
+msgstr "E kuptoj. Vazhdo."
+
+msgid "I verified my backup and recovery path"
+msgstr "Kontrollova rrugën time të backup dhe rikthimit"
+
+msgid "I/O error"
+msgstr "Gabim I/O"
+
+msgid "Identifiers hidden."
+msgstr "Identifikimi i fshehur."
+
+msgid "Idle"
+msgstr "Inaktiv"
+
+msgid "Image"
+msgstr "Figura e disk"
+
+msgid "Image exported to USB"
+msgstr "Figura eksportohet në USB"
+
+msgid "Image overflow"
+msgstr "Figura tejkalon kapacitetin"
+
+msgid "Image verified"
+msgstr "Figura e verifikuar"
+
+msgid "Image · Read only"
+msgstr "Figura · Vetëm lexim"
+
+msgid "Incremental"
+msgstr "Backup incremental"
+
+msgid "Incremental backup"
+msgstr "Backup incremental"
+
+msgid "Information"
+msgstr "Informacion"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Input"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Kontrollo ose riparo në chroot të shkruajtshëm"
+
+msgid "Install age"
+msgstr "Instalo"
+
+msgid "Install stopped · "
+msgstr "Instalimi u ndalua · "
+
+msgid "Installation"
+msgstr "Instalimi"
+
+msgid "Installation and partitioning"
+msgstr "Instalimi dhe ndarja e diskut"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalacioni është bllokuar. Kontrollo seancën dhe diskën."
+
+msgid "Installed"
+msgstr "Të instaluara"
+
+msgid "Installed · Four partitions verified"
+msgstr "E instaluar · Katër particione të verifikuara"
+
+msgid "Insufficient free space."
+msgstr "Hapësirë e pamjaftueshme."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Hapësirë e pamjaftueshme. Kontrollo kapacitetin dhe particionet opcionale."
+
+msgid "Interface language"
+msgstr "Gjuha e ndërfaqes"
+
+msgid "Interface scale"
+msgstr "Interfaqja"
+
+msgid "Internal layout"
+msgstr "Struktura e brendshme"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Shkarkimet e ndërprera rifillojnë automatikisht"
+
+msgid "Invalid compressed data"
+msgstr "Të dhëna të kompresuara të pavlefshme"
+
+msgid "Invalid extent"
+msgstr "Intervali i pavlefshëm disk"
+
+msgid "Invalid name"
+msgstr "Emri i pavlefshëm"
+
+msgid "Invalid optional size."
+msgstr "Madhësia opcionale është e pavlefshme."
+
+msgid "Invalid partition"
+msgstr "Particion i pavlefshëm"
+
+msgid "Invalid signature"
+msgstr "Firmë e pavlefshme"
+
+msgid "Invalid value. Check the size."
+msgstr "Vlera e pavlefshme. Kontrollo madhësinë."
+
+msgid "Irreversible · Active slot"
+msgstr "E pakthyeshme · slot aktiv"
+
+msgid "January"
+msgstr "janar"
+
+msgid "Join Wi-Fi"
+msgstr "Bashkohu me Wi-Fi"
+
+msgid "July"
+msgstr "korrik"
+
+msgid "June"
+msgstr "qershor"
+
+msgid "KDE and GNOME"
+msgstr "KDE dhe GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Mbaj file ose fillo nga fillimi"
+
+msgid "Keep my personal files"
+msgstr "Mbaj dosjet e mia personale"
+
+msgid "Keep power and USB connected."
+msgstr "Mbaje energjinë dhe USB të lidhur."
+
+msgid "Keep power and storage connected."
+msgstr "Mbaje energjinë dhe depozitimin të lidhur."
+
+msgid "Keep power on until completion."
+msgstr "Mbaje fuqinë deri sa të përfundosh."
+
+msgid "Keep power on until the job completes."
+msgstr "Mbaje energjinë deri sa puna të përfundojë."
+
+msgid "Keep the system"
+msgstr "Mbaje sistemin"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Mbaje tabletën të ndezur deri sa të përfundojë operacioni."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Mbaje fjalëkalimin tënd. Nuk mund të rimerret."
+
+msgid "Kernel"
+msgstr "Kerneli"
+
+msgid "Kernel and channel"
+msgstr "Kernel dhe kanal"
+
+msgid "Kernel oops"
+msgstr "Kerneli · Gabim (oops)"
+
+msgid "Kernel panic"
+msgstr "Panik në bërthamë"
+
+msgid "Kernel recovery"
+msgstr "Rikthe kernelin"
+
+msgid "Kernel · "
+msgstr "Kerneli · "
+
+msgid "Key exists. Use session only."
+msgstr "Kyçi ekziston. Përdor vetëm seancën."
+
+msgid "Key installation failed."
+msgstr "Instalacioni i kyçit dështoi."
+
+msgid "Keyboard"
+msgstr "Tastierë"
+
+msgid "Keyboard layout"
+msgstr "Dispozita e tastierës"
+
+msgid "Keyboard layout and devices"
+msgstr "Dispozitivët e tastierës"
+
+msgid "Keys only"
+msgstr "Vetëm kyçet"
+
+msgid "Keys only · 15 min"
+msgstr "Vetëm kyçet · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Vetëm në lexim"
+
+msgid "Language"
+msgstr "Gjuha"
+
+msgid "Language and input"
+msgstr "Gjuha dhe input"
+
+msgid "Language name"
+msgstr "Shqip"
+
+msgid "Last byte"
+msgstr "Byte i fundit"
+
+msgid "Latest known local package"
+msgstr "Paketa më e fundit e njohur lokale"
+
+msgid "Layout"
+msgstr "Përmbajtja"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Ndryshimet e rregullimit prekin të gjithë zonën e të dhënave."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Lëre të paktën 64 GiB për Android."
+
+msgid "Leaving cancels the download."
+msgstr "Duke dalë anullon shkarkimin."
+
+msgid "Light"
+msgstr "I Lehtë"
+
+msgid "Lines examined · "
+msgstr "Rreshta të shqyrtuara · "
+
+msgid "Linux space"
+msgstr "Hapësirë Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Përmbledhja LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly pa ekstra përdor stock userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Personalizuar"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Asnjë zgjedhës"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Particione opcionale"
+
+msgid "List"
+msgstr "Listë"
+
+msgid "List truncated"
+msgstr "Lista e shkurtuar"
+
+msgid "Local "
+msgstr "Lokale "
+
+msgid "Local ZIP"
+msgstr "ZIP lokal"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Rrjeti lokal · OpenSSH"
+
+msgid "Lock"
+msgstr "Blloko"
+
+msgid "Lock and monitor"
+msgstr "Blloko dhe monitoro"
+
+msgid "Lock and session"
+msgstr "Blloko seancën"
+
+msgid "Lock private screens"
+msgstr "Blloko ekranet private"
+
+msgid "Lock rotation"
+msgstr "Blloko rrotullimin"
+
+msgid "Lock when idle at home"
+msgstr "Blloko kur në shtëpi"
+
+msgid "Locking cancels the paused queue."
+msgstr "Bllokimi anullon rendin e pezulluar."
+
+msgid "Locking ends authorization."
+msgstr "Bllokimi përfundon autorizimin."
+
+msgid "Logs"
+msgstr "Log"
+
+msgid "Looking for archives…"
+msgstr "Duke kërkuar arkivat…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Files personale"
+
+msgid "MTP + serial shell"
+msgstr "Shell MTP + serial"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lexo dhe shkruaj"
+
+msgid "MTP · Read only"
+msgstr "MTP · Vetëm në lexim"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Bëj një kopje lokale të nënvolumit root në të njëjtin disk. Përjashtohen nënvolumet e vendosur në njëri-tjetrin."
+
+msgid "Manage keys"
+msgstr "Menazho kyçet"
+
+msgid "Manual"
+msgstr "Manuali"
+
+msgid "Manual capacity"
+msgstr "Kapaciteti manual"
+
+msgid "March"
+msgstr "mars"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Measured power"
+msgstr "Fuqia e matur"
+
+msgid "Memory"
+msgstr "Kujtesa"
+
+msgid "Memory in use"
+msgstr "Kujtesa në përdorim"
+
+msgid "Memory pressure · 10 s"
+msgstr "Presioni i kujtesës · 10 s"
+
+msgid "Memory settings"
+msgstr "Rregullimet e memories"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migracioni i të dhënave të kriptuara Android është i paverifikuar."
+
+msgid "Minimums"
+msgstr "Minimum"
+
+msgid "Missing SSH public key."
+msgstr "Mungon kyçi publik SSH."
+
+msgid "Missing UFS partition"
+msgstr "Mungon particioni UFS"
+
+msgid "Missing signature"
+msgstr "Mungon firma"
+
+msgid "Mode"
+msgstr "Mënyra"
+
+msgid "Monday"
+msgstr "e hënë"
+
+msgid "More actions  ›"
+msgstr "Veprimet ›"
+
+msgid "Mount"
+msgstr "Montoje"
+
+msgid "Mount failure"
+msgstr "Montimi dështoi"
+
+msgid "Mount read-only"
+msgstr "Monto vetëm në lexim"
+
+msgid "Mouse"
+msgstr "Miu"
+
+msgid "Move"
+msgstr "Lëviz"
+
+msgid "Move to"
+msgstr "Lëviz tek"
+
+msgid "Moving"
+msgstr "Po lëvizet"
+
+msgid "My files over USB"
+msgstr "Filet e mi nëpërmjet USB"
+
+msgid "Name"
+msgstr "Emri"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Emri ekziston. Zgjidh një emër të ri."
+
+msgid "Name ↑"
+msgstr "Emri ↑"
+
+msgid "Name…"
+msgstr "Emri…"
+
+msgid "Network"
+msgstr "Rrjet"
+
+msgid "Network active"
+msgstr "Rrjeti aktiv"
+
+msgid "Network backup"
+msgstr "Backup në rrjet"
+
+msgid "Network operation failed"
+msgstr "Operacioni i rrjetit dështoi"
+
+msgid "Network profiles"
+msgstr "Profili i rrjetit"
+
+msgid "Network removed"
+msgstr "Rrjeti u hoq"
+
+msgid "Network session ended."
+msgstr "Seanca e rrjetit përfundoi."
+
+msgid "Network task"
+msgstr "Detyra e rrjetit"
+
+msgid "Network · RX + TX"
+msgstr "Rrjeti · RX + TX"
+
+msgid "New"
+msgstr "I Ri"
+
+msgid "New file path"
+msgstr "Pozicioni i file të ri"
+
+msgid "New folder"
+msgstr "Dosje e Re"
+
+msgid "New unencrypted .img file"
+msgstr "File i ri i pakriptuar .img"
+
+msgid "Next"
+msgstr "Tjetra"
+
+msgid "Next RAM terminal"
+msgstr "Terminali i ardhshëm RAM"
+
+msgid "Next boot target"
+msgstr "Destinacioni i ardhshëm i boot"
+
+msgid "Next boot · "
+msgstr "Fillimi i ardhshëm · "
+
+msgid "No Android data or shared boot state."
+msgstr "Asnjë të dhënë Android apo gjendje e përbashkët boot."
+
+msgid "No IPv4"
+msgstr "Jo IPv4"
+
+msgid "No USB data link"
+msgstr "Asnjë lidhje të dhënash USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Asnjë histori USB nuk u gjet për këtë zgjedhje. Bëj një backup të plotë së pari."
+
+msgid "No adjacent space"
+msgstr "Asnjë hapësirë anësore"
+
+msgid "No battery"
+msgstr "Nuk ka bateri"
+
+msgid "No differences in these home files."
+msgstr "Nuk ka ndryshime në këto dosje."
+
+msgid "No disks"
+msgstr "Asnjë disk"
+
+msgid "No eligible Fedora administrator."
+msgstr "Asnjë administrator i përshtatshëm Fedora."
+
+msgid "No eligible administrator"
+msgstr "Asnjë administrator i përshtatshëm"
+
+msgid "No eligible archives."
+msgstr "Nuk ka arkiva të përshtatshme."
+
+msgid "No image"
+msgstr "Asnjë figurë"
+
+msgid "No items yet."
+msgstr "Asnjë element ende."
+
+msgid "No matches"
+msgstr "Asnjë përputhje"
+
+msgid "No matching archives."
+msgstr "Asnjë arkiv i përshtatshëm."
+
+msgid "No networks found. Scan again."
+msgstr "Asnjë rrjet nuk u gjet. Riskeno."
+
+msgid "No partitions in this view."
+msgstr "Nuk ka particione në këtë paraqitje."
+
+msgid "No password required"
+msgstr "Nuk kërkohet fjalëkalimi"
+
+msgid "No records"
+msgstr "Asnjë regjistrim"
+
+msgid "No records available."
+msgstr "Asnjë regjistrim në dispozicion."
+
+msgid "No records to export."
+msgstr "Asnjë regjistrim për eksportim."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Asnjë përgjigje nga kompjuteri. Kontrollo kabllin e të dhënave USB dhe provo përsëri."
+
+msgid "No saved computers"
+msgstr "Asnjë kompjuter i ruajtur"
+
+msgid "No sideload files."
+msgstr "Nuk ka skedarë të ngarkuar."
+
+msgid "No signature"
+msgstr "Asnjë firmë"
+
+msgid "No split without extra partitions."
+msgstr "Nuk ka ndarje pa ndarje shtesë."
+
+msgid "No trusted keyring"
+msgstr "Asnjë çelës i besuar"
+
+msgid "No verified GPT."
+msgstr "Asnjë GPT e verifikuar."
+
+msgid "No verified installation path."
+msgstr "Asnjë pozicion i verifikuar instalimi."
+
+msgid "No verified reset image available."
+msgstr "Asnjë figurë e verifikuar rivendosjeje në dispozicion."
+
+msgid "No visible error entries"
+msgstr "Asnjë element i dukshëm gabimi"
+
+msgid "Normal"
+msgstr "Normale"
+
+msgid "Not charging"
+msgstr "Nuk ngarkohet"
+
+msgid "Not mounted"
+msgstr "Nuk është montuar"
+
+msgid "November"
+msgstr "nëntor"
+
+msgid "OK"
+msgstr "Në rregull."
+
+msgid "October"
+msgstr "tetor"
+
+msgid "Off"
+msgstr "Çaktivizuar"
+
+msgid "Offline"
+msgstr "Jashtë linje"
+
+msgid "Offline check"
+msgstr "Kontrolli jashtë linje"
+
+msgid "On"
+msgstr "Aktivizuar"
+
+msgid "On-screen keyboard"
+msgstr "Tastiera në ekran"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Vetëm përmbledhje anonime janë shkruar në USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Vetëm kartelat bosh mund të eleminohen."
+
+msgid "Only local package information is shown."
+msgstr "Shfaqen vetëm informacionet lokale të paketave."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Vetëm kodi dhe shpjegimi i shkurtër janë përfshirë."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Beso vetëm tek PC-ja jote. Kjo seancë mund të menaxhojë Wi-Fi, SSH, file, backup dhe përditësime nëpërmjet ukerec. Hapësira e punës Shell është e përkohshme."
+
+msgid "Open"
+msgstr "Hape"
+
+msgid "Open MTP read-only"
+msgstr "Hap vetëm në lexim MTP"
+
+msgid "Open USB from Home first."
+msgstr "Hap USB nga Home së pari."
+
+msgid "Open folder"
+msgstr "Hap kartelën"
+
+msgid "OpenPGP signature verified"
+msgstr "Firmë OpenPGP e verifikuar"
+
+msgid "Operation failed"
+msgstr "Operacioni dështoi"
+
+msgid "Operation failed."
+msgstr "Operacioni dështoi."
+
+msgid "Operation failed. Try again."
+msgstr "Operacioni dështoi. Provo përsëri."
+
+msgid "Operation stopped. "
+msgstr "Operacioni u ndalua. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operacioni nuk është në dispozicion. Kontrollo parakushtet e boot."
+
+msgid "Optional partitions"
+msgstr "Particioni shtesë"
+
+msgid "Original extent"
+msgstr "Shkalla origjinale"
+
+msgid "Original partition table."
+msgstr "Tabela origjinale e ndarjes."
+
+msgid "Original userdata capacity"
+msgstr "Origjinali userdata kapaciteti"
+
+msgid "Other"
+msgstr "Të tjera"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Një tjetër swap ose kernel i pasuportuar"
+
+msgid "Out of memory"
+msgstr "Kujtesë e pamjaftueshme"
+
+msgid "Over voltage"
+msgstr "Mbi tension"
+
+msgid "Overheat"
+msgstr "Nxehtësia"
+
+msgid "Overview"
+msgstr "Përmbledhja"
+
+msgid "Overwrite data"
+msgstr "Mbishkruaj"
+
+msgid "Owner"
+msgstr "Zotërues"
+
+msgid "Owner ID is preserved."
+msgstr "ID e pronarit është ruajtur."
+
+msgid "Ownership"
+msgstr "Pronësi"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG e ruajtur në kartelën tuaj të shtëpisë."
+
+msgid "Package history"
+msgstr "Historiku i paketave"
+
+msgid "Package installation"
+msgstr "Instalimi i paketave"
+
+msgid "Partition backup verified"
+msgstr "Backup i particionit verifikuar"
+
+msgid "Partition details"
+msgstr "Detaje të particionit"
+
+msgid "Partition disk"
+msgstr "Disk Partition"
+
+msgid "Partition manager"
+msgstr "Menazhuesi i particioneve"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plani i ndarjes · 1 MiB drejtim"
+
+msgid "Partition sizes"
+msgstr "Madhësia e particionit"
+
+msgid "Partitioning"
+msgstr "Particionimi"
+
+msgid "Partitions"
+msgstr "Particioni"
+
+msgid "Passed"
+msgstr "Ka kaluar"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Fjalë e fshehtë · 8–128 byte"
+
+msgid "Password"
+msgstr "Fjalëkalimi"
+
+msgid "Password and key · 5 min"
+msgstr "Fjalëkalimi dhe kyçi · 5 min"
+
+msgid "Password required"
+msgstr "Fjalëkalimi është i nevojshëm"
+
+msgid "Password · 5 min"
+msgstr "Fjalëkalimi · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Fjalëkalimi, bllokimi i inaktivitetit dhe ndarja"
+
+msgid "Paste"
+msgstr "Ngjit"
+
+msgid "Pause"
+msgstr "pusho"
+
+msgid "Paused"
+msgstr "_Pauzë"
+
+msgid "Pending"
+msgstr "Në pritje"
+
+msgid "Per action"
+msgstr "Për veprim"
+
+msgid "Performance"
+msgstr "Performanca"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Elemino përgjithmonë këtë element? Kjo nuk mund të anullohet."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Autorizimi skadon pas 20 sekondash pa lidhje. Mund të provosh përsëri."
+
+msgid "Permissions"
+msgstr "Leje"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Të dhënat personale dhe aplikimet shtesë ndahen."
+
+msgid "Physical keyboard"
+msgstr "Tastierë fizike"
+
+msgid "Physical partitions"
+msgstr "Particionet fizike"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Vendos 24 Dec Stable apo firmware Xiaomi të mbështetur ZIP në root të drive USB ose ekzekutoj adb sideload file.zip në PC. Ky hap vetëm ngarkon file në RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Vendos firmën e përshtatshme .zip.asc të botuesit pranë ZIP."
+
+msgid "Plan new layout"
+msgstr "Planifiko rregullimin e ri"
+
+msgid "Planned · information only"
+msgstr "Planifikuar · vetëm informacion"
+
+msgid "Please wait…"
+msgstr "Ju lutem prisni…"
+
+msgid "Poor"
+msgstr "E varfër"
+
+msgid "Power button · Turn off display"
+msgstr "Butoni i fuqisë · Fike shfaqjen"
+
+msgid "Power or layout changed"
+msgstr "Energjia ose rregullimi është ndryshuar"
+
+msgid "Power source"
+msgstr "Burimi i energjisë"
+
+msgid "Powered"
+msgstr "Energjizuar"
+
+msgid "Preflight changed"
+msgstr "Kontrollet paraprake u ndryshuan"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Përgatit vetëm file. Nuk shkruan asnjë particion."
+
+msgid "Preparing encrypted backup"
+msgstr "Duke përgatitur backup e kriptuar"
+
+msgid "Preparing installation"
+msgstr "Duke përgatitur instalimin"
+
+msgid "Preparing system files…"
+msgstr "Duke përgatitur skedarët e sistemit…"
+
+msgid "Preview"
+msgstr "Parapamja"
+
+msgid "Preview unavailable."
+msgstr "Pamja e parë nuk është në dispozicion."
+
+msgid "Previous"
+msgstr "E mëparshmja"
+
+msgid "Previous boot"
+msgstr "Paraardhëse"
+
+msgid "Privacy"
+msgstr "Privatësia"
+
+msgid "Processes"
+msgstr "Proçeset"
+
+msgid "Processing"
+msgstr "Duke përpunuar"
+
+msgid "Processor"
+msgstr "Procesori"
+
+msgid "Profile permissions"
+msgstr "Të drejtat e profilit"
+
+msgid "Properties"
+msgstr "Parametrat"
+
+msgid "Proposed layout"
+msgstr "Dispozita e propozuar"
+
+msgid "Protected"
+msgstr "Mbrojtur"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Particioni i mbrojtur · I pamundur ndryshimi"
+
+msgid "Protective MBR signature differs"
+msgstr "Firma mbrojtëse MBR ndryshon"
+
+msgid "Queue"
+msgstr "Rresht"
+
+msgid "RAM copy required"
+msgstr "Duhet një kopje në RAM"
+
+msgid "RAM only"
+msgstr "RAM vetëm"
+
+msgid "RPM database"
+msgstr "Databazë RPM"
+
+msgid "RPM integrity"
+msgstr "Integritet RPM"
+
+msgid "Raw disk access"
+msgstr "Hyrje e drejtpërdrejtë në disk"
+
+msgid "Raw partition"
+msgstr "Disk partition pa një file system"
+
+msgid "Read"
+msgstr "E kuqe"
+
+msgid "Read USB drive"
+msgstr "Lexo drive USB"
+
+msgid "Read only"
+msgstr "Vetëm në lexim"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Vetëm në lexim · File ekzistues mbeten të pandryshuar."
+
+msgid "Read only · GPT"
+msgstr "Vetëm lexim · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lexo të gjithë particionin dhe ruaj një imazh të kriptuar në USB. Të dy slotet e boot mbeten të pandryshuar."
+
+msgid "Read-only MTP"
+msgstr "MTP vetëm-në-lexim"
+
+msgid "Read-only inspection"
+msgstr "Inspeksion vetëm në lexim"
+
+msgid "Read-only location or access denied."
+msgstr "Vendndodhja e vetëm-lexueshëm ose hyrja e refuzuar."
+
+msgid "Read-only snapshot"
+msgstr "Moment fotografik vetëm-në-lexim"
+
+msgid "Read-only snapshot created"
+msgstr "Momenti i krijuar vetëm në lexim"
+
+msgid "Readback mismatch"
+msgstr "Verifikimi pas shkrimit dështoi"
+
+msgid "Reading USB…"
+msgstr "Duke lexuar USB…"
+
+msgid "Reboot system"
+msgstr "Rinis sistemin"
+
+msgid "Receive ZIP"
+msgstr "Marr ZIP"
+
+msgid "Reclaimable"
+msgstr "Kujtesa e ripërtëritshme"
+
+msgid "Recovery"
+msgstr "Rifresko"
+
+msgid "Recovery key saved."
+msgstr "Kyçi i rikthimit u ruajt."
+
+msgid "Recovery login only"
+msgstr "Vetëm hyrja e rimëkëmbjes"
+
+msgid "Recovery slots"
+msgstr "Hapësirat e rimëkëmbjes"
+
+msgid "Recovery wizard"
+msgstr "Wizard i rifitimit"
+
+msgid "Redact logs"
+msgstr "Ndrysho log"
+
+msgid "Refresh"
+msgstr "Rifreskoje"
+
+msgid "Refresh current sizes."
+msgstr "Rifresko madhësitë aktuale."
+
+msgid "Regular archive required"
+msgstr "Arkiv i rregullt i nevojshëm"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Riinstalo Fedora dhe mbaj llogaritë dhe /home?"
+
+msgid "Reject"
+msgstr "Refuzo"
+
+msgid "Rejected · "
+msgstr "Refuzoi · "
+
+msgid "Release"
+msgstr "Liro"
+
+msgid "Release to unlock"
+msgstr "Lëviz për të zhbllokuar"
+
+msgid "Remove"
+msgstr "Hiqe"
+
+msgid "Removes extra Linux partitions."
+msgstr "Hiq particionet shtesë të Linux."
+
+msgid "Rename"
+msgstr "Riemërto"
+
+msgid "Repair"
+msgstr "Riparim"
+
+msgid "Repair core packages"
+msgstr "Riparoje paketat e brendshme"
+
+msgid "Repair system"
+msgstr "Ndreqe Sistemin"
+
+msgid "Repair with DNF"
+msgstr "Korrigjo me DNF"
+
+msgid "Repair…"
+msgstr "Korrigjo…"
+
+msgid "Report"
+msgstr "Raport"
+
+msgid "Requires a known host and key."
+msgstr "Kërkon një host dhe kyç të njohur."
+
+msgid "Requires signed installation media."
+msgstr "Nevoitet media e nënshkruar e instalimit."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Kërkon backup origjinal GPT nga ky dispozitiv."
+
+msgid "Rescue image size"
+msgstr "Madhësia e figurës"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervo së paku 40 GiB për Fedora."
+
+msgid "Reset"
+msgstr "Riktheji te parazgjedhjet"
+
+msgid "Reset Fedora"
+msgstr "Rivendos Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Rivendos IP dhe DNS në automatik?"
+
+msgid "Reset Linux"
+msgstr "Rivendos Linux"
+
+msgid "Reset complete"
+msgstr "Rivendosja përfundoi"
+
+msgid "Restart"
+msgstr "Rinis"
+
+msgid "Restart confirmation"
+msgstr "Rinis konfirmimin"
+
+msgid "Restart now?"
+msgstr "Rifillo tani?"
+
+msgid "Restore"
+msgstr "Rivendos backup"
+
+msgid "Restore a file from this archive"
+msgstr "Rikthe një file nga ky arkiv"
+
+msgid "Restore local kernel"
+msgstr "Rivendos kernelin lokal"
+
+msgid "Restore one file"
+msgstr "Rikthe një file"
+
+msgid "Restore stock"
+msgstr "Rivendos stokun"
+
+msgid "Restore stock layout"
+msgstr "Rivendos rregullimin e stokut"
+
+msgid "Restore the original swappiness."
+msgstr "Ktheje lumturinë origjinale."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Rikthe vmlinuz nga linux.img i përshtatshëm i verifikuar me RPM. Mbaj origjinalin. Slotet e boot mbeten të pandryshuar."
+
+msgid "Restore your primary group"
+msgstr "Rivendos grupin primar"
+
+msgid "Restores the Android data partition."
+msgstr "Rivendos particionin e të dhënave të Android."
+
+msgid "Resume"
+msgstr "Rimerre"
+
+msgid "Resume chain"
+msgstr "Rifillo zinxhirin"
+
+msgid "Retry"
+msgstr "Riprovoni"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Kthehu në shtëpi, lidh një disk ext4 ose exFAT dhe hap nëpërmjet Backup."
+
+msgid "Review"
+msgstr "Rishikim"
+
+msgid "Review and extract to a folder"
+msgstr "Shiko dhe nxjerr në një kartelë"
+
+msgid "Review errors and export a report"
+msgstr "Shiko gabimet dhe eksporto një raport"
+
+msgid "Review required"
+msgstr "Duhet rishikim"
+
+msgid "Review…"
+msgstr "Rishikim…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Rreziku i humbjes së të dhënave Kontrolloni objektivin."
+
+msgid "Role and state"
+msgstr "Roli dhe gjendje"
+
+msgid "Role, speed and power"
+msgstr "Roli, shpejtësia dhe fuqia"
+
+msgid "Root digest mismatch"
+msgstr "Filesystem root checksum nuk përputhet"
+
+msgid "Root only"
+msgstr "Vetëm root"
+
+msgid "Root unverified"
+msgstr "Root i pakontrolluar"
+
+msgid "Rotation"
+msgstr "Rrotullim"
+
+msgid "Running kernel"
+msgstr "Duke ekzekutuar kernel"
+
+msgid "Rust shell"
+msgstr "Shell Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust ose Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux etiketat"
+
+msgid "SHA finish"
+msgstr "E pamundur mbyllja e SHA"
+
+msgid "SHA init"
+msgstr "I pamundur fillimi i SHA"
+
+msgid "SHA update"
+msgstr "E pamundur rifreskimi i SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 është kontrolluar. Pa instalim."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Korrespondon me SHA-256 · Nuk është nënshkruar"
+
+msgid "SHA-256 mismatch"
+msgstr "Nuk përputhet SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 verifikuar"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 verifikuar · Kontrollo firmën"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 verifikuar. Asnjë shkrim particioni."
+
+msgid "SSH destination"
+msgstr "Destinacioni SSH"
+
+msgid "SSH key only"
+msgstr "Vetëm kyçi SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH mbi Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH me fjalëkalim"
+
+msgid "Safety checks"
+msgstr "Kontrollet e sigurisë"
+
+msgid "Safety timer expire"
+msgstr "Koha e sigurisë"
+
+msgid "Sample text"
+msgstr "Teksti i shembullit"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Vetëm një shembull teksti. Mos shkruaj një fjalëkalim."
+
+msgid "Saturday"
+msgstr "e shtunë"
+
+msgid "Save"
+msgstr "Ruaje"
+
+msgid "Save GPT"
+msgstr "Ruaje GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Ruaj GPT në RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Ruaj GPT në USB dhe kontrollo"
+
+msgid "Save network   ·   Off"
+msgstr "Ruaj rrjetin   ·   I ndaluar"
+
+msgid "Save network   ·   On"
+msgstr "Ruaj rrjetin   ·   Në rregull."
+
+msgid "Save permissions"
+msgstr "Ruaj të drejtat"
+
+msgid "Save · Off"
+msgstr "Ruaj · I ndaluar"
+
+msgid "Save · On"
+msgstr "Ruaj · Në rregull."
+
+msgid "Saved networks"
+msgstr "Rrjetet e ruajtura"
+
+msgid "Saved password"
+msgstr "Fjalëkalimi"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Ruajtur · Rilidhe për t'u aplikuar"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Ruan një backup GPT në USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Shkalla, drita, tema dhe rrotullimi"
+
+msgid "Scan"
+msgstr "Skeno"
+
+msgid "Scanning"
+msgstr "Duke skanuar"
+
+msgid "Scanning…"
+msgstr "Duke skanuar…"
+
+msgid "Screen off"
+msgstr "Ekrani i fikur"
+
+msgid "Screenshot"
+msgstr "Pamje ekrani"
+
+msgid "Search"
+msgstr "Kërko"
+
+msgid "Search folder"
+msgstr "Kartela e kërkimit"
+
+msgid "Second only"
+msgstr "Vetëm një sekondë."
+
+msgid "Security and privacy"
+msgstr "Siguria dhe privatësia"
+
+msgid "Select"
+msgstr "Përzgjidh"
+
+msgid "Select USB data partition"
+msgstr "Përzgjidh USB particioni i të dhënave"
+
+msgid "Select a layout or stock restore first."
+msgstr "Zgjidh një rregullim ose rivendos së pari."
+
+msgid "Select all"
+msgstr "Zgjidhi të Gjitha"
+
+msgid "Select files"
+msgstr "Zgjidh file"
+
+msgid "Select files and verify the copy"
+msgstr "Zgjidh file dhe verifiko kopjen"
+
+msgid "Select second archive"
+msgstr "Zgjidh arkivin"
+
+msgid "Select the other slot to verify it."
+msgstr "Zgjidh slotin tjetër për ta verifikuar atë."
+
+msgid "Select to preview"
+msgstr "Zgjidh për parashikim"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "File të zgjedhur do të kopjohen në USB dhe verifikohen."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Dërgo një figurë të firmosur ose fute një drive USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Dërgo firmën në modalitetin ADB."
+
+msgid "September"
+msgstr "shtator"
+
+msgid "Serial shell"
+msgstr "Shell seriale"
+
+msgid "Serial shell active"
+msgstr "Shell seriale aktive"
+
+msgid "Server active"
+msgstr "Serveri është aktiv"
+
+msgid "Services"
+msgstr "Shërbime"
+
+msgid "Session"
+msgstr "Seanca"
+
+msgid "Session closed. Sign in again."
+msgstr "Seanca u mbyll. Futu përsëri."
+
+msgid "Session key installed."
+msgstr "Kyçi i seancës është instaluar."
+
+msgid "Session only"
+msgstr "Vetëm seanca"
+
+msgid "Set SSH password"
+msgstr "Vendos fjalëkalimin SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Përcakto një fjalëkalim për rikthimin. Filet dhe çelësat zhduken kur mbyllet rrjeti."
+
+msgid "Set an SSH password"
+msgstr "Përcakto fjalëkalimin SSH"
+
+msgid "Set password and start SSH"
+msgstr "Përcakto fjalëkalimin dhe fillo SSH"
+
+msgid "Set size"
+msgstr "Përcakto madhësinë"
+
+msgid "Set start"
+msgstr "Përcakto fillimin"
+
+msgid "Settings"
+msgstr "Parametrat"
+
+msgid "Settings · Could not save"
+msgstr "Rregullimet · E pamundur ruajtja"
+
+msgid "Setup"
+msgstr "Konfigurimi"
+
+msgid "Setup preparation"
+msgstr "Përgatitja e konfigurimit"
+
+msgid "Share Linux volume"
+msgstr "Shpërnda volumin Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Shpërndarja e /home mbi MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell dhe file"
+
+msgid "Short image"
+msgstr "Figura tepër e shkurtër"
+
+msgid "Show"
+msgstr "Shfaq"
+
+msgid "Show partitions"
+msgstr "Shfaq particionet"
+
+msgid "Shrinking disabled"
+msgstr "Shkurtimi i çaktivizuar"
+
+msgid "Sign in as an administrator"
+msgstr "Fillo si administrator"
+
+msgid "Sign in to the terminal"
+msgstr "Fillo në terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Futu me emrin tuaj Fedora Fjalëkalimi ose dërgo një Ed25519 kyçi publik me ssh-key mbi serial."
+
+msgid "Signature check"
+msgstr "Kontrolli i firmës"
+
+msgid "Signature present"
+msgstr "Firmë e pranuar"
+
+msgid "Signed receipts"
+msgstr "Marrësit e firmosur"
+
+msgid "Since install "
+msgstr "Që nga instalimi "
+
+msgid "Size"
+msgstr "Madhësi"
+
+msgid "Size "
+msgstr "Madhësia "
+
+msgid "Size ↓"
+msgstr "Madhësi ↓"
+
+msgid "Slot"
+msgstr "Sloti i boot"
+
+msgid "Slot "
+msgstr "Sloti i boot "
+
+msgid "Slot change currently locked."
+msgstr "Ndryshimi i slotit është bllokuar."
+
+msgid "Slot unavailable"
+msgstr "Sloti nuk është në dispozicion"
+
+msgid "Snapshot"
+msgstr "Momenti"
+
+msgid "Snapshots"
+msgstr "Momente"
+
+msgid "Sorting"
+msgstr "Renditja"
+
+msgid "Source"
+msgstr "Burim"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Mungon burimi apo dispozitivi i montuar USB."
+
+msgid "Space"
+msgstr "Hapësirë"
+
+msgid "Space allocation"
+msgstr "Hapësirë"
+
+msgid "Space released   ·   "
+msgstr "Hapësirë e lirë   ·   "
+
+msgid "Space · "
+msgstr "Hapësirë · "
+
+msgid "Speed / maximum"
+msgstr "Shpejtësia maksimale"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Version i qëndrueshëm · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "E vendosur"
+
+msgid "Standalone Recovery"
+msgstr "Riktheje e pavarur"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Rikthim i vetem · PID 1"
+
+msgid "Start"
+msgstr "Fillo"
+
+msgid "Start "
+msgstr "Fillo "
+
+msgid "Start ZRAM"
+msgstr "Fillo ZRAM"
+
+msgid "Start backup"
+msgstr "Fillo backup"
+
+msgid "Start repair"
+msgstr "Fillo riparimin"
+
+msgid "Starting"
+msgstr "Po niset"
+
+msgid "Starting ADB…"
+msgstr "Fillimi i ADB…"
+
+msgid "Starting network services…"
+msgstr "Fillo shërbimet e rrjetit…"
+
+msgid "Status"
+msgstr "Gjendje"
+
+msgid "Stock images required"
+msgstr "Duhen figura"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock userdata size conflict. Rregullo ndarjen."
+
+msgid "Stop"
+msgstr "Ndalo"
+
+msgid "Stop SSH"
+msgstr "Ndalo SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Ndalo bosh ZRAM"
+
+msgid "Stop network"
+msgstr "Ndalo rrjetin"
+
+msgid "Stop networking and serial first."
+msgstr "Ndalo rrjetin dhe serialin së pari."
+
+msgid "Stop networking before starting ADB."
+msgstr "Ndalo rrjetin para se të fillosh ADB."
+
+msgid "Stop networking first."
+msgstr "Mjaft me rrjetin e parë."
+
+msgid "Stop serial first."
+msgstr "Ndalo serialin së pari."
+
+msgid "Stop sharing"
+msgstr "Ndalo ndarjen"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Ndalo ndarjen pas transferimit. Kontrollo në Fedora / Xiaomi ZIP. Transferimi shkruan vetëm në RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Ndalo seancën e rrjetit në faqen Wi-Fi së pari."
+
+msgid "Stopping"
+msgstr "Duke ndaluar"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Ndalon në rast gabimi. Kopjet e plotësuara mbahen."
+
+msgid "Storage"
+msgstr "Hapësirë"
+
+msgid "Storage check"
+msgstr "Kontrolli i ruajtjes"
+
+msgid "Storage or system change"
+msgstr "Ndryshimi i sistemit"
+
+msgid "Storage usage"
+msgstr "Përdorimi i memories"
+
+msgid "Storage —"
+msgstr "Ruajtja"
+
+msgid "Stylus"
+msgstr "Stylus"
+
+msgid "Summary"
+msgstr "Përmbledhje"
+
+msgid "Summary exported"
+msgstr "Përmbledhja e eksportuar"
+
+msgid "Sunday"
+msgstr "e diel"
+
+msgid "Super digest mismatch"
+msgstr "Checksum e gabuar për super"
+
+msgid "Supported"
+msgstr "Suportohet"
+
+msgid "Suspended"
+msgstr "Pezulluar"
+
+msgid "Swap"
+msgstr "Kujtesa swap"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap në përdorim · pastrohet në rinisje"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Së paku 1 GiB"
+
+msgid "Swappiness"
+msgstr "Prirja e shkëmbimit"
+
+msgid "Swipe up to unlock"
+msgstr "Shko lart për të zhbllokuar"
+
+msgid "Sync failed"
+msgstr "Sinkronizimi dështoi"
+
+msgid "System and disk"
+msgstr "Sistemi dhe disku"
+
+msgid "System archives"
+msgstr "Arkivat e sistemit"
+
+msgid "System files can be changed or deleted."
+msgstr "Skedat e sistemit mund të ndryshohen ose eleminohen."
+
+msgid "System health"
+msgstr "Gjendja e sistemit"
+
+msgid "System repair"
+msgstr "Riparimi i sistemit"
+
+msgid "System slot"
+msgstr "Sloti i sistemit"
+
+msgid "System slots"
+msgstr "Slotet e boot të sistemit"
+
+msgid "System summary"
+msgstr "Përmbledhja e sistemit"
+
+msgid "System terminal"
+msgstr "Terminali i sistemit"
+
+msgid "Tap for SFTP and resume"
+msgstr "Prek për SFTP dhe vazhdo"
+
+msgid "Tap to change a filter"
+msgstr "Kliko për të ndryshuar një filtrë"
+
+msgid "Target"
+msgstr "Objektivi"
+
+msgid "Target folder already exists."
+msgstr "Kartela e synuar ekziston."
+
+msgid "Task"
+msgstr "Detyra"
+
+msgid "Task session"
+msgstr "Seanca"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Temporary RAM session"
+msgstr "Seanca e përkohshme RAM"
+
+msgid "Temporary files · RAM"
+msgstr "File të përkohshëm · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Kufiri terminali"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Figura e boot dhe pozicioni i kthimit nuk mund të verifikohen. Mbaj slotin aktiv."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Destinacioni ndryshon nga burimi. Mbaje origjinalin dhe provo një drive tjetër."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT origjinal nuk mund të rikthejë file."
+
+msgid "Thermals"
+msgstr "Termi"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Këto role nuk mund të shtohen tek Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ky backup përjashton file home."
+
+msgid "This control requires an active desktop session."
+msgstr "Ky kontroll kërkon një seancë desktop aktive."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ky operacion kërkon një administrator Fedora të instaluar."
+
+msgid "Thursday"
+msgstr "e enjte"
+
+msgid "Timeout"
+msgstr "Kohëzgjatja"
+
+msgid "Total"
+msgstr "Gjithsej"
+
+msgid "Total DNF cache "
+msgstr "Total cache DNF "
+
+msgid "Touch to apply"
+msgstr "Prek për të aplikuar"
+
+msgid "Trailing image bytes"
+msgstr "Byte shtesë pas figurës"
+
+msgid "Transfer cancelled."
+msgstr "Transferimi u anulua."
+
+msgid "Transfer complete"
+msgstr "Transferimi përfundoi"
+
+msgid "Transfer error"
+msgstr "Gabim transferimi"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Vetëm transferimi · Instalimi kërkon firmë"
+
+msgid "Transfer state unavailable."
+msgstr "Gjendja e transferimit nuk është në dispozicion."
+
+msgid "Truncated ZIP member"
+msgstr "File i paplotë në ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Kompjuteri i besuar · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Kompjuterët e besuar"
+
+msgid "Tuesday"
+msgstr "e martë"
+
+msgid "Turbo charge"
+msgstr "Turbocharger"
+
+msgid "Turbo charging"
+msgstr "Turbo ngarkues"
+
+msgid "Two Fedora copies"
+msgstr "Dy kopje të Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Shtyp WRITE për të konfirmuar"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Hyr për të konfirmuar · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS dhe pronësia"
+
+msgid "UFS driver"
+msgstr "Gabim driveri UFS"
+
+msgid "UFS free"
+msgstr "UFS e lirë"
+
+msgid "UFS partitions"
+msgstr "Particioni UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blloqe rezervë"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Çdo zgjedhje ka zinxhirin e vet të backup"
+
+msgid "USB + network"
+msgstr "USB + rrjet"
+
+msgid "USB Connection"
+msgstr "Lidhja USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Disk USB   /   Ndarja e plotë Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB dhe arkivat e shkarkuara"
+
+msgid "USB and snapshots"
+msgstr "USB dhe kopje të çastit"
+
+msgid "USB backup"
+msgstr "Backup USB"
+
+msgid "USB backups"
+msgstr "Backup USB"
+
+msgid "USB chain verified"
+msgstr "Kontrollo zinxhirin USB"
+
+msgid "USB change · Data loss risk"
+msgstr "Ndryshimi USB · Rreziku i humbjes së të dhënave"
+
+msgid "USB configured"
+msgstr "USB e konfiguruar"
+
+msgid "USB connection"
+msgstr "Lidhja USB"
+
+msgid "USB devices"
+msgstr "Dispozitivët USB"
+
+msgid "USB drive"
+msgstr "Disku USB"
+
+msgid "USB error"
+msgstr "Gabim USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB kartela   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB i lirë"
+
+msgid "USB image detected"
+msgstr "Zbuloi figurën USB"
+
+msgid "USB input is detected automatically."
+msgstr "USB input është zbuluar automatikisht."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ose ADB · Original ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Particioni USB i shkruar dhe verifikuar"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Politika USB bllokon MTP para hyrjes."
+
+msgid "USB policy blocks data before login."
+msgstr "Politika USB bllokon të dhënat para hyrjes."
+
+msgid "USB recovery media"
+msgstr "Media e rifitimit USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Directory root USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Konfigurimi USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Shpërndarja USB po pret verifikimin e pajisjes."
+
+msgid "USB tools"
+msgstr "Instrumente USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nuk është në dispozicion. Shpërndarja është e ndaluar."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi dhe SSH"
+
+msgid "Unallocated"
+msgstr "I papërcaktuar"
+
+msgid "Unavailable"
+msgstr "Jo në dispozicion"
+
+msgid "Undo"
+msgstr "Anullo"
+
+msgid "Undo only the last unused creation"
+msgstr "Anullo vetëm krijimin e fundit të papërdorur"
+
+msgid "Undo…"
+msgstr "Anullo…"
+
+msgid "Unexpected UFS extent"
+msgstr "Intervali i papritur UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Ndalje e papritur"
+
+msgid "Unknown"
+msgstr "I Panjohur"
+
+msgid "Unlock"
+msgstr "Shkyç"
+
+msgid "Unlock encrypted storage"
+msgstr "Shblloko ruajtjen e kriptuar"
+
+msgid "Unlock rotation"
+msgstr "Shblloko rrotullimin"
+
+msgid "Unlock storage"
+msgstr "Shblloko"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Hap diskin e kriptuar së pari."
+
+msgid "Unmount"
+msgstr "Çmontoje"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Çmonto Fedora dhe kryej një kontroll e2fsck vetëm-në-lexim."
+
+msgid "Unsafe device or power state"
+msgstr "Dispozitivi i pasigurt ose gjendja e energjisë"
+
+msgid "Unspecified failure"
+msgstr "Gabim i papërcaktuar"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP firmware Uke i pasuportuar apo i korruptuar"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP i pasuportuar ose i dëmtuar"
+
+msgid "Unsupported payload"
+msgstr "Paketë e pasuportuar"
+
+msgid "Unsupported sparse chunk"
+msgstr "Blloku i pasuportuar i figurës së shpërndarë"
+
+msgid "Until reboot"
+msgstr "Deri sa të rinis"
+
+msgid "Unverified partition geometry"
+msgstr "Gjeometria e pakontrolluar e particionit"
+
+msgid "Update"
+msgstr "Rifresko"
+
+msgid "Update Fedora"
+msgstr "Përditëso Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Rifresko ose riparoje me DNF"
+
+msgid "Updating"
+msgstr "Po përditësohet"
+
+msgid "Uptime"
+msgstr "Koha që nga fillimi"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Përdor një kyç SSH të regjistruar për deri në 15 minuta. Bllokimi apo ndalimi i rrjetit i jep fund aksesit."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Përdor vetëm media USB të heqshme. Filesystem i pandryshuar."
+
+msgid "Use key only"
+msgstr "Përdor vetëm kyçin"
+
+msgid "Use the built-in touchscreen."
+msgstr "Përdor ekranin me prekje të ndërtuar."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Përdor ekranin me prekje dhe shkruaj fjalëkalimin tënd."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Përdor vetëm Wi-Fi të besuar. Përdoruesi i zgjedhur i Fedora mund të hyjë me një fjalëkalim ose çelës të regjistruar për pesë minuta. Kontrollo shenjën e gishtit të host në PC."
+
+msgid "User session"
+msgstr "Seanca e përdoruesit"
+
+msgid "Verified"
+msgstr "Verifikuar"
+
+msgid "Verify"
+msgstr "Kontrollo"
+
+msgid "Verify ZIP"
+msgstr "Kontrollo ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Kontrollo dhe zgjero zinxhirin në të njëjtin destinacion"
+
+msgid "Verify and stage"
+msgstr "Kontrollo dhe përgatitu"
+
+msgid "Verify chain"
+msgstr "Kontrollo zinxhirin"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Kontrollo katër imazhe Fedora për instalim. Verifikimi i firmware Xiaomi nuk shkruan kurrë particionet."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kontrollo kyçin e host · reget / reput"
+
+msgid "Verify image"
+msgstr "Kontrollo figurën"
+
+msgid "Verify installer…"
+msgstr "Kontrollo instaluesin…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Kontrollo file lokal vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Kontrollo këtë kyç host në PC tënd."
+
+msgid "Verifying"
+msgstr "Duke verifikuar"
+
+msgid "Verifying SHA-256…"
+msgstr "Duke verifikuar SHA-256…"
+
+msgid "View contents"
+msgstr "Shiko përmbajtjen"
+
+msgid "View log"
+msgstr "Shfaq log"
+
+msgid "View logs"
+msgstr "Shfaq log"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "KUJDES — DISK I PËRMBATUR"
+
+msgid "WPA2 password"
+msgstr "WPA2 Fjalëkalimi"
+
+msgid "Waiting for PC"
+msgstr "Duke pritur për PC"
+
+msgid "Waiting for a computer"
+msgstr "Duke pritur për një kompjuter"
+
+msgid "Waiting for host"
+msgstr "Në pritje të host"
+
+msgid "Waiting for the computer"
+msgstr "Duke pritur për kompjuterin"
+
+msgid "Warm"
+msgstr "Nxehtë"
+
+msgid "Warning"
+msgstr "Kujdes"
+
+msgid "Watchdog"
+msgstr "Qen i kujdesshëm"
+
+msgid "Watchdog timer expire"
+msgstr "Koha e skadimit"
+
+msgid "Wear warning"
+msgstr "Paralajmërimi i veshjes"
+
+msgid "Wednesday"
+msgstr "e mërkurë"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Dispozitivi Wi-Fi nuk është në dispozicion."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Dispozitivi Wi-Fi nuk është menazhuar."
+
+msgid "Wi-Fi interface missing."
+msgstr "Interfaqja Wi-Fi mungon."
+
+msgid "Wi-Fi password"
+msgstr "Fjalëkalimi Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Pa Fedora, Wi-Fi dhe SSH funksionojnë në RAM."
+
+msgid "Working"
+msgstr "Punë"
+
+msgid "Working…"
+msgstr "Punë…"
+
+msgid "Writable clone"
+msgstr "Klon i shkruajtshëm"
+
+msgid "Writable clone created"
+msgstr "U krijua një klon i shkruajtshëm"
+
+msgid "Write"
+msgstr "Shkrimi"
+
+msgid "Write and verify"
+msgstr "Shkrime dhe verifikime"
+
+msgid "Write failed"
+msgstr "Shkrimi dështoi"
+
+msgid "Write image"
+msgstr "Shkribo figurën"
+
+msgid "Write not verified. Check disk. "
+msgstr "Shkrimi nuk është verifikuar. Kontrollo diskën. "
+
+msgid "Write to partition…"
+msgstr "Shkrimi në particion…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Shkrimi i paverifikuar. Ruaj backupin USB."
+
+msgid "Writeback"
+msgstr "Shkrimi"
+
+msgid "Write…"
+msgstr "Shkrimi…"
+
+msgid "Writing image"
+msgstr "Duke shkruar figurën"
+
+msgid "Wrong UFS LUN"
+msgstr "Njësia logjike UFS e gabuar"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Mund të humbni të dhëna ose të pengoni Linux-in që të fillojë."
+
+msgid "Your Fedora password is required."
+msgstr "Fjalëkalimi juaj Fedora është i nevojshëm."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Kartela juaj home është e ndarë nëpërmjet MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Kartela e shtëpisë suaj · Komanda vetëm në lexim"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP dhe .sha256 nuk përputhen. Merr një kopje të re."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM kërkon të paktën 1.5 GiB në dispozicion."
+
+msgid "ext4 error"
+msgstr "gabim ext4"
+
+msgid "raw"
+msgstr "e papërpunuar"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "rimëkëmbja · vetëm RAM · 5 minuta"
+
+msgid "root · Writable"
+msgstr "root · I shkruajtshëm"
+
+msgid "‹  Back"
+msgstr "‹  Mbrapsht"

@@ -1,0 +1,3555 @@
+# Uke Recovery, cy. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: cy\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Copïo wrth gefn llawn"
+
+msgid "   Incremental"
+msgstr "   Copïo wrth gefn incremental"
+
+msgid "   Path too long"
+msgstr "   Llwybr rhy hir"
+
+msgid "   ·   Connected"
+msgstr "   ·   Cysylltu"
+
+msgid "   ·   First "
+msgstr "   ·   Cyntaf "
+
+msgid "   ·   Saved"
+msgstr "   ·   Wedi' i gadw"
+
+msgid " GB free"
+msgstr " GB Rhydd"
+
+msgid " day"
+msgstr " diwrnod"
+
+msgid " days"
+msgstr " diwrnod"
+
+msgid " entries   ·   "
+msgstr " cofnodion   ·   "
+
+msgid " free"
+msgstr " Gofod Rhydd"
+
+msgid " items"
+msgstr " eitemau"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " networks  ·   Dewiswch bwynt cyrchu"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Dewisiedig"
+
+msgid " · Active"
+msgstr " · Gweithredol"
+
+msgid " · External disk"
+msgstr " · Disg Allanol"
+
+msgid " · Fast"
+msgstr " · & Ffurfweddu..."
+
+msgid " · High"
+msgstr " · Uchel"
+
+msgid " · Lowest battery"
+msgstr " · Batri isaf"
+
+msgid " · No battery data"
+msgstr " · Dim data batri"
+
+msgid " · Standard"
+msgstr " · Arferol"
+
+msgid " · Trickle"
+msgstr " · Llwytho'r batri'n araf"
+
+msgid "+ Folder"
+msgstr "+ Plygell"
+
+msgid "+ New folder"
+msgstr "+ Plygell Newydd"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Gwaredu pecynnau RPM a lawrlwythwyd yn unig. Mae rhaglenni a ffeiliau personol wedi'u gosod yn aros yn ddi-dor."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · O leiaf 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Cadw lleiafswm 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alinio · super yn aros gyda Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 gwiriad · Adolygu'r adroddiad yn gyntaf"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Mae'r ôl yn cadw'r plisgyn yn rhedeg"
+
+msgid "32 days"
+msgstr "32 diwrnod"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Arabeg Btrfs root Mae angen cynhaliaeth is-gyfanswm a snapshot."
+
+msgid "A modified super requires matching stock images."
+msgstr "Mae angen delweddau stoc cydweddol ar super addasiedig."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Canfuwyd cofnod cnewyllyn blaenorol. Allforio pstore cyn ailgychwyn."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Creuwyd is-gyfraniad ar wahân. Mae'r system sy'n rhedeg a'r dewis ymgychwyn yn aros heb newid."
+
+msgid "A single eligible USB drive is required."
+msgstr "Mae angen gyrriant USB cymwys unigol."
+
+msgid "A trusted system keyring is required."
+msgstr "Mae angen cylch allweddi cysawd ymddiriedol arnoch."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Galluoga ADB drosglwyddo ffeiliau cartref a diagnosis. Gwiriwch allwedd cyfrifiadur newydd ar wahân. Mae datgysylltu yn gorffen y sesiwn."
+
+msgid "ADB keys"
+msgstr "Allweddi ADB"
+
+msgid "About"
+msgstr "Ynghylch"
+
+msgid "Accent"
+msgstr "Canolbwynt"
+
+msgid "Actions"
+msgstr "Gweithrediadau"
+
+msgid "Active slot "
+msgstr "Slot gweithredol "
+
+msgid "Active slot  "
+msgstr "Slot gweithredol  "
+
+msgid "Active · Manage"
+msgstr "Gweithredol · Rheoli"
+
+msgid "Add"
+msgstr "Ychwanegu"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Ychwanegwch eich allwedd yn gyntaf. Bydd pob cysylltiad SSH yn cau a bydd mewngofnodi cyfrinair yn stopio. Mae SSH ar gau os nad oes allwedd ar gael."
+
+msgid "Adjust capacity"
+msgstr "Addasu gallu"
+
+msgid "Administrator authentication"
+msgstr "Dilysiant Gweinyddwr"
+
+msgid "Administrator session"
+msgstr "Sesiwn Gweinyddwr"
+
+msgid "Advanced"
+msgstr "Uwch"
+
+msgid "Advanced profile required"
+msgstr "Mae angen proffil uwch"
+
+msgid "Advanced roles"
+msgstr "Rolau Uwch"
+
+msgid "After · Android + Fedora"
+msgstr "Wedi · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Aliniad"
+
+msgid "All"
+msgstr "Pob un"
+
+msgid "All partitions"
+msgstr "Pob rhaniad"
+
+msgid "Allocate space to both systems."
+msgstr "Neilltuo lle i'r ddau system."
+
+msgid "Allow ADB access?"
+msgstr "Caniatáu mynediad ADB?"
+
+msgid "Allow once"
+msgstr "Caniatáu unwaith"
+
+msgid "Allow serial shell?"
+msgstr "Caniatáu plisgyn cyfresol?"
+
+msgid "Allow this computer?"
+msgstr "Caniatáu'r cyfrifiadur hwn?"
+
+msgid "Always allow"
+msgstr "Caniatáu o hyd"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Nid yw synhwyrydd golau amgylcheddol ar gael."
+
+msgid "An administrator password is required."
+msgstr "Mae angen cyfrinair gweinyddwr."
+
+msgid "Analyze"
+msgstr "Darganfod"
+
+msgid "Android and OTA"
+msgstr "Android a OTA"
+
+msgid "Android layout"
+msgstr "Haenlun Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · O leiaf 64 GiB"
+
+msgid "Anonymous"
+msgstr "Di-enw"
+
+msgid "Any"
+msgstr "Unrhyw"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Gall unrhyw un sydd â mynediad i'r gyriant ddarllen y ffeil newydd hon. Ni ysgrifennir unrhyw raniad."
+
+msgid "Applied until reboot"
+msgstr "Wedi'i gymhwyso tan ailgychwyn"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Gweithredu cywiriadau e2fsck awtomatig. Gwneud copi wrth gefn yn gyntaf. Mynd ymlaen?"
+
+msgid "Approval pending"
+msgstr "Caniatâd yn aros"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Caniatáu cyfrifiadur newydd ar y sgrin ADB."
+
+msgid "April"
+msgstr "Ebrill"
+
+msgid "Archive"
+msgstr "Archif"
+
+msgid "Archive already exists."
+msgstr "Mae'r archif yn bodoli eisoes."
+
+msgid "Archive and vault"
+msgstr "Archif a llyfrgell"
+
+msgid "Archive operation"
+msgstr "Gweithred archifo"
+
+msgid "Archive operation failed. Retry."
+msgstr "Methodd y weithred archifo. Ceisiwch eto."
+
+msgid "Archives"
+msgstr "Archifau"
+
+msgid "Assume full ZIP"
+msgstr "Cymeradwyo ZIP llawn"
+
+msgid "At least 12 characters"
+msgstr "O leiaf 12 nod"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "O leiaf 12 nod · Wi-Fi ymddiriedol yn unig"
+
+msgid "At least 40 GiB"
+msgstr "O leiaf 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "O leiaf 50 GiB · Gofod yn unig"
+
+msgid "At least 64 GiB"
+msgstr "O leiaf 64 GiB"
+
+msgid "August"
+msgstr "Awst"
+
+msgid "Authenticate at startup"
+msgstr "Dilysu wrth gychwyn"
+
+msgid "Authenticate for repair"
+msgstr "Dilysu er mwyn adfer"
+
+msgid "Authentication"
+msgstr "Dilysiant"
+
+msgid "Authentication failed"
+msgstr "Methodd y dilysiant"
+
+msgid "Auto"
+msgstr "Awtomatig"
+
+msgid "Auto-rotate"
+msgstr "Cylchdroi Awtomatig"
+
+msgid "Automatic brightness"
+msgstr "Disgleirdeb ymysgogol"
+
+msgid "Automatic diagnosis"
+msgstr "Diagnosi Awtomatig"
+
+msgid "Available"
+msgstr "Ar Gael"
+
+msgid "Back"
+msgstr "Yn ôl"
+
+msgid "Back to partitions"
+msgstr "Yn ôl i'r rhaniadau"
+
+msgid "Back to split"
+msgstr "Yn ôl i rannu"
+
+msgid "Back up over SSH"
+msgstr "Copïo wrth gefn dros SSH"
+
+msgid "Backup"
+msgstr "Copi wrth gefn"
+
+msgid "Backup acknowledgment"
+msgstr "Cadarnhad copi wrth gefn"
+
+msgid "Backup mismatch"
+msgstr "Diffyg cydweddiad copi wrth gefn"
+
+msgid "Backup passphrase"
+msgstr "Cyfrinair wrth gefn"
+
+msgid "Backup tools"
+msgstr "Offer copïau wrth gefn"
+
+msgid "Backup verified · Review install"
+msgstr "Gwirio copi wrth gefn · Adolygu gosod"
+
+msgid "Backups"
+msgstr "Copïau wrth Gefn"
+
+msgid "Bad"
+msgstr "Anghywir"
+
+msgid "Bad image digest"
+msgstr "Cyfanswm gwirio'r ddelwedd anghywir"
+
+msgid "Bad sparse header"
+msgstr "Pennawd delwedd ysgafn annilys"
+
+msgid "Battery"
+msgstr "Batri"
+
+msgid "Battery and temperature"
+msgstr "Batri a tymheredd"
+
+msgid "Battery health"
+msgstr "Cyflwr y batri"
+
+msgid "Battery temperature"
+msgstr "Tymheredd y batri"
+
+msgid "Battery, thermals and storage"
+msgstr "Batri, tymheredd a storfa"
+
+msgid "Before and after"
+msgstr "Cyn ac ar ôl"
+
+msgid "Before · "
+msgstr "Cyn · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB gwag yn unig. Ni ellir dadwneud. Peidiwch â datgysylltu."
+
+msgid "Blocked"
+msgstr "Wedi' i gloi"
+
+msgid "Boot"
+msgstr "Cychwyn"
+
+msgid "Boot and error logs"
+msgstr "Cofnodion cychwyn a gwallau"
+
+msgid "Boot and slots"
+msgstr "Ymgychwyn a slotiau"
+
+msgid "Boot chain"
+msgstr "Cyswllt Bŵt"
+
+msgid "Boot events"
+msgstr "Digwyddiadau Ymgychwyn"
+
+msgid "Boot logs"
+msgstr "Cofnodion ymgychwyn"
+
+msgid "Boot rescue"
+msgstr "Adfer Bŵt"
+
+msgid "Boot rescue?"
+msgstr "Cadw'r cychwyn?"
+
+msgid "Boot slot A?"
+msgstr "Ymgychwyn slot A?"
+
+msgid "Boot slot B?"
+msgstr "Ymgychwyn slot B?"
+
+msgid "Boot slots"
+msgstr "Slotiau Bŵt"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Cyflwr ymgychwyn · Mae angen 4 MiB"
+
+msgid "Boot system A"
+msgstr "Cysawd Ymgychwyn A"
+
+msgid "Boot system B"
+msgstr "Cysawd B"
+
+msgid "Boot timeout"
+msgstr "Goramser Cychwyn"
+
+msgid "Brightness"
+msgstr "Disgleirdeb"
+
+msgid "Brightness control unavailable."
+msgstr "Rheoli disgleirdeb ddim ar gael."
+
+msgid "Browse archives"
+msgstr "Pori archifau"
+
+msgid "Browse files"
+msgstr "Pori ffeiliau"
+
+msgid "Browse members"
+msgstr "Chwilio am aelodau"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Dewis i Clonio"
+
+msgid "Btrfs snapshots"
+msgstr "Lluniau cyflym Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Cyrchfan yn brysur neu wedi dyblygu"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   darllen yn unig"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · ’’ root ·’’ ysgrifenadwy"
+
+msgid "CHROOT options"
+msgstr "Dewisiadau CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Gweinyddwr · Ysgrifenadwy"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Adfer DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Cysawd adfer"
+
+msgid "CPU auto"
+msgstr "CPU Awtomatig"
+
+msgid "CPU saver"
+msgstr "Arbedydd CPU"
+
+msgid "Cache"
+msgstr "Celc"
+
+msgid "Calibration required"
+msgstr "Angen graddnodi"
+
+msgid "Cancel"
+msgstr "Diddymu"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Methu canfod neu osod Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Methu gwirio ffeiliau."
+
+msgid "Cannot open file session."
+msgstr "Methu agor sesiwn ffeil."
+
+msgid "Cannot open provisioning input"
+msgstr "Methu agor y ffeil '%s': %s"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Methu darllen yr archif. Gwrthodir cysylltau, ffeiliau arbennig a llwybrau di- ddiogelwch. Terfyn o 10,000 o gofnodion a 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Methu darllen allweddi"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Methu defnyddio'r archif yma. Gwiriwch lofnod y cyhoeddwr."
+
+msgid "Capacity"
+msgstr "Cyfanswm"
+
+msgid "Capacity unknown"
+msgstr "Cyflymder anhysbys"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Methodd y llun. Gwiriwch eich mewngofnod, batri a'ch cysylltiad USB."
+
+msgid "Change GPT"
+msgstr "Newid GPT"
+
+msgid "Changed"
+msgstr "Newidwyd"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Mae newidiadau wedi eu cadw ar y ddisg. Gall gorchymyn anghywir atal Fedora rhag cychwyn. Teipiwch exit i adael."
+
+msgid "Charging"
+msgstr "Batri'n gwefru"
+
+msgid "Check"
+msgstr "Gwirio"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Gwirio offerynnau a chaniatâd Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Gwirio USB, maint ZIP a RAM rhydd."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Gwirio Wi-Fi a'ch allwedd SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Gwirio Wi-Fi, y cyrchfan SSH, known_hosts ac id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Gwirio a datrys ext4"
+
+msgid "Check available memory and session."
+msgstr "Gwirio cof a sesiwn sydd ar gael."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Gwiriwch iechyd y batri, pŵer (o leiaf 40%), gofod Fedora (8 GiB) a therfynau archif. Gadewch 2 GiB yn rhydd ar y cyrchfan."
+
+msgid "Check battery, packages and storage."
+msgstr "Gwirio batri, pecynnau a storio."
+
+msgid "Check charge and free space."
+msgstr "Gwirio'r batri a'r gofod rhydd."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Methwyd gwirio. GPT heb ei newid."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Methodd y gwiriad. Gwiriwch y lefel sain a'r batri."
+
+msgid "Check kernel"
+msgstr "Gwirio cnewyllyn"
+
+msgid "Check password length"
+msgstr "Gwirio hyd y cyfrinair"
+
+msgid "Check space and battery."
+msgstr "Gwirio'r lle a'r batri."
+
+msgid "Check system"
+msgstr "Gwirio'r system"
+
+msgid "Check system health"
+msgstr "Gwirio cyflwr y system"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Gwiriwch y rhwyd USB, cyfrinair, bylchau ac enw'r cyrchfan. Ni drosysgrifir ffeiliau sy'n bodoli'n barod."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Gwiriwch y cebl data a'r porth USB ar y cyfrifiadur. Ceisiwch gysylltu eto."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Gwirio'r gyriant USB ext4 a'r cyfrinair. Cynhelir yn unig, gellir darllen rhanniadau di-waith. Cadwir ffeiliau sy'n bodoli eisoes."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Gwiriwch y copi wrth gefn llawn a phob cysylltiad ar yr un cyrchfan. Dechrau copi wrth Gefn llawn newydd os oes angen."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Gwirio'r gronfa ddata pecynnau, diweddaru Fedora neu ail-osod pecynnu craidd. Adnewyddu i weld y cofnod DNF diweddaraf."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Gwiriwch y cofnod ymgychwyn blaenorol am amseroedd goramser. Datgysylltu dyfeisiau USB a cheisiwch eto."
+
+msgid "Check your input."
+msgstr "Gwiriwch eich mewnbwn."
+
+msgid "Check, upgrade or repair"
+msgstr "Gwirio, uwchraddio neu drwsio"
+
+msgid "Checking SSH…"
+msgstr "Gwirio SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Gwirio crynodeb ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Gwirio'r llofnod a'r cynnwys…"
+
+msgid "Checking system…"
+msgstr "Gwirio'r system…"
+
+msgid "Choose a home file to restore"
+msgstr "Dewiswch ffeil cartref i'w adfer"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Dewiswch enw newydd mewn plygell sy' n bodoli."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Dewis partition   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Mae gosod glan yn dileu'r holl ddata defnyddiwr. Mae'n ysgrifennu super, userdata a dtbo gweithredol a boot. Gwiriwch eich copïau wrth gefn a llwybr adfer allanol."
+
+msgid "Clean packages"
+msgstr "Pecynnau clir"
+
+msgid "Cleanup"
+msgstr "Glanháu"
+
+msgid "Cleanup plan"
+msgstr "Cynllun glanhau"
+
+msgid "Clear"
+msgstr "Clirio"
+
+msgid "Clear history"
+msgstr "Clirio'r hanes"
+
+msgid "Clear package cache"
+msgstr "Clirio'r celc pecynnau"
+
+msgid "Clear sideload files"
+msgstr "Clirio ffeiliau ochr-lwytho"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Nid yw'r cloc ar gael. Cysoni amser yn Fedora."
+
+msgid "Close"
+msgstr "Cau"
+
+msgid "Close connections first"
+msgstr "Cau cysylltiadau yn gyntaf"
+
+msgid "Close terminal"
+msgstr "Cau'r derfynell"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Cau trosglwyddiadau a defnyddio sesiwn gweinyddwr lleol"
+
+msgid "Close transfers first."
+msgstr "Cau trosglwyddiadau yn gyntaf."
+
+msgid "Cold"
+msgstr "Oer"
+
+msgid "Columns"
+msgstr "Colofnau"
+
+msgid "Compare"
+msgstr "Cymharu"
+
+msgid "Compare home files in two archives"
+msgstr "Cymharu ffeiliau cartref mewn dau archif"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Cymharu'r allwedd ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Cymharu olion bys PC"
+
+msgid "Completed"
+msgstr "Wedi' i gwblhau"
+
+msgid "Confirm"
+msgstr "Cadarnhau"
+
+msgid "Confirm action"
+msgstr "Cadarnhau Gweithred"
+
+msgid "Confirm on device"
+msgstr "Cadarnhau ar ddyfais"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Cadarnhau ar y sgrîn gyffwrdd mewnbwn."
+
+msgid "Confirm operation"
+msgstr "Cadarnhau gweithrediad"
+
+msgid "Confirmation mismatch"
+msgstr "Diffyg cydweddiad cadarnhad"
+
+msgid "Confirmed"
+msgstr "Cadarnhawyd"
+
+msgid "Connect"
+msgstr "Cysylltu"
+
+msgid "Connect a USB data cable"
+msgstr "Cysylltu â chysylltydd USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Cysylltu â chebl data USB ar gyfer MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Cysylltu cebl data USB â PC."
+
+msgid "Connect from PC"
+msgstr "Cysylltu o' r PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Cysylltu un gyriant USB ext4 gyda lle rhydd. Mae hyn yn newid y tabl rhannu yn unig. Ni symudir ffeiliau ac nid oes OS wedi'i osod. Gall data golli."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Cysylltu â Wi-Fi yn gyntaf."
+
+msgid "Connect with password"
+msgstr "Cysylltu â chyfrinair"
+
+msgid "Connected"
+msgstr "Cysylltu"
+
+msgid "Connecting"
+msgstr "Yn cysylltu"
+
+msgid "Connecting…"
+msgstr "Yn cysylltu…"
+
+msgid "Connection details"
+msgstr "Cysylltiad"
+
+msgid "Connection failed"
+msgstr "Methodd y cysylltiad"
+
+msgid "Connection failed. Check the password."
+msgstr "Methodd y cysylltiad. Gwiriwch y cyfrinair."
+
+msgid "Connections"
+msgstr "Cysylltiadau"
+
+msgid "Continue"
+msgstr "Parhau"
+
+msgid "Continue to Fedora"
+msgstr "Parhau i Fedora"
+
+msgid "Cool"
+msgstr "Cŵl"
+
+msgid "Copied and verified"
+msgstr "Copïwyd a gwiriwyd"
+
+msgid "Copy"
+msgstr "Copio"
+
+msgid "Copy and verify"
+msgstr "Copïo a Gwirio"
+
+msgid "Copy files to USB"
+msgstr "Copïo ffeiliau i USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Copïo yn gyntaf wrth symud dros ddisgiau."
+
+msgid "Copy here"
+msgstr "Copïo Fan Yma"
+
+msgid "Copy queue"
+msgstr "Ciw copïo"
+
+msgid "Copy to"
+msgstr "Copïo i"
+
+msgid "Copying"
+msgstr "Yn Copïo"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Methu gweithredu modd CPU i bob clwstwr."
+
+msgid "Could not save. Remove a key."
+msgstr "Methu cadw. Tynnwch allwedd."
+
+msgid "Create"
+msgstr "Creu"
+
+msgid "Create ZIP"
+msgstr "Creu ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Creu ciplun neu gopi ysgrifenadwy"
+
+msgid "Create folder"
+msgstr "Creu plygell"
+
+msgid "Create…"
+msgstr "Creu…"
+
+msgid "Critical"
+msgstr "Critigol"
+
+msgid "Current administrator session"
+msgstr "Sesiwn gweinyddwr cyfredol"
+
+msgid "Current boot"
+msgstr "Ymgychwyn cyfredol"
+
+msgid "Current layout"
+msgstr "Haenlun cyfredol"
+
+msgid "Current layout and new plan"
+msgstr "Haenlun cyfredol a chynllun newydd"
+
+msgid "Custom names and order"
+msgstr "Enwau a threfn addasiedig"
+
+msgid "Cut"
+msgstr "Torri"
+
+msgid "DEFLATE init"
+msgstr "Methu cychwyn DEFLATE"
+
+msgid "DNF cache"
+msgstr "Celc DNF"
+
+msgid "DNF check"
+msgstr "Gwirio DNF"
+
+msgid "DNF completed."
+msgstr "Cwblhawyd DNF."
+
+msgid "DNF job running…"
+msgstr "Swydd DNF yn rhedeg…"
+
+msgid "DNF packages"
+msgstr "Pecynnau DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "Mae DNF yn ail-osod bash, coreutils, RPM a dnf5. Cadwch y pŵer ar hyd nes bod y swydd wedi gorffen."
+
+msgid "DNF reported an error."
+msgstr "Mae DNF wedi adrodd gwall."
+
+msgid "DNF update"
+msgstr "Diweddariad DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "Mae DNF yn diweddaru'r gofod defnyddiwr Fedora. Mae'r cnewyllyn, adfer a phecynnau ymgychwyn yn cael eu heithrio. Cadwch y pŵer ar hyd nes bod y swydd wedi gorffen."
+
+msgid "Dark"
+msgstr "Tywyll"
+
+msgid "Data allocation"
+msgstr "Dyrannu data"
+
+msgid "Data loss consent"
+msgstr "Cydsyniad colli data"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Efallai mae data wedi ei golli. Teipiwch yn union i gadarnhau."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Efallai y bydd data ar y rhaniad dewisiedig wedi ei golli. Gwiriwch eich copi wrth gefn a'ch rhif rhannu. Ni ellir diddymu ysgrifennu."
+
+msgid "Data partitions"
+msgstr "Rhaniadau data"
+
+msgid "Data · "
+msgstr "Dyddiad · "
+
+msgid "Date ↓"
+msgstr "Dyddiad ↓"
+
+msgid "Dead"
+msgstr "Marw"
+
+msgid "December"
+msgstr "Rhagfyr"
+
+msgid "Decrypt"
+msgstr "Datgryptio"
+
+msgid "Decrypt file"
+msgstr "Dadgryptio ffeil"
+
+msgid "Delete"
+msgstr "Dileu"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Dileu cyfrifon, data personol a rhaglenni ychwanegedig?"
+
+msgid "Delete files"
+msgstr "Dileu Ffeiliau"
+
+msgid "Delete staged files?"
+msgstr "Dileu ffeiliau wedi'u hadrodd?"
+
+msgid "Delete…"
+msgstr "& Dileu…"
+
+msgid "Deny"
+msgstr "Gwrthod"
+
+msgid "Dependencies"
+msgstr "Dibyniadau"
+
+msgid "Dependencies and core files"
+msgstr "Dibyniadau a ffeiliau craidd"
+
+msgid "Desktop"
+msgstr "Penbwrdd"
+
+msgid "Details"
+msgstr "Manylion"
+
+msgid "Detected"
+msgstr "Canfuwyd"
+
+msgid "Device"
+msgstr "Dyfais"
+
+msgid "Device mode"
+msgstr "Modd gweithrediad dyfais"
+
+msgid "Device status"
+msgstr "Cyflwr y ddyfais"
+
+msgid "Device, versions and installation"
+msgstr "Dyfais, fersiynau a gosod"
+
+msgid "Devices"
+msgstr "Dyfeisiau"
+
+msgid "Diagnose"
+msgstr "Diagnostig"
+
+msgid "Diagnostics"
+msgstr "Diagnosteg"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostig a chywirdeb RPM"
+
+msgid "Disabled"
+msgstr "Analluogir"
+
+msgid "Discard RAM copy"
+msgstr "Taflu copïau RAM"
+
+msgid "Discharging"
+msgstr "Dad- lwytho"
+
+msgid "Disconnect"
+msgstr "Datgysylltu"
+
+msgid "Disconnected"
+msgstr "Wedi datgysylltu"
+
+msgid "Disk"
+msgstr "Disg"
+
+msgid "Disk & network"
+msgstr "& Rhwydwaith"
+
+msgid "Disk check"
+msgstr "Gwirio disg"
+
+msgid "Disk passphrase"
+msgstr "Cyfrinair disg"
+
+msgid "Disk report"
+msgstr "Adroddiad Disg"
+
+msgid "Disk response unavailable"
+msgstr "Ymateb disg ddim ar gael"
+
+msgid "Disk usage"
+msgstr "Defnydd Disg"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disg · UFS + USB  /  Rhwydwaith · Ni chaniateir adfer cylch"
+
+msgid "Display"
+msgstr "Dangos"
+
+msgid "Display and CPU"
+msgstr "Dangosydd a CPU"
+
+msgid "Display and appearance"
+msgstr "Dangos a ymddangosiad"
+
+msgid "Display, security and input"
+msgstr "Sgrin, diogelwch a mewnbwn"
+
+msgid "Done"
+msgstr "Wedi gorffen"
+
+msgid "Download"
+msgstr "Lawrlwytho"
+
+msgid "Download system archive"
+msgstr "Lawrlwytho archif y system"
+
+msgid "Downloading"
+msgstr "Lawrlwytho"
+
+msgid "Downloading system…"
+msgstr "Cysawd lawrlwytho…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Lawrlwythiadau a Llwythiadau Ochr ADB"
+
+msgid "Dual"
+msgstr "Dau Gysawd"
+
+msgid "Duplicate files"
+msgstr "Ffeiliau Dyblyg"
+
+msgid "Each account has its own trusted computers."
+msgstr "Mae gan bob cyfrif ei gyfrifiaduron ymddiriedol ei hun."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Mae pob copi o'r system yn cydweddu â'i slot ymgychwyn."
+
+msgid "Edit"
+msgstr "Golygu"
+
+msgid "Empty folder"
+msgstr "Plygell wag"
+
+msgid "Enable 5 min"
+msgstr "Galluogi 5 min"
+
+msgid "Enabled"
+msgstr "Galluogi"
+
+msgid "Encrypt"
+msgstr "Cêl- ysgrifo"
+
+msgid "Encrypt and back up"
+msgstr "Cêl- ysgrifo a gwneud copi wrth gefn"
+
+msgid "Encrypt file"
+msgstr "Cêl- ysgrifo ffeil"
+
+msgid "Encrypted USB backup"
+msgstr "Copïau wrth gefn USB wedi'u cêl- ysgrifo"
+
+msgid "Encrypted partition backups"
+msgstr "Copïau wrth gefn partition wedi'u cêl- ysgrifo"
+
+msgid "Encrypted remote backup"
+msgstr "Copi wrth gefn pell wedi'i amgryptio"
+
+msgid "Encryption"
+msgstr "Amgrytiad"
+
+msgid "Enter"
+msgstr "EnterQShortcut"
+
+msgid "Enter the backup passphrase."
+msgstr "Rhowch y cyfrinair wrth gefn."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Rhowch y gwreiddiol userdata Gwall Rheolwr Tîm."
+
+msgid "Erase"
+msgstr "Dileu Data"
+
+msgid "Erase all data and install"
+msgstr "Dileu pob data a gosod"
+
+msgid "Erase and install"
+msgstr "Dileu a Gosod"
+
+msgid "Error "
+msgstr "Gwall: "
+
+msgid "Error help"
+msgstr "Cymorth gwall"
+
+msgid "Errors"
+msgstr "Gwall:"
+
+msgid "Errors corrected."
+msgstr "Gwall wedi' i gywiro."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Canfuwyd gwallau. Gwnewch copi wrth gefn cyn ceisio cywiro'n awtomatig."
+
+msgid "Estimate"
+msgstr "Amcangyfrif"
+
+msgid "Estimate includes excluded files."
+msgstr "Mae'r amcangyfrif yn cynnwys ffeiliau eithriadol."
+
+msgid "Estimate unavailable"
+msgstr "Amcangyfrif ddim ar gael"
+
+msgid "Estimated full in · "
+msgstr "Amcangyfrifir yn llawn i mewn · "
+
+msgid "Estimated wear · A"
+msgstr "Amcangyfrifir y defnydd · A"
+
+msgid "Estimated wear · B"
+msgstr "Amcangyfrifir y defnydd · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Yn eithrio'r ymgychwyn, firmware, allweddi a gelloedd a ystyrir."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Eithriadau ychwanegol · 0 – 100%"
+
+msgid "Execute"
+msgstr "Gweithredu"
+
+msgid "Existing dual boot"
+msgstr "Dyfais dwbl-gychwyn sydd eisoes yn bodoli"
+
+msgid "Existing files are preserved."
+msgstr "Cadw ffeiliau cyfredol."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ni ellir cyfrif partisiynau sy'n bodoli'n barod ddwywaith."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Disgwyliwyd Uke Fedora manifest.json, SHA256SUMS, boot.img a linux.img neu userdata.img."
+
+msgid "Expired"
+msgstr "Darfod"
+
+msgid "Export"
+msgstr "& Allforio"
+
+msgid "Export as a file on USB"
+msgstr "Allforio fel ffeil ar USB"
+
+msgid "Export image"
+msgstr "Allforio Delwedd"
+
+msgid "Export to USB"
+msgstr "Allforio i USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Allforio delwedd heb ei hamgryptio i USB"
+
+msgid "External volume"
+msgstr "Cyfrol Allanol"
+
+msgid "Extract"
+msgstr "Echdynnu"
+
+msgid "Extract to folder"
+msgstr "Echdynnu i blygell"
+
+msgid "Extraction folder"
+msgstr "Plygell echdynnu"
+
+msgid "Extras"
+msgstr "& Gwaredu Iaith"
+
+msgid "Failed service start"
+msgstr "Methodd cychwyn y gwasanaeth"
+
+msgid "Failed services"
+msgstr "Gwasanaethau wedi methu"
+
+msgid "Failed. Check your entries."
+msgstr "Methodd. Gwiriwch eich cofnodion."
+
+msgid "Fastboot pair prepared"
+msgstr "Par Fastboot wedi'i baratoi"
+
+msgid "February"
+msgstr "Chwefror"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Ysgrifenadwy CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Ffeiliau Fedora a cartref y cyfrif hwn. Mae'n eithrio ymgychwyn, firmware, allweddi a geirfa. Gall ffeiliau personol gynnwys data sensitif."
+
+msgid "Fedora in "
+msgstr "Fedora mewn "
+
+msgid "Fedora only"
+msgstr "Fedora yn unig"
+
+msgid "Fedora packages"
+msgstr "Fedora pecynnau"
+
+msgid "Fedora repair center"
+msgstr "Canolfan adfer Fedora"
+
+msgid "Fedora root"
+msgstr "Gwraidd Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root gwiriwyd"
+
+msgid "Fedora share"
+msgstr "Rhannu Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Rhan Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Mae Fedora yn defnyddio pob lle sydd ar ôl ar ôl ychwanegiadau."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · O leiaf 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Darllen a ysgrifennu"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disg a therfynell"
+
+msgid "Fetching GitHub releases…"
+msgstr "Nôl rhyddhau GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Nôl rhyddhau…"
+
+msgid "File changed. Select it again."
+msgstr "Newidiwyd y ffeil. Dewiswch ef eto."
+
+msgid "File copy"
+msgstr "Copïo Ffeil"
+
+msgid "File could not be saved"
+msgstr "Methu cadw'r ffeil"
+
+msgid "File details"
+msgstr "Manylion Ffeil"
+
+msgid "File integrity"
+msgstr "Cyfanrwydd Ffeil"
+
+msgid "File name"
+msgstr "Enw Ffeil"
+
+msgid "File operation in progress."
+msgstr "Gweithrediad ffeil yn digwydd."
+
+msgid "File restored"
+msgstr "Adferwyd y ffeil"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Atalwyd gwasanaeth ffeil. Mae rhwydweithio' n dal yn weithredol."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Mae angen cyfrinair gweinyddwr ar rannu ffeiliau a terfynellau."
+
+msgid "File system"
+msgstr "Cysawd ffeil"
+
+msgid "File systems"
+msgstr "Systemau Ffeil"
+
+msgid "File transfer · Back to SSH"
+msgstr "Trosglwyddiad ffeil · Yn ôl i SSH"
+
+msgid "Files"
+msgstr "Ffeiliau"
+
+msgid "Files and shell"
+msgstr "Ffeiliau a plisgyn"
+
+msgid "Files extracted"
+msgstr "Ffeiliau wedi eu echdynnu"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Bydd ffeiliau yn mynd i mewn i un newydd Uke-… plygell yn eich cartref. Cadw ffeiliau cyfredol."
+
+msgid "Filesystem"
+msgstr "Cysawd Ffeiliau"
+
+msgid "Filesystem check"
+msgstr "Gwirio system ffeil"
+
+msgid "Filesystem clean."
+msgstr "Mae'r system ffeiliau yn lân."
+
+msgid "Filters"
+msgstr "Hidlenni"
+
+msgid "First install"
+msgstr "Gosod cyntaf"
+
+msgid "First only"
+msgstr "Y cyntaf yn unig"
+
+msgid "Flashlight"
+msgstr "Fflachio"
+
+msgid "Flashlight unavailable."
+msgstr "Nid yw'r fflachiwr ar gael."
+
+msgid "Flashlight · 60 s"
+msgstr "Fflachio · 60 s"
+
+msgid "Folder"
+msgstr "Plygell"
+
+msgid "Folders and permissions"
+msgstr "Ffolderi a chaniatadau"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Am USB, rhowch Copi- wrth- gefn o' r Cartref."
+
+msgid "Forget"
+msgstr "Anwybyddu"
+
+msgid "Forget saved network?"
+msgstr "Anwybyddu rhwydwaith wedi'i gadw?"
+
+msgid "Forget this computer"
+msgstr "Anwybyddu'r cyfrifiadur hwn"
+
+msgid "Format status unavailable"
+msgstr "Fformatio statws ar gael"
+
+msgid "Format unverified"
+msgstr "Fformat heb ei wirio"
+
+msgid "Formatting ext4"
+msgstr "Fformatio ext4"
+
+msgid "Free space and cache"
+msgstr "Gofod rhydd a celc"
+
+msgid "Friday"
+msgstr "Gwener"
+
+msgid "Full"
+msgstr "Llawn"
+
+msgid "Full + reserve"
+msgstr "Cyfan + cadw"
+
+msgid "Full backup"
+msgstr "Copïo wrth gefn llawn"
+
+msgid "Full file backup"
+msgstr "Copïo wrth gefn ffeil gyfan"
+
+msgid "Full or incremental"
+msgstr "Cyfan neu Gynyddol"
+
+msgid "Full stall"
+msgstr "Stacio cof llawn"
+
+msgid "GPT and rollback"
+msgstr "GPT a rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Newid GPT · Risg colli data"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Gall newidiadau GPT ddileu data. Ni symudir systemau ffeil."
+
+msgid "GPT digest failed"
+msgstr "Methodd y crynodeb GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "Nid yw GPT yn adfer ffeiliau. Mae angen copïau wrth gefn personol."
+
+msgid "GPT header checksum differs"
+msgstr "Mae'r swm gwirio pennawd GPT yn wahanol"
+
+msgid "GPT map and USB edits"
+msgstr "Golygu map GPT a USB"
+
+msgid "GPT name"
+msgstr "Enw GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Roedd darllen y ffynhonnell GPT yn annilys"
+
+msgid "GPT tools"
+msgstr "Offer GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "Gwirio GPT. Gosod delweddau system cyn ymgychwyn."
+
+msgid "Gateway"
+msgstr "Allfa"
+
+msgid "Generations"
+msgstr "Generaduron"
+
+msgid "GitHub access or verification failed."
+msgstr "Methodd cyrchu neu ddilysu GitHub."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP lleol a USB"
+
+msgid "Go back"
+msgstr "Mynd yn ôl"
+
+msgid "Go to path · home / usb"
+msgstr "Mynd i' r llwybr · cartref / USB"
+
+msgid "Good"
+msgstr "Da"
+
+msgid "Graphics"
+msgstr "Graffeg"
+
+msgid "Grid"
+msgstr "Grid"
+
+msgid "Group"
+msgstr "Grŵp"
+
+msgid "Grow…"
+msgstr "Tyfu…"
+
+msgid "Help"
+msgstr "Cymorth"
+
+msgid "Hidden"
+msgstr "Cudd"
+
+msgid "Hidden SSID"
+msgstr "SSID Cudd"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi Cudd"
+
+msgid "Hide"
+msgstr "& Cuddio"
+
+msgid "Hide hidden files"
+msgstr "Cuddio ffeiliau cudd"
+
+msgid "Hide keyboard"
+msgstr "Bysellfwrdd"
+
+msgid "History"
+msgstr "Hanes"
+
+msgid "Home"
+msgstr "Cartref"
+
+msgid "Home files"
+msgstr "Ffeiliau Cartref"
+
+msgid "Home files differing between the selected archives"
+msgstr "Mae ffeiliau cartref yn wahanol rhwng yr archifau a ddewiswyd"
+
+msgid "Home folder"
+msgstr "Plygell Cartref"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Plygell gartref · Ffeil sengl · 1 GiB uchafswm"
+
+msgid "Hot"
+msgstr "Poeth"
+
+msgid "I understand. Continue"
+msgstr "Rwy'n deall."
+
+msgid "I verified my backup and recovery path"
+msgstr "Rwy'n gwirio fy llwybr copïau wrth gefn a adfer"
+
+msgid "I/O error"
+msgstr "Gwall M/A"
+
+msgid "Identifiers hidden."
+msgstr "Dynodydd cudd."
+
+msgid "Idle"
+msgstr "Di- weith"
+
+msgid "Image"
+msgstr "Delwedd ddisg"
+
+msgid "Image exported to USB"
+msgstr "Allforiwyd y ddelwedd i USB"
+
+msgid "Image overflow"
+msgstr "Mae'r ddelwedd yn fwy na'r gallu"
+
+msgid "Image verified"
+msgstr "Delwedd wedi' i gwirio"
+
+msgid "Image · Read only"
+msgstr "Delwedd · Darllen yn unig"
+
+msgid "Incremental"
+msgstr "Copïo wrth gefn incremental"
+
+msgid "Incremental backup"
+msgstr "Copïo wrth gefn incremental"
+
+msgid "Information"
+msgstr "Gwybodaeth"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Mewnbwn"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Gwirio neu drwsio mewn chroot ysgrifenadwy"
+
+msgid "Install age"
+msgstr "Arsefydlu"
+
+msgid "Install stopped · "
+msgstr "Gosod wedi'i atal · "
+
+msgid "Installation"
+msgstr "Gosod"
+
+msgid "Installation and partitioning"
+msgstr "Gosod a rhannu’r ddisg"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Mae'r gosod wedi'i atal. Gwiriwch y sesiwn a'r disg."
+
+msgid "Installed"
+msgstr "Arsefydlwyd"
+
+msgid "Installed · Four partitions verified"
+msgstr "Wedi'i osod · Cadarnhawyd pedwar partition"
+
+msgid "Insufficient free space."
+msgstr "Dim digon o le rhydd."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Dim digon o le. Gwiriwch y gallu a'r rhanniadau dewisol."
+
+msgid "Interface language"
+msgstr "Iaith Rhyngwyneb"
+
+msgid "Interface scale"
+msgstr "Graddfa'r rhyngwyneb"
+
+msgid "Internal layout"
+msgstr "Haenlun mewnol"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Parhäwyd â' r lawrlwythiad yn ymysgogol"
+
+msgid "Invalid compressed data"
+msgstr "Data cywasgedig annilys"
+
+msgid "Invalid extent"
+msgstr "Amrediad disg annilys"
+
+msgid "Invalid name"
+msgstr "Enw annilys"
+
+msgid "Invalid optional size."
+msgstr "Maint dewisol annilys."
+
+msgid "Invalid partition"
+msgstr "Rhaniad annilys"
+
+msgid "Invalid signature"
+msgstr "Llofnod annilys"
+
+msgid "Invalid value. Check the size."
+msgstr "Gwerth annilys. Gwiriwch y maint."
+
+msgid "Irreversible · Active slot"
+msgstr "Di- adferadwy · Slot gweithredol"
+
+msgid "January"
+msgstr "Ionawr"
+
+msgid "Join Wi-Fi"
+msgstr "Cysylltu â Wi-Fi"
+
+msgid "July"
+msgstr "Gorffennaf"
+
+msgid "June"
+msgstr "Mehefin"
+
+msgid "KDE and GNOME"
+msgstr "KDE a GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Cadw ffeiliau neu gychwyn o'r newydd"
+
+msgid "Keep my personal files"
+msgstr "Cadw fy ffeiliau personol"
+
+msgid "Keep power and USB connected."
+msgstr "Cadw'r pŵer a'r USB wedi'u cysylltu."
+
+msgid "Keep power and storage connected."
+msgstr "Cadw'r pŵer a'r storfa wedi'u cysylltu."
+
+msgid "Keep power on until completion."
+msgstr "Cadw pŵer ar hyd nes cwblhau."
+
+msgid "Keep power on until the job completes."
+msgstr "Cadw' r pŵer ar hyd nes bod y swydd wedi gorffen."
+
+msgid "Keep the system"
+msgstr "Cadw'r system"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Cadw'r tabled wedi'i bweru nes i'r weithred orffen."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Cadw eich cyfrinair. Ni ellir ei adfer."
+
+msgid "Kernel"
+msgstr "Cnewyllyn"
+
+msgid "Kernel and channel"
+msgstr "Cnewyllyn a sianel"
+
+msgid "Kernel oops"
+msgstr "Cnewyllyn oops"
+
+msgid "Kernel panic"
+msgstr "Panic cnewyllyn"
+
+msgid "Kernel recovery"
+msgstr "Adfer y cnewyllyn"
+
+msgid "Kernel · "
+msgstr "Cnewyllyn · "
+
+msgid "Key exists. Use session only."
+msgstr "Allwedd yn bodoli. Defnyddio sesiwn yn unig."
+
+msgid "Key installation failed."
+msgstr "Methwyd gosod yr allwedd."
+
+msgid "Keyboard"
+msgstr "Bysellfwrdd"
+
+msgid "Keyboard layout"
+msgstr "Bysellfwrdd"
+
+msgid "Keyboard layout and devices"
+msgstr "Cynllun Bysellfwrdd"
+
+msgid "Keys only"
+msgstr "Bysellau yn Unig"
+
+msgid "Keys only · 15 min"
+msgstr "Bysellau yn Unig · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · ’’ darllen yn unig"
+
+msgid "Language"
+msgstr "Iaith"
+
+msgid "Language and input"
+msgstr "Iaith a Mewnbwn"
+
+msgid "Language name"
+msgstr "Cymraeg"
+
+msgid "Last byte"
+msgstr "Beitiau Diwethaf"
+
+msgid "Latest known local package"
+msgstr "Pecyn lleol diweddaraf a ystyrir"
+
+msgid "Layout"
+msgstr "Haenlun"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Gweithredu newidiadau cynllun ar yr ardal ddata gyfan."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Gadael o leiaf 64 GiB ar gyfer Android."
+
+msgid "Leaving cancels the download."
+msgstr "Mae' r lawrlwythiad wedi gorffen."
+
+msgid "Light"
+msgstr "Golau"
+
+msgid "Lines examined · "
+msgstr "Llinellau a archwiliwyd · "
+
+msgid "Linux space"
+msgstr "Gofod Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Crynodeb LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly heb ychwanegion defnyddia stoc userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Addasiedig"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Dim dewisydd"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Rhaniadau Dewisol"
+
+msgid "List"
+msgstr "Rhestr"
+
+msgid "List truncated"
+msgstr "Rhestr wedi' i thorri"
+
+msgid "Local "
+msgstr "Lleol "
+
+msgid "Local ZIP"
+msgstr "ZIP Lleol"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Rhwydwaith lleol   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Cloi"
+
+msgid "Lock and monitor"
+msgstr "Cloi a monitro"
+
+msgid "Lock and session"
+msgstr "Cloi a sesiwn"
+
+msgid "Lock private screens"
+msgstr "Cloi sgriniau preifat"
+
+msgid "Lock rotation"
+msgstr "Cloi cylchdroi"
+
+msgid "Lock when idle at home"
+msgstr "Cloi pan yn wag yn y cartref"
+
+msgid "Locking cancels the paused queue."
+msgstr "Mae cloi'n diddymu'r ciw wedi'i seibio."
+
+msgid "Locking ends authorization."
+msgstr "Mae cloi yn gorffen awdurdodi."
+
+msgid "Logs"
+msgstr "Cofnodion"
+
+msgid "Looking for archives…"
+msgstr "Chwilio am archifau…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Ffeiliau Personol"
+
+msgid "MTP + serial shell"
+msgstr "Plisgyn MTP + cyfresol"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Darllen ac ysgrifennu"
+
+msgid "MTP · Read only"
+msgstr "MTP · Darllen yn unig"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Creu copi lleol o' r ffeil root is-gyfansoddiad ar yr un gyriant. Mae is-gynnwys neilltuedig yn cael eu heithrio."
+
+msgid "Manage keys"
+msgstr "Trefnu Allweddi"
+
+msgid "Manual"
+msgstr "Llawlyfr"
+
+msgid "Manual capacity"
+msgstr "Gallu â Llaw"
+
+msgid "March"
+msgstr "Mawrth"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Measured power"
+msgstr "Pŵer wedi' i fesur"
+
+msgid "Memory"
+msgstr "Cof"
+
+msgid "Memory in use"
+msgstr "Cof yn cael ei ddefnyddio"
+
+msgid "Memory pressure · 10 s"
+msgstr "Pwysedd Cof · 10 s"
+
+msgid "Memory settings"
+msgstr "Gosodiadau Cof"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Nid yw symud data Android wedi'i amgryptio wedi ei wirio."
+
+msgid "Minimums"
+msgstr "Gwerthoedd lleiaf"
+
+msgid "Missing SSH public key."
+msgstr "Allwedd gyhoeddus SSH ar goll."
+
+msgid "Missing UFS partition"
+msgstr "Partition UFS ar goll"
+
+msgid "Missing signature"
+msgstr "Llofnod ar goll"
+
+msgid "Mode"
+msgstr "Modd"
+
+msgid "Monday"
+msgstr "Llun"
+
+msgid "More actions  ›"
+msgstr "Gweithredoedd ›"
+
+msgid "Mount"
+msgstr "Amdringo"
+
+msgid "Mount failure"
+msgstr "Methwyd gosod"
+
+msgid "Mount read-only"
+msgstr "Gosod darllen-yn-unig"
+
+msgid "Mouse"
+msgstr "Llygoden"
+
+msgid "Move"
+msgstr "Symud"
+
+msgid "Move to"
+msgstr "Symud i"
+
+msgid "Moving"
+msgstr "Yn Symud"
+
+msgid "My files over USB"
+msgstr "Fy ffeiliau dros USB"
+
+msgid "Name"
+msgstr "Enw"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Mae' r enw yn bodoli eisoes. Dewiswch enw newydd."
+
+msgid "Name ↑"
+msgstr "Enw ↑"
+
+msgid "Name…"
+msgstr "Enw Ffeil…"
+
+msgid "Network"
+msgstr "Rhwydwaith"
+
+msgid "Network active"
+msgstr "Rhwydwaith gweithredol"
+
+msgid "Network backup"
+msgstr "Copïo wrth gefn rhwydwaith"
+
+msgid "Network operation failed"
+msgstr "Methodd y gweithrediad rhwydwaith"
+
+msgid "Network profiles"
+msgstr "Proffiliau Rhwydwaith"
+
+msgid "Network removed"
+msgstr "Gwaredwyd y rhwydwaith"
+
+msgid "Network session ended."
+msgstr "Gorffennodd y sesiwn rhwydwaith."
+
+msgid "Network task"
+msgstr "Tasg Rhwydwaith"
+
+msgid "Network · RX + TX"
+msgstr "Rhwydwaith · RX + TX"
+
+msgid "New"
+msgstr "Newydd"
+
+msgid "New file path"
+msgstr "Llwybr Ffeil Newydd"
+
+msgid "New folder"
+msgstr "Plygell Newydd"
+
+msgid "New unencrypted .img file"
+msgstr "Ffeil .img newydd heb ei hamgryptio"
+
+msgid "Next"
+msgstr "Tudalen Nesaf"
+
+msgid "Next RAM terminal"
+msgstr "Terfynell RAM Nesaf"
+
+msgid "Next boot target"
+msgstr "Targed ymgychwyn nesaf"
+
+msgid "Next boot · "
+msgstr "Cychwyn Nesaf · "
+
+msgid "No Android data or shared boot state."
+msgstr "Dim data Android na statws ymgychwyn wedi'i rannu."
+
+msgid "No IPv4"
+msgstr "Dim IPv4"
+
+msgid "No USB data link"
+msgstr "Dim cysylltiad data USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Ni chanfuwyd hanes USB ar gyfer y dewisiad yma. Gwnewch copi wrth gefn llawn yn gyntaf."
+
+msgid "No adjacent space"
+msgstr "Dim gofod cyfagos"
+
+msgid "No battery"
+msgstr "Dim batri"
+
+msgid "No differences in these home files."
+msgstr "Dim gwahaniaeth yn y ffeiliau cartref yma."
+
+msgid "No disks"
+msgstr "Dim disg"
+
+msgid "No eligible Fedora administrator."
+msgstr "Dim gweinyddwr Fedora cymwys."
+
+msgid "No eligible administrator"
+msgstr "Dim gweinyddwr cymwys"
+
+msgid "No eligible archives."
+msgstr "Dim archifau addas."
+
+msgid "No image"
+msgstr "Dim Delwedd"
+
+msgid "No items yet."
+msgstr "Dim eitemau eto."
+
+msgid "No matches"
+msgstr "Dim cydweddiadau"
+
+msgid "No matching archives."
+msgstr "Dim archifau yn cydweddu."
+
+msgid "No networks found. Scan again."
+msgstr "Dim rhwydweithiau wedi'u canfod. Chwiliwch eto."
+
+msgid "No partitions in this view."
+msgstr "Dim rhaniadau yn yr olwg yma."
+
+msgid "No password required"
+msgstr "Nid oes angen cyfrinair"
+
+msgid "No records"
+msgstr "Dim cofnodion"
+
+msgid "No records available."
+msgstr "Dim cofnodion ar gael."
+
+msgid "No records to export."
+msgstr "Dim cofnodion i' w hallforio."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Dim ymateb gan y cyfrifiadur. Gwiriwch y cebl data USB a cheisiwch eto."
+
+msgid "No saved computers"
+msgstr "Dim cyfrifiaduron wedi'u cadw"
+
+msgid "No sideload files."
+msgstr "Dim ffeiliau ochrlwytho."
+
+msgid "No signature"
+msgstr "Dim llofnod"
+
+msgid "No split without extra partitions."
+msgstr "Dim rhannu heb rannu ychwanegol."
+
+msgid "No trusted keyring"
+msgstr "Dim cylch allweddi ymddiriedol"
+
+msgid "No verified GPT."
+msgstr "Dim GPT wedi'i wirio."
+
+msgid "No verified installation path."
+msgstr "Dim llwybr gosod gwiriedig."
+
+msgid "No verified reset image available."
+msgstr "Dim delwedd ailosod gwiriedig ar gael."
+
+msgid "No visible error entries"
+msgstr "Dim cofnodion gwall gweladwy"
+
+msgid "Normal"
+msgstr "Arferol"
+
+msgid "Not charging"
+msgstr "Heb ei lwytho"
+
+msgid "Not mounted"
+msgstr "Heb ei osod"
+
+msgid "November"
+msgstr "Tachwedd"
+
+msgid "OK"
+msgstr "Iawn"
+
+msgid "October"
+msgstr "Hydref"
+
+msgid "Off"
+msgstr "I ffwrdd"
+
+msgid "Offline"
+msgstr "All-lein"
+
+msgid "Offline check"
+msgstr "Gwirio all-lein"
+
+msgid "On"
+msgstr "Galluogi"
+
+msgid "On-screen keyboard"
+msgstr "Bysellfwrdd ar y Sgrîn"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Dim ond crynodebau di-enw a ysgrifennir i USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Gellir dileu plygellau gwag yn unig."
+
+msgid "Only local package information is shown."
+msgstr "Dangosir gwybodaeth pecyn lleol yn unig."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Dim ond y cod a' r esboniad byr sydd wedi' u cynnwys."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Dim ond ymddiried yn eich PC eich hun. Gall y sesiwn hwn reoli Wi-Fi, SSH, ffeiliau, copïau wrth gefn a diweddariadau drwy ukerec. Mae'r weithfan plisgyn yn dros dro."
+
+msgid "Open"
+msgstr "Agor"
+
+msgid "Open MTP read-only"
+msgstr "Agor MTP darllen-yn-unig"
+
+msgid "Open USB from Home first."
+msgstr "Agor USB o'r Cartref yn gyntaf."
+
+msgid "Open folder"
+msgstr "Agor plygell"
+
+msgid "OpenPGP signature verified"
+msgstr "Llofnod OpenPGP wedi' i wirio"
+
+msgid "Operation failed"
+msgstr "Methodd y gweithrediad"
+
+msgid "Operation failed."
+msgstr "Methodd y gweithrediad."
+
+msgid "Operation failed. Try again."
+msgstr "Methodd y gweithrediad. Ceisiwch eto."
+
+msgid "Operation stopped. "
+msgstr "Gweithrediad wedi' i atal. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Gweithrediad ddim ar gael. Gwiriwch y rhagosodiadau ymgychwyn."
+
+msgid "Optional partitions"
+msgstr "Rhaniadau dewisol"
+
+msgid "Original extent"
+msgstr "Amrediad gwreiddiol"
+
+msgid "Original partition table."
+msgstr "Tabl rhannu gwreiddiol."
+
+msgid "Original userdata capacity"
+msgstr "Gwreiddiol userdata Capacity"
+
+msgid "Other"
+msgstr "Eraill"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Cyfnewidfa arall neu gnewyllyn ni chynhelir"
+
+msgid "Out of memory"
+msgstr "Allan o Gof"
+
+msgid "Over voltage"
+msgstr "Dros foltedd"
+
+msgid "Overheat"
+msgstr "Gor- wresogi"
+
+msgid "Overview"
+msgstr "Crynodeb"
+
+msgid "Overwrite data"
+msgstr "Trosysgrifo data"
+
+msgid "Owner"
+msgstr "Perchennog"
+
+msgid "Owner ID is preserved."
+msgstr "Mae ID y perchennog wedi ei gadw."
+
+msgid "Ownership"
+msgstr "Perchenogaeth"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG wedi'i gadw i'ch plygell gartref."
+
+msgid "Package history"
+msgstr "Hanes y Pecyn"
+
+msgid "Package installation"
+msgstr "Gosod pecyn"
+
+msgid "Partition backup verified"
+msgstr "Gwiriwyd copi wrth gefn y rhaniad"
+
+msgid "Partition details"
+msgstr "Manylion y rhaniad"
+
+msgid "Partition disk"
+msgstr "Disg Rhaniadau"
+
+msgid "Partition manager"
+msgstr "Rheolydd RhaniadauName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Planed partition · 1 MiB alignment"
+
+msgid "Partition sizes"
+msgstr "Maint y rhaniad"
+
+msgid "Partitioning"
+msgstr "Rhaniadau"
+
+msgid "Partitions"
+msgstr "Rhaniadau"
+
+msgid "Passed"
+msgstr "Derbyniwyd"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Cyfrinair · 8–128 beitiau"
+
+msgid "Password"
+msgstr "Cyfrinair"
+
+msgid "Password and key · 5 min"
+msgstr "Cyfrinair ac allwedd · 5 min"
+
+msgid "Password required"
+msgstr "Angen cyfrinair"
+
+msgid "Password · 5 min"
+msgstr "Cyfrinair · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Cyfrinair, clo di-waith a rhannu"
+
+msgid "Paste"
+msgstr "Gludo"
+
+msgid "Pause"
+msgstr "Seibio"
+
+msgid "Paused"
+msgstr "Wedi Seibio"
+
+msgid "Pending"
+msgstr "Ar Waith"
+
+msgid "Per action"
+msgstr "Yn ôl Gweithred"
+
+msgid "Performance"
+msgstr "Perfformiad"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Dileu'r eitem yma'n barhaol? Ni ellir dadwneud hyn."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Mae' r caniatâd yn darfod ar ôl 20 eiliad heb gysylltiad. Gallwch geisio eto."
+
+msgid "Permissions"
+msgstr "Caniatadau"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Mae data personol a rhaglenni ychwanegol yn cael eu rhannu."
+
+msgid "Physical keyboard"
+msgstr "Bysellfwrdd corfforol"
+
+msgid "Physical partitions"
+msgstr "Rhaniadau Corfforol"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Lleoliad 24 Dec Sefydlog neu wedi'i gynnal Xiaomi crynodeb ZIP ar y USB gyrru root neu rhedeg adb sideload file.zip ar y PC. Mae'r cam hwn yn llwytho'r ffeil yn unig RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Gosod llofnod .zip.asc cyfatebol yr argraffydd wrth ochr y ZIP."
+
+msgid "Plan new layout"
+msgstr "Plannu cynllun newydd"
+
+msgid "Planned · information only"
+msgstr "Planedig · gwybodaeth yn unig"
+
+msgid "Please wait…"
+msgstr "Arhoswch os gwelwch yn dda…"
+
+msgid "Poor"
+msgstr "Isel"
+
+msgid "Power button · Turn off display"
+msgstr "Botwm pŵer · Diffodd y dangosydd"
+
+msgid "Power or layout changed"
+msgstr "Newidiwyd y pŵer neu'r cynllun"
+
+msgid "Power source"
+msgstr "Ffynhonnell Pŵer"
+
+msgid "Powered"
+msgstr "Pŵer"
+
+msgid "Preflight changed"
+msgstr "Newidiwyd gwiriadau rhagorol"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Paratoi ffeiliau yn unig. Dim ysgrifennu partition."
+
+msgid "Preparing encrypted backup"
+msgstr "Paratoi copi wrth gefn wedi'i amgryptio"
+
+msgid "Preparing installation"
+msgstr "Paratoi gosod"
+
+msgid "Preparing system files…"
+msgstr "Paratoi ffeiliau system…"
+
+msgid "Preview"
+msgstr "Rhagolwg"
+
+msgid "Preview unavailable."
+msgstr "Nid yw'r rhagolwg ar gael."
+
+msgid "Previous"
+msgstr "& Blaenorol"
+
+msgid "Previous boot"
+msgstr "Ymgychwyn Cynt"
+
+msgid "Privacy"
+msgstr "Preifatrwydd"
+
+msgid "Processes"
+msgstr "Prosesau"
+
+msgid "Processing"
+msgstr "Prosesu"
+
+msgid "Processor"
+msgstr "Prosesydd"
+
+msgid "Profile permissions"
+msgstr "Caniatadau Proffil"
+
+msgid "Properties"
+msgstr "Priodweddau"
+
+msgid "Proposed layout"
+msgstr "Haenlun a awgrymir"
+
+msgid "Protected"
+msgstr "Amddiffyn"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Rhaniad wedi'i warchod · Methu golygu"
+
+msgid "Protective MBR signature differs"
+msgstr "Mae'r llofnod MBR diogel yn wahanol"
+
+msgid "Queue"
+msgstr "Ciw"
+
+msgid "RAM copy required"
+msgstr "Mae angen copïau yn RAM"
+
+msgid "RAM only"
+msgstr "RAM yn unig"
+
+msgid "RPM database"
+msgstr "Cronfa ddata RPM"
+
+msgid "RPM integrity"
+msgstr "Cyfanrwydd RPM"
+
+msgid "Raw disk access"
+msgstr "Cyrchiadau disg crai"
+
+msgid "Raw partition"
+msgstr "Rhaniad crai"
+
+msgid "Read"
+msgstr "Coch"
+
+msgid "Read USB drive"
+msgstr "Darllen Gyriant USB"
+
+msgid "Read only"
+msgstr "Darllen yn Unig"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Darllen yn unig · Mae ffeiliau cyfredol yn aros heb eu newid."
+
+msgid "Read only · GPT"
+msgstr "Darllen yn unig · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Darllen y rhaniad cyfan a chadw delwedd cêl- ysgrifedig ar USB. Mae'r ddau slot ymgychwyn yn aros heb eu newid."
+
+msgid "Read-only MTP"
+msgstr "MTP darllen-yn-unig"
+
+msgid "Read-only inspection"
+msgstr "Archwiliad darllen-yn-unig"
+
+msgid "Read-only location or access denied."
+msgstr "Lleoliad darllen-yn-unig neu gwrthodwyd mynediad."
+
+msgid "Read-only snapshot"
+msgstr "Llun darllen-yn-unig"
+
+msgid "Read-only snapshot created"
+msgstr "Creuwyd ciplun darllen-yn-unig"
+
+msgid "Readback mismatch"
+msgstr "Methodd gwirio ar ôl ysgrifennu"
+
+msgid "Reading USB…"
+msgstr "Darllen USB…"
+
+msgid "Reboot system"
+msgstr "Ailgychwyn y system"
+
+msgid "Receive ZIP"
+msgstr "Derbyn ZIP"
+
+msgid "Reclaimable"
+msgstr "Cof adferadwy"
+
+msgid "Recovery"
+msgstr "Adfer"
+
+msgid "Recovery key saved."
+msgstr "Allwedd adfer wedi' i chadw."
+
+msgid "Recovery login only"
+msgstr "Mewngofnod adfer yn unig"
+
+msgid "Recovery slots"
+msgstr "Slotiau adfer"
+
+msgid "Recovery wizard"
+msgstr "Dewin adfer"
+
+msgid "Redact logs"
+msgstr "Golygu cofnodion"
+
+msgid "Refresh"
+msgstr "Adnewyddu"
+
+msgid "Refresh current sizes."
+msgstr "Adnewyddu maint cyfredol."
+
+msgid "Regular archive required"
+msgstr "Mae angen archif rheolaidd"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Ail-osod Fedora a chadw cyfrifon a /home?"
+
+msgid "Reject"
+msgstr "Gwrthod"
+
+msgid "Rejected · "
+msgstr "Gwrthodwyd · "
+
+msgid "Release"
+msgstr "Rhyddhau"
+
+msgid "Release to unlock"
+msgstr "Rhyddhau i ddatgloi"
+
+msgid "Remove"
+msgstr "Godynnu"
+
+msgid "Removes extra Linux partitions."
+msgstr "Gwaredu rhaniadau Linux ychwanegol."
+
+msgid "Rename"
+msgstr "Ail-enwi"
+
+msgid "Repair"
+msgstr "Trwsio"
+
+msgid "Repair core packages"
+msgstr "Adfer pecynnau craidd"
+
+msgid "Repair system"
+msgstr "Cysawd adfer"
+
+msgid "Repair with DNF"
+msgstr "Adfer gyda DNF"
+
+msgid "Repair…"
+msgstr "Adfer…"
+
+msgid "Report"
+msgstr "Adroddiad"
+
+msgid "Requires a known host and key."
+msgstr "Angen gwesteiwr a allwedd ddealladwy."
+
+msgid "Requires signed installation media."
+msgstr "Mae angen cyfryngau gosod wedi'u llofnodi."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Mae angen y copi wrth gefn GPT gwreiddiol o'r ddyfais hon."
+
+msgid "Rescue image size"
+msgstr "Maint y ddelwedd adfer"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Cadw o leiaf 40 GiB ar gyfer Fedora."
+
+msgid "Reset"
+msgstr "Ail-osod"
+
+msgid "Reset Fedora"
+msgstr "Ailosod Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Ailosod IP a DNS i ymysgogol?"
+
+msgid "Reset Linux"
+msgstr "Ail- osod Linux"
+
+msgid "Reset complete"
+msgstr "Ailosod wedi gorffen"
+
+msgid "Restart"
+msgstr "Ailgychwyn"
+
+msgid "Restart confirmation"
+msgstr "Cadarnhad ailgychwyn"
+
+msgid "Restart now?"
+msgstr "Ail- gychwyn nawr?"
+
+msgid "Restore"
+msgstr "Adfer copi wrth gefn"
+
+msgid "Restore a file from this archive"
+msgstr "Adfer ffeil o'r archif hwn"
+
+msgid "Restore local kernel"
+msgstr "Adfer cnewyllyn lleol"
+
+msgid "Restore one file"
+msgstr "Adfer un ffeil"
+
+msgid "Restore stock"
+msgstr "Adfer stoc"
+
+msgid "Restore stock layout"
+msgstr "Adfer y cynllun stoc"
+
+msgid "Restore the original swappiness."
+msgstr "Adfer y swappiness gwreiddiol."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Adfer vmlinuz o'r linux.img cydweddol wedi'i wirio gan RPM. Cadw'r gwreiddiol. Mae slotiau ymgychwyn yn aros heb eu newid."
+
+msgid "Restore your primary group"
+msgstr "Adfer eich grŵp blaenorol"
+
+msgid "Restores the Android data partition."
+msgstr "Adfer y rhaniad data Android."
+
+msgid "Resume"
+msgstr "Ail-ddechrau"
+
+msgid "Resume chain"
+msgstr "Ailgychwyn y cyswllt"
+
+msgid "Retry"
+msgstr "Ail-geisio"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Dychwelyd i'r cartref, cysylltu gyrriant ext4 neu exFAT ac agor drwy'r copi wrth gefn."
+
+msgid "Review"
+msgstr "Adolygu"
+
+msgid "Review and extract to a folder"
+msgstr "Adolygu ac echdynnu i blygell"
+
+msgid "Review errors and export a report"
+msgstr "Adolygu gwallau ac allforio adroddiad"
+
+msgid "Review required"
+msgstr "Angen adolygu"
+
+msgid "Review…"
+msgstr "Adolygu…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Perygl o golli data. Gwiriwch y targed."
+
+msgid "Role and state"
+msgstr "Rôl a chyflwr"
+
+msgid "Role, speed and power"
+msgstr "Rôl, cyflymder a pŵer"
+
+msgid "Root digest mismatch"
+msgstr "Methu cydweddu cyfanswm gwirio'r system ffeil wreiddiol"
+
+msgid "Root only"
+msgstr "Gwraidd yn unig"
+
+msgid "Root unverified"
+msgstr "Gwraidd heb ei wirio"
+
+msgid "Rotation"
+msgstr "Cylchdroi"
+
+msgid "Running kernel"
+msgstr "Cnewyllyn yn rhedeg"
+
+msgid "Rust shell"
+msgstr "Plisgyn Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Plisgyn Rust neu Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Labeli SELinux"
+
+msgid "SHA finish"
+msgstr "Methu gorffen SHA"
+
+msgid "SHA init"
+msgstr "Methu cychwyn SHA"
+
+msgid "SHA update"
+msgstr "Methu diweddaru SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "Mae SHA-256 wedi ei wirio. Dim gosod."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Cydweddiadau SHA-256 · Heb eu llofnodi"
+
+msgid "SHA-256 mismatch"
+msgstr "Diffyg cydweddiad SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 wedi ei wirio"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 wedi ei wirio · Gwirio'r llofnod"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 wedi ei wirio. Dim ysgrifennu partition."
+
+msgid "SSH destination"
+msgstr "Cyrchfan SSH"
+
+msgid "SSH key only"
+msgstr "Allwedd SSH yn unig"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH dros Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH gyda chyfrinair"
+
+msgid "Safety checks"
+msgstr "Gwirio diogelwch"
+
+msgid "Safety timer expire"
+msgstr "Goramser diogelwch wedi darfod"
+
+msgid "Sample text"
+msgstr "Testun enghraifft"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Testun enghraifft yn unig. Peidiwch â rhoi cyfrinair."
+
+msgid "Saturday"
+msgstr "Sadwrn"
+
+msgid "Save"
+msgstr "Cadw"
+
+msgid "Save GPT"
+msgstr "Cadw GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Cadw GPT i RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Cadw GPT i USB a gwirio"
+
+msgid "Save network   ·   Off"
+msgstr "Cadw rhwydwaith ·  Off"
+
+msgid "Save network   ·   On"
+msgstr "Cadw rhwydwaith   ·   Ar"
+
+msgid "Save permissions"
+msgstr "Cadw Caniatadau"
+
+msgid "Save · Off"
+msgstr "Cadw · _Alluogi"
+
+msgid "Save · On"
+msgstr "Cadw · Ar"
+
+msgid "Saved networks"
+msgstr "Rhwydweithiau wedi'u cadw"
+
+msgid "Saved password"
+msgstr "Cyfrinair wedi'i gadw"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Wedi'i gadw · Ailgysylltu i gymhwyso"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Cadw copi wrth gefn GPT ar USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Graddio, disgleirdeb, thema a cylchdroi"
+
+msgid "Scan"
+msgstr "Sganio"
+
+msgid "Scanning"
+msgstr "Sganio"
+
+msgid "Scanning…"
+msgstr "Sganio…"
+
+msgid "Screen off"
+msgstr "Sgrin i ffwrdd"
+
+msgid "Screenshot"
+msgstr "Sgrînlun"
+
+msgid "Search"
+msgstr "Chwilio"
+
+msgid "Search folder"
+msgstr "Plygell Chwilio"
+
+msgid "Second only"
+msgstr "Eiliad yn Unig"
+
+msgid "Security and privacy"
+msgstr "Diogelwch a preifatrwydd"
+
+msgid "Select"
+msgstr "Dewis"
+
+msgid "Select USB data partition"
+msgstr "Dewis rhaniad data USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Dewiswch haenlun neu adfer stoc yn gyntaf."
+
+msgid "Select all"
+msgstr "Dewis Popeth"
+
+msgid "Select files"
+msgstr "Dewis Ffeiliau"
+
+msgid "Select files and verify the copy"
+msgstr "Dewis ffeiliau a gwirio'r copi"
+
+msgid "Select second archive"
+msgstr "Dewis yr ail archif"
+
+msgid "Select the other slot to verify it."
+msgstr "Dewiswch y slot arall i wirio."
+
+msgid "Select to preview"
+msgstr "Dewis i' w Rhagolwg"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Bydd y ffeiliau a ddewiswyd yn cael eu copïo i USB a'u gwirio."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Anfon delwedd wedi'i llofnodi neu fewnosod gyrriant USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Anfon y llofnod mewn modd ADB."
+
+msgid "September"
+msgstr "Medi"
+
+msgid "Serial shell"
+msgstr "Plisgyn cyfresol"
+
+msgid "Serial shell active"
+msgstr "Plisgyn cyfresol gweithredol"
+
+msgid "Server active"
+msgstr "Gweinydd gweithredol"
+
+msgid "Services"
+msgstr "Gwasanaethau"
+
+msgid "Session"
+msgstr "Sesiwn"
+
+msgid "Session closed. Sign in again."
+msgstr "Cauwyd y sesiwn. Mewngofnodwch eto."
+
+msgid "Session key installed."
+msgstr "Allwedd sesiwn wedi ei gosod."
+
+msgid "Session only"
+msgstr "Sesiwn yn unig"
+
+msgid "Set SSH password"
+msgstr "Gosod cyfrinair SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Gosod cyfrinair ar gyfer adfer. Mae ffeiliau ac allweddi'n diflannu pan fydd rhwydweithio'n stopio."
+
+msgid "Set an SSH password"
+msgstr "Gosod cyfrinair SSH"
+
+msgid "Set password and start SSH"
+msgstr "Gosod cyfrinair a dechrau SSH"
+
+msgid "Set size"
+msgstr "Gosod maint"
+
+msgid "Set start"
+msgstr "Gosod cychwyn"
+
+msgid "Settings"
+msgstr "Gosodiadau"
+
+msgid "Settings · Could not save"
+msgstr "Gosodiadau · Methu cadw"
+
+msgid "Setup"
+msgstr "Ffurfweddu"
+
+msgid "Setup preparation"
+msgstr "Paratoi gosod"
+
+msgid "Share Linux volume"
+msgstr "Cyfrol Linux wedi'i rhannu"
+
+msgid "Sharing /home over MTP"
+msgstr "Rhannu /home dros MTP"
+
+msgid "Shell"
+msgstr "Plisgyn"
+
+msgid "Shell and files"
+msgstr "Plisgyn a ffeiliau"
+
+msgid "Short image"
+msgstr "Delwedd rhy fyr"
+
+msgid "Show"
+msgstr "Dangos"
+
+msgid "Show partitions"
+msgstr "Dangos rhaniadau"
+
+msgid "Shrinking disabled"
+msgstr "Analluogwyd lleihau"
+
+msgid "Sign in as an administrator"
+msgstr "Mewngofnodi fel gweinyddwr"
+
+msgid "Sign in to the terminal"
+msgstr "Mewngofnodi i'r derfynell"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Mewngofnodi â'ch Fedora cyfrinair neu anfon neges Ed25519 allwedd gyhoeddus gyda ssh-key dros gyfresol."
+
+msgid "Signature check"
+msgstr "Gwirio Llofnod"
+
+msgid "Signature present"
+msgstr "Llofnod yn bresennol"
+
+msgid "Signed receipts"
+msgstr "Derbyniadau wedi'u Llofnodi"
+
+msgid "Since install "
+msgstr "Ers gosod "
+
+msgid "Size"
+msgstr "Maint"
+
+msgid "Size "
+msgstr "Maint: "
+
+msgid "Size ↓"
+msgstr "Maint ↓"
+
+msgid "Slot"
+msgstr "Slot Bŵt"
+
+msgid "Slot "
+msgstr "Slot Bŵt "
+
+msgid "Slot change currently locked."
+msgstr "Mae newid slot wedi'i gloi ar hyn o bryd."
+
+msgid "Slot unavailable"
+msgstr "Slot ddim ar gael"
+
+msgid "Snapshot"
+msgstr "Ciplun"
+
+msgid "Snapshots"
+msgstr "Sgrînlun"
+
+msgid "Sorting"
+msgstr "Didoli"
+
+msgid "Source"
+msgstr "Tarddiad"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Tarddiad neu ddyfais USB wedi ei gosod ar goll."
+
+msgid "Space"
+msgstr "Bylchu"
+
+msgid "Space allocation"
+msgstr "Dyrannu Gofod"
+
+msgid "Space released   ·   "
+msgstr "Gofod rhydd   ·   "
+
+msgid "Space · "
+msgstr "Bylchu · "
+
+msgid "Speed / maximum"
+msgstr "Cyflymder / uchafswm"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Fersiwn sefydlog · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Wedi' i drefnu"
+
+msgid "Standalone Recovery"
+msgstr "Adfer annibynnol"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Adfer Annibynnol · PID 1"
+
+msgid "Start"
+msgstr "Cychwyn"
+
+msgid "Start "
+msgstr "Cychwyn "
+
+msgid "Start ZRAM"
+msgstr "Cychwyn ZRAM"
+
+msgid "Start backup"
+msgstr "Cychwyn copïau wrth gefn"
+
+msgid "Start repair"
+msgstr "Cychwyn adfer"
+
+msgid "Starting"
+msgstr "Cychwyn"
+
+msgid "Starting ADB…"
+msgstr "Cychwyn ADB…"
+
+msgid "Starting network services…"
+msgstr "Cychwyn gwasanaethau rhwydwaith…"
+
+msgid "Status"
+msgstr "Cyflwr"
+
+msgid "Stock images required"
+msgstr "Mae angen delweddau stoc"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stoc userdata size conflict. Addasu'r rhannu."
+
+msgid "Stop"
+msgstr "Atal"
+
+msgid "Stop SSH"
+msgstr "Atal SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Atal ZRAM gwag"
+
+msgid "Stop network"
+msgstr "Atal y rhwydwaith"
+
+msgid "Stop networking and serial first."
+msgstr "Atal rhwydweithio a cyfresol yn gyntaf."
+
+msgid "Stop networking before starting ADB."
+msgstr "Atal rhwydweithio cyn cychwyn ADB."
+
+msgid "Stop networking first."
+msgstr "Atal rhwydweithio yn gyntaf."
+
+msgid "Stop serial first."
+msgstr "Atal cyfresol yn gyntaf."
+
+msgid "Stop sharing"
+msgstr "Stopio rhannu"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Stopio rhannu ar ôl trosglwyddo. Gwiriwch yn Fedora / Xiaomi ZIP. Mae'r trosglwyddiad yn ysgrifennu i RAM yn unig."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Atal y sesiwn rhwydwaith ar y dudalen Wi-Fi yn gyntaf."
+
+msgid "Stopping"
+msgstr "Atal"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Atal ar gwall. Cedwir copïau wedi'u cwblhau."
+
+msgid "Storage"
+msgstr "Gofod storio"
+
+msgid "Storage check"
+msgstr "Gwirio storio"
+
+msgid "Storage or system change"
+msgstr "Newid storio neu system"
+
+msgid "Storage usage"
+msgstr "Defnyddio storio"
+
+msgid "Storage —"
+msgstr "Storfa —"
+
+msgid "Stylus"
+msgstr "Pen"
+
+msgid "Summary"
+msgstr "Crynodeb"
+
+msgid "Summary exported"
+msgstr "Crynodeb wedi' i allforio"
+
+msgid "Sunday"
+msgstr "Sul"
+
+msgid "Super digest mismatch"
+msgstr "Cyfanswm gwirio anghywir ar gyfer super"
+
+msgid "Supported"
+msgstr "Cynhelir"
+
+msgid "Suspended"
+msgstr "Wedi Seibio"
+
+msgid "Swap"
+msgstr "Cof Cyfnewid"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Cyfnewid yn cael ei ddefnyddio · yn clirio wrth ailgychwyn"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Cyfnewid · o leiaf 1 GiB"
+
+msgid "Swappiness"
+msgstr "Amrywiad"
+
+msgid "Swipe up to unlock"
+msgstr "Llygoden i fyny i ddatgloi"
+
+msgid "Sync failed"
+msgstr "Methodd Cydamseru"
+
+msgid "System and disk"
+msgstr "System a disg"
+
+msgid "System archives"
+msgstr "Archifau Cysawd"
+
+msgid "System files can be changed or deleted."
+msgstr "Gellir newid neu ddileu ffeiliau'r system."
+
+msgid "System health"
+msgstr "Cyflwr y system"
+
+msgid "System repair"
+msgstr "Adfer y Cysawd"
+
+msgid "System slot"
+msgstr "Slot System"
+
+msgid "System slots"
+msgstr "Slotiau ymgychwyn y system"
+
+msgid "System summary"
+msgstr "Crynodeb y Cysawd"
+
+msgid "System terminal"
+msgstr "Terfynell System"
+
+msgid "Tap for SFTP and resume"
+msgstr "Cliciwch am SFTP ac ailgychwyn"
+
+msgid "Tap to change a filter"
+msgstr "Tap i newid hidlen"
+
+msgid "Target"
+msgstr "Targed"
+
+msgid "Target folder already exists."
+msgstr "Mae' r blygell cyrchfan mewn bod eisoes."
+
+msgid "Task"
+msgstr "Tasg"
+
+msgid "Task session"
+msgstr "Sesiwn Tasg"
+
+msgid "Temperature"
+msgstr "Tymheredd"
+
+msgid "Temporary RAM session"
+msgstr "Sesiwn RAM dros dro"
+
+msgid "Temporary files · RAM"
+msgstr "Ffeiliau dros dro · RAM"
+
+msgid "Terminal"
+msgstr "Terfynell"
+
+msgid "Terminal limit"
+msgstr "Terfynell"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Methu gwirio'r ddelwedd ymgychwyn a'r llwybr adfer. Cadw'r slot gweithredol."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Mae'r cyrchfan yn wahanol i'r ffynhonnell. Cadwch y gwreiddiol a cheisiwch gyriant arall."
+
+msgid "The original GPT cannot restore files."
+msgstr "Ni all y GPT gwreiddiol adfer ffeiliau."
+
+msgid "Thermals"
+msgstr "Thermal"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Ni ellir ychwanegu'r rolau hyn at Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Mae'r copi wrth gefn hwn yn eithrio ffeiliau cartref."
+
+msgid "This control requires an active desktop session."
+msgstr "Mae angen sesiwn penbwrdd gweithredol ar y rheolydd yma."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Mae'r weithred hon yn gofyn am weinyddwr Fedora wedi'i osod."
+
+msgid "Thursday"
+msgstr "Iau"
+
+msgid "Timeout"
+msgstr "Goramser"
+
+msgid "Total"
+msgstr "Cyfanswm"
+
+msgid "Total DNF cache "
+msgstr "Cyfanswm Celc DNF "
+
+msgid "Touch to apply"
+msgstr "Cliciwch i weithredu"
+
+msgid "Trailing image bytes"
+msgstr "Beitiau ychwanegol ar ôl y ddelwedd"
+
+msgid "Transfer cancelled."
+msgstr "Trosglwyddiad wedi' i ganslo."
+
+msgid "Transfer complete"
+msgstr "Trosglwyddiad wedi gorffen"
+
+msgid "Transfer error"
+msgstr "Gwall trosglwyddo"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Trosglwyddo yn unig · Mae angen llofnod ar y gosod"
+
+msgid "Transfer state unavailable."
+msgstr "Cyflwr trosglwyddo ar gael."
+
+msgid "Truncated ZIP member"
+msgstr "Ffeil anghyflawn mewn ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Cyfrifiadur ymddiriededig · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Cyfrifiaduron ymddiriededig"
+
+msgid "Tuesday"
+msgstr "Mawrth"
+
+msgid "Turbo charge"
+msgstr "Cyflenwad Turbo"
+
+msgid "Turbo charging"
+msgstr "Llwytho Turbo"
+
+msgid "Two Fedora copies"
+msgstr "Dwy gopi o Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Teipiwch WRITE i gadarnhau"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Teipiwch i gadarnhau · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS a pherchenogaeth"
+
+msgid "UFS driver"
+msgstr "Gwall gyrrydd UFS"
+
+msgid "UFS free"
+msgstr "Rhydd UFS"
+
+msgid "UFS partitions"
+msgstr "Rhaniadau UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Blociau ar wahân"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Mae gan bob dewisiad ei chain copi wrth gefn ei hun"
+
+msgid "USB + network"
+msgstr "USB + rhwydwaith"
+
+msgid "USB Connection"
+msgstr "Cysylltiad USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Disg USB / Rhaniad Linux Llawn"
+
+msgid "USB and downloaded archives"
+msgstr "USB ac archifau lawrlwythedig"
+
+msgid "USB and snapshots"
+msgstr "USB a chipluniau"
+
+msgid "USB backup"
+msgstr "Copïo wrth gefn USB"
+
+msgid "USB backups"
+msgstr "Copïau wrth gefn USB"
+
+msgid "USB chain verified"
+msgstr "Dilyswyd y rhwyd USB"
+
+msgid "USB change · Data loss risk"
+msgstr "Newid USB · Risg colli data"
+
+msgid "USB configured"
+msgstr "USB wedi' i ffurfweddu"
+
+msgid "USB connection"
+msgstr "Cysylltiad USB"
+
+msgid "USB devices"
+msgstr "Dyfeisiau USB"
+
+msgid "USB drive"
+msgstr "Gyriant USB"
+
+msgid "USB error"
+msgstr "Gwall USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Plygell USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB rhydd"
+
+msgid "USB image detected"
+msgstr "Canfuwyd delwedd USB"
+
+msgid "USB input is detected automatically."
+msgstr "Mae'r mewnbwn USB yn cael ei ganfod yn awtomatig."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB neu ADB · ZIP Gwreiddiol"
+
+msgid "USB partition written and verified"
+msgstr "Wedi ysgrifennu a gwirio rhaniad USB"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Mae polisi USB yn blocio MTP cyn mewngofnodi."
+
+msgid "USB policy blocks data before login."
+msgstr "Mae polisi USB yn blocio data cyn mewngofnodi."
+
+msgid "USB recovery media"
+msgstr "Cyfryngau adfer USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root cyfeiriadur · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Gosod USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Mae rhannu USB yn aros am wirio dyfais."
+
+msgid "USB tools"
+msgstr "Offer USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ddim ar gael. Mae rhannu wedi ei analluogi."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ac SSH"
+
+msgid "Unallocated"
+msgstr "Heb ei neilltuo"
+
+msgid "Unavailable"
+msgstr "Dim ar gael"
+
+msgid "Undo"
+msgstr "& Dadwneud"
+
+msgid "Undo only the last unused creation"
+msgstr "Dadwneud y creu diwethaf heb ei ddefnyddio yn unig"
+
+msgid "Undo…"
+msgstr "& Dadwneud…"
+
+msgid "Unexpected UFS extent"
+msgstr "Amrediad UFS annisgwyl"
+
+msgid "Unexpected shutdown"
+msgstr "Cau i lawr annisgwyl"
+
+msgid "Unknown"
+msgstr "Anhysbys"
+
+msgid "Unlock"
+msgstr "Datgloi"
+
+msgid "Unlock encrypted storage"
+msgstr "Datgloi storio cêl- ysgrifedig"
+
+msgid "Unlock rotation"
+msgstr "Datgloi cylchdroi"
+
+msgid "Unlock storage"
+msgstr "Datgloi'r storfa"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Datgloi'r disg cêl- ysgrifedig yn gyntaf."
+
+msgid "Unmount"
+msgstr "Datosod"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Dadosod Fedora a rhedeg gwiriad e2fsck darllen-yn-unig."
+
+msgid "Unsafe device or power state"
+msgstr "Dyfais neu statws pŵer anniogel"
+
+msgid "Unspecified failure"
+msgstr "Methiannau heb eu penodi"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP firmware Uke heb ei gynnal neu llygredig"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP cyflym-gychwyn heb ei gynnal neu wedi'i ddifrodi"
+
+msgid "Unsupported payload"
+msgstr "Ni chynhelir y defnyddiwr"
+
+msgid "Unsupported sparse chunk"
+msgstr "Ni chynhelir bloc delwedd ysgafn"
+
+msgid "Until reboot"
+msgstr "Nes ailgychwyn"
+
+msgid "Unverified partition geometry"
+msgstr "Geometreg partition heb ei gwirio"
+
+msgid "Update"
+msgstr "Diweddaru"
+
+msgid "Update Fedora"
+msgstr "Diweddaru Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Diweddaru neu drwsio gyda DNF"
+
+msgid "Updating"
+msgstr "Diweddaru"
+
+msgid "Uptime"
+msgstr "Amser ers cychwyn"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Defnyddio allwedd SSH gofrestru am hyd at 15 munud. Mae cloi neu atal y rhwydwaith yn gorffen mynediad."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Defnyddio cyfryngau USB ailddefnyddiadwy yn unig. Ni newidiwyd y system ffeiliau."
+
+msgid "Use key only"
+msgstr "Defnyddio allwedd yn unig"
+
+msgid "Use the built-in touchscreen."
+msgstr "Defnyddio'r sgrîn gyffwrdd mewnol."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Defnyddio'r sgrin gyffwrdd a mewnosod eich cyfrinair."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Defnyddio Wi-Fi ymddiriedol yn unig. Gall y defnyddiwr Fedora dewisiedig fewngofnodi gyda chyfrinair neu allwedd gofrestru am bum munud. Gwirio'r olion bysedd gwesteiwr ar y PC."
+
+msgid "User session"
+msgstr "Sesiwn Defnyddiwr"
+
+msgid "Verified"
+msgstr "Gwirio"
+
+msgid "Verify"
+msgstr "Gwirio"
+
+msgid "Verify ZIP"
+msgstr "Gwirio ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Gwirio ac ehangu'r chain ar yr un cyrchfan"
+
+msgid "Verify and stage"
+msgstr "Gwirio a chyflwyno"
+
+msgid "Verify chain"
+msgstr "Gwirio'r cyswllt"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Gwirio pedwar delwedd Fedora ar gyfer gosod. Ni ysgrifennir partisiynau gan wirio firmware Xiaomi."
+
+msgid "Verify host key · reget / reput"
+msgstr "Gwirio allwedd gwesteiwr · reget / reput"
+
+msgid "Verify image"
+msgstr "Gwirio'r ddelwedd"
+
+msgid "Verify installer…"
+msgstr "Gwirio'r gosodwr…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Gwirio'r ffeil vmlinuz lleol"
+
+msgid "Verify this host key on your PC."
+msgstr "Gwirio'r allwedd gwesteiwr yma ar eich PC."
+
+msgid "Verifying"
+msgstr "Gwirio"
+
+msgid "Verifying SHA-256…"
+msgstr "Gwirio SHA-256…"
+
+msgid "View contents"
+msgstr "Gweld cynnwys"
+
+msgid "View log"
+msgstr "Gweld y cofnodion"
+
+msgid "View logs"
+msgstr "Gweld cofnodion"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "RHYBUDD - CYSYLLTIAD DISG LLEOL"
+
+msgid "WPA2 password"
+msgstr "WPA2 cyfrinair"
+
+msgid "Waiting for PC"
+msgstr "Yn aros am y PC"
+
+msgid "Waiting for a computer"
+msgstr "Yn aros am gyfrifiadur"
+
+msgid "Waiting for host"
+msgstr "Yn aros am y gwesteiwr"
+
+msgid "Waiting for the computer"
+msgstr "Yn aros am y cyfrifiadur"
+
+msgid "Warm"
+msgstr "Poeth"
+
+msgid "Warning"
+msgstr "Rhybudd"
+
+msgid "Watchdog"
+msgstr "Watchdog"
+
+msgid "Watchdog timer expire"
+msgstr "Goramser watchdog wedi darfod"
+
+msgid "Wear warning"
+msgstr "Rhybudd gwisgo"
+
+msgid "Wednesday"
+msgstr "Mercher"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Dyfais Wi-Fi ddim ar gael."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Dyfais Wi-Fi heb ei rheoli."
+
+msgid "Wi-Fi interface missing."
+msgstr "Rhyngwyneb Wi-Fi ar goll."
+
+msgid "Wi-Fi password"
+msgstr "Cyfrinair Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Heb Fedora, mae Wi-Fi a SSH yn rhedeg yn RAM."
+
+msgid "Working"
+msgstr "Gwaith"
+
+msgid "Working…"
+msgstr "Gwaith…"
+
+msgid "Writable clone"
+msgstr "Clon ysgrifenadwy"
+
+msgid "Writable clone created"
+msgstr "Creuwyd clon ysgrifenadwy"
+
+msgid "Write"
+msgstr "Ysgrifennu"
+
+msgid "Write and verify"
+msgstr "Ysgrifennu a Gwirio"
+
+msgid "Write failed"
+msgstr "Methodd ysgrifennu"
+
+msgid "Write image"
+msgstr "Ysgrifennu delwedd"
+
+msgid "Write not verified. Check disk. "
+msgstr "Nid yw ysgrifennu wedi ei wirio. Gwiriwch y disg. "
+
+msgid "Write to partition…"
+msgstr "Ysgrifennu i'r rhaniad…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Ysgrifennu heb ei wirio. Cadwch eich copi wrth gefn USB."
+
+msgid "Writeback"
+msgstr "Ail- ysgrifennu"
+
+msgid "Write…"
+msgstr "Ysgrifennu…"
+
+msgid "Writing image"
+msgstr "Ysgrifennu delwedd"
+
+msgid "Wrong UFS LUN"
+msgstr "Uned rhesymegol UFS anghywir"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Efallai y byddwch yn colli data neu'n atal Linux rhag cychwyn."
+
+msgid "Your Fedora password is required."
+msgstr "Mae angen eich cyfrinair Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Mae eich plygell gartref wedi ei rhannu dros MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Eich plygell gartref · Gorchmynion darllen yn unig"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "Nid yw ZIP a .sha256 yn cydweddu. Cael copi newydd."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "Mae angen o leiaf 1.5 GiB o ZRAM ar gael."
+
+msgid "ext4 error"
+msgstr "gwall ext4"
+
+msgid "raw"
+msgstr "crai"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "adfer · RAM yn unig · 5 munud"
+
+msgid "root · Writable"
+msgstr "root · Ysgrifenadwy"
+
+msgid "‹  Back"
+msgstr "‹  Yn ôl"

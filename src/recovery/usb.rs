@@ -9,6 +9,22 @@ use std::{
     process::{Child, Command},
 };
 const BASE: &str = "/sys/kernel/config/usb_gadget/uke";
+// Match the qualified Uke Control USB gadget. USB speed is a ceiling,
+// never a claim about the connected cable, PHY or negotiated data rate.
+fn configure_usb(g: &Path) -> io::Result<()> {
+    for (key, value) in [
+        ("idVendor", "0x1d6b"),
+        ("idProduct", "0x0104"),
+        ("bcdUSB", "0x0320"),
+        ("bDeviceClass", "0xEF"),
+        ("bDeviceSubClass", "2"),
+        ("bDeviceProtocol", "1"),
+        ("max_speed", "super-speed-plus"),
+    ] {
+        fs::write(g.join(key), value)?;
+    }
+    Ok(())
+}
 const QUALIFICATION: &str = "/etc/uke-recovery/usb-acceptance";
 pub fn qualified() -> bool {
     // Only an immutable release initramfs can carry measured acceptance.
@@ -59,19 +75,28 @@ const RAM:&str="/run/uke-upload";
 const PAYLOAD:&str="/run/uke-upload/payload.zip";
 fn accepted_size(len:u64)->bool {
     unsafe extern "C" { fn oem_size(n:u64)->i32; }
-    len==LENGTH || unsafe { oem_size(len) == 1 }
+    (64 << 20..=MAX_RAM_ZIP).contains(&len) || unsafe { oem_size(len) == 1 }
 }
-const LENGTH:u64=2293004063;
+const MAX_RAM_ZIP:u64=3072<<20;
 fn available()->u64{
     crate::read("/proc/meminfo").lines().find_map(|s|s.strip_prefix("MemAvailable:")?.split_whitespace().next()?.parse::<u64>().ok()).unwrap_or(0)*1024
 }
 fn ram_dir()->io::Result<()>{
-    check(available()>=LENGTH+(2<<30))?;
+    check(available()>=(64<<20)+(2<<30))?;
     if !Path::new(RAM).exists(){fs::DirBuilder::new().mode(0o700).create(RAM)?;}
     if !crate::read("/proc/self/mountinfo").lines().any(|s|s.split_whitespace().nth(4)==Some(RAM)&&s.contains(" - tmpfs ")){
-        check(mount_fs("tmpfs",RAM,"tmpfs",14,"mode=0700,size=2300m,nr_inodes=16"))?;
+        check(mount_fs("tmpfs",RAM,"tmpfs",14,"mode=0700,size=3072m,nr_inodes=16,noswap"))?;
     }
     check(!Path::new(PAYLOAD).try_exists()?)
+}
+pub(crate) fn stage_local(mut input: File)->io::Result<()> {
+    let n=input.metadata()?.len();
+    check(accepted_size(n) && local_transport())?;
+    ram_dir()?;
+    check(available()>=n+(2<<30))?;
+    let mut tmp=temporary(Path::new(RAM))?;
+    check(io::copy(&mut input,&mut tmp)?==n)?;
+    publish(&tmp,&File::open(RAM)?,"payload.zip")
 }
 pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
     check(local_transport()&&b.touched && b.serial.is_none() && b.session.is_none() && !b.sharing && !b.provision_media && !b.layout_frozen && !b.file_usb)?;
@@ -89,7 +114,7 @@ pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
         check(files.next().is_none())?;
         let source=File::options().read(true).custom_flags(0x20000).open(path)?;
         let length=source.metadata()?.len();
-        check(accepted_size(length))?;
+        check(accepted_size(length) && available()>=length+(2<<30))?;
         let mut source=source.take(length);
         let mut target=temporary(Path::new(RAM))?;
         check(io::copy(&mut source,&mut target)?==length)?;
@@ -113,7 +138,7 @@ fn space(f: &File, needed: u64) -> io::Result<()> {
             && (v[5] == 0 || v[7] > 1024),
     )
 }
-fn temporary(folder: &Path) -> io::Result<File> {
+pub(super) fn temporary(folder: &Path) -> io::Result<File> {
     #[cfg(target_arch = "aarch64")]
     const DIRECTORY: i32 = 1 << 14;
     #[cfg(not(target_arch = "aarch64"))]
@@ -125,7 +150,7 @@ fn temporary(folder: &Path) -> io::Result<File> {
         .custom_flags(0o20000000 | DIRECTORY)
         .open(folder)
 }
-fn publish(file: &File, dir: &File, name: &str) -> io::Result<()> {
+pub(super) fn publish(file: &File, dir: &File, name: &str) -> io::Result<()> {
     unsafe extern "C" {
         fn linkat(from: i32, old: *const c_char, to: i32, new: *const c_char, flags: i32) -> i32;
     }
@@ -209,7 +234,7 @@ pub fn background(b:&mut Backend,uid:u32,gid:u32)->i32 {
         || b.provision_media || !(1000..65534).contains(&uid) || gid==0 {return 9;}
     let dev=b.device.as_deref().unwrap_or("");
     match Session::start(dev,82,&format!("{uid}:{gid}"),true) {
-        Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 configured");0}
+        Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 awaiting host");0}
         Err(e)=>{crate::recovery_log::note(&format!("USB mode=82 failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
           if e.kind()==io::ErrorKind::NotConnected {7}else{8}}
     }
@@ -252,7 +277,7 @@ pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
             return if e.kind()==io::ErrorKind::NotConnected {7} else {8};
         }
     }
-    crate::recovery_log::note(&format!("USB mode={id} configured"));
+    crate::recovery_log::note(&format!("USB mode={id} {}",if id==80 {"awaiting host"}else{"configured"}));
     0
 }
 
@@ -268,7 +293,7 @@ fn local_transport() -> bool {
 }
 
 #[path="usb_diag.rs"]
-mod diag;
+pub(crate) mod diag;
 struct Channel {
     serial: bool,
     pair:Option<(String,String,Instant)>,
@@ -349,7 +374,30 @@ impl Channel {
     }
 }
 
+// A pending USB grant has a short lifetime. Disconnect after enumeration
+// always requires fresh touchscreen consent, even inside the original window.
+fn link_live(until: &mut Option<Instant>, configured: bool, now: Instant) -> bool {
+    if until.is_some_and(|deadline| now >= deadline) { return false; }
+    if configured { *until = None; }
+    configured || until.is_some()
+}
+
+#[test]
+fn pending_usb_grant_is_bounded_and_not_reusable() {
+    let now = Instant::now();
+    let end = now + Duration::from_secs(20);
+    let mut until = Some(end);
+    assert!(link_live(&mut until, false, now));
+    assert!(link_live(&mut until, true, now));
+    assert!(until.is_none());
+    assert!(!link_live(&mut until, false, now));
+    assert!(!link_live(&mut Some(end), false, end));
+    assert!(!link_live(&mut Some(end), true, end));
+}
+
 pub struct Session {
+    waiting: Option<Instant>,
+    bind_adb: Option<String>,
     workers: Vec<Child>,
     monitor: File,
     mounted: bool,
@@ -377,14 +425,15 @@ impl Session {
         let monitor = File::open(format!("/sys/class/udc/{controller}/state"))?;
         fs::create_dir(g)?;
         let mut session = Self {
+            waiting: matches!(id,80|82).then(|| Instant::now()+Duration::from_secs(20)),
+            bind_adb: None,
             workers: vec![],
             monitor,
             mounted: false,
             ffs: None,
             channel: None,
         };
-        fs::write(g.join("idVendor"), "0x1d6b")?;
-        fs::write(g.join("idProduct"), "0x0104")?;
+        configure_usb(g)?;
         fs::create_dir(g.join("strings/0x409"))?;
         fs::write(g.join("strings/0x409/product"), super::preferences::model())?;
         fs::write(g.join("strings/0x409/manufacturer"), "Xiaomi")?;
@@ -444,6 +493,10 @@ impl Session {
                     cmd.args(["--mtp", name, if ro { "ro" } else { "rw" }]);
                 }
                 session.workers.push(cmd.spawn()?);
+                if id == 80 {
+                    session.bind_adb = Some(controller);
+                    return Ok(session);
+                }
                 let ep = Path::new(dir).join(if adb { "ep2" } else { "ep3" });
                 for _ in 0..100 {
                     if ep.exists() {
@@ -474,6 +527,7 @@ impl Session {
                     .spawn()?,
             );
         }
+        if id == 82 { return Ok(session); }
         for _ in 0..200 {
             if session.connected() {
                 return Ok(session);
@@ -486,16 +540,32 @@ impl Session {
     pub fn fd(&self) -> i32 {
         self.monitor.as_raw_fd()
     }
+    pub fn pending(&self) -> bool { self.waiting.is_some() }
     pub fn connected(&mut self) -> bool {
+        let pending = self.pending();
         let mut state = String::new();
-        self.monitor.rewind().is_ok()
-            && self.monitor.read_to_string(&mut state).is_ok()
-            && state.trim() == "configured"
-            && self
-                .workers
-                .iter_mut()
-                .all(|child| matches!(child.try_wait(), Ok(None)))
-            && self.channel.as_mut().is_none_or(|ch| ch.update().is_ok())
+        if self.monitor.rewind().is_err() || self.monitor.read_to_string(&mut state).is_err() {
+            return false;
+        }
+        if !self.workers.iter_mut().all(|child| matches!(child.try_wait(), Ok(None))) {
+            crate::recovery_log::note("USB worker exited");
+            return false;
+        }
+        if self.bind_adb.is_some() && Path::new("/dev/adb/ep2").exists() {
+            if self.waiting.is_none_or(|end| Instant::now() >= end) {return false}
+            let controller = self.bind_adb.take().unwrap();
+            if fs::write(Path::new(BASE).join("UDC"), controller).is_err() {
+                crate::recovery_log::note("USB ADB bind failed");
+                return false;
+            }
+        }
+        let configured = self.bind_adb.is_none() && state.trim() == "configured";
+        if !link_live(&mut self.waiting, configured, Instant::now()) {
+            if pending { crate::recovery_log::note("USB host configuration timed out"); }
+            return false;
+        }
+        if pending && configured { crate::recovery_log::note("USB host configured"); }
+        !configured || self.channel.as_mut().is_none_or(|ch| ch.update().is_ok())
     }
 }
 impl Drop for Session {
@@ -570,7 +640,15 @@ fn serial_releases_inherited_mount() {
     fs::remove_dir(path).unwrap();
 }
 
-fn workspace(user:&str)->io::Result<fedora::Identity>{
+// tmpfs size is a ceiling. It allocates no pages until writes arrive.
+fn workspace_size(free:u64)->Option<u64>{crate::memory::ceiling(free,0)}
+#[test]
+fn workspace_keeps_recovery_alive(){
+    assert_eq!(workspace_size(8<<30),Some(7<<30));
+    assert_eq!(workspace_size(2<<30),Some(1<<30));
+    assert_eq!(workspace_size(700<<20),None);
+}
+fn workspace(user:&str,profile:u32)->io::Result<fedora::Identity>{
     let (uid,gid)=user.split_once(':').ok_or_else(denied)?;
     let uid=uid.parse::<u32>().map_err(|_|denied())?;
     let gid=gid.parse::<u32>().map_err(|_|denied())?;
@@ -580,7 +658,8 @@ fn workspace(user:&str)->io::Result<fedora::Identity>{
     // New private mount for each connection. It dies with the worker.
     unsafe extern "C" {fn chown(path:*const c_char,uid:u32,gid:u32)->i32;}
     isolate_workspace(c"/system")?;
-    check(mount_fs("tmpfs",base,"tmpfs",14,"mode=0700,size=32m,nr_inodes=2048"))?;
+    let budget=(if profile==0{workspace_size(available())}else{crate::memory::ceiling(available(),profile)}).ok_or_else(denied)?;
+    check(mount_fs("tmpfs",base,"tmpfs",14,&format!("mode=0700,size={budget},nr_inodes=32768,noswap")))?;
     let home=CString::new(base).unwrap();
     check(unsafe{chown(home.as_ptr(),uid,gid)}==0)?;
     Ok(fedora::Identity{uid,gid,home})
@@ -646,7 +725,7 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
             && credentials[..2] == [1, 0]
             && matches!(mode, "adb" | "sideload" | "serial" | "composite" | "ram-sideload"),
     )?;
-    let id = if matches!(mode,"serial"|"ram-sideload") {workspace(user)?} else {fedora::account_at(user, Path::new(ROOT))?};
+    let id = if matches!(mode,"serial"|"ram-sideload") {workspace(user,0)?} else {fedora::account_at(user, Path::new(ROOT))?};
     if matches!(mode,"serial"|"composite") {
         let peer = unsafe { UnixDatagram::from_raw_fd(0) };
         peer.set_read_timeout(Some(Duration::from_secs(4)))?;
@@ -668,17 +747,21 @@ pub fn worker(mode: &str, user: &str) -> io::Result<()> {
         let root = enter(&id)?;
         let mut dir = String::new();
         let mut input = Vec::new();
+        let mut session=tools::Session::default();
+        let mut editor=crate::client::Editor::default();
         tty.write_all(if mode=="serial" {b"Uke Recovery Rust shell | RAM only | help\r\n$ "} else {b"Uke Recovery - help\r\n$ "})?;
         loop {
             let mut byte = [0];
             tty.read_exact(&mut byte)?;
+            if mode=="serial" && editor.key(byte[0],&mut input,&mut tty)? {continue}
             if let Some(s) = edit(&mut input, byte[0])? {
                 if s == "exit" {
                     return Ok(());
                 }
                 let answer=if mode=="serial" {
                     if s.trim().is_empty(){ continue }
-                    tools::run(&root,&mut dir,&s,&peer).replace('\n',"\r\n")+"\r\n"
+                    editor.save(&s);
+                    tools::run(&root,&mut dir,&s,&peer,&mut session).replace('\n',"\r\n")+"\r\n"
                 }else{line(&root,&mut dir,&s,None)};
                 tty.write_all(answer.as_bytes())?;
                 tty.write_all(b"$ ")?;
@@ -805,10 +888,17 @@ fn staged(expected: Option<&str>) -> io::Result<String> {
     Ok(listing)
 }
 
+pub(super) fn serial_peer(b:&Backend,pid:u32)->bool{
+    owner(b).is_some() && b.serial.as_ref().is_some_and(|s|
+        s.workers.len()==1 && s.workers[0].id()==pid)
+}
 pub(super) fn owner(b:&Backend)->Option<u32>{
-    b.serial.as_ref()?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
+    b.serial.as_ref().filter(|s| !s.pending())?.channel.as_ref().filter(|c|c.serial).map(|c|c.uid)
 }
 fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
+    if matches!(op,17|18){return Ok(crate::toolbox::command(b,expected,op==18))}
+    if op==15{return Ok(crate::restart::check(b,expected))}
+    if op==16{crate::restart::commit(b,expected);return Ok("error: restart failed".into())}
     if op==12{return crate::control::receive(b)}
     if op==13{return crate::control::respond(b,expected)}
     if op==14 && (owner(b).is_some()||b.network_owner.is_some()){
@@ -987,8 +1077,7 @@ impl Receiver {
         let g = Path::new(BASE);
         fs::create_dir(g)?;
         let guard = Self;
-        fs::write(g.join("idVendor"), "0x1d6b")?;
-        fs::write(g.join("idProduct"), "0x0104")?;
+        configure_usb(g)?;
         fs::create_dir(g.join("strings/0x409"))?;
         fs::write(g.join("strings/0x409/product"), super::preferences::model())?;
         fs::write(g.join("strings/0x409/manufacturer"), "Xiaomi")?;

@@ -1,0 +1,3555 @@
+# Uke Recovery, sl. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: sl\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Polno varnostno kopiranje"
+
+msgid "   Incremental"
+msgstr "   Inkrementalno varnostno kopiranje"
+
+msgid "   Path too long"
+msgstr "   Pot je predolga"
+
+msgid "   ·   Connected"
+msgstr "   ·   Povezano"
+
+msgid "   ·   First "
+msgstr "   ·   Prva postavka "
+
+msgid "   ·   Saved"
+msgstr "   ·   Shranjeno"
+
+msgid " GB free"
+msgstr " Brezplačni GB"
+
+msgid " day"
+msgstr " dan"
+
+msgid " days"
+msgstr " dnevi"
+
+msgid " entries   ·   "
+msgstr " vnosi   ·   "
+
+msgid " free"
+msgstr " Prosti prostor"
+
+msgid " items"
+msgstr " postavke"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Izberite dostopno točko"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Izbrano"
+
+msgid " · Active"
+msgstr " · Aktivno"
+
+msgid " · External disk"
+msgstr " · Zunanji disk"
+
+msgid " · Fast"
+msgstr " · Hitro polnjenje baterij"
+
+msgid " · High"
+msgstr " · Visoka"
+
+msgid " · Lowest battery"
+msgstr " · Najnižja raven baterije"
+
+msgid " · No battery data"
+msgstr " · Ni podatkov o bateriji"
+
+msgid " · Standard"
+msgstr " · Standardno"
+
+msgid " · Trickle"
+msgstr " · Počasno polnjenje baterije"
+
+msgid "+ Folder"
+msgstr "+ Mapa"
+
+msgid "+ New folder"
+msgstr "+ Nova mapa"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Odstrani samo prenesene pakete RPM. Nameščene aplikacije in osebne datoteke ostanejo nedotaknjene."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Vsaj 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimalne rezerve"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB uskladitev · super ostane z Androidom."
+
+msgid "18 checks · Review the report first"
+msgstr "18 pregledov · Najprej preberite poročilo"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Nazaj ohranja lupino delujočo"
+
+msgid "32 days"
+msgstr "32 dni"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Potrebna je podpora za podnosilce in posnetke."
+
+msgid "A modified super requires matching stock images."
+msgstr "Spremenjen super zahteva ujemajoče se stock slike."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Najden je bil prejšnji dnevnik jedra. Izvozi pstore pred ponovnim zagonom."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ustvarjen bo ločen podzbirnik, tekoči sistem in izbira zagona pa bosta ostala nespremenjena."
+
+msgid "A single eligible USB drive is required."
+msgstr "Potrebujete en upravičen pogon USB."
+
+msgid "A trusted system keyring is required."
+msgstr "Potrebujete zaupanja vreden sistemski ključ."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB omogoča prenos domačih datotek in diagnostiko. Ključ novega računalnika preverite ločeno, z odklopom se konča seja."
+
+msgid "ADB keys"
+msgstr "Tipke ADB"
+
+msgid "About"
+msgstr "O programu"
+
+msgid "Accent"
+msgstr "Naglas"
+
+msgid "Actions"
+msgstr "Dejanja"
+
+msgid "Active slot "
+msgstr "Aktivna reža "
+
+msgid "Active slot  "
+msgstr "Aktivna reža  "
+
+msgid "Active · Manage"
+msgstr "Aktivno · Upravljaj"
+
+msgid "Add"
+msgstr "Dodaj"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Najprej dodajte svoj ključ. Vse SSH povezave se bodo zaprle in prijava z geslom se bo ustavila. SSH ostane izklopljen, če ključ ni na voljo."
+
+msgid "Adjust capacity"
+msgstr "Prilagodite zmogljivost"
+
+msgid "Administrator authentication"
+msgstr "Preverjanje pristnosti skrbnika"
+
+msgid "Administrator session"
+msgstr "Seja skrbnika"
+
+msgid "Advanced"
+msgstr "Napredno"
+
+msgid "Advanced profile required"
+msgstr "Zahtevan je napredni profil"
+
+msgid "Advanced roles"
+msgstr "Napredne vloge"
+
+msgid "After · Android + Fedora"
+msgstr "Po · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Poravnava"
+
+msgid "All"
+msgstr "Vse"
+
+msgid "All partitions"
+msgstr "Vse particije"
+
+msgid "Allocate space to both systems."
+msgstr "Dodelite prostor za oba sistema."
+
+msgid "Allow ADB access?"
+msgstr "Dovoli ADB dostop?"
+
+msgid "Allow once"
+msgstr "Dovoli enkrat"
+
+msgid "Allow serial shell?"
+msgstr "Dovoli serijsko lupino?"
+
+msgid "Allow this computer?"
+msgstr "Dovolite temu računalniku?"
+
+msgid "Always allow"
+msgstr "Vedno dovoli"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Senzor svetlobe okolja ni na voljo."
+
+msgid "An administrator password is required."
+msgstr "Potrebno je skrbniško geslo."
+
+msgid "Analyze"
+msgstr "Analiziraj"
+
+msgid "Android and OTA"
+msgstr "Android in OTA"
+
+msgid "Android layout"
+msgstr "Postavitev za Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Vsaj 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonimno"
+
+msgid "Any"
+msgstr "Katerikoli"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Vsakdo, ki ima dostop do pogona, lahko prebere to novo datoteko. Nobena particija ne bo zapisana."
+
+msgid "Applied until reboot"
+msgstr "Uporablja se do ponovnega zagona"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Uporabi samodejne popravke e2fsck. Najprej naredi varnostno kopijo. Nadaljuj?"
+
+msgid "Approval pending"
+msgstr "Čaka na odobritev"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Odobrite nov računalnik na zaslonu ADB."
+
+msgid "April"
+msgstr "april"
+
+msgid "Archive"
+msgstr "Arhiv"
+
+msgid "Archive already exists."
+msgstr "Arhiv že obstaja."
+
+msgid "Archive and vault"
+msgstr "Arhiv in trezor"
+
+msgid "Archive operation"
+msgstr "Delo z arhivom"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arhiviranje ni uspelo. Poskusite znova."
+
+msgid "Archives"
+msgstr "Arhivi"
+
+msgid "Assume full ZIP"
+msgstr "Predvidevaj polno ZIP"
+
+msgid "At least 12 characters"
+msgstr "Vsaj 12 znakov"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Vsaj 12 znakov · Samo zaupanja vredna omrežja Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Vsaj 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Vsaj 50 GiB · Samo prostor"
+
+msgid "At least 64 GiB"
+msgstr "Vsaj 64 GiB"
+
+msgid "August"
+msgstr "avgust"
+
+msgid "Authenticate at startup"
+msgstr "Preverjanje pristnosti ob zagonu"
+
+msgid "Authenticate for repair"
+msgstr "Preverjanje pristnosti za popravilo"
+
+msgid "Authentication"
+msgstr "Overitev"
+
+msgid "Authentication failed"
+msgstr "Preverjanje pristnosti ni uspelo"
+
+msgid "Auto"
+msgstr "Avto"
+
+msgid "Auto-rotate"
+msgstr "Samodejno vrtenje"
+
+msgid "Automatic brightness"
+msgstr "Samodejna nastavitev svetlosti"
+
+msgid "Automatic diagnosis"
+msgstr "Samodejna diagnoza"
+
+msgid "Available"
+msgstr "Na voljo"
+
+msgid "Back"
+msgstr "Nazaj"
+
+msgid "Back to partitions"
+msgstr "Nazaj na particije"
+
+msgid "Back to split"
+msgstr "Nazaj na razdelitev"
+
+msgid "Back up over SSH"
+msgstr "Varnostno kopiranje preko SSH"
+
+msgid "Backup"
+msgstr "Varnostna kopija"
+
+msgid "Backup acknowledgment"
+msgstr "Potrdilo o varnostnem kopiranju"
+
+msgid "Backup mismatch"
+msgstr "Neujemanje varnostnih kopij"
+
+msgid "Backup passphrase"
+msgstr "Nadomestno geslo"
+
+msgid "Backup tools"
+msgstr "Orodja za varnostno kopiranje"
+
+msgid "Backup verified · Review install"
+msgstr "Varnostna kopija preverjena · Pregled namestitve"
+
+msgid "Backups"
+msgstr "Varnostne kopije"
+
+msgid "Bad"
+msgstr "Slabo."
+
+msgid "Bad image digest"
+msgstr "Napačna kontrolna vsota slike"
+
+msgid "Bad sparse header"
+msgstr "Neveljavna glava redke slike"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Battery and temperature"
+msgstr "Baterija in temperatura"
+
+msgid "Battery health"
+msgstr "Zmogljivost baterije"
+
+msgid "Battery temperature"
+msgstr "Temperatura akumulatorja"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterija, temperatura in shramba"
+
+msgid "Before and after"
+msgstr "Pred in po"
+
+msgid "Before · "
+msgstr "Pred · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Samo prazen USB. Ne morete razveljaviti. Ne odklopite."
+
+msgid "Blocked"
+msgstr "Blokirana"
+
+msgid "Boot"
+msgstr "zagonski"
+
+msgid "Boot and error logs"
+msgstr "Dnevniki zagona in napak"
+
+msgid "Boot and slots"
+msgstr "Ščitnik in reže"
+
+msgid "Boot chain"
+msgstr "Veriga za čevlje"
+
+msgid "Boot events"
+msgstr "Zagonski dogodki"
+
+msgid "Boot logs"
+msgstr "Zagonski dnevniki"
+
+msgid "Boot rescue"
+msgstr "Reševanje s čolnom"
+
+msgid "Boot rescue?"
+msgstr "Reševanje čolnov?"
+
+msgid "Boot slot A?"
+msgstr "Reža za pogon A?"
+
+msgid "Boot slot B?"
+msgstr "Reža za pogon B?"
+
+msgid "Boot slots"
+msgstr "Reže za zagon"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Stanje zagona · Potrebno 4 MiB"
+
+msgid "Boot system A"
+msgstr "Boot sistem A"
+
+msgid "Boot system B"
+msgstr "Boot sistem B"
+
+msgid "Boot timeout"
+msgstr "Časovna omejitev zagona"
+
+msgid "Brightness"
+msgstr "Svetlost"
+
+msgid "Brightness control unavailable."
+msgstr "Nadzor svetlosti ni na voljo."
+
+msgid "Browse archives"
+msgstr "Brskanje po arhivih"
+
+msgid "Browse files"
+msgstr "Brskanje po datotekah"
+
+msgid "Browse members"
+msgstr "Brskaj po članih"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Izberite za kloniranje"
+
+msgid "Btrfs snapshots"
+msgstr "Posnetki Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Cilj je zaseden ali podvojen"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Samo za branje"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   zapisljiv"
+
+msgid "CHROOT options"
+msgstr "Možnosti programa CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Zmožnost pisanja"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF obnovitev"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Sistem za popravilo"
+
+msgid "CPU auto"
+msgstr "Samodejna CPU"
+
+msgid "CPU saver"
+msgstr "Ohranjevalnik CPU"
+
+msgid "Cache"
+msgstr "Predpomnilnik"
+
+msgid "Calibration required"
+msgstr "Potrebno je umerjanje"
+
+msgid "Cancel"
+msgstr "Prekliči"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Ne morem najti ali priklopiti Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Datotek ni mogoče pregledati."
+
+msgid "Cannot open file session."
+msgstr "Ne morem odpreti seje datoteke."
+
+msgid "Cannot open provisioning input"
+msgstr "Ne morem odpreti vnosa za zagotavljanje"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Ne morem prebrati arhiva. Povezave, posebne datoteke in nevarne poti so zavrnjene. Omejitev 10,000 vnosov in 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Ne morem prebrati ključev"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Tega arhiva ni mogoče uporabiti. Preverite podpis izdajatelja."
+
+msgid "Capacity"
+msgstr "Velikost"
+
+msgid "Capacity unknown"
+msgstr "Kapaciteta ni znana"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Zajemanje ni uspelo. Preverite prijavo, baterijo in povezavo USB."
+
+msgid "Change GPT"
+msgstr "Spremeni GPT"
+
+msgid "Changed"
+msgstr "Spremenjeno"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Spremembe so shranjene na disk. Napačen ukaz lahko prepreči Fedora od začetka. Vnesite naslednje exit Kako zapustiti."
+
+msgid "Charging"
+msgstr "Polnjenje baterije"
+
+msgid "Check"
+msgstr "Preveri."
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Preveri Fedora Pripomočki in dovoljenja."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Preverite USB, velikost ZIP in prost RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Preverite Wi-Fi in vaš SSH ključ."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Preverite Wi-Fi, cilj SSH, known_hosts in id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Preverite in popravite ext4"
+
+msgid "Check available memory and session."
+msgstr "Preverite razpoložljiv pomnilnik in sejo."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Preverite stanje baterije, polnjenje (vsaj 40%), Fedora Vesolje (8 GiB) in arhivske omejitve. Dopust 2 GiB Brezplačno na destinaciji."
+
+msgid "Check battery, packages and storage."
+msgstr "Preverite baterijo, pakete in shranjevanje."
+
+msgid "Check charge and free space."
+msgstr "Preverite polnjenje in prosti prostor."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Preverjanje ni uspelo. GPT nespremenjen."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Preverite glasnost in baterijo."
+
+msgid "Check kernel"
+msgstr "Preveri jedro"
+
+msgid "Check password length"
+msgstr "Preverite dolžino gesla"
+
+msgid "Check space and battery."
+msgstr "Preverite prostor in baterijo."
+
+msgid "Check system"
+msgstr "Preverite sistem"
+
+msgid "Check system health"
+msgstr "Preverite stanje sistema"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Preverite USB verigo, geslo, prostor in ciljno ime. Obstoječe datoteke niso nikoli prepisane."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Preverite podatkovni kabel in vrata USB na računalniku. Poskusite znova vzpostaviti povezavo."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Preverite USB pogon ext4 in geslo. Branje je mogoče samo na podprtih, neaktivnih particijah. Obstoječe datoteke so ohranjene."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Preverite celotno varnostno kopijo in vse povezave na istem cilju in po potrebi zaženite novo popolno varnostino kopije."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Preverite zbirko podatkov paketov, posodobite Fedora Namestite ali ponovno namestite osnovne pakete. Osvežite za ogled najnovejših DNF logaritem."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Preverite časovne omejitve v prejšnjem dnevniku zagona. Odklopite naprave USB in poskusite znova."
+
+msgid "Check your input."
+msgstr "Preverite svoj vnos."
+
+msgid "Check, upgrade or repair"
+msgstr "Preverite, nadgradite ali popravite"
+
+msgid "Checking SSH…"
+msgstr "Preverjanje SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Preverjanje ZIP zbirke…"
+
+msgid "Checking signature and contents…"
+msgstr "Preverjanje podpisa in vsebine…"
+
+msgid "Checking system…"
+msgstr "Sistem za preverjanje…"
+
+msgid "Choose a home file to restore"
+msgstr "Izberite domačo datoteko za obnovitev"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Izberite novo ime v obstoječi mapi."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Izberite particijo · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Čista namestitev izbriše vse uporabniške podatke, zapisuje super, userdata in active dtbo in boot. Preverite varnostne kopije in zunanjo obnovitveno pot."
+
+msgid "Clean packages"
+msgstr "Čisti paketi"
+
+msgid "Cleanup"
+msgstr "Čiščenje"
+
+msgid "Cleanup plan"
+msgstr "Načrt čiščenja"
+
+msgid "Clear"
+msgstr "Počisti"
+
+msgid "Clear history"
+msgstr "Počisti zgodovino"
+
+msgid "Clear package cache"
+msgstr "Počisti predpomnilnik paketov"
+
+msgid "Clear sideload files"
+msgstr "Počisti stranske datoteke"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Ura ni na voljo. Sinhronizacija časa v Fedora."
+
+msgid "Close"
+msgstr "Zapri"
+
+msgid "Close connections first"
+msgstr "Najprej zaprite povezave"
+
+msgid "Close terminal"
+msgstr "Zapri terminal"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Zaprite prenose in uporabite lokalno skrbniško sejo."
+
+msgid "Close transfers first."
+msgstr "Najprej zaprite prenose."
+
+msgid "Cold"
+msgstr "Hladno."
+
+msgid "Columns"
+msgstr "Stolpci"
+
+msgid "Compare"
+msgstr "Primerjaj"
+
+msgid "Compare home files in two archives"
+msgstr "Primerjava domačih datotek v dveh arhivih"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Primerjajte ADB ključ · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Primerjajte prstni odtis računalnika"
+
+msgid "Completed"
+msgstr "Dokončana"
+
+msgid "Confirm"
+msgstr "Potrdi"
+
+msgid "Confirm action"
+msgstr "Potrdi dejanje"
+
+msgid "Confirm on device"
+msgstr "Potrdi na napravi"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Potrdite na vgrajen zaslon na dotik."
+
+msgid "Confirm operation"
+msgstr "Potrdi operacijo"
+
+msgid "Confirmation mismatch"
+msgstr "Neujemanje potrditve"
+
+msgid "Confirmed"
+msgstr "Potrjeno"
+
+msgid "Connect"
+msgstr "Poveži se"
+
+msgid "Connect a USB data cable"
+msgstr "Priklop podatkovnega kabla USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Priključite podatkovni kabel USB za MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Podatkovni kabel USB priključite na računalnik."
+
+msgid "Connect from PC"
+msgstr "Povezovanje iz računalnika"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Priključite en USB pogon ext4 s prostim prostorom. To spremeni samo particijsko tabelo. Datoteke se ne premaknejo in OS ni nameščen. Podatki se lahko izgubijo."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Najprej vzpostavite povezavo z omrežjem Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Prijava z geslom"
+
+msgid "Connected"
+msgstr "Povezano"
+
+msgid "Connecting"
+msgstr "Povezovanje"
+
+msgid "Connecting…"
+msgstr "Povezovanje…"
+
+msgid "Connection details"
+msgstr "Podrobnosti povezave"
+
+msgid "Connection failed"
+msgstr "Povezava ni uspela"
+
+msgid "Connection failed. Check the password."
+msgstr "Povezovanje ni uspelo. Preverite geslo."
+
+msgid "Connections"
+msgstr "Povezave"
+
+msgid "Continue"
+msgstr "Nadaljuj"
+
+msgid "Continue to Fedora"
+msgstr "Nadaljuj na vrh Fedora"
+
+msgid "Cool"
+msgstr "Kul."
+
+msgid "Copied and verified"
+msgstr "Kopirano in preverjeno"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "Copy and verify"
+msgstr "Kopiraj in preveri"
+
+msgid "Copy files to USB"
+msgstr "Kopiranje datotek na USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopiraj najprej pri premikanju med diski."
+
+msgid "Copy here"
+msgstr "Kopiraj sem"
+
+msgid "Copy queue"
+msgstr "Kopiraj čakalno vrsto"
+
+msgid "Copy to"
+msgstr "Kopiraj v"
+
+msgid "Copying"
+msgstr "Kopiranje"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Načina CPU ni bilo mogoče uporabiti za vse gruče."
+
+msgid "Could not save. Remove a key."
+msgstr "Ni moč shraniti. Odstranite ključ."
+
+msgid "Create"
+msgstr "Ustvari"
+
+msgid "Create ZIP"
+msgstr "Ustvari ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Ustvarjanje posnetka ali zapisljive kopije"
+
+msgid "Create folder"
+msgstr "Ustvari mapo"
+
+msgid "Create…"
+msgstr "Ustvari…"
+
+msgid "Critical"
+msgstr "Kritično"
+
+msgid "Current administrator session"
+msgstr "Trenutna skrbniška seja"
+
+msgid "Current boot"
+msgstr "Trenutni zagon"
+
+msgid "Current layout"
+msgstr "Trenutna postavitev"
+
+msgid "Current layout and new plan"
+msgstr "Trenutna postavitev in novi načrt"
+
+msgid "Custom names and order"
+msgstr "Imena in vrstni red po meri"
+
+msgid "Cut"
+msgstr "Izreži"
+
+msgid "DEFLATE init"
+msgstr "Ne morem zagnati DEFLATE"
+
+msgid "DNF cache"
+msgstr "Predpomnilnik DNF"
+
+msgid "DNF check"
+msgstr "Preverjanje DNF"
+
+msgid "DNF completed."
+msgstr "DNF končano."
+
+msgid "DNF job running…"
+msgstr "Teče opravilo DNF…"
+
+msgid "DNF packages"
+msgstr "Paketi DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ponovno namesti bash, coreutils, RPM in dnf5. Naj bo napajanje vklopljeno, dokler se delo ne konča."
+
+msgid "DNF reported an error."
+msgstr "DNF je prijavil napako."
+
+msgid "DNF update"
+msgstr "Posodobitev DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF posodobitve Fedora Uporabniški prostor. Jedro, obnovitev in zagonski paketi so izključeni. Ohranite napajanje, dokler se opravilo ne konča."
+
+msgid "Dark"
+msgstr "Temno"
+
+msgid "Data allocation"
+msgstr "Razporeditev podatkov"
+
+msgid "Data loss consent"
+msgstr "Soglasje za izgubo podatkov"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Podatki se lahko izgubijo. Vnesite natančno, da potrdite."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Podatki na izbrani particiji bodo morda izgubljeni. Preverite varnostno kopijo in številko particije. Pisanja ni mogoče preklicati."
+
+msgid "Data partitions"
+msgstr "Podatkovne particije"
+
+msgid "Data · "
+msgstr "Datum · "
+
+msgid "Date ↓"
+msgstr "Datum ↓"
+
+msgid "Dead"
+msgstr "Mrtva."
+
+msgid "December"
+msgstr "december"
+
+msgid "Decrypt"
+msgstr "Dešifriraj"
+
+msgid "Decrypt file"
+msgstr "Dešifriraj datoteko"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Brisanje računov, osebnih podatkov in dodanih aplikacij?"
+
+msgid "Delete files"
+msgstr "Zbriši datoteke"
+
+msgid "Delete staged files?"
+msgstr "Izbrišete pripravljene datoteke?"
+
+msgid "Delete…"
+msgstr "Izbriši…"
+
+msgid "Deny"
+msgstr "Zavrni"
+
+msgid "Dependencies"
+msgstr "Odvisnosti"
+
+msgid "Dependencies and core files"
+msgstr "Odvisnosti in jedrne datoteke"
+
+msgid "Desktop"
+msgstr "Namizje"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgid "Detected"
+msgstr "Zaznano"
+
+msgid "Device"
+msgstr "Naprava"
+
+msgid "Device mode"
+msgstr "Način naprave"
+
+msgid "Device status"
+msgstr "Stanje naprave"
+
+msgid "Device, versions and installation"
+msgstr "Naprava, različice in namestitev"
+
+msgid "Devices"
+msgstr "Naprave"
+
+msgid "Diagnose"
+msgstr "Diagnoza"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika in integriteta RPM"
+
+msgid "Disabled"
+msgstr "Onemogočeno"
+
+msgid "Discard RAM copy"
+msgstr "Zavrzi kopijo RAM-a"
+
+msgid "Discharging"
+msgstr "Izpust"
+
+msgid "Disconnect"
+msgstr "Odklopi"
+
+msgid "Disconnected"
+msgstr "Odklopljeno"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk & network"
+msgstr "Disk & omrežje"
+
+msgid "Disk check"
+msgstr "Preverjanje diska"
+
+msgid "Disk passphrase"
+msgstr "Geslo za disk"
+
+msgid "Disk report"
+msgstr "Poročilo o disku"
+
+msgid "Disk response unavailable"
+msgstr "Disk odgovor ni na voljo"
+
+msgid "Disk usage"
+msgstr "Uporaba diska"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Network · Izključuje povratno zanko"
+
+msgid "Display"
+msgstr "Zaslon"
+
+msgid "Display and CPU"
+msgstr "Zaslon in CPU"
+
+msgid "Display and appearance"
+msgstr "Zaslon in videz"
+
+msgid "Display, security and input"
+msgstr "Zaslon, varnost in vnos"
+
+msgid "Done"
+msgstr "Narejeno"
+
+msgid "Download"
+msgstr "Prenesi sem"
+
+msgid "Download system archive"
+msgstr "Prenesite sistemski arhiv"
+
+msgid "Downloading"
+msgstr "Prejemanje"
+
+msgid "Downloading system…"
+msgstr "Sistem za prenašanje…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Prenosi in ADB sideload"
+
+msgid "Dual"
+msgstr "Dvojno"
+
+msgid "Duplicate files"
+msgstr "Podvojene datoteke"
+
+msgid "Each account has its own trusted computers."
+msgstr "Vsak račun ima svoje zaupanja vredne računalnike."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Vsaka kopija sistema se ujema s svojo zagonsko režo."
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Empty folder"
+msgstr "Prazna mapa"
+
+msgid "Enable 5 min"
+msgstr "Omogoči 5 min"
+
+msgid "Enabled"
+msgstr "Omogočeno"
+
+msgid "Encrypt"
+msgstr "Šifriraj"
+
+msgid "Encrypt and back up"
+msgstr "Šifriranje in varnostno kopiranje"
+
+msgid "Encrypt file"
+msgstr "Šifriraj datoteko"
+
+msgid "Encrypted USB backup"
+msgstr "Šifrirano varnostno kopiranje USB"
+
+msgid "Encrypted partition backups"
+msgstr "Šifrirane varnostne kopije particij"
+
+msgid "Encrypted remote backup"
+msgstr "Šifrirano oddaljeno varnostno kopiranje"
+
+msgid "Encryption"
+msgstr "Šifriranje"
+
+msgid "Enter"
+msgstr "Vstopi"
+
+msgid "Enter the backup passphrase."
+msgstr "Vnesite geslo za varnostno kopijo."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Vnesite izvirnik userdata Zmogljivost za predogled."
+
+msgid "Erase"
+msgstr "Izbriši"
+
+msgid "Erase all data and install"
+msgstr "Izbrišite vse podatke in namestite"
+
+msgid "Erase and install"
+msgstr "Brisanje in namestitev"
+
+msgid "Error "
+msgstr "Napaka "
+
+msgid "Error help"
+msgstr "Pomoč za napako"
+
+msgid "Errors"
+msgstr "Napake"
+
+msgid "Errors corrected."
+msgstr "Napake so popravljene."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Najdene napake. Varnostno kopirajte, preden poskusite s samodejnim popravilom."
+
+msgid "Estimate"
+msgstr "Ocena"
+
+msgid "Estimate includes excluded files."
+msgstr "Ocena vključuje izključene datoteke."
+
+msgid "Estimate unavailable"
+msgstr "Ocena ni na voljo"
+
+msgid "Estimated full in · "
+msgstr "Ocenjena polna zmogljivost · "
+
+msgid "Estimated wear · A"
+msgstr "Ocenjena obraba · A"
+
+msgid "Estimated wear · B"
+msgstr "Ocenjena obraba · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Izključuje zagon, vdelano programsko opremo, znane ključe in predpomnilnike."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Izključuje dodatke · 0 – 100%"
+
+msgid "Execute"
+msgstr "Zaženi"
+
+msgid "Existing dual boot"
+msgstr "Obstoječi dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Obstoječe datoteke so ohranjene."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Obstoječih particij ni mogoče šteti dvakrat."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Pričakovano Uke Fedora manifest.json, SHA256SUMS, boot.img in linux.img ali userdata.img."
+
+msgid "Expired"
+msgstr "Zapadlo"
+
+msgid "Export"
+msgstr "Izvozi"
+
+msgid "Export as a file on USB"
+msgstr "Izvoz kot datoteko na USB"
+
+msgid "Export image"
+msgstr "Izvozi sliko"
+
+msgid "Export to USB"
+msgstr "Izvoz na USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Izvoz nešifrirane slike na USB"
+
+msgid "External volume"
+msgstr "Zunanji volumen"
+
+msgid "Extract"
+msgstr "Razširi"
+
+msgid "Extract to folder"
+msgstr "Izvleci v mapo"
+
+msgid "Extraction folder"
+msgstr "Mapa za ekstrakcijo"
+
+msgid "Extras"
+msgstr "Dodatki"
+
+msgid "Failed service start"
+msgstr "Zagon storitve ni uspel"
+
+msgid "Failed services"
+msgstr "Neuspele storitve"
+
+msgid "Failed. Check your entries."
+msgstr "Preverite vnose."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot par pripravljen"
+
+msgid "February"
+msgstr "februar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT zapisljiv"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora Datoteke in domača stran tega računa. Izključuje boot, firmware, znane ključe in predpomnilnike. Osebne datoteke lahko vsebujejo občutljive podatke."
+
+msgid "Fedora in "
+msgstr "Fedora in Linux "
+
+msgid "Fedora only"
+msgstr "Samo Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora paketi"
+
+msgid "Fedora repair center"
+msgstr "Fedora Center za popravila"
+
+msgid "Fedora root"
+msgstr "Korenski imenik Fedore"
+
+msgid "Fedora root verified"
+msgstr "Fedora root preverjen"
+
+msgid "Fedora share"
+msgstr "Fedora delež"
+
+msgid "Fedora share (%)"
+msgstr "Fedora Delež skladiščenja (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora uporablja ves prostor, ki ostane po dodatnih programih."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Vsaj 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Branje in pisanje"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk in terminal"
+
+msgid "Fetching GitHub releases…"
+msgstr "Pridobivanje GitHub izdaj…"
+
+msgid "Fetching releases…"
+msgstr "Pridobivanje različic…"
+
+msgid "File changed. Select it again."
+msgstr "Datoteka je spremenjena. Znova jo izberite."
+
+msgid "File copy"
+msgstr "Kopija datoteke"
+
+msgid "File could not be saved"
+msgstr "Datoteke ni bilo mogoče shraniti"
+
+msgid "File details"
+msgstr "Podrobnosti o datoteki"
+
+msgid "File integrity"
+msgstr "Celovitost datoteke"
+
+msgid "File name"
+msgstr "Ime datoteke"
+
+msgid "File operation in progress."
+msgstr "Postopek datoteke v teku."
+
+msgid "File restored"
+msgstr "Datoteka obnovljena"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Datotečna storitev je ustavljena. Omrežje je še vedno aktivno."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Skupna raba datotek in terminal zahtevajo skrbniško geslo."
+
+msgid "File system"
+msgstr "Datotečni sistem"
+
+msgid "File systems"
+msgstr "Datotečni sistemi"
+
+msgid "File transfer · Back to SSH"
+msgstr "Prenos datotek · Nazaj na SSH"
+
+msgid "Files"
+msgstr "Datoteke"
+
+msgid "Files and shell"
+msgstr "Datoteke in lupina"
+
+msgid "Files extracted"
+msgstr "Ekstrahirane datoteke"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Datoteke se bodo premaknile v novo mapo Uke-… v vašem domu. Obstoječe datoteke se ohranijo."
+
+msgid "Filesystem"
+msgstr "Datotečni sistem"
+
+msgid "Filesystem check"
+msgstr "Preverjanje datotečnega sistema"
+
+msgid "Filesystem clean."
+msgstr "Datotečni sistem čist."
+
+msgid "Filters"
+msgstr "Filtri"
+
+msgid "First install"
+msgstr "Prva namestitev"
+
+msgid "First only"
+msgstr "Samo prvič"
+
+msgid "Flashlight"
+msgstr "Svetilka"
+
+msgid "Flashlight unavailable."
+msgstr "Svetilka ni na voljo."
+
+msgid "Flashlight · 60 s"
+msgstr "Svetilka · 60 s"
+
+msgid "Folder"
+msgstr "Mapa"
+
+msgid "Folders and permissions"
+msgstr "Mape in dovoljenja"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Za USB vnesite Varnostno kopiranje z domače strani."
+
+msgid "Forget"
+msgstr "Pozabi"
+
+msgid "Forget saved network?"
+msgstr "Pozabite shranjeno omrežje?"
+
+msgid "Forget this computer"
+msgstr "Pozabi ta računalnik"
+
+msgid "Format status unavailable"
+msgstr "Stanje oblike ni na voljo"
+
+msgid "Format unverified"
+msgstr "Format ni preverjen"
+
+msgid "Formatting ext4"
+msgstr "Formatiranje ext4"
+
+msgid "Free space and cache"
+msgstr "Prosti prostor in predpomnilnik"
+
+msgid "Friday"
+msgstr "petek"
+
+msgid "Full"
+msgstr "Napolnjeno"
+
+msgid "Full + reserve"
+msgstr "Polna + rezerva"
+
+msgid "Full backup"
+msgstr "Polno varnostno kopiranje"
+
+msgid "Full file backup"
+msgstr "Popolno varnostno kopiranje datotek"
+
+msgid "Full or incremental"
+msgstr "Polno ali prirastno"
+
+msgid "Full stall"
+msgstr "Poln spomin stall"
+
+msgid "GPT and rollback"
+msgstr "GPT in razveljavitev"
+
+msgid "GPT change · Data loss risk"
+msgstr "Sprememba GPT · Tveganje izgube podatkov"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Spremembe GPT lahko izbrišejo podatke. Datotečni sistemi niso premaknjeni."
+
+msgid "GPT digest failed"
+msgstr "GPT digest ni uspel"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ne obnovi datotek. Potrebna je osebna varnostna kopija."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrolna vsota glave GPT se razlikuje"
+
+msgid "GPT map and USB edits"
+msgstr "GPT zemljevid in USB urejanja"
+
+msgid "GPT name"
+msgstr "Ime GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Branje vira GPT je bilo nepopolno"
+
+msgid "GPT tools"
+msgstr "Orodja za GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "Preverjeno GPT. Namestite sistemske posnetke pred zagonom."
+
+msgid "Gateway"
+msgstr "Prehod"
+
+msgid "Generations"
+msgstr "Generacije"
+
+msgid "GitHub access or verification failed."
+msgstr "Dostop do GitHuba ali preverjanje ni uspelo."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, lokalni ZIP in USB"
+
+msgid "Go back"
+msgstr "Pojdi nazaj"
+
+msgid "Go to path · home / usb"
+msgstr "Pojdi na pot · domov / USB"
+
+msgid "Good"
+msgstr "dobro"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Mreža"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Grow…"
+msgstr "Rast…"
+
+msgid "Help"
+msgstr "Pomoč"
+
+msgid "Hidden"
+msgstr "Skrit"
+
+msgid "Hidden SSID"
+msgstr "Skrit SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Skrita Wi-Fi povezava"
+
+msgid "Hide"
+msgstr "Skrij"
+
+msgid "Hide hidden files"
+msgstr "Skrij skrite datoteke"
+
+msgid "Hide keyboard"
+msgstr "Skrij tipkovnico"
+
+msgid "History"
+msgstr "Zgodovina"
+
+msgid "Home"
+msgstr "Dom"
+
+msgid "Home files"
+msgstr "Datoteke za domačo stran"
+
+msgid "Home files differing between the selected archives"
+msgstr "Domače datoteke se razlikujejo med izbranimi arhivi"
+
+msgid "Home folder"
+msgstr "Domača mapa"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Domača mapa · Ena datoteka · Največ 1 GiB"
+
+msgid "Hot"
+msgstr "Vroče."
+
+msgid "I understand. Continue"
+msgstr "Razumem. Nadaljuj"
+
+msgid "I verified my backup and recovery path"
+msgstr "Pot za varnostno kopiranje in obnovitev sem preveril"
+
+msgid "I/O error"
+msgstr "Napaka pri I/O"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatorji so skriti."
+
+msgid "Idle"
+msgstr "Nedejaven"
+
+msgid "Image"
+msgstr "Posnetek diska"
+
+msgid "Image exported to USB"
+msgstr "Slika izvožena na USB"
+
+msgid "Image overflow"
+msgstr "Slika presega zmogljivost"
+
+msgid "Image verified"
+msgstr "Slika je preverjena"
+
+msgid "Image · Read only"
+msgstr "Slika · Samo za branje"
+
+msgid "Incremental"
+msgstr "Prirastno"
+
+msgid "Incremental backup"
+msgstr "Inkrementalno varnostno kopiranje"
+
+msgid "Information"
+msgstr "Informacije"
+
+msgid "Initramfs"
+msgstr "‚Initramfs‘"
+
+msgid "Input"
+msgstr "Vhod"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Preglejte ali popravite v zapisljivem chrootu"
+
+msgid "Install age"
+msgstr "Starost namestitve"
+
+msgid "Install stopped · "
+msgstr "Namestitev je ustavljena · "
+
+msgid "Installation"
+msgstr "Namestitev"
+
+msgid "Installation and partitioning"
+msgstr "Namestitev in razdelitev diska"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Namestitev blokirana. Preverite sejo in disk."
+
+msgid "Installed"
+msgstr "Nameščeno"
+
+msgid "Installed · Four partitions verified"
+msgstr "Nameščeno · Preverjene so štiri particije"
+
+msgid "Insufficient free space."
+msgstr "Nezadosten prosti prostor."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nezadosten prostor. Preverite zmogljivost in izbirne particije."
+
+msgid "Interface language"
+msgstr "Jezik uporabniškega vmesnika"
+
+msgid "Interface scale"
+msgstr "Lestvica vmesnika"
+
+msgid "Internal layout"
+msgstr "Notranja razporeditev"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Prekinjeni prenosi se samodejno nadaljujejo"
+
+msgid "Invalid compressed data"
+msgstr "Neveljavni stisnjeni podatki"
+
+msgid "Invalid extent"
+msgstr "Neveljaven obseg diska"
+
+msgid "Invalid name"
+msgstr "Neveljavno ime"
+
+msgid "Invalid optional size."
+msgstr "Neveljavna velikost."
+
+msgid "Invalid partition"
+msgstr "Neveljavna particija"
+
+msgid "Invalid signature"
+msgstr "Neveljaven podpis"
+
+msgid "Invalid value. Check the size."
+msgstr "Neveljavna vrednost. Preverite velikost."
+
+msgid "Irreversible · Active slot"
+msgstr "Nepovratno · Aktivna reža"
+
+msgid "January"
+msgstr "januar"
+
+msgid "Join Wi-Fi"
+msgstr "Pridružite se Wi-Fi"
+
+msgid "July"
+msgstr "julij"
+
+msgid "June"
+msgstr "junij"
+
+msgid "KDE and GNOME"
+msgstr "KDE in GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Obdržite datoteke ali začnite znova"
+
+msgid "Keep my personal files"
+msgstr "Obdrži moje osebne datoteke"
+
+msgid "Keep power and USB connected."
+msgstr "Naj bosta napajanje in USB priključena."
+
+msgid "Keep power and storage connected."
+msgstr "Ohranite povezavo med napajanjem in pomnilnikom."
+
+msgid "Keep power on until completion."
+msgstr "Ohranite moč do zaključka."
+
+msgid "Keep power on until the job completes."
+msgstr "Ohranite moč na, dokler se opravilo konča."
+
+msgid "Keep the system"
+msgstr "Ohranite sistem"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Tablični računalnik pustite vklopljen, dokler se postopek ne konča."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Shranite geslo, saj ga ni mogoče obnoviti."
+
+msgid "Kernel"
+msgstr "Jedro"
+
+msgid "Kernel and channel"
+msgstr "Jedro in kanal"
+
+msgid "Kernel oops"
+msgstr "Jedro · Napaka (oops)"
+
+msgid "Kernel panic"
+msgstr "Panika jedra"
+
+msgid "Kernel recovery"
+msgstr "Obnovitev jedra"
+
+msgid "Kernel · "
+msgstr "Jedro · "
+
+msgid "Key exists. Use session only."
+msgstr "Ključ obstaja. Uporabite samo sejo."
+
+msgid "Key installation failed."
+msgstr "Namestitev ključa ni uspela."
+
+msgid "Keyboard"
+msgstr "Tipkovnica"
+
+msgid "Keyboard layout"
+msgstr "Razporeditev tipkovnice"
+
+msgid "Keyboard layout and devices"
+msgstr "Razporeditev tipkovnice in naprave"
+
+msgid "Keys only"
+msgstr "Samo ključi"
+
+msgid "Keys only · 15 min"
+msgstr "Samo ključi · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Samo za branje"
+
+msgid "Language"
+msgstr "Jezik"
+
+msgid "Language and input"
+msgstr "Jezik in vnos"
+
+msgid "Language name"
+msgstr "Slovenščina"
+
+msgid "Last byte"
+msgstr "Zadnji bajt"
+
+msgid "Latest known local package"
+msgstr "Zadnji znani lokalni paket"
+
+msgid "Layout"
+msgstr "Postavitev"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Spremembe postavitve vplivajo na celotno območje podatkov."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Pustite vsaj 64 GiB za Android."
+
+msgid "Leaving cancels the download."
+msgstr "Z zapustitvijo prekličete prenos."
+
+msgid "Light"
+msgstr "Svetlo"
+
+msgid "Lines examined · "
+msgstr "Pregledane linije · "
+
+msgid "Linux space"
+msgstr "Prostor za Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Povzetek za LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Brez dodatkov uporablja zalogo userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Po meri"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Brez izbirnika"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Izbirne particije"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "List truncated"
+msgstr "Seznam obrezan"
+
+msgid "Local "
+msgstr "Lokalno "
+
+msgid "Local ZIP"
+msgstr "Lokalno ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Lokalno omrežje · OpenSSH"
+
+msgid "Lock"
+msgstr "Zakleni"
+
+msgid "Lock and monitor"
+msgstr "Zaklepanje in nadzor"
+
+msgid "Lock and session"
+msgstr "Zaklepanje in seja"
+
+msgid "Lock private screens"
+msgstr "Zaklepanje zasebnih zaslonov"
+
+msgid "Lock rotation"
+msgstr "Zaklepanje vrtenja"
+
+msgid "Lock when idle at home"
+msgstr "Zaklepanje, ko je doma nedejaven"
+
+msgid "Locking cancels the paused queue."
+msgstr "Zaklepanje prekliče zaustavljeno čakalno vrsto."
+
+msgid "Locking ends authorization."
+msgstr "Zaklepanje konča avtorizacijo."
+
+msgid "Logs"
+msgstr "Dnevniki"
+
+msgid "Looking for archives…"
+msgstr "Iskanje arhivov…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  / Osebne datoteke"
+
+msgid "MTP + serial shell"
+msgstr "MTP + serijska lupina"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Branje in pisanje"
+
+msgid "MTP · Read only"
+msgstr "MTP · Samo za branje"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Ustvari lokalno kopijo datoteke root Podnosilec na istem pogonu. Ugnezdeni podnosilci so izključeni."
+
+msgid "Manage keys"
+msgstr "Upravljanje s ključi"
+
+msgid "Manual"
+msgstr "Priročnik"
+
+msgid "Manual capacity"
+msgstr "Ročna zmogljivost"
+
+msgid "March"
+msgstr "marec"
+
+msgid "May"
+msgstr "maj"
+
+msgid "Measured power"
+msgstr "Izmerjena moč"
+
+msgid "Memory"
+msgstr "Pomnilnik"
+
+msgid "Memory in use"
+msgstr "Pomnilnik v uporabi"
+
+msgid "Memory pressure · 10 s"
+msgstr "Spominski tlak · 10 s"
+
+msgid "Memory settings"
+msgstr "Nastavitve pomnilnika"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Selitev šifriranih podatkov Android je nepreverjeno."
+
+msgid "Minimums"
+msgstr "Najnižje vrednosti"
+
+msgid "Missing SSH public key."
+msgstr "Manjka javni ključ SSH."
+
+msgid "Missing UFS partition"
+msgstr "Manjkajoča particija UFS"
+
+msgid "Missing signature"
+msgstr "Manjkajoč podpis"
+
+msgid "Mode"
+msgstr "Način"
+
+msgid "Monday"
+msgstr "ponedeljek"
+
+msgid "More actions  ›"
+msgstr "Več dejanj ›"
+
+msgid "Mount"
+msgstr "Priklopi"
+
+msgid "Mount failure"
+msgstr "Neuspeh pri namestitvi"
+
+msgid "Mount read-only"
+msgstr "Priklopi samo za branje"
+
+msgid "Mouse"
+msgstr "Miška"
+
+msgid "Move"
+msgstr "Premakni"
+
+msgid "Move to"
+msgstr "Premakni v"
+
+msgid "Moving"
+msgstr "Premikanje"
+
+msgid "My files over USB"
+msgstr "Moje datoteke prek USB-ja"
+
+msgid "Name"
+msgstr "Ime"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Ime že obstaja. Izberite novo ime."
+
+msgid "Name ↑"
+msgstr "Ime ↑"
+
+msgid "Name…"
+msgstr "Ime datoteke…"
+
+msgid "Network"
+msgstr "Omrežje"
+
+msgid "Network active"
+msgstr "Aktivno omrežje"
+
+msgid "Network backup"
+msgstr "Omrežno varnostno kopiranje"
+
+msgid "Network operation failed"
+msgstr "Omrežna operacija ni uspela"
+
+msgid "Network profiles"
+msgstr "Profili omrežja"
+
+msgid "Network removed"
+msgstr "Omrežje odstranjeno"
+
+msgid "Network session ended."
+msgstr "Omrežna seja je končana."
+
+msgid "Network task"
+msgstr "Omrežna naloga"
+
+msgid "Network · RX + TX"
+msgstr "Omrežje · RX + TX"
+
+msgid "New"
+msgstr "Nova"
+
+msgid "New file path"
+msgstr "Nova pot datoteke"
+
+msgid "New folder"
+msgstr "Nova mapa"
+
+msgid "New unencrypted .img file"
+msgstr "Nova nešifrirana datoteka .img"
+
+msgid "Next"
+msgstr "Naprej"
+
+msgid "Next RAM terminal"
+msgstr "Naslednji RAM terminal"
+
+msgid "Next boot target"
+msgstr "Naslednji cilj zagona"
+
+msgid "Next boot · "
+msgstr "Naslednji zagon · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ni Android podatkov ali skupno boot stanje."
+
+msgid "No IPv4"
+msgstr "Ni IPv4"
+
+msgid "No USB data link"
+msgstr "Brez podatkovne povezave USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Za to izbiro ni bilo najdenih nobenih USB zgodovin. Najprej naredite popolno varnostno kopijo."
+
+msgid "No adjacent space"
+msgstr "Brez sosednjega presledka"
+
+msgid "No battery"
+msgstr "Ni baterije"
+
+msgid "No differences in these home files."
+msgstr "Ni razlik v teh domačih datotek."
+
+msgid "No disks"
+msgstr "Brez diska"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ni upravičeno Fedora administrator."
+
+msgid "No eligible administrator"
+msgstr "Ni upravičenega skrbnika"
+
+msgid "No eligible archives."
+msgstr "Ni primernih arhivov."
+
+msgid "No image"
+msgstr "Ni slike"
+
+msgid "No items yet."
+msgstr "Ni izdelkov."
+
+msgid "No matches"
+msgstr "Ni zadetkov"
+
+msgid "No matching archives."
+msgstr "Ni ujemajočih se arhivov."
+
+msgid "No networks found. Scan again."
+msgstr "Ni najdenih omrežij."
+
+msgid "No partitions in this view."
+msgstr "V tem pogledu ni particij."
+
+msgid "No password required"
+msgstr "Geslo ni potrebno"
+
+msgid "No records"
+msgstr "Ni zapisov"
+
+msgid "No records available."
+msgstr "Ni zapisov."
+
+msgid "No records to export."
+msgstr "Ni zapisov za izvoz."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Računalnik se ne odziva. Preverite podatkovni kabel USB in poskusite znova."
+
+msgid "No saved computers"
+msgstr "Ni shranjenih računalnikov"
+
+msgid "No sideload files."
+msgstr "Ni stranskih datotek."
+
+msgid "No signature"
+msgstr "Brez podpisa"
+
+msgid "No split without extra partitions."
+msgstr "Brez razdelitve brez dodatnih particij."
+
+msgid "No trusted keyring"
+msgstr "Ni zaupanja vrednega ključa"
+
+msgid "No verified GPT."
+msgstr "Ni preverjenega GPT."
+
+msgid "No verified installation path."
+msgstr "Ni preverjene poti namestitve."
+
+msgid "No verified reset image available."
+msgstr "Na voljo ni potrjene ponastavitve slike."
+
+msgid "No visible error entries"
+msgstr "Ni vidnih vnosov napak"
+
+msgid "Normal"
+msgstr "Običajno"
+
+msgid "Not charging"
+msgstr "Ne polni se"
+
+msgid "Not mounted"
+msgstr "Ni pritrjen"
+
+msgid "November"
+msgstr "november"
+
+msgid "OK"
+msgstr "V redu"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "Off"
+msgstr "Izključeno"
+
+msgid "Offline"
+msgstr "Offline"
+
+msgid "Offline check"
+msgstr "Preverjanje brez povezave"
+
+msgid "On"
+msgstr "Vklopljeno"
+
+msgid "On-screen keyboard"
+msgstr "Zaslonska tipkovnica"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Na USB ključek se zapišejo samo anonimizirani povzetki."
+
+msgid "Only empty folders can be deleted."
+msgstr "Izbrišete lahko le prazne mape."
+
+msgid "Only local package information is shown."
+msgstr "Prikazane so samo lokalne informacije o paketu."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Vključena sta samo koda in kratka razlaga."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Zaupajte le svojemu računalniku. Ta seja lahko upravlja Wi-Fi, SSH, datoteke, varnostne kopije in posodobitve prek ukerec. Shell delovni prostor je začasen."
+
+msgid "Open"
+msgstr "Odpri"
+
+msgid "Open MTP read-only"
+msgstr "Odpri MTP samo za branje"
+
+msgid "Open USB from Home first."
+msgstr "Najprej odprite USB iz doma."
+
+msgid "Open folder"
+msgstr "Odpri mapo"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP podpis preverjen"
+
+msgid "Operation failed"
+msgstr "Operacija ni uspela"
+
+msgid "Operation failed."
+msgstr "Operacija ni uspela."
+
+msgid "Operation failed. Try again."
+msgstr "Poskusite znova."
+
+msgid "Operation stopped. "
+msgstr "Operacija je ustavljena. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operacija ni na voljo. Preverite zagonske zahteve."
+
+msgid "Optional partitions"
+msgstr "Izbirne particije"
+
+msgid "Original extent"
+msgstr "Prvotni obseg"
+
+msgid "Original partition table."
+msgstr "Izvirna particijska miza."
+
+msgid "Original userdata capacity"
+msgstr "Izvirnik userdata zmogljivost"
+
+msgid "Other"
+msgstr "Drugo"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Druga izmenjava ali nepodprto jedro"
+
+msgid "Out of memory"
+msgstr "Ni več pomnilnika"
+
+msgid "Over voltage"
+msgstr "Prekomerna napetost"
+
+msgid "Overheat"
+msgstr "Pregrevanje"
+
+msgid "Overview"
+msgstr "Pregled"
+
+msgid "Overwrite data"
+msgstr "Prepiši podatke"
+
+msgid "Owner"
+msgstr "Lastnik"
+
+msgid "Owner ID is preserved."
+msgstr "ID lastnika se ohrani."
+
+msgid "Ownership"
+msgstr "Lastništvo"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG shranjen v domačo mapo."
+
+msgid "Package history"
+msgstr "Zgodovina paketov"
+
+msgid "Package installation"
+msgstr "Namestitev paketa"
+
+msgid "Partition backup verified"
+msgstr "Preverjeno varnostno kopiranje particije"
+
+msgid "Partition details"
+msgstr "Podrobnosti o particiji"
+
+msgid "Partition disk"
+msgstr "Disk za razdelitev"
+
+msgid "Partition manager"
+msgstr "Upravitelj particij"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Načrt razdelitve · 1 MiB poravnave"
+
+msgid "Partition sizes"
+msgstr "Velikosti particij"
+
+msgid "Partitioning"
+msgstr "Razdeljevanje"
+
+msgid "Partitions"
+msgstr "Predelne stene"
+
+msgid "Passed"
+msgstr "Opravljeno"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Geslo · 8–128 bajtov"
+
+msgid "Password"
+msgstr "Geslo"
+
+msgid "Password and key · 5 min"
+msgstr "Geslo in ključ · 5 min"
+
+msgid "Password required"
+msgstr "Zahtevano geslo"
+
+msgid "Password · 5 min"
+msgstr "Geslo · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Geslo, zaklepanje in skupna raba"
+
+msgid "Paste"
+msgstr "Prilepi"
+
+msgid "Pause"
+msgstr "Premor"
+
+msgid "Paused"
+msgstr "Začasno ustavljen"
+
+msgid "Pending"
+msgstr "Na čakanju"
+
+msgid "Per action"
+msgstr "Na dejanje"
+
+msgid "Performance"
+msgstr "Zmogljivost"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Želite trajno izbrisati ta element? Tega ni mogoče razveljaviti."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Dovoljenje poteče po 20 sekundah brez povezave. Lahko poskusite znova."
+
+msgid "Permissions"
+msgstr "Dovoljenja"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Osebni podatki in dodatne aplikacije se delijo."
+
+msgid "Physical keyboard"
+msgstr "Fizična tipkovnica"
+
+msgid "Physical partitions"
+msgstr "Fizične particije"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Postavite 24 Dec Stabilno ali podprto Xiaomi vdelana programska oprema ZIP na USB pogon root ali teči adb sideload file.zip Na PC-ju. Ta korak samo naloži datoteko v RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Poleg datoteke ZIP postavite ujemajoč se podpis založnika .zip.asc."
+
+msgid "Plan new layout"
+msgstr "Načrtovanje nove postavitve"
+
+msgid "Planned · information only"
+msgstr "Načrtovano · samo za informacije"
+
+msgid "Please wait…"
+msgstr "Prosimo, počakajte…"
+
+msgid "Poor"
+msgstr "Slabo"
+
+msgid "Power button · Turn off display"
+msgstr "Gumb za vklop/izklop · Izklop zaslona"
+
+msgid "Power or layout changed"
+msgstr "Spremenjeno napajanje ali postavitev"
+
+msgid "Power source"
+msgstr "Vir napajanja"
+
+msgid "Powered"
+msgstr "Napajanje"
+
+msgid "Preflight changed"
+msgstr "Spremenjeni predhodni pregledi"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Pripravi samo datoteke. Ne piše na particijo."
+
+msgid "Preparing encrypted backup"
+msgstr "Priprava šifrirane varnostne kopije"
+
+msgid "Preparing installation"
+msgstr "Priprava na namestitev"
+
+msgid "Preparing system files…"
+msgstr "Priprava sistemskih datotek…"
+
+msgid "Preview"
+msgstr "Predogled"
+
+msgid "Preview unavailable."
+msgstr "Predogled ni na voljo."
+
+msgid "Previous"
+msgstr "Nazaj"
+
+msgid "Previous boot"
+msgstr "Prejšnji zagon"
+
+msgid "Privacy"
+msgstr "Zasebnost"
+
+msgid "Processes"
+msgstr "Postopki"
+
+msgid "Processing"
+msgstr "Predelava"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Profile permissions"
+msgstr "Dovoljenja za profil"
+
+msgid "Properties"
+msgstr "Lastnosti"
+
+msgid "Proposed layout"
+msgstr "Predlagana postavitev"
+
+msgid "Protected"
+msgstr "Zaščiteno"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Zaščitena particija · Ni mogoče urejati"
+
+msgid "Protective MBR signature differs"
+msgstr "Zaščitni MBR podpis se razlikuje"
+
+msgid "Queue"
+msgstr "Čakalna vrsta"
+
+msgid "RAM copy required"
+msgstr "Potrebna je kopija v RAM-u"
+
+msgid "RAM only"
+msgstr "Samo RAM"
+
+msgid "RPM database"
+msgstr "Podatkovna baza RPM"
+
+msgid "RPM integrity"
+msgstr "Integriteta RPM"
+
+msgid "Raw disk access"
+msgstr "Dostop do surovega diska"
+
+msgid "Raw partition"
+msgstr "Disk particija brez datotečnega sistema"
+
+msgid "Read"
+msgstr "Preberi."
+
+msgid "Read USB drive"
+msgstr "Preberite USB pogon"
+
+msgid "Read only"
+msgstr "Samo za branje"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Samo za branje · Obstoječe datoteke ostanejo nespremenjene."
+
+msgid "Read only · GPT"
+msgstr "Samo za branje · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Preberite celotno particijo in shranite šifrirano sliko na USB, oba zagonska reža ostaneta nespremenjena."
+
+msgid "Read-only MTP"
+msgstr "MTP samo za branje"
+
+msgid "Read-only inspection"
+msgstr "Pregled samo za branje"
+
+msgid "Read-only location or access denied."
+msgstr "Mesto samo za branje ali dostop zavrnjen."
+
+msgid "Read-only snapshot"
+msgstr "Posnetek samo za branje"
+
+msgid "Read-only snapshot created"
+msgstr "Ustvarjen posnetek samo za branje"
+
+msgid "Readback mismatch"
+msgstr "Preverjanje po zapisovanju ni uspelo"
+
+msgid "Reading USB…"
+msgstr "Branje USB-ja…"
+
+msgid "Reboot system"
+msgstr "Ponovni zagon sistema"
+
+msgid "Receive ZIP"
+msgstr "Prejmite ZIP"
+
+msgid "Reclaimable"
+msgstr "Sprostljivo"
+
+msgid "Recovery"
+msgstr "Izterjava"
+
+msgid "Recovery key saved."
+msgstr "Obnovitveni ključ je shranjen."
+
+msgid "Recovery login only"
+msgstr "Samo prijava za obnovitev"
+
+msgid "Recovery slots"
+msgstr "Reže za obnovitev"
+
+msgid "Recovery wizard"
+msgstr "Čarovnik za obnovitev"
+
+msgid "Redact logs"
+msgstr "Urejanje dnevnikov"
+
+msgid "Refresh"
+msgstr "Osveži"
+
+msgid "Refresh current sizes."
+msgstr "Osveži trenutne velikosti."
+
+msgid "Regular archive required"
+msgstr "Zahtevan je redni arhiv"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Ponovno namesti Fedora in ohraniti račune in /home?"
+
+msgid "Reject"
+msgstr "Zavrni"
+
+msgid "Rejected · "
+msgstr "Zavrnjeno · "
+
+msgid "Release"
+msgstr "Izpust"
+
+msgid "Release to unlock"
+msgstr "Spusti za odklepanje"
+
+msgid "Remove"
+msgstr "Odstrani"
+
+msgid "Removes extra Linux partitions."
+msgstr "Odstrani dodatne Linux particije."
+
+msgid "Rename"
+msgstr "Preimenuj"
+
+msgid "Repair"
+msgstr "Popravilo"
+
+msgid "Repair core packages"
+msgstr "Popravite jedrne pakete"
+
+msgid "Repair system"
+msgstr "Popravi sistem"
+
+msgid "Repair with DNF"
+msgstr "Popravilo z DNF"
+
+msgid "Repair…"
+msgstr "Popravilo…"
+
+msgid "Report"
+msgstr "Poročilo"
+
+msgid "Requires a known host and key."
+msgstr "Zahteva znan gostitelj in ključ."
+
+msgid "Requires signed installation media."
+msgstr "Zahteva podpisan namestitveni medij."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Zahteva izvirno GPT varnostno kopijo iz te naprave."
+
+msgid "Rescue image size"
+msgstr "Rescue velikost slike"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervirajte vsaj 40 GiB za Fedora."
+
+msgid "Reset"
+msgstr "Ponastavi"
+
+msgid "Reset Fedora"
+msgstr "Ponastavi Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Ponastavi IP in DNS na samodejno?"
+
+msgid "Reset Linux"
+msgstr "Ponastavi Linux"
+
+msgid "Reset complete"
+msgstr "Ponastavi popolno"
+
+msgid "Restart"
+msgstr "Ponovni zagon"
+
+msgid "Restart confirmation"
+msgstr "Potrditev ponovnega zagona"
+
+msgid "Restart now?"
+msgstr "Ponovno zagnati zdaj?"
+
+msgid "Restore"
+msgstr "Obnovi"
+
+msgid "Restore a file from this archive"
+msgstr "Obnovi datoteko iz tega arhiva"
+
+msgid "Restore local kernel"
+msgstr "Obnovi lokalno jedro"
+
+msgid "Restore one file"
+msgstr "Obnovitev ene datoteke"
+
+msgid "Restore stock"
+msgstr "Obnovitev zalog"
+
+msgid "Restore stock layout"
+msgstr "Obnovitev postavitve zaloge"
+
+msgid "Restore the original swappiness."
+msgstr "Obnovite prvotno swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Obnovite vmlinuz iz ujemajoče se datoteke linux.img, ki jo je preveril RPM. Ohranite izvirnik. Zagonski reži ostanejo nespremenjeni."
+
+msgid "Restore your primary group"
+msgstr "Obnovitev primarne skupine"
+
+msgid "Restores the Android data partition."
+msgstr "Obnovi Android podatkovno particijo."
+
+msgid "Resume"
+msgstr "Nadaljuj"
+
+msgid "Resume chain"
+msgstr "Veriga za nadaljevanje"
+
+msgid "Retry"
+msgstr "Poskusi znova"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Vrnite se domov, priključite pogon ext4 ali exFAT in ga odprite s programom Backup."
+
+msgid "Review"
+msgstr "Pregled"
+
+msgid "Review and extract to a folder"
+msgstr "Pregled in ekstrahiranje v mapo"
+
+msgid "Review errors and export a report"
+msgstr "Pregled napak in izvoz poročila"
+
+msgid "Review required"
+msgstr "Zahteva se pregled"
+
+msgid "Review…"
+msgstr "Pregled…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Nevarnost izgube podatkov."
+
+msgid "Role and state"
+msgstr "Vloga in stanje"
+
+msgid "Role, speed and power"
+msgstr "Vloga, hitrost in moč"
+
+msgid "Root digest mismatch"
+msgstr "Neujemanje kontrolne vsote korenskega datotečnega sistema"
+
+msgid "Root only"
+msgstr "Samo koren"
+
+msgid "Root unverified"
+msgstr "Root ni preverjen"
+
+msgid "Rotation"
+msgstr "Vrtenje"
+
+msgid "Running kernel"
+msgstr "Teče jedro"
+
+msgid "Rust shell"
+msgstr "Rust lupina"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust lupina ali Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Oznake SELinux"
+
+msgid "SHA finish"
+msgstr "Ni moč dokončati SHA"
+
+msgid "SHA init"
+msgstr "Ni moč zagnati SHA"
+
+msgid "SHA update"
+msgstr "Ni moč posodobiti SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 je preverjen. Brez namestitve."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 ujemanja · Nepodpisano"
+
+msgid "SHA-256 mismatch"
+msgstr "Neujemanje SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 preverjeno"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 preverjeno · Preveri podpis"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 preverjeno. Ni zapisovanja na particijo."
+
+msgid "SSH destination"
+msgstr "Cilj SSH"
+
+msgid "SSH key only"
+msgstr "Samo SSH ključ"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH preko Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH z geslom"
+
+msgid "Safety checks"
+msgstr "Varnostni pregledi"
+
+msgid "Safety timer expire"
+msgstr "Varnostni časovnik poteče"
+
+msgid "Sample text"
+msgstr "Primer besedila"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Samo vzorčno besedilo. Ne vnesite gesla."
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Save"
+msgstr "Shrani"
+
+msgid "Save GPT"
+msgstr "Shrani GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Shranite GPT v RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Shranite GPT na USB in preverite"
+
+msgid "Save network   ·   Off"
+msgstr "Shrani omrežje  ·   Izklopljeno"
+
+msgid "Save network   ·   On"
+msgstr "Shrani omrežje  ·   Vklopljeno"
+
+msgid "Save permissions"
+msgstr "Shrani dovoljenja"
+
+msgid "Save · Off"
+msgstr "Shrani · Izklopljeno"
+
+msgid "Save · On"
+msgstr "Shrani · Vklopljeno"
+
+msgid "Saved networks"
+msgstr "Shranjena omrežja"
+
+msgid "Saved password"
+msgstr "Shranjeno geslo"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Shranjeno · Ponovno se povežite za prijavo"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Shrani GPT varnostno kopijo na USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Merilo, svetlost, tema in vrtenje"
+
+msgid "Scan"
+msgstr "Skeniranje"
+
+msgid "Scanning"
+msgstr "Preiskovanje"
+
+msgid "Scanning…"
+msgstr "Preiskovanje…"
+
+msgid "Screen off"
+msgstr "Izklop zaslona"
+
+msgid "Screenshot"
+msgstr "Zaslonska slika"
+
+msgid "Search"
+msgstr "Išči"
+
+msgid "Search folder"
+msgstr "Iskanje po mapi"
+
+msgid "Second only"
+msgstr "Samo drugič"
+
+msgid "Security and privacy"
+msgstr "Varnost in zasebnost"
+
+msgid "Select"
+msgstr "Izberi"
+
+msgid "Select USB data partition"
+msgstr "Izberite podatkovno particijo USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Najprej izberite postavitev ali obnovitev zaloge."
+
+msgid "Select all"
+msgstr "Izberi vse"
+
+msgid "Select files"
+msgstr "Izberite datoteke"
+
+msgid "Select files and verify the copy"
+msgstr "Izbira datotek in preverjanje kopije"
+
+msgid "Select second archive"
+msgstr "Izberite drugi arhiv"
+
+msgid "Select the other slot to verify it."
+msgstr "Izberite drugo režo, da jo preverite."
+
+msgid "Select to preview"
+msgstr "Izberite za predogled"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Izbrane datoteke bodo kopirane na USB in preverjene."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Pošljite podpisano sliko ali vstavite pogon USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Pošlji podpis v načinu ADB."
+
+msgid "September"
+msgstr "september"
+
+msgid "Serial shell"
+msgstr "Serialna lupina"
+
+msgid "Serial shell active"
+msgstr "Aktivna serijska lupina"
+
+msgid "Server active"
+msgstr "Strežnik je aktiven"
+
+msgid "Services"
+msgstr "Storitve"
+
+msgid "Session"
+msgstr "Seja"
+
+msgid "Session closed. Sign in again."
+msgstr "Seja je bila zaključena."
+
+msgid "Session key installed."
+msgstr "Nameščen je bil sejni ključ."
+
+msgid "Session only"
+msgstr "Samo za sejo"
+
+msgid "Set SSH password"
+msgstr "Nastavite geslo SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Nastavite geslo za obnovitev. Datoteke in ključi izginejo, ko se omrežje ustavi."
+
+msgid "Set an SSH password"
+msgstr "Nastavite geslo za SSH"
+
+msgid "Set password and start SSH"
+msgstr "Nastavite geslo in zaženite SSH"
+
+msgid "Set size"
+msgstr "Nastavitev velikosti"
+
+msgid "Set start"
+msgstr "Nastavi začetek"
+
+msgid "Settings"
+msgstr "Nastavitve"
+
+msgid "Settings · Could not save"
+msgstr "Nastavitve · Ni bilo mogoče shraniti"
+
+msgid "Setup"
+msgstr "Nastavitev"
+
+msgid "Setup preparation"
+msgstr "Priprava na namestitev"
+
+msgid "Share Linux volume"
+msgstr "Delite Linuxov zbirnik"
+
+msgid "Sharing /home over MTP"
+msgstr "Deljenje /home preko MTP"
+
+msgid "Shell"
+msgstr "Lupina"
+
+msgid "Shell and files"
+msgstr "Lupina in datoteke"
+
+msgid "Short image"
+msgstr "Slika je prekratka"
+
+msgid "Show"
+msgstr "Prikaži"
+
+msgid "Show partitions"
+msgstr "Prikaži particije"
+
+msgid "Shrinking disabled"
+msgstr "Krčenje onemogočeno"
+
+msgid "Sign in as an administrator"
+msgstr "Vpišite se kot skrbnik"
+
+msgid "Sign in to the terminal"
+msgstr "Prijava v terminal"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Prijavite se z vašim uporabniškim imenom Fedora Vpišite geslo ali pošljite sporočilo Ed25519 Javni ključ z ssh-key nad serijsko."
+
+msgid "Signature check"
+msgstr "Preverjanje podpisa"
+
+msgid "Signature present"
+msgstr "Podpis je prisoten"
+
+msgid "Signed receipts"
+msgstr "Podpisana potrdila o plačilu"
+
+msgid "Since install "
+msgstr "Od namestitve "
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Size "
+msgstr "Velikost "
+
+msgid "Size ↓"
+msgstr "Velikost ↓"
+
+msgid "Slot"
+msgstr "Reža za zagon"
+
+msgid "Slot "
+msgstr "Reža za zagon "
+
+msgid "Slot change currently locked."
+msgstr "Sprememba slota je trenutno zaklenjen."
+
+msgid "Slot unavailable"
+msgstr "Reža ni na voljo"
+
+msgid "Snapshot"
+msgstr "Posnetek"
+
+msgid "Snapshots"
+msgstr "Posnetki"
+
+msgid "Sorting"
+msgstr "Razvrščanje"
+
+msgid "Source"
+msgstr "Vir"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Manjka izvirni ali priklopljeni pogon USB."
+
+msgid "Space"
+msgstr "Presledki"
+
+msgid "Space allocation"
+msgstr "Dodelitev prostora"
+
+msgid "Space released   ·   "
+msgstr "Prostor se sprosti   ·   "
+
+msgid "Space · "
+msgstr "Presledki · "
+
+msgid "Speed / maximum"
+msgstr "Hitrost / največja"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabilna različica · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Na vrsti"
+
+msgid "Standalone Recovery"
+msgstr "Samostojno okrevanje"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Samostojno okrevanje · PID 1"
+
+msgid "Start"
+msgstr "Začni"
+
+msgid "Start "
+msgstr "Začetek "
+
+msgid "Start ZRAM"
+msgstr "Začni ZRAM"
+
+msgid "Start backup"
+msgstr "Začetek varnostnega kopiranja"
+
+msgid "Start repair"
+msgstr "Začnite s popravilom"
+
+msgid "Starting"
+msgstr "Začenjanje"
+
+msgid "Starting ADB…"
+msgstr "Zagon ADB…"
+
+msgid "Starting network services…"
+msgstr "Zagon omrežnih storitev…"
+
+msgid "Status"
+msgstr "Stanje"
+
+msgid "Stock images required"
+msgstr "Zahtevane stock slike"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Zaloge userdata size conflict. Prilagodite razdelitev."
+
+msgid "Stop"
+msgstr "Zaustavi"
+
+msgid "Stop SSH"
+msgstr "Zaustavitev SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Zaustavite prazen ZRAM"
+
+msgid "Stop network"
+msgstr "Stop omrežje"
+
+msgid "Stop networking and serial first."
+msgstr "Najprej ustavite omrežje in serijo."
+
+msgid "Stop networking before starting ADB."
+msgstr "Stop mreženje pred zagonom ADB."
+
+msgid "Stop networking first."
+msgstr "Najprej prenehaj z mrežo."
+
+msgid "Stop serial first."
+msgstr "Najprej ustavi serijo."
+
+msgid "Stop sharing"
+msgstr "Prenehanje skupne rabe"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Ustavite skupno rabo po prenosu. Preverite v Fedora / Xiaomi ZIP. Prenos samo piše v RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Najprej prekinite omrežno sejo na strani Wi-Fi."
+
+msgid "Stopping"
+msgstr "Ustavljanje"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Ustavi se ob napaki. Dokončane kopije se obdržijo."
+
+msgid "Storage"
+msgstr "Prostor za shranjevanje"
+
+msgid "Storage check"
+msgstr "Preverjanje skladiščenja"
+
+msgid "Storage or system change"
+msgstr "Sprememba skladišča ali sistema"
+
+msgid "Storage usage"
+msgstr "Uporaba prostora za shranjevanje"
+
+msgid "Storage —"
+msgstr "Shranjevanje –"
+
+msgid "Stylus"
+msgstr "Pisalo"
+
+msgid "Summary"
+msgstr "Povzetek"
+
+msgid "Summary exported"
+msgstr "Izvoženi povzetek"
+
+msgid "Sunday"
+msgstr "nedelja"
+
+msgid "Super digest mismatch"
+msgstr "Nepravilna kontrolna vsota za super"
+
+msgid "Supported"
+msgstr "Podprto"
+
+msgid "Suspended"
+msgstr "Suspendiran"
+
+msgid "Swap"
+msgstr "Zamenjaj pomnilnik"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap v uporabi · počisti ob ponovnem zagonu"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Vsaj 1 GiB"
+
+msgid "Swappiness"
+msgstr "Težnja po zamenjavi"
+
+msgid "Swipe up to unlock"
+msgstr "Podrsnite navzgor za odklepanje"
+
+msgid "Sync failed"
+msgstr "Sinhronizacija ni uspela"
+
+msgid "System and disk"
+msgstr "Sistem in disk"
+
+msgid "System archives"
+msgstr "Sistemski arhivi"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistemske datoteke je mogoče spremeniti ali izbrisati."
+
+msgid "System health"
+msgstr "Stanje sistema"
+
+msgid "System repair"
+msgstr "Popravilo sistema"
+
+msgid "System slot"
+msgstr "Sistemska reža"
+
+msgid "System slots"
+msgstr "Reže za zagon sistema"
+
+msgid "System summary"
+msgstr "Povzetek sistema"
+
+msgid "System terminal"
+msgstr "Sistemski terminal"
+
+msgid "Tap for SFTP and resume"
+msgstr "Tapni za SFTP in nadaljuj"
+
+msgid "Tap to change a filter"
+msgstr "Tapnite, če želite spremeniti filter"
+
+msgid "Target"
+msgstr "Cilj"
+
+msgid "Target folder already exists."
+msgstr "Ciljna mapa že obstaja."
+
+msgid "Task"
+msgstr "Opravilo"
+
+msgid "Task session"
+msgstr "Seja za naloge"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Temporary RAM session"
+msgstr "Začasna RAM seja"
+
+msgid "Temporary files · RAM"
+msgstr "Začasne datoteke · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Terminalna omejitev"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Zagonske slike in poti za povrnitev ni bilo mogoče preveriti. Obdržite aktivno režo."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Cilj se razlikuje od vira. Obdržite izvirnik in poskusite z drugim pogonom."
+
+msgid "The original GPT cannot restore files."
+msgstr "Izvirni GPT ne more obnoviti datotek."
+
+msgid "Thermals"
+msgstr "Toplotna energija"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Te vloge ni mogoče dodati Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Ta varnostna kopija ne vključuje domačih datotek."
+
+msgid "This control requires an active desktop session."
+msgstr "Ta kontrolnik zahteva aktivno namizno sejo."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Ta operacija zahteva nameščeno Fedora administrator."
+
+msgid "Thursday"
+msgstr "četrtek"
+
+msgid "Timeout"
+msgstr "Časovna omejitev"
+
+msgid "Total"
+msgstr "Skupaj"
+
+msgid "Total DNF cache "
+msgstr "Skupni predpomnilnik DNF "
+
+msgid "Touch to apply"
+msgstr "Dotaknite se, da uporabite"
+
+msgid "Trailing image bytes"
+msgstr "Dodatni bajti za sliko"
+
+msgid "Transfer cancelled."
+msgstr "Prenos preklican."
+
+msgid "Transfer complete"
+msgstr "Prenos končan"
+
+msgid "Transfer error"
+msgstr "Napaka pri prenosu"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Samo prenos · Namestitev zahteva podpis"
+
+msgid "Transfer state unavailable."
+msgstr "Stanje prenosa ni na voljo."
+
+msgid "Truncated ZIP member"
+msgstr "Nepopolna datoteka v ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Zaupanja vreden računalnik · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Zaupanja vredni računalniki"
+
+msgid "Tuesday"
+msgstr "torek"
+
+msgid "Turbo charge"
+msgstr "Turbo polnjenje"
+
+msgid "Turbo charging"
+msgstr "Turbo polnjenje baterij"
+
+msgid "Two Fedora copies"
+msgstr "Dva Fedora kopije"
+
+msgid "Type WRITE to confirm"
+msgstr "Tip WRITE za potrditev"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Vpišite za potrditev · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS in lastništvo"
+
+msgid "UFS driver"
+msgstr "Napaka gonilnika UFS"
+
+msgid "UFS free"
+msgstr "Brez UFS"
+
+msgid "UFS partitions"
+msgstr "Particije UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Rezervni bloki"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Vsaka izbira ima svojo varnostno verigo"
+
+msgid "USB + network"
+msgstr "USB + omrežje"
+
+msgid "USB Connection"
+msgstr "USB Povezava"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB disk / polna Linuxova particija"
+
+msgid "USB and downloaded archives"
+msgstr "USB in preneseni arhivi"
+
+msgid "USB and snapshots"
+msgstr "USB in posnetki stanja"
+
+msgid "USB backup"
+msgstr "Varnostno kopiranje USB"
+
+msgid "USB backups"
+msgstr "Varnostne kopije USB"
+
+msgid "USB chain verified"
+msgstr "Preverjena USB veriga"
+
+msgid "USB change · Data loss risk"
+msgstr "Sprememba USB priključka · Izguba podatkov"
+
+msgid "USB configured"
+msgstr "USB je konfiguriran"
+
+msgid "USB connection"
+msgstr "USB povezava"
+
+msgid "USB devices"
+msgstr "Naprave USB"
+
+msgid "USB drive"
+msgstr "Pogon USB"
+
+msgid "USB error"
+msgstr "Napaka USB-ja"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB mapa   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB brezplačno"
+
+msgid "USB image detected"
+msgstr "Zaznana slika USB"
+
+msgid "USB input is detected automatically."
+msgstr "Vhod USB se zazna samodejno."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ali ADB · Izvirni ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB particija napisana in preverjena"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Pravilnik USB blokira MTP pred prijavo."
+
+msgid "USB policy blocks data before login."
+msgstr "Pravilnik USB blokira podatke pred prijavo."
+
+msgid "USB recovery media"
+msgstr "Medij za obnovitev USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root imenik · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Nastavitev USB-ja"
+
+msgid "USB sharing awaits device verification."
+msgstr "Skupna raba USB čaka na preverjanje naprave."
+
+msgid "USB tools"
+msgstr "Orodja USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ni na voljo. Skupna raba je izklopljena."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi in SSH"
+
+msgid "Unallocated"
+msgstr "ni dodeljen"
+
+msgid "Unavailable"
+msgstr "Ni na voljo"
+
+msgid "Undo"
+msgstr "Razveljavi"
+
+msgid "Undo only the last unused creation"
+msgstr "Razveljavi samo zadnjo neuporabljeno ustvarjanje"
+
+msgid "Undo…"
+msgstr "Razveljavi…"
+
+msgid "Unexpected UFS extent"
+msgstr "Nepričakovan razpon UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Nepričakovano zaustavitev sistema"
+
+msgid "Unknown"
+msgstr "Neznano"
+
+msgid "Unlock"
+msgstr "Odkleni"
+
+msgid "Unlock encrypted storage"
+msgstr "Odklepanje šifrirane shrambe"
+
+msgid "Unlock rotation"
+msgstr "Odkleni vrtenje"
+
+msgid "Unlock storage"
+msgstr "Odkleni prostor za shranjevanje"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Najprej odklenite šifrirani disk."
+
+msgid "Unmount"
+msgstr "Odklopi"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Odklopi Fedora In zaženite samo za branje e2fsck preverjeno."
+
+msgid "Unsafe device or power state"
+msgstr "Nevarna naprava ali stanje napajanja"
+
+msgid "Unspecified failure"
+msgstr "Neopredeljena napaka"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Nepodprta ali poškodovana programska oprema Uke ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Nepodprta ali poškodovana datoteka fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Nepodprta koristna obremenitev"
+
+msgid "Unsupported sparse chunk"
+msgstr "Nepodprt blok redke slike"
+
+msgid "Until reboot"
+msgstr "Do ponovnega zagona"
+
+msgid "Unverified partition geometry"
+msgstr "Nepreverjena geometrija particije"
+
+msgid "Update"
+msgstr "Posodobi"
+
+msgid "Update Fedora"
+msgstr "Posodobi Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Posodobitev ali popravilo z DNF"
+
+msgid "Updating"
+msgstr "Posodabljanje"
+
+msgid "Uptime"
+msgstr "Čas delovanja"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Uporabite registrirani SSH ključ za največ 15 minut.Zaklepanje ali zaustavitev omrežja prekine dostop."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Uporabljajte samo nosilce USB za enkratno uporabo. Datotečni sistem nespremenjen."
+
+msgid "Use key only"
+msgstr "Uporabi samo ključ"
+
+msgid "Use the built-in touchscreen."
+msgstr "Uporabite vgrajeni zaslon na dotik."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Uporabite zaslon na dotik in vnesite geslo."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Uporabi zaupanja vredno Wi-Fi Samo. Izbrana Fedora Uporabnik se lahko prijavi z geslom ali registriranim ključem za pet minut. Preverjanje gostiteljskega prstnega odtisa v računalniku."
+
+msgid "User session"
+msgstr "Seja uporabnika"
+
+msgid "Verified"
+msgstr "Preverjeno"
+
+msgid "Verify"
+msgstr "Preveri"
+
+msgid "Verify ZIP"
+msgstr "Preveri ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Preverite in razširite verigo na isti destinaciji"
+
+msgid "Verify and stage"
+msgstr "Preverjanje in priprava"
+
+msgid "Verify chain"
+msgstr "Preveri verigo"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Preveri štiri Fedora Slike za namestitev. Xiaomi Preverjanje vdelane programske opreme nikoli ne zapiše particij."
+
+msgid "Verify host key · reget / reput"
+msgstr "Preveri gostiteljski ključ · reget / reput"
+
+msgid "Verify image"
+msgstr "Preveri sliko"
+
+msgid "Verify installer…"
+msgstr "Preveri namestitveni program…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Preverite lokalno datoteko vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Preverite ta gostiteljski ključ v računalniku."
+
+msgid "Verifying"
+msgstr "Preverjanje"
+
+msgid "Verifying SHA-256…"
+msgstr "Preverjanje SHA-256…"
+
+msgid "View contents"
+msgstr "Ogled vsebine"
+
+msgid "View log"
+msgstr "Ogled dnevnika"
+
+msgid "View logs"
+msgstr "Ogled dnevnika"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "OPOZORILO – DOSTOP DO POPOLNEGA DISKA"
+
+msgid "WPA2 password"
+msgstr "Geslo za WPA2"
+
+msgid "Waiting for PC"
+msgstr "Čakanje na PC"
+
+msgid "Waiting for a computer"
+msgstr "Čakanje na računalnik"
+
+msgid "Waiting for host"
+msgstr "Čakanje na gostitelja"
+
+msgid "Waiting for the computer"
+msgstr "Čakanje na računalnik"
+
+msgid "Warm"
+msgstr "Toplo"
+
+msgid "Warning"
+msgstr "Opozorilo"
+
+msgid "Watchdog"
+msgstr "Varnostni pes"
+
+msgid "Watchdog timer expire"
+msgstr "Časnik Watchdog poteče"
+
+msgid "Wear warning"
+msgstr "Opozorilo o obrabi"
+
+msgid "Wednesday"
+msgstr "sreda"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Naprava Wi-Fi ni na voljo."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Naprava Wi-Fi ni upravljana."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi vmesnik manjka."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi geslo"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Brez Fedora, Wi-Fi in SSH teče v RAM."
+
+msgid "Working"
+msgstr "Delovni čas"
+
+msgid "Working…"
+msgstr "Delovni čas…"
+
+msgid "Writable clone"
+msgstr "Zapisljiv klon"
+
+msgid "Writable clone created"
+msgstr "Ustvarjen zapisljiv klon"
+
+msgid "Write"
+msgstr "Zapiši"
+
+msgid "Write and verify"
+msgstr "Napišite in preverite"
+
+msgid "Write failed"
+msgstr "Zapisovanje ni uspelo"
+
+msgid "Write image"
+msgstr "Zapiši sliko"
+
+msgid "Write not verified. Check disk. "
+msgstr "Pisanje ni preverjeno. Preverite disk. "
+
+msgid "Write to partition…"
+msgstr "Zapiši na particijo…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Shranite varnostno kopijo USB."
+
+msgid "Writeback"
+msgstr "Pisanje na disk"
+
+msgid "Write…"
+msgstr "Zapiši…"
+
+msgid "Writing image"
+msgstr "Pisanje slike"
+
+msgid "Wrong UFS LUN"
+msgstr "Napačna logična enota UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Lahko bi izgubili podatke ali preprečili zagon Linuxa."
+
+msgid "Your Fedora password is required."
+msgstr "Zahtevano je vaše Fedora geslo."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Domača mapa je v skupni rabi prek protokola MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Vaša domača mapa · Ukazi samo za branje"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP in .sha256 se ne ujemata. Pridobite novo kopijo."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM potrebuje vsaj 1.5 GiB na voljo."
+
+msgid "ext4 error"
+msgstr "napaka ext4"
+
+msgid "raw"
+msgstr "surovo"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Obnovitev · Samo RAM · 5 minut"
+
+msgid "root · Writable"
+msgstr "root · Zapisljivo"
+
+msgid "‹  Back"
+msgstr "‹  Nazaj"

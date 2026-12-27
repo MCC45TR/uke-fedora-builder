@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Part of UI. The broker receives the passphrase once, in the wiped socket frame.
-enum VaultView { VMenu, VBackup, VArchives, VInspect, VSnapshots, VConfirm, VStatus, VResult };
+enum VaultView { VMenu, VBackup, VArchives, VInspect, VSnapshots, VConfirm, VStatus, VResult,
+    VHistory,VGeneration,VCompare,VMembers,VDiff,VEstimateView,VRawSources,VRawHistory,VRawImage };
 enum VaultButton {
     VUsb = 750,
     VSsh,
@@ -16,14 +17,37 @@ enum VaultButton {
     VRow,
     VNew = 765,
     VExtract,
-    VDone
+    VDone,VEstimate,VGenerations,VVerify,VBrowse,VDifference,VResume,VRoot,VRaw=780
 };
+string rawAction;
+void rawSources() {
+    vaultView=VRawSources;
+    vaultOffset=0;
+    vaultRows={"boot_a","boot_b","vendor_boot_a","vendor_boot_b","dtbo_a","dtbo_b","vbmeta_a","vbmeta_b"};
+    rawAction.clear();
+}
+int vaultMask=15;
+string vaultId,vaultOther,vaultSource,vaultDestination;
+bool vaultPathInput=false;
+string vaultScope()const{return vaultMask==15?"":"@"+to_string(vaultMask);}
+string vaultPrefix()const{return vaultMask==15?"":vaultScope()+":";}
+string vaultRoot(int i) const {
+    return array<string,4>{"~/","/etc","/usr + /opt","/var/lib"}[i];
+}
+string vaultSelection()const {
+    string s;
+    for(int i=0;i<4;i++)if(vaultMask&(1<<i))s+=(s.empty()?"":"   ·   ")+vaultRoot(i);
+    return s;
+}
 VaultView vaultView = VMenu;
 int vaultOp = 0, vaultOffset = 0;
 bool vaultSsh = false;
 string vaultHost, vaultName, vaultTitle, vaultNote;
 vector<string> vaultRows;
 void vaultClear() {
+    rawAction.clear();
+    vaultMask=15;vaultId.clear();vaultOther.clear();vaultSource.clear();
+    vaultDestination.clear();vaultPathInput=false;
     vaultView = VMenu;
     vaultOp = vaultOffset = 0;
     vaultSsh = false;
@@ -38,12 +62,27 @@ bool vaultBack() {
         return false;
     if (page == WifiKey) {
         error = 0;
+        vaultPathInput=false;
         vaultHost.clear();
         go(Network);
         return true;
     }
     if (vaultView == VMenu)
         return false;
+    if(vaultView==VRawSources){vaultView=VBackup;dirty=true;return true;}
+    if(vaultView==VRawHistory){rawSources();dirty=true;return true;}
+    if(vaultView==VRawImage){vaultView=VRawHistory;dirty=true;return true;}
+    if(vaultView==VConfirm&&vaultOp==48){
+        vaultView=rawAction=="backup"?VRawSources:VRawImage;dirty=true;return true;
+    }
+    if(vaultView==VGeneration||vaultView==VCompare){
+        vaultView=VHistory;vaultOffset=0;dirty=true;return true;
+    }
+    if(vaultView==VHistory||vaultView==VEstimateView){
+        vaultView=VBackup;dirty=true;return true;
+    }
+    if(vaultView==VMembers||vaultView==VDiff){netSend(59,vaultPrefix());return true;}
+    if(vaultView==VConfirm&&vaultOp==56){vaultView=VMembers;dirty=true;return true;}
     if (vaultView == VInspect) {
         netSend(45);
         return true;
@@ -80,9 +119,12 @@ void vaultReply(int op, int code, const string &data) {
                           "sınırını kontrol edin. Hedefte 2 GiB boş kalmalı.",
                           "Check battery health, charge (at least 40%), Fedora space (8 GiB) and "
                           "archive limits. Leave 2 GiB free on the destination.");
+        else if(op==48)
+            vaultNote=L("ext4 USB diski ve parolayı kontrol edin. Yalnızca desteklenen, kullanılmayan bölümler okunabilir. Var olan dosyalar korunur.",
+                "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved.");
         else if (data == "offline")
             vaultNote = L(
-                "Wi-Fi, SSH adresi, kayıtlı sunucu anahtarı ve id_ed25519 dosyasını kontrol edin.",
+                "Wi-Fi, SSH adresi, known_hosts ve id_ed25519 dosyalarını kontrol edin.",
                 "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519.");
         else if (op == 42 || op == 44)
             vaultNote = L("Aynı hedefteki tam yedeği ve zincirdeki dosyaları kontrol edin. "
@@ -93,6 +135,11 @@ void vaultReply(int op, int code, const string &data) {
             vaultNote = L("Ana ekrana dönün, USB diski takın ve Yedekleme üzerinden açın. ext4 "
                           "veya exFAT gerekir.",
                           "Return home, attach an ext4 or exFAT drive and open through Backup.");
+        else if(op>=53)
+            vaultNote=op==59?L("Bu seçim için yerel USB yedek kaydı yok. Önce tam yedek alın.",
+                "No USB history found for this selection. Make a full backup first."):
+                L("USB zincirini, parolayı, boş alanı ve hedef adını kontrol edin. Var olan dosyaların üzerine yazılmaz.",
+                  "Check the USB chain, passphrase, space and target name. Existing files are never overwritten.");
         else if (op >= 50)
             vaultNote = L("Btrfs kök alt birimi ve anlık görüntü desteği gerekir.",
                           "A Btrfs root subvolume and snapshot support are required.");
@@ -106,7 +153,40 @@ void vaultReply(int op, int code, const string &data) {
                           "Check Fedora utilities and permissions.");
         return;
     }
-    if (op == 40) {
+    if(op==48){
+        if(rawAction=="list"){
+            vaultView=VRawHistory;
+            for(auto &line:fields(data,'\n'))
+                if(fields(line,'\t').size()==2)vaultRows.push_back(line);
+        }else{
+            vaultTitle=rawAction=="export"?L("İmaj USB’ye çıkarıldı","Image exported to USB"):
+                rawAction=="backup"?L("Bölüm yedeği doğrulandı","Partition backup verified"):
+                L("İmaj doğrulandı","Image verified");
+            vaultNote=data;
+        }
+    }else if(op==59){
+        vaultView=VHistory;
+        for(auto &id:fields(data,'\n'))if(id.size()==36&&id.find_first_not_of("0123456789abcdefABCDEF-")==string::npos)
+            vaultRows.push_back(id);
+        reverse(vaultRows.begin(),vaultRows.end());
+    }else if(op==53){
+        vaultTitle=L("USB zinciri doğrulandı","USB chain verified");
+        vaultNote=vaultId+"   ·   SHA-256";
+    }else if(op==57){
+        vaultView=VEstimateView;
+        for(auto &entry:fields(data,' ')){
+            auto at=entry.find('=');
+            if(at!=string::npos)vaultRows.push_back(vaultSize(entry.substr(at+1)));
+        }
+        if(vaultRows.size()!=3){vaultView=VResult;vaultRows.clear();vaultTitle=L("Tahmin yok","Estimate unavailable");}
+    }else if(op==54||op==55){
+        vaultView=op==54?VDiff:VMembers;
+        for(auto &line:fields(data,'\n'))
+            if(fields(line,'\t').size()==3||line=="[truncated]")vaultRows.push_back(line);
+    }else if(op==56){
+        vaultTitle=L("Dosya geri yüklendi","File restored");
+        vaultNote=vaultDestination+"\n"+data.substr(data.find("SHA256")!=string::npos?data.find("SHA256"):0);
+    }else if (op == 40) {
         auto v = fields(data, '\t');
         if (v.size() != 4)
             return;
@@ -138,7 +218,7 @@ void vaultReply(int op, int code, const string &data) {
             vaultTitle = values[0] + L(" öğe   ·   ", " entries   ·   ") + vaultSize(values[1]);
         if (values.size() == 2 && strtoull(values[0].c_str(), nullptr, 10) > vaultRows.size())
             vaultTitle += L("   ·   İlk ", "   ·   First ") + to_string(vaultRows.size());
-    } else if (op >= 41 && op <= 44) {
+    } else if ((op >= 41 && op <= 44)||op==58) {
         vaultTitle = L("SHA-256 doğrulandı", "SHA-256 verified");
         vaultNote = (vaultSsh ? string("~/UkeRecovery/") : string("USB  ·  /")) + "   ·   *.sha256";
         auto chain = fields(data, '\n');
@@ -157,19 +237,17 @@ void vaultReply(int op, int code, const string &data) {
     }
 }
 void vaultInput() {
-    bool address = vaultSsh && vaultHost.empty();
-    heading(address ? L("SSH hedefi", "SSH destination")
+    bool address = vaultPathInput||(vaultSsh && vaultHost.empty());
+    heading(vaultPathInput?L("Yeni dosya yolu","New file path"):address ? L("SSH hedefi", "SSH destination")
                     : L("Yedek parolası", "Backup passphrase"));
     auto a = content();
-    int kh = hardwareKeyboard ? 0 : min(a.h / 2, u(300)), start = bottom - kh - u(6);
-    a.h = start - a.y - u(8);
-    if (!hardwareKeyboard)
-        keyboard(start);
+    a.h = keyboardTop() - a.y - u(8);
     a = a.pad(vertical ? u(5) : a.w / 7, max(0, (a.h - u(244)) / 2));
     auto part = [&](int i) { return a.cell(0, i, 1, 4, u(7)); };
     label(part(0),
-          address ? "SSH   ·   ~/.ssh/id_ed25519   ·   known_hosts"
-                  : (vaultSsh ? vaultHost : "USB") + "   ·   GnuPG / AES-256",
+          vaultOp==48?vaultId+"   ·   AES-256-GCM":
+          vaultPathInput?vaultSource:address ? "SSH   ·   ~/.ssh/id_ed25519   ·   known_hosts"
+                  : (vaultSsh ? vaultHost : "USB   ·   "+vaultSelection()) + "   ·   GnuPG / AES-256",
           19, fg, 1);
     Rect r = part(1);
     panel(r, alt);
@@ -182,7 +260,7 @@ void vaultInput() {
         chip({r.x + r.w - w, r.y, w, r.h}, Show, Clock::now() < reveal ? t("Hide") : t("Show"));
         r.w -= w;
     }
-    string hint = address ? "user@nas.local" : L("En az 12 karakter", "At least 12 characters");
+    string hint = vaultPathInput?"home/restored.txt":address ? "user@nas.local" : L("En az 12 karakter", "At least 12 characters");
     label(r.pad(u(12), 0),
           !len                               ? string_view(hint)
           : address || Clock::now() < reveal ? string_view(pass.data(), len)
@@ -190,18 +268,38 @@ void vaultInput() {
           20, len ? fg : muted);
     label(part(2),
           error     ? L("Girdiyi kontrol edin.", "Check your input.")
+          : vaultOp==48&&rawAction!="backup"?L("Yedek parolasını girin.","Enter the backup passphrase.")
+          : vaultPathInput?L("Mevcut klasörde yeni bir ad seçin.","Choose a new name in an existing folder.")
           : address ? L("Kayıtlı sunucu ve anahtar gerekir.", "Requires a known host and key.")
                     : L("Bu parolayı saklayın. Kurtarılamaz.",
                         "Keep your passphrase. It cannot be recovered."),
           17, error ? red : muted, 1);
     chip(part(3), Unlock,
-         address ? L("Devam", "Continue") : L("Şifrele ve yedekle", "Encrypt and back up"), true);
+         address ? L("Devam", "Continue") : vaultOp==56?L("Geri yükle","Restore"):
+         vaultOp==48&&rawAction=="verify"?L("Doğrula","Verify"):
+         vaultOp==48&&rawAction=="export"?L("İmajı çıkar","Export image"):
+         vaultOp==54?L("Karşılaştır","Compare"):vaultOp==55?L("İçeriği aç","Browse members"):
+         L("Şifrele ve yedekle", "Encrypt and back up"), true);
 }
 void vaultSubmit() {
-    if (page != WifiKey || netTab != 4 || vaultOp < 41 || vaultOp > 44 || netBusy)
+    if (page != WifiKey || netTab != 4 || netBusy ||
+        !((vaultOp>=41&&vaultOp<=44)||(vaultOp>=54&&vaultOp<=56)||vaultOp==58||vaultOp==48))
         return;
     error = 0;
     dirty = true;
+    if(vaultPathInput){
+        string path(pass.data(),len);
+        if(!path.starts_with("home/")||path.find_first_of("|\\\r\n\t")!=string::npos){
+            error=1;return;
+        }
+        for(auto &part:fields(path,'/'))if(part.empty()||part=="."||part==".."){error=1;return;}
+        if(path.size()+vaultSource.size()+vaultPrefix().size()+vaultId.size()+15>512){error=1;return;}
+        vaultDestination=path;vaultPathInput=false;
+        vaultTitle=L("Tek dosyayı geri yükle","Restore one file");
+        vaultNote=vaultSource+"\n→ "+vaultDestination+"\n"+
+            L("Var olan dosyalar korunur.","Existing files are preserved.");
+        vaultView=VConfirm;go(Network);return;
+    }
     if (vaultSsh && vaultHost.empty()) {
         string_view host(pass.data(), len);
         auto at = host.find('@');
@@ -229,7 +327,13 @@ void vaultSubmit() {
         return;
     }
     remoteInfo.clear();
-    netSend(vaultOp, vaultHost + "|", true);
+    string arg=(vaultSsh?vaultHost:vaultScope())+"|";
+    if(vaultOp==48)arg=rawAction+"|"+vaultId+"|";
+    if(vaultOp==54)arg=vaultPrefix()+vaultId+"|"+vaultOther+"|";
+    if(vaultOp==55)arg=vaultPrefix()+vaultId+"|";
+    if(vaultOp==56)arg=vaultPrefix()+vaultId+"|"+vaultSource+"|"+vaultDestination+"|";
+    if(arg.size()+len>512){error=1;return;}
+    netSend(vaultOp, arg, true);
     if (netFd >= 0)
         go(Network);
 }
@@ -238,6 +342,9 @@ void vaultAction(int id) {
         return;
     dirty = true;
     if (id == VDone) {
+        if(vaultView==VEstimateView||vaultView==VHistory||vaultView==VMembers||vaultView==VDiff||vaultView==VRawHistory){
+            vaultBack();return;
+        }
         vaultClear();
         return;
     }
@@ -262,6 +369,60 @@ void vaultAction(int id) {
         }
         return;
     }
+    if(vaultView==VBackup&&!vaultSsh){
+        if(id==VRaw){rawSources();return;}
+        if(id>=VRoot&&id<VRoot+4){
+            int next=vaultMask^(1<<(id-VRoot));if(next)vaultMask=next;return;
+        }
+        if(id==VEstimate){netSend(57,vaultPrefix());return;}
+        if(id==VGenerations){netSend(59,vaultPrefix());return;}
+        if(id==VResume){vaultOp=58;error=0;go(WifiKey);return;}
+    }
+    if(vaultView==VRawSources&&id==VGenerations){
+        vaultOp=48;rawAction="list";netSend(48,"list");return;
+    }
+    if((vaultView==VRawSources||vaultView==VRawHistory)&&id>=VRow&&id<VRow+4){
+        int i=vaultOffset+id-VRow;
+        if(i>=int(vaultRows.size()))return;
+        vaultId=fields(vaultRows[i],'\t').front();
+        if(vaultView==VRawHistory){vaultView=VRawImage;return;}
+        vaultOp=48;rawAction="backup";vaultView=VConfirm;
+        vaultTitle=vaultId+"   →   USB";
+        vaultNote=L("Bölümün tamamı salt okunur biçimde alınır ve USB’ye şifrelenerek kaydedilir. Açılış yuvaları değişmez.",
+            "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged.");
+        return;
+    }
+    if(vaultView==VRawImage&&(id==VVerify||id==VExtract)){
+        vaultOp=48;
+        if(id==VVerify){rawAction="verify";error=0;go(WifiKey);return;}
+        rawAction="export";vaultView=VConfirm;
+        vaultTitle=L("Şifresiz imajı USB’ye çıkar","Export unencrypted image to USB");
+        vaultNote=vaultId+".img\n"+L("Yeni dosyayı USB diske erişen herkes okuyabilir. Hiçbir bölüme yazılmaz.",
+            "Anyone with access to the drive can read this new file. No partition will be written.");
+        return;
+    }
+    if((vaultView==VHistory||vaultView==VCompare||vaultView==VMembers)&&id>=VRow&&id<VRow+4){
+        int i=vaultOffset+id-VRow;
+        if(i>=int(vaultRows.size()))return;
+        if(vaultView==VHistory){vaultId=vaultRows[i];vaultView=VGeneration;return;}
+        if(vaultView==VCompare){
+            vaultOther=vaultRows[i];if(vaultId==vaultOther)return;
+            vaultOp=54;error=0;go(WifiKey);return;
+        }
+        auto row=fields(vaultRows[i],'\t');
+        if(row.size()!=3||row[0]!="file"||row[2].find('|')!=string::npos)return;
+        vaultSource=row[2];vaultOp=56;vaultPathInput=true;error=0;
+        go(WifiKey);
+        auto leaf=vaultSource.substr(vaultSource.rfind('/')+1);
+        append(leaf.size()<140?"home/restored-"+leaf:"home/restored-file");
+        return;
+    }
+    if(vaultView==VGeneration){
+        if(id==VVerify)netSend(53,vaultPrefix()+vaultId);
+        if(id==VBrowse){vaultOp=55;error=0;go(WifiKey);}
+        if(id==VDifference){vaultView=VCompare;vaultOffset=0;}
+        return;
+    }
     if (vaultView == VBackup && (id == VFull || id == VDelta)) {
         vaultOp = (vaultSsh ? 43 : 41) + (id == VDelta);
         vaultHost.clear();
@@ -270,6 +431,7 @@ void vaultAction(int id) {
         return;
     }
     if (vaultView == VConfirm && id == VApply && touchPress) {
+        if(vaultOp==56||vaultOp==48){error=0;go(WifiKey);return;}
         if (vaultOp == 47 || vaultOp == 52)
             netSend(vaultOp, vaultName);
         else if (vaultOp == 49 || vaultOp == 51)
@@ -345,6 +507,22 @@ void vaultDraw() {
         return;
     }
     if (vaultView == VBackup) {
+        if(!vaultSsh){
+            label(band(14,9),L("USB   ·   Her seçimin ayrı yedek zinciri vardır","USB   ·   Each selection has its own backup chain"),19,blue,1);
+            for(int i=0;i<4;i++){
+                bool checked=vaultMask&(1<<i);
+                chip(band(25,24).cell(i%2,i/2,2,2,gap),VRoot+i,(checked?"✓   ":"□   ")+vaultRoot(i),checked);
+            }
+            label(band(50,8),L("Önyükleme, bellenim, bilinen anahtarlar ve önbellekler hariç.",
+                               "Excludes boot, firmware, known keys and caches."),16,muted,1);
+            chip(band(60,15).cell(0,0,3,1,gap),VFull,L("Tam yedek","Full backup"),true);
+            chip(band(60,15).cell(1,0,3,1,gap),VDelta,L("Artımlı yedek","Incremental"));
+            chip(band(60,15).cell(2,0,3,1,gap),VRaw,L("Ham bölüm","Raw partition"));
+            barButton(0,VEstimate,L("Boyut tahmini","Estimate"));
+            barButton(1,VGenerations,L("Yedekler","Generations"));
+            barButton(2,VResume,L("Zinciri sürdür","Resume chain"));
+            return;
+        }
         label(band(14, 10), vaultSsh ? "SSH   ·   ~/UkeRecovery/" : "USB   ·   ext4 / exFAT", 22,
               blue, 1);
         paragraphs(band(26, 30),
@@ -361,6 +539,13 @@ void vaultDraw() {
              artwork::deltaBackup);
         return;
     }
+    if(vaultView==VRawImage){
+        label(band(15,13),vaultId+".ukeraw",18,blue,1);
+        card(band(32,20),VVerify,L("İmajı doğrula","Verify image"),"AES-256-GCM   ·   SHA-256");
+        card(band(56,20),VExtract,L("USB’ye dosya olarak çıkar","Export as a file on USB"),
+             L("Yeni, şifresiz .img dosyası","New unencrypted .img file"));
+        return;
+    }
     if (vaultView == VConfirm) {
         label(band(14, 15), vaultOp == 47 ? vaultName : vaultTitle, 21, fg, 1);
         paragraphs(band(34, 33), vaultNote, 18, muted);
@@ -369,10 +554,30 @@ void vaultDraw() {
               muted, 1);
         chip(band(78, 18).cell(0, 0, 2, 1, gap), Back, L("Vazgeç", "Cancel"));
         chip(band(78, 18).cell(1, 0, 2, 1, gap), VApply,
-             vaultOp == 49   ? L("Paketleri temizle", "Clean packages")
+             vaultOp == 56 || vaultOp==48 ? L("Devam","Continue")
+             : vaultOp == 49   ? L("Paketleri temizle", "Clean packages")
              : vaultOp == 47 ? L("Çıkar", "Extract")
                              : L("Oluştur", "Create"),
              true);
+        return;
+    }
+    if(vaultView==VEstimateView&&vaultRows.size()==3){
+        label(band(14,12),vaultSelection(),18,blue,1);
+        string labels[]={L("Kaynak","Source"),L("Tam yedek + pay","Full + reserve"),L("USB boş alan","USB free")};
+        for(int i=0;i<3;i++)rowInfo(band(29,42).cell(0,i,1,3),labels[i],vaultRows[i]);
+        label(band(73,10),L("Tahmin, hariç tutulan dosyaları da sayar.","Estimate includes excluded files."),16,muted,1);
+        barButton(1,VDone,L("Geri","Back"));return;
+    }
+    if(vaultView==VGeneration){
+        label(band(14,10),vaultId,18,blue,1);
+        label(band(25,9),vaultSelection(),17,muted,1);
+        card(band(37,18),VVerify,L("Zinciri doğrula","Verify chain"),"USB   ·   SHA-256");
+        if(vaultMask&1){
+            card(band(58,18),VBrowse,L("Ev dosyaları","Home files"),
+                L("Seçilen arşivden bir dosya geri yükle","Restore a file from this archive"));
+            if(vaultRows.size()>1)
+                chip(band(81,15),VDifference,L("İki arşivin ev dosyalarını karşılaştır","Compare home files in two archives"));
+        }else label(band(61,20),L("Ev dizini bu yedeğe dahil değil.","This backup excludes home files."),17,muted,1);
         return;
     }
     if (vaultView == VStatus && vaultRows.size() == 4) {
@@ -393,7 +598,13 @@ void vaultDraw() {
         chip(band(84, 14), VDone, L("Tamam", "Done"), true);
         return;
     }
-    string top = vaultView == VArchives
+    string top = vaultView==VRawSources?L("Bölüm seçin   ·   ext4 USB","Choose a partition   ·   ext4 USB")
+                 : vaultView==VRawHistory?L("Şifreli bölüm yedekleri","Encrypted partition backups")
+                 : vaultView==VHistory?L("USB yedekleri","USB backups")+"   ·   "+vaultSelection()
+                 : vaultView==VCompare?L("İkinci arşivi seçin","Select second archive")
+                 : vaultView==VMembers?L("Geri yüklemek için bir ev dosyası seçin","Choose a home file to restore")
+                 : vaultView==VDiff?L("Seçilen arşivlerde farklı olan ev dosyaları","Home files differing between the selected archives")
+                 : vaultView == VArchives
                      ? L("USB ve indirilen arşivler", "USB and downloaded archives")
                  : vaultView == VSnapshots
                      ? L("Btrfs   ·   Kopyalamak için seçin", "Btrfs   ·   Select to clone")
@@ -402,11 +613,31 @@ void vaultDraw() {
     label(band(13, 11), top, 19, blue, 1);
     auto area = band(25, 59);
     if (vaultRows.empty())
-        label(area, L("Henüz öğe yok.", "No items yet."), 19, muted, 1);
+        label(area, vaultView==VDiff?L("Ev dosyalarında fark yok.","No differences in these home files."):
+             L("Henüz öğe yok.", "No items yet."), 19, muted, 1);
     for (int i = 0; i < 4 && vaultOffset + i < int(vaultRows.size()); ++i) {
         auto &item = vaultRows[vaultOffset + i];
         auto r = area.cell(0, i, 1, 4, u(6));
-        if (vaultView == VArchives || vaultView == VSnapshots)
+        if(vaultView==VRawSources){
+            string size=item.starts_with("dtbo")?"24 MiB":item.starts_with("vbmeta")?"128 KiB":"96 MiB";
+            card(r,VRow+i,item,size+"   ·   "+L("Salt okunur","Read only"));
+        }else if(vaultView==VRawHistory){
+            auto f=fields(item,'\t');
+            card(r,VRow+i,f[0].substr(0,f[0].find('-'))+"   ·   "+vaultSize(f[1]),f[0].substr(f[0].find('-')+1));
+        }else if(vaultView==VHistory||vaultView==VCompare){
+            int n=int(vaultRows.size())-vaultOffset-i;
+            card(r,vaultView==VCompare&&item==vaultId?0:VRow+i,
+                to_string(n)+(n==1?L("   Tam","   Full"):L("   Artımlı","   Incremental")),item);
+        }else if(vaultView==VMembers||vaultView==VDiff){
+            auto parts=fields(item,'\t');
+            if(parts.size()!=3){label(r,L("Liste kısaltıldı","List truncated"),17,muted,1);continue;}
+            string kind=parts[0]=="first-only"?L("Yalnızca ilk","First only"):
+                parts[0]=="second-only"?L("Yalnızca ikinci","Second only"):
+                parts[0]=="changed"?L("Değişti","Changed"):"";
+            bool fits=vaultPrefix().size()+vaultId.size()+parts[2].size()+22<=512;
+            card(r,vaultView==VMembers&&fits?VRow+i:0,parts[2],kind+"   "+vaultSize(parts[1])+
+                (fits?"":L("   Yol çok uzun","   Path too long")));
+        }else if (vaultView == VArchives || vaultView == VSnapshots)
             card(r, VRow + i, item);
         else if (vaultView == VInspect) {
             auto f = fields(item, '\t');
@@ -420,7 +651,9 @@ void vaultDraw() {
             label(r, to_string(int(vaultRows.size()) - vaultOffset - i) + "  ·  " + item, 16, fg,
                   1);
     }
-    if (vaultView == VInspect)
+    if (vaultView==VRawSources)
+        pager(VGenerations,L("Yedekler","Backups"));
+    else if (vaultView == VInspect)
         pager(VExtract, L("Çıkar", "Extract"));
     else if (vaultView == VSnapshots)
         pager(VNew, L("Yeni", "New"));

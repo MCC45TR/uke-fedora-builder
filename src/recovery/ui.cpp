@@ -54,10 +54,19 @@ extern "C" int report_install() {
 }
 
 struct Backend;
+extern "C" bool recovery_capture(Backend*,const uint32_t*,size_t,size_t) __attribute__((weak));
+extern "C" void recovery_metrics(uint64_t*) __attribute__((weak));
+extern "C" void recovery_ram_info(uint64_t*) __attribute__((weak));
+extern "C" int recovery_ram_apply(Backend*,unsigned,unsigned,unsigned) __attribute__((weak));
+extern "C" int recovery_disk_panel(Backend*,const char*,bool,char*,size_t) __attribute__((weak));
+struct RecoveryPrefs { int value[16]; char language[24]; };
+static_assert(sizeof(RecoveryPrefs)==88);
+extern "C" int recovery_preferences(Backend*,RecoveryPrefs*,bool) __attribute__((weak));
+extern "C" int local_media(Backend*,int,const char*,size_t,char*,size_t) __attribute__((weak));
 extern "C" {
 int files(Backend *, int, const char *, const char *, char *, size_t);
 const char *product_name();
-bool use_turkish();
+const char *system_locale();
 int status(Backend *, int);
 int action(Backend *, int, const char *, const char *);
 const char *admin(Backend *, size_t);
@@ -94,7 +103,7 @@ enum Page {
     WifiKey,
     NetConfirm,
     FsCheck,
-    SectionMenu
+    SectionMenu, Monitor, PartitionMap
 };
 enum Id {
     Back = 1,
@@ -141,6 +150,7 @@ enum Id {
     RepairStart,
     CpuFirst,
     CpuLast,
+    RamStart,
     ToolFirst = 200,
     ScreenLock = 210,
     SlotMenu,
@@ -162,7 +172,7 @@ enum Id {
     ThemeFirst = 270,
     TimeoutFirst = 275,
     PrivacyFirst = 280,
-    LangFirst = 285,
+    LangFirst = 1140,
     KbFirst = 290,
     LogFirst = 295,
     LogTab = 300,
@@ -227,54 +237,42 @@ struct UI {
     bool media = false, tr = false, turkish = false, shift = false, caps = false, symbol = false,
          locked = false, dirty = true, touched = false;
     array<char, 257> pass{};
+    array<char,257> firstSecret{};
+    string firstName;
+    bool enrolling() const { return request>=FirstUser && request<=FirstRepeat; }
+    void clearEnrollment(){explicit_bzero(firstSecret.data(),firstSecret.size());firstName.clear();}
     size_t len = 0;
     Clock::time_point reveal{}, repeat{};
     vector<Button> buttons;
     int W = 0, H = 0, S = 0;
     int percentage = -1, slot = 0, used = 0, total = 0, wait = 0;
-    string_view t(string_view id) const { return tr ? i18n::turkish(id) : id; }
-    vector<string> lines{""};
+    const i18n::Locale *locale = i18n::find("en");
+    bool setLocale(string_view code) {
+        auto l = i18n::find(code);
+        if (!l) return false;
+        tr = l->code == "tr";
+        locale = tr ? i18n::find("en") : l;
+        languagePage = int(l-i18n::locales)/perPage;
+        dirty = true;
+        return true;
+    }
+    string_view localeCode() const { return tr ? "tr" : locale->code; }
+    grafit::HealthLanguage healthLanguage() const {
+        return {tr, [this](string_view id) { return t(id); }};
+    }
+    string_view t(string_view id) const {
+        static constexpr auto turkishCatalog = i18n::find("tr");
+        return (tr ? turkishCatalog : locale)->lookup(id);
+    }
+#include "grafit_terminal.hpp"
     int terminalFd = -1;
     grafit::Lights lights;
     int nextSlot = 0, runningSlot = 0;
     bool slotReady = false;
     bool ctrl = false;
-    bool escape = false, csi = false;
-    void output(string_view msg) {
-        for (unsigned char c : msg) {
-            if (escape) {
-                if (!csi && c == '[') {
-                    csi = true;
-                    continue;
-                }
-                if (c >= 0x40 && c <= 0x7e)
-                    escape = csi = false;
-                continue;
-            }
-            if (c == 27) {
-                escape = true;
-                continue;
-            }
-            if (c == '\b') {
-                if (!lines.back().empty())
-                    lines.back().pop_back();
-                continue;
-            }
-            if (c == '\r')
-                continue;
-            if (c == '\n' || lines.back().size() >= 72) {
-                if (lines.size() == 18)
-                    lines.erase(lines.begin());
-                lines.emplace_back();
-                if (c == '\n')
-                    continue;
-            }
-            if (c >= 32 && c != 127)
-                lines.back().push_back(c);
-        }
-        dirty = true;
-    }
     void type(string_view text) {
+        if (request==Shell && (text=="\033[5~"||text=="\033[6~")) {termAction(text=="\033[5~"?TermOlder:TermNewer);return;}
+        termScroll=0;
         if (terminalFd >= 0 && send(terminalFd, text.data(), text.size(),
                                     MSG_NOSIGNAL | MSG_DONTWAIT) != ssize_t(text.size()))
             press(Back);
@@ -288,14 +286,26 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
-        statusOpen = false;
+        if(next!=Auth){clearEnrollment();if(enrolling())request=0;}
+        if(page==Monitor){memoryPending=0;memoryStatus.clear();}
+        if(page==PartitionMap) clearDisk();
+        keyboardCollapsed=false;
+        dragControl=-1;resetScroll();
+        cancelSlide();
+        closeMenu();
+        colorTest=-1;
+        if(!reviewCommand.empty()){
+            reviewCommand.clear();
+            reviewText.clear();
+            lastServiceResult="cancelled";
+        }
+        languageOpen = statusOpen = false;
         if (next == Home || next == LockedScreen || next == Usb) origin = -1;
         wipe();
         selection = 0;
         if (consolePage(page) && !consolePage(next)) {
-            lines = {""};
+            termClear();
             terminalFd = -1;
-            escape = csi = false;
         }
         page = next;
         focus = false;
@@ -354,10 +364,13 @@ struct UI {
 #include "grafit_tools.hpp"
 #include "grafit_sections.hpp"
 #include "grafit_control.hpp"
+#include "grafit_monitor.hpp"
+#include "grafit_partitions.hpp"
 
     bool authenticated() {
         return b && ((page == Planner && status(b, 13) == 1) || status(b, 12) == 1);
     }
+    bool reconnectTried=false;
     bool sessionLive = false;
     void endSession() {
         netClear();
@@ -371,12 +384,41 @@ struct UI {
     }
     bool guest() const {return b && status(b,21)==1;}
     bool serialLive = false;
+    void stopNetwork() {
+        if(login && b && !action(b,77,nullptr,nullptr)) {
+            netClear();
+            forgetFiles();
+            sessionLive=true;
+        } else endSession();
+    }
+    string usbWaitFailed() const {
+        return L("Bilgisayar yanıt vermedi. USB veri kablosunu kontrol edip yeniden deneyin.",
+                 "No response from the computer. Check the USB data cable and try again.");
+    }
     void checkSerial() {
-        if(serialLive && b && !status(b,19)) {
+        if(!serialLive || !b) return;
+        bool waiting = status(b,28);
+        if (!status(b,19)) {
             serialLive=false;
-            if(page==Sharing && request==82) go(Usb);
+            if(page==Sharing && request==82) {
+                if (waiting) notice(usbWaitFailed(),Usb);
+                else go(Usb);
+            }
+            dirty=true;
+        } else if (waiting && !status(b,28)) dirty=true;
+    }
+    void checkSharing() {
+        if (!b || page!=Sharing || serialLive) return;
+        bool waiting = request==80 && status(b,28);
+        if (status(b,6)) {
+            if (waiting && !status(b,28)) dirty=true;
+            return;
         }
-        dirty=true;
+        if (waiting && login && !action(b,77,nullptr,nullptr)) {
+            forgetFiles();
+            sessionLive=true;
+            notice(usbWaitFailed(),Usb);
+        } else screenLock();
     }
     void leave() {
         if(page==Sharing && request==96){
@@ -415,9 +457,10 @@ struct UI {
     }
     bool jobLocked = false, backlightOff = false;
     bool jobRunning() const {
-        return serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
+        return fileQueue || serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
     }
     void sleepPanel(bool off) {
+        if (off) cancelSlide();
         if (off == backlightOff || getpid() != 1)
             return;
         auto path = string(grafit::health_detail::panel) + "bl_power";
@@ -432,9 +475,10 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        if(fileQueue&&paused)filePress(CancelCopy);
         if (serialLive && b) action(b,95,nullptr,nullptr);
         serialLive = false;
-        statusOpen = false;
+        languageOpen = statusOpen = false;
         if (jobRunning()) {
             lights.stop();
             jobLocked = true;
@@ -442,7 +486,6 @@ struct UI {
             repeat = {};
             return;
         }
-        sleepPanel(false);
         jobLocked = false;
         showingAuth = false;
         lights.stop();
@@ -452,6 +495,7 @@ struct UI {
     }
     void enter(Page target) {
         switch (target) {
+        case PartitionMap: go(target);scanDrives(true);break;
         case Manager:
         case Backup:
             if (b && !(netFd>=0 && status(b,23)) && action(b, 72, nullptr, nullptr)) {
@@ -505,6 +549,10 @@ struct UI {
             enter(next);
             return;
         }
+        if(netFd>=0 && op==FileAuth && next==Settings && status(b,23)) {
+            // The network worker already owns the authenticated session.
+            go(Settings);return;
+        }
         if (netFd>=0 && op!=Online) {
             notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
             return;
@@ -525,11 +573,11 @@ struct UI {
             return;
         }
         if (b) {
-            if (op == Shell) {
+            if (op == Shell && next == Chroot) {
                 go(Chroot);
                 return;
             }
-            if (login && (op == Online || op == Repair || op == Jail || next == Sharing) &&
+            if (login && (op == Shell || op == Online || op == Repair || op == Jail || next == Sharing) &&
                 authenticated()) {
                 if (op == Online && netMedia)
                     action(b, 74, nullptr, nullptr);
@@ -540,7 +588,7 @@ struct UI {
                     go(Notice);
                 else if (op == Online)
                     netStart();
-                else if (op == Repair || op == Jail) {
+                else if (op == Shell || op == Repair || op == Jail) {
                     terminalFd = status(b, 8);
                     go(Terminal);
                 } else
@@ -573,7 +621,10 @@ struct UI {
     void settingsOpen(int tab) {
         section = 7;
         settingsTab = tab;
-        if (tab == 5 || tab == 6 || (b && getpid() == 1 && admin(b, 0)))
+        // Local controls never need a second mount. Slot changes still require
+        // fresh authentication and exclusive access to the installation.
+        if(netFd>=0 && tab!=5) {go(Settings);return;}
+        if (tab == 5 || (tab == 6 && !guest()) || (b && getpid() == 1 && admin(b, 0)))
             begin(FileAuth, Settings);
         else
             go(Settings);
@@ -631,7 +682,7 @@ struct UI {
         case FileConfirm:
         case Modes:
         case EditName:
-            go(operation == 1 || operation == 8 || operation == 4 ? Manager : Details);
+            go(Manager);
             break;
         case IconPage:
             go(Settings);
@@ -643,6 +694,7 @@ struct UI {
                 go(qrBack);
             break;
         case Auth:
+            if(request==OnlineUser){request=0;go(Network);break;}
             if(request==100){go(Usb);break;}
             if(request==98 && netFd>=0){go(Network);break;}
             [[fallthrough]];
@@ -656,6 +708,35 @@ struct UI {
         }
     }
     void unlock() {
+        if(page==Auth && enrolling()){
+            if(!touchPress){dirty=true;return;}
+            auto value=string_view(pass.data(),len);
+            if(request==FirstUser){
+                if(!validAccount(value)){error=1;dirty=true;return;}
+                firstName.assign(value);request=FirstPass;
+            }else if(request==FirstPass){
+                if(len<12 || value.find(':')!=string_view::npos){error=1;dirty=true;return;}
+                firstSecret=pass;request=FirstRepeat;
+            }else{
+                if(value!=string_view(firstSecret.data())){
+                    explicit_bzero(firstSecret.data(),firstSecret.size());
+                    request=FirstPass;wipe();error=2;dirty=true;return;
+                }
+                action(b,50,nullptr,nullptr);
+                int result=action(b,107,firstName.c_str(),pass.data());
+                clearEnrollment();request=0;wipe();
+                if(result){
+                    if(status(b,31)){request=FirstUser;go(Auth);error=3;}
+                    else notice(L("Hesap kaydedilemedi. Disk durumunu denetleyin.","Could not save account. Check the disk."),Home);
+                }else notice(L("Hesabı oluşturmak için Fedora’yı başlatın.","Start Fedora to create the account."),Home);
+                return;
+            }
+            wipe();error=0;dirty=true;return;
+        }
+        if(page==Auth&&request==OnlineUser){
+            if(!touchPress||!validAccount(string_view(pass.data(),len))||onlineStep!=3||!mobileInstall()){error=1;dirty=true;return;}
+            onlineUser.assign(pass.data(),len);request=0;go(Network);return;
+        }
         if (page == WifiKey) {
             if (netTab == 4)
                 vaultSubmit();
@@ -719,6 +800,20 @@ struct UI {
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
+            // Only after the first successful local sign-in. Explicit Wi-Fi
+            // off, lock/unlock and failed scans do not start a retry loop.
+            if(destination==Home && login && !reconnectTried && !serialLive && netFd<0){
+                reconnectTried=true;
+                if(status(b,30)==1){
+                    refreshHealth();
+                    if(!action(b,Online,nullptr,nullptr)){
+                        netClear();sessionLive=false;
+                        netFd=status(b,8);
+                        if(netFd>=0)netBusy=-1;
+                        else screenLock();
+                    }else if(!authenticated())screenLock();
+                }
+            }
         } else {
             if(request==82) serialLive=true;
             go(Sharing);
@@ -727,8 +822,37 @@ struct UI {
     void press(int id, string_view put = {}) {
         if (jobLocked)
             return;
+        if(page==Confirm && request==ToolReview){
+            if(id==ScreenLock){screenLock();return;}
+            if(id==Back){bool local=checkReview;checkReview=false;go(local?Network:Home);return;}
+            if(id!=Accept||!touchPress||Clock::now()<reviewAfter||reviewCommand.empty())return;
+            string cmd=reviewCommand;
+            bool local=checkReview;
+            checkReview=false;
+            go(local?Network:Home);
+            auto result=toolBusy()?string("error: busy"):toolReply(cmd,true);
+            if(!result.starts_with("queued"))lastServiceResult=result;
+            if(local){
+                if(result.starts_with("queued")&&shellOperation)checkOp=shellOperation;
+                else checkReply(true,result);
+            }else notice(result,Home);
+            return;
+        }
         if (id == ScreenLock && jobRunning()) {
             screenLock();
+            return;
+        }
+        if(fileQueue && !statusOpen && (id==Back||id==ToHome) &&
+           page==Manager && overlay==Overlay::None && (id==ToHome||folder.find('/')==string::npos)){
+            go(Transfer);return;
+        }
+        if(fileQueue && (id==QueuePause||id==QueueBackground||id==QueueOpen)){
+            filePress(id);dirty=true;return;
+        }
+        if(page==Manager && overlay!=Overlay::None && id==Back){closeMenu();return;}
+        if (page == Home && languageOpen) {
+            if (!languagePress(id)) languageOpen = false;
+            dirty = true;
             return;
         }
         if (page != LockedScreen && (statusOpen || id == StatusToggle)) {
@@ -738,7 +862,7 @@ struct UI {
         if ((netBusy>=10 && !backgroundSafe()) || fsState == 2)
             return;
         if ((serviceFiles || backgroundSafe()) &&
-            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart))
+            (id==Reboot || id==Accept || id==637 || id==SlotMenu || id==Decrypt || id==ResetMenu || id==RepairStart || id==ChrootStart || id==RamStart))
             return;
         dirty = true;
         if (page == LockedScreen)
@@ -746,6 +870,19 @@ struct UI {
         if (page == Transfer && id != CancelCopy && id != Back)
             return;
         if (id == DisplaySettings && page != Home && page != Settings)
+            return;
+        if(id==3171&&page==Network&&netTab==3&&!guest()&&remoteInfo.size()==5){transferInfo=!transferInfo;return;}
+        if(monitorPress(id)||diskPress(id)||checkPress(id))return;
+        if(id==3100 && (page==Terminal||page==EditName||page==WifiKey||page==Auth)){
+            keyboardCollapsed=!keyboardCollapsed;
+            return;
+        }
+        if(id==3101 && page==Settings){
+            accentChoice=(accentChoice+1)%9;
+            preferences(true);return;
+        }
+        if (termAction(id)) return;
+        if (page == Settings && settingsTab == 3 && languagePress(id))
             return;
         if (page == Planner && planPress(id))
             return;
@@ -806,6 +943,9 @@ struct UI {
             go(NetConfirm);
             return;
         }
+        if(id>=1060&&id<1066&&page==Settings&&settingsTab==1){
+            screenSeconds=timeouts[id-1060];dirty=true;preferences(true);return;
+        }
         if(id>=1050 && id<=1054 && touchPress && page==Settings && settingsTab==0){
             locked=id!=1050;
             pendingRotation=locked?id-1051:-1;
@@ -819,7 +959,7 @@ struct UI {
             return;
         }
         if (id==637 && !serviceFiles && page==Network && touchPress && !netBusy) {
-            endSession();
+            stopNetwork();
             go(Usb);
             return;
         }
@@ -895,9 +1035,15 @@ struct UI {
                 screenLock();
                 return;
             case Language:
-            case LangFirst:
-            case LangFirst + 1:
-                tr = id == Language ? !tr : id == LangFirst;
+                if (page == Home) {
+                    languageOpen = true;
+                    return;
+                }
+                if (page == Settings) {
+                    settingsTab = 3;
+                    return;
+                }
+                setLocale(localeCode() == "en" ? "tr" : "en");
                 refreshHealth();
                 if (page == Diagnostics) {
                     loadLog();
@@ -924,6 +1070,7 @@ struct UI {
                     notice(L("Ortam ışığı sensörüne erişilemedi.",
                              "Ambient light sensor unavailable."),
                            Settings);
+                else if(lights.automatic()){manualBrightness=-1;preferences(true);}
                 return;
             case CpuFirst:
             case CpuLast:
@@ -945,9 +1092,8 @@ struct UI {
                     for (auto btn : buttons)
                         if (btn.id == id) {
                             int v = clamp((tapX - btn.x) * 100 / btn.w, 5, 100);
-                            lights.automatic(false, false);
-                            if (!b || grafit::setBrightness(v))
-                                health.brightness = v;
+                            if (brightness(v))
+                                preferences(true);
                             else
                                 notice(L("Parlaklık denetimine erişilemiyor.",
                                          "Brightness control unavailable."),
@@ -1016,7 +1162,7 @@ struct UI {
                 return;
             case Shell:
                 section = 5;
-                begin(Shell, Terminal);
+                begin(Shell, Chroot);
                 return;
             case ChrootPage:
                 go(Chroot);
@@ -1027,6 +1173,7 @@ struct UI {
                 return;
             case RepairStart:
             case ChrootStart:
+            case RamStart:
                 if (netFd>=0) { notice(L("Önce ağ oturumunu durdurun.","Stop networking first."),Home); return; }
                 if (page != (id == RepairStart ? RepairWarning : Chroot) || !touchPress)
                     return;
@@ -1034,7 +1181,7 @@ struct UI {
                     endSession();
                 if (b)
                     action(b, 50, nullptr, nullptr);
-                begin(id == RepairStart ? Repair : Jail, Terminal);
+                begin(id == RepairStart ? Repair : id == RamStart ? Shell : Jail, Terminal);
                 return;
             case ResetMenu:
                 begin(FileAuth, Reset);
@@ -1086,6 +1233,7 @@ struct UI {
                     begin(Raw, Sharing);
                 } else if (page == Confirm && b &&
                            (request == Reboot || (touchPress && authenticated()))) {
+                    if(request==Reboot)restarting();
                     endSession();
                     error = action(b, request, nullptr, nullptr);
                     returnTo = Home;
@@ -1129,6 +1277,19 @@ struct UI {
             }
         preferences(true);
     }
+    void restarting(){
+        buttons.clear();wipe();lights.stop();
+        fill(p.pixels.begin(),p.pixels.end(),bg);
+        label({left,H*4/10,W-2*left,H/10},L("Yeniden başlatılıyor…","Restarting…"),32,fg,1);
+        label({left,H*5/10,W-2*left,H/12},L("Oturumlar kapatılıyor ve disk eşitleniyor.","Closing sessions and syncing storage."),19,muted,1);
+        p.rounded({W/4,H*64/100,W/2,u(8)},u(4),rule);
+        p.flush();
+        for(int i=1;i<=8;i++){
+            p.rounded({W/4,H*64/100,W*i/24,u(8)},u(4),mint);
+            p.flush(H*64/100,H*64/100+u(8));
+            usleep(16000);
+        }
+    }
     void draw() {
         dirty = false;
         buttons.clear();
@@ -1141,17 +1302,30 @@ struct UI {
         S = u(21);
         theme();
         fill(p.pixels.begin(), p.pixels.end(), bg);
+        if(colorTest>=0 && page==Home && !jobLocked){
+            static constexpr Color patterns[]={0xff0000,0x00ff00,0x0000ff,0xffffff,0x000000};
+            fill(p.pixels.begin(),p.pixels.end(),patterns[colorTest]);
+            buttons.clear();
+            return;
+        }
         if (page == Sharing && !jobLocked && (request == 80 || request == 81 || request==96))
             adbState = usbQuery(1);
         else
             adbState.clear();
         if (page == LockedScreen || jobLocked)
             lockFace();
+        else if (page == Home && languageOpen) {
+            heading(L("Dil", "Language"));
+            languageGrid(content());
+            chip({left,bottom,W-2*left,H-bottom},Back,L("Kapat", "Close"));
+        }
         else if (statusOpen)
             statusDraw();
         else {
             banner();
             switch (page) {
+            case Monitor:monitorDraw();break;
+            case PartitionMap:diskDraw();break;
             case SectionMenu:
                 sectionDraw();
                 break;
@@ -1216,6 +1390,8 @@ struct UI {
                 break;
             }
             foot();
+            keyboardPopup();
+            menuDraw();
         }
         p.flush();
     }
@@ -1282,8 +1458,9 @@ static int run(UI &ui) {
     int mx = p.w / 2, my = p.h / 2;
     ui.preferences(false);
     ui.installation = grafit::installation(false);
-    if (ui.guest()) ui.login=false;
+    if (ui.guest() || !admin(ui.b,0)) ui.login=false;
     if (ui.login) ui.screenLock();
+    else if(status(ui.b,31)){ ui.request=UI::FirstUser;ui.go(Auth); }
     int oldY = -1;
     auto jobTick = Clock::now();
     auto tick = Clock::now(), refresh = tick;
@@ -1335,25 +1512,27 @@ static int run(UI &ui) {
             }
         } else if (ui.page == Network && (ui.netBusy == 5 || ui.netBusy >= 10)) {
             // Continue an explicitly requested download, like a local transfer.
-        } else if (ui.page == Transfer) {
+        } else if (ui.page == Transfer || ui.fileQueue) {
             if (now >= jobTick) {
                 ui.progress();
                 jobTick = now + milliseconds(500);
             }
         } else if (!ui.jobLocked && limit && now >= activity + seconds(limit))
             ui.screenLock();
+        if (ui.screenSeconds && !ui.backlightOff && now >= activity+seconds(ui.screenSeconds))
+            ui.sleepPanel(true);
         if (ui.fsState == 2 && now >= jobTick) {
             ui.fsState = status(ui.b, 14);
             ui.dirty = true;
             jobTick = now + milliseconds(500);
         }
+        ui.monitorTick();
         if (now >= refresh) {
             ui.pollCopy();
             if(ui.serialLive) ui.checkSerial();
             if (ui.page == Usb || ui.page == Sharing || (ui.jobLocked && !ui.backlightOff))
                 ui.dirty = true;
-            if (ui.backlightOff && !ui.jobLocked)
-                ui.sleepPanel(false);
+
             auto update = [&](int &field, int i) {
                 int v = status(ui.b, i);
                 if (field != v) {
@@ -1383,8 +1562,7 @@ static int run(UI &ui) {
                     ui.dirty = true;
                 }
             }
-            if (ui.page == Sharing && !ui.serialLive && !status(ui.b, 6))
-                ui.screenLock();
+            ui.checkSharing();
             refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
         }
         if (wasLocked != ui.locked) {
@@ -1398,7 +1576,7 @@ static int run(UI &ui) {
                 p.rotate(r);
                 mx = p.logicalW / 2;
                 my = p.logicalH / 2;
-                ui.gesture = -1;
+                ui.cancelSlide();
                 ui.dirty = true;
             }
             tick = now + milliseconds(r == -2 || ui.locked ? 3000 : 300);
@@ -1411,6 +1589,9 @@ static int run(UI &ui) {
             ui.erase();
             ui.repeat = now + milliseconds(80);
         }
+        ui.scrollTick(now);
+        ui.fileHeld(now);
+        ui.slideFrame(now);
         if (ui.dirty && !ui.backlightOff) {
             ui.draw();
             oldY = -1;
@@ -1448,11 +1629,17 @@ static int run(UI &ui) {
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
         auto due = min(min(refresh, tick), ui.lights.deadline());
-        if (ui.page == Transfer || ui.fsState == 2)
+        if (status(ui.b,28)) {
+            refresh = min(refresh, now + milliseconds(250));
+            due = min(due,refresh);
+        }
+        if (ui.page == Transfer || ui.fileQueue || ui.fsState == 2)
             due = min(due, jobTick);
         else if (ui.page != LockedScreen && limit && !ui.jobLocked)
             due = min(due, activity + seconds(limit));
-        for (auto t : {ui.reveal, ui.repeat})
+        if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
+            due=min(due,activity+seconds(ui.screenSeconds));
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1474,7 +1661,8 @@ static int run(UI &ui) {
         }
         if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;
-            ui.press(Back);
+            if (ui.request==80) ui.checkSharing();
+            else ui.press(Back);
             continue;
         }
         if (fds[69].revents & POLLIN) ui.pollService();
@@ -1495,11 +1683,20 @@ static int run(UI &ui) {
                 ui.repeat = {};
                 continue;
             }
+#ifndef GRAFIT_UI_TEST
+            if(ui.page!=Auth && ui.page!=LockedScreen && ui.page!=WifiKey && !ui.jobLocked && ui.page!=Terminal){
+                extern void recovery_sample(int,int,int) asm("recovery_sample");
+                recovery_sample(e.type,e.code,e.value);
+            }
+#endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
+                ui.cancelSlide();
+                ui.dragControl=-1;ui.resetScroll();
                 d.dropped = true;
                 d.inRange = false;
                 d.x = d.y = -1;
                 d.was = d.down = false;
+                ui.heldUntil={};ui.heldId=-1;ui.dragging=false;
                 ui.repeat = {};
             }
             if (d.dropped) {
@@ -1533,20 +1730,30 @@ static int run(UI &ui) {
                 interacted = true;
                 if (e.code == REL_X)
                     mx = clamp(mx + e.value, 0, p.logicalW - 1);
-                if (e.code == REL_Y)
+                if (e.code == REL_Y) {
                     my = clamp(my + e.value, 0, p.logicalH - 1);
+                    ui.slideTo(my);
+                }
+                ui.moveControl(mx,false);ui.fileMotion(mx,my);ui.termMotion(mx,my);
 
+            } else if(e.type==EV_KEY && e.code==BTN_RIGHT && e.value==1 && ui.page==Manager &&
+                     !ui.backlightOff&&!ui.jobLocked&&!ui.statusOpen&&ui.overlay==UI::Overlay::None){
+                for(auto &btn:ui.buttons)if(btn.hit(mx,my) && btn.id>=EntryFirst && btn.id<EntryFirst+12){
+                    ui.contextAt(ui.fileOffset+btn.id-EntryFirst,mx,my);break;
+                }
             } else if (e.type == EV_KEY && e.code == BTN_LEFT) {
                 ui.tap(mx, my, e.value == 1, false);
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && d.down != d.was && d.x >= 0 && d.y >= 0) {
+                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling || ui.termDragging || ui.gesture>=0))) && d.x >= 0 && d.y >= 0) {
                     auto scale = [](int v, input_absinfo a, int n) {
                         return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
                     };
                     auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
-                    ui.tap(u, v, d.down, true);
+                    if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
+                    else if(d.down==d.was){ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
+                    else ui.tap(u, v, d.down, true);
                     d.was = d.down;
                 }
             }
@@ -1580,7 +1787,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
             if (recovery_log_ready) recovery_log_ready();
             recovery_log_flush("first frame");
         }
-        ui.tr = ui.turkish = use_turkish();
+        if (auto l = i18n::installed(system_locale())) ui.setLocale(l->code);
+        ui.turkish = ui.tr;
         return run(ui);
     }
     ui.percentage = 85;
@@ -1607,6 +1815,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         demo(32, "userdata", 23691264, 971749376);
     }
     if (preview == 99) {
+        assert(ui.login);
+        ui.login = false; // Simulate the no-account configuration until the login tests.
         ui.draw();
         ui.key(KEY_VOLUMEDOWN, 1);
         assert(ui.selection == 1);
@@ -1649,6 +1859,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         assert(ui.page == LockedScreen);
         ui.tap(15, 710, true, true);
         ui.tap(15, 110, false, true);
+        assert(ui.page==LockedScreen && ui.openingLock);
+        ui.slideFrame(Clock::now()+milliseconds(210));
         assert(ui.page == Home);
         ui.planTest();
         ui.press(Lock);
@@ -1786,6 +1998,7 @@ extern "C" int display(Backend *b, const char *font, int preview) {
             }
         }
         if (code == 80) {
+            ui.request=Shell;
             ui.go(Terminal);
             ui.mouse = ui.hardwareKeyboard = true;
         }
@@ -1926,7 +2139,7 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         if (ui.request == Repair)
             ui.output("root@recovery / # pwd\n/\nroot@recovery / # ");
         else
-            ui.output("demo@recovery  ~  $  uname -r\n7.4.0-dev\ndemo@recovery  ~  $");
+            ui.output("\033[96m$\033[0m uname -a\nLinux 7.4.0 aarch64\n\033[96m$\033[0m pwd\n/\n\033[96m$\033[0m df -h\nFilesystem    Size    Used    Available\nRAM           2 GiB   16 KiB  2 GiB\n\033[96m$\033[0m ");
         ui.section = 5;
         break;
     case Manager:

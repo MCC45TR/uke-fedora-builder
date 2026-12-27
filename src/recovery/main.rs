@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
 mod adsp;
+mod sensors;
+mod restart;
 mod auth;
+mod mobile_account;
 mod counter;
 mod governor;
 mod care;
@@ -10,11 +13,13 @@ mod deploy;
 mod encrypted;
 mod fedora;
 mod files;
+mod fastboot_profile;
 mod firmware;
 mod images;
 mod maintenance;
 mod mtp;
 mod network;
+mod online;
 mod recovery_log;
 mod preferences;
 mod ramnet;
@@ -23,6 +28,13 @@ mod repair;
 mod reset;
 mod usb;
 mod control;
+mod toolbox;
+mod probes;
+mod partition;
+mod monitor;
+mod memory;
+mod rescue;
+mod client;
 mod vault;
 mod volume;
 mod wifi;
@@ -125,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.4.0";
+const VERSION: &str = "3.15.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -316,6 +328,9 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 struct Backend {
     control: control::Port,
     startup_attempted: bool,
+    counter_restored: bool,
+    sensor_child: Option<sensors::Supervisor>,
+    sensor_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
     serial: Option<usb::Session>,
     network_files: Option<fedora::Link>,
@@ -337,6 +352,7 @@ struct Backend {
     resume_user: Option<(String, u32, u32)>,
     file_rw: bool,
     file_usb: bool,
+    file_media: partition::media::State,
     offline_child: Option<std::process::Child>,
     sharing: bool,
     users: Vec<CString>,
@@ -462,6 +478,7 @@ impl Backend {
         self.close_files();
     }
     fn close_files(&mut self) {
+        self.file_media.reset_selection();
         self.authorized = None;
         if let Some(mut child) = self.offline_child.take() {
             let _ = child.kill();
@@ -469,6 +486,12 @@ impl Backend {
         }
         self.file_user = None;
         files::release(self);
+    }
+    fn preferences_session(&mut self)->bool {
+        if !self.network_active{return self.authenticated();}
+        !self.guest_active && self.touched && self.resume_user.as_ref().is_some_and(|(_,uid,gid)|
+            self.network_owner==Some((*uid,*gid))) &&
+            self.network_files.as_ref().is_some_and(|link|files::alive(&link.0))
     }
     fn authenticated(&mut self) -> bool {
         // A status query during a fresh repair login must not discard its challenge.
@@ -594,6 +617,7 @@ impl Backend {
             adsp::start(Path::new(ROOT));
             if !date_ready() {
                 let ok = counter::restore(Path::new(ROOT)).is_some();
+                self.counter_restored = ok;
                 recovery_log::note(&format!("PMIC counter time restored={ok}"));
             }
         }
@@ -604,6 +628,18 @@ impl Backend {
                 .filter_map(|s| CString::new(s).ok())
                 .collect();
         }
+    }
+    fn restore_login(&mut self, name: String, uid: u32, gid: u32) -> i32 {
+        self.discover();
+        if !self.touched || self.layout_frozen || self.device != partition()
+            || self.device.is_none() || self.sharing || self.session.is_some()
+            || !self.users.iter().any(|n| n.as_bytes() == name.as_bytes())
+            || !fedora::account_at(&name, Path::new(ROOT))
+                .is_ok_and(|id| id.uid == uid && id.gid == gid)
+        {
+            return 9;
+        }
+        files::offline(self, &name, false)
     }
     fn close(&mut self) {
         if let Some(s) = self.session.take() {
@@ -618,6 +654,11 @@ extern "C" fn admin(b: &Backend, index: usize) -> *const c_char {
 }
 #[no_mangle]
 extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
+    if i==0 {if let Some(proc)=b.sensor_child.as_mut(){
+        if let Ok(Some(code))=proc.try_wait(){
+            recovery_log::note(&format!("SSC supervisor exit={:?}",code.code()));b.sensor_child=None;
+        }
+    }}
     if i == 14 {
         return b.fs_poll();
     }
@@ -649,6 +690,11 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             i32::from(b.serial.is_some())
         }
         24 => control::fd(b),
+        29 => i32::from(b.counter_restored && date_ready()),
+        31 => i32::from(mobile_account::pending(b)),
+        30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
+        28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
+            || b.session.as_ref().is_some_and(usb::Session::pending)),
         20 => i32::from(b.network_active),
         23 => i32::from(b.network_active && b.network_files.is_some() && !b.guest_active),
         21=>i32::from(b.guest_active||b.standalone()),
@@ -675,15 +721,27 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==107 {
+        if !b.touched || user.is_null() || pass.is_null() {return 13}
+        let Ok(name) = unsafe { CStr::from_ptr(user) }.to_str() else {return 13};
+        return mobile_account::enroll(b,name,unsafe { CStr::from_ptr(pass) });
+    }
     if matches!(id,103|104) {
         if std::process::id()!=1 || b.sharing || b.network_active || b.repair_active || b.fs_job.is_some() || b.provision_media || b.layout_frozen {return 9}
-        let Some(uid)=usb::owner(b) else{return 9};
+        let Some(uid)=usb::owner(b) else{return 13};
         b.touched=true;
         if b.standalone(){return if id==103 {repair::guest(b)} else {9}}
-        let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 9};
-        if b.file_rw || b.file_usb {return 4}
+        let Some(user)=b.users.iter().filter_map(|s|s.to_str().ok()).find(|name|fedora::account_at(name,Path::new(ROOT)).is_ok_and(|id|id.uid==uid)).map(str::to_owned) else{return 13};
+        let local=b.file_user.as_deref()==Some(user.as_str()) && b.authenticated();
+        if b.file_usb || (b.file_rw && (!local || files::mode(b,false)!=0)) {return 16}
         b.media_requested=true;
-        return repair::start_mode(b,Some(&user),id==104)
+        let rc=repair::start_mode(b,Some(&user),id==104);
+        if local && rc==0 {
+            if let Some((owner,gid))=b.network_owner.filter(|p|p.0==uid) {
+                b.resume_user=Some((user,owner,gid));
+            }
+        }
+        return rc;
     }
     if id==102 {
         let Some(link)=b.network_files.as_mut() else {return 4};
@@ -732,6 +790,22 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         return 0;
     }
     if id==97 && b.touched && b.standalone(){return repair::guest(b)}
+    // One touchscreen consent, consumed immediately. No stored password and
+    // no reusable USB permission when returning to an already unlocked menu.
+    if matches!(id,105|106) {
+        if !b.touched || b.serial.is_some() || b.provision_media || !b.authenticated()
+            || b.device.is_none() || b.device!=partition() || files::mode(b,false)!=0 {return 9;}
+        let Some(name)=b.file_user.clone() else{return 9};
+        let Ok(who)=fedora::account_at(&name,Path::new(ROOT)) else{return 9};
+        let mode=if id==105 {80} else {82};
+        b.usb_intent=Some((mode,Instant::now()));
+        let rc=usb::open(b,mode,&name);
+        if mode==80 {
+            if rc==0 {b.resume_user=Some((name,who.uid,who.gid));}
+            else if b.file_user.is_none() {let _=b.restore_login(name,who.uid,who.gid);}
+        }
+        return rc;
+    }
     if id==88 && b.touched && b.standalone(){return usb::background(b,1000,1000)}
     if id==88 && b.serial.is_none() && b.network_active && b.touched && b.sharing && b.session.is_none() {
         // A private network session already holds a fresh local administrator login.
@@ -776,17 +850,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.link = None;
         b.logout();
         b.close();
-        b.discover();
-        if b.layout_frozen
-            || b.device != partition()
-            || b.device.is_none()
-            || !b.users.iter().any(|n| n.as_bytes() == name.as_bytes())
-            || !fedora::account_at(&name, Path::new(ROOT))
-                .is_ok_and(|id| id.uid == uid && id.gid == gid)
-        {
-            return 9;
-        }
-        return files::offline(b, &name, false);
+        return b.restore_login(name,uid,gid);
     }
     if id == 74 {
         if !b.touched || b.sharing || b.session.is_some() {
@@ -795,7 +859,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.media_requested = true;
         return 0;
     }
-    if matches!(id, 12 | 13 | 59 | 60 | 66 | 70 | 80..=84)
+    if matches!(id, 12 | 13 | 56 | 59 | 60 | 66 | 70 | 80..=84)
         && user.is_null()
         && pass.is_null()
         && b.touched
@@ -816,6 +880,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             return 4;
         }
         let result = match id {
+            56 => usb::tools::local::open(b, &name),
             60 => {
                 b.logout();
                 files::offline(b, &name, true)
@@ -840,7 +905,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
     if !matches!(id, 50 | 51 | 66) {
         b.repair_ready = false;
     }
-    if matches!(id, 58 | 60 | 65 | 71) && !b.touched {
+    if matches!(id, 56 | 58 | 60 | 65 | 71) && !b.touched {
         return 9;
     }
     if id==8 {
@@ -914,7 +979,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         b.disk_confirmed = false;
     }
     match id {
-        12 | 13 | 58 | 59 | 60 | 66 | 70 | 80..=84 => {
+        12 | 13 | 56 | 58 | 59 | 60 | 66 | 70 | 80..=84 => {
             if user.is_null() || pass.is_null() || b.device.is_none() {
                 return 1;
             }
@@ -931,6 +996,11 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             }
             if b.touched {
                 recovery_log::note("local administrator authenticated via touchscreen");
+                if !b.sensor_attempted && b.device.is_some(){
+                    b.sensor_attempted=true;
+                    b.sensor_child=sensors::begin().ok();
+                    recovery_log::note(&format!("SSC supervisor started={}",b.sensor_child.is_some()));
+                }
                 hardware_status();
             }
             b.disk_confirmed = false;
@@ -938,6 +1008,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
                 b.repair_ready = false;
                 return repair::start(b, (id == 70).then_some(name));
             }
+            if id == 56 { return usb::tools::local::open(b, name); }
             if matches!(id, 58 | 60) {
                 b.logout();
                 return files::offline(b, name, id == 60);
@@ -1104,6 +1175,8 @@ fn boot() {
     let modules_started = Instant::now();
     let (mut loaded, mut failed, mut early) = (0, 0, false);
     for name in read("/modules").lines() {
+        // Keep the signed ZRAM dependency set available for local, explicit activation only.
+        if name == "zram" { continue; }
         // Record the boot before the display stack loads, so a hang there
         // still leaves the earlier steps on persist.
         if !early && EARLY_FLUSH_BEFORE.contains(&name) {
@@ -1215,6 +1288,7 @@ fn main() {
         Some("--ram-network") if args.len()==2 && unsafe{getppid()}==1=>{
             if repair::guest_broker().is_err(){std::process::exit(1)}
         }
+        Some("--sensor-service") if args.len()==2 && unsafe{getppid()}==1=>std::process::exit(sensors::supervise()),
         Some("--network-offline" | "--network-usb" | "--files-only")
             if args.len() == 4 && unsafe { getppid() } == 1 =>
         {
@@ -1229,6 +1303,9 @@ fn main() {
             if repair::network_broker(&args[2], &args[3]).is_err() {
                 std::process::exit(1)
             }
+        }
+        Some("--offline-terminal") if args.len() == 3 && unsafe { getppid() } == 1 => {
+            if usb::tools::local::worker(&args[2]).is_err() { std::process::exit(1) }
         }
         Some("--offline-files" | "--offline-chroot")
             if args.len() == 3 && unsafe { getppid() } == 1 =>
@@ -1333,7 +1410,7 @@ mod tests {
     fn network_requires_local_touch_valid_install_and_new_login() {
         let mut b = Backend::default();
         let call = |b: &mut Backend, id| action(b, id, std::ptr::null(), std::ptr::null());
-        for id in [54, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88] {
+        for id in [54, 56, 58, 60, 65, 66, 70, 71, 74, 75, 76, 80, 82, 85, 86, 87, 88, 105, 106] {
             assert_eq!(call(&mut b, id), 9)
         }
         assert_eq!(call(&mut b, 50), 0);
@@ -1427,4 +1504,22 @@ fn recovery_rotation_from_mounted_iio_axes() {
         }
     }
     fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn settings_require_same_unlocked_network_owner(){
+    use std::os::unix::net::UnixStream;
+    let (channel,peer)=UnixStream::pair().unwrap();
+    let mut b=Backend{touched:true,network_active:true,network_owner:Some((1000,1000)),
+        network_files:Some(fedora::Link(channel)),..Default::default()};
+    assert!(!b.preferences_session());
+    b.resume_user=Some(("local".into(),1001,1000));
+    assert!(!b.preferences_session());
+    b.resume_user=Some(("local".into(),1000,1000));
+    assert!(b.preferences_session());
+    b.guest_active=true;
+    assert!(!b.preferences_session());
+    b.guest_active=false;
+    drop(peer);
+    assert!(!b.preferences_session());
 }

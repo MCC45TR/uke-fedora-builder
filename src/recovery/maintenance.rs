@@ -37,7 +37,7 @@ fn args(id: u8) -> io::Result<Vec<&'static str>> {
     Ok(v)
 }
 
-fn system(bin: &str) -> Command {
+pub(crate) fn system(bin: &str) -> Command {
     let mut c = Command::new(bin);
     c.env_clear()
         .env("PATH", "/usr/bin:/usr/sbin")
@@ -50,7 +50,7 @@ fn system(bin: &str) -> Command {
 
 // Drain both streams continuously. Even a single unterminated line must not
 // grow the buffer, and repository credentials must stay off the display.
-fn tail(mut data: impl Read) -> io::Result<String> {
+pub(crate) fn tail(mut data: impl Read) -> io::Result<String> {
     let mut lines = VecDeque::with_capacity(24);
     let mut line = String::with_capacity(180);
     let mut buf = [0; 4096];
@@ -69,7 +69,10 @@ fn tail(mut data: impl Read) -> io::Result<String> {
                         lines.pop_front();
                     }
                     let lower = line.to_ascii_lowercase();
-                    if ["://", "@", "token", "password", "authorization", "secret"]
+                    if [
+                        "://", "@", "token", "password", "authorization", "secret", "passphrase",
+                        "passwd", "credential", "psk", "api_key", "private key", "cookie",
+                    ]
                         .iter()
                         .any(|s| lower.contains(s))
                     {
@@ -79,6 +82,8 @@ fn tail(mut data: impl Read) -> io::Result<String> {
                     }
                     line.clear();
                 }
+            } else if line.len() < 180 && b == b'\t' {
+                line.push(' ');
             } else if line.len() < 180 && (b' '..=b'~').contains(&b) {
                 line.push(char::from(b));
             }
@@ -204,6 +209,7 @@ mod tests {
     }
     #[test]
     fn bounded_tail_redacts_urls_and_terminal_controls() {
+        assert_eq!(tail(&b"1024\t/usr\n"[..]).unwrap(), "1024 /usr");
         let mut fixture = (0..40).map(|n| format!("step {n}\n")).collect::<String>();
         fixture.push_str("Download failed https://user:secret@example.invalid/p/?token=secret\n");
         fixture.push_str(&"x".repeat(256 * 1024));

@@ -1,0 +1,3555 @@
+# Uke Recovery, ta. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ta\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   முழுமையான காப்புக்கோப்பு"
+
+msgid "   Incremental"
+msgstr "   அதிகரித்த காப்புக்கோப்பு"
+
+msgid "   Path too long"
+msgstr "   பாதை மிக நீளமாக உள்ளது"
+
+msgid "   ·   Connected"
+msgstr "   ·   இணைந்துள்ளது"
+
+msgid "   ·   First "
+msgstr "   ·   முதல் "
+
+msgid "   ·   Saved"
+msgstr "   ·   சேமிக்கப்பட்டது"
+
+msgid " GB free"
+msgstr " கிடைக்கக்கூடிய இடைவெளி"
+
+msgid " day"
+msgstr " நாள்"
+
+msgid " days"
+msgstr " நாட்கள்"
+
+msgid " entries   ·   "
+msgstr " உள்ளீடுகள்   ·   "
+
+msgid " free"
+msgstr " காலியான இடம்"
+
+msgid " items"
+msgstr " உருப்படிகள்"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " பிணையங்கள் ·   அணுகல் புள்ளியை தேர்ந்தெடு"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " தேர்ந்தெடுக்கப்பட்ட"
+
+msgid " · Active"
+msgstr " · செயலில் உள்ள"
+
+msgid " · External disk"
+msgstr " · புற வட்டு"
+
+msgid " · Fast"
+msgstr " · வேகமான சார்ஜிங்"
+
+msgid " · High"
+msgstr " · உயர்ந்த"
+
+msgid " · Lowest battery"
+msgstr " · குறைந்த பேட்டரி"
+
+msgid " · No battery data"
+msgstr " · மின்கலத் தகவல் இல்லை"
+
+msgid " · Standard"
+msgstr " · இயல்பிருப்பு"
+
+msgid " · Trickle"
+msgstr " · மெதுவான மின்கல சார்ஜிங்"
+
+msgid "+ Folder"
+msgstr "+ அடைவு"
+
+msgid "+ New folder"
+msgstr "+ புதிய அடைவு"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". பதிவிறக்கப்பட்ட RPM தொகுப்புகளை மட்டும் நீக்குகிறது. நிறுவப்பட்ட பயன்பாடுகள் மற்றும் தனிப்பட்ட கோப்புகள் பாதுகாப்பாக இருக்கும்."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · குறைந்தது 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB குறைந்தபட்ச சேமிப்பு"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ஒழுங்கமைப்பு · super Android உடன் இருக்கும்."
+
+msgid "18 checks · Review the report first"
+msgstr "18 சோதனைகள் · அறிக்கையை முதலில் பரிசீலிக்கவும்"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · பின்புறம் ஓட்டை இயங்க வைக்கும்"
+
+msgid "32 days"
+msgstr "32 நாட்கள்"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A- மொழி: Btrfs root subvolume மற்றும் snapshot ஆதரவு தேவைப்படுகிறது."
+
+msgid "A modified super requires matching stock images."
+msgstr "மாற்றப்பட்ட super பொருத்தமான படங்கள் தேவை."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "முந்தைய உட்கரு பதிவு கண்டறியப்பட்டது. மீண்டும் துவக்க முன் pstore ஏற்றுமதி செய்யவும்."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "தனி துணை அளவு உருவாக்கப்பட்டது. இயங்கும் அமைப்பு மற்றும் துவக்க தேர்வு மாற்றப்படாமல் இருக்கும்."
+
+msgid "A single eligible USB drive is required."
+msgstr "ஒற்றை தகுதி USB இயக்கி தேவைப்படுகிறது."
+
+msgid "A trusted system keyring is required."
+msgstr "நம்பகமான கணினி விசைப்பலகை தேவைப்படுகிறது."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB வீடு கோப்பு மாற்றம் மற்றும் அறிகுறிகளை அனுமதிக்கிறது. புதிய கணினி விசை தனியாக சரிபார்க்கவும். இணைப்பை துண்டித்தல் அமர்வை முடிக்கும்."
+
+msgid "ADB keys"
+msgstr "ADB விசைகள்"
+
+msgid "About"
+msgstr "பற்றி"
+
+msgid "Accent"
+msgstr "உச்சரிப்பு"
+
+msgid "Actions"
+msgstr "செயல்கள்"
+
+msgid "Active slot "
+msgstr "செயலில் உள்ள இடம் "
+
+msgid "Active slot  "
+msgstr "செயலில் உள்ள இடம்  "
+
+msgid "Active · Manage"
+msgstr "செயலில் உள்ள · மேலாண்மை"
+
+msgid "Add"
+msgstr "சேர்"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "உங்கள் விசையை முதலில் சேர்க்கவும். அனைத்து SSH இணைப்புகளும் மூடப்படும் மற்றும் கடவுச்சொல் நுழைவு நிறுத்தப்படும். விசைகள் இல்லையென்றால் SSH செயல்படாது."
+
+msgid "Adjust capacity"
+msgstr "திறனை சரிசெய்"
+
+msgid "Administrator authentication"
+msgstr "நிர்வாகியின் அனுமதி"
+
+msgid "Administrator session"
+msgstr "நிர்வாகியின் அமர்வு"
+
+msgid "Advanced"
+msgstr "மேம்பட்டவை"
+
+msgid "Advanced profile required"
+msgstr "மேம்பட்ட பண்பு தேவைப்படுகிறது"
+
+msgid "Advanced roles"
+msgstr "மேம்பட்ட பங்குகள்"
+
+msgid "After · Android + Fedora"
+msgstr "பின் · Android + Fedora"
+
+msgid "Alignment"
+msgstr "சீரமைப்பு"
+
+msgid "All"
+msgstr "அனைத்தும்"
+
+msgid "All partitions"
+msgstr "அனைத்துப் பிரிவுகளும்"
+
+msgid "Allocate space to both systems."
+msgstr "இரு அமைப்புகளுக்கும் இடம் ஒதுக்கு."
+
+msgid "Allow ADB access?"
+msgstr "ADB அணுகலை அனுமதிக்கவா?"
+
+msgid "Allow once"
+msgstr "ஒருமுறை அனுமதி"
+
+msgid "Allow serial shell?"
+msgstr "தொடர் முனையத்தை அனுமதிக்கவா?"
+
+msgid "Allow this computer?"
+msgstr "இந்த கணினியை அனுமதிக்கவா?"
+
+msgid "Always allow"
+msgstr "எப்போதும் அனுமதி"
+
+msgid "Ambient light sensor unavailable."
+msgstr "சூழல் ஒளி உணர்வி கிடைக்கவில்லை."
+
+msgid "An administrator password is required."
+msgstr "நிர்வாகியின் கடவுச்சொல் தேவைப்படுகிறது."
+
+msgid "Analyze"
+msgstr "ஆய்வு செய்"
+
+msgid "Android and OTA"
+msgstr "Android மற்றும் OTA"
+
+msgid "Android layout"
+msgstr "Android வடிவமைப்பு"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · குறைந்தபட்சம் 64 GiB"
+
+msgid "Anonymous"
+msgstr "அடையாளம் தெரியாத"
+
+msgid "Any"
+msgstr "ஏதாவது"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "இயக்கியை அணுகக்கூடிய எவரும் இந்த புதிய கோப்பினை படிக்க முடியும். எந்தப் பிரிவும் எழுதப்படாது."
+
+msgid "Applied until reboot"
+msgstr "மறுநிகழ்வு வரை செயல்படுத்தப்பட்டது"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "தானாகவே e2fsck திருத்தங்களை செயல்படுத்தவும். முதலில் காப்புக்கோப்பு எடுக்கவும். தொடரவும்?"
+
+msgid "Approval pending"
+msgstr "ஒப்புதலுக்கு காத்திருக்கிறது"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB திரையில் புதிய கணினியை அனுமதிக்கவும்"
+
+msgid "April"
+msgstr "ஏப்ரல்"
+
+msgid "Archive"
+msgstr "காப்பகம்"
+
+msgid "Archive already exists."
+msgstr "காப்பகம் ஏற்கனவே உள்ளது."
+
+msgid "Archive and vault"
+msgstr "காப்பகமும் காப்பகம்"
+
+msgid "Archive operation"
+msgstr "காப்பக செயல்"
+
+msgid "Archive operation failed. Retry."
+msgstr "காப்பக செயல் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்."
+
+msgid "Archives"
+msgstr "பெட்டகங்கள்"
+
+msgid "Assume full ZIP"
+msgstr "முழு ZIP ஐ கருதுக"
+
+msgid "At least 12 characters"
+msgstr "குறைந்தது 12 எழுத்துக்கள்"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "குறைந்தபட்சம் 12 எழுத்துக்கள் · நம்பகமான Wi-Fi மட்டுமே"
+
+msgid "At least 40 GiB"
+msgstr "குறைந்தது 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "குறைந்தது 50 GiB · இடைவெளி மட்டும்"
+
+msgid "At least 64 GiB"
+msgstr "குறைந்தது 64 GiB"
+
+msgid "August"
+msgstr "ஆகஸ்ட்"
+
+msgid "Authenticate at startup"
+msgstr "துவக்கத்தில் உரிமம்"
+
+msgid "Authenticate for repair"
+msgstr "சரிசெய்ய அனுமதிக்கவும்"
+
+msgid "Authentication"
+msgstr "உறுதிப்பாடு"
+
+msgid "Authentication failed"
+msgstr "உரிமம் தோல்வியடைந்தது"
+
+msgid "Auto"
+msgstr "தானியக்க"
+
+msgid "Auto-rotate"
+msgstr "தானாக சுழற்று"
+
+msgid "Automatic brightness"
+msgstr "தானியக்க வெளிச்சம்"
+
+msgid "Automatic diagnosis"
+msgstr "தானியங்கி அறிகுறியீடு"
+
+msgid "Available"
+msgstr "கிடைக்கின்றவை"
+
+msgid "Back"
+msgstr "பின்னே"
+
+msgid "Back to partitions"
+msgstr "பிரிவுகளுக்கு திரும்பு"
+
+msgid "Back to split"
+msgstr "பிரித்தலுக்கு திரும்பு"
+
+msgid "Back up over SSH"
+msgstr "SSH மூலம் காப்புக்கொள்"
+
+msgid "Backup"
+msgstr "காப்புப் பிரதி"
+
+msgid "Backup acknowledgment"
+msgstr "காப்புக்கோப்பு உறுதிப்படுத்தல்"
+
+msgid "Backup mismatch"
+msgstr "காப்பக பொருத்தமின்மை"
+
+msgid "Backup passphrase"
+msgstr "காப்பு கடவுச்சொல்"
+
+msgid "Backup tools"
+msgstr "பின்காப்பு கருவிகள்"
+
+msgid "Backup verified · Review install"
+msgstr "காப்புறுதி சரிபார்க்கப்பட்டது · நிறுவலை சரிபார்"
+
+msgid "Backups"
+msgstr "காப்புக்கோப்புகள்"
+
+msgid "Bad"
+msgstr "தவறான"
+
+msgid "Bad image digest"
+msgstr "பிம்பத்தின் சரிபார்ப்பு தொகை தவறானது"
+
+msgid "Bad sparse header"
+msgstr "தவறான சிறிது பிம்ப தலைப்பு"
+
+msgid "Battery"
+msgstr "மின்கலம்"
+
+msgid "Battery and temperature"
+msgstr "மின்கலம் மற்றும் வெப்பநிலை"
+
+msgid "Battery health"
+msgstr "மின்கல ஆரோக்கியம்"
+
+msgid "Battery temperature"
+msgstr "மின்கலத்தின் வெப்பநிலை"
+
+msgid "Battery, thermals and storage"
+msgstr "மின்கலம், வெப்பநிலை, சேமிப்பகம்"
+
+msgid "Before and after"
+msgstr "முன்னும் பின்னும்"
+
+msgid "Before · "
+msgstr "முன் · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "வெற்று USB மட்டும். செயல் நீக்க முடியவில்லை. இணைப்பை துண்டிக்க வேண்டாம்."
+
+msgid "Blocked"
+msgstr "தடுக்கப்பட்டது"
+
+msgid "Boot"
+msgstr "துவக்கம்"
+
+msgid "Boot and error logs"
+msgstr "துவக்க மற்றும் பிழைப் பதிவுகள்"
+
+msgid "Boot and slots"
+msgstr "தொடக்கம் மற்றும் இடங்கள்"
+
+msgid "Boot chain"
+msgstr "தொடக்கச் சங்கிலி"
+
+msgid "Boot events"
+msgstr "துவக்க நிகழ்வுகள்"
+
+msgid "Boot logs"
+msgstr "துவக்கப் பதிவுகள்"
+
+msgid "Boot rescue"
+msgstr "தளவாட மீட்பு"
+
+msgid "Boot rescue?"
+msgstr "படகு மீட்பு?"
+
+msgid "Boot slot A?"
+msgstr "தொடக்க இடம் A?"
+
+msgid "Boot slot B?"
+msgstr "தொடக்க இடம் B?"
+
+msgid "Boot slots"
+msgstr "துவக்க இடங்கள்"
+
+msgid "Boot state · 4 MiB required"
+msgstr "துவக்க நிலை · 4 MiB தேவைப்படுகிறது"
+
+msgid "Boot system A"
+msgstr "தொடக்க அமைப்பு A"
+
+msgid "Boot system B"
+msgstr "தொடக்க அமைப்பு B"
+
+msgid "Boot timeout"
+msgstr "துவக்க நேரம் முடிந்தது"
+
+msgid "Brightness"
+msgstr "பிரகாசம்"
+
+msgid "Brightness control unavailable."
+msgstr "ஒளிர்மை கட்டுப்பாடு கிடைக்கவில்லை."
+
+msgid "Browse archives"
+msgstr "காப்பகங்களை உலாவுக"
+
+msgid "Browse files"
+msgstr "கோப்புகளை உலாவு"
+
+msgid "Browse members"
+msgstr "உறுப்பினர்களை உலாவு"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   தேர்ந்தெடுக்கவும்"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs ஸ்நாப்ஷாட்கள்"
+
+msgid "Busy or duplicate target"
+msgstr "சேரும் இடம் வேலையில் உள்ளதா அல்லது போலி"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   வாசிக்க மட்டும்"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  எழுதக்கூடிய"
+
+msgid "CHROOT options"
+msgstr "CHROOT விருப்பத்தேர்வுகள்"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · நிர்வாகி · எழுதக்கூடிய"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF மீட்பு"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · சீரமைப்பு அமைப்பு"
+
+msgid "CPU auto"
+msgstr "தானியக்க CPU"
+
+msgid "CPU saver"
+msgstr "CPU சேமிப்பு"
+
+msgid "Cache"
+msgstr "தற்காலிக சேமிப்பு"
+
+msgid "Calibration required"
+msgstr "அளவாக்கம் தேவை"
+
+msgid "Cancel"
+msgstr "ரத்து செய்"
+
+msgid "Cannot find or mount Fedora."
+msgstr "கண்டுபிடிக்க அல்லது ஏற்ற முடியவில்லை Fedora."
+
+msgid "Cannot inspect files."
+msgstr "கோப்புகளை சோதிக்க முடியவில்லை."
+
+msgid "Cannot open file session."
+msgstr "கோப்பு அமர்வை திறக்க முடியவில்லை."
+
+msgid "Cannot open provisioning input"
+msgstr "உள்ளீட்டை திறக்க முடியவில்லை"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "காப்பகத்தை படிக்க முடியவில்லை. இணைப்புகள், சிறப்பு கோப்புகள் மற்றும் பாதுகாப்பற்ற பாதைகள் நிராகரிக்கப்படுகின்றன. வரையறை 10,000 உள்ளீடுகள் மற்றும் 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "விசைகளைப் படிக்க முடியவில்லை"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "இந்த காப்பகத்தை பயன்படுத்த முடியவில்லை. வெளியீட்டாளர் கையொப்பத்தை சரிபார்க்கவும்."
+
+msgid "Capacity"
+msgstr "கொள்ளளவு"
+
+msgid "Capacity unknown"
+msgstr "அறியப்படாத திறன்"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "பிடிப்பு தோல்வியடைந்தது. உங்கள் புகுபதிகை, பேட்டரி மற்றும் USB இணைப்பு."
+
+msgid "Change GPT"
+msgstr "GPT மாற்று"
+
+msgid "Changed"
+msgstr "மாற்றப்பட்டது"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "மாற்றங்கள் வட்டுக்கு சேமிக்கப்படுகின்றன. தவறான கட்டளை தடுக்கலாம் Fedora துவக்கத்தில் இருந்து. பின்வருமாறு உள்ளிடு exit வெளியேறவும்."
+
+msgid "Charging"
+msgstr "மின்கலத்தை சார்ஜ் செய்கிறது"
+
+msgid "Check"
+msgstr "சரிபார்"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "சரிபார் Fedora பயன்பாடுகள் மற்றும் அனுமதிகள்."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP அளவு மற்றும் வெற்று RAM சரிபார்க்கவும்."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi மற்றும் உங்கள் SSH விசையை சரிபார்க்கவும்."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, SSH இலக்கு, known_hosts மற்றும் id_ed25519 ஐ சரிபார்க்கவும்."
+
+msgid "Check and repair ext4"
+msgstr "சரிபார்க்கவும் திருத்தவும் ext4"
+
+msgid "Check available memory and session."
+msgstr "கிடைக்கக்கூடிய நினைவகம் மற்றும் அமர்வை சரிபார்க்கவும்."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "பேட்டரி நிலையை சரிபார்க்கவும், சார்ஜ் செய்யவும் 40%), Fedora இடைவெளி (8 GiB) மற்றும் ஆவண வரம்புகள். விடுமுறை 2 GiB இலக்கத்தில் இலவசமாக."
+
+msgid "Check battery, packages and storage."
+msgstr "பேட்டரி, தொகுப்புகள் மற்றும் சேமிப்பை சரிபார்க்கவும்."
+
+msgid "Check charge and free space."
+msgstr "சார்ஜ் மற்றும் வெற்று இடத்தை சரிபார்க்கவும்."
+
+msgid "Check failed. GPT unchanged."
+msgstr "சரிபார்ப்பு தோல்வியடைந்தது. GPT மாற்றப்படவில்லை."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "சரிபார்ப்பு தோல்வியடைந்தது. ஒலியளவு மற்றும் மின்கலத்தை சரிபார்க்கவும்."
+
+msgid "Check kernel"
+msgstr "கெர்னல் சோதனை"
+
+msgid "Check password length"
+msgstr "கடவுச்சொல் நீளத்தை சரிபார்"
+
+msgid "Check space and battery."
+msgstr "இடைவெளி மற்றும் மின்கலத்தை சரிபார்க்கவும்."
+
+msgid "Check system"
+msgstr "கணினியை சரிபார்"
+
+msgid "Check system health"
+msgstr "கணினி நிலையை சரிபார்"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB சங்கிலி, கடவுச்சொல், இடைவெளி மற்றும் இலக்கு பெயரை சரிபார்க்கவும். ஏற்கனவே உள்ள கோப்புகள் மேலெழுதப்படுவதில்லை."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "தகவல் கம்பியை சரிபார்க்கவும் USB கணினியில் உள்ள துறை. இணைப்பை மீண்டும் முயற்சிக்கவும்."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB இயக்கி மற்றும் கடவுச்சொல்லை சரிபார்க்கவும். ஆதரவளிக்கப்பட்ட, செயல்படாத பிரிவுகள் மட்டுமே படிக்க முடியும். ஏற்கனவே உள்ள கோப்புகள் பாதுகாக்கப்படுகின்றன."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "முழுமையான காப்பகத்தை மற்றும் ஒரே இலக்கில் உள்ள ஒவ்வொரு இணைப்பையும் சரிபார்க்கவும். தேவைப்பட்டால் புதிய முழுமையான ஒரு காப்பகத்தைத் தொடங்கவும்."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "தொகுப்பு தரவுத்தளத்தை சரிபார், புதுப்பி Fedora அல்லது மையத் தொகுப்புகளை மீண்டும் நிறுவுக. புதியதை காண்பதற்கு புதுப்பி DNF சாளரம்."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "முந்தைய துவக்க பதிவை நேர முடிவிற்கு சரிபார்க்கவும். இணைப்பை துண்டி USB சாதனங்கள் மற்றும் மீண்டும் முயற்சிக்கவும்."
+
+msgid "Check your input."
+msgstr "உங்கள் உள்ளீட்டை சரிபார்க்கவும்."
+
+msgid "Check, upgrade or repair"
+msgstr "சரிபார், மேம்படுத்த அல்லது சீர்செய்"
+
+msgid "Checking SSH…"
+msgstr "SSH சரிபார்க்கிறது…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP தொகுப்பு சரிபார்க்கப்படுகிறது…"
+
+msgid "Checking signature and contents…"
+msgstr "கையொப்பம் மற்றும் உள்ளடக்கங்கள் சரிபார்க்கப்படுகிறது…"
+
+msgid "Checking system…"
+msgstr "சரிபார்க்கும் அமைப்பு…"
+
+msgid "Choose a home file to restore"
+msgstr "மீட்டெடுக்க ஒரு இல்ல கோப்பினை தேர்ந்தெடு"
+
+msgid "Choose a new name in an existing folder."
+msgstr "ஏற்கனவே உள்ள அடைவில் புதிய பெயரை தேர்ந்தெடு."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "ஒரு பிரிவை தேர்ந்தெடு · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "சுத்தமான நிறுவல் அனைத்து பயனர் தரவுகளையும் நீக்குகிறது. super, userdata மற்றும் active dtbo மற்றும் boot ஐ எழுதுகிறது. உங்கள் காப்பு மற்றும் வெளிப்புற மீட்பு பாதைகளை சரிபார்க்கவும்."
+
+msgid "Clean packages"
+msgstr "தூய்மையான பொதிகள்"
+
+msgid "Cleanup"
+msgstr "சுத்தம் செய்தல்"
+
+msgid "Cleanup plan"
+msgstr "தூய்மை திட்டம்"
+
+msgid "Clear"
+msgstr "& துடை"
+
+msgid "Clear history"
+msgstr "வரலாற்றை காலியாக்கு"
+
+msgid "Clear package cache"
+msgstr "பொதி தற்காலிக நினைவகத்தை துடைக்கவும்"
+
+msgid "Clear sideload files"
+msgstr "பக்க ஏற்ற கோப்புகளை நீக்கு"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "கடிகாரம் கிடைக்கவில்லை. நேரத்தை ஒத்திசை Fedora."
+
+msgid "Close"
+msgstr "மூடு"
+
+msgid "Close connections first"
+msgstr "இணைப்புகளை முதலில் மூடு"
+
+msgid "Close terminal"
+msgstr "முனையத்தை மூடும்"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "மாற்றங்களை மூடு மற்றும் உள் நிர்வாகியின் அமர்வை பயன்படுத்து."
+
+msgid "Close transfers first."
+msgstr "முதலில் மாற்றங்களை மூடு."
+
+msgid "Cold"
+msgstr "குளிர்"
+
+msgid "Columns"
+msgstr "நெடுக்கைகள்"
+
+msgid "Compare"
+msgstr "ஒப்பிடு"
+
+msgid "Compare home files in two archives"
+msgstr "இரண்டு ஆவணக் காப்பகங்களில் உள்ள வீடு கோப்புகளை ஒப்பிடவும்"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB விசையை ஒப்பிடவும் · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC கைரேகைகளை ஒப்பிடுக"
+
+msgid "Completed"
+msgstr "முடிக்கப்பட்டது"
+
+msgid "Confirm"
+msgstr "உறுதிசெய்"
+
+msgid "Confirm action"
+msgstr "செயல்களை உறுதிசெய்"
+
+msgid "Confirm on device"
+msgstr "சாதனத்தில் உறுதிப்படுத்து"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "உள்ளமைந்த தொடர்பு திரையில் உறுதிப்படுத்தவும்."
+
+msgid "Confirm operation"
+msgstr "செயல்பாட்டை உறுதிசெய்"
+
+msgid "Confirmation mismatch"
+msgstr "உறுதிப்படுத்தல் பொருத்தமின்மை"
+
+msgid "Confirmed"
+msgstr "உறுதிப்படுத்தப்பட்டது"
+
+msgid "Connect"
+msgstr "இணை"
+
+msgid "Connect a USB data cable"
+msgstr "ஒரு USB தரவு கம்பியை இணைName"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP க்கு USB தரவு கம்பியை இணை."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "இணைப்பு USB PC க்கு தகவல் கம்பி."
+
+msgid "Connect from PC"
+msgstr "கணினியில் இருந்து இணை"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "ஒரு ext4 USB இயக்கியை வெற்று இடத்துடன் இணைக்கவும். இது பிரிவு அட்டவணையை மட்டுமே மாற்றும். கோப்புகள் நகர்த்தப்படுவதில்லை மற்றும் எந்த இயங்குதளமும் நிறுவப்படவில்லை. தரவுகள் இழக்கப்படலாம்."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Wi-Fi க்கு முதலில் இணைக்கவும்."
+
+msgid "Connect with password"
+msgstr "கடவுச்சொல்லுடன் இணை"
+
+msgid "Connected"
+msgstr "இணைந்துள்ளது"
+
+msgid "Connecting"
+msgstr "இணைக்கிறது"
+
+msgid "Connecting…"
+msgstr "இணைக்கிறது…"
+
+msgid "Connection details"
+msgstr "இணைப்பு விவரங்கள்"
+
+msgid "Connection failed"
+msgstr "இணைப்பு தோல்வியடைந்தது"
+
+msgid "Connection failed. Check the password."
+msgstr "இணைப்பு முறிந்தது. கடவுச்சொல்லை சரிபார்க்கவும்."
+
+msgid "Connections"
+msgstr "இணைப்புகள்"
+
+msgid "Continue"
+msgstr "தொடர்"
+
+msgid "Continue to Fedora"
+msgstr "தொடரவும் Fedora"
+
+msgid "Cool"
+msgstr "குளிர்"
+
+msgid "Copied and verified"
+msgstr "நகலெடுக்கப்பட்ட மற்றும் சரிபார்க்கப்பட்ட"
+
+msgid "Copy"
+msgstr "நகலெடு"
+
+msgid "Copy and verify"
+msgstr "நகலெடு மற்றும் சரிபார்"
+
+msgid "Copy files to USB"
+msgstr "கோப்புகளை USB க்கு நகலெடு"
+
+msgid "Copy first when moving across disks."
+msgstr "வட்டுகளை நகர்த்தும்போது முதலில் நகலெடு"
+
+msgid "Copy here"
+msgstr "இங்கு நகலெடு"
+
+msgid "Copy queue"
+msgstr "வரிசை நகலெடு"
+
+msgid "Copy to"
+msgstr "இதற்கு நகலெடு"
+
+msgid "Copying"
+msgstr "நகலெடுத்தல்"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU முறையை அனைத்து குழுக்களுக்கும் செயல்படுத்த முடியவில்லை."
+
+msgid "Could not save. Remove a key."
+msgstr "சேமிக்க முடியவில்லை. விசை நீக்கப்படுகிறது."
+
+msgid "Create"
+msgstr "உருவாக்கு"
+
+msgid "Create ZIP"
+msgstr "ZIP ஐ உருவாக்கு"
+
+msgid "Create a snapshot or writable copy"
+msgstr "ஒரு காட்சியை அல்லது எழுதக்கூடிய நகலை உருவாக்குக"
+
+msgid "Create folder"
+msgstr "அடைவை உருவாக்கு"
+
+msgid "Create…"
+msgstr "உருவாக்கு…"
+
+msgid "Critical"
+msgstr "முக்கியமான"
+
+msgid "Current administrator session"
+msgstr "தற்போதைய நிர்வாகியின் அமர்வு"
+
+msgid "Current boot"
+msgstr "தற்போதைய துவக்கம்"
+
+msgid "Current layout"
+msgstr "தற்போதைய உருவரை"
+
+msgid "Current layout and new plan"
+msgstr "தற்போதைய உருவரையும் புதிய திட்டமும்"
+
+msgid "Custom names and order"
+msgstr "தனிப்பயன் பெயர்கள் மற்றும் வரிசை"
+
+msgid "Cut"
+msgstr "வெட்டு"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE ஐ துவக்க முடியவில்லை"
+
+msgid "DNF cache"
+msgstr "DNF தற்காலிக சேமிப்பு"
+
+msgid "DNF check"
+msgstr "DNF சோதனை"
+
+msgid "DNF completed."
+msgstr "DNF முடிந்தது."
+
+msgid "DNF job running…"
+msgstr "DNF பணி நடக்கிறது…"
+
+msgid "DNF packages"
+msgstr "DNF தொகுப்புகள்"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF மறுநிறுவுகிறது bash, coreutils, RPM மற்றும் dnf5. பணி முடிக்கும் வரை மின்சக்தியை வைத்திருக்கவும்."
+
+msgid "DNF reported an error."
+msgstr "DNF ஒரு பிழையை அறிவித்தது."
+
+msgid "DNF update"
+msgstr "DNF புதுப்பித்தல்"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF புதுப்பிப்புகள் Fedora பயனர் இடம். கெர்னல், மீட்பு மற்றும் துவக்க தொகுப்புகள் தவிர்க்கப்படுகின்றன. பணி முடிக்கும் வரை மின்சக்தியை வைத்திருக்கவும்."
+
+msgid "Dark"
+msgstr "கருமையானது"
+
+msgid "Data allocation"
+msgstr "தரவு ஒதுக்கீடு"
+
+msgid "Data loss consent"
+msgstr "தரவு இழப்பு ஒப்புதல்"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "தரவு இழக்கப்படலாம். உறுதி செய்ய சரியாக உள்ளிடவும்."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "தேர்ந்தெடுக்கப்பட்ட பிரிவில் உள்ள தரவுகள் இழக்கப்படலாம். காப்பு மற்றும் பிரிவு எண்ணை சரிபார்க்கவும். எழுதுதல் ரத்து செய்யப்பட முடியாது."
+
+msgid "Data partitions"
+msgstr "தரவுப் பிரிவுகள்"
+
+msgid "Data · "
+msgstr "தேதி · "
+
+msgid "Date ↓"
+msgstr "தேதி ↓"
+
+msgid "Dead"
+msgstr "இறந்த"
+
+msgid "December"
+msgstr "டிசம்பர்"
+
+msgid "Decrypt"
+msgstr "மறையாக்கம்"
+
+msgid "Decrypt file"
+msgstr "கோப்பினை மறையாக்கு"
+
+msgid "Delete"
+msgstr "நீக்கு"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "கணக்குகள், தனிப்பட்ட தகவல்கள் மற்றும் சேர்க்கப்பட்ட பயன்பாடுகளை நீக்கவா?"
+
+msgid "Delete files"
+msgstr "கோப்புகளை நீக்கு"
+
+msgid "Delete staged files?"
+msgstr "கோப்புகளை நீக்க வேண்டுமா?"
+
+msgid "Delete…"
+msgstr "& நீக்கு…"
+
+msgid "Deny"
+msgstr "மறு"
+
+msgid "Dependencies"
+msgstr "சார்புகள்"
+
+msgid "Dependencies and core files"
+msgstr "சார்புகள் மற்றும் மைய கோப்புகள்"
+
+msgid "Desktop"
+msgstr "பணிமேடை"
+
+msgid "Details"
+msgstr "விவரங்கள்"
+
+msgid "Detected"
+msgstr "கண்டறியப்பட்டது"
+
+msgid "Device"
+msgstr "சாதனம்"
+
+msgid "Device mode"
+msgstr "கருவி வகை"
+
+msgid "Device status"
+msgstr "சாதன நிலை"
+
+msgid "Device, versions and installation"
+msgstr "சாதனம், பதிப்புகள் மற்றும் நிறுவல்"
+
+msgid "Devices"
+msgstr "சாதனங்கள்"
+
+msgid "Diagnose"
+msgstr "அறிகுறிகள்"
+
+msgid "Diagnostics"
+msgstr "பிழை கண்டறிதல்"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "அறிகுறிகள் மற்றும் RPM முழுமை"
+
+msgid "Disabled"
+msgstr "முடக்கு"
+
+msgid "Discard RAM copy"
+msgstr "RAM நகலை கைவிடு"
+
+msgid "Discharging"
+msgstr "வெளியேற்றுகிறது"
+
+msgid "Disconnect"
+msgstr "இணைப்பை துண்டி"
+
+msgid "Disconnected"
+msgstr "இணைக்கப்படவில்லை"
+
+msgid "Disk"
+msgstr "வட்டு"
+
+msgid "Disk & network"
+msgstr "வட்டு & வலைப்பின்னல்"
+
+msgid "Disk check"
+msgstr "வட்டு சோதனை"
+
+msgid "Disk passphrase"
+msgstr "வட்டு கடவுச்சொல்"
+
+msgid "Disk report"
+msgstr "வட்டு அறிக்கை"
+
+msgid "Disk response unavailable"
+msgstr "வட்டு பதில் கிடைக்கவில்லை"
+
+msgid "Disk usage"
+msgstr "வட்டு பயன்பாடு"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "வட்டு · UFS + USB  /  பிணைய · சுழற்சித் திரும்புதலை தவிர்க்கிறது"
+
+msgid "Display"
+msgstr "திரை"
+
+msgid "Display and CPU"
+msgstr "காட்சி மற்றும் CPU"
+
+msgid "Display and appearance"
+msgstr "காட்சி மற்றும் தோற்றம்"
+
+msgid "Display, security and input"
+msgstr "திரை, பாதுகாப்பு, உள்ளீடு"
+
+msgid "Done"
+msgstr "முடிந்தது"
+
+msgid "Download"
+msgstr "பதிவிறக்கு"
+
+msgid "Download system archive"
+msgstr "கணினி காப்பகத்தை பதிவிறக்கவும்"
+
+msgid "Downloading"
+msgstr "பதிவிறக்குகிறது"
+
+msgid "Downloading system…"
+msgstr "பதிவிறக்க முறைமை…"
+
+msgid "Downloads and ADB sideload"
+msgstr "பதிவிறக்கங்கள் மற்றும் ADB பக்க ஏற்றம்"
+
+msgid "Dual"
+msgstr "இரட்டை"
+
+msgid "Duplicate files"
+msgstr "கோப்புகளை நகலெடு"
+
+msgid "Each account has its own trusted computers."
+msgstr "ஒவ்வொரு கணக்கிற்கும் அதன் சொந்த நம்பகமான கணினிகள் உள்ளன."
+
+msgid "Each system copy matches its boot slot."
+msgstr "ஒவ்வொரு கணினி நகலும் அதன் துவக்க இடத்தை பொருத்துகிறது."
+
+msgid "Edit"
+msgstr "திருத்து"
+
+msgid "Empty folder"
+msgstr "காலி அடைவு"
+
+msgid "Enable 5 min"
+msgstr "செயல்படுத்து 5 min"
+
+msgid "Enabled"
+msgstr "இயக்கு"
+
+msgid "Encrypt"
+msgstr "மறையாக்கு"
+
+msgid "Encrypt and back up"
+msgstr "மறையாக்கம் மற்றும் காப்பு"
+
+msgid "Encrypt file"
+msgstr "கோப்பினை மறையாக்கு"
+
+msgid "Encrypted USB backup"
+msgstr "மறையாக்கப்பட்ட USB காப்புக்கோப்பு"
+
+msgid "Encrypted partition backups"
+msgstr "மறையாக்கப்பட்ட பிரிவு காப்பகங்கள்"
+
+msgid "Encrypted remote backup"
+msgstr "மறையாக்கப்பட்ட தொலைதூர காப்புக்கோப்பு"
+
+msgid "Encryption"
+msgstr "மறையாக்கம்"
+
+msgid "Enter"
+msgstr "நுழை"
+
+msgid "Enter the backup passphrase."
+msgstr "காப்பு கடவுச்சொல்லை உள்ளிடு."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "முன்பார்வையிடுவதற்கு இயல்பான பயனர் தரவு திறனை உள்ளிடவும்."
+
+msgid "Erase"
+msgstr "தரவை நீக்கு"
+
+msgid "Erase all data and install"
+msgstr "அனைத்து தரவுகளையும் நீக்கி நிறுவுக"
+
+msgid "Erase and install"
+msgstr "அகற்றவும் நிறுவுகவும்"
+
+msgid "Error "
+msgstr "பிழை "
+
+msgid "Error help"
+msgstr "பிழை உதவி"
+
+msgid "Errors"
+msgstr "பிழைகள்"
+
+msgid "Errors corrected."
+msgstr "பிழைகள் திருத்தப்பட்டன."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "பிழைகள் கண்டறியப்பட்டன. தானாகவே சரி செய்ய முயற்சிக்கும் முன் காப்புக்கொள்."
+
+msgid "Estimate"
+msgstr "மதிப்பீடு"
+
+msgid "Estimate includes excluded files."
+msgstr "மதிப்பீடு வெளியேற்றப்பட்ட கோப்புகளை உள்ளடக்கியது."
+
+msgid "Estimate unavailable"
+msgstr "மதிப்பீடு கிடைக்கவில்லை"
+
+msgid "Estimated full in · "
+msgstr "கணக்கிடப்பட்ட முழுமை · "
+
+msgid "Estimated wear · A"
+msgstr "மதிப்பிடப்பட்ட நுகர்வு · A"
+
+msgid "Estimated wear · B"
+msgstr "மதிப்பிடப்பட்ட நுகர்வு · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "தொடக்கத்தை, ஃபிர்ம்வேர், தெரிந்த விசைகள் மற்றும் தற்காலிக சேமிப்புகளை தவிர்க்கிறது."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "கூடுதலானவற்றை தவிர் · 0 – 100%"
+
+msgid "Execute"
+msgstr "செயல்படுத்து"
+
+msgid "Existing dual boot"
+msgstr "ஏற்கனவே உள்ள இரட்டை துவக்கம்"
+
+msgid "Existing files are preserved."
+msgstr "ஏற்கனவே உள்ள கோப்புகள் பாதுகாக்கப்படுகின்றன."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "ஏற்கனவே உள்ள பிரிவுகளை இருமுறை கணிக்க முடியாது."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "எதிர்பார்க்கப்பட்ட Uke Fedora manifest.json, SHA256SUMS, boot.img மற்றும் linux.img அல்லது userdata.img."
+
+msgid "Expired"
+msgstr "காலாவதியானது"
+
+msgid "Export"
+msgstr "ஏற்றுமதி"
+
+msgid "Export as a file on USB"
+msgstr "USB யில் கோப்பாக ஏற்றுமதி செய்"
+
+msgid "Export image"
+msgstr "பிம்பத்தை ஏற்றுமதி செய்"
+
+msgid "Export to USB"
+msgstr "USB க்கு ஏற்றுமதி செய்"
+
+msgid "Export unencrypted image to USB"
+msgstr "மறையாக்கப்படாத பிம்பத்தை USB க்கு ஏற்றுமதி செய்"
+
+msgid "External volume"
+msgstr "வெளிப்பக்க அளவு"
+
+msgid "Extract"
+msgstr "பிரித்தெடு"
+
+msgid "Extract to folder"
+msgstr "அடைவில் இருந்து பிரித்தெடு"
+
+msgid "Extraction folder"
+msgstr "அடைவை பிரித்தெடு"
+
+msgid "Extras"
+msgstr "கூடுதல்"
+
+msgid "Failed service start"
+msgstr "சேவை துவக்க முடியவில்லை"
+
+msgid "Failed services"
+msgstr "சேவைகள் தோல்வியடைந்தன"
+
+msgid "Failed. Check your entries."
+msgstr "தோல்வியடைந்தது. உங்கள் உள்ளீடுகளை சரிபார்க்கவும்."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot ஜோடி தயாராக உள்ளது"
+
+msgid "February"
+msgstr "பிப்ரவரி"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   எழுதக்கூடிய CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora கோப்புகள் மற்றும் இந்த கணக்கின் இல்லம். துவக்கம், ஃபிர்ம்வேர், தெரிந்த விசை மற்றும் தற்காலிக சேமிப்புகளை தவிர்க்கிறது. தனிப்பட்ட கோப்புகளில் நுட்பமான தகவல்கள் இருக்கலாம்."
+
+msgid "Fedora in "
+msgstr "Fedora இடைவெளி "
+
+msgid "Fedora only"
+msgstr "Fedora மட்டும்"
+
+msgid "Fedora packages"
+msgstr "Fedora பொதிகள்"
+
+msgid "Fedora repair center"
+msgstr "Fedora திருத்த மையம்"
+
+msgid "Fedora root"
+msgstr "ஃபீடோரா மூல"
+
+msgid "Fedora root verified"
+msgstr "Fedora root சரிபார்க்கப்பட்ட"
+
+msgid "Fedora share"
+msgstr "Fedora பங்கு"
+
+msgid "Fedora share (%)"
+msgstr "Fedora சேமிப்பு பங்கு (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora கூடுதலானவற்றிற்குப் பிறகு அனைத்து இடங்களையும் பயன்படுத்துகிறது."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · குறைந்தபட்சம் 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · படிக்கவும் எழுதவும்"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, வட்டு, முனையம்"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub வெளியீடுகளை பெறுகிறது…"
+
+msgid "Fetching releases…"
+msgstr "வெளியீடுகளை பெறுகிறது…"
+
+msgid "File changed. Select it again."
+msgstr "கோப்பு மாற்றப்பட்டது. அதை மீண்டும் தேர்ந்தெடு."
+
+msgid "File copy"
+msgstr "கோப்பு நகலெடு"
+
+msgid "File could not be saved"
+msgstr "கோப்பினை சேமிக்க முடியவில்லை"
+
+msgid "File details"
+msgstr "கோப்பு விவரங்கள்"
+
+msgid "File integrity"
+msgstr "கோப்பு முழுமை"
+
+msgid "File name"
+msgstr "கோப்புப்பெயர்"
+
+msgid "File operation in progress."
+msgstr "கோப்பு செயல் நடைபெறுகிறது."
+
+msgid "File restored"
+msgstr "கோப்பு மீட்டமைக்கப்பட்டது"
+
+msgid "File service stopped. Networking is still active."
+msgstr "கோப்பு சேவை நிறுத்தப்பட்டது. வலைப்பின்னல் இன்னும் செயல்படுகிறது."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "கோப்பு பகிர்வு மற்றும் முனையத்திற்கு நிர்வாகியின் கடவுச்சொல் தேவை."
+
+msgid "File system"
+msgstr "கோப்பு முறைமை"
+
+msgid "File systems"
+msgstr "கோப்பு அமைப்புகள்"
+
+msgid "File transfer · Back to SSH"
+msgstr "கோப்பு பரிமாற்றம் · SSH க்கு திரும்பு"
+
+msgid "Files"
+msgstr "கோப்புகள்"
+
+msgid "Files and shell"
+msgstr "கோப்புகள் மற்றும் முனையம்"
+
+msgid "Files extracted"
+msgstr "கோப்புகளை பிரித்தெடு"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "கோப்புகள் புதிய கோப்புறைக்குள் செல்லும் Uke-… உங்கள் இல்ல அடைவில் உள்ள அடைவு. ஏற்கனவே உள்ள கோப்புகள் பாதுகாக்கப்படும்."
+
+msgid "Filesystem"
+msgstr "கோப்பு முறைமை"
+
+msgid "Filesystem check"
+msgstr "கோப்புமுறை சோதனை"
+
+msgid "Filesystem clean."
+msgstr "கோப்பு அமைப்பு சுத்தமாக உள்ளது."
+
+msgid "Filters"
+msgstr "வடிகட்டிகள்"
+
+msgid "First install"
+msgstr "முதலில் நிறுவுக"
+
+msgid "First only"
+msgstr "முதல் மட்டும்"
+
+msgid "Flashlight"
+msgstr "மின்விளக்கு"
+
+msgid "Flashlight unavailable."
+msgstr "ஃபிளாஷ்லைட் கிடைக்கவில்லை."
+
+msgid "Flashlight · 60 s"
+msgstr "மின்விளக்கு · 60 s"
+
+msgid "Folder"
+msgstr "அடைவு"
+
+msgid "Folders and permissions"
+msgstr "அடைவுகளும் அனுமதிகளும்"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB க்கு, வீட்டிலிருந்து காப்புக்கொள் என்பதை உள்ளிடவும்."
+
+msgid "Forget"
+msgstr "மறந்துவிடு"
+
+msgid "Forget saved network?"
+msgstr "சேமிக்கப்பட்ட பிணையத்தை மறக்கவா?"
+
+msgid "Forget this computer"
+msgstr "இந்த கணினியை மற"
+
+msgid "Format status unavailable"
+msgstr "வடிவமைப்பு நிலை கிடைக்கவில்லை"
+
+msgid "Format unverified"
+msgstr "வடிவம் சரிபார்க்கப்படவில்லை"
+
+msgid "Formatting ext4"
+msgstr "ext4 வடிவமைப்பு"
+
+msgid "Free space and cache"
+msgstr "காலியான இடம் மற்றும் தற்காலிக சேமிப்பு"
+
+msgid "Friday"
+msgstr "வெள்ளி"
+
+msgid "Full"
+msgstr "முழுமையாக மின்னேற்றப்பட்டது"
+
+msgid "Full + reserve"
+msgstr "முழு + சேமிப்பு"
+
+msgid "Full backup"
+msgstr "முழுமையான காப்புக்கோப்பு"
+
+msgid "Full file backup"
+msgstr "முழு கோப்பு காப்புக்கோப்பு"
+
+msgid "Full or incremental"
+msgstr "முழு அல்லது அதிகரித்த"
+
+msgid "Full stall"
+msgstr "முழு நினைவகம் நிறுத்தப்பட்டது"
+
+msgid "GPT and rollback"
+msgstr "GPT மற்றும் திரும்பப்பெறுதல்"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT மாற்றம் · தரவு இழப்பு அபாயம்"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT மாற்றங்கள் தரவை நீக்கலாம். கோப்பு அமைப்புகள் நகர்த்தப்படுவதில்லை."
+
+msgid "GPT digest failed"
+msgstr "GPT தொகுப்பு தோல்வியடைந்தது"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT கோப்புகளை மீட்டெடுக்காது. தனிப்பட்ட காப்புக்கோப்பு தேவைப்படுகிறது."
+
+msgid "GPT header checksum differs"
+msgstr "GPT தலைப்பு செக்சம் வேறுபடுகிறது"
+
+msgid "GPT map and USB edits"
+msgstr "GPT வரைபடம் மற்றும் USB தொகுப்புகள்"
+
+msgid "GPT name"
+msgstr "GPT பெயர்"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT மூலத்தை படிக்க முடியவில்லை"
+
+msgid "GPT tools"
+msgstr "GPT கருவிகள்"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT சரிபார்க்கப்பட்டது. துவக்கத்திற்கு முன் கணினி பிம்பங்களை நிறுவுக."
+
+msgid "Gateway"
+msgstr "நுழைவாயில்"
+
+msgid "Generations"
+msgstr "தலைமுறைகள்"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub அணுகல் அல்லது உறுதிப்படுத்தல் தோல்வியடைந்தது."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, உள்ளமை ZIP மற்றும் USB"
+
+msgid "Go back"
+msgstr "பின்னே செல்"
+
+msgid "Go to path · home / usb"
+msgstr "பாதைக்கு செல்லவும் · வீடு / யுஎஸ்பி"
+
+msgid "Good"
+msgstr "நல்ல"
+
+msgid "Graphics"
+msgstr "வரைகலை"
+
+msgid "Grid"
+msgstr "கிரிடாக"
+
+msgid "Group"
+msgstr "குழு"
+
+msgid "Grow…"
+msgstr "வளர்…"
+
+msgid "Help"
+msgstr "உதவி"
+
+msgid "Hidden"
+msgstr "மறைந்தது"
+
+msgid "Hidden SSID"
+msgstr "மறைக்கப்பட்ட SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "மறைந்த Wi-Fi"
+
+msgid "Hide"
+msgstr "மறை"
+
+msgid "Hide hidden files"
+msgstr "மறைக்கப்பட்ட கோப்புகளை மறை"
+
+msgid "Hide keyboard"
+msgstr "விசைப்பலகை மறை"
+
+msgid "History"
+msgstr "வரலாறு"
+
+msgid "Home"
+msgstr "முகப்பு"
+
+msgid "Home files"
+msgstr "இல்லக் கோப்புகள்"
+
+msgid "Home files differing between the selected archives"
+msgstr "தேர்ந்தெடுக்கப்பட்ட ஆவணக் காப்பகங்களுக்கு இடையே உள்ள இல்லக் கோப்புகள் வேறுபடுகின்றன"
+
+msgid "Home folder"
+msgstr "முகப்பு அடைவு"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "இல்ல அடைவு · ஒற்றை கோப்பு · 1 GiB அதிகபட்சம்"
+
+msgid "Hot"
+msgstr "சூடான"
+
+msgid "I understand. Continue"
+msgstr "எனக்கு புரிகிறது. தொடர்க"
+
+msgid "I verified my backup and recovery path"
+msgstr "என் காப்பு மற்றும் மீட்டெடுப்பு பாதைகளை நான் சரிபார்த்தேன்"
+
+msgid "I/O error"
+msgstr "I/ O பிழை"
+
+msgid "Identifiers hidden."
+msgstr "அடையாளங்கள் மறைக்கப்பட்டன."
+
+msgid "Idle"
+msgstr "இடைநிறுத்தம்"
+
+msgid "Image"
+msgstr "வட்டு பிம்பம்"
+
+msgid "Image exported to USB"
+msgstr "பிம்பம் USB க்கு ஏற்றுமதி செய்யப்பட்டது"
+
+msgid "Image overflow"
+msgstr "பிம்பத்தின் திறன் அதிகமாக உள்ளது"
+
+msgid "Image verified"
+msgstr "பிம்பம் சரிபார்க்கப்பட்டது"
+
+msgid "Image · Read only"
+msgstr "பிம்பம் · வாசிக்க மட்டும்"
+
+msgid "Incremental"
+msgstr "அதிகரித்த காப்புக்கோப்பு"
+
+msgid "Incremental backup"
+msgstr "அதிகரித்த காப்புக்கோப்பு"
+
+msgid "Information"
+msgstr "விவரங்கள்"
+
+msgid "Initramfs"
+msgstr "இனிட்ராம்ஃப்ஸ்"
+
+msgid "Input"
+msgstr "உள்ளீடு"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "எழுதக்கூடிய chroot-ல் பரிசோதிக்கவும் அல்லது சரி செய்யவும்"
+
+msgid "Install age"
+msgstr "நிறுவுதலின் வயது"
+
+msgid "Install stopped · "
+msgstr "நிறுவுதல் நிறுத்தப்பட்டது · "
+
+msgid "Installation"
+msgstr "நிறுவுதல்"
+
+msgid "Installation and partitioning"
+msgstr "நிறுவலும் வட்டுப் பிரிப்பும்"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "நிறுவல் தடுக்கப்பட்டுள்ளது. அமர்வு மற்றும் வட்டை சரிபார்க்கவும்."
+
+msgid "Installed"
+msgstr "நிறுவியுள்ளவை"
+
+msgid "Installed · Four partitions verified"
+msgstr "நிறுவப்பட்டது · நான்கு பிரிவுகள் சரிபார்க்கப்பட்டது"
+
+msgid "Insufficient free space."
+msgstr "தேவையற்ற வெற்று இடம்."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "தேவையற்ற இடைவெளி. திறன் மற்றும் தேர்ந்தெடுக்கப்பட்ட பிரிவுகளை சரிபார்க்கவும்."
+
+msgid "Interface language"
+msgstr "இடைமுக மொழி"
+
+msgid "Interface scale"
+msgstr "இடைமுகப்பு அளவு"
+
+msgid "Internal layout"
+msgstr "உள் உருவரை"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "பதிவிறக்கத்தை நிறுத்து"
+
+msgid "Invalid compressed data"
+msgstr "தவறான சுருக்கப்பட்ட தரவு"
+
+msgid "Invalid extent"
+msgstr "தவறான வட்டு வரம்பு"
+
+msgid "Invalid name"
+msgstr "தவறான பெயர்"
+
+msgid "Invalid optional size."
+msgstr "தவறான விருப்ப அளவு."
+
+msgid "Invalid partition"
+msgstr "செல்லாத பிரிவு"
+
+msgid "Invalid signature"
+msgstr "தவறான கையொப்பம்"
+
+msgid "Invalid value. Check the size."
+msgstr "செல்லாத மதிப்பு. அளவை சரிபார்க்கவும்."
+
+msgid "Irreversible · Active slot"
+msgstr "திரும்பப்பெற முடியாத · செயற்பாட்டு இடம்"
+
+msgid "January"
+msgstr "ஜனவரி"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi இணைப்பு"
+
+msgid "July"
+msgstr "ஜூலை"
+
+msgid "June"
+msgstr "ஜூன்"
+
+msgid "KDE and GNOME"
+msgstr "KDE மற்றும் GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "கோப்புகளை வைத்திருக்கவும் அல்லது புதுப்பிக்கவும்"
+
+msgid "Keep my personal files"
+msgstr "எனது தனிப்பட்ட கோப்புகளை வைத்திருக்கவும்"
+
+msgid "Keep power and USB connected."
+msgstr "மின்சாரம் மற்றும் USB இணைப்பு வைத்திருக்க."
+
+msgid "Keep power and storage connected."
+msgstr "மின்சாரம் மற்றும் சேமிப்பு இணைக்கப்பட்டது."
+
+msgid "Keep power on until completion."
+msgstr "முடிக்கும் வரை மின்சாரத்தை வைத்திருக்கவும்."
+
+msgid "Keep power on until the job completes."
+msgstr "வேலை முடிக்கும் வரை மின்சாரத்தை வைத்திருக்கவும்."
+
+msgid "Keep the system"
+msgstr "கணினியை வைத்திருக்கவும்"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "செயலை முடிக்கும் வரை தட்டச்சுப்பெட்டியை இயக்கியபடியே வைத்துக்கொள்."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "உங்கள் கடவுச்சொல்லை வைத்திருக்கவும். அதை மீட்டெடுக்க முடியாது."
+
+msgid "Kernel"
+msgstr "வித்து"
+
+msgid "Kernel and channel"
+msgstr "கெர்னல் மற்றும் வழிமுறை"
+
+msgid "Kernel oops"
+msgstr "கெர்னல் ஓப்ஸ்"
+
+msgid "Kernel panic"
+msgstr "கெர்னல் பீதி"
+
+msgid "Kernel recovery"
+msgstr "கெர்னல் மீட்பு"
+
+msgid "Kernel · "
+msgstr "கெர்னல் · "
+
+msgid "Key exists. Use session only."
+msgstr "விசை உள்ளது. அமர்வு மட்டும் பயன்படுத்தவும்."
+
+msgid "Key installation failed."
+msgstr "விசை நிறுவுதல் தோல்வியடைந்தது."
+
+msgid "Keyboard"
+msgstr "விசைப்பலகை"
+
+msgid "Keyboard layout"
+msgstr "விசைப்பலகை உருவரை"
+
+msgid "Keyboard layout and devices"
+msgstr "விசைப்பலகை உருவரை மற்றும் சாதனங்கள்"
+
+msgid "Keys only"
+msgstr "விசைகள் மட்டும்"
+
+msgid "Keys only · 15 min"
+msgstr "விசைகள் மட்டும் · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   வாசிக்க மட்டும்"
+
+msgid "Language"
+msgstr "மொழி"
+
+msgid "Language and input"
+msgstr "மொழி மற்றும் உள்ளீடு"
+
+msgid "Language name"
+msgstr "தமிழ்"
+
+msgid "Last byte"
+msgstr "கடைசி பைட்டு"
+
+msgid "Latest known local package"
+msgstr "அறியப்பட்டுள்ள புதிய உள்ளார்ந்த தொகுப்பு"
+
+msgid "Layout"
+msgstr "பிரிவு வடிவமைப்பு"
+
+msgid "Layout changes affect the entire data area."
+msgstr "உருவரை மாற்றங்கள் முழு தகவல் பரப்பையும் பாதிக்கும்."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "குறைந்தபட்சம் விட்டுவிடு 64 GiB இதற்கு Android."
+
+msgid "Leaving cancels the download."
+msgstr "இறக்குதல் நிறுத்தப்பட்டது."
+
+msgid "Light"
+msgstr "வெளிர்ந்தது"
+
+msgid "Lines examined · "
+msgstr "சோதிக்கப்பட்ட கோடுகள் · "
+
+msgid "Linux space"
+msgstr "Linux இடைவெளி"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly சுருக்கம்"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly without extras stock userdata ஐ பயன்படுத்துகிறது."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · தனிப்பயன்"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · தேர்வுசெய்பவர் இல்லை"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · விருப்பப் பிரிவுகள்"
+
+msgid "List"
+msgstr "பட்டியலாக"
+
+msgid "List truncated"
+msgstr "பட்டியல் துண்டிக்கப்பட்டது"
+
+msgid "Local "
+msgstr "உள்ளமை "
+
+msgid "Local ZIP"
+msgstr "உள் ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "உள்ளார்ந்த பிணையங்கள் ·    OpenSSH"
+
+msgid "Lock"
+msgstr "பூட்டு"
+
+msgid "Lock and monitor"
+msgstr "பூட்டு மற்றும் கண்காணி"
+
+msgid "Lock and session"
+msgstr "பூட்டும் அமர்வு"
+
+msgid "Lock private screens"
+msgstr "தனிப்பட்ட திரைகளை சாற்றுக"
+
+msgid "Lock rotation"
+msgstr "சுழற்சியை பூட்டு"
+
+msgid "Lock when idle at home"
+msgstr "வீட்டில் இல்லாத போது பூட்டு"
+
+msgid "Locking cancels the paused queue."
+msgstr "தற்காலிகமாக நிறுத்தப்பட்ட வரிசை மூடப்பட்டது."
+
+msgid "Locking ends authorization."
+msgstr "அனுமதியை முடிக்க பூட்டு."
+
+msgid "Logs"
+msgstr "பதிவுகள்"
+
+msgid "Looking for archives…"
+msgstr "காப்பகங்களுக்காக தேடுகிறது…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / தனிப்பட்ட கோப்புகள்"
+
+msgid "MTP + serial shell"
+msgstr "MTP + தொடர் ஓடு"
+
+msgid "MTP · Read and write"
+msgstr "MTP · படிக்கவும் எழுதவும்"
+
+msgid "MTP · Read only"
+msgstr "MTP · வாசிக்க மட்டும்"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ஒரு உள்ளமை நகலை உருவாக்குகிறது root அதே இயக்கியில் துணை அளவு. நுழைந்த துணை அளவுகள் தவிர்க்கப்படுகின்றன."
+
+msgid "Manage keys"
+msgstr "விசைகளை நிர்வகி"
+
+msgid "Manual"
+msgstr "கையேடு"
+
+msgid "Manual capacity"
+msgstr "கைமுறை திறன்"
+
+msgid "March"
+msgstr "மார்ச்"
+
+msgid "May"
+msgstr "மே"
+
+msgid "Measured power"
+msgstr "அளவிடப்பட்ட ஆற்றல்"
+
+msgid "Memory"
+msgstr "நினைவு"
+
+msgid "Memory in use"
+msgstr "நினைவகத்தை பயன்படுத்து"
+
+msgid "Memory pressure · 10 s"
+msgstr "நினைவக அழுத்தம் · 10 sec"
+
+msgid "Memory settings"
+msgstr "நினைவக அமைப்புகள்"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "மறையாக்கத்தின் மாற்றம் Android தரவு சரிபார்க்கப்படவில்லை."
+
+msgid "Minimums"
+msgstr "குறைந்தபட்சம்"
+
+msgid "Missing SSH public key."
+msgstr "SSH பொது விசையை காணவில்லை."
+
+msgid "Missing UFS partition"
+msgstr "UFS பிரிவு காணவில்லை"
+
+msgid "Missing signature"
+msgstr "கையொப்பம் காணவில்லை"
+
+msgid "Mode"
+msgstr "பயன்முறை"
+
+msgid "Monday"
+msgstr "திங்கள்"
+
+msgid "More actions  ›"
+msgstr "மேலும் செயல்கள் ›"
+
+msgid "Mount"
+msgstr "ஏற்று"
+
+msgid "Mount failure"
+msgstr "ஏற்ற முடியவில்லை"
+
+msgid "Mount read-only"
+msgstr "வாசிக்க- மட்டும் ஏற்றவும்"
+
+msgid "Mouse"
+msgstr "சுட்டி"
+
+msgid "Move"
+msgstr "நகர்த்து"
+
+msgid "Move to"
+msgstr "இதற்கு நகர்த்து"
+
+msgid "Moving"
+msgstr "நகர்த்தல்"
+
+msgid "My files over USB"
+msgstr "USB மூலம் என் கோப்புகள்Name"
+
+msgid "Name"
+msgstr "பெயர்"
+
+msgid "Name already exists. Choose a new name."
+msgstr "பெயர் ஏற்கனவே உள்ளது. புதிய பெயரை தேர்ந்தெடுக்கவும்."
+
+msgid "Name ↑"
+msgstr "பெயர் ↑"
+
+msgid "Name…"
+msgstr "கோப்புப் பெயர்…"
+
+msgid "Network"
+msgstr "பிணையம்"
+
+msgid "Network active"
+msgstr "வலைப்பின்னல் செயலில் உள்ளது"
+
+msgid "Network backup"
+msgstr "வலைப்பின்னல் காப்பு"
+
+msgid "Network operation failed"
+msgstr "பிணைய செயல்பாடு தோல்வியடைந்தது"
+
+msgid "Network profiles"
+msgstr "பிணைய பண்புகள்"
+
+msgid "Network removed"
+msgstr "வலைப்பின்னல் நீக்கப்பட்டது"
+
+msgid "Network session ended."
+msgstr "பிணைய அமர்வு முடிந்தது."
+
+msgid "Network task"
+msgstr "வலைப்பின்னல் பணி"
+
+msgid "Network · RX + TX"
+msgstr "வலைப்பின்னல் · RX + TX"
+
+msgid "New"
+msgstr "புதியது"
+
+msgid "New file path"
+msgstr "புதிய கோப்புப் பாதை"
+
+msgid "New folder"
+msgstr "புதிய அடைவு"
+
+msgid "New unencrypted .img file"
+msgstr "புதிய மறையாக்கப்படாத .img கோப்பு"
+
+msgid "Next"
+msgstr "அடுத்தது"
+
+msgid "Next RAM terminal"
+msgstr "அடுத்த RAM முனையம்"
+
+msgid "Next boot target"
+msgstr "அடுத்த துவக்க இலக்கு"
+
+msgid "Next boot · "
+msgstr "அடுத்த துவக்கம் · "
+
+msgid "No Android data or shared boot state."
+msgstr "இல்லை Android தரவு அல்லது பகிரப்பட்ட துவக்க நிலை."
+
+msgid "No IPv4"
+msgstr "IPv4 இல்லை"
+
+msgid "No USB data link"
+msgstr "USB தரவு இணைப்பு இல்லை"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "இந்த தேர்விற்கு USB வரலாறு எதுவும் கிடைக்கவில்லை. முதலில் முழு காப்புக்கோப்பையும் உருவாக்கவும்."
+
+msgid "No adjacent space"
+msgstr "அண்டை இடைவெளி இல்லை"
+
+msgid "No battery"
+msgstr "மின்கலம் இல்லை"
+
+msgid "No differences in these home files."
+msgstr "இந்த இல்ல கோப்புகளில் வேறுபாடுகள் இல்லை."
+
+msgid "No disks"
+msgstr "வட்டு இல்லை"
+
+msgid "No eligible Fedora administrator."
+msgstr "தகுதியற்ற Fedora நிர்வாகி."
+
+msgid "No eligible administrator"
+msgstr "தகுதியான நிர்வாகி இல்லை"
+
+msgid "No eligible archives."
+msgstr "தகுதியான ஆவணங்கள் இல்லை."
+
+msgid "No image"
+msgstr "பிம்பம் இல்லை"
+
+msgid "No items yet."
+msgstr "உருப்படிகள் இல்லை."
+
+msgid "No matches"
+msgstr "பொருத்தங்கள் இல்லை"
+
+msgid "No matching archives."
+msgstr "பொருத்தமான ஆவணங்கள் இல்லை."
+
+msgid "No networks found. Scan again."
+msgstr "பிணையங்கள் எதுவும் கிடைக்கவில்லை. மீண்டும் வருடவும்."
+
+msgid "No partitions in this view."
+msgstr "இந்த காட்சியில் பிரிவுகள் இல்லை."
+
+msgid "No password required"
+msgstr "கடவுச்சொல் தேவையில்லை"
+
+msgid "No records"
+msgstr "பதிவுகள் இல்லை"
+
+msgid "No records available."
+msgstr "பதிவுகள் எதுவும் இல்லை."
+
+msgid "No records to export."
+msgstr "ஏற்றுமதி செய்ய வேண்டிய பதிவுகள் இல்லை."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "கணினியில் இருந்து பதில் இல்லை. சரிபார்க்கவும் USB தரவு கம்பி மற்றும் மீண்டும் முயற்சிக்கவும்."
+
+msgid "No saved computers"
+msgstr "சேமிக்கப்பட்ட கணினிகள் இல்லை"
+
+msgid "No sideload files."
+msgstr "பக்கம் ஏற்ற கோப்புகள் இல்லை."
+
+msgid "No signature"
+msgstr "கையொப்பம் இல்லை"
+
+msgid "No split without extra partitions."
+msgstr "கூடுதல் பிரிவுகள் இல்லாமல் பிரிக்க முடியாது."
+
+msgid "No trusted keyring"
+msgstr "நம்பகமான விசைப்பலகை இல்லை"
+
+msgid "No verified GPT."
+msgstr "GPT சரிபார்க்கப்படவில்லை."
+
+msgid "No verified installation path."
+msgstr "நிறுவப்பட்ட பாதை சரிபார்க்கப்படவில்லை."
+
+msgid "No verified reset image available."
+msgstr "சரிபார்க்கப்பட்ட மீட்டமைப்பு பிம்பம் இல்லை."
+
+msgid "No visible error entries"
+msgstr "தெரியும் பிழை உள்ளீடுகள் இல்லை"
+
+msgid "Normal"
+msgstr "சாதாரணம்"
+
+msgid "Not charging"
+msgstr "சார்ஜ் செய்யப்படவில்லை"
+
+msgid "Not mounted"
+msgstr "ஏற்றப்படவில்லை"
+
+msgid "November"
+msgstr "நவம்பர்"
+
+msgid "OK"
+msgstr "சரி"
+
+msgid "October"
+msgstr "அக்டோபர்"
+
+msgid "Off"
+msgstr "முடக்கத்தில்"
+
+msgid "Offline"
+msgstr "கணினியை நிறுத்தும்போது"
+
+msgid "Offline check"
+msgstr "இணைப்பு இல்லாத சோதனை"
+
+msgid "On"
+msgstr "செயற்படுத்தப்பட்டது"
+
+msgid "On-screen keyboard"
+msgstr "திரை விசைப்பலகை"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "பெயரிடப்படாத சுருக்கங்கள் மட்டுமே USB க்கு எழுதப்படுகின்றன."
+
+msgid "Only empty folders can be deleted."
+msgstr "காலி அடைவுகளை மட்டுமே நீக்க முடியும்."
+
+msgid "Only local package information is shown."
+msgstr "உள்ளமை தொகுப்பு தகவல்கள் மட்டுமே காட்டப்படும்."
+
+msgid "Only the code and brief explanation are included."
+msgstr "குறியீடு மற்றும் குறுகிய விளக்கம் மட்டுமே சேர்க்கப்பட்டுள்ளது."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "உங்கள் கணினியை மட்டுமே நம்புங்கள். இந்த அமர்வு Wi-Fi, SSH, கோப்புகள், காப்பு மற்றும் ukerec மூலம் புதுப்பிப்புகளை நிர்வகிக்க முடியும். Shell பணி இடம் தற்காலிகமானது."
+
+msgid "Open"
+msgstr "திற"
+
+msgid "Open MTP read-only"
+msgstr "MTP வாசிக்க- மட்டும் திற"
+
+msgid "Open USB from Home first."
+msgstr "முதலில் வீட்டிலிருந்து USB ஐ திறக்கவும்."
+
+msgid "Open folder"
+msgstr "அடைவை திற"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP கையொப்பம் சரிபார்க்கப்பட்டது"
+
+msgid "Operation failed"
+msgstr "செயல் தோல்வியடைந்தது"
+
+msgid "Operation failed."
+msgstr "செயல் தோல்வியடைந்தது."
+
+msgid "Operation failed. Try again."
+msgstr "செயல் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்."
+
+msgid "Operation stopped. "
+msgstr "செயல் நிறுத்தப்பட்டது. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "செயல் கிடைக்கவில்லை. துவக்க தேவைகளை சரிபார்க்கவும்."
+
+msgid "Optional partitions"
+msgstr "விருப்பப் பிரிவுகள்"
+
+msgid "Original extent"
+msgstr "ஆரம்ப அளவு"
+
+msgid "Original partition table."
+msgstr "உண்மையான பிரிப்பு அட்டவணை."
+
+msgid "Original userdata capacity"
+msgstr "மூலமான userdata திறன்"
+
+msgid "Other"
+msgstr "மற்றவை"
+
+msgid "Other swap or unsupported kernel"
+msgstr "மற்ற மாற்று அல்லது ஆதரவில்லா கெர்னல்"
+
+msgid "Out of memory"
+msgstr "நினைவகம் இல்லை"
+
+msgid "Over voltage"
+msgstr "அதிக மின்னழுத்தம்"
+
+msgid "Overheat"
+msgstr "அதிக வெப்பம்"
+
+msgid "Overview"
+msgstr "மேலோட்டம்"
+
+msgid "Overwrite data"
+msgstr "தரவை மேல் எழுது"
+
+msgid "Owner"
+msgstr "உரிமையாளர்"
+
+msgid "Owner ID is preserved."
+msgstr "உரிமையாளர் அடையாளம் காக்கப்படுகிறது."
+
+msgid "Ownership"
+msgstr "உரிமை"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG உங்கள் இல்ல அடைவில் சேமிக்கப்பட்டது."
+
+msgid "Package history"
+msgstr "தொகுப்பு வரலாறு"
+
+msgid "Package installation"
+msgstr "தொகுப்பு நிறுவல்"
+
+msgid "Partition backup verified"
+msgstr "பிரிவு காப்புக்கோப்பு சரிபார்க்கப்பட்டது"
+
+msgid "Partition details"
+msgstr "பிரிவு விவரங்கள்"
+
+msgid "Partition disk"
+msgstr "வட்டுப் பிரிவு"
+
+msgid "Partition manager"
+msgstr "பிரிவு மேலாளர்Name"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "பிரிவு திட்டம் · 1 MiB ஒழுங்குபடுத்தல்"
+
+msgid "Partition sizes"
+msgstr "பிரிவு அளவுகள்"
+
+msgid "Partitioning"
+msgstr "பிரித்தல்"
+
+msgid "Partitions"
+msgstr "பிரிவுகள்"
+
+msgid "Passed"
+msgstr "கடந்துவிட்டது"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "இரகசிய வாக்கியம் · 8–128 பைட்டுகள்"
+
+msgid "Password"
+msgstr "கடவுச்சொல்"
+
+msgid "Password and key · 5 min"
+msgstr "கடவுச்சொல் மற்றும் விசை · 5 min"
+
+msgid "Password required"
+msgstr "கடவுச்சொல் தேவை"
+
+msgid "Password · 5 min"
+msgstr "கடவுச்சொல் · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "கடவுச்சொல், செயல் இல்லாத பூட்டு மற்றும் பகிர்வு"
+
+msgid "Paste"
+msgstr "ஒட்டு"
+
+msgid "Pause"
+msgstr "பொறு"
+
+msgid "Paused"
+msgstr "தற்காலிகமாக நிறுத்தப்பட்டது"
+
+msgid "Pending"
+msgstr "காத்திருப்பு"
+
+msgid "Per action"
+msgstr "செயல்"
+
+msgid "Performance"
+msgstr "அதிவேகம்"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "இந்த உருப்படி நிரந்தரமாக நீக்கப்பட வேண்டுமா? இதை செயல் நீக்க முடியாது."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "இணைப்பு இல்லாமல் 20 நொடிகளுக்கு பிறகு அனுமதி காலாவதியாகும். நீங்கள் மீண்டும் முயற்சி செய்யலாம்."
+
+msgid "Permissions"
+msgstr "அனுமதிகள்"
+
+msgid "Personal data and extra apps are shared."
+msgstr "தனிப்பட்ட தகவல்கள் மற்றும் கூடுதல் பயன்பாடுகள் பகிரப்படுகின்றன."
+
+msgid "Physical keyboard"
+msgstr "இயற்கை விசைப்பலகை"
+
+msgid "Physical partitions"
+msgstr "இயல்பான பிரிவுகள்"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "இடம் 24 Dec நிலையான அல்லது ஆதரவு Xiaomi மென்பொருள் ZIP இல் USB இயக்கி root அல்லது இயக்கு adb sideload file.zip கணினியில். இந்த படி கோப்பினை மட்டும் ஏற்றுகிறது RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "வெளியீட்டாளரின் பொருந்தக்கூடிய .zip.asc கையொப்பத்தை ZIP க்கு அருகில் வைக்கவும்."
+
+msgid "Plan new layout"
+msgstr "புதிய உருவரையை திட்டமிடு"
+
+msgid "Planned · information only"
+msgstr "திட்டமிடப்பட்டது · தகவல் மட்டும்"
+
+msgid "Please wait…"
+msgstr "காத்திருக்கவும்…"
+
+msgid "Poor"
+msgstr "குறைந்த"
+
+msgid "Power button · Turn off display"
+msgstr "மின் பொத்தான் · காட்சியை நிறுத்து"
+
+msgid "Power or layout changed"
+msgstr "மின்சாரம் அல்லது உருவரை மாற்றப்பட்டது"
+
+msgid "Power source"
+msgstr "மின்சக்தி"
+
+msgid "Powered"
+msgstr "ஆற்றல்"
+
+msgid "Preflight changed"
+msgstr "முந்தைய சரிபார்ப்பு மாற்றப்பட்டது"
+
+msgid "Prepares files only. No partition writes."
+msgstr "கோப்புகளை மட்டும் தயார் செய்கிறது. பிரிவு எழுதப்படவில்லை."
+
+msgid "Preparing encrypted backup"
+msgstr "மறையாக்கப்பட்ட காப்பகத்தை தயாரிக்கிறது"
+
+msgid "Preparing installation"
+msgstr "நிறுவுவதற்கு தயாராகிறது"
+
+msgid "Preparing system files…"
+msgstr "கணினி கோப்புகள் தயார்படுத்தப்படுகின்றன…"
+
+msgid "Preview"
+msgstr "முன்தோற்றம்"
+
+msgid "Preview unavailable."
+msgstr "முன்பார்வை கிடைக்கவில்லை."
+
+msgid "Previous"
+msgstr "முந்தையது"
+
+msgid "Previous boot"
+msgstr "முந்தைய துவக்கம்"
+
+msgid "Privacy"
+msgstr "தனியுரிமை"
+
+msgid "Processes"
+msgstr "செயல்கள்"
+
+msgid "Processing"
+msgstr "செயலாக்கம்"
+
+msgid "Processor"
+msgstr "கணிப்பி"
+
+msgid "Profile permissions"
+msgstr "பண்பு அனுமதிகள்"
+
+msgid "Properties"
+msgstr "பண்புகள்"
+
+msgid "Proposed layout"
+msgstr "பரிந்துரைக்கப்பட்ட உருவரை"
+
+msgid "Protected"
+msgstr "பாதுகாக்கப்பட்ட"
+
+msgid "Protected partition · Cannot edit"
+msgstr "பாதுகாக்கப்பட்ட பிரிவு · திருத்த முடியவில்லை"
+
+msgid "Protective MBR signature differs"
+msgstr "பாதுகாப்பு MBR கையொப்பம் வேறுபடுகிறது"
+
+msgid "Queue"
+msgstr "வரிசை"
+
+msgid "RAM copy required"
+msgstr "RAM இல் ஒரு நகல் தேவைப்படுகிறது"
+
+msgid "RAM only"
+msgstr "RAM மட்டும்"
+
+msgid "RPM database"
+msgstr "RPM தரவுத்தளம்"
+
+msgid "RPM integrity"
+msgstr "RPM முழுமை"
+
+msgid "Raw disk access"
+msgstr "ரா வட்டு அணுகல்"
+
+msgid "Raw partition"
+msgstr "கோப்பு முறைமை இல்லாத வட்டு பிரிவு"
+
+msgid "Read"
+msgstr "சிவப்பு"
+
+msgid "Read USB drive"
+msgstr "USB இயக்கிComment"
+
+msgid "Read only"
+msgstr "வாசிக்க மட்டும்"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "படிக்க மட்டும் · ஏற்கனவே உள்ள கோப்புகள் மாற்றப்படவில்லை."
+
+msgid "Read only · GPT"
+msgstr "வாசிக்க மட்டும் · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "முழுப் பிரிவையும் படிக்கவும் மறையாக்கப்பட்ட பிம்பத்தை சேமிக்கவும் USB. இரண்டு துவக்க இடங்கள் மாற்றப்படாமல் இருக்கின்றன."
+
+msgid "Read-only MTP"
+msgstr "வாசிக்க- மட்டும் MTP"
+
+msgid "Read-only inspection"
+msgstr "படிக்க- மட்டும் பரிசோதனை"
+
+msgid "Read-only location or access denied."
+msgstr "வாசிக்க- மட்டும் இடம் அல்லது அணுகல் மறுக்கப்பட்டது."
+
+msgid "Read-only snapshot"
+msgstr "வாசிக்க- மட்டும் காட்சி"
+
+msgid "Read-only snapshot created"
+msgstr "வாசிக்க- மட்டும் காட்சி உருவாக்கப்பட்டது"
+
+msgid "Readback mismatch"
+msgstr "எழுதிய பிறகு சரிபார்த்தல் தோல்வியடைந்தது"
+
+msgid "Reading USB…"
+msgstr "படித்தல் USB…"
+
+msgid "Reboot system"
+msgstr "கணினியை மீளத் துவக்கு"
+
+msgid "Receive ZIP"
+msgstr "ZIP ஐ பெறு"
+
+msgid "Reclaimable"
+msgstr "மீளப்பெறக்கூடிய நினைவகம்"
+
+msgid "Recovery"
+msgstr "மீட்பு"
+
+msgid "Recovery key saved."
+msgstr "மீட்பு விசை சேமிக்கப்பட்டது."
+
+msgid "Recovery login only"
+msgstr "மீட்டெடுப்பு நுழைவு மட்டும்"
+
+msgid "Recovery slots"
+msgstr "மீட்பு இடங்கள்"
+
+msgid "Recovery wizard"
+msgstr "மீட்பு வழிகாட்டி"
+
+msgid "Redact logs"
+msgstr "பதிவுகளை திருத்து"
+
+msgid "Refresh"
+msgstr "புதுப்பி"
+
+msgid "Refresh current sizes."
+msgstr "தற்போதைய அளவுகளை புதுப்பி."
+
+msgid "Regular archive required"
+msgstr "வழக்கமான காப்பகம் தேவை"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "மறுநிறுவுக Fedora கணக்கை நிர்வகிப்பவர்(களான மலக்கு)கள் மீதும் சத்தியமாக- /home?"
+
+msgid "Reject"
+msgstr "மறு"
+
+msgid "Rejected · "
+msgstr "நிராகரிக்கப்பட்ட · "
+
+msgid "Release"
+msgstr "வெளியீடு"
+
+msgid "Release to unlock"
+msgstr "திறக்க விடு"
+
+msgid "Remove"
+msgstr "நீக்கு"
+
+msgid "Removes extra Linux partitions."
+msgstr "கூடுதலாக நீக்குகிறது Linux பிரிவுகள்."
+
+msgid "Rename"
+msgstr "மறுபெயரிடு"
+
+msgid "Repair"
+msgstr "பழுதுபார்ப்பு"
+
+msgid "Repair core packages"
+msgstr "மையத் தொகுப்புகளை திருத்துக"
+
+msgid "Repair system"
+msgstr "சீர்செய்தல் அமைப்பு"
+
+msgid "Repair with DNF"
+msgstr "DNF உடன் சரிசெய்"
+
+msgid "Repair…"
+msgstr "சீர்செய்…"
+
+msgid "Report"
+msgstr "அறிக்கை"
+
+msgid "Requires a known host and key."
+msgstr "தெரிந்த கணினி மற்றும் விசையை தேவை."
+
+msgid "Requires signed installation media."
+msgstr "கையொப்பமிடப்பட்ட நிறுவல் ஊடகம் தேவை."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "இந்த சாதனத்தில் இருந்து உண்மையான GPT காப்புக்கோப்பு தேவைப்படுகிறது."
+
+msgid "Rescue image size"
+msgstr "பிம்ப அளவை காப்பாற்று"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "குறைந்தபட்சம் சேமி 40 GiB இதற்கு Fedora."
+
+msgid "Reset"
+msgstr "மீட்டமை"
+
+msgid "Reset Fedora"
+msgstr "மீட்டமை Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP மற்றும் DNS யை தானாகவே மீட்டமை?"
+
+msgid "Reset Linux"
+msgstr "மீட்டமை Linux"
+
+msgid "Reset complete"
+msgstr "மீட்டமைப்பு முடிந்தது"
+
+msgid "Restart"
+msgstr "மீள்துவக்கு"
+
+msgid "Restart confirmation"
+msgstr "உறுதிப்படுத்தல் மறுநிகழ்வு"
+
+msgid "Restart now?"
+msgstr "இப்பொழுது மீண்டும் துவக்கவா?"
+
+msgid "Restore"
+msgstr "மீட்டெடு"
+
+msgid "Restore a file from this archive"
+msgstr "இந்த காப்பகத்தில் இருந்து கோப்பினை மீட்டெடு"
+
+msgid "Restore local kernel"
+msgstr "உள்ளமை கெர்னலை மீளமை"
+
+msgid "Restore one file"
+msgstr "ஒரு கோப்பினை மீட்டெடு"
+
+msgid "Restore stock"
+msgstr "சேமிப்பை மீளமை"
+
+msgid "Restore stock layout"
+msgstr "சேமிக்கப்பட்ட உருவரையை மீட்டெடு"
+
+msgid "Restore the original swappiness."
+msgstr "துவக்க சுபாவத்தை மீட்டெடு."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "பொருந்தக்கூடிய RPM-சோதிக்கபட்ட linux.img இல் இருந்து vmlinuz ஐ மீட்டெடு. மூலத்தை வைத்திருக்கவும். தொடக்க இடங்கள் மாற்றப்படாமல் இருக்கும்."
+
+msgid "Restore your primary group"
+msgstr "உங்கள் முதன்மை குழுவை மீளமை"
+
+msgid "Restores the Android data partition."
+msgstr "காட்சியை மீட்டெடு Android தரவுப் பிரிவு."
+
+msgid "Resume"
+msgstr "தொடர்"
+
+msgid "Resume chain"
+msgstr "தொடர் சங்கிலி"
+
+msgid "Retry"
+msgstr "மீண்டும் முயற்சி"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "வீடு திரும்ப, ext4 அல்லது exFAT இயக்கியை இணைத்து காப்புக்கோப்பு மூலம் திறக்கவும்."
+
+msgid "Review"
+msgstr "மீள்நோக்கு"
+
+msgid "Review and extract to a folder"
+msgstr "ஆவணத்தை பிரித்தெடு"
+
+msgid "Review errors and export a report"
+msgstr "பிழைகளை பரிசீலித்து அறிக்கை ஏற்றுமதி செய்"
+
+msgid "Review required"
+msgstr "மீளாய்வு தேவை"
+
+msgid "Review…"
+msgstr "மீள்நோக்கு…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "தரவு இழப்பு அபாயம். இலக்கை சரிபார்க்கவும்."
+
+msgid "Role and state"
+msgstr "பங்கும் நிலையும்"
+
+msgid "Role, speed and power"
+msgstr "பங்கு, வேகம் மற்றும் ஆற்றல்"
+
+msgid "Root digest mismatch"
+msgstr "மூல கோப்புமுறை செக்சம் பொருந்தவில்லை"
+
+msgid "Root only"
+msgstr "ரூட் மட்டும்"
+
+msgid "Root unverified"
+msgstr "ரூட் சரிபார்க்கப்படவில்லை"
+
+msgid "Rotation"
+msgstr "சுழற்சி"
+
+msgid "Running kernel"
+msgstr "இயங்கும் உட்கரு"
+
+msgid "Rust shell"
+msgstr "ரஸ்ட் ஓடு"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "ரஸ்ட் ஓடு அல்லது Fedora க்ரோட்"
+
+msgid "SELinux labels"
+msgstr "SELinux அடையாளங்கள்"
+
+msgid "SHA finish"
+msgstr "SHA முடிக்க முடியவில்லை"
+
+msgid "SHA init"
+msgstr "SHA யை துவக்க முடியவில்லை"
+
+msgid "SHA update"
+msgstr "SHA ஐ புதுப்பிக்க முடியவில்லை"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 சரிபார்க்கப்பட்டது. நிறுவப்படவில்லை."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 பொருத்தங்கள் · கையொப்பமிடப்படாத"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 பொருந்தவில்லை"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 சரிபார்க்கப்பட்டது"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 சரிபார்க்கப்பட்டது · கையொப்பத்தை சரிபார்"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 சரிபார்க்கப்பட்டது. பிரிவு எழுதப்படவில்லை."
+
+msgid "SSH destination"
+msgstr "SSH இலக்கு"
+
+msgid "SSH key only"
+msgstr "SSH விசை மட்டும்"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi க்கு மேல்"
+
+msgid "SSH with password"
+msgstr "கடவுச்சொல்லுடன் SSH"
+
+msgid "Safety checks"
+msgstr "பாதுகாப்பு சோதனைகள்"
+
+msgid "Safety timer expire"
+msgstr "பாதுகாப்பு நேரம் முடிந்தது"
+
+msgid "Sample text"
+msgstr "மாதிரி உரை"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "மாதிரி உரை மட்டும். கடவுச்சொல்லை உள்ளிட வேண்டாம்."
+
+msgid "Saturday"
+msgstr "சனி"
+
+msgid "Save"
+msgstr "சேமி"
+
+msgid "Save GPT"
+msgstr "GPT சேமி"
+
+msgid "Save GPT to RAM"
+msgstr "GPT ஐ RAM க்கு சேமி"
+
+msgid "Save GPT to USB and check"
+msgstr "சேமி GPT இரண்டு USB மற்றும் சரிபார்"
+
+msgid "Save network   ·   Off"
+msgstr "பிணையத்தை சேமி ·   முடக்கப்பட்டது"
+
+msgid "Save network   ·   On"
+msgstr "பிணையத்தை சேமி ·   செயல்படுத்து"
+
+msgid "Save permissions"
+msgstr "அனுமதிகளை சேமி"
+
+msgid "Save · Off"
+msgstr "சேமித்தல் · முடக்கப்பட்டது"
+
+msgid "Save · On"
+msgstr "சேமி · ஆன்"
+
+msgid "Saved networks"
+msgstr "சேமிக்கப்பட்ட பிணையங்கள்"
+
+msgid "Saved password"
+msgstr "கடவுச்சொல் சேமிக்கப்பட்டது"
+
+msgid "Saved · Reconnect to apply"
+msgstr "சேமிக்கப்பட்டது · பயன்படுத்த மீண்டும் இணைக்கவும்"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB இல் GPT காப்புக்கோப்பினை சேமிக்கிறது."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "அளவு, வெளிச்சம், தலைப்பு மற்றும் சுழற்சி"
+
+msgid "Scan"
+msgstr "வருடு"
+
+msgid "Scanning"
+msgstr "வருடு"
+
+msgid "Scanning…"
+msgstr "வருடு…"
+
+msgid "Screen off"
+msgstr "திரையை மூடு"
+
+msgid "Screenshot"
+msgstr "திரைப்பிடிப்பு"
+
+msgid "Search"
+msgstr "தேடு"
+
+msgid "Search folder"
+msgstr "அடைவினை தேடு"
+
+msgid "Second only"
+msgstr "இரண்டாவது மட்டும்"
+
+msgid "Security and privacy"
+msgstr "பாதுகாப்பும் தனியுரிமையும்"
+
+msgid "Select"
+msgstr "தேர்ந்தெடு"
+
+msgid "Select USB data partition"
+msgstr "தேர்ந்தெடு USB தரவுப் பிரிவு"
+
+msgid "Select a layout or stock restore first."
+msgstr "முதலில் ஒரு உருவரையை தேர்ந்தெடு அல்லது சேமிப்பு மீட்டமை."
+
+msgid "Select all"
+msgstr "அனைத்தையும் தேர்ந்தெடு"
+
+msgid "Select files"
+msgstr "கோப்புகளை தேர்ந்தெடு"
+
+msgid "Select files and verify the copy"
+msgstr "கோப்புகளை தேர்ந்தெடுத்து நகலெடு"
+
+msgid "Select second archive"
+msgstr "இரண்டாவது காப்பகத்தை தேர்ந்தெடு"
+
+msgid "Select the other slot to verify it."
+msgstr "அதை சரிபார்க்க மற்ற slotஐ தேர்ந்தெடுக்கவும்."
+
+msgid "Select to preview"
+msgstr "முன்பார்வைக்கான தேர்வு"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "தேர்ந்தெடுக்கப்பட்ட கோப்புகள் USB க்கு நகலெடுக்கப்படும் மற்றும் சரிபார்க்கப்படும்."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "கையொப்பமிடப்பட்ட பிம்பத்தை அனுப்பவும் அல்லது உள்ளிடு USB இயக்கி."
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB முறையில் கையொப்பத்தை அனுப்பு."
+
+msgid "September"
+msgstr "செப்டம்பர்"
+
+msgid "Serial shell"
+msgstr "தொடர் ஓடு"
+
+msgid "Serial shell active"
+msgstr "தொடர் ஓடு செயல்படுகிறது"
+
+msgid "Server active"
+msgstr "சேவையகம் செயல்படுகிறது"
+
+msgid "Services"
+msgstr "சேவைகள்"
+
+msgid "Session"
+msgstr "அமர்வு"
+
+msgid "Session closed. Sign in again."
+msgstr "அமர்வு மூடப்பட்டது. மீண்டும் நுழையவும்."
+
+msgid "Session key installed."
+msgstr "அமர்வு விசை நிறுவப்பட்டது."
+
+msgid "Session only"
+msgstr "அமர்வு மட்டும்"
+
+msgid "Set SSH password"
+msgstr "SSH கடவுச்சொல்லை அமை"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "மீட்டெடுக்க கடவுச்சொல்லை அமைக்கவும். பிணைய இணைப்பு நிறுத்தப்பட்டால் கோப்புகள் மற்றும் விசைகள் அழிந்துவிடும்."
+
+msgid "Set an SSH password"
+msgstr "SSH கடவுச்சொல்லை அமை"
+
+msgid "Set password and start SSH"
+msgstr "கடவுச்சொல்லை அமைத்து SSH ஐ துவக்கு"
+
+msgid "Set size"
+msgstr "அளவை அமை"
+
+msgid "Set start"
+msgstr "துவக்கத்தை அமை"
+
+msgid "Settings"
+msgstr "அமைப்புகள்"
+
+msgid "Settings · Could not save"
+msgstr "அமைப்புகள் · சேமிக்க முடியவில்லை"
+
+msgid "Setup"
+msgstr "அமைப்பு"
+
+msgid "Setup preparation"
+msgstr "அமைப்பு தயாரிப்பு"
+
+msgid "Share Linux volume"
+msgstr "பகிர் Linux அளவு"
+
+msgid "Sharing /home over MTP"
+msgstr "MTP மூலம் /home பகிர்தல்"
+
+msgid "Shell"
+msgstr "ஓடு"
+
+msgid "Shell and files"
+msgstr "ஓடு மற்றும் கோப்புகள்"
+
+msgid "Short image"
+msgstr "பிம்பம் மிகவும் குறுகியது"
+
+msgid "Show"
+msgstr "காட்டு"
+
+msgid "Show partitions"
+msgstr "பிரிவுகளைக் காட்டு"
+
+msgid "Shrinking disabled"
+msgstr "குறுக்கீடு முடக்கப்பட்டது"
+
+msgid "Sign in as an administrator"
+msgstr "நிர்வாகியாக நுழை"
+
+msgid "Sign in to the terminal"
+msgstr "முனையத்தில் நுழை"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "உங்கள் பெயருடன் நுழைக Fedora கடவுச்சொல் அல்லது அனுப்பு Ed25519 பொது விசையுடன் ssh-key தொடர்."
+
+msgid "Signature check"
+msgstr "கையொப்பம் சரிபார்"
+
+msgid "Signature present"
+msgstr "கையொப்பம் உள்ளது"
+
+msgid "Signed receipts"
+msgstr "கையொப்பமிடப்பட்ட விநியோகங்கள்"
+
+msgid "Since install "
+msgstr "நிறுவப்பட்டதிலிருந்து "
+
+msgid "Size"
+msgstr "அளவு"
+
+msgid "Size "
+msgstr "அளவு "
+
+msgid "Size ↓"
+msgstr "அளவு ↓"
+
+msgid "Slot"
+msgstr "துவக்க இடம்"
+
+msgid "Slot "
+msgstr "துவக்க இடம் "
+
+msgid "Slot change currently locked."
+msgstr "இடம் மாற்றம் தற்பொழுது பூட்டப்பட்டுள்ளது."
+
+msgid "Slot unavailable"
+msgstr "இடம் கிடைக்கவில்லை"
+
+msgid "Snapshot"
+msgstr "ஸ்நேப்ஷாட்"
+
+msgid "Snapshots"
+msgstr "காட்சிகள்"
+
+msgid "Sorting"
+msgstr "வரிசைப்படுத்துகிறது"
+
+msgid "Source"
+msgstr "மூலம்"
+
+msgid "Source or mounted USB drive missing."
+msgstr "மூலமோ அல்லது ஏற்றமோ USB இயக்கி காணவில்லை."
+
+msgid "Space"
+msgstr "இடைவெளி"
+
+msgid "Space allocation"
+msgstr "இட ஒதுக்கீடு"
+
+msgid "Space released   ·   "
+msgstr "இடைவெளி விடுவிக்கப்பட்டது   ·   "
+
+msgid "Space · "
+msgstr "இடைவெளி · "
+
+msgid "Speed / maximum"
+msgstr "வேகம் / அதிகபட்சம்"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "நிலையான பதிப்பு · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "நிலைப்படுத்தப்பட்ட"
+
+msgid "Standalone Recovery"
+msgstr "தனியாக மீட்டெடு"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "தனித்தனியாக மீட்பு · PID 1"
+
+msgid "Start"
+msgstr "துவக்கு"
+
+msgid "Start "
+msgstr "& துவக்கு "
+
+msgid "Start ZRAM"
+msgstr "ZRAM ஐ துவக்கு"
+
+msgid "Start backup"
+msgstr "காப்பகத்தை துவக்கு"
+
+msgid "Start repair"
+msgstr "சீரமைப்பை துவக்கு"
+
+msgid "Starting"
+msgstr "துவங்குகிறது"
+
+msgid "Starting ADB…"
+msgstr "ADB துவக்கப்படுகிறது…"
+
+msgid "Starting network services…"
+msgstr "பிணைய சேவைகளை துவக்குகிறது…"
+
+msgid "Status"
+msgstr "நிலை"
+
+msgid "Stock images required"
+msgstr "சேமிப்பு படங்கள் தேவை"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "சேமிப்பு userdata அளவு சிக்கல். பிரிவை சரிசெய்."
+
+msgid "Stop"
+msgstr "நிறுத்து"
+
+msgid "Stop SSH"
+msgstr "SSH நிறுத்து"
+
+msgid "Stop empty ZRAM"
+msgstr "காலி ZRAM ஐ நிறுத்து"
+
+msgid "Stop network"
+msgstr "பிணையத்தை நிறுத்து"
+
+msgid "Stop networking and serial first."
+msgstr "வலைப்பின்னல் மற்றும் தொடர் முதலில் நிறுத்து."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB துவக்கத்திற்கு முன் பிணையத்தை நிறுத்தவும்."
+
+msgid "Stop networking first."
+msgstr "வலைப்பின்னலை முதலில் நிறுத்து."
+
+msgid "Stop serial first."
+msgstr "தொடர் முதலில் நிறுத்து."
+
+msgid "Stop sharing"
+msgstr "பகிர்வதை நிறுத்து"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "பரிமாற்றத்திற்குப் பிறகு பகிர்வதை நிறுத்து. Fedora / Xiaomi ZIP ல் சரிபார்க்கவும். RAM க்கு மட்டுமே எழுதுகிறது."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Wi-Fi பக்கத்தில் பிணைய அமர்வை முதலில் நிறுத்து."
+
+msgid "Stopping"
+msgstr "நிறுத்தப்படுகிறது"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "பிழையில் நிறுத்துகிறது. முடிந்த நகல்கள் சேமிக்கப்படும்."
+
+msgid "Storage"
+msgstr "சேமிப்பு இடம்"
+
+msgid "Storage check"
+msgstr "சேமிப்பு சோதனை"
+
+msgid "Storage or system change"
+msgstr "சேமிப்பு அல்லது அமைப்பு மாற்றம்"
+
+msgid "Storage usage"
+msgstr "சேமிப்பு பயன்பாடு"
+
+msgid "Storage —"
+msgstr "சேமிப்பு —"
+
+msgid "Stylus"
+msgstr "ஸ்டைலஸ்"
+
+msgid "Summary"
+msgstr "சுருக்கம்"
+
+msgid "Summary exported"
+msgstr "சுருக்கம் ஏற்றுமதி செய்யப்பட்டது"
+
+msgid "Sunday"
+msgstr "ஞாயிறு"
+
+msgid "Super digest mismatch"
+msgstr "super க்கு தவறான செக்சம்"
+
+msgid "Supported"
+msgstr "ஆதரவு"
+
+msgid "Suspended"
+msgstr "முடக்கப்பட்டுள்ளது"
+
+msgid "Swap"
+msgstr "மாற்று நினைவகம்"
+
+msgid "Swap in use · clears on reboot"
+msgstr "மாற்று பயன்பாட்டில் உள்ளது · மீளத் துவக்கும்போது துடைக்கப்படும்"
+
+msgid "Swap · At least 1 GiB"
+msgstr "மாற்று · குறைந்தது 1 GiB"
+
+msgid "Swappiness"
+msgstr "பரிமாற்ற நோக்கம்"
+
+msgid "Swipe up to unlock"
+msgstr "சாவியை திறக்க மேலே நகர்த்து"
+
+msgid "Sync failed"
+msgstr "ஒத்திசைவு தோல்வியடைந்தது"
+
+msgid "System and disk"
+msgstr "கணினியும் வட்டும்"
+
+msgid "System archives"
+msgstr "கணினி காப்பகங்கள்"
+
+msgid "System files can be changed or deleted."
+msgstr "கணினி கோப்புகள் மாற்றப்படலாம் அல்லது நீக்கப்படலாம்."
+
+msgid "System health"
+msgstr "கணினி நிலை"
+
+msgid "System repair"
+msgstr "கணினி சீரமை"
+
+msgid "System slot"
+msgstr "அமைப்பு இடம்"
+
+msgid "System slots"
+msgstr "கணினி துவக்க இடங்கள்"
+
+msgid "System summary"
+msgstr "கணினி சுருக்கம்"
+
+msgid "System terminal"
+msgstr "அமைப்பு முனையம்"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP க்கு தட்டவும் மற்றும் தொடரவும்"
+
+msgid "Tap to change a filter"
+msgstr "வடிகட்டியை மாற்ற க்ளிக் செய்யவும்"
+
+msgid "Target"
+msgstr "இலக்கு"
+
+msgid "Target folder already exists."
+msgstr "இலக்கு அடைவு ஏற்கனவே உள்ளது."
+
+msgid "Task"
+msgstr "பணி"
+
+msgid "Task session"
+msgstr "பணி அமர்வு"
+
+msgid "Temperature"
+msgstr "வெப்பநிலை"
+
+msgid "Temporary RAM session"
+msgstr "தற்காலிக RAM அமர்வு"
+
+msgid "Temporary files · RAM"
+msgstr "தற்காலிக கோப்புகள் · RAM"
+
+msgid "Terminal"
+msgstr "முனையம்"
+
+msgid "Terminal limit"
+msgstr "முனைய வரம்பு"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "துவக்க பிம்பம் மற்றும் திரும்பச் செல்லும் பாதை சரிபார்க்க முடியவில்லை. செயல்படும் இடத்தை வைத்திருக்கவும்."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "சேரும் இடம் மூலத்திலிருந்து வேறுபடுகிறது. மூலத்தை வைத்திருக்கவும் மற்றொரு இயக்கியை முயற்சி செய்யவும்."
+
+msgid "The original GPT cannot restore files."
+msgstr "உண்மையான GPT கோப்புகளை மீட்டெடுக்க முடியாது."
+
+msgid "Thermals"
+msgstr "வெப்பம்"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "இந்த பங்குகளை சேர்க்க இயலாது Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "இந்த காப்புப்பிரதி வீட்டு கோப்புகளை தவிர்க்கிறது."
+
+msgid "This control requires an active desktop session."
+msgstr "இந்த கட்டுப்பாட்டுக்கு இயங்கும் மேல்மேசை அமர்வு தேவை."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "இந்த செயல்பாட்டிற்கு நிறுவப்பட்ட மென்பொருள் தேவை Fedora நிர்வாகி."
+
+msgid "Thursday"
+msgstr "வியாழன்"
+
+msgid "Timeout"
+msgstr "நேரம் முடிந்தது"
+
+msgid "Total"
+msgstr "மொத்தம்"
+
+msgid "Total DNF cache "
+msgstr "மொத்த DNF தற்காலிக சேமிப்பு "
+
+msgid "Touch to apply"
+msgstr "செயல்படுத்துவதற்கு வருடவும்"
+
+msgid "Trailing image bytes"
+msgstr "பிம்பத்திற்கு பின் கூடுதல் பைட்டுகள்"
+
+msgid "Transfer cancelled."
+msgstr "மாற்றம் ரத்து செய்யப்பட்டது."
+
+msgid "Transfer complete"
+msgstr "பரிமாற்றம் முடிந்தது"
+
+msgid "Transfer error"
+msgstr "பரிமாற்ற பிழை"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "பரிமாற்றம் மட்டும் · நிறுவலுக்கு கையொப்பம் தேவை"
+
+msgid "Transfer state unavailable."
+msgstr "மாற்று நிலை கிடைக்கவில்லை."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP இல் முடிக்கப்படாத கோப்பு"
+
+msgid "Trusted computer · SHA-256"
+msgstr "நம்பகமான கணினி · SHA-256"
+
+msgid "Trusted computers"
+msgstr "நம்பகமான கணினிகள்"
+
+msgid "Tuesday"
+msgstr "செவ்வாய்"
+
+msgid "Turbo charge"
+msgstr "துர்போ சார்ஜ்"
+
+msgid "Turbo charging"
+msgstr "டர்போ சார்ஜிங்"
+
+msgid "Two Fedora copies"
+msgstr "இரண்டு Fedora நகல்"
+
+msgid "Type WRITE to confirm"
+msgstr "உறுதிப்படுத்த WRITEஐ உள்ளிடு"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "உறுதிசெய்ய நுழை · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS மற்றும் உரிமை"
+
+msgid "UFS driver"
+msgstr "UFS இயக்கி பிழை"
+
+msgid "UFS free"
+msgstr "UFS இலவசம்"
+
+msgid "UFS partitions"
+msgstr "UFS பிரிவுகள்"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · தேவையற்ற தொகுதிகள்"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   ஒவ்வொரு தேர்வும் தன்னுடைய காப்புச் சாலையை கொண்டுள்ளது"
+
+msgid "USB + network"
+msgstr "USB + பிணையத்தின்"
+
+msgid "USB Connection"
+msgstr "USB இணைப்புComment"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB வட்டு   /   முழு காப்புக்கோப்பு Linux பிரிவு"
+
+msgid "USB and downloaded archives"
+msgstr "USB மற்றும் பதிவிறக்கப்பட்ட காப்பகங்கள்"
+
+msgid "USB and snapshots"
+msgstr "USB மற்றும் நிலைப்படங்கள்"
+
+msgid "USB backup"
+msgstr "USB காப்புக்கோப்பு"
+
+msgid "USB backups"
+msgstr "USB காப்புக்கோப்பு"
+
+msgid "USB chain verified"
+msgstr "USB இணைப்பு சரிபார்க்கப்பட்டது"
+
+msgid "USB change · Data loss risk"
+msgstr "USB மாற்றம் · தரவு இழப்பு அபாயம்"
+
+msgid "USB configured"
+msgstr "USB வடிவமைக்கப்பட்டது"
+
+msgid "USB connection"
+msgstr "USB இணைப்பு"
+
+msgid "USB devices"
+msgstr "USB சாதனங்கள்"
+
+msgid "USB drive"
+msgstr "USB இயக்கி"
+
+msgid "USB error"
+msgstr "USB பிழை"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB அடைவு  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB காலியான இடம்"
+
+msgid "USB image detected"
+msgstr "USB பிம்பம் கண்டறியப்பட்டது"
+
+msgid "USB input is detected automatically."
+msgstr "USB உள்ளீடு தானாகவே கண்டுபிடிக்கப்படுகிறது."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB அல்லது ADB · மூல ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB பிரிவு எழுதப்பட்டது மற்றும் சரிபார்க்கப்பட்டது"
+
+msgid "USB policy blocks MTP before login."
+msgstr "உள்நுழைவதற்கு முன்னர் USB கொள்கை MTP யை தடுக்கிறது."
+
+msgid "USB policy blocks data before login."
+msgstr "உள்நுழைவதற்கு முன் USB கொள்கை தரவை தடுக்கிறது."
+
+msgid "USB recovery media"
+msgstr "USB மீட்பு ஊடகம்"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root அடைவு · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB அமைப்பு"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB பகிர்வு சாதன உறுதிப்படுத்தலுக்கு காத்திருக்கிறது."
+
+msgid "USB tools"
+msgstr "USB கருவிகள்Name"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB கிடைக்கவில்லை. பகிர்தல் முடக்கப்பட்டுள்ளது."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, வைஃபை மற்றும் SSH"
+
+msgid "Unallocated"
+msgstr "ஒதுக்கப்படாத"
+
+msgid "Unavailable"
+msgstr "பயன்படுத்த முடியாது"
+
+msgid "Undo"
+msgstr "செயல் நீக்கு"
+
+msgid "Undo only the last unused creation"
+msgstr "கடைசியாக பயன்படுத்தப்படாத உருவாக்கத்தை மட்டும் செயல் நீக்கு"
+
+msgid "Undo…"
+msgstr "செயல் நீக்கு…"
+
+msgid "Unexpected UFS extent"
+msgstr "எதிர்பாராத UFS வரம்பு"
+
+msgid "Unexpected shutdown"
+msgstr "எதிர்பாராத நிறுத்தம்"
+
+msgid "Unknown"
+msgstr "தெரியாதது"
+
+msgid "Unlock"
+msgstr "திற"
+
+msgid "Unlock encrypted storage"
+msgstr "மறையாக்கப்பட்ட சேமிப்பை திற"
+
+msgid "Unlock rotation"
+msgstr "சுழற்சியை திற"
+
+msgid "Unlock storage"
+msgstr "சேமிப்பை திற"
+
+msgid "Unlock the encrypted disk first."
+msgstr "மறையாக்கப்பட்ட வட்டை முதன் முதலில் மூடவும்."
+
+msgid "Unmount"
+msgstr "இறக்கு"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "இறக்கு Fedora வாசிக்க- மட்டும் இயக்கவும் e2fsck சரிபார்."
+
+msgid "Unsafe device or power state"
+msgstr "பாதுகாப்பற்ற சாதனம் அல்லது மின் நிலை"
+
+msgid "Unspecified failure"
+msgstr "குறிப்பிடப்படாத தோல்வி"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ஆதரவில்லாத அல்லது பழுதடைந்த Uke ஃபார்ம்வேர் ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ஆதரவில்லாத அல்லது சேதமடைந்த fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "ஆதரவில்லா payload"
+
+msgid "Unsupported sparse chunk"
+msgstr "ஆதரிக்கப்படாத சிறிது பிம்பப் பகுதி"
+
+msgid "Until reboot"
+msgstr "மறுதொடக்கம் வரை"
+
+msgid "Unverified partition geometry"
+msgstr "சரிபார்க்கப்படாத பிரிவு வடிவமைப்பு"
+
+msgid "Update"
+msgstr "புதுப்பி"
+
+msgid "Update Fedora"
+msgstr "புதுப்பி Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "DNF உடன் புதுப்பித்தல் அல்லது சீரமை"
+
+msgid "Updating"
+msgstr "மேம்படுத்துகிறது"
+
+msgid "Uptime"
+msgstr "இயங்குநேரம்"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "பதிவு செய்யப்பட்ட SSH விசையை 15 நிமிடங்கள் வரை பயன்படுத்தவும். பிணையத்தை மூடுவது அல்லது நிறுத்துவது அணுகலை முடிக்கும்."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "பயன்படுத்த முடியாதவற்றை பயன்படுத்து USB ஊடகம் மட்டும். கோப்பு அமைப்பு மாற்றப்படவில்லை."
+
+msgid "Use key only"
+msgstr "விசை மட்டும் பயன்படுத்து"
+
+msgid "Use the built-in touchscreen."
+msgstr "உள்ளமைந்த தொடுதிரையைப் பயன்படுத்து."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "தொடு திரையை பயன்படுத்தி உங்கள் கடவுச்சொல்லை உள்ளிடவும்."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "நம்பகமான Wi-Fi மட்டுமே பயன்படுத்தவும். தேர்ந்தெடுக்கப்பட்ட Fedora பயனர் கடவுச்சொல் அல்லது பதிவு செய்யப்பட்ட விசையுடன் ஐந்து நிமிடங்கள் வரை நுழைய முடியும். கணினியில் உள்ள புரவலரின் கைரேகையை சரிபார்க்கவும்."
+
+msgid "User session"
+msgstr "பயனர் அமர்வு"
+
+msgid "Verified"
+msgstr "சரிபார்க்கப்பட்ட"
+
+msgid "Verify"
+msgstr "சரிபார்"
+
+msgid "Verify ZIP"
+msgstr "ZIP ஐ சரிபார்க்கவும்"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "அதே இலக்கில் சங்கிலிகளை சரிபார்க்கவும் விரிவாக்கவும்"
+
+msgid "Verify and stage"
+msgstr "சரிபார்க்கவும் தயார்படுத்தவும்"
+
+msgid "Verify chain"
+msgstr "சரத்தை சரிபார்"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "நான்கு சரிபார் Fedora நிறுவலுக்கு பிம்பங்கள். Xiaomi ஃபார்ம்வேர் சரிபார்ப்பு பிரிவுகளை எழுதாது."
+
+msgid "Verify host key · reget / reput"
+msgstr "புரவலன் விசையை சரிபார் · reget / reput"
+
+msgid "Verify image"
+msgstr "பிம்பத்தை சரிபார்"
+
+msgid "Verify installer…"
+msgstr "நிறுவியை சரிபார்க்கவும்…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "உள்ளமை vmlinuz கோப்பினை சரிபார்க்கவும்"
+
+msgid "Verify this host key on your PC."
+msgstr "உங்கள் கணினியில் இந்த புரவலன் விசையை சரிபார்க்கவும்."
+
+msgid "Verifying"
+msgstr "சரிபார்க்கிறது"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 சரிபார்க்கிறது…"
+
+msgid "View contents"
+msgstr "உள்ளடக்கங்களைக் காட்டு"
+
+msgid "View log"
+msgstr "பதிவுகளை காட்டு"
+
+msgid "View logs"
+msgstr "பதிவுகளை காட்டு"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "எச்சரிக்கை - முழு வட்டு அணுகல்"
+
+msgid "WPA2 password"
+msgstr "WPA2 கடவுச்சொல்"
+
+msgid "Waiting for PC"
+msgstr "PC க்காக காத்திருக்கிறது"
+
+msgid "Waiting for a computer"
+msgstr "கணினிக்காக காத்திருக்கிறது"
+
+msgid "Waiting for host"
+msgstr "கணினிக்காக காத்திருக்கிறது"
+
+msgid "Waiting for the computer"
+msgstr "கணினிக்காக காத்திருக்கிறது"
+
+msgid "Warm"
+msgstr "வெப்பமான"
+
+msgid "Warning"
+msgstr "எச்சரிக்கை"
+
+msgid "Watchdog"
+msgstr "கண்காணிப்பு நாய்"
+
+msgid "Watchdog timer expire"
+msgstr "வாட்ச்டாக் நேரம் முடிந்தது"
+
+msgid "Wear warning"
+msgstr "அணியும் எச்சரிக்கை"
+
+msgid "Wednesday"
+msgstr "புதன்"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi சாதனம் இல்லை."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi சாதனம் நிர்வகிக்கப்படவில்லை."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi இடைமுகம் காணவில்லை."
+
+msgid "Wi-Fi password"
+msgstr "அருகலை கடவுச்சொல்"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "இல்லாமல் Fedora, Wi-Fi மற்றும் SSH உள்ளே இயக்கு RAM."
+
+msgid "Working"
+msgstr "வேலை செய்கிறது"
+
+msgid "Working…"
+msgstr "வேலை செய்கிறது…"
+
+msgid "Writable clone"
+msgstr "எழுதக்கூடிய மாதிரி"
+
+msgid "Writable clone created"
+msgstr "எழுதக்கூடிய மாதிரி உருவாக்கப்பட்டது"
+
+msgid "Write"
+msgstr "எழுது"
+
+msgid "Write and verify"
+msgstr "எழுதவும் சரிபார்க்கவும்"
+
+msgid "Write failed"
+msgstr "எழுதுதல் தோல்வியடைந்தது"
+
+msgid "Write image"
+msgstr "பிம்பத்தை எழுதுக"
+
+msgid "Write not verified. Check disk. "
+msgstr "எழுதுதல் சரிபார்க்கப்படவில்லை. வட்டை சரிபார். "
+
+msgid "Write to partition…"
+msgstr "பிரிவில் எழுதுக…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "சரிபார்க்கப்படாத எழுத்து. உங்கள் USB காப்பகத்தை பாதுகாக்கவும்."
+
+msgid "Writeback"
+msgstr "வட்டுக்கு எழுதுக"
+
+msgid "Write…"
+msgstr "எழுது…"
+
+msgid "Writing image"
+msgstr "பிம்பத்தை எழுதுக"
+
+msgid "Wrong UFS LUN"
+msgstr "தவறான UFS தர்க்க அலகு"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "நீங்கள் தரவை இழக்கலாம் அல்லது தடுக்கலாம் Linux துவக்கத்திலிருந்து."
+
+msgid "Your Fedora password is required."
+msgstr "உங்கள் Fedora கடவுச்சொல் தேவை."
+
+msgid "Your home folder is shared over MTP"
+msgstr "உங்கள் இல்ல அடைவு MTP மூலம் பகிரப்பட்டது"
+
+msgid "Your home folder · Read-only commands"
+msgstr "உங்கள் இல்ல அடைவு · வாசிக்க- மட்டும் கட்டளைகள்"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP மற்றும் .sha256 பொருந்தவில்லை. புது நகலை பெறுக."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM க்கு குறைந்தது 1.5 GiB தேவைப்படுகிறது."
+
+msgid "ext4 error"
+msgstr "ext4 பிழை"
+
+msgid "raw"
+msgstr "உலர்"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "மீட்பு · RAM மட்டுமே ·5நிமிடங்கள்"
+
+msgid "root · Writable"
+msgstr "root · எழுதக்கூடிய"
+
+msgid "‹  Back"
+msgstr "‹  பின்னே"

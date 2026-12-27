@@ -221,7 +221,7 @@ fn recovery_archive(mut input: impl io::Read) -> io::Result<Vec<u8>> {
     require(data.starts_with(&[0x28, 0xb5, 0x2f, 0xfd]))?;
     Ok(data)
 }
-fn recovery_digest(input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
+pub(crate) fn recovery_digest(input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
     let data = recovery_archive(input)?;
     let len = data.len();
     #[link(name = "crypto")]
@@ -235,7 +235,7 @@ fn recovery_digest(input: impl io::Read) -> io::Result<(u32, [u8; 32])> {
 // Read the one retained record emitted by the production kernel. The
 // marker or a digest occurring elsewhere in the file is insufficient.
 const MAGIC: &[u8; 16] = b"UKE-RECOVERY-V1\0";
-fn kernel_record(mut image: impl io::Read) -> io::Result<(u32, [u8; 32])> {
+pub(crate) fn kernel_record(mut image: impl io::Read) -> io::Result<(u32, [u8; 32])> {
     const WIDTH: usize = 16 + 4 + 32;
     let mut block = vec![0; 128 * 1024];
     let mut keep = 0;

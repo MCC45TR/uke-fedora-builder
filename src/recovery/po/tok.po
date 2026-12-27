@@ -1,0 +1,3555 @@
+# Uke Recovery, tok. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: tok\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   ale"
+
+msgid "   Incremental"
+msgstr "   ante taso"
+
+msgid "   Path too long"
+msgstr "   nimi nasin li suli ike"
+
+msgid "   ·   Connected"
+msgstr "   ·   wan"
+
+msgid "   ·   First "
+msgstr "   ·   nanpa open "
+
+msgid "   ·   Saved"
+msgstr "   ·   awen"
+
+msgid " GB free"
+msgstr " GB pi kepeken ala"
+
+msgid " day"
+msgstr " tenpo suno"
+
+msgid " days"
+msgstr " tenpo suno"
+
+msgid " entries   ·   "
+msgstr " ijo   ·   "
+
+msgid " free"
+msgstr " pi kepeken ala"
+
+msgid " items"
+msgstr " ijo"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " linja   ·   o anu e open linja"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " pi wile sina"
+
+msgid " · Active"
+msgstr " · pali"
+
+msgid " · External disk"
+msgstr " · poki sona selo"
+
+msgid " · Fast"
+msgstr " · wawa"
+
+msgid " · High"
+msgstr " · suli"
+
+msgid " · Lowest battery"
+msgstr " · poki wawa li wawa lili a"
+
+msgid " · No battery data"
+msgstr " · sona wawa li lon ala"
+
+msgid " · Standard"
+msgstr " · meso"
+
+msgid " · Trickle"
+msgstr " · lili lili"
+
+msgid "+ Folder"
+msgstr "+ poki"
+
+msgid "+ New folder"
+msgstr "+ poki sin"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". ni li weka e poki RPM kama taso. ilo lon en lipu sina li awen."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · 512 MB anu suli"
+
+msgid "1 GiB minimum reserve"
+msgstr "o awen e 1 GiB anu suli"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "nasin pi 1 MiB · super li awen lon Android."
+
+msgid "18 checks · Review the report first"
+msgstr "alasa 18 · o lukin e lipu sona lon open"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · sina tawa monsi la ilo toki li awen pali"
+
+msgid "32 days"
+msgstr "tenpo suno 32"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "o jo e poki lili mama Btrfs e ken pi sitelen tenpo."
+
+msgid "A modified super requires matching stock images."
+msgstr "super li ante la o jo e sitelen mama sama."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "lipu pali pi ilo insa pini li lon. o pana e pstore. ni la o open sin."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "poki lili sin li kama. ilo pali en anu open li awen sama."
+
+msgid "A single eligible USB drive is required."
+msgstr "o wan e poki USB pona wan taso."
+
+msgid "A trusted system keyring is required."
+msgstr "o jo e kulupu pi ilo open pi sona pona tawa ilo lawa."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB li ken tawa e lipu tomo li ken alasa e pakala. o lukin pona e ilo open pi ilo sona sin wan wan. sina tu e linja la tenpo pali li pini."
+
+msgid "ADB keys"
+msgstr "ilo open ADB"
+
+msgid "About"
+msgstr "sona"
+
+msgid "Accent"
+msgstr "kule lawa"
+
+msgid "Actions"
+msgstr "ken pali"
+
+msgid "Active slot "
+msgstr "poki open pali "
+
+msgid "Active slot  "
+msgstr "poki open pali  "
+
+msgid "Active · Manage"
+msgstr "pali · o lawa"
+
+msgid "Add"
+msgstr "o namako"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "o pana e ilo open sina lon open. linja SSH ale li pini. nimi len li ken ala open. ilo open li lon ala la SSH li pali ala."
+
+msgid "Adjust capacity"
+msgstr "o ante e suli poki"
+
+msgid "Administrator authentication"
+msgstr "sona lon pi jan lawa"
+
+msgid "Administrator session"
+msgstr "tenpo pali pi jan lawa"
+
+msgid "Advanced"
+msgstr "sona suli"
+
+msgid "Advanced profile required"
+msgstr "o kepeken nasin pi sona suli"
+
+msgid "Advanced roles"
+msgstr "pali pi sona suli"
+
+msgid "After · Android + Fedora"
+msgstr "pini · Android + Fedora"
+
+msgid "Alignment"
+msgstr "nasin pi open poki"
+
+msgid "All"
+msgstr "ale"
+
+msgid "All partitions"
+msgstr "kipisi ale"
+
+msgid "Allocate space to both systems."
+msgstr "o pana e ma tawa ilo tu."
+
+msgid "Allow ADB access?"
+msgstr "ADB li ken ala ken kama?"
+
+msgid "Allow once"
+msgstr "o pana e ken wan"
+
+msgid "Allow serial shell?"
+msgstr "ilo toki lon linja li ken ala ken pali?"
+
+msgid "Allow this computer?"
+msgstr "ilo sona ni li ken ala ken kama?"
+
+msgid "Always allow"
+msgstr "o pana e ken awen"
+
+msgid "Ambient light sensor unavailable."
+msgstr "ilo pi lukin suno poka li lon ala."
+
+msgid "An administrator password is required."
+msgstr "jan lawa o pana e nimi len."
+
+msgid "Analyze"
+msgstr "o alasa e sona"
+
+msgid "Android and OTA"
+msgstr "Android en OTA"
+
+msgid "Android layout"
+msgstr "kipisi Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 64 GiB anu suli"
+
+msgid "Anonymous"
+msgstr "pi nimi ala"
+
+msgid "Any"
+msgstr "ale"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "jan ale pi ken kepeken poki li ken lukin e lipu sin ni. kipisi ala li ante."
+
+msgid "Applied until reboot"
+msgstr "pali tawa open sin"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "ilo e2fsck o pona e pakala. o pali e lipu awen lon open. sina wile ala wile awen pali?"
+
+msgid "Approval pending"
+msgstr "awen tawa ken"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "o pana e ken tawa ilo sona sin lon lipu ADB."
+
+msgid "April"
+msgstr "mun nanpa tu tu"
+
+msgid "Archive"
+msgstr "lipu kulupu"
+
+msgid "Archive already exists."
+msgstr "lipu kulupu li lon."
+
+msgid "Archive and vault"
+msgstr "lipu kulupu en poki len"
+
+msgid "Archive operation"
+msgstr "pali pi lipu kulupu"
+
+msgid "Archive operation failed. Retry."
+msgstr "pali pi lipu kulupu li pakala. o pali sin."
+
+msgid "Archives"
+msgstr "lipu kulupu ale"
+
+msgid "Assume full ZIP"
+msgstr "o lukin e ZIP sama lipu ale"
+
+msgid "At least 12 characters"
+msgstr "sitelen 12 anu mute"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "sitelen 12 anu mute · Wi-Fi pi sona pona taso"
+
+msgid "At least 40 GiB"
+msgstr "40 GiB anu suli"
+
+msgid "At least 50 GiB · Space only"
+msgstr "50 GiB anu suli · ma taso"
+
+msgid "At least 64 GiB"
+msgstr "64 GiB anu suli"
+
+msgid "August"
+msgstr "mun nanpa luka tu wan"
+
+msgid "Authenticate at startup"
+msgstr "o pana e sona lon lon open"
+
+msgid "Authenticate for repair"
+msgstr "o pana e sona lon tawa pona"
+
+msgid "Authentication"
+msgstr "sona lon pi jan pali"
+
+msgid "Authentication failed"
+msgstr "sona jan li pona ala"
+
+msgid "Auto"
+msgstr "tan ilo"
+
+msgid "Auto-rotate"
+msgstr "sike tan ilo"
+
+msgid "Automatic brightness"
+msgstr "suno tan ilo"
+
+msgid "Automatic diagnosis"
+msgstr "alasa pakala tan ilo"
+
+msgid "Available"
+msgstr "ken"
+
+msgid "Back"
+msgstr "o tawa monsi"
+
+msgid "Back to partitions"
+msgstr "o tawa kipisi"
+
+msgid "Back to split"
+msgstr "o tawa kipisi ma"
+
+msgid "Back up over SSH"
+msgstr "o pali e lipu awen kepeken SSH"
+
+msgid "Backup"
+msgstr "lipu awen"
+
+msgid "Backup acknowledgment"
+msgstr "toki wile pi lipu awen"
+
+msgid "Backup mismatch"
+msgstr "lipu awen li sama ala"
+
+msgid "Backup passphrase"
+msgstr "nimi len pi lipu awen"
+
+msgid "Backup tools"
+msgstr "ilo pi lipu awen"
+
+msgid "Backup verified · Review install"
+msgstr "lipu awen li pona · o lukin e pana ilo"
+
+msgid "Backups"
+msgstr "lipu awen ale"
+
+msgid "Bad"
+msgstr "ike"
+
+msgid "Bad image digest"
+msgstr "nanpa pi sitelen ilo li ike"
+
+msgid "Bad sparse header"
+msgstr "open sparse li ike"
+
+msgid "Battery"
+msgstr "poki wawa"
+
+msgid "Battery and temperature"
+msgstr "poki wawa en seli"
+
+msgid "Battery health"
+msgstr "pona pi poki wawa"
+
+msgid "Battery temperature"
+msgstr "seli pi poki wawa"
+
+msgid "Battery, thermals and storage"
+msgstr "poki wawa en seli en poki sona"
+
+msgid "Before and after"
+msgstr "open en pini"
+
+msgid "Before · "
+msgstr "open · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "kipisi USB pi ijo ala taso. sina ken ala ante sin. o weka ala e ilo."
+
+msgid "Blocked"
+msgstr "ken ala"
+
+msgid "Boot"
+msgstr "open ilo"
+
+msgid "Boot and error logs"
+msgstr "lipu open en lipu pakala"
+
+msgid "Boot and slots"
+msgstr "open ilo en poki open"
+
+msgid "Boot chain"
+msgstr "nasin open"
+
+msgid "Boot events"
+msgstr "kama pi open ilo"
+
+msgid "Boot logs"
+msgstr "lipu open"
+
+msgid "Boot rescue"
+msgstr "o open e ilo awen"
+
+msgid "Boot rescue?"
+msgstr "sina wile ala wile open e ilo awen?"
+
+msgid "Boot slot A?"
+msgstr "sina wile ala wile open e poki A?"
+
+msgid "Boot slot B?"
+msgstr "sina wile ala wile open e poki B?"
+
+msgid "Boot slots"
+msgstr "poki open"
+
+msgid "Boot state · 4 MiB required"
+msgstr "nasin open · wile 4 MiB"
+
+msgid "Boot system A"
+msgstr "o open e ilo A"
+
+msgid "Boot system B"
+msgstr "o open e ilo B"
+
+msgid "Boot timeout"
+msgstr "tenpo open li suli ike"
+
+msgid "Brightness"
+msgstr "wawa suno"
+
+msgid "Brightness control unavailable."
+msgstr "sina ken ala lawa e suno."
+
+msgid "Browse archives"
+msgstr "o lukin e lipu kulupu"
+
+msgid "Browse files"
+msgstr "o lukin e lipu"
+
+msgid "Browse members"
+msgstr "o lukin e ijo insa"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   o anu tawa pali sama"
+
+msgid "Btrfs snapshots"
+msgstr "sitelen tenpo Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "poki pini li pali anu li lon tu"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   lukin taso"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   sitelen li ken"
+
+msgid "CHROOT options"
+msgstr "anu CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · jan lawa · sitelen li ken"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · pona DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · pona ilo"
+
+msgid "CPU auto"
+msgstr "CPU tan ilo"
+
+msgid "CPU saver"
+msgstr "CPU pi wawa lili"
+
+msgid "Cache"
+msgstr "poki tenpo"
+
+msgid "Calibration required"
+msgstr "o pona e nasin sona ilo"
+
+msgid "Cancel"
+msgstr "o pini e pali"
+
+msgid "Cannot find or mount Fedora."
+msgstr "ilo li ken ala alasa e Fedora anu wan e ona."
+
+msgid "Cannot inspect files."
+msgstr "ilo li ken ala lukin e lipu."
+
+msgid "Cannot open file session."
+msgstr "ilo li ken ala open e tenpo lipu."
+
+msgid "Cannot open provisioning input"
+msgstr "ilo li ken ala open e sona tawa pana ilo"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "ilo li ken ala lukin e lipu kulupu. linja en lipu nasa en nasin ike li ken ala. o kepeken ijo 10,000 anu lili en 8 GiB anu lili."
+
+msgid "Cannot read keys"
+msgstr "ilo li ken ala lukin e ilo open"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "lipu kulupu ni li ken ala. o lukin e sitelen lon pi jan pana."
+
+msgid "Capacity"
+msgstr "suli poki"
+
+msgid "Capacity unknown"
+msgstr "suli poki li sona ala"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "kama sona li pakala. o lukin e sona open sina e poki wawa e linja USB."
+
+msgid "Change GPT"
+msgstr "o ante e GPT"
+
+msgid "Changed"
+msgstr "ante"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "ante li awen lon poki sona. toki lawa ike li ken pakala e open Fedora. o sitelen e exit tawa weka."
+
+msgid "Charging"
+msgstr "poki li kama wawa"
+
+msgid "Check"
+msgstr "o alasa e pakala"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "o lukin e ilo Fedora e ken pali."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "o lukin e USB e suli ZIP e RAM pi kepeken ala."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "o lukin e Wi-Fi e ilo open SSH sina."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "o lukin e Wi-Fi e pini SSH e known_hosts e id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "o alasa e pakala ext4 o pona e ona"
+
+msgid "Check available memory and session."
+msgstr "o lukin e poki sona pi kepeken ala e tenpo pali."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "o lukin e pona pi poki wawa e wawa (40% anu suli) e ma Fedora (8 GiB) e suli ken pi lipu kulupu. o awen e ma 2 GiB lon pini."
+
+msgid "Check battery, packages and storage."
+msgstr "o lukin e poki wawa e poki ilo e poki sona."
+
+msgid "Check charge and free space."
+msgstr "o lukin e wawa e ma pi kepeken ala."
+
+msgid "Check failed. GPT unchanged."
+msgstr "alasa li pakala. GPT li sama."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "alasa li pakala. o lukin e poki sona e poki wawa."
+
+msgid "Check kernel"
+msgstr "o lukin e ilo insa"
+
+msgid "Check password length"
+msgstr "o lukin e suli pi nimi len"
+
+msgid "Check space and battery."
+msgstr "o lukin e ma e poki wawa."
+
+msgid "Check system"
+msgstr "o lukin e ilo"
+
+msgid "Check system health"
+msgstr "o lukin e pona ilo"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "o lukin e kulupu awen USB e nimi len e ma e nimi pini. lipu lon li awen sama."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "o lukin e linja sona e lupa USB lon ilo sona. o wan sin."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "o lukin e poki USB ext4 e nimi len. sina ken lukin e kipisi pona pi pali ala taso. lipu lon li awen."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "o lukin e lipu awen ale e lipu wan wan lon poki sama. sina wile la o pali sin e lipu awen ale."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "o lukin e lipu pi poki ilo anu o sin e Fedora anu o pana sin e poki ilo lawa. o alasa sin tawa lukin pi lipu DNF sin."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "o alasa e tenpo suli ike lon lipu open pini. o weka e ilo USB o pali sin."
+
+msgid "Check your input."
+msgstr "o lukin e pana sina."
+
+msgid "Check, upgrade or repair"
+msgstr "o alasa anu o sin anu o pona"
+
+msgid "Checking SSH…"
+msgstr "ilo li lukin e SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "ilo li lukin e nanpa ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "ilo li lukin e sitelen lon e ijo insa…"
+
+msgid "Checking system…"
+msgstr "ilo li lukin e ilo lawa…"
+
+msgid "Choose a home file to restore"
+msgstr "o anu e lipu tomo tawa kama sin"
+
+msgid "Choose a new name in an existing folder."
+msgstr "o anu e nimi sin lon poki lon."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "o anu e kipisi   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "pana sin li weka e sona ale sina. ona li sitelen lon super lon userdata lon dtbo pali lon boot pali. o lukin pona e lipu awen sina e nasin pona tan ilo ante."
+
+msgid "Clean packages"
+msgstr "o weka e poki ilo"
+
+msgid "Cleanup"
+msgstr "weka jaki"
+
+msgid "Cleanup plan"
+msgstr "nasin pi weka jaki"
+
+msgid "Clear"
+msgstr "o weka ale"
+
+msgid "Clear history"
+msgstr "o weka e lipu pini"
+
+msgid "Clear package cache"
+msgstr "o weka e poki tenpo ilo"
+
+msgid "Clear sideload files"
+msgstr "o weka e lipu sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "ilo tenpo li pali ala. o sama e tenpo lon Fedora."
+
+msgid "Close"
+msgstr "o pini e ni"
+
+msgid "Close connections first"
+msgstr "o pini e linja lon open"
+
+msgid "Close terminal"
+msgstr "o pini e ilo toki"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "o pini e tawa lipu o kepeken tenpo pali pi jan lawa lon ilo ni."
+
+msgid "Close transfers first."
+msgstr "o pini e tawa lipu lon open."
+
+msgid "Cold"
+msgstr "lete mute"
+
+msgid "Columns"
+msgstr "kulupu sewi"
+
+msgid "Compare"
+msgstr "o alasa e ante"
+
+msgid "Compare home files in two archives"
+msgstr "o alasa e ante pi lipu tomo lon lipu kulupu tu"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "o lukin e sama pi ilo open ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "o lukin e sama pi sitelen PC"
+
+msgid "Completed"
+msgstr "pini"
+
+msgid "Confirm"
+msgstr "o toki e wile"
+
+msgid "Confirm action"
+msgstr "o toki e wile pali"
+
+msgid "Confirm on device"
+msgstr "o toki e wile lon ilo"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "o toki e wile kepeken luka lon supa sitelen ilo."
+
+msgid "Confirm operation"
+msgstr "o toki e wile pali"
+
+msgid "Confirmation mismatch"
+msgstr "toki wile li sama ala"
+
+msgid "Confirmed"
+msgstr "wile li sona"
+
+msgid "Connect"
+msgstr "o wan"
+
+msgid "Connect a USB data cable"
+msgstr "o wan e linja sona USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "o wan e linja sona USB tawa MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "o wan e linja sona USB tawa PC."
+
+msgid "Connect from PC"
+msgstr "o wan tan PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "o wan e poki USB ext4 wan pi ma ken. ni li ante e lipu kipisi taso. lipu li tawa ala. ilo lawa sin li kama ala. sona li ken weka."
+
+msgid "Connect to Wi-Fi first."
+msgstr "o wan e Wi-Fi lon open."
+
+msgid "Connect with password"
+msgstr "o wan kepeken nimi len"
+
+msgid "Connected"
+msgstr "wan"
+
+msgid "Connecting"
+msgstr "kama wan"
+
+msgid "Connecting…"
+msgstr "kama wan…"
+
+msgid "Connection details"
+msgstr "sona linja"
+
+msgid "Connection failed"
+msgstr "wan li pakala"
+
+msgid "Connection failed. Check the password."
+msgstr "wan li pakala. o lukin e nimi len."
+
+msgid "Connections"
+msgstr "linja"
+
+msgid "Continue"
+msgstr "o awen pali"
+
+msgid "Continue to Fedora"
+msgstr "o tawa Fedora"
+
+msgid "Cool"
+msgstr "lete"
+
+msgid "Copied and verified"
+msgstr "lipu sama li lon li pona"
+
+msgid "Copy"
+msgstr "o pali e lipu sama"
+
+msgid "Copy and verify"
+msgstr "o pali e lipu sama o lukin e ona"
+
+msgid "Copy files to USB"
+msgstr "o pali e lipu sama lon USB"
+
+msgid "Copy first when moving across disks."
+msgstr "poki sona li ante la o pali e lipu sama lon open."
+
+msgid "Copy here"
+msgstr "o pana e ijo sama lon ni"
+
+msgid "Copy queue"
+msgstr "nasin pi lipu sama"
+
+msgid "Copy to"
+msgstr "o pali e sama lon"
+
+msgid "Copying"
+msgstr "ilo li pali e sama"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "nasin CPU li ken ala lon kulupu ale."
+
+msgid "Could not save. Remove a key."
+msgstr "ilo li ken ala awen e ni. o weka e ilo open wan."
+
+msgid "Create"
+msgstr "o pali"
+
+msgid "Create ZIP"
+msgstr "o pali e ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "o pali e sitelen tenpo anu lipu sama pi ken sitelen"
+
+msgid "Create folder"
+msgstr "o pali e poki"
+
+msgid "Create…"
+msgstr "o pali…"
+
+msgid "Critical"
+msgstr "ike suli"
+
+msgid "Current administrator session"
+msgstr "tenpo pali ni pi jan lawa"
+
+msgid "Current boot"
+msgstr "open ni"
+
+msgid "Current layout"
+msgstr "kipisi ni"
+
+msgid "Current layout and new plan"
+msgstr "kipisi ni en nasin sin"
+
+msgid "Custom names and order"
+msgstr "nimi en nasin pi wile sina"
+
+msgid "Cut"
+msgstr "o weka tawa pana"
+
+msgid "DEFLATE init"
+msgstr "open DEFLATE"
+
+msgid "DNF cache"
+msgstr "poki tenpo DNF"
+
+msgid "DNF check"
+msgstr "alasa pakala DNF"
+
+msgid "DNF completed."
+msgstr "DNF li pini."
+
+msgid "DNF job running…"
+msgstr "DNF li pali…"
+
+msgid "DNF packages"
+msgstr "poki ilo DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF li pana sin e bash e coreutils e rpm e dnf5. o awen e wawa tawa pini pali."
+
+msgid "DNF reported an error."
+msgstr "DNF li toki e pakala."
+
+msgid "DNF update"
+msgstr "sin DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF li sin e ilo jan Fedora. ona li ante ala e ilo insa e Recovery e poki open. o awen e wawa tawa pini pali."
+
+msgid "Dark"
+msgstr "pimeja"
+
+msgid "Data allocation"
+msgstr "ma sona"
+
+msgid "Data loss consent"
+msgstr "ken tawa weka sona"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "sona li ken weka. o sitelen sama a tawa toki wile."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "sona lon kipisi sina li ken weka. o lukin e lipu awen sina e nanpa kipisi. sina ken ala pini e sitelen."
+
+msgid "Data partitions"
+msgstr "kipisi sona"
+
+msgid "Data · "
+msgstr "sona · "
+
+msgid "Date ↓"
+msgstr "tenpo ↓"
+
+msgid "Dead"
+msgstr "moli"
+
+msgid "December"
+msgstr "mun nanpa luka luka tu"
+
+msgid "Decrypt"
+msgstr "o weka e len"
+
+msgid "Decrypt file"
+msgstr "o weka e len lipu"
+
+msgid "Delete"
+msgstr "o weka"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "sina wile ala wile weka e nimi jan e sona sina e ilo namako?"
+
+msgid "Delete files"
+msgstr "o weka e lipu"
+
+msgid "Delete staged files?"
+msgstr "sina wile ala wile weka e lipu awen tawa pali?"
+
+msgid "Delete…"
+msgstr "o weka…"
+
+msgid "Deny"
+msgstr "o pana ala e ken"
+
+msgid "Dependencies"
+msgstr "ijo wile"
+
+msgid "Dependencies and core files"
+msgstr "ijo wile en lipu lawa"
+
+msgid "Desktop"
+msgstr "supa pali"
+
+msgid "Details"
+msgstr "sona namako"
+
+msgid "Detected"
+msgstr "kama lukin"
+
+msgid "Device"
+msgstr "ilo"
+
+msgid "Device mode"
+msgstr "nasin ilo"
+
+msgid "Device status"
+msgstr "lon ilo"
+
+msgid "Device, versions and installation"
+msgstr "ilo en nanpa ante en pana ilo"
+
+msgid "Devices"
+msgstr "ilo ale"
+
+msgid "Diagnose"
+msgstr "o alasa e pakala"
+
+msgid "Diagnostics"
+msgstr "alasa pakala"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "alasa pakala en pona RPM"
+
+msgid "Disabled"
+msgstr "kepeken ala"
+
+msgid "Discard RAM copy"
+msgstr "o weka e lipu sama RAM"
+
+msgid "Discharging"
+msgstr "wawa li weka"
+
+msgid "Disconnect"
+msgstr "o tu e linja"
+
+msgid "Disconnected"
+msgstr "linja li tu"
+
+msgid "Disk"
+msgstr "poki sona"
+
+msgid "Disk & network"
+msgstr "poki sona en linja"
+
+msgid "Disk check"
+msgstr "alasa pakala pi poki sona"
+
+msgid "Disk passphrase"
+msgstr "nimi len pi poki sona"
+
+msgid "Disk report"
+msgstr "lipu pi poki sona"
+
+msgid "Disk response unavailable"
+msgstr "poki sona li toki ala"
+
+msgid "Disk usage"
+msgstr "kepeken pi poki sona"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "poki sona · UFS + USB   /   linja · linja tawa sama ala"
+
+msgid "Display"
+msgstr "supa sitelen"
+
+msgid "Display and CPU"
+msgstr "supa sitelen en CPU"
+
+msgid "Display and appearance"
+msgstr "supa sitelen en lukin"
+
+msgid "Display, security and input"
+msgstr "supa sitelen en awen en pana sona"
+
+msgid "Done"
+msgstr "pini"
+
+msgid "Download"
+msgstr "o kama jo"
+
+msgid "Download system archive"
+msgstr "o kama jo e lipu kulupu ilo"
+
+msgid "Downloading"
+msgstr "kama jo"
+
+msgid "Downloading system…"
+msgstr "ilo li kama jo e ilo lawa…"
+
+msgid "Downloads and ADB sideload"
+msgstr "kama jo en ADB sideload"
+
+msgid "Dual"
+msgstr "tu"
+
+msgid "Duplicate files"
+msgstr "lipu sama mute"
+
+msgid "Each account has its own trusted computers."
+msgstr "nimi jan wan wan li jo e ilo sona ante pi pilin pona."
+
+msgid "Each system copy matches its boot slot."
+msgstr "ilo sama wan wan li pona tawa poki open ona."
+
+msgid "Edit"
+msgstr "o ante"
+
+msgid "Empty folder"
+msgstr "poki pi ijo ala"
+
+msgid "Enable 5 min"
+msgstr "o open tawa 5 min"
+
+msgid "Enabled"
+msgstr "kepeken"
+
+msgid "Encrypt"
+msgstr "o len e sona"
+
+msgid "Encrypt and back up"
+msgstr "o len e sona o pali e lipu awen"
+
+msgid "Encrypt file"
+msgstr "o len e lipu"
+
+msgid "Encrypted USB backup"
+msgstr "lipu awen len USB"
+
+msgid "Encrypted partition backups"
+msgstr "lipu awen len kipisi"
+
+msgid "Encrypted remote backup"
+msgstr "lipu awen len weka"
+
+msgid "Encryption"
+msgstr "nasin len"
+
+msgid "Enter"
+msgstr "o pana"
+
+msgid "Enter the backup passphrase."
+msgstr "o pana e nimi len pi lipu awen."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "o pana e suli mama pi poki userdata tawa lukin."
+
+msgid "Erase"
+msgstr "o weka ale"
+
+msgid "Erase all data and install"
+msgstr "o weka e sona ale o pana e ilo"
+
+msgid "Erase and install"
+msgstr "o weka o pana e ilo"
+
+msgid "Error "
+msgstr "pakala "
+
+msgid "Error help"
+msgstr "pali pona tawa pakala"
+
+msgid "Errors"
+msgstr "pakala ale"
+
+msgid "Errors corrected."
+msgstr "pakala li kama pona."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "ilo li lukin e pakala. o pali e lipu awen. ni la ilo o pona e pakala."
+
+msgid "Estimate"
+msgstr "nanpa pi sona lili"
+
+msgid "Estimate includes excluded files."
+msgstr "nanpa ni li lukin e lipu weka kin."
+
+msgid "Estimate unavailable"
+msgstr "nanpa li sona ala"
+
+msgid "Estimated full in · "
+msgstr "poki li ken kama jo e wawa ale lon · "
+
+msgid "Estimated wear · A"
+msgstr "pakala tenpo ken · A"
+
+msgid "Estimated wear · B"
+msgstr "pakala tenpo ken · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "ni li jo ala e open e ilo insa kiwen e ilo open sona e poki tenpo."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "namako ala · 0 – 100%"
+
+msgid "Execute"
+msgstr "o pali"
+
+msgid "Existing dual boot"
+msgstr "open tu lon"
+
+msgid "Existing files are preserved."
+msgstr "lipu lon li awen."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "o nanpa tu ala e kipisi lon."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora la o jo e manifest.json e SHA256SUMS e boot.img e linux.img anu userdata.img."
+
+msgid "Expired"
+msgstr "tenpo li pini"
+
+msgid "Export"
+msgstr "o pana"
+
+msgid "Export as a file on USB"
+msgstr "o pana lipu lon USB"
+
+msgid "Export image"
+msgstr "o pana e sitelen ilo"
+
+msgid "Export to USB"
+msgstr "o pana tawa USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "o pana e sitelen ilo pi len ala tawa USB"
+
+msgid "External volume"
+msgstr "poki sona selo"
+
+msgid "Extract"
+msgstr "o kama jo e insa"
+
+msgid "Extract to folder"
+msgstr "o pana e insa tawa poki"
+
+msgid "Extraction folder"
+msgstr "poki tawa insa"
+
+msgid "Extras"
+msgstr "namako"
+
+msgid "Failed service start"
+msgstr "open pi ilo pali li pakala"
+
+msgid "Failed services"
+msgstr "ilo pali pakala"
+
+msgid "Failed. Check your entries."
+msgstr "pakala. o lukin e pana sina."
+
+msgid "Fastboot pair prepared"
+msgstr "ilo tu Fastboot li ken pali"
+
+msgid "February"
+msgstr "mun nanpa tu"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT pi ken sitelen"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "lipu Fedora en tomo pi nimi jan ni. ni li jo ala e open e ilo insa kiwen e ilo open sona e poki tenpo. lipu sina li ken jo e sona len."
+
+msgid "Fedora in "
+msgstr "Fedora lon "
+
+msgid "Fedora only"
+msgstr "Fedora taso"
+
+msgid "Fedora packages"
+msgstr "poki ilo Fedora"
+
+msgid "Fedora repair center"
+msgstr "ma pi pona Fedora"
+
+msgid "Fedora root"
+msgstr "poki mama Fedora"
+
+msgid "Fedora root verified"
+msgstr "poki mama Fedora li pona"
+
+msgid "Fedora share"
+msgstr "kipisi Fedora"
+
+msgid "Fedora share (%)"
+msgstr "kipisi Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "namako li lon la Fedora li kepeken ma ante ale."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 40 GiB anu suli"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · lukin en sitelen"
+
+msgid "Fedora, disk and terminal"
+msgstr "ilo Fedora en poki sona en ilo toki"
+
+msgid "Fetching GitHub releases…"
+msgstr "kama jo e ilo sin GitHub…"
+
+msgid "Fetching releases…"
+msgstr "kama jo e ilo sin…"
+
+msgid "File changed. Select it again."
+msgstr "lipu li ante. o anu sin e ona."
+
+msgid "File copy"
+msgstr "lipu sama"
+
+msgid "File could not be saved"
+msgstr "ilo li ken ala awen e lipu"
+
+msgid "File details"
+msgstr "sona lipu"
+
+msgid "File integrity"
+msgstr "pona lipu"
+
+msgid "File name"
+msgstr "nimi lipu"
+
+msgid "File operation in progress."
+msgstr "pali lipu li lon."
+
+msgid "File restored"
+msgstr "lipu li kama sin"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ilo lipu li pini. linja li awen pali."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "pana lipu en ilo toki li wile e nimi len pi jan lawa."
+
+msgid "File system"
+msgstr "nasin lipu"
+
+msgid "File systems"
+msgstr "nasin lipu ale"
+
+msgid "File transfer · Back to SSH"
+msgstr "tawa lipu · o tawa SSH sin"
+
+msgid "Files"
+msgstr "lipu"
+
+msgid "Files and shell"
+msgstr "lipu en ilo toki"
+
+msgid "Files extracted"
+msgstr "lipu insa li kama"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "lipu li tawa poki sin Uke-… lon tomo sina. lipu lon li awen."
+
+msgid "Filesystem"
+msgstr "nasin lipu"
+
+msgid "Filesystem check"
+msgstr "alasa pakala pi nasin lipu"
+
+msgid "Filesystem clean."
+msgstr "nasin lipu li pona."
+
+msgid "Filters"
+msgstr "nasin anu"
+
+msgid "First install"
+msgstr "pana ilo open"
+
+msgid "First only"
+msgstr "nanpa wan taso"
+
+msgid "Flashlight"
+msgstr "ilo suno"
+
+msgid "Flashlight unavailable."
+msgstr "ilo suno li pali ala."
+
+msgid "Flashlight · 60 s"
+msgstr "ilo suno · 60 s"
+
+msgid "Folder"
+msgstr "poki lipu"
+
+msgid "Folders and permissions"
+msgstr "poki lipu en ken kepeken"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB la o tawa lipu awen tan tomo."
+
+msgid "Forget"
+msgstr "o weka e sona"
+
+msgid "Forget saved network?"
+msgstr "sina wile ala wile weka e sona linja?"
+
+msgid "Forget this computer"
+msgstr "o weka e sona pi ilo sona ni"
+
+msgid "Format status unavailable"
+msgstr "sona pi pali poki li lon ala"
+
+msgid "Format unverified"
+msgstr "nasin poki li sona ala"
+
+msgid "Formatting ext4"
+msgstr "pali poki ext4"
+
+msgid "Free space and cache"
+msgstr "ma pi kepeken ala en poki tenpo"
+
+msgid "Friday"
+msgstr "suno nanpa luka"
+
+msgid "Full"
+msgstr "wawa li ale"
+
+msgid "Full + reserve"
+msgstr "ale + ma awen"
+
+msgid "Full backup"
+msgstr "lipu awen ale"
+
+msgid "Full file backup"
+msgstr "lipu awen pi lipu ale"
+
+msgid "Full or incremental"
+msgstr "ale anu ante taso"
+
+msgid "Full stall"
+msgstr "pali ale li pini lili"
+
+msgid "GPT and rollback"
+msgstr "GPT en tawa nasin pini"
+
+msgid "GPT change · Data loss risk"
+msgstr "ante GPT · sona li ken weka"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "ante GPT li ken weka e sona. nasin lipu li tawa ala."
+
+msgid "GPT digest failed"
+msgstr "pali pi nanpa GPT li pakala"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT li ken ala pana sin e lipu. o jo e lipu awen sina."
+
+msgid "GPT header checksum differs"
+msgstr "nanpa pi open GPT li ante"
+
+msgid "GPT map and USB edits"
+msgstr "sitelen GPT en ante USB"
+
+msgid "GPT name"
+msgstr "nimi GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "lukin pi lipu mama GPT li pini ala"
+
+msgid "GPT tools"
+msgstr "ilo GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT li pona. o pana e sitelen ilo. ni la o open."
+
+msgid "Gateway"
+msgstr "lupa linja"
+
+msgid "Generations"
+msgstr "kulupu tenpo"
+
+msgid "GitHub access or verification failed."
+msgstr "kama GitHub anu alasa pona li pakala."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub en ZIP lon ilo en USB"
+
+msgid "Go back"
+msgstr "o tawa monsi"
+
+msgid "Go to path · home / usb"
+msgstr "o tawa nasin · home / usb"
+
+msgid "Good"
+msgstr "pona"
+
+msgid "Graphics"
+msgstr "sitelen"
+
+msgid "Grid"
+msgstr "leko"
+
+msgid "Group"
+msgstr "kulupu"
+
+msgid "Grow…"
+msgstr "o suli e ni…"
+
+msgid "Help"
+msgstr "lipu sona"
+
+msgid "Hidden"
+msgstr "len"
+
+msgid "Hidden SSID"
+msgstr "SSID len"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi len"
+
+msgid "Hide"
+msgstr "o len e ni"
+
+msgid "Hide hidden files"
+msgstr "o len e lipu len"
+
+msgid "Hide keyboard"
+msgstr "o len e supa nimi"
+
+msgid "History"
+msgstr "lipu tenpo pini"
+
+msgid "Home"
+msgstr "tomo"
+
+msgid "Home files"
+msgstr "lipu tomo"
+
+msgid "Home files differing between the selected archives"
+msgstr "lipu tomo ante lon lipu kulupu pi wile sina"
+
+msgid "Home folder"
+msgstr "poki tomo"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "poki tomo · lipu wan · 1 GiB anu lili"
+
+msgid "Hot"
+msgstr "seli mute"
+
+msgid "I understand. Continue"
+msgstr "mi sona. o awen pali"
+
+msgid "I verified my backup and recovery path"
+msgstr "mi lukin pona e lipu awen mi e nasin pona mi"
+
+msgid "I/O error"
+msgstr "pakala pi kama anu pana"
+
+msgid "Identifiers hidden."
+msgstr "nimi ilo li len."
+
+msgid "Idle"
+msgstr "pali ala"
+
+msgid "Image"
+msgstr "sitelen ilo"
+
+msgid "Image exported to USB"
+msgstr "sitelen ilo li tawa USB"
+
+msgid "Image overflow"
+msgstr "sitelen ilo li suli ike"
+
+msgid "Image verified"
+msgstr "sitelen ilo li pona"
+
+msgid "Image · Read only"
+msgstr "sitelen ilo · lukin taso"
+
+msgid "Incremental"
+msgstr "ante taso"
+
+msgid "Incremental backup"
+msgstr "lipu awen pi ante taso"
+
+msgid "Information"
+msgstr "sona"
+
+msgid "Initramfs"
+msgstr "poki open Initramfs"
+
+msgid "Input"
+msgstr "pana sona"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "o lukin anu o pona lon chroot pi ken sitelen"
+
+msgid "Install age"
+msgstr "tenpo tan pana ilo"
+
+msgid "Install stopped · "
+msgstr "pana ilo li pini · "
+
+msgid "Installation"
+msgstr "pana ilo"
+
+msgid "Installation and partitioning"
+msgstr "pana ilo en kipisi poki sona"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "pana ilo li ken ala. o lukin e tenpo pali e poki sona."
+
+msgid "Installed"
+msgstr "ilo li lon"
+
+msgid "Installed · Four partitions verified"
+msgstr "ilo li lon · kipisi tu tu li pona"
+
+msgid "Insufficient free space."
+msgstr "ma pi kepeken ala li lili ike."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "ma li lili ike. o lukin e suli poki e kipisi namako."
+
+msgid "Interface language"
+msgstr "toki ilo"
+
+msgid "Interface scale"
+msgstr "suli sitelen"
+
+msgid "Internal layout"
+msgstr "kipisi insa"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "kama jo pini li open sin tan ilo"
+
+msgid "Invalid compressed data"
+msgstr "sona lili li pakala"
+
+msgid "Invalid extent"
+msgstr "open anu pini kipisi li ike"
+
+msgid "Invalid name"
+msgstr "nimi ike"
+
+msgid "Invalid optional size."
+msgstr "suli namako li ike."
+
+msgid "Invalid partition"
+msgstr "kipisi ike"
+
+msgid "Invalid signature"
+msgstr "sitelen lon li ike"
+
+msgid "Invalid value. Check the size."
+msgstr "nanpa li ike. o lukin e suli."
+
+msgid "Irreversible · Active slot"
+msgstr "sina ken ala ante sin · poki open pali"
+
+msgid "January"
+msgstr "mun nanpa wan"
+
+msgid "Join Wi-Fi"
+msgstr "o wan e Wi-Fi"
+
+msgid "July"
+msgstr "mun nanpa luka tu"
+
+msgid "June"
+msgstr "mun nanpa luka wan"
+
+msgid "KDE and GNOME"
+msgstr "KDE en GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "o awen e lipu anu o open sin"
+
+msgid "Keep my personal files"
+msgstr "o awen e lipu mi"
+
+msgid "Keep power and USB connected."
+msgstr "o awen e linja wawa e linja USB."
+
+msgid "Keep power and storage connected."
+msgstr "o awen e linja wawa e linja pi poki sona."
+
+msgid "Keep power on until completion."
+msgstr "o awen e wawa tawa pini."
+
+msgid "Keep power on until the job completes."
+msgstr "o awen e wawa tawa pini pali."
+
+msgid "Keep the system"
+msgstr "o awen e ilo lawa"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "o awen e wawa pi ilo supa tawa pini pali."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "o awen e nimi len sina. ona li weka la sina ken ala sona sin e ona."
+
+msgid "Kernel"
+msgstr "ilo insa"
+
+msgid "Kernel and channel"
+msgstr "ilo insa en nasin sin"
+
+msgid "Kernel oops"
+msgstr "pakala pi ilo insa"
+
+msgid "Kernel panic"
+msgstr "pakala suli pi ilo insa"
+
+msgid "Kernel recovery"
+msgstr "pona pi ilo insa"
+
+msgid "Kernel · "
+msgstr "ilo insa · "
+
+msgid "Key exists. Use session only."
+msgstr "ilo open li lon. o kepeken tenpo pali ni taso."
+
+msgid "Key installation failed."
+msgstr "pana pi ilo open li pakala."
+
+msgid "Keyboard"
+msgstr "supa nimi"
+
+msgid "Keyboard layout"
+msgstr "nasin pi supa nimi"
+
+msgid "Keyboard layout and devices"
+msgstr "nasin pi supa nimi en ilo"
+
+msgid "Keys only"
+msgstr "ilo open taso"
+
+msgid "Keys only · 15 min"
+msgstr "ilo open taso · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   lukin taso"
+
+msgid "Language"
+msgstr "toki"
+
+msgid "Language and input"
+msgstr "toki en pana sona"
+
+msgid "Language name"
+msgstr "toki pona"
+
+msgid "Last byte"
+msgstr "kipisi Byte pini"
+
+msgid "Latest known local package"
+msgstr "poki ilo sin sona lon ilo ni"
+
+msgid "Layout"
+msgstr "nasin kipisi"
+
+msgid "Layout changes affect the entire data area."
+msgstr "ante kipisi li ante e ma sona ale."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "o awen e 64 GiB anu suli tawa Android."
+
+msgid "Leaving cancels the download."
+msgstr "sina weka la kama jo li pini."
+
+msgid "Light"
+msgstr "walo"
+
+msgid "Lines examined · "
+msgstr "linja toki lukin · "
+
+msgid "Linux space"
+msgstr "ma Linux"
+
+msgid "LinuxOnly summary"
+msgstr "sona lili LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly pi namako ala li kepeken userdata mama."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · wile sina"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · ilo anu ala"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · kipisi namako"
+
+msgid "List"
+msgstr "kulupu linja"
+
+msgid "List truncated"
+msgstr "kulupu linja li kipisi"
+
+msgid "Local "
+msgstr "lon ilo ni "
+
+msgid "Local ZIP"
+msgstr "ZIP lon ilo ni"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "linja poka   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "o pini e open"
+
+msgid "Lock and monitor"
+msgstr "o pini e open o awen lukin"
+
+msgid "Lock and session"
+msgstr "pini open en tenpo pali"
+
+msgid "Lock private screens"
+msgstr "o pini e open pi lipu len"
+
+msgid "Lock rotation"
+msgstr "o pini e sike"
+
+msgid "Lock when idle at home"
+msgstr "pali ala lon tomo la o pini e open"
+
+msgid "Locking cancels the paused queue."
+msgstr "sina pini e open la pali awen li weka."
+
+msgid "Locking ends authorization."
+msgstr "sina pini e open la ken pali li pini."
+
+msgid "Logs"
+msgstr "lipu pali"
+
+msgid "Looking for archives…"
+msgstr "alasa pi lipu kulupu…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   lipu sina"
+
+msgid "MTP + serial shell"
+msgstr "MTP + ilo toki linja"
+
+msgid "MTP · Read and write"
+msgstr "MTP · lukin en sitelen"
+
+msgid "MTP · Read only"
+msgstr "MTP · lukin taso"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ni li pali e poki lili mama sama lon poki sona sama. ona li jo ala e poki lili insa."
+
+msgid "Manage keys"
+msgstr "o lawa e ilo open"
+
+msgid "Manual"
+msgstr "tan jan"
+
+msgid "Manual capacity"
+msgstr "suli poki tan jan"
+
+msgid "March"
+msgstr "mun nanpa tu wan"
+
+msgid "May"
+msgstr "mun nanpa luka"
+
+msgid "Measured power"
+msgstr "wawa lukin"
+
+msgid "Memory"
+msgstr "poki sona pali"
+
+msgid "Memory in use"
+msgstr "poki sona pali lon kepeken"
+
+msgid "Memory pressure · 10 s"
+msgstr "wile pi poki sona pali · 10 s"
+
+msgid "Memory settings"
+msgstr "nasin pi poki sona pali"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "ilo li sona pona ala e tawa pi sona len Android."
+
+msgid "Minimums"
+msgstr "suli lili"
+
+msgid "Missing SSH public key."
+msgstr "ilo open SSH pi jan ale li lon ala."
+
+msgid "Missing UFS partition"
+msgstr "kipisi UFS li lon ala"
+
+msgid "Missing signature"
+msgstr "sitelen lon li lon ala"
+
+msgid "Mode"
+msgstr "nasin"
+
+msgid "Monday"
+msgstr "suno nanpa wan"
+
+msgid "More actions  ›"
+msgstr "pali ante  ›"
+
+msgid "Mount"
+msgstr "o wan e poki"
+
+msgid "Mount failure"
+msgstr "wan poki li pakala"
+
+msgid "Mount read-only"
+msgstr "o wan tawa lukin taso"
+
+msgid "Mouse"
+msgstr "ilo tawa luka"
+
+msgid "Move"
+msgstr "o tawa e ijo"
+
+msgid "Move to"
+msgstr "o tawa e ijo tawa"
+
+msgid "Moving"
+msgstr "ilo li tawa e ijo"
+
+msgid "My files over USB"
+msgstr "lipu mi lon linja USB"
+
+msgid "Name"
+msgstr "nimi"
+
+msgid "Name already exists. Choose a new name."
+msgstr "nimi li lon. o anu e nimi sin."
+
+msgid "Name ↑"
+msgstr "nimi ↑"
+
+msgid "Name…"
+msgstr "nimi…"
+
+msgid "Network"
+msgstr "ilo kulupu"
+
+msgid "Network active"
+msgstr "linja li pali"
+
+msgid "Network backup"
+msgstr "lipu awen lon linja"
+
+msgid "Network operation failed"
+msgstr "pali linja li pakala"
+
+msgid "Network profiles"
+msgstr "nasin linja"
+
+msgid "Network removed"
+msgstr "linja li weka"
+
+msgid "Network session ended."
+msgstr "tenpo pali linja li pini."
+
+msgid "Network task"
+msgstr "pali linja"
+
+msgid "Network · RX + TX"
+msgstr "linja · RX + TX"
+
+msgid "New"
+msgstr "sin"
+
+msgid "New file path"
+msgstr "nasin lipu sin"
+
+msgid "New folder"
+msgstr "poki sin"
+
+msgid "New unencrypted .img file"
+msgstr "lipu .img sin pi len ala"
+
+msgid "Next"
+msgstr "kama"
+
+msgid "Next RAM terminal"
+msgstr "ilo toki RAM kama"
+
+msgid "Next boot target"
+msgstr "ilo pi open kama"
+
+msgid "Next boot · "
+msgstr "open kama · "
+
+msgid "No Android data or shared boot state."
+msgstr "sona Android li lon ala. nasin open wan li lon ala."
+
+msgid "No IPv4"
+msgstr "IPv4 ala"
+
+msgid "No USB data link"
+msgstr "linja sona USB li lon ala"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "anu ni la lipu tenpo pini USB li lon ala. o pali e lipu awen ale lon open."
+
+msgid "No adjacent space"
+msgstr "ma poka li lon ala"
+
+msgid "No battery"
+msgstr "poki wawa li lon ala"
+
+msgid "No differences in these home files."
+msgstr "lipu tomo ni li sama."
+
+msgid "No disks"
+msgstr "poki sona li lon ala"
+
+msgid "No eligible Fedora administrator."
+msgstr "jan lawa Fedora ken li lon ala."
+
+msgid "No eligible administrator"
+msgstr "jan lawa ken li lon ala"
+
+msgid "No eligible archives."
+msgstr "lipu kulupu ken li lon ala."
+
+msgid "No image"
+msgstr "sitelen ilo li lon ala"
+
+msgid "No items yet."
+msgstr "tenpo ni la ijo ala."
+
+msgid "No matches"
+msgstr "mi alasa e ijo ala"
+
+msgid "No matching archives."
+msgstr "lipu kulupu sama li lon ala."
+
+msgid "No networks found. Scan again."
+msgstr "linja li lon ala. o alasa sin."
+
+msgid "No partitions in this view."
+msgstr "kipisi li lon ala lon lipu ni."
+
+msgid "No password required"
+msgstr "nimi len li wile ala"
+
+msgid "No records"
+msgstr "lipu pali ala"
+
+msgid "No records available."
+msgstr "lipu pali li lon ala."
+
+msgid "No records to export."
+msgstr "lipu pali tawa pana li lon ala."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "ilo sona li toki ala. o lukin e linja sona USB o pali sin."
+
+msgid "No saved computers"
+msgstr "ilo sona awen li lon ala"
+
+msgid "No sideload files."
+msgstr "lipu sideload li lon ala."
+
+msgid "No signature"
+msgstr "sitelen lon ala"
+
+msgid "No split without extra partitions."
+msgstr "kipisi namako li lon ala la kipisi li lon ala."
+
+msgid "No trusted keyring"
+msgstr "kulupu ilo open pi sona pona li lon ala"
+
+msgid "No verified GPT."
+msgstr "GPT pi sona pona li lon ala."
+
+msgid "No verified installation path."
+msgstr "nasin pi pana ilo pona li sona ala."
+
+msgid "No verified reset image available."
+msgstr "sitelen ilo pona tawa open sin li sona ala."
+
+msgid "No visible error entries"
+msgstr "lukin la lipu pakala li lon ala"
+
+msgid "Normal"
+msgstr "meso"
+
+msgid "Not charging"
+msgstr "poki li kama wawa ala"
+
+msgid "Not mounted"
+msgstr "poki li wan ala"
+
+msgid "November"
+msgstr "mun nanpa luka luka wan"
+
+msgid "OK"
+msgstr "pona"
+
+msgid "October"
+msgstr "mun nanpa luka luka"
+
+msgid "Off"
+msgstr "pini"
+
+msgid "Offline"
+msgstr "linja ala"
+
+msgid "Offline check"
+msgstr "alasa pakala pi linja ala"
+
+msgid "On"
+msgstr "open"
+
+msgid "On-screen keyboard"
+msgstr "supa nimi lon sitelen"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "lipu lili pi nimi ala taso li tawa USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "sina ken weka e poki pi ijo ala taso."
+
+msgid "Only local package information is shown."
+msgstr "sina lukin e sona pi poki ilo lon ilo ni taso."
+
+msgid "Only the code and brief explanation are included."
+msgstr "ni li jo e nimi ilo e toki lili taso."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "o pilin pona tawa PC sina taso. tenpo pali ni la sina ken lawa e Wi-Fi e SSH e lipu e lipu awen e sin kepeken ukerec. ma pali pi ilo toki li awen ala."
+
+msgid "Open"
+msgstr "o open"
+
+msgid "Open MTP read-only"
+msgstr "o open e MTP tawa lukin taso"
+
+msgid "Open USB from Home first."
+msgstr "o open e USB tan tomo lon open."
+
+msgid "Open folder"
+msgstr "o open e poki"
+
+msgid "OpenPGP signature verified"
+msgstr "sitelen lon OpenPGP li pona"
+
+msgid "Operation failed"
+msgstr "pali li pakala"
+
+msgid "Operation failed."
+msgstr "pali li pakala."
+
+msgid "Operation failed. Try again."
+msgstr "pali li pakala. o pali sin."
+
+msgid "Operation stopped. "
+msgstr "pali li pini. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "pali li ken ala. o lukin e wile open."
+
+msgid "Optional partitions"
+msgstr "kipisi namako"
+
+msgid "Original extent"
+msgstr "open en pini mama"
+
+msgid "Original partition table."
+msgstr "lipu kipisi mama."
+
+msgid "Original userdata capacity"
+msgstr "suli mama pi poki userdata"
+
+msgid "Other"
+msgstr "ijo ante"
+
+msgid "Other swap or unsupported kernel"
+msgstr "poki ante pi sona tenpo anu ilo insa pi ken ala"
+
+msgid "Out of memory"
+msgstr "poki sona pali li pini"
+
+msgid "Over voltage"
+msgstr "wawa linja li suli ike"
+
+msgid "Overheat"
+msgstr "seli li suli ike"
+
+msgid "Overview"
+msgstr "lukin ale"
+
+msgid "Overwrite data"
+msgstr "o sitelen sin lon ma sona"
+
+msgid "Owner"
+msgstr "jan lawa"
+
+msgid "Owner ID is preserved."
+msgstr "nanpa pi jan lawa li awen."
+
+msgid "Ownership"
+msgstr "jo"
+
+msgid "PNG saved to your home folder."
+msgstr "sitelen PNG li awen lon poki tomo sina."
+
+msgid "Package history"
+msgstr "lipu pini pi poki ilo"
+
+msgid "Package installation"
+msgstr "pana pi poki ilo"
+
+msgid "Partition backup verified"
+msgstr "lipu awen kipisi li pona"
+
+msgid "Partition details"
+msgstr "sona kipisi"
+
+msgid "Partition disk"
+msgstr "o kipisi e poki sona"
+
+msgid "Partition manager"
+msgstr "ilo lawa kipisi"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "nasin kipisi · nasin pi 1 MiB"
+
+msgid "Partition sizes"
+msgstr "suli kipisi"
+
+msgid "Partitioning"
+msgstr "kipisi poki"
+
+msgid "Partitions"
+msgstr "kipisi"
+
+msgid "Passed"
+msgstr "pona"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "nimi len · 8–128 B"
+
+msgid "Password"
+msgstr "nimi len"
+
+msgid "Password and key · 5 min"
+msgstr "nimi len en ilo open · 5 min"
+
+msgid "Password required"
+msgstr "o pana e nimi len"
+
+msgid "Password · 5 min"
+msgstr "nimi len · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "nimi len en pini tan pali ala en pana"
+
+msgid "Paste"
+msgstr "o pana"
+
+msgid "Pause"
+msgstr "o awen lili"
+
+msgid "Paused"
+msgstr "awen lili"
+
+msgid "Pending"
+msgstr "awen"
+
+msgid "Per action"
+msgstr "pali wan wan"
+
+msgid "Performance"
+msgstr "wawa pali"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "sina wile ala wile weka e ijo ni lon tenpo ale? ona li ken ala kama sin."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "linja li kama ala lon tenpo lili 20 la ken li pini. sina ken pali sin."
+
+msgid "Permissions"
+msgstr "ken pali"
+
+msgid "Personal data and extra apps are shared."
+msgstr "ilo ante li ken kepeken e sona sina e ilo namako."
+
+msgid "Physical keyboard"
+msgstr "supa nimi kiwen"
+
+msgid "Physical partitions"
+msgstr "kipisi kiwen"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "o pana e ZIP pi ilo Stable pi suno 24 pi mun pini anu pi ilo insa kiwen Xiaomi ken lon poki mama USB anu o pali e adb sideload file.zip lon PC. ni li pana e lipu tawa RAM taso."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "o pana e sitelen lon .zip.asc sama pi jan pana lon poka ZIP."
+
+msgid "Plan new layout"
+msgstr "o pali e nasin kipisi sin"
+
+msgid "Planned · information only"
+msgstr "nasin kama · sona taso"
+
+msgid "Please wait…"
+msgstr "o awen lili…"
+
+msgid "Poor"
+msgstr "ike"
+
+msgid "Power button · Turn off display"
+msgstr "nena wawa · o pini e supa sitelen"
+
+msgid "Power or layout changed"
+msgstr "wawa anu nasin kipisi li ante"
+
+msgid "Power source"
+msgstr "tan wawa"
+
+msgid "Powered"
+msgstr "wawa li lon"
+
+msgid "Preflight changed"
+msgstr "sona tan lukin open li ante"
+
+msgid "Prepares files only. No partition writes."
+msgstr "ni li pona e lipu taso. ona li sitelen ala lon kipisi."
+
+msgid "Preparing encrypted backup"
+msgstr "pali open pi lipu awen len"
+
+msgid "Preparing installation"
+msgstr "pali open tawa pana ilo"
+
+msgid "Preparing system files…"
+msgstr "pali open pi lipu ilo…"
+
+msgid "Preview"
+msgstr "lukin open"
+
+msgid "Preview unavailable."
+msgstr "lukin open li ken ala."
+
+msgid "Previous"
+msgstr "pini"
+
+msgid "Previous boot"
+msgstr "open pini"
+
+msgid "Privacy"
+msgstr "sona len"
+
+msgid "Processes"
+msgstr "pali ilo"
+
+msgid "Processing"
+msgstr "pali"
+
+msgid "Processor"
+msgstr "ilo pali"
+
+msgid "Profile permissions"
+msgstr "ken pali pi nasin jan"
+
+msgid "Properties"
+msgstr "sona ijo"
+
+msgid "Proposed layout"
+msgstr "nasin kipisi ken"
+
+msgid "Protected"
+msgstr "awen"
+
+msgid "Protected partition · Cannot edit"
+msgstr "kipisi awen · sina ken ala ante"
+
+msgid "Protective MBR signature differs"
+msgstr "sitelen lon pi MBR awen li ante"
+
+msgid "Queue"
+msgstr "nasin pali"
+
+msgid "RAM copy required"
+msgstr "lipu sama RAM li wile"
+
+msgid "RAM only"
+msgstr "RAM taso"
+
+msgid "RPM database"
+msgstr "poki sona RPM"
+
+msgid "RPM integrity"
+msgstr "pona RPM"
+
+msgid "Raw disk access"
+msgstr "ken kepeken pi poki sona ale"
+
+msgid "Raw partition"
+msgstr "kipisi pi nasin lipu ala"
+
+msgid "Read"
+msgstr "o lukin"
+
+msgid "Read USB drive"
+msgstr "o lukin e poki USB"
+
+msgid "Read only"
+msgstr "lukin taso"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "lukin taso · lipu lon li awen sama."
+
+msgid "Read only · GPT"
+msgstr "lukin taso · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "o lukin e kipisi ale o awen e sitelen ilo len lon USB. poki open tu li awen sama."
+
+msgid "Read-only MTP"
+msgstr "MTP pi lukin taso"
+
+msgid "Read-only inspection"
+msgstr "alasa pi lukin taso"
+
+msgid "Read-only location or access denied."
+msgstr "ma pi lukin taso anu ken ala."
+
+msgid "Read-only snapshot"
+msgstr "sitelen tenpo pi lukin taso"
+
+msgid "Read-only snapshot created"
+msgstr "sitelen tenpo pi lukin taso li lon"
+
+msgid "Readback mismatch"
+msgstr "sona tan lukin sin li sama ala"
+
+msgid "Reading USB…"
+msgstr "lukin USB…"
+
+msgid "Reboot system"
+msgstr "o open sin e ilo"
+
+msgid "Receive ZIP"
+msgstr "o kama jo e ZIP"
+
+msgid "Reclaimable"
+msgstr "ken kama sin"
+
+msgid "Recovery"
+msgstr "pona ilo"
+
+msgid "Recovery key saved."
+msgstr "ilo open pi pona ilo li awen."
+
+msgid "Recovery login only"
+msgstr "open tawa pona ilo taso"
+
+msgid "Recovery slots"
+msgstr "poki open pi pona ilo"
+
+msgid "Recovery wizard"
+msgstr "ilo lawa tawa pona"
+
+msgid "Redact logs"
+msgstr "o len e sona jan lon lipu pali"
+
+msgid "Refresh"
+msgstr "o alasa sin"
+
+msgid "Refresh current sizes."
+msgstr "o alasa sin e suli lon."
+
+msgid "Regular archive required"
+msgstr "o kepeken lipu kulupu meso"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "sina wile ala wile pana sin e Fedora kepeken nimi jan sama kepeken /home sama?"
+
+msgid "Reject"
+msgstr "o pana ala e ken"
+
+msgid "Rejected · "
+msgstr "ken ala · "
+
+msgid "Release"
+msgstr "nanpa ilo"
+
+msgid "Release to unlock"
+msgstr "o weka e luka tawa open"
+
+msgid "Remove"
+msgstr "o weka"
+
+msgid "Removes extra Linux partitions."
+msgstr "ni li weka e kipisi Linux namako."
+
+msgid "Rename"
+msgstr "o ante e nimi"
+
+msgid "Repair"
+msgstr "o pona e ilo"
+
+msgid "Repair core packages"
+msgstr "o pona e poki ilo lawa"
+
+msgid "Repair system"
+msgstr "o pona e ilo lawa"
+
+msgid "Repair with DNF"
+msgstr "o pona kepeken DNF"
+
+msgid "Repair…"
+msgstr "o pona…"
+
+msgid "Report"
+msgstr "lipu sona"
+
+msgid "Requires a known host and key."
+msgstr "o jo e ilo sona e ilo open. ona tu o lon sona sina."
+
+msgid "Requires signed installation media."
+msgstr "o jo e poki pi pana ilo pi sitelen lon."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "o jo e lipu awen GPT mama pi ilo ni."
+
+msgid "Rescue image size"
+msgstr "suli sitelen pi ilo awen"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "o awen e 40 GiB anu suli tawa Fedora."
+
+msgid "Reset"
+msgstr "o sama open"
+
+msgid "Reset Fedora"
+msgstr "o pana sin e nasin open tawa Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "sina wile ala wile e ni: ilo o lawa sin e IP e DNS?"
+
+msgid "Reset Linux"
+msgstr "o pana sin e nasin open tawa Linux"
+
+msgid "Reset complete"
+msgstr "ilo li sama open"
+
+msgid "Restart"
+msgstr "o open sin"
+
+msgid "Restart confirmation"
+msgstr "toki wile pi open sin"
+
+msgid "Restart now?"
+msgstr "sina wile ala wile open sin lon tenpo ni?"
+
+msgid "Restore"
+msgstr "o pana sin e ni"
+
+msgid "Restore a file from this archive"
+msgstr "o pana sin e lipu tan lipu kulupu ni"
+
+msgid "Restore local kernel"
+msgstr "o pana sin e ilo insa lon ilo ni"
+
+msgid "Restore one file"
+msgstr "o pana sin e lipu wan"
+
+msgid "Restore stock"
+msgstr "o pana sin e nasin mama"
+
+msgid "Restore stock layout"
+msgstr "o pana sin e kipisi mama"
+
+msgid "Restore the original swappiness."
+msgstr "o pana sin e nasin mama pi poki sona tenpo."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "o pana sin e vmlinuz tan linux.img sama pi pona RPM. o awen e lipu mama. poki open li awen sama."
+
+msgid "Restore your primary group"
+msgstr "o pana sin e kulupu lawa sina"
+
+msgid "Restores the Android data partition."
+msgstr "ni li pana sin e kipisi sona Android."
+
+msgid "Resume"
+msgstr "o awen pali"
+
+msgid "Resume chain"
+msgstr "o awen pali e kulupu lipu"
+
+msgid "Retry"
+msgstr "o pali sin"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "o tawa tomo o wan e poki ext4 anu exFAT o open tan lipu awen."
+
+msgid "Review"
+msgstr "o lukin pona"
+
+msgid "Review and extract to a folder"
+msgstr "o lukin pona o pana e insa tawa poki"
+
+msgid "Review errors and export a report"
+msgstr "o lukin e pakala o pana e lipu sona"
+
+msgid "Review required"
+msgstr "o lukin pona lon open"
+
+msgid "Review…"
+msgstr "o lukin pona…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "sona li ken weka. o lukin e pini."
+
+msgid "Role and state"
+msgstr "pali en lon"
+
+msgid "Role, speed and power"
+msgstr "pali en wawa tawa en wawa ilo"
+
+msgid "Root digest mismatch"
+msgstr "nanpa pi poki mama li sama ala"
+
+msgid "Root only"
+msgstr "poki mama taso"
+
+msgid "Root unverified"
+msgstr "poki mama li sona pona ala"
+
+msgid "Rotation"
+msgstr "sike"
+
+msgid "Running kernel"
+msgstr "ilo insa pali"
+
+msgid "Rust shell"
+msgstr "ilo toki Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "ilo toki Rust anu chroot Fedora"
+
+msgid "SELinux labels"
+msgstr "nimi SELinux"
+
+msgid "SHA finish"
+msgstr "pini SHA"
+
+msgid "SHA init"
+msgstr "open SHA"
+
+msgid "SHA update"
+msgstr "sin SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "ilo li lukin e SHA-256. pana ilo li lon ala."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 li sama · sitelen lon ala"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 li sama ala"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 li pona"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 li pona · o lukin e sitelen lon"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 li pona. sitelen kipisi li lon ala."
+
+msgid "SSH destination"
+msgstr "pini SSH"
+
+msgid "SSH key only"
+msgstr "ilo open SSH taso"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH lon Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH kepeken nimi len"
+
+msgid "Safety checks"
+msgstr "alasa pi ken pakala"
+
+msgid "Safety timer expire"
+msgstr "tenpo awen li pini"
+
+msgid "Sample text"
+msgstr "sitelen lukin"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "sitelen lukin taso. o pana ala e nimi len."
+
+msgid "Saturday"
+msgstr "suno nanpa luka wan"
+
+msgid "Save"
+msgstr "o awen sona"
+
+msgid "Save GPT"
+msgstr "o awen e GPT"
+
+msgid "Save GPT to RAM"
+msgstr "o awen e GPT lon RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "o awen e GPT lon USB o lukin"
+
+msgid "Save network   ·   Off"
+msgstr "awen linja   ·   ala"
+
+msgid "Save network   ·   On"
+msgstr "awen linja   ·   lon"
+
+msgid "Save permissions"
+msgstr "o awen e ken pali"
+
+msgid "Save · Off"
+msgstr "awen · ala"
+
+msgid "Save · On"
+msgstr "awen · lon"
+
+msgid "Saved networks"
+msgstr "linja awen"
+
+msgid "Saved password"
+msgstr "nimi len awen"
+
+msgid "Saved · Reconnect to apply"
+msgstr "awen · o wan sin tawa kepeken"
+
+msgid "Saves a GPT backup on USB."
+msgstr "ni li awen e lipu awen GPT lon USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "suli sitelen en suno en kule en sike"
+
+msgid "Scan"
+msgstr "o alasa"
+
+msgid "Scanning"
+msgstr "alasa"
+
+msgid "Scanning…"
+msgstr "alasa…"
+
+msgid "Screen off"
+msgstr "supa sitelen li pimeja"
+
+msgid "Screenshot"
+msgstr "sitelen supa"
+
+msgid "Search"
+msgstr "alasa"
+
+msgid "Search folder"
+msgstr "o alasa lon poki"
+
+msgid "Second only"
+msgstr "nanpa tu taso"
+
+msgid "Security and privacy"
+msgstr "awen en sona len"
+
+msgid "Select"
+msgstr "o anu"
+
+msgid "Select USB data partition"
+msgstr "o anu e kipisi sona USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "o anu e nasin kipisi anu kama sin mama lon open."
+
+msgid "Select all"
+msgstr "o anu e ale"
+
+msgid "Select files"
+msgstr "o anu e lipu"
+
+msgid "Select files and verify the copy"
+msgstr "o anu e lipu o lukin pona e lipu sama"
+
+msgid "Select second archive"
+msgstr "o anu e lipu kulupu nanpa tu"
+
+msgid "Select the other slot to verify it."
+msgstr "o anu e poki open ante tawa lukin pona."
+
+msgid "Select to preview"
+msgstr "o anu tawa lukin open"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "ilo li pali e lipu sama tan anu sina lon USB li lukin pona e ona."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "o pana e sitelen ilo pi sitelen lon anu o wan e poki USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "o pana e sitelen lon kepeken nasin ADB."
+
+msgid "September"
+msgstr "mun nanpa luka tu tu"
+
+msgid "Serial shell"
+msgstr "ilo toki linja"
+
+msgid "Serial shell active"
+msgstr "ilo toki linja li pali"
+
+msgid "Server active"
+msgstr "ilo pana li pali"
+
+msgid "Services"
+msgstr "ilo pali"
+
+msgid "Session"
+msgstr "tenpo pali"
+
+msgid "Session closed. Sign in again."
+msgstr "tenpo pali li pini. o open sin."
+
+msgid "Session key installed."
+msgstr "ilo open pi tenpo pali li lon."
+
+msgid "Session only"
+msgstr "tenpo pali ni taso"
+
+msgid "Set SSH password"
+msgstr "o pana e nimi len SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "o pana e nimi len tawa pona ilo. linja li pini la lipu en ilo open li weka."
+
+msgid "Set an SSH password"
+msgstr "o pana e nimi len tawa SSH"
+
+msgid "Set password and start SSH"
+msgstr "o pana e nimi len o open e SSH"
+
+msgid "Set size"
+msgstr "o pana e suli"
+
+msgid "Set start"
+msgstr "o pana e open"
+
+msgid "Settings"
+msgstr "nasin ilo"
+
+msgid "Settings · Could not save"
+msgstr "nasin ilo · ilo li ken ala awen e ni"
+
+msgid "Setup"
+msgstr "open ilo"
+
+msgid "Setup preparation"
+msgstr "pali open tawa pana ilo"
+
+msgid "Share Linux volume"
+msgstr "o pana e poki Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "pana /home lon MTP"
+
+msgid "Shell"
+msgstr "ilo toki"
+
+msgid "Shell and files"
+msgstr "ilo toki en lipu"
+
+msgid "Short image"
+msgstr "sitelen ilo li lili ike"
+
+msgid "Show"
+msgstr "o pana lukin"
+
+msgid "Show partitions"
+msgstr "o pana lukin e kipisi"
+
+msgid "Shrinking disabled"
+msgstr "sina ken ala lili e ni"
+
+msgid "Sign in as an administrator"
+msgstr "o open sama jan lawa"
+
+msgid "Sign in to the terminal"
+msgstr "o open lon ilo toki"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "o open kepeken nimi len Fedora sina anu o pana e ilo open Ed25519 pi jan ale kepeken ssh-key lon linja toki."
+
+msgid "Signature check"
+msgstr "lukin pi sitelen lon"
+
+msgid "Signature present"
+msgstr "sitelen lon li lon"
+
+msgid "Signed receipts"
+msgstr "lipu kama pi sitelen lon"
+
+msgid "Since install "
+msgstr "tan pana ilo "
+
+msgid "Size"
+msgstr "suli"
+
+msgid "Size "
+msgstr "suli "
+
+msgid "Size ↓"
+msgstr "suli ↓"
+
+msgid "Slot"
+msgstr "poki open"
+
+msgid "Slot "
+msgstr "poki open "
+
+msgid "Slot change currently locked."
+msgstr "tenpo ni la sina ken ala ante e poki open."
+
+msgid "Slot unavailable"
+msgstr "poki open li ken ala"
+
+msgid "Snapshot"
+msgstr "sitelen tenpo"
+
+msgid "Snapshots"
+msgstr "sitelen tenpo ale"
+
+msgid "Sorting"
+msgstr "nasin kulupu"
+
+msgid "Source"
+msgstr "tan"
+
+msgid "Source or mounted USB drive missing."
+msgstr "tan anu poki USB wan li lon ala."
+
+msgid "Space"
+msgstr "ma"
+
+msgid "Space allocation"
+msgstr "kipisi ma"
+
+msgid "Space released   ·   "
+msgstr "ma weka   ·   "
+
+msgid "Space · "
+msgstr "ma · "
+
+msgid "Speed / maximum"
+msgstr "wawa tawa / suli nanpa wan"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · suno 24 pi mun pini"
+
+msgid "Staged"
+msgstr "awen tawa pali"
+
+msgid "Standalone Recovery"
+msgstr "ilo Recovery taso"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "ilo Recovery taso · PID 1"
+
+msgid "Start"
+msgstr "o open"
+
+msgid "Start "
+msgstr "o open "
+
+msgid "Start ZRAM"
+msgstr "o open e ZRAM"
+
+msgid "Start backup"
+msgstr "o open e pali pi lipu awen"
+
+msgid "Start repair"
+msgstr "o open e pona"
+
+msgid "Starting"
+msgstr "kama open"
+
+msgid "Starting ADB…"
+msgstr "open ADB…"
+
+msgid "Starting network services…"
+msgstr "open pi ilo linja…"
+
+msgid "Status"
+msgstr "lon"
+
+msgid "Stock images required"
+msgstr "sitelen ilo mama li wile"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "suli mama pi poki userdata li sama ala. o ante e kipisi."
+
+msgid "Stop"
+msgstr "o pini"
+
+msgid "Stop SSH"
+msgstr "o pini e SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "o pini e ZRAM pi ijo ala"
+
+msgid "Stop network"
+msgstr "o pini e linja"
+
+msgid "Stop networking and serial first."
+msgstr "o pini e linja kulupu e linja toki lon open."
+
+msgid "Stop networking before starting ADB."
+msgstr "o pini e linja kulupu. ni la o open e ADB."
+
+msgid "Stop networking first."
+msgstr "o pini e linja kulupu lon open."
+
+msgid "Stop serial first."
+msgstr "o pini e linja toki lon open."
+
+msgid "Stop sharing"
+msgstr "o pini e pana"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "tawa lipu li pini la o pini e pana. o lukin pona lon Fedora / Xiaomi ZIP. tawa lipu li sitelen lon RAM taso."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "o pini e tenpo pali linja lon lipu Wi-Fi lon open."
+
+msgid "Stopping"
+msgstr "kama pini"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "pakala li kama la pali li pini. lipu sama pini li awen."
+
+msgid "Storage"
+msgstr "poki sona"
+
+msgid "Storage check"
+msgstr "alasa pakala pi poki sona"
+
+msgid "Storage or system change"
+msgstr "ante pi poki sona anu ilo"
+
+msgid "Storage usage"
+msgstr "kepeken pi poki sona"
+
+msgid "Storage —"
+msgstr "poki sona —"
+
+msgid "Stylus"
+msgstr "palisa sitelen"
+
+msgid "Summary"
+msgstr "sona lili"
+
+msgid "Summary exported"
+msgstr "sona lili li tawa"
+
+msgid "Sunday"
+msgstr "suno nanpa luka tu"
+
+msgid "Super digest mismatch"
+msgstr "nanpa super li sama ala"
+
+msgid "Supported"
+msgstr "ken"
+
+msgid "Suspended"
+msgstr "awen"
+
+msgid "Swap"
+msgstr "poki sona tenpo"
+
+msgid "Swap in use · clears on reboot"
+msgstr "poki sona tenpo li pali · open sin li weka e ni"
+
+msgid "Swap · At least 1 GiB"
+msgstr "poki sona tenpo · 1 GiB anu suli"
+
+msgid "Swappiness"
+msgstr "wile pi poki sona tenpo"
+
+msgid "Swipe up to unlock"
+msgstr "o tawa sewi e luka tawa open"
+
+msgid "Sync failed"
+msgstr "pali sama li pakala"
+
+msgid "System and disk"
+msgstr "ilo en poki sona"
+
+msgid "System archives"
+msgstr "lipu kulupu ilo"
+
+msgid "System files can be changed or deleted."
+msgstr "sina ken ante anu weka e lipu ilo."
+
+msgid "System health"
+msgstr "pona ilo"
+
+msgid "System repair"
+msgstr "pona pi ilo lawa"
+
+msgid "System slot"
+msgstr "poki open ilo"
+
+msgid "System slots"
+msgstr "poki open ilo ale"
+
+msgid "System summary"
+msgstr "sona lili ilo"
+
+msgid "System terminal"
+msgstr "ilo toki lawa"
+
+msgid "Tap for SFTP and resume"
+msgstr "o luka tawa SFTP tawa pali sin"
+
+msgid "Tap to change a filter"
+msgstr "o luka tawa ante pi nasin anu"
+
+msgid "Target"
+msgstr "pini"
+
+msgid "Target folder already exists."
+msgstr "poki pini li lon."
+
+msgid "Task"
+msgstr "pali"
+
+msgid "Task session"
+msgstr "tenpo pali"
+
+msgid "Temperature"
+msgstr "seli"
+
+msgid "Temporary RAM session"
+msgstr "tenpo pali lili RAM"
+
+msgid "Temporary files · RAM"
+msgstr "lipu pi tenpo lili · RAM"
+
+msgid "Terminal"
+msgstr "ilo pi toki taso"
+
+msgid "Terminal limit"
+msgstr "suli ken pi ilo toki"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "sitelen open en nasin tawa pini li sona pona ala. o awen e poki open pali."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "pini li ante tan open. o awen e lipu mama o kepeken poki sona ante."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT mama li ken ala pana sin e lipu."
+
+msgid "Thermals"
+msgstr "seli ilo"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "pali ni li ken ala kama lon Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "lipu awen ni li jo ala e lipu tomo."
+
+msgid "This control requires an active desktop session."
+msgstr "ni li wile e tenpo pali lon supa pali."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "pali ni li wile e jan lawa lon Fedora."
+
+msgid "Thursday"
+msgstr "suno nanpa tu tu"
+
+msgid "Timeout"
+msgstr "tenpo li pini"
+
+msgid "Total"
+msgstr "ale"
+
+msgid "Total DNF cache "
+msgstr "poki tenpo DNF ale "
+
+msgid "Touch to apply"
+msgstr "o luka tawa kepeken"
+
+msgid "Trailing image bytes"
+msgstr "kipisi sona namako lon pini sitelen"
+
+msgid "Transfer cancelled."
+msgstr "tawa lipu li pini tan wile."
+
+msgid "Transfer complete"
+msgstr "tawa lipu li pini"
+
+msgid "Transfer error"
+msgstr "tawa lipu li pakala"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "tawa lipu taso · pana ilo li wile e sitelen lon"
+
+msgid "Transfer state unavailable."
+msgstr "sona pi tawa lipu li lon ala."
+
+msgid "Truncated ZIP member"
+msgstr "ijo insa ZIP li pini lon tenpo ike"
+
+msgid "Trusted computer · SHA-256"
+msgstr "ilo sona pi pilin pona · SHA-256"
+
+msgid "Trusted computers"
+msgstr "ilo sona pi pilin pona"
+
+msgid "Tuesday"
+msgstr "suno nanpa tu"
+
+msgid "Turbo charge"
+msgstr "wawa suli"
+
+msgid "Turbo charging"
+msgstr "poki li kama wawa mute"
+
+msgid "Two Fedora copies"
+msgstr "ilo Fedora sama tu"
+
+msgid "Type WRITE to confirm"
+msgstr "o sitelen e WRITE tawa toki wile"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "o sitelen tawa toki wile · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS en jan lawa"
+
+msgid "UFS driver"
+msgstr "ilo lawa UFS"
+
+msgid "UFS free"
+msgstr "ma ken UFS"
+
+msgid "UFS partitions"
+msgstr "kipisi UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · leko awen"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   anu wan wan li jo e kulupu lipu awen ona"
+
+msgid "USB + network"
+msgstr "USB + linja"
+
+msgid "USB Connection"
+msgstr "linja USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "poki sona USB   /   kipisi Linux ale"
+
+msgid "USB and downloaded archives"
+msgstr "USB en lipu kulupu kama"
+
+msgid "USB and snapshots"
+msgstr "ilo USB en sitelen tenpo"
+
+msgid "USB backup"
+msgstr "lipu awen USB"
+
+msgid "USB backups"
+msgstr "lipu awen USB ale"
+
+msgid "USB chain verified"
+msgstr "kulupu lipu USB li pona"
+
+msgid "USB change · Data loss risk"
+msgstr "ante USB · sona li ken weka"
+
+msgid "USB configured"
+msgstr "nasin USB li lon"
+
+msgid "USB connection"
+msgstr "linja USB"
+
+msgid "USB devices"
+msgstr "ilo USB"
+
+msgid "USB drive"
+msgstr "poki USB"
+
+msgid "USB error"
+msgstr "pakala USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "poki USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "ma ken USB"
+
+msgid "USB image detected"
+msgstr "sitelen ilo USB li lon"
+
+msgid "USB input is detected automatically."
+msgstr "ilo li sona e pana USB. sina wile pali ala."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB anu ADB · ZIP mama"
+
+msgid "USB partition written and verified"
+msgstr "ilo li sitelen lon kipisi USB li lukin pona e ona"
+
+msgid "USB policy blocks MTP before login."
+msgstr "jan li open ala la nasin USB li pini e MTP."
+
+msgid "USB policy blocks data before login."
+msgstr "jan li open ala la nasin USB li pini e tawa sona."
+
+msgid "USB recovery media"
+msgstr "poki USB pi pona ilo"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "poki mama USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "nasin USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "pana USB li awen tawa lukin pona ilo."
+
+msgid "USB tools"
+msgstr "ilo pali USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB li ken ala. pana li pini."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "ilo USB en linja Wi-Fi en SSH"
+
+msgid "Unallocated"
+msgstr "ma pi kipisi ala"
+
+msgid "Unavailable"
+msgstr "ken ala"
+
+msgid "Undo"
+msgstr "o weka e ante"
+
+msgid "Undo only the last unused creation"
+msgstr "o weka e ijo sin pini pi kepeken ala taso"
+
+msgid "Undo…"
+msgstr "o weka e ante…"
+
+msgid "Unexpected UFS extent"
+msgstr "open anu pini UFS li ante tan wile"
+
+msgid "Unexpected shutdown"
+msgstr "ilo li pini tan sona ala"
+
+msgid "Unknown"
+msgstr "sona ala"
+
+msgid "Unlock"
+msgstr "o weka e pini"
+
+msgid "Unlock encrypted storage"
+msgstr "o open e poki sona len"
+
+msgid "Unlock rotation"
+msgstr "o pana e ken sike"
+
+msgid "Unlock storage"
+msgstr "o open e poki sona"
+
+msgid "Unlock the encrypted disk first."
+msgstr "o open e poki sona len lon open."
+
+msgid "Unmount"
+msgstr "o weka e poki"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "o weka e Fedora o alasa e pakala kepeken e2fsck pi lukin taso."
+
+msgid "Unsafe device or power state"
+msgstr "ilo anu wawa li ken pakala"
+
+msgid "Unspecified failure"
+msgstr "pakala pi sona ala"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP pi ilo insa kiwen Uke li ken ala anu li pakala"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP fastboot li ken ala anu li pakala"
+
+msgid "Unsupported payload"
+msgstr "ijo insa pi ken ala"
+
+msgid "Unsupported sparse chunk"
+msgstr "ilo li ken ala kepeken kipisi sparse ni"
+
+msgid "Until reboot"
+msgstr "tawa open sin"
+
+msgid "Unverified partition geometry"
+msgstr "open en pini kipisi li sona pona ala"
+
+msgid "Update"
+msgstr "o sin"
+
+msgid "Update Fedora"
+msgstr "o sin e Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "o sin anu o pona kepeken DNF"
+
+msgid "Updating"
+msgstr "kama sin"
+
+msgid "Uptime"
+msgstr "tenpo tan open"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "o kepeken ilo open SSH awen tawa 15 min anu lili. sina pini e open anu linja la ken li pini."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "o kepeken poki USB taso pi ken weka. nasin lipu li awen sama."
+
+msgid "Use key only"
+msgstr "o kepeken ilo open taso"
+
+msgid "Use the built-in touchscreen."
+msgstr "o kepeken supa sitelen luka lon ilo."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "o luka e supa sitelen o pana e nimi len sina."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "o kepeken Wi-Fi pi pilin pona taso. jan Fedora pi wile sina li ken open kepeken nimi len anu ilo open awen lon tenpo luka pi ilo min. o lukin pona e sitelen pi ilo lawa lon PC."
+
+msgid "User session"
+msgstr "tenpo pali jan"
+
+msgid "Verified"
+msgstr "lukin la pona"
+
+msgid "Verify"
+msgstr "o lukin pona"
+
+msgid "Verify ZIP"
+msgstr "o lukin pona e ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "o lukin pona e kulupu lipu o suli e ona lon poki sama"
+
+msgid "Verify and stage"
+msgstr "o lukin pona o awen tawa pali"
+
+msgid "Verify chain"
+msgstr "o lukin pona e kulupu lipu"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "o lukin pona e sitelen Fedora tu tu tawa pana ilo. lukin pona pi ilo insa kiwen Xiaomi li sitelen ala lon kipisi."
+
+msgid "Verify host key · reget / reput"
+msgstr "o lukin pona e ilo open pi ilo lawa · reget / reput"
+
+msgid "Verify image"
+msgstr "o lukin pona e sitelen ilo"
+
+msgid "Verify installer…"
+msgstr "o lukin pona e ilo pana…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "o lukin pona e lipu vmlinuz lon ilo ni"
+
+msgid "Verify this host key on your PC."
+msgstr "o lukin pona e ilo open ni pi ilo lawa lon PC sina."
+
+msgid "Verifying"
+msgstr "lukin pona"
+
+msgid "Verifying SHA-256…"
+msgstr "lukin pona SHA-256…"
+
+msgid "View contents"
+msgstr "o lukin e insa"
+
+msgid "View log"
+msgstr "o lukin e lipu pali"
+
+msgid "View logs"
+msgstr "o lukin e lipu pali ale"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "o sona — ken kepeken pi poki sona ale"
+
+msgid "WPA2 password"
+msgstr "nimi len WPA2"
+
+msgid "Waiting for PC"
+msgstr "awen tawa PC"
+
+msgid "Waiting for a computer"
+msgstr "awen tawa ilo sona"
+
+msgid "Waiting for host"
+msgstr "awen tawa ilo lawa"
+
+msgid "Waiting for the computer"
+msgstr "awen tawa ilo sona"
+
+msgid "Warm"
+msgstr "seli lili"
+
+msgid "Warning"
+msgstr "o sona"
+
+msgid "Watchdog"
+msgstr "ilo tenpo awen"
+
+msgid "Watchdog timer expire"
+msgstr "tenpo pi ilo awen li pini"
+
+msgid "Wear warning"
+msgstr "o sona e pakala tan tenpo"
+
+msgid "Wednesday"
+msgstr "suno nanpa tu wan"
+
+msgid "Wi-Fi device unavailable."
+msgstr "ilo Wi-Fi li ken ala."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "ilo Wi-Fi li jo ala e lawa."
+
+msgid "Wi-Fi interface missing."
+msgstr "lupa Wi-Fi li lon ala."
+
+msgid "Wi-Fi password"
+msgstr "nimi len Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora li lon ala la Wi-Fi en SSH li pali lon RAM."
+
+msgid "Working"
+msgstr "pali"
+
+msgid "Working…"
+msgstr "pali…"
+
+msgid "Writable clone"
+msgstr "lipu sama pi ken sitelen"
+
+msgid "Writable clone created"
+msgstr "lipu sama pi ken sitelen li lon"
+
+msgid "Write"
+msgstr "o sitelen"
+
+msgid "Write and verify"
+msgstr "o sitelen o lukin pona"
+
+msgid "Write failed"
+msgstr "sitelen li pakala"
+
+msgid "Write image"
+msgstr "o sitelen e sitelen ilo"
+
+msgid "Write not verified. Check disk. "
+msgstr "pona sitelen li sona ala. o lukin e poki sona. "
+
+msgid "Write to partition…"
+msgstr "o sitelen lon kipisi…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "pona sitelen li sona ala. o awen e lipu awen USB sina."
+
+msgid "Writeback"
+msgstr "sitelen tawa poki sona"
+
+msgid "Write…"
+msgstr "o sitelen…"
+
+msgid "Writing image"
+msgstr "pali pi sitelen ilo"
+
+msgid "Wrong UFS LUN"
+msgstr "UFS LUN li ike"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "sona li ken weka. sina ken pakala e open Linux."
+
+msgid "Your Fedora password is required."
+msgstr "o pana e nimi len Fedora sina."
+
+msgid "Your home folder is shared over MTP"
+msgstr "ilo li pana e poki tomo sina kepeken MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "poki tomo sina · toki lawa pi lukin taso"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP en .sha256 li sama ala. o kama jo e lipu sin."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM li wile e ma ken 1.5 GiB anu suli."
+
+msgid "ext4 error"
+msgstr "pakala ext4"
+
+msgid "raw"
+msgstr "pi nasin lipu ala"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "pona ilo · RAM taso · 5 min"
+
+msgid "root · Writable"
+msgstr "root · sitelen li ken"
+
+msgid "‹  Back"
+msgstr "‹  o tawa monsi"

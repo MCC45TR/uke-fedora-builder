@@ -147,7 +147,7 @@ pub(crate) fn diagnostics() -> String {
     let state = LOG.lock().unwrap_or_else(|e|e.into_inner());
     let Some(log)=state.as_ref() else {return String::new()};
     let mut rows=log.events.iter().rev().filter(|e|
-        ["modules:", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
+        ["modules:", "SSC ", "ADSP firmware ", "PMIC counter ", "adsp=", "network session ", "Wi-Fi ", "USB mode=", "cpu policies=", "display ready on "]
             .iter().any(|p| e.text.starts_with(p))).take(24)
         .map(|e|format!("+{}ms {}",e.at,e.text)).collect::<Vec<_>>();
     rows.reverse();
@@ -198,6 +198,7 @@ fn flush_to(s: &mut State, reason: &str, dev: Option<String>) -> Result<(), Stri
     };
     let result = with_mounted(&dev, |root| {
         let file = open_log(root, 0)?;
+        if s.slot.is_none() { remember_boots(&file); }
         let (index, seq) = match s.slot {
             Some(v) => v,
             None => choose_slot(&file)?,
@@ -294,7 +295,7 @@ fn uevent_field<'a>(values: &'a str, name: &str) -> Option<&'a str> {
 }
 
 /// The single UFS partition labelled persist with the measured 32 MiB size.
-fn persist_device(class: &Path) -> Option<String> {
+pub(crate) fn persist_device(class: &Path) -> Option<String> {
     let ufs = Path::new("/sys/devices/platform/soc/1d84000.ufshc");
     let mut found = None;
     for entry in fs::read_dir(class).ok()? {
@@ -555,7 +556,7 @@ pub(crate) fn show_installed() -> Result<String, String> {
     Err("no Recovery log on persist yet".into())
 }
 
-const SENSITIVE: [&str; 15] = [
+pub(crate) const SENSITIVE: [&str; 15] = [
     "cmdline", "command line", "serial", "password", "token", "key=", "androidboot",
     "mac address", "uuid", "imei", "credential", "secret", "private", "ssid", "0x0000ffff",
 ];
@@ -978,3 +979,31 @@ mod tests {
         fs::remove_dir_all(&class).unwrap();
     }
 }
+
+static BOOT_HISTORY: Mutex<String> = Mutex::new(String::new());
+fn remember_boots(f:&File){
+    let mut rows=Vec::new();
+    // Reuse the already verified log descriptor. No extra mount or persist write.
+    for i in 0..SLOTS {
+        let mut buf=[0;512];
+        if f.read_exact_at(&mut buf,(i*SLOT)as u64).is_err(){continue}
+        let Some(seq)=slot_seq(&buf[..64]) else {continue};
+        let text=String::from_utf8_lossy(&buf);
+        let Some(header)=text.lines().nth(1).filter(|s|s.starts_with("Uke Recovery "))else{continue};
+        let fields=header.split_ascii_whitespace().filter(|s|s.starts_with("kernel=")||matches!(*s,"slot=a"|"slot=b"|"slot=A"|"slot=B"|"slot=unknown")).filter(|s|s.len()<100&&s.bytes().all(|c|c.is_ascii_alphanumeric()||b"=.-_+".contains(&c))).collect::<Vec<_>>();
+        rows.push((seq,format!("Recovery #{seq} {}",fields.join(" "))));
+    }
+    rows.sort();
+    *BOOT_HISTORY.lock().unwrap_or_else(|e|e.into_inner())=rows.into_iter().map(|v|v.1).collect::<Vec<_>>().join("\n");
+}
+pub(crate) fn history()->String{
+    let value=BOOT_HISTORY.lock().unwrap_or_else(|e|e.into_inner());
+    if value.is_empty(){"No retained Recovery boots. For Fedora use journal last.".into()}else{value.clone()}
+}
+pub(crate) fn failed_modules()->String{
+    let state=LOG.lock().unwrap_or_else(|e|e.into_inner());
+    state.as_ref().map(|s|s.events.iter().filter(|e|e.text.starts_with("module ")&&e.text.ends_with(" failed")||e.text.starts_with("display module failed:")||e.text.starts_with("modules:")).map(|e|e.text.clone()).collect::<Vec<_>>().join("\n")).unwrap_or_default()
+}
+
+#[path = "persist_ui.rs"]
+mod preferences;

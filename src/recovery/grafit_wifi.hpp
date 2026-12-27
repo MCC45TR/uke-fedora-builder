@@ -45,10 +45,7 @@ string wifiTitle(int i) {
 void wifiInput() {
     heading(wifiTitle(wifiField));
     auto r = content();
-    int height = hardwareKeyboard ? 0 : min(r.h / 2, u(300)), start = bottom - height - u(6);
-    r.h = start - r.y - u(10);
-    if (!hardwareKeyboard)
-        keyboard(start);
+    r.h = keyboardTop() - r.y - u(8);
     auto part = [&](int i) { return r.cell(0, i, 1, 4, u(8)); };
     label(part(0),
           wifiField == 4   ? wifiFields[0]

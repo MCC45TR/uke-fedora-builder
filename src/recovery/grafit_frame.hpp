@@ -4,7 +4,10 @@ Color bg, fg, blue, red, muted, rule, cell, alt, ink, mint;
 static constexpr Color accent[] = {0x83dfaa, 0x8ec8ff, 0xffce7d, 0xff9eaa,
                                    0x84deeb, 0xaebcff, 0xffad7d, 0xcca8ff};
 int section = -1, scale = 10, tapX = -1, gesture = -1, idle = 60, privateIdle = 90;
-bool light = false, mouse = false, hardwareKeyboard = false, focus = false, login = false,
+bool keyboardCollapsed=false;
+int accentChoice=0;
+int screenSeconds = 60, manualBrightness = -1;
+bool light = false, mouse = false, hardwareKeyboard = false, focus = false, login = true,
      hidden = true, readOnly = true;
 bool ctrlLatch = false, altLatch = false, physicalAlt = false;
 int left = 0, bar = 0, bottom = 0;
@@ -19,7 +22,7 @@ int recordMask = 11;
 bool showingAuth = false;
 Rect pageArea{};
 int u(int dp) const { return max(1, int((int64_t(dp) * min(W, H) * scale + 4270) / 8540)); }
-string L(string_view tur, string_view eng) const { return string(tr ? tur : eng); }
+string L(string_view tur, string_view eng) const { return string(tr ? tur : locale->lookup(eng)); }
 void theme() {
     bg = light ? 0xf1f1f2 : 0x191a1c;
     fg = light ? 0x1c1c1f : 0xf4f4f6;
@@ -33,6 +36,7 @@ void theme() {
     blue = section >= 0 ? accent[section] : 0xe1e3e9;
     if (light)
         blue = section >= 0 ? mix(blue, 0, 122) : 0x35363b;
+    if(accentChoice) blue=light?mix(accent[accentChoice-1],0,122):accent[accentChoice-1];
 }
 void hit(Rect r, int id, string value = {}) {
     if (id <= 0)
@@ -46,9 +50,11 @@ void hit(Rect r, int id, string value = {}) {
     }
     buttons.push_back({r.x, r.y, r.w, r.h, id, std::move(value)});
 }
+bool rightToLeft() const { return i18n::rtl(localeCode()); }
+int readingColumn(int i,int n) const { return rightToLeft()?n-1-i:i; }
 void label(Rect r, string_view str, int dp, Color c, int align = 0) {
     if (r.w > 0 && r.h > 0 && !str.empty())
-        p.text(str, r.x, r.y + r.h / 2, min(u(dp), r.h * 9 / 10), c, r.w, align, dp >= 20);
+        p.text(str, r.x, r.y + r.h / 2, min(u(dp), r.h * 9 / 10), c, r.w, rightToLeft() ? 2-align : align, dp >= 20);
 }
 void panel(Rect r, Color c) { p.rounded(r, u(14), c); }
 void chip(Rect r, int id, string_view title, bool active = false) {
@@ -67,12 +73,13 @@ void card(Rect r, int id, string_view title, string_view sub = "", int icon = -1
     if (icon >= 0) {
         int width = min({a.h * 4 / 3, a.w / 3, u(106)});
         int gap = min(u(14), a.w / 20);
-        p.picture(icon, {a.x, a.y, width, a.h});
-        a.x += width + gap;
+        p.picture(icon, {rightToLeft()?a.x+a.w-width:a.x, a.y, width, a.h});
+        if(!rightToLeft())a.x += width + gap;
         a.w -= width + gap;
     }
     if (id) {
-        p.text("›", a.x + a.w - u(16), a.y + a.h / 2, u(27), blue, u(16));
+        p.text(rightToLeft()?"‹":"›", rightToLeft()?a.x:a.x + a.w - u(16), a.y + a.h / 2, u(27), blue, u(16));
+        if(rightToLeft())a.x+=u(21);
         a.w -= u(21);
     }
     int h = min(a.h, u(69));
@@ -106,20 +113,22 @@ void illustratedTile(Rect r, int id, string_view title, string_view sub, int ico
     Rect cap{body.x + pad, art.y + art.h + caption / 14, body.w - pad * 2, caption * 6 / 7};
     label(cap.cell(0, 0, 1, 2), title, 21, fg);
     label(cap.cell(0, 1, 1, 2), sub, 17, muted);
-    p.text("›", art.x + art.w - pad * 2, art.y + pad * 3 / 2, u(25), blue, pad * 2, 1);
+    p.text(rightToLeft()?"‹":"›", rightToLeft()?art.x:art.x + art.w - pad * 2, art.y + pad * 3 / 2, u(25), blue, pad * 2, 1);
     hit(r, id);
 }
 void rowInfo(Rect r, string_view key, string_view value) {
-    label(r.cell(0, 0, 2, 1), key, 18, muted);
-    label(r.cell(1, 0, 2, 1), value, 19, fg, 2);
+    label(r.cell(readingColumn(0,2), 0, 2, 1), key, 18, muted);
+    label(r.cell(readingColumn(1,2), 0, 2, 1), value, 19, fg, 2);
     p.box(r.x, r.y + r.h - 1, r.w, 1, rule);
 }
-void heading(string_view title) {
+void heading(string_view title, int trailing = 0) {
     int h = min(u(82), H / 10);
-    Rect back{left, bar, u(52), h};
-    p.icon(left + u(16), bar + h / 2, u(12), 8, blue);
+    Rect back{rightToLeft()?W-left-u(52):left, bar, u(52), h};
+    if(rightToLeft())p.text("›",back.x,bar+h/2,u(34),blue,back.w,1);
+    else p.icon(left + u(16), bar + h / 2, u(12), 8, blue);
     hit(back, Back);
-    label({left + back.w, bar, W - left * 2 - back.w, h}, title, 34, fg);
+    label({left + (rightToLeft() ? trailing : back.w), bar,
+           W - left * 2 - back.w - trailing, h}, title, 34, fg);
     pageArea = {left, bar + h, W - left * 2, bottom - bar - h - u(16)};
 }
 Rect content() const { return pageArea; }
@@ -137,10 +146,10 @@ void home() {
     Rect dash{left, top, W - left * 2, dh};
     auto stat = [&](int i, const string &key, const string &value) {
         int n = vertical ? 2 : 4;
-        Rect a = dash.cell(i % n, i / n, n, 4 / n, vertical ? u(11) : 0);
-        if (i % n)
+        Rect a = dash.cell(readingColumn(i%n,n), i / n, n, 4 / n, vertical ? u(11) : 0);
+        if (readingColumn(i%n,n))
             p.box(a.x, a.y, max(1, u(1)), a.h, rule);
-        if (i % n) {
+        if (readingColumn(i%n,n)) {
             int d = min(a.w / 12, u(22));
             a.x += d;
             a.w -= d;
@@ -166,7 +175,7 @@ void home() {
              : L("Depolama —", "Storage —"),
          "");
     stat(3, "CPU " + health.cpu + "   GPU " + health.gpu,
-         L("İlk kurulumdan beri ", "Since install ") + health.installAge);
+         health.installAge + L(" · Kurulumdan beri", " · Since install"));
     string titles[] = {L("Dosyalar", "Files"), L("Bağlantılar", "Connections"),
         L("Yedekleme", "Backup"), L("Sistem sağlığı", "System health"),
         L("Tanılama", "Diagnostics"), L("Onarım", "Repair"),
@@ -183,7 +192,7 @@ void home() {
     Rect area{left, start, W - 2 * left, bottom - start - u(22)};
     int n = vertical ? 2 : 4;
     for (int i = 0; i < 8; i++) {
-        Rect a = area.cell(i % n, i / n, n, 8 / n, u(15));
+        Rect a = area.cell(readingColumn(i%n,n), i / n, n, 8 / n, u(15));
         int caption = min(u(86), a.h * 42 / 100);
         Rect art{a.x, a.y, a.w, a.h - caption};
         Color tint = mix(cell, accent[i], light ? 60 : 23);
@@ -197,9 +206,9 @@ void home() {
         int corner = min(u(27), a.w / 10);
         Color c = light ? mix(accent[i], 0, 110) : accent[i];
         if ((i != 0 && i != 4) || sessionLive)
-            p.text("›", a.x + a.w - corner * 3 / 2, a.y + corner, corner, c, corner, 1);
+            p.text(rightToLeft()?"‹":"›", rightToLeft()?a.x+corner/2:a.x + a.w - corner * 3 / 2, a.y + corner, corner, c, corner, 1);
         else
-            p.icon(a.x + a.w - corner, a.y + corner, corner / 3, 5, c);
+            p.icon(rightToLeft()?a.x+corner:a.x + a.w - corner, a.y + corner, corner / 3, 5, c);
         int pad = min(u(21), a.w / 14);
         Rect cap{a.x + pad, a.y + art.h + caption / 10, a.w - pad * 2, caption * 8 / 10};
         label(cap.cell(0, 0, 1, 2), titles[i], 23, fg);
@@ -207,7 +216,7 @@ void home() {
         hit(a, ToolFirst + i);
     }
     for (int i = 0; i < 4; ++i)
-        hit(dash.cell(i % n, i / n, n, 4 / n, vertical ? u(11) : 0),
+        hit(dash.cell(readingColumn(i%n,n), i / n, n, 4 / n, vertical ? u(11) : 0),
             array{int(SettingsFirst + 7), int(KernelInfo), int(HealthStorage), int(HealthThermal)}[i]);
 }
 void foot() {
@@ -215,33 +224,36 @@ void foot() {
     p.box(left, bottom, W - left * 2, max(1, u(1)), rule);
     auto button = [&](int id, string title, bool active = false) {
         int w = min(W * 37 / 100, u(301)), height = min(h * 76 / 100, u(58));
-        chip({W - left - w, bottom + (h - height) / 2, w, height}, id, title, active);
+        chip({rightToLeft()?left:W - left - w, bottom + (h - height) / 2, w, height}, id, title, active);
     };
-    Rect a{left, bottom, W / 2, h};
+    Rect a{rightToLeft()?W-W/2-left:left, bottom, W / 2, h};
     if (page == Home) {
         int n = encrypted ? 4 : 3;
-        Rect l{left, bottom, W * 54 / 100, h};
+        Rect l{rightToLeft()?W-W*54/100-left:left, bottom, W * 54 / 100, h};
         auto shortcut = [&](int i, int id, int icon, string title) {
-            Rect r = l.cell(i, 0, n, 1, u(8));
+            Rect r = l.cell(readingColumn(i,n), 0, n, 1, u(8));
             int side = min(u(36), r.w / 4);
+            int iconX=rightToLeft()?r.x+r.w-side:r.x;
             if (id == ScreenLock)
-                grafit::symbol(p, {r.x, r.y + (r.h - side * 2 / 3) / 2, side * 2 / 3, side * 2 / 3},
+                grafit::symbol(p, {iconX, r.y + (r.h - side * 2 / 3) / 2, side * 2 / 3, side * 2 / 3},
                                G::Lock, muted, bg);
             else
-                p.icon(r.x + side / 3, r.y + r.h / 2, side / 4, icon, muted);
+                p.icon(iconX + side / 3, r.y + r.h / 2, side / 4, icon, muted);
             hit(r, id);
-            r.x += side;
+            if(!rightToLeft())r.x += side;
             r.w -= side;
             label(r, title, 18, muted);
         };
         shortcut(0, ScreenLock, 5, L("Kilitle", "Lock"));
-        shortcut(1, ChrootPage, 21, "Terminal");
+        shortcut(1, ChrootPage, 21, L("Terminal", "Terminal"));
         shortcut(2, SlotMenu, 12, L("Açılış", "Boot"));
         if (encrypted)
             shortcut(3, Decrypt, 1, L("Kilidi aç", "Unlock"));
         button(Reboot, L("Yeniden başlat", "Restart"), true);
     } else {
-        if (jobRunning())
+        if(entryPage())
+            chip(a.cell(0,0,2,1).pad(0,u(6)),3100,keyboardVisible()?L("Klavyeyi gizle","Hide keyboard"):L("Klavye","Keyboard"));
+        else if (jobRunning())
             chip(a.cell(0, 0, 2, 1), ScreenLock, L("İlerlemeyi kilitle", "Lock and monitor"));
         else
             label(a,
@@ -251,7 +263,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.4.0",
+                      : "Uke Recovery   ·   3.15.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -261,16 +273,57 @@ void foot() {
             button(Stop, string(t("Stop sharing")), true);
         else if (page == Auth || page == EditName || page == WifiKey)
             button(Back, L("Vazgeç", "Cancel"));
-        else if (page == Transfer)
-            button(CancelCopy, L("Durdur", "Stop"));
+        else if (page == Transfer) {
+            if(operation<23)button(CancelCopy,L("Durdur","Stop"));
+        }
         else
             button(ToHome, L("Ana ekran", "Home"));
     }
 }
+// Only the locked view moves. Never draw the previous page under it.
+int lockLift = 0, returnLift = 0;
+Clock::time_point returnStart{}, lockFrame{}, nextPaint{};
+bool openingLock=false, liftTouch=false;
+void cancelSlide() {
+    openingLock=liftTouch=false;
+    if (lockLift) dirty = true;
+    gesture = -1;
+    lockLift = returnLift = 0;
+    returnStart = lockFrame = {};
+}
+void slideTo(int y) {
+    if (gesture < 0 || page != LockedScreen || jobLocked || backlightOff) return;
+    int lift = clamp(gesture-y, 0, H);
+    if (lockLift == lift) return;
+    lockLift = lift;
+    if (lockFrame == Clock::time_point{}) lockFrame = max(Clock::now(), nextPaint);
+}
+void slideFrame(Clock::time_point now) {
+    if (lockFrame == Clock::time_point{} || now < lockFrame) return;
+    nextPaint = now + milliseconds(16);
+    lockFrame = {};
+    if (returnLift) {
+        auto elapsed = duration_cast<milliseconds>(now-returnStart).count();
+        double k = clamp(1.0 - double(elapsed)/155., 0., 1.);
+        if(openingLock){
+            if(!k){bool touch=liftTouch;cancelSlide();wake(touch);return;}
+            lockLift=H-int((H-returnLift)*k*k);
+        }else lockLift = int(returnLift*k*k);
+        if (lockLift) lockFrame = now + milliseconds(16);
+        else cancelSlide();
+    }
+    dirty = true;
+}
 void lockFace() {
+    const int offset = jobLocked ? 0 : lockLift;
+    if(offset){
+        p.box(0,H-offset,W,offset,cell);
+        p.box(0,H-offset,W,u(2),rule);
+        label({left,H-offset+H/15,W-2*left,H/13},login ? L("Oturum aç","Sign in") : "Uke Recovery",24,fg,1);
+    }
     int c = W / 2;
-    p.picture(8, {c - u(120), H / 15, u(49), u(49)});
-    label({c - u(58), H / 15, u(180), u(49)}, "Uke Recovery", 24, fg);
+    p.picture(8, {c - u(120), H / 15 - offset, u(49), u(49)});
+    label({c - u(58), H / 15 - offset, u(180), u(49)}, "Uke Recovery", 24, fg);
     time_t now = time(nullptr);
     tm current{};
     char buffer[96]{};
@@ -279,27 +332,34 @@ void lockFace() {
     bool known = now > 1704067200 && localtime_r(&now, &current);
     if (known)
         strftime(buffer, sizeof(buffer), "%H:%M", &current);
-    label({left, H * 36 / 100, W - 2 * left, H / 5}, known ? buffer : "—:—", 160, fg, 1);
-    static const char *months[] = {"Ocak",   "Şubat",   "Mart",  "Nisan", "Mayıs", "Haziran",
-                                   "Temmuz", "Ağustos", "Eylül", "Ekim",  "Kasım", "Aralık"};
-    static const char *days[] = {"Pazar",    "Pazartesi", "Salı",     "Çarşamba",
-                                 "Perşembe", "Cuma",      "Cumartesi"};
+    label({left, H * 36 / 100 - offset, W - 2 * left, H / 5}, known ? buffer : "—:—", 160, fg, 1);
+    static constexpr const char *months[] = {
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"};
+    static constexpr const char *days[] = {
+        "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    string date = "—";
     if (known) {
+        string day(t(days[current.tm_wday])), month(t(months[current.tm_mon]));
+        auto number = to_string(current.tm_mday);
         if (tr)
-            snprintf(buffer, sizeof(buffer), "%d %s %s", current.tm_mday, months[current.tm_mon],
-                     days[current.tm_wday]);
+            date = number + " " + month + " " + day;
+        else if (localeCode()=="en")
+            date = day + ", " + month + " " + (current.tm_mday<10 ? "0" : "") + number;
+        else if (localeCode().starts_with("zh") || localeCode()=="ja" || localeCode()=="ko")
+            date = month + " " + number + (localeCode()=="ko" ? "일 " : "日 ") + day;
         else
-            strftime(buffer, sizeof(buffer), "%A, %B %d", &current);
+            date = day + " " + number + " " + month;
     }
-    label({left, H * 56 / 100, W - 2 * left, H / 16}, known ? buffer : "—", 29, fg, 1);
+    label({left, H * 56 / 100 - offset, W - 2 * left, H / 16}, date, 29, fg, 1);
     auto battery = powerIndicator();
     auto size = min(u(36), H / 22);
-    int cy = H * 66 / 100;
+    int cy = H * 66 / 100 - offset;
     drawItem(battery, c - itemWidth(battery, size) / 2, cy, size);
     label({left, cy + size / 2, W - 2 * left, u(24)}, battery.description, 16, muted, 1);
     int markSize = u(32);
     auto task = workIndicator();
-    grafit::symbol(p, {c - markSize / 2, H * 32 / 100 - markSize / 2, markSize, markSize}, G::Lock,
+    grafit::symbol(p, {c - markSize / 2, H * 32 / 100 - offset - markSize / 2, markSize, markSize}, G::Lock,
                    fg, bg);
     if (jobLocked && task.icon != G::None)
         grafit::symbol(p, {c + markSize, H * 32 / 100 - markSize / 2, markSize, markSize},
@@ -321,8 +381,13 @@ void lockFace() {
               L("Güç tuşu · Ekranı kapat", "Power button · Turn off display"), 19, muted, 1);
         return;
     }
-    label({left, H * 83 / 100, W - 2 * left, H / 18}, "⌃", 25, fg, 1);
-    label({left, H * 88 / 100, W - 2 * left, H / 18},
-          L("Yukarı kaydırarak aç", "Swipe up to unlock"), 19, muted, 1);
-    p.rounded({c - u(61), H * 95 / 100, u(122), u(5)}, u(2), muted);
+    bool ready = offset > H / 9;
+    int progress = min(u(122), int(int64_t(offset) * u(122) / max(1,H/9+1)));
+    label({left, H * 83 / 100 - offset, W - 2 * left, H / 18}, "⌃", 25, ready ? mint : fg, 1);
+    label({left, H * 88 / 100 - offset, W - 2 * left, H / 18},
+          ready ? L("Açmak için bırak", "Release to unlock") :
+                  L("Yukarı kaydırarak aç", "Swipe up to unlock"), 19, ready ? mint : muted, 1);
+    Rect handle{c - u(61), H * 95 / 100 - offset, u(122), u(5)};
+    p.rounded(handle, u(2), muted);
+    if (progress) p.rounded({c-progress/2,handle.y,progress,handle.h},u(2),ready?mint:blue);
 }

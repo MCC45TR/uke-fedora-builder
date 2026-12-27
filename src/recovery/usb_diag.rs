@@ -39,7 +39,7 @@ const COMMANDS: [&str; 35] = [
     "routes",
     "sockets",
 ];
-pub(super) fn command(text: &str) -> Option<u8> {
+pub(crate) fn command(text: &str) -> Option<u8> {
     COMMANDS
         .iter()
         .position(|&name| name == text)
@@ -67,13 +67,14 @@ fn fields(rows: &mut Vec<String>, dir: &Path, prefix: &str, names: &[&str]) {
 fn devices(rows: &mut Vec<String>, dir: &str, prefix: &str, names: &[&str]) {
     let mut count = 0;
     if let Ok(entries) = fs::read_dir(dir) {
-        for item in entries.flatten().take(24) {
+        for item in entries.flatten().take(512) {
+            if count == 64 { break; }
             let Some(s) = item.file_name().into_string().ok() else {
                 continue;
             };
             if s.starts_with(prefix)
                 && s.bytes()
-                    .all(|v| v.is_ascii_alphanumeric() || b"_.-".contains(&v))
+                    .all(|v| v.is_ascii_alphanumeric() || b"_.-:".contains(&v))
             {
                 fields(rows, &item.path(), &s, names);
                 count += 1;
@@ -82,7 +83,7 @@ fn devices(rows: &mut Vec<String>, dir: &str, prefix: &str, names: &[&str]) {
     }
     rows.push(format!("{dir} count={count}"));
 }
-pub(super) fn report(code: u8) -> Option<String> {
+pub(crate) fn report(code: u8) -> Option<String> {
     let name = COMMANDS.get(code as usize)?;
     let mut rows = vec![format!("Uke Recovery {} {name}", crate::VERSION)];
     if matches!(code, 0 | 1) {
@@ -198,6 +199,10 @@ pub(super) fn report(code: u8) -> Option<String> {
             );
         }
         "rotation" => {
+            fields(&mut rows, Path::new("/sys/bus/platform/devices/firmware:ssc-sensors"),
+                "SSC", &["ssc_client_connected", "ssc_service_count", "ssc_declared_sensors",
+                    "ssc_discovered_sensors", "ssc_registered_sensors", "ssc_ready_sensors",
+                    "ssc_last_error", "ssc_last_error_stage", "ssc_suspended"]);
             rows.push(format!(
                 "last sample: {}",
                 crate::LAST_ANGLE.load(std::sync::atomic::Ordering::Relaxed)
@@ -210,6 +215,8 @@ pub(super) fn report(code: u8) -> Option<String> {
                     "name",
                     "in_accel_scale",
                     "in_accel_mount_matrix",
+                    "in_gravity_scale",
+                    "in_gravity_mount_matrix",
                     "buffer/enable",
                 ],
             );
@@ -371,7 +378,7 @@ pub(super) fn report(code: u8) -> Option<String> {
             for line in crate::read("/proc/net/arp").lines().skip(1) {
                 let f: Vec<_> = line.split_whitespace().collect();
                 if f.len() == 6 && f[5].starts_with("wl") {
-                    rows.push(format!("arp {} state={}", f[0], f[2]));
+                    rows.push(format!("arp {} state={}", f[5], f[2]));
                 }
             }
         }
@@ -432,7 +439,7 @@ pub(super) fn report(code: u8) -> Option<String> {
             "",
             &["state", "current_speed", "maximum_speed"],
         ),
-        "df" => rows.push("Serial tmpfs capacity 32 MiB, 2048 inodes; du / for file bytes".into()),
+        "df" => rows.push("Use df -h in the local RAM shell for live filesystem capacity".into()),
         _ => {}
     }
     Some(rows.join("\n").chars().take(7500).collect())
@@ -463,4 +470,30 @@ fn fixed_diagnostic_requests() {
         });
         assert_eq!(query(&child, 1).unwrap(), "ok");
     });
+}
+
+// Parameterized requests use the session-authenticated control socket.
+// Never add untrusted bytes to the two-byte PID 1 diagnostic protocol.
+pub(super) fn extended(cmd: &str, args: &[&str], live: bool) -> Option<io::Result<String>> {
+    if cmd == "dmesg" {
+        let mut query = vec!["dmesg"];
+        query.extend_from_slice(args);
+        return Some(crate::control::request(&query));
+    }
+    let mut query = vec!["inspect", cmd];
+    query.extend_from_slice(args);
+    if !crate::probes::inspect_command(cmd, args) {
+        return None;
+    }
+    Some(if live {
+        crate::control::request(&query).and_then(|s| {
+            if s == "queued; use ukerec wait tools" {
+                crate::control::request(&["wait", "tools", "5"])
+            } else {
+                Ok(s)
+            }
+        })
+    } else {
+        crate::probes::run(0, &query)
+    })
 }

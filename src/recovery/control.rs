@@ -12,9 +12,13 @@ use std::{
     time::Duration,
 };
 pub const HELP:&str = "ukerec status | ps | jobs | result | version
+ukerec reboot [check] [system|linux|android|A|B|recovery|fastboot|bootloader|rescue|poweroff]
+Serial only. Use reboot targets and reboot check TARGET before switching.
+ukerec usb speed (UDC state, current and maximum link speeds)
 ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
 ukerec ssh status | password [guest-passphrase] | keys | off
 ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3
+ukerec display brightness 5..100|auto | display timeout 0|15|30|60|120|300 (seconds)
 ukerec services stop | files on | files free [home|usb] | files chmod home/path MODE
 ukerec wifi profiles | hidden SSID PSK | hidden-save SSID PSK
 ukerec wifi dhcp UUID CONFIRM | static UUID IP/PREFIX GATEWAY DNS CONFIRM | forget UUID CONFIRM
@@ -23,11 +27,15 @@ ukerec files cp|mv home/source home/destination | files status|cancel
 ukerec firmware list|verify|audit|status | firmware stage RELEASE CONFIRM (offline import only)
 ukerec backup status|list|snapshots | backup usb|full|incremental PASSPHRASE | backup remote USER@HOST PASSPHRASE
 ukerec update status|check|apply CONFIRM|repair CONFIRM | images list|download ID
+ukerec install check stable|dev plasma|gnome|mobile bash|fish|zsh (read-only)
 ukerec diag [wifi|power|cpu|usb|log|rotation|network|memory|mounts|thermal|storage|services]
 ukerec backup snapshot CONFIRM | backup clone ID CONFIRM | check packages|system
 ukerec log | ukerec mfetch | ukerec power | ukerec rotation | ukerec thermal
 Start offline with files on or use wifi on. wifi off keeps files active.
 Use result after queued work. services stop closes Wi-Fi, SSH and files.
+ukerec linux list | linux TOOL [ARGS] (installed Fedora SSH tools, user privileges)
+ukerec network dns-test HOST | speedtest HTTPS_URL (Fedora SSH)
+ukerec network reset CONFIRM (serial only, close SSH) | wifi reconnect INDEX
 Via SSH use --stdin instead of a secret (read one line from stdin).";
 fn invalid() -> io::Error {
     io::ErrorKind::InvalidInput.into()
@@ -35,7 +43,7 @@ fn invalid() -> io::Error {
 fn address() -> io::Result<SocketAddr> {
     SocketAddr::from_abstract_name(b"uke.recovery.control.v1")
 }
-fn peer(s: &UnixStream) -> io::Result<u32> {
+fn credentials(s: &UnixStream) -> io::Result<[u32; 3]> {
     unsafe extern "C" {
         fn getsockopt(fd: i32, level: i32, opt: i32, buf: *mut u32, len: *mut u32) -> i32;
     }
@@ -44,7 +52,10 @@ fn peer(s: &UnixStream) -> io::Result<u32> {
     if unsafe { getsockopt(s.as_raw_fd(), 1, 17, creds.as_mut_ptr(), &mut len) } != 0 || len != 12 {
         return Err(invalid());
     }
-    Ok(creds[1])
+    Ok(creds)
+}
+fn peer(s: &UnixStream) -> io::Result<u32> {
+    Ok(credentials(s)?[1])
 }
 fn valid(s: &str) -> bool {
     !s.is_empty()
@@ -54,6 +65,7 @@ fn valid(s: &str) -> bool {
 }
 #[derive(Default)]
 pub struct Port {
+    pub(crate) tools: crate::toolbox::State,
     socket: Option<UnixListener>,
     client: Option<UnixStream>,
 }
@@ -90,6 +102,12 @@ pub fn receive(b: &mut Backend) -> io::Result<String> {
     if !valid(&raw) {
         return Err(invalid());
     }
+    if (raw.split('\t').next() == Some("reboot") || raw.starts_with("boot\trollback"))
+        && !crate::usb::serial_peer(b, credentials(&stream)?[0])
+    {
+        stream.write_all(b"error: reboot requires the locally authorized serial console")?;
+        return Err(invalid());
+    }
     b.control.client = Some(stream);
     Ok(raw)
 }
@@ -105,7 +123,43 @@ pub fn respond(b: &mut Backend, text: &str) -> io::Result<String> {
 }
 pub fn request(a: &[&str]) -> io::Result<String> {
     if a.is_empty() || matches!(a, ["help" | "-h" | "--help"]) {
-        return Ok(HELP.into());
+        return Ok([
+            HELP,
+            crate::toolbox::HELP,
+            crate::partition::HELP,
+            crate::rescue::HELP,
+        ]
+        .join("\n"));
+    }
+    if let ["help", group] = a {
+        let full = request(&["help"])?;
+        let items = full
+            .lines()
+            .filter(|l| {
+                l.split(|c: char| !c.is_ascii_alphanumeric())
+                    .any(|w| w == *group)
+            })
+            .collect::<Vec<_>>();
+        return if *group == "partition" {
+            Ok(crate::partition::HELP.into())
+        } else if items.is_empty() {
+            Err(invalid())
+        } else {
+            Ok(items.join("\n"))
+        };
+    }
+    let mut output = String::new();
+    if crate::client::foreground(a, request, |s| {
+        if output.len() + s.len() + 1 > 32768 {
+            return Err(io::Error::other("output limit; use fewer samples"));
+        }
+        if !output.is_empty() {
+            output.push('\n')
+        }
+        output.push_str(s);
+        Ok(())
+    })? {
+        return Ok(output);
     }
     if a == ["version"] || a == ["--version"] {
         return Ok(crate::VERSION.into());
@@ -134,13 +188,28 @@ pub fn request(a: &[&str]) -> io::Result<String> {
     }
     Ok(msg)
 }
+#[path="linux_user.rs"]
+mod linux_user;
 pub fn cli(mut a: Vec<String>) -> io::Result<()> {
+    let args = a.iter().map(String::as_str).collect::<Vec<_>>();
+    if matches!(args.as_slice(),["linux",..]|["network","speedtest"|"dns-test",..]) {
+        return linux_user::run(&args);
+    }
+    if crate::client::secret(&args) && args.last() != Some(&"--stdin") {
+        return Err(io::Error::other("provide the secret via --stdin"));
+    }
+    if crate::client::foreground(&args, request, |s| writeln!(io::stdout().lock(), "{s}"))? {
+        return Ok(());
+    }
     if a.last().is_some_and(|v| v == "--stdin") {
         let mut line = String::new();
         use std::io::BufRead;
         io::stdin().lock().take(514).read_line(&mut line)?;
         if line.ends_with('\n') {
             line.pop();
+        }
+        if line.is_empty() || line.len() > 512 {
+            return Err(invalid());
         }
         *a.last_mut().unwrap() = line;
     }
@@ -169,6 +238,22 @@ fn control_frames_and_identity() {
     assert_eq!(peer(&a).unwrap(), unsafe { getuid() });
     assert!(request(&["help"]).unwrap().contains("backup"));
     assert!(request(&["wifi\toff"]).is_err());
+    for group in [
+        "boot",
+        "partition",
+        "repair",
+        "test",
+        "luks",
+        "backup",
+        "rpm",
+        "watch",
+        "kernel",
+        "jobs",
+        "disk",
+        "report",
+    ] {
+        assert!(!request(&["help", group]).unwrap().is_empty());
+    }
     assert_eq!(fd(&mut Backend::default()), -1);
 }
 
@@ -188,14 +273,18 @@ fn authorized_control_socket() {
         fn waitpid(pid: i32, status: *mut i32, flags: i32) -> i32;
         fn _exit(code: i32) -> !;
     }
-    for uid in [1001, 1000] {
+    for (uid, reboot) in [(1001, false), (1000, false), (1000, true)] {
         let pid = unsafe { fork() };
         if pid == 0 {
             if unsafe { setuid(uid) } != 0 {
                 unsafe { _exit(2) }
             }
-            let result = request(&["wifi", "list"]);
-            let ok = if uid == 1000 {
+            let result = request(if reboot {
+                &["reboot", "linux"]
+            } else {
+                &["wifi", "list"]
+            });
+            let ok = if uid == 1000 && !reboot {
                 result.as_deref().ok() == Some("connected")
             } else {
                 result.is_err()
@@ -210,7 +299,7 @@ fn authorized_control_socket() {
                     std::thread::sleep(Duration::from_millis(10))
                 }
                 Err(e) => {
-                    assert_eq!(uid, 1001);
+                    assert!(uid == 1001 || reboot);
                     assert_eq!(e.kind(), io::ErrorKind::InvalidInput);
                     accepted = true;
                     break;

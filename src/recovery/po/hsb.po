@@ -1,0 +1,3555 @@
+# Uke Recovery, hsb. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: hsb\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Dospołne"
+
+msgid "   Incremental"
+msgstr "   Inkrementelne"
+
+msgid "   Path too long"
+msgstr "   Puć je předołhi"
+
+msgid "   ·   Connected"
+msgstr "   ·   Zwjazany"
+
+msgid "   ·   First "
+msgstr "   ·   Prěnje "
+
+msgid "   ·   Saved"
+msgstr "   ·   Zawěsćene"
+
+msgid " GB free"
+msgstr " GB swobodne"
+
+msgid " day"
+msgstr " dźeń"
+
+msgid " days"
+msgstr " dnjow"
+
+msgid " entries   ·   "
+msgstr " zapiskow   ·   "
+
+msgid " free"
+msgstr " swobodne"
+
+msgid " items"
+msgstr " elementow"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " syćow   ·   Přistupnišćo wubrać"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " wubrane"
+
+msgid " · Active"
+msgstr " · Aktiwny"
+
+msgid " · External disk"
+msgstr " · Eksterna tačel"
+
+msgid " · Fast"
+msgstr " · Spěšnje"
+
+msgid " · High"
+msgstr " · Wysoke"
+
+msgid " · Lowest battery"
+msgstr " · Najnižši staw baterije"
+
+msgid " · No battery data"
+msgstr " · Žane daty wo bateriji"
+
+msgid " · Standard"
+msgstr " · Standardne"
+
+msgid " · Trickle"
+msgstr " · Wudźeržowanske ładowanje"
+
+msgid "+ Folder"
+msgstr "+ Zapisk"
+
+msgid "+ New folder"
+msgstr "+ Nowy zapisk"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Jenož sćehnjene pakćiki RPM so zhašeja. Instalowane nałoženja a wosobinske dataje wostanu njezměnjene."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Znajmjeńša 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Najmjeńša rezerva 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Wusměrjenje na 1 MiB · super wostanje pola systema Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontrolow · Najprjedy rozprawu přehladać"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Po kliknjenju na Wróćo běži shell dale"
+
+msgid "32 days"
+msgstr "32 dnjow"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Trěbny je korjenjowy podwolumen Btrfs a podpěra wokomiknych wobrazow."
+
+msgid "A modified super requires matching stock images."
+msgstr "Změnjeny super sej přihódne originalne wobrazy wužaduje."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Protokol předchadneho jadra namakany. Před nowym startom pstore eksportować."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Wosebity podwolumen so wutwori. Běžacy system a wuběr starta wostanjetej njezměnjenej."
+
+msgid "A single eligible USB drive is required."
+msgstr "Trěbna je jedna přihódna jednotka USB."
+
+msgid "A trusted system keyring is required."
+msgstr "Trěbna je dowěryhódna systemowa klučownja."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB zmóžnja přenošowanje datajow z domjaceho zapiska a diagnostiku. Kluč noweho ličaka wosebje přepruwować. Wotwjazanje posedźenje zakónči."
+
+msgid "ADB keys"
+msgstr "Kluče ADB"
+
+msgid "About"
+msgstr "Wo programje"
+
+msgid "Accent"
+msgstr "Akcentowa barba"
+
+msgid "Actions"
+msgstr "Akcije"
+
+msgid "Active slot "
+msgstr "Aktiwny slot "
+
+msgid "Active slot  "
+msgstr "Aktiwny slot  "
+
+msgid "Active · Manage"
+msgstr "Aktiwny · Rjadować"
+
+msgid "Add"
+msgstr "Dodać"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Najprjedy swój kluč dodać. Wšě zwiski SSH so začinja a přizjewjenje z hesłom so znjemóžni. Bjez kluča wostanje SSH znjemóžnjeny."
+
+msgid "Adjust capacity"
+msgstr "Kapacitu přiměrić"
+
+msgid "Administrator authentication"
+msgstr "Awtentifikacija administratora"
+
+msgid "Administrator session"
+msgstr "Posedźenje administratora"
+
+msgid "Advanced"
+msgstr "Pokročeny"
+
+msgid "Advanced profile required"
+msgstr "Pokročeny profil trěbny"
+
+msgid "Advanced roles"
+msgstr "Pokročene róle"
+
+msgid "After · Android + Fedora"
+msgstr "Potom · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Wusměrjenje"
+
+msgid "All"
+msgstr "Wšitko"
+
+msgid "All partitions"
+msgstr "Wšě particije"
+
+msgid "Allocate space to both systems."
+msgstr "Woběmaj systemom rum připokazać."
+
+msgid "Allow ADB access?"
+msgstr "Přistup přez ADB dowolić?"
+
+msgid "Allow once"
+msgstr "Jónu dowolić"
+
+msgid "Allow serial shell?"
+msgstr "Serielny shell dowolić?"
+
+msgid "Allow this computer?"
+msgstr "Tutomu ličakej dowolić?"
+
+msgid "Always allow"
+msgstr "Přeco dowolić"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Sensor wokolneho swětła k dispoziciji njesteji."
+
+msgid "An administrator password is required."
+msgstr "Hesło administratora je trěbne."
+
+msgid "Analyze"
+msgstr "Analyzować"
+
+msgid "Android and OTA"
+msgstr "Android a OTA"
+
+msgid "Android layout"
+msgstr "Rozdźělenje systema Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Znajmjeńša 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonymny"
+
+msgid "Any"
+msgstr "Někajki"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Kóždy z přistupom k jednotce móže tutu nowu dataju čitać. Na žanu particiju so njepisa."
+
+msgid "Applied until reboot"
+msgstr "Płaći hač do noweho starta"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Awtomatiske porjedźenja e2fsck nałožić. Najprjedy zawěsćenje wutworić. Pokročować?"
+
+msgid "Approval pending"
+msgstr "Čaka na schwalenje"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Nowy ličak na wobrazowce ADB schwalić."
+
+msgid "April"
+msgstr "apryla"
+
+msgid "Archive"
+msgstr "Archiw"
+
+msgid "Archive already exists."
+msgstr "Archiw hižo eksistuje."
+
+msgid "Archive and vault"
+msgstr "Archiw a trezor"
+
+msgid "Archive operation"
+msgstr "Operacija z archiwom"
+
+msgid "Archive operation failed. Retry."
+msgstr "Operacija z archiwom je so zwrěšćiła. Znowa spytać."
+
+msgid "Archives"
+msgstr "Archiwy"
+
+msgid "Assume full ZIP"
+msgstr "Dospołny ZIP předpokładować"
+
+msgid "At least 12 characters"
+msgstr "Znajmjeńša 12 znamješkow"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Znajmjeńša 12 znamješkow · Jenož dowěryhódna syć Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Znajmjeńša 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Znajmjeńša 50 GiB · Jenož rum"
+
+msgid "At least 64 GiB"
+msgstr "Znajmjeńša 64 GiB"
+
+msgid "August"
+msgstr "awgusta"
+
+msgid "Authenticate at startup"
+msgstr "Při starće awtentifikować"
+
+msgid "Authenticate for repair"
+msgstr "Za porjedźenje awtentifikować"
+
+msgid "Authentication"
+msgstr "Awtentifikacija"
+
+msgid "Authentication failed"
+msgstr "Awtentifikacija je so zwrěšćiła"
+
+msgid "Auto"
+msgstr "Awtomatisce"
+
+msgid "Auto-rotate"
+msgstr "Awtomatisce wjerćeć"
+
+msgid "Automatic brightness"
+msgstr "Awtomatiska swětłosć"
+
+msgid "Automatic diagnosis"
+msgstr "Awtomatiska diagnoza"
+
+msgid "Available"
+msgstr "K dispoziciji"
+
+msgid "Back"
+msgstr "Wróćo"
+
+msgid "Back to partitions"
+msgstr "Wróćo k particijam"
+
+msgid "Back to split"
+msgstr "Wróćo k rozdźělenju"
+
+msgid "Back up over SSH"
+msgstr "Přez SSH zawěsćić"
+
+msgid "Backup"
+msgstr "Zawěsćenje"
+
+msgid "Backup acknowledgment"
+msgstr "Wobkrućenje zawěsćenja"
+
+msgid "Backup mismatch"
+msgstr "Zawěsćenje so njehodźi"
+
+msgid "Backup passphrase"
+msgstr "Hesłowa fraza zawěsćenja"
+
+msgid "Backup tools"
+msgstr "Nastroje za zawěsćenje"
+
+msgid "Backup verified · Review install"
+msgstr "Zawěsćenje přepruwowane · Instalaciju přehladać"
+
+msgid "Backups"
+msgstr "Zawěsćenja"
+
+msgid "Bad"
+msgstr "Špatny"
+
+msgid "Bad image digest"
+msgstr "Wopačna kontrolna suma wobraza"
+
+msgid "Bad sparse header"
+msgstr "Wopačna hłowa wobraza sparse"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Battery and temperature"
+msgstr "Baterija a temperatura"
+
+msgid "Battery health"
+msgstr "Staw baterije"
+
+msgid "Battery temperature"
+msgstr "Temperatura baterije"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterija, temperatura a składowak"
+
+msgid "Before and after"
+msgstr "Do toho a po tym"
+
+msgid "Before · "
+msgstr "Do toho · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Jenož prózdna jednotka USB. Njehodźi so cofnyć. Njewottyknyć."
+
+msgid "Blocked"
+msgstr "Zablokowany"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Boot and error logs"
+msgstr "Protokole starta a zmylkow"
+
+msgid "Boot and slots"
+msgstr "Start a sloty"
+
+msgid "Boot chain"
+msgstr "Startowy rjećaz"
+
+msgid "Boot events"
+msgstr "Startowe podawki"
+
+msgid "Boot logs"
+msgstr "Startowe protokole"
+
+msgid "Boot rescue"
+msgstr "Wuchowanski system startować"
+
+msgid "Boot rescue?"
+msgstr "Wuchowanski system startować?"
+
+msgid "Boot slot A?"
+msgstr "Slot A startować?"
+
+msgid "Boot slot B?"
+msgstr "Slot B startować?"
+
+msgid "Boot slots"
+msgstr "Startowe sloty"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Startowy staw · 4 MiB trěbne"
+
+msgid "Boot system A"
+msgstr "System A startować"
+
+msgid "Boot system B"
+msgstr "System B startować"
+
+msgid "Boot timeout"
+msgstr "Časowy limit starta"
+
+msgid "Brightness"
+msgstr "Swětłosć"
+
+msgid "Brightness control unavailable."
+msgstr "Rjadowanje swětłosće k dispoziciji njesteji."
+
+msgid "Browse archives"
+msgstr "W archiwach čušlić"
+
+msgid "Browse files"
+msgstr "W datajach čušlić"
+
+msgid "Browse members"
+msgstr "Elementy přehladać"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Za klonowanje wubrać"
+
+msgid "Btrfs snapshots"
+msgstr "Wokomikne wobrazy Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Cil je wobsadźeny abo dwójny"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Jenož čitać"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Pisajomny"
+
+msgid "CHROOT options"
+msgstr "Opcije CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrator · Pisajomny"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Wobnowjenje DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · System porjedźić"
+
+msgid "CPU auto"
+msgstr "CPU awtomatisce"
+
+msgid "CPU saver"
+msgstr "Lutowanje CPU"
+
+msgid "Cache"
+msgstr "Pufrowak"
+
+msgid "Calibration required"
+msgstr "Kalibracija trěbna"
+
+msgid "Cancel"
+msgstr "Přetorhnyć"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora so namakać ani zapójsnyć njehodźi."
+
+msgid "Cannot inspect files."
+msgstr "Dataje so přepruwować njehodźa."
+
+msgid "Cannot open file session."
+msgstr "Datajowe posedźenje so wočinić njehodźi."
+
+msgid "Cannot open provisioning input"
+msgstr "Zapodaće za přihotowanje so wočinić njehodźi"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Archiw so čitać njehodźi. Wotkazy, specialne dataje a njewěste puće so wotpokazaja. Mjeza je 10,000 zapiskow a 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Kluče so čitać njehodźa"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Tutón archiw so wužiwać njehodźi. Signaturu wudawarja přepruwować."
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Capacity unknown"
+msgstr "Kapacita njeznata"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Přijimanje je so zwrěšćiło. Přizjewjenje, bateriju a zwisk USB přepruwować."
+
+msgid "Change GPT"
+msgstr "GPT změnić"
+
+msgid "Changed"
+msgstr "Změnjene"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Změny so na tačeli składuja. Wopačny přikaz móže startej systema Fedora zadźěwać. Za skónčenje exit zapodać."
+
+msgid "Charging"
+msgstr "Ładowanje"
+
+msgid "Check"
+msgstr "Přepruwować"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Pomocne programy a prawa systema Fedora přepruwować."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, wulkosć ZIP a swobodny RAM přepruwować."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi a swój kluč SSH přepruwować."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Wi-Fi, cil SSH, known_hosts a id_ed25519 přepruwować."
+
+msgid "Check and repair ext4"
+msgstr "ext4 přepruwować a porjedźić"
+
+msgid "Check available memory and session."
+msgstr "K dispoziciji stejacy składowak a posedźenje přepruwować."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Staw baterije, naboj (znajmjeńša 40%), rum systema Fedora (8 GiB) a mjezy archiwa přepruwować. Na cilu 2 GiB swobodne wostajić."
+
+msgid "Check battery, packages and storage."
+msgstr "Bateriju, pakćiki a składowak přepruwować."
+
+msgid "Check charge and free space."
+msgstr "Naboj a swobodny rum přepruwować."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontrola je so zwrěšćiła. GPT njezměnjeny."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrola je so zwrěšćiła. Wolumen a bateriju přepruwować."
+
+msgid "Check kernel"
+msgstr "Jadro přepruwować"
+
+msgid "Check password length"
+msgstr "Dołhosć hesła přepruwować"
+
+msgid "Check space and battery."
+msgstr "Rum a bateriju přepruwować."
+
+msgid "Check system"
+msgstr "System přepruwować"
+
+msgid "Check system health"
+msgstr "Staw systema přepruwować"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Rjećaz USB, hesłowu frazu, rum a cilowe mjeno přepruwować. Eksistowace dataje so ženje njepřepisaja."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Datowy kabel a port USB na ličaku přepruwować. Zwisk znowa spytać."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Jednotku USB ext4 a hesłowu frazu přepruwować. Jenož podpěrane, njewužiwane particije dadźa so čitać. Eksistowace dataje wostanu."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Dospołne zawěsćenje a kóždy zwězk na samsnym cilu přepruwować. Je-li trěbne, nowe dospołne zawěsćenje startować."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Datowu banku pakćikow přepruwować, system Fedora aktualizować abo zakładne pakćiki znowa instalować. Za najnowši protokol DNF ponowić."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Protokol předchadneho starta za časowymi překročenjemi přepruwować. Graty USB wotwjazać a znowa spytać."
+
+msgid "Check your input."
+msgstr "Swoje zapodaće přepruwować."
+
+msgid "Check, upgrade or repair"
+msgstr "Přepruwować, aktualizować abo porjedźić"
+
+msgid "Checking SSH…"
+msgstr "Přepruwuju SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Přepruwuju kontrolnu sumu ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Přepruwuju signaturu a wobsah…"
+
+msgid "Checking system…"
+msgstr "Přepruwuju system…"
+
+msgid "Choose a home file to restore"
+msgstr "Dataju z domjaceho zapiska za wobnowjenje wubrać"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Nowe mjeno w eksistowacym zapisku wubrać."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Particiju wubrać   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Čista instalacija wšě wužiwarske daty zhaša. Zapisa super, userdata a aktiwne dtbo a boot. Zawěsćenja a eksterny puć wobnowjenja přepruwować."
+
+msgid "Clean packages"
+msgstr "Pakćiki wuprózdnić"
+
+msgid "Cleanup"
+msgstr "Porjedźenje"
+
+msgid "Cleanup plan"
+msgstr "Plan porjedźenja"
+
+msgid "Clear"
+msgstr "Wuprózdnić"
+
+msgid "Clear history"
+msgstr "Předchadne wobsahi zabyć"
+
+msgid "Clear package cache"
+msgstr "Pufrowak pakćikow wuprózdnić"
+
+msgid "Clear sideload files"
+msgstr "Dataje sideload zhašeć"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Časnik k dispoziciji njesteji. Čas w systemje Fedora synchronizować."
+
+msgid "Close"
+msgstr "Začinić"
+
+msgid "Close connections first"
+msgstr "Najprjedy zwiski začinić"
+
+msgid "Close terminal"
+msgstr "Terminal začinić"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Přenošowanja zakónčić a lokalne posedźenje administratora wužiwać."
+
+msgid "Close transfers first."
+msgstr "Najprjedy přenošowanja zakónčić."
+
+msgid "Cold"
+msgstr "Zymny"
+
+msgid "Columns"
+msgstr "Špalty"
+
+msgid "Compare"
+msgstr "Přirunać"
+
+msgid "Compare home files in two archives"
+msgstr "Dataje z domjaceho zapiska w dwěmaj archiwomaj přirunać"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Kluč ADB přirunać · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Porstowy wotćišć PC přirunać"
+
+msgid "Completed"
+msgstr "Zakónčene"
+
+msgid "Confirm"
+msgstr "Wobkrućić"
+
+msgid "Confirm action"
+msgstr "Akciju wobkrućić"
+
+msgid "Confirm on device"
+msgstr "Na graće wobkrućić"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Na zatwarjenej dótkanjowej wobrazowce wobkrućić."
+
+msgid "Confirm operation"
+msgstr "Operaciju wobkrućić"
+
+msgid "Confirmation mismatch"
+msgstr "Wobkrućenje so njekryje"
+
+msgid "Confirmed"
+msgstr "Wobkrućene"
+
+msgid "Connect"
+msgstr "Zwjazać"
+
+msgid "Connect a USB data cable"
+msgstr "Datowy kabel USB přizamknyć"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Datowy kabel USB za MTP přizamknyć."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Datowy kabel USB k PC přizamknyć."
+
+msgid "Connect from PC"
+msgstr "Z PC zwjazać"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Jednu jednotku USB ext4 ze swobodnym rumom přizamknyć. Jenož tabela particijow so změni. Dataje so njepřesunu a dźěłowy system so njeinstaluje. Daty móža so zhubić."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Najprjedy z Wi-Fi zwjazać."
+
+msgid "Connect with password"
+msgstr "Z hesłom zwjazać"
+
+msgid "Connected"
+msgstr "Zwjazany"
+
+msgid "Connecting"
+msgstr "Nawjazuju kontakt"
+
+msgid "Connecting…"
+msgstr "Nawjazuju kontakt…"
+
+msgid "Connection details"
+msgstr "Nadrobnosće zwiska"
+
+msgid "Connection failed"
+msgstr "Zwisk je so zwrěšćił"
+
+msgid "Connection failed. Check the password."
+msgstr "Zwisk je so zwrěšćił. Hesło přepruwować."
+
+msgid "Connections"
+msgstr "Zwiski"
+
+msgid "Continue"
+msgstr "Pokročować"
+
+msgid "Continue to Fedora"
+msgstr "K systemej Fedora pokročować"
+
+msgid "Cool"
+msgstr "Chłódny"
+
+msgid "Copied and verified"
+msgstr "Kopěrowane a přepruwowane"
+
+msgid "Copy"
+msgstr "Kopěrować"
+
+msgid "Copy and verify"
+msgstr "Kopěrować a přepruwować"
+
+msgid "Copy files to USB"
+msgstr "Dataje na USB kopěrować"
+
+msgid "Copy first when moving across disks."
+msgstr "Při přesuwanju mjez tačelemi najprjedy kopěrować."
+
+msgid "Copy here"
+msgstr "Sem kopěrować"
+
+msgid "Copy queue"
+msgstr "Čakanski rynk kopěrowanja"
+
+msgid "Copy to"
+msgstr "Kopěrować do"
+
+msgid "Copying"
+msgstr "Kopěruju"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Modus CPU njeda so na wšě skupiny nałožić."
+
+msgid "Could not save. Remove a key."
+msgstr "Njeda so składować. Kluč wumazać."
+
+msgid "Create"
+msgstr "Wutworić"
+
+msgid "Create ZIP"
+msgstr "ZIP wutworić"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Wokomikny wobraz abo pisajomnu kopiju wutworić"
+
+msgid "Create folder"
+msgstr "Zapisk wutworić"
+
+msgid "Create…"
+msgstr "Wutworić…"
+
+msgid "Critical"
+msgstr "Kritiski"
+
+msgid "Current administrator session"
+msgstr "Aktualne posedźenje administratora"
+
+msgid "Current boot"
+msgstr "Aktualny start"
+
+msgid "Current layout"
+msgstr "Aktualne rozdźělenje"
+
+msgid "Current layout and new plan"
+msgstr "Aktualne rozdźělenje a nowy plan"
+
+msgid "Custom names and order"
+msgstr "Swójske mjena a porjad"
+
+msgid "Cut"
+msgstr "Wutřihać"
+
+msgid "DEFLATE init"
+msgstr "Inicializacija DEFLATE"
+
+msgid "DNF cache"
+msgstr "Pufrowak DNF"
+
+msgid "DNF check"
+msgstr "Kontrola DNF"
+
+msgid "DNF completed."
+msgstr "DNF zakónčeny."
+
+msgid "DNF job running…"
+msgstr "Nadawk DNF běži…"
+
+msgid "DNF packages"
+msgstr "Pakćiki DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF znowa instaluje bash, coreutils, rpm a dnf5. Milinu hač do kónca nadawka njewupinać."
+
+msgid "DNF reported an error."
+msgstr "DNF je zmylk zdźělił."
+
+msgid "DNF update"
+msgstr "Aktualizacija DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF aktualizuje wužiwarski rum systema Fedora. Pakćiki jadra, Recovery a starta su wuzamknjene. Milinu hač do kónca nadawka njewupinać."
+
+msgid "Dark"
+msgstr "Ćmowy"
+
+msgid "Data allocation"
+msgstr "Připokazanje datow"
+
+msgid "Data loss consent"
+msgstr "Přizwolenje k zhubjenju datow"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Daty móža so zhubić. Za wobkrućenje dokładnje zapodać."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Daty na wubranej particiji móža so zhubić. Zawěsćenje a čisło particije přepruwować. Pisanje so přetorhnyć njehodźi."
+
+msgid "Data partitions"
+msgstr "Datowe particije"
+
+msgid "Data · "
+msgstr "Daty · "
+
+msgid "Date ↓"
+msgstr "Datum ↓"
+
+msgid "Dead"
+msgstr "Wuprózdnjena"
+
+msgid "December"
+msgstr "decembra"
+
+msgid "Decrypt"
+msgstr "Dešifrować"
+
+msgid "Decrypt file"
+msgstr "Dataju dešifrować"
+
+msgid "Delete"
+msgstr "Zničić"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Konta, wosobinske daty a přidate nałoženja zhašeć?"
+
+msgid "Delete files"
+msgstr "Dataje zhašeć"
+
+msgid "Delete staged files?"
+msgstr "Přihotowane dataje zhašeć?"
+
+msgid "Delete…"
+msgstr "Zhašeć…"
+
+msgid "Deny"
+msgstr "Wotpokazać"
+
+msgid "Dependencies"
+msgstr "Wotwisnosće"
+
+msgid "Dependencies and core files"
+msgstr "Wotwisnosće a zakładne dataje"
+
+msgid "Desktop"
+msgstr "Dźěłowy powjerch"
+
+msgid "Details"
+msgstr "Nadrobnosće"
+
+msgid "Detected"
+msgstr "Namakane"
+
+msgid "Device"
+msgstr "Grat"
+
+msgid "Device mode"
+msgstr "Modus grata"
+
+msgid "Device status"
+msgstr "Staw grata"
+
+msgid "Device, versions and installation"
+msgstr "Grat, wersije a instalacija"
+
+msgid "Devices"
+msgstr "Graty"
+
+msgid "Diagnose"
+msgstr "Diagnosticěrować"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika a integrita RPM"
+
+msgid "Disabled"
+msgstr "Znjemóžnjeny"
+
+msgid "Discard RAM copy"
+msgstr "Kopiju RAM zaćisnyć"
+
+msgid "Discharging"
+msgstr "Wuprózdnjenje"
+
+msgid "Disconnect"
+msgstr "Wotwjazać"
+
+msgid "Disconnected"
+msgstr "Žadyn zwisk"
+
+msgid "Disk"
+msgstr "Tačel"
+
+msgid "Disk & network"
+msgstr "Tačel a syć"
+
+msgid "Disk check"
+msgstr "Kontrola tačele"
+
+msgid "Disk passphrase"
+msgstr "Hesłowa fraza tačele"
+
+msgid "Disk report"
+msgstr "Rozprawa wo tačeli"
+
+msgid "Disk response unavailable"
+msgstr "Tačel njewotmołwja"
+
+msgid "Disk usage"
+msgstr "Wužiće tačele"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Tačel · UFS + USB   /   Syć · Bjez loopback"
+
+msgid "Display"
+msgstr "Wobrazowka"
+
+msgid "Display and CPU"
+msgstr "Wobrazowka a CPU"
+
+msgid "Display and appearance"
+msgstr "Wobrazowka a napohlad"
+
+msgid "Display, security and input"
+msgstr "Wobrazowka, wěstota a zapodaće"
+
+msgid "Done"
+msgstr "Hotowo"
+
+msgid "Download"
+msgstr "Sćahnyć"
+
+msgid "Download system archive"
+msgstr "Systemowy archiw sćahnyć"
+
+msgid "Downloading"
+msgstr "Sćahuju"
+
+msgid "Downloading system…"
+msgstr "Sćahuju system…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Sćehnjenja a ADB sideload"
+
+msgid "Dual"
+msgstr "Dwójny"
+
+msgid "Duplicate files"
+msgstr "Dwójne dataje"
+
+msgid "Each account has its own trusted computers."
+msgstr "Kóžde konto ma swoje dowěryhódne ličaki."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Kóžda kopija systema so k swojemu startowemu slotej hodźi."
+
+msgid "Edit"
+msgstr "Wobdźěłać"
+
+msgid "Empty folder"
+msgstr "Prózdny zapisk"
+
+msgid "Enable 5 min"
+msgstr "Na 5 min zmóžnić"
+
+msgid "Enabled"
+msgstr "Zmóžnjeny"
+
+msgid "Encrypt"
+msgstr "Šifrować"
+
+msgid "Encrypt and back up"
+msgstr "Šifrować a zawěsćić"
+
+msgid "Encrypt file"
+msgstr "Dataju šifrować"
+
+msgid "Encrypted USB backup"
+msgstr "Šifrowane zawěsćenje USB"
+
+msgid "Encrypted partition backups"
+msgstr "Šifrowane zawěsćenja particijow"
+
+msgid "Encrypted remote backup"
+msgstr "Šifrowane zdalene zawěsćenje"
+
+msgid "Encryption"
+msgstr "Šifrowanje"
+
+msgid "Enter"
+msgstr "Zapodać"
+
+msgid "Enter the backup passphrase."
+msgstr "Hesłowu frazu zawěsćenja zapodać."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Za přehladku originalnu kapacitu userdata zapodać."
+
+msgid "Erase"
+msgstr "Zhašeć"
+
+msgid "Erase all data and install"
+msgstr "Wšě daty zhašeć a instalować"
+
+msgid "Erase and install"
+msgstr "Zhašeć a instalować"
+
+msgid "Error "
+msgstr "Zmylk "
+
+msgid "Error help"
+msgstr "Pomoc při zmylkach"
+
+msgid "Errors"
+msgstr "Zmylki"
+
+msgid "Errors corrected."
+msgstr "Zmylki porjedźene."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Zmylki namakane. Před awtomatiskim porjedźenjom zawěsćenje wutworić."
+
+msgid "Estimate"
+msgstr "Odhadowanje"
+
+msgid "Estimate includes excluded files."
+msgstr "Odhadowanje tež wuzamknjene dataje wobsahuje."
+
+msgid "Estimate unavailable"
+msgstr "Odhadowanje k dispoziciji njesteji"
+
+msgid "Estimated full in · "
+msgstr "Odhadowany čas do dopołneho nabića · "
+
+msgid "Estimated wear · A"
+msgstr "Odhadowane wunošenje · A"
+
+msgid "Estimated wear · B"
+msgstr "Odhadowane wunošenje · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Wuzamknje start, firmware, znate kluče a pufrowaki."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Bjez přidatkow · 0 – 100%"
+
+msgid "Execute"
+msgstr "Wuwjesć"
+
+msgid "Existing dual boot"
+msgstr "Eksistowacy dwójny start"
+
+msgid "Existing files are preserved."
+msgstr "Eksistowace dataje wostanu."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Eksistowace particije so dwójce ličić njehodźa."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Wočakuja so Uke Fedora manifest.json, SHA256SUMS, boot.img a linux.img abo userdata.img."
+
+msgid "Expired"
+msgstr "hižo njepłaći"
+
+msgid "Export"
+msgstr "Eksportować"
+
+msgid "Export as a file on USB"
+msgstr "Jako dataju na USB eksportować"
+
+msgid "Export image"
+msgstr "Wobraz eksportować"
+
+msgid "Export to USB"
+msgstr "Na USB eksportować"
+
+msgid "Export unencrypted image to USB"
+msgstr "Nješifrowany wobraz na USB eksportować"
+
+msgid "External volume"
+msgstr "Eksterny wolumen"
+
+msgid "Extract"
+msgstr "Wupakować"
+
+msgid "Extract to folder"
+msgstr "Do zapiska wupakować"
+
+msgid "Extraction folder"
+msgstr "Zapisk za wupakowanje"
+
+msgid "Extras"
+msgstr "Přidatki"
+
+msgid "Failed service start"
+msgstr "Start słužby zwrěšćeny"
+
+msgid "Failed services"
+msgstr "Zwrěšćene słužby"
+
+msgid "Failed. Check your entries."
+msgstr "Je so zwrěšćiło. Zapodaća přepruwować."
+
+msgid "Fastboot pair prepared"
+msgstr "Porik Fastboot přihotowany"
+
+msgid "February"
+msgstr "februara"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Pisajomny CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Dataje systema Fedora a domjacy zapisk tutoho konta. Wuzamknje start, firmware, znate kluče a pufrowaki. Wosobinske dataje móža sensibelne daty wobsahować."
+
+msgid "Fedora in "
+msgstr "Fedora w "
+
+msgid "Fedora only"
+msgstr "Jenož Fedora"
+
+msgid "Fedora packages"
+msgstr "Pakćiki systema Fedora"
+
+msgid "Fedora repair center"
+msgstr "Centrum porjedźenja systema Fedora"
+
+msgid "Fedora root"
+msgstr "Korjeń systema Fedora"
+
+msgid "Fedora root verified"
+msgstr "Korjeń systema Fedora přepruwowany"
+
+msgid "Fedora share"
+msgstr "Podźěl systema Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Podźěl systema Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora wšitk zbytny rum po přidatkach wužiwa."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Znajmjeńša 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Čitać a pisać"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, tačel a terminal"
+
+msgid "Fetching GitHub releases…"
+msgstr "Wudawki z GitHub wobstaruju…"
+
+msgid "Fetching releases…"
+msgstr "Wudawki wobstaruju…"
+
+msgid "File changed. Select it again."
+msgstr "Dataja je so změniła. Znowa ju wubrać."
+
+msgid "File copy"
+msgstr "Kopija dataje"
+
+msgid "File could not be saved"
+msgstr "Dataja njeda so składować"
+
+msgid "File details"
+msgstr "Nadrobnosće dataje"
+
+msgid "File integrity"
+msgstr "Integrita dataje"
+
+msgid "File name"
+msgstr "Datajowe mjeno"
+
+msgid "File operation in progress."
+msgstr "Datajowa operacija běži."
+
+msgid "File restored"
+msgstr "Dataja wobnowjena"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Datajowa słužba zastajena. Syć je hišće aktiwna."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Dźělenje datajow a terminal sej hesło administratora wužadujetej."
+
+msgid "File system"
+msgstr "Datajowy system"
+
+msgid "File systems"
+msgstr "Datajowe systemy"
+
+msgid "File transfer · Back to SSH"
+msgstr "Přenošowanje datajow · Wróćo k SSH"
+
+msgid "Files"
+msgstr "Dataje"
+
+msgid "Files and shell"
+msgstr "Dataje a shell"
+
+msgid "Files extracted"
+msgstr "Dataje wupakowane"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Dataje přińdu do noweho zapiska Uke-… we wašim domjacym zapisku. Eksistowace dataje wostanu."
+
+msgid "Filesystem"
+msgstr "Datajowy system"
+
+msgid "Filesystem check"
+msgstr "Kontrola datajoweho systema"
+
+msgid "Filesystem clean."
+msgstr "Datajowy system čisty."
+
+msgid "Filters"
+msgstr "Filtry"
+
+msgid "First install"
+msgstr "Prěnja instalacija"
+
+msgid "First only"
+msgstr "Jenož prěnje"
+
+msgid "Flashlight"
+msgstr "Kapsna lampa"
+
+msgid "Flashlight unavailable."
+msgstr "Kapsna lampa k dispoziciji njesteji."
+
+msgid "Flashlight · 60 s"
+msgstr "Kapsna lampa · 60 s"
+
+msgid "Folder"
+msgstr "Zapisk"
+
+msgid "Folders and permissions"
+msgstr "Rjadowaki a prawa"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Za USB na startowej stronje Zawěsćenje wočinić."
+
+msgid "Forget"
+msgstr "Zabyć"
+
+msgid "Forget saved network?"
+msgstr "Zawěsćenu syć zabyć?"
+
+msgid "Forget this computer"
+msgstr "Tutón ličak zabyć"
+
+msgid "Format status unavailable"
+msgstr "Staw formata k dispoziciji njesteji"
+
+msgid "Format unverified"
+msgstr "Format njepřepruwowany"
+
+msgid "Formatting ext4"
+msgstr "Formatuju ext4"
+
+msgid "Free space and cache"
+msgstr "Swobodny rum a pufrowak"
+
+msgid "Friday"
+msgstr "Pjatk"
+
+msgid "Full"
+msgstr "Dospołnje napjelnjena"
+
+msgid "Full + reserve"
+msgstr "Dospołne + rezerva"
+
+msgid "Full backup"
+msgstr "Dospołne zawěsćenje"
+
+msgid "Full file backup"
+msgstr "Dospołne zawěsćenje datajow"
+
+msgid "Full or incremental"
+msgstr "Dospołne abo inkrementelne"
+
+msgid "Full stall"
+msgstr "Dospołne zastajenje"
+
+msgid "GPT and rollback"
+msgstr "GPT a cofanje"
+
+msgid "GPT change · Data loss risk"
+msgstr "Změna GPT · Riziko zhubjenja datow"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Změny GPT móža daty zhašeć. Datajowe systemy so njepřesunu."
+
+msgid "GPT digest failed"
+msgstr "Wuličenje kontrolneje sumy GPT je so zwrěšćiło"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT dataje njewobnowja. Wosobinske zawěsćenje je trěbne."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrolna suma hłowy GPT so rozeznawa"
+
+msgid "GPT map and USB edits"
+msgstr "Karta GPT a změny USB"
+
+msgid "GPT name"
+msgstr "Mjeno GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Žórło GPT njeje so dospołnje přečitało"
+
+msgid "GPT tools"
+msgstr "Nastroje GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT přepruwowany. Před startom systemowe wobrazy instalować."
+
+msgid "Gateway"
+msgstr "Wrota"
+
+msgid "Generations"
+msgstr "Generacije"
+
+msgid "GitHub access or verification failed."
+msgstr "Přistup ke GitHub abo přepruwowanje je so zwrěšćiło."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, lokalny ZIP a USB"
+
+msgid "Go back"
+msgstr "Wróćo"
+
+msgid "Go to path · home / usb"
+msgstr "K pućej přeńć · home / usb"
+
+msgid "Good"
+msgstr "Dobry"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Lěsyca"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Grow…"
+msgstr "Powjetšić…"
+
+msgid "Help"
+msgstr "Pomoc"
+
+msgid "Hidden"
+msgstr "Schowany"
+
+msgid "Hidden SSID"
+msgstr "Schowany SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Schowana syć Wi-Fi"
+
+msgid "Hide"
+msgstr "Schować"
+
+msgid "Hide hidden files"
+msgstr "Schowane dataje schować"
+
+msgid "Hide keyboard"
+msgstr "Tastaturu schować"
+
+msgid "History"
+msgstr "Historija"
+
+msgid "Home"
+msgstr "Startowa strona"
+
+msgid "Home files"
+msgstr "Dataje z domjaceho zapiska"
+
+msgid "Home files differing between the selected archives"
+msgstr "Dataje z domjaceho zapiska, kotrež so we wubranych archiwach rozeznawaja"
+
+msgid "Home folder"
+msgstr "Domjacy zapisk"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Domjacy zapisk · Jedna dataja · Najwjace 1 GiB"
+
+msgid "Hot"
+msgstr "Horcy"
+
+msgid "I understand. Continue"
+msgstr "Rozumju. Pokročować"
+
+msgid "I verified my backup and recovery path"
+msgstr "Zawěsćenje a puć wobnowjenja sym přepruwował"
+
+msgid "I/O error"
+msgstr "Zmylk zapodaća a wudaća"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatory schowane."
+
+msgid "Idle"
+msgstr "Njeaktiwny"
+
+msgid "Image"
+msgstr "Wobraz"
+
+msgid "Image exported to USB"
+msgstr "Wobraz na USB eksportowany"
+
+msgid "Image overflow"
+msgstr "Wobraz mjezu wulkosće překroča"
+
+msgid "Image verified"
+msgstr "Wobraz přepruwowany"
+
+msgid "Image · Read only"
+msgstr "Wobraz · Jenož čitać"
+
+msgid "Incremental"
+msgstr "Inkrementelne"
+
+msgid "Incremental backup"
+msgstr "Inkrementelne zawěsćenje"
+
+msgid "Information"
+msgstr "Informacija"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Zapodaće"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "W pisajomnym chroot přepruwować abo porjedźić"
+
+msgid "Install age"
+msgstr "Staroba instalacije"
+
+msgid "Install stopped · "
+msgstr "Instalacija zastajena · "
+
+msgid "Installation"
+msgstr "Instalacija"
+
+msgid "Installation and partitioning"
+msgstr "Instalacija a rozdźělenje tačele"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalacija zablokowana. Posedźenje a tačel přepruwować."
+
+msgid "Installed"
+msgstr "Instalowane"
+
+msgid "Installed · Four partitions verified"
+msgstr "Instalowane · Štyri particije přepruwowane"
+
+msgid "Insufficient free space."
+msgstr "Přemało swobodneho ruma."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Přemało ruma. Kapacitu a opcionalne particije přepruwować."
+
+msgid "Interface language"
+msgstr "Rěč powjercha"
+
+msgid "Interface scale"
+msgstr "Měritko powjercha"
+
+msgid "Internal layout"
+msgstr "Nutřkowne rozdźělenje"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Přetorhnjene sćehnjenja so awtomatisce dale wjedu"
+
+msgid "Invalid compressed data"
+msgstr "Njepłaćiwe komprimowane daty"
+
+msgid "Invalid extent"
+msgstr "Njepłaćiwy rozsah"
+
+msgid "Invalid name"
+msgstr "Njepłaćiwe mjeno"
+
+msgid "Invalid optional size."
+msgstr "Njepłaćiwa opcionalna wulkosć."
+
+msgid "Invalid partition"
+msgstr "Njepłaćiwa particija"
+
+msgid "Invalid signature"
+msgstr "Njepłaćiwa signatura"
+
+msgid "Invalid value. Check the size."
+msgstr "Njepłaćiwa hódnota. Wulkosć přepruwować."
+
+msgid "Irreversible · Active slot"
+msgstr "Njehodźi so cofnyć · Aktiwny slot"
+
+msgid "January"
+msgstr "januara"
+
+msgid "Join Wi-Fi"
+msgstr "Z Wi-Fi zwjazać"
+
+msgid "July"
+msgstr "julija"
+
+msgid "June"
+msgstr "junija"
+
+msgid "KDE and GNOME"
+msgstr "KDE a GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Dataje wobchować abo znowa započeć"
+
+msgid "Keep my personal files"
+msgstr "Moje wosobinske dataje wobchować"
+
+msgid "Keep power and USB connected."
+msgstr "Milinu a USB njewotwjazać."
+
+msgid "Keep power and storage connected."
+msgstr "Milinu a składowak njewotwjazać."
+
+msgid "Keep power on until completion."
+msgstr "Milinu hač do kónca njewupinać."
+
+msgid "Keep power on until the job completes."
+msgstr "Milinu hač do kónca nadawka njewupinać."
+
+msgid "Keep the system"
+msgstr "System wobchować"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Tablet hač do kónca operacije njewupinać."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Hesłowu frazu wobchować. Njehodźi so wobnowić."
+
+msgid "Kernel"
+msgstr "Jadro"
+
+msgid "Kernel and channel"
+msgstr "Jadro a kanal"
+
+msgid "Kernel oops"
+msgstr "Zmylk jadra oops"
+
+msgid "Kernel panic"
+msgstr "Panika jadra"
+
+msgid "Kernel recovery"
+msgstr "Wobnowjenje jadra"
+
+msgid "Kernel · "
+msgstr "Jadro · "
+
+msgid "Key exists. Use session only."
+msgstr "Kluč hižo eksistuje. Jenož posedźenje wužiwać."
+
+msgid "Key installation failed."
+msgstr "Instalacija kluča je so zwrěšćiła."
+
+msgid "Keyboard"
+msgstr "Tastatura"
+
+msgid "Keyboard layout"
+msgstr "Tastaturowe wobsadźenje"
+
+msgid "Keyboard layout and devices"
+msgstr "Tastaturowe wobsadźenje a graty"
+
+msgid "Keys only"
+msgstr "Jenož kluče"
+
+msgid "Keys only · 15 min"
+msgstr "Jenož kluče · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Jenož čitać"
+
+msgid "Language"
+msgstr "Rěč"
+
+msgid "Language and input"
+msgstr "Rěč a zapodaće"
+
+msgid "Language name"
+msgstr "Hornjoserbsce"
+
+msgid "Last byte"
+msgstr "Posledni bajt"
+
+msgid "Latest known local package"
+msgstr "Najnowši znaty lokalny pakćik"
+
+msgid "Layout"
+msgstr "Rozdźělenje"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Změny rozdźělenja so cyłeho datoweho wobłuka dotykaja."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Znajmjeńša 64 GiB za Android wostajić."
+
+msgid "Leaving cancels the download."
+msgstr "Wopušćenje sćehnjenje přetorhnje."
+
+msgid "Light"
+msgstr "Swětły"
+
+msgid "Lines examined · "
+msgstr "Přepruwowane linki · "
+
+msgid "Linux space"
+msgstr "Rum za Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Zjimanje LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly bjez přidatkow originalny userdata wužiwa."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Swójski"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Bjez wuběra"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Opcionalne particije"
+
+msgid "List"
+msgstr "Lisćina"
+
+msgid "List truncated"
+msgstr "Lisćina skrótšena"
+
+msgid "Local "
+msgstr "Lokalny "
+
+msgid "Local ZIP"
+msgstr "Lokalny ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Lokalna syć   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Zamknyć"
+
+msgid "Lock and monitor"
+msgstr "Zamknyć a wobkedźbować"
+
+msgid "Lock and session"
+msgstr "Zamknjenje a posedźenje"
+
+msgid "Lock private screens"
+msgstr "Priwatne wobrazowki zamknyć"
+
+msgid "Lock rotation"
+msgstr "Wjerćenje zamknyć"
+
+msgid "Lock when idle at home"
+msgstr "Při njeaktiwitosći na startowej stronje zamknyć"
+
+msgid "Locking cancels the paused queue."
+msgstr "Zamknjenje pozastajeny čakanski rynk přetorhnje."
+
+msgid "Locking ends authorization."
+msgstr "Zamknjenje awtorizaciju zakónči."
+
+msgid "Logs"
+msgstr "Protokole"
+
+msgid "Looking for archives…"
+msgstr "Pytam za archiwami…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Wosobinske dataje"
+
+msgid "MTP + serial shell"
+msgstr "MTP + serielny shell"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Čitać a pisać"
+
+msgid "MTP · Read only"
+msgstr "MTP · Jenož čitać"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Wutwori lokalnu kopiju korjenjoweho podwolumena na samsnej jednotce. Zakuskowane podwolumeny su wuzamknjene."
+
+msgid "Manage keys"
+msgstr "Kluče rjadować"
+
+msgid "Manual"
+msgstr "Manuelnje"
+
+msgid "Manual capacity"
+msgstr "Manuelna kapacita"
+
+msgid "March"
+msgstr "měrca"
+
+msgid "May"
+msgstr "meje"
+
+msgid "Measured power"
+msgstr "Měrjeny wukon"
+
+msgid "Memory"
+msgstr "Składowak"
+
+msgid "Memory in use"
+msgstr "Wužiwany składowak"
+
+msgid "Memory pressure · 10 s"
+msgstr "Poćežowanje składowaka · 10 s"
+
+msgid "Memory settings"
+msgstr "Nastajenja składowaka"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migracija šifrowanych datow systema Android njeje přepruwowana."
+
+msgid "Minimums"
+msgstr "Minimalne hódnoty"
+
+msgid "Missing SSH public key."
+msgstr "Zjawny kluč SSH pobrachuje."
+
+msgid "Missing UFS partition"
+msgstr "Particija UFS pobrachuje"
+
+msgid "Missing signature"
+msgstr "Signatura pobrachuje"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Monday"
+msgstr "Póndźela"
+
+msgid "More actions  ›"
+msgstr "Dalše akcije  ›"
+
+msgid "Mount"
+msgstr "Zapójsnyć"
+
+msgid "Mount failure"
+msgstr "Zapójsnjenje zwrěšćene"
+
+msgid "Mount read-only"
+msgstr "Jenož za čitanje zapójsnyć"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Sunyć"
+
+msgid "Move to"
+msgstr "Přesunyć do"
+
+msgid "Moving"
+msgstr "Přesuwam"
+
+msgid "My files over USB"
+msgstr "Moje dataje přez USB"
+
+msgid "Name"
+msgstr "Mjeno"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Mjeno hižo eksistuje. Nowe mjeno wubrać."
+
+msgid "Name ↑"
+msgstr "Mjeno ↑"
+
+msgid "Name…"
+msgstr "Mjeno…"
+
+msgid "Network"
+msgstr "Syć"
+
+msgid "Network active"
+msgstr "Syć aktiwna"
+
+msgid "Network backup"
+msgstr "Syćowe zawěsćenje"
+
+msgid "Network operation failed"
+msgstr "Syćowa operacija je so zwrěšćiła"
+
+msgid "Network profiles"
+msgstr "Syćowe profile"
+
+msgid "Network removed"
+msgstr "Syć wumazana"
+
+msgid "Network session ended."
+msgstr "Syćowe posedźenje zakónčene."
+
+msgid "Network task"
+msgstr "Syćowy nadawk"
+
+msgid "Network · RX + TX"
+msgstr "Syć · RX + TX"
+
+msgid "New"
+msgstr "Nowy"
+
+msgid "New file path"
+msgstr "Nowy puć dataje"
+
+msgid "New folder"
+msgstr "Nowy zapisk"
+
+msgid "New unencrypted .img file"
+msgstr "Nowa nješifrowana dataja .img"
+
+msgid "Next"
+msgstr "Dale"
+
+msgid "Next RAM terminal"
+msgstr "Přichodny terminal RAM"
+
+msgid "Next boot target"
+msgstr "Cil přichodneho starta"
+
+msgid "Next boot · "
+msgstr "Přichodny start · "
+
+msgid "No Android data or shared boot state."
+msgstr "Žane daty systema Android abo zhromadny startowy staw."
+
+msgid "No IPv4"
+msgstr "Žadyn IPv4"
+
+msgid "No USB data link"
+msgstr "Žadyn datowy zwisk USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Žana historija USB za tutón wuběr namakana. Najprjedy dospołne zawěsćenje wutworić."
+
+msgid "No adjacent space"
+msgstr "Žadyn susodny rum"
+
+msgid "No battery"
+msgstr "Žana baterija"
+
+msgid "No differences in these home files."
+msgstr "Žane rozdźěle w tutych datajach z domjaceho zapiska."
+
+msgid "No disks"
+msgstr "Žane tačele"
+
+msgid "No eligible Fedora administrator."
+msgstr "Žadyn přihódny administrator systema Fedora."
+
+msgid "No eligible administrator"
+msgstr "Žadyn přihódny administrator"
+
+msgid "No eligible archives."
+msgstr "Žane přihódne archiwy."
+
+msgid "No image"
+msgstr "Žadyn wobraz"
+
+msgid "No items yet."
+msgstr "Hišće žane elementy."
+
+msgid "No matches"
+msgstr "Žane wotpowědniki"
+
+msgid "No matching archives."
+msgstr "Žane wotpowědowace archiwy."
+
+msgid "No networks found. Scan again."
+msgstr "Žane syće namakane. Znowa pytać."
+
+msgid "No partitions in this view."
+msgstr "W tutym napohladźe žane particije njejsu."
+
+msgid "No password required"
+msgstr "Hesło njeje trěbne"
+
+msgid "No records"
+msgstr "Žane zapiski"
+
+msgid "No records available."
+msgstr "Žane zapiski k dispoziciji."
+
+msgid "No records to export."
+msgstr "Žane zapiski za eksport."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ličak njewotmołwja. Datowy kabel USB přepruwować a znowa spytać."
+
+msgid "No saved computers"
+msgstr "Žane zawěsćene ličaki"
+
+msgid "No sideload files."
+msgstr "Žane dataje sideload."
+
+msgid "No signature"
+msgstr "Žana signatura"
+
+msgid "No split without extra partitions."
+msgstr "Bjez přidatnych particijow žane rozdźělenje."
+
+msgid "No trusted keyring"
+msgstr "Žana dowěryhódna klučownja"
+
+msgid "No verified GPT."
+msgstr "Žadyn přepruwowany GPT."
+
+msgid "No verified installation path."
+msgstr "Žadyn přepruwowany instalaciski puć."
+
+msgid "No verified reset image available."
+msgstr "Žadyn přepruwowany wobraz za wróćostajenje k dispoziciji."
+
+msgid "No visible error entries"
+msgstr "Žane widźomne zapiski zmylkow"
+
+msgid "Normal"
+msgstr "Normalny"
+
+msgid "Not charging"
+msgstr "Njeładuje so"
+
+msgid "Not mounted"
+msgstr "Njezapójsnjene"
+
+msgid "November"
+msgstr "nowembra"
+
+msgid "OK"
+msgstr "W porjadku"
+
+msgid "October"
+msgstr "oktobra"
+
+msgid "Off"
+msgstr "Wupinjeny"
+
+msgid "Offline"
+msgstr "Bjez syće"
+
+msgid "Offline check"
+msgstr "Kontrola bjez syće"
+
+msgid "On"
+msgstr "Zapinjeny"
+
+msgid "On-screen keyboard"
+msgstr "Wobrazowkowa tastatura"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Na USB so jenož anonymizowane zjimanja pisaja."
+
+msgid "Only empty folders can be deleted."
+msgstr "Jenož prózdne zapiski dadźa so zhašeć."
+
+msgid "Only local package information is shown."
+msgstr "Jenož lokalne informacije wo pakćikach so pokazuja."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Jenož kod a krótke wujasnjenje stej wobsahowanej."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Jenož swójskej PC dowěrić. Tute posedźenje móže Wi-Fi, SSH, dataje, zawěsćenja a aktualizacije přez ukerec rjadować. Dźěłowy rum shella je nachwilny."
+
+msgid "Open"
+msgstr "Wočinić"
+
+msgid "Open MTP read-only"
+msgstr "MTP jenož za čitanje wočinić"
+
+msgid "Open USB from Home first."
+msgstr "Najprjedy USB na startowej stronje wočinić."
+
+msgid "Open folder"
+msgstr "Zapisk wočinić"
+
+msgid "OpenPGP signature verified"
+msgstr "Signatura OpenPGP přepruwowana"
+
+msgid "Operation failed"
+msgstr "Operacija je so zwrěšćiła"
+
+msgid "Operation failed."
+msgstr "Operacija je so zwrěšćiła."
+
+msgid "Operation failed. Try again."
+msgstr "Operacija je so zwrěšćiła. Znowa spytać."
+
+msgid "Operation stopped. "
+msgstr "Operacija zastajena. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operacija k dispoziciji njesteji. Wuměnjenja starta přepruwować."
+
+msgid "Optional partitions"
+msgstr "Opcionalne particije"
+
+msgid "Original extent"
+msgstr "Originalny rozsah"
+
+msgid "Original partition table."
+msgstr "Originalna tabela particijow."
+
+msgid "Original userdata capacity"
+msgstr "Originalna kapacita userdata"
+
+msgid "Other"
+msgstr "Druhe"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Druhi wuměnjenski składowak abo njepodpěrane jadro"
+
+msgid "Out of memory"
+msgstr "Składowak njedosaha"
+
+msgid "Over voltage"
+msgstr "Přewysoka napjatosć"
+
+msgid "Overheat"
+msgstr "Přehrěće"
+
+msgid "Overview"
+msgstr "Přehlad"
+
+msgid "Overwrite data"
+msgstr "Daty přepisać"
+
+msgid "Owner"
+msgstr "Wobsydnik"
+
+msgid "Owner ID is preserved."
+msgstr "ID wobsydnika so wobchowa."
+
+msgid "Ownership"
+msgstr "Wobsydstwo"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG w domjacym zapisku zawěsćeny."
+
+msgid "Package history"
+msgstr "Historija pakćikow"
+
+msgid "Package installation"
+msgstr "Instalacija pakćikow"
+
+msgid "Partition backup verified"
+msgstr "Zawěsćenje particije přepruwowane"
+
+msgid "Partition details"
+msgstr "Nadrobnosće particije"
+
+msgid "Partition disk"
+msgstr "Tačel rozdźělić"
+
+msgid "Partition manager"
+msgstr "Zrjadowak particijow"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plan particijow · Wusměrjenje na 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Wulkosće particijow"
+
+msgid "Partitioning"
+msgstr "Rozdźělenje tačele"
+
+msgid "Partitions"
+msgstr "Particije"
+
+msgid "Passed"
+msgstr "Wobstate"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Hesłowa fraza · 8–128 bajtow"
+
+msgid "Password"
+msgstr "Hesło"
+
+msgid "Password and key · 5 min"
+msgstr "Hesło a kluč · 5 min"
+
+msgid "Password required"
+msgstr "Hesło trěbne"
+
+msgid "Password · 5 min"
+msgstr "Hesło · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Hesło, zamknjenje při njeaktiwitosći a dźělenje"
+
+msgid "Paste"
+msgstr "Zasunyć"
+
+msgid "Pause"
+msgstr "Pozastajić"
+
+msgid "Paused"
+msgstr "Pozastajene"
+
+msgid "Pending"
+msgstr "Čaka"
+
+msgid "Per action"
+msgstr "Za kóždu akciju"
+
+msgid "Performance"
+msgstr "Spěšnosć"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Tutón element na přeco zhašeć? To so cofnyć njehodźi."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Dowolnosć po 20 sekundach bjez zwiska spadnje. Móžeće znowa spytać."
+
+msgid "Permissions"
+msgstr "Prawa"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Wosobinske daty a přidatne nałoženja so zhromadnje wužiwaja."
+
+msgid "Physical keyboard"
+msgstr "Fyziska tastatura"
+
+msgid "Physical partitions"
+msgstr "Fyziske particije"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "ZIP Stable wot 24. decembra abo podpěrany ZIP firmware Xiaomi do korjenjoweho zapiska jednotki USB połožić abo adb sideload file.zip na PC wuwjesć. Tutón krok jenož dataju do RAM začita."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Přihódnu signaturu .zip.asc wudawarja pódla ZIP połožić."
+
+msgid "Plan new layout"
+msgstr "Nowe rozdźělenje planować"
+
+msgid "Planned · information only"
+msgstr "Planowane · jenož informacija"
+
+msgid "Please wait…"
+msgstr "Prošu čakajće…"
+
+msgid "Poor"
+msgstr "Słaby"
+
+msgid "Power button · Turn off display"
+msgstr "Tłóčatko miliny · Wobrazowku wupinyć"
+
+msgid "Power or layout changed"
+msgstr "Milinowe zastaranje abo rozdźělenje je so změniło"
+
+msgid "Power source"
+msgstr "Žórło miliny"
+
+msgid "Powered"
+msgstr "Z milinu"
+
+msgid "Preflight changed"
+msgstr "Wuslědk předkontrole je so změnił"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Přihotuje jenož dataje. Na particije so njepisa."
+
+msgid "Preparing encrypted backup"
+msgstr "Přihotuju šifrowane zawěsćenje"
+
+msgid "Preparing installation"
+msgstr "Přihotuju instalaciju"
+
+msgid "Preparing system files…"
+msgstr "Přihotuju systemowe dataje…"
+
+msgid "Preview"
+msgstr "Přehladka"
+
+msgid "Preview unavailable."
+msgstr "Přehladka k dispoziciji njesteji."
+
+msgid "Previous"
+msgstr "Předchadny"
+
+msgid "Previous boot"
+msgstr "Předchadny start"
+
+msgid "Privacy"
+msgstr "Priwatnosć"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Processing"
+msgstr "Předźěłowanje"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Profile permissions"
+msgstr "Prawa profila"
+
+msgid "Properties"
+msgstr "Swójstwa"
+
+msgid "Proposed layout"
+msgstr "Namjetowane rozdźělenje"
+
+msgid "Protected"
+msgstr "Škitany"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Škitana particija · Njehodźi so wobdźěłać"
+
+msgid "Protective MBR signature differs"
+msgstr "Signatura škitneho MBR so rozeznawa"
+
+msgid "Queue"
+msgstr "Čakanski rynk"
+
+msgid "RAM copy required"
+msgstr "Kopija w RAM trěbna"
+
+msgid "RAM only"
+msgstr "Jenož RAM"
+
+msgid "RPM database"
+msgstr "Datowa banka RPM"
+
+msgid "RPM integrity"
+msgstr "Integrita RPM"
+
+msgid "Raw disk access"
+msgstr "Direktny přistup k tačeli"
+
+msgid "Raw partition"
+msgstr "Syra particija"
+
+msgid "Read"
+msgstr "Čitać"
+
+msgid "Read USB drive"
+msgstr "Jednotku USB čitać"
+
+msgid "Read only"
+msgstr "Jenož čitać"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Jenož čitać · Eksistowace dataje wostanu njezměnjene."
+
+msgid "Read only · GPT"
+msgstr "Jenož čitać · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Cyłu particiju čitać a šifrowany wobraz na USB składować. Wobaj startowej slotaj wostanjetej njezměnjenej."
+
+msgid "Read-only MTP"
+msgstr "MTP jenož za čitanje"
+
+msgid "Read-only inspection"
+msgstr "Kontrola jenož z čitanjom"
+
+msgid "Read-only location or access denied."
+msgstr "Městno jenož za čitanje abo přistup wotpokazany."
+
+msgid "Read-only snapshot"
+msgstr "Wokomikny wobraz jenož za čitanje"
+
+msgid "Read-only snapshot created"
+msgstr "Wokomikny wobraz jenož za čitanje wutworjeny"
+
+msgid "Readback mismatch"
+msgstr "Zaso přečitane daty so njekryja"
+
+msgid "Reading USB…"
+msgstr "Čitam USB…"
+
+msgid "Reboot system"
+msgstr "System znowa startować"
+
+msgid "Receive ZIP"
+msgstr "ZIP přijeć"
+
+msgid "Reclaimable"
+msgstr "Wobnowjomny"
+
+msgid "Recovery"
+msgstr "Wobnowjenje"
+
+msgid "Recovery key saved."
+msgstr "Kluč wobnowjenja zawěsćeny."
+
+msgid "Recovery login only"
+msgstr "Jenož přizjewjenje za wobnowjenje"
+
+msgid "Recovery slots"
+msgstr "Sloty wobnowjenja"
+
+msgid "Recovery wizard"
+msgstr "Asistent wobnowjenja"
+
+msgid "Redact logs"
+msgstr "Protokole anonymizować"
+
+msgid "Refresh"
+msgstr "Ponowić"
+
+msgid "Refresh current sizes."
+msgstr "Aktualne wulkosće ponowić."
+
+msgid "Regular archive required"
+msgstr "Archiw dyrbi zwučena dataja być"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "system Fedora znowa instalować a konta a /home wobchować?"
+
+msgid "Reject"
+msgstr "Wotpokazać"
+
+msgid "Rejected · "
+msgstr "Wotpokazane · "
+
+msgid "Release"
+msgstr "Wudawk"
+
+msgid "Release to unlock"
+msgstr "Za wotewrjenje pušćić"
+
+msgid "Remove"
+msgstr "Wumazać"
+
+msgid "Removes extra Linux partitions."
+msgstr "Wumaza přidatne particije systema Linux."
+
+msgid "Rename"
+msgstr "Hinak pomjenować"
+
+msgid "Repair"
+msgstr "Porjedźić"
+
+msgid "Repair core packages"
+msgstr "Zakładne pakćiki porjedźić"
+
+msgid "Repair system"
+msgstr "System porjedźić"
+
+msgid "Repair with DNF"
+msgstr "Z DNF porjedźić"
+
+msgid "Repair…"
+msgstr "Porjedźić…"
+
+msgid "Report"
+msgstr "Rozprawa"
+
+msgid "Requires a known host and key."
+msgstr "Znaty host a kluč stej trěbnej."
+
+msgid "Requires signed installation media."
+msgstr "Signowane instalaciske medije su trěbne."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Originalne zawěsćenje GPT tutoho grata je trěbne."
+
+msgid "Rescue image size"
+msgstr "Wulkosć wuchowanskeho wobraza"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Znajmjeńša 40 GiB za system Fedora rezerwować."
+
+msgid "Reset"
+msgstr "Wróćo stajić"
+
+msgid "Reset Fedora"
+msgstr "system Fedora wróćo stajić"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP a DNS zaso na awtomatiske stajić?"
+
+msgid "Reset Linux"
+msgstr "Linux wróćo stajić"
+
+msgid "Reset complete"
+msgstr "Wróćostajenje zakónčene"
+
+msgid "Restart"
+msgstr "Znowa startować"
+
+msgid "Restart confirmation"
+msgstr "Wobkrućenje noweho starta"
+
+msgid "Restart now?"
+msgstr "Nětko znowa startować?"
+
+msgid "Restore"
+msgstr "Wobnowić"
+
+msgid "Restore a file from this archive"
+msgstr "Dataju z tutoho archiwa wobnowić"
+
+msgid "Restore local kernel"
+msgstr "Lokalne jadro wobnowić"
+
+msgid "Restore one file"
+msgstr "Jednu dataju wobnowić"
+
+msgid "Restore stock"
+msgstr "Originalny staw wobnowić"
+
+msgid "Restore stock layout"
+msgstr "Originalne rozdźělenje wobnowić"
+
+msgid "Restore the original swappiness."
+msgstr "Originalnu hódnotu swappiness wobnowić."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "vmlinuz z přihódneho, přez RPM přepruwowaneho linux.img wobnowić. Original wobchować. Startowe sloty wostanu njezměnjene."
+
+msgid "Restore your primary group"
+msgstr "Swoju hłownu skupinu wobnowić"
+
+msgid "Restores the Android data partition."
+msgstr "Wobnowi datowu particiju systema Android."
+
+msgid "Resume"
+msgstr "Pokročować"
+
+msgid "Resume chain"
+msgstr "Z rjećazom pokročować"
+
+msgid "Retry"
+msgstr "Znowa spytać"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Na startowu stronu wróćić, jednotku ext4 abo exFAT přizamknyć a přez Zawěsćenje wočinić."
+
+msgid "Review"
+msgstr "Přehladać"
+
+msgid "Review and extract to a folder"
+msgstr "Přehladać a do zapiska wupakować"
+
+msgid "Review errors and export a report"
+msgstr "Zmylki přehladać a rozprawu eksportować"
+
+msgid "Review required"
+msgstr "Přehladanje trěbne"
+
+msgid "Review…"
+msgstr "Přehladać…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Riziko zhubjenja datow. Cil přepruwować."
+
+msgid "Role and state"
+msgstr "Róla a staw"
+
+msgid "Role, speed and power"
+msgstr "Róla, spěšnosć a wukon"
+
+msgid "Root digest mismatch"
+msgstr "Kontrolna suma korjenja so njekryje"
+
+msgid "Root only"
+msgstr "Jenož root"
+
+msgid "Root unverified"
+msgstr "Korjeń njepřepruwowany"
+
+msgid "Rotation"
+msgstr "Wjerćenje"
+
+msgid "Running kernel"
+msgstr "Běžace jadro"
+
+msgid "Rust shell"
+msgstr "Shell Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust abo chroot systema Fedora"
+
+msgid "SELinux labels"
+msgstr "Etikety SELinux"
+
+msgid "SHA finish"
+msgstr "Zakónčenje SHA"
+
+msgid "SHA init"
+msgstr "Inicializacija SHA"
+
+msgid "SHA update"
+msgstr "Aktualizacija SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 so přepruwuje. Žana instalacija."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 so kryje · Njesignowane"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 so njekryje"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 přepruwowany"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 přepruwowany · Signaturu přepruwować"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 přepruwowany. Na particije so njepisa."
+
+msgid "SSH destination"
+msgstr "Cil SSH"
+
+msgid "SSH key only"
+msgstr "Jenož kluč SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH přez Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH z hesłom"
+
+msgid "Safety checks"
+msgstr "Wěstotne kontrole"
+
+msgid "Safety timer expire"
+msgstr "Čas wěstotneho časnika je spadnył"
+
+msgid "Sample text"
+msgstr "Přikładowy tekst"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Jenož přikładowy tekst. Žane hesło njezapodać."
+
+msgid "Saturday"
+msgstr "Sobota"
+
+msgid "Save"
+msgstr "Zawěsćić"
+
+msgid "Save GPT"
+msgstr "GPT zawěsćić"
+
+msgid "Save GPT to RAM"
+msgstr "GPT w RAM zawěsćić"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT na USB zawěsćić a přepruwować"
+
+msgid "Save network   ·   Off"
+msgstr "Syć zawěsćić   ·   Wupinjeny"
+
+msgid "Save network   ·   On"
+msgstr "Syć zawěsćić   ·   Zapinjeny"
+
+msgid "Save permissions"
+msgstr "Prawa zawěsćić"
+
+msgid "Save · Off"
+msgstr "Zawěsćić · Wupinjeny"
+
+msgid "Save · On"
+msgstr "Zawěsćić · Zapinjeny"
+
+msgid "Saved networks"
+msgstr "Zawěsćene syće"
+
+msgid "Saved password"
+msgstr "Zawěsćene hesło"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Zawěsćene · Za nałoženje znowa zwjazać"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Składuje zawěsćenje GPT na USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Měritko, swětłosć, drasta a wjerćenje"
+
+msgid "Scan"
+msgstr "Skenować"
+
+msgid "Scanning"
+msgstr "Skenuju"
+
+msgid "Scanning…"
+msgstr "Skenuju…"
+
+msgid "Screen off"
+msgstr "Wobrazowka wupinjena"
+
+msgid "Screenshot"
+msgstr "Foto wobrazowki"
+
+msgid "Search"
+msgstr "Pytać"
+
+msgid "Search folder"
+msgstr "Zapisk přepytać"
+
+msgid "Second only"
+msgstr "Jenož druhe"
+
+msgid "Security and privacy"
+msgstr "Wěstota a priwatnosć"
+
+msgid "Select"
+msgstr "Wuzwolić"
+
+msgid "Select USB data partition"
+msgstr "Datowu particiju USB wubrać"
+
+msgid "Select a layout or stock restore first."
+msgstr "Najprjedy rozdźělenje abo wobnowjenje originala wubrać."
+
+msgid "Select all"
+msgstr "Wšitko wubrać"
+
+msgid "Select files"
+msgstr "Dataje wubrać"
+
+msgid "Select files and verify the copy"
+msgstr "Dataje wubrać a kopiju přepruwować"
+
+msgid "Select second archive"
+msgstr "Druhi archiw wubrać"
+
+msgid "Select the other slot to verify it."
+msgstr "Druhi slot za přepruwowanje wubrać."
+
+msgid "Select to preview"
+msgstr "Za přehladku wubrać"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Wubrane dataje so na USB kopěruja a přepruwuja."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Signowany wobraz pósłać abo jednotku USB zasunyć."
+
+msgid "Send the signature in ADB mode."
+msgstr "Signaturu w modusu ADB pósłać."
+
+msgid "September"
+msgstr "septembra"
+
+msgid "Serial shell"
+msgstr "Serielny shell"
+
+msgid "Serial shell active"
+msgstr "Serielny shell aktiwny"
+
+msgid "Server active"
+msgstr "Serwer aktiwny"
+
+msgid "Services"
+msgstr "Słužby"
+
+msgid "Session"
+msgstr "Posedźenje"
+
+msgid "Session closed. Sign in again."
+msgstr "Posedźenje začinjene. Znowa so přizjewić."
+
+msgid "Session key installed."
+msgstr "Kluč posedźenja instalowany."
+
+msgid "Session only"
+msgstr "Jenož posedźenje"
+
+msgid "Set SSH password"
+msgstr "Hesło SSH nastajić"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Hesło za wobnowjenje nastajić. Dataje a kluče při zastajenju syće zhubja so."
+
+msgid "Set an SSH password"
+msgstr "Hesło SSH nastajić"
+
+msgid "Set password and start SSH"
+msgstr "Hesło nastajić a SSH startować"
+
+msgid "Set size"
+msgstr "Wulkosć nastajić"
+
+msgid "Set start"
+msgstr "Započatk nastajić"
+
+msgid "Settings"
+msgstr "Nastajenja"
+
+msgid "Settings · Could not save"
+msgstr "Nastajenja · Njeda so zawěsćić"
+
+msgid "Setup"
+msgstr "Konfiguracija"
+
+msgid "Setup preparation"
+msgstr "Přihotowanje konfiguracije"
+
+msgid "Share Linux volume"
+msgstr "Wolumen systema Linux spřistupnić"
+
+msgid "Sharing /home over MTP"
+msgstr "Dźělenje /home přez MTP"
+
+msgid "Shell"
+msgstr "Přikazowa linka"
+
+msgid "Shell and files"
+msgstr "Přikazowa linka a dataje"
+
+msgid "Short image"
+msgstr "Wobraz je překrótki"
+
+msgid "Show"
+msgstr "Pokazać"
+
+msgid "Show partitions"
+msgstr "Particije pokazać"
+
+msgid "Shrinking disabled"
+msgstr "Pomjeńšenje znjemóžnjene"
+
+msgid "Sign in as an administrator"
+msgstr "Jako administrator so přizjewić"
+
+msgid "Sign in to the terminal"
+msgstr "K terminalej so přizjewić"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Ze swojim hesłom systema Fedora so přizjewić abo zjawny kluč Ed25519 z ssh-key přez serielny zwisk pósłać."
+
+msgid "Signature check"
+msgstr "Kontrola signatury"
+
+msgid "Signature present"
+msgstr "Signatura eksistuje"
+
+msgid "Signed receipts"
+msgstr "Signowane wobkrućenja"
+
+msgid "Since install "
+msgstr "Wot instalacije "
+
+msgid "Size"
+msgstr "Wulkosć"
+
+msgid "Size "
+msgstr "Wulkosć "
+
+msgid "Size ↓"
+msgstr "Wulkosć ↓"
+
+msgid "Slot"
+msgstr "Startowy slot"
+
+msgid "Slot "
+msgstr "Startowy slot "
+
+msgid "Slot change currently locked."
+msgstr "Změna slota je tuchwilu zablokowana."
+
+msgid "Slot unavailable"
+msgstr "Slot k dispoziciji njesteji"
+
+msgid "Snapshot"
+msgstr "Wokomikny wobraz"
+
+msgid "Snapshots"
+msgstr "Wokomikne wobrazy"
+
+msgid "Sorting"
+msgstr "Rjadowanje"
+
+msgid "Source"
+msgstr "Žórło"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Žórło abo zapójsnjena jednotka USB pobrachuje."
+
+msgid "Space"
+msgstr "Rum"
+
+msgid "Space allocation"
+msgstr "Připokazanje ruma"
+
+msgid "Space released   ·   "
+msgstr "Wuswobodźeny rum   ·   "
+
+msgid "Space · "
+msgstr "Rum · "
+
+msgid "Speed / maximum"
+msgstr "Spěšnosć / maksimum"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24. dec"
+
+msgid "Staged"
+msgstr "Přihotowany"
+
+msgid "Standalone Recovery"
+msgstr "Samostatne wobnowjenje"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Samostatne wobnowjenje · PID 1"
+
+msgid "Start"
+msgstr "Startować"
+
+msgid "Start "
+msgstr "Započatk "
+
+msgid "Start ZRAM"
+msgstr "ZRAM startować"
+
+msgid "Start backup"
+msgstr "Zawěsćenje startować"
+
+msgid "Start repair"
+msgstr "Porjedźenje startować"
+
+msgid "Starting"
+msgstr "Startuju"
+
+msgid "Starting ADB…"
+msgstr "Startuju ADB…"
+
+msgid "Starting network services…"
+msgstr "Startuju syćowe słužby…"
+
+msgid "Status"
+msgstr "Staw"
+
+msgid "Stock images required"
+msgstr "Originalne wobrazy trěbne"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Konflikt originalneje wulkosće userdata. Rozdźělenje přiměrić."
+
+msgid "Stop"
+msgstr "Zastajić"
+
+msgid "Stop SSH"
+msgstr "SSH zastajić"
+
+msgid "Stop empty ZRAM"
+msgstr "Prózdny ZRAM zastajić"
+
+msgid "Stop network"
+msgstr "Syć zastajić"
+
+msgid "Stop networking and serial first."
+msgstr "Najprjedy syć a serielny zwisk zastajić."
+
+msgid "Stop networking before starting ADB."
+msgstr "Před startom ADB syć zastajić."
+
+msgid "Stop networking first."
+msgstr "Najprjedy syć zastajić."
+
+msgid "Stop serial first."
+msgstr "Najprjedy serielny zwisk zastajić."
+
+msgid "Stop sharing"
+msgstr "Dźělenje zastajić"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Po přenošowanju dźělenje zastajić. W Fedora / Xiaomi ZIP přepruwować. Přenošowanje pisa jenož do RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Najprjedy syćowe posedźenje na stronje Wi-Fi zastajić."
+
+msgid "Stopping"
+msgstr "Zastaju"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Při zmylku so zastaji. Dokónčene kopije wostanu."
+
+msgid "Storage"
+msgstr "Składowak"
+
+msgid "Storage check"
+msgstr "Kontrola składowaka"
+
+msgid "Storage or system change"
+msgstr "Změna składowaka abo systema"
+
+msgid "Storage usage"
+msgstr "Wužiće składowaka"
+
+msgid "Storage —"
+msgstr "Składowak —"
+
+msgid "Stylus"
+msgstr "Pisak"
+
+msgid "Summary"
+msgstr "Zjimanje"
+
+msgid "Summary exported"
+msgstr "Zjimanje eksportowane"
+
+msgid "Sunday"
+msgstr "Njedźela"
+
+msgid "Super digest mismatch"
+msgstr "Kontrolna suma super so njekryje"
+
+msgid "Supported"
+msgstr "Podpěrany"
+
+msgid "Suspended"
+msgstr "Pozastajeny"
+
+msgid "Swap"
+msgstr "Wuměnjenski składowak"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Wuměnjenski składowak so wužiwa · při nowym starće so wuprózdni"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Wuměnjenski składowak · Znajmjeńša 1 GiB"
+
+msgid "Swappiness"
+msgstr "Častosć wuměny"
+
+msgid "Swipe up to unlock"
+msgstr "Za wotewrjenje horje trěć"
+
+msgid "Sync failed"
+msgstr "Synchronizacija je so zwrěšćiła"
+
+msgid "System and disk"
+msgstr "System a tačel"
+
+msgid "System archives"
+msgstr "Systemowe archiwy"
+
+msgid "System files can be changed or deleted."
+msgstr "Systemowe dataje dadźa so změnić abo zhašeć."
+
+msgid "System health"
+msgstr "Staw systema"
+
+msgid "System repair"
+msgstr "Porjedźenje systema"
+
+msgid "System slot"
+msgstr "Systemowy slot"
+
+msgid "System slots"
+msgstr "Systemowe sloty"
+
+msgid "System summary"
+msgstr "Zjimanje systema"
+
+msgid "System terminal"
+msgstr "Systemowy terminal"
+
+msgid "Tap for SFTP and resume"
+msgstr "Za SFTP a pokročowanje so dótknyć"
+
+msgid "Tap to change a filter"
+msgstr "Za změnu filtra so dótknyć"
+
+msgid "Target"
+msgstr "Cil"
+
+msgid "Target folder already exists."
+msgstr "Cilowy zapisk hižo eksistuje."
+
+msgid "Task"
+msgstr "Nadawk"
+
+msgid "Task session"
+msgstr "Posedźenje nadawka"
+
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgid "Temporary RAM session"
+msgstr "Nachwilne posedźenje RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Nachwilne dataje · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Mjeza terminala"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Startowy wobraz a puć cofanja njedachu so přepruwować. Aktiwny slot wobchować."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Cil so wot žórła rozeznawa. Original wobchować a druhu jednotku spytać."
+
+msgid "The original GPT cannot restore files."
+msgstr "Originalny GPT njemóže dataje wobnowić."
+
+msgid "Thermals"
+msgstr "Temperatury"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Tute róle so k Android + Fedora přidać njehodźa."
+
+msgid "This backup excludes home files."
+msgstr "Tute zawěsćenje dataje z domjaceho zapiska wuzamknje."
+
+msgid "This control requires an active desktop session."
+msgstr "Tutón wodźenski element sej aktiwne posedźenje dźěłoweho powjercha wužaduje."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Tuta operacija sej instalowaneho administratora systema Fedora wužaduje."
+
+msgid "Thursday"
+msgstr "Štvórtk"
+
+msgid "Timeout"
+msgstr "Časowy limit"
+
+msgid "Total"
+msgstr "Hromadźe"
+
+msgid "Total DNF cache "
+msgstr "Cyły pufrowak DNF "
+
+msgid "Touch to apply"
+msgstr "Za nałoženje so dótknyć"
+
+msgid "Trailing image bytes"
+msgstr "Přidatne bajty na kóncu wobraza"
+
+msgid "Transfer cancelled."
+msgstr "Přenošowanje přetorhnjene."
+
+msgid "Transfer complete"
+msgstr "Přenošowanje zakónčene"
+
+msgid "Transfer error"
+msgstr "Zmylk přenošowanja"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Jenož přenošowanje · Instalacija sej signaturu wužaduje"
+
+msgid "Transfer state unavailable."
+msgstr "Staw přenošowanja k dispoziciji njesteji."
+
+msgid "Truncated ZIP member"
+msgstr "Skrótšeny element ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Dowěryhódny ličak · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Dowěryhódne ličaki"
+
+msgid "Tuesday"
+msgstr "Wutora"
+
+msgid "Turbo charge"
+msgstr "Turboładowanje"
+
+msgid "Turbo charging"
+msgstr "Turboładowanje"
+
+msgid "Two Fedora copies"
+msgstr "Dwě kopiji systema Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Za wobkrućenje WRITE zapodać"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Za wobkrućenje zapodać · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS a wobsydstwo"
+
+msgid "UFS driver"
+msgstr "Ćěrjak UFS"
+
+msgid "UFS free"
+msgstr "Swobodny rum UFS"
+
+msgid "UFS partitions"
+msgstr "Particije UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Rezerwne bloki"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Kóždy wuběr ma swój rjećaz zawěsćenjow"
+
+msgid "USB + network"
+msgstr "USB + syć"
+
+msgid "USB Connection"
+msgstr "Zwisk USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Tačel USB   /   Cyła particija systema Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB a sćehnjene archiwy"
+
+msgid "USB and snapshots"
+msgstr "USB a wokomikne wobrazy"
+
+msgid "USB backup"
+msgstr "Zawěsćenje USB"
+
+msgid "USB backups"
+msgstr "Zawěsćenja USB"
+
+msgid "USB chain verified"
+msgstr "Rjećaz USB přepruwowany"
+
+msgid "USB change · Data loss risk"
+msgstr "Změna USB · Riziko zhubjenja datow"
+
+msgid "USB configured"
+msgstr "USB konfigurowany"
+
+msgid "USB connection"
+msgstr "Zwisk USB"
+
+msgid "USB devices"
+msgstr "Graty USB"
+
+msgid "USB drive"
+msgstr "Jednotka USB"
+
+msgid "USB error"
+msgstr "Zmylk USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Zapisk USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "Swobodny rum USB"
+
+msgid "USB image detected"
+msgstr "Wobraz USB namakany"
+
+msgid "USB input is detected automatically."
+msgstr "Zapodaće USB so awtomatisce spóznaje."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB abo ADB · Originalny ZIP"
+
+msgid "USB partition written and verified"
+msgstr "Particija USB zapisana a přepruwowana"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Prawidła USB blokuja MTP před přizjewjenjom."
+
+msgid "USB policy blocks data before login."
+msgstr "Prawidła USB blokuja daty před přizjewjenjom."
+
+msgid "USB recovery media"
+msgstr "Medium USB za wobnowjenje"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Korjenjowy zapisk USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Konfiguracija USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Dźělenje USB čaka na přepruwowanje grata."
+
+msgid "USB tools"
+msgstr "Nastroje USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB k dispoziciji njesteji. Dźělenje je wupinjene."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi a SSH"
+
+msgid "Unallocated"
+msgstr "Njepřipokazany"
+
+msgid "Unavailable"
+msgstr "Njepřistupny"
+
+msgid "Undo"
+msgstr "Cofnyć"
+
+msgid "Undo only the last unused creation"
+msgstr "Jenož poslednje njewužiwane wutworjenje cofnyć"
+
+msgid "Undo…"
+msgstr "Cofnyć…"
+
+msgid "Unexpected UFS extent"
+msgstr "Njewočakowany rozsah UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Njewočakowane wupinjenje"
+
+msgid "Unknown"
+msgstr "Njeznaty"
+
+msgid "Unlock"
+msgstr "Wotewrěć"
+
+msgid "Unlock encrypted storage"
+msgstr "Šifrowany składowak wotewrěć"
+
+msgid "Unlock rotation"
+msgstr "Wjerćenje wotewrěć"
+
+msgid "Unlock storage"
+msgstr "Składowak wotewrěć"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Najprjedy šifrowanu tačel wotewrěć."
+
+msgid "Unmount"
+msgstr "Wotpójsnyć"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "system Fedora wotpójsnyć a kontrolu e2fsck jenož za čitanje wuwjesć."
+
+msgid "Unsafe device or power state"
+msgstr "Njewěsty staw grata abo milinoweho zastaranja"
+
+msgid "Unspecified failure"
+msgstr "Njepostajeny zmylk"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Njepodpěrany abo wobškodźeny ZIP firmware Uke"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Njepodpěrany abo wobškodźeny ZIP fastboot"
+
+msgid "Unsupported payload"
+msgstr "Njepodpěrany wobsah"
+
+msgid "Unsupported sparse chunk"
+msgstr "Njepodpěrany dźěl wobraza sparse"
+
+msgid "Until reboot"
+msgstr "Hač do noweho starta"
+
+msgid "Unverified partition geometry"
+msgstr "Njepřepruwowana geometrija particije"
+
+msgid "Update"
+msgstr "Aktualizować"
+
+msgid "Update Fedora"
+msgstr "system Fedora aktualizować"
+
+msgid "Update or repair with DNF"
+msgstr "Z DNF aktualizować abo porjedźić"
+
+msgid "Updating"
+msgstr "Aktualizuju"
+
+msgid "Uptime"
+msgstr "Čas běha"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Registrowany kluč SSH hač do 15 mjeńšin wužiwać. Zamknjenje abo zastajenje syće přistup zakónči."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Jenož medije USB za jónkrótne wužiće wužiwać. Datajowy system wostanje njezměnjeny."
+
+msgid "Use key only"
+msgstr "Jenož kluč wužiwać"
+
+msgid "Use the built-in touchscreen."
+msgstr "Zatwarjenu dótkanjowu wobrazowku wužiwać."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Dótkanjowu wobrazowku wužiwać a swoje hesło zapodać."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Jenož dowěryhódnu syć Wi-Fi wužiwać. Wubrany wužiwar systema Fedora móže so pjeć mjeńšin z hesłom abo registrowanym klučom přizjewić. Porstowy wotćišć hosta na PC přepruwować."
+
+msgid "User session"
+msgstr "Wužiwarske posedźenje"
+
+msgid "Verified"
+msgstr "Přepruwowane"
+
+msgid "Verify"
+msgstr "Přepruwować"
+
+msgid "Verify ZIP"
+msgstr "ZIP přepruwować"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Rjećaz na samsnym cilu přepruwować a podlěšić"
+
+msgid "Verify and stage"
+msgstr "Přepruwować a přihotować"
+
+msgid "Verify chain"
+msgstr "Rjećaz přepruwować"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Štyri wobrazy systema Fedora za instalaciju přepruwować. Kontrola firmware Xiaomi ženje na particije njepisa."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kluč hosta přepruwować · reget / reput"
+
+msgid "Verify image"
+msgstr "Wobraz přepruwować"
+
+msgid "Verify installer…"
+msgstr "Instalaciski program přepruwować…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Lokalnu dataju vmlinuz přepruwować"
+
+msgid "Verify this host key on your PC."
+msgstr "Tutón kluč hosta na swojim PC přepruwować."
+
+msgid "Verifying"
+msgstr "Přepruwuju"
+
+msgid "Verifying SHA-256…"
+msgstr "Přepruwuju SHA-256…"
+
+msgid "View contents"
+msgstr "Wobsah pokazać"
+
+msgid "View log"
+msgstr "Protokol pokazać"
+
+msgid "View logs"
+msgstr "Protokole pokazać"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "WARNOWANJE — DOSPOŁNY PŘISTUP K TAČELI"
+
+msgid "WPA2 password"
+msgstr "Hesło WPA2"
+
+msgid "Waiting for PC"
+msgstr "Čakam na PC"
+
+msgid "Waiting for a computer"
+msgstr "Čakam na ličak"
+
+msgid "Waiting for host"
+msgstr "Čakam na hosta"
+
+msgid "Waiting for the computer"
+msgstr "Čakam na ličak"
+
+msgid "Warm"
+msgstr "Ćopły"
+
+msgid "Warning"
+msgstr "Warnowanje"
+
+msgid "Watchdog"
+msgstr "Stražnik"
+
+msgid "Watchdog timer expire"
+msgstr "Čas stražnika je spadnył"
+
+msgid "Wear warning"
+msgstr "Warnowanje před wunošenjom"
+
+msgid "Wednesday"
+msgstr "Srjeda"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Grat Wi-Fi k dispoziciji njesteji."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Grat Wi-Fi so njerjaduje."
+
+msgid "Wi-Fi interface missing."
+msgstr "Interfejs Wi-Fi pobrachuje."
+
+msgid "Wi-Fi password"
+msgstr "Hesło Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Bjez systema Fedora Wi-Fi a SSH w RAM běžitej."
+
+msgid "Working"
+msgstr "Dźěłam"
+
+msgid "Working…"
+msgstr "Dźěłam…"
+
+msgid "Writable clone"
+msgstr "Pisajomny klon"
+
+msgid "Writable clone created"
+msgstr "Pisajomny klon wutworjeny"
+
+msgid "Write"
+msgstr "Pisać"
+
+msgid "Write and verify"
+msgstr "Pisać a přepruwować"
+
+msgid "Write failed"
+msgstr "Pisanje je so zwrěšćiło"
+
+msgid "Write image"
+msgstr "Wobraz zapisać"
+
+msgid "Write not verified. Check disk. "
+msgstr "Pisanje njepřepruwowane. Tačel přepruwować. "
+
+msgid "Write to partition…"
+msgstr "Na particiju pisać…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Pisanje njepřepruwowane. Zawěsćenje USB wobchować."
+
+msgid "Writeback"
+msgstr "Wróćopisanje"
+
+msgid "Write…"
+msgstr "Pisać…"
+
+msgid "Writing image"
+msgstr "Pisam wobraz"
+
+msgid "Wrong UFS LUN"
+msgstr "Wopačny LUN UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Móžeće daty zhubić abo startej systema Linux zadźěwać."
+
+msgid "Your Fedora password is required."
+msgstr "Waše hesło systema Fedora je trěbne."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Waš domjacy zapisk so přez MTP dźěli"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Waš domjacy zapisk · Přikazy jenož za čitanje"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP a .sha256 so njekryjetej. Nowu kopiju wobstarać."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM sej znajmjeńša 1.5 GiB swobodneho ruma wužaduje."
+
+msgid "ext4 error"
+msgstr "Zmylk ext4"
+
+msgid "raw"
+msgstr "syry"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "wobnowjenje · jenož RAM · 5 mjeńšin"
+
+msgid "root · Writable"
+msgstr "root · Pisajomny"
+
+msgid "‹  Back"
+msgstr "‹  Wróćo"

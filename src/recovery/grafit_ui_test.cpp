@@ -3,6 +3,7 @@
 #include "ui.cpp"
 struct Backend {
     int fd = -1;
+    bool waiting=false, online=false;
     bool parallel = false, touched = false, auth = false, guest = false;
     int actions = 0, op = -1;
     string a, c;
@@ -17,6 +18,7 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
                  "D\tDocs\t4096\t755\t1000\t1000\t1\nF\tNot."
                  "txt\t123\t640\t1000\t1000\t2\nF\t."
                  "secret\t1\t600\t1000\t1000\t3\n");
+    if (op == 16)snprintf(out,cap,"first line\nsecond line");
     if (op == 8)
         snprintf(out, cap, "100000000");
     if (op == 9)
@@ -24,11 +26,21 @@ extern "C" int files(Backend *b, int op, const char *a, const char *c, char *out
     return 0;
 }
 extern "C" int status(Backend *b, int i) {
+    if(i==28)return b->waiting;
+    if(i==19 || i==6)return b->online;
     if(i==23)return b->parallel;
     if(i==21)return b->guest;
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
-extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
+    if(i==107){assert(b->touched && string_view(name)=="ada" && string_view(pass)=="test-1234567"); b->op=107;return 0;}
+    if(i==103 || i==104){assert(!pass);b->op=i;return b->auth?0:13;}
+    if(i==105 || i==106) {
+        assert(b->auth && b->touched && !pass);
+        b->op=i==105?80:82;
+        if(i==105)b->auth=false;
+        return 0;
+    }
     if(i==97){assert(b->guest && b->touched);return 0;}
     if (i == 95) { b->op=i; return 0; }
     if (i == 50)
@@ -60,7 +72,7 @@ extern "C" int action(Backend *b, int i, const char *, const char *pass) {
     } else if (i == 87 || i == 88) {
         assert(b->touched && !b->auth);
     } else if (i == 51 || i == 72 || i == 73) {
-    } else if (i == 70 || i == 60 || i == 66) {
+    } else if (i == 70 || i == 60 || i == 66 || i == Shell) {
         assert(i != 66 || b->op == 65);
         assert(b->touched);
         if (string(pass) != "demo")
@@ -70,16 +82,110 @@ extern "C" int action(Backend *b, int i, const char *, const char *pass) {
         assert(false);
     return 0;
 }
+extern "C" int local_media(Backend *b,int op,const char *path,size_t index,char *out,size_t cap) {
+    assert(b && b->auth && b->touched && index==0 && string_view(path)=="home/test.img");
+    b->op=op+200;
+    if(op==1||op==2)snprintf(out,cap,"fixture #2, 16 MiB");
+    else if(op==4)snprintf(out,cap,"done sha256");
+    else assert(op==3);
+    return 0;
+}
 extern "C" const char *product_name() { return "POCO Pad X1"; }
 extern "C" const char *admin(Backend *, size_t i) { return i ? nullptr : "demo"; }
-extern "C" bool use_turkish() { return true; }
+extern "C" const char *system_locale() { return "tr_TR.UTF-8"; }
 int main() {
     assert(EBADMSG == 74);
     Panel p;
     assert(p.init("/usr/share/fonts/google-noto/NotoSans-Regular.ttf", true));
     Backend b;
     UI ui(p, &b);
+    assert(ui.login && ui.screenSeconds==60);
+    ui.login=false; // Also exercise the explicitly opted-out and guest flows.
     ui.tr = true;
+    {
+        UI drag(p,nullptr);
+        drag.W=1200;drag.H=800;
+        drag.go(Settings);drag.buttons={{100,100,400,50,Brightness,{}}};
+        drag.tap(180,120,true,true);
+        assert(drag.manualBrightness==20);
+        drag.moveControl(400,false);
+        assert(drag.manualBrightness==75);
+        drag.tap(900,120,false,true);
+        assert(drag.dragControl==-1 && drag.manualBrightness==100);
+        drag.key(KEY_POWER,1);drag.key(KEY_POWER,0);
+        assert(drag.page==LockedScreen&&!drag.backlightOff);
+        UI demo(p, nullptr);
+        assert(i18n::installed("tr_TR.UTF-8")->code == "tr");
+        assert(i18n::installed("sr_RS.UTF-8@latin")->code == "sr@latin");
+        assert(i18n::installed("pt_BR.UTF-8")->code == "pt_BR");
+        assert(i18n::installed("zh_HK")->code == "zh_TW");
+        assert(!i18n::installed("xx_XX"));
+        assert(demo.setLocale("tr") && demo.t("Lock rotation") == "Yönü kilitle");
+        assert(demo.setLocale("de") && demo.L("Ayarlar", "Settings") == "Einstellungen");
+        assert(!demo.setLocale("../tr") && demo.localeCode() == "de");
+        assert(demo.setLocale("en") && demo.L("Ayarlar", "Settings") == "Settings");
+        demo.press(Language);
+        assert(demo.languageOpen);
+        for (int i=0; i<UI::languagePages; ++i) {
+            demo.draw();
+            demo.press(LangFirst+UI::perPage+1);
+        }
+        demo.press(Back);
+        assert(!demo.languageOpen && demo.page==Home);
+        demo.go(Settings);
+        demo.settingsTab = 3;
+        demo.languagePage = 0;
+        for (size_t i=0;i<size(i18n::locales);++i) {
+            if (i%UI::perPage == 0) {
+                if (i) demo.press(LangFirst+UI::perPage+1);
+                demo.draw();
+            }
+            demo.press(LangFirst+i%UI::perPage);
+            const auto &l = i18n::locales[i];
+            assert(demo.localeCode() == l.code);
+            assert(l.lookup("Language name") != "Language name");
+            assert(demo.t("untranslated") == "untranslated");
+            assert(l.lookup("Settings") != "Settings" || l.code.starts_with("en"));
+            assert(!demo.turkish);
+        }
+        assert(demo.setLocale("ja") && demo.L("Dosyalar", "Files") == "ファイル");
+        for (auto &l : i18n::locales) {
+            assert(demo.setLocale(l.code));
+            assert(demo.t("Thursday")==l.lookup("Thursday"));
+            auto language=demo.healthLanguage();
+            assert(language("Şarj oluyor", "Charging")==l.lookup("Charging"));
+            assert(language("Önceki açılış", "Previous boot")==l.lookup("Previous boot"));
+            for (auto &entry : UI::qrData)
+                for (int col : {1,2}) assert(demo.t(entry[col]).data()!=entry[col]);
+        }
+        for (int rotation : {0,1}) {
+            p.rotate(rotation);
+            UI files(p,nullptr);
+            files.scale=12;
+            files.go(Manager);
+            for (auto code : {"ar","fa","he","ug","en"}) {
+                assert(files.setLocale(code));
+                files.draw();
+                auto findButton = [&](int id) {
+                    auto it = find_if(files.buttons.begin(),files.buttons.end(),
+                                      [id](auto &btn) { return btn.id==id; });
+                    assert(it!=files.buttons.end());
+                    return *it;
+                };
+                auto back = findButton(Back);
+                for (auto id : {UI::ViewList,UI::ViewGrid,UI::ViewColumns,UI::DualPane,UI::FindFile}) {
+                    auto btn = findButton(id);
+                    assert(files.rightToLeft() ? btn.x+btn.w<=back.x : back.x+back.w<=btn.x);
+                }
+            }
+        }
+        p.rotate(0);
+        for (auto &m : i18n::masks) {
+            assert(i18n::mask(m.text) == &m);
+            assert(p.shapedLabel(m.text, 20, 50, 32, 0xffffff, 400, 0));
+        }
+        printf("PASS %zu Recovery locales and %zu shaped labels\n", size(i18n::locales), size(i18n::masks));
+    }
     {
         UI demo(p, nullptr);
         using G = UI::G;
@@ -112,7 +218,10 @@ int main() {
         demo.health.powerHealth = "Good";
         demo.health.powerState = "Charging";
         demo.health.powerPhase = "Fast";
-        assert(demo.powerIndicator().badge == G::Fast);
+        demo.signals.usbOnline=1;
+        demo.usbStatus={"device","configured","high-speed","super-speed","PD","5.0 V · 0.42 A · 2.1 W","—"};
+        assert(demo.powerIndicator().badge == G::Bolt);
+        assert(demo.powerIndicator().description.find("2.1 W")!=string::npos);
         demo.signals.bluetooth = demo.signals.pairedLink = true;
         for (int n = 0; n <= 100; ++n) {
             demo.signals.accessory = n;
@@ -150,6 +259,18 @@ int main() {
         fprintf(stderr, "No target %d in %d\n", id, ui.page);
         abort();
     };
+    {
+        ui.request=UI::FirstUser;ui.go(Auth);
+        ui.append("ada");click(Unlock);assert(ui.request==UI::FirstPass);
+        ui.append("test-1234567");click(Unlock);assert(ui.request==UI::FirstRepeat);
+        ui.append("wrong");click(Unlock);assert(ui.request==UI::FirstPass && ui.firstSecret[0]==0);
+        ui.append("test-1234567");click(Unlock);ui.append("test-1234567");
+        click(Unlock,false);assert(b.op!=107);click(Unlock);
+        assert(b.op==107 && ui.firstName.empty() && !ui.len && ui.firstSecret[0]==0);
+        ui.request=UI::FirstPass;ui.go(Auth);ui.append("test-1234567");click(Unlock);
+        ui.screenLock();assert(!ui.firstSecret[0] && !ui.len);
+        b=Backend{};ui.go(Home);
+    }
     {
         int pair[2];
         assert(socketpair(AF_UNIX,SOCK_STREAM,0,pair)==0);
@@ -212,11 +333,112 @@ int main() {
     assert(ui.page == Auth && !ui.len && !ui.pass[0] && !b.auth);
     signin();
     assert(ui.page == Manager && ui.items.size() == 2);
+    {
+        auto save=ui.items;
+        for(int k=0;k<28;k++)ui.items.push_back(save.back());
+        ui.draw();
+        const auto key=*find_if(ui.buttons.begin(),ui.buttons.end(),[](auto &v){return v.id==EntryFirst;});
+        int x=key.x+key.w/2,y=key.y+key.h/2;
+        ui.tap(x,y,true,true);
+        ui.fileMotion(x,y-ui.rowPixels*2-10);
+        assert(ui.scrolling&&ui.fileOffset==2&&ui.scrollShift==-10);
+        ui.draw();ui.tap(x,y-ui.rowPixels*2-10,false,true);
+        ui.scrollTick(Clock::now()+milliseconds(160));
+        assert(!ui.scrolling&&!ui.scrollShift&&ui.overlay==UI::Overlay::None);
+        ui.items=save;ui.fileOffset=0;
+    }
+    click(UI::FirstMenu+1);click(UI::Properties);
+    assert(ui.overlay==UI::Overlay::Report&&ui.previewData.find("UID  1000")!=string::npos);
+    click(UI::Checksum);assert(b.op==27&&b.a=="home/Not.txt");
+    ui.progress();click(UI::CloseMenu);
+    for(int mode:{UI::DiskUsage,UI::Duplicates}){
+        click(UI::Analyze);click(mode);
+        assert(ui.page==Transfer&&b.op==(mode==UI::DiskUsage?25:26)&&b.a=="home");
+        ui.progress();assert(ui.overlay==UI::Overlay::Report);
+        click(UI::CloseMenu);
+    }
+    click(UI::AddressBar);
+    ui.wipe();ui.append("/etc");click(Unlock);
+    assert(ui.page==EditName&&ui.error);
+    ui.wipe();ui.append("home/Docs/");click(Unlock);
+    assert(ui.page==Manager&&ui.folder=="home/Docs");
+    click(FileParent);
+    click(UI::DualPane);click(UI::OtherPane);click(FileUsb);click(UI::OtherPane);
+    assert(ui.viewMode==3&&ui.otherPath=="usb"&&ui.folder=="home");
+    click(UI::SelectFiles);click(EntryFirst);click(EntryFirst+1);
+    assert(ui.marked.size()==2);
+    ui.draw();
+    for(auto btn:ui.buttons)if(btn.id==EntryFirst+1){
+        auto zone=ui.dropZone;
+        int x=zone.x+zone.w/2,y=zone.y+zone.h/2;
+        ui.tap(btn.x+btn.w/2,btn.y+btn.h/2,true,true);
+        ui.fileMotion(x,y);
+        assert(ui.dragging);
+        ui.tap(x,y,false,true);break;
+    }
+    assert(ui.page==FileConfirm&&ui.taskCount==2&&ui.jobPath=="usb");
+    click(FileApply);assert(ui.page==Transfer&&ui.fileQueue&&b.op==30&&b.a=="home/Docs\nhome/Not.txt");
+    click(UI::QueuePause);assert(b.op==23&&ui.paused);
+    click(UI::QueueBackground);assert(ui.page==Manager&&ui.jobRunning());
+    click(EntryFirst+1);assert(b.op==16&&ui.operation==30);click(UI::CloseMenu);
+    click(UI::QueuePause);assert(b.op==24&&!ui.paused);
+    click(UI::QueueOpen);assert(ui.page==Transfer);
+    ui.progress();assert(!ui.fileQueue&&ui.page==Notice);click(Back);
+    click(FileHome);click(UI::ViewList);
     click(EntryFirst + 1);
+    assert(ui.page==Manager&&ui.overlay==UI::Overlay::Preview&&ui.previewData.starts_with("first"));
+    click(UI::CloseMenu);
+    assert(ui.overlay==UI::Overlay::None);
+    click(UI::FirstMenu+1);
+    click(UI::SwitchMenu);
+    click(UI::EncryptFile);
+    ui.append("short");click(Unlock);
+    assert(ui.page==EditName&&ui.error&&!ui.len);
+    ui.append("test only phrase");click(Unlock);
+    assert(ui.page==Transfer&&b.op==17&&b.c=="home/Not.txt.ukeenc\ntest only phrase"&&!ui.len);
+    ui.progress();
+    assert(ui.page==Manager);
+    ui.items[1].name="test.img";
+    click(UI::FirstMenu+1);click(UI::SwitchMenu);
+    click(UI::WriteImage,false);
+    assert(ui.overlay==UI::Overlay::More);
+    click(UI::WriteImage);click(UI::FirstTarget);
+    assert(ui.overlay==UI::Overlay::Image);
+    click(UI::ConfirmImage);
+    assert(ui.page==EditName&&ui.reviewRange.find("fixture")!=string::npos);
+    ui.append("WRITE");click(Unlock);
+    assert(ui.page==EditName&&!ui.len&&b.op==202);
+    ui.writeAfter=Clock::time_point{};
+    ui.append("WRITE");click(Unlock,false);
+    assert(ui.page==EditName&&!ui.len&&b.op==202);
+    ui.append("WRITE");click(Unlock);
+    assert(ui.page==Transfer&&b.op==203);
+    ui.progress();
+    assert(ui.page==Notice);click(Back);
+    assert(ui.page==Manager);
+    click(UI::ReloadFiles);
+    click(UI::ViewGrid);
+    assert(ui.viewMode==1);
+    ui.draw();
+    for(auto hit:ui.buttons)if(hit.id==EntryFirst+1){
+        int x=hit.x+hit.w/2,y=hit.y+hit.h/2;
+        ui.tap(x,y,true,true);
+        ui.fileHeld(Clock::now()+milliseconds(510));
+        ui.tap(x,y,false,true);break;
+    }
+    assert(ui.page==Manager&&ui.overlay==UI::Overlay::Context);
+    ui.draw();
+    assert(ui.floating.w<ui.W && ui.floating.h<ui.H);
+    ui.tap(0,0,true,true);ui.tap(0,0,false,true);
+    assert(ui.overlay==UI::Overlay::None);
+    click(UI::ViewColumns);
+    click(EntryFirst+1);
+    assert(ui.overlay==UI::Overlay::None&&!ui.previewData.empty());
+    click(UI::MoreActions);
     click(DetailFirst);
     assert(ui.clip == "home/Not.txt");
     click(EntryFirst);
-    click(FileEnter);
+    assert(ui.page==Manager&&ui.folder=="home/Docs");
     click(FilePaste);
     click(FileApply);
     assert(ui.page == Transfer && b.op == 1 && b.a == "home/Not.txt" && b.c == "home/Docs/Not.txt");
@@ -226,12 +448,48 @@ int main() {
     assert(!b.auth && ui.items.empty());
     ui.login = true;
     ui.screenLock();
-    ui.tap(100, 700, true, true);
-    ui.tap(100, 200, false, true);
+    ui.draw();
+    ui.tap(100,700,true,true);
+    ui.slideTo(655);
+    ui.slideFrame(Clock::now());
+    assert(ui.dirty && ui.lockLift==45 && ui.page==LockedScreen && !b.auth);
+    ui.draw();
+    ui.tap(100,655,false,true);
+    ui.slideFrame(Clock::now()+milliseconds(180));
+    assert(ui.lockLift==0 && ui.page==LockedScreen && !b.auth);
+    ui.tap(100,700,true,true);
+    ui.slideTo(200);
+    assert(ui.lockLift>ui.H/9 && ui.page==LockedScreen);
+    ui.tap(100,200,false,true);
+    assert(ui.openingLock&&ui.page==LockedScreen);
+    ui.slideFrame(Clock::now()+milliseconds(75));
+    assert(ui.page==LockedScreen&&ui.lockLift>500);
+    ui.slideFrame(Clock::now()+milliseconds(210));
+    assert(!ui.lockLift && ui.lockFrame==Clock::time_point{});
+    {
+        Backend test;
+        UI pending(p,&test);
+        test.waiting = test.touched = test.auth = true;
+        pending.serialLive=pending.sessionLive=true;
+        pending.request=82;
+        pending.go(Sharing);
+        pending.draw();
+        pending.checkSerial();
+        assert(pending.page==Notice && !pending.serialLive && pending.sessionLive && test.auth);
+        pending.login=true;
+        pending.sessionLive=test.auth=false;
+        pending.request=80;
+        pending.go(Sharing);
+        pending.draw();
+        pending.checkSharing();
+        assert(pending.page==Notice && pending.sessionLive && test.auth);
+    }
     signin();
     assert(ui.page == Home && b.actions == 3);
     click(ToolFirst);
-    click(EntryFirst + 1);
+    click(UI::ViewList);
+    click(UI::FirstMenu+1);
+    click(UI::SwitchMenu);
     click(DetailFirst + 3);
     assert(ui.octal() == "640");
     click(ModeFirst + 2);
@@ -302,6 +560,45 @@ int main() {
         assert(ui.page == Home && !b.auth);
     }
     // An unconfirmed plan cannot write. Footer reads and display changes
+    {
+        int fds[2];
+        assert(socketpair(AF_UNIX,SOCK_STREAM,0,fds)==0);
+        b.fd=fds[0];
+        click(ChrootPage);
+        click(RamStart,false);
+        assert(ui.page==Chroot);
+        click(RamStart);
+        assert(ui.page==Auth);
+        ui.append("demo");
+        click(Unlock);
+        assert(ui.page==Terminal&&b.op==Shell&&ui.terminalFd==fds[0]);
+        ui.output("\033[3");
+        ui.output("2mçalış\033[0m\n\033[38;2;11;22;33mörnek\033[0m");
+        assert(ui.lines[0]=="çalış"&&ui.termInks[0].front()==0x8edb9f);
+        assert(ui.termInks[1][0]==0x0b1621);
+        ui.draw();
+        int x=ui.termArea.x,y=ui.termArea.y;
+        ui.tap(x,y,true,true);ui.tap(x+3*ui.termWidth,y,false,true);
+        click(UI::TermCopy);
+        assert(ui.termClip=="çal");
+        click(UI::TermPaste);
+        char bytes[16];
+        int n=read(fds[1],bytes,sizeof(bytes));
+        assert(n==4&&string_view(bytes,n)=="çal");
+        ui.output("\n\033]52;c;discard\007");
+        assert(ui.lines.back().empty());
+        ui.output("\033[2J\033[H");
+        assert(ui.lines.size()==1&&ui.termClip.empty());
+        for(int i=0;i<400;++i)ui.output("on\n");
+        assert(ui.lines.size()<=256&&ui.termInks.size()==ui.lines.size());
+        click(UI::TermOlder);
+        assert(ui.termScroll>0);
+        click(UI::TermNewer);
+        click(Back);
+        assert(ui.termClip.empty()&&ui.lines.size()==1&&ui.terminalFd<0);
+        close(fds[0]);close(fds[1]);
+        b.fd=-1;
+    }
     // do not count as touch confirmation.
     click(ToolFirst + 6);
     click(OpenPlanner);
@@ -361,9 +658,8 @@ int main() {
             click(636, false);
             assert(ui.page == Usb);
             click(636);
-            assert(ui.page == Auth && ui.request == 80 + k && !b.auth);
-            ui.append("demo");
-            click(Unlock);
+            assert(ui.page == Sharing && ui.request == 80+k);
+            if(k==2)assert(b.auth && ui.sessionLive && ui.serialLive);
         }
         assert(ui.page == Sharing && b.op == 80 + k && !ui.len);
         if (k==2) {
@@ -398,6 +694,25 @@ int main() {
     int server[2];
     assert(socketpair(AF_UNIX, SOCK_STREAM, 0, server) == 0);
     b.fd = server[0];
+    {
+        UI probe(p,&b);
+        probe.serialLive=true;
+        probe.go(Home);
+        assert(probe.dispatchService({"wifi","on"}).find("serial owner")!=string::npos);
+        b.auth=true;
+        probe.go(Manager);
+        probe.fileQueue=true;
+        assert(probe.dispatchService({"wifi","on"}).starts_with("error:"));
+        probe.fileQueue=false;
+        probe.clip="home/file";
+        assert(probe.dispatchService({"wifi","on"}).starts_with("error:"));
+        probe.clip.clear();
+        assert(probe.dispatchService({"wifi","on"}).starts_with("starting"));
+        assert(probe.page==Home);
+        assert(b.op==103 && probe.serialLive && probe.netFd==server[0]);
+        probe.netFd=-1;
+        b.auth=false;
+    }
     click(ToolFirst + 1);
     click(OpenNetwork, false);
     assert(ui.page == Usb);
@@ -425,9 +740,28 @@ int main() {
     click(636);
     assert(ui.page==Sharing && ui.serialLive && ui.netFd==server[0]);
     assert(ui.dispatchService({"status"}).find("serial")!=string::npos);
+    assert(ui.dispatchService({"status","--json"}).starts_with("{\"serial\":true"));
+    assert(ui.dispatchService({"test","display"}).starts_with("tap"));
+    ui.tap(100,100,true,false);assert(ui.colorTest==0);
+    for(int i=0;i<5;i++){assert(ui.colorTest==i);ui.tap(100,100,true,true);}
+    assert(ui.colorTest==-1);
+    ui.go(Confirm);ui.request=UI::ToolReview;ui.reviewCommand="repair\tdesktop\tCONFIRM";
+    ui.reviewAfter=Clock::now()+seconds(2);
+    assert(ui.dispatchService({"partition","list"}).starts_with("error:"));
+    ui.touchPress=true;ui.press(Accept);assert(ui.page==Confirm);
+    ui.reviewAfter={};ui.touchPress=false;ui.press(Accept);assert(ui.page==Confirm);
+    ui.press(Back);assert(ui.page==Home && ui.reviewCommand.empty());
+    ui.request=82;ui.go(Sharing);
     assert(ui.dispatchService({"display","rotate","90"})=="ok" && ui.pendingRotation==1);
     assert(ui.dispatchService({"display","rotate","auto"})=="ok" && !ui.locked);
     assert(ui.dispatchService({"display","scale","2.5"})=="ok" && ui.scale==10);
+    assert(ui.dispatchService({"display","brightness","4"}).starts_with("error:"));
+    assert(ui.dispatchService({"display","brightness","101"}).starts_with("error:"));
+    for(auto t: UI::timeouts) {assert(ui.dispatchService({"display","timeout",to_string(t)})=="ok");assert(ui.screenSeconds==t);}
+    assert(ui.dispatchService({"display","timeout","-1"}).starts_with("error:"));
+    ui.screenSeconds=60;
+    for(int tab=0;tab<8;tab++)if(tab!=5){ui.settingsOpen(tab);assert(ui.page==Settings && ui.netFd==server[0]);}
+    ui.go(Sharing);
     assert(ui.dispatchService({"update","apply"}).starts_with("error:"));
     assert(ui.dispatchService({"wifi","scan"}).starts_with("queued"));
     assert(read(server[1],message,3)==3 && message[0]==2);
@@ -459,6 +793,11 @@ int main() {
     assert(write(server[1],"\0\2\0OK",5)==5); ui.netRead();
     assert(ui.dispatchService({"result"})=="completed: OK");
     b.parallel=b.touched=b.auth=true;
+    assert(ui.dispatchService({"files","hash","home/Test"}).starts_with("queued") && b.op==13);
+    assert(ui.dispatchService({"job","files"}).starts_with("done"));
+    assert(ui.dispatchService({"files","find","home","Test"}).starts_with("queued") && b.op==12);
+    assert(ui.dispatchService({"job","files"}).starts_with("done"));
+    assert(ui.dispatchService({"backup","restore-file","ID","x|q","home/file","CONFIRM","key"}).starts_with("error:"));
     ui.go(Home);ui.touchPress=true;ui.begin(FileAuth,Manager);
     assert(ui.page==Manager && ui.netFd==server[0] && ui.serialLive);
     b.parallel=b.auth=false;
@@ -512,6 +851,16 @@ int main() {
     assert(ui.page==Network && ui.netTab==0 && !ui.netBusy);
     {
         click(NetTab + 1);
+        click(579);assert(ui.onlineStep==0);
+        click(586);click(589);assert(ui.choiceLabel(2)=="GNOME");click(586);click(590);assert(ui.mobileInstall());
+        click(583);click(584);click(583);click(588);assert(ui.onlineChoice[4]);click(584);click(581);assert(!ui.onlineChoice[4]);click(583);click(583);assert(ui.onlineStep==3);
+        assert(!ui.validAccount("root") && !ui.validAccount("../test"));
+        click(582);ui.append("demo");click(Unlock);assert(ui.onlineUser=="demo");
+        click(583);assert(ui.onlineStep==4);
+        for(int j=0;j<4;++j)click(580);
+        click(581);assert(!ui.mobileInstall() && ui.onlineUser.empty());
+        click(583);click(583);click(583);assert(ui.onlineStep==4);
+        for(int j=0;j<4;++j){click(580);}assert(ui.onlineStep==-1);
         click(563);
         click(573);
         assert(ui.wizardMatches().size() == 1);
@@ -715,6 +1064,41 @@ int main() {
                     sent(41, "|fake entry key");
                     reply("abc 123\n");
                     click(UI::VDone);
+                    // Partial selections use independent heads. Legacy all-files frames stay unchanged.
+                    click(UI::VUsb);click(UI::VRoot+1);
+                    click(UI::VEstimate);sent(57,"@13:");
+                    reply("source_bytes=100 full_with_reserve_estimate=150 usb_free=200");
+                    assert(ui.vaultView==UI::VEstimateView&&ui.vaultRows[0]=="100 B");
+                    click(UI::VDone);click(UI::VFull);
+                    ui.append("example secret");click(Unlock);
+                    sent(41,"@13|example secret");reply("abc 123\n");click(UI::VDone);
+                    auto history=[&]{
+                        click(UI::VUsb);click(UI::VRoot+1);click(UI::VGenerations);sent(59,"@13:");
+                        reply("bfe2d94d-9729-4a41-b1c4-3c55eabbc8f7\n0448d56c-0a4c-4b7f-9eaa-0ee503860f3e");
+                        click(UI::VRow);
+                        assert(ui.vaultId=="0448d56c-0a4c-4b7f-9eaa-0ee503860f3e");
+                    };
+                    history();click(UI::VVerify);sent(53,"@13:"+ui.vaultId);reply("verified");click(UI::VDone);
+                    history();click(UI::VDifference);click(UI::VRow+1);
+                    ui.append("example secret");click(Unlock);
+                    sent(54,"@13:"+ui.vaultId+"|bfe2d94d-9729-4a41-b1c4-3c55eabbc8f7|example secret");
+                    reply("Regular home files\nchanged\t10\tfile\n");
+                    assert(ui.vaultView==UI::VDiff&&ui.vaultRows.size()==1);
+                    ui.vaultClear();
+                    history();click(UI::VBrowse);
+                    ui.append("example secret");click(Unlock);
+                    sent(55,"@13:"+ui.vaultId+"|example secret");
+                    reply("Regular home files\nfile\t10\tDocuments/test\n");click(UI::VRow);
+                    assert(ui.vaultPathInput);
+                    ui.wipe();ui.append("home/../bad");click(Unlock);assert(ui.error&&ui.vaultPathInput);
+                    ui.wipe();ui.append("home/test");click(Unlock);assert(ui.vaultView==UI::VConfirm);
+                    click(UI::VApply,false);assert(ui.page==Network&&!ui.netBusy);
+                    click(UI::VApply);ui.append("example secret");click(Unlock);
+                    sent(56,"@13:"+ui.vaultId+"|Documents/test|home/test|example secret");
+                    reply("Restored home/test SHA256 abc");click(UI::VDone);
+                    click(UI::VUsb);click(UI::VRoot+1);click(UI::VResume);
+                    ui.append("example secret");click(Unlock);
+                    sent(58,"@13|example secret");reply("abc 123\n");click(UI::VDone);
                 }
 
         close(fds[0]);
@@ -724,6 +1108,74 @@ int main() {
         ui.tr = true;
         ui.scale = 10;
         p.rotate(0);
+    }
+    {
+        UI lab(p,nullptr);
+        lab.tr=true;
+        lab.go(Monitor);
+        UI::Counters s{};
+        auto t=Clock::now();
+        s[0]=8192;s[1]=2048;s[9]=4096;s[12]=100;s[13]=20;
+        lab.pushSample(s,t);
+        assert(lab.cpuBusy[0]==-1 && lab.samples.back()[0]==75);
+        s[12]+=200;s[13]+=80;s[9]+=1024;
+        lab.pushSample(s,t+seconds(2));
+        assert(lab.cpuBusy[0]==40 && lab.readRate==512);
+        lab.press(3123);assert(lab.pauseMonitor);
+        lab.go(PartitionMap);
+        lab.drives={"/dev/sdz"};
+        assert(lab.parseDrive("268435456 512 1 7\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data\n"));
+        lab.press(3136);assert(lab.plannedMiB==62);
+        lab.press(3135);assert(lab.extent==1);
+        lab.press(3146);assert(lab.diskPending.empty());
+        lab.diskPending="delete /dev/sdz 1";lab.diskMessage="Test";
+        lab.press(3141);assert(!lab.diskPending.empty());
+        lab.press(Back);assert(lab.diskPending.empty());
+        int count=0;
+        for(int rotation=0;rotation<4;rotation++)for(int zoom=6;zoom<=12;zoom++){
+            p.rotate(rotation);lab.scale=zoom;
+            auto check=[&]{
+                lab.draw();
+                for(auto &k:lab.buttons)assert(k.x>=0&&k.y>=0&&k.w>0&&k.h>0&&
+                    k.x+k.w<=lab.W&&k.y+k.h<=lab.H);
+                ++count;
+            };
+            lab.go(PartitionMap);lab.drives={"/dev/sdz"};
+            assert(lab.parseDrive("268435456 512 1 7\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data\n"));check();
+            lab.go(PartitionMap);lab.drives={"/dev/sdz"};
+            assert(lab.parseDrive("268435456 512 1 7 1\n0 2048 131071 1 63 -\n1 131072 262143 64 64 Data 1 191 1\n0 262144 524254 128 127 -\n"));
+            assert(lab.extent==1&&lab.diskUndo==1&&lab.extents[1].canFormat);check();
+            lab.press(3137);assert(lab.plannedMiB==65);
+            lab.diskSize(4096);assert(lab.plannedMiB==191);check();
+            lab.press(UI::DiskFormat);lab.press(UI::DiskRemove);lab.press(UI::DiskUndo);assert(lab.diskPending.empty());
+            lab.press(UI::DiskRename);lab.press(UI::DiskShift);lab.press(UI::DiskLetter);assert(lab.diskName=="A");check();
+            lab.press(UI::DiskErase);assert(lab.diskName.empty());lab.press(Back);assert(!lab.diskNaming);
+            lab.press(UI::DiskTools);check();lab.press(Back);
+            lab.press(3134);lab.press(UI::DiskStart);lab.diskSize(15);assert(lab.plannedStart==15&&lab.plannedMiB==49);check();
+            lab.diskPending="ext4 /dev/sdz 1";lab.diskMessage="Format test";check();
+            lab.press(3141);assert(!lab.diskPending.empty());lab.press(Back);
+            lab.diskMessage="a\nb\nc\nd\ne\nf";check();lab.press(UI::DiskNext);assert(lab.diskOffset==5);check();
+            lab.go(Monitor);lab.press(3126);check();lab.press(3245);assert(lab.memCodec==1);lab.memoryPending=3246;check();
+            lab.press(3251);lab.ram[9]=1;check();lab.ram[9]=2;check();
+            lab.go(Monitor);for(int i=0;i<3;i++){lab.press(3120+i);check();}
+            lab.go(Network);lab.netTab=5;
+            for(int i=0;i<3;i++){lab.checkGroup=i;check();}
+            lab.go(Terminal);lab.request=Shell;check();
+            assert(lab.keyboardVisible());lab.press(3100);check();assert(!lab.keyboardVisible());
+            lab.go(Auth);assert(lab.keyboardVisible());check();
+        }
+        printf("PASS %d monitor, partition, repair and keyboard views\n",count);
+        p.rotate(0);
+    }
+    {
+        UI dir(p,nullptr);dir.go(Home);
+        for(auto code:{"en","ar","he","fa","ug","tr"}){
+            assert(dir.setLocale(code));dir.draw();
+            auto x=[&](int id){for(auto &v:dir.buttons)if(v.id==id)return v.x;return -1;};
+            assert(x(ToolFirst)>=0&&x(ToolFirst+1)>=0);
+            assert((x(ToolFirst)>x(ToolFirst+1))==dir.rightToLeft());
+            assert((x(Reboot)<x(ScreenLock))==dir.rightToLeft());
+        }
     }
     ui.netExample();
     ui.plan.selected = 10;
@@ -757,6 +1209,7 @@ int main() {
                 }
             }
         }
+#include "grafit_raw_test.hpp"
     printf("PASS %d native views, authentication, lock, copy, mode, backup, "
            "keyboard, touch guards\n",
            views);

@@ -1,0 +1,3555 @@
+# Uke Recovery, el. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: el\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Πλήρες αντίγραφο ασφαλείας"
+
+msgid "   Incremental"
+msgstr "   Προοδευτική δημιουργία αντιγράφων ασφαλείας"
+
+msgid "   Path too long"
+msgstr "   Διαδρομή πολύ μεγάλη"
+
+msgid "   ·   Connected"
+msgstr "   ·   Συνδέθηκε"
+
+msgid "   ·   First "
+msgstr "   ·   Πρώτο στοιχείο "
+
+msgid "   ·   Saved"
+msgstr "   ·   Αποθηκευμένο"
+
+msgid " GB free"
+msgstr " ΜΒ δωρεάν"
+
+msgid " day"
+msgstr " ημέρα"
+
+msgid " days"
+msgstr " ημέρες"
+
+msgid " entries   ·   "
+msgstr " καταχωρήσεις   ·   "
+
+msgid " free"
+msgstr " ελεύθερος"
+
+msgid " items"
+msgstr " Στοιχεία"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Επιλέξτε ένα σημείο πρόσβασης"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Επιλεγμένο"
+
+msgid " · Active"
+msgstr " · Ενεργό"
+
+msgid " · External disk"
+msgstr " · Εξωτερική μονάδα δίσκου"
+
+msgid " · Fast"
+msgstr " · Γρήγορα."
+
+msgid " · High"
+msgstr " · Υψηλή"
+
+msgid " · Lowest battery"
+msgstr " · Η χαμηλότερη μπαταρία"
+
+msgid " · No battery data"
+msgstr " · Δεν υπάρχουν δεδομένα μπαταρίας"
+
+msgid " · Standard"
+msgstr " · Πρότυπο"
+
+msgid " · Trickle"
+msgstr " · Αργή φόρτιση της μπαταρίας"
+
+msgid "+ Folder"
+msgstr "+ Φάκελος"
+
+msgid "+ New folder"
+msgstr "+ Νέος φάκελος"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Αφαιρεί τα ληφθέντα RPM Μόνο για πακέτα. Οι εγκατεστημένες εφαρμογές και τα προσωπικά αρχεία παραμένουν ανέπαφα."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Ελάχιστο 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB Ελάχιστο αποθεματικό"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB ευθυγράμμιση · super μένει με τους φίλους του Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 έλεγχοι · Ελέγξτε πρώτα την αναφορά"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Η πλάτη κρατά το κέλυφος που τρέχει"
+
+msgid "32 days"
+msgstr "32 ημέρες"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Α Btrfs root Απαιτείται υποστήριξη υποτόμου και στιγμιότυπου."
+
+msgid "A modified super requires matching stock images."
+msgstr "Α τροποποιημένο super Απαιτούνται αντίστοιχες εικόνες αποθεμάτων."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Βρέθηκε ένα προηγούμενο αρχείο καταγραφής πυρήνα. Εξαγωγή pstore πριν από την επανεκκίνηση."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Δημιουργείται ένας ξεχωριστός υποτόμος. Το εκτελούμενο σύστημα και η επιλογή εκκίνησης παραμένουν αμετάβλητα."
+
+msgid "A single eligible USB drive is required."
+msgstr "Ένα ενιαίο επιλέξιμο USB Η κίνηση απαιτείται."
+
+msgid "A trusted system keyring is required."
+msgstr "Απαιτείται μια αξιόπιστη κλειδοθήκη συστήματος."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Το ADB επιτρέπει μεταφορές αρχείων στο σπίτι και διαγνωστικά. Επαληθεύστε το κλειδί ενός νέου υπολογιστή ξεχωριστά. Η αποσύνδεση τερματίζει την περίοδο λειτουργίας."
+
+msgid "ADB keys"
+msgstr "Κλειδιά ADB"
+
+msgid "About"
+msgstr "Σχετικά"
+
+msgid "Accent"
+msgstr "Προφορά"
+
+msgid "Actions"
+msgstr "Ενέργειες"
+
+msgid "Active slot "
+msgstr "Ενεργή υποδοχή "
+
+msgid "Active slot  "
+msgstr "Ενεργή υποδοχή  "
+
+msgid "Active · Manage"
+msgstr "Ενεργή · Διαχείριση"
+
+msgid "Add"
+msgstr "Προσθήκη"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Προσθέστε πρώτα το κλειδί σας. Όλα SSH Οι συνδέσεις θα κλείσουν και η σύνδεση με κωδικό πρόσβασης θα σταματήσει. SSH παραμένει απενεργοποιημένη εάν δεν υπάρχει διαθέσιμο κλειδί."
+
+msgid "Adjust capacity"
+msgstr "Ρυθμίστε την ικανότητα"
+
+msgid "Administrator authentication"
+msgstr "Έλεγχος ταυτότητας διαχειριστή"
+
+msgid "Administrator session"
+msgstr "Συνεδρίαση διαχειριστή"
+
+msgid "Advanced"
+msgstr "Για προχωρημένους"
+
+msgid "Advanced profile required"
+msgstr "Απαιτείται προηγμένο προφίλ"
+
+msgid "Advanced roles"
+msgstr "Ρόλοι για προχωρημένους"
+
+msgid "After · Android + Fedora"
+msgstr "Μετά από · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Ευθυγράμμιση"
+
+msgid "All"
+msgstr "Όλα"
+
+msgid "All partitions"
+msgstr "Όλα τα χωρίσματα"
+
+msgid "Allocate space to both systems."
+msgstr "Κατανομή χώρου και στα δύο συστήματα."
+
+msgid "Allow ADB access?"
+msgstr "Να επιτρέπεται ADB πρόσβαση?"
+
+msgid "Allow once"
+msgstr "Επιτρέψτε μία φορά"
+
+msgid "Allow serial shell?"
+msgstr "Να επιτρέπεται το σειριακό κέλυφος;"
+
+msgid "Allow this computer?"
+msgstr "Να επιτρέπεται σε αυτόν τον υπολογιστή;"
+
+msgid "Always allow"
+msgstr "Να επιτρέπεται πάντα"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Ο αισθητήρας φωτός περιβάλλοντος δεν είναι διαθέσιμος."
+
+msgid "An administrator password is required."
+msgstr "Απαιτείται κωδικός πρόσβασης διαχειριστή."
+
+msgid "Analyze"
+msgstr "Ανάλυση"
+
+msgid "Android and OTA"
+msgstr "Android και ΟΤΑ"
+
+msgid "Android layout"
+msgstr "Android διάταξη"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Ελάχιστο 64 GiB"
+
+msgid "Anonymous"
+msgstr "Ανώνυμος"
+
+msgid "Any"
+msgstr "Οποιοδήποτε"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Οποιοσδήποτε έχει πρόσβαση στη μονάδα δίσκου μπορεί να διαβάσει αυτό το νέο αρχείο.Καμία κατάτμηση δεν θα εγγραφεί."
+
+msgid "Applied until reboot"
+msgstr "Εφαρμόζεται μέχρι την επανεκκίνηση"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Εφαρμογή αυτόματης λειτουργίας e2fsck σταθερές. Δημιουργήστε αντίγραφα ασφαλείας πρώτα. Συνέχεια?"
+
+msgid "Approval pending"
+msgstr "Εκκρεμής έγκριση"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Εγκρίνετε έναν νέο υπολογιστή στο ADB οθόνη."
+
+msgid "April"
+msgstr "Απριλίου"
+
+msgid "Archive"
+msgstr "Αρχείο"
+
+msgid "Archive already exists."
+msgstr "Το αρχείο υπάρχει ήδη."
+
+msgid "Archive and vault"
+msgstr "Αρχείο και θησαυροφυλάκιο"
+
+msgid "Archive operation"
+msgstr "Λειτουργία αρχειοθέτησης"
+
+msgid "Archive operation failed. Retry."
+msgstr "Η λειτουργία αρχειοθέτησης απέτυχε. Προσπαθήστε ξανά."
+
+msgid "Archives"
+msgstr "Αρχεία"
+
+msgid "Assume full ZIP"
+msgstr "Υποθέστε πλήρη ZIP"
+
+msgid "At least 12 characters"
+msgstr "Τουλάχιστον 12 χαρακτήρες"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Ελάχιστο 12 χαρακτήρες · Αξιόπιστο Wi-Fi Μόνο"
+
+msgid "At least 40 GiB"
+msgstr "Ελάχιστο 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Ελάχιστο 50 GiB · Μόνο το διάστημα"
+
+msgid "At least 64 GiB"
+msgstr "Ελάχιστο 64 GiB"
+
+msgid "August"
+msgstr "Αυγούστου"
+
+msgid "Authenticate at startup"
+msgstr "Έλεγχος ταυτότητας κατά την εκκίνηση"
+
+msgid "Authenticate for repair"
+msgstr "Έλεγχος ταυτότητας για επισκευή"
+
+msgid "Authentication"
+msgstr "Ταυτοποίηση"
+
+msgid "Authentication failed"
+msgstr "Η ταυτοποίηση απέτυχε"
+
+msgid "Auto"
+msgstr "Αυτόματο"
+
+msgid "Auto-rotate"
+msgstr "Αυτόματη περιστροφή"
+
+msgid "Automatic brightness"
+msgstr "Αυτόματη ρύθμιση φωτεινότητας"
+
+msgid "Automatic diagnosis"
+msgstr "Η αυτόματη διάγνωση"
+
+msgid "Available"
+msgstr "Διαθέσιμα"
+
+msgid "Back"
+msgstr "Πίσω"
+
+msgid "Back to partitions"
+msgstr "Πίσω στα χωρίσματα"
+
+msgid "Back to split"
+msgstr "Επιστροφή στο διαχωρισμό"
+
+msgid "Back up over SSH"
+msgstr "Δημιουργία αντιγράφων ασφαλείας μέσω SSH"
+
+msgid "Backup"
+msgstr "Αντίγραφα ασφαλείας"
+
+msgid "Backup acknowledgment"
+msgstr "Αναγνώριση δημιουργίας αντιγράφων ασφαλείας"
+
+msgid "Backup mismatch"
+msgstr "Μη αντιστοίχιση αντιγράφων ασφαλείας"
+
+msgid "Backup passphrase"
+msgstr "Εφεδρική φράση πρόσβασης"
+
+msgid "Backup tools"
+msgstr "Εργαλεία αντιγράφων ασφαλείας"
+
+msgid "Backup verified · Review install"
+msgstr "Επαλήθευση αντιγράφου ασφαλείας · Εγκατάσταση αναθεώρησης"
+
+msgid "Backups"
+msgstr "Αντίγραφα ασφαλείας"
+
+msgid "Bad"
+msgstr "Κακό"
+
+msgid "Bad image digest"
+msgstr "Λάθος άθροισμα ελέγχου εικόνας"
+
+msgid "Bad sparse header"
+msgstr "Μη έγκυρη αραιή κεφαλίδα εικόνας"
+
+msgid "Battery"
+msgstr "Μπαταρία"
+
+msgid "Battery and temperature"
+msgstr "Μπαταρία και θερμοκρασία"
+
+msgid "Battery health"
+msgstr "Υγεία της μπαταρίας"
+
+msgid "Battery temperature"
+msgstr "Θερμοκρασία της μπαταρίας"
+
+msgid "Battery, thermals and storage"
+msgstr "Μπαταρία, θερμοκρασίες και χώρος"
+
+msgid "Before and after"
+msgstr "Πριν και μετά"
+
+msgid "Before · "
+msgstr "Πριν · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Κενό USB Μόνο. Δεν μπορεί να αναιρεθεί. Μην αποσυνδέστε."
+
+msgid "Blocked"
+msgstr "Φραγμένη"
+
+msgid "Boot"
+msgstr "εκκίνηση"
+
+msgid "Boot and error logs"
+msgstr "Καταγραφές εκκίνησης και σφαλμάτων"
+
+msgid "Boot and slots"
+msgstr "Μπότα και υποδοχές"
+
+msgid "Boot chain"
+msgstr "Αλυσίδα της μπότας"
+
+msgid "Boot events"
+msgstr "Συμβάντα εκκίνησης"
+
+msgid "Boot logs"
+msgstr "Αρχεία καταγραφής εκκίνησης"
+
+msgid "Boot rescue"
+msgstr "Διάσωση με βάρκα"
+
+msgid "Boot rescue?"
+msgstr "Διάσωση πλοίου;"
+
+msgid "Boot slot A?"
+msgstr "Υποδοχή εκκίνησης Α;"
+
+msgid "Boot slot B?"
+msgstr "Υποδοχή εκκίνησης Β;"
+
+msgid "Boot slots"
+msgstr "Υποδοχές για μπότες"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Κατάσταση εκκίνησης · 4 MiB Υποχρεωτικό"
+
+msgid "Boot system A"
+msgstr "Σύστημα εκκίνησης Α"
+
+msgid "Boot system B"
+msgstr "Σύστημα εκκίνησης Β"
+
+msgid "Boot timeout"
+msgstr "Χρονικό όριο εκκίνησης"
+
+msgid "Brightness"
+msgstr "Λαμπρότητα"
+
+msgid "Brightness control unavailable."
+msgstr "Ο έλεγχος φωτεινότητας δεν είναι διαθέσιμος."
+
+msgid "Browse archives"
+msgstr "Περιήγηση στα αρχεία"
+
+msgid "Browse files"
+msgstr "Περιήγηση στα αρχεία"
+
+msgid "Browse members"
+msgstr "Περιήγηση στα μέλη"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Επιλογή για κλωνοποίηση"
+
+msgid "Btrfs snapshots"
+msgstr "Στιγμιότυπα Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Ο προορισμός είναι απασχολημένος ή διπλός"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Μόνο ανάγνωση"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Εγγράψιμο"
+
+msgid "CHROOT options"
+msgstr "Επιλογές του CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Διαχειριστής · Εγγράψιμο"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF ανάκαμψη"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Επιδιόρθωση συστήματος"
+
+msgid "CPU auto"
+msgstr "CPU αυτοκίνητο"
+
+msgid "CPU saver"
+msgstr "Εξοικονόμηση CPU"
+
+msgid "Cache"
+msgstr "Προσωρινή μνήμη"
+
+msgid "Calibration required"
+msgstr "Απαιτείται βαθμονόμηση"
+
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Δεν μπορώ να βρω ή να προσαρτήσω το Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Αδυναμία επιθεώρησης αρχείων."
+
+msgid "Cannot open file session."
+msgstr "Αδυναμία ανοίγματος περιόδου λειτουργίας αρχείου."
+
+msgid "Cannot open provisioning input"
+msgstr "Αδυναμία ανοίγματος εισόδου προμήθειας"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Αδυναμία ανάγνωσης αρχείου. Απορρίπτονται συνδέσεις, ειδικά αρχεία και μη ασφαλείς διαδρομές. Όριο 10,000 καταχωρήσεις και 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Δεν είναι δυνατή η ανάγνωση κλειδιών"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Δεν είναι δυνατή η χρήση αυτού του αρχείου. Ελέγξτε την υπογραφή του εκδότη."
+
+msgid "Capacity"
+msgstr "Χωρητικότητα"
+
+msgid "Capacity unknown"
+msgstr "Η χωρητικότητα είναι άγνωστη"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Η καταγραφή απέτυχε. Ελέγξτε τη σύνδεσή σας, την μπαταρία και την τροφοδοσία σας USB σύνδεση."
+
+msgid "Change GPT"
+msgstr "Αλλαγή GPT"
+
+msgid "Changed"
+msgstr "Αλλαγή"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Οι αλλαγές αποθηκεύονται στο δίσκο. Μια εσφαλμένη εντολή μπορεί να αποτρέψει Fedora από την έναρξη. Πληκτρολογήστε τα παρακάτω exit για να φύγεις."
+
+msgid "Charging"
+msgstr "Φόρτιση της μπαταρίας"
+
+msgid "Check"
+msgstr "Έλεγχος"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Επαλήθευση Fedora Υπηρεσίες κοινής ωφέλειας και δικαιώματα."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Επαλήθευση USB, ZIP μέγεθος και ελεύθερος RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Επαλήθευση Wi-Fi και το δικό σας SSH κλειδί."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Επαλήθευση Wi-Fi, το SSH προορισμός, known_hosts και id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Έλεγχος και επισκευή ext4"
+
+msgid "Check available memory and session."
+msgstr "Ελέγξτε τη διαθέσιμη μνήμη και περίοδο λειτουργίας."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Ελέγξτε την υγεία της μπαταρίας, τη φόρτιση (τουλάχιστον 40%), Fedora Το διάστημα (8 GiB) και όρια αρχειοθέτησης. Άδεια 2 GiB δωρεάν στον προορισμό."
+
+msgid "Check battery, packages and storage."
+msgstr "Ελέγξτε την μπαταρία, τις συσκευασίες και την αποθήκευση."
+
+msgid "Check charge and free space."
+msgstr "Ελέγξτε τη χρέωση και τον ελεύθερο χώρο."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Ο έλεγχος απέτυχε. Το GPT παραμένει αμετάβλητο."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Ελέγξτε την ένταση ήχου και την μπαταρία."
+
+msgid "Check kernel"
+msgstr "Έλεγχος πυρήνα"
+
+msgid "Check password length"
+msgstr "Ελέγξτε το μήκος του κωδικού πρόσβασης"
+
+msgid "Check space and battery."
+msgstr "Ελέγξτε το χώρο και την μπαταρία."
+
+msgid "Check system"
+msgstr "Σύστημα ελέγχου"
+
+msgid "Check system health"
+msgstr "Έλεγχος υγείας συστήματος"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Ελέγξτε το USB αλυσίδα, φράση πρόσβασης, διάστημα και όνομα προορισμού. Τα υπάρχοντα αρχεία δεν αντικαθίστανται ποτέ."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Ελέγξτε το καλώδιο δεδομένων και USB Θύρα στον υπολογιστή. Δοκιμάστε να συνδεθείτε ξανά."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Ελέγξτε το ext4 USB Μονάδα δίσκου και φράση πρόσβασης. Μόνο τα υποστηριζόμενα, αδρανή χωρίσματα μπορούν να διαβαστούν. Τα υπάρχοντα αρχεία διατηρούνται."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Ελέγξτε το πλήρες αντίγραφο ασφαλείας και κάθε σύνδεσμο στον ίδιο προορισμό Ξεκινήστε ένα νέο πλήρες αντιγράφο αξιοπιστίας εάν είναι απαραίτητο."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Έλεγχος της βάσης δεδομένων πακέτων, ενημέρωση Fedora ή επανεγκατάσταση βασικών πακέτων. Ανανέωση για να δείτε τα πιο πρόσφατα DNF λογότυπο."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Ελέγξτε το προηγούμενο αρχείο καταγραφής εκκίνησης για χρονικά όρια. Αποσύνδεση USB Επιλέξτε συσκευές και δοκιμάστε ξανά."
+
+msgid "Check your input."
+msgstr "Ελέγξτε την εισαγωγή σας."
+
+msgid "Check, upgrade or repair"
+msgstr "Έλεγχος, αναβάθμιση ή επισκευή"
+
+msgid "Checking SSH…"
+msgstr "Έλεγχος SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Έλεγχος σύνοψης ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Έλεγχος υπογραφής και περιεχομένου…"
+
+msgid "Checking system…"
+msgstr "Έλεγχος του συστήματος…"
+
+msgid "Choose a home file to restore"
+msgstr "Επιλέξτε ένα αρχείο αρχικής σελίδας για επαναφορά"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Επιλέξτε ένα νέο όνομα σε έναν υπάρχοντα φάκελο."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Επιλέξτε μια κατάτμηση   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Η καθαρή εγκατάσταση διαγράφει όλα τα δεδομένα χρήστη. Γράφει super, userdata Ενεργό και ενεργό dtbo και μπότα. Επαληθεύστε τα αντίγραφα ασφαλείας και την εξωτερική διαδρομή ανάκτησης."
+
+msgid "Clean packages"
+msgstr "Καθαρίστε τα πακέτα"
+
+msgid "Cleanup"
+msgstr "Καθαρισμός"
+
+msgid "Cleanup plan"
+msgstr "Σχέδιο καθαρισμού"
+
+msgid "Clear"
+msgstr "Καθαρισμός"
+
+msgid "Clear history"
+msgstr "Καθαρισμός ιστορικού"
+
+msgid "Clear package cache"
+msgstr "Καθαρισμός προσωρινής μνήμης πακέτου"
+
+msgid "Clear sideload files"
+msgstr "Καθαρισμός αρχείων πλευρικής φόρτωσης"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Το ρολόι δεν είναι διαθέσιμο. Συγχρονισμός ώρας σε Fedora."
+
+msgid "Close"
+msgstr "Κλείσιμο"
+
+msgid "Close connections first"
+msgstr "Κλείστε πρώτα τις συνδέσεις"
+
+msgid "Close terminal"
+msgstr "Κλείσιμο τερματικού"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Κλείστε τις μεταφορές και χρησιμοποιήστε μια τοπική περίοδο λειτουργίας διαχειριστή."
+
+msgid "Close transfers first."
+msgstr "Κλείστε πρώτα τις μεταφορές."
+
+msgid "Cold"
+msgstr "Κρύο"
+
+msgid "Columns"
+msgstr "Στήλες"
+
+msgid "Compare"
+msgstr "Σύγκριση"
+
+msgid "Compare home files in two archives"
+msgstr "Σύγκριση αρχείων αρχικής σελίδας σε δύο αρχεία"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Συγκρίνετε τα προϊόντα ADB κλειδί · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Σύγκριση του αποτυπώματος υπολογιστή"
+
+msgid "Completed"
+msgstr "Ολοκληρώθηκε"
+
+msgid "Confirm"
+msgstr "Επιβεβαίωση"
+
+msgid "Confirm action"
+msgstr "Επιβεβαίωση ενέργειας"
+
+msgid "Confirm on device"
+msgstr "Επιβεβαίωση στη συσκευή"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Επιβεβαιώστε στην ενσωματωμένη οθόνη αφής."
+
+msgid "Confirm operation"
+msgstr "Επιβεβαιώστε τη λειτουργία"
+
+msgid "Confirmation mismatch"
+msgstr "Μη αντιστοίχιση επιβεβαίωσης"
+
+msgid "Confirmed"
+msgstr "Επιβεβαιώθηκε"
+
+msgid "Connect"
+msgstr "Σύνδεση"
+
+msgid "Connect a USB data cable"
+msgstr "Συνδέστε ένα καλώδιο USB Καλώδιο στοιχείων καλωδίων"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Συνδέστε ένα καλώδιο USB Καλώδιο δεδομένων για MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Συνδέστε ένα καλώδιο USB καλώδιο δεδομένων σε έναν υπολογιστή."
+
+msgid "Connect from PC"
+msgstr "Σύνδεση από υπολογιστή"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Συνδέστε ένα ext4 USB μονάδα δίσκου με ελεύθερο χώρο. Αυτό αλλάζει τον πίνακα κατατμήσεων μόνο. Τα αρχεία δεν μετακινούνται και δεν εγκαθίσταται κανένα λειτουργικό σύστημα. Τα δεδομένα μπορούν να χαθούν."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Σύνδεση με το Διαδίκτυο Wi-Fi πρώτα."
+
+msgid "Connect with password"
+msgstr "Σύνδεση με κωδικό πρόσβασης"
+
+msgid "Connected"
+msgstr "Συνδέθηκε"
+
+msgid "Connecting"
+msgstr "Σύνδεση"
+
+msgid "Connecting…"
+msgstr "Σύνδεση…"
+
+msgid "Connection details"
+msgstr "Λεπτομέρειες σύνδεσης"
+
+msgid "Connection failed"
+msgstr "Η σύνδεση απέτυχε"
+
+msgid "Connection failed. Check the password."
+msgstr "Η σύνδεση απέτυχε. Ελέγξτε τον κωδικό."
+
+msgid "Connections"
+msgstr "Συνδέσεις"
+
+msgid "Continue"
+msgstr "Συνέχεια"
+
+msgid "Continue to Fedora"
+msgstr "Συνεχίστε προς τα κάτω Fedora"
+
+msgid "Cool"
+msgstr "Ωραία."
+
+msgid "Copied and verified"
+msgstr "Αντιγραφή και επαλήθευση"
+
+msgid "Copy"
+msgstr "Αντιγραφή"
+
+msgid "Copy and verify"
+msgstr "Αντιγραφή και επαλήθευση"
+
+msgid "Copy files to USB"
+msgstr "Αντιγραφή αρχείων σε USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Αντιγραφή πρώτα κατά τη μετακίνηση μεταξύ δίσκων."
+
+msgid "Copy here"
+msgstr "Αντιγραφή εδώ"
+
+msgid "Copy queue"
+msgstr "Αντιγραφή ουράς"
+
+msgid "Copy to"
+msgstr "Αντιγραφή σε"
+
+msgid "Copying"
+msgstr "Αντιγράφεται"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Δεν ήταν δυνατή η υποβολή αίτησης CPU Λειτουργία σε όλες τις συστάδες."
+
+msgid "Could not save. Remove a key."
+msgstr "Δεν ήταν δυνατή η αποθήκευση. Κατάργηση κλειδιού."
+
+msgid "Create"
+msgstr "Δημιουργία"
+
+msgid "Create ZIP"
+msgstr "Δημιουργία αρχείου ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Δημιουργία στιγμιότυπου ή εγγράψιμου αντιγράφου"
+
+msgid "Create folder"
+msgstr "Δημιουργία φακέλου"
+
+msgid "Create…"
+msgstr "Δημιουργία…"
+
+msgid "Critical"
+msgstr "Κρίσιμη"
+
+msgid "Current administrator session"
+msgstr "Τρέχουσα συνεδρία διαχειριστή"
+
+msgid "Current boot"
+msgstr "Τρέχουσα εκκίνηση"
+
+msgid "Current layout"
+msgstr "Τρέχουσα διάταξη"
+
+msgid "Current layout and new plan"
+msgstr "Τρέχουσα διάταξη και νέο σχέδιο"
+
+msgid "Custom names and order"
+msgstr "Προσαρμοσμένα ονόματα και σειρά"
+
+msgid "Cut"
+msgstr "Αποκοπή"
+
+msgid "DEFLATE init"
+msgstr "Δεν μπορώ να ξεκινήσω"
+
+msgid "DNF cache"
+msgstr "Προσωρινή μνήμη DNF"
+
+msgid "DNF check"
+msgstr "Έλεγχος DNF"
+
+msgid "DNF completed."
+msgstr "Η DNF ολοκληρώθηκε."
+
+msgid "DNF job running…"
+msgstr "DNF Εκτέλεση εργασίας…"
+
+msgid "DNF packages"
+msgstr "Πακέτα DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "Το DNF επανεγκαθιστά τα bash, coreutils, RPM και dnf5. Κρατήστε τη δύναμη επάνω μέχρι την ολοκλήρωση της εργασίας."
+
+msgid "DNF reported an error."
+msgstr "DNF Αναφορά σφάλματος."
+
+msgid "DNF update"
+msgstr "Ενημέρωση DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "Το DNF ενημερώνει το χώρο χρήστη του Fedora. Τα πακέτα πυρήνα, αποκατάστασης και εκκίνησης εξαιρούνται. Κρατήστε τη δύναμη επάνω μέχρι την ολοκλήρωση της εργασίας."
+
+msgid "Dark"
+msgstr "Σκοτεινό"
+
+msgid "Data allocation"
+msgstr "Κατανομή δεδομένων"
+
+msgid "Data loss consent"
+msgstr "Συγκατάθεση απώλειας δεδομένων"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Ενδέχεται να χαθούν δεδομένα. Πληκτρολογήστε ακριβώς για επιβεβαίωση."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Τα δεδομένα στην επιλεγμένη κατάτμηση μπορεί να χαθούν. Ελέγξτε το αντίγραφο ασφαλείας και τον αριθμό της κατάτμήσης. Η εγγραφή δεν μπορεί να ακυρωθεί."
+
+msgid "Data partitions"
+msgstr "Διαμερίσματα δεδομένων"
+
+msgid "Data · "
+msgstr "Ημερομηνία · "
+
+msgid "Date ↓"
+msgstr "Ημερομηνία ↓"
+
+msgid "Dead"
+msgstr "Νεκρός."
+
+msgid "December"
+msgstr "Δεκεμβρίου"
+
+msgid "Decrypt"
+msgstr "Αποκρυπτογράφηση"
+
+msgid "Decrypt file"
+msgstr "Αποκρυπτογράφηση αρχείου"
+
+msgid "Delete"
+msgstr "Διαγραφή"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Διαγραφή λογαριασμών, προσωπικών δεδομένων και προστιθέμενων εφαρμογών;"
+
+msgid "Delete files"
+msgstr "Διαγραφή αρχείων"
+
+msgid "Delete staged files?"
+msgstr "Διαγραφή αρχείων σε εξέλιξη;"
+
+msgid "Delete…"
+msgstr "Διαγραφή…"
+
+msgid "Deny"
+msgstr "Άρνηση"
+
+msgid "Dependencies"
+msgstr "Εξαρτήσεις"
+
+msgid "Dependencies and core files"
+msgstr "Εξαρτήσεις και αρχεία πυρήνα"
+
+msgid "Desktop"
+msgstr "Επιφάνεια εργασίας"
+
+msgid "Details"
+msgstr "Λεπτομέρειες"
+
+msgid "Detected"
+msgstr "Ανιχνεύθηκε"
+
+msgid "Device"
+msgstr "Συσκευή"
+
+msgid "Device mode"
+msgstr "Λειτουργία λειτουργίας συσκευής"
+
+msgid "Device status"
+msgstr "Κατάσταση συσκευής"
+
+msgid "Device, versions and installation"
+msgstr "Συσκευή, εκδόσεις και εγκατάσταση"
+
+msgid "Devices"
+msgstr "Συσκευές"
+
+msgid "Diagnose"
+msgstr "Διάγνωση"
+
+msgid "Diagnostics"
+msgstr "Διαγνωστικά"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Διάγνωση και θεραπεία RPM ακεραιότητα"
+
+msgid "Disabled"
+msgstr "Ανενεργή"
+
+msgid "Discard RAM copy"
+msgstr "Απόρριψη αντιγράφου RAM"
+
+msgid "Discharging"
+msgstr "Απαλλαγή"
+
+msgid "Disconnect"
+msgstr "Αποσύνδεση"
+
+msgid "Disconnected"
+msgstr "Χωρίς σύνδεση"
+
+msgid "Disk"
+msgstr "Δίσκος"
+
+msgid "Disk & network"
+msgstr "Δίσκος & δίκτυο"
+
+msgid "Disk check"
+msgstr "Έλεγχος δίσκου"
+
+msgid "Disk passphrase"
+msgstr "Κωδικός πρόσβασης δίσκου"
+
+msgid "Disk report"
+msgstr "Αναφορά δίσκου"
+
+msgid "Disk response unavailable"
+msgstr "Απόκριση δίσκου μη διαθέσιμη"
+
+msgid "Disk usage"
+msgstr "Χρήση του δίσκου"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Δίσκος · UFS + USB  /  Δίκτυο · Εξαιρεί loopback"
+
+msgid "Display"
+msgstr "Προβολή"
+
+msgid "Display and CPU"
+msgstr "Εμφάνιση και ρύθμιση CPU"
+
+msgid "Display and appearance"
+msgstr "Οθόνη και εμφάνιση"
+
+msgid "Display, security and input"
+msgstr "Οθόνη, ασφάλεια και είσοδος"
+
+msgid "Done"
+msgstr "Έγινε"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Download system archive"
+msgstr "Κατεβάστε το αρχείο συστήματος"
+
+msgid "Downloading"
+msgstr "Γίνεται λήψη"
+
+msgid "Downloading system…"
+msgstr "Σύστημα μεταφόρτωσης δεδομένων…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Λήψεις και βίντεο ADB πλευρικό φορτίο"
+
+msgid "Dual"
+msgstr "Διπλή"
+
+msgid "Duplicate files"
+msgstr "Διπλότυπα αρχεία"
+
+msgid "Each account has its own trusted computers."
+msgstr "Κάθε λογαριασμός έχει τους δικούς του αξιόπιστους υπολογιστές."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Κάθε αντίγραφο συστήματος ταιριάζει με την υποδοχή εκκίνησης."
+
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+msgid "Empty folder"
+msgstr "Κενός φάκελος"
+
+msgid "Enable 5 min"
+msgstr "Ενεργοποίηση 5 min"
+
+msgid "Enabled"
+msgstr "Ενεργή"
+
+msgid "Encrypt"
+msgstr "Κρυπτογράφηση"
+
+msgid "Encrypt and back up"
+msgstr "Κρυπτογράφηση και δημιουργία αντιγράφων ασφαλείας"
+
+msgid "Encrypt file"
+msgstr "Κρυπτογράφηση αρχείου"
+
+msgid "Encrypted USB backup"
+msgstr "Κρυπτογραφημένο USB αντίγραφο ασφαλείας"
+
+msgid "Encrypted partition backups"
+msgstr "Κρυπτογραφημένα αντίγραφα ασφαλείας κατατμήσεων"
+
+msgid "Encrypted remote backup"
+msgstr "Κρυπτογραφημένο απομακρυσμένο αντίγραφο ασφαλείας"
+
+msgid "Encryption"
+msgstr "Κρυπτογράφηση"
+
+msgid "Enter"
+msgstr "Εισαγωγή"
+
+msgid "Enter the backup passphrase."
+msgstr "Εισαγάγετε τη φράση πρόσβασης αντιγράφου ασφαλείας."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Εισάγετε το πρωτότυπο userdata Δυνατότητα για προεπισκόπηση."
+
+msgid "Erase"
+msgstr "Διαγραφή"
+
+msgid "Erase all data and install"
+msgstr "Διαγράψτε όλα τα δεδομένα και εγκαταστήστε"
+
+msgid "Erase and install"
+msgstr "Διαγραφή και εγκατάσταση"
+
+msgid "Error "
+msgstr "Σφάλμα "
+
+msgid "Error help"
+msgstr "Βοήθεια για σφάλματα"
+
+msgid "Errors"
+msgstr "Σφάλματα"
+
+msgid "Errors corrected."
+msgstr "Τα λάθη διορθώθηκαν."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Δημιουργήστε αντίγραφα ασφαλείας πριν επιχειρήσετε την αυτόματη επιδιόρθωση."
+
+msgid "Estimate"
+msgstr "Εκτιμήσεις"
+
+msgid "Estimate includes excluded files."
+msgstr "Η εκτίμηση περιλαμβάνει εξαιρούμενα αρχεία."
+
+msgid "Estimate unavailable"
+msgstr "Η εκτίμηση δεν είναι διαθέσιμη"
+
+msgid "Estimated full in · "
+msgstr "Εκτιμώμενη πλήρης φόρτωση · "
+
+msgid "Estimated wear · A"
+msgstr "Εκτιμώμενη φθορά · Α"
+
+msgid "Estimated wear · B"
+msgstr "Εκτιμώμενη φθορά · Β"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Εξαιρεί την εκκίνηση, το υλικολογισμικό, τα γνωστά κλειδιά και τις προσωρινές αποθήκες."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Εξαιρούνται τα πρόσθετα · 0 – 100%"
+
+msgid "Execute"
+msgstr "Εκτέλεση"
+
+msgid "Existing dual boot"
+msgstr "Υπάρχουσα διπλή εκκίνηση"
+
+msgid "Existing files are preserved."
+msgstr "Τα υπάρχοντα αρχεία διατηρούνται."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Τα υπάρχοντα χωρίσματα δεν μπορούν να υπολογιστούν δύο φορές."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Αναμενόμενο Uke Fedora manifest.json, SHA256SUMS, boot.img και linux.img ή userdata.img."
+
+msgid "Expired"
+msgstr "Έληξε"
+
+msgid "Export"
+msgstr "Εξαγωγή"
+
+msgid "Export as a file on USB"
+msgstr "Εξαγωγή ως αρχείο σε USB"
+
+msgid "Export image"
+msgstr "Εξαγωγή εικόνας"
+
+msgid "Export to USB"
+msgstr "Εξαγωγή σε USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Εξαγωγή μη κρυπτογραφημένης εικόνας σε USB"
+
+msgid "External volume"
+msgstr "Ο εξωτερικός όγκος"
+
+msgid "Extract"
+msgstr "Εξαγωγή"
+
+msgid "Extract to folder"
+msgstr "Εξαγωγή σε φάκελο"
+
+msgid "Extraction folder"
+msgstr "Φάκελος εξαγωγής"
+
+msgid "Extras"
+msgstr "Επιπλέον"
+
+msgid "Failed service start"
+msgstr "Αποτυχία εκκίνησης υπηρεσίας"
+
+msgid "Failed services"
+msgstr "Αποτυχημένες υπηρεσίες"
+
+msgid "Failed. Check your entries."
+msgstr "Αποτυχία. Ελέγξτε τις καταχωρήσεις σας."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot Το ζευγάρι προετοιμάζεται"
+
+msgid "February"
+msgstr "Φεβρουαρίου"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora  /  ·   Εγγράψιμο CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora αρχεία και η αρχική σελίδα αυτού του λογαριασμού. Εξαιρεί την εκκίνηση, το υλικολογισμικό, τα γνωστά κλειδιά και τις κρυφές μνήμες. Τα προσωπικά αρχεία μπορεί να περιέχουν ευαίσθητα δεδομένα."
+
+msgid "Fedora in "
+msgstr "Το Fedora στην Ελλάδα "
+
+msgid "Fedora only"
+msgstr "Μόνο η Fedora"
+
+msgid "Fedora packages"
+msgstr "Πακέτα του Fedora"
+
+msgid "Fedora repair center"
+msgstr "Fedora Κέντρο επισκευής αυτοκινήτων"
+
+msgid "Fedora root"
+msgstr "Ρίζα του Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root επαληθευμένο"
+
+msgid "Fedora share"
+msgstr "Διαμοιρασμός Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Fedora Μερίδιο αποθήκευσης (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora χρησιμοποιεί όλο το χώρο που απομένει μετά τα πρόσθετα."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Ελάχιστο 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Ανάγνωση και γραφή"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, δίσκος και τερματικό"
+
+msgid "Fetching GitHub releases…"
+msgstr "Λήψη εκδόσεων από το GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Λήψη εκδόσεων…"
+
+msgid "File changed. Select it again."
+msgstr "Το αρχείο άλλαξε. Επιλέξτε ξανά."
+
+msgid "File copy"
+msgstr "Αντίγραφο αρχείου"
+
+msgid "File could not be saved"
+msgstr "Το αρχείο δεν μπόρεσε να αποθηκευτεί"
+
+msgid "File details"
+msgstr "Λεπτομέρειες αρχείου"
+
+msgid "File integrity"
+msgstr "Ακεραιότητα αρχείων"
+
+msgid "File name"
+msgstr "Όνομα αρχείου"
+
+msgid "File operation in progress."
+msgstr "Η λειτουργία αρχείου βρίσκεται σε εξέλιξη."
+
+msgid "File restored"
+msgstr "Το αρχείο αποκαταστάθηκε"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Η υπηρεσία αρχείων σταμάτησε. Η δικτύωση εξακολουθεί να είναι ενεργή."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Η κοινή χρήση αρχείων και το τερματικό απαιτούν κωδικό πρόσβασης διαχειριστή."
+
+msgid "File system"
+msgstr "Σύστημα αρχείων"
+
+msgid "File systems"
+msgstr "Συστήματα αρχείων"
+
+msgid "File transfer · Back to SSH"
+msgstr "Μεταφορά αρχείων · Πίσω στην αρχή SSH"
+
+msgid "Files"
+msgstr "Αρχεία"
+
+msgid "Files and shell"
+msgstr "Αρχεία και κέλυφος"
+
+msgid "Files extracted"
+msgstr "Αρχεία που εξήχθησαν"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Τα αρχεία θα πάνε σε ένα νέο Uke-… Φάκελος στο σπίτι σας. Τα υπάρχοντα αρχεία διατηρούνται."
+
+msgid "Filesystem"
+msgstr "Σύστημα αρχείων"
+
+msgid "Filesystem check"
+msgstr "Έλεγχος συστήματος αρχείων"
+
+msgid "Filesystem clean."
+msgstr "Το σύστημα αρχείων είναι καθαρό."
+
+msgid "Filters"
+msgstr "Φίλτρα"
+
+msgid "First install"
+msgstr "Πρώτη εγκατάσταση"
+
+msgid "First only"
+msgstr "Πρώτα μόνο"
+
+msgid "Flashlight"
+msgstr "Φακός"
+
+msgid "Flashlight unavailable."
+msgstr "Ο φακός δεν είναι διαθέσιμος."
+
+msgid "Flashlight · 60 s"
+msgstr "Φακός · 60 s"
+
+msgid "Folder"
+msgstr "Φάκελος"
+
+msgid "Folders and permissions"
+msgstr "Φάκελοι και δικαιώματα"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Για USB, εισάγετε Δημιουργία αντιγράφων ασφαλείας από την αρχική σελίδα."
+
+msgid "Forget"
+msgstr "Αγνόηση"
+
+msgid "Forget saved network?"
+msgstr "Ξεχάσατε το αποθηκευμένο δίκτυο;"
+
+msgid "Forget this computer"
+msgstr "Ξεχάστε αυτόν τον υπολογιστή"
+
+msgid "Format status unavailable"
+msgstr "Κατάσταση μορφοποίησης μη διαθέσιμη"
+
+msgid "Format unverified"
+msgstr "Μορφή μη επαληθευμένη"
+
+msgid "Formatting ext4"
+msgstr "Διαμόρφωση του ext4"
+
+msgid "Free space and cache"
+msgstr "Ελεύθερος χώρος και κρυφή μνήμη"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "Full"
+msgstr "Πλήρης φόρτιση"
+
+msgid "Full + reserve"
+msgstr "Πλήρης + αποθεματικό"
+
+msgid "Full backup"
+msgstr "Πλήρες αντίγραφο ασφαλείας"
+
+msgid "Full file backup"
+msgstr "Πλήρες αντίγραφο ασφαλείας αρχείων"
+
+msgid "Full or incremental"
+msgstr "Πλήρης ή αυξητικός"
+
+msgid "Full stall"
+msgstr "Πλήρης στάβλος μνήμης"
+
+msgid "GPT and rollback"
+msgstr "GPT και επαναφορά"
+
+msgid "GPT change · Data loss risk"
+msgstr "Αλλαγή GPT · Κίνδυνος απώλειας δεδομένων"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT Οι αλλαγές μπορούν να διαγράψουν τα δεδομένα. Τα συστήματα αρχείων δεν μετακινούνται."
+
+msgid "GPT digest failed"
+msgstr "Η σύνοψη απέτυχε"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "Το GPT δεν επαναφέρει αρχεία. Απαιτείται ένα προσωπικό αντίγραφο ασφαλείας."
+
+msgid "GPT header checksum differs"
+msgstr "Το άθροισμα ελέγχου της κεφαλίδας διαφέρει"
+
+msgid "GPT map and USB edits"
+msgstr "GPT Χάρτης και χάρτες USB Επεξεργαστές"
+
+msgid "GPT name"
+msgstr "Όνομα GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Η ανάγνωση της πηγής ήταν ελλιπής"
+
+msgid "GPT tools"
+msgstr "GPT εργαλεία"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "Το GPT επαληθεύτηκε. Εγκαταστήστε εικόνες συστήματος πριν από την εκκίνηση."
+
+msgid "Gateway"
+msgstr "Δικτυακή πύλη"
+
+msgid "Generations"
+msgstr "Γενεές"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub Η πρόσβαση ή η επαλήθευση απέτυχε."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, τοπικό ZIP και USB"
+
+msgid "Go back"
+msgstr "Μετάβαση πίσω"
+
+msgid "Go to path · home / usb"
+msgstr "Μετάβαση στη διαδρομή · Αρχική σελίδα / Αρχείο"
+
+msgid "Good"
+msgstr "Καλή"
+
+msgid "Graphics"
+msgstr "Γραφικά"
+
+msgid "Grid"
+msgstr "Πλέγμα"
+
+msgid "Group"
+msgstr "Ομάδα"
+
+msgid "Grow…"
+msgstr "Αναπτύξτε…"
+
+msgid "Help"
+msgstr "Βοήθεια"
+
+msgid "Hidden"
+msgstr "κρυφό"
+
+msgid "Hidden SSID"
+msgstr "Κρυφό Σύνθημα"
+
+msgid "Hidden Wi-Fi"
+msgstr "κρυφό Wi-Fi"
+
+msgid "Hide"
+msgstr "Απόκρυψη"
+
+msgid "Hide hidden files"
+msgstr "Απόκρυψη κρυφών αρχείων"
+
+msgid "Hide keyboard"
+msgstr "Απόκρυψη πληκτρολογίου"
+
+msgid "History"
+msgstr "Ιστορικό"
+
+msgid "Home"
+msgstr "Αρχική σελίδα"
+
+msgid "Home files"
+msgstr "Αρχεία αρχικής σελίδας"
+
+msgid "Home files differing between the selected archives"
+msgstr "Αρχικά αρχεία που διαφέρουν μεταξύ των επιλεγμένων αρχείων"
+
+msgid "Home folder"
+msgstr "Προσωπικός φάκελος"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Προσωπικός φάκελος · Ενιαίο αρχείο · 1 GiB μέγιστο"
+
+msgid "Hot"
+msgstr "Ζεστό"
+
+msgid "I understand. Continue"
+msgstr "Καταλαβαίνω. Συνέχεια"
+
+msgid "I verified my backup and recovery path"
+msgstr "Έχω επαληθεύσει τη διαδρομή δημιουργίας αντιγράφων ασφαλείας και επαναφοράς"
+
+msgid "I/O error"
+msgstr "Σφάλμα εισόδου / εξόδου"
+
+msgid "Identifiers hidden."
+msgstr "Τα αναγνωριστικά είναι κρυμμένα."
+
+msgid "Idle"
+msgstr "Αδρανές"
+
+msgid "Image"
+msgstr "Εικόνα δίσκου"
+
+msgid "Image exported to USB"
+msgstr "Εικόνα που εξάγεται στο USB"
+
+msgid "Image overflow"
+msgstr "Η εικόνα υπερβαίνει τη χωρητικότητα"
+
+msgid "Image verified"
+msgstr "Η εικόνα επαληθεύτηκε"
+
+msgid "Image · Read only"
+msgstr "Εικόνα · Μόνο για ανάγνωση"
+
+msgid "Incremental"
+msgstr "Προοδευτικό αντίγραφο ασφαλείας"
+
+msgid "Incremental backup"
+msgstr "Προοδευτική δημιουργία αντιγράφων ασφαλείας"
+
+msgid "Information"
+msgstr "Πληροφορίες"
+
+msgid "Initramfs"
+msgstr "Ενδιάμεσο"
+
+msgid "Input"
+msgstr "Εισαγωγή"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Επιθεώρηση ή επιδιόρθωση σε εγγράψιμο περιβάλλον"
+
+msgid "Install age"
+msgstr "Εγκαταστήστε την ηλικία"
+
+msgid "Install stopped · "
+msgstr "Η εγκατάσταση σταμάτησε · "
+
+msgid "Installation"
+msgstr "Εγκατάσταση"
+
+msgid "Installation and partitioning"
+msgstr "Εγκατάσταση και κατάτμηση"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Η εγκατάσταση αποκλείστηκε. Ελέγξτε την περίοδο λειτουργίας και το δίσκο."
+
+msgid "Installed"
+msgstr "Εγκατεστημένο"
+
+msgid "Installed · Four partitions verified"
+msgstr "Εγκατεστημένος · Τέσσερα χωρίσματα που επαληθεύονται"
+
+msgid "Insufficient free space."
+msgstr "Ανεπαρκής ελεύθερος χώρος."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ανεπαρκής χώρος. Ελέγξτε τη χωρητικότητα και τα προαιρετικά χωρίσματα."
+
+msgid "Interface language"
+msgstr "Γλώσσα διεπαφής χρήστη"
+
+msgid "Interface scale"
+msgstr "Κλίμακα διεπαφών"
+
+msgid "Internal layout"
+msgstr "Η εσωτερική διάταξη"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Οι διακοπτόμενες λήψεις συνεχίζονται αυτόματα"
+
+msgid "Invalid compressed data"
+msgstr "Μη έγκυρα συμπιεσμένα δεδομένα"
+
+msgid "Invalid extent"
+msgstr "Μη έγκυρη περιοχή δίσκου"
+
+msgid "Invalid name"
+msgstr "Μη έγκυρο όνομα"
+
+msgid "Invalid optional size."
+msgstr "Μη έγκυρο προαιρετικό μέγεθος."
+
+msgid "Invalid partition"
+msgstr "Μη έγκυρη κατάτμηση"
+
+msgid "Invalid signature"
+msgstr "Μη έγκυρη υπογραφή"
+
+msgid "Invalid value. Check the size."
+msgstr "Μη έγκυρη τιμή. Ελέγξτε το μέγεθος."
+
+msgid "Irreversible · Active slot"
+msgstr "Μη αναστρέψιμη · Ενεργή υποδοχή"
+
+msgid "January"
+msgstr "Ιανουαρίου"
+
+msgid "Join Wi-Fi"
+msgstr "Συμμετοχή Wi-Fi"
+
+msgid "July"
+msgstr "Ιουλίου"
+
+msgid "June"
+msgstr "Ιουνίου"
+
+msgid "KDE and GNOME"
+msgstr "Το KDE και το GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Διατηρήστε τα αρχεία ή ξεκινήστε από την αρχή"
+
+msgid "Keep my personal files"
+msgstr "Διατήρηση των προσωπικών μου αρχείων"
+
+msgid "Keep power and USB connected."
+msgstr "Κρατήστε τη δύναμη και USB Σύνδεση."
+
+msgid "Keep power and storage connected."
+msgstr "Διατηρήστε συνδεδεμένα την τροφοδοσία και τον αποθηκευτικό χώρο."
+
+msgid "Keep power on until completion."
+msgstr "Κρατήστε τη δύναμη επάνω μέχρι την ολοκλήρωση."
+
+msgid "Keep power on until the job completes."
+msgstr "Κρατήστε τη δύναμη επάνω έως ότου ολοκληρώνεται η εργασία."
+
+msgid "Keep the system"
+msgstr "Κρατήστε το σύστημα"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Κρατήστε την ταμπλέτα ενεργοποιημένη μέχρι να ολοκληρωθεί η λειτουργία."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Κρατήστε τη φράση πρόσβασης, δεν μπορεί να ανακτηθεί."
+
+msgid "Kernel"
+msgstr "Πυρήνας"
+
+msgid "Kernel and channel"
+msgstr "Πυρήνας και κανάλι"
+
+msgid "Kernel oops"
+msgstr "Πυρήνας ουπς"
+
+msgid "Kernel panic"
+msgstr "Πανικός πυρήνα"
+
+msgid "Kernel recovery"
+msgstr "Ανάκτηση πυρήνα"
+
+msgid "Kernel · "
+msgstr "Πυρήνας · "
+
+msgid "Key exists. Use session only."
+msgstr "Το κλειδί υπάρχει. Χρήση μόνο για την περίοδο λειτουργίας."
+
+msgid "Key installation failed."
+msgstr "Η εγκατάσταση κλειδιού απέτυχε."
+
+msgid "Keyboard"
+msgstr "Πληκτρολόγιο"
+
+msgid "Keyboard layout"
+msgstr "Διάταξη πληκτρολογίου"
+
+msgid "Keyboard layout and devices"
+msgstr "Διάταξη πληκτρολογίου και συσκευές"
+
+msgid "Keys only"
+msgstr "Κλειδιά μόνο"
+
+msgid "Keys only · 15 min"
+msgstr "Μόνο κλειδιά · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Μόνο για ανάγνωση"
+
+msgid "Language"
+msgstr "Γλώσσα"
+
+msgid "Language and input"
+msgstr "Γλώσσα και εισαγωγή"
+
+msgid "Language name"
+msgstr "Ελληνικά"
+
+msgid "Last byte"
+msgstr "Τελευταία ψηφιοσειρά"
+
+msgid "Latest known local package"
+msgstr "Τελευταίο γνωστό τοπικό πακέτο"
+
+msgid "Layout"
+msgstr "Διάταξη"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Οι αλλαγές διάταξης επηρεάζουν ολόκληρη την περιοχή δεδομένων."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Αφήστε τουλάχιστον 64 GiB για Android."
+
+msgid "Leaving cancels the download."
+msgstr "Η έξοδος ακυρώνει τη λήψη."
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Lines examined · "
+msgstr "Γραμμές που εξετάζονται · "
+
+msgid "Linux space"
+msgstr "Ο χώρος του Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly Περίληψη"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Χωρίς έξτρα χρησιμοποιεί απόθεμα userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Προσαρμογή"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Χωρίς επιλογέα"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Τα πρόσθετα χωρίσματα"
+
+msgid "List"
+msgstr "Λίστα"
+
+msgid "List truncated"
+msgstr "Η λίστα έχει περικόψει"
+
+msgid "Local "
+msgstr "Τοπική "
+
+msgid "Local ZIP"
+msgstr "Τοπική ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Τοπικό δίκτυο  ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Κλείδωμα"
+
+msgid "Lock and monitor"
+msgstr "Κλείδωμα και παρακολούθηση"
+
+msgid "Lock and session"
+msgstr "Κλείδωμα και περίοδος λειτουργίας"
+
+msgid "Lock private screens"
+msgstr "Κλείδωμα ιδιωτικών οθονών"
+
+msgid "Lock rotation"
+msgstr "Περιστροφή κλειδώματος"
+
+msgid "Lock when idle at home"
+msgstr "Κλείδωμα όταν είναι σε αδράνεια στο σπίτι"
+
+msgid "Locking cancels the paused queue."
+msgstr "Το κλείδωμα ακυρώνει την ουρά που έχει τεθεί σε παύση."
+
+msgid "Locking ends authorization."
+msgstr "Το κλείδωμα τερματίζει την εξουσιοδότηση."
+
+msgid "Logs"
+msgstr "Αρχεία καταγραφής"
+
+msgid "Looking for archives…"
+msgstr "Ψάχνοντας για αρχεία…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Προσωπικά αρχεία"
+
+msgid "MTP + serial shell"
+msgstr "MTP + σειριακό κέλυφος"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Ανάγνωση και γραφή"
+
+msgid "MTP · Read only"
+msgstr "MTP · Για ανάγνωση μόνο"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Δημιουργεί ένα τοπικό αντίγραφο του root υποτόμος στον ίδιο δίσκο. Οι ένθετοι δευτερεύοντες τόμοι εξαιρούνται."
+
+msgid "Manage keys"
+msgstr "Διαχείριση των κλειδιών"
+
+msgid "Manual"
+msgstr "Εγχειρίδιο"
+
+msgid "Manual capacity"
+msgstr "Χειρωνακτική ικανότητα παραγωγής"
+
+msgid "March"
+msgstr "Μαρτίου"
+
+msgid "May"
+msgstr "Μαΐου"
+
+msgid "Measured power"
+msgstr "Μετρημένη ισχύς"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "Memory in use"
+msgstr "Μνήμη σε χρήση"
+
+msgid "Memory pressure · 10 s"
+msgstr "Πίεση μνήμης · 10 s"
+
+msgid "Memory settings"
+msgstr "Ρυθμίσεις μνήμης"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Μετανάστευση των κρυπτογραφημένων Android Τα δεδομένα είναι μη επαληθευμένα."
+
+msgid "Minimums"
+msgstr "Ελάχιστα όρια"
+
+msgid "Missing SSH public key."
+msgstr "Λείπει SSH δημόσιο κλειδί."
+
+msgid "Missing UFS partition"
+msgstr "Λείπει το διαμέρισμα"
+
+msgid "Missing signature"
+msgstr "Λείπει η υπογραφή"
+
+msgid "Mode"
+msgstr "Λειτουργία"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "More actions  ›"
+msgstr "Περισσότερες ενέργειες ›"
+
+msgid "Mount"
+msgstr "Προσάρτηση"
+
+msgid "Mount failure"
+msgstr "Αποτυχία τοποθέτησης"
+
+msgid "Mount read-only"
+msgstr "Μοντάρισμα μόνο για ανάγνωση"
+
+msgid "Mouse"
+msgstr "Ποντίκι"
+
+msgid "Move"
+msgstr "Μετακίνηση"
+
+msgid "Move to"
+msgstr "Μετακίνηση σε"
+
+msgid "Moving"
+msgstr "Μετακινείται"
+
+msgid "My files over USB"
+msgstr "Τα αρχεία μου τελείωσαν USB"
+
+msgid "Name"
+msgstr "Όνομα"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Το όνομα υπάρχει ήδη. Επιλέξτε ένα νέο όνομα."
+
+msgid "Name ↑"
+msgstr "Όνομα ↑"
+
+msgid "Name…"
+msgstr "Όνομα αρχείου…"
+
+msgid "Network"
+msgstr "Δίκτυο"
+
+msgid "Network active"
+msgstr "Το δίκτυο είναι ενεργό"
+
+msgid "Network backup"
+msgstr "Δημιουργία αντιγράφων ασφαλείας δικτύου"
+
+msgid "Network operation failed"
+msgstr "Η λειτουργία δικτύου απέτυχε"
+
+msgid "Network profiles"
+msgstr "Προφίλ δικτύου"
+
+msgid "Network removed"
+msgstr "Το δίκτυο αφαιρέθηκε"
+
+msgid "Network session ended."
+msgstr "Η περίοδος λειτουργίας δικτύου έληξε."
+
+msgid "Network task"
+msgstr "Εργασία δικτύου"
+
+msgid "Network · RX + TX"
+msgstr "Δίκτυο · Σύνδεση δικτύου"
+
+msgid "New"
+msgstr "Νέο"
+
+msgid "New file path"
+msgstr "Νέα διαδρομή αρχείου"
+
+msgid "New folder"
+msgstr "Νέος φάκελος"
+
+msgid "New unencrypted .img file"
+msgstr "Νέο μη κρυπτογραφημένο .img αρχείο"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Next RAM terminal"
+msgstr "Επόμενο RAM τερματικό"
+
+msgid "Next boot target"
+msgstr "Επόμενος προορισμός εκκίνησης"
+
+msgid "Next boot · "
+msgstr "Επόμενη εκκίνηση · "
+
+msgid "No Android data or shared boot state."
+msgstr "Όχι Android δεδομένα ή κοινόχρηστη κατάσταση εκκίνησης."
+
+msgid "No IPv4"
+msgstr "Δεν υπάρχει IPv4"
+
+msgid "No USB data link"
+msgstr "Όχι USB Σύνδεση δεδομένων"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Όχι USB Δεν βρέθηκε ιστορικό για αυτή την επιλογή. Κάντε πρώτα ένα πλήρες αντίγραφο ασφαλείας."
+
+msgid "No adjacent space"
+msgstr "Κανένα παρακείμενο διάστημα"
+
+msgid "No battery"
+msgstr "Δεν υπάρχει μπαταρία"
+
+msgid "No differences in these home files."
+msgstr "Δεν υπάρχουν διαφορές σε αυτά τα αρχεία στο σπίτι."
+
+msgid "No disks"
+msgstr "Χωρίς δίσκο"
+
+msgid "No eligible Fedora administrator."
+msgstr "Δεν είναι επιλέξιμο Fedora Διαχειριστής."
+
+msgid "No eligible administrator"
+msgstr "Δεν υπάρχει επιλέξιμος διαχειριστής"
+
+msgid "No eligible archives."
+msgstr "Δεν υπάρχουν επιλέξιμα αρχεία."
+
+msgid "No image"
+msgstr "Δεν υπάρχει εικόνα"
+
+msgid "No items yet."
+msgstr "Κανένα προϊόν ακόμα."
+
+msgid "No matches"
+msgstr "Δεν υπάρχουν αντιστοιχίες"
+
+msgid "No matching archives."
+msgstr "Δεν βρέθηκαν αρχεία."
+
+msgid "No networks found. Scan again."
+msgstr "Δεν βρέθηκαν δίκτυα. Σάρωση ξανά."
+
+msgid "No partitions in this view."
+msgstr "Δεν υπάρχουν κατατμήσεις σε αυτήν την προβολή."
+
+msgid "No password required"
+msgstr "Δεν απαιτείται κωδικός"
+
+msgid "No records"
+msgstr "Δεν υπάρχουν εγγραφές"
+
+msgid "No records available."
+msgstr "Δεν υπάρχουν διαθέσιμα αρχεία."
+
+msgid "No records to export."
+msgstr "Δεν υπάρχουν εγγραφές για εξαγωγή."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Δεν υπάρχει απόκριση από τον υπολογιστή. Ελέγξτε το USB καλώδιο δεδομένων και δοκιμάστε ξανά."
+
+msgid "No saved computers"
+msgstr "Δεν υπάρχουν αποθηκευμένοι υπολογιστές"
+
+msgid "No sideload files."
+msgstr "Δεν υπάρχουν αρχεία."
+
+msgid "No signature"
+msgstr "Δεν υπάρχει υπογραφή"
+
+msgid "No split without extra partitions."
+msgstr "Καμία διάσπαση χωρίς επιπλέον χωρίσματα."
+
+msgid "No trusted keyring"
+msgstr "Δεν υπάρχει αξιόπιστη μπρελόκ"
+
+msgid "No verified GPT."
+msgstr "Δεν υπάρχει επαληθευμένο GPT."
+
+msgid "No verified installation path."
+msgstr "Δεν υπάρχει επαληθευμένη διαδρομή εγκατάστασης."
+
+msgid "No verified reset image available."
+msgstr "Δεν υπάρχει διαθέσιμη επαληθευμένη εικόνα επαναφοράς."
+
+msgid "No visible error entries"
+msgstr "Δεν υπάρχουν ορατές καταχωρήσεις σφαλμάτων"
+
+msgid "Normal"
+msgstr "Κανονικό"
+
+msgid "Not charging"
+msgstr "Δεν φορτίζει"
+
+msgid "Not mounted"
+msgstr "Δεν έχει τοποθετηθεί"
+
+msgid "November"
+msgstr "Νοεμβρίου"
+
+msgid "OK"
+msgstr "Εντάξει"
+
+msgid "October"
+msgstr "Οκτωβρίου"
+
+msgid "Off"
+msgstr "Ανενεργό"
+
+msgid "Offline"
+msgstr "Εκτός σύνδεσης"
+
+msgid "Offline check"
+msgstr "Έλεγχος εκτός σύνδεσης"
+
+msgid "On"
+msgstr "Ενεργό"
+
+msgid "On-screen keyboard"
+msgstr "Εικονικό πληκτρολόγιο"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Μόνο ανώνυμες περιλήψεις γράφονται στο USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Μόνο οι κενοί φάκελοι μπορούν να διαγραφούν."
+
+msgid "Only local package information is shown."
+msgstr "Εμφανίζονται μόνο τοπικές πληροφορίες πακέτων."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Μόνο ο κώδικας και σύντομη εξήγηση περιλαμβάνονται."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Εμπιστευτείτε μόνο τον υπολογιστή σας. Αυτή η συνεδρία μπορεί να διαχειριστεί Wi-Fi, SSH, αρχεία, αντίγραφα ασφαλείας και ενημερώσεις μέσω ukerec. Ο χώρος εργασίας κελύφους είναι προσωρινός."
+
+msgid "Open"
+msgstr "Άνοιγμα"
+
+msgid "Open MTP read-only"
+msgstr "Άνοιγμα MTP μόνο για ανάγνωση"
+
+msgid "Open USB from Home first."
+msgstr "Άνοιγμα USB Πρώτα από το σπίτι."
+
+msgid "Open folder"
+msgstr "Άνοιγμα φακέλου"
+
+msgid "OpenPGP signature verified"
+msgstr "Η υπογραφή OpenPGP επαληθεύτηκε"
+
+msgid "Operation failed"
+msgstr "Η λειτουργία απέτυχε"
+
+msgid "Operation failed."
+msgstr "Η λειτουργία απέτυχε."
+
+msgid "Operation failed. Try again."
+msgstr "Δοκιμάστε ξανά."
+
+msgid "Operation stopped. "
+msgstr "Η επιχείρηση σταμάτησε. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Η λειτουργία δεν είναι διαθέσιμη. Ελέγξτε τις προϋποθέσεις εκκίνησης."
+
+msgid "Optional partitions"
+msgstr "Προαιρετικά χωρίσματα"
+
+msgid "Original extent"
+msgstr "Αρχική έκταση"
+
+msgid "Original partition table."
+msgstr "Αρχικός πίνακας χωρισμάτων."
+
+msgid "Original userdata capacity"
+msgstr "Πρωτότυπο userdata χωρητικότητα"
+
+msgid "Other"
+msgstr "Άλλο"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Άλλος χώρος ανταλλαγής ή μη υποστηριζόμενος πυρήνας"
+
+msgid "Out of memory"
+msgstr "Από τη μνήμη"
+
+msgid "Over voltage"
+msgstr "Πέρα από την τάση"
+
+msgid "Overheat"
+msgstr "Υπερθερμία"
+
+msgid "Overview"
+msgstr "Επισκόπηση"
+
+msgid "Overwrite data"
+msgstr "Αντικατάσταση δεδομένων"
+
+msgid "Owner"
+msgstr "Ιδιοκτήτης"
+
+msgid "Owner ID is preserved."
+msgstr "Το αναγνωριστικό ιδιοκτήτη διατηρείται."
+
+msgid "Ownership"
+msgstr "Ιδιοκτησία"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG Αποθηκεύεται στον αρχικό σας φάκελο."
+
+msgid "Package history"
+msgstr "Ιστορικό πακέτου"
+
+msgid "Package installation"
+msgstr "Εγκατάσταση του πακέτου"
+
+msgid "Partition backup verified"
+msgstr "Επαληθευμένο αντίγραφο ασφαλείας κατατμήσεων"
+
+msgid "Partition details"
+msgstr "Λεπτομέρειες χωρισμάτων"
+
+msgid "Partition disk"
+msgstr "Δίσκος διαμερισμάτων"
+
+msgid "Partition manager"
+msgstr "Διαχειριστής κατατμήσεων"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Σχέδιο κατατμήσεων · 1 MiB ευθυγράμμιση"
+
+msgid "Partition sizes"
+msgstr "Μεγέθη χωρισμάτων"
+
+msgid "Partitioning"
+msgstr "Κατάτμηση"
+
+msgid "Partitions"
+msgstr "Διαμερίσματα"
+
+msgid "Passed"
+msgstr "Πέρασε"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Η μυστική φράση · 8–128 bytes"
+
+msgid "Password"
+msgstr "Κωδικός πρόσβασης"
+
+msgid "Password and key · 5 min"
+msgstr "Κωδικός πρόσβασης και κλειδί · 5 min"
+
+msgid "Password required"
+msgstr "Απαιτείται κωδικός πρόσβασης"
+
+msgid "Password · 5 min"
+msgstr "Κωδικός πρόσβασης · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Κωδικός πρόσβασης, κλείδωμα και κοινή χρήση"
+
+msgid "Paste"
+msgstr "Επικόλληση"
+
+msgid "Pause"
+msgstr "Παύση"
+
+msgid "Paused"
+msgstr "Σε παύση"
+
+msgid "Pending"
+msgstr "Σε αναμονή"
+
+msgid "Per action"
+msgstr "Ανά δράση"
+
+msgid "Performance"
+msgstr "Επιδόσεις"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Θέλετε να διαγράψετε οριστικά αυτό το στοιχείο; Αυτό δεν μπορεί να αναιρεθεί."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Η άδεια λήγει μετά από 20 δευτερόλεπτα χωρίς σύνδεση. Μπορείτε να προσπαθήσετε ξανά."
+
+msgid "Permissions"
+msgstr "Δικαιώματα"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Τα προσωπικά δεδομένα και οι πρόσθετες εφαρμογές είναι κοινόχρηστα."
+
+msgid "Physical keyboard"
+msgstr "• Φυσικό πληκτρολόγιο"
+
+msgid "Physical partitions"
+msgstr "Τα φυσικά χωρίσματα"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Τοποθετήστε το 24 Dec Σταθερός ή υποστηριγμένος Xiaomi υλικολογισμικό ZIP Στην Αθήνα USB μονάδα δίσκου root ή τρέξτε adb sideload file.zip Στον υπολογιστή. Αυτό το βήμα φορτώνει μόνο το αρχείο σε RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Τοποθετήστε την αντιστοίχιση του εκδότη .zip.asc υπογραφή δίπλα στο ZIP."
+
+msgid "Plan new layout"
+msgstr "Σχεδιάστε νέα διάταξη"
+
+msgid "Planned · information only"
+msgstr "Προγραμματισμένη · μόνο για πληροφορίες"
+
+msgid "Please wait…"
+msgstr "Παρακαλώ περιμένετε…"
+
+msgid "Poor"
+msgstr "Φτωχός"
+
+msgid "Power button · Turn off display"
+msgstr "Κουμπί λειτουργίας · Απενεργοποίηση οθόνης"
+
+msgid "Power or layout changed"
+msgstr "Αλλαγή ισχύος ή διάταξης"
+
+msgid "Power source"
+msgstr "Πηγή ηλεκτρικής ενέργειας"
+
+msgid "Powered"
+msgstr "Τροφοδοτημένη"
+
+msgid "Preflight changed"
+msgstr "Αλλαγή προκαταρκτικών ελέγχων"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Προετοιμάζει μόνο αρχεία. Δεν γράφει κατατμήσεις."
+
+msgid "Preparing encrypted backup"
+msgstr "Προετοιμασία κρυπτογραφημένου αντιγράφου ασφαλείας"
+
+msgid "Preparing installation"
+msgstr "Προετοιμασία της εγκατάστασης"
+
+msgid "Preparing system files…"
+msgstr "Προετοιμασία αρχείων συστήματος…"
+
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+msgid "Preview unavailable."
+msgstr "Η προεπισκόπηση δεν είναι διαθέσιμη."
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Previous boot"
+msgstr "Προηγούμενη εκκίνηση"
+
+msgid "Privacy"
+msgstr "Ιδιωτικότητα"
+
+msgid "Processes"
+msgstr "Διαδικασίες"
+
+msgid "Processing"
+msgstr "Επεξεργασία"
+
+msgid "Processor"
+msgstr "Επεξεργαστής"
+
+msgid "Profile permissions"
+msgstr "Δικαιώματα προφίλ"
+
+msgid "Properties"
+msgstr "Ιδιότητες"
+
+msgid "Proposed layout"
+msgstr "Προτεινόμενη διάταξη"
+
+msgid "Protected"
+msgstr "Προστατευμένο"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Προστατευμένη κατάτμηση · Δεν είναι δυνατή η επεξεργασία"
+
+msgid "Protective MBR signature differs"
+msgstr "Η προστατευτική υπογραφή διαφέρει"
+
+msgid "Queue"
+msgstr "Ουρά"
+
+msgid "RAM copy required"
+msgstr "Απαιτείται ένα αντίγραφο στη μνήμη"
+
+msgid "RAM only"
+msgstr "RAM Μόνο"
+
+msgid "RPM database"
+msgstr "Βάση δεδομένων RPM"
+
+msgid "RPM integrity"
+msgstr "Ακεραιότητα RPM"
+
+msgid "Raw disk access"
+msgstr "Ακατέργαστη πρόσβαση στο δίσκο"
+
+msgid "Raw partition"
+msgstr "Το ακατέργαστο χώρισμα"
+
+msgid "Read"
+msgstr "Διαβάστε"
+
+msgid "Read USB drive"
+msgstr "Διαβάστε USB μονάδα δίσκου"
+
+msgid "Read only"
+msgstr "Για ανάγνωση μόνο"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Μόνο για ανάγνωση · Τα υπάρχοντα αρχεία παραμένουν αμετάβλητα."
+
+msgid "Read only · GPT"
+msgstr "Για ανάγνωση μόνο · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Διαβάστε το πλήρες διαμέρισμα και αποθηκεύστε μια κρυπτογραφημένη εικόνα USB. Και οι δύο υποδοχές μπότας παραμένουν αμετάβλητες."
+
+msgid "Read-only MTP"
+msgstr "Μόνο για ανάγνωση MTP"
+
+msgid "Read-only inspection"
+msgstr "Επιθεώρηση μόνο για ανάγνωση"
+
+msgid "Read-only location or access denied."
+msgstr "Τοποθεσία μόνο για ανάγνωση ή απαγόρευση πρόσβασης."
+
+msgid "Read-only snapshot"
+msgstr "Στιγμιότυπο μόνο για ανάγνωση"
+
+msgid "Read-only snapshot created"
+msgstr "Δημιουργήθηκε στιγμιότυπο μόνο για ανάγνωση"
+
+msgid "Readback mismatch"
+msgstr "Η επαλήθευση μετά την εγγραφή απέτυχε"
+
+msgid "Reading USB…"
+msgstr "Ανάγνωση του USB…"
+
+msgid "Reboot system"
+msgstr "Επανεκκίνηση του συστήματος"
+
+msgid "Receive ZIP"
+msgstr "Λήψη ZIP"
+
+msgid "Reclaimable"
+msgstr "Ανακτήσιμη μνήμη"
+
+msgid "Recovery"
+msgstr "Ανάκτηση"
+
+msgid "Recovery key saved."
+msgstr "Το κλειδί ανάκτησης αποθηκεύτηκε."
+
+msgid "Recovery login only"
+msgstr "Μόνο σύνδεση ανάκτησης"
+
+msgid "Recovery slots"
+msgstr "Κουλοχέρηδες ανάκτησης δεδομένων"
+
+msgid "Recovery wizard"
+msgstr "Οδηγός αποκατάστασης"
+
+msgid "Redact logs"
+msgstr "Επεξεργασία αρχείων καταγραφής"
+
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+msgid "Refresh current sizes."
+msgstr "Ανανέωση τρεχόντων μεγεθών."
+
+msgid "Regular archive required"
+msgstr "Απαιτείται κανονικό αρχείο"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Επανεγκατάσταση Fedora και διατηρούν τους λογαριασμούς και /home?"
+
+msgid "Reject"
+msgstr "Απόρριψη"
+
+msgid "Rejected · "
+msgstr "Απορρίφθηκε · "
+
+msgid "Release"
+msgstr "Απελευθέρωση"
+
+msgid "Release to unlock"
+msgstr "Αφήστε για να ξεκλειδώσετε"
+
+msgid "Remove"
+msgstr "Αφαίρεση"
+
+msgid "Removes extra Linux partitions."
+msgstr "Αφαιρεί τα επιπλέον Linux διαμερίσματα."
+
+msgid "Rename"
+msgstr "Μετονομασία"
+
+msgid "Repair"
+msgstr "Επισκευή"
+
+msgid "Repair core packages"
+msgstr "Επιδιόρθωση πακέτων πυρήνα"
+
+msgid "Repair system"
+msgstr "Επιδιόρθωση συστήματος"
+
+msgid "Repair with DNF"
+msgstr "Επισκευή με μηχανή DNF"
+
+msgid "Repair…"
+msgstr "Επισκευή…"
+
+msgid "Report"
+msgstr "Έκθεση"
+
+msgid "Requires a known host and key."
+msgstr "Απαιτείται γνωστός κεντρικός υπολογιστής και κλειδί."
+
+msgid "Requires signed installation media."
+msgstr "Απαιτεί υπογεγραμμένα μέσα εγκατάστασης."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Απαιτεί το πρωτότυπο GPT δημιουργία αντιγράφων ασφαλείας από αυτήν τη συσκευή."
+
+msgid "Rescue image size"
+msgstr "Μέγεθος εικόνας διάσωσης"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Κάντε κράτηση τουλάχιστον 40 GiB για Fedora."
+
+msgid "Reset"
+msgstr "Επαναφορά"
+
+msgid "Reset Fedora"
+msgstr "Επαναφορά του Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Επαναφορά σε αυτόματη λειτουργία;"
+
+msgid "Reset Linux"
+msgstr "Επαναφορά του Linux"
+
+msgid "Reset complete"
+msgstr "Η επαναφορά ολοκληρώθηκε"
+
+msgid "Restart"
+msgstr "Επανεκκίνηση"
+
+msgid "Restart confirmation"
+msgstr "Επιβεβαίωση επανεκκίνησης"
+
+msgid "Restart now?"
+msgstr "Επανεκκίνηση τώρα;"
+
+msgid "Restore"
+msgstr "Επαναφορά"
+
+msgid "Restore a file from this archive"
+msgstr "Επαναφορά ενός αρχείου από αυτή την αρχειοθήκη"
+
+msgid "Restore local kernel"
+msgstr "Επαναφορά τοπικού πυρήνα"
+
+msgid "Restore one file"
+msgstr "Επαναφορά ενός αρχείου"
+
+msgid "Restore stock"
+msgstr "Επαναφορά του αποθέματος"
+
+msgid "Restore stock layout"
+msgstr "Επαναφορά διάταξης αποθέματος"
+
+msgid "Restore the original swappiness."
+msgstr "Αποκαταστήστε την αρχική ευτυχία."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Επαναφορά vmlinuz από το ταίριασμα RPM- επαληθευμένο linux.img. Διατηρήστε το πρωτότυπο. Οι υποδοχές μπότας παραμένουν αμετάβλητες."
+
+msgid "Restore your primary group"
+msgstr "Επαναφορά της κύριας ομάδας σας"
+
+msgid "Restores the Android data partition."
+msgstr "Αποκαθιστά το δέρμα Android Κατάτμημα δεδομένων."
+
+msgid "Resume"
+msgstr "Συνέχιση"
+
+msgid "Resume chain"
+msgstr "Αλυσίδα επανάληψης εργασιών"
+
+msgid "Retry"
+msgstr "Επανάληψη"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Επιστρέψτε στο σπίτι, επισυνάψτε ένα ext4 ή exFAT κίνηση και άνοιγμα μέσω του εφεδρικού αντιγράφου."
+
+msgid "Review"
+msgstr "Επανεξέταση"
+
+msgid "Review and extract to a folder"
+msgstr "Αναθεώρηση και εξαγωγή σε φάκελο"
+
+msgid "Review errors and export a report"
+msgstr "Αναθεώρηση σφαλμάτων και εξαγωγή αναφοράς"
+
+msgid "Review required"
+msgstr "Απαιτείται αναθεώρηση"
+
+msgid "Review…"
+msgstr "Επανεξέταση…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Κίνδυνος απώλειας δεδομένων. Ελέγξτε τον στόχο."
+
+msgid "Role and state"
+msgstr "Ρόλος και κατάσταση"
+
+msgid "Role, speed and power"
+msgstr "Ρόλος, ταχύτητα και δύναμη"
+
+msgid "Root digest mismatch"
+msgstr "Μη αντιστοίχιση αθροίσματος ελέγχου ριζικού συστήματος αρχείων"
+
+msgid "Root only"
+msgstr "Ρίζα μόνο"
+
+msgid "Root unverified"
+msgstr "Ρίζα μη επαληθευμένη"
+
+msgid "Rotation"
+msgstr "Περιστροφή"
+
+msgid "Running kernel"
+msgstr "Τρέχοντας πυρήνας"
+
+msgid "Rust shell"
+msgstr "Κέλυφος σκουριάς"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Κέλυφος σκουριάς ή κρούστα του Fedora"
+
+msgid "SELinux labels"
+msgstr "Ετικέτες SELinux"
+
+msgid "SHA finish"
+msgstr "Δεν μπόρεσε να ολοκληρωθεί η εκτέλεση"
+
+msgid "SHA init"
+msgstr "Δεν ήταν δυνατή η εκκίνηση του αρχείου"
+
+msgid "SHA update"
+msgstr "Αποτυχία ενημέρωσης SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 είναι ελεγμένο. Δεν απαιτείται εγκατάσταση."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Ταιριάζει με SHA-256 · Μη υπογεγραμμένο"
+
+msgid "SHA-256 mismatch"
+msgstr "Μη αντιστοίχιση SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "Επαληθεύτηκε με SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "Επαληθεύτηκε με SHA-256 · Έλεγχος της υπογραφής"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "Το SHA-256 επαληθεύτηκε. Κανένα διαμέρισμα δεν γράφει."
+
+msgid "SSH destination"
+msgstr "Προορισμός SSH"
+
+msgid "SSH key only"
+msgstr "SSH μόνο το κλειδί"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH πάνω από Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH με κωδικό πρόσβασης"
+
+msgid "Safety checks"
+msgstr "Έλεγχοι ασφαλείας"
+
+msgid "Safety timer expire"
+msgstr "Το χρονόμετρο ασφάλειας λήγει"
+
+msgid "Sample text"
+msgstr "Δείγμα κειμένου"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Μόνο δείγμα κειμένου. Μην εισάγετε κωδικό πρόσβασης."
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Save"
+msgstr "Αποθήκευση"
+
+msgid "Save GPT"
+msgstr "Αποθήκευση GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Αποθήκευση GPT έως RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Αποθήκευση GPT έως USB και ελέγξτε"
+
+msgid "Save network   ·   Off"
+msgstr "Αποθήκευση δικτύου  ·   Απενεργοποίηση"
+
+msgid "Save network   ·   On"
+msgstr "Αποθήκευση δικτύου  ·   Ενεργοποίηση"
+
+msgid "Save permissions"
+msgstr "Αποθήκευση δικαιωμάτων"
+
+msgid "Save · Off"
+msgstr "Αποθήκευση · Απενεργοποίηση"
+
+msgid "Save · On"
+msgstr "Αποθήκευση · Ενεργοποιημένο"
+
+msgid "Saved networks"
+msgstr "Αποθηκευμένα δίκτυα"
+
+msgid "Saved password"
+msgstr "Αποθηκευμένος κωδικός πρόσβασης"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Αποθηκεύτηκε · Συνδεθείτε ξανά για να κάνετε αίτηση"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Αποθηκεύει ένα GPT Αντιγραφή ασφαλείας USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Κλίμακα, φωτεινότητα, θέμα και περιστροφή"
+
+msgid "Scan"
+msgstr "Σάρωση"
+
+msgid "Scanning"
+msgstr "Σάρωση"
+
+msgid "Scanning…"
+msgstr "Σάρωση…"
+
+msgid "Screen off"
+msgstr "Η οθόνη σβήνει"
+
+msgid "Screenshot"
+msgstr "Στιγμιότυπο οθόνης"
+
+msgid "Search"
+msgstr "Αναζήτηση"
+
+msgid "Search folder"
+msgstr "Φάκελος αναζήτησης"
+
+msgid "Second only"
+msgstr "Δεύτερο μόνο"
+
+msgid "Security and privacy"
+msgstr "Ασφάλεια και ιδιωτικότητα"
+
+msgid "Select"
+msgstr "Επιλογή"
+
+msgid "Select USB data partition"
+msgstr "Επιλογή USB Κατάτμημα δεδομένων"
+
+msgid "Select a layout or stock restore first."
+msgstr "Επιλέξτε πρώτα μια διάταξη ή μια αποθεματική επαναφορά."
+
+msgid "Select all"
+msgstr "Επιλογή όλων"
+
+msgid "Select files"
+msgstr "Επιλέξτε τα αρχεία"
+
+msgid "Select files and verify the copy"
+msgstr "Επιλέξτε αρχεία και επαληθεύστε το αντίγραφο"
+
+msgid "Select second archive"
+msgstr "Επιλογή δεύτερου αρχείου"
+
+msgid "Select the other slot to verify it."
+msgstr "Επιλέξτε την άλλη υποδοχή για να την επαληθεύσετε."
+
+msgid "Select to preview"
+msgstr "Επιλέξτε για προεπισκόπηση"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Τα επιλεγμένα αρχεία θα αντιγραφούν σε USB Έλεγχος και επαλήθευση."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Στείλτε μια υπογεγραμμένη εικόνα ή εισάγετε ένα USB μονάδα δίσκου."
+
+msgid "Send the signature in ADB mode."
+msgstr "Αποστολή της υπογραφής ADB Λειτουργία."
+
+msgid "September"
+msgstr "Σεπτεμβρίου"
+
+msgid "Serial shell"
+msgstr "Κέλυφος σειριακής σύνδεσης"
+
+msgid "Serial shell active"
+msgstr "Το σειριακό κέλυφος είναι ενεργό"
+
+msgid "Server active"
+msgstr "Ο διακομιστής είναι ενεργός"
+
+msgid "Services"
+msgstr "Υπηρεσίες"
+
+msgid "Session"
+msgstr "Συνεδρία"
+
+msgid "Session closed. Sign in again."
+msgstr "Η συνεδρία έκλεισε. Συνδεθείτε ξανά."
+
+msgid "Session key installed."
+msgstr "Εγκαταστάθηκε το κλειδί περιόδου λειτουργίας."
+
+msgid "Session only"
+msgstr "Μόνο περίοδος λειτουργίας"
+
+msgid "Set SSH password"
+msgstr "Σετ SSH κωδικός πρόσβασης"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Ορίστε έναν κωδικό πρόσβασης για ανάκτηση. Τα αρχεία και τα κλειδιά εξαφανίζονται όταν διακόπτεται η δικτύωση."
+
+msgid "Set an SSH password"
+msgstr "Ορίστε ένα SSH κωδικός πρόσβασης"
+
+msgid "Set password and start SSH"
+msgstr "Ορίστε τον κωδικό πρόσβασης και ξεκινήστε SSH"
+
+msgid "Set size"
+msgstr "Ορίστε το μέγεθος"
+
+msgid "Set start"
+msgstr "Ορίστε την έναρξη"
+
+msgid "Settings"
+msgstr "Ρυθμίσεις"
+
+msgid "Settings · Could not save"
+msgstr "Ρυθμίσεις · Δεν ήταν δυνατή η αποθήκευση"
+
+msgid "Setup"
+msgstr "Εγκατάσταση"
+
+msgid "Setup preparation"
+msgstr "Προετοιμασία της εγκατάστασης"
+
+msgid "Share Linux volume"
+msgstr "Μετοχή Linux όγκος"
+
+msgid "Sharing /home over MTP"
+msgstr "Κοινή χρήση /home πάνω από MTP"
+
+msgid "Shell"
+msgstr "Κέλυφος"
+
+msgid "Shell and files"
+msgstr "Κέλυφος και αρχεία"
+
+msgid "Short image"
+msgstr "Η εικόνα είναι πολύ μικρή"
+
+msgid "Show"
+msgstr "Εμφάνιση"
+
+msgid "Show partitions"
+msgstr "Εμφάνιση κατατμήσεων"
+
+msgid "Shrinking disabled"
+msgstr "Συρρίκνωση απενεργοποιημένη"
+
+msgid "Sign in as an administrator"
+msgstr "Είσοδος ως διαχειριστής"
+
+msgid "Sign in to the terminal"
+msgstr "Συνδεθείτε στο τερματικό"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Συνδεθείτε με το λογαριασμό σας Fedora Ξεχάσατε τον κωδικό σας; Ed25519 δημόσιο κλειδί με ssh-key πάνω από το σειριακό."
+
+msgid "Signature check"
+msgstr "Έλεγχος υπογραφής"
+
+msgid "Signature present"
+msgstr "Υπογραφή παρούσα"
+
+msgid "Signed receipts"
+msgstr "Υπογεγραμμένες αποδείξεις πληρωμής"
+
+msgid "Since install "
+msgstr "Από την εγκατάσταση "
+
+msgid "Size"
+msgstr "Μέγεθος"
+
+msgid "Size "
+msgstr "Μέγεθος "
+
+msgid "Size ↓"
+msgstr "Μέγεθος ↓"
+
+msgid "Slot"
+msgstr "Υποδοχή εκκίνησης"
+
+msgid "Slot "
+msgstr "Υποδοχή εκκίνησης "
+
+msgid "Slot change currently locked."
+msgstr "Η αλλαγή υποδοχής είναι κλειδωμένη."
+
+msgid "Slot unavailable"
+msgstr "Η υποδοχή δεν είναι διαθέσιμη"
+
+msgid "Snapshot"
+msgstr "Στιγμιότυπο"
+
+msgid "Snapshots"
+msgstr "Στιγμιότυπα"
+
+msgid "Sorting"
+msgstr "Ταξινόμηση"
+
+msgid "Source"
+msgstr "Πηγή"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Πηγή ή τοποθετημένος USB Ο δίσκος λείπει."
+
+msgid "Space"
+msgstr "Διάστημα"
+
+msgid "Space allocation"
+msgstr "Κατανομή του χώρου"
+
+msgid "Space released   ·   "
+msgstr "Ο χώρος απελευθερώνεται   ·   "
+
+msgid "Space · "
+msgstr "Διάστημα · "
+
+msgid "Speed / maximum"
+msgstr "Ταχύτητα / μέγιστη"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Η σταθερή έκδοση · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Στάδιο"
+
+msgid "Standalone Recovery"
+msgstr "Αυτόνομη ανάκτηση δεδομένων"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Αυτόνομη ανάκτηση δεδομένων · PID 1"
+
+msgid "Start"
+msgstr "Έναρξη"
+
+msgid "Start "
+msgstr "Έναρξη "
+
+msgid "Start ZRAM"
+msgstr "Έναρξη ZRAM"
+
+msgid "Start backup"
+msgstr "Έναρξη αντιγράφου ασφαλείας"
+
+msgid "Start repair"
+msgstr "Ξεκινήστε την επισκευή"
+
+msgid "Starting"
+msgstr "Γίνεται εκκίνηση"
+
+msgid "Starting ADB…"
+msgstr "Εκκίνηση ADB…"
+
+msgid "Starting network services…"
+msgstr "Έναρξη υπηρεσιών δικτύου…"
+
+msgid "Status"
+msgstr "Κατάσταση"
+
+msgid "Stock images required"
+msgstr "Απαιτούνται εικόνες αποθεμάτων"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Απόθεμα userdata Διένεξη μεγέθους. Ρυθμίστε τη διαίρεση."
+
+msgid "Stop"
+msgstr "Διακοπή"
+
+msgid "Stop SSH"
+msgstr "Διακοπή SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Διακοπή κενού ZRAM"
+
+msgid "Stop network"
+msgstr "Σταματήστε το δίκτυο"
+
+msgid "Stop networking and serial first."
+msgstr "Σταματήστε πρώτα τη δικτύωση και τη σειρά."
+
+msgid "Stop networking before starting ADB."
+msgstr "Διακοπή δικτύωσης πριν από την έναρξη ADB."
+
+msgid "Stop networking first."
+msgstr "Σταματήστε τη δικτύωση πρώτα."
+
+msgid "Stop serial first."
+msgstr "Σταματήστε το σειριακό πρώτα."
+
+msgid "Stop sharing"
+msgstr "Διακοπή κοινής χρήσης"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Διακοπή κοινής χρήσης μετά τη μεταφορά. Επαληθεύστε την είσοδο Fedora / Xiaomi ZIP. Η μεταφορά γράφει μόνο σε RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Διακοπή της περιόδου λειτουργίας δικτύου στον υπολογιστή Wi-Fi Η πρώτη σελίδα."
+
+msgid "Stopping"
+msgstr "Διακόπτεται"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Διακοπή σε περίπτωση σφάλματος. Τα ολοκληρωμένα αντίγραφα διατηρούνται."
+
+msgid "Storage"
+msgstr "Χώρος αποθήκευσης"
+
+msgid "Storage check"
+msgstr "Έλεγχος αποθήκευσης"
+
+msgid "Storage or system change"
+msgstr "Αλλαγή αποθήκευσης ή συστήματος"
+
+msgid "Storage usage"
+msgstr "Χρήση χώρου αποθήκευσης"
+
+msgid "Storage —"
+msgstr "Αποθήκευση —"
+
+msgid "Stylus"
+msgstr "Στυλό"
+
+msgid "Summary"
+msgstr "Περίληψη"
+
+msgid "Summary exported"
+msgstr "Η περίληψη εξήχθη"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "Super digest mismatch"
+msgstr "Λανθασμένο άθροισμα ελέγχου για σούπερ"
+
+msgid "Supported"
+msgstr "Υποστηρίζεται"
+
+msgid "Suspended"
+msgstr "Σε αναστολή"
+
+msgid "Swap"
+msgstr "Μνήμη ανταλλαγής"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Ανταλλαγή σε χρήση · διαγράφεται κατά την επανεκκίνηση"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Μνήμη ανταλλαγής · Ελάχιστο 1 GiB"
+
+msgid "Swappiness"
+msgstr "Τάση ανταλλαγής"
+
+msgid "Swipe up to unlock"
+msgstr "Σαρώστε προς τα επάνω για να ξεκλειδώσετε"
+
+msgid "Sync failed"
+msgstr "Ο συγχρονισμός απέτυχε"
+
+msgid "System and disk"
+msgstr "Σύστημα και δίσκος"
+
+msgid "System archives"
+msgstr "Αρχεία του συστήματος"
+
+msgid "System files can be changed or deleted."
+msgstr "Τα αρχεία συστήματος μπορούν να αλλάξουν ή να διαγραφούν."
+
+msgid "System health"
+msgstr "Κατάσταση συστήματος"
+
+msgid "System repair"
+msgstr "Επισκευή του συστήματος"
+
+msgid "System slot"
+msgstr "Υποδοχές συστήματος"
+
+msgid "System slots"
+msgstr "Υποδοχές εκκίνησης συστήματος"
+
+msgid "System summary"
+msgstr "Περίληψη του συστήματος"
+
+msgid "System terminal"
+msgstr "Τερματικό του συστήματος"
+
+msgid "Tap for SFTP and resume"
+msgstr "Πατήστε για να SFTP και βιογραφικό σημείωμα"
+
+msgid "Tap to change a filter"
+msgstr "Πατήστε για να αλλάξετε ένα φίλτρο"
+
+msgid "Target"
+msgstr "Στόχος"
+
+msgid "Target folder already exists."
+msgstr "Ο φάκελος προορισμού υπάρχει ήδη."
+
+msgid "Task"
+msgstr "Εργασία"
+
+msgid "Task session"
+msgstr "Συνεδρίαση εργασίας"
+
+msgid "Temperature"
+msgstr "Θερμοκρασία"
+
+msgid "Temporary RAM session"
+msgstr "Προσωρινή συνεδρία RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Τα προσωρινά αρχεία · Μνήμη RAM"
+
+msgid "Terminal"
+msgstr "Τερματικό"
+
+msgid "Terminal limit"
+msgstr "Όριο τερματικού σταθμού"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Δεν ήταν δυνατή η επαλήθευση της εικόνας εκκίνησης και της διαδρομής επαναφοράς. Διατηρήστε την ενεργή υποδοχή."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Ο προορισμός διαφέρει από την προέλευση. Διατηρήστε το αρχικό και δοκιμάστε μια άλλη μονάδα δίσκου."
+
+msgid "The original GPT cannot restore files."
+msgstr "Το πρωτότυπο GPT Δεν μπορώ να επαναφέρω αρχεία."
+
+msgid "Thermals"
+msgstr "Θερμικά"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Αυτοί οι ρόλοι δεν μπορούν να προστεθούν στο Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Αυτό το αντίγραφο ασφαλείας εξαιρεί αρχεία οικίας."
+
+msgid "This control requires an active desktop session."
+msgstr "Αυτό το στοιχείο ελέγχου απαιτεί μια ενεργή περίοδο λειτουργίας επιφάνειας εργασίας."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Αυτή η λειτουργία απαιτεί ένα εγκατεστημένο Fedora Διαχειριστής."
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "Timeout"
+msgstr "Χρονικό όριο"
+
+msgid "Total"
+msgstr "Σύνολο"
+
+msgid "Total DNF cache "
+msgstr "Σύνολο DNF κρυφή μνήμη "
+
+msgid "Touch to apply"
+msgstr "Αγγίξτε για να εφαρμόσετε"
+
+msgid "Trailing image bytes"
+msgstr "Επιπλέον ψηφιολέξεις μετά την εικόνα"
+
+msgid "Transfer cancelled."
+msgstr "Η μεταφορά ακυρώθηκε."
+
+msgid "Transfer complete"
+msgstr "Η μεταφορά ολοκληρώθηκε"
+
+msgid "Transfer error"
+msgstr "Σφάλμα μεταφοράς"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Μόνο μεταφορά · Η εγκατάσταση απαιτεί υπογραφή"
+
+msgid "Transfer state unavailable."
+msgstr "Η κατάσταση μεταφοράς δεν είναι διαθέσιμη."
+
+msgid "Truncated ZIP member"
+msgstr "Ημιτελές αρχείο σε μορφή ΖΙΠ"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Αξιόπιστος υπολογιστής · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Οι αξιόπιστοι υπολογιστές"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Turbo charge"
+msgstr "Φόρτιση με τούρμπο"
+
+msgid "Turbo charging"
+msgstr "Τούρμπο φόρτιση"
+
+msgid "Two Fedora copies"
+msgstr "Δύο αντίγραφα του Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Πληκτρολογήστε τα παρακάτω WRITE για να επιβεβαιώσετε"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Εισάγετε για επιβεβαίωση · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS και ιδιοκτησία"
+
+msgid "UFS driver"
+msgstr "Σφάλμα προγράμματος οδήγησης"
+
+msgid "UFS free"
+msgstr "Ελεύθερη από UFS"
+
+msgid "UFS partitions"
+msgstr "Κατατμήσεις UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Ανταλλακτικά μπλοκ"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Κάθε επιλογή έχει τη δική της αλυσίδα αντιγράφων ασφαλείας"
+
+msgid "USB + network"
+msgstr "USB + Δίκτυο"
+
+msgid "USB Connection"
+msgstr "Σύνδεση μέσω USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Δίσκος USB / Πλήρης κατάτμηση Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB και κατεβασμένα αρχεία"
+
+msgid "USB and snapshots"
+msgstr "USB και στιγμιότυπα"
+
+msgid "USB backup"
+msgstr "USB αντίγραφο ασφαλείας"
+
+msgid "USB backups"
+msgstr "Αντίγραφα ασφαλείας USB"
+
+msgid "USB chain verified"
+msgstr "USB Η αλυσίδα επαληθεύτηκε"
+
+msgid "USB change · Data loss risk"
+msgstr "Η αλλαγή του USB · Κίνδυνος απώλειας δεδομένων"
+
+msgid "USB configured"
+msgstr "Το USB διαμορφώθηκε"
+
+msgid "USB connection"
+msgstr "Σύνδεση μέσω USB"
+
+msgid "USB devices"
+msgstr "USB συσκευές"
+
+msgid "USB drive"
+msgstr "Μονάδα δίσκου USB"
+
+msgid "USB error"
+msgstr "Το σφάλμα USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Φάκελος USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB Ο ελεύθερος χώρος"
+
+msgid "USB image detected"
+msgstr "USB Δεν εντοπίστηκε εικόνα"
+
+msgid "USB input is detected automatically."
+msgstr "USB Η είσοδος ανιχνεύεται αυτόματα."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ή ADB · Πρωτότυπο ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB Κατάτμημα γραμμένο και επαληθευμένο"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB Φραγμοί πολιτικής MTP Πριν από τη σύνδεση."
+
+msgid "USB policy blocks data before login."
+msgstr "USB Η πολιτική αποκλείει τα δεδομένα πριν από τη σύνδεση."
+
+msgid "USB recovery media"
+msgstr "USB Μέσα μαζικής αποκατάστασης"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root Κατάλογος · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Ρύθμιση USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB Η κοινή χρήση αναμένει επαλήθευση συσκευής."
+
+msgid "USB tools"
+msgstr "Εργαλεία USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "Το USB δεν είναι διαθέσιμο. Η κοινή χρήση είναι απενεργοποιημένη."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi και SSH"
+
+msgid "Unallocated"
+msgstr "αδέσμευτο"
+
+msgid "Unavailable"
+msgstr "Μη διαθέσιμο"
+
+msgid "Undo"
+msgstr "Αναίρεση"
+
+msgid "Undo only the last unused creation"
+msgstr "Αναίρεση μόνο της τελευταίας αχρησιμοποίητης δημιουργίας"
+
+msgid "Undo…"
+msgstr "Αναίρεση…"
+
+msgid "Unexpected UFS extent"
+msgstr "Απροσδόκητο εύρος"
+
+msgid "Unexpected shutdown"
+msgstr "Απροσδόκητος τερματισμός λειτουργίας"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+msgid "Unlock"
+msgstr "Ξεκλείδωμα"
+
+msgid "Unlock encrypted storage"
+msgstr "Ξεκλείδωμα κρυπτογραφημένου χώρου αποθήκευσης"
+
+msgid "Unlock rotation"
+msgstr "Ξεκλείδωμα της περιστροφής"
+
+msgid "Unlock storage"
+msgstr "Ξεκλειδώστε την αποθήκευση"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Ξεκλειδώστε πρώτα τον κρυπτογραφημένο δίσκο."
+
+msgid "Unmount"
+msgstr "Αποπροσάρτηση"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Αποπροσάρτηση Fedora και εκτελέστε ένα μόνο για ανάγνωση e2fsck ελέγξτε."
+
+msgid "Unsafe device or power state"
+msgstr "Μη ασφαλής συσκευή ή κατάσταση ισχύος"
+
+msgid "Unspecified failure"
+msgstr "Απροσδιόριστη αποτυχία"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Μη υποστηριζόμενο ή κατεστραμμένο υλικολογισμικό ΖΙΠ"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Μη υποστηριζόμενο ή κατεστραμμένο αρχείο γρήγορης εκκίνησης"
+
+msgid "Unsupported payload"
+msgstr "Μη υποστηριζόμενο ωφέλιμο φορτίο"
+
+msgid "Unsupported sparse chunk"
+msgstr "Μη υποστηριζόμενο μπλοκ αραιής εικόνας"
+
+msgid "Until reboot"
+msgstr "Μέχρι την επανεκκίνηση"
+
+msgid "Unverified partition geometry"
+msgstr "Μη επαληθευμένη γεωμετρία χωρισμάτων"
+
+msgid "Update"
+msgstr "Ενημέρωση"
+
+msgid "Update Fedora"
+msgstr "Ενημέρωση του Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Ενημέρωση ή επισκευή με DNF"
+
+msgid "Updating"
+msgstr "Γίνεται ενημέρωση"
+
+msgid "Uptime"
+msgstr "Χρόνος λειτουργίας"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Χρησιμοποιήστε ένα εγγεγραμμένο όνομα χρήστη SSH κλειδί για έως και 15 λεπτά. Το κλείδωμα ή η διακοπή του δικτύου τερματίζει την πρόσβαση."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Χρησιμοποιήστε μίας χρήσης USB Μόνο μέσα μαζικής ενημέρωσης. Σύστημα αρχείων αμετάβλητο."
+
+msgid "Use key only"
+msgstr "Χρησιμοποιήστε το κλειδί μόνο"
+
+msgid "Use the built-in touchscreen."
+msgstr "Χρησιμοποιήστε την ενσωματωμένη οθόνη αφής."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Χρησιμοποιήστε την οθόνη αφής και πληκτρολογήστε τον κωδικό πρόσβασής σας."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Χρήση αξιόπιστων Wi-Fi Μόνο. Τα επιλεγμένα προϊόντα Fedora ο χρήστης μπορεί να συνδεθεί με έναν κωδικό πρόσβασης ή ένα καταχωρημένο κλειδί για πέντε λεπτά. Επαλήθευση του δακτυλικού αποτυπώματος κεντρικού υπολογιστή στον Υπολογιστή."
+
+msgid "User session"
+msgstr "Περίοδος σύνδεσης χρήστη"
+
+msgid "Verified"
+msgstr "Επαλήθευση"
+
+msgid "Verify"
+msgstr "Επαλήθευση"
+
+msgid "Verify ZIP"
+msgstr "Επαλήθευση ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Επαλήθευση και επέκταση της αλυσίδας στον ίδιο προορισμό"
+
+msgid "Verify and stage"
+msgstr "Επαλήθευση και στάδιο"
+
+msgid "Verify chain"
+msgstr "Επαληθεύστε την αλυσίδα"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Επαληθεύστε τέσσερα Fedora εικόνες για την εγκατάσταση. Xiaomi Η επαλήθευση υλικολογισμικού δεν γράφει ποτέ κατατμήσεις."
+
+msgid "Verify host key · reget / reput"
+msgstr "Επαλήθευση κλειδιού κεντρικού υπολογιστή · Αποκλεισμός / ραπούτ"
+
+msgid "Verify image"
+msgstr "Επαλήθευση της εικόνας"
+
+msgid "Verify installer…"
+msgstr "Επαλήθευση του προγράμματος εγκατάστασης…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Επαληθεύστε την τοπική vmlinuz αρχείο"
+
+msgid "Verify this host key on your PC."
+msgstr "Επαληθεύστε αυτό το κλειδί κεντρικού υπολογιστή στον υπολογιστή σας."
+
+msgid "Verifying"
+msgstr "Επαλήθευση"
+
+msgid "Verifying SHA-256…"
+msgstr "Επαλήθευση του SHA-256…"
+
+msgid "View contents"
+msgstr "Δείτε τα περιεχόμενα"
+
+msgid "View log"
+msgstr "Προβολή ημερολογίου"
+
+msgid "View logs"
+msgstr "Προβολή ημερολογίου"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ΠΡΟΕΙΔΟΠΟΙΗΣΗ — ΠΛΗΡΗΣ ΠΡΟΣΒΑΣΗ ΣΤΟ ΔΙΣΚΟ"
+
+msgid "WPA2 password"
+msgstr "Κωδικός πρόσβασης WPA2"
+
+msgid "Waiting for PC"
+msgstr "Περιμένοντας για τον υπολογιστή"
+
+msgid "Waiting for a computer"
+msgstr "Περιμένοντας για έναν υπολογιστή"
+
+msgid "Waiting for host"
+msgstr "Αναμονή για φιλοξενία"
+
+msgid "Waiting for the computer"
+msgstr "Αναμονή για τον υπολογιστή"
+
+msgid "Warm"
+msgstr "Ζεστό"
+
+msgid "Warning"
+msgstr "Προειδοποίηση"
+
+msgid "Watchdog"
+msgstr "Παρατηρητής"
+
+msgid "Watchdog timer expire"
+msgstr "Λήξη χρονοδιακόπτη παρατηρητή"
+
+msgid "Wear warning"
+msgstr "Προειδοποίηση φθοράς"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi Η συσκευή δεν είναι διαθέσιμη."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi Μη διαχειριζόμενη συσκευή."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi Λείπει η διασύνδεση."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi κωδικός πρόσβασης"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Χωρίς Fedora, Wi-Fi και SSH Τρέξτε μέσα RAM."
+
+msgid "Working"
+msgstr "Εργασία"
+
+msgid "Working…"
+msgstr "Εργασία…"
+
+msgid "Writable clone"
+msgstr "Εγγράψιμος κλώνος"
+
+msgid "Writable clone created"
+msgstr "Δημιουργήθηκε εγγράψιμος κλώνος"
+
+msgid "Write"
+msgstr "Γράψτε"
+
+msgid "Write and verify"
+msgstr "Γράψτε και επαληθεύστε"
+
+msgid "Write failed"
+msgstr "Η εγγραφή απέτυχε"
+
+msgid "Write image"
+msgstr "Γράψτε την εικόνα"
+
+msgid "Write not verified. Check disk. "
+msgstr "Η εγγραφή δεν επαληθεύτηκε. Ελέγξτε το δίσκο. "
+
+msgid "Write to partition…"
+msgstr "Εγγραφή στο διαμέρισμα…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Γράψτε ένα σχόλιο. Διατηρήστε την υγεία σας USB αντίγραφο ασφαλείας."
+
+msgid "Writeback"
+msgstr "Εγγραφή στο δίσκο"
+
+msgid "Write…"
+msgstr "Γράψτε…"
+
+msgid "Writing image"
+msgstr "Γράφοντας την εικόνα"
+
+msgid "Wrong UFS LUN"
+msgstr "Λάθος λογική μονάδα"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Θα μπορούσατε να χάσετε τα στοιχεία ή να αποτρέψετε Linux από την εκκίνηση."
+
+msgid "Your Fedora password is required."
+msgstr "Η δική σου Fedora Απαιτείται κωδικός πρόσβασης."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Ο κεντρικός σας φάκελος είναι κοινόχρηστος MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Ο αρχικός σας φάκελος · Εντολές μόνο για ανάγνωση"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP και .sha256 Δεν ταιριάζουν. Αποκτήστε ένα φρέσκο αντίγραφο."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "Η ZRAM χρειάζεται τουλάχιστον 1.5 GiB διαθέσιμης μνήμης."
+
+msgid "ext4 error"
+msgstr "Σφάλμα ext4"
+
+msgid "raw"
+msgstr "ακατέργαστο"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "ανάκαμψη · RAM Μόνο · 5 λεπτά"
+
+msgid "root · Writable"
+msgstr "root · Εγγράψιμο"
+
+msgid "‹  Back"
+msgstr "‹  Πίσω"

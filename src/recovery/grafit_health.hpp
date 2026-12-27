@@ -11,6 +11,7 @@
 #include <ctime>
 #include <dirent.h>
 #include <fcntl.h>
+#include <functional>
 #include <initializer_list>
 #include <linux/memfd.h>
 #include <linux/openat2.h>
@@ -25,6 +26,16 @@
 #include <unistd.h>
 
 namespace grafit {
+// Pass the selected catalog into summaries. Never translate raw sensor
+// values before matching kernel identifiers, or touch raw journal text.
+struct HealthLanguage {
+    bool turkish;
+    std::function<std::string_view(std::string_view)> lookup;
+    HealthLanguage(bool tr, decltype(lookup) fn = {}) : turkish(tr), lookup(fn) {}
+    std::string operator()(std::string_view tur, std::string_view en) const {
+        return std::string(turkish ? tur : lookup ? lookup(en) : en);
+    }
+};
 struct Health {
     std::string electrical = "—", wearA = "—", wearB = "—";
     int minutes = -1, eol = 0;
@@ -217,7 +228,7 @@ inline std::optional<Epoch> epoch(string_view fields) {
         return {};
     return Epoch{f[0], f[1], f[2], f[3], f[11]};
 }
-inline void battery(Health &h, const string &root, bool tr) {
+inline void battery(Health &h, const string &root, const HealthLanguage &tr) {
     const auto dir = root + "/sys/class/power_supply/qcom-battmgr-bat/";
     auto state = [&] { return epoch(readFile(dir + "device/uke_battmgr_state")); };
     const auto start = state();
@@ -265,20 +276,18 @@ inline void battery(Health &h, const string &root, bool tr) {
     if (temp && *temp >= -400 && *temp <= 1200)
         h.batteryTemp = temperature(*temp);
     if (status == "Discharging")
-        h.charge = tr ? "Pilde" : "Discharging";
+        h.charge = tr("Pilde", "Discharging");
     if (status == "Full")
-        h.charge = tr ? "Dolu" : "Full";
+        h.charge = tr("Dolu", "Full");
     if (status == "Not charging")
-        h.charge = tr ? "Şarj olmuyor" : "Not charging";
+        h.charge = tr("Şarj olmuyor", "Not charging");
     if (status == "Charging") {
-        h.charge = tr ? "Şarj oluyor" : "Charging";
+        h.charge = tr("Şarj oluyor", "Charging");
         // charge_type is a battery phase, never evidence of an adapter tier.
-        if (stage == "Fast")
-            h.charge += tr ? " · Hızlı" : " · Fast";
         if (stage == "Trickle")
-            h.charge += tr ? " · Düşük akım" : " · Trickle";
+            h.charge += tr(" · Düşük akım", " · Trickle");
         if (stage == "Standard")
-            h.charge += tr ? " · Standart" : " · Standard";
+            h.charge += tr(" · Standart", " · Standard");
     }
     static constexpr struct {
         const char *en, *turkish;
@@ -299,7 +308,7 @@ inline void battery(Health &h, const string &root, bool tr) {
                   {"Calibration required", "Kalibrasyon gerekli"}};
     for (auto &l : labels)
         if (health == l.en)
-            h.batteryHealth = tr ? l.turkish : l.en;
+            h.batteryHealth = tr(l.turkish, l.en);
 }
 
 using ReleaseOrder = std::array<unsigned, 4>;
@@ -489,7 +498,7 @@ inline std::optional<time_t> setupTime(string_view text) {
         return {};
     return epoch;
 }
-inline Health snapshot(const string &root, bool trial, int slot, bool tr, time_t now, uid_t owner) {
+inline Health snapshot(const string &root, bool trial, int slot, const HealthLanguage &tr, time_t now, uid_t owner) {
     Health h;
     h.fedoraSession = trial;
     const auto system = root + (trial ? "" : "/system");
@@ -516,14 +525,14 @@ inline Health snapshot(const string &root, bool trial, int slot, bool tr, time_t
         if (gmtime_r(&*start, &utc) && std::strftime(date, sizeof(date), "%Y-%m-%d", &utc)) {
             h.installDate = date;
             auto days = (now - *start) / 86400;
-            h.installAge = to_string(days) + (tr ? " gün" : days == 1 ? " day" : " days");
+            h.installAge = to_string(days) + tr(" gün", days == 1 ? " day" : " days");
         }
     }
     auto uptime = readFile(root + "/proc/uptime");
     if (auto dot = uptime.find('.'); dot != string::npos) {
         auto seconds = number<unsigned>(string_view(uptime).substr(0, dot));
         if (seconds)
-            h.uptime = to_string(*seconds / 60) + (tr ? " dk" : " min");
+            h.uptime = to_string(*seconds / 60) + tr(" dk", " min");
     }
     thermal(h, root);
     battery(h, root, tr);
@@ -684,19 +693,19 @@ struct Events {
                     ++counts[i];
         }
     }
-    string text(bool tr) const {
+    string text(const HealthLanguage &tr) const {
         if (!lines)
             return "—";
-        string out = (tr ? "İncelenen satır · " : "Lines examined · ") + to_string(lines);
+        string out = tr("İncelenen satır · ", "Lines examined · ") + to_string(lines);
         for (size_t i = 0; i < counts.size(); ++i)
             if (counts[i])
-                out += "\n" + string(tr ? kinds[i].turkish : kinds[i].en) + " · " +
+                out += "\n" + tr(kinds[i].turkish, kinds[i].en) + " · " +
                        to_string(counts[i]);
         return out;
     }
 };
 
-inline string pstore(const string &base, bool tr, uid_t owner) {
+inline string pstore(const string &base, const HealthLanguage &tr, uid_t owner) {
     DIR *dir = directory(base, owner);
     if (!dir)
         return "—";
@@ -717,14 +726,14 @@ inline string pstore(const string &base, bool tr, uid_t owner) {
     return events.text(tr);
 }
 
-inline Diagnostics summarize(const string &root, const Health &h, int slot, bool tr,
+inline Diagnostics summarize(const string &root, const Health &h, int slot, const HealthLanguage &tr,
                              const std::optional<string> &current,
                              const std::optional<string> &previous, uid_t owner) {
-    auto summary = [tr](auto &bytes) -> string {
+    auto summary = [&tr](auto &bytes) -> string {
         if (!bytes)
             return "—";
         if (bytes->empty())
-            return tr ? "Görünen hata kaydı yok" : "No visible error entries";
+            return tr("Görünen hata kaydı yok", "No visible error entries");
         Events events;
         events.parse(*bytes);
         return events.text(tr);
@@ -739,25 +748,25 @@ inline Diagnostics summarize(const string &root, const Health &h, int slot, bool
         auto saved = pstore(root + (h.fedoraSession ? "" : "/system") + "/var/lib/systemd/pstore/",
                             tr, owner);
         if (saved != "—")
-            d.pstore = (tr ? "Arşiv\n" : "Archive\n") + saved;
+            d.pstore = tr("Arşiv", "Archive") + "\n" + saved;
     }
-    d.errors = (tr ? "Bu açılış\n" : "Current boot\n") + d.current +
-               (tr ? "\nÖnceki açılış\n" : "\nPrevious boot\n") + d.previous + "\npstore\n" +
+    d.errors = tr("Bu açılış", "Current boot") + "\n" + d.current +
+               "\n" + tr("Önceki açılış", "Previous boot") + "\n" + d.previous + "\npstore\n" +
                d.pstore;
-    d.report = (tr ? "Çekirdek · " : "Kernel · ") + h.kernel + (tr ? "\nYuva · " : "\nSlot · ") +
+    d.report = tr("Çekirdek", "Kernel") + " · " + h.kernel + "\n" + tr("Yuva", "Slot") + " · " +
                (slot == 1   ? "A"
                 : slot == 2 ? "B"
                             : "—") +
-               (tr ? "\nÇalışma süresi · " : "\nUptime · ") + h.uptime + "\n" + d.errors + "\n";
+               "\n" + tr("Çalışma süresi", "Uptime") + " · " + h.uptime + "\n" + d.errors + "\n";
     return d;
 }
 } // namespace health_detail
 
-inline Health health(bool trial, int slot, bool tr) {
+inline Health health(bool trial, int slot, const HealthLanguage &tr, bool counterRestored=false) {
     timex state{};
     const int rc = adjtimex(&state);
     const auto now =
-        rc < 0 || rc == TIME_ERROR || (state.status & STA_UNSYNC) ? 0 : std::time(nullptr);
+        (!counterRestored && (rc < 0 || rc == TIME_ERROR || (state.status & STA_UNSYNC))) ? 0 : std::time(nullptr);
     return health_detail::snapshot("", trial, slot, tr, now, 0);
 }
 inline bool setBrightness(int percent) { return health_detail::setPanel("", percent); }
@@ -771,7 +780,7 @@ inline void refreshSlots(Health &h, int slot) {
     if (auto proof = health_detail::capture({"/usr/bin/ukectl", "update", "status", "--json"}))
         health_detail::applySlots(h, slot, *proof);
 }
-inline Diagnostics diagnostics(const Health &h, int slot, bool tr) {
+inline Diagnostics diagnostics(const Health &h, int slot, const HealthLanguage &tr) {
     auto journal = [&](const char *boot) -> std::optional<std::string> {
         if (!h.fedoraSession || !health_detail::board(""))
             return {};

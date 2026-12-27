@@ -101,11 +101,14 @@ int main() {
     put("/usr/lib/modules/7.3.6-4/vmlinuz", "fixture");
     fs::create_directory_symlink(fs::absolute(root + base + "7.3.6-4"), root + base + "7.3.6-5");
     assert(read().latestStable == "—");
+    put("/etc/plasma-setup-done","Plasma Setup completed at 2026-11-02T00:00:00ZZ\n");
+    assert(read().installAge=="3 days");
+    fs::remove(root+"/etc/plasma-setup-done");
     const std::string first = "/var/lib/uke-recovery/first-install.utc";
     put(first, "1793577600\n");
     auto h = read();
     assert(h.cpu == "42.2 °C" && h.gpu == "-0.7 °C" && h.batteryTemp == "31.5 °C");
-    assert(h.charge == "Charging · Fast" && h.batteryHealth == "Good");
+    assert(h.charge == "Charging" && h.batteryHealth == "Good");
     assert(h.capacity == 50 && h.powerPhase == "Fast" && h.powerHealth == "Good" && !h.cpuHot);
     put(zones + "1/trip_point_0_type", "passive");
     put(zones + "1/trip_point_0_temp", "41000");

@@ -1,0 +1,3555 @@
+# Uke Recovery, vi. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: vi\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Bản sao toàn bộ"
+
+msgid "   Incremental"
+msgstr "   Sao lưu tăng dần"
+
+msgid "   Path too long"
+msgstr "   Đường dẫn quá dài"
+
+msgid "   ·   Connected"
+msgstr "   ·   Đã kết nối"
+
+msgid "   ·   First "
+msgstr "   ·   Thứ nhất "
+
+msgid "   ·   Saved"
+msgstr "   ·   Đã lưu"
+
+msgid " GB free"
+msgstr " GB trống"
+
+msgid " day"
+msgstr " ngày"
+
+msgid " days"
+msgstr " ngày"
+
+msgid " entries   ·   "
+msgstr " mục nhập   ·   "
+
+msgid " free"
+msgstr " miễn phí"
+
+msgid " items"
+msgstr " mục"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " mạng ·  chọn một điểm truy cập"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " đã chọn"
+
+msgid " · Active"
+msgstr " · Chạy"
+
+msgid " · External disk"
+msgstr " · Đĩa ngoài"
+
+msgid " · Fast"
+msgstr " · Sạc nhanh"
+
+msgid " · High"
+msgstr " · Cao"
+
+msgid " · Lowest battery"
+msgstr " · Pin thấp"
+
+msgid " · No battery data"
+msgstr " · Không có dữ liệu pin"
+
+msgid " · Standard"
+msgstr " · Mặc định"
+
+msgid " · Trickle"
+msgstr " · Sạc pin chậm"
+
+msgid "+ Folder"
+msgstr "+ Thư mục"
+
+msgid "+ New folder"
+msgstr "+ Thư mục mới"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Chỉ gỡ bỏ gói RPM đã tải về. Ứng dụng và tập tin cá nhân đã cài đặt vẫn còn nguyên."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Ít nhất 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Dự trữ tối thiểu 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB alignment · super stays with Android (bằng tiếng Anh)."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kiểm tra · Xem báo cáo trước"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back giữ shell chạy"
+
+msgid "32 days"
+msgstr "32 ngày"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Một Btrfs root subvolume và snapshot hỗ trợ là cần thiết."
+
+msgid "A modified super requires matching stock images."
+msgstr "Một super được sửa đổi yêu cầu các hình ảnh tương ứng."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Tìm thấy một bản ghi hạt nhân cũ. Xuất pstore trước khi khởi động lại."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Một tập con riêng biệt sẽ được tạo ra. Hệ thống đang chạy và lựa chọn khởi động vẫn không thay đổi."
+
+msgid "A single eligible USB drive is required."
+msgstr "Một ổ USB duy nhất được yêu cầu."
+
+msgid "A trusted system keyring is required."
+msgstr "Cần một vòng khóa hệ thống đáng tin cậy."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB cho phép chuyển tập tin và chẩn đoán. Kiểm tra khóa máy tính mới riêng biệt. Tắt kết nối sẽ kết thúc phiên chạy."
+
+msgid "ADB keys"
+msgstr "Phím ADB"
+
+msgid "About"
+msgstr "Thông tin"
+
+msgid "Accent"
+msgstr "Giọng điệu"
+
+msgid "Actions"
+msgstr "Hành động"
+
+msgid "Active slot "
+msgstr "Hộp thoại hoạt động "
+
+msgid "Active slot  "
+msgstr "Hộp thoại hoạt động  "
+
+msgid "Active · Manage"
+msgstr "Chạy · Quản lý"
+
+msgid "Add"
+msgstr "Thêm"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Đầu tiên thêm khóa của bạn. Mọi kết nối SSH sẽ bị đóng và mật khẩu đăng nhập sẽ bị dừng. SSH không hoạt động nếu không có khóa."
+
+msgid "Adjust capacity"
+msgstr "Điều chỉnh dung lượng"
+
+msgid "Administrator authentication"
+msgstr "Xác thực quản trị viên"
+
+msgid "Administrator session"
+msgstr "Phiên chạy quản trị"
+
+msgid "Advanced"
+msgstr "Nâng cao"
+
+msgid "Advanced profile required"
+msgstr "Cần hồ sơ cao cấp"
+
+msgid "Advanced roles"
+msgstr "Vai trò cao cấp"
+
+msgid "After · Android + Fedora"
+msgstr "Sau · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Đường thẳng"
+
+msgid "All"
+msgstr "Tất cả"
+
+msgid "All partitions"
+msgstr "Mọi phân vùng"
+
+msgid "Allocate space to both systems."
+msgstr "Đặt chỗ cho cả hai hệ thống."
+
+msgid "Allow ADB access?"
+msgstr "Cho phép truy cập ADB?"
+
+msgid "Allow once"
+msgstr "Cho phép một lần"
+
+msgid "Allow serial shell?"
+msgstr "Cho phép shell hàng loạt?"
+
+msgid "Allow this computer?"
+msgstr "Cho phép máy tính này?"
+
+msgid "Always allow"
+msgstr "Luôn cho phép"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Không có cảm biến ánh sáng xung quanh."
+
+msgid "An administrator password is required."
+msgstr "Cần mật khẩu quản trị viên."
+
+msgid "Analyze"
+msgstr "Phân tích"
+
+msgid "Android and OTA"
+msgstr "Android và OTA"
+
+msgid "Android layout"
+msgstr "Bố trí Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Ít nhất 64 GiB"
+
+msgid "Anonymous"
+msgstr "Nặc danh"
+
+msgid "Any"
+msgstr "Tất cả"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Bất kỳ ai có quyền truy cập ổ đĩa có thể đọc tập tin mới này. Không phân vùng nào sẽ được ghi."
+
+msgid "Applied until reboot"
+msgstr "Ứng dụng cho đến khi khởi động lại"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Ứng dụng sửa chữa tự động e2fsck. Bản sao trước. Tiếp tục?"
+
+msgid "Approval pending"
+msgstr "Đang chờ xác nhận"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Chấp thuận một máy tính mới trên màn hình ADB."
+
+msgid "April"
+msgstr "Tháng 4"
+
+msgid "Archive"
+msgstr "Bản lưu"
+
+msgid "Archive already exists."
+msgstr "Bản lưu đã tồn tại."
+
+msgid "Archive and vault"
+msgstr "Bản lưu và kho"
+
+msgid "Archive operation"
+msgstr "Hoạt động lưu"
+
+msgid "Archive operation failed. Retry."
+msgstr "Hoạt động lưu thất bại. Thử lại."
+
+msgid "Archives"
+msgstr "Bản lưu"
+
+msgid "Assume full ZIP"
+msgstr "Giả sử ZIP đầy đủ"
+
+msgid "At least 12 characters"
+msgstr "Ít nhất 12 ký tự"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Ít nhất 12 ký tự · Chỉ Wi-Fi tin cậy"
+
+msgid "At least 40 GiB"
+msgstr "Ít nhất 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Ít nhất 50 GiB · Chỉ khoảng trống"
+
+msgid "At least 64 GiB"
+msgstr "Ít nhất 64 GiB"
+
+msgid "August"
+msgstr "Tháng 8"
+
+msgid "Authenticate at startup"
+msgstr "Xác thực khi khởi động"
+
+msgid "Authenticate for repair"
+msgstr "Xác thực để sửa chữa"
+
+msgid "Authentication"
+msgstr "Xác thực"
+
+msgid "Authentication failed"
+msgstr "Lỗi xác thực"
+
+msgid "Auto"
+msgstr "Tự động"
+
+msgid "Auto-rotate"
+msgstr "Tự động xoay"
+
+msgid "Automatic brightness"
+msgstr "Độ sáng tự động"
+
+msgid "Automatic diagnosis"
+msgstr "Chẩn đoán tự động"
+
+msgid "Available"
+msgstr "Có sẵn"
+
+msgid "Back"
+msgstr "Lùi"
+
+msgid "Back to partitions"
+msgstr "Quay lại các phân vùng"
+
+msgid "Back to split"
+msgstr "Quay lại phân chia"
+
+msgid "Back up over SSH"
+msgstr "Bảo vệ qua SSH"
+
+msgid "Backup"
+msgstr "Sao lưu"
+
+msgid "Backup acknowledgment"
+msgstr "Nhận biết sao lưu"
+
+msgid "Backup mismatch"
+msgstr "Không phù hợp sao lưu"
+
+msgid "Backup passphrase"
+msgstr "Mật khẩu dự trữ"
+
+msgid "Backup tools"
+msgstr "Công cụ sao lưu"
+
+msgid "Backup verified · Review install"
+msgstr "Bản sao đã được kiểm tra · Xem lại cài đặt"
+
+msgid "Backups"
+msgstr "Bản sao"
+
+msgid "Bad"
+msgstr "Xấu."
+
+msgid "Bad image digest"
+msgstr "Tổng kiểm tra ảnh sai"
+
+msgid "Bad sparse header"
+msgstr "Tiêu đề ảnh không hợp lệ"
+
+msgid "Battery"
+msgstr "Pin"
+
+msgid "Battery and temperature"
+msgstr "Pin và nhiệt độ"
+
+msgid "Battery health"
+msgstr "Sức chứa của pin"
+
+msgid "Battery temperature"
+msgstr "Nhiệt độ pin"
+
+msgid "Battery, thermals and storage"
+msgstr "Pin, nhiệt độ và lưu trữ"
+
+msgid "Before and after"
+msgstr "Trước và sau"
+
+msgid "Before · "
+msgstr "Trước · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Chỉ USB trống. Không thể hủy. Đừng tháo cắm."
+
+msgid "Blocked"
+msgstr "Chặn"
+
+msgid "Boot"
+msgstr "Khởi động"
+
+msgid "Boot and error logs"
+msgstr "Nhật ký khởi động và lỗi"
+
+msgid "Boot and slots"
+msgstr "Bộ nhớ và khe"
+
+msgid "Boot chain"
+msgstr "Chuỗi khởi động"
+
+msgid "Boot events"
+msgstr "Sự kiện khởi động"
+
+msgid "Boot logs"
+msgstr "Nhật ký khởi động"
+
+msgid "Boot rescue"
+msgstr "Cứu tàu"
+
+msgid "Boot rescue?"
+msgstr "Cứu thuyền?"
+
+msgid "Boot slot A?"
+msgstr "Hồ sơ A?"
+
+msgid "Boot slot B?"
+msgstr "Hồ sơ B?"
+
+msgid "Boot slots"
+msgstr "Hộp đĩa khởi động"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Tình trạng khởi động · Cần 4 MiB"
+
+msgid "Boot system A"
+msgstr "Hệ thống khởi động A"
+
+msgid "Boot system B"
+msgstr "Hệ thống khởi động B"
+
+msgid "Boot timeout"
+msgstr "Thời hạn khởi động"
+
+msgid "Brightness"
+msgstr "Độ sáng"
+
+msgid "Brightness control unavailable."
+msgstr "Không thể điều khiển độ sáng."
+
+msgid "Browse archives"
+msgstr "Truy cập các kho lưu"
+
+msgid "Browse files"
+msgstr "Trình duyệt tập tin"
+
+msgid "Browse members"
+msgstr "Trình duyệt thành viên"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Chọn để nhân bản"
+
+msgid "Btrfs snapshots"
+msgstr "Hình chụp Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Địa điểm bận hoặc sao chép"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · chỉ đọc"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·   root ·  writeable"
+
+msgid "CHROOT options"
+msgstr "Tùy chọn CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Quản trị · Có thể ghi"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Phục hồi DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Sửa chữa hệ thống"
+
+msgid "CPU auto"
+msgstr "CPU tự động"
+
+msgid "CPU saver"
+msgstr "Bảo vệ CPU"
+
+msgid "Cache"
+msgstr "Sẵn"
+
+msgid "Calibration required"
+msgstr "Cần cân chỉnh"
+
+msgid "Cancel"
+msgstr "Huỷ"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Không thể tìm thấy hoặc cài đặt Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Không thể kiểm tra tập tin."
+
+msgid "Cannot open file session."
+msgstr "Không thể mở tập tin."
+
+msgid "Cannot open provisioning input"
+msgstr "Không thể mở đầu vào cung cấp"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Không thể đọc tập tin lưu. Liên kết, tập tin đặc biệt và đường dẫn không an toàn bị từ chối. Giới hạn 10,000 mục nhập và 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Không thể đọc chìa khóa"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Không thể sử dụng kho lưu này. Kiểm tra chữ ký của nhà xuất bản."
+
+msgid "Capacity"
+msgstr "Dung lượng"
+
+msgid "Capacity unknown"
+msgstr "Không biết dung lượng"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Lỗi ghi hình. Kiểm tra tài khoản đăng nhập, pin và kết nối USB."
+
+msgid "Change GPT"
+msgstr "Thay đổi GPT"
+
+msgid "Changed"
+msgstr "Đổi"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Các thay đổi đã được lưu vào đĩa. Một lệnh sai có thể ngăn Fedora khởi động. Nhấn exit để thoát."
+
+msgid "Charging"
+msgstr "Sạc pin"
+
+msgid "Check"
+msgstr "Kiểm tra"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Kiểm tra các công cụ và quyền hạn của Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Kiểm tra USB, kích thước ZIP và RAM trống."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Kiểm tra Wi-Fi và khóa SSH của anh."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Kiểm tra Wi-Fi, the SSH Địa điểm, known_hosts và id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Kiểm tra và sửa ext4"
+
+msgid "Check available memory and session."
+msgstr "Kiểm tra bộ nhớ và phiên chạy."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Kiểm tra sức khỏe pin, sạc (ít nhất 40%), không gian Fedora (8 GiB) và giới hạn lưu trữ. Để lại 2 GiB trống trên mục đích."
+
+msgid "Check battery, packages and storage."
+msgstr "Kiểm tra pin, hộp và kho."
+
+msgid "Check charge and free space."
+msgstr "Kiểm tra sạc và không gian."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kiểm tra thất bại. GPT không thay đổi."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kiểm tra thất bại, kiểm tra âm lượng và pin."
+
+msgid "Check kernel"
+msgstr "Kiểm tra nhân"
+
+msgid "Check password length"
+msgstr "Kiểm tra độ dài mật khẩu"
+
+msgid "Check space and battery."
+msgstr "Kiểm tra chỗ và pin."
+
+msgid "Check system"
+msgstr "Kiểm tra hệ thống"
+
+msgid "Check system health"
+msgstr "Kiểm tra sức khỏe hệ thống"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Kiểm tra chuỗi USB, mật khẩu, khoảng trống và tên mục tiêu. Tập tin hiện có không bao giờ được ghi đè."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kiểm tra cáp dữ liệu và cổng USB trên máy tính. Cố gắng kết nối lại."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Kiểm tra ổ USB ext4 và mật khẩu. Chỉ hỗ trợ, phân vùng trống có thể đọc. Các tập tin hiện có được giữ lại."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Kiểm tra bản sao lưu đầy đủ và mọi liên kết trên cùng một mục tiêu. Nếu cần thiết, bắt đầu sao chép đầy đủ mới."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Kiểm tra cơ sở dữ liệu gói, cập nhật Fedora hoặc cài đặt lại các gói cốt lõi. Nâng cấp để xem bản ghi DNF mới nhất."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Kiểm tra bản ghi khởi động trước xem có quá thời gian không. Cắt thiết bị USB và thử lại."
+
+msgid "Check your input."
+msgstr "Kiểm tra đầu vào."
+
+msgid "Check, upgrade or repair"
+msgstr "Kiểm tra, nâng cấp hoặc sửa chữa"
+
+msgid "Checking SSH…"
+msgstr "Đang kiểm tra SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Đang kiểm tra tập hợp ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Kiểm tra chữ ký và nội dung…"
+
+msgid "Checking system…"
+msgstr "Kiểm tra hệ thống…"
+
+msgid "Choose a home file to restore"
+msgstr "Chọn tập tin nhà để phục hồi"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Hãy chọn một tên mới trong thư mục đã có."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Chọn một phân vùng   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Cài đặt sạch sẽ xóa tất cả dữ liệu người dùng. Viết super, userdata và dtbo hoạt động và khởi động. Kiểm tra các bản sao lưu và đường dẫn khôi phục bên ngoài."
+
+msgid "Clean packages"
+msgstr "Dọn dẹp gói"
+
+msgid "Cleanup"
+msgstr "Dọn dẹp"
+
+msgid "Cleanup plan"
+msgstr "Kế hoạch dọn dẹp"
+
+msgid "Clear"
+msgstr "Dọn sạch"
+
+msgid "Clear history"
+msgstr "Xoá lịch sử"
+
+msgid "Clear package cache"
+msgstr "Xoá bộ nhớ tạm gói"
+
+msgid "Clear sideload files"
+msgstr "Xoá các tập tin sideload"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Không có đồng hồ. Đồng bộ thời gian trong Fedora."
+
+msgid "Close"
+msgstr "Đóng"
+
+msgid "Close connections first"
+msgstr "Đóng kết nối trước"
+
+msgid "Close terminal"
+msgstr "Đóng máy chủ"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Đóng các giao dịch và sử dụng phiên chạy quản trị cục bộ."
+
+msgid "Close transfers first."
+msgstr "Kết thúc chuyển giao trước."
+
+msgid "Cold"
+msgstr "Lạnh"
+
+msgid "Columns"
+msgstr "Cột"
+
+msgid "Compare"
+msgstr "So sánh"
+
+msgid "Compare home files in two archives"
+msgstr "So sánh các tập tin home trong hai kho lưu"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "So sánh khóa ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "So sánh dấu vân tay PC"
+
+msgid "Completed"
+msgstr "Hoàn tất"
+
+msgid "Confirm"
+msgstr "Kiểm tra lại"
+
+msgid "Confirm action"
+msgstr "Xác nhận hành động"
+
+msgid "Confirm on device"
+msgstr "Xác nhận trên thiết bị"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Kiểm tra màn hình cảm ứng."
+
+msgid "Confirm operation"
+msgstr "Xác nhận hành động"
+
+msgid "Confirmation mismatch"
+msgstr "Không phù hợp xác nhận"
+
+msgid "Confirmed"
+msgstr "Đã xác nhận."
+
+msgid "Connect"
+msgstr "Kết nối"
+
+msgid "Connect a USB data cable"
+msgstr "Cắm cáp dữ liệu USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Cắm cáp dữ liệu USB cho MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Kết nối cáp dữ liệu USB với máy tính."
+
+msgid "Connect from PC"
+msgstr "Kết nối từ máy tính"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Cắm một ổ USB ext4 có không gian trống. Việc này chỉ thay đổi bảng phân vùng. Tập tin không được di chuyển và không có hệ điều hành được cài đặt. Dữ liệu có thể bị mất."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Kết nối với Wi-Fi trước."
+
+msgid "Connect with password"
+msgstr "Kết nối bằng mật khẩu"
+
+msgid "Connected"
+msgstr "Đã kết nối"
+
+msgid "Connecting"
+msgstr "Đang kết nối"
+
+msgid "Connecting…"
+msgstr "Đang kết nối…"
+
+msgid "Connection details"
+msgstr "Chi tiết kết nối"
+
+msgid "Connection failed"
+msgstr "Kết nối thất bại"
+
+msgid "Connection failed. Check the password."
+msgstr "Lỗi kết nối. Kiểm tra mật khẩu."
+
+msgid "Connections"
+msgstr "Kết nối"
+
+msgid "Continue"
+msgstr "Tiếp tục"
+
+msgid "Continue to Fedora"
+msgstr "Tiếp tục đến Fedora"
+
+msgid "Cool"
+msgstr "Tốt lắm."
+
+msgid "Copied and verified"
+msgstr "Bản sao và xác nhận"
+
+msgid "Copy"
+msgstr "Chép"
+
+msgid "Copy and verify"
+msgstr "Sao chép và kiểm tra"
+
+msgid "Copy files to USB"
+msgstr "Sao chép tập tin vào USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Sao chép trước khi di chuyển giữa các đĩa."
+
+msgid "Copy here"
+msgstr "Chép vào đây"
+
+msgid "Copy queue"
+msgstr "Sao chép hàng đợi"
+
+msgid "Copy to"
+msgstr "Sao chép vào"
+
+msgid "Copying"
+msgstr "Chép"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Không thể áp dụng chế độ CPU cho tất cả các cụm."
+
+msgid "Could not save. Remove a key."
+msgstr "Không thể lưu. Bỏ khóa."
+
+msgid "Create"
+msgstr "Tạo"
+
+msgid "Create ZIP"
+msgstr "Tạo ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Tạo một bức ảnh chụp hay một bản sao có thể ghi"
+
+msgid "Create folder"
+msgstr "Tạo thư mục"
+
+msgid "Create…"
+msgstr "Tạo…"
+
+msgid "Critical"
+msgstr "Nguy hiểm"
+
+msgid "Current administrator session"
+msgstr "Giai đoạn quản trị hiện tại"
+
+msgid "Current boot"
+msgstr "Bắt đầu hiện tại"
+
+msgid "Current layout"
+msgstr "Bố trí hiện tại"
+
+msgid "Current layout and new plan"
+msgstr "Bố trí hiện tại và kế hoạch mới"
+
+msgid "Custom names and order"
+msgstr "Tên và thứ tự tự chọn"
+
+msgid "Cut"
+msgstr "Cắt"
+
+msgid "DEFLATE init"
+msgstr "Không thể bắt đầu DEFLATE"
+
+msgid "DNF cache"
+msgstr "Bộ nhớ tạm DNF"
+
+msgid "DNF check"
+msgstr "Kiểm tra DNF"
+
+msgid "DNF completed."
+msgstr "DNF hoàn tất."
+
+msgid "DNF job running…"
+msgstr "Công việc DNF đang chạy…"
+
+msgid "DNF packages"
+msgstr "Gói DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF cài đặt lại bash, coreutils, RPM và dnf5. Giữ điện cho đến khi công việc hoàn thành."
+
+msgid "DNF reported an error."
+msgstr "DNF báo cáo lỗi."
+
+msgid "DNF update"
+msgstr "DNF cập nhật"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF cập nhật không gian người dùng Fedora. Hạt nhân, Phục hồi và các gói khởi động bị loại trừ. Giữ điện cho đến khi công việc hoàn thành."
+
+msgid "Dark"
+msgstr "Đen"
+
+msgid "Data allocation"
+msgstr "Phân bổ dữ liệu"
+
+msgid "Data loss consent"
+msgstr "Chấp thuận mất dữ liệu"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Có thể dữ liệu bị mất. Nhập chính xác để xác nhận."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Dữ liệu trên phân vùng đã chọn có thể bị mất. Kiểm tra số phân vùng và số sao lưu. Không thể hủy việc ghi."
+
+msgid "Data partitions"
+msgstr "Phân vùng dữ liệu"
+
+msgid "Data · "
+msgstr "Ngày · "
+
+msgid "Date ↓"
+msgstr "Ngày ↓"
+
+msgid "Dead"
+msgstr "Chết rồi."
+
+msgid "December"
+msgstr "Tháng 12"
+
+msgid "Decrypt"
+msgstr "Đổi mật khẩu"
+
+msgid "Decrypt file"
+msgstr "Tập tin giải mã"
+
+msgid "Delete"
+msgstr "Xoá"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Xoá tài khoản, dữ liệu cá nhân và ứng dụng đã thêm?"
+
+msgid "Delete files"
+msgstr "Xoá tệp"
+
+msgid "Delete staged files?"
+msgstr "Xoá tập tin đang chờ?"
+
+msgid "Delete…"
+msgstr "Xoá…"
+
+msgid "Deny"
+msgstr "Từ chối"
+
+msgid "Dependencies"
+msgstr "Tùy thuộc"
+
+msgid "Dependencies and core files"
+msgstr "Tập tin phụ thuộc và cốt lõi"
+
+msgid "Desktop"
+msgstr "Bàn làm việc"
+
+msgid "Details"
+msgstr "Chi tiết"
+
+msgid "Detected"
+msgstr "Đã phát hiện"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Device mode"
+msgstr "Chế độ thiết bị"
+
+msgid "Device status"
+msgstr "Tình trạng thiết bị"
+
+msgid "Device, versions and installation"
+msgstr "Thiết bị, phiên bản và cài đặt"
+
+msgid "Devices"
+msgstr "Thiết bị"
+
+msgid "Diagnose"
+msgstr "Chẩn đoán"
+
+msgid "Diagnostics"
+msgstr "Chẩn đoán"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Chẩn đoán và toàn vẹn RPM"
+
+msgid "Disabled"
+msgstr "Tắt"
+
+msgid "Discard RAM copy"
+msgstr "Bỏ bản sao RAM"
+
+msgid "Discharging"
+msgstr "Đang tắt"
+
+msgid "Disconnect"
+msgstr "Tắt kết nối"
+
+msgid "Disconnected"
+msgstr "Tắt kết nối"
+
+msgid "Disk"
+msgstr "Đĩa"
+
+msgid "Disk & network"
+msgstr "Đĩa & mạng"
+
+msgid "Disk check"
+msgstr "Kiểm tra đĩa"
+
+msgid "Disk passphrase"
+msgstr "Mật khẩu đĩa"
+
+msgid "Disk report"
+msgstr "Báo cáo đĩaName"
+
+msgid "Disk response unavailable"
+msgstr "Không có đáp ứng đĩa"
+
+msgid "Disk usage"
+msgstr "Sử dụng đĩa"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Đĩa · UFS + USB  /  Mạng · Không bao gồm vòng quay"
+
+msgid "Display"
+msgstr "Hiển thị"
+
+msgid "Display and CPU"
+msgstr "Hiện và CPU"
+
+msgid "Display and appearance"
+msgstr "Hiển thị và ngoại hình"
+
+msgid "Display, security and input"
+msgstr "Màn hình, bảo mật và nhập liệu"
+
+msgid "Done"
+msgstr "Xong"
+
+msgid "Download"
+msgstr "Tải về"
+
+msgid "Download system archive"
+msgstr "Tải về kho hệ thống"
+
+msgid "Downloading"
+msgstr "Đang tải về"
+
+msgid "Downloading system…"
+msgstr "Tải về hệ thống…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Tải về và tải bên cạnh ADB"
+
+msgid "Dual"
+msgstr "Hai hệ thống"
+
+msgid "Duplicate files"
+msgstr "Tập tin sao chép"
+
+msgid "Each account has its own trusted computers."
+msgstr "Mỗi tài khoản có máy tính đáng tin cậy riêng của nó."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Mỗi bản sao hệ thống tương ứng với khe khởi động của nó."
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Empty folder"
+msgstr "Thư mục rỗng"
+
+msgid "Enable 5 min"
+msgstr "Bật 5 min"
+
+msgid "Enabled"
+msgstr "Bật"
+
+msgid "Encrypt"
+msgstr "Mã hóa"
+
+msgid "Encrypt and back up"
+msgstr "Mã hóa và sao lưu"
+
+msgid "Encrypt file"
+msgstr "Mã hóa tập tin"
+
+msgid "Encrypted USB backup"
+msgstr "Bản sao lưu USB mã hóa"
+
+msgid "Encrypted partition backups"
+msgstr "Bản sao lưu phân vùng mã hóa"
+
+msgid "Encrypted remote backup"
+msgstr "Bản sao lưu từ xa được mã hóa"
+
+msgid "Encryption"
+msgstr "Mật mã hoá"
+
+msgid "Enter"
+msgstr "Vào"
+
+msgid "Enter the backup passphrase."
+msgstr "Nhập mật khẩu dự phòng."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Nhập nguyên bản userdata Kết nối."
+
+msgid "Erase"
+msgstr "Xoá"
+
+msgid "Erase all data and install"
+msgstr "Xoá tất cả dữ liệu và cài đặt"
+
+msgid "Erase and install"
+msgstr "Xoá và cài đặt"
+
+msgid "Error "
+msgstr "Lỗi "
+
+msgid "Error help"
+msgstr "Trợ giúp lỗi"
+
+msgid "Errors"
+msgstr "Lỗi"
+
+msgid "Errors corrected."
+msgstr "Lỗi được sửa."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Đã phát hiện lỗi. Bảo vệ trước khi thử sửa chữa tự động."
+
+msgid "Estimate"
+msgstr "Ước tính"
+
+msgid "Estimate includes excluded files."
+msgstr "Ước tính bao gồm các tập tin bị loại trừ."
+
+msgid "Estimate unavailable"
+msgstr "Ước tính không có"
+
+msgid "Estimated full in · "
+msgstr "Ước tính đầy đủ · "
+
+msgid "Estimated wear · A"
+msgstr "Ước tính hư hỏng · A"
+
+msgid "Estimated wear · B"
+msgstr "Ước tính hư hỏng · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ngoại trừ khởi động, firmware, khóa đã biết và cache."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ngoại trừ những thứ bổ sung · 0 – 100%"
+
+msgid "Execute"
+msgstr "Thực hiện"
+
+msgid "Existing dual boot"
+msgstr "Bắt đầu đôi hiện có"
+
+msgid "Existing files are preserved."
+msgstr "Các tập tin hiện có được bảo tồn."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Các phân vùng hiện có không thể được tính hai lần."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Chờ đợi Uke Fedora manifest.json, SHA256SUMS, boot.img và linux.img hoặc userdata.img."
+
+msgid "Expired"
+msgstr "Quá hạn"
+
+msgid "Export"
+msgstr "Xuất"
+
+msgid "Export as a file on USB"
+msgstr "Xuất khẩu như tập tin trên USB"
+
+msgid "Export image"
+msgstr "Xuất ảnh"
+
+msgid "Export to USB"
+msgstr "Xuất sang USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Xuất ảnh không mã hóa vào USB"
+
+msgid "External volume"
+msgstr "Độ lớn bên ngoài"
+
+msgid "Extract"
+msgstr "Xuất"
+
+msgid "Extract to folder"
+msgstr "Xuất vào thư mục"
+
+msgid "Extraction folder"
+msgstr "Thư mục nén"
+
+msgid "Extras"
+msgstr "Bổ sung"
+
+msgid "Failed service start"
+msgstr "Lỗi khởi động dịch vụ"
+
+msgid "Failed services"
+msgstr "Dịch vụ thất bại"
+
+msgid "Failed. Check your entries."
+msgstr "Kiểm tra các mục nhập của bạn."
+
+msgid "Fastboot pair prepared"
+msgstr "Cặp Fastboot đã sẵn sàng"
+
+msgid "February"
+msgstr "Tháng 2"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / · CHROOT có thể ghi"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Tập tin Fedora và trang chủ của tài khoản này. Không bao gồm khởi động, phần cứng, khóa đã biết và bộ nhớ đệm. Tập hợp cá nhân có thể chứa dữ liệu nhạy cảm."
+
+msgid "Fedora in "
+msgstr "Fedora trong "
+
+msgid "Fedora only"
+msgstr "Chỉ Fedora"
+
+msgid "Fedora packages"
+msgstr "Gói Fedora"
+
+msgid "Fedora repair center"
+msgstr "Trung tâm sửa chữa Fedora"
+
+msgid "Fedora root"
+msgstr "Thư mục gốc Fedora"
+
+msgid "Fedora root verified"
+msgstr "Kiểm tra root Fedora"
+
+msgid "Fedora share"
+msgstr "Tập hợp Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Phần thưởng Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora sử dụng tất cả khoảng trống còn lại sau các phần mở rộng."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Ít nhất 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Đọc và viết"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, đĩa và dòng lệnh"
+
+msgid "Fetching GitHub releases…"
+msgstr "Đang lấy bản phát hành GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Đang lấy bản phát hành…"
+
+msgid "File changed. Select it again."
+msgstr "Tập tin đã thay đổi. Chọn lại."
+
+msgid "File copy"
+msgstr "Sao chép tập tin"
+
+msgid "File could not be saved"
+msgstr "Không thể lưu tập tin"
+
+msgid "File details"
+msgstr "Chi tiết tập tin"
+
+msgid "File integrity"
+msgstr "Tập tin toàn vẹn"
+
+msgid "File name"
+msgstr "Tên tệp"
+
+msgid "File operation in progress."
+msgstr "Hoạt động tập tin đang diễn ra."
+
+msgid "File restored"
+msgstr "Tập tin đã khôi phục"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Dịch vụ tập tin đã ngừng. Mạng vẫn đang hoạt động."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Chia sẻ tập tin và thiết bị cuối yêu cầu mật khẩu quản trị viên."
+
+msgid "File system"
+msgstr "Hệ thống tệp"
+
+msgid "File systems"
+msgstr "Hệ thống tập tin"
+
+msgid "File transfer · Back to SSH"
+msgstr "Truyền tập tin · Quay lại SSH"
+
+msgid "Files"
+msgstr "Tệp"
+
+msgid "Files and shell"
+msgstr "Tập tin và vỏ"
+
+msgid "Files extracted"
+msgstr "Tập tin đã nén"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Tập tin sẽ đi vào thư mục mới Uke-… thư mục trong nhà bạn. Bảo tồn các tập tin hiện có."
+
+msgid "Filesystem"
+msgstr "Hệ thống tệp"
+
+msgid "Filesystem check"
+msgstr "Kiểm tra hệ thống tập tin"
+
+msgid "Filesystem clean."
+msgstr "Hệ thống tập tin sạch."
+
+msgid "Filters"
+msgstr "Bộ lọc"
+
+msgid "First install"
+msgstr "Cài đặt đầu tiên"
+
+msgid "First only"
+msgstr "Chỉ đầu tiên thôi"
+
+msgid "Flashlight"
+msgstr "Đèn pinName"
+
+msgid "Flashlight unavailable."
+msgstr "Không có đèn pin."
+
+msgid "Flashlight · 60 s"
+msgstr "Đèn pinName · 60 s"
+
+msgid "Folder"
+msgstr "Thư mục"
+
+msgid "Folders and permissions"
+msgstr "Thư mục và quyền"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Đối với USB, nhập Backup from Home."
+
+msgid "Forget"
+msgstr "Quên đi."
+
+msgid "Forget saved network?"
+msgstr "Quên mạng lưu?"
+
+msgid "Forget this computer"
+msgstr "Quên máy tính này đi."
+
+msgid "Format status unavailable"
+msgstr "Không có trạng thái định dạng"
+
+msgid "Format unverified"
+msgstr "Định dạng chưa kiểm tra"
+
+msgid "Formatting ext4"
+msgstr "Đang định dạng ext4"
+
+msgid "Free space and cache"
+msgstr "Vùng trống và bộ nhớ tạm"
+
+msgid "Friday"
+msgstr "Thứ sáu"
+
+msgid "Full"
+msgstr "Đã sạc đầy"
+
+msgid "Full + reserve"
+msgstr "Đầy + dự trữ"
+
+msgid "Full backup"
+msgstr "Bản sao toàn bộ"
+
+msgid "Full file backup"
+msgstr "Bản sao toàn bộ tập tin"
+
+msgid "Full or incremental"
+msgstr "Toàn bộ hay tăng dần"
+
+msgid "Full stall"
+msgstr "Bộ nhớ đầy"
+
+msgid "GPT and rollback"
+msgstr "GPT và quay lại"
+
+msgid "GPT change · Data loss risk"
+msgstr "Thay đổi GPT · Rủi ro mất dữ liệu"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Thay đổi GPT có thể xóa dữ liệu. Hệ thống tập tin không được di chuyển."
+
+msgid "GPT digest failed"
+msgstr "Lỗi tổng hợp GPT"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT không phục hồi tập tin. Cần sao lưu cá nhân."
+
+msgid "GPT header checksum differs"
+msgstr "Tổng kiểm tra đầu GPT khác nhau"
+
+msgid "GPT map and USB edits"
+msgstr "Sửa bản đồ GPT và USB"
+
+msgid "GPT name"
+msgstr "Tên GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Đọc nguồn GPT không hoàn chỉnh"
+
+msgid "GPT tools"
+msgstr "Công cụ GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "Kiểm tra GPT. Cài đặt hình ảnh hệ thống trước khi khởi động."
+
+msgid "Gateway"
+msgstr "Cổng"
+
+msgid "Generations"
+msgstr "Thế hệ"
+
+msgid "GitHub access or verification failed."
+msgstr "Truy cập hoặc xác thực GitHub thất bại."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP cục bộ và USB"
+
+msgid "Go back"
+msgstr "Đi lùi"
+
+msgid "Go to path · home / usb"
+msgstr "Đi đến đường dẫn · home / USB"
+
+msgid "Good"
+msgstr "Tốt"
+
+msgid "Graphics"
+msgstr "Đồ họa"
+
+msgid "Grid"
+msgstr "Lưới"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Grow…"
+msgstr "To lên…"
+
+msgid "Help"
+msgstr "Trợ giúp"
+
+msgid "Hidden"
+msgstr "Ẩn"
+
+msgid "Hidden SSID"
+msgstr "SSID ẩn"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi ẩn"
+
+msgid "Hide"
+msgstr "Ẩn"
+
+msgid "Hide hidden files"
+msgstr "Ẩn tập tin ẩn"
+
+msgid "Hide keyboard"
+msgstr "Ẩn bàn phím"
+
+msgid "History"
+msgstr "Lịch sử"
+
+msgid "Home"
+msgstr "Nhà"
+
+msgid "Home files"
+msgstr "Tập tin nhà"
+
+msgid "Home files differing between the selected archives"
+msgstr "Tập tin nhà khác nhau giữa các kho lưu đã chọn"
+
+msgid "Home folder"
+msgstr "Thư mục Nhà"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Thư mục nhà · Tập tin đơn · Tối đa 1 GiB"
+
+msgid "Hot"
+msgstr "Nóng"
+
+msgid "I understand. Continue"
+msgstr "Tôi hiểu rồi, tiếp tục đi."
+
+msgid "I verified my backup and recovery path"
+msgstr "Tôi đã kiểm tra đường dẫn sao lưu và phục hồi"
+
+msgid "I/O error"
+msgstr "Lỗi I/ O"
+
+msgid "Identifiers hidden."
+msgstr "Giấu danh tính."
+
+msgid "Idle"
+msgstr "Đứng yên"
+
+msgid "Image"
+msgstr "Ảnh đĩa"
+
+msgid "Image exported to USB"
+msgstr "Ảnh đã xuất sang USB"
+
+msgid "Image overflow"
+msgstr "Ảnh vượt quá dung lượng"
+
+msgid "Image verified"
+msgstr "Ảnh đã được kiểm tra"
+
+msgid "Image · Read only"
+msgstr "Ảnh · Chỉ đọc"
+
+msgid "Incremental"
+msgstr "Sao lưu tăng dần"
+
+msgid "Incremental backup"
+msgstr "Sao lưu tăng dần"
+
+msgid "Information"
+msgstr "Thông tin"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Đầu vào"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Kiểm tra hoặc sửa chữa trong chroot có thể viết"
+
+msgid "Install age"
+msgstr "Cài đặt tuổi"
+
+msgid "Install stopped · "
+msgstr "Cài đặt ngừng lại · "
+
+msgid "Installation"
+msgstr "Cài đặt"
+
+msgid "Installation and partitioning"
+msgstr "Cài đặt và phân vùng"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Cài đặt bị chặn. Kiểm tra phiên chạy và đĩa."
+
+msgid "Installed"
+msgstr "Đã cài"
+
+msgid "Installed · Four partitions verified"
+msgstr "Cài đặt · Kiểm tra bốn phân vùng"
+
+msgid "Insufficient free space."
+msgstr "Không đủ không gian."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Không đủ không gian. Kiểm tra dung lượng và các phân vùng tùy chọn."
+
+msgid "Interface language"
+msgstr "Ngôn ngữ giao diện"
+
+msgid "Interface scale"
+msgstr "Mức độ giao diện"
+
+msgid "Internal layout"
+msgstr "Bố trí nội bộ"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Tự động tiếp tục tải về"
+
+msgid "Invalid compressed data"
+msgstr "Dữ liệu nén sai"
+
+msgid "Invalid extent"
+msgstr "Dải đĩa không hợp lệ"
+
+msgid "Invalid name"
+msgstr "Tên không đúng"
+
+msgid "Invalid optional size."
+msgstr "Cỡ tùy chọn không hợp lệ."
+
+msgid "Invalid partition"
+msgstr "Phân vùng không hợp lệ"
+
+msgid "Invalid signature"
+msgstr "Chữ ký không đúng"
+
+msgid "Invalid value. Check the size."
+msgstr "Giá trị không hợp lệ. Kiểm tra kích cỡ."
+
+msgid "Irreversible · Active slot"
+msgstr "Không thể đảo ngược · Hộp thoại hoạt động"
+
+msgid "January"
+msgstr "Tháng 1"
+
+msgid "Join Wi-Fi"
+msgstr "Gặp Wi-Fi"
+
+msgid "July"
+msgstr "Tháng 7"
+
+msgid "June"
+msgstr "Tháng 6"
+
+msgid "KDE and GNOME"
+msgstr "KDE và GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Giữ tập tin hay bắt đầu lại"
+
+msgid "Keep my personal files"
+msgstr "Giữ hồ sơ cá nhân của tôi."
+
+msgid "Keep power and USB connected."
+msgstr "Giữ điện và USB kết nối."
+
+msgid "Keep power and storage connected."
+msgstr "Giữ điện và lưu trữ kết nối."
+
+msgid "Keep power on until completion."
+msgstr "Giữ điện cho đến khi hoàn thành."
+
+msgid "Keep power on until the job completes."
+msgstr "Giữ điện cho đến khi công việc hoàn thành."
+
+msgid "Keep the system"
+msgstr "Giữ hệ thống"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Giữ máy tính bật cho đến khi kết thúc."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Giữ cụm từ mật khẩu của bạn. Nó không thể khôi phục."
+
+msgid "Kernel"
+msgstr "Nhân"
+
+msgid "Kernel and channel"
+msgstr "Nhân và kênh"
+
+msgid "Kernel oops"
+msgstr "Oops hạt nhân"
+
+msgid "Kernel panic"
+msgstr "Cơn sợ hạt nhân"
+
+msgid "Kernel recovery"
+msgstr "Phục hồi nhân"
+
+msgid "Kernel · "
+msgstr "Nhân · "
+
+msgid "Key exists. Use session only."
+msgstr "Chìa khóa đã có. Chỉ dùng phiên chạy."
+
+msgid "Key installation failed."
+msgstr "Lỗi cài đặt khóa."
+
+msgid "Keyboard"
+msgstr "Bàn phím"
+
+msgid "Keyboard layout"
+msgstr "Bố trí bàn phím"
+
+msgid "Keyboard layout and devices"
+msgstr "Bộ sắp xếp bàn phím và thiết bị"
+
+msgid "Keys only"
+msgstr "Chỉ phím"
+
+msgid "Keys only · 15 min"
+msgstr "Chỉ phím · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · Chỉ đọc"
+
+msgid "Language"
+msgstr "Ngôn ngữ"
+
+msgid "Language and input"
+msgstr "Ngôn ngữ và nhập"
+
+msgid "Language name"
+msgstr "Tiếng Việt"
+
+msgid "Last byte"
+msgstr "Byte cuối"
+
+msgid "Latest known local package"
+msgstr "Gói cục bộ mới nhất được biết"
+
+msgid "Layout"
+msgstr "Bố trí"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Các thay đổi layout ảnh hưởng đến toàn bộ khu vực dữ liệu."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Để lại ít nhất 64 GiB cho Android."
+
+msgid "Leaving cancels the download."
+msgstr "Rời khỏi sẽ hủy tải xuống."
+
+msgid "Light"
+msgstr "Ánh sáng"
+
+msgid "Lines examined · "
+msgstr "Đường kiểm tra · "
+
+msgid "Linux space"
+msgstr "Không gian Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly summary (bằng tiếng Anh)"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly không có phụ kiện sử dụng sẵn userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Tự chọn"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Không có bộ chọn"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Phân vùng tùy chọn"
+
+msgid "List"
+msgstr "Danh sách"
+
+msgid "List truncated"
+msgstr "Danh sách bị cắt"
+
+msgid "Local "
+msgstr "Cục bộ "
+
+msgid "Local ZIP"
+msgstr "ZIP cục bộ"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Mạng cục bộ · OpenSSH"
+
+msgid "Lock"
+msgstr "Khoá"
+
+msgid "Lock and monitor"
+msgstr "Khoá và theo dõi"
+
+msgid "Lock and session"
+msgstr "Khoá và phiên chạy"
+
+msgid "Lock private screens"
+msgstr "Khoá màn hình riêng"
+
+msgid "Lock rotation"
+msgstr "Đóng quay"
+
+msgid "Lock when idle at home"
+msgstr "Khoá khi không làm gì ở nhà"
+
+msgid "Locking cancels the paused queue."
+msgstr "Đóng hủy hàng đợi tạm dừng."
+
+msgid "Locking ends authorization."
+msgstr "Khóa kết thúc quyền truy cập."
+
+msgid "Logs"
+msgstr "Bản ghi"
+
+msgid "Looking for archives…"
+msgstr "Đang tìm kiếm các tập tin lưu trữ…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Tập tin cá nhân"
+
+msgid "MTP + serial shell"
+msgstr "MTP + bộ phận vỏ chuỗi"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Đọc và ghi"
+
+msgid "MTP · Read only"
+msgstr "MTP · Chỉ đọc"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Làm một bản sao cục bộ của root tập con trên cùng ổ đĩa. Các âm lượng con lồng được loại trừ."
+
+msgid "Manage keys"
+msgstr "Quản lý chìa khóa"
+
+msgid "Manual"
+msgstr "Sử dụng tay"
+
+msgid "Manual capacity"
+msgstr "Khả năng thủ công"
+
+msgid "March"
+msgstr "Tháng 3"
+
+msgid "May"
+msgstr "Tháng 5"
+
+msgid "Measured power"
+msgstr "Công suất đo"
+
+msgid "Memory"
+msgstr "Bộ nhớ"
+
+msgid "Memory in use"
+msgstr "Bộ nhớ đang dùng"
+
+msgid "Memory pressure · 10 s"
+msgstr "Áp suất bộ nhớ · 10 s"
+
+msgid "Memory settings"
+msgstr "Thiết lập bộ nhớ"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Di chuyển dữ liệu Android mã hóa không được xác nhận."
+
+msgid "Minimums"
+msgstr "Tối thiểu"
+
+msgid "Missing SSH public key."
+msgstr "Thiếu khóa công khai SSH."
+
+msgid "Missing UFS partition"
+msgstr "Thiếu phân vùng UFS"
+
+msgid "Missing signature"
+msgstr "Thiếu chữ ký"
+
+msgid "Mode"
+msgstr "Chế độ"
+
+msgid "Monday"
+msgstr "Thứ hai"
+
+msgid "More actions  ›"
+msgstr "Thêm hành động ›"
+
+msgid "Mount"
+msgstr "Gắn kết"
+
+msgid "Mount failure"
+msgstr "Lỗi lắp"
+
+msgid "Mount read-only"
+msgstr "Lắp chỉ đọc"
+
+msgid "Mouse"
+msgstr "Chuột"
+
+msgid "Move"
+msgstr "Di chuyển"
+
+msgid "Move to"
+msgstr "Chuyển tới"
+
+msgid "Moving"
+msgstr "Chuyển"
+
+msgid "My files over USB"
+msgstr "Tập tin của tôi qua USB"
+
+msgid "Name"
+msgstr "Tên"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Tên đã tồn tại. Chọn tên mới."
+
+msgid "Name ↑"
+msgstr "Tên ↑"
+
+msgid "Name…"
+msgstr "Tên tập tin…"
+
+msgid "Network"
+msgstr "Mạng"
+
+msgid "Network active"
+msgstr "Mạng đang hoạt động"
+
+msgid "Network backup"
+msgstr "Bản sao lưu mạng"
+
+msgid "Network operation failed"
+msgstr "Hoạt động mạng thất bại"
+
+msgid "Network profiles"
+msgstr "Hồ sơ mạng"
+
+msgid "Network removed"
+msgstr "Mạng bị xóa"
+
+msgid "Network session ended."
+msgstr "Giai đoạn mạng kết thúc."
+
+msgid "Network task"
+msgstr "Công việc mạng"
+
+msgid "Network · RX + TX"
+msgstr "Mạng · RX + TX"
+
+msgid "New"
+msgstr "Mới"
+
+msgid "New file path"
+msgstr "Đường dẫn cho tập tin mới"
+
+msgid "New folder"
+msgstr "Thư mục mới"
+
+msgid "New unencrypted .img file"
+msgstr "Tập tin .img không mã hóa mới"
+
+msgid "Next"
+msgstr "Tiếp theo"
+
+msgid "Next RAM terminal"
+msgstr "Terminal RAM tiếp theo"
+
+msgid "Next boot target"
+msgstr "Mục tiêu khởi động tiếp theo"
+
+msgid "Next boot · "
+msgstr "Khởi động tiếp theo · "
+
+msgid "No Android data or shared boot state."
+msgstr "Không có dữ liệu Android hay trạng thái khởi động chung."
+
+msgid "No IPv4"
+msgstr "Không có IPv4"
+
+msgid "No USB data link"
+msgstr "Không có liên kết dữ liệu USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Không tìm thấy lịch sử USB cho sự chọn này. Trước tiên hãy sao lưu đầy đủ."
+
+msgid "No adjacent space"
+msgstr "Không có khoảng trống liền kề"
+
+msgid "No battery"
+msgstr "Không có pin"
+
+msgid "No differences in these home files."
+msgstr "Không có sự khác biệt nào trong các tập tin nhà."
+
+msgid "No disks"
+msgstr "Không có đĩa"
+
+msgid "No eligible Fedora administrator."
+msgstr "Không có quản trị viên Fedora phù hợp."
+
+msgid "No eligible administrator"
+msgstr "Không có quản trị viên phù hợp"
+
+msgid "No eligible archives."
+msgstr "Không có hồ sơ phù hợp."
+
+msgid "No image"
+msgstr "Không có hình ảnh"
+
+msgid "No items yet."
+msgstr "Chưa có mục nào."
+
+msgid "No matches"
+msgstr "Không mục nào khớp"
+
+msgid "No matching archives."
+msgstr "Không có hồ sơ tương ứng."
+
+msgid "No networks found. Scan again."
+msgstr "Không tìm thấy mạng, quét lại."
+
+msgid "No partitions in this view."
+msgstr "Không có phân vùng trong khung xem này."
+
+msgid "No password required"
+msgstr "Không cần mật khẩu"
+
+msgid "No records"
+msgstr "Không có ghi chú"
+
+msgid "No records available."
+msgstr "Không có ghi chép."
+
+msgid "No records to export."
+msgstr "Không có ghi chép để xuất."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Không có phản hồi từ máy tính. Kiểm tra cáp dữ liệu USB và thử lại."
+
+msgid "No saved computers"
+msgstr "Không có máy tính đã lưu"
+
+msgid "No sideload files."
+msgstr "Không có tập tin sideload."
+
+msgid "No signature"
+msgstr "Không có chữ ký"
+
+msgid "No split without extra partitions."
+msgstr "Không phân chia mà không có phân vùng."
+
+msgid "No trusted keyring"
+msgstr "Không có vòng chìa khóa đáng tin cậy"
+
+msgid "No verified GPT."
+msgstr "Không xác thực GPT."
+
+msgid "No verified installation path."
+msgstr "Không có đường dẫn cài đặt xác thực."
+
+msgid "No verified reset image available."
+msgstr "Không có hình ảnh khôi phục được xác nhận."
+
+msgid "No visible error entries"
+msgstr "Không có mục lỗi hiển thị"
+
+msgid "Normal"
+msgstr "Thường"
+
+msgid "Not charging"
+msgstr "Không sạc"
+
+msgid "Not mounted"
+msgstr "Chưa lắp"
+
+msgid "November"
+msgstr "Tháng 11"
+
+msgid "OK"
+msgstr "Được rồi."
+
+msgid "October"
+msgstr "Tháng 10"
+
+msgid "Off"
+msgstr "Tắt"
+
+msgid "Offline"
+msgstr "Ra khỏi mạng"
+
+msgid "Offline check"
+msgstr "Kiểm tra ngoài mạng"
+
+msgid "On"
+msgstr "Bật"
+
+msgid "On-screen keyboard"
+msgstr "Bàn phím trên màn hình"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Chỉ có các tóm tắt ẩn danh được viết vào USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Chỉ có thư mục rỗng mới có thể xóa."
+
+msgid "Only local package information is shown."
+msgstr "Chỉ hiển thị thông tin gói cục bộ."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Chỉ có mã và lời giải thích ngắn gọn được bao gồm."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Chỉ tin vào máy tính của chính bạn. Giai đoạn này có thể quản lý Wi-Fi, SSH, tập tin, sao lưu và cập nhật thông qua ukerec. Vùng làm việc Shell tạm thời."
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Open MTP read-only"
+msgstr "Mở chỉ đọc MTP"
+
+msgid "Open USB from Home first."
+msgstr "Mở USB từ Home trước."
+
+msgid "Open folder"
+msgstr "Mở thư mục"
+
+msgid "OpenPGP signature verified"
+msgstr "Chữ ký OpenPGP đã được kiểm tra"
+
+msgid "Operation failed"
+msgstr "Hoạt động thất bại"
+
+msgid "Operation failed."
+msgstr "Hoạt động thất bại."
+
+msgid "Operation failed. Try again."
+msgstr "Hoạt động thất bại, thử lại."
+
+msgid "Operation stopped. "
+msgstr "Hoạt động dừng lại. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Không thể thực hiện thao tác. Kiểm tra các yêu cầu khởi động."
+
+msgid "Optional partitions"
+msgstr "Phân vùng tùy chọn"
+
+msgid "Original extent"
+msgstr "Kích thước ban đầu"
+
+msgid "Original partition table."
+msgstr "Bảng phân vùng gốc."
+
+msgid "Original userdata capacity"
+msgstr "Nguyên thủy userdata capacity"
+
+msgid "Other"
+msgstr "Khác"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Lưu trữ trao đổi khác hoặc nhân không được hỗ trợ"
+
+msgid "Out of memory"
+msgstr "Không còn bộ nhớ"
+
+msgid "Over voltage"
+msgstr "Trên điện áp"
+
+msgid "Overheat"
+msgstr "Nhiệt quá"
+
+msgid "Overview"
+msgstr "Tổng quan"
+
+msgid "Overwrite data"
+msgstr "Ghi đè dữ liệu"
+
+msgid "Owner"
+msgstr "Chủ sở hữu"
+
+msgid "Owner ID is preserved."
+msgstr "ID chủ sở hữu được bảo tồn."
+
+msgid "Ownership"
+msgstr "Quyền sở hữu"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG đã được lưu vào thư mục nhà của bạn."
+
+msgid "Package history"
+msgstr "Lịch sử gói"
+
+msgid "Package installation"
+msgstr "Cài đặt gói"
+
+msgid "Partition backup verified"
+msgstr "Kiểm tra sao lưu phân vùng"
+
+msgid "Partition details"
+msgstr "Chi tiết phân vùng"
+
+msgid "Partition disk"
+msgstr "Đĩa phân vùng"
+
+msgid "Partition manager"
+msgstr "Trình quản lý phân vùngName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Kế hoạch phân vùng · Định hướng 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Cỡ phân vùng"
+
+msgid "Partitioning"
+msgstr "Đang phân vùng"
+
+msgid "Partitions"
+msgstr "Phân vùng"
+
+msgid "Passed"
+msgstr "Vượt qua"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Mật khẩu · 8–128 byte"
+
+msgid "Password"
+msgstr "Mật khẩu"
+
+msgid "Password and key · 5 min"
+msgstr "Mật khẩu và khóa · 5 min"
+
+msgid "Password required"
+msgstr "Cần mật khẩu"
+
+msgid "Password · 5 min"
+msgstr "Mật khẩu · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Mật khẩu, khóa trống và chia sẻ"
+
+msgid "Paste"
+msgstr "Dán"
+
+msgid "Pause"
+msgstr "Tạm dừng"
+
+msgid "Paused"
+msgstr "Đã tạm dừng"
+
+msgid "Pending"
+msgstr "Đang chờ"
+
+msgid "Per action"
+msgstr "Mỗi hành động"
+
+msgid "Performance"
+msgstr "Hiệu năng"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Xóa vĩnh viễn mục này? Không thể hủy bỏ."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Quyền truy cập hết hạn sau 20 giây không kết nối. Bạn có thể thử lại."
+
+msgid "Permissions"
+msgstr "Quyền"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Dữ liệu cá nhân và các ứng dụng bổ sung được chia sẻ."
+
+msgid "Physical keyboard"
+msgstr "Bàn phím vật lý"
+
+msgid "Physical partitions"
+msgstr "Phân vùng vật lý"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Đặt 24 Dec Bền vững hoặc được hỗ trợ Xiaomi phần cứng cố định ZIP Ở đâu? USB ổ đĩa root hoặc chạy adb sideload file.zip trên máy tính. Bước này chỉ tải tập tin vào RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Đặt chữ ký .zip.asc tương ứng của nhà xuất bản bên cạnh ZIP."
+
+msgid "Plan new layout"
+msgstr "Lập kế hoạch bố trí mới"
+
+msgid "Planned · information only"
+msgstr "Đã lên kế hoạch · chỉ thông tin"
+
+msgid "Please wait…"
+msgstr "Xin hãy chờ…"
+
+msgid "Poor"
+msgstr "Đồ nghèo."
+
+msgid "Power button · Turn off display"
+msgstr "Nút nguồn · Tắt màn hình"
+
+msgid "Power or layout changed"
+msgstr "Nguồn điện hoặc bố cục đã thay đổi"
+
+msgid "Power source"
+msgstr "Nguồn điện"
+
+msgid "Powered"
+msgstr "Điện"
+
+msgid "Preflight changed"
+msgstr "Đã thay đổi kiểm tra sơ bộ"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Chỉ chuẩn bị tập tin, không ghi phân vùng."
+
+msgid "Preparing encrypted backup"
+msgstr "Đang chuẩn bị sao lưu mã hóa"
+
+msgid "Preparing installation"
+msgstr "Đang chuẩn bị cài đặt"
+
+msgid "Preparing system files…"
+msgstr "Đang chuẩn bị tập tin hệ thống…"
+
+msgid "Preview"
+msgstr "Xem thử"
+
+msgid "Preview unavailable."
+msgstr "Không có bản xem trước."
+
+msgid "Previous"
+msgstr "Trước"
+
+msgid "Previous boot"
+msgstr "Khởi động trước"
+
+msgid "Privacy"
+msgstr "Tư nhân"
+
+msgid "Processes"
+msgstr "Tiến trình"
+
+msgid "Processing"
+msgstr "Đang xử lý"
+
+msgid "Processor"
+msgstr "Bộ xử lí"
+
+msgid "Profile permissions"
+msgstr "Quyền truy cập hồ sơ"
+
+msgid "Properties"
+msgstr "Thuộc tính"
+
+msgid "Proposed layout"
+msgstr "Bố trí đề nghị"
+
+msgid "Protected"
+msgstr "Bảo vệ"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Phân vùng được bảo vệ · Không thể chỉnh sửa"
+
+msgid "Protective MBR signature differs"
+msgstr "Chữ ký bảo vệ MBR khác nhau"
+
+msgid "Queue"
+msgstr "Xếp hàng"
+
+msgid "RAM copy required"
+msgstr "Cần sao chép vào RAM"
+
+msgid "RAM only"
+msgstr "Chỉ RAM"
+
+msgid "RPM database"
+msgstr "Cơ sở dữ liệu RPM"
+
+msgid "RPM integrity"
+msgstr "Tính toàn vẹn RPM"
+
+msgid "Raw disk access"
+msgstr "Truy cập đĩa thô"
+
+msgid "Raw partition"
+msgstr "Phân vùng thô"
+
+msgid "Read"
+msgstr "Đỏ"
+
+msgid "Read USB drive"
+msgstr "Đọc ổ USB"
+
+msgid "Read only"
+msgstr "Chỉ đọc"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Chỉ đọc · Tập tin hiện có không thay đổi."
+
+msgid "Read only · GPT"
+msgstr "Chỉ đọc · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Đọc toàn bộ phân vùng và lưu một hình ảnh mã hóa vào USB. Cả hai khe khởi động vẫn không thay đổi."
+
+msgid "Read-only MTP"
+msgstr "MTP chỉ đọc"
+
+msgid "Read-only inspection"
+msgstr "Kiểm tra chỉ đọc"
+
+msgid "Read-only location or access denied."
+msgstr "Địa điểm chỉ đọc hoặc truy cập bị từ chối."
+
+msgid "Read-only snapshot"
+msgstr "Hình chụp chỉ đọc"
+
+msgid "Read-only snapshot created"
+msgstr "Chụp ảnh chỉ đọc được tạo ra"
+
+msgid "Readback mismatch"
+msgstr "Lỗi kiểm tra sau khi ghi"
+
+msgid "Reading USB…"
+msgstr "Đọc USB…"
+
+msgid "Reboot system"
+msgstr "Khởi động lại hệ thống"
+
+msgid "Receive ZIP"
+msgstr "Nhận ZIP"
+
+msgid "Reclaimable"
+msgstr "Bộ nhớ có thể lấy lại"
+
+msgid "Recovery"
+msgstr "Phục hồi"
+
+msgid "Recovery key saved."
+msgstr "Chìa khóa khôi phục đã được lưu."
+
+msgid "Recovery login only"
+msgstr "Chỉ đăng nhập phục hồi"
+
+msgid "Recovery slots"
+msgstr "Hồ sơ phục hồi"
+
+msgid "Recovery wizard"
+msgstr "Trình trợ lý khôi phục"
+
+msgid "Redact logs"
+msgstr "Sửa chữa bản ghi"
+
+msgid "Refresh"
+msgstr "Cập nhật"
+
+msgid "Refresh current sizes."
+msgstr "Cập nhật kích thước hiện tại."
+
+msgid "Regular archive required"
+msgstr "Cần kho lưu thông thường"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Cài đặt lại Fedora và giữ lại tài khoản và /home?"
+
+msgid "Reject"
+msgstr "Từ chối"
+
+msgid "Rejected · "
+msgstr "Đã từ chối · "
+
+msgid "Release"
+msgstr "Phiên bản phát hành"
+
+msgid "Release to unlock"
+msgstr "Thả ra để mở khóa"
+
+msgid "Remove"
+msgstr "Xoá"
+
+msgid "Removes extra Linux partitions."
+msgstr "Gỡ bỏ các phân vùng Linux."
+
+msgid "Rename"
+msgstr "Đổi tên"
+
+msgid "Repair"
+msgstr "Sửa chữa"
+
+msgid "Repair core packages"
+msgstr "Sửa chữa các gói chính"
+
+msgid "Repair system"
+msgstr "Sửa chữa hệ thống"
+
+msgid "Repair with DNF"
+msgstr "Sửa bằng DNF"
+
+msgid "Repair…"
+msgstr "Sửa chữa…"
+
+msgid "Report"
+msgstr "Báo cáo"
+
+msgid "Requires a known host and key."
+msgstr "Yêu cầu máy chủ và khóa đã biết."
+
+msgid "Requires signed installation media."
+msgstr "Yêu cầu đĩa cài đặt được ký tên."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Cần sao lưu GPT ban đầu từ thiết bị này."
+
+msgid "Rescue image size"
+msgstr "Cỡ hình ảnh"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Bảo trì ít nhất 40 GiB cho Fedora."
+
+msgid "Reset"
+msgstr "Đặt lại"
+
+msgid "Reset Fedora"
+msgstr "Đặt lại Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Đặt lại IP và DNS tự động?"
+
+msgid "Reset Linux"
+msgstr "Đặt lại Linux"
+
+msgid "Reset complete"
+msgstr "Nạp lại hoàn tất"
+
+msgid "Restart"
+msgstr "Bắt đầu lại"
+
+msgid "Restart confirmation"
+msgstr "Khởi động lại xác nhận"
+
+msgid "Restart now?"
+msgstr "Bắt đầu lại bây giờ?"
+
+msgid "Restore"
+msgstr "Khôi phục"
+
+msgid "Restore a file from this archive"
+msgstr "Phục hồi một tập tin từ kho lưu này"
+
+msgid "Restore local kernel"
+msgstr "Phục hồi nhân cục bộ"
+
+msgid "Restore one file"
+msgstr "Phục hồi một tập tin"
+
+msgid "Restore stock"
+msgstr "Phục hồi"
+
+msgid "Restore stock layout"
+msgstr "Phục hồi bố cục gốc"
+
+msgid "Restore the original swappiness."
+msgstr "Trả lại niềm vui ban đầu."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Phục hồi vmlinuz từ tập tin linux.img được kiểm tra bởi RPM. Giữ nguyên bản. Các khe khởi động không thay đổi."
+
+msgid "Restore your primary group"
+msgstr "Phục hồi nhóm chính của bạn"
+
+msgid "Restores the Android data partition."
+msgstr "Phục hồi phân vùng dữ liệu Android."
+
+msgid "Resume"
+msgstr "Tiếp tục trở lại"
+
+msgid "Resume chain"
+msgstr "Tiếp tục chuỗi"
+
+msgid "Retry"
+msgstr "Thử lại"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Quay về nhà, kết nối ổ đĩa ext4 hoặc exFAT và mở qua Backup."
+
+msgid "Review"
+msgstr "Đánh giá"
+
+msgid "Review and extract to a folder"
+msgstr "Xem lại và nén vào thư mục"
+
+msgid "Review errors and export a report"
+msgstr "Kiểm tra lỗi và xuất báo cáo"
+
+msgid "Review required"
+msgstr "Cần xem lại"
+
+msgid "Review…"
+msgstr "Đánh giá…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Kiểm tra mục tiêu."
+
+msgid "Role and state"
+msgstr "Vai trò và trạng thái"
+
+msgid "Role, speed and power"
+msgstr "Vai trò, tốc độ và sức mạnh"
+
+msgid "Root digest mismatch"
+msgstr "Không phù hợp với tổng kiểm tra hệ thống tập tin gốc"
+
+msgid "Root only"
+msgstr "Chỉ root"
+
+msgid "Root unverified"
+msgstr "Không xác thực gốc"
+
+msgid "Rotation"
+msgstr "Xoay"
+
+msgid "Running kernel"
+msgstr "Chạy hạt nhân"
+
+msgid "Rust shell"
+msgstr "Bề mặt RustName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Bề mặt Rust hoặc Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux label"
+
+msgid "SHA finish"
+msgstr "Không thể kết thúc SHA"
+
+msgid "SHA init"
+msgstr "Không thể khởi động SHA"
+
+msgid "SHA update"
+msgstr "Không thể cập nhật SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 đã được kiểm tra. Không cài đặt."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "Kết hợp SHA-256 · Không ký"
+
+msgid "SHA-256 mismatch"
+msgstr "Không phù hợp SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 đã được xác nhận"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 được xác nhận · Kiểm tra chữ ký"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 đã được kiểm tra. Không ghi phân vùng."
+
+msgid "SSH destination"
+msgstr "Địa điểm SSH"
+
+msgid "SSH key only"
+msgstr "Chỉ khóa SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH qua Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH với mật khẩu"
+
+msgid "Safety checks"
+msgstr "Kiểm tra an toàn"
+
+msgid "Safety timer expire"
+msgstr "Thời gian an toàn đã hết"
+
+msgid "Sample text"
+msgstr "Văn bản mẫu"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Chỉ văn bản mẫu. Đừng nhập mật khẩu."
+
+msgid "Saturday"
+msgstr "Thứ bảy"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Save GPT"
+msgstr "Lưu GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Lưu GPT vào RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Lưu GPT vào USB và kiểm tra"
+
+msgid "Save network   ·   Off"
+msgstr "Lưu mạng · Tắt"
+
+msgid "Save network   ·   On"
+msgstr "Lưu mạng · Bật"
+
+msgid "Save permissions"
+msgstr "Lưu quyền"
+
+msgid "Save · Off"
+msgstr "Lưu · Tắt"
+
+msgid "Save · On"
+msgstr "Lưu · Bắt đầu"
+
+msgid "Saved networks"
+msgstr "Mạng đã lưu"
+
+msgid "Saved password"
+msgstr "Mật khẩu đã lưu"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Đã lưu · Kết nối lại để áp dụng"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Lưu một bản sao lưu GPT trên USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Mức độ, độ sáng, sắc thái và xoay"
+
+msgid "Scan"
+msgstr "Xem thử"
+
+msgid "Scanning"
+msgstr "Đang quét"
+
+msgid "Scanning…"
+msgstr "Đang quét…"
+
+msgid "Screen off"
+msgstr "Tắt màn hình"
+
+msgid "Screenshot"
+msgstr "Chụp màn hình"
+
+msgid "Search"
+msgstr "Tìm kiếm"
+
+msgid "Search folder"
+msgstr "Thư mục tìm kiếm"
+
+msgid "Second only"
+msgstr "Chỉ một giây thôi."
+
+msgid "Security and privacy"
+msgstr "Bảo mật và riêng tư"
+
+msgid "Select"
+msgstr "Chọn"
+
+msgid "Select USB data partition"
+msgstr "Chọn phân vùng dữ liệu USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Chọn một bảng sắp xếp hoặc phục hồi gốc trước."
+
+msgid "Select all"
+msgstr "Chọn tất cả"
+
+msgid "Select files"
+msgstr "Chọn tập tin"
+
+msgid "Select files and verify the copy"
+msgstr "Chọn tập tin và kiểm tra bản sao"
+
+msgid "Select second archive"
+msgstr "Chọn kho lưu thứ hai"
+
+msgid "Select the other slot to verify it."
+msgstr "Chọn khe khác để kiểm tra."
+
+msgid "Select to preview"
+msgstr "Chọn để xem thử"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Các tập tin đã chọn sẽ được sao chép vào USB và kiểm tra."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Gửi một hình ảnh đã ký hoặc cắm một ổ USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Gửi chữ ký theo chế độ ADB."
+
+msgid "September"
+msgstr "Tháng 9"
+
+msgid "Serial shell"
+msgstr "Bề mặt chuỗiName"
+
+msgid "Serial shell active"
+msgstr "Bề mặt chuỗi đang hoạt động"
+
+msgid "Server active"
+msgstr "Máy phục vụ đang hoạt động"
+
+msgid "Services"
+msgstr "Dịch vụ"
+
+msgid "Session"
+msgstr "Phiên"
+
+msgid "Session closed. Sign in again."
+msgstr "Phiên chạy kết thúc. Đăng nhập lại."
+
+msgid "Session key installed."
+msgstr "Khóa phiên chạy đã được cài đặt."
+
+msgid "Session only"
+msgstr "Chỉ phiên chạy"
+
+msgid "Set SSH password"
+msgstr "Đặt mật khẩu SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Đặt mật khẩu để khôi phục. Tập tin và chìa khóa sẽ biến mất khi kết nối mạng bị ngừng."
+
+msgid "Set an SSH password"
+msgstr "Đặt mật khẩu SSH"
+
+msgid "Set password and start SSH"
+msgstr "Đặt mật khẩu và khởi động SSH"
+
+msgid "Set size"
+msgstr "Đặt kích thước"
+
+msgid "Set start"
+msgstr "Đặt bắt đầu"
+
+msgid "Settings"
+msgstr "Thiết lập"
+
+msgid "Settings · Could not save"
+msgstr "Thiết lập · Không thể lưu"
+
+msgid "Setup"
+msgstr "Cấu hình"
+
+msgid "Setup preparation"
+msgstr "Chuẩn bị cấu hình"
+
+msgid "Share Linux volume"
+msgstr "Chia sẻ âm lượng Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Chia sẻ /home qua MTP"
+
+msgid "Shell"
+msgstr "Bộ phận"
+
+msgid "Shell and files"
+msgstr "Sơ đồ và tập tin"
+
+msgid "Short image"
+msgstr "Ảnh quá ngắn"
+
+msgid "Show"
+msgstr "Hiện"
+
+msgid "Show partitions"
+msgstr "Hiện các phân vùng"
+
+msgid "Shrinking disabled"
+msgstr "Tắt thu nhỏ"
+
+msgid "Sign in as an administrator"
+msgstr "Truy cập với quyền quản trị viên"
+
+msgid "Sign in to the terminal"
+msgstr "Nhập vào thiết bị cuối"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Truy cập bằng Fedora Mật khẩu Ed25519 khóa công khai với ssh-key trên chuỗi."
+
+msgid "Signature check"
+msgstr "Kiểm tra chữ ký"
+
+msgid "Signature present"
+msgstr "Chữ ký hiện có"
+
+msgid "Signed receipts"
+msgstr "Chứng nhận đã ký"
+
+msgid "Since install "
+msgstr "Từ khi cài đặt "
+
+msgid "Size"
+msgstr "Kích thước"
+
+msgid "Size "
+msgstr "Cỡ: "
+
+msgid "Size ↓"
+msgstr "Cỡ ↓"
+
+msgid "Slot"
+msgstr "Hộp đĩa khởi động"
+
+msgid "Slot "
+msgstr "Hộp đĩa khởi động "
+
+msgid "Slot change currently locked."
+msgstr "Thay đổi vị trí hiện đang bị khóa."
+
+msgid "Slot unavailable"
+msgstr "Không có khe cắm"
+
+msgid "Snapshot"
+msgstr "Chụp ảnh"
+
+msgid "Snapshots"
+msgstr "Chụp ảnh"
+
+msgid "Sorting"
+msgstr "Sắp xếp"
+
+msgid "Source"
+msgstr "Nguồn"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Thiếu ổ USB nguồn hoặc được gắn."
+
+msgid "Space"
+msgstr "Khoảng trống"
+
+msgid "Space allocation"
+msgstr "Phân bổ không gian"
+
+msgid "Space released   ·   "
+msgstr "Khoảng trống được giải phóng   ·   "
+
+msgid "Space · "
+msgstr "Khoảng trống · "
+
+msgid "Speed / maximum"
+msgstr "Tốc độ tối đa"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Bản ổn định · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Đang chờ"
+
+msgid "Standalone Recovery"
+msgstr "Phục hồi độc lập"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Phục hồi độc lập · PID 1"
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Start "
+msgstr "Bắt đầu "
+
+msgid "Start ZRAM"
+msgstr "Bắt đầu ZRAM"
+
+msgid "Start backup"
+msgstr "Bắt đầu sao lưu"
+
+msgid "Start repair"
+msgstr "Bắt đầu sửa"
+
+msgid "Starting"
+msgstr "Đang bắt đầu"
+
+msgid "Starting ADB…"
+msgstr "Bắt đầu ADB…"
+
+msgid "Starting network services…"
+msgstr "Bắt đầu dịch vụ mạng…"
+
+msgid "Status"
+msgstr "Trạng thái"
+
+msgid "Stock images required"
+msgstr "Cần hình ảnh dự trữ"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Cổ phiếu userdata Kích thước. Điều chỉnh phân chia."
+
+msgid "Stop"
+msgstr "Dừng"
+
+msgid "Stop SSH"
+msgstr "Dừng SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Dừng rỗng ZRAM"
+
+msgid "Stop network"
+msgstr "Dừng mạng"
+
+msgid "Stop networking and serial first."
+msgstr "Dừng mạng và serial trước."
+
+msgid "Stop networking before starting ADB."
+msgstr "Dừng mạng trước khi khởi động ADB."
+
+msgid "Stop networking first."
+msgstr "Trước hết ngừng mạng lưới."
+
+msgid "Stop serial first."
+msgstr "Dừng hàng loạt trước."
+
+msgid "Stop sharing"
+msgstr "Dừng chia sẻ"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Dừng chia sẻ sau khi chuyển. Kiểm tra trong Fedora / Xiaomi ZIP. Việc chuyển chỉ ghi vào RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Dừng phiên chạy mạng trên trang Wi-Fi trước."
+
+msgid "Stopping"
+msgstr "Đang dừng"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Dừng khi lỗi. Bản sao hoàn thành được giữ lại."
+
+msgid "Storage"
+msgstr "Không gian lưu trữ"
+
+msgid "Storage check"
+msgstr "Kiểm tra lưu trữ"
+
+msgid "Storage or system change"
+msgstr "Thay đổi lưu trữ hoặc hệ thống"
+
+msgid "Storage usage"
+msgstr "Sử dụng bộ nhớ"
+
+msgid "Storage —"
+msgstr "Kho lưu trữ —"
+
+msgid "Stylus"
+msgstr "Bút chì"
+
+msgid "Summary"
+msgstr "Tóm tắt"
+
+msgid "Summary exported"
+msgstr "Tổng kết đã xuất"
+
+msgid "Sunday"
+msgstr "Chủ nhật"
+
+msgid "Super digest mismatch"
+msgstr "Tổng kiểm tra sai cho super"
+
+msgid "Supported"
+msgstr "Hỗ trợ"
+
+msgid "Suspended"
+msgstr "Ngừng hoạt động"
+
+msgid "Swap"
+msgstr "Bộ nhớ trao đổi"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Lưu đang dùng · xóa khi khởi động lại"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Tráng · Ít nhất 1 GiB"
+
+msgid "Swappiness"
+msgstr "Xu hướng trao đổi"
+
+msgid "Swipe up to unlock"
+msgstr "Nhấn lên để mở khóa"
+
+msgid "Sync failed"
+msgstr "Lỗi đồng bộ hóa"
+
+msgid "System and disk"
+msgstr "Hệ thống và ổ đĩa"
+
+msgid "System archives"
+msgstr "Bản lưu hệ thống"
+
+msgid "System files can be changed or deleted."
+msgstr "Tập tin hệ thống có thể được thay đổi hoặc xóa."
+
+msgid "System health"
+msgstr "Tình trạng hệ thống"
+
+msgid "System repair"
+msgstr "Sửa chữa hệ thống"
+
+msgid "System slot"
+msgstr "Hộp đĩa khởi động hệ thống"
+
+msgid "System slots"
+msgstr "Hộp đĩa khởi động hệ thống"
+
+msgid "System summary"
+msgstr "Tóm tắt hệ thống"
+
+msgid "System terminal"
+msgstr "Trạm cuối hệ thống"
+
+msgid "Tap for SFTP and resume"
+msgstr "Nhấn để SFTP và tiếp tục"
+
+msgid "Tap to change a filter"
+msgstr "Nhấn để thay đổi bộ lọc"
+
+msgid "Target"
+msgstr "Mục tiêu"
+
+msgid "Target folder already exists."
+msgstr "Thư mục mục tiêu đã tồn tại."
+
+msgid "Task"
+msgstr "Tác vụ"
+
+msgid "Task session"
+msgstr "Phiên chạy công việc"
+
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+msgid "Temporary RAM session"
+msgstr "Phiên chạy RAM tạm thời"
+
+msgid "Temporary files · RAM"
+msgstr "Tập tin tạm thời · RAM"
+
+msgid "Terminal"
+msgstr "Dòng lệnh"
+
+msgid "Terminal limit"
+msgstr "Giới hạn đầu cuối"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Ảnh khởi động và đường dẫn quay lại không thể xác thực. Giữ vị trí đang hoạt động."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Địa điểm khác với nguồn. Hãy giữ nguyên bản và thử ổ khác."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT gốc không thể phục hồi tập tin."
+
+msgid "Thermals"
+msgstr "Nhiệt độ"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Những vai trò này không thể được thêm vào Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Bản sao lưu này không bao gồm tập tin nhà."
+
+msgid "This control requires an active desktop session."
+msgstr "Điều khiển này cần một phiên chạy màn hình đang hoạt động."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Hoạt động này yêu cầu cài đặt một trình quản lý Fedora."
+
+msgid "Thursday"
+msgstr "Thứ năm"
+
+msgid "Timeout"
+msgstr "Thời hạn"
+
+msgid "Total"
+msgstr "Tổng"
+
+msgid "Total DNF cache "
+msgstr "Tổng bộ nhớ tạm DNF "
+
+msgid "Touch to apply"
+msgstr "Nhấn để áp dụng"
+
+msgid "Trailing image bytes"
+msgstr "Byte thêm sau hình ảnh"
+
+msgid "Transfer cancelled."
+msgstr "Chuyển đổi hủy bỏ."
+
+msgid "Transfer complete"
+msgstr "Chuyển hoàn tất"
+
+msgid "Transfer error"
+msgstr "Gặp lỗi khi chuyển"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Chỉ chuyển đổi · Cài đặt cần ký"
+
+msgid "Transfer state unavailable."
+msgstr "Tình trạng truyền không có sẵn."
+
+msgid "Truncated ZIP member"
+msgstr "Tập tin không hoàn chỉnh trong ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Máy tính tin cậy · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Máy tính tin cậy"
+
+msgid "Tuesday"
+msgstr "Thứ ba"
+
+msgid "Turbo charge"
+msgstr "Sạc nhanh"
+
+msgid "Turbo charging"
+msgstr "Turbo sạc."
+
+msgid "Two Fedora copies"
+msgstr "Hai bản sao Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Nhấn WRITE để xác nhận"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Nhập để xác nhận · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS và chủ sở hữu"
+
+msgid "UFS driver"
+msgstr "Lỗi điều khiển UFS"
+
+msgid "UFS free"
+msgstr "UFS miễn phí"
+
+msgid "UFS partitions"
+msgstr "Phân vùng UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Khối dự trữ"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Mỗi lựa chọn có chuỗi sao lưu riêng"
+
+msgid "USB + network"
+msgstr "USB + mạng"
+
+msgid "USB Connection"
+msgstr "Kết nối USBName"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Đĩa USB / Phân vùng Linux đầy đủ"
+
+msgid "USB and downloaded archives"
+msgstr "USB và các kho lưu đã tải về"
+
+msgid "USB and snapshots"
+msgstr "USB và ảnh chụp nhanh"
+
+msgid "USB backup"
+msgstr "Bản sao lưu USB"
+
+msgid "USB backups"
+msgstr "Bản sao lưu USB"
+
+msgid "USB chain verified"
+msgstr "Kiểm tra chuỗi USB"
+
+msgid "USB change · Data loss risk"
+msgstr "USB thay đổi · Rủi ro mất dữ liệu"
+
+msgid "USB configured"
+msgstr "USB đã cấu hìnhName"
+
+msgid "USB connection"
+msgstr "Kết nối USB"
+
+msgid "USB devices"
+msgstr "Thiết bị USB"
+
+msgid "USB drive"
+msgstr "Ổ USB"
+
+msgid "USB error"
+msgstr "Lỗi USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Thư mục USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB trống"
+
+msgid "USB image detected"
+msgstr "Tìm thấy hình ảnh USB"
+
+msgid "USB input is detected automatically."
+msgstr "Đầu vào USB được phát hiện tự động."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB hoặc ADB · ZIP gốc"
+
+msgid "USB partition written and verified"
+msgstr "Đã ghi và xác nhận phân vùng USB"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Chính sách USB chặn MTP trước khi đăng nhập."
+
+msgid "USB policy blocks data before login."
+msgstr "Chính sách USB chặn dữ liệu trước khi đăng nhập."
+
+msgid "USB recovery media"
+msgstr "Truyền thông phục hồi USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root thư mục · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Cấu hình USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Chia sẻ USB đang chờ xác nhận thiết bị."
+
+msgid "USB tools"
+msgstr "Công cụ USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB không có sẵn, chia sẻ bị tắt."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi và SSH"
+
+msgid "Unallocated"
+msgstr "Không phân bổ"
+
+msgid "Unavailable"
+msgstr "Không có"
+
+msgid "Undo"
+msgstr "Hủy"
+
+msgid "Undo only the last unused creation"
+msgstr "Chỉ hủy bỏ việc tạo chưa sử dụng cuối cùng"
+
+msgid "Undo…"
+msgstr "Hủy…"
+
+msgid "Unexpected UFS extent"
+msgstr "Khoảng UFS không mong đợi"
+
+msgid "Unexpected shutdown"
+msgstr "Tắt máy bất ngờ"
+
+msgid "Unknown"
+msgstr "Không rõ"
+
+msgid "Unlock"
+msgstr "Mở khóa"
+
+msgid "Unlock encrypted storage"
+msgstr "Mở khóa lưu trữ mã hóa"
+
+msgid "Unlock rotation"
+msgstr "Mở khóa quay"
+
+msgid "Unlock storage"
+msgstr "Mở khoá lưu trữ"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Mở khóa đĩa mã hóa trước."
+
+msgid "Unmount"
+msgstr "Bỏ gắn kết"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Gỡ cài Fedora và chạy một kiểm tra e2fsck chỉ đọc."
+
+msgid "Unsafe device or power state"
+msgstr "Thiết bị hoặc trạng thái điện không an toàn"
+
+msgid "Unspecified failure"
+msgstr "Không xác định lỗi"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP firmware Uke không được hỗ trợ hoặc bị hỏng"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP khởi động nhanh không được hỗ trợ hoặc bị hỏng"
+
+msgid "Unsupported payload"
+msgstr "Tải không được hỗ trợ"
+
+msgid "Unsupported sparse chunk"
+msgstr "Khối ảnh mỏng không được hỗ trợ"
+
+msgid "Until reboot"
+msgstr "Cho đến khi khởi động lại"
+
+msgid "Unverified partition geometry"
+msgstr "Hình học phân vùng chưa được kiểm tra"
+
+msgid "Update"
+msgstr "Cập nhật"
+
+msgid "Update Fedora"
+msgstr "Nâng cấp Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Cập nhật hoặc sửa chữa với DNF"
+
+msgid "Updating"
+msgstr "Cập nhật"
+
+msgid "Uptime"
+msgstr "Thời gian vận hành"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Dùng một chìa khóa SSH đã đăng ký trong 15 phút. Chốt hoặc dừng mạng sẽ chấm dứt truy cập."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Chỉ dùng phương tiện USB dùng một lần. Hệ thống tập tin không thay đổi."
+
+msgid "Use key only"
+msgstr "Chỉ dùng chìa khóa"
+
+msgid "Use the built-in touchscreen."
+msgstr "Dùng màn hình cảm ứng bên trong."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Dùng màn hình cảm ứng và nhập mật khẩu."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Chỉ dùng Wi-Fi đáng tin cậy. Người dùng Fedora đã chọn có thể đăng nhập bằng mật khẩu hoặc khóa đăng ký trong năm phút. Kiểm tra dấu vân tay máy chủ trên máy tính."
+
+msgid "User session"
+msgstr "Phiên chạy của người dùng"
+
+msgid "Verified"
+msgstr "Đã kiểm tra"
+
+msgid "Verify"
+msgstr "Kiểm tra"
+
+msgid "Verify ZIP"
+msgstr "Kiểm tra ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Kiểm tra và mở rộng chuỗi trên cùng một mục tiêu"
+
+msgid "Verify and stage"
+msgstr "Kiểm tra và chuẩn bị"
+
+msgid "Verify chain"
+msgstr "Kiểm tra chuỗi"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Kiểm tra bốn hình ảnh Fedora để cài đặt. Kiểm chứng firmware Xiaomi không bao giờ viết phân vùng."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kiểm tra khóa máy · reget / reput"
+
+msgid "Verify image"
+msgstr "Kiểm tra hình ảnh"
+
+msgid "Verify installer…"
+msgstr "Kiểm tra cài đặt…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Kiểm tra tập tin vmlinuz cục bộ"
+
+msgid "Verify this host key on your PC."
+msgstr "Kiểm tra khóa máy này trên máy tính của bạn."
+
+msgid "Verifying"
+msgstr "Đang kiểm tra"
+
+msgid "Verifying SHA-256…"
+msgstr "Đang kiểm tra SHA-256…"
+
+msgid "View contents"
+msgstr "Xem nội dung"
+
+msgid "View log"
+msgstr "Xem bản ghi"
+
+msgid "View logs"
+msgstr "Xem bản ghi"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "CẢNH BÁO — TRẢI NGHIỆM TỔNG Đĩa"
+
+msgid "WPA2 password"
+msgstr "WPA2 mặc định"
+
+msgid "Waiting for PC"
+msgstr "Đang chờ máy tính"
+
+msgid "Waiting for a computer"
+msgstr "Đang chờ máy tính"
+
+msgid "Waiting for host"
+msgstr "Chờ máy"
+
+msgid "Waiting for the computer"
+msgstr "Đang chờ máy tính"
+
+msgid "Warm"
+msgstr "Nóng"
+
+msgid "Warning"
+msgstr "Cảnh báo"
+
+msgid "Watchdog"
+msgstr "Chó bảo vệ"
+
+msgid "Watchdog timer expire"
+msgstr "Thời gian ngừng Watchdog"
+
+msgid "Wear warning"
+msgstr "Cảnh báo đeo"
+
+msgid "Wednesday"
+msgstr "Thứ tư"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Thiết bị Wi-Fi không có sẵn."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Thiết bị Wi-Fi không được quản lý."
+
+msgid "Wi-Fi interface missing."
+msgstr "Thiếu giao diện Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Mật khẩu Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Không có Fedora, Wi-Fi và SSH chạy trong RAM."
+
+msgid "Working"
+msgstr "Làm việc"
+
+msgid "Working…"
+msgstr "Làm việc…"
+
+msgid "Writable clone"
+msgstr "Bản sao có thể ghi"
+
+msgid "Writable clone created"
+msgstr "Tạo bản sao có thể ghi"
+
+msgid "Write"
+msgstr "Viết"
+
+msgid "Write and verify"
+msgstr "Viết và kiểm tra"
+
+msgid "Write failed"
+msgstr "Lỗi ghi"
+
+msgid "Write image"
+msgstr "Ghi hình ảnh"
+
+msgid "Write not verified. Check disk. "
+msgstr "Không xác nhận ghi. Kiểm tra đĩa. "
+
+msgid "Write to partition…"
+msgstr "Ghi vào phân vùng…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Ghi không xác thực. Bảo vệ USB sao lưu của bạn."
+
+msgid "Writeback"
+msgstr "Ghi vào đĩa"
+
+msgid "Write…"
+msgstr "Viết…"
+
+msgid "Writing image"
+msgstr "Ghi hình ảnh"
+
+msgid "Wrong UFS LUN"
+msgstr "Đơn vị logic UFS sai"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Bạn có thể mất dữ liệu hoặc ngăn Linux khởi động."
+
+msgid "Your Fedora password is required."
+msgstr "Mật khẩu Fedora của bạn cần thiết."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Thư mục nhà của bạn được chia sẻ qua MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Thư mục nhà của bạn · Lệnh chỉ đọc"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP và .sha256 không khớp. Lấy một bản sao mới."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM cần ít nhất 1.5 GiB có sẵn."
+
+msgid "ext4 error"
+msgstr "lỗi ext4"
+
+msgid "raw"
+msgstr "thô"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "khôi phục · chỉ RAM · 5 phút"
+
+msgid "root · Writable"
+msgstr "root · Có thể ghi"
+
+msgid "‹  Back"
+msgstr "‹  Lùi"

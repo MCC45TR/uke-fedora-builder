@@ -1,0 +1,3555 @@
+# Uke Recovery, ka. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ka\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   სრული"
+
+msgid "   Incremental"
+msgstr "   ნამატიანი"
+
+msgid "   Path too long"
+msgstr "   ბილიკი ზედმეტად გრძელია"
+
+msgid "   ·   Connected"
+msgstr "   ·   დაკავშირებულია"
+
+msgid "   ·   First "
+msgstr "   ·   პირველი "
+
+msgid "   ·   Saved"
+msgstr "   ·   შენახულია"
+
+msgid " GB free"
+msgstr " GB თავისუფალია"
+
+msgid " day"
+msgstr " დღე"
+
+msgid " days"
+msgstr " დღე"
+
+msgid " entries   ·   "
+msgstr " ჩანაწერი   ·   "
+
+msgid " free"
+msgstr " თავისუფალია"
+
+msgid " items"
+msgstr " ელემენტი"
+
+msgid " min"
+msgstr " წთ"
+
+msgid " networks   ·   Select an access point"
+msgstr " ქსელი   ·   აირჩიეთ წვდომის წერტილი"
+
+msgid " s"
+msgstr " წმ"
+
+msgid " selected"
+msgstr " არჩეულია"
+
+msgid " · Active"
+msgstr " · აქტიური"
+
+msgid " · External disk"
+msgstr " · გარე დისკი"
+
+msgid " · Fast"
+msgstr " · სწრაფი"
+
+msgid " · High"
+msgstr " · მაღალი"
+
+msgid " · Lowest battery"
+msgstr " · ბატარეის მინიმალური მუხტი"
+
+msgid " · No battery data"
+msgstr " · ბატარეის მონაცემები არ არის"
+
+msgid " · Standard"
+msgstr " · სტანდარტული"
+
+msgid " · Trickle"
+msgstr " · დაბალი დენი"
+
+msgid "+ Folder"
+msgstr "+ საქაღალდე"
+
+msgid "+ New folder"
+msgstr "+ ახალი საქაღალდე"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". წაიშლება მხოლოდ გადმოწერილი RPM პაკეტები. დაყენებული აპები და პირადი ფაილები ხელუხლებელი დარჩება."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · სულ მცირე 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "მინიმალური რეზერვი 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "სწორება 1 MiB-ზე · super რჩება Android-თან."
+
+msgid "18 checks · Review the report first"
+msgstr "18 შემოწმება · ჯერ გადახედეთ ანგარიშს"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · უკან დაბრუნებისას გარსი მუშაობას აგრძელებს"
+
+msgid "32 days"
+msgstr "32 დღე"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "საჭიროა Btrfs-ის ძირეული ქვეტომი და მყისიერი ასლების მხარდაჭერა."
+
+msgid "A modified super requires matching stock images."
+msgstr "შეცვლილი super-ისთვის საჭიროა შესაბამისი ქარხნული გამოსახულებები."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "ნაპოვნია ბირთვის წინა ჟურნალი. გადატვირთვამდე გაიტანეთ pstore."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "იქმნება ცალკე ქვეტომი. გაშვებული სისტემა და ჩატვირთვის არჩევანი უცვლელი დარჩება."
+
+msgid "A single eligible USB drive is required."
+msgstr "საჭიროა ზუსტად ერთი შესაფერისი USB დისკი."
+
+msgid "A trusted system keyring is required."
+msgstr "საჭიროა სისტემის სანდო გასაღებების კრებული."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB-ით შეგიძლიათ საწყისი საქაღალდის ფაილების გადატანა და დიაგნოსტიკა. ახალი კომპიუტერის გასაღები ცალკე შეამოწმეთ. კავშირის გაწყვეტისას სესია დასრულდება."
+
+msgid "ADB keys"
+msgstr "ADB-ის გასაღებები"
+
+msgid "About"
+msgstr "შესახებ"
+
+msgid "Accent"
+msgstr "აქცენტის ფერი"
+
+msgid "Actions"
+msgstr "ქმედებები"
+
+msgid "Active slot "
+msgstr "აქტიური სლოტი "
+
+msgid "Active slot  "
+msgstr "აქტიური სლოტი  "
+
+msgid "Active · Manage"
+msgstr "აქტიური · მართვა"
+
+msgid "Add"
+msgstr "დამატება"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "ჯერ დაამატეთ თქვენი გასაღები. ყველა SSH კავშირი დაიხურება და პაროლით შესვლა გაითიშება. თუ გასაღები არ არის, SSH გამორთული დარჩება."
+
+msgid "Adjust capacity"
+msgstr "მოცულობის შეცვლა"
+
+msgid "Administrator authentication"
+msgstr "ადმინისტრატორის ავთენტიფიკაცია"
+
+msgid "Administrator session"
+msgstr "ადმინისტრატორის სესია"
+
+msgid "Advanced"
+msgstr "გაფართოებული"
+
+msgid "Advanced profile required"
+msgstr "საჭიროა გაფართოებული პროფილი"
+
+msgid "Advanced roles"
+msgstr "გაფართოებული როლები"
+
+msgid "After · Android + Fedora"
+msgstr "შემდეგ · Android + Fedora"
+
+msgid "Alignment"
+msgstr "სწორება"
+
+msgid "All"
+msgstr "ყველა"
+
+msgid "All partitions"
+msgstr "ყველა დანაყოფი"
+
+msgid "Allocate space to both systems."
+msgstr "გამოუყავით ადგილი ორივე სისტემას."
+
+msgid "Allow ADB access?"
+msgstr "დავუშვათ წვდომა ADB-ით?"
+
+msgid "Allow once"
+msgstr "ერთჯერადი ნებართვა"
+
+msgid "Allow serial shell?"
+msgstr "დავუშვათ გარსზე წვდომა მიმდევრობითი პორტით?"
+
+msgid "Allow this computer?"
+msgstr "მივცეთ ამ კომპიუტერს წვდომა?"
+
+msgid "Always allow"
+msgstr "ყოველთვის დაშვება"
+
+msgid "Ambient light sensor unavailable."
+msgstr "გარემოს განათების სენსორი მიუწვდომელია."
+
+msgid "An administrator password is required."
+msgstr "საჭიროა ადმინისტრატორის პაროლი."
+
+msgid "Analyze"
+msgstr "ანალიზი"
+
+msgid "Android and OTA"
+msgstr "Android და OTA"
+
+msgid "Android layout"
+msgstr "Android-ის განლაგება"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · სულ მცირე 64 GiB"
+
+msgid "Anonymous"
+msgstr "ანონიმური"
+
+msgid "Any"
+msgstr "ნებისმიერი"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ახალ ფაილს წაიკითხავს ყველა, ვისაც დისკზე წვდომა აქვს. არცერთ დანაყოფზე არაფერი ჩაიწერება."
+
+msgid "Applied until reboot"
+msgstr "მოქმედებს გადატვირთვამდე"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "გამოიყენეთ e2fsck-ის ავტომატური შესწორებები. ჯერ შექმენით სარეზერვო ასლი. გავაგრძელოთ?"
+
+msgid "Approval pending"
+msgstr "ელოდება დამტკიცებას"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ახალი კომპიუტერი ADB-ის ეკრანზე დაამტკიცეთ."
+
+msgid "April"
+msgstr "აპრილი"
+
+msgid "Archive"
+msgstr "არქივი"
+
+msgid "Archive already exists."
+msgstr "არქივი უკვე არსებობს."
+
+msgid "Archive and vault"
+msgstr "არქივი და სეიფი"
+
+msgid "Archive operation"
+msgstr "მოქმედება არქივზე"
+
+msgid "Archive operation failed. Retry."
+msgstr "არქივზე მოქმედება ვერ შესრულდა. სცადეთ ხელახლა."
+
+msgid "Archives"
+msgstr "არქივები"
+
+msgid "Assume full ZIP"
+msgstr "ZIP სრულად ჩაითვალოს"
+
+msgid "At least 12 characters"
+msgstr "სულ მცირე 12 სიმბოლო"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "სულ მცირე 12 სიმბოლო · მხოლოდ სანდო Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "სულ მცირე 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "სულ მცირე 50 GiB · მხოლოდ ადგილი"
+
+msgid "At least 64 GiB"
+msgstr "სულ მცირე 64 GiB"
+
+msgid "August"
+msgstr "აგვისტო"
+
+msgid "Authenticate at startup"
+msgstr "ავთენტიფიკაცია გაშვებისას"
+
+msgid "Authenticate for repair"
+msgstr "ავთენტიფიკაცია შესაკეთებლად"
+
+msgid "Authentication"
+msgstr "ავთენტიფიკაცია"
+
+msgid "Authentication failed"
+msgstr "ავთენტიფიკაცია ვერ მოხერხდა"
+
+msgid "Auto"
+msgstr "ავტომატური"
+
+msgid "Auto-rotate"
+msgstr "ავტომატური შემობრუნება"
+
+msgid "Automatic brightness"
+msgstr "ავტომატური სიკაშკაშე"
+
+msgid "Automatic diagnosis"
+msgstr "ავტომატური დიაგნოსტიკა"
+
+msgid "Available"
+msgstr "ხელმისაწვდომია"
+
+msgid "Back"
+msgstr "უკან"
+
+msgid "Back to partitions"
+msgstr "დანაყოფებზე დაბრუნება"
+
+msgid "Back to split"
+msgstr "დაყოფაზე დაბრუნება"
+
+msgid "Back up over SSH"
+msgstr "სარეზერვო ასლის შექმნა SSH-ით"
+
+msgid "Backup"
+msgstr "სარეზერვო ასლი"
+
+msgid "Backup acknowledgment"
+msgstr "სარეზერვო ასლის დადასტურება"
+
+msgid "Backup mismatch"
+msgstr "სარეზერვო ასლი არ ემთხვევა"
+
+msgid "Backup passphrase"
+msgstr "სარეზერვო ასლის საიდუმლო ფრაზა"
+
+msgid "Backup tools"
+msgstr "სარეზერვო ასლის ხელსაწყოები"
+
+msgid "Backup verified · Review install"
+msgstr "სარეზერვო ასლი შემოწმებულია · გადახედეთ დაყენებას"
+
+msgid "Backups"
+msgstr "სარეზერვო ასლები"
+
+msgid "Bad"
+msgstr "ცუდი"
+
+msgid "Bad image digest"
+msgstr "გამოსახულების ჰეში არასწორია"
+
+msgid "Bad sparse header"
+msgstr "გაფანტული გამოსახულების სათაური არასწორია"
+
+msgid "Battery"
+msgstr "ბატარეა"
+
+msgid "Battery and temperature"
+msgstr "ბატარეა და ტემპერატურა"
+
+msgid "Battery health"
+msgstr "ბატარეის მდგომარეობა"
+
+msgid "Battery temperature"
+msgstr "ბატარეის ტემპერატურა"
+
+msgid "Battery, thermals and storage"
+msgstr "ბატარეა, ტემპერატურა და საცავი"
+
+msgid "Before and after"
+msgstr "მანამდე და შემდეგ"
+
+msgid "Before · "
+msgstr "მანამდე · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "გამოიყენეთ მხოლოდ ცარიელი USB დისკი. მოქმედება შეუქცევადია. არ გამოაერთოთ დისკი."
+
+msgid "Blocked"
+msgstr "დაბლოკილია"
+
+msgid "Boot"
+msgstr "ჩატვირთვა"
+
+msgid "Boot and error logs"
+msgstr "ჩატვირთვისა და შეცდომების ჟურნალები"
+
+msgid "Boot and slots"
+msgstr "ჩატვირთვა და სლოტები"
+
+msgid "Boot chain"
+msgstr "ჩატვირთვის ჯაჭვი"
+
+msgid "Boot events"
+msgstr "ჩატვირთვის მოვლენები"
+
+msgid "Boot logs"
+msgstr "ჩატვირთვის ჟურნალები"
+
+msgid "Boot rescue"
+msgstr "სამაშველო სისტემის ჩატვირთვა"
+
+msgid "Boot rescue?"
+msgstr "ჩავტვირთოთ სამაშველო სისტემა?"
+
+msgid "Boot slot A?"
+msgstr "ჩავტვირთოთ A სლოტიდან?"
+
+msgid "Boot slot B?"
+msgstr "ჩავტვირთოთ B სლოტიდან?"
+
+msgid "Boot slots"
+msgstr "ჩატვირთვის სლოტები"
+
+msgid "Boot state · 4 MiB required"
+msgstr "ჩატვირთვის მდგომარეობა · საჭიროა 4 MiB"
+
+msgid "Boot system A"
+msgstr "A სისტემის ჩატვირთვა"
+
+msgid "Boot system B"
+msgstr "B სისტემის ჩატვირთვა"
+
+msgid "Boot timeout"
+msgstr "ჩატვირთვის დრო ამოიწურა"
+
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
+msgid "Brightness control unavailable."
+msgstr "სიკაშკაშის მართვა მიუწვდომელია."
+
+msgid "Browse archives"
+msgstr "არქივების დათვალიერება"
+
+msgid "Browse files"
+msgstr "ფაილების დათვალიერება"
+
+msgid "Browse members"
+msgstr "არქივის ელემენტების დათვალიერება"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   აირჩიეთ კლონირებისთვის"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs-ის მყისიერი ასლები"
+
+msgid "Busy or duplicate target"
+msgstr "სამიზნე დაკავებულია ან მეორდება"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   მხოლოდ კითხვისთვის"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   ჩაწერა დაშვებულია"
+
+msgid "CHROOT options"
+msgstr "CHROOT-ის პარამეტრები"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · ადმინისტრატორი · ჩაწერა დაშვებულია"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF-ის აღდგენა"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · სისტემის შეკეთება"
+
+msgid "CPU auto"
+msgstr "CPU-ის ავტომატური რეჟიმი"
+
+msgid "CPU saver"
+msgstr "CPU-ის ეკონომიური რეჟიმი"
+
+msgid "Cache"
+msgstr "კეში"
+
+msgid "Calibration required"
+msgstr "საჭიროა კალიბრაცია"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora ვერ მოიძებნა ან ვერ მიმაგრდა."
+
+msgid "Cannot inspect files."
+msgstr "ფაილების შემოწმება ვერ მოხერხდა."
+
+msgid "Cannot open file session."
+msgstr "ფაილების სესია ვერ გაიხსნა."
+
+msgid "Cannot open provisioning input"
+msgstr "გამართვისთვის საჭირო მონაცემები ვერ გაიხსნა"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "არქივის წაკითხვა ვერ მოხერხდა. ბმულები, სპეციალური ფაილები და სახიფათო ბილიკები დაუშვებელია. ზღვარია 10,000 ჩანაწერი და 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "გასაღებების წაკითხვა ვერ მოხერხდა"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ამ არქივს ვერ გამოიყენებთ. შეამოწმეთ გამომცემლის ხელმოწერა."
+
+msgid "Capacity"
+msgstr "მოცულობა"
+
+msgid "Capacity unknown"
+msgstr "მოცულობა უცნობია"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "გადაღება ვერ მოხერხდა. შეამოწმეთ სისტემაში შესვლა, ბატარეა და USB კავშირი."
+
+msgid "Change GPT"
+msgstr "GPT-ის შეცვლა"
+
+msgid "Changed"
+msgstr "შეცვლილია"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "ცვლილებები დისკზე ინახება. არასწორმა ბრძანებამ შეიძლება Fedora-ს გაშვებას ხელი შეუშალოს. გამოსასვლელად აკრიფეთ exit."
+
+msgid "Charging"
+msgstr "იტენება"
+
+msgid "Check"
+msgstr "შემოწმება"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "შეამოწმეთ Fedora-ს ხელსაწყოები და წვდომის უფლებები."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "შეამოწმეთ USB, ZIP-ის ზომა და თავისუფალი RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "შეამოწმეთ Wi-Fi და თქვენი SSH გასაღები."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "შეამოწმეთ Wi-Fi, SSH-ის დანიშნულების ადგილი, known_hosts და id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ext4-ის შემოწმება და შეკეთება"
+
+msgid "Check available memory and session."
+msgstr "შეამოწმეთ ხელმისაწვდომი მეხსიერება და სესია."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "შეამოწმეთ ბატარეის მდგომარეობა, მუხტი (სულ მცირე 40%), Fedora-ს ადგილი (8 GiB) და არქივის შეზღუდვები. სამიზნე დისკზე დატოვეთ 2 GiB თავისუფალი ადგილი."
+
+msgid "Check battery, packages and storage."
+msgstr "შეამოწმეთ ბატარეა, პაკეტები და საცავი."
+
+msgid "Check charge and free space."
+msgstr "შეამოწმეთ მუხტი და თავისუფალი ადგილი."
+
+msgid "Check failed. GPT unchanged."
+msgstr "შემოწმება ვერ მოხერხდა. GPT უცვლელია."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "შემოწმება ვერ მოხერხდა. შეამოწმეთ ტომი და ბატარეა."
+
+msgid "Check kernel"
+msgstr "ბირთვის შემოწმება"
+
+msgid "Check password length"
+msgstr "პაროლის სიგრძის შემოწმება"
+
+msgid "Check space and battery."
+msgstr "შეამოწმეთ ადგილი და ბატარეა."
+
+msgid "Check system"
+msgstr "სისტემის შემოწმება"
+
+msgid "Check system health"
+msgstr "სისტემის მდგომარეობის შემოწმება"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "შეამოწმეთ USB-ზე არსებული ჯაჭვი, საიდუმლო ფრაზა, ადგილი და სამიზნის სახელი. არსებული ფაილები არასოდეს გადაიწერება."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "შეამოწმეთ მონაცემთა კაბელი და კომპიუტერის USB პორტი. სცადეთ ხელახლა დაკავშირება."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "შეამოწმეთ ext4 USB დისკი და საიდუმლო ფრაზა. იკითხება მხოლოდ მხარდაჭერილი, თავისუფალი დანაყოფები. არსებული ფაილები შენარჩუნდება."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "შეამოწმეთ სრული სარეზერვო ასლი და ჯაჭვის ყველა რგოლი იმავე სამიზნეზე. საჭიროების შემთხვევაში შექმენით ახალი სრული ასლი."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "შეამოწმეთ პაკეტების ბაზა, განაახლეთ Fedora ან ხელახლა დააყენეთ ძირითადი პაკეტები. DNF-ის უახლესი ჟურნალის სანახავად განაახლეთ ხედი."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "წინა ჩატვირთვის ჟურნალში მოძებნეთ დროის ამოწურვის ჩანაწერები. გამოაერთეთ USB მოწყობილობები და ხელახლა სცადეთ."
+
+msgid "Check your input."
+msgstr "შეამოწმეთ შეყვანილი მონაცემები."
+
+msgid "Check, upgrade or repair"
+msgstr "შემოწმება, განახლება ან შეკეთება"
+
+msgid "Checking SSH…"
+msgstr "SSH-ის შემოწმება…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP-ის საკონტროლო ჯამის შემოწმება…"
+
+msgid "Checking signature and contents…"
+msgstr "ხელმოწერისა და შიგთავსის შემოწმება…"
+
+msgid "Checking system…"
+msgstr "სისტემის შემოწმება…"
+
+msgid "Choose a home file to restore"
+msgstr "საწყისი საქაღალდიდან აირჩიეთ აღსადგენი ფაილი"
+
+msgid "Choose a new name in an existing folder."
+msgstr "არსებულ საქაღალდეში აირჩიეთ ახალი სახელი."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "აირჩიეთ დანაყოფი   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "სუფთა დაყენება მომხმარებლის ყველა მონაცემს წაშლის. ჩაიწერება super, userdata და აქტიური dtbo და boot. შეამოწმეთ სარეზერვო ასლები და გარე საშუალებით აღდგენის შესაძლებლობა."
+
+msgid "Clean packages"
+msgstr "პაკეტების გაწმენდა"
+
+msgid "Cleanup"
+msgstr "გაწმენდა"
+
+msgid "Cleanup plan"
+msgstr "გაწმენდის გეგმა"
+
+msgid "Clear"
+msgstr "გასუფთავება"
+
+msgid "Clear history"
+msgstr "ისტორიის გასუფთავება"
+
+msgid "Clear package cache"
+msgstr "პაკეტების კეშის გასუფთავება"
+
+msgid "Clear sideload files"
+msgstr "sideload-ით მიღებული ფაილების წაშლა"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "საათი მიუწვდომელია. დრო Fedora-ში გაასწორეთ."
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "Close connections first"
+msgstr "ჯერ დახურეთ კავშირები"
+
+msgid "Close terminal"
+msgstr "ტერმინალის დახურვა"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "დაასრულეთ გადაცემები და გამოიყენეთ ადმინისტრატორის ადგილობრივი სესია."
+
+msgid "Close transfers first."
+msgstr "ჯერ დაასრულეთ გადაცემები."
+
+msgid "Cold"
+msgstr "ცივი"
+
+msgid "Columns"
+msgstr "სვეტები"
+
+msgid "Compare"
+msgstr "შედარება"
+
+msgid "Compare home files in two archives"
+msgstr "ორი არქივის საწყისი საქაღალდის ფაილების შედარება"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "შეადარეთ ADB გასაღები · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "შეადარეთ PC-ის ციფრული ანაბეჭდი"
+
+msgid "Completed"
+msgstr "დასრულებულია"
+
+msgid "Confirm"
+msgstr "დადასტურება"
+
+msgid "Confirm action"
+msgstr "ქმედების დადასტურება"
+
+msgid "Confirm on device"
+msgstr "დაადასტურეთ მოწყობილობაზე"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "დაადასტურეთ ჩაშენებულ სენსორულ ეკრანზე."
+
+msgid "Confirm operation"
+msgstr "ოპერაციის დადასტურება"
+
+msgid "Confirmation mismatch"
+msgstr "დადასტურების ტექსტი არ ემთხვევა"
+
+msgid "Confirmed"
+msgstr "დადასტურებულია"
+
+msgid "Connect"
+msgstr "დაკავშირება"
+
+msgid "Connect a USB data cable"
+msgstr "შეაერთეთ USB მონაცემთა კაბელი"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP-ისთვის შეაერთეთ USB მონაცემთა კაბელი."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "USB მონაცემთა კაბელი PC-ს შეუერთეთ."
+
+msgid "Connect from PC"
+msgstr "დაკავშირება PC-დან"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "შეაერთეთ ერთი ext4 USB დისკი, რომელზეც თავისუფალი ადგილია. შეიცვლება მხოლოდ დანაყოფების ცხრილი. ფაილები არ გადაინაცვლებს და ოპერაციული სისტემა არ დაყენდება. მონაცემები შეიძლება დაიკარგოს."
+
+msgid "Connect to Wi-Fi first."
+msgstr "ჯერ დაუკავშირდით Wi-Fi-ს."
+
+msgid "Connect with password"
+msgstr "პაროლით დაკავშირება"
+
+msgid "Connected"
+msgstr "დაკავშირებულია"
+
+msgid "Connecting"
+msgstr "დაკავშირება"
+
+msgid "Connecting…"
+msgstr "დაკავშირება…"
+
+msgid "Connection details"
+msgstr "კავშირის დეტალები"
+
+msgid "Connection failed"
+msgstr "დაკავშირება ვერ მოხერხდა"
+
+msgid "Connection failed. Check the password."
+msgstr "დაკავშირება ვერ მოხერხდა. შეამოწმეთ პაროლი."
+
+msgid "Connections"
+msgstr "კავშირები"
+
+msgid "Continue"
+msgstr "გაგრძელება"
+
+msgid "Continue to Fedora"
+msgstr "Fedora-ზე გადასვლა"
+
+msgid "Cool"
+msgstr "გრილი"
+
+msgid "Copied and verified"
+msgstr "დაკოპირდა და შემოწმდა"
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Copy and verify"
+msgstr "კოპირება და შემოწმება"
+
+msgid "Copy files to USB"
+msgstr "ფაილების კოპირება USB-ზე"
+
+msgid "Copy first when moving across disks."
+msgstr "დისკებს შორის გადატანისას ჯერ დააკოპირეთ ფაილები."
+
+msgid "Copy here"
+msgstr "აქ ჩაკოპირება"
+
+msgid "Copy queue"
+msgstr "კოპირების რიგი"
+
+msgid "Copy to"
+msgstr "კოპირების ადგილი"
+
+msgid "Copying"
+msgstr "კოპირება"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU-ის რეჟიმი ყველა კლასტერზე ვერ გავრცელდა."
+
+msgid "Could not save. Remove a key."
+msgstr "შენახვა ვერ მოხერხდა. წაშალეთ ერთი გასაღები."
+
+msgid "Create"
+msgstr "შექმნა"
+
+msgid "Create ZIP"
+msgstr "ZIP-ის შექმნა"
+
+msgid "Create a snapshot or writable copy"
+msgstr "მყისიერი ან ჩაწერადი ასლის შექმნა"
+
+msgid "Create folder"
+msgstr "საქაღალდის შექმნა"
+
+msgid "Create…"
+msgstr "შექმნა…"
+
+msgid "Critical"
+msgstr "კრიტიკული"
+
+msgid "Current administrator session"
+msgstr "ადმინისტრატორის მიმდინარე სესია"
+
+msgid "Current boot"
+msgstr "მიმდინარე ჩატვირთვა"
+
+msgid "Current layout"
+msgstr "მიმდინარე განლაგება"
+
+msgid "Current layout and new plan"
+msgstr "მიმდინარე განლაგება და ახალი გეგმა"
+
+msgid "Custom names and order"
+msgstr "მორგებული სახელები და მიმდევრობა"
+
+msgid "Cut"
+msgstr "ამოჭრა"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE-ის ინიციალიზაცია"
+
+msgid "DNF cache"
+msgstr "DNF-ის კეში"
+
+msgid "DNF check"
+msgstr "შემოწმება DNF-ით"
+
+msgid "DNF completed."
+msgstr "DNF-მა მუშაობა დაასრულა."
+
+msgid "DNF job running…"
+msgstr "DNF-ის ამოცანა სრულდება…"
+
+msgid "DNF packages"
+msgstr "DNF-ის პაკეტები"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ხელახლა დააყენებს bash, coreutils, rpm და dnf5 პაკეტებს. დასრულებამდე არ გამორთოთ მოწყობილობა."
+
+msgid "DNF reported an error."
+msgstr "DNF-მა შეცდომა დააფიქსირა."
+
+msgid "DNF update"
+msgstr "განახლება DNF-ით"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF განაახლებს Fedora-ს სამომხმარებლო სივრცეს. ბირთვის, აღდგენისა და ჩატვირთვის პაკეტები გამოტოვებული იქნება. დასრულებამდე არ გამორთოთ მოწყობილობა."
+
+msgid "Dark"
+msgstr "მუქი"
+
+msgid "Data allocation"
+msgstr "ადგილის გამოყოფა მონაცემებისთვის"
+
+msgid "Data loss consent"
+msgstr "თანხმობა მონაცემების შესაძლო დაკარგვაზე"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "მონაცემები შეიძლება დაიკარგოს. დასადასტურებლად ზუსტად აკრიფეთ ტექსტი."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "არჩეულ დანაყოფზე მონაცემები შეიძლება დაიკარგოს. გადაამოწმეთ სარეზერვო ასლი და დანაყოფის ნომერი. ჩაწერის გაუქმება შეუძლებელია."
+
+msgid "Data partitions"
+msgstr "მონაცემთა დანაყოფები"
+
+msgid "Data · "
+msgstr "მონაცემები · "
+
+msgid "Date ↓"
+msgstr "თარიღი ↓"
+
+msgid "Dead"
+msgstr "გაუმართავი"
+
+msgid "December"
+msgstr "დეკემბერი"
+
+msgid "Decrypt"
+msgstr "გაშიფვრა"
+
+msgid "Decrypt file"
+msgstr "ფაილის გაშიფვრა"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "წავშალოთ ანგარიშები, პირადი მონაცემები და დამატებული აპები?"
+
+msgid "Delete files"
+msgstr "ფაილების წაშლა"
+
+msgid "Delete staged files?"
+msgstr "წავშალოთ მომზადებული ფაილები?"
+
+msgid "Delete…"
+msgstr "წაშლა…"
+
+msgid "Deny"
+msgstr "უარყოფა"
+
+msgid "Dependencies"
+msgstr "დამოკიდებულებები"
+
+msgid "Dependencies and core files"
+msgstr "დამოკიდებულებები და ძირითადი ფაილები"
+
+msgid "Desktop"
+msgstr "სამუშაო მაგიდა"
+
+msgid "Details"
+msgstr "დეტალები"
+
+msgid "Detected"
+msgstr "აღმოჩენილია"
+
+msgid "Device"
+msgstr "მოწყობილობა"
+
+msgid "Device mode"
+msgstr "მოწყობილობის რეჟიმი"
+
+msgid "Device status"
+msgstr "მოწყობილობის სტატუსი"
+
+msgid "Device, versions and installation"
+msgstr "მოწყობილობა, ვერსიები და დაყენება"
+
+msgid "Devices"
+msgstr "მოწყობილობები"
+
+msgid "Diagnose"
+msgstr "დიაგნოსტიკის გაშვება"
+
+msgid "Diagnostics"
+msgstr "დიაგნოსტიკა"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "დიაგნოსტიკა და RPM-ის მთლიანობა"
+
+msgid "Disabled"
+msgstr "გამორთულია"
+
+msgid "Discard RAM copy"
+msgstr "RAM-ში შენახული ასლის გაუქმება"
+
+msgid "Discharging"
+msgstr "განიმუხტება"
+
+msgid "Disconnect"
+msgstr "გათიშვა"
+
+msgid "Disconnected"
+msgstr "გათიშულია"
+
+msgid "Disk"
+msgstr "დისკი"
+
+msgid "Disk & network"
+msgstr "დისკი და ქსელი"
+
+msgid "Disk check"
+msgstr "დისკის შემოწმება"
+
+msgid "Disk passphrase"
+msgstr "დისკის საიდუმლო ფრაზა"
+
+msgid "Disk report"
+msgstr "დისკის ანგარიში"
+
+msgid "Disk response unavailable"
+msgstr "დისკის პასუხი მიუწვდომელია"
+
+msgid "Disk usage"
+msgstr "დისკის გამოყენება"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "დისკი · UFS + USB   /   ქსელი · უკუკავშირის ინტერფეისი გამოტოვებულია"
+
+msgid "Display"
+msgstr "ეკრანი"
+
+msgid "Display and CPU"
+msgstr "ეკრანი და CPU"
+
+msgid "Display and appearance"
+msgstr "ეკრანი და იერსახე"
+
+msgid "Display, security and input"
+msgstr "ეკრანი, უსაფრთხოება და შეყვანა"
+
+msgid "Done"
+msgstr "დასრულებულია"
+
+msgid "Download"
+msgstr "გადმოწერა"
+
+msgid "Download system archive"
+msgstr "სისტემის არქივის გადმოწერა"
+
+msgid "Downloading"
+msgstr "გადმოწერა"
+
+msgid "Downloading system…"
+msgstr "სისტემის გადმოწერა…"
+
+msgid "Downloads and ADB sideload"
+msgstr "გადმოწერილი ფაილები და ADB sideload"
+
+msgid "Dual"
+msgstr "ორმაგი"
+
+msgid "Duplicate files"
+msgstr "დუბლირებული ფაილები"
+
+msgid "Each account has its own trusted computers."
+msgstr "თითოეულ ანგარიშს თავისი სანდო კომპიუტერები აქვს."
+
+msgid "Each system copy matches its boot slot."
+msgstr "სისტემის თითოეული ასლი თავის ჩატვირთვის სლოტს შეესაბამება."
+
+msgid "Edit"
+msgstr "ჩასწორება"
+
+msgid "Empty folder"
+msgstr "ცარიელი საქაღალდე"
+
+msgid "Enable 5 min"
+msgstr "ჩართვა 5 წუთით"
+
+msgid "Enabled"
+msgstr "ჩართულია"
+
+msgid "Encrypt"
+msgstr "დაშიფვრა"
+
+msgid "Encrypt and back up"
+msgstr "დაშიფვრა და სარეზერვო ასლის შექმნა"
+
+msgid "Encrypt file"
+msgstr "ფაილის დაშიფვრა"
+
+msgid "Encrypted USB backup"
+msgstr "დაშიფრული სარეზერვო ასლი USB-ზე"
+
+msgid "Encrypted partition backups"
+msgstr "დანაყოფების დაშიფრული სარეზერვო ასლები"
+
+msgid "Encrypted remote backup"
+msgstr "დაშიფრული სარეზერვო ასლი დაშორებულ საცავში"
+
+msgid "Encryption"
+msgstr "დაშიფვრა"
+
+msgid "Enter"
+msgstr "შეყვანა"
+
+msgid "Enter the backup passphrase."
+msgstr "შეიყვანეთ სარეზერვო ასლის საიდუმლო ფრაზა."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "წინასწარ სანახავად შეიყვანეთ userdata-ის თავდაპირველი მოცულობა."
+
+msgid "Erase"
+msgstr "წაშლა"
+
+msgid "Erase all data and install"
+msgstr "ყველა მონაცემის წაშლა და დაყენება"
+
+msgid "Erase and install"
+msgstr "წაშლა და დაყენება"
+
+msgid "Error "
+msgstr "შეცდომა "
+
+msgid "Error help"
+msgstr "დახმარება შეცდომების შესახებ"
+
+msgid "Errors"
+msgstr "შეცდომები"
+
+msgid "Errors corrected."
+msgstr "შეცდომები გასწორდა."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "აღმოჩნდა შეცდომები. ავტომატური შეკეთების ცდამდე შექმენით სარეზერვო ასლი."
+
+msgid "Estimate"
+msgstr "შეფასება"
+
+msgid "Estimate includes excluded files."
+msgstr "შეფასება გამოტოვებულ ფაილებსაც ითვალისწინებს."
+
+msgid "Estimate unavailable"
+msgstr "შეფასება მიუწვდომელია"
+
+msgid "Estimated full in · "
+msgstr "სრულ დატენვამდე დარჩენილი სავარაუდო დრო · "
+
+msgid "Estimated wear · A"
+msgstr "სავარაუდო ცვეთა · A"
+
+msgid "Estimated wear · B"
+msgstr "სავარაუდო ცვეთა · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "გამოტოვებულია ჩატვირთვის ფაილები, მიკროპროგრამა, ცნობილი გასაღებები და კეშები."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "დამატებითი დანაყოფების გარეშე · 0 – 100%"
+
+msgid "Execute"
+msgstr "შესრულება"
+
+msgid "Existing dual boot"
+msgstr "არსებული ორმაგი ჩატვირთვა"
+
+msgid "Existing files are preserved."
+msgstr "არსებული ფაილები შენარჩუნდება."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "არსებულ დანაყოფს ორჯერ ვერ ჩათვლით."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "მოსალოდნელია Uke Fedora-ს ფაილები manifest.json, SHA256SUMS, boot.img და linux.img ან userdata.img."
+
+msgid "Expired"
+msgstr "ვადაგასული"
+
+msgid "Export"
+msgstr "გატანა"
+
+msgid "Export as a file on USB"
+msgstr "ფაილად გატანა USB-ზე"
+
+msgid "Export image"
+msgstr "გამოსახულების გატანა"
+
+msgid "Export to USB"
+msgstr "გატანა USB-ზე"
+
+msgid "Export unencrypted image to USB"
+msgstr "დაუშიფრავი გამოსახულების გატანა USB-ზე"
+
+msgid "External volume"
+msgstr "გარე ტომი"
+
+msgid "Extract"
+msgstr "გაშლა"
+
+msgid "Extract to folder"
+msgstr "საქაღალდეში გაშლა"
+
+msgid "Extraction folder"
+msgstr "გასაშლელი საქაღალდე"
+
+msgid "Extras"
+msgstr "დამატებები"
+
+msgid "Failed service start"
+msgstr "სერვისის გაშვება ვერ მოხერხდა"
+
+msgid "Failed services"
+msgstr "გაუმართავი სერვისები"
+
+msgid "Failed. Check your entries."
+msgstr "ვერ შესრულდა. შეამოწმეთ შეყვანილი მონაცემები."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot-ის წყვილი მზადაა"
+
+msgid "February"
+msgstr "თებერვალი"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT ჩაწერის უფლებით"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-ს ფაილები და ამ ანგარიშის საწყისი საქაღალდე. გამოტოვებულია ჩატვირთვის ფაილები, მიკროპროგრამა, ცნობილი გასაღებები და კეშები. პირადი ფაილები შეიძლება კონფიდენციალურ ინფორმაციას შეიცავდეს."
+
+msgid "Fedora in "
+msgstr "Fedora-ს ჩატვირთვამდე "
+
+msgid "Fedora only"
+msgstr "მხოლოდ Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora-ს პაკეტები"
+
+msgid "Fedora repair center"
+msgstr "Fedora-ს შეკეთების ცენტრი"
+
+msgid "Fedora root"
+msgstr "Fedora-ს ძირეული საქაღალდე"
+
+msgid "Fedora root verified"
+msgstr "Fedora-ს ძირეული საქაღალდე შემოწმებულია"
+
+msgid "Fedora share"
+msgstr "Fedora-ს წილი"
+
+msgid "Fedora share (%)"
+msgstr "Fedora-ს წილი (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora გამოიყენებს დამატებითი დანაყოფების შემდეგ დარჩენილ მთელ ადგილს."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · სულ მცირე 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · კითხვა და ჩაწერა"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, დისკი და ტერმინალი"
+
+msgid "Fetching GitHub releases…"
+msgstr "ვერსიების მიღება GitHub-იდან…"
+
+msgid "Fetching releases…"
+msgstr "ვერსიების მიღება…"
+
+msgid "File changed. Select it again."
+msgstr "ფაილი შეიცვალა. ხელახლა აირჩიეთ."
+
+msgid "File copy"
+msgstr "ფაილის კოპირება"
+
+msgid "File could not be saved"
+msgstr "ფაილის შენახვა ვერ მოხერხდა"
+
+msgid "File details"
+msgstr "ფაილის დეტალები"
+
+msgid "File integrity"
+msgstr "ფაილის მთლიანობა"
+
+msgid "File name"
+msgstr "ფაილის სახელი"
+
+msgid "File operation in progress."
+msgstr "ფაილზე მოქმედება მიმდინარეობს."
+
+msgid "File restored"
+msgstr "ფაილი აღდგენილია"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ფაილების სერვისი შეჩერდა. ქსელი კვლავ აქტიურია."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ფაილების გაზიარებისა და ტერმინალისთვის საჭიროა ადმინისტრატორის პაროლი."
+
+msgid "File system"
+msgstr "ფაილური სისტემა"
+
+msgid "File systems"
+msgstr "ფაილური სისტემები"
+
+msgid "File transfer · Back to SSH"
+msgstr "ფაილების გადაცემა · SSH-ზე დაბრუნება"
+
+msgid "Files"
+msgstr "ფაილები"
+
+msgid "Files and shell"
+msgstr "ფაილები და გარსი"
+
+msgid "Files extracted"
+msgstr "ფაილები გაიშალა"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ფაილები მოთავსდება ახალ Uke-… საქაღალდეში თქვენს საწყის საქაღალდეში. არსებული ფაილები შენარჩუნდება."
+
+msgid "Filesystem"
+msgstr "ფაილური სისტემა"
+
+msgid "Filesystem check"
+msgstr "ფაილური სისტემის შემოწმება"
+
+msgid "Filesystem clean."
+msgstr "ფაილური სისტემა გამართულია."
+
+msgid "Filters"
+msgstr "ფილტრები"
+
+msgid "First install"
+msgstr "პირველი დაყენება"
+
+msgid "First only"
+msgstr "მხოლოდ პირველი"
+
+msgid "Flashlight"
+msgstr "ფანარი"
+
+msgid "Flashlight unavailable."
+msgstr "ფანარი მიუწვდომელია."
+
+msgid "Flashlight · 60 s"
+msgstr "ფანარი · 60 წმ"
+
+msgid "Folder"
+msgstr "საქაღალდე"
+
+msgid "Folders and permissions"
+msgstr "საქაღალდეები და უფლებები"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB-ისთვის მთავარ ეკრანზე გახსენით სარეზერვო ასლი."
+
+msgid "Forget"
+msgstr "დავიწყება"
+
+msgid "Forget saved network?"
+msgstr "დავივიწყოთ შენახული ქსელი?"
+
+msgid "Forget this computer"
+msgstr "ამ კომპიუტერის დავიწყება"
+
+msgid "Format status unavailable"
+msgstr "ფორმატის მდგომარეობა მიუწვდომელია"
+
+msgid "Format unverified"
+msgstr "ფორმატი შეუმოწმებელია"
+
+msgid "Formatting ext4"
+msgstr "ext4-ზე დაფორმატება"
+
+msgid "Free space and cache"
+msgstr "თავისუფალი ადგილი და კეში"
+
+msgid "Friday"
+msgstr "პარასკევი"
+
+msgid "Full"
+msgstr "სრულად დამუხტულია"
+
+msgid "Full + reserve"
+msgstr "სრული + რეზერვი"
+
+msgid "Full backup"
+msgstr "სრული სარეზერვო ასლი"
+
+msgid "Full file backup"
+msgstr "ფაილების სრული სარეზერვო ასლი"
+
+msgid "Full or incremental"
+msgstr "სრული ან ნამატიანი"
+
+msgid "Full stall"
+msgstr "სრული შეფერხება"
+
+msgid "GPT and rollback"
+msgstr "GPT და წინა მდგომარეობაზე დაბრუნება"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT-ის შეცვლა · მონაცემების დაკარგვის საფრთხე"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT-ის შეცვლამ შეიძლება მონაცემები წაშალოს. ფაილური სისტემები არ გადაადგილდება."
+
+msgid "GPT digest failed"
+msgstr "GPT-ის ჰეშის გამოთვლა ვერ მოხერხდა"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ფაილებს ვერ აღადგენს. საჭიროა პირადი სარეზერვო ასლი."
+
+msgid "GPT header checksum differs"
+msgstr "GPT-ის სათაურის საკონტროლო ჯამი განსხვავდება"
+
+msgid "GPT map and USB edits"
+msgstr "GPT-ის რუკა და USB-ის ცვლილებები"
+
+msgid "GPT name"
+msgstr "GPT-ის სახელი"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT-ის წყარო სრულად ვერ წაიკითხა"
+
+msgid "GPT tools"
+msgstr "GPT-ის ხელსაწყოები"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT შემოწმებულია. ჩატვირთვამდე დააყენეთ სისტემის გამოსახულებები."
+
+msgid "Gateway"
+msgstr "კარიბჭე"
+
+msgid "Generations"
+msgstr "თაობები"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub-ზე წვდომა ან შემოწმება ვერ მოხერხდა."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ადგილობრივი ZIP და USB"
+
+msgid "Go back"
+msgstr "უკან დაბრუნება"
+
+msgid "Go to path · home / usb"
+msgstr "ბილიკზე გადასვლა · home / usb"
+
+msgid "Good"
+msgstr "კარგი"
+
+msgid "Graphics"
+msgstr "გრაფიკა"
+
+msgid "Grid"
+msgstr "ბადე"
+
+msgid "Group"
+msgstr "ჯგუფი"
+
+msgid "Grow…"
+msgstr "გაზრდა…"
+
+msgid "Help"
+msgstr "დახმარება"
+
+msgid "Hidden"
+msgstr "დამალული"
+
+msgid "Hidden SSID"
+msgstr "დამალული SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "დამალული Wi-Fi"
+
+msgid "Hide"
+msgstr "დამალვა"
+
+msgid "Hide hidden files"
+msgstr "დამალული ფაილების დამალვა"
+
+msgid "Hide keyboard"
+msgstr "კლავიატურის დამალვა"
+
+msgid "History"
+msgstr "ისტორია"
+
+msgid "Home"
+msgstr "მთავარი"
+
+msgid "Home files"
+msgstr "საწყისი საქაღალდის ფაილები"
+
+msgid "Home files differing between the selected archives"
+msgstr "საწყისი საქაღალდის ფაილები, რომლებიც არჩეულ არქივებში განსხვავდება"
+
+msgid "Home folder"
+msgstr "საწყისი საქაღალდე"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "საწყისი საქაღალდე · ერთი ფაილი · მაქსიმუმ 1 GiB"
+
+msgid "Hot"
+msgstr "ცხელი"
+
+msgid "I understand. Continue"
+msgstr "მესმის. გაგრძელება"
+
+msgid "I verified my backup and recovery path"
+msgstr "შევამოწმე სარეზერვო ასლი და აღდგენის გზა"
+
+msgid "I/O error"
+msgstr "შეტანა-გამოტანის შეცდომა"
+
+msgid "Identifiers hidden."
+msgstr "იდენტიფიკატორები დამალულია."
+
+msgid "Idle"
+msgstr "უმოქმედო"
+
+msgid "Image"
+msgstr "დისკის გამოსახულება"
+
+msgid "Image exported to USB"
+msgstr "გამოსახულება გატანილია USB-ზე"
+
+msgid "Image overflow"
+msgstr "გამოსახულების ზომა ზღვარს აჭარბებს"
+
+msgid "Image verified"
+msgstr "გამოსახულება შემოწმებულია"
+
+msgid "Image · Read only"
+msgstr "გამოსახულება · მხოლოდ კითხვისთვის"
+
+msgid "Incremental"
+msgstr "ნამატიანი"
+
+msgid "Incremental backup"
+msgstr "ნამატიანი სარეზერვო ასლი"
+
+msgid "Information"
+msgstr "ინფორმაცია"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "შეყვანა"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "შემოწმება ან შეკეთება chroot-ში ჩაწერის უფლებით"
+
+msgid "Install age"
+msgstr "დაყენებიდან გასული დრო"
+
+msgid "Install stopped · "
+msgstr "დაყენება შეჩერდა · "
+
+msgid "Installation"
+msgstr "დაყენება"
+
+msgid "Installation and partitioning"
+msgstr "დაყენება და დისკის დაყოფა"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "დაყენება დაბლოკილია. შეამოწმეთ სესია და დისკი."
+
+msgid "Installed"
+msgstr "დაყენებულია"
+
+msgid "Installed · Four partitions verified"
+msgstr "დაყენებულია · შემოწმებულია ოთხი დანაყოფი"
+
+msgid "Insufficient free space."
+msgstr "თავისუფალი ადგილი არასაკმარისია."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "ადგილი არასაკმარისია. შეამოწმეთ მოცულობა და არჩევითი დანაყოფები."
+
+msgid "Interface language"
+msgstr "ინტერფეისის ენა"
+
+msgid "Interface scale"
+msgstr "ინტერფეისის მასშტაბი"
+
+msgid "Internal layout"
+msgstr "შიდა განლაგება"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "შეწყვეტილი გადმოწერა ავტომატურად გაგრძელდება"
+
+msgid "Invalid compressed data"
+msgstr "არასწორი შეკუმშული მონაცემები"
+
+msgid "Invalid extent"
+msgstr "არასწორი დიაპაზონი"
+
+msgid "Invalid name"
+msgstr "არასწორი სახელი"
+
+msgid "Invalid optional size."
+msgstr "არჩევითი ზომა არასწორია."
+
+msgid "Invalid partition"
+msgstr "არასწორი დანაყოფი"
+
+msgid "Invalid signature"
+msgstr "არასწორი ხელმოწერა"
+
+msgid "Invalid value. Check the size."
+msgstr "არასწორი მნიშვნელობა. შეამოწმეთ ზომა."
+
+msgid "Irreversible · Active slot"
+msgstr "შეუქცევადია · აქტიური სლოტი"
+
+msgid "January"
+msgstr "იანვარი"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi-სთან დაკავშირება"
+
+msgid "July"
+msgstr "ივლისი"
+
+msgid "June"
+msgstr "ივნისი"
+
+msgid "KDE and GNOME"
+msgstr "KDE და GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ფაილების შენარჩუნება ან თავიდან დაწყება"
+
+msgid "Keep my personal files"
+msgstr "ჩემი პირადი ფაილების შენარჩუნება"
+
+msgid "Keep power and USB connected."
+msgstr "კვება და USB არ გათიშოთ."
+
+msgid "Keep power and storage connected."
+msgstr "კვება და საცავი არ გათიშოთ."
+
+msgid "Keep power on until completion."
+msgstr "დასრულებამდე არ გამორთოთ მოწყობილობა."
+
+msgid "Keep power on until the job completes."
+msgstr "ამოცანის დასრულებამდე არ გამორთოთ მოწყობილობა."
+
+msgid "Keep the system"
+msgstr "სისტემის შენარჩუნება"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "ოპერაციის დასრულებამდე არ გამორთოთ პლანშეტი."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "შეინახეთ საიდუმლო ფრაზა. მისი აღდგენა შეუძლებელია."
+
+msgid "Kernel"
+msgstr "ბირთვი"
+
+msgid "Kernel and channel"
+msgstr "ბირთვი და არხი"
+
+msgid "Kernel oops"
+msgstr "ბირთვის შეცდომა (oops)"
+
+msgid "Kernel panic"
+msgstr "ბირთვის კრიტიკული შეცდომა"
+
+msgid "Kernel recovery"
+msgstr "ბირთვის აღდგენა"
+
+msgid "Kernel · "
+msgstr "ბირთვი · "
+
+msgid "Key exists. Use session only."
+msgstr "გასაღები უკვე არსებობს. გამოიყენეთ მხოლოდ ამ სესიისთვის."
+
+msgid "Key installation failed."
+msgstr "გასაღების დაყენება ვერ მოხერხდა."
+
+msgid "Keyboard"
+msgstr "კლავიატურა"
+
+msgid "Keyboard layout"
+msgstr "კლავიატურის განლაგება"
+
+msgid "Keyboard layout and devices"
+msgstr "კლავიატურის განლაგება და მოწყობილობები"
+
+msgid "Keys only"
+msgstr "მხოლოდ გასაღებები"
+
+msgid "Keys only · 15 min"
+msgstr "მხოლოდ გასაღებები · 15 წთ"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   მხოლოდ კითხვისთვის"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Language and input"
+msgstr "ენა და შეყვანა"
+
+msgid "Language name"
+msgstr "ქართული"
+
+msgid "Last byte"
+msgstr "ბოლო ბაიტი"
+
+msgid "Latest known local package"
+msgstr "ბოლო ცნობილი ადგილობრივი პაკეტი"
+
+msgid "Layout"
+msgstr "განლაგება"
+
+msgid "Layout changes affect the entire data area."
+msgstr "განლაგების შეცვლა მონაცემების მთელ არეს ეხება."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android-ისთვის დატოვეთ სულ მცირე 64 GiB."
+
+msgid "Leaving cancels the download."
+msgstr "გასვლისას გადმოწერა გაუქმდება."
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Lines examined · "
+msgstr "შემოწმებული სტრიქონები · "
+
+msgid "Linux space"
+msgstr "ადგილი Linux-ისთვის"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly-ის შეჯამება"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly დამატებითი დანაყოფების გარეშე ქარხნულ userdata-ს იყენებს."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · მორგებული"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · ამრჩევის გარეშე"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · არჩევითი დანაყოფები"
+
+msgid "List"
+msgstr "სია"
+
+msgid "List truncated"
+msgstr "სია შემოკლებულია"
+
+msgid "Local "
+msgstr "ადგილობრივად "
+
+msgid "Local ZIP"
+msgstr "ადგილობრივი ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "ადგილობრივი ქსელი   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "დაბლოკვა"
+
+msgid "Lock and monitor"
+msgstr "დაბლოკვა და დაკვირვება"
+
+msgid "Lock and session"
+msgstr "დაბლოკვა და სესია"
+
+msgid "Lock private screens"
+msgstr "პირადი ეკრანების დაბლოკვა"
+
+msgid "Lock rotation"
+msgstr "შემობრუნების დაბლოკვა"
+
+msgid "Lock when idle at home"
+msgstr "მთავარ ეკრანზე უმოქმედობისას დაბლოკვა"
+
+msgid "Locking cancels the paused queue."
+msgstr "დაბლოკვისას შეჩერებული რიგი გაუქმდება."
+
+msgid "Locking ends authorization."
+msgstr "დაბლოკვისას ავტორიზაცია დასრულდება."
+
+msgid "Logs"
+msgstr "ჟურნალები"
+
+msgid "Looking for archives…"
+msgstr "არქივების ძებნა…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   პირადი ფაილები"
+
+msgid "MTP + serial shell"
+msgstr "MTP + მიმდევრობითი პორტის გარსი"
+
+msgid "MTP · Read and write"
+msgstr "MTP · კითხვა და ჩაწერა"
+
+msgid "MTP · Read only"
+msgstr "MTP · მხოლოდ კითხვისთვის"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "იმავე დისკზე იქმნება ძირეული ქვეტომის ადგილობრივი ასლი. მასში ჩადგმული ქვეტომები გამოტოვებული იქნება."
+
+msgid "Manage keys"
+msgstr "გასაღებების მართვა"
+
+msgid "Manual"
+msgstr "ხელით"
+
+msgid "Manual capacity"
+msgstr "მოცულობის ხელით მითითება"
+
+msgid "March"
+msgstr "მარტი"
+
+msgid "May"
+msgstr "მაისი"
+
+msgid "Measured power"
+msgstr "გაზომილი სიმძლავრე"
+
+msgid "Memory"
+msgstr "მეხსიერება"
+
+msgid "Memory in use"
+msgstr "გამოყენებული მეხსიერება"
+
+msgid "Memory pressure · 10 s"
+msgstr "მეხსიერების დატვირთვა · 10 წმ"
+
+msgid "Memory settings"
+msgstr "მეხსიერების პარამეტრები"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Android-ის დაშიფრული მონაცემების გადატანა შეუმოწმებელია."
+
+msgid "Minimums"
+msgstr "მინიმალური მნიშვნელობები"
+
+msgid "Missing SSH public key."
+msgstr "SSH-ის საჯარო გასაღები არ არის."
+
+msgid "Missing UFS partition"
+msgstr "UFS დანაყოფი აკლია"
+
+msgid "Missing signature"
+msgstr "ხელმოწერა აკლია"
+
+msgid "Mode"
+msgstr "რეჟიმი"
+
+msgid "Monday"
+msgstr "ორშაბათი"
+
+msgid "More actions  ›"
+msgstr "სხვა ქმედებები  ›"
+
+msgid "Mount"
+msgstr "მიმაგრება"
+
+msgid "Mount failure"
+msgstr "მიმაგრება ვერ მოხერხდა"
+
+msgid "Mount read-only"
+msgstr "მიმაგრება მხოლოდ კითხვისთვის"
+
+msgid "Mouse"
+msgstr "თაგუნა"
+
+msgid "Move"
+msgstr "გადატანა"
+
+msgid "Move to"
+msgstr "გადატანის ადგილი"
+
+msgid "Moving"
+msgstr "გადატანა"
+
+msgid "My files over USB"
+msgstr "ჩემი ფაილები USB-ით"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Name already exists. Choose a new name."
+msgstr "სახელი უკვე არსებობს. აირჩიეთ ახალი სახელი."
+
+msgid "Name ↑"
+msgstr "სახელი ↑"
+
+msgid "Name…"
+msgstr "სახელი…"
+
+msgid "Network"
+msgstr "ქსელი"
+
+msgid "Network active"
+msgstr "ქსელი აქტიურია"
+
+msgid "Network backup"
+msgstr "სარეზერვო ასლი ქსელით"
+
+msgid "Network operation failed"
+msgstr "ქსელური ოპერაცია ვერ შესრულდა"
+
+msgid "Network profiles"
+msgstr "ქსელის პროფილები"
+
+msgid "Network removed"
+msgstr "ქსელი წაიშალა"
+
+msgid "Network session ended."
+msgstr "ქსელის სესია დასრულდა."
+
+msgid "Network task"
+msgstr "ქსელის ამოცანა"
+
+msgid "Network · RX + TX"
+msgstr "ქსელი · RX + TX"
+
+msgid "New"
+msgstr "ახალი"
+
+msgid "New file path"
+msgstr "ფაილის ახალი ბილიკი"
+
+msgid "New folder"
+msgstr "ახალი საქაღალდე"
+
+msgid "New unencrypted .img file"
+msgstr "ახალი დაუშიფრავი .img ფაილი"
+
+msgid "Next"
+msgstr "შემდეგი"
+
+msgid "Next RAM terminal"
+msgstr "შემდეგი RAM ტერმინალი"
+
+msgid "Next boot target"
+msgstr "შემდეგი ჩატვირთვის სამიზნე"
+
+msgid "Next boot · "
+msgstr "შემდეგი ჩატვირთვა · "
+
+msgid "No Android data or shared boot state."
+msgstr "Android-ის მონაცემები და ჩატვირთვის საერთო მდგომარეობა არ არის."
+
+msgid "No IPv4"
+msgstr "IPv4-ის გარეშე"
+
+msgid "No USB data link"
+msgstr "USB მონაცემთა კავშირი არ არის"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ამ არჩევანისთვის USB-ის ისტორია ვერ მოიძებნა. ჯერ შექმენით სრული სარეზერვო ასლი."
+
+msgid "No adjacent space"
+msgstr "მომიჯნავე ადგილი არ არის"
+
+msgid "No battery"
+msgstr "ბატარეა არ არის"
+
+msgid "No differences in these home files."
+msgstr "საწყისი საქაღალდის ამ ფაილებში განსხვავება არ არის."
+
+msgid "No disks"
+msgstr "დისკები არ არის"
+
+msgid "No eligible Fedora administrator."
+msgstr "Fedora-ს შესაბამისი ადმინისტრატორი არ არის."
+
+msgid "No eligible administrator"
+msgstr "შესაბამისი ადმინისტრატორი არ არის"
+
+msgid "No eligible archives."
+msgstr "შესაფერისი არქივები არ არის."
+
+msgid "No image"
+msgstr "გამოსახულება არ არის"
+
+msgid "No items yet."
+msgstr "ელემენტები ჯერ არ არის."
+
+msgid "No matches"
+msgstr "დამთხვევები არ არის"
+
+msgid "No matching archives."
+msgstr "შესაბამისი არქივები არ არის."
+
+msgid "No networks found. Scan again."
+msgstr "ქსელები ვერ მოიძებნა. ხელახლა დაასკანერეთ."
+
+msgid "No partitions in this view."
+msgstr "ამ ხედში დანაყოფები არ არის."
+
+msgid "No password required"
+msgstr "პაროლი საჭირო არ არის"
+
+msgid "No records"
+msgstr "ჩანაწერები არ არის"
+
+msgid "No records available."
+msgstr "ჩანაწერები მიუწვდომელია."
+
+msgid "No records to export."
+msgstr "გასატანი ჩანაწერები არ არის."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "კომპიუტერი არ პასუხობს. შეამოწმეთ USB მონაცემთა კაბელი და ხელახლა სცადეთ."
+
+msgid "No saved computers"
+msgstr "შენახული კომპიუტერები არ არის"
+
+msgid "No sideload files."
+msgstr "sideload-ით მიღებული ფაილები არ არის."
+
+msgid "No signature"
+msgstr "ხელმოწერა არ არის"
+
+msgid "No split without extra partitions."
+msgstr "დამატებითი დანაყოფების გარეშე დისკი არ დაიყოფა."
+
+msgid "No trusted keyring"
+msgstr "სანდო გასაღებების კრებული არ არის"
+
+msgid "No verified GPT."
+msgstr "შემოწმებული GPT არ არის."
+
+msgid "No verified installation path."
+msgstr "დაყენების შემოწმებული გზა არ არის."
+
+msgid "No verified reset image available."
+msgstr "საწყის მდგომარეობაში დასაბრუნებელი შემოწმებული გამოსახულება არ არის."
+
+msgid "No visible error entries"
+msgstr "შეცდომის ჩანაწერები არ ჩანს"
+
+msgid "Normal"
+msgstr "ნორმალური"
+
+msgid "Not charging"
+msgstr "არ იტენება"
+
+msgid "Not mounted"
+msgstr "არ არის მიმაგრებული"
+
+msgid "November"
+msgstr "ნოემბერი"
+
+msgid "OK"
+msgstr "კარგი"
+
+msgid "October"
+msgstr "ოქტომბერი"
+
+msgid "Off"
+msgstr "გამორთულია"
+
+msgid "Offline"
+msgstr "ქსელის გარეშე"
+
+msgid "Offline check"
+msgstr "შემოწმება ქსელის გარეშე"
+
+msgid "On"
+msgstr "ჩართულია"
+
+msgid "On-screen keyboard"
+msgstr "ეკრანის კლავიატურა"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "USB-ზე მხოლოდ ანონიმური შეჯამებები ჩაიწერება."
+
+msgid "Only empty folders can be deleted."
+msgstr "მხოლოდ ცარიელი საქაღალდეების წაშლა შეიძლება."
+
+msgid "Only local package information is shown."
+msgstr "ნაჩვენებია მხოლოდ ადგილობრივი ინფორმაცია პაკეტებზე."
+
+msgid "Only the code and brief explanation are included."
+msgstr "შეტანილია მხოლოდ კოდი და მოკლე განმარტება."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "ენდეთ მხოლოდ საკუთარ PC-ს. ამ სესიაში ukerec-ით შეგიძლიათ მართოთ Wi-Fi, SSH, ფაილები, სარეზერვო ასლები და განახლებები. გარსის სამუშაო სივრცე დროებითია."
+
+msgid "Open"
+msgstr "გახსნა"
+
+msgid "Open MTP read-only"
+msgstr "MTP-ის გახსნა მხოლოდ კითხვისთვის"
+
+msgid "Open USB from Home first."
+msgstr "ჯერ გახსენით USB მთავარ ეკრანზე."
+
+msgid "Open folder"
+msgstr "საქაღალდის გახსნა"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP-ის ხელმოწერა შემოწმებულია"
+
+msgid "Operation failed"
+msgstr "ოპერაცია ვერ შესრულდა"
+
+msgid "Operation failed."
+msgstr "ოპერაცია ვერ შესრულდა."
+
+msgid "Operation failed. Try again."
+msgstr "ოპერაცია ვერ შესრულდა. სცადეთ ხელახლა."
+
+msgid "Operation stopped. "
+msgstr "ოპერაცია შეჩერდა. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "ოპერაცია მიუწვდომელია. შეამოწმეთ ჩატვირთვის წინაპირობები."
+
+msgid "Optional partitions"
+msgstr "არჩევითი დანაყოფები"
+
+msgid "Original extent"
+msgstr "თავდაპირველი საზღვრები"
+
+msgid "Original partition table."
+msgstr "დანაყოფების თავდაპირველი ცხრილი."
+
+msgid "Original userdata capacity"
+msgstr "userdata-ის თავდაპირველი მოცულობა"
+
+msgid "Other"
+msgstr "სხვა"
+
+msgid "Other swap or unsupported kernel"
+msgstr "სხვა სვოპი ან მხარდაუჭერელი ბირთვი"
+
+msgid "Out of memory"
+msgstr "მეხსიერება არ არის საკმარისი"
+
+msgid "Over voltage"
+msgstr "ზედმეტი ძაბვა"
+
+msgid "Overheat"
+msgstr "გადახურება"
+
+msgid "Overview"
+msgstr "მიმოხილვა"
+
+msgid "Overwrite data"
+msgstr "მონაცემების თავზე გადაწერა"
+
+msgid "Owner"
+msgstr "მფლობელი"
+
+msgid "Owner ID is preserved."
+msgstr "მფლობელის ID შენარჩუნდება."
+
+msgid "Ownership"
+msgstr "მფლობელობა"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG შენახულია თქვენს საწყის საქაღალდეში."
+
+msgid "Package history"
+msgstr "პაკეტების ისტორია"
+
+msgid "Package installation"
+msgstr "პაკეტების დაყენება"
+
+msgid "Partition backup verified"
+msgstr "დანაყოფის სარეზერვო ასლი შემოწმებულია"
+
+msgid "Partition details"
+msgstr "დანაყოფის დეტალები"
+
+msgid "Partition disk"
+msgstr "დისკის დაყოფა"
+
+msgid "Partition manager"
+msgstr "დანაყოფების მართვა"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "დანაყოფების გეგმა · სწორება 1 MiB-ზე"
+
+msgid "Partition sizes"
+msgstr "დანაყოფების ზომები"
+
+msgid "Partitioning"
+msgstr "დანაყოფებად დაყოფა"
+
+msgid "Partitions"
+msgstr "დანაყოფები"
+
+msgid "Passed"
+msgstr "შემოწმება გაიარა"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "საიდუმლო ფრაზა · 8–128 ბაიტი"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Password and key · 5 min"
+msgstr "პაროლი და გასაღები · 5 წთ"
+
+msgid "Password required"
+msgstr "საჭიროა პაროლი"
+
+msgid "Password · 5 min"
+msgstr "პაროლი · 5 წთ"
+
+msgid "Password, idle lock and sharing"
+msgstr "პაროლი, უმოქმედობისას დაბლოკვა და გაზიარება"
+
+msgid "Paste"
+msgstr "ჩასმა"
+
+msgid "Pause"
+msgstr "შეჩერება"
+
+msgid "Paused"
+msgstr "შეჩერებულია"
+
+msgid "Pending"
+msgstr "მოლოდინშია"
+
+msgid "Per action"
+msgstr "თითოეული ქმედებისთვის"
+
+msgid "Performance"
+msgstr "წარმადობა"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "სამუდამოდ წავშალოთ ეს ელემენტი? მოქმედება შეუქცევადია."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "თუ 20 წამში კავშირი არ დამყარდა, ნებართვა გაუქმდება. შეგიძლიათ ხელახლა სცადოთ."
+
+msgid "Permissions"
+msgstr "წვდომის უფლებები"
+
+msgid "Personal data and extra apps are shared."
+msgstr "პირადი მონაცემები და დამატებითი აპები საერთოა."
+
+msgid "Physical keyboard"
+msgstr "ფიზიკური კლავიატურა"
+
+msgid "Physical partitions"
+msgstr "ფიზიკური დანაყოფები"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "USB დისკის ძირეულ საქაღალდეში მოათავსეთ 24 დეკემბრის Stable-ის ან Xiaomi-ს მხარდაჭერილი მიკროპროგრამის ZIP, ან PC-ზე გაუშვით adb sideload file.zip. ამ ნაბიჯზე ფაილი მხოლოდ RAM-ში ჩაიტვირთება."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "გამომცემლის შესაბამისი .zip.asc ხელმოწერა ZIP-ის გვერდით მოათავსეთ."
+
+msgid "Plan new layout"
+msgstr "ახალი განლაგების დაგეგმვა"
+
+msgid "Planned · information only"
+msgstr "დაგეგმილია · მხოლოდ ინფორმაციისთვის"
+
+msgid "Please wait…"
+msgstr "გთხოვთ, მოიცადოთ…"
+
+msgid "Poor"
+msgstr "სუსტი"
+
+msgid "Power button · Turn off display"
+msgstr "კვების ღილაკი · ეკრანის გამორთვა"
+
+msgid "Power or layout changed"
+msgstr "კვება ან განლაგება შეიცვალა"
+
+msgid "Power source"
+msgstr "კვების წყარო"
+
+msgid "Powered"
+msgstr "კვება შეერთებულია"
+
+msgid "Preflight changed"
+msgstr "წინასწარი შემოწმების შედეგი შეიცვალა"
+
+msgid "Prepares files only. No partition writes."
+msgstr "მზადდება მხოლოდ ფაილები. დანაყოფებზე არაფერი ჩაიწერება."
+
+msgid "Preparing encrypted backup"
+msgstr "დაშიფრული სარეზერვო ასლის მომზადება"
+
+msgid "Preparing installation"
+msgstr "დაყენების მომზადება"
+
+msgid "Preparing system files…"
+msgstr "სისტემის ფაილების მომზადება…"
+
+msgid "Preview"
+msgstr "გადახედვა"
+
+msgid "Preview unavailable."
+msgstr "წინასწარი ნახვა მიუწვდომელია."
+
+msgid "Previous"
+msgstr "წინა"
+
+msgid "Previous boot"
+msgstr "წინა ჩატვირთვა"
+
+msgid "Privacy"
+msgstr "კონფიდენციალურობა"
+
+msgid "Processes"
+msgstr "პროცესები"
+
+msgid "Processing"
+msgstr "დამუშავება"
+
+msgid "Processor"
+msgstr "პროცესორი"
+
+msgid "Profile permissions"
+msgstr "პროფილის უფლებები"
+
+msgid "Properties"
+msgstr "თვისებები"
+
+msgid "Proposed layout"
+msgstr "შემოთავაზებული განლაგება"
+
+msgid "Protected"
+msgstr "დაცულია"
+
+msgid "Protected partition · Cannot edit"
+msgstr "დაცული დანაყოფი · შეცვლა შეუძლებელია"
+
+msgid "Protective MBR signature differs"
+msgstr "დამცავი MBR-ის ხელმოწერა განსხვავდება"
+
+msgid "Queue"
+msgstr "რიგი"
+
+msgid "RAM copy required"
+msgstr "საჭიროა ასლი RAM-ში"
+
+msgid "RAM only"
+msgstr "მხოლოდ RAM"
+
+msgid "RPM database"
+msgstr "RPM-ის მონაცემთა ბაზა"
+
+msgid "RPM integrity"
+msgstr "RPM-ის მთლიანობა"
+
+msgid "Raw disk access"
+msgstr "დისკზე პირდაპირი წვდომა"
+
+msgid "Raw partition"
+msgstr "დაუმუშავებელი დანაყოფი"
+
+msgid "Read"
+msgstr "წაკითხვა"
+
+msgid "Read USB drive"
+msgstr "USB დისკის წაკითხვა"
+
+msgid "Read only"
+msgstr "მხოლოდ კითხვისთვის"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "მხოლოდ კითხვისთვის · არსებული ფაილები უცვლელი დარჩება."
+
+msgid "Read only · GPT"
+msgstr "მხოლოდ კითხვისთვის · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "წაიკითხეთ მთელი დანაყოფი და შეინახეთ დაშიფრული გამოსახულება USB-ზე. ჩატვირთვის ორივე სლოტი უცვლელი დარჩება."
+
+msgid "Read-only MTP"
+msgstr "MTP მხოლოდ კითხვისთვის"
+
+msgid "Read-only inspection"
+msgstr "შემოწმება მხოლოდ კითხვის რეჟიმში"
+
+msgid "Read-only location or access denied."
+msgstr "ადგილი მხოლოდ კითხვისთვისაა ან წვდომა აკრძალულია."
+
+msgid "Read-only snapshot"
+msgstr "მყისიერი ასლი მხოლოდ კითხვისთვის"
+
+msgid "Read-only snapshot created"
+msgstr "შეიქმნა მყისიერი ასლი მხოლოდ კითხვისთვის"
+
+msgid "Readback mismatch"
+msgstr "ხელახლა წაკითხული მონაცემები არ ემთხვევა"
+
+msgid "Reading USB…"
+msgstr "USB-ის წაკითხვა…"
+
+msgid "Reboot system"
+msgstr "სისტემის გადატვირთვა"
+
+msgid "Receive ZIP"
+msgstr "ZIP-ის მიღება"
+
+msgid "Reclaimable"
+msgstr "შესაძლებელია გამოთავისუფლება"
+
+msgid "Recovery"
+msgstr "აღდგენა"
+
+msgid "Recovery key saved."
+msgstr "აღდგენის გასაღები შენახულია."
+
+msgid "Recovery login only"
+msgstr "შესვლა მხოლოდ აღდგენის რეჟიმში"
+
+msgid "Recovery slots"
+msgstr "აღდგენის სლოტები"
+
+msgid "Recovery wizard"
+msgstr "აღდგენის დამხმარე"
+
+msgid "Redact logs"
+msgstr "ჟურნალებში პირადი მონაცემების დაფარვა"
+
+msgid "Refresh"
+msgstr "განახლება"
+
+msgid "Refresh current sizes."
+msgstr "განაახლეთ მიმდინარე ზომები."
+
+msgid "Regular archive required"
+msgstr "საჭიროა არქივი ჩვეულებრივი ფაილის სახით"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "ხელახლა დავაყენოთ Fedora და შევინარჩუნოთ ანგარიშები და /home?"
+
+msgid "Reject"
+msgstr "უარყოფა"
+
+msgid "Rejected · "
+msgstr "უარყოფილია · "
+
+msgid "Release"
+msgstr "ვერსია"
+
+msgid "Release to unlock"
+msgstr "განსაბლოკად აუშვით თითი"
+
+msgid "Remove"
+msgstr "წაშლა"
+
+msgid "Removes extra Linux partitions."
+msgstr "წაიშლება Linux-ის დამატებითი დანაყოფები."
+
+msgid "Rename"
+msgstr "სახელის გადარქმევა"
+
+msgid "Repair"
+msgstr "შეკეთება"
+
+msgid "Repair core packages"
+msgstr "ძირითადი პაკეტების შეკეთება"
+
+msgid "Repair system"
+msgstr "სისტემის შეკეთება"
+
+msgid "Repair with DNF"
+msgstr "შეკეთება DNF-ით"
+
+msgid "Repair…"
+msgstr "შეკეთება…"
+
+msgid "Report"
+msgstr "ანგარიში"
+
+msgid "Requires a known host and key."
+msgstr "საჭიროა ცნობილი ჰოსტი და გასაღები."
+
+msgid "Requires signed installation media."
+msgstr "საჭიროა ხელმოწერილი საინსტალაციო მედია."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "საჭიროა ამ მოწყობილობის GPT-ის თავდაპირველი სარეზერვო ასლი."
+
+msgid "Rescue image size"
+msgstr "სამაშველო გამოსახულების ზომა"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Fedora-სთვის გამოყავით სულ მცირე 40 GiB."
+
+msgid "Reset"
+msgstr "საწყის მდგომარეობაზე დაბრუნება"
+
+msgid "Reset Fedora"
+msgstr "Fedora-ს საწყის მდგომარეობაზე დაბრუნება"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "დავაბრუნოთ IP და DNS ავტომატურ რეჟიმში?"
+
+msgid "Reset Linux"
+msgstr "Linux-ის საწყის მდგომარეობაზე დაბრუნება"
+
+msgid "Reset complete"
+msgstr "საწყის მდგომარეობაზე დაბრუნება დასრულდა"
+
+msgid "Restart"
+msgstr "გადატვირთვა"
+
+msgid "Restart confirmation"
+msgstr "გადატვირთვის დადასტურება"
+
+msgid "Restart now?"
+msgstr "გადავტვირთოთ ახლა?"
+
+msgid "Restore"
+msgstr "აღდგენა"
+
+msgid "Restore a file from this archive"
+msgstr "ამ არქივიდან ფაილის აღდგენა"
+
+msgid "Restore local kernel"
+msgstr "ადგილობრივი ბირთვის აღდგენა"
+
+msgid "Restore one file"
+msgstr "ერთი ფაილის აღდგენა"
+
+msgid "Restore stock"
+msgstr "ქარხნული მდგომარეობის აღდგენა"
+
+msgid "Restore stock layout"
+msgstr "ქარხნული განლაგების აღდგენა"
+
+msgid "Restore the original swappiness."
+msgstr "აღადგინეთ swappiness-ის თავდაპირველი მნიშვნელობა."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "აღადგინეთ vmlinuz შესაბამისი linux.img ფაილიდან, რომელიც RPM-ით შემოწმდა. შეინარჩუნეთ ორიგინალი. ჩატვირთვის სლოტები უცვლელი დარჩება."
+
+msgid "Restore your primary group"
+msgstr "თქვენი ძირითადი ჯგუფის აღდგენა"
+
+msgid "Restores the Android data partition."
+msgstr "აღადგენს Android-ის მონაცემთა დანაყოფს."
+
+msgid "Resume"
+msgstr "გაგრძელება"
+
+msgid "Resume chain"
+msgstr "ჯაჭვის გაგრძელება"
+
+msgid "Retry"
+msgstr "გამეორება"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "დაბრუნდით მთავარ ეკრანზე, შეაერთეთ ext4 ან exFAT დისკი და გახსენით სარეზერვო ასლის მენიუდან."
+
+msgid "Review"
+msgstr "გადახედვა"
+
+msgid "Review and extract to a folder"
+msgstr "გადახედვა და საქაღალდეში გაშლა"
+
+msgid "Review errors and export a report"
+msgstr "შეცდომების გადახედვა და ანგარიშის გატანა"
+
+msgid "Review required"
+msgstr "საჭიროა გადახედვა"
+
+msgid "Review…"
+msgstr "გადახედვა…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "მონაცემების დაკარგვის საფრთხეა. შეამოწმეთ სამიზნე."
+
+msgid "Role and state"
+msgstr "როლი და მდგომარეობა"
+
+msgid "Role, speed and power"
+msgstr "როლი, სიჩქარე და სიმძლავრე"
+
+msgid "Root digest mismatch"
+msgstr "ძირეული დანაყოფის ჰეში არ ემთხვევა"
+
+msgid "Root only"
+msgstr "მხოლოდ ძირეული საქაღალდე"
+
+msgid "Root unverified"
+msgstr "ძირეული საქაღალდე შეუმოწმებელია"
+
+msgid "Rotation"
+msgstr "შემობრუნება"
+
+msgid "Running kernel"
+msgstr "გაშვებული ბირთვი"
+
+msgid "Rust shell"
+msgstr "Rust-ის გარსი"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust-ის გარსი ან Fedora-ს chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux-ის ჭდეები"
+
+msgid "SHA finish"
+msgstr "SHA-ის გამოთვლის დასრულება"
+
+msgid "SHA init"
+msgstr "SHA-ის ინიციალიზაცია"
+
+msgid "SHA update"
+msgstr "SHA-ის განახლება"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "მოწმდება SHA-256. დაყენება არ მოხდება."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 ემთხვევა · ხელმოუწერელია"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 არ ემთხვევა"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 შემოწმებულია"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 შემოწმებულია · შეამოწმეთ ხელმოწერა"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 შემოწმებულია. დანაყოფებზე არაფერი ჩაიწერება."
+
+msgid "SSH destination"
+msgstr "SSH-ის დანიშნულების ადგილი"
+
+msgid "SSH key only"
+msgstr "მხოლოდ SSH გასაღები"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi-ით"
+
+msgid "SSH with password"
+msgstr "SSH პაროლით"
+
+msgid "Safety checks"
+msgstr "უსაფრთხოების შემოწმებები"
+
+msgid "Safety timer expire"
+msgstr "უსაფრთხოების ტაიმერის დრო ამოიწურა"
+
+msgid "Sample text"
+msgstr "ტექსტის ნიმუში"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "ეს მხოლოდ ნიმუშია. არ შეიყვანოთ პაროლი."
+
+msgid "Saturday"
+msgstr "შაბათი"
+
+msgid "Save"
+msgstr "შენახვა"
+
+msgid "Save GPT"
+msgstr "GPT-ის შენახვა"
+
+msgid "Save GPT to RAM"
+msgstr "GPT-ის შენახვა RAM-ში"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT-ის შენახვა USB-ზე და შემოწმება"
+
+msgid "Save network   ·   Off"
+msgstr "ქსელის შენახვა   ·   გამორთულია"
+
+msgid "Save network   ·   On"
+msgstr "ქსელის შენახვა   ·   ჩართულია"
+
+msgid "Save permissions"
+msgstr "უფლებების შენახვა"
+
+msgid "Save · Off"
+msgstr "შენახვა · გამორთულია"
+
+msgid "Save · On"
+msgstr "შენახვა · ჩართულია"
+
+msgid "Saved networks"
+msgstr "შენახული ქსელები"
+
+msgid "Saved password"
+msgstr "შენახული პაროლი"
+
+msgid "Saved · Reconnect to apply"
+msgstr "შენახულია · ასამოქმედებლად ხელახლა დაუკავშირდით"
+
+msgid "Saves a GPT backup on USB."
+msgstr "GPT-ის სარეზერვო ასლს USB-ზე ინახავს."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "მასშტაბი, სიკაშკაშე, თემა და შემობრუნება"
+
+msgid "Scan"
+msgstr "სკანირება"
+
+msgid "Scanning"
+msgstr "სკანირება"
+
+msgid "Scanning…"
+msgstr "სკანირება…"
+
+msgid "Screen off"
+msgstr "ეკრანი გამორთულია"
+
+msgid "Screenshot"
+msgstr "ეკრანის ანაბეჭდი"
+
+msgid "Search"
+msgstr "ძებნა"
+
+msgid "Search folder"
+msgstr "საქაღალდეში ძებნა"
+
+msgid "Second only"
+msgstr "მხოლოდ მეორე"
+
+msgid "Security and privacy"
+msgstr "უსაფრთხოება და კონფიდენციალურობა"
+
+msgid "Select"
+msgstr "არჩევა"
+
+msgid "Select USB data partition"
+msgstr "აირჩიეთ USB-ის მონაცემთა დანაყოფი"
+
+msgid "Select a layout or stock restore first."
+msgstr "ჯერ აირჩიეთ განლაგება ან ქარხნული მდგომარეობის აღდგენა."
+
+msgid "Select all"
+msgstr "ყველას მონიშვნა"
+
+msgid "Select files"
+msgstr "ფაილების არჩევა"
+
+msgid "Select files and verify the copy"
+msgstr "ფაილების არჩევა და ასლის შემოწმება"
+
+msgid "Select second archive"
+msgstr "აირჩიეთ მეორე არქივი"
+
+msgid "Select the other slot to verify it."
+msgstr "შესამოწმებლად აირჩიეთ მეორე სლოტი."
+
+msgid "Select to preview"
+msgstr "აირჩიეთ წინასწარ სანახავად"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "არჩეული ფაილები USB-ზე დაკოპირდება და შემოწმდება."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "გაგზავნეთ ხელმოწერილი გამოსახულება ან შეაერთეთ USB დისკი."
+
+msgid "Send the signature in ADB mode."
+msgstr "ხელმოწერა ADB რეჟიმში გაგზავნეთ."
+
+msgid "September"
+msgstr "სექტემბერი"
+
+msgid "Serial shell"
+msgstr "მიმდევრობითი პორტის გარსი"
+
+msgid "Serial shell active"
+msgstr "მიმდევრობითი პორტის გარსი აქტიურია"
+
+msgid "Server active"
+msgstr "სერვერი აქტიურია"
+
+msgid "Services"
+msgstr "სერვისები"
+
+msgid "Session"
+msgstr "სესია"
+
+msgid "Session closed. Sign in again."
+msgstr "სესია დაიხურა. ხელახლა შედით."
+
+msgid "Session key installed."
+msgstr "სესიის გასაღები დაყენებულია."
+
+msgid "Session only"
+msgstr "მხოლოდ ამ სესიისთვის"
+
+msgid "Set SSH password"
+msgstr "SSH პაროლის დაყენება"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "დააყენეთ აღდგენის პაროლი. ქსელის გათიშვისას ფაილები და გასაღებები გაქრება."
+
+msgid "Set an SSH password"
+msgstr "დააყენეთ SSH პაროლი"
+
+msgid "Set password and start SSH"
+msgstr "პაროლის დაყენება და SSH-ის გაშვება"
+
+msgid "Set size"
+msgstr "ზომის მითითება"
+
+msgid "Set start"
+msgstr "დასაწყისის მითითება"
+
+msgid "Settings"
+msgstr "პარამეტრები"
+
+msgid "Settings · Could not save"
+msgstr "პარამეტრები · შენახვა ვერ მოხერხდა"
+
+msgid "Setup"
+msgstr "გამართვა"
+
+msgid "Setup preparation"
+msgstr "მომზადება გამართვისთვის"
+
+msgid "Share Linux volume"
+msgstr "Linux-ის ტომის გაზიარება"
+
+msgid "Sharing /home over MTP"
+msgstr "/home-ის გაზიარება MTP-ით"
+
+msgid "Shell"
+msgstr "გარსი"
+
+msgid "Shell and files"
+msgstr "გარსი და ფაილები"
+
+msgid "Short image"
+msgstr "გამოსახულება მოსალოდნელზე მოკლეა"
+
+msgid "Show"
+msgstr "ჩვენება"
+
+msgid "Show partitions"
+msgstr "დანაყოფების ჩვენება"
+
+msgid "Shrinking disabled"
+msgstr "შემცირება გამორთულია"
+
+msgid "Sign in as an administrator"
+msgstr "ადმინისტრატორად შესვლა"
+
+msgid "Sign in to the terminal"
+msgstr "ტერმინალში შესვლა"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "შედით Fedora-ს პაროლით ან მიმდევრობითი პორტით გაგზავნეთ Ed25519 საჯარო გასაღები ssh-key ბრძანებით."
+
+msgid "Signature check"
+msgstr "ხელმოწერის შემოწმება"
+
+msgid "Signature present"
+msgstr "ხელმოწერა არსებობს"
+
+msgid "Signed receipts"
+msgstr "ხელმოწერილი ქვითრები"
+
+msgid "Since install "
+msgstr "დაყენებიდან "
+
+msgid "Size"
+msgstr "ზომა"
+
+msgid "Size "
+msgstr "ზომა "
+
+msgid "Size ↓"
+msgstr "ზომა ↓"
+
+msgid "Slot"
+msgstr "სლოტი"
+
+msgid "Slot "
+msgstr "სლოტი "
+
+msgid "Slot change currently locked."
+msgstr "სლოტის შეცვლა ამჟამად დაბლოკილია."
+
+msgid "Slot unavailable"
+msgstr "სლოტი მიუწვდომელია"
+
+msgid "Snapshot"
+msgstr "მყისიერი ასლი"
+
+msgid "Snapshots"
+msgstr "მყისიერი ასლები"
+
+msgid "Sorting"
+msgstr "დალაგება"
+
+msgid "Source"
+msgstr "წყარო"
+
+msgid "Source or mounted USB drive missing."
+msgstr "წყარო ან მიმაგრებული USB დისკი არ არის."
+
+msgid "Space"
+msgstr "ადგილი"
+
+msgid "Space allocation"
+msgstr "ადგილის გამოყოფა"
+
+msgid "Space released   ·   "
+msgstr "გათავისუფლებული ადგილი   ·   "
+
+msgid "Space · "
+msgstr "ადგილი · "
+
+msgid "Speed / maximum"
+msgstr "სიჩქარე / მაქსიმუმი"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24 დეკ."
+
+msgid "Staged"
+msgstr "მომზადებულია"
+
+msgid "Standalone Recovery"
+msgstr "დამოუკიდებელი აღდგენის რეჟიმი"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "დამოუკიდებელი აღდგენის რეჟიმი · PID 1"
+
+msgid "Start"
+msgstr "გაშვება"
+
+msgid "Start "
+msgstr "დასაწყისი "
+
+msgid "Start ZRAM"
+msgstr "ZRAM-ის გაშვება"
+
+msgid "Start backup"
+msgstr "სარეზერვო ასლის შექმნის დაწყება"
+
+msgid "Start repair"
+msgstr "შეკეთების დაწყება"
+
+msgid "Starting"
+msgstr "გაშვება"
+
+msgid "Starting ADB…"
+msgstr "ADB-ის გაშვება…"
+
+msgid "Starting network services…"
+msgstr "ქსელის სერვისების გაშვება…"
+
+msgid "Status"
+msgstr "სტატუსი"
+
+msgid "Stock images required"
+msgstr "საჭიროა ქარხნული გამოსახულებები"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "userdata-ის ქარხნული ზომა არ ემთხვევა. შეცვალეთ დაყოფა."
+
+msgid "Stop"
+msgstr "შეჩერება"
+
+msgid "Stop SSH"
+msgstr "SSH-ის შეჩერება"
+
+msgid "Stop empty ZRAM"
+msgstr "ცარიელი ZRAM-ის შეჩერება"
+
+msgid "Stop network"
+msgstr "ქსელის გათიშვა"
+
+msgid "Stop networking and serial first."
+msgstr "ჯერ გათიშეთ ქსელი და მიმდევრობითი პორტის გარსი."
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB-ის გაშვებამდე გათიშეთ ქსელი."
+
+msgid "Stop networking first."
+msgstr "ჯერ გათიშეთ ქსელი."
+
+msgid "Stop serial first."
+msgstr "ჯერ გათიშეთ მიმდევრობითი პორტის გარსი."
+
+msgid "Stop sharing"
+msgstr "გაზიარების შეწყვეტა"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "გადაცემის შემდეგ შეწყვიტეთ გაზიარება. შესამოწმებლად გახსენით Fedora / Xiaomi ZIP. გადაცემისას მონაცემები მხოლოდ RAM-ში იწერება."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "ჯერ დაასრულეთ ქსელის სესია Wi-Fi-ის გვერდზე."
+
+msgid "Stopping"
+msgstr "გაჩერება"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "შეცდომისას შეჩერდება. დასრულებული ასლები შენარჩუნდება."
+
+msgid "Storage"
+msgstr "საცავი"
+
+msgid "Storage check"
+msgstr "საცავის შემოწმება"
+
+msgid "Storage or system change"
+msgstr "საცავის ან სისტემის შეცვლა"
+
+msgid "Storage usage"
+msgstr "საცავის გამოყენება"
+
+msgid "Storage —"
+msgstr "საცავი —"
+
+msgid "Stylus"
+msgstr "სტილუსი"
+
+msgid "Summary"
+msgstr "შეჯამება"
+
+msgid "Summary exported"
+msgstr "შეჯამება გატანილია"
+
+msgid "Sunday"
+msgstr "კვირა"
+
+msgid "Super digest mismatch"
+msgstr "super-ის ჰეში არ ემთხვევა"
+
+msgid "Supported"
+msgstr "მხარდაჭერილია"
+
+msgid "Suspended"
+msgstr "შეჩერებულია"
+
+msgid "Swap"
+msgstr "სვოპი"
+
+msgid "Swap in use · clears on reboot"
+msgstr "სვოპი გამოიყენება · გადატვირთვისას გასუფთავდება"
+
+msgid "Swap · At least 1 GiB"
+msgstr "სვოპი · სულ მცირე 1 GiB"
+
+msgid "Swappiness"
+msgstr "სვოპის გამოყენების ინტენსივობა"
+
+msgid "Swipe up to unlock"
+msgstr "განსაბლოკად აუსვით თითი ზემოთ"
+
+msgid "Sync failed"
+msgstr "სინქრონიზაცია ვერ მოხერხდა"
+
+msgid "System and disk"
+msgstr "სისტემა და დისკი"
+
+msgid "System archives"
+msgstr "სისტემის არქივები"
+
+msgid "System files can be changed or deleted."
+msgstr "სისტემის ფაილები შეიძლება შეიცვალოს ან წაიშალოს."
+
+msgid "System health"
+msgstr "სისტემის მდგომარეობა"
+
+msgid "System repair"
+msgstr "სისტემის შეკეთება"
+
+msgid "System slot"
+msgstr "სისტემის სლოტი"
+
+msgid "System slots"
+msgstr "სისტემის სლოტები"
+
+msgid "System summary"
+msgstr "სისტემის შეჯამება"
+
+msgid "System terminal"
+msgstr "სისტემის ტერმინალი"
+
+msgid "Tap for SFTP and resume"
+msgstr "შეეხეთ SFTP-ისთვის და გასაგრძელებლად"
+
+msgid "Tap to change a filter"
+msgstr "შეეხეთ ფილტრის შესაცვლელად"
+
+msgid "Target"
+msgstr "სამიზნე"
+
+msgid "Target folder already exists."
+msgstr "სამიზნე საქაღალდე უკვე არსებობს."
+
+msgid "Task"
+msgstr "ამოცანა"
+
+msgid "Task session"
+msgstr "ამოცანის სესია"
+
+msgid "Temperature"
+msgstr "ტემპერატურა"
+
+msgid "Temporary RAM session"
+msgstr "დროებითი სესია RAM-ში"
+
+msgid "Temporary files · RAM"
+msgstr "დროებითი ფაილები · RAM"
+
+msgid "Terminal"
+msgstr "ტერმინალი"
+
+msgid "Terminal limit"
+msgstr "ტერმინალების ზღვარი"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "ჩატვირთვის გამოსახულება და უკან დაბრუნების გზა ვერ შემოწმდა. შეინარჩუნეთ აქტიური სლოტი."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "სამიზნე წყაროს არ ემთხვევა. შეინარჩუნეთ ორიგინალი და სცადეთ სხვა დისკი."
+
+msgid "The original GPT cannot restore files."
+msgstr "თავდაპირველი GPT ფაილებს ვერ აღადგენს."
+
+msgid "Thermals"
+msgstr "ტემპერატურები"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ამ როლებს Android + Fedora-ს ვერ დაამატებთ."
+
+msgid "This backup excludes home files."
+msgstr "ამ სარეზერვო ასლში საწყისი საქაღალდის ფაილები არ შედის."
+
+msgid "This control requires an active desktop session."
+msgstr "ამ ფუნქციისთვის საჭიროა სამუშაო მაგიდის აქტიური სესია."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ამ ოპერაციისთვის საჭიროა დაყენებული Fedora-ს ადმინისტრატორი."
+
+msgid "Thursday"
+msgstr "ხუთშაბათი"
+
+msgid "Timeout"
+msgstr "დროის ლიმიტი"
+
+msgid "Total"
+msgstr "ჯამში"
+
+msgid "Total DNF cache "
+msgstr "DNF-ის კეშის სრული ზომა "
+
+msgid "Touch to apply"
+msgstr "შეეხეთ გამოსაყენებლად"
+
+msgid "Trailing image bytes"
+msgstr "ზედმეტი ბაიტები გამოსახულების ბოლოს"
+
+msgid "Transfer cancelled."
+msgstr "გადაცემა გაუქმდა."
+
+msgid "Transfer complete"
+msgstr "გადაცემა დასრულდა"
+
+msgid "Transfer error"
+msgstr "გადაცემის შეცდომა"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "მხოლოდ გადაცემა · დაყენებისთვის საჭიროა ხელმოწერა"
+
+msgid "Transfer state unavailable."
+msgstr "გადაცემის მდგომარეობა მიუწვდომელია."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP-ის ელემენტი არასრულია"
+
+msgid "Trusted computer · SHA-256"
+msgstr "სანდო კომპიუტერი · SHA-256"
+
+msgid "Trusted computers"
+msgstr "სანდო კომპიუტერები"
+
+msgid "Tuesday"
+msgstr "სამშაბათი"
+
+msgid "Turbo charge"
+msgstr "ტურბოდატენვა"
+
+msgid "Turbo charging"
+msgstr "მიმდინარეობს ტურბოდატენვა"
+
+msgid "Two Fedora copies"
+msgstr "Fedora-ს ორი ასლი"
+
+msgid "Type WRITE to confirm"
+msgstr "დასადასტურებლად აკრიფეთ WRITE"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "დასადასტურებლად აკრიფეთ · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS და მფლობელობა"
+
+msgid "UFS driver"
+msgstr "UFS-ის დრაივერი"
+
+msgid "UFS free"
+msgstr "თავისუფალი ადგილი UFS-ზე"
+
+msgid "UFS partitions"
+msgstr "UFS-ის დანაყოფები"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · სათადარიგო ბლოკები"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   თითოეულ არჩევანს თავისი სარეზერვო ასლების ჯაჭვი აქვს"
+
+msgid "USB + network"
+msgstr "USB + ქსელი"
+
+msgid "USB Connection"
+msgstr "USB კავშირი"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB დისკი   /   Linux-ის სრული დანაყოფი"
+
+msgid "USB and downloaded archives"
+msgstr "USB და გადმოწერილი არქივები"
+
+msgid "USB and snapshots"
+msgstr "USB და მყისიერი ასლები"
+
+msgid "USB backup"
+msgstr "სარეზერვო ასლი USB-ზე"
+
+msgid "USB backups"
+msgstr "სარეზერვო ასლები USB-ზე"
+
+msgid "USB chain verified"
+msgstr "USB-ის ჯაჭვი შემოწმებულია"
+
+msgid "USB change · Data loss risk"
+msgstr "USB-ის შეცვლა · მონაცემების დაკარგვის საფრთხე"
+
+msgid "USB configured"
+msgstr "USB გამართულია"
+
+msgid "USB connection"
+msgstr "USB კავშირი"
+
+msgid "USB devices"
+msgstr "USB მოწყობილობები"
+
+msgid "USB drive"
+msgstr "USB დისკი"
+
+msgid "USB error"
+msgstr "USB შეცდომა"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB საქაღალდე   /uke-linux/"
+
+msgid "USB free"
+msgstr "თავისუფალი ადგილი USB-ზე"
+
+msgid "USB image detected"
+msgstr "აღმოჩენილია USB გამოსახულება"
+
+msgid "USB input is detected automatically."
+msgstr "USB-ით შეყვანა ავტომატურად ამოიცნობა."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB ან ADB · თავდაპირველი ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB დანაყოფი ჩაიწერა და შემოწმდა"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-ის წესები შესვლამდე MTP-ს ბლოკავს."
+
+msgid "USB policy blocks data before login."
+msgstr "USB-ის წესები შესვლამდე მონაცემთა გადაცემას ბლოკავს."
+
+msgid "USB recovery media"
+msgstr "აღდგენის USB მედია"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB-ის ძირეული საქაღალდე · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB-ის გამართვა"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-ით გაზიარება მოწყობილობის შემოწმებას ელოდება."
+
+msgid "USB tools"
+msgstr "USB ხელსაწყოები"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB მიუწვდომელია. გაზიარება გამორთულია."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi და SSH"
+
+msgid "Unallocated"
+msgstr "გამოუყოფელი"
+
+msgid "Unavailable"
+msgstr "მიუწვდომელია"
+
+msgid "Undo"
+msgstr "მოქმედების გაუქმება"
+
+msgid "Undo only the last unused creation"
+msgstr "მხოლოდ ბოლოს შექმნილი გამოუყენებელი დანაყოფის გაუქმება"
+
+msgid "Undo…"
+msgstr "მოქმედების გაუქმება…"
+
+msgid "Unexpected UFS extent"
+msgstr "UFS-ის მოულოდნელი დიაპაზონი"
+
+msgid "Unexpected shutdown"
+msgstr "მოულოდნელი გამორთვა"
+
+msgid "Unknown"
+msgstr "უცნობი"
+
+msgid "Unlock"
+msgstr "განბლოკვა"
+
+msgid "Unlock encrypted storage"
+msgstr "დაშიფრული საცავის განბლოკვა"
+
+msgid "Unlock rotation"
+msgstr "შემობრუნების განბლოკვა"
+
+msgid "Unlock storage"
+msgstr "საცავის განბლოკვა"
+
+msgid "Unlock the encrypted disk first."
+msgstr "ჯერ განბლოკეთ დაშიფრული დისკი."
+
+msgid "Unmount"
+msgstr "მოხსნა"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "მოხსენით Fedora და გაუშვით e2fsck შემოწმება მხოლოდ კითხვის რეჟიმში."
+
+msgid "Unsafe device or power state"
+msgstr "მოწყობილობის ან კვების მდგომარეობა სახიფათოა"
+
+msgid "Unspecified failure"
+msgstr "დაუზუსტებელი შეცდომა"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Uke-ის მიკროპროგრამის ZIP მხარდაუჭერელია ან დაზიანებულია"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "fastboot ZIP მხარდაუჭერელია ან დაზიანებულია"
+
+msgid "Unsupported payload"
+msgstr "მონაცემთა პაკეტი მხარდაუჭერელია"
+
+msgid "Unsupported sparse chunk"
+msgstr "გაფანტული გამოსახულების ფრაგმენტი მხარდაუჭერელია"
+
+msgid "Until reboot"
+msgstr "გადატვირთვამდე"
+
+msgid "Unverified partition geometry"
+msgstr "დანაყოფის გეომეტრია შეუმოწმებელია"
+
+msgid "Update"
+msgstr "განახლება"
+
+msgid "Update Fedora"
+msgstr "Fedora-ს განახლება"
+
+msgid "Update or repair with DNF"
+msgstr "განახლება ან შეკეთება DNF-ით"
+
+msgid "Updating"
+msgstr "განახლება"
+
+msgid "Uptime"
+msgstr "მუშაობის ხანგრძლივობა"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "გამოიყენეთ რეგისტრირებული SSH გასაღები მაქსიმუმ 15 წუთით. დაბლოკვისას ან ქსელის გათიშვისას წვდომა შეწყდება."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "გამოიყენეთ მხოლოდ ისეთი USB დისკი, რომლის დაკარგვაც არ დაგაზარალებთ. ფაილური სისტემა უცვლელი დარჩება."
+
+msgid "Use key only"
+msgstr "მხოლოდ გასაღების გამოყენება"
+
+msgid "Use the built-in touchscreen."
+msgstr "გამოიყენეთ ჩაშენებული სენსორული ეკრანი."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "შეეხეთ სენსორულ ეკრანს და შეიყვანეთ პაროლი."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "გამოიყენეთ მხოლოდ სანდო Wi-Fi. Fedora-ს არჩეულ მომხმარებელს ხუთი წუთის განმავლობაში შეუძლია პაროლით ან რეგისტრირებული გასაღებით შესვლა. შეამოწმეთ ჰოსტის ციფრული ანაბეჭდი PC-ზე."
+
+msgid "User session"
+msgstr "მომხმარებლის სესია"
+
+msgid "Verified"
+msgstr "შემოწმებულია"
+
+msgid "Verify"
+msgstr "შემოწმება"
+
+msgid "Verify ZIP"
+msgstr "ZIP-ის შემოწმება"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "ჯაჭვის შემოწმება და გაგრძელება იმავე სამიზნეზე"
+
+msgid "Verify and stage"
+msgstr "შემოწმება და მომზადება"
+
+msgid "Verify chain"
+msgstr "ჯაჭვის შემოწმება"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "დაყენებამდე შეამოწმეთ Fedora-ს ოთხი გამოსახულება. Xiaomi-ს მიკროპროგრამის შემოწმებისას დანაყოფებზე არაფერი იწერება."
+
+msgid "Verify host key · reget / reput"
+msgstr "შეამოწმეთ ჰოსტის გასაღები · reget / reput"
+
+msgid "Verify image"
+msgstr "გამოსახულების შემოწმება"
+
+msgid "Verify installer…"
+msgstr "დაყენების პროგრამის შემოწმება…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ადგილობრივი vmlinuz ფაილის შემოწმება"
+
+msgid "Verify this host key on your PC."
+msgstr "შეამოწმეთ ჰოსტის ეს გასაღები თქვენს PC-ზე."
+
+msgid "Verifying"
+msgstr "მიმდინარეობს შემოწმება"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256-ის შემოწმება…"
+
+msgid "View contents"
+msgstr "შიგთავსის ნახვა"
+
+msgid "View log"
+msgstr "ჟურნალის ნახვა"
+
+msgid "View logs"
+msgstr "ჟურნალების ნახვა"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "გაფრთხილება — სრული წვდომა დისკზე"
+
+msgid "WPA2 password"
+msgstr "WPA2-ის პაროლი"
+
+msgid "Waiting for PC"
+msgstr "PC-ის მოლოდინში"
+
+msgid "Waiting for a computer"
+msgstr "კომპიუტერის მოლოდინში"
+
+msgid "Waiting for host"
+msgstr "ჰოსტის მოლოდინში"
+
+msgid "Waiting for the computer"
+msgstr "კომპიუტერის მოლოდინში"
+
+msgid "Warm"
+msgstr "თბილი"
+
+msgid "Warning"
+msgstr "გაფრთხილება"
+
+msgid "Watchdog"
+msgstr "სადარაჯო ტაიმერი"
+
+msgid "Watchdog timer expire"
+msgstr "სადარაჯო ტაიმერის დრო ამოიწურა"
+
+msgid "Wear warning"
+msgstr "გაფრთხილება ცვეთის შესახებ"
+
+msgid "Wednesday"
+msgstr "ოთხშაბათი"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi მოწყობილობა მიუწვდომელია."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi მოწყობილობა არ იმართება."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi ინტერფეისი არ არის."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-ის პაროლი"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora-ს გარეშე Wi-Fi და SSH მუშაობს RAM-ში."
+
+msgid "Working"
+msgstr "მუშაობს"
+
+msgid "Working…"
+msgstr "მუშაობს…"
+
+msgid "Writable clone"
+msgstr "ჩაწერადი კლონი"
+
+msgid "Writable clone created"
+msgstr "ჩაწერადი კლონი შეიქმნა"
+
+msgid "Write"
+msgstr "ჩაწერა"
+
+msgid "Write and verify"
+msgstr "ჩაწერა და შემოწმება"
+
+msgid "Write failed"
+msgstr "ჩაწერა ვერ მოხერხდა"
+
+msgid "Write image"
+msgstr "გამოსახულების ჩაწერა"
+
+msgid "Write not verified. Check disk. "
+msgstr "ჩაწერა ვერ დადასტურდა. შეამოწმეთ დისკი. "
+
+msgid "Write to partition…"
+msgstr "დანაყოფზე ჩაწერა…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "ჩაწერა ვერ დადასტურდა. შეინარჩუნეთ USB-ზე არსებული სარეზერვო ასლი."
+
+msgid "Writeback"
+msgstr "გადადებული ჩაწერა"
+
+msgid "Write…"
+msgstr "ჩაწერა…"
+
+msgid "Writing image"
+msgstr "მიმდინარეობს გამოსახულების ჩაწერა"
+
+msgid "Wrong UFS LUN"
+msgstr "არასწორი UFS LUN"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "შეიძლება დაკარგოთ მონაცემები ან ხელი შეუშალოთ Linux-ის ჩატვირთვას."
+
+msgid "Your Fedora password is required."
+msgstr "საჭიროა თქვენი Fedora-ს პაროლი."
+
+msgid "Your home folder is shared over MTP"
+msgstr "თქვენი საწყისი საქაღალდე გაზიარებულია MTP-ით"
+
+msgid "Your home folder · Read-only commands"
+msgstr "თქვენი საწყისი საქაღალდე · მხოლოდ კითხვის ბრძანებები"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP და .sha256 არ ემთხვევა. აიღეთ ახალი ასლი."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM-ისთვის საჭიროა სულ მცირე 1.5 GiB თავისუფალი ადგილი."
+
+msgid "ext4 error"
+msgstr "ext4-ის შეცდომა"
+
+msgid "raw"
+msgstr "დაუმუშავებელი"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "აღდგენა · მხოლოდ RAM · 5 წუთი"
+
+msgid "root · Writable"
+msgstr "root · ჩაწერა დაშვებულია"
+
+msgid "‹  Back"
+msgstr "‹  უკან"

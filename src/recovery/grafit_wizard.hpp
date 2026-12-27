@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Part of UI. Network's authenticated socket is the only archive broker.
+#include "grafit_online.hpp"
 int wizardSource = 0;
 NetworkRows wizardFiles;
 string wizardKey, wizardPath;
@@ -12,6 +13,7 @@ static constexpr const char *wizardValues[][7] = {{"", "fedora45", "fedora-rawhi
                                                   {"", "ext4", "btrfs", "f2fs", "xfs", "zfs"},
                                                   {"", "singb", "multib", "sbab"}};
 void wizardClear() {
+    onlineReset();
     wizardSource = 0;
     wizardFiles.clear();
     wizardProfile = {};
@@ -21,6 +23,7 @@ void wizardClear() {
     wizardKey.clear();
 }
 bool wizardBack() {
+    if(onlineBack())return true;
     if (netBusy)
         return netBusy >= 20;
     if (!wizardFilter && wizardPlan.empty())
@@ -52,6 +55,14 @@ vector<int> wizardMatches() {
     return matches;
 }
 void wizardReply(int op, int code, const string &data) {
+    if(op==24){
+        onlineResult=code?"E_IPC":data;
+        if(!code&&onlineResult=="E_ROOT_ACTIVE"){
+            auto block=onlineStorage();
+            if(!block.empty())onlineResult=block;else onlineProgress=6;
+        }
+        return;
+    }
     netFailed = code;
     if (code) {
         netMessage =
@@ -81,6 +92,7 @@ void wizardReply(int op, int code, const string &data) {
         wizardPath = data;
 }
 void wizardAction(int id) {
+    if(onlineStep>=0||id==579){onlineAction(id);return;}
     if (netBusy)
         return;
     if (id == 571) {
@@ -180,9 +192,16 @@ void wizardPreview() {
     label(band(32, 7), done ? "/var/lib/uke-recovery/downloads/" : "SHA-256", 16, muted, 1);
     for (int i = 0; i < 2; i++)
         label(band(39 + i * 6, 6), wizardPlan[1].substr(i * 32, 32), 16, fg, 1);
+    bool details=wizardPlan.size()==6;
+    if(details){
+        const auto &profile=wizardPlan[2];
+        auto split=profile.rfind(" · ");
+        label(band(51,7),profile.substr(0,split),17,ready?mint:fg,1);
+        if(split!=string::npos)
+            label(band(58,6),profile.substr(split+4)+" · "+wizardPlan[3],16,muted,1);
+    }
     if (ready) {
-        label(band(52, 8), wizardPlan[2], 18, mint, 1);
-        label(band(60, 8),
+        label(band(64, 6),
               wizardPlan[3] + " · " + readableSize(strtoull(wizardPlan[4].c_str(), nullptr, 10)) +
                   "    boot · " + readableSize(strtoull(wizardPlan[5].c_str(), nullptr, 10)),
               17, fg, 1);
@@ -209,7 +228,9 @@ void wizardPreview() {
                                     "linux.img or userdata.img.")
                                 : L("Bu arşiv kullanılamaz. Yayıncı imzasını kontrol edin.",
                                     "Cannot use this archive. Check the publisher signature.");
-        paragraphs(band(55, 25), help, 17, red);
+        if(details)
+            label(band(64,6),L("Beyan edilen profil · Doğrulanmadı","Declared profile · Unverified"),16,amber(),1);
+        paragraphs(details?band(70,14):band(55,25),help,details?15:17,red);
     }
     int count = ready && !done ? 2 : 1;
     chip(band(83, 14).cell(0, 0, count, 1, u(9)), 571, L("Arşivler", "Archives"));
@@ -218,6 +239,7 @@ void wizardPreview() {
              true);
 }
 void wizardDraw() {
+    if(onlineStep>=0){onlineDraw();return;}
     if (netBusy) {
         label(band(29, 15),
               netBusy == 22 ? L("İmza ve içerik denetleniyor…", "Checking signature and contents…")
@@ -239,10 +261,10 @@ void wizardDraw() {
         wizardPreview();
         return;
     }
-    string titles[] = {"GitHub", L("Yerel ZIP", "Local ZIP"), "USB", L("Filtre", "Filters")};
+    string titles[] = {"GitHub", L("Yerel ZIP", "Local ZIP"), "USB", L("Filtre", "Filters"), L("Çevrimiçi","Online")};
     int gap = u(8);
-    for (int i = 0; i < 4; i++)
-        chip(band(13, 11).cell(i, 0, 4, 1, gap), 560 + i, titles[i],
+    for (int i = 0; i < 5; i++)
+        chip(band(13, 11).cell(i, 0, 5, 1, gap), i==4?579:560 + i, titles[i],
              i == wizardSource || (i == 3 && wizardProfile != array<int, 5>{}));
     auto matches = wizardMatches();
     auto &rows = wizardSource ? wizardFiles : assets;

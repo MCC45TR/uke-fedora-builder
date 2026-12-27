@@ -1,0 +1,3555 @@
+# Uke Recovery, zh_TW. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: zh_TW\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   完整的備份"
+
+msgid "   Incremental"
+msgstr "   增量備份"
+
+msgid "   Path too long"
+msgstr "   路徑太長"
+
+msgid "   ·   Connected"
+msgstr "   ·   已連線"
+
+msgid "   ·   First "
+msgstr "   ·   首先 "
+
+msgid "   ·   Saved"
+msgstr "   ·   保存"
+
+msgid " GB free"
+msgstr " GB 可用"
+
+msgid " day"
+msgstr " 一天"
+
+msgid " days"
+msgstr " 幾天"
+
+msgid " entries   ·   "
+msgstr " 條目   ·   "
+
+msgid " free"
+msgstr " 自由"
+
+msgid " items"
+msgstr " 項目"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " 網路   ·   選擇接入點"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " 選中"
+
+msgid " · Active"
+msgstr " · 活躍"
+
+msgid " · External disk"
+msgstr " · 外部磁碟"
+
+msgid " · Fast"
+msgstr " · 快速"
+
+msgid " · High"
+msgstr " · 高"
+
+msgid " · Lowest battery"
+msgstr " · 電池電量最低"
+
+msgid " · No battery data"
+msgstr " · 沒有電池資料"
+
+msgid " · Standard"
+msgstr " · 標準"
+
+msgid " · Trickle"
+msgstr " · 電池充電慢"
+
+msgid "+ Folder"
+msgstr "+ 資料夾"
+
+msgid "+ New folder"
+msgstr "+ 新資料夾"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". 只移除已下載的 RPM 包。 安裝的應用程式和個人文件保持不變。"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · 最小值 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB 最小儲存空間"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB 排列 · super 留在那裡 Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18次檢查 · 首先檢查報告"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · 背部保持外殼運作 ，"
+
+msgid "32 days"
+msgstr "32天"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "是的 Btrfs root 需要子卷和快照支持."
+
+msgid "A modified super requires matching stock images."
+msgstr "修改過的 super 需要相匹配的圖片."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "找到之前的內核日誌。 重新啟動前輸出 pstore。"
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "將創建一個獨立的子卷。 運行的系統和引導選擇保持不變。"
+
+msgid "A single eligible USB drive is required."
+msgstr "需要一个符合条件的 USB 驱动器。"
+
+msgid "A trusted system keyring is required."
+msgstr "需要一個可信的系統密鑰環。"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB 允許家庭文件傳輸和診斷。 另外確認新電腦的密鑰。 斷開連接會結束會話。"
+
+msgid "ADB keys"
+msgstr "ADB 鍵"
+
+msgid "About"
+msgstr "關於"
+
+msgid "Accent"
+msgstr "口音"
+
+msgid "Actions"
+msgstr "動作"
+
+msgid "Active slot "
+msgstr "活躍插槽 "
+
+msgid "Active slot  "
+msgstr "活躍插槽  "
+
+msgid "Active · Manage"
+msgstr "活躍 · 管理"
+
+msgid "Add"
+msgstr "新增"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "首先添加你的密鑰。 所有 SSH 連接將會關閉，密碼登入將會停止。 如果沒有可用的密鑰，SSH 將會保持關閉。"
+
+msgid "Adjust capacity"
+msgstr "調整容量"
+
+msgid "Administrator authentication"
+msgstr "管理員身分驗證"
+
+msgid "Administrator session"
+msgstr "管理員會話"
+
+msgid "Advanced"
+msgstr "進階"
+
+msgid "Advanced profile required"
+msgstr "需要高級檔案"
+
+msgid "Advanced roles"
+msgstr "高級角色"
+
+msgid "After · Android + Fedora"
+msgstr "之後 · Android + Fedora"
+
+msgid "Alignment"
+msgstr "對齊"
+
+msgid "All"
+msgstr "全部"
+
+msgid "All partitions"
+msgstr "所有分區"
+
+msgid "Allocate space to both systems."
+msgstr "為兩個系統分配空間 。"
+
+msgid "Allow ADB access?"
+msgstr "允許ADB存取嗎？"
+
+msgid "Allow once"
+msgstr "允許一次"
+
+msgid "Allow serial shell?"
+msgstr "允許串行外殼?"
+
+msgid "Allow this computer?"
+msgstr "允許這台電腦嗎 ？"
+
+msgid "Always allow"
+msgstr "總是允許"
+
+msgid "Ambient light sensor unavailable."
+msgstr "環境光感應器無法使用"
+
+msgid "An administrator password is required."
+msgstr "需要管理員密碼。"
+
+msgid "Analyze"
+msgstr "分析"
+
+msgid "Android and OTA"
+msgstr "Android 還有OTA"
+
+msgid "Android layout"
+msgstr "Android的布局"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 至少64 GiB"
+
+msgid "Anonymous"
+msgstr "匿名"
+
+msgid "Any"
+msgstr "任何"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "任何有權限的用戶都可以讀取這個新文件。 不會寫入分區。"
+
+msgid "Applied until reboot"
+msgstr "應用到重新啟動"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "應用自動 e2fsck 修復。 先備份。 繼續嗎？"
+
+msgid "Approval pending"
+msgstr "等待批准"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "在 ADB 屏幕上批准新電腦。"
+
+msgid "April"
+msgstr "四月"
+
+msgid "Archive"
+msgstr "檔案"
+
+msgid "Archive already exists."
+msgstr "檔案已經存在"
+
+msgid "Archive and vault"
+msgstr "檔案和保管庫"
+
+msgid "Archive operation"
+msgstr "存檔操作"
+
+msgid "Archive operation failed. Retry."
+msgstr "存檔操作失敗。請重試。"
+
+msgid "Archives"
+msgstr "封存"
+
+msgid "Assume full ZIP"
+msgstr "假設整個ZIP"
+
+msgid "At least 12 characters"
+msgstr "至少有12個字符"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "至少 12 個字符 · 只限可信 Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "最小值 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "至少 50 GiB · 僅限空間"
+
+msgid "At least 64 GiB"
+msgstr "最小值 64 GiB"
+
+msgid "August"
+msgstr "八月"
+
+msgid "Authenticate at startup"
+msgstr "啟動時認證"
+
+msgid "Authenticate for repair"
+msgstr "修復身份驗證"
+
+msgid "Authentication"
+msgstr "認證"
+
+msgid "Authentication failed"
+msgstr "驗證失敗"
+
+msgid "Auto"
+msgstr "自動調整"
+
+msgid "Auto-rotate"
+msgstr "自動旋轉"
+
+msgid "Automatic brightness"
+msgstr "自動亮度"
+
+msgid "Automatic diagnosis"
+msgstr "自動診斷"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Back to partitions"
+msgstr "回到分區"
+
+msgid "Back to split"
+msgstr "回到分裂"
+
+msgid "Back up over SSH"
+msgstr "透過SSH備份"
+
+msgid "Backup"
+msgstr "備份"
+
+msgid "Backup acknowledgment"
+msgstr "備份確認"
+
+msgid "Backup mismatch"
+msgstr "備份不匹配"
+
+msgid "Backup passphrase"
+msgstr "備份密碼"
+
+msgid "Backup tools"
+msgstr "備份工具"
+
+msgid "Backup verified · Review install"
+msgstr "備份已驗證 · 檢視安裝"
+
+msgid "Backups"
+msgstr "備份"
+
+msgid "Bad"
+msgstr "不好"
+
+msgid "Bad image digest"
+msgstr "錯誤的圖像校驗和"
+
+msgid "Bad sparse header"
+msgstr "無效的稀疏圖像頭"
+
+msgid "Battery"
+msgstr "電池"
+
+msgid "Battery and temperature"
+msgstr "電池和溫度"
+
+msgid "Battery health"
+msgstr "電池健康情況："
+
+msgid "Battery temperature"
+msgstr "電池溫度"
+
+msgid "Battery, thermals and storage"
+msgstr "電池、溫度與儲存空間"
+
+msgid "Before and after"
+msgstr "之前和之後"
+
+msgid "Before · "
+msgstr "之前 · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "只有空白 USB。 不能撤銷。 不要拔出。"
+
+msgid "Blocked"
+msgstr "已封鎖"
+
+msgid "Boot"
+msgstr "開機"
+
+msgid "Boot and error logs"
+msgstr "開機與錯誤紀錄"
+
+msgid "Boot and slots"
+msgstr "開機與槽位"
+
+msgid "Boot chain"
+msgstr "靴子鏈"
+
+msgid "Boot events"
+msgstr "引導事件"
+
+msgid "Boot logs"
+msgstr "開機紀錄"
+
+msgid "Boot rescue"
+msgstr "船隻救援"
+
+msgid "Boot rescue?"
+msgstr "救生艇？"
+
+msgid "Boot slot A?"
+msgstr "登機口A ？"
+
+msgid "Boot slot B?"
+msgstr "機艙B？"
+
+msgid "Boot slots"
+msgstr "引導插槽"
+
+msgid "Boot state · 4 MiB required"
+msgstr "引導狀態 · 需要4 MiB"
+
+msgid "Boot system A"
+msgstr "引導系統A"
+
+msgid "Boot system B"
+msgstr "引導系統B"
+
+msgid "Boot timeout"
+msgstr "引導超時"
+
+msgid "Brightness"
+msgstr "亮度："
+
+msgid "Brightness control unavailable."
+msgstr "亮度控制不可用。"
+
+msgid "Browse archives"
+msgstr "瀏覽檔案"
+
+msgid "Browse files"
+msgstr "瀏覽檔案"
+
+msgid "Browse members"
+msgstr "瀏覽會員"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs 檔案系統   ·   選擇要複製"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs快照"
+
+msgid "Busy or duplicate target"
+msgstr "目標被占用或重複"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · 只讀"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   可寫"
+
+msgid "CHROOT options"
+msgstr "CHROOT 選項"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · 管理員 · 可寫"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF 恢復"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · 修復系統"
+
+msgid "CPU auto"
+msgstr "自動 CPU"
+
+msgid "CPU saver"
+msgstr "CPU 節省器"
+
+msgid "Cache"
+msgstr "快取"
+
+msgid "Calibration required"
+msgstr "需要校準"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Cannot find or mount Fedora."
+msgstr "找不到或裝入 Fedora。"
+
+msgid "Cannot inspect files."
+msgstr "不能檢查檔案。"
+
+msgid "Cannot open file session."
+msgstr "不能打開文件會話。"
+
+msgid "Cannot open provisioning input"
+msgstr "不能打開 Provisioning 輸入"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "不能讀取存檔。 將拒絕連結、特殊文件和不安全路徑。 限制為 10,000 條目和 8 GiB。"
+
+msgid "Cannot read keys"
+msgstr "不能讀取鍵盤"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "不能使用此檔案。 檢查發行者的簽名。"
+
+msgid "Capacity"
+msgstr "空間："
+
+msgid "Capacity unknown"
+msgstr "容量未知"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "捕捉失敗。 檢查您的登錄、電池和 USB 連接。"
+
+msgid "Change GPT"
+msgstr "更改 GPT"
+
+msgid "Changed"
+msgstr "改變了"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "更改已保存到磁盤。 錯誤的命令可能會阻止 Fedora 啟動。 輸入 exit 退出。"
+
+msgid "Charging"
+msgstr "電池充電"
+
+msgid "Check"
+msgstr "檢查"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "檢查 Fedora 實用程式和權限。"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "檢查 USB、ZIP 大小和可用 RAM。"
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "檢查Wi-Fi和你的SSH密碼 。"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "驗證 Wi-Fi是的 SSH 目的地 ， known_hosts 以及 id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "檢查並修復ext4"
+
+msgid "Check available memory and session."
+msgstr "檢查可用的記憶體和會話。"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "檢查電池健康狀況,充電(至少 40%), Fedora 空格 (8 GiB) 和檔案限制. 離開 2 GiB 在目的地免費."
+
+msgid "Check battery, packages and storage."
+msgstr "檢查電池 、 包裝和儲存"
+
+msgid "Check charge and free space."
+msgstr "檢查充電和可用空間。"
+
+msgid "Check failed. GPT unchanged."
+msgstr "檢查失敗。 GPT 未更改。"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "檢查失敗，請檢查音量和電池。"
+
+msgid "Check kernel"
+msgstr "檢查內核"
+
+msgid "Check password length"
+msgstr "檢查密碼長度"
+
+msgid "Check space and battery."
+msgstr "檢查空間和電池 。"
+
+msgid "Check system"
+msgstr "檢查系統"
+
+msgid "Check system health"
+msgstr "檢查系統健康"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "檢查 USB 鏈、密碼、空格和目標名稱。 不會覆蓋已有的文件。"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "檢查電腦上的資料線和 USB 端口，再試一次連接。"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "檢查 ext4 USB 驅動器和密碼。 只能讀取支持的空闲分区。 保留已有的文件。"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "檢查完整的備份和同一目標的每個連結。 如果需要，開始新的完整備份。"
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "檢查包資料庫,更新 Fedora 或重新安裝核心包。 刷新以查看最新的 DNF 日誌。"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "檢查之前的引導日誌是否超時。 斷開 USB 裝置並重試。"
+
+msgid "Check your input."
+msgstr "檢查你的輸入 。"
+
+msgid "Check, upgrade or repair"
+msgstr "檢查、升級或修復"
+
+msgid "Checking SSH…"
+msgstr "檢查SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "檢查ZIP摘要…"
+
+msgid "Checking signature and contents…"
+msgstr "檢查簽名和內容…"
+
+msgid "Checking system…"
+msgstr "檢查系統…"
+
+msgid "Choose a home file to restore"
+msgstr "選擇要恢復的主文件"
+
+msgid "Choose a new name in an existing folder."
+msgstr "在已有的文件夹中选择新名称。"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "選擇一個分區 ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "清理安裝會擦除所有用戶資料。 寫入 super、 userdata 和 active dtbo 和 boot。 檢查您的備份和外部恢復路徑。"
+
+msgid "Clean packages"
+msgstr "清理軟體包"
+
+msgid "Cleanup"
+msgstr "清理："
+
+msgid "Cleanup plan"
+msgstr "清理計畫"
+
+msgid "Clear"
+msgstr "清除"
+
+msgid "Clear history"
+msgstr "清除歷史"
+
+msgid "Clear package cache"
+msgstr "清除軟體包高速緩存"
+
+msgid "Clear sideload files"
+msgstr "清除側載文件"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "時鐘不可用。在 Fedora 中同步時間。"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Close connections first"
+msgstr "首先 ， 關閉連結 。"
+
+msgid "Close terminal"
+msgstr "關閉終端機"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "關閉傳輸並使用本地管理員會話。"
+
+msgid "Close transfers first."
+msgstr "首先關閉轉移 。"
+
+msgid "Cold"
+msgstr "寒冷"
+
+msgid "Columns"
+msgstr "欄位模式"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Compare home files in two archives"
+msgstr "比較兩個檔案庫中的主頁文件"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "比對 ADB 密鑰 · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "比對電腦指紋"
+
+msgid "Completed"
+msgstr "已完成"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Confirm action"
+msgstr "確認動作"
+
+msgid "Confirm on device"
+msgstr "在裝置上確認"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "在內建的觸控螢幕上確認 。"
+
+msgid "Confirm operation"
+msgstr "確認操作"
+
+msgid "Confirmation mismatch"
+msgstr "確認不匹配"
+
+msgid "Confirmed"
+msgstr "確認"
+
+msgid "Connect"
+msgstr "連線"
+
+msgid "Connect a USB data cable"
+msgstr "連接 USB 資料線"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "連接 USB 資料線用於 MTP。"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "將USB資料線連接到電腦。"
+
+msgid "Connect from PC"
+msgstr "從電腦連接"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "插入一個有可用空間的 ext4 USB 驅動器。 這只會改變分區表。 不會移動文件，也不會安裝操作系統。 資料可能會丢失。"
+
+msgid "Connect to Wi-Fi first."
+msgstr "首先要連上Wi-Fi 。"
+
+msgid "Connect with password"
+msgstr "使用密碼連接"
+
+msgid "Connected"
+msgstr "已連線"
+
+msgid "Connecting"
+msgstr "連線中"
+
+msgid "Connecting…"
+msgstr "連線中…"
+
+msgid "Connection details"
+msgstr "連線詳情"
+
+msgid "Connection failed"
+msgstr "連線失敗"
+
+msgid "Connection failed. Check the password."
+msgstr "連接失敗，請檢查密碼。"
+
+msgid "Connections"
+msgstr "連線"
+
+msgid "Continue"
+msgstr "繼續"
+
+msgid "Continue to Fedora"
+msgstr "繼續到 Fedora"
+
+msgid "Cool"
+msgstr "很酷"
+
+msgid "Copied and verified"
+msgstr "複製並驗證"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Copy and verify"
+msgstr "複製並驗證"
+
+msgid "Copy files to USB"
+msgstr "複製檔案到 USB"
+
+msgid "Copy first when moving across disks."
+msgstr "在移動磁盤時首先複製。"
+
+msgid "Copy here"
+msgstr "複製到這裡"
+
+msgid "Copy queue"
+msgstr "複製列表"
+
+msgid "Copy to"
+msgstr "複製到"
+
+msgid "Copying"
+msgstr "複製中"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "未能將 CPU 模式應用到所有群集。"
+
+msgid "Could not save. Remove a key."
+msgstr "未能保存。 移除密鑰。"
+
+msgid "Create"
+msgstr "建立"
+
+msgid "Create ZIP"
+msgstr "創建 ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "創建快照或可寫副本"
+
+msgid "Create folder"
+msgstr "建立資料夾"
+
+msgid "Create…"
+msgstr "建立…"
+
+msgid "Critical"
+msgstr "嚴重錯誤"
+
+msgid "Current administrator session"
+msgstr "目前的管理員會話"
+
+msgid "Current boot"
+msgstr "目前的引導"
+
+msgid "Current layout"
+msgstr "目前的布局"
+
+msgid "Current layout and new plan"
+msgstr "目前的布局和新的計畫"
+
+msgid "Custom names and order"
+msgstr "自定義名稱和順序"
+
+msgid "Cut"
+msgstr "剪下"
+
+msgid "DEFLATE init"
+msgstr "不能啟動 DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF 緩存"
+
+msgid "DNF check"
+msgstr "DNF 檢查"
+
+msgid "DNF completed."
+msgstr "DNF完成"
+
+msgid "DNF job running…"
+msgstr "正在執行的 DNF 任務…"
+
+msgid "DNF packages"
+msgstr "DNF 軟體包"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF 重新安裝 bash、coreutils、RPM 和 dnf5。 保持電源開啟直到任務完成。"
+
+msgid "DNF reported an error."
+msgstr "DNF 報告錯誤。"
+
+msgid "DNF update"
+msgstr "DNF 更新"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF 更新 Fedora 用戶空間。 內核、恢復和引導包不包括在內。 保持電源開啟直到任務完成。"
+
+msgid "Dark"
+msgstr "暗色"
+
+msgid "Data allocation"
+msgstr "數據分配"
+
+msgid "Data loss consent"
+msgstr "資料損失同意書"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "資料可能會丢失。 輸入正確的值以確認。"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "所選分區的資料可能會丢失。 請檢查您的備份和分區號碼。 寫入無法取消。"
+
+msgid "Data partitions"
+msgstr "資料分區"
+
+msgid "Data · "
+msgstr "數據 · "
+
+msgid "Date ↓"
+msgstr "日期 ↓"
+
+msgid "Dead"
+msgstr "死了"
+
+msgid "December"
+msgstr "十二月"
+
+msgid "Decrypt"
+msgstr "解密"
+
+msgid "Decrypt file"
+msgstr "解密文件"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "删除帐户、个人数据和添加的应用程序?"
+
+msgid "Delete files"
+msgstr "刪除檔案"
+
+msgid "Delete staged files?"
+msgstr "刪除暫存檔案?"
+
+msgid "Delete…"
+msgstr "刪除…"
+
+msgid "Deny"
+msgstr "拒絕"
+
+msgid "Dependencies"
+msgstr "依賴"
+
+msgid "Dependencies and core files"
+msgstr "依賴關係和核心文件"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Details"
+msgstr "詳細資料"
+
+msgid "Detected"
+msgstr "檢測到"
+
+msgid "Device"
+msgstr "裝置："
+
+msgid "Device mode"
+msgstr "裝置模式"
+
+msgid "Device status"
+msgstr "裝置狀態"
+
+msgid "Device, versions and installation"
+msgstr "裝置、版本和安裝"
+
+msgid "Devices"
+msgstr "裝置"
+
+msgid "Diagnose"
+msgstr "診斷"
+
+msgid "Diagnostics"
+msgstr "診斷"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "診斷和RPM完整性"
+
+msgid "Disabled"
+msgstr "已停用"
+
+msgid "Discard RAM copy"
+msgstr "刪除 RAM 副本"
+
+msgid "Discharging"
+msgstr "放電"
+
+msgid "Disconnect"
+msgstr "斷線"
+
+msgid "Disconnected"
+msgstr "已斷線"
+
+msgid "Disk"
+msgstr "硬碟"
+
+msgid "Disk & network"
+msgstr "磁碟和網路"
+
+msgid "Disk check"
+msgstr "磁碟檢查"
+
+msgid "Disk passphrase"
+msgstr "磁碟密碼"
+
+msgid "Disk report"
+msgstr "磁碟報告"
+
+msgid "Disk response unavailable"
+msgstr "磁盤回應不可用"
+
+msgid "Disk usage"
+msgstr "磁碟使用率"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "磁碟 · UFS + USB / 網路 · 排除循環回饋"
+
+msgid "Display"
+msgstr "顯示："
+
+msgid "Display and CPU"
+msgstr "顯示器和 CPU"
+
+msgid "Display and appearance"
+msgstr "顯示與外觀"
+
+msgid "Display, security and input"
+msgstr "顯示、安全與輸入"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "Download"
+msgstr "下載"
+
+msgid "Download system archive"
+msgstr "下載系統檔案"
+
+msgid "Downloading"
+msgstr "正在下載"
+
+msgid "Downloading system…"
+msgstr "下載系統…"
+
+msgid "Downloads and ADB sideload"
+msgstr "下載和 ADB 側載"
+
+msgid "Dual"
+msgstr "雙重"
+
+msgid "Duplicate files"
+msgstr "重複文件"
+
+msgid "Each account has its own trusted computers."
+msgstr "每個帳戶都有自己的可信電腦 。"
+
+msgid "Each system copy matches its boot slot."
+msgstr "每個系統副本都匹配它的引導插槽。"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Empty folder"
+msgstr "空文件夾"
+
+msgid "Enable 5 min"
+msgstr "啟用 5 min"
+
+msgid "Enabled"
+msgstr "已啟用"
+
+msgid "Encrypt"
+msgstr "加密"
+
+msgid "Encrypt and back up"
+msgstr "加密和備份"
+
+msgid "Encrypt file"
+msgstr "加密文件"
+
+msgid "Encrypted USB backup"
+msgstr "加密USB備份"
+
+msgid "Encrypted partition backups"
+msgstr "加密分區備份"
+
+msgid "Encrypted remote backup"
+msgstr "加密遠程備份"
+
+msgid "Encryption"
+msgstr "加密："
+
+msgid "Enter"
+msgstr "進入"
+
+msgid "Enter the backup passphrase."
+msgstr "輸入備份密碼。"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "輸入原始資料 userdata 預覽的能力."
+
+msgid "Erase"
+msgstr "清除資料"
+
+msgid "Erase all data and install"
+msgstr "擦除所有資料並安裝"
+
+msgid "Erase and install"
+msgstr "刪除並安裝"
+
+msgid "Error "
+msgstr "錯誤 "
+
+msgid "Error help"
+msgstr "錯誤幫助"
+
+msgid "Errors"
+msgstr "錯誤"
+
+msgid "Errors corrected."
+msgstr "錯誤已被修正 。"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "檢測到錯誤。 在嘗試自動修復之前請先備份。"
+
+msgid "Estimate"
+msgstr "估計"
+
+msgid "Estimate includes excluded files."
+msgstr "估計值包含排除的文件。"
+
+msgid "Estimate unavailable"
+msgstr "估計數不詳"
+
+msgid "Estimated full in · "
+msgstr "估計全部進入 · "
+
+msgid "Estimated wear · A"
+msgstr "估計的磨損 · A"
+
+msgid "Estimated wear · B"
+msgstr "估計的磨損 · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "排除引導、固件、已知鍵和緩存。"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "不包括額外費用 · 0 – 100%"
+
+msgid "Execute"
+msgstr "執行"
+
+msgid "Existing dual boot"
+msgstr "現有的雙重啟動"
+
+msgid "Existing files are preserved."
+msgstr "現有文件保留。"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "現有的分區不能被計算兩次。"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "預期 Uke Fedora manifest.json, SHA256SUMS, boot.img 和 linux.img 或 userdata.img。"
+
+msgid "Expired"
+msgstr "已過期"
+
+msgid "Export"
+msgstr "匯出"
+
+msgid "Export as a file on USB"
+msgstr "輸出為 USB 上的文件"
+
+msgid "Export image"
+msgstr "輸出圖像"
+
+msgid "Export to USB"
+msgstr "輸出到 USB 記憶體"
+
+msgid "Export unencrypted image to USB"
+msgstr "將未加密的映像導出到 USB"
+
+msgid "External volume"
+msgstr "外部卷"
+
+msgid "Extract"
+msgstr "解開"
+
+msgid "Extract to folder"
+msgstr "解壓到文件夾"
+
+msgid "Extraction folder"
+msgstr "解壓文件夾"
+
+msgid "Extras"
+msgstr "額外"
+
+msgid "Failed service start"
+msgstr "未能啟動服務"
+
+msgid "Failed services"
+msgstr "失敗的服務"
+
+msgid "Failed. Check your entries."
+msgstr "失敗，請檢查您的輸入。"
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot 一對準備好了"
+
+msgid "February"
+msgstr "二月"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / 可寫的CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora 檔案和此帳戶的主頁。 不包括引導、固件、已知密鑰和緩存。 個人檔案可能包含敏感資料。"
+
+msgid "Fedora in "
+msgstr "Fedora 位於 "
+
+msgid "Fedora only"
+msgstr "只有 Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora 軟體包"
+
+msgid "Fedora repair center"
+msgstr "Fedora 修復中心"
+
+msgid "Fedora root"
+msgstr "Fedora 根目錄"
+
+msgid "Fedora root verified"
+msgstr "Fedora root 已驗證"
+
+msgid "Fedora share"
+msgstr "Fedora 共享"
+
+msgid "Fedora share (%)"
+msgstr "Fedora 的份額"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora 使用了所有剩餘的空間。"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 至少 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · 讀寫"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora、磁碟與終端機"
+
+msgid "Fetching GitHub releases…"
+msgstr "取得 GitHub 發布的資料…"
+
+msgid "Fetching releases…"
+msgstr "取得發行版…"
+
+msgid "File changed. Select it again."
+msgstr "文件已更改，請重新選擇。"
+
+msgid "File copy"
+msgstr "文件複製"
+
+msgid "File could not be saved"
+msgstr "文件無法保存"
+
+msgid "File details"
+msgstr "文件詳細"
+
+msgid "File integrity"
+msgstr "檔案完整性"
+
+msgid "File name"
+msgstr "檔案名稱"
+
+msgid "File operation in progress."
+msgstr "文件操作正在進行。"
+
+msgid "File restored"
+msgstr "文件已恢復"
+
+msgid "File service stopped. Networking is still active."
+msgstr "文件服務停止，網路仍在運作。"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "文件共享和終端需要管理員密碼。"
+
+msgid "File system"
+msgstr "檔案系統："
+
+msgid "File systems"
+msgstr "文件系統"
+
+msgid "File transfer · Back to SSH"
+msgstr "文件傳輸 · 回到SSH"
+
+msgid "Files"
+msgstr "檔案"
+
+msgid "Files and shell"
+msgstr "文件和外殼"
+
+msgid "Files extracted"
+msgstr "已解壓縮的文件"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "文件會進入一個新的 Uke-… 在你家裡的檔案. 保留現有文件."
+
+msgid "Filesystem"
+msgstr "檔案系統："
+
+msgid "Filesystem check"
+msgstr "文件系統檢查"
+
+msgid "Filesystem clean."
+msgstr "文件系統清理完畢"
+
+msgid "Filters"
+msgstr "篩選條件："
+
+msgid "First install"
+msgstr "首先安裝"
+
+msgid "First only"
+msgstr "只有第一次"
+
+msgid "Flashlight"
+msgstr "手電筒"
+
+msgid "Flashlight unavailable."
+msgstr "手電筒沒了 。"
+
+msgid "Flashlight · 60 s"
+msgstr "手電筒 · 60 s"
+
+msgid "Folder"
+msgstr "資料夾"
+
+msgid "Folders and permissions"
+msgstr "資料夾與權限"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB 時，輸入從主頁備份。"
+
+msgid "Forget"
+msgstr "忘記"
+
+msgid "Forget saved network?"
+msgstr "忘記已保存的網路嗎？"
+
+msgid "Forget this computer"
+msgstr "忘掉這台電腦"
+
+msgid "Format status unavailable"
+msgstr "格式狀態不可用"
+
+msgid "Format unverified"
+msgstr "格式未驗證"
+
+msgid "Formatting ext4"
+msgstr "格式化ext4"
+
+msgid "Free space and cache"
+msgstr "可用空間和快取"
+
+msgid "Friday"
+msgstr "週五"
+
+msgid "Full"
+msgstr "已充飽"
+
+msgid "Full + reserve"
+msgstr "全部 + 預留"
+
+msgid "Full backup"
+msgstr "完整備份"
+
+msgid "Full file backup"
+msgstr "完整檔案備份"
+
+msgid "Full or incremental"
+msgstr "完全或增量"
+
+msgid "Full stall"
+msgstr "全記憶體停滯"
+
+msgid "GPT and rollback"
+msgstr "GPT和回退"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT更改 · 資料損失風險"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT 更改可能會擦除資料，文件系統不會移動。"
+
+msgid "GPT digest failed"
+msgstr "GPT 摘要失敗"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT 不會恢復文件，需要個人備份。"
+
+msgid "GPT header checksum differs"
+msgstr "GPT 頭檢查和不同"
+
+msgid "GPT map and USB edits"
+msgstr "GPT 映射和 USB 編輯"
+
+msgid "GPT name"
+msgstr "GPT 名稱"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT源讀取不完整"
+
+msgid "GPT tools"
+msgstr "GPT工具"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT 已驗證。在引導前安裝系統映像。"
+
+msgid "Gateway"
+msgstr "閘道："
+
+msgid "Generations"
+msgstr "幾代人"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub 存取或驗證失敗。"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub ， 本地ZIP和USB"
+
+msgid "Go back"
+msgstr "返回"
+
+msgid "Go to path · home / usb"
+msgstr "轉到路徑 · home / USB"
+
+msgid "Good"
+msgstr "好"
+
+msgid "Graphics"
+msgstr "圖形"
+
+msgid "Grid"
+msgstr "格線"
+
+msgid "Group"
+msgstr "群組"
+
+msgid "Grow…"
+msgstr "成長…"
+
+msgid "Help"
+msgstr "說明"
+
+msgid "Hidden"
+msgstr "隱藏"
+
+msgid "Hidden SSID"
+msgstr "隱藏的SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "隱藏 Wi-Fi"
+
+msgid "Hide"
+msgstr "隱藏"
+
+msgid "Hide hidden files"
+msgstr "隱藏隱藏的文件"
+
+msgid "Hide keyboard"
+msgstr "隱藏鍵盤"
+
+msgid "History"
+msgstr "歷史紀錄："
+
+msgid "Home"
+msgstr "首頁"
+
+msgid "Home files"
+msgstr "家庭檔案"
+
+msgid "Home files differing between the selected archives"
+msgstr "所選檔案的主文件不同"
+
+msgid "Home folder"
+msgstr "家目錄"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "主文件夾 · 單一文件 · 最大 1 GiB"
+
+msgid "Hot"
+msgstr "熱"
+
+msgid "I understand. Continue"
+msgstr "我明白 ， 繼續"
+
+msgid "I verified my backup and recovery path"
+msgstr "我確認我的備份和恢復路徑"
+
+msgid "I/O error"
+msgstr "輸入/輸出錯誤"
+
+msgid "Identifiers hidden."
+msgstr "身分證被隱藏了 。"
+
+msgid "Idle"
+msgstr "閒置"
+
+msgid "Image"
+msgstr "磁碟映像"
+
+msgid "Image exported to USB"
+msgstr "圖像輸出到 USB"
+
+msgid "Image overflow"
+msgstr "影像超過了容量"
+
+msgid "Image verified"
+msgstr "圖片已驗證"
+
+msgid "Image · Read only"
+msgstr "圖像 · 只讀"
+
+msgid "Incremental"
+msgstr "增量備份"
+
+msgid "Incremental backup"
+msgstr "增量備份"
+
+msgid "Information"
+msgstr "資訊"
+
+msgid "Initramfs"
+msgstr "Initramfs 程式碼"
+
+msgid "Input"
+msgstr "輸入"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "在可寫的 chroot 中檢查或修復"
+
+msgid "Install age"
+msgstr "安裝年齡"
+
+msgid "Install stopped · "
+msgstr "安裝停止 · "
+
+msgid "Installation"
+msgstr "安裝"
+
+msgid "Installation and partitioning"
+msgstr "安裝與分割磁碟"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "安裝被阻止。 檢查會話和磁碟。"
+
+msgid "Installed"
+msgstr "已安裝"
+
+msgid "Installed · Four partitions verified"
+msgstr "安裝完畢 · 四個分區已驗證"
+
+msgid "Insufficient free space."
+msgstr "沒有足夠的空間 。"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "空間不足。 檢查容量和可選分區。"
+
+msgid "Interface language"
+msgstr "介面語言"
+
+msgid "Interface scale"
+msgstr "界面尺度"
+
+msgid "Internal layout"
+msgstr "內部布局"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "自動恢復中斷的下載"
+
+msgid "Invalid compressed data"
+msgstr "無效的壓縮資料"
+
+msgid "Invalid extent"
+msgstr "磁盤範圍無效"
+
+msgid "Invalid name"
+msgstr "不正確的名稱"
+
+msgid "Invalid optional size."
+msgstr "無效的可選大小。"
+
+msgid "Invalid partition"
+msgstr "無效分區"
+
+msgid "Invalid signature"
+msgstr "無效的簽名"
+
+msgid "Invalid value. Check the size."
+msgstr "無效值。 檢查大小。"
+
+msgid "Irreversible · Active slot"
+msgstr "不可逆 · 活動插槽"
+
+msgid "January"
+msgstr "一月"
+
+msgid "Join Wi-Fi"
+msgstr "加入 Wi-Fi"
+
+msgid "July"
+msgstr "七月"
+
+msgid "June"
+msgstr "六月"
+
+msgid "KDE and GNOME"
+msgstr "KDE 和 GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "保留檔案或重新開始"
+
+msgid "Keep my personal files"
+msgstr "保留我的個人檔案"
+
+msgid "Keep power and USB connected."
+msgstr "保持電源和USB連接 。"
+
+msgid "Keep power and storage connected."
+msgstr "保持電力和儲存連接 。"
+
+msgid "Keep power on until completion."
+msgstr "保持電力供應直到完成 。"
+
+msgid "Keep power on until the job completes."
+msgstr "保持電源開啟 ， 直到工作完成 。"
+
+msgid "Keep the system"
+msgstr "保持這個系統"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "保持平板電腦開機，直到操作完成。"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "保留你的密碼短語，它無法恢復。"
+
+msgid "Kernel"
+msgstr "核心"
+
+msgid "Kernel and channel"
+msgstr "內核和通道"
+
+msgid "Kernel oops"
+msgstr "內核錯誤"
+
+msgid "Kernel panic"
+msgstr "內核崩潰"
+
+msgid "Kernel recovery"
+msgstr "內核恢復"
+
+msgid "Kernel · "
+msgstr "內核 · "
+
+msgid "Key exists. Use session only."
+msgstr "密鑰已存在，只使用會話。"
+
+msgid "Key installation failed."
+msgstr "密鑰安裝失敗。"
+
+msgid "Keyboard"
+msgstr "鍵盤"
+
+msgid "Keyboard layout"
+msgstr "鍵盤配置"
+
+msgid "Keyboard layout and devices"
+msgstr "鍵盤布局和裝置"
+
+msgid "Keys only"
+msgstr "只有鍵盤"
+
+msgid "Keys only · 15 min"
+msgstr "只有鍵盤 · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   唯讀"
+
+msgid "Language"
+msgstr "語言"
+
+msgid "Language and input"
+msgstr "語言與輸入"
+
+msgid "Language name"
+msgstr "正體中文"
+
+msgid "Last byte"
+msgstr "上一個字節"
+
+msgid "Latest known local package"
+msgstr "最新已知本地包"
+
+msgid "Layout"
+msgstr "布局"
+
+msgid "Layout changes affect the entire data area."
+msgstr "布局的改變會影響整個資料區域 。"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "至少留下64 GiB給Android 。"
+
+msgid "Leaving cancels the download."
+msgstr "離開會取消下載"
+
+msgid "Light"
+msgstr "亮色"
+
+msgid "Lines examined · "
+msgstr "線條被檢查 · "
+
+msgid "Linux space"
+msgstr "Linux空間"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly摘要"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly 沒有額外的東西 ， 使用原料 userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · 自定義"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · 沒有選擇器"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · 可選的分區"
+
+msgid "List"
+msgstr "列表"
+
+msgid "List truncated"
+msgstr "列表被截斷"
+
+msgid "Local "
+msgstr "本機 "
+
+msgid "Local ZIP"
+msgstr "本地 ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "局域網   ·   開放SSH"
+
+msgid "Lock"
+msgstr "鎖定"
+
+msgid "Lock and monitor"
+msgstr "鎖定並監控"
+
+msgid "Lock and session"
+msgstr "鎖定和會話"
+
+msgid "Lock private screens"
+msgstr "鎖定私人螢幕"
+
+msgid "Lock rotation"
+msgstr "鎖定旋轉"
+
+msgid "Lock when idle at home"
+msgstr "在家中空閒時鎖定"
+
+msgid "Locking cancels the paused queue."
+msgstr "鎖定會取消暫停的隊列。"
+
+msgid "Locking ends authorization."
+msgstr "鎖定結束授權 。"
+
+msgid "Logs"
+msgstr "日誌"
+
+msgid "Looking for archives…"
+msgstr "尋找檔案…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / 個人檔案"
+
+msgid "MTP + serial shell"
+msgstr "MTP + 串行外殼"
+
+msgid "MTP · Read and write"
+msgstr "MTP · 讀寫"
+
+msgid "MTP · Read only"
+msgstr "MTP · 只讀"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "製作一個本地副本 root 在同一個硬碟上的子卷. 排除嵌套子卷."
+
+msgid "Manage keys"
+msgstr "管理密鑰"
+
+msgid "Manual"
+msgstr "手動"
+
+msgid "Manual capacity"
+msgstr "手動容量"
+
+msgid "March"
+msgstr "三月"
+
+msgid "May"
+msgstr "五月"
+
+msgid "Measured power"
+msgstr "測量的功率"
+
+msgid "Memory"
+msgstr "記憶體"
+
+msgid "Memory in use"
+msgstr "使用中的記憶體"
+
+msgid "Memory pressure · 10 s"
+msgstr "記憶壓力 · 10 s"
+
+msgid "Memory settings"
+msgstr "記憶體設定"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "加密 Android 数据的迁移未经验证。"
+
+msgid "Minimums"
+msgstr "最小值"
+
+msgid "Missing SSH public key."
+msgstr "缺少 SSH 公鑰。"
+
+msgid "Missing UFS partition"
+msgstr "缺少UFS分區"
+
+msgid "Missing signature"
+msgstr "缺少簽名"
+
+msgid "Mode"
+msgstr "模式："
+
+msgid "Monday"
+msgstr "週一"
+
+msgid "More actions  ›"
+msgstr "更多行動 ›"
+
+msgid "Mount"
+msgstr "掛載"
+
+msgid "Mount failure"
+msgstr "裝入失敗"
+
+msgid "Mount read-only"
+msgstr "只讀裝入"
+
+msgid "Mouse"
+msgstr "滑鼠"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move to"
+msgstr "移動到"
+
+msgid "Moving"
+msgstr "移動中"
+
+msgid "My files over USB"
+msgstr "我的檔案在USB上"
+
+msgid "Name"
+msgstr "名稱"
+
+msgid "Name already exists. Choose a new name."
+msgstr "名稱已存在，請選擇新名稱。"
+
+msgid "Name ↑"
+msgstr "名稱 ↑"
+
+msgid "Name…"
+msgstr "文件名…"
+
+msgid "Network"
+msgstr "網路"
+
+msgid "Network active"
+msgstr "網路活躍"
+
+msgid "Network backup"
+msgstr "網路備份"
+
+msgid "Network operation failed"
+msgstr "網路操作失敗"
+
+msgid "Network profiles"
+msgstr "網路檔案"
+
+msgid "Network removed"
+msgstr "網路已移除"
+
+msgid "Network session ended."
+msgstr "網路會話結束。"
+
+msgid "Network task"
+msgstr "網路任務"
+
+msgid "Network · RX + TX"
+msgstr "網路 · RX + TX"
+
+msgid "New"
+msgstr "新增"
+
+msgid "New file path"
+msgstr "新的文件路徑"
+
+msgid "New folder"
+msgstr "新資料夾"
+
+msgid "New unencrypted .img file"
+msgstr "新的未加密的.img文件"
+
+msgid "Next"
+msgstr "下一個"
+
+msgid "Next RAM terminal"
+msgstr "下一個 RAM 終端"
+
+msgid "Next boot target"
+msgstr "下一個引導目標"
+
+msgid "Next boot · "
+msgstr "下一次啟動 · "
+
+msgid "No Android data or shared boot state."
+msgstr "沒有Android的資料或共享的啟動狀態。"
+
+msgid "No IPv4"
+msgstr "沒有IPv4"
+
+msgid "No USB data link"
+msgstr "沒有USB資料連結"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "未找到此選擇的 USB 歷史。 首先做一個完整的備份。"
+
+msgid "No adjacent space"
+msgstr "沒有相鄰的空格"
+
+msgid "No battery"
+msgstr "沒有電池"
+
+msgid "No differences in these home files."
+msgstr "在這些家庭檔案中沒有差異 。"
+
+msgid "No disks"
+msgstr "沒有磁碟"
+
+msgid "No eligible Fedora administrator."
+msgstr "沒有合格的 Fedora 管理員。"
+
+msgid "No eligible administrator"
+msgstr "沒有合格的管理員"
+
+msgid "No eligible archives."
+msgstr "沒有合格的檔案 。"
+
+msgid "No image"
+msgstr "沒有圖像"
+
+msgid "No items yet."
+msgstr "還沒有物品。"
+
+msgid "No matches"
+msgstr "無相符項目"
+
+msgid "No matching archives."
+msgstr "沒有匹配的檔案 。"
+
+msgid "No networks found. Scan again."
+msgstr "沒有找到網路，再掃描一次。"
+
+msgid "No partitions in this view."
+msgstr "此視圖中沒有分區。"
+
+msgid "No password required"
+msgstr "不需要密碼"
+
+msgid "No records"
+msgstr "沒有紀錄"
+
+msgid "No records available."
+msgstr "沒有記錄"
+
+msgid "No records to export."
+msgstr "沒有記錄要輸出"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "電腦沒有回應。 檢查 USB 資料線並重試。"
+
+msgid "No saved computers"
+msgstr "沒有保存的電腦"
+
+msgid "No sideload files."
+msgstr "沒有附加檔案 。"
+
+msgid "No signature"
+msgstr "沒有簽名"
+
+msgid "No split without extra partitions."
+msgstr "沒有額外的分區 ， 就沒有分裂 。"
+
+msgid "No trusted keyring"
+msgstr "沒有可信的鑰匙圈"
+
+msgid "No verified GPT."
+msgstr "沒有核實的 GPT。"
+
+msgid "No verified installation path."
+msgstr "沒有確認的安裝路徑。"
+
+msgid "No verified reset image available."
+msgstr "沒有已驗證的重置圖像可用。"
+
+msgid "No visible error entries"
+msgstr "沒有可見的錯誤條目"
+
+msgid "Normal"
+msgstr "一般"
+
+msgid "Not charging"
+msgstr "沒有充電"
+
+msgid "Not mounted"
+msgstr "未裝入"
+
+msgid "November"
+msgstr "十一月"
+
+msgid "OK"
+msgstr "確定"
+
+msgid "October"
+msgstr "十月"
+
+msgid "Off"
+msgstr "關閉"
+
+msgid "Offline"
+msgstr "離線"
+
+msgid "Offline check"
+msgstr "離線檢查"
+
+msgid "On"
+msgstr "開啟"
+
+msgid "On-screen keyboard"
+msgstr "螢幕上的虛擬鍵盤"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "只有匿名摘要被寫入USB。"
+
+msgid "Only empty folders can be deleted."
+msgstr "只有空文件夹可以删除。"
+
+msgid "Only local package information is shown."
+msgstr "只顯示本地包信息。"
+
+msgid "Only the code and brief explanation are included."
+msgstr "只包含代碼和簡短的解釋 。"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "只信任自己的電腦。 此會話可以管理 Wi-Fi、SSH、檔案、備份和更新 via ukerec。 Shell 工作空間是臨時的。"
+
+msgid "Open"
+msgstr "開啟"
+
+msgid "Open MTP read-only"
+msgstr "打開只讀的 MTP"
+
+msgid "Open USB from Home first."
+msgstr "首先從主頁打開USB。"
+
+msgid "Open folder"
+msgstr "開啟資料夾"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP 簽名已驗證"
+
+msgid "Operation failed"
+msgstr "操作失敗"
+
+msgid "Operation failed."
+msgstr "手術失敗了"
+
+msgid "Operation failed. Try again."
+msgstr "操作失敗，請重試。"
+
+msgid "Operation stopped. "
+msgstr "手術停止了 。 "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "操作不可用。 檢查引導需求。"
+
+msgid "Optional partitions"
+msgstr "可選分區"
+
+msgid "Original extent"
+msgstr "原始範圍"
+
+msgid "Original partition table."
+msgstr "原始分區表"
+
+msgid "Original userdata capacity"
+msgstr "原始 userdata 容量"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "Other swap or unsupported kernel"
+msgstr "其他交換空間或不支持的內核"
+
+msgid "Out of memory"
+msgstr "記憶力耗盡"
+
+msgid "Over voltage"
+msgstr "過電壓"
+
+msgid "Overheat"
+msgstr "過熱"
+
+msgid "Overview"
+msgstr "總覽"
+
+msgid "Overwrite data"
+msgstr "覆蓋資料"
+
+msgid "Owner"
+msgstr "擁有者"
+
+msgid "Owner ID is preserved."
+msgstr "所有者的身份證被保留了下來 。"
+
+msgid "Ownership"
+msgstr "擁有權"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG 已保存在您的主目錄中。"
+
+msgid "Package history"
+msgstr "軟體包歷史"
+
+msgid "Package installation"
+msgstr "安裝軟體包"
+
+msgid "Partition backup verified"
+msgstr "分區備份已驗證"
+
+msgid "Partition details"
+msgstr "分區詳細"
+
+msgid "Partition disk"
+msgstr "分區磁碟"
+
+msgid "Partition manager"
+msgstr "分區管理器"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "分區平面圖 · 1 MiB 排列"
+
+msgid "Partition sizes"
+msgstr "分區大小"
+
+msgid "Partitioning"
+msgstr "分區"
+
+msgid "Partitions"
+msgstr "分區"
+
+msgid "Passed"
+msgstr "合格"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "密碼 · 8–128 字節"
+
+msgid "Password"
+msgstr "密碼"
+
+msgid "Password and key · 5 min"
+msgstr "密碼和密鑰 · 5 min"
+
+msgid "Password required"
+msgstr "需要密碼"
+
+msgid "Password · 5 min"
+msgstr "密碼 · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "密碼、空閒鎖定和共享"
+
+msgid "Paste"
+msgstr "貼上"
+
+msgid "Pause"
+msgstr "暫停"
+
+msgid "Paused"
+msgstr "暫停"
+
+msgid "Pending"
+msgstr "暫停"
+
+msgid "Per action"
+msgstr "每個行動"
+
+msgid "Performance"
+msgstr "效能"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "永久删除此項目? 此操作無法撤銷。"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "授權在未連接 20 秒後過期。 你可以重試。"
+
+msgid "Permissions"
+msgstr "權限"
+
+msgid "Personal data and extra apps are shared."
+msgstr "個人資料和額外的應用程式被共享 。"
+
+msgid "Physical keyboard"
+msgstr "實體鍵盤"
+
+msgid "Physical partitions"
+msgstr "物理分區"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "把它放在 24 Dec 穩定或支持 Xiaomi 固件 ZIP 在那裡 USB 開車 root 或是跑 adb sideload file.zip 在電腦上. 這一步只會將文件加載到 RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "將出版商匹配的 .zip.asc 簽名放在 ZIP 旁邊。"
+
+msgid "Plan new layout"
+msgstr "規劃新的布局"
+
+msgid "Planned · information only"
+msgstr "計畫 · 只提供資訊"
+
+msgid "Please wait…"
+msgstr "請等一下…"
+
+msgid "Poor"
+msgstr "很可憐"
+
+msgid "Power button · Turn off display"
+msgstr "電源鍵 · 關閉螢幕"
+
+msgid "Power or layout changed"
+msgstr "電源或布局改變"
+
+msgid "Power source"
+msgstr "電力來源"
+
+msgid "Powered"
+msgstr "動力"
+
+msgid "Preflight changed"
+msgstr "初步檢查改變了"
+
+msgid "Prepares files only. No partition writes."
+msgstr "只準備文件，不寫分區。"
+
+msgid "Preparing encrypted backup"
+msgstr "準備加密備份"
+
+msgid "Preparing installation"
+msgstr "準備安裝"
+
+msgid "Preparing system files…"
+msgstr "準備系統文件…"
+
+msgid "Preview"
+msgstr "預覽"
+
+msgid "Preview unavailable."
+msgstr "預覽不可用。"
+
+msgid "Previous"
+msgstr "前一個"
+
+msgid "Previous boot"
+msgstr "上次引導"
+
+msgid "Privacy"
+msgstr "隱私："
+
+msgid "Processes"
+msgstr "過程"
+
+msgid "Processing"
+msgstr "處理"
+
+msgid "Processor"
+msgstr "處理器"
+
+msgid "Profile permissions"
+msgstr "配置文件權限"
+
+msgid "Properties"
+msgstr "屬性"
+
+msgid "Proposed layout"
+msgstr "建議的布局"
+
+msgid "Protected"
+msgstr "受保護"
+
+msgid "Protected partition · Cannot edit"
+msgstr "受保護的分區 · 不能編輯"
+
+msgid "Protective MBR signature differs"
+msgstr "保護MBR簽名不同"
+
+msgid "Queue"
+msgstr "佇列："
+
+msgid "RAM copy required"
+msgstr "需要在RAM中有一個副本"
+
+msgid "RAM only"
+msgstr "RAM 只有"
+
+msgid "RPM database"
+msgstr "RPM 資料庫"
+
+msgid "RPM integrity"
+msgstr "RPM完整性"
+
+msgid "Raw disk access"
+msgstr "原始磁碟存取"
+
+msgid "Raw partition"
+msgstr "原始分區"
+
+msgid "Read"
+msgstr "紅色"
+
+msgid "Read USB drive"
+msgstr "讀取 USB 記憶體"
+
+msgid "Read only"
+msgstr "唯讀"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "只讀 · 現有文件保持不變。"
+
+msgid "Read only · GPT"
+msgstr "只讀 · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "讀取整個分區並將加密的映像保存在 USB 上。 兩個引導插槽保持不變。"
+
+msgid "Read-only MTP"
+msgstr "只讀MTP"
+
+msgid "Read-only inspection"
+msgstr "只讀檢查"
+
+msgid "Read-only location or access denied."
+msgstr "只讀位置或被拒絕進入。"
+
+msgid "Read-only snapshot"
+msgstr "只讀快照"
+
+msgid "Read-only snapshot created"
+msgstr "已創建只讀快照"
+
+msgid "Readback mismatch"
+msgstr "寫入後驗證失敗"
+
+msgid "Reading USB…"
+msgstr "讀取USB記憶體…"
+
+msgid "Reboot system"
+msgstr "重啟系統"
+
+msgid "Receive ZIP"
+msgstr "接收ZIP"
+
+msgid "Reclaimable"
+msgstr "可以回收的記憶"
+
+msgid "Recovery"
+msgstr "恢復"
+
+msgid "Recovery key saved."
+msgstr "恢復密鑰已保存。"
+
+msgid "Recovery login only"
+msgstr "只恢復登入"
+
+msgid "Recovery slots"
+msgstr "恢復空間"
+
+msgid "Recovery wizard"
+msgstr "恢復向導"
+
+msgid "Redact logs"
+msgstr "編輯日誌"
+
+msgid "Refresh"
+msgstr "重新整理"
+
+msgid "Refresh current sizes."
+msgstr "刷新當前大小。"
+
+msgid "Regular archive required"
+msgstr "需要常規檔案"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "重新安裝 Fedora 並保留帳戶和 /home?"
+
+msgid "Reject"
+msgstr "拒絕"
+
+msgid "Rejected · "
+msgstr "拒絕 · "
+
+msgid "Release"
+msgstr "釋放"
+
+msgid "Release to unlock"
+msgstr "放開即可解鎖"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "Removes extra Linux partitions."
+msgstr "移除多餘的 Linux 分區。"
+
+msgid "Rename"
+msgstr "重新命名"
+
+msgid "Repair"
+msgstr "修復"
+
+msgid "Repair core packages"
+msgstr "修復核心軟體包"
+
+msgid "Repair system"
+msgstr "修復系統"
+
+msgid "Repair with DNF"
+msgstr "修復 DNF"
+
+msgid "Repair…"
+msgstr "修復…"
+
+msgid "Report"
+msgstr "報告"
+
+msgid "Requires a known host and key."
+msgstr "需要已知的主機和密鑰。"
+
+msgid "Requires signed installation media."
+msgstr "需要有簽名的安裝媒體。"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "需要此裝置的原始 GPT 備份。"
+
+msgid "Rescue image size"
+msgstr "恢復圖像大小"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "至少為 Fedora 預留 40 GiB。"
+
+msgid "Reset"
+msgstr "重設"
+
+msgid "Reset Fedora"
+msgstr "重置 Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "重置IP和DNS到自動?"
+
+msgid "Reset Linux"
+msgstr "重置Linux"
+
+msgid "Reset complete"
+msgstr "重置完成"
+
+msgid "Restart"
+msgstr "重新啟動"
+
+msgid "Restart confirmation"
+msgstr "重新啟動確認"
+
+msgid "Restart now?"
+msgstr "現在重新啟動嗎？"
+
+msgid "Restore"
+msgstr "回復"
+
+msgid "Restore a file from this archive"
+msgstr "從此檔案中恢復文件"
+
+msgid "Restore local kernel"
+msgstr "恢復本地內核"
+
+msgid "Restore one file"
+msgstr "恢復一個文件"
+
+msgid "Restore stock"
+msgstr "恢復原狀"
+
+msgid "Restore stock layout"
+msgstr "恢復原始布局"
+
+msgid "Restore the original swappiness."
+msgstr "恢復原來的快樂 。"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "從匹配的 RPM 驗證的 linux.img 恢復 vmlinuz。 保留原始。 引導插槽保持不變。"
+
+msgid "Restore your primary group"
+msgstr "恢復您的主要群組"
+
+msgid "Restores the Android data partition."
+msgstr "恢復Android的資料分區。"
+
+msgid "Resume"
+msgstr "繼續"
+
+msgid "Resume chain"
+msgstr "重新開始連鎖"
+
+msgid "Retry"
+msgstr "重試"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "回到家裡，連接ext4或exFAT驅動器，並透過Backup打開。"
+
+msgid "Review"
+msgstr "回顧"
+
+msgid "Review and extract to a folder"
+msgstr "查看並解壓到文件夾"
+
+msgid "Review errors and export a report"
+msgstr "檢視錯誤並輸出報告"
+
+msgid "Review required"
+msgstr "需要審查"
+
+msgid "Review…"
+msgstr "回顧…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "資料損失風險 檢查目標"
+
+msgid "Role and state"
+msgstr "角色和地位"
+
+msgid "Role, speed and power"
+msgstr "角色 、 速度和力量"
+
+msgid "Root digest mismatch"
+msgstr "根文件系統校驗和不匹配"
+
+msgid "Root only"
+msgstr "只限 root 用戶"
+
+msgid "Root unverified"
+msgstr "未經驗證的 root"
+
+msgid "Rotation"
+msgstr "旋轉"
+
+msgid "Running kernel"
+msgstr "運行內核"
+
+msgid "Rust shell"
+msgstr "生鏽外殼"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust 外殼或 Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux標籤"
+
+msgid "SHA finish"
+msgstr "未能完成 SHA"
+
+msgid "SHA init"
+msgstr "未能啟動 SHA"
+
+msgid "SHA update"
+msgstr "未能更新 SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 已檢查，不安裝。"
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256匹配 · 未簽名"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 不匹配"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 驗證"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 驗證 · 檢查簽名"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 驗證，沒有寫入分區。"
+
+msgid "SSH destination"
+msgstr "SSH 目標"
+
+msgid "SSH key only"
+msgstr "只有SSH密鑰"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi 上的SSH"
+
+msgid "SSH with password"
+msgstr "有密碼的SSH"
+
+msgid "Safety checks"
+msgstr "安全檢查"
+
+msgid "Safety timer expire"
+msgstr "安全計時器過期"
+
+msgid "Sample text"
+msgstr "示例文本"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "僅示例文本。 不要輸入密碼。"
+
+msgid "Saturday"
+msgstr "週六"
+
+msgid "Save"
+msgstr "儲存"
+
+msgid "Save GPT"
+msgstr "保存 GPT"
+
+msgid "Save GPT to RAM"
+msgstr "將 GPT 保存到 RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "保存GPT到USB並檢查"
+
+msgid "Save network   ·   Off"
+msgstr "保存網路 · 關閉"
+
+msgid "Save network   ·   On"
+msgstr "保存網路 · 打開"
+
+msgid "Save permissions"
+msgstr "保存權限"
+
+msgid "Save · Off"
+msgstr "保存 · 關閉"
+
+msgid "Save · On"
+msgstr "保存 · 打開"
+
+msgid "Saved networks"
+msgstr "已儲存的網路"
+
+msgid "Saved password"
+msgstr "已保存密碼"
+
+msgid "Saved · Reconnect to apply"
+msgstr "保存 · 重新連接以申請"
+
+msgid "Saves a GPT backup on USB."
+msgstr "保存 USB 上的 GPT 備份。"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "縮放、亮度、主題和旋轉"
+
+msgid "Scan"
+msgstr "掃描"
+
+msgid "Scanning"
+msgstr "掃描中"
+
+msgid "Scanning…"
+msgstr "掃描中…"
+
+msgid "Screen off"
+msgstr "關掉螢幕"
+
+msgid "Screenshot"
+msgstr "截圖"
+
+msgid "Search"
+msgstr "搜尋"
+
+msgid "Search folder"
+msgstr "搜尋文件夾"
+
+msgid "Second only"
+msgstr "只有一秒鐘"
+
+msgid "Security and privacy"
+msgstr "安全性與隱私"
+
+msgid "Select"
+msgstr "選取"
+
+msgid "Select USB data partition"
+msgstr "選擇 USB 資料分區"
+
+msgid "Select a layout or stock restore first."
+msgstr "首先選擇一個布局或原始恢復。"
+
+msgid "Select all"
+msgstr "全部選取"
+
+msgid "Select files"
+msgstr "選擇文件"
+
+msgid "Select files and verify the copy"
+msgstr "選擇文件並驗證副本"
+
+msgid "Select second archive"
+msgstr "選擇第二個檔案"
+
+msgid "Select the other slot to verify it."
+msgstr "選擇另一個插槽來驗證它。"
+
+msgid "Select to preview"
+msgstr "選擇以預覽"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "選定的文件將會被複製到 USB 記憶體並驗證。"
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "發送簽名的映像或插入 USB 驅動器。"
+
+msgid "Send the signature in ADB mode."
+msgstr "以 ADB 模式發送簽名"
+
+msgid "September"
+msgstr "九月"
+
+msgid "Serial shell"
+msgstr "串行外殼"
+
+msgid "Serial shell active"
+msgstr "串行外殼啟動"
+
+msgid "Server active"
+msgstr "伺服器正在運作"
+
+msgid "Services"
+msgstr "服務"
+
+msgid "Session"
+msgstr "工作階段"
+
+msgid "Session closed. Sign in again."
+msgstr "會話關閉，請重新登入。"
+
+msgid "Session key installed."
+msgstr "安裝了會話密鑰。"
+
+msgid "Session only"
+msgstr "只限會話"
+
+msgid "Set SSH password"
+msgstr "設定SSH密碼"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "設定用於恢復的密碼。 當網路停止時，文件和密鑰會消失。"
+
+msgid "Set an SSH password"
+msgstr "設定 SSH 密碼"
+
+msgid "Set password and start SSH"
+msgstr "設定密碼並啟動 SSH"
+
+msgid "Set size"
+msgstr "設定大小"
+
+msgid "Set start"
+msgstr "設定開始"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings · Could not save"
+msgstr "設定 · 未能保存"
+
+msgid "Setup"
+msgstr "設定"
+
+msgid "Setup preparation"
+msgstr "設置準備"
+
+msgid "Share Linux volume"
+msgstr "共享 Linux 卷"
+
+msgid "Sharing /home over MTP"
+msgstr "透過 MTP 分享 /home"
+
+msgid "Shell"
+msgstr "外殼"
+
+msgid "Shell and files"
+msgstr "外殼和檔案"
+
+msgid "Short image"
+msgstr "圖像太短"
+
+msgid "Show"
+msgstr "顯示："
+
+msgid "Show partitions"
+msgstr "顯示分區"
+
+msgid "Shrinking disabled"
+msgstr "縮小是被禁止的"
+
+msgid "Sign in as an administrator"
+msgstr "以管理員身份登入"
+
+msgid "Sign in to the terminal"
+msgstr "登入終端"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "使用您的 Fedora 密碼登錄, 或通过串行方式发送 Ed25519 公钥和 ssh-key。"
+
+msgid "Signature check"
+msgstr "簽名檢查"
+
+msgid "Signature present"
+msgstr "簽名現場"
+
+msgid "Signed receipts"
+msgstr "簽名收據"
+
+msgid "Since install "
+msgstr "安裝至今 "
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Size "
+msgstr "大小 "
+
+msgid "Size ↓"
+msgstr "大小 ↓"
+
+msgid "Slot"
+msgstr "槽位"
+
+msgid "Slot "
+msgstr "槽位 "
+
+msgid "Slot change currently locked."
+msgstr "插槽更改已被鎖定。"
+
+msgid "Slot unavailable"
+msgstr "插槽不可用"
+
+msgid "Snapshot"
+msgstr "快照"
+
+msgid "Snapshots"
+msgstr "快照"
+
+msgid "Sorting"
+msgstr "排序"
+
+msgid "Source"
+msgstr "來源"
+
+msgid "Source or mounted USB drive missing."
+msgstr "缺少源或安裝的 USB 驅動器。"
+
+msgid "Space"
+msgstr "空間"
+
+msgid "Space allocation"
+msgstr "空間分配"
+
+msgid "Space released   ·   "
+msgstr "空間被釋放了   ·   "
+
+msgid "Space · "
+msgstr "空間 · "
+
+msgid "Speed / maximum"
+msgstr "速度 / 最大"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "穩定版本 · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "舞台"
+
+msgid "Standalone Recovery"
+msgstr "獨立恢復"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "獨立恢復 · PID 1"
+
+msgid "Start"
+msgstr "啟動"
+
+msgid "Start "
+msgstr "開始 "
+
+msgid "Start ZRAM"
+msgstr "啟動ZRAM"
+
+msgid "Start backup"
+msgstr "開始備份"
+
+msgid "Start repair"
+msgstr "開始修復"
+
+msgid "Starting"
+msgstr "啟動中"
+
+msgid "Starting ADB…"
+msgstr "啟動 ADB…"
+
+msgid "Starting network services…"
+msgstr "啟動網路服務…"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Stock images required"
+msgstr "需要存儲圖片"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "股票 userdata 尺寸衝突. 調整分割."
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop SSH"
+msgstr "停止SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "停止空ZRAM"
+
+msgid "Stop network"
+msgstr "停止網路"
+
+msgid "Stop networking and serial first."
+msgstr "首先停止網路和串行 。"
+
+msgid "Stop networking before starting ADB."
+msgstr "在啟動ADB之前停止網路。"
+
+msgid "Stop networking first."
+msgstr "首先停止網絡 。"
+
+msgid "Stop serial first."
+msgstr "先停止連續性 。"
+
+msgid "Stop sharing"
+msgstr "停止分享"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "傳輸後停止共享。 請在 Fedora / Xiaomi ZIP 中驗證。 傳送只寫入 RAM。"
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "首先停止 Wi-Fi 頁面上的網路會話。"
+
+msgid "Stopping"
+msgstr "停止中"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "錯誤時停止。 完成的副本保留。"
+
+msgid "Storage"
+msgstr "儲存空間"
+
+msgid "Storage check"
+msgstr "存儲檢查"
+
+msgid "Storage or system change"
+msgstr "存儲或系統變更"
+
+msgid "Storage usage"
+msgstr "存儲空間使用率"
+
+msgid "Storage —"
+msgstr "儲存空間 —"
+
+msgid "Stylus"
+msgstr "筆"
+
+msgid "Summary"
+msgstr "摘要"
+
+msgid "Summary exported"
+msgstr "摘要已輸出"
+
+msgid "Sunday"
+msgstr "週日"
+
+msgid "Super digest mismatch"
+msgstr "super 的校驗和不正確"
+
+msgid "Supported"
+msgstr "支持"
+
+msgid "Suspended"
+msgstr "已暫停"
+
+msgid "Swap"
+msgstr "交換記憶體"
+
+msgid "Swap in use · clears on reboot"
+msgstr "正在使用的交換空間 · 重新啟動時清除"
+
+msgid "Swap · At least 1 GiB"
+msgstr "交換 · 至少 1 GiB"
+
+msgid "Swappiness"
+msgstr "交換傾向"
+
+msgid "Swipe up to unlock"
+msgstr "向上滑動解鎖"
+
+msgid "Sync failed"
+msgstr "同步失敗"
+
+msgid "System and disk"
+msgstr "系統與磁碟"
+
+msgid "System archives"
+msgstr "系統檔案"
+
+msgid "System files can be changed or deleted."
+msgstr "系統文件可以被更改或刪除。"
+
+msgid "System health"
+msgstr "系統狀態"
+
+msgid "System repair"
+msgstr "系統修復"
+
+msgid "System slot"
+msgstr "系統插槽"
+
+msgid "System slots"
+msgstr "系統引導插槽"
+
+msgid "System summary"
+msgstr "系統摘要"
+
+msgid "System terminal"
+msgstr "系統終端"
+
+msgid "Tap for SFTP and resume"
+msgstr "點擊SFTP並繼續"
+
+msgid "Tap to change a filter"
+msgstr "點擊以更改過濾器"
+
+msgid "Target"
+msgstr "目標"
+
+msgid "Target folder already exists."
+msgstr "目標文件夾已存在。"
+
+msgid "Task"
+msgstr "工作"
+
+msgid "Task session"
+msgstr "任務會話"
+
+msgid "Temperature"
+msgstr "溫度"
+
+msgid "Temporary RAM session"
+msgstr "臨時 RAM 會話"
+
+msgid "Temporary files · RAM"
+msgstr "臨時檔案 · RAM"
+
+msgid "Terminal"
+msgstr "終端"
+
+msgid "Terminal limit"
+msgstr "終端限制"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "未能验证引导映像和回滚路径。 保留活动插槽。"
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "目的地與源不同。 保留原始文件并尝试另一个驱动器。"
+
+msgid "The original GPT cannot restore files."
+msgstr "原始 GPT 不能恢復文件。"
+
+msgid "Thermals"
+msgstr "熱能"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "這些角色不能添加到 Android + Fedora。"
+
+msgid "This backup excludes home files."
+msgstr "此備份不包括家庭文件。"
+
+msgid "This control requires an active desktop session."
+msgstr "此控制需要一個活躍的桌面會話。"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "此操作需要安裝 Fedora 管理員。"
+
+msgid "Thursday"
+msgstr "週四"
+
+msgid "Timeout"
+msgstr "超時"
+
+msgid "Total"
+msgstr "總計"
+
+msgid "Total DNF cache "
+msgstr "總 DNF 緩存 "
+
+msgid "Touch to apply"
+msgstr "觸摸以應用"
+
+msgid "Trailing image bytes"
+msgstr "圖像後的多餘字節"
+
+msgid "Transfer cancelled."
+msgstr "轉移取消"
+
+msgid "Transfer complete"
+msgstr "傳輸完成"
+
+msgid "Transfer error"
+msgstr "傳輸錯誤"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "只傳輸 · 安裝需要簽名"
+
+msgid "Transfer state unavailable."
+msgstr "傳輸狀態不可用。"
+
+msgid "Truncated ZIP member"
+msgstr "ZIP 檔案不完整"
+
+msgid "Trusted computer · SHA-256"
+msgstr "信任電腦 · SHA-256密碼"
+
+msgid "Trusted computers"
+msgstr "信任的電腦"
+
+msgid "Tuesday"
+msgstr "週二"
+
+msgid "Turbo charge"
+msgstr "渦輪加速"
+
+msgid "Turbo charging"
+msgstr "渦輪充電"
+
+msgid "Two Fedora copies"
+msgstr "兩個Fedora副本"
+
+msgid "Type WRITE to confirm"
+msgstr "輸入 WRITE 以確認"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "輸入以確認 · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS和所有權"
+
+msgid "UFS driver"
+msgstr "UFS 驅動程式錯誤"
+
+msgid "UFS free"
+msgstr "免費的UFS"
+
+msgid "UFS partitions"
+msgstr "UFS 分區"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · 備用的建築物"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB介面   ·   每個選擇都有自己的備份鏈 。"
+
+msgid "USB + network"
+msgstr "USB + 網路"
+
+msgid "USB Connection"
+msgstr "USB 連接"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB 磁碟 / 完整 Linux 分區"
+
+msgid "USB and downloaded archives"
+msgstr "USB 和下載的檔案"
+
+msgid "USB and snapshots"
+msgstr "USB 與快照"
+
+msgid "USB backup"
+msgstr "USB 備份"
+
+msgid "USB backups"
+msgstr "USB 備份"
+
+msgid "USB chain verified"
+msgstr "USB鏈已被驗證"
+
+msgid "USB change · Data loss risk"
+msgstr "USB 更換 · 資料損失風險"
+
+msgid "USB configured"
+msgstr "USB 已配置"
+
+msgid "USB connection"
+msgstr "USB 連接"
+
+msgid "USB devices"
+msgstr "USB 裝置"
+
+msgid "USB drive"
+msgstr "USB 記憶體"
+
+msgid "USB error"
+msgstr "USB 錯誤"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB 檔案夾 /uke-linux/"
+
+msgid "USB free"
+msgstr "沒有USB"
+
+msgid "USB image detected"
+msgstr "檢測到 USB 映像"
+
+msgid "USB input is detected automatically."
+msgstr "USB 輸入自動檢測。"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB 或 ADB · 原始ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB 分區已寫入並驗證"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB 策略在登錄前阻止 MTP。"
+
+msgid "USB policy blocks data before login."
+msgstr "USB 策略在登錄前阻止資料。"
+
+msgid "USB recovery media"
+msgstr "USB 恢復介質"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root 目錄 · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB 設定"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB 共享等待裝置驗證。"
+
+msgid "USB tools"
+msgstr "USB 工具"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB 無法使用，共享已關閉。"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB、Wi-Fi 與 SSH"
+
+msgid "Unallocated"
+msgstr "未配置"
+
+msgid "Unavailable"
+msgstr "無法使用"
+
+msgid "Undo"
+msgstr "撤銷"
+
+msgid "Undo only the last unused creation"
+msgstr "只撤銷最後一個未使用的創建"
+
+msgid "Undo…"
+msgstr "撤銷…"
+
+msgid "Unexpected UFS extent"
+msgstr "意想不到的UFS範圍"
+
+msgid "Unexpected shutdown"
+msgstr "意外關機"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "Unlock"
+msgstr "解除鎖定"
+
+msgid "Unlock encrypted storage"
+msgstr "解鎖加密儲存"
+
+msgid "Unlock rotation"
+msgstr "解鎖旋轉"
+
+msgid "Unlock storage"
+msgstr "解鎖儲存空間"
+
+msgid "Unlock the encrypted disk first."
+msgstr "先解鎖加密磁碟"
+
+msgid "Unmount"
+msgstr "卸載"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "卸載 Fedora 並執行只讀的 e2fsck 檢查。"
+
+msgid "Unsafe device or power state"
+msgstr "不安全的裝置或電源狀態"
+
+msgid "Unspecified failure"
+msgstr "未指定的失敗"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "不受支持或損壞的 Uke 固件 ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "不受支持或損壞的快速啟動 ZIP"
+
+msgid "Unsupported payload"
+msgstr "不支持的有效載荷"
+
+msgid "Unsupported sparse chunk"
+msgstr "不支持稀疏圖像區塊"
+
+msgid "Until reboot"
+msgstr "直到重新啟動"
+
+msgid "Unverified partition geometry"
+msgstr "未驗證的分區幾何"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update Fedora"
+msgstr "更新 Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "使用 DNF 更新或修復"
+
+msgid "Updating"
+msgstr "正在更新"
+
+msgid "Uptime"
+msgstr "上線時間"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "使用注冊的 SSH 密鑰最多 15 分鐘。 鎖定或停止網路會結束存取。"
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "只使用一次性 USB 媒體。 文件系統不變。"
+
+msgid "Use key only"
+msgstr "只使用鍵盤"
+
+msgid "Use the built-in touchscreen."
+msgstr "使用內建的觸控螢幕 。"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "用觸控螢幕輸入密碼"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "只使用受信任的 Wi-Fi。 選定的 Fedora 用戶可以使用密碼或注冊密鑰登錄五分鐘。 驗證 PC 上的主機指紋。"
+
+msgid "User session"
+msgstr "用戶會話"
+
+msgid "Verified"
+msgstr "確認"
+
+msgid "Verify"
+msgstr "驗證"
+
+msgid "Verify ZIP"
+msgstr "驗證ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "確認並延伸鏈接到相同的目標"
+
+msgid "Verify and stage"
+msgstr "驗證和準備"
+
+msgid "Verify chain"
+msgstr "核實鏈"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "驗證四個 Fedora 映像供安裝。 Xiaomi固件驗證從不寫分區。"
+
+msgid "Verify host key · reget / reput"
+msgstr "核實主機密鑰 · reget / reput"
+
+msgid "Verify image"
+msgstr "驗證圖像"
+
+msgid "Verify installer…"
+msgstr "驗證安裝程式…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "驗證本地 vmlinuz 文件"
+
+msgid "Verify this host key on your PC."
+msgstr "在你的電腦上驗證這個主機密鑰。"
+
+msgid "Verifying"
+msgstr "正在驗證"
+
+msgid "Verifying SHA-256…"
+msgstr "驗證 SHA-256…"
+
+msgid "View contents"
+msgstr "查看內容"
+
+msgid "View log"
+msgstr "檢視紀錄"
+
+msgid "View logs"
+msgstr "檢視紀錄"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "警告 — 磁盤已滿"
+
+msgid "WPA2 password"
+msgstr "WPA2密碼"
+
+msgid "Waiting for PC"
+msgstr "等待PC"
+
+msgid "Waiting for a computer"
+msgstr "等待電腦"
+
+msgid "Waiting for host"
+msgstr "等待主機"
+
+msgid "Waiting for the computer"
+msgstr "等待電腦"
+
+msgid "Warm"
+msgstr "溫暖"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watchdog"
+msgstr "守護犬"
+
+msgid "Watchdog timer expire"
+msgstr "看門狗計時器過期"
+
+msgid "Wear warning"
+msgstr "穿著警告"
+
+msgid "Wednesday"
+msgstr "週三"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi 設備無法使用"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi 裝置不受管理"
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi接口缺失"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi 密碼："
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "沒有Fedora，Wi-Fi和SSH在RAM中運行。"
+
+msgid "Working"
+msgstr "工作"
+
+msgid "Working…"
+msgstr "工作…"
+
+msgid "Writable clone"
+msgstr "可以寫入的複製品"
+
+msgid "Writable clone created"
+msgstr "創建可寫的複製"
+
+msgid "Write"
+msgstr "寫"
+
+msgid "Write and verify"
+msgstr "寫並驗證"
+
+msgid "Write failed"
+msgstr "寫入失敗"
+
+msgid "Write image"
+msgstr "寫入映像"
+
+msgid "Write not verified. Check disk. "
+msgstr "寫入未驗證，請檢查磁碟。 "
+
+msgid "Write to partition…"
+msgstr "寫入分區…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "寫入未驗證，保留 USB 備份。"
+
+msgid "Writeback"
+msgstr "回寫"
+
+msgid "Write…"
+msgstr "寫…"
+
+msgid "Writing image"
+msgstr "寫入圖像"
+
+msgid "Wrong UFS LUN"
+msgstr "錯誤的 UFS 邏輯單元"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "你可能會失去資料或阻止 Linux 啟動。"
+
+msgid "Your Fedora password is required."
+msgstr "需要您的 Fedora 密碼。"
+
+msgid "Your home folder is shared over MTP"
+msgstr "你的主文件夾是透過 MTP 共享的"
+
+msgid "Your home folder · Read-only commands"
+msgstr "你的主目錄 · 只讀命令"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP 和 .sha256 不匹配。 取得新的副本。"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM需要至少1.5 GiB的可用空間。"
+
+msgid "ext4 error"
+msgstr "ext4 錯誤"
+
+msgid "raw"
+msgstr "原始"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "恢復 · RAM 只有 · 5 分鐘"
+
+msgid "root · Writable"
+msgstr "root · 可寫"
+
+msgid "‹  Back"
+msgstr "‹  返回"

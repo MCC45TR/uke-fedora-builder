@@ -46,7 +46,7 @@ fn decode(op: u8, b: &[u8]) -> io::Result<&str> {
         17 | 18 if remote::pairing::fingerprint(v).is_some()=>Ok(v),
         20..=39 if b.len() <= 480 => Ok(v),
         40..=59 | 65..=69 if b.len() <= 512 => Ok(v),
-        1 | 2 | 4 | 6..=16 | 19 | 70 | 71 if v.is_empty() => Ok(v),
+        1 | 2 | 4 | 6..=16 | 19 | 70 | 71 | 109 | 80..=108 if v.is_empty() => Ok(v),
         _ => Err(invalid()),
     }
 }
@@ -118,13 +118,18 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     crate::care::request(op)
                 }
                 17 | 18 => {ssh=None;remote::pairing::install(if guest{"recovery"}else{user},arg,op==18)}
+                24=>crate::online::check(arg,|s|reply(&mut socket,2,s)),
                 20..=39 => {
                     ssh = None;
                     images::request(op, arg)
                 }
                 40..=59 => {
-                    if !matches!(op,40..=46|50){ssh = None;}
+                    if !matches!(op,40..=46|50|53..=59){ssh = None;}
                     crate::vault::request(op, arg, user)
+                }
+                80..=108 => {
+                    if matches!(op,92..=95|108) { ssh = None; }
+                    crate::rescue::worker(op)
                 }
                 72 => {
                     maintenance::resources()?;
@@ -136,6 +141,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     }
                 }
                 65 => wifi::advanced(op, arg),
+                109 => {ssh=None; initial=true; wifi::networking(false)?; wifi::networking(true)}
                 70 | 71 => {
                     ssh = None;
                     initial = true;
@@ -217,6 +223,11 @@ mod tests {
             assert!(decode(op, b"").is_ok());
             assert!(decode(op, b"argument").is_err());
         }
+        for op in 80..=108 {
+            assert_eq!(decode(op, b"").unwrap(), "");
+            assert!(decode(op, b"argument").is_err());
+        }
+        assert!(decode(109, b"").is_ok()); assert!(decode(110, b"").is_err());
         assert!(decode(20, b"").is_ok() && decode(40, b"").is_ok());
         assert!(decode(20, &[b'1'; 481]).is_err());
         for (op, v) in [

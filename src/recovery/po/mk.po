@@ -1,0 +1,3555 @@
+# Uke Recovery, mk. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: mk\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Целосна резервна копија"
+
+msgid "   Incremental"
+msgstr "   Инкрементална заштитна копија"
+
+msgid "   Path too long"
+msgstr "   Патека предолго"
+
+msgid "   ·   Connected"
+msgstr "   ·   Поврзан"
+
+msgid "   ·   First "
+msgstr "   ·   Прво. "
+
+msgid "   ·   Saved"
+msgstr "   ·   Зачувано"
+
+msgid " GB free"
+msgstr " Слободни GB"
+
+msgid " day"
+msgstr " ден"
+
+msgid " days"
+msgstr " денови"
+
+msgid " entries   ·   "
+msgstr " влезови   ·   "
+
+msgid " free"
+msgstr " слободен"
+
+msgid " items"
+msgstr " елементи"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " мрежи · Изберете пристапна точка"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " избрано"
+
+msgid " · Active"
+msgstr " · Активен"
+
+msgid " · External disk"
+msgstr " · Надворешен диск"
+
+msgid " · Fast"
+msgstr " · Брзо"
+
+msgid " · High"
+msgstr " · Висока"
+
+msgid " · Lowest battery"
+msgstr " · Најниска батерија"
+
+msgid " · No battery data"
+msgstr " · Нема податоци за батеријата"
+
+msgid " · Standard"
+msgstr " · Стандардно"
+
+msgid " · Trickle"
+msgstr " · Бавно полнење на батеријата"
+
+msgid "+ Folder"
+msgstr "+ Папки"
+
+msgid "+ New folder"
+msgstr "+ Нова папка"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Ги отстранува само симнатите RPM пакети. Инсталираните апликации и лични датотеки остануваат непроменети."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Најмалку 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB минимална резерва"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB Порамнување · super останува со Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 проверки · Најпрво прегледај го извештајот"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Назад ја одржува школката активна"
+
+msgid "32 days"
+msgstr "32 дена"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "А- М Btrfs root Потребна е поддршка за подволуми и слики."
+
+msgid "A modified super requires matching stock images."
+msgstr "Изменет super бара соодветни слики."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Пронајден е претходниот дневник на јадрото. Експортирајте го pstore пред рестартирање."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Се креира посебен подvolume. Running system and boot selection remain unchanged."
+
+msgid "A single eligible USB drive is required."
+msgstr "Потребен е само еден квалификуван USB уред."
+
+msgid "A trusted system keyring is required."
+msgstr "Потребен е доверлив системски клучен прстен."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB дозволува пренос на домашни датотеки и дијагностика. Проверете го клучот на новиот компјутер одделно. Отповикувањето ја завршува сесијата."
+
+msgid "ADB keys"
+msgstr "ADB клучеви"
+
+msgid "About"
+msgstr "За"
+
+msgid "Accent"
+msgstr "Акцент"
+
+msgid "Actions"
+msgstr "Дејства"
+
+msgid "Active slot "
+msgstr "Активен слот "
+
+msgid "Active slot  "
+msgstr "Активен слот  "
+
+msgid "Active · Manage"
+msgstr "Активен · Управувај"
+
+msgid "Add"
+msgstr "Додај"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Прво додадете го вашиот клуч. Сите SSH поврзувања ќе бидат затворени и влегувањето со лозинка ќе престане. SSH останува исклучено ако нема достапен клуч"
+
+msgid "Adjust capacity"
+msgstr "Прилагоди капацитет"
+
+msgid "Administrator authentication"
+msgstr "Автентикација на администратор"
+
+msgid "Administrator session"
+msgstr "Администраторска сесија"
+
+msgid "Advanced"
+msgstr "Напредно"
+
+msgid "Advanced profile required"
+msgstr "Потребен е напреден профил"
+
+msgid "Advanced roles"
+msgstr "Напредни улоги"
+
+msgid "After · Android + Fedora"
+msgstr "По · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Порамнување"
+
+msgid "All"
+msgstr "Сите"
+
+msgid "All partitions"
+msgstr "Сите партиции"
+
+msgid "Allocate space to both systems."
+msgstr "Додели простор за двата системи."
+
+msgid "Allow ADB access?"
+msgstr "Дали сакате да му дозволите пристап на ADB?"
+
+msgid "Allow once"
+msgstr "Дозволи еднаш"
+
+msgid "Allow serial shell?"
+msgstr "Дали да дозволам сериска школка?"
+
+msgid "Allow this computer?"
+msgstr "Дозволи го овој компјутер?"
+
+msgid "Always allow"
+msgstr "Секогаш дозволувај"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Сензорот за светлина не е достапен."
+
+msgid "An administrator password is required."
+msgstr "Потребна е лозинка на администратор."
+
+msgid "Analyze"
+msgstr "Анализирај"
+
+msgid "Android and OTA"
+msgstr "Android и OTA"
+
+msgid "Android layout"
+msgstr "Android распоред"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Најмалку 64 GiB"
+
+msgid "Anonymous"
+msgstr "Анонимно"
+
+msgid "Any"
+msgstr "Секој"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Секој со пристап до уредот може да ја прочита оваа нова датотека. Нема да се запише ниту една партиција."
+
+msgid "Applied until reboot"
+msgstr "Применето до рестартирање"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Примени автоматски поправки на e2fsck. Прво направете резервна копија. Продолжи?"
+
+msgid "Approval pending"
+msgstr "Одобрение во чекање"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Одобри нов компјутер на екранот на ADB."
+
+msgid "April"
+msgstr "април"
+
+msgid "Archive"
+msgstr "Архива"
+
+msgid "Archive already exists."
+msgstr "Архивата веќе постои."
+
+msgid "Archive and vault"
+msgstr "Архива и трезор"
+
+msgid "Archive operation"
+msgstr "Операција со архива"
+
+msgid "Archive operation failed. Retry."
+msgstr "Операцијата за архивирање не успеа. Обидете се повторно."
+
+msgid "Archives"
+msgstr "Архива"
+
+msgid "Assume full ZIP"
+msgstr "Претпостави целосен ZIP"
+
+msgid "At least 12 characters"
+msgstr "Најмалку 12 знаци"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Најмалку 12 знаци · Само доверливо Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Најмалку 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Најмалку 50 GiB · Само простор"
+
+msgid "At least 64 GiB"
+msgstr "Најмалку 64 GiB"
+
+msgid "August"
+msgstr "август"
+
+msgid "Authenticate at startup"
+msgstr "Автентикација при стартување"
+
+msgid "Authenticate for repair"
+msgstr "Автентикација за поправка"
+
+msgid "Authentication"
+msgstr "Автентикација"
+
+msgid "Authentication failed"
+msgstr "Автентикацијата не успеа"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Auto-rotate"
+msgstr "Автоматско ротирање"
+
+msgid "Automatic brightness"
+msgstr "Автоматска светлина"
+
+msgid "Automatic diagnosis"
+msgstr "Автоматска дијагноза"
+
+msgid "Available"
+msgstr "Достапно"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Back to partitions"
+msgstr "Назад на партиции"
+
+msgid "Back to split"
+msgstr "Назад на поделба"
+
+msgid "Back up over SSH"
+msgstr "Заштитна копија преку SSH"
+
+msgid "Backup"
+msgstr "Резервна копија"
+
+msgid "Backup acknowledgment"
+msgstr "Потврда за резервна копија"
+
+msgid "Backup mismatch"
+msgstr "Несовпаѓање на резервна копија"
+
+msgid "Backup passphrase"
+msgstr "Заштитна лозинка"
+
+msgid "Backup tools"
+msgstr "Алатки за зачувување"
+
+msgid "Backup verified · Review install"
+msgstr "Заштитна копија проверена · Преглед на инсталација"
+
+msgid "Backups"
+msgstr "Заштитни копии"
+
+msgid "Bad"
+msgstr "Лошо."
+
+msgid "Bad image digest"
+msgstr "Погрешен контролен збир на сликата"
+
+msgid "Bad sparse header"
+msgstr "Невалидно заглавје на слика"
+
+msgid "Battery"
+msgstr "Батерија"
+
+msgid "Battery and temperature"
+msgstr "Батерија и температура"
+
+msgid "Battery health"
+msgstr "Здравје на батеријата"
+
+msgid "Battery temperature"
+msgstr "Температура на батеријата"
+
+msgid "Battery, thermals and storage"
+msgstr "Батерија, температура и простор"
+
+msgid "Before and after"
+msgstr "Пред и после"
+
+msgid "Before · "
+msgstr "Пред · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Само празен USB. Не може да се откаже. Не исклучувај."
+
+msgid "Blocked"
+msgstr "Блокирано"
+
+msgid "Boot"
+msgstr "Подигање"
+
+msgid "Boot and error logs"
+msgstr "Дневници за подигање и грешки"
+
+msgid "Boot and slots"
+msgstr "Подигање и слотови"
+
+msgid "Boot chain"
+msgstr "Синџир за подигнување"
+
+msgid "Boot events"
+msgstr "Настани при подигнување"
+
+msgid "Boot logs"
+msgstr "Дневници за подигање"
+
+msgid "Boot rescue"
+msgstr "Спасување на бродот"
+
+msgid "Boot rescue?"
+msgstr "Спасување на брод?"
+
+msgid "Boot slot A?"
+msgstr "Слојот А?"
+
+msgid "Boot slot B?"
+msgstr "Прозорецот Б?"
+
+msgid "Boot slots"
+msgstr "Слотови за подигнување"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Состојба на подигање · Потребни се 4 MiB"
+
+msgid "Boot system A"
+msgstr "Систем за подигнување А"
+
+msgid "Boot system B"
+msgstr "Систем за подигнување B"
+
+msgid "Boot timeout"
+msgstr "Истек на време за подигање"
+
+msgid "Brightness"
+msgstr "Светлина"
+
+msgid "Brightness control unavailable."
+msgstr "Контролата на светлината не е достапна."
+
+msgid "Browse archives"
+msgstr "Прелистување на архивите"
+
+msgid "Browse files"
+msgstr "Преглед на датотеки"
+
+msgid "Browse members"
+msgstr "Прегледај членови"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · Избери за клонирање"
+
+msgid "Btrfs snapshots"
+msgstr "Снимки на Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Одредиштето е зафатено или дупликат"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   Само за читање"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·  root ·  writeable"
+
+msgid "CHROOT options"
+msgstr "Опции за CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Администратор · Може да се запише"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF обновување"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Поправка на системот"
+
+msgid "CPU auto"
+msgstr "CPU автоматски"
+
+msgid "CPU saver"
+msgstr "Заштеда на CPU"
+
+msgid "Cache"
+msgstr "Кеш"
+
+msgid "Calibration required"
+msgstr "Потребна е калибрација"
+
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Не можам да ја најдам или прикачам Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Не можам да ги проверам датотеките."
+
+msgid "Cannot open file session."
+msgstr "Не можам да ја отворам сесијата на датотеката."
+
+msgid "Cannot open provisioning input"
+msgstr "Не можам да го отворам влезот за обезбедување"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Не можам да ја прочитам архивата. Врските, специјалните датотеки и несигурните патеки се отфрлаат. Ограничување на 10,000 влезови и 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Не можам да прочитам клучеви"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Не можам да ја користам архивата. Проверете го потписот на издавачот."
+
+msgid "Capacity"
+msgstr "Капацитет"
+
+msgid "Capacity unknown"
+msgstr "Непознат капацитет"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Снимањето не успеа. Проверете ја вашата логин- адреса, батеријата и USB- поврзувањето."
+
+msgid "Change GPT"
+msgstr "Смени GPT"
+
+msgid "Changed"
+msgstr "Променет"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Промените се зачувуваат на дискот. Погрешната команда може да ја спречи Fedora да стартува. Внесете exit за да излезете."
+
+msgid "Charging"
+msgstr "Се полни батеријата"
+
+msgid "Check"
+msgstr "Проверка"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Провери ги алатките и дозволите на Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Проверете го USB-то, големината на ZIP-от и слободниот RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Провери го Wi-Fi и твојот SSH клуч."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Верификација Wi-Fi, the SSH одредиште, known_hosts и id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Провери и поправи ext4"
+
+msgid "Check available memory and session."
+msgstr "Проверете ја достапната меморија и сесија."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Проверете го здравјето на батеријата, полнењето (најмалку 40%), просторот на Fedora (8 GiB) и ограничувањата на архивата. Оставете 2 GiB слободни на дестинацијата."
+
+msgid "Check battery, packages and storage."
+msgstr "Провери ја батеријата, пакетите и складирањето."
+
+msgid "Check charge and free space."
+msgstr "Провери го полнењето и слободниот простор."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Проверката не успеа. GPT непроменет."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Проверката не успеа. Проверете ја гласноста и батеријата."
+
+msgid "Check kernel"
+msgstr "Проверка на јадрото"
+
+msgid "Check password length"
+msgstr "Провери ја должината на лозинката"
+
+msgid "Check space and battery."
+msgstr "Провери го просторот и батеријата."
+
+msgid "Check system"
+msgstr "Провери го системот"
+
+msgid "Check system health"
+msgstr "Провери го здравјето на системот"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Проверете го USB синџирот, лозинка, простор и име на целта. Постоечките датотеки никогаш не се препишуваат."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Проверете го кабелот за податоци и USB портата на компјутерот. Обидете се повторно да се поврзете."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Проверете го ext4 USB уредот и лозинка. Само поддржани, неактивни партиции можат да се читаат. Постоечките датотеки се зачувуваат."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Провери ја целосната резервна копија и секоја врска на истата дестинација. Започни нова целосна резервна kopiја ако е потребно."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Проверете ја базата на пакети, ажурирајте ја Fedora или реинсталирајте ги пакетите. Освежете го за да го видите најновиот дневник на DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Проверете го претходниот дневник на подигање за временски ограничувања. Откачете ги USB уреди и обидете се повторно."
+
+msgid "Check your input."
+msgstr "Провери го влезот."
+
+msgid "Check, upgrade or repair"
+msgstr "Провери, надгради или поправи"
+
+msgid "Checking SSH…"
+msgstr "Проверувам SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Проверувам ZIP- извадок…"
+
+msgid "Checking signature and contents…"
+msgstr "Проверувам потпис и содржина…"
+
+msgid "Checking system…"
+msgstr "Проверувам систем…"
+
+msgid "Choose a home file to restore"
+msgstr "Изберете домашна датотека за враќање"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Изберете ново име во постоечка папка."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Избери партиција · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Чиста инсталација ги брише сите кориснички податоци. Запишува super, userdata и активен dtbo и boot. Проверете ги вашите резервни копии и надворешната патека за зачувување."
+
+msgid "Clean packages"
+msgstr "Исчисти пакети"
+
+msgid "Cleanup"
+msgstr "Расчистување"
+
+msgid "Cleanup plan"
+msgstr "План за чистење"
+
+msgid "Clear"
+msgstr "Исчисти"
+
+msgid "Clear history"
+msgstr "Избриши ја историјата"
+
+msgid "Clear package cache"
+msgstr "Исчисти го кешот на пакетите"
+
+msgid "Clear sideload files"
+msgstr "Избриши ги датотеките со странично вчитување"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Часовникот не е достапен. Синхронизирај го времето во Fedora."
+
+msgid "Close"
+msgstr "Затвори"
+
+msgid "Close connections first"
+msgstr "Прво затвори ги поврзувањата"
+
+msgid "Close terminal"
+msgstr "Затвори терминал"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Затвори ги трансферите и користи локална администраторска сесија."
+
+msgid "Close transfers first."
+msgstr "Прво затвори ги трансферите."
+
+msgid "Cold"
+msgstr "Студено"
+
+msgid "Columns"
+msgstr "Колони"
+
+msgid "Compare"
+msgstr "Спореди"
+
+msgid "Compare home files in two archives"
+msgstr "Спореди ги домашните датотеки во две архиви"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Споредба на ADB клучот · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Спореди го отпечатокот од прст на компјутерот"
+
+msgid "Completed"
+msgstr "Завршено"
+
+msgid "Confirm"
+msgstr "Потврди"
+
+msgid "Confirm action"
+msgstr "Потврди дејство"
+
+msgid "Confirm on device"
+msgstr "Потврди на уредот"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Потврдете на вградениот екран на допир."
+
+msgid "Confirm operation"
+msgstr "Потврди операција"
+
+msgid "Confirmation mismatch"
+msgstr "Несовпаѓање на потврдата"
+
+msgid "Confirmed"
+msgstr "Потврдено"
+
+msgid "Connect"
+msgstr "Поврзи"
+
+msgid "Connect a USB data cable"
+msgstr "Поврзи USB кабел за податоци"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Поврзете USB кабел за податоци за MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Поврзете го USB кабелот за податоци со компјутерот."
+
+msgid "Connect from PC"
+msgstr "Поврзи се од компјутер"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Приклучи еден ext4 USB уред со слободен простор. Ова ја менува само табелата на партиции. Датотеките не се преместуваат и не е инсталиран ОС. Може да се изгубат податоците."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Прво поврзи се со Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Поврзи со лозинка"
+
+msgid "Connected"
+msgstr "Поврзан"
+
+msgid "Connecting"
+msgstr "Се поврзувам"
+
+msgid "Connecting…"
+msgstr "Се поврзувам…"
+
+msgid "Connection details"
+msgstr "Детали за поврзување"
+
+msgid "Connection failed"
+msgstr "Врската не успеа"
+
+msgid "Connection failed. Check the password."
+msgstr "Врската не успеа. Проверете ја лозинката."
+
+msgid "Connections"
+msgstr "Врски"
+
+msgid "Continue"
+msgstr "Продолжи"
+
+msgid "Continue to Fedora"
+msgstr "Продолжи кон Fedora"
+
+msgid "Cool"
+msgstr "Кул."
+
+msgid "Copied and verified"
+msgstr "Копирано и проверено"
+
+msgid "Copy"
+msgstr "Копирај"
+
+msgid "Copy and verify"
+msgstr "Копирај и провери"
+
+msgid "Copy files to USB"
+msgstr "Копирај датотеки на USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Копирај прво кога се движиш низ дискови."
+
+msgid "Copy here"
+msgstr "Копирај тука"
+
+msgid "Copy queue"
+msgstr "Копирај редица"
+
+msgid "Copy to"
+msgstr "Копирај во"
+
+msgid "Copying"
+msgstr "Копирам"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Не можам да аплицирам CPU ѕвездено јато."
+
+msgid "Could not save. Remove a key."
+msgstr "Не можам да зачувам. Отстрани го клучот."
+
+msgid "Create"
+msgstr "Создади"
+
+msgid "Create ZIP"
+msgstr "Креирај ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Креирај снимка или копија за запишување"
+
+msgid "Create folder"
+msgstr "Создади папка"
+
+msgid "Create…"
+msgstr "Создади…"
+
+msgid "Critical"
+msgstr "Критична"
+
+msgid "Current administrator session"
+msgstr "Тековна сесија на администратор"
+
+msgid "Current boot"
+msgstr "Тековно подигање"
+
+msgid "Current layout"
+msgstr "Тековен распоред"
+
+msgid "Current layout and new plan"
+msgstr "Тековен распоред и нов план"
+
+msgid "Custom names and order"
+msgstr "Кориснички имиња и редослед"
+
+msgid "Cut"
+msgstr "Исечи"
+
+msgid "DEFLATE init"
+msgstr "Не можам да го стартувам DEFLATE"
+
+msgid "DNF cache"
+msgstr "Кеш на DNF"
+
+msgid "DNF check"
+msgstr "Проверка на DNF"
+
+msgid "DNF completed."
+msgstr "DNF завршено."
+
+msgid "DNF job running…"
+msgstr "Задачата DNF е во тек…"
+
+msgid "DNF packages"
+msgstr "DNF пакети"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ги реинсталира bash, coreutils, RPM и dnf5. Држете го напојувањето вклучено додека задачата не заврши."
+
+msgid "DNF reported an error."
+msgstr "DNF пријави грешка."
+
+msgid "DNF update"
+msgstr "Ажурирање на DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF го ажурира корисничкиот простор на Fedora. Јадрото, пакетите за закрепнување и за подигнување се исклучени. Оставете го напојувањето вклучено додека задачата не заврши."
+
+msgid "Dark"
+msgstr "Темно"
+
+msgid "Data allocation"
+msgstr "Алокација на податоци"
+
+msgid "Data loss consent"
+msgstr "Согласност за губење на податоци"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Податоци може да се изгубени. Внесете точно за да потврдите."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Податоците на избраната партиција може да се изгубат. Проверете ја вашата резервна копија и бројот на партицијата. Запишувањето не може да биде откажано."
+
+msgid "Data partitions"
+msgstr "ПодатоциComment"
+
+msgid "Data · "
+msgstr "Датум · "
+
+msgid "Date ↓"
+msgstr "Датум ↓"
+
+msgid "Dead"
+msgstr "Мртов."
+
+msgid "December"
+msgstr "декември"
+
+msgid "Decrypt"
+msgstr "Декриптирање"
+
+msgid "Decrypt file"
+msgstr "Декриптирајте ја датотеката"
+
+msgid "Delete"
+msgstr "Избриши"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Да ги избришам сметките, личните податоци и додадените апликации?"
+
+msgid "Delete files"
+msgstr "Избриши датотеки"
+
+msgid "Delete staged files?"
+msgstr "Дали сакате да ги избришете поставените датотеки?"
+
+msgid "Delete…"
+msgstr "Избриши…"
+
+msgid "Deny"
+msgstr "Одбиј"
+
+msgid "Dependencies"
+msgstr "Зависности"
+
+msgid "Dependencies and core files"
+msgstr "Зависности и основни датотеки"
+
+msgid "Desktop"
+msgstr "Работна површина"
+
+msgid "Details"
+msgstr "Детали"
+
+msgid "Detected"
+msgstr "Откриено"
+
+msgid "Device"
+msgstr "Уред"
+
+msgid "Device mode"
+msgstr "Режим на уред"
+
+msgid "Device status"
+msgstr "Статус на уредот"
+
+msgid "Device, versions and installation"
+msgstr "Уред, верзии и инсталација"
+
+msgid "Devices"
+msgstr "Уреди"
+
+msgid "Diagnose"
+msgstr "Дијагноза"
+
+msgid "Diagnostics"
+msgstr "Дијагностика"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Дијагностика и интегритет на RPM"
+
+msgid "Disabled"
+msgstr "Оневозможено"
+
+msgid "Discard RAM copy"
+msgstr "Отфрли RAM копија"
+
+msgid "Discharging"
+msgstr "Испразнувам"
+
+msgid "Disconnect"
+msgstr "Откачи се"
+
+msgid "Disconnected"
+msgstr "Откачено"
+
+msgid "Disk"
+msgstr "Диск"
+
+msgid "Disk & network"
+msgstr "& Мрежа на дискови"
+
+msgid "Disk check"
+msgstr "Провери диск"
+
+msgid "Disk passphrase"
+msgstr "Лозинка на дискот"
+
+msgid "Disk report"
+msgstr "Извештај за дискот"
+
+msgid "Disk response unavailable"
+msgstr "Одговорот на дискот не е достапен"
+
+msgid "Disk usage"
+msgstr "Користење на дискот"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Диск · UFS + USB  /  Network · Исклучува loopback"
+
+msgid "Display"
+msgstr "Прикажи"
+
+msgid "Display and CPU"
+msgstr "Прикажи и CPU"
+
+msgid "Display and appearance"
+msgstr "Прикажување и изгледName"
+
+msgid "Display, security and input"
+msgstr "Екран, безбедност и внес"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Download"
+msgstr "Симни"
+
+msgid "Download system archive"
+msgstr "Симни ја системската архива"
+
+msgid "Downloading"
+msgstr "Спуштам"
+
+msgid "Downloading system…"
+msgstr "Снимање на систем…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Спуштања и ADB sideload"
+
+msgid "Dual"
+msgstr "Двоен"
+
+msgid "Duplicate files"
+msgstr "Двојни датотеки"
+
+msgid "Each account has its own trusted computers."
+msgstr "Секој корисник има свои доверливи компјутери."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Секоја копија на системот одговара на нејзиниот boot slot."
+
+msgid "Edit"
+msgstr "Уреди"
+
+msgid "Empty folder"
+msgstr "Празна папка"
+
+msgid "Enable 5 min"
+msgstr "Овозможи 5 min"
+
+msgid "Enabled"
+msgstr "Овозможи"
+
+msgid "Encrypt"
+msgstr "Криптирање"
+
+msgid "Encrypt and back up"
+msgstr "Криптирање и резервна копија"
+
+msgid "Encrypt file"
+msgstr "Криптирај датотека"
+
+msgid "Encrypted USB backup"
+msgstr "Криптирана USB резервна копија"
+
+msgid "Encrypted partition backups"
+msgstr "Криптирани резервни копии на партиции"
+
+msgid "Encrypted remote backup"
+msgstr "Криптирана оддалечена резервна копија"
+
+msgid "Encryption"
+msgstr "Криптирање"
+
+msgid "Enter"
+msgstr "Влез"
+
+msgid "Enter the backup passphrase."
+msgstr "Внесете ја резервната лозинка."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Внесете го оригиналниот капацитет на кориснички податоци за преглед."
+
+msgid "Erase"
+msgstr "Избриши"
+
+msgid "Erase all data and install"
+msgstr "Избриши ги сите податоци и инсталирај"
+
+msgid "Erase and install"
+msgstr "Избриши и инсталирај"
+
+msgid "Error "
+msgstr "Грешка "
+
+msgid "Error help"
+msgstr "Грешка помош"
+
+msgid "Errors"
+msgstr "Грешки"
+
+msgid "Errors corrected."
+msgstr "Грешките се исправени."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Откриени се грешки. Направете резервна копија пред да се обидете со автоматско поправување."
+
+msgid "Estimate"
+msgstr "Проценка"
+
+msgid "Estimate includes excluded files."
+msgstr "Проценката ги вклучува исклучените датотеки."
+
+msgid "Estimate unavailable"
+msgstr "Проценката не е достапна"
+
+msgid "Estimated full in · "
+msgstr "Проценето полнење · "
+
+msgid "Estimated wear · A"
+msgstr "Проценето износување · A"
+
+msgid "Estimated wear · B"
+msgstr "Проценета потрошувачка · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Исклучува boot, firmware, познати клучеви и кешови."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Исклучува екстри · 0 – 100%"
+
+msgid "Execute"
+msgstr "Изврши"
+
+msgid "Existing dual boot"
+msgstr "Постоечки двоен boot"
+
+msgid "Existing files are preserved."
+msgstr "Постоечките датотеки се зачувани."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Постоечките партиции не можат да се броат двапати."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Очекувано Uke Fedora manifest.json, SHA256SUMS, boot.img и linux.img или userdata.img."
+
+msgid "Expired"
+msgstr "Истекна"
+
+msgid "Export"
+msgstr "Изнеси"
+
+msgid "Export as a file on USB"
+msgstr "Изнеси како датотека на USB"
+
+msgid "Export image"
+msgstr "Изнеси слика"
+
+msgid "Export to USB"
+msgstr "Изнеси на USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Изнеси некриптирана слика на USB"
+
+msgid "External volume"
+msgstr "Надворешен гласник"
+
+msgid "Extract"
+msgstr "Отстрани"
+
+msgid "Extract to folder"
+msgstr "Отстрани во папка"
+
+msgid "Extraction folder"
+msgstr "Папка за извлекување"
+
+msgid "Extras"
+msgstr "Екстра"
+
+msgid "Failed service start"
+msgstr "Не успеа стартувањето на сервисот"
+
+msgid "Failed services"
+msgstr "Сервисите не успеаја"
+
+msgid "Failed. Check your entries."
+msgstr "Не успеа. Проверете ги внесувањата."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot парот е подготвен"
+
+msgid "February"
+msgstr "февруари"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Може да се запише CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Датотеките на Fedora и домот на оваа сметка. Исклучува boot, firmware, познати клучеви и кеш. Личните датотеки може да содржат чувствителни податоци."
+
+msgid "Fedora in "
+msgstr "Fedora во "
+
+msgid "Fedora only"
+msgstr "Само Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora пакети"
+
+msgid "Fedora repair center"
+msgstr "Центар за поправки на Fedora"
+
+msgid "Fedora root"
+msgstr "Корен на Fedora"
+
+msgid "Fedora root verified"
+msgstr "Fedora root проверено"
+
+msgid "Fedora share"
+msgstr "Делење на Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Дел од Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora го користи целиот простор оставен по екстрите."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Најмалку 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Читање и запишување"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, диск и терминал"
+
+msgid "Fetching GitHub releases…"
+msgstr "Ги земам GitHub издавањето…"
+
+msgid "Fetching releases…"
+msgstr "Ги земам издавањето…"
+
+msgid "File changed. Select it again."
+msgstr "Датотеката е променета. Изберете ја повторно."
+
+msgid "File copy"
+msgstr "Копирај датотека"
+
+msgid "File could not be saved"
+msgstr "Датотеката не можеше да се зачува"
+
+msgid "File details"
+msgstr "Детали за датотеката"
+
+msgid "File integrity"
+msgstr "Интегритет на датотеката"
+
+msgid "File name"
+msgstr "Име на датотека"
+
+msgid "File operation in progress."
+msgstr "Операција со датотека во тек."
+
+msgid "File restored"
+msgstr "Датотеката е обновена"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Сервисот за датотеки е запрен. Мрежата е сеуште активна."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "За споделувањето на датотеки и терминалот е потребна администраторска лозинка."
+
+msgid "File system"
+msgstr "Датотечен систем"
+
+msgid "File systems"
+msgstr "Датотечни системи"
+
+msgid "File transfer · Back to SSH"
+msgstr "Пренос на датотеки · Враќање на SSH"
+
+msgid "Files"
+msgstr "Датотеки"
+
+msgid "Files and shell"
+msgstr "Датотеки и школка"
+
+msgid "Files extracted"
+msgstr "Датотеките се извлечени"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Датотеките ќе одат во нова папка Uke-… папка во вашата домашна папка. Постоечките датотеки се зачувани."
+
+msgid "Filesystem"
+msgstr "Датотечен систем"
+
+msgid "Filesystem check"
+msgstr "Проверка на датотечен систем"
+
+msgid "Filesystem clean."
+msgstr "Датотечен систем чист."
+
+msgid "Filters"
+msgstr "Филтри"
+
+msgid "First install"
+msgstr "Прво инсталирај"
+
+msgid "First only"
+msgstr "Само првиот"
+
+msgid "Flashlight"
+msgstr "ФенерчеName"
+
+msgid "Flashlight unavailable."
+msgstr "Фенерот не е достапен."
+
+msgid "Flashlight · 60 s"
+msgstr "ФенерчеName · 60 s"
+
+msgid "Folder"
+msgstr "Папки"
+
+msgid "Folders and permissions"
+msgstr "Папки и дозволи"
+
+msgid "For USB, enter Backup from Home."
+msgstr "За USB, внесете Заштитна копија од дома."
+
+msgid "Forget"
+msgstr "Заборави."
+
+msgid "Forget saved network?"
+msgstr "Дали сакате да ја заборавите зачуваната мрежа?"
+
+msgid "Forget this computer"
+msgstr "Заборави го овој компјутер"
+
+msgid "Format status unavailable"
+msgstr "Статусот на форматот не е достапен"
+
+msgid "Format unverified"
+msgstr "Форматот не е проверен"
+
+msgid "Formatting ext4"
+msgstr "Форматирам ext4"
+
+msgid "Free space and cache"
+msgstr "Слободен простор и кеш"
+
+msgid "Friday"
+msgstr "петок"
+
+msgid "Full"
+msgstr "Целосно наполнета"
+
+msgid "Full + reserve"
+msgstr "Целосно + резерва"
+
+msgid "Full backup"
+msgstr "Целосна резервна копија"
+
+msgid "Full file backup"
+msgstr "Целосна резервна копија на датотека"
+
+msgid "Full or incremental"
+msgstr "Целосно или инкрементално"
+
+msgid "Full stall"
+msgstr "Преполна меморија"
+
+msgid "GPT and rollback"
+msgstr "GPT и враќање назад"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT промена · Ризик од загуба на податоци"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Промените на GPT може да ги избришат податоците. Датотечните системи не се преместуваат."
+
+msgid "GPT digest failed"
+msgstr "ГПТ резимето не успеа"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT не ги обновува датотеките. Потребна е лична резервна копија."
+
+msgid "GPT header checksum differs"
+msgstr "Контролниот збир на GPT заглавјето се разликува"
+
+msgid "GPT map and USB edits"
+msgstr "Уредување на GPT мапа и USB"
+
+msgid "GPT name"
+msgstr "Име на GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Читањето на изворниот код на GPT беше некомплетно"
+
+msgid "GPT tools"
+msgstr "GPT алатки"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT е проверено. Инсталирајте системски слики пред подигнување."
+
+msgid "Gateway"
+msgstr "Порта"
+
+msgid "Generations"
+msgstr "Генерации"
+
+msgid "GitHub access or verification failed."
+msgstr "Пристапот или проверката на GitHub не успеа."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, локален ZIP и USB"
+
+msgid "Go back"
+msgstr "Оди назад"
+
+msgid "Go to path · home / usb"
+msgstr "Оди на патеката · home / USB"
+
+msgid "Good"
+msgstr "Добро."
+
+msgid "Graphics"
+msgstr "Графика"
+
+msgid "Grid"
+msgstr "Решетка"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Grow…"
+msgstr "Расте…"
+
+msgid "Help"
+msgstr "Помош"
+
+msgid "Hidden"
+msgstr "Скриено"
+
+msgid "Hidden SSID"
+msgstr "Скриен SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Скриено Wi-Fi"
+
+msgid "Hide"
+msgstr "Скриј"
+
+msgid "Hide hidden files"
+msgstr "Скриј скриени датотеки"
+
+msgid "Hide keyboard"
+msgstr "Скриј тастатура"
+
+msgid "History"
+msgstr "Историја"
+
+msgid "Home"
+msgstr "Дома"
+
+msgid "Home files"
+msgstr "Домашни датотеки"
+
+msgid "Home files differing between the selected archives"
+msgstr "Домаќинските датотеки се разликуваат помеѓу избраните архиви"
+
+msgid "Home folder"
+msgstr "Домашна папка"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Домашна папка · Една датотека · Максимум 1 GiB"
+
+msgid "Hot"
+msgstr "Жешко."
+
+msgid "I understand. Continue"
+msgstr "Разбирам."
+
+msgid "I verified my backup and recovery path"
+msgstr "Ја проверив патеката за резервни копии и обновување"
+
+msgid "I/O error"
+msgstr "I/ O грешка"
+
+msgid "Identifiers hidden."
+msgstr "Идентификаторите се скриени."
+
+msgid "Idle"
+msgstr "Неактивен"
+
+msgid "Image"
+msgstr "Слика на диск"
+
+msgid "Image exported to USB"
+msgstr "Слика извезена на USB"
+
+msgid "Image overflow"
+msgstr "Слика надминува капацитет"
+
+msgid "Image verified"
+msgstr "Сликата е проверена"
+
+msgid "Image · Read only"
+msgstr "Слика · Само за читање"
+
+msgid "Incremental"
+msgstr "Инкрементална заштитна копија"
+
+msgid "Incremental backup"
+msgstr "Инкрементална заштитна копија"
+
+msgid "Information"
+msgstr "Информација"
+
+msgid "Initramfs"
+msgstr "Инитрамфс"
+
+msgid "Input"
+msgstr "Влез"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Провери или поправи во chroot со можност за запишување"
+
+msgid "Install age"
+msgstr "Инсталирај"
+
+msgid "Install stopped · "
+msgstr "Инсталацијата е запрена · "
+
+msgid "Installation"
+msgstr "Инсталација"
+
+msgid "Installation and partitioning"
+msgstr "Инсталација и поделба на дискот"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Инсталацијата е блокирана. Проверете ја сесијата и дискот."
+
+msgid "Installed"
+msgstr "Инсталиран"
+
+msgid "Installed · Four partitions verified"
+msgstr "Инсталиран · Четири партиции проверени"
+
+msgid "Insufficient free space."
+msgstr "Недоволно слободен простор."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Недоволно место. Проверете го капацитетот и опциските партиции."
+
+msgid "Interface language"
+msgstr "Јазик на интерфејсот"
+
+msgid "Interface scale"
+msgstr "Скала на интерфејсот"
+
+msgid "Internal layout"
+msgstr "Внатрешна поставеност"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Прекинатата симнувања автоматски продолжуваат"
+
+msgid "Invalid compressed data"
+msgstr "Невалиден компресиран податок"
+
+msgid "Invalid extent"
+msgstr "Невалиден опсег на диск"
+
+msgid "Invalid name"
+msgstr "Невалидно име"
+
+msgid "Invalid optional size."
+msgstr "Невалидна опциска големина."
+
+msgid "Invalid partition"
+msgstr "Невалидна партиција"
+
+msgid "Invalid signature"
+msgstr "Невалиден потпис"
+
+msgid "Invalid value. Check the size."
+msgstr "Невалидна вредност. Проверете ја големината."
+
+msgid "Irreversible · Active slot"
+msgstr "Неповратно · Активен слот"
+
+msgid "January"
+msgstr "јануари"
+
+msgid "Join Wi-Fi"
+msgstr "Приклучи се на Wi-Fi"
+
+msgid "July"
+msgstr "јули"
+
+msgid "June"
+msgstr "јуни"
+
+msgid "KDE and GNOME"
+msgstr "KDE и GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Зачувај ги датотеките или започнете одново"
+
+msgid "Keep my personal files"
+msgstr "Задржи ги моите лични датотеки"
+
+msgid "Keep power and USB connected."
+msgstr "Држете го напојувањето и USB-то поврзани."
+
+msgid "Keep power and storage connected."
+msgstr "Држете го напојувањето и складирањето поврзани."
+
+msgid "Keep power on until completion."
+msgstr "Држете ја струјата вклучена до завршување."
+
+msgid "Keep power on until the job completes."
+msgstr "Држете ја струјата вклучена додека не заврши работата."
+
+msgid "Keep the system"
+msgstr "Задржи го системот."
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Држете ја таблетата вклучена додека операцијата не заврши."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Зачувајте ја вашата лозинка. Не може да се врати."
+
+msgid "Kernel"
+msgstr "Кернел"
+
+msgid "Kernel and channel"
+msgstr "Јадро и канал"
+
+msgid "Kernel oops"
+msgstr "Опа, јадрото"
+
+msgid "Kernel panic"
+msgstr "Паника во јадрото"
+
+msgid "Kernel recovery"
+msgstr "Обновување на јадрото"
+
+msgid "Kernel · "
+msgstr "Јадро · "
+
+msgid "Key exists. Use session only."
+msgstr "Клучот постои. Користи само сесија."
+
+msgid "Key installation failed."
+msgstr "Инсталацијата на клучот не успеа."
+
+msgid "Keyboard"
+msgstr "Тастатура"
+
+msgid "Keyboard layout"
+msgstr "Распоред на тастатура"
+
+msgid "Keyboard layout and devices"
+msgstr "Распоред на тастатурата и уреди"
+
+msgid "Keys only"
+msgstr "Само копчиња"
+
+msgid "Keys only · 15 min"
+msgstr "Само копчиња · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Само за читање"
+
+msgid "Language"
+msgstr "Јазик"
+
+msgid "Language and input"
+msgstr "Јазик и внес"
+
+msgid "Language name"
+msgstr "Македонски"
+
+msgid "Last byte"
+msgstr "Последен бајт"
+
+msgid "Latest known local package"
+msgstr "Последен познат локален пакет"
+
+msgid "Layout"
+msgstr "Изглед"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Промените во распоредот влијаат на целата област на податоците."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Оставете барем 64 GiB за Android."
+
+msgid "Leaving cancels the download."
+msgstr "Со напуштање се откажува симнувањето."
+
+msgid "Light"
+msgstr "Светло"
+
+msgid "Lines examined · "
+msgstr "Испитани линии · "
+
+msgid "Linux space"
+msgstr "Linux празен простор"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly резиме"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly без екстри користи стандардно userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Сопствено"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Без селектор"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Опционални партиции"
+
+msgid "List"
+msgstr "Листа"
+
+msgid "List truncated"
+msgstr "Списокот е отсечен"
+
+msgid "Local "
+msgstr "Локално "
+
+msgid "Local ZIP"
+msgstr "Локален ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Локална мрежа · OpenSSH"
+
+msgid "Lock"
+msgstr "Заклучи"
+
+msgid "Lock and monitor"
+msgstr "Заклучи и следи"
+
+msgid "Lock and session"
+msgstr "Заклучи ја сесијата"
+
+msgid "Lock private screens"
+msgstr "Заклучи приватни екрани"
+
+msgid "Lock rotation"
+msgstr "Заклучи ротација"
+
+msgid "Lock when idle at home"
+msgstr "Заклучи кога е неактивен дома"
+
+msgid "Locking cancels the paused queue."
+msgstr "Заклучувањето ја откажува паузата на редицата."
+
+msgid "Locking ends authorization."
+msgstr "Заклучувањето ја завршува авторизацијата."
+
+msgid "Logs"
+msgstr "Дневници"
+
+msgid "Looking for archives…"
+msgstr "Барам архиви…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / лични датотеки"
+
+msgid "MTP + serial shell"
+msgstr "MTP + сериска обвивка"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Читање и запишување"
+
+msgid "MTP · Read only"
+msgstr "MTP · Само за читање"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Прави локална копија на root подvolume on the same drive. Вгнездените подволуми се исклучени."
+
+msgid "Manage keys"
+msgstr "Управувај со клучеви"
+
+msgid "Manual"
+msgstr "Прирачник"
+
+msgid "Manual capacity"
+msgstr "Рачен капацитет"
+
+msgid "March"
+msgstr "март"
+
+msgid "May"
+msgstr "мај"
+
+msgid "Measured power"
+msgstr "Измерена моќност"
+
+msgid "Memory"
+msgstr "Меморија"
+
+msgid "Memory in use"
+msgstr "Меморија во употреба"
+
+msgid "Memory pressure · 10 s"
+msgstr "Притисок на меморијата · 10 s"
+
+msgid "Memory settings"
+msgstr "Поставувања на меморијата"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Криптирана порака Android податоците не се проверени."
+
+msgid "Minimums"
+msgstr "Минимални вредности"
+
+msgid "Missing SSH public key."
+msgstr "Недостасува јавниот клуч на SSH."
+
+msgid "Missing UFS partition"
+msgstr "Недостасува UFS партиција"
+
+msgid "Missing signature"
+msgstr "Потписот недостасува"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Monday"
+msgstr "понеделник"
+
+msgid "More actions  ›"
+msgstr "Повеќе дејства ›"
+
+msgid "Mount"
+msgstr "Монтирај го гласникот"
+
+msgid "Mount failure"
+msgstr "Неуспех на монтирање"
+
+msgid "Mount read-only"
+msgstr "Монтирај само за читање"
+
+msgid "Mouse"
+msgstr "Глушец"
+
+msgid "Move"
+msgstr "Премести"
+
+msgid "Move to"
+msgstr "Премести во"
+
+msgid "Moving"
+msgstr "Преместувам"
+
+msgid "My files over USB"
+msgstr "Моите датотеки преку USB"
+
+msgid "Name"
+msgstr "Име"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Името веќе постои. Изберете ново име."
+
+msgid "Name ↑"
+msgstr "Име ↑"
+
+msgid "Name…"
+msgstr "Име на датотека…"
+
+msgid "Network"
+msgstr "Мрежа"
+
+msgid "Network active"
+msgstr "Мрежа активна"
+
+msgid "Network backup"
+msgstr "Мрежна резервна копија"
+
+msgid "Network operation failed"
+msgstr "Мрежната операција не успеа"
+
+msgid "Network profiles"
+msgstr "Мрежни профили"
+
+msgid "Network removed"
+msgstr "Мрежата е отстранета"
+
+msgid "Network session ended."
+msgstr "Мрежната сесија заврши."
+
+msgid "Network task"
+msgstr "Мрежна задача"
+
+msgid "Network · RX + TX"
+msgstr "Мрежа · RX + TX"
+
+msgid "New"
+msgstr "Нов"
+
+msgid "New file path"
+msgstr "Нова патека на датотека"
+
+msgid "New folder"
+msgstr "Нова папка"
+
+msgid "New unencrypted .img file"
+msgstr "Нова некриптирана датотека .img"
+
+msgid "Next"
+msgstr "Следна страница"
+
+msgid "Next RAM terminal"
+msgstr "Следен RAM терминал"
+
+msgid "Next boot target"
+msgstr "Следна цел за подигање"
+
+msgid "Next boot · "
+msgstr "Следно подигање · "
+
+msgid "No Android data or shared boot state."
+msgstr "Не Android податоци или споделена состојба на подигнување."
+
+msgid "No IPv4"
+msgstr "Нема IPv4"
+
+msgid "No USB data link"
+msgstr "Нема USB податочна врска"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Не е пронајдена USB историја за овој избор. Прво направете целосна резервна копија."
+
+msgid "No adjacent space"
+msgstr "Нема соседни празнини"
+
+msgid "No battery"
+msgstr "Нема батерија"
+
+msgid "No differences in these home files."
+msgstr "Нема разлика во домашните досиеја."
+
+msgid "No disks"
+msgstr "Нема диск"
+
+msgid "No eligible Fedora administrator."
+msgstr "Нема соодветен администратор на Fedora."
+
+msgid "No eligible administrator"
+msgstr "Нема соодветен администратор"
+
+msgid "No eligible archives."
+msgstr "Нема соодветни архиви."
+
+msgid "No image"
+msgstr "Нема слика"
+
+msgid "No items yet."
+msgstr "Сеуште нема елементи."
+
+msgid "No matches"
+msgstr "Нема совпаѓања"
+
+msgid "No matching archives."
+msgstr "Нема соодветни архиви."
+
+msgid "No networks found. Scan again."
+msgstr "Не се пронајдени мрежи. Скенирај повторно."
+
+msgid "No partitions in this view."
+msgstr "Нема партиции во овој преглед."
+
+msgid "No password required"
+msgstr "Не е потребна лозинка"
+
+msgid "No records"
+msgstr "Нема записи"
+
+msgid "No records available."
+msgstr "Нема достапни записи."
+
+msgid "No records to export."
+msgstr "Нема записи за извоз."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Нема одговор од компјутерот. Проверете го USB кабелот за податоци и обидете се повторно."
+
+msgid "No saved computers"
+msgstr "Нема зачувани компјутери"
+
+msgid "No sideload files."
+msgstr "Нема датотеки со страничен внес."
+
+msgid "No signature"
+msgstr "Нема потпис"
+
+msgid "No split without extra partitions."
+msgstr "Нема поделба без дополнителни партиции."
+
+msgid "No trusted keyring"
+msgstr "Нема доверлив клучен прстен"
+
+msgid "No verified GPT."
+msgstr "Нема проверено GPT."
+
+msgid "No verified installation path."
+msgstr "Нема проверена патека за инсталација."
+
+msgid "No verified reset image available."
+msgstr "Не е достапна проверена слика за ресетирање."
+
+msgid "No visible error entries"
+msgstr "Нема видливи записи за грешки"
+
+msgid "Normal"
+msgstr "Нормално"
+
+msgid "Not charging"
+msgstr "Не се полни"
+
+msgid "Not mounted"
+msgstr "Не е прикачено"
+
+msgid "November"
+msgstr "ноември"
+
+msgid "OK"
+msgstr "Добро."
+
+msgid "October"
+msgstr "октомври"
+
+msgid "Off"
+msgstr "Исклучено"
+
+msgid "Offline"
+msgstr "Без врска"
+
+msgid "Offline check"
+msgstr "Проверка надвор од мрежа"
+
+msgid "On"
+msgstr "Овозможи"
+
+msgid "On-screen keyboard"
+msgstr "Екранска тастатура"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Само анонимни резимеа се запишани на USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Може да се избришат само празни папки."
+
+msgid "Only local package information is shown."
+msgstr "Прикажани се само локалните информации за пакетите."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Само кодот и кратко објаснување се вклучени."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Верувај само на сопствениот компјутер. Оваа сесија може да управува со Wi-Fi, SSH, датотеки, резервни копии и ажурирање преку ukerec. Работниот простор на школката е привремен."
+
+msgid "Open"
+msgstr "Отвори"
+
+msgid "Open MTP read-only"
+msgstr "Отвори MTP само за читање"
+
+msgid "Open USB from Home first."
+msgstr "Прво отворете USB од дома."
+
+msgid "Open folder"
+msgstr "Отвори папка"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP потписот е проверен"
+
+msgid "Operation failed"
+msgstr "Операцијата не успеа"
+
+msgid "Operation failed."
+msgstr "Операцијата не успеа."
+
+msgid "Operation failed. Try again."
+msgstr "Операцијата не успеа. Обидете се повторно."
+
+msgid "Operation stopped. "
+msgstr "Операцијата е прекината. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Операцијата не е достапна. Проверете ги предусловите за подигање."
+
+msgid "Optional partitions"
+msgstr "Опционални партиции"
+
+msgid "Original extent"
+msgstr "Оригинален обем"
+
+msgid "Original partition table."
+msgstr "Оригинална табела на партиции."
+
+msgid "Original userdata capacity"
+msgstr "Оригинал userdata капацитет"
+
+msgid "Other"
+msgstr "Други"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Друг swap или неподржан јадро"
+
+msgid "Out of memory"
+msgstr "Нема меморија"
+
+msgid "Over voltage"
+msgstr "Премногу напон"
+
+msgid "Overheat"
+msgstr "Прегревање"
+
+msgid "Overview"
+msgstr "Преглед"
+
+msgid "Overwrite data"
+msgstr "Запишете ги податоците"
+
+msgid "Owner"
+msgstr "Сопственик"
+
+msgid "Owner ID is preserved."
+msgstr "Идентификацијата на сопственикот е зачувана."
+
+msgid "Ownership"
+msgstr "Сопственост"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG зачувано во вашата домашна папка."
+
+msgid "Package history"
+msgstr "Историја на пакети"
+
+msgid "Package installation"
+msgstr "Инсталација на пакет"
+
+msgid "Partition backup verified"
+msgstr "Заштитна копија на партицијата е проверена"
+
+msgid "Partition details"
+msgstr "Детали за партицијата"
+
+msgid "Partition disk"
+msgstr "Диск со партиции"
+
+msgid "Partition manager"
+msgstr "Менаџер на партицииComment"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "План на партиција · 1 MiB порамнување"
+
+msgid "Partition sizes"
+msgstr "Големини на партицииComment"
+
+msgid "Partitioning"
+msgstr "ПартиционирањеComment"
+
+msgid "Partitions"
+msgstr "ПартицииComment"
+
+msgid "Passed"
+msgstr "Пропуштено"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Тајна фраза · 8–128 бајти"
+
+msgid "Password"
+msgstr "Лозинка"
+
+msgid "Password and key · 5 min"
+msgstr "Лозинка и клуч · 5 min"
+
+msgid "Password required"
+msgstr "Потребна е лозинка"
+
+msgid "Password · 5 min"
+msgstr "Лозинка · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Лозинка, заклучување на неактивност и споделување"
+
+msgid "Paste"
+msgstr "Вметни"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Paused"
+msgstr "Во пауза"
+
+msgid "Pending"
+msgstr "Во чекање"
+
+msgid "Per action"
+msgstr "По дејство"
+
+msgid "Performance"
+msgstr "Перформанси"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Дали трајно да го избришете овој елемент? Ова не може да се откаже."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Дозволата истекува по 20 секунди без поврзување. Можете да се обидете повторно."
+
+msgid "Permissions"
+msgstr "Дозволи"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Личните податоци и дополнителни апликации се споделуваат."
+
+msgid "Physical keyboard"
+msgstr "Физичка тастатура"
+
+msgid "Physical partitions"
+msgstr "Физички партицииComment"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Поставете го 24 Dec Стабилна или поддржана Xiaomi Фирмвер ZIP на USB Уред root или изврши adb sideload file.zip на компјутер. Овој чекор само ја вчитува датотеката во RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Постави го совпаѓањето на издавачот .zip.asc потпис покрај ZIP."
+
+msgid "Plan new layout"
+msgstr "Планирај нов распоред"
+
+msgid "Planned · information only"
+msgstr "Планирано · само информации"
+
+msgid "Please wait…"
+msgstr "Ве молам почекајте…"
+
+msgid "Poor"
+msgstr "Лошо."
+
+msgid "Power button · Turn off display"
+msgstr "Копче за напојување · Исклучи го екранот"
+
+msgid "Power or layout changed"
+msgstr "Моќноста или распоредот е променет"
+
+msgid "Power source"
+msgstr "Извор на енергија"
+
+msgid "Powered"
+msgstr "Моќност"
+
+msgid "Preflight changed"
+msgstr "Прелиминарните проверки се променети"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Подготвува само датотеки. Не се запишуваат партиции."
+
+msgid "Preparing encrypted backup"
+msgstr "Подготвувам криптирана резервна копија"
+
+msgid "Preparing installation"
+msgstr "Подготвувам инсталација"
+
+msgid "Preparing system files…"
+msgstr "Подготвувам системски датотеки…"
+
+msgid "Preview"
+msgstr "Преглед"
+
+msgid "Preview unavailable."
+msgstr "Прегледот не е достапен."
+
+msgid "Previous"
+msgstr "Претходна"
+
+msgid "Previous boot"
+msgstr "Претходно подигање"
+
+msgid "Privacy"
+msgstr "Приватност"
+
+msgid "Processes"
+msgstr "Процеси"
+
+msgid "Processing"
+msgstr "Обработка"
+
+msgid "Processor"
+msgstr "Процесор"
+
+msgid "Profile permissions"
+msgstr "Дозволи за профилот"
+
+msgid "Properties"
+msgstr "Својства"
+
+msgid "Proposed layout"
+msgstr "Предложен распоред"
+
+msgid "Protected"
+msgstr "Заштитен"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Заштитена партиција · Не можам да уредувам"
+
+msgid "Protective MBR signature differs"
+msgstr "Заштитниот MBR потпис се разликува"
+
+msgid "Queue"
+msgstr "Редица"
+
+msgid "RAM copy required"
+msgstr "Потребна е копија во RAM"
+
+msgid "RAM only"
+msgstr "Само RAM"
+
+msgid "RPM database"
+msgstr "База на податоци RPM"
+
+msgid "RPM integrity"
+msgstr "Интегритет на RPM"
+
+msgid "Raw disk access"
+msgstr "Пристап до необработен диск"
+
+msgid "Raw partition"
+msgstr "Сурова партиција"
+
+msgid "Read"
+msgstr "Црвена"
+
+msgid "Read USB drive"
+msgstr "Читање USB уредName"
+
+msgid "Read only"
+msgstr "Само за читање"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Само за читање · Постоечките датотеки остануваат непроменети."
+
+msgid "Read only · GPT"
+msgstr "Само за читање · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Прочитај ја целата партиција и зачувај криптирана слика на USB. Двата слотови за подигнување остануваат непроменети."
+
+msgid "Read-only MTP"
+msgstr "MTP само за читање"
+
+msgid "Read-only inspection"
+msgstr "Проверка само за читање"
+
+msgid "Read-only location or access denied."
+msgstr "Локација само за читање или пристап одбиен."
+
+msgid "Read-only snapshot"
+msgstr "Снимка само за читање"
+
+msgid "Read-only snapshot created"
+msgstr "Создадена е снимка само за читање"
+
+msgid "Readback mismatch"
+msgstr "Верификацијата по запишувањето не успеа"
+
+msgid "Reading USB…"
+msgstr "Читање USB…"
+
+msgid "Reboot system"
+msgstr "Рестартирајте го системот"
+
+msgid "Receive ZIP"
+msgstr "Примени ZIP"
+
+msgid "Reclaimable"
+msgstr "Меморија за враќање"
+
+msgid "Recovery"
+msgstr "Зачувување"
+
+msgid "Recovery key saved."
+msgstr "Клучот за обновување е зачуван."
+
+msgid "Recovery login only"
+msgstr "Само зачувување на влезот"
+
+msgid "Recovery slots"
+msgstr "Слоеви за обновување"
+
+msgid "Recovery wizard"
+msgstr "Волшебник за обновување"
+
+msgid "Redact logs"
+msgstr "Избриши дневници"
+
+msgid "Refresh"
+msgstr "Освежи"
+
+msgid "Refresh current sizes."
+msgstr "Освежи ги тековните големини."
+
+msgid "Regular archive required"
+msgstr "Потребна е редовна архива"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Дали сакате повторно да ја инсталирате Fedora и да ги зачувате сметките и /home?"
+
+msgid "Reject"
+msgstr "Одбиј"
+
+msgid "Rejected · "
+msgstr "Одбиено · "
+
+msgid "Release"
+msgstr "Ослободување"
+
+msgid "Release to unlock"
+msgstr "Ослободете за да отклучите"
+
+msgid "Remove"
+msgstr "Отстрани"
+
+msgid "Removes extra Linux partitions."
+msgstr "Отстранува дополнителни Linux партиции."
+
+msgid "Rename"
+msgstr "Преименувај"
+
+msgid "Repair"
+msgstr "Поправка"
+
+msgid "Repair core packages"
+msgstr "Поправете ги пакетите на јадрото"
+
+msgid "Repair system"
+msgstr "Систем за поправка"
+
+msgid "Repair with DNF"
+msgstr "Поправи со DNF"
+
+msgid "Repair…"
+msgstr "Поправка…"
+
+msgid "Report"
+msgstr "Извештај"
+
+msgid "Requires a known host and key."
+msgstr "Потребен е познат домаќин и клуч."
+
+msgid "Requires signed installation media."
+msgstr "Потребен е потпишан инсталативен медиум."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Потребна е оригиналната GPT резервна копија од овој уред."
+
+msgid "Rescue image size"
+msgstr "Големина на сликата"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Резервирајте најмалку 40 GiB за Fedora."
+
+msgid "Reset"
+msgstr "Ресетирај"
+
+msgid "Reset Fedora"
+msgstr "Ресетирање на Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Дали сакате IP и DNS да бидат автоматски?"
+
+msgid "Reset Linux"
+msgstr "Ресетирај Linux"
+
+msgid "Reset complete"
+msgstr "Ресетирање завршено"
+
+msgid "Restart"
+msgstr "Рестартирај"
+
+msgid "Restart confirmation"
+msgstr "Рестартирај потврда"
+
+msgid "Restart now?"
+msgstr "Сега повторно да почнам?"
+
+msgid "Restore"
+msgstr "Врати резервна копија"
+
+msgid "Restore a file from this archive"
+msgstr "Обнови датотека од оваа архива"
+
+msgid "Restore local kernel"
+msgstr "Врати го локалното јадро"
+
+msgid "Restore one file"
+msgstr "Врати една датотека"
+
+msgid "Restore stock"
+msgstr "Врати го фондот"
+
+msgid "Restore stock layout"
+msgstr "Врати го оригиналниот распоред"
+
+msgid "Restore the original swappiness."
+msgstr "Врати ја оригиналната среќа."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Врати го vmlinuz од соодветниот RPM- проверен linux.img. Задржи го оригиналот. Слоевите за подигнување остануваат непроменети."
+
+msgid "Restore your primary group"
+msgstr "Врати ја примарната група"
+
+msgid "Restores the Android data partition."
+msgstr "Го враќа Android Податочна партиција."
+
+msgid "Resume"
+msgstr "Продолжи"
+
+msgid "Resume chain"
+msgstr "Продолжи синџир"
+
+msgid "Retry"
+msgstr "Обиди се повторно"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Вратете се дома, приклучете го ext4 или exFAT дискот и отворете го преку Backup."
+
+msgid "Review"
+msgstr "Преглед"
+
+msgid "Review and extract to a folder"
+msgstr "Преглед и извлекување во папка"
+
+msgid "Review errors and export a report"
+msgstr "Преглед на грешки и извоз на извештај"
+
+msgid "Review required"
+msgstr "Потребен е преглед"
+
+msgid "Review…"
+msgstr "Преглед…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Ризик од загуба на податоци, проверете ја целта."
+
+msgid "Role and state"
+msgstr "Улога и состојба"
+
+msgid "Role, speed and power"
+msgstr "Улога, брзина и моќ"
+
+msgid "Root digest mismatch"
+msgstr "Несовпаѓање на контролната сума на коренскиот датотечен систем"
+
+msgid "Root only"
+msgstr "Само root"
+
+msgid "Root unverified"
+msgstr "Коренот не е проверен"
+
+msgid "Rotation"
+msgstr "Ротација"
+
+msgid "Running kernel"
+msgstr "Извршување на јадрото"
+
+msgid "Rust shell"
+msgstr "Rust обвивка"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust Shell или Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Linux етикети"
+
+msgid "SHA finish"
+msgstr "Не можам да го завршам SHA"
+
+msgid "SHA init"
+msgstr "Не можам да го стартувам SHA"
+
+msgid "SHA update"
+msgstr "Не можам да го ажурирам SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 е проверен. Нема инсталација."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 совпаѓања · Непотпишано"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 несовпаѓање"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 проверено"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 верификација · Провери потпис"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 проверен. Нема запишување на партиција."
+
+msgid "SSH destination"
+msgstr "Одредиште SSH"
+
+msgid "SSH key only"
+msgstr "Само SSH клуч"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH преку Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH со лозинка"
+
+msgid "Safety checks"
+msgstr "Безбедносни проверки"
+
+msgid "Safety timer expire"
+msgstr "Безбедносниот тајмер истече"
+
+msgid "Sample text"
+msgstr "Примерок на текст"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Само примерен текст. Не внесувајте лозинка."
+
+msgid "Saturday"
+msgstr "сабота"
+
+msgid "Save"
+msgstr "Зачувај"
+
+msgid "Save GPT"
+msgstr "Зачувај GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Зачувај GPT во RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Зачувај GPT на USB и провери"
+
+msgid "Save network   ·   Off"
+msgstr "Зачувај мрежа · Исклучи"
+
+msgid "Save network   ·   On"
+msgstr "Зачувај мрежа · Вклучено"
+
+msgid "Save permissions"
+msgstr "Зачувај дозвола"
+
+msgid "Save · Off"
+msgstr "Зачувај · Исклучи"
+
+msgid "Save · On"
+msgstr "Зачувај · Вклучено"
+
+msgid "Saved networks"
+msgstr "Зачувани мрежи"
+
+msgid "Saved password"
+msgstr "Зачувана лозинка"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Зачувано · Повторно поврзување за примена"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Зачувува GPT резервна копија на USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Скала, светлина, тема и ротација"
+
+msgid "Scan"
+msgstr "Сканирај"
+
+msgid "Scanning"
+msgstr "Скенирам"
+
+msgid "Scanning…"
+msgstr "Скенирам…"
+
+msgid "Screen off"
+msgstr "Исклучи екран"
+
+msgid "Screenshot"
+msgstr "Снимка на екран"
+
+msgid "Search"
+msgstr "Барај"
+
+msgid "Search folder"
+msgstr "Папка за пребарување"
+
+msgid "Second only"
+msgstr "Само секунда."
+
+msgid "Security and privacy"
+msgstr "Безбедност и приватност"
+
+msgid "Select"
+msgstr "Избирање"
+
+msgid "Select USB data partition"
+msgstr "Избери USB-партија за податоци"
+
+msgid "Select a layout or stock restore first."
+msgstr "Прво изберете распоред или стандардно враќање."
+
+msgid "Select all"
+msgstr "Избери ги сите"
+
+msgid "Select files"
+msgstr "Избери датотеки"
+
+msgid "Select files and verify the copy"
+msgstr "Избери ги датотеките и провери ја копијата"
+
+msgid "Select second archive"
+msgstr "Изберете втора архива"
+
+msgid "Select the other slot to verify it."
+msgstr "Изберете го другиот слот за да го проверите."
+
+msgid "Select to preview"
+msgstr "Избери за преглед"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Избраните датотеки ќе бидат копирани на USB и проверени."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Испрати потпишана слика или внесете USB уред."
+
+msgid "Send the signature in ADB mode."
+msgstr "Испрати го потписот во ADB режим."
+
+msgid "September"
+msgstr "септември"
+
+msgid "Serial shell"
+msgstr "Сериска обвивка"
+
+msgid "Serial shell active"
+msgstr "Сериска обвивка активна"
+
+msgid "Server active"
+msgstr "Сервер активен"
+
+msgid "Services"
+msgstr "Сервиси"
+
+msgid "Session"
+msgstr "Сесија"
+
+msgid "Session closed. Sign in again."
+msgstr "Сесијата е затворена. Пријавете се повторно."
+
+msgid "Session key installed."
+msgstr "Инсталиран е клучот за сесија."
+
+msgid "Session only"
+msgstr "Само сесија"
+
+msgid "Set SSH password"
+msgstr "Поставување SSH лозинка"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Постави лозинка за обновување. Датотеките и клучевите исчезнуваат кога мрежата ќе престане."
+
+msgid "Set an SSH password"
+msgstr "Поставување SSH лозинка"
+
+msgid "Set password and start SSH"
+msgstr "Постави лозинка и стартувај SSH"
+
+msgid "Set size"
+msgstr "Постави големина"
+
+msgid "Set start"
+msgstr "Постави почеток"
+
+msgid "Settings"
+msgstr "Поставувања"
+
+msgid "Settings · Could not save"
+msgstr "Поставувања · Не можам да зачувам"
+
+msgid "Setup"
+msgstr "Поставување"
+
+msgid "Setup preparation"
+msgstr "Подготовка за поставување"
+
+msgid "Share Linux volume"
+msgstr "Споделување на Linux дискот"
+
+msgid "Sharing /home over MTP"
+msgstr "Делење на /home преку MTP"
+
+msgid "Shell"
+msgstr "Обвивка"
+
+msgid "Shell and files"
+msgstr "Обвивка и датотеки"
+
+msgid "Short image"
+msgstr "Слика прекратка"
+
+msgid "Show"
+msgstr "Покажи"
+
+msgid "Show partitions"
+msgstr "Прикажи партиции"
+
+msgid "Shrinking disabled"
+msgstr "Смалувањето е оневозможено"
+
+msgid "Sign in as an administrator"
+msgstr "Пријави се како администратор"
+
+msgid "Sign in to the terminal"
+msgstr "Пријави се во терминалот"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Пријави се со твоето Fedora Лозинка или испратете Ed25519 јавен клуч со ssh-key Преку сериски."
+
+msgid "Signature check"
+msgstr "Проверка на потписот"
+
+msgid "Signature present"
+msgstr "Потписот е присутен"
+
+msgid "Signed receipts"
+msgstr "Потпишани потврди"
+
+msgid "Since install "
+msgstr "Од инсталирањето "
+
+msgid "Size"
+msgstr "Големина"
+
+msgid "Size "
+msgstr "Големина "
+
+msgid "Size ↓"
+msgstr "Големина ↓"
+
+msgid "Slot"
+msgstr "Слот за подигнување"
+
+msgid "Slot "
+msgstr "Слот за подигнување "
+
+msgid "Slot change currently locked."
+msgstr "Смената на слотот е моментално заклучена."
+
+msgid "Slot unavailable"
+msgstr "Слот недостапен"
+
+msgid "Snapshot"
+msgstr "Снимка"
+
+msgid "Snapshots"
+msgstr "Снимки"
+
+msgid "Sorting"
+msgstr "Подредување"
+
+msgid "Source"
+msgstr "Извор"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Изворниот или прикачениот USB уред недостасува."
+
+msgid "Space"
+msgstr "Простор"
+
+msgid "Space allocation"
+msgstr "Доделување на простор"
+
+msgid "Space released   ·   "
+msgstr "Ослободен простор   ·   "
+
+msgid "Space · "
+msgstr "Простор · "
+
+msgid "Speed / maximum"
+msgstr "Брзина / максимум"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Стабилна верзија · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Поставен"
+
+msgid "Standalone Recovery"
+msgstr "Самостојно зачувување"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Самостојно враќање · PID 1"
+
+msgid "Start"
+msgstr "Почеток"
+
+msgid "Start "
+msgstr "Почеток "
+
+msgid "Start ZRAM"
+msgstr "Стартувај ZRAM"
+
+msgid "Start backup"
+msgstr "Започни со зачувување"
+
+msgid "Start repair"
+msgstr "Започни поправка"
+
+msgid "Starting"
+msgstr "Почнувам"
+
+msgid "Starting ADB…"
+msgstr "Стартувам ADB…"
+
+msgid "Starting network services…"
+msgstr "Стартувам мрежни сервиси…"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Stock images required"
+msgstr "Потребни се стокови слики"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Конфликт во големината на корисничките податоци. Прилагодете ја поделбата."
+
+msgid "Stop"
+msgstr "Стоп"
+
+msgid "Stop SSH"
+msgstr "Запри го SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Запрете го празнењето на ZRAM"
+
+msgid "Stop network"
+msgstr "Запрете ја мрежата"
+
+msgid "Stop networking and serial first."
+msgstr "Престани со мрежата и сериите."
+
+msgid "Stop networking before starting ADB."
+msgstr "Запрете ја мрежата пред да започнете со ADB."
+
+msgid "Stop networking first."
+msgstr "Престани да се поврзуваш."
+
+msgid "Stop serial first."
+msgstr "Престани со сериите."
+
+msgid "Stop sharing"
+msgstr "Престани со споделување"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Престанете со споделувањето по трансферот. Проверете во Fedora / Xiaomi ZIP. Трансферот само запишува во RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Запрете ја мрежната сесија на Wi-Fi страницата прво."
+
+msgid "Stopping"
+msgstr "Запирам"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Застанува при грешка. Завршените копии се задржуваат."
+
+msgid "Storage"
+msgstr "Меморија"
+
+msgid "Storage check"
+msgstr "Проверка на меморијата"
+
+msgid "Storage or system change"
+msgstr "Складиште или промена на системот"
+
+msgid "Storage usage"
+msgstr "Користење на меморијата"
+
+msgid "Storage —"
+msgstr "Складирање —"
+
+msgid "Stylus"
+msgstr "Пенкало"
+
+msgid "Summary"
+msgstr "Резиме"
+
+msgid "Summary exported"
+msgstr "Резиме извезено"
+
+msgid "Sunday"
+msgstr "недела"
+
+msgid "Super digest mismatch"
+msgstr "Невалиден контролен збир за супер"
+
+msgid "Supported"
+msgstr "Поддржано"
+
+msgid "Suspended"
+msgstr "Суспендирано"
+
+msgid "Swap"
+msgstr "Заменска меморија"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap во употреба · се чисти при рестартирање"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Замена · Најмалку 1 GiB"
+
+msgid "Swappiness"
+msgstr "Тенденција на размена"
+
+msgid "Swipe up to unlock"
+msgstr "Префрли се нагоре за да отклучиш"
+
+msgid "Sync failed"
+msgstr "Синхронизацијата не успеа"
+
+msgid "System and disk"
+msgstr "Систем и диск"
+
+msgid "System archives"
+msgstr "Системски архиви"
+
+msgid "System files can be changed or deleted."
+msgstr "Системските датотеки можат да бидат променети или избришани."
+
+msgid "System health"
+msgstr "Состојба на системот"
+
+msgid "System repair"
+msgstr "Поправка на системот"
+
+msgid "System slot"
+msgstr "Системски слот"
+
+msgid "System slots"
+msgstr "Системски слотови за подигнување"
+
+msgid "System summary"
+msgstr "Системски преглед"
+
+msgid "System terminal"
+msgstr "Системски терминал"
+
+msgid "Tap for SFTP and resume"
+msgstr "Кликнете за SFTP и продолжете"
+
+msgid "Tap to change a filter"
+msgstr "Кликнете за да смените филтер"
+
+msgid "Target"
+msgstr "Цел"
+
+msgid "Target folder already exists."
+msgstr "Целната папка веќе постои."
+
+msgid "Task"
+msgstr "Задача"
+
+msgid "Task session"
+msgstr "Сесија со задачи"
+
+msgid "Temperature"
+msgstr "Температура"
+
+msgid "Temporary RAM session"
+msgstr "Привремена RAM сесија"
+
+msgid "Temporary files · RAM"
+msgstr "Привремени датотеки · RAM"
+
+msgid "Terminal"
+msgstr "Терминал"
+
+msgid "Terminal limit"
+msgstr "Граница на терминал"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Снимката за подигање и патеката за враќање не можат да се проверат. Задржи го активниот слот."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Одредиштето се разликува од изворот. Задржи го оригиналот и обиди се со друго уредување."
+
+msgid "The original GPT cannot restore files."
+msgstr "Оригиналниот GPT не може да ги обнови датотеките."
+
+msgid "Thermals"
+msgstr "Термална"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Овие улоги не можат да се додадат на Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Оваа резервна копија ги исклучува домашните датотеки."
+
+msgid "This control requires an active desktop session."
+msgstr "Оваа контрола бара активна сесија на површината."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Оваа операција бара инсталиран администратор на Fedora."
+
+msgid "Thursday"
+msgstr "четврток"
+
+msgid "Timeout"
+msgstr "Тајм- аут"
+
+msgid "Total"
+msgstr "Вкупно"
+
+msgid "Total DNF cache "
+msgstr "Вкупен DNF кеш "
+
+msgid "Touch to apply"
+msgstr "Допрете за да примените"
+
+msgid "Trailing image bytes"
+msgstr "Дополнителни бајти по сликата"
+
+msgid "Transfer cancelled."
+msgstr "Трансферот е откажан."
+
+msgid "Transfer complete"
+msgstr "Трансферот е завршен"
+
+msgid "Transfer error"
+msgstr "Грешка во преносот"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Само пренос · Инсталацијата бара потпишување"
+
+msgid "Transfer state unavailable."
+msgstr "Состојбата на преносот не е достапна."
+
+msgid "Truncated ZIP member"
+msgstr "Некомплетна датотека во ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Доверлив компјутер · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Доверливи компјутери"
+
+msgid "Tuesday"
+msgstr "вторник"
+
+msgid "Turbo charge"
+msgstr "Турбо полнење"
+
+msgid "Turbo charging"
+msgstr "Турбо полнење"
+
+msgid "Two Fedora copies"
+msgstr "Две копии на Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Внесете WRITE за да потврдите"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Влези за да потврдиш · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS и сопственост"
+
+msgid "UFS driver"
+msgstr "Грешка во управувачот на UFS"
+
+msgid "UFS free"
+msgstr "Слободен UFS"
+
+msgid "UFS partitions"
+msgstr "UFS партицииComment"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Резервни блокови"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB ·   Секој избор има свој синџир за резервни копии"
+
+msgid "USB + network"
+msgstr "USB + мрежа"
+
+msgid "USB Connection"
+msgstr "USB поврзување"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB Дискови уреди   /   Целосна резервна копија Linux партиција"
+
+msgid "USB and downloaded archives"
+msgstr "USB и симнати архиви"
+
+msgid "USB and snapshots"
+msgstr "USB и снимки на состојбата"
+
+msgid "USB backup"
+msgstr "USB резервна копија"
+
+msgid "USB backups"
+msgstr "USB резервни копии"
+
+msgid "USB chain verified"
+msgstr "USB синџирот е проверен"
+
+msgid "USB change · Data loss risk"
+msgstr "USB промена · Ризик од губење на податоци"
+
+msgid "USB configured"
+msgstr "USB конфигуриран"
+
+msgid "USB connection"
+msgstr "USB поврзување"
+
+msgid "USB devices"
+msgstr "USB уредиName"
+
+msgid "USB drive"
+msgstr "USB уред"
+
+msgid "USB error"
+msgstr "USB грешка"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB папка  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB слободен"
+
+msgid "USB image detected"
+msgstr "Откриена е USB слика"
+
+msgid "USB input is detected automatically."
+msgstr "USB влезот се детектира автоматски."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB или ADB · Оригинален ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB партицијата е запишана и проверенаName"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB политиката го блокира MTP пред влезот."
+
+msgid "USB policy blocks data before login."
+msgstr "USB политиката ги блокира податоците пред влезот."
+
+msgid "USB recovery media"
+msgstr "USB медиум за обновување"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root директориум · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Поставување USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB споделувањето чека на проверка на уредот."
+
+msgid "USB tools"
+msgstr "USB алаткиName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB не е достапен. Делењето е исклучено."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi и SSH"
+
+msgid "Unallocated"
+msgstr "Недоделено"
+
+msgid "Unavailable"
+msgstr "Недостапно"
+
+msgid "Undo"
+msgstr "Откажи"
+
+msgid "Undo only the last unused creation"
+msgstr "Врати го само последното неупотребено создавање"
+
+msgid "Undo…"
+msgstr "Откажи…"
+
+msgid "Unexpected UFS extent"
+msgstr "Неочекуван опсег на UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Неочекувано исклучување"
+
+msgid "Unknown"
+msgstr "Непознат"
+
+msgid "Unlock"
+msgstr "Отклучи"
+
+msgid "Unlock encrypted storage"
+msgstr "Отклучи криптирана меморија"
+
+msgid "Unlock rotation"
+msgstr "Отклучи ротација"
+
+msgid "Unlock storage"
+msgstr "Отклучи складиште"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Отклучете го криптираниот диск прво."
+
+msgid "Unmount"
+msgstr "Откачи го гласникот"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Откачи ја Fedora и изврши проверка само за читање на e2fsck."
+
+msgid "Unsafe device or power state"
+msgstr "Несигурен уред или состојба на напојување"
+
+msgid "Unspecified failure"
+msgstr "Неопределен неуспех"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Неподдржан или оштетен Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Неподдржан или оштетен ZIP за брзо стартување"
+
+msgid "Unsupported payload"
+msgstr "Неподдржан товар"
+
+msgid "Unsupported sparse chunk"
+msgstr "Неподдржан блок со ретки слики"
+
+msgid "Until reboot"
+msgstr "До рестартирање"
+
+msgid "Unverified partition geometry"
+msgstr "Неверификација на геометријата на партицијата"
+
+msgid "Update"
+msgstr "Ажурирање"
+
+msgid "Update Fedora"
+msgstr "Ажурирање на Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Ажурирање или поправка со DNF"
+
+msgid "Updating"
+msgstr "Ажурирање"
+
+msgid "Uptime"
+msgstr "Време на работа"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Користи регистриран SSH клуч до 15 минути. Заклучувањето или запирањето на мрежата го прекинува пристапот."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Користи само USB медиуми за еднократна употреба. Датотечен систем непроменет."
+
+msgid "Use key only"
+msgstr "Користи само клуч"
+
+msgid "Use the built-in touchscreen."
+msgstr "Користете го вградениот екран на допир."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Користете го екранот на допир и внесете ја вашата лозинка."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Користи само доверливи Wi-Fi мрежи. Избраниот корисник на Fedora може да се најави со лозинка или регистриран клуч за пет минути. Проверете го отпечатокот на компјутерот."
+
+msgid "User session"
+msgstr "Корисничка сесија"
+
+msgid "Verified"
+msgstr "Верификувано"
+
+msgid "Verify"
+msgstr "Верификација"
+
+msgid "Verify ZIP"
+msgstr "Верификација на ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Провери и прошири го синџирот на иста дестинација"
+
+msgid "Verify and stage"
+msgstr "Верификација и стадиум"
+
+msgid "Verify chain"
+msgstr "Верификација на синџирот"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Провери четири Fedora слики за инсталација. Xiaomi firmware verification never writes partitions."
+
+msgid "Verify host key · reget / reput"
+msgstr "Провери го клучот на компјутерот · reget / reput"
+
+msgid "Verify image"
+msgstr "Верификација на сликата"
+
+msgid "Verify installer…"
+msgstr "Провери инсталатор…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Провери ја локалната датотека vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Проверете го клучот на компјутерот на вашиот компјутар."
+
+msgid "Verifying"
+msgstr "Верификација"
+
+msgid "Verifying SHA-256…"
+msgstr "Верификувам SHA-256…"
+
+msgid "View contents"
+msgstr "Прикажи содржина"
+
+msgid "View log"
+msgstr "Прикажи дневник"
+
+msgid "View logs"
+msgstr "Прикажи дневници"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ПРЕДУПРЕДУВАЊЕ — ПОЛЕН ПРИСТИГ ДО ДИСКОТ"
+
+msgid "WPA2 password"
+msgstr "WPA2 лозинка"
+
+msgid "Waiting for PC"
+msgstr "Чекам компјутер"
+
+msgid "Waiting for a computer"
+msgstr "Чекам компјутер"
+
+msgid "Waiting for host"
+msgstr "Чекам компјутер"
+
+msgid "Waiting for the computer"
+msgstr "Чекам компјутер"
+
+msgid "Warm"
+msgstr "Топло"
+
+msgid "Warning"
+msgstr "Предупредување"
+
+msgid "Watchdog"
+msgstr "Пазител"
+
+msgid "Watchdog timer expire"
+msgstr "Тајмерот на чуварот истече"
+
+msgid "Wear warning"
+msgstr "Предупредување за носење"
+
+msgid "Wednesday"
+msgstr "среда"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi уредот не е достапен."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi уредот не е управуван."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi интерфејсот недостасува."
+
+msgid "Wi-Fi password"
+msgstr "Лозинка за Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Без Fedora, Wi-Fi и SSH работат во RAM."
+
+msgid "Working"
+msgstr "Работи"
+
+msgid "Working…"
+msgstr "Работи…"
+
+msgid "Writable clone"
+msgstr "Клон кој може да се запише"
+
+msgid "Writable clone created"
+msgstr "Создаден е клон за запишување"
+
+msgid "Write"
+msgstr "Запишете"
+
+msgid "Write and verify"
+msgstr "Запишете и проверете"
+
+msgid "Write failed"
+msgstr "Запишувањето не успеа"
+
+msgid "Write image"
+msgstr "Запишете слика"
+
+msgid "Write not verified. Check disk. "
+msgstr "Запишувањето не е проверено. Проверете го дискот. "
+
+msgid "Write to partition…"
+msgstr "Запишете на партиција…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Запишете неверификација. Зачувување на USB резервна копија."
+
+msgid "Writeback"
+msgstr "Запиши на диск"
+
+msgid "Write…"
+msgstr "Запишете…"
+
+msgid "Writing image"
+msgstr "Снимање на слика"
+
+msgid "Wrong UFS LUN"
+msgstr "Погрешна UFS логичка единица"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Може да изгубите податоци или да спречите Linux од подигање."
+
+msgid "Your Fedora password is required."
+msgstr "Потребна е вашата Fedora лозинка."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Вашата домашна папка е споделена преку MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Вашата домашна папка · Команди само за читање"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP и .sha256 не се совпаѓаат. Земи нова копија."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM треба најмалку 1.5 GiB достапен."
+
+msgid "ext4 error"
+msgstr "Грешка во ext4"
+
+msgid "raw"
+msgstr "сурова"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "обновување · само RAM · 5 минути"
+
+msgid "root · Writable"
+msgstr "root · Може да се запише"
+
+msgid "‹  Back"
+msgstr "‹  Назад"

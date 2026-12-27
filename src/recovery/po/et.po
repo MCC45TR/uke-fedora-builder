@@ -1,0 +1,3555 @@
+# Uke Recovery, et. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: et\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Täielik varukoopia"
+
+msgid "   Incremental"
+msgstr "   Inkrementaalne varundamine"
+
+msgid "   Path too long"
+msgstr "   Tee on liiga pikk"
+
+msgid "   ·   Connected"
+msgstr "   ·   Ühendatud"
+
+msgid "   ·   First "
+msgstr "   ·   Esimene "
+
+msgid "   ·   Saved"
+msgstr "   ·   Salvestatud"
+
+msgid " GB free"
+msgstr " GB vaba"
+
+msgid " day"
+msgstr " päev"
+
+msgid " days"
+msgstr " päevad"
+
+msgid " entries   ·   "
+msgstr " kanded   ·   "
+
+msgid " free"
+msgstr " vaba"
+
+msgid " items"
+msgstr " üksused"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " võrgustikud   ·   Juurdepääsupunkti valimine"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " valitud"
+
+msgid " · Active"
+msgstr " · Aktiivne"
+
+msgid " · External disk"
+msgstr " · Väline kõvaketas"
+
+msgid " · Fast"
+msgstr " · Kiire"
+
+msgid " · High"
+msgstr " · Kõrge"
+
+msgid " · Lowest battery"
+msgstr " · Kõige madalam aku"
+
+msgid " · No battery data"
+msgstr " · Akuandmed puuduvad"
+
+msgid " · Standard"
+msgstr " · Standardne"
+
+msgid " · Trickle"
+msgstr " · Aku aeglane laadimine"
+
+msgid "+ Folder"
+msgstr "+ Kataloog"
+
+msgid "+ New folder"
+msgstr "+ Uus sahtel"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Eemaldab ainult allalaaditud RPM-paketid. Installitud rakendused ja isiklikud failid jäävad puutumata."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Vähemalt 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimaalne reserv"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB joondamine · super jääb Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontrolli · Esmalt vaadake aruanne läbi"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Tagakülg hoiab kesta töös"
+
+msgid "32 days"
+msgstr "32 päeva"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Vajalik on Btrfs root alamköide ja snapshoti tugi."
+
+msgid "A modified super requires matching stock images."
+msgstr "Muudetud super nõuab sobivaid pilte."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Leiti eelmine kerneli logi. Eksporti pstore enne taaskäivitamist."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Loodakse eraldi alamköide. Töötav süsteem ja alglaadimise valik jäävad muutumatuks."
+
+msgid "A single eligible USB drive is required."
+msgstr "Vajalik on üks sobiv USB-draiv."
+
+msgid "A trusted system keyring is required."
+msgstr "Vajalik on usaldusväärse süsteemi võtmehoidja."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB võimaldab koduseid failiülekandeid ja diagnostikat. Kontrollige uue arvuti võtit eraldi. Ühenduse katkestamine lõpetab seansi."
+
+msgid "ADB keys"
+msgstr "ADB võtmed"
+
+msgid "About"
+msgstr "Teave"
+
+msgid "Accent"
+msgstr "Aksent"
+
+msgid "Actions"
+msgstr "Toimingud"
+
+msgid "Active slot "
+msgstr "Aktiivne pesa "
+
+msgid "Active slot  "
+msgstr "Aktiivne pesa  "
+
+msgid "Active · Manage"
+msgstr "Aktiivne · Hallata"
+
+msgid "Add"
+msgstr "Lisa"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Lisa kõigepealt oma võti. Kõik SSH ühendused suletakse ja sisselogimine parooliga peatatakse. SSH jääb väljalülitatud, kui võtit pole saadaval."
+
+msgid "Adjust capacity"
+msgstr "Reguleerige võimsust"
+
+msgid "Administrator authentication"
+msgstr "Administraatori autentimine"
+
+msgid "Administrator session"
+msgstr "Administraatori seanss"
+
+msgid "Advanced"
+msgstr "Muu"
+
+msgid "Advanced profile required"
+msgstr "Täiustatud profiil nõutav"
+
+msgid "Advanced roles"
+msgstr "Täiustatud rollid"
+
+msgid "After · Android + Fedora"
+msgstr "Pärast · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Joondus"
+
+msgid "All"
+msgstr "Kõik"
+
+msgid "All partitions"
+msgstr "Kõik partitsioonid"
+
+msgid "Allocate space to both systems."
+msgstr "Eraldage mõlemale süsteemile ruumi."
+
+msgid "Allow ADB access?"
+msgstr "Luba ADB juurdepääsu?"
+
+msgid "Allow once"
+msgstr "Luba üks kord"
+
+msgid "Allow serial shell?"
+msgstr "Lubada jadakest?"
+
+msgid "Allow this computer?"
+msgstr "Kas lubada seda arvutit?"
+
+msgid "Always allow"
+msgstr "Alati lubada"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Ümbritseva valguse andur ei ole saadaval."
+
+msgid "An administrator password is required."
+msgstr "Vajalik on administraatori parool."
+
+msgid "Analyze"
+msgstr "Analüüsi"
+
+msgid "Android and OTA"
+msgstr "Android ja OTA"
+
+msgid "Android layout"
+msgstr "Androidi paigutus"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Vähemalt 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonüümne"
+
+msgid "Any"
+msgstr "Mis tahes"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Igaüks, kellel on draivile juurdepääs, saab seda uut faili lugeda. Partitsiooni ei kirjutata."
+
+msgid "Applied until reboot"
+msgstr "Rakendatud kuni taaskäivitamiseni"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Rakenda automaatsed e2fsck parandused. Varunda esmalt. Jätka?"
+
+msgid "Approval pending"
+msgstr "Kinnitamine ootel"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Kinnitage uus arvuti ADB ekraanil."
+
+msgid "April"
+msgstr "aprill"
+
+msgid "Archive"
+msgstr "Arhiiv"
+
+msgid "Archive already exists."
+msgstr "Arhiiv on juba olemas."
+
+msgid "Archive and vault"
+msgstr "Arhiiv ja hoidla"
+
+msgid "Archive operation"
+msgstr "Arhiivi toiming"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arhiivimise toiming nurjus. Proovige uuesti."
+
+msgid "Archives"
+msgstr "Arhiiv"
+
+msgid "Assume full ZIP"
+msgstr "Eeldada täis ZIP"
+
+msgid "At least 12 characters"
+msgstr "Vähemalt 12 märki"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Vähemalt 12 tähemärki · Ainult Trusted Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Vähemalt 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Vähemalt 50 GiB · Ainult ruumi"
+
+msgid "At least 64 GiB"
+msgstr "Vähemalt 64 GiB"
+
+msgid "August"
+msgstr "august"
+
+msgid "Authenticate at startup"
+msgstr "Autentimine käivitamisel"
+
+msgid "Authenticate for repair"
+msgstr "Remondiks autentimine"
+
+msgid "Authentication"
+msgstr "Autentimine"
+
+msgid "Authentication failed"
+msgstr "Autentimine nurjus"
+
+msgid "Auto"
+msgstr "Automaatne"
+
+msgid "Auto-rotate"
+msgstr "Automaatne pööramine"
+
+msgid "Automatic brightness"
+msgstr "Automaatne heledus"
+
+msgid "Automatic diagnosis"
+msgstr "Automaatne diagnostika"
+
+msgid "Available"
+msgstr "Saadaval"
+
+msgid "Back"
+msgstr "Tagasi"
+
+msgid "Back to partitions"
+msgstr "Tagasi partitsioonide juurde"
+
+msgid "Back to split"
+msgstr "Tagasi splitini"
+
+msgid "Back up over SSH"
+msgstr "Varundamine SSH kaudu"
+
+msgid "Backup"
+msgstr "Varukoopia"
+
+msgid "Backup acknowledgment"
+msgstr "Varundamise kinnitus"
+
+msgid "Backup mismatch"
+msgstr "Varunduse mittevastavus"
+
+msgid "Backup passphrase"
+msgstr "Varukoopia parool"
+
+msgid "Backup tools"
+msgstr "Varundamise tööriistad"
+
+msgid "Backup verified · Review install"
+msgstr "Varukoopia kinnitatud · Ülevaade paigaldamine"
+
+msgid "Backups"
+msgstr "Varundamine"
+
+msgid "Bad"
+msgstr "Halb"
+
+msgid "Bad image digest"
+msgstr "Vale pildi kontrollsumma"
+
+msgid "Bad sparse header"
+msgstr "Kehtetu hargnenud pildi päis"
+
+msgid "Battery"
+msgstr "Aku"
+
+msgid "Battery and temperature"
+msgstr "Aku ja temperatuur"
+
+msgid "Battery health"
+msgstr "Aku korrasolek"
+
+msgid "Battery temperature"
+msgstr "Aku temperatuur"
+
+msgid "Battery, thermals and storage"
+msgstr "Aku, temperatuur ja salvestusruum"
+
+msgid "Before and after"
+msgstr "Enne ja pärast"
+
+msgid "Before · "
+msgstr "Enne · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Ainult tühi USB. Ei saa tühistada. Ärge eemaldage."
+
+msgid "Blocked"
+msgstr "Blokeeritud"
+
+msgid "Boot"
+msgstr "Käivitamine"
+
+msgid "Boot and error logs"
+msgstr "Käivitus- ja vealogid"
+
+msgid "Boot and slots"
+msgstr "Boot ja pesad"
+
+msgid "Boot chain"
+msgstr "Saabaste kett"
+
+msgid "Boot events"
+msgstr "Käivitussündmused"
+
+msgid "Boot logs"
+msgstr "Käivituslogid"
+
+msgid "Boot rescue"
+msgstr "Paadi päästmine"
+
+msgid "Boot rescue?"
+msgstr "Paadi päästmine?"
+
+msgid "Boot slot A?"
+msgstr "Käivituspesa A?"
+
+msgid "Boot slot B?"
+msgstr "Boot pesa B."
+
+msgid "Boot slots"
+msgstr "Alglaadimispesad"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Boot state · 4 MiB nõutav"
+
+msgid "Boot system A"
+msgstr "Boot süsteem A"
+
+msgid "Boot system B"
+msgstr "Boot süsteem B"
+
+msgid "Boot timeout"
+msgstr "Käivitamise ajapiirang"
+
+msgid "Brightness"
+msgstr "Heledus"
+
+msgid "Brightness control unavailable."
+msgstr "Heleduse juhtimine pole saadaval."
+
+msgid "Browse archives"
+msgstr "Sirvi arhiive"
+
+msgid "Browse files"
+msgstr "Sirvi faile"
+
+msgid "Browse members"
+msgstr "Sirvi liikmeid"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Valige kloonimiseks"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs hetktõmmised"
+
+msgid "Busy or duplicate target"
+msgstr "Sihtkoht hõivatud või dubleeritud"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·    Kirjutuskaitstud"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·  root ·  kirjutatav"
+
+msgid "CHROOT options"
+msgstr "CHROOTi valikud"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administraator · Kirjutatav"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF taastamine"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Remondisüsteem"
+
+msgid "CPU auto"
+msgstr "Automaatne CPU"
+
+msgid "CPU saver"
+msgstr "CPU säästmine"
+
+msgid "Cache"
+msgstr "Vahemälu"
+
+msgid "Calibration required"
+msgstr "Vajalik on kalibreerimine"
+
+msgid "Cancel"
+msgstr "Loobu"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedorat ei leitud ega haagitud."
+
+msgid "Cannot inspect files."
+msgstr "Faile ei saa kontrollida."
+
+msgid "Cannot open file session."
+msgstr "Failiseansi avamine nurjus."
+
+msgid "Cannot open provisioning input"
+msgstr "Ei saa avada ettevalmistatud sisendit"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arhiivi lugemine nurjus. Lingid, erifailid ja ohtlikud teed lükatakse tagasi. Piirväärtus 10,000 kanded ja 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Võtmeid ei saa lugeda"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Seda arhiivi ei saa kasutada. Kontrolli väljaandja allkirja."
+
+msgid "Capacity"
+msgstr "Maht"
+
+msgid "Capacity unknown"
+msgstr "Võimsus teadmata"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Kontrollige oma sisselogimist, aku ja USB-ühendust."
+
+msgid "Change GPT"
+msgstr "Muuda GPT- d"
+
+msgid "Changed"
+msgstr "Muudetud"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Muudatused salvestatakse kettale. Vale käsk võib takistada Fedora käivitamist. Väljumiseks kirjuta exit."
+
+msgid "Charging"
+msgstr "Aku laadimine"
+
+msgid "Check"
+msgstr "Kontrolli"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Kontrolli Fedora utiliite ja õigusi."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Kontrollige USB, ZIP suurus ja vaba RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Kontrollige Wi-Fi ja oma SSH võti."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Kontrollige Wi-Fi, SSH sihtkoht, known_hosts ja id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Kontrollige ja parandage ext4"
+
+msgid "Check available memory and session."
+msgstr "Kontrollige vaba mälu ja seanssi."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Kontrolli aku seisundit, laadimist (vähemalt 40%), Fedora ruumi (8 GiB) ja arhiivipiiranguid. Jäta sihtkohas 2 GiB vabaks."
+
+msgid "Check battery, packages and storage."
+msgstr "Kontrollige akut, pakendeid ja salvestusruumi."
+
+msgid "Check charge and free space."
+msgstr "Kontrollige laadimist ja vaba ruumi."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontroll ebaõnnestus. GPT muutumatu."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontroll ebaõnnestus. Kontrollige helitugevust ja akut."
+
+msgid "Check kernel"
+msgstr "Kontrolli tuuma"
+
+msgid "Check password length"
+msgstr "Kontrolli parooli pikkust"
+
+msgid "Check space and battery."
+msgstr "Kontrollige ruumi ja aku."
+
+msgid "Check system"
+msgstr "Kontrollimissüsteem"
+
+msgid "Check system health"
+msgstr "Kontrollige süsteemi tervist"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Kontrollige USB kett, parool, tühik ja sihtkoha nimi. Olemasolevad failid ei kirjutata kunagi üle."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Kontrollige arvuti andmekaablit ja USB-porti ning proovige uuesti ühendada."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Kontrolli ext4 USB- draivi ja parooli. Lugeda saab ainult toetatud, mitteaktiivseid partitsioone. Olemasolevad failid jäävad alles."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Kontrollige täielikku varukoopiat ja kõiki linke samas sihtkohas ning alustage vajaduse korral uut täieliku varukoopia tegemist."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Kontrolli pakettide andmebaasi, uuenda Fedorat või paigalda põhipakendid uuesti. Värskenda, et näha viimast DNF-i logi."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Kontrollige eelmist alglaadimislogi ajapiirangute osas. Eemaldage USB-seadmed ja proovige uuesti."
+
+msgid "Check your input."
+msgstr "Kontrollige oma sisendit."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontrollige, uuendage või parandage"
+
+msgid "Checking SSH…"
+msgstr "SSH kontrollimine…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP-i kokkuvõtte kontrollimine…"
+
+msgid "Checking signature and contents…"
+msgstr "Allkirja ja sisu kontrollimine…"
+
+msgid "Checking system…"
+msgstr "Kontrollimissüsteem…"
+
+msgid "Choose a home file to restore"
+msgstr "Valige taastamiseks kodufail"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Valige olemasolevas kaustas uus nimi."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Valige partitsioon · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Puhas paigaldus kustutab kõik kasutajaandmed. Kirjutab super, userdata ja aktiivse dtbo ja boot. Kontrollige oma varukoopiaid ja välist taastamise teed."
+
+msgid "Clean packages"
+msgstr "Puhtad pakendid"
+
+msgid "Cleanup"
+msgstr "Puhastamine"
+
+msgid "Cleanup plan"
+msgstr "Puhastuskava"
+
+msgid "Clear"
+msgstr "Tühjenda"
+
+msgid "Clear history"
+msgstr "Ajaloo puhastamine"
+
+msgid "Clear package cache"
+msgstr "Pakettide vahemälu tühjendamine"
+
+msgid "Clear sideload files"
+msgstr "Tühjenda sideload failid"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Kell pole saadaval. Sünkrooni aeg Fedoras."
+
+msgid "Close"
+msgstr "Sulge"
+
+msgid "Close connections first"
+msgstr "Esmalt sulgege ühendused"
+
+msgid "Close terminal"
+msgstr "Terminali sulgemine"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Sulgege ülekanded ja kasutage kohalikku administraatori seanssi."
+
+msgid "Close transfers first."
+msgstr "Sulgege esmalt ülekanded."
+
+msgid "Cold"
+msgstr "Külm"
+
+msgid "Columns"
+msgstr "Veerud"
+
+msgid "Compare"
+msgstr "Võrdle"
+
+msgid "Compare home files in two archives"
+msgstr "Võrdle kodufaile kahes arhiivis"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Võrdle ADB võti · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Arvuti sõrmejälje võrdlemine"
+
+msgid "Completed"
+msgstr "Lõpetatud"
+
+msgid "Confirm"
+msgstr "Kinnita"
+
+msgid "Confirm action"
+msgstr "Kinnita toiming"
+
+msgid "Confirm on device"
+msgstr "Kinnita seadmes"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Kinnitage sisseehitatud puuteekraanil."
+
+msgid "Confirm operation"
+msgstr "Operatsiooni kinnitamine"
+
+msgid "Confirmation mismatch"
+msgstr "Kinnituse mittevastavus"
+
+msgid "Confirmed"
+msgstr "Kinnitatud"
+
+msgid "Connect"
+msgstr "Ühenda"
+
+msgid "Connect a USB data cable"
+msgstr "Ühendage USB-andmekaabel"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Ühendage USB-andmekaabel MTP jaoks."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Ühendage USB-andmekaabel arvutiga."
+
+msgid "Connect from PC"
+msgstr "Ühendamine arvutist"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Ühenda üks ext4 USB-kett, millel on vaba ruumi. See muudab ainult partitsioonitabeli. Faile ei liigutata ja operatsioonisüsteemi ei paigaldata. Andmed võivad kaduda."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Esmalt ühendage Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Ühenda parooliga"
+
+msgid "Connected"
+msgstr "Ühendatud"
+
+msgid "Connecting"
+msgstr "Ühendamine"
+
+msgid "Connecting…"
+msgstr "Ühendamine…"
+
+msgid "Connection details"
+msgstr "Ühenduse üksikasjad"
+
+msgid "Connection failed"
+msgstr "Ühendus nurjus"
+
+msgid "Connection failed. Check the password."
+msgstr "Ühendus ebaõnnestus. Kontrolli salasõna."
+
+msgid "Connections"
+msgstr "Ühendused"
+
+msgid "Continue"
+msgstr "Jätka"
+
+msgid "Continue to Fedora"
+msgstr "Jätka Fedoraga"
+
+msgid "Cool"
+msgstr "Lahe"
+
+msgid "Copied and verified"
+msgstr "Kopeeritud ja kinnitatud"
+
+msgid "Copy"
+msgstr "Kopeeri"
+
+msgid "Copy and verify"
+msgstr "Kopeeri ja kinnita"
+
+msgid "Copy files to USB"
+msgstr "Failide kopeerimine USB-mäluseadmesse"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopeeri kõigepealt, kui liigutad kettade vahel."
+
+msgid "Copy here"
+msgstr "Kopeeri siia"
+
+msgid "Copy queue"
+msgstr "Kopeeri järjekord"
+
+msgid "Copy to"
+msgstr "Kopeeri"
+
+msgid "Copying"
+msgstr "Kopeerimine"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU režiimi ei saa rakendada kõigile klastritele."
+
+msgid "Could not save. Remove a key."
+msgstr "Salvestamine nurjus. Eemalda võti."
+
+msgid "Create"
+msgstr "Loo"
+
+msgid "Create ZIP"
+msgstr "Loo ZIP- fail"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Hetktõmmise või kirjutatava koopia loomine"
+
+msgid "Create folder"
+msgstr "Loo kataloog"
+
+msgid "Create…"
+msgstr "Loo…"
+
+msgid "Critical"
+msgstr "Kriitiline"
+
+msgid "Current administrator session"
+msgstr "Praegune administraatori seanss"
+
+msgid "Current boot"
+msgstr "Praegune alglaadimine"
+
+msgid "Current layout"
+msgstr "Praegune paigutus"
+
+msgid "Current layout and new plan"
+msgstr "Praegune paigutus ja uus plaan"
+
+msgid "Custom names and order"
+msgstr "Kohandatud nimed ja järjekord"
+
+msgid "Cut"
+msgstr "Lõika"
+
+msgid "DEFLATE init"
+msgstr "Ei saa käivitada DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF vahemälu"
+
+msgid "DNF check"
+msgstr "DNF kontroll"
+
+msgid "DNF completed."
+msgstr "DNF lõpetatud."
+
+msgid "DNF job running…"
+msgstr "DNF töö käib…"
+
+msgid "DNF packages"
+msgstr "DNF paketid"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF paigaldab uuesti bash, coreutils, RPM ja dnf5. Hoia toide sisselülitatud kuni töö lõppemiseni."
+
+msgid "DNF reported an error."
+msgstr "DNF teatas veast."
+
+msgid "DNF update"
+msgstr "DNF uuendamine"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF uuendab Fedora kasutajaruumi. Kernel, Recovery ja boot paketid on välja jäetud. Hoia toide sisselülitatud kuni töö lõppemiseni."
+
+msgid "Dark"
+msgstr "Tume"
+
+msgid "Data allocation"
+msgstr "Andmete jaotamine"
+
+msgid "Data loss consent"
+msgstr "Andmete kadumise nõusolek"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Andmed võivad kaduda. Sisestage täpselt kinnitamiseks."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Andmed valitud partitsioonil võivad kaduda. Kontrolli oma varukoopiat ja partitsiooni numbrit. Kirjutamist ei saa tühistada."
+
+msgid "Data partitions"
+msgstr "Andmepartitsioonid"
+
+msgid "Data · "
+msgstr "Kuupäev · "
+
+msgid "Date ↓"
+msgstr "Kuupäev ↓"
+
+msgid "Dead"
+msgstr "Surnud."
+
+msgid "December"
+msgstr "detsember"
+
+msgid "Decrypt"
+msgstr "Dekrüptimine"
+
+msgid "Decrypt file"
+msgstr "Fail dekrüptitud"
+
+msgid "Delete"
+msgstr "Kustuta"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Kustutada kontosid, isikuandmeid ja lisatud rakendusi?"
+
+msgid "Delete files"
+msgstr "Kustuta failid"
+
+msgid "Delete staged files?"
+msgstr "Kustutada vahepealsed failid?"
+
+msgid "Delete…"
+msgstr "Kustuta…"
+
+msgid "Deny"
+msgstr "Keeldu"
+
+msgid "Dependencies"
+msgstr "Sõltuvus"
+
+msgid "Dependencies and core files"
+msgstr "Sõltuvuse ja põhifailid"
+
+msgid "Desktop"
+msgstr "Töölaud"
+
+msgid "Details"
+msgstr "Üksikasjad"
+
+msgid "Detected"
+msgstr "Tuvastatud"
+
+msgid "Device"
+msgstr "Seade"
+
+msgid "Device mode"
+msgstr "Seadme režiim"
+
+msgid "Device status"
+msgstr "Seadme olek"
+
+msgid "Device, versions and installation"
+msgstr "Seade, versioonid ja paigaldus"
+
+msgid "Devices"
+msgstr "Seadmed"
+
+msgid "Diagnose"
+msgstr "Diagnoos"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika ja RPM terviklikkus"
+
+msgid "Disabled"
+msgstr "Keelatud"
+
+msgid "Discard RAM copy"
+msgstr "Jäta RAM-i koopia kõrvale"
+
+msgid "Discharging"
+msgstr "Tühjendamine"
+
+msgid "Disconnect"
+msgstr "Katkesta ühendus"
+
+msgid "Disconnected"
+msgstr "Lahutatud"
+
+msgid "Disk"
+msgstr "Plaat"
+
+msgid "Disk & network"
+msgstr "Ketas ja võrk"
+
+msgid "Disk check"
+msgstr "Ketta kontroll"
+
+msgid "Disk passphrase"
+msgstr "Ketta parool"
+
+msgid "Disk report"
+msgstr "Ketta aruanne"
+
+msgid "Disk response unavailable"
+msgstr "Ketta vastus pole saadaval"
+
+msgid "Disk usage"
+msgstr "Ketta kasutus"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Network · Välja arvatud loopback"
+
+msgid "Display"
+msgstr "Näitamine"
+
+msgid "Display and CPU"
+msgstr "Ekraan ja juhtimine CPU"
+
+msgid "Display and appearance"
+msgstr "Ekraan ja välimus"
+
+msgid "Display, security and input"
+msgstr "Ekraan, turvalisus ja sisend"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Download"
+msgstr "Allalaadimine"
+
+msgid "Download system archive"
+msgstr "Laadi alla süsteemiarhiiv"
+
+msgid "Downloading"
+msgstr "Allalaadimisel"
+
+msgid "Downloading system…"
+msgstr "Allalaadimise süsteem…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Allalaadimised ja ADB sideload"
+
+msgid "Dual"
+msgstr "Kaks süsteemi"
+
+msgid "Duplicate files"
+msgstr "Duplikaatfailid"
+
+msgid "Each account has its own trusted computers."
+msgstr "Igal kontol on oma usaldusväärsed arvutid."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Iga süsteemi koopia vastab oma alglaadimise pesa."
+
+msgid "Edit"
+msgstr "Redigeerimine"
+
+msgid "Empty folder"
+msgstr "Tühi kaust"
+
+msgid "Enable 5 min"
+msgstr "Luba 5 min"
+
+msgid "Enabled"
+msgstr "Lubatud"
+
+msgid "Encrypt"
+msgstr "Krüpteerimine"
+
+msgid "Encrypt and back up"
+msgstr "Krüptimine ja varundamine"
+
+msgid "Encrypt file"
+msgstr "Faili krüptimine"
+
+msgid "Encrypted USB backup"
+msgstr "Krüptitud USB varukoopia"
+
+msgid "Encrypted partition backups"
+msgstr "Krüptitud partitsiooni varukoopiad"
+
+msgid "Encrypted remote backup"
+msgstr "Krüptitud kaugvarundus"
+
+msgid "Encryption"
+msgstr "Krüptimine"
+
+msgid "Enter"
+msgstr "Sisesta"
+
+msgid "Enter the backup passphrase."
+msgstr "Sisestage varukoopia paroolfraas."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Sisestage originaal userdata Võimekus eelvaatamiseks."
+
+msgid "Erase"
+msgstr "Kustuta"
+
+msgid "Erase all data and install"
+msgstr "Kustutage kõik andmed ja installige"
+
+msgid "Erase and install"
+msgstr "Kustutamine ja installimine"
+
+msgid "Error "
+msgstr "Viga "
+
+msgid "Error help"
+msgstr "Veaabi"
+
+msgid "Errors"
+msgstr "Vead"
+
+msgid "Errors corrected."
+msgstr "Vead parandatud."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Enne automaatse parandamise proovimist varukoopia tegemine."
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "Estimate includes excluded files."
+msgstr "Hinnang sisaldab väljajäetud faile."
+
+msgid "Estimate unavailable"
+msgstr "Hinnang pole saadaval"
+
+msgid "Estimated full in · "
+msgstr "Hinnanguline täispikk · "
+
+msgid "Estimated wear · A"
+msgstr "Hinnanguline kulumine · A"
+
+msgid "Estimated wear · B"
+msgstr "Hinnanguline kulumine · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Välja arvatud boot, püsivara, teadaolevad võtmed ja vahemälud."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Välja arvatud lisatasud · 0 – 100%"
+
+msgid "Execute"
+msgstr "Käivita"
+
+msgid "Existing dual boot"
+msgstr "Olemasolev dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Olemasolevad failid säilitatakse."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Olemasolevaid partitsioone ei saa loendada kaks korda."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json, SHA256SUMS, boot.img ja linux.img või userdata.img."
+
+msgid "Expired"
+msgstr "Aegunud"
+
+msgid "Export"
+msgstr "Ekspordi"
+
+msgid "Export as a file on USB"
+msgstr "Eksportimine failina USB-mälupulgale"
+
+msgid "Export image"
+msgstr "Ekspordi pilt"
+
+msgid "Export to USB"
+msgstr "Eksport USB-sse"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksportige krüptimata pilt USB-le"
+
+msgid "External volume"
+msgstr "Väline maht"
+
+msgid "Extract"
+msgstr "Lahtipakkimine"
+
+msgid "Extract to folder"
+msgstr "Pakkimine kausta"
+
+msgid "Extraction folder"
+msgstr "Ekstraheerimiskaust"
+
+msgid "Extras"
+msgstr "Lisavarustus"
+
+msgid "Failed service start"
+msgstr "Teenuse käivitamine nurjus"
+
+msgid "Failed services"
+msgstr "Ebaõnnestunud teenused"
+
+msgid "Failed. Check your entries."
+msgstr "Ebaõnnestunud. Kontrollige oma kirjeid."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot paar valmis"
+
+msgid "February"
+msgstr "veebruar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora  /  ·   Kirjutatav CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora failid ja selle konto kodu. Välja arvatud alglaadimine, püsivara, teadaolevad võtmed ja vahemälu. Isiklik failid võivad sisaldada tundlikke andmeid."
+
+msgid "Fedora in "
+msgstr "Fedora ja "
+
+msgid "Fedora only"
+msgstr "Ainult Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora paketid"
+
+msgid "Fedora repair center"
+msgstr "Fedora remondikeskus"
+
+msgid "Fedora root"
+msgstr "Fedora juurkataloog"
+
+msgid "Fedora root verified"
+msgstr "Fedora root kinnitatud"
+
+msgid "Fedora share"
+msgstr "Fedora jagamine"
+
+msgid "Fedora share (%)"
+msgstr "Fedora osakaal (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora kasutab kogu ruumi, mis on jäänud pärast lisandmoodulite paigaldamist."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Vähemalt 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Loe ja kirjuta"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, ketas ja terminal"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHubi väljaannete hankimine…"
+
+msgid "Fetching releases…"
+msgstr "Väljaannete hankimine…"
+
+msgid "File changed. Select it again."
+msgstr "Faili on muudetud. Valige see uuesti."
+
+msgid "File copy"
+msgstr "Faili koopia"
+
+msgid "File could not be saved"
+msgstr "Faili ei saanud salvestada"
+
+msgid "File details"
+msgstr "Faili üksikasjad"
+
+msgid "File integrity"
+msgstr "Faili terviklikkus"
+
+msgid "File name"
+msgstr "Failinimi"
+
+msgid "File operation in progress."
+msgstr "Failitoiming käib."
+
+msgid "File restored"
+msgstr "Fail taastatud"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Failiteenus peatati. Võrguühendus on endiselt aktiivne."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Failide jagamine ja terminal nõuavad administraatori parooli."
+
+msgid "File system"
+msgstr "Failisüsteem"
+
+msgid "File systems"
+msgstr "Failisüsteemid"
+
+msgid "File transfer · Back to SSH"
+msgstr "Failiülekanne · Tagasi SSH-le"
+
+msgid "Files"
+msgstr "Failid"
+
+msgid "Files and shell"
+msgstr "Failid ja kest"
+
+msgid "Files extracted"
+msgstr "Pakitud failid"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Failid lähevad teie kodus uude Uke-… kausta. Olemasolevad failid jäävad alles."
+
+msgid "Filesystem"
+msgstr "Failisüsteem"
+
+msgid "Filesystem check"
+msgstr "Failisüsteemi kontroll"
+
+msgid "Filesystem clean."
+msgstr "Failisüsteem puhas."
+
+msgid "Filters"
+msgstr "Filtrid"
+
+msgid "First install"
+msgstr "Esimene paigaldus"
+
+msgid "First only"
+msgstr "Ainult esimene"
+
+msgid "Flashlight"
+msgstr "Taskulamp"
+
+msgid "Flashlight unavailable."
+msgstr "Taskulamp pole saadaval."
+
+msgid "Flashlight · 60 s"
+msgstr "Taskulamp · 60 s"
+
+msgid "Folder"
+msgstr "Kataloog"
+
+msgid "Folders and permissions"
+msgstr "Kaustad ja õigused"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB jaoks sisestage Backup from Home (Varundus kodus)."
+
+msgid "Forget"
+msgstr "Unusta ära."
+
+msgid "Forget saved network?"
+msgstr "Unustasid salvestatud võrgu?"
+
+msgid "Forget this computer"
+msgstr "Unusta see arvuti"
+
+msgid "Format status unavailable"
+msgstr "Vormingu olek pole saadaval"
+
+msgid "Format unverified"
+msgstr "Vorming ei ole kinnitatud"
+
+msgid "Formatting ext4"
+msgstr "Vormindamine ext4"
+
+msgid "Free space and cache"
+msgstr "Vaba ruumi ja vahemälu"
+
+msgid "Friday"
+msgstr "reede"
+
+msgid "Full"
+msgstr "Täis laetud"
+
+msgid "Full + reserve"
+msgstr "Täis + reserv"
+
+msgid "Full backup"
+msgstr "Täielik varukoopia"
+
+msgid "Full file backup"
+msgstr "Täielik failide varundamine"
+
+msgid "Full or incremental"
+msgstr "Täielik või järkjärguline"
+
+msgid "Full stall"
+msgstr "Täielik mälu stall"
+
+msgid "GPT and rollback"
+msgstr "GPT ja rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT muutus · Andmete kadumise risk"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT muudatused võivad andmeid kustutada. Failisüsteemid ei liigu."
+
+msgid "GPT digest failed"
+msgstr "GPT digest ebaõnnestus"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ei taasta faile. Vaja on isiklikku varukoopiat."
+
+msgid "GPT header checksum differs"
+msgstr "GPT päise kontrollsumma erineb"
+
+msgid "GPT map and USB edits"
+msgstr "GPT kaardi ja USB muudatused"
+
+msgid "GPT name"
+msgstr "GPT nimi"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT allika lugemine oli ebatäielik"
+
+msgid "GPT tools"
+msgstr "GPT tööriistad"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT kinnitatud. Installige süsteemipildid enne käivitamist."
+
+msgid "Gateway"
+msgstr "Lüüs"
+
+msgid "Generations"
+msgstr "Põlvkonnad"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHubi juurdepääs või kinnitamine nurjus."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, kohalik ZIP ja USB"
+
+msgid "Go back"
+msgstr "Liigu tagasi"
+
+msgid "Go to path · home / usb"
+msgstr "Mine teele · kodu / USB"
+
+msgid "Good"
+msgstr "hea"
+
+msgid "Graphics"
+msgstr "Graafika"
+
+msgid "Grid"
+msgstr "Ruudustik"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Grow…"
+msgstr "Kasva…"
+
+msgid "Help"
+msgstr "Abi"
+
+msgid "Hidden"
+msgstr "Peidetud"
+
+msgid "Hidden SSID"
+msgstr "Peidetud SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Peidetud Wi-Fi võrk"
+
+msgid "Hide"
+msgstr "Peida"
+
+msgid "Hide hidden files"
+msgstr "Peida peidetud failid"
+
+msgid "Hide keyboard"
+msgstr "Peida klaviatuur"
+
+msgid "History"
+msgstr "Ajalugu"
+
+msgid "Home"
+msgstr "Kodu"
+
+msgid "Home files"
+msgstr "Kodufailid"
+
+msgid "Home files differing between the selected archives"
+msgstr "Valitud arhiivide vahel erinevad kodufailid"
+
+msgid "Home folder"
+msgstr "Kodukataloog"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Kodukaust · Üks fail · Maksimaalselt 1 GiB"
+
+msgid "Hot"
+msgstr "Kuum"
+
+msgid "I understand. Continue"
+msgstr "Ma saan aru. Jätka"
+
+msgid "I verified my backup and recovery path"
+msgstr "Kontrollisin oma varukoopia ja taastamise tee"
+
+msgid "I/O error"
+msgstr "I/O viga"
+
+msgid "Identifiers hidden."
+msgstr "Identifikaatorid peidetud."
+
+msgid "Idle"
+msgstr "jõude"
+
+msgid "Image"
+msgstr "Plaaditõmmis"
+
+msgid "Image exported to USB"
+msgstr "Pilt eksporditakse USB-sse"
+
+msgid "Image overflow"
+msgstr "Pilt ületab mahu"
+
+msgid "Image verified"
+msgstr "Pilt kinnitatud"
+
+msgid "Image · Read only"
+msgstr "Pilt · Kirjuta ainult"
+
+msgid "Incremental"
+msgstr "Inkrementaalne varundamine"
+
+msgid "Incremental backup"
+msgstr "Inkrementaalne varundamine"
+
+msgid "Information"
+msgstr "Teave"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Sisend"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Kontrollimine või parandamine kirjutatavas chrootis"
+
+msgid "Install age"
+msgstr "Paigalda vanus"
+
+msgid "Install stopped · "
+msgstr "Paigaldamine peatatud · "
+
+msgid "Installation"
+msgstr "Paigaldamine"
+
+msgid "Installation and partitioning"
+msgstr "Paigaldamine ja ketta jaotamine"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Installeerimine blokeeritud. Kontrollige seanssi ja ketast."
+
+msgid "Installed"
+msgstr "Paigaldatud"
+
+msgid "Installed · Four partitions verified"
+msgstr "Installitud · Neli partitsiooni kinnitatud"
+
+msgid "Insufficient free space."
+msgstr "Ebapiisav vaba ruumi."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Kontrollige mälumahtu ja valikulisi sektsioone."
+
+msgid "Interface language"
+msgstr "Liidese keel"
+
+msgid "Interface scale"
+msgstr "Liidese skaala"
+
+msgid "Internal layout"
+msgstr "Sisemine paigutus"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Katkestatud allalaadimiste automaatne jätkamine"
+
+msgid "Invalid compressed data"
+msgstr "Kehtetud tihendatud andmed"
+
+msgid "Invalid extent"
+msgstr "Kehtetu kettavahemik"
+
+msgid "Invalid name"
+msgstr "Kehtetu nimi"
+
+msgid "Invalid optional size."
+msgstr "Vigane valikuline suurus."
+
+msgid "Invalid partition"
+msgstr "Kehtetu partitsioon"
+
+msgid "Invalid signature"
+msgstr "Kehtetu allkiri"
+
+msgid "Invalid value. Check the size."
+msgstr "Vigane väärtus. Kontrolli suurust."
+
+msgid "Irreversible · Active slot"
+msgstr "Pöördumatu · Aktiivne pesa"
+
+msgid "January"
+msgstr "jaanuar"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi võrguga liitumine"
+
+msgid "July"
+msgstr "juuli"
+
+msgid "June"
+msgstr "juuni"
+
+msgid "KDE and GNOME"
+msgstr "KDE ja GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Failide säilitamine või uue alguse tegemine"
+
+msgid "Keep my personal files"
+msgstr "Hoidke oma isiklikke faile"
+
+msgid "Keep power and USB connected."
+msgstr "Hoidke toide ja USB ühendatud."
+
+msgid "Keep power and storage connected."
+msgstr "Hoidke toide ja salvestusruum ühendatud."
+
+msgid "Keep power on until completion."
+msgstr "Hoidke toite sisse kuni lõpuleviimiseni."
+
+msgid "Keep power on until the job completes."
+msgstr "Hoidke toide sisselülitatud, kuni töö on lõpule viidud."
+
+msgid "Keep the system"
+msgstr "Hoidke süsteemi"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Hoidke tahvelarvutit sisselülitatud, kuni toiming on lõpule viidud."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Hoia oma salafraas alles, seda ei saa taastada."
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Kernel and channel"
+msgstr "Kernel ja kanal"
+
+msgid "Kernel oops"
+msgstr "Kernel · Viga (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel paanikas"
+
+msgid "Kernel recovery"
+msgstr "Tuuma taastamine"
+
+msgid "Kernel · "
+msgstr "Tuum · "
+
+msgid "Key exists. Use session only."
+msgstr "Võti on olemas. Kasuta ainult seanssi."
+
+msgid "Key installation failed."
+msgstr "Võtme installimine nurjus."
+
+msgid "Keyboard"
+msgstr "Klaviatuur"
+
+msgid "Keyboard layout"
+msgstr "Klaviatuuri paigutus"
+
+msgid "Keyboard layout and devices"
+msgstr "Klaviatuuri paigutus ja seadmed"
+
+msgid "Keys only"
+msgstr "Ainult võtmed"
+
+msgid "Keys only · 15 min"
+msgstr "Ainult võtmed · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Kirjutuskaitstud"
+
+msgid "Language"
+msgstr "Keel"
+
+msgid "Language and input"
+msgstr "Keel ja sisestus"
+
+msgid "Language name"
+msgstr "Eesti"
+
+msgid "Last byte"
+msgstr "Viimane bait"
+
+msgid "Latest known local package"
+msgstr "Viimane tuntud kohalik pakett"
+
+msgid "Layout"
+msgstr "Paigutus"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Paigutuse muudatused mõjutavad kogu andmeala."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Jäta vähemalt 64 GiB Android."
+
+msgid "Leaving cancels the download."
+msgstr "Väljumine tühistab allalaadimise."
+
+msgid "Light"
+msgstr "Kerge"
+
+msgid "Lines examined · "
+msgstr "Kontrollitud liinid · "
+
+msgid "Linux space"
+msgstr "Linuxi ruum"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly kokkuvõte"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Ilma lisaseadmeteta kasutab varusid userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Kohandatud"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Valija puudub"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Valikulised partitsioonid"
+
+msgid "List"
+msgstr "Nimekiri"
+
+msgid "List truncated"
+msgstr "Lühendatud nimekiri"
+
+msgid "Local "
+msgstr "Kohalik "
+
+msgid "Local ZIP"
+msgstr "Kohalik ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Kohalik võrk · OpenSSH"
+
+msgid "Lock"
+msgstr "Lukusta"
+
+msgid "Lock and monitor"
+msgstr "Lukustage ja jälgige"
+
+msgid "Lock and session"
+msgstr "Lukustamine ja seanss"
+
+msgid "Lock private screens"
+msgstr "Privaatsete ekraanide lukustamine"
+
+msgid "Lock rotation"
+msgstr "Lukusta pöörlemine"
+
+msgid "Lock when idle at home"
+msgstr "Lukustamine kodus tühikäigul"
+
+msgid "Locking cancels the paused queue."
+msgstr "Lukustamine tühistab peatatud järjekorra."
+
+msgid "Locking ends authorization."
+msgstr "Lukustamine lõpetab autoriseerimise."
+
+msgid "Logs"
+msgstr "Logid"
+
+msgid "Looking for archives…"
+msgstr "Arhiivide otsimine…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Isiklik failid"
+
+msgid "MTP + serial shell"
+msgstr "MTP + jadaühendus"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Loe ja kirjuta"
+
+msgid "MTP · Read only"
+msgstr "MTP · Kirjutuskaitstud"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Teeb kohaliku koopia root alamköide samal draivil. Pesastatud alamköited on välja jäetud."
+
+msgid "Manage keys"
+msgstr "Võtmete haldamine"
+
+msgid "Manual"
+msgstr "Käsitsi"
+
+msgid "Manual capacity"
+msgstr "Manuaalne mahutavus"
+
+msgid "March"
+msgstr "märts"
+
+msgid "May"
+msgstr "mai"
+
+msgid "Measured power"
+msgstr "Mõõdetud võimsus"
+
+msgid "Memory"
+msgstr "Mälu"
+
+msgid "Memory in use"
+msgstr "Kasutatav mälu"
+
+msgid "Memory pressure · 10 s"
+msgstr "Mälu rõhk · 10 s"
+
+msgid "Memory settings"
+msgstr "Mälu seaded"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Krüptitud Androidi andmete migreerimine on kinnitamata."
+
+msgid "Minimums"
+msgstr "Miinimum"
+
+msgid "Missing SSH public key."
+msgstr "Puudub SSH avalik võti."
+
+msgid "Missing UFS partition"
+msgstr "Puudub UFS partitsioon"
+
+msgid "Missing signature"
+msgstr "Puuduv allkiri"
+
+msgid "Mode"
+msgstr "Režiim"
+
+msgid "Monday"
+msgstr "esmaspäev"
+
+msgid "More actions  ›"
+msgstr "Veel toiminguid ›"
+
+msgid "Mount"
+msgstr "Ühenda"
+
+msgid "Mount failure"
+msgstr "Mount ebaõnnestumine"
+
+msgid "Mount read-only"
+msgstr "Mount kirjutuskaitstud"
+
+msgid "Mouse"
+msgstr "Hiir"
+
+msgid "Move"
+msgstr "Liiguta"
+
+msgid "Move to"
+msgstr "Teisalda"
+
+msgid "Moving"
+msgstr "Liigutamine"
+
+msgid "My files over USB"
+msgstr "Minu failid USB kaudu"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Nimi on juba olemas. Valige uus nimi."
+
+msgid "Name ↑"
+msgstr "Nimi ↑"
+
+msgid "Name…"
+msgstr "Faili nimi…"
+
+msgid "Network"
+msgstr "Võrk"
+
+msgid "Network active"
+msgstr "Võrk on aktiivne"
+
+msgid "Network backup"
+msgstr "Võrgu varundus"
+
+msgid "Network operation failed"
+msgstr "Võrguoperatsioon nurjus"
+
+msgid "Network profiles"
+msgstr "Võrguprofiilid"
+
+msgid "Network removed"
+msgstr "Võrk eemaldatud"
+
+msgid "Network session ended."
+msgstr "Võrguseanss lõppes."
+
+msgid "Network task"
+msgstr "Võrgu ülesanne"
+
+msgid "Network · RX + TX"
+msgstr "Võrk · RX + TX"
+
+msgid "New"
+msgstr "Uus"
+
+msgid "New file path"
+msgstr "Uus failitee"
+
+msgid "New folder"
+msgstr "Uus sahtel"
+
+msgid "New unencrypted .img file"
+msgstr "Uus krüptimata .img fail"
+
+msgid "Next"
+msgstr "Järgmine"
+
+msgid "Next RAM terminal"
+msgstr "Järgmine RAM terminal"
+
+msgid "Next boot target"
+msgstr "Järgmine alglaadimise sihtmärk"
+
+msgid "Next boot · "
+msgstr "Järgmine alglaadimine · "
+
+msgid "No Android data or shared boot state."
+msgstr "No Android andmed või jagatud boot riik."
+
+msgid "No IPv4"
+msgstr "IPv4 puudub"
+
+msgid "No USB data link"
+msgstr "USB-andmeühendus puudub"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Selle valiku jaoks ei leitud USB ajalugu. Tee kõigepealt täielik varukoopia."
+
+msgid "No adjacent space"
+msgstr "Kõrvutiasetsevaid tühikuid pole"
+
+msgid "No battery"
+msgstr "Aku puudub"
+
+msgid "No differences in these home files."
+msgstr "Neis kodufailides ei ole erinevusi."
+
+msgid "No disks"
+msgstr "Plaati pole"
+
+msgid "No eligible Fedora administrator."
+msgstr "Pole sobivat Fedora administraatorit."
+
+msgid "No eligible administrator"
+msgstr "Sobilik administraator puudub"
+
+msgid "No eligible archives."
+msgstr "Sobivad arhiivid puuduvad."
+
+msgid "No image"
+msgstr "Pilt puudub"
+
+msgid "No items yet."
+msgstr "Ükski toode pole veel saadaval."
+
+msgid "No matches"
+msgstr "Vasted puuduvad"
+
+msgid "No matching archives."
+msgstr "Ei sobivaid arhiive."
+
+msgid "No networks found. Scan again."
+msgstr "Võrke ei leitud. Otsige uuesti."
+
+msgid "No partitions in this view."
+msgstr "Selles vaates pole partitsioone."
+
+msgid "No password required"
+msgstr "Parooli pole vaja"
+
+msgid "No records"
+msgstr "Kirjed puuduvad"
+
+msgid "No records available."
+msgstr "Kirjed puuduvad."
+
+msgid "No records to export."
+msgstr "Eksportitavaid kirjeid pole."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Arvuti ei reageeri. Kontrollige USB-andmekaablit ja proovige uuesti."
+
+msgid "No saved computers"
+msgstr "Salvestatud arvuteid pole"
+
+msgid "No sideload files."
+msgstr "Ei sideload faile."
+
+msgid "No signature"
+msgstr "Allkirja puudub"
+
+msgid "No split without extra partitions."
+msgstr "Ei split ilma täiendava partitsioonid."
+
+msgid "No trusted keyring"
+msgstr "Usaldusväärset võtmeringi pole"
+
+msgid "No verified GPT."
+msgstr "Kontrollitud GPT puudub."
+
+msgid "No verified installation path."
+msgstr "Kontrollitud installiteed pole."
+
+msgid "No verified reset image available."
+msgstr "Kontrollitud lähtestuspilt pole saadaval."
+
+msgid "No visible error entries"
+msgstr "Nähtavaid tõrkekirjeid pole"
+
+msgid "Normal"
+msgstr "Tavaline"
+
+msgid "Not charging"
+msgstr "Ei lae"
+
+msgid "Not mounted"
+msgstr "Pole paigaldatud"
+
+msgid "November"
+msgstr "november"
+
+msgid "OK"
+msgstr "Hea küll."
+
+msgid "October"
+msgstr "oktoober"
+
+msgid "Off"
+msgstr "Väljas"
+
+msgid "Offline"
+msgstr "Pole võrgus"
+
+msgid "Offline check"
+msgstr "Võrguühenduseta kontroll"
+
+msgid "On"
+msgstr "Sees"
+
+msgid "On-screen keyboard"
+msgstr "Ekraanil olev klaviatuur"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "USB-le kirjutatakse ainult anonüümsed kokkuvõtted."
+
+msgid "Only empty folders can be deleted."
+msgstr "Kustutada saab ainult tühje kaustu."
+
+msgid "Only local package information is shown."
+msgstr "Näidatakse ainult kohalikku paketiteavet."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Lisatud on ainult kood ja lühike selgitus."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Usalda ainult oma arvutit. See seanss saab hallata Wi-Fi, SSH, faile, varukoopiaid ja uuendusi läbi ukerec. Shell tööruum on ajutine."
+
+msgid "Open"
+msgstr "Ava"
+
+msgid "Open MTP read-only"
+msgstr "Avatud MTP kirjutuskaitstud"
+
+msgid "Open USB from Home first."
+msgstr "Avage USB kodus kõigepealt."
+
+msgid "Open folder"
+msgstr "Ava kaust"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP allkiri kontrollitud"
+
+msgid "Operation failed"
+msgstr "Toiming nurjus"
+
+msgid "Operation failed."
+msgstr "Operatsioon nurjus."
+
+msgid "Operation failed. Try again."
+msgstr "Operatsioon nurjus. Proovige uuesti."
+
+msgid "Operation stopped. "
+msgstr "Operatsioon peatatud. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Toiming pole saadaval. Kontrollige alglaadimise eeltingimusi."
+
+msgid "Optional partitions"
+msgstr "Valikulised partitsioonid"
+
+msgid "Original extent"
+msgstr "Algne ulatus"
+
+msgid "Original partition table."
+msgstr "Originaal partitsiooni tabel."
+
+msgid "Original userdata capacity"
+msgstr "Originaal userdata maht"
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Muu vahemälu või toetamata kernel"
+
+msgid "Out of memory"
+msgstr "Mälu otsas"
+
+msgid "Over voltage"
+msgstr "Üle pinge"
+
+msgid "Overheat"
+msgstr "Ülekuumenemine"
+
+msgid "Overview"
+msgstr "Ülevaade"
+
+msgid "Overwrite data"
+msgstr "Andmete ülekirjutamine"
+
+msgid "Owner"
+msgstr "Omanik"
+
+msgid "Owner ID is preserved."
+msgstr "Omaniku ID säilitatakse."
+
+msgid "Ownership"
+msgstr "Omandus"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG salvestatakse teie kodukausta."
+
+msgid "Package history"
+msgstr "Paketi ajalugu"
+
+msgid "Package installation"
+msgstr "Paketi paigaldamine"
+
+msgid "Partition backup verified"
+msgstr "Partitsiooni varundamine kinnitatud"
+
+msgid "Partition details"
+msgstr "Partitsiooni üksikasjad"
+
+msgid "Partition disk"
+msgstr "Partitsiooniketas"
+
+msgid "Partition manager"
+msgstr "Partitsioonihaldur"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Partitsiooniplaan · 1 MiB joondus"
+
+msgid "Partition sizes"
+msgstr "Partitsiooni suurused"
+
+msgid "Partitioning"
+msgstr "Partitsioonimine"
+
+msgid "Partitions"
+msgstr "Partitsioonid"
+
+msgid "Passed"
+msgstr "Läbitud"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Parool · 8–128 baiti"
+
+msgid "Password"
+msgstr "Parool"
+
+msgid "Password and key · 5 min"
+msgstr "Parool ja võti · 5 min"
+
+msgid "Password required"
+msgstr "Parool on nõutav"
+
+msgid "Password · 5 min"
+msgstr "Salasõna · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Parool, tühikäigul lukk ja jagamine"
+
+msgid "Paste"
+msgstr "Aseta"
+
+msgid "Pause"
+msgstr "Paus"
+
+msgid "Paused"
+msgstr "Peatatud"
+
+msgid "Pending"
+msgstr "Ootel"
+
+msgid "Per action"
+msgstr "Tegevuse kohta"
+
+msgid "Performance"
+msgstr "Jõudlus"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Kas kustutada see üksus jäädavalt? Seda ei saa tagasi võtta."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Luba aegub 20 sekundi möödumisel ilma ühenduseta. Võite proovida uuesti."
+
+msgid "Permissions"
+msgstr "Õigused"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Jagatakse isikuandmeid ja lisarakendusi."
+
+msgid "Physical keyboard"
+msgstr "Füüsiline klaviatuur"
+
+msgid "Physical partitions"
+msgstr "Füüsilised partitsioonid"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Asetage 24 Dec Stabiilne või toetatud Xiaomi püsivara ZIP juures USB sõiduk root või jookse adb sideload file.zip Arvutis. See samm ainult laadib faili RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Pange ZIP-faili kõrvale väljaandja vastav .zip.asc signatuur."
+
+msgid "Plan new layout"
+msgstr "Uue paigutuse planeerimine"
+
+msgid "Planned · information only"
+msgstr "Planeeritud · ainult teabe saamiseks"
+
+msgid "Please wait…"
+msgstr "Palun oota…"
+
+msgid "Poor"
+msgstr "Kehv"
+
+msgid "Power button · Turn off display"
+msgstr "Toitenupp · Ekraani väljalülitamine"
+
+msgid "Power or layout changed"
+msgstr "Võimsuse või paigutuse muutmine"
+
+msgid "Power source"
+msgstr "Toiteallikas"
+
+msgid "Powered"
+msgstr "Toide"
+
+msgid "Preflight changed"
+msgstr "Muudetud eelkontrollid"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Valmistab ette ainult failid. Partitsiooni ei kirjutata."
+
+msgid "Preparing encrypted backup"
+msgstr "Krüptitud varukoopia ettevalmistamine"
+
+msgid "Preparing installation"
+msgstr "Paigaldamise ettevalmistamine"
+
+msgid "Preparing system files…"
+msgstr "Süsteemifailide ettevalmistamine…"
+
+msgid "Preview"
+msgstr "Eelvaatlus"
+
+msgid "Preview unavailable."
+msgstr "Eelvaade pole saadaval."
+
+msgid "Previous"
+msgstr "Eelmine"
+
+msgid "Previous boot"
+msgstr "Eelmine alglaadimine"
+
+msgid "Privacy"
+msgstr "Privaatsus"
+
+msgid "Processes"
+msgstr "Protsessid"
+
+msgid "Processing"
+msgstr "Töötlemine"
+
+msgid "Processor"
+msgstr "Protsessor"
+
+msgid "Profile permissions"
+msgstr "Profiili õigused"
+
+msgid "Properties"
+msgstr "Omadused"
+
+msgid "Proposed layout"
+msgstr "Kavandatud paigutus"
+
+msgid "Protected"
+msgstr "Kaitstud"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Kaitstud partitsioon · Ei saa redigeerida"
+
+msgid "Protective MBR signature differs"
+msgstr "Kaitsev MBR signatuur erineb"
+
+msgid "Queue"
+msgstr "Järjekord"
+
+msgid "RAM copy required"
+msgstr "Vajalik on koopia RAM-is"
+
+msgid "RAM only"
+msgstr "Ainult RAM"
+
+msgid "RPM database"
+msgstr "RPM andmebaas"
+
+msgid "RPM integrity"
+msgstr "RPM-i terviklikkus"
+
+msgid "Raw disk access"
+msgstr "Raw ketta juurdepääs"
+
+msgid "Raw partition"
+msgstr "Toorpartitsioon"
+
+msgid "Read"
+msgstr "Valge"
+
+msgid "Read USB drive"
+msgstr "USB-draivi lugemine"
+
+msgid "Read only"
+msgstr "Kirjutuskaitstud"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Kirjutuskaitstud · Olemasolevad failid jäävad muutmata."
+
+msgid "Read only · GPT"
+msgstr "Kirjutuskaitstud · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lugege kogu partitsioon ja salvestage krüptitud kujutis USB-le. Mõlemad alglaadimise pesa jäävad muutumatuks."
+
+msgid "Read-only MTP"
+msgstr "Kirjutuskaitstud MTP"
+
+msgid "Read-only inspection"
+msgstr "Kirjutuskaitstud kontroll"
+
+msgid "Read-only location or access denied."
+msgstr "Kirjutuskaitstud asukoht või juurdepääs keelatud."
+
+msgid "Read-only snapshot"
+msgstr "Kirjutuskaitstud hetktõmmis"
+
+msgid "Read-only snapshot created"
+msgstr "Kirjutuskaitstud hetktõmmise loomine"
+
+msgid "Readback mismatch"
+msgstr "Kontrollimine pärast kirjutamist nurjus"
+
+msgid "Reading USB…"
+msgstr "USB-seadme lugemine…"
+
+msgid "Reboot system"
+msgstr "Taaskäivitage süsteem"
+
+msgid "Receive ZIP"
+msgstr "ZIP-faili vastuvõtmine"
+
+msgid "Reclaimable"
+msgstr "Taaskäivitatav mälu"
+
+msgid "Recovery"
+msgstr "Taastamine"
+
+msgid "Recovery key saved."
+msgstr "Taastevõti salvestatud."
+
+msgid "Recovery login only"
+msgstr "Ainult taastamise sisselogimine"
+
+msgid "Recovery slots"
+msgstr "Taastamise teenindusajad"
+
+msgid "Recovery wizard"
+msgstr "Taastamise viisard"
+
+msgid "Redact logs"
+msgstr "Redigeerimislogid"
+
+msgid "Refresh"
+msgstr "Värskenda"
+
+msgid "Refresh current sizes."
+msgstr "Praeguste suuruste värskendamine."
+
+msgid "Regular archive required"
+msgstr "Regulaarne arhiivimine nõutav"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Taasinstallida Fedora ja säilitada kontod ja /home?"
+
+msgid "Reject"
+msgstr "Lükka tagasi"
+
+msgid "Rejected · "
+msgstr "Tagasi lükatud · "
+
+msgid "Release"
+msgstr "Vabastamine"
+
+msgid "Release to unlock"
+msgstr "Avamiseks vabastage"
+
+msgid "Remove"
+msgstr "Eemalda"
+
+msgid "Removes extra Linux partitions."
+msgstr "Eemaldab täiendavad Linuxi partitsioonid."
+
+msgid "Rename"
+msgstr "Muuda nime"
+
+msgid "Repair"
+msgstr "Parandus"
+
+msgid "Repair core packages"
+msgstr "Parandage põhipakette"
+
+msgid "Repair system"
+msgstr "Remondisüsteem"
+
+msgid "Repair with DNF"
+msgstr "Parandamine DNF-ga"
+
+msgid "Repair…"
+msgstr "Parandamine…"
+
+msgid "Report"
+msgstr "Aruanne"
+
+msgid "Requires a known host and key."
+msgstr "Nõuab teada host ja võti."
+
+msgid "Requires signed installation media."
+msgstr "Nõuab allkirjastatud installikandjat."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Nõuab selle seadme algset GPT varukoopiat."
+
+msgid "Rescue image size"
+msgstr "Päästepildi suurus"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Reserveeri Fedorale vähemalt 40 GiB."
+
+msgid "Reset"
+msgstr "Lähtesta"
+
+msgid "Reset Fedora"
+msgstr "Fedora lähtestamine"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Lähtestada IP ja DNS automaatselt?"
+
+msgid "Reset Linux"
+msgstr "Linuxi lähtestamine"
+
+msgid "Reset complete"
+msgstr "Lähtestamine lõpetatud"
+
+msgid "Restart"
+msgstr "Taaskäivita"
+
+msgid "Restart confirmation"
+msgstr "Taaskäivitamise kinnitus"
+
+msgid "Restart now?"
+msgstr "Taaskäivitada nüüd?"
+
+msgid "Restore"
+msgstr "Taasta"
+
+msgid "Restore a file from this archive"
+msgstr "Faili taastamine sellest arhiivist"
+
+msgid "Restore local kernel"
+msgstr "Kohaliku kerneli taastamine"
+
+msgid "Restore one file"
+msgstr "Ühe faili taastamine"
+
+msgid "Restore stock"
+msgstr "Varude taastamine"
+
+msgid "Restore stock layout"
+msgstr "Taastada stock paigutus"
+
+msgid "Restore the original swappiness."
+msgstr "Taastada algne swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Taasta vmlinuz sobivast RPM-iga kontrollitud linux.img failist. Säilita originaal. Alglaadimise pesa jääb muutumatuks."
+
+msgid "Restore your primary group"
+msgstr "Esmase rühma taastamine"
+
+msgid "Restores the Android data partition."
+msgstr "Taastab Android andmete partitsiooni."
+
+msgid "Resume"
+msgstr "Jätka"
+
+msgid "Resume chain"
+msgstr "Jätkamise ahel"
+
+msgid "Retry"
+msgstr "Proovi uuesti"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Tagasi koju, ühendage ext4 või exFAT ketas ja avage Backup."
+
+msgid "Review"
+msgstr "Läbivaatamine"
+
+msgid "Review and extract to a folder"
+msgstr "Läbivaatamine ja ekstraktimine kausta"
+
+msgid "Review errors and export a report"
+msgstr "Vigade läbivaatamine ja aruande eksportimine"
+
+msgid "Review required"
+msgstr "Ülevaatus on kohustuslik"
+
+msgid "Review…"
+msgstr "Läbivaatamine…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Andmete kadumise oht. Kontrollige sihtmärki."
+
+msgid "Role and state"
+msgstr "Roll ja olek"
+
+msgid "Role, speed and power"
+msgstr "Roll, kiirus ja võimsus"
+
+msgid "Root digest mismatch"
+msgstr "Juurfailisüsteem kontrollsumma ebakõla"
+
+msgid "Root only"
+msgstr "Ainult root"
+
+msgid "Root unverified"
+msgstr "Root ei ole kinnitatud"
+
+msgid "Rotation"
+msgstr "Pööramine"
+
+msgid "Running kernel"
+msgstr "Töötav kernel"
+
+msgid "Rust shell"
+msgstr "Rooste kest"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell või Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinuxi sildid"
+
+msgid "SHA finish"
+msgstr "SHA lõpetamine nurjus"
+
+msgid "SHA init"
+msgstr "SHA käivitamine nurjus"
+
+msgid "SHA update"
+msgstr "SHA värskendamine nurjus"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 on märgitud. Installimist ei toimu."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 vasted · Signeerimata"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 mittevastavus"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 kinnitatud"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 kinnitatud · Kontrolli allkirja"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 kinnitatud. Partitsiooni kirjutamist ei toimu."
+
+msgid "SSH destination"
+msgstr "SSH sihtkoht"
+
+msgid "SSH key only"
+msgstr "Ainult SSH võti"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH üle Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH parooliga"
+
+msgid "Safety checks"
+msgstr "Ohutuskontroll"
+
+msgid "Safety timer expire"
+msgstr "Ohutuse taimer aegub"
+
+msgid "Sample text"
+msgstr "Näidistekst"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Ainult näidistekst. Parooli ei sisestatud."
+
+msgid "Saturday"
+msgstr "laupäev"
+
+msgid "Save"
+msgstr "Salvesta"
+
+msgid "Save GPT"
+msgstr "Salvesta GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Salvesta GPT RAM-i"
+
+msgid "Save GPT to USB and check"
+msgstr "Salvesta GPT USB-le ja kontrolli"
+
+msgid "Save network   ·   Off"
+msgstr "Salvesta võrk ·   Väljas"
+
+msgid "Save network   ·   On"
+msgstr "Võrgu salvestamine ·   Sees"
+
+msgid "Save permissions"
+msgstr "Õiguste salvestamine"
+
+msgid "Save · Off"
+msgstr "Salvesta · Välja lülitatud"
+
+msgid "Save · On"
+msgstr "Salvesta · sisse lülitatud"
+
+msgid "Saved networks"
+msgstr "Salvestatud võrgud"
+
+msgid "Saved password"
+msgstr "Salvestatud parool"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Salvestatud · Taotluse esitamiseks ühendage uuesti"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Salvestab GPT varukoopia USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Skaala, heledus, teema ja pööramine"
+
+msgid "Scan"
+msgstr "Skaneerimine"
+
+msgid "Scanning"
+msgstr "Skaneerimine"
+
+msgid "Scanning…"
+msgstr "Skaneerimine…"
+
+msgid "Screen off"
+msgstr "Ekraan väljas"
+
+msgid "Screenshot"
+msgstr "Ekraanipilt"
+
+msgid "Search"
+msgstr "Otsing"
+
+msgid "Search folder"
+msgstr "Otsingukaust"
+
+msgid "Second only"
+msgstr "Ainult teine"
+
+msgid "Security and privacy"
+msgstr "Turvalisus ja privaatsus"
+
+msgid "Select"
+msgstr "Valimine"
+
+msgid "Select USB data partition"
+msgstr "Valige USB-andmepartitsioon"
+
+msgid "Select a layout or stock restore first."
+msgstr "Valige kõigepealt paigutus või varude taastamine."
+
+msgid "Select all"
+msgstr "Vali kõik"
+
+msgid "Select files"
+msgstr "Failide valimine"
+
+msgid "Select files and verify the copy"
+msgstr "Failide valimine ja koopia kinnitamine"
+
+msgid "Select second archive"
+msgstr "Vali teine arhiiv"
+
+msgid "Select the other slot to verify it."
+msgstr "Valige selle kinnitamiseks teine pesa."
+
+msgid "Select to preview"
+msgstr "Valige eelvaate kuvamiseks"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Valitud failid kopeeritakse USB-le ja neid kontrollitakse."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Saada allkirjastatud pilt või sisestage USB-draiv."
+
+msgid "Send the signature in ADB mode."
+msgstr "Saada allkiri ADB režiimis."
+
+msgid "September"
+msgstr "september"
+
+msgid "Serial shell"
+msgstr "Seeriakest"
+
+msgid "Serial shell active"
+msgstr "Serial shell aktiivne"
+
+msgid "Server active"
+msgstr "Server on aktiivne"
+
+msgid "Services"
+msgstr "Teenused"
+
+msgid "Session"
+msgstr "Seanss"
+
+msgid "Session closed. Sign in again."
+msgstr "Seanss suleti. Logige uuesti sisse."
+
+msgid "Session key installed."
+msgstr "Seansivõti paigaldatud."
+
+msgid "Session only"
+msgstr "Ainult seanss"
+
+msgid "Set SSH password"
+msgstr "Määra SSH parool"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Failid ja võtmed kaovad, kui võrguühendus katkeb."
+
+msgid "Set an SSH password"
+msgstr "Määra SSH parool"
+
+msgid "Set password and start SSH"
+msgstr "Parooli määramine ja SSH käivitamine"
+
+msgid "Set size"
+msgstr "Määra suurus"
+
+msgid "Set start"
+msgstr "Määra algus"
+
+msgid "Settings"
+msgstr "Seadistused"
+
+msgid "Settings · Could not save"
+msgstr "Seaded · Salvestamine nurjus"
+
+msgid "Setup"
+msgstr "Seadistamine"
+
+msgid "Setup preparation"
+msgstr "Seadistuse ettevalmistamine"
+
+msgid "Share Linux volume"
+msgstr "Jaga Linuxi kettad"
+
+msgid "Sharing /home over MTP"
+msgstr "/home jagamine MTP kaudu"
+
+msgid "Shell"
+msgstr "Kest"
+
+msgid "Shell and files"
+msgstr "Shell ja failid"
+
+msgid "Short image"
+msgstr "Pilt liiga lühike"
+
+msgid "Show"
+msgstr "Näitamine"
+
+msgid "Show partitions"
+msgstr "Näita partitsioone"
+
+msgid "Shrinking disabled"
+msgstr "Vähenemine keelatud"
+
+msgid "Sign in as an administrator"
+msgstr "Logige sisse administraatorina"
+
+msgid "Sign in to the terminal"
+msgstr "Logi terminali sisse"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Logi sisse oma kontoga Fedora Unustasid salasõna või kasutajanime? Ed25519 avalik võti ssh-key üle seeria."
+
+msgid "Signature check"
+msgstr "Allkirja kontrollimine"
+
+msgid "Signature present"
+msgstr "Allkirjastamine"
+
+msgid "Signed receipts"
+msgstr "Allkirjastatud kviitungid"
+
+msgid "Since install "
+msgstr "Alates paigaldamisest "
+
+msgid "Size"
+msgstr "Suurus"
+
+msgid "Size "
+msgstr "Suurus "
+
+msgid "Size ↓"
+msgstr "Suurus ↓"
+
+msgid "Slot"
+msgstr "Alglaadimispesa"
+
+msgid "Slot "
+msgstr "Alglaadimispesa "
+
+msgid "Slot change currently locked."
+msgstr "Slotivahetus on hetkel lukus."
+
+msgid "Slot unavailable"
+msgstr "Slot ei ole saadaval"
+
+msgid "Snapshot"
+msgstr "Hetktõmmis"
+
+msgid "Snapshots"
+msgstr "Hetktõmmised"
+
+msgid "Sorting"
+msgstr "Sortimine"
+
+msgid "Source"
+msgstr "Lähtefail"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Allikas või paigaldatud USB-draiv puudub."
+
+msgid "Space"
+msgstr "Tühik"
+
+msgid "Space allocation"
+msgstr "Ruumi jaotamine"
+
+msgid "Space released   ·   "
+msgstr "Vabanenud ruum   ·   "
+
+msgid "Space · "
+msgstr "Tühik · "
+
+msgid "Speed / maximum"
+msgstr "Kiirus / maksimaalne"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabiilne versioon · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Etapiviisiline"
+
+msgid "Standalone Recovery"
+msgstr "Eraldiseisev taastamine"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Eraldiseisev taastamine · PID 1"
+
+msgid "Start"
+msgstr "Käivita"
+
+msgid "Start "
+msgstr "Algus "
+
+msgid "Start ZRAM"
+msgstr "ZRAM- i käivitamine"
+
+msgid "Start backup"
+msgstr "Alusta varundamist"
+
+msgid "Start repair"
+msgstr "Alusta remonti"
+
+msgid "Starting"
+msgstr "Käivitamisel"
+
+msgid "Starting ADB…"
+msgstr "ADB käivitamine…"
+
+msgid "Starting network services…"
+msgstr "Võrguteenuste käivitamine…"
+
+msgid "Status"
+msgstr "Olek"
+
+msgid "Stock images required"
+msgstr "Stock pildid nõutav"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Stock userdata suuruse konflikt. Reguleerige jagunemist."
+
+msgid "Stop"
+msgstr "Peata"
+
+msgid "Stop SSH"
+msgstr "Peata SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Tühja ZRAM-i peatamine"
+
+msgid "Stop network"
+msgstr "Võrgu peatamine"
+
+msgid "Stop networking and serial first."
+msgstr "Peatage võrguühendus ja jadaühendus kõigepealt."
+
+msgid "Stop networking before starting ADB."
+msgstr "Peatage võrguühendus enne ADB käivitamist."
+
+msgid "Stop networking first."
+msgstr "Lõpetage esmalt võrgustiku loomine."
+
+msgid "Stop serial first."
+msgstr "Peata seeria esimene."
+
+msgid "Stop sharing"
+msgstr "Ühiskasutuse peatamine"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Lõpeta jagamine pärast ülekannet. Kontrolli Fedora / Xiaomi ZIP-is. Ülekanne kirjutab ainult RAM-i."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Peatage esmalt võrguseanss Wi-Fi lehel."
+
+msgid "Stopping"
+msgstr "Peatamine"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Peatub vea korral. Lõpetatud koopiad jäävad alles."
+
+msgid "Storage"
+msgstr "Ladustamise ruum"
+
+msgid "Storage check"
+msgstr "Ladustamise kontroll"
+
+msgid "Storage or system change"
+msgstr "Ladustamise või süsteemi muutmine"
+
+msgid "Storage usage"
+msgstr "Salvestusruumi kasutamine"
+
+msgid "Storage —"
+msgstr "Ladustamine"
+
+msgid "Stylus"
+msgstr "Pliiats"
+
+msgid "Summary"
+msgstr "Kokkuvõte"
+
+msgid "Summary exported"
+msgstr "Eksportitud kokkuvõte"
+
+msgid "Sunday"
+msgstr "pühapäev"
+
+msgid "Super digest mismatch"
+msgstr "Vigane kontrollsumma super jaoks"
+
+msgid "Supported"
+msgstr "Toetatud"
+
+msgid "Suspended"
+msgstr "Peatatud"
+
+msgid "Swap"
+msgstr "Vahemälu"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap kasutusel · kustutatakse taaskäivitusel"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Vahemälu · Vähemalt 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap trend"
+
+msgid "Swipe up to unlock"
+msgstr "Pühkige avamiseks üles"
+
+msgid "Sync failed"
+msgstr "Sünkroonimine nurjus"
+
+msgid "System and disk"
+msgstr "Süsteem ja ketas"
+
+msgid "System archives"
+msgstr "Süsteemi arhiivid"
+
+msgid "System files can be changed or deleted."
+msgstr "Süsteemi faile saab muuta või kustutada."
+
+msgid "System health"
+msgstr "Süsteemi seisund"
+
+msgid "System repair"
+msgstr "Süsteemi parandamine"
+
+msgid "System slot"
+msgstr "Süsteemi pesa"
+
+msgid "System slots"
+msgstr "Süsteemi alglaadimise pesa"
+
+msgid "System summary"
+msgstr "Süsteemi kokkuvõte"
+
+msgid "System terminal"
+msgstr "Süsteemi terminal"
+
+msgid "Tap for SFTP and resume"
+msgstr "Puudutage SFTP jaoks ja jätkake"
+
+msgid "Tap to change a filter"
+msgstr "Puudutage filtri muutmiseks"
+
+msgid "Target"
+msgstr "Sihtmärk"
+
+msgid "Target folder already exists."
+msgstr "Sihtkaust on juba olemas."
+
+msgid "Task"
+msgstr "Ülesanne"
+
+msgid "Task session"
+msgstr "Ülesannete seanss"
+
+msgid "Temperature"
+msgstr "Temperatuur"
+
+msgid "Temporary RAM session"
+msgstr "Ajutine RAM-i seanss"
+
+msgid "Temporary files · RAM"
+msgstr "Ajutised failid · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Terminali limiit"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Alglaadimistõmmist ja tagasipööramise teed ei saa kinnitada. Hoia aktiivne pesa alles."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Sihtkoht erineb allikast. Jätke originaal alles ja proovige mõnda teist draivi."
+
+msgid "The original GPT cannot restore files."
+msgstr "Algne GPT ei saa faile taastada."
+
+msgid "Thermals"
+msgstr "Soojusenergia"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Neid rolle ei saa lisada Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "See varukoopia ei sisalda kodufaile."
+
+msgid "This control requires an active desktop session."
+msgstr "See juhtelement nõuab aktiivset töölauaseanssi."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "See toiming nõuab installitud Fedora administraatorit."
+
+msgid "Thursday"
+msgstr "neljapäev"
+
+msgid "Timeout"
+msgstr "Aegumine"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "Total DNF cache "
+msgstr "DNF vahemälu kokku "
+
+msgid "Touch to apply"
+msgstr "Puuduta rakendamiseks"
+
+msgid "Trailing image bytes"
+msgstr "Lisabaite pärast pilti"
+
+msgid "Transfer cancelled."
+msgstr "Ülekanne tühistatud."
+
+msgid "Transfer complete"
+msgstr "Edastamine lõpule viidud"
+
+msgid "Transfer error"
+msgstr "Edastamise viga"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Ainult ülekandmine · Installimiseks on vaja allkirja"
+
+msgid "Transfer state unavailable."
+msgstr "Ülekande olek pole saadaval."
+
+msgid "Truncated ZIP member"
+msgstr "Mittetäielik fail ZIP-is"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Usaldusväärne arvuti · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Usaldusväärsed arvutid"
+
+msgid "Tuesday"
+msgstr "teisipäev"
+
+msgid "Turbo charge"
+msgstr "Turbo laadimine"
+
+msgid "Turbo charging"
+msgstr "Turbo laadimise funktsioon"
+
+msgid "Two Fedora copies"
+msgstr "Kaks Fedora koopiat"
+
+msgid "Type WRITE to confirm"
+msgstr "Kinnitamiseks tippige WRITE"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Sisesta kinnitamiseks · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ja omandiõigus"
+
+msgid "UFS driver"
+msgstr "UFS draiveri viga"
+
+msgid "UFS free"
+msgstr "UFS vaba"
+
+msgid "UFS partitions"
+msgstr "UFS partitsioonid"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Varuplokid"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Igal valikul on oma varukoopia ahel"
+
+msgid "USB + network"
+msgstr "USB + võrk"
+
+msgid "USB Connection"
+msgstr "USB-ühendus"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB-ketas / Täielik Linuxi partitsioon"
+
+msgid "USB and downloaded archives"
+msgstr "USB ja allalaaditud arhiivid"
+
+msgid "USB and snapshots"
+msgstr "USB ja hetktõmmised"
+
+msgid "USB backup"
+msgstr "USB varukoopia"
+
+msgid "USB backups"
+msgstr "USB varukoopiad"
+
+msgid "USB chain verified"
+msgstr "USB kett kinnitatud"
+
+msgid "USB change · Data loss risk"
+msgstr "USB vahetamine · Andmete kadumise oht"
+
+msgid "USB configured"
+msgstr "USB seadistatud"
+
+msgid "USB connection"
+msgstr "USB-ühendus"
+
+msgid "USB devices"
+msgstr "USB-seadmed"
+
+msgid "USB drive"
+msgstr "USB-mäluseade"
+
+msgid "USB error"
+msgstr "USB viga"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB kaust   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB vaba"
+
+msgid "USB image detected"
+msgstr "USB-pilt tuvastatud"
+
+msgid "USB input is detected automatically."
+msgstr "USB-sisend tuvastatakse automaatselt."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB või ADB · Originaal ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB partitsioon kirjutatud ja kontrollitud"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-poliitika blokeerib MTP enne sisselogimist."
+
+msgid "USB policy blocks data before login."
+msgstr "USB-poliitika blokeerib andmed enne sisselogimist."
+
+msgid "USB recovery media"
+msgstr "USB-taastekandja"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root kataloog · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB seadistamine"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB jagamine ootab seadme kinnitamist."
+
+msgid "USB tools"
+msgstr "USB tööriistad"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB pole saadaval. Jagamine on välja lülitatud."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ja SSH"
+
+msgid "Unallocated"
+msgstr "tühi ruum"
+
+msgid "Unavailable"
+msgstr "Pole saadaval"
+
+msgid "Undo"
+msgstr "Võta tagasi"
+
+msgid "Undo only the last unused creation"
+msgstr "Võta tagasi ainult viimane kasutamata loomine"
+
+msgid "Undo…"
+msgstr "Võta tagasi…"
+
+msgid "Unexpected UFS extent"
+msgstr "Ootamatu UFS vahemik"
+
+msgid "Unexpected shutdown"
+msgstr "Ootamatu väljalülitamine"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
+msgid "Unlock"
+msgstr "Eemalda lukustus"
+
+msgid "Unlock encrypted storage"
+msgstr "Avage krüpteeritud salvestusruum"
+
+msgid "Unlock rotation"
+msgstr "Pööramise lukust vabastamine"
+
+msgid "Unlock storage"
+msgstr "Avage salvestusruum"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Avage kõigepealt krüptitud ketas."
+
+msgid "Unmount"
+msgstr "Lahuta"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Eemalda Fedora ja käivita ainult lugemiseks mõeldud e2fsck kontroll."
+
+msgid "Unsafe device or power state"
+msgstr "Ohtlik seade või toiteolek"
+
+msgid "Unspecified failure"
+msgstr "Täpsustamata tõrge"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Toetamata või rikutud Uke püsivara ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Toetamata või kahjustatud fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Toetamata kasulik koormus"
+
+msgid "Unsupported sparse chunk"
+msgstr "Toetamata hõreda pildi plokk"
+
+msgid "Until reboot"
+msgstr "Kuni taaskäivitumiseni"
+
+msgid "Unverified partition geometry"
+msgstr "Kontrollimata partitsiooni geomeetria"
+
+msgid "Update"
+msgstr "Uuenda"
+
+msgid "Update Fedora"
+msgstr "Fedora uuendamine"
+
+msgid "Update or repair with DNF"
+msgstr "Värskendamine või parandamine DNF-ga"
+
+msgid "Updating"
+msgstr "Uuendamisel"
+
+msgid "Uptime"
+msgstr "Tööaeg"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Kasutage registreeritud SSH-võtit kuni 15 minutit.Võrgu lukustamine või peatamine lõpetab juurdepääsu."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Kasutage ainult ühekordselt kasutatavaid USB-kandjat. Failisüsteem muutumatu."
+
+msgid "Use key only"
+msgstr "Kasuta ainult võtit"
+
+msgid "Use the built-in touchscreen."
+msgstr "Kasutage sisseehitatud puuteekraani."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Kasutage puuteekraani ja sisestage oma parool."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Kasuta ainult usaldusväärseid Wi-Fi võrke. Valitud Fedora kasutaja saab sisse logida salasõnaga või registreeritud võtmega viie minuti jooksul. Kontrolli host sõrmejälge arvutis."
+
+msgid "User session"
+msgstr "Kasutaja seanss"
+
+msgid "Verified"
+msgstr "Kontrollitud"
+
+msgid "Verify"
+msgstr "Kontrolli"
+
+msgid "Verify ZIP"
+msgstr "Kontrolli ZIP-i"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Kontrollige ja laiendage ahelat samas sihtkohas"
+
+msgid "Verify and stage"
+msgstr "Kontrollige ja valmistage ette"
+
+msgid "Verify chain"
+msgstr "Kontrolli kett"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Kontrolli neli Fedora kujutist paigaldamiseks. Xiaomi püsivara kontrollimine ei kirjuta kunagi partitsioone."
+
+msgid "Verify host key · reget / reput"
+msgstr "Kontrolli host võti · reget / reput"
+
+msgid "Verify image"
+msgstr "Pildi kinnitamine"
+
+msgid "Verify installer…"
+msgstr "Paigaldaja kontrollimine…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Kontrollige kohalikku vmlinuz-faili"
+
+msgid "Verify this host key on your PC."
+msgstr "Kontrollige seda hostivõtit oma arvutis."
+
+msgid "Verifying"
+msgstr "Kontrollimine"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 kontrollimine…"
+
+msgid "View contents"
+msgstr "Vaata sisu"
+
+msgid "View log"
+msgstr "Logi näitamine"
+
+msgid "View logs"
+msgstr "Logi näitamine"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "HOIATUS — TÄIELIK KETASEJUURDLUS"
+
+msgid "WPA2 password"
+msgstr "WPA2 parool"
+
+msgid "Waiting for PC"
+msgstr "Arvuti ootamine"
+
+msgid "Waiting for a computer"
+msgstr "Arvuti ootamine"
+
+msgid "Waiting for host"
+msgstr "Oota host"
+
+msgid "Waiting for the computer"
+msgstr "Arvuti ootamine"
+
+msgid "Warm"
+msgstr "Soe"
+
+msgid "Warning"
+msgstr "Hoiatus"
+
+msgid "Watchdog"
+msgstr "Vaatleja"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog taimeri aegumine"
+
+msgid "Wear warning"
+msgstr "Kulumishoiatus"
+
+msgid "Wednesday"
+msgstr "kolmapäev"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-seade pole saadaval."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-seade pole hallatav."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi liides puudub."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-võrgu parool"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Ilma Fedorata töötavad Wi-Fi ja SSH RAM-is."
+
+msgid "Working"
+msgstr "Töötamine"
+
+msgid "Working…"
+msgstr "Töötamine…"
+
+msgid "Writable clone"
+msgstr "Kirjutatav kloon"
+
+msgid "Writable clone created"
+msgstr "Kirjutatav kloon loodud"
+
+msgid "Write"
+msgstr "Kirjuta"
+
+msgid "Write and verify"
+msgstr "Kirjutage ja kontrollige"
+
+msgid "Write failed"
+msgstr "Kirjutamine nurjus"
+
+msgid "Write image"
+msgstr "Kirjuta pilt"
+
+msgid "Write not verified. Check disk. "
+msgstr "Kirjutamine ei ole kinnitatud. Kontrolli ketast. "
+
+msgid "Write to partition…"
+msgstr "Kirjuta partitsioonile…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Kirjuta unverified. Säilita USB varukoopia."
+
+msgid "Writeback"
+msgstr "Tagasikirjutamine"
+
+msgid "Write…"
+msgstr "Kirjuta…"
+
+msgid "Writing image"
+msgstr "Pildi kirjutamine"
+
+msgid "Wrong UFS LUN"
+msgstr "Vale UFS loogikaüksus"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Te võite kaotada andmeid või takistada Linuxi käivitumist."
+
+msgid "Your Fedora password is required."
+msgstr "Sinu Fedora parool on nõutav."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Teie kodukataloogi jagatakse MTP kaudu"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Teie kodukaust · Kirjutuskaitstud käsud"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ja .sha256 ei sobi kokku. Hankige värske koopia."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM vajab vähemalt 1.5 GiB vaba ruumi."
+
+msgid "ext4 error"
+msgstr "ext4 viga"
+
+msgid "raw"
+msgstr "toores"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "taastamine · RAM ainult · 5 minutit"
+
+msgid "root · Writable"
+msgstr "root · Kirjutatav"
+
+msgid "‹  Back"
+msgstr "‹  Tagasi"

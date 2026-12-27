@@ -1,0 +1,3555 @@
+# Uke Recovery, nds. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: nds\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Heel"
+
+msgid "   Incremental"
+msgstr "   Bloots Ännern"
+
+msgid "   Path too long"
+msgstr "   Padd to lang"
+
+msgid "   ·   Connected"
+msgstr "   ·   Tokoppelt"
+
+msgid "   ·   First "
+msgstr "   ·   Eerst "
+
+msgid "   ·   Saved"
+msgstr "   ·   Sekert"
+
+msgid " GB free"
+msgstr " GB free"
+
+msgid " day"
+msgstr " Dag"
+
+msgid " days"
+msgstr " Daag"
+
+msgid " entries   ·   "
+msgstr " Indrääg   ·   "
+
+msgid " free"
+msgstr " free"
+
+msgid " items"
+msgstr " Indrääg"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Nettwarken   ·   Söök en Togrieppunkt ut"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " utsöcht"
+
+msgid " · Active"
+msgstr " · Aktiv"
+
+msgid " · External disk"
+msgstr " · Extern Plaat"
+
+msgid " · Fast"
+msgstr " · Gau"
+
+msgid " · High"
+msgstr " · Hooch"
+
+msgid " · Lowest battery"
+msgstr " · Sietst Batteriestand"
+
+msgid " · No battery data"
+msgstr " · Keen Batteriedaten"
+
+msgid " · Standard"
+msgstr " · Standard"
+
+msgid " · Trickle"
+msgstr " · Ladestand ophollen"
+
+msgid "+ Folder"
+msgstr "+ Orner"
+
+msgid "+ New folder"
+msgstr "+ Nieg Orner"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Maakt bloots daallaadt RPM-Paketen weg. Installeert Programmen un persöönlich Dateien blievt so, as se sünd."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Tominnst 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Tominnst 1 GiB as Reserve"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Utrichten op 1 MiB · super blifft bi Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 Pröven · Kiek toeerst den Bericht an"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Bi Torüch löppt de Konsool wieder"
+
+msgid "32 days"
+msgstr "32 Daag"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Du bruukst en Btrfs-Ünnerloopwark för de Wörtel un Ünnerstütten för Snappschöten."
+
+msgid "A modified super requires matching stock images."
+msgstr "Wenn super ännert is, bruukst Du de passen Orginaalafbillen."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "En ole Kernel-Logbook wöör funnen. Exporteer pstore, ehr Du nieg startst."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "En egen Ünnerloopwark warrt opstellt. Dat lopen Systeem un de Startutwahl blievt liek."
+
+msgid "A single eligible USB drive is required."
+msgstr "Du bruukst nau een brukenbor USB-Loopwark."
+
+msgid "A trusted system keyring is required."
+msgstr "Du bruukst en truut Slötelbund vun dat Systeem."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "Mit ADB kannst Du Dateien ut den Tohuusorner överdregen un Fehler söken. Prööv den Slötel vun en niegen Reekner extra. Afkoppeln beennt den Törn."
+
+msgid "ADB keys"
+msgstr "ADB-Slötels"
+
+msgid "About"
+msgstr "Över"
+
+msgid "Accent"
+msgstr "Kennklöör"
+
+msgid "Actions"
+msgstr "Akschonen"
+
+msgid "Active slot "
+msgstr "Aktiv Startsteed "
+
+msgid "Active slot  "
+msgstr "Aktiv Startsteed  "
+
+msgid "Active · Manage"
+msgstr "Aktiv · Plegen"
+
+msgid "Add"
+msgstr "Tofögen"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Föög toeerst Dien Slötel to. All SSH-Verbinnen warrt tomaakt un dat Anmellen mit Passwoort warrt utmaakt. Ahn Slötel blifft SSH ut."
+
+msgid "Adjust capacity"
+msgstr "Grött topassen"
+
+msgid "Administrator authentication"
+msgstr "Identiteetprööv för Systeemplegers"
+
+msgid "Administrator session"
+msgstr "Systeempleger-Törn"
+
+msgid "Advanced"
+msgstr "Verwiedert"
+
+msgid "Advanced profile required"
+msgstr "Verwiedert Profil deit noot"
+
+msgid "Advanced roles"
+msgstr "Verwiedert Rullen"
+
+msgid "After · Android + Fedora"
+msgstr "Achterna · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Utrichten"
+
+msgid "All"
+msgstr "All"
+
+msgid "All partitions"
+msgstr "All Partitschonen"
+
+msgid "Allocate space to both systems."
+msgstr "Wies beed Systemen Platz to."
+
+msgid "Allow ADB access?"
+msgstr "Togriep över ADB verlöven?"
+
+msgid "Allow once"
+msgstr "Eenmaal verlöven"
+
+msgid "Allow serial shell?"
+msgstr "Seriell Konsool verlöven?"
+
+msgid "Allow this computer?"
+msgstr "Dissen Reekner tolaten?"
+
+msgid "Always allow"
+msgstr "Jümmers verlöven"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Föhler för Ümgevenlicht nich verföögbor."
+
+msgid "An administrator password is required."
+msgstr "Du bruukst en Systeempleger-Passwoort."
+
+msgid "Analyze"
+msgstr "Ünnersöken"
+
+msgid "Android and OTA"
+msgstr "Android un OTA"
+
+msgid "Android layout"
+msgstr "Android-Opdelen"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Tominnst 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonym"
+
+msgid "Any"
+msgstr "Jichtenseen"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Jedeen mit Togriep op dat Loopwark kann disse niege Datei lesen. Op keen Partitschoon warrt schreven."
+
+msgid "Applied until reboot"
+msgstr "Gellt bet to’n Niegstart"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Fehlers automaatsch mit e2fsck richten. Maak toeerst en Sekerheitkopie. Wiedermaken?"
+
+msgid "Approval pending"
+msgstr "Tostimmen steiht noch ut"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Laat en niegen Reekner op den ADB-Schirm to."
+
+msgid "April"
+msgstr "April"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Archive already exists."
+msgstr "Dat Archiv gifft dat al."
+
+msgid "Archive and vault"
+msgstr "Archiv un Tresoor"
+
+msgid "Archive operation"
+msgstr "Archivakschoon"
+
+msgid "Archive operation failed. Retry."
+msgstr "Archivakschoon fehlslaan. Versöök dat nochmaal."
+
+msgid "Archives"
+msgstr "Archiven"
+
+msgid "Assume full ZIP"
+msgstr "Vun en heel ZIP utgahn"
+
+msgid "At least 12 characters"
+msgstr "Tominnst 12 Tekens"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Tominnst 12 Tekens · Bloots truut Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Tominnst 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Tominnst 50 GiB · Bloots Platz"
+
+msgid "At least 64 GiB"
+msgstr "Tominnst 64 GiB"
+
+msgid "August"
+msgstr "August"
+
+msgid "Authenticate at startup"
+msgstr "Identiteet bi’t Starten pröven"
+
+msgid "Authenticate for repair"
+msgstr "Identiteet för de Reparatuur pröven"
+
+msgid "Authentication"
+msgstr "Identiteetprööv"
+
+msgid "Authentication failed"
+msgstr "Identiteetprööv fehlslaan"
+
+msgid "Auto"
+msgstr "Automaatsch"
+
+msgid "Auto-rotate"
+msgstr "Automaatsch dreihen"
+
+msgid "Automatic brightness"
+msgstr "Automaatsch Helligkeit"
+
+msgid "Automatic diagnosis"
+msgstr "Automaatsch Fehlersöök"
+
+msgid "Available"
+msgstr "Verföögbor"
+
+msgid "Back"
+msgstr "Torüch"
+
+msgid "Back to partitions"
+msgstr "Torüch na de Partitschonen"
+
+msgid "Back to split"
+msgstr "Torüch na de Opdelen"
+
+msgid "Back up over SSH"
+msgstr "Över SSH sekern"
+
+msgid "Backup"
+msgstr "Sekerheitkopie"
+
+msgid "Backup acknowledgment"
+msgstr "Sekerheitkopie beglöven"
+
+msgid "Backup mismatch"
+msgstr "Sekerheitkopie passt nich"
+
+msgid "Backup passphrase"
+msgstr "Slötelsatz för de Sekerheitkopie"
+
+msgid "Backup tools"
+msgstr "Warktüüch för Sekerheitkopien"
+
+msgid "Backup verified · Review install"
+msgstr "Sekerheitkopie pröövt · Installatschoon nakieken"
+
+msgid "Backups"
+msgstr "Sekerheitkopien"
+
+msgid "Bad"
+msgstr "Leeg"
+
+msgid "Bad image digest"
+msgstr "Verkehrt Pröövsumm för dat Afbild"
+
+msgid "Bad sparse header"
+msgstr "Verkehrt Sparse-Kopp"
+
+msgid "Battery"
+msgstr "Batterie"
+
+msgid "Battery and temperature"
+msgstr "Batterie un Temperatuur"
+
+msgid "Battery health"
+msgstr "Batterietostand"
+
+msgid "Battery temperature"
+msgstr "Batterietemperatuur"
+
+msgid "Battery, thermals and storage"
+msgstr "Batterie, Temperatur un Spieker"
+
+msgid "Before and after"
+msgstr "Vörher un achterna"
+
+msgid "Before · "
+msgstr "Vörher · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Bloots leddig USB-Partitschoon. Lett sik nich torüchnehmen. Nich aftrecken."
+
+msgid "Blocked"
+msgstr "Blokeert"
+
+msgid "Boot"
+msgstr "Start"
+
+msgid "Boot and error logs"
+msgstr "Start- un Fehlerlogböker"
+
+msgid "Boot and slots"
+msgstr "Start un Startsteden"
+
+msgid "Boot chain"
+msgstr "Startkeed"
+
+msgid "Boot events"
+msgstr "Startbegeefnissen"
+
+msgid "Boot logs"
+msgstr "Startlogböker"
+
+msgid "Boot rescue"
+msgstr "Reddungsysteem starten"
+
+msgid "Boot rescue?"
+msgstr "Reddungsysteem starten?"
+
+msgid "Boot slot A?"
+msgstr "Vun Steed A starten?"
+
+msgid "Boot slot B?"
+msgstr "Vun Steed B starten?"
+
+msgid "Boot slots"
+msgstr "Startsteden"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Starttostand · 4 MiB doot noot"
+
+msgid "Boot system A"
+msgstr "Systeem A starten"
+
+msgid "Boot system B"
+msgstr "Systeem B starten"
+
+msgid "Boot timeout"
+msgstr "Tiet för’t Starten aflopen"
+
+msgid "Brightness"
+msgstr "Helligkeit"
+
+msgid "Brightness control unavailable."
+msgstr "Helligkeitsstüern nich verföögbor."
+
+msgid "Browse archives"
+msgstr "Archiven dörkieken"
+
+msgid "Browse files"
+msgstr "Dateien dörkieken"
+
+msgid "Browse members"
+msgstr "Indrääg dörkieken"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   För’t Klonen utsöken"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs-Snappschöten"
+
+msgid "Busy or duplicate target"
+msgstr "Teel besett oder dubbelt"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Bloots lesen"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Schrievbor"
+
+msgid "CHROOT options"
+msgstr "CHROOT-Optschonen"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Systeempleger · Schrievbor"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF wedderherstellen"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Systeem repareren"
+
+msgid "CPU auto"
+msgstr "CPU automaatsch"
+
+msgid "CPU saver"
+msgstr "CPU-Spoorbedrief"
+
+msgid "Cache"
+msgstr "Twischenspieker"
+
+msgid "Calibration required"
+msgstr "Kalibreren deit noot"
+
+msgid "Cancel"
+msgstr "Afbreken"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora lett sik nich finnen oder inhangen."
+
+msgid "Cannot inspect files."
+msgstr "Dateien laat sik nich ünnersöken."
+
+msgid "Cannot open file session."
+msgstr "Dateitörn lett sik nich opmaken."
+
+msgid "Cannot open provisioning input"
+msgstr "Ingaav för’t Inrichten lett sik nich opmaken"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Archiv lett sik nich lesen. Linken, besünner Dateien un unseker Padden warrt afwiest. Hööchstens 10,000 Indrääg un 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Slötels laat sik nich lesen"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Dit Archiv lett sik nich bruken. Prööv den Ruutgever sien Ünnerschrift."
+
+msgid "Capacity"
+msgstr "Grött"
+
+msgid "Capacity unknown"
+msgstr "Grött nich begäng"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Opnehmen fehlslaan. Prööv Dien Anmellen, de Batterie un de USB-Verbinnen."
+
+msgid "Change GPT"
+msgstr "GPT ännern"
+
+msgid "Changed"
+msgstr "Ännert"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Ännern warrt op de Plaat sekert. En verkehrt Befehl kann dat Starten vun Fedora verhinnern. Giff exit in, wenn Du rut wullt."
+
+msgid "Charging"
+msgstr "Bi to laden"
+
+msgid "Check"
+msgstr "Pröven"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Prööv de Fedora-Warktüüch un Verlöven."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Prööv USB, de ZIP-Grött un den freen RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Prööv Wi-Fi un Dien SSH-Slötel."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Prööv Wi-Fi, dat SSH-Teel, known_hosts un id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ext4 pröven un repareren"
+
+msgid "Check available memory and session."
+msgstr "Prööv den verföögboren Spieker un den Törn."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Prööv den Batterietostand, den Ladestand (tominnst 40%), den Platz för Fedora (8 GiB) un de Archivgrenzen. Laat op dat Teel 2 GiB free."
+
+msgid "Check battery, packages and storage."
+msgstr "Prööv Batterie, Paketen un Spieker."
+
+msgid "Check charge and free space."
+msgstr "Prööv Batteriestand un freen Platz."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Prööv fehlslaan. GPT nich ännert."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Prööv fehlslaan. Prööv Loopwark un Batterie."
+
+msgid "Check kernel"
+msgstr "Kernel pröven"
+
+msgid "Check password length"
+msgstr "Passwoortlängde pröven"
+
+msgid "Check space and battery."
+msgstr "Prööv Platz un Batterie."
+
+msgid "Check system"
+msgstr "Systeem pröven"
+
+msgid "Check system health"
+msgstr "Systeemtostand pröven"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Prööv de USB-Keed, den Slötelsatz, den Platz un den Teelnaam. Vörhannen Dateien warrt nienich överschreven."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Prööv dat Datenkavel un den USB-Anschluss bi den Reekner. Versöök dat Tokoppeln nochmaal."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Prööv dat ext4-USB-Loopwark un den Slötelsatz. Bloots ünnerstütt Partitschonen, de nüms bruukt, laat sik lesen. Vörhannen Dateien blievt bestahn."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Prööv de hele Sekerheitkopie un elke Schakel op dat sülve Teel. Wenn dat noot deit, maak en niege hele Sekerheitkopie."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Prööv de Paketdatenbank, frisch Fedora op oder installeer de Grundpaketen nieg. Frisch de Ansicht op för dat niegste DNF-Logbook."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Söök in’t verleden Startlogbook na aflopen Tieden. Koppel USB-Reedschappen af un versöök dat nochmaal."
+
+msgid "Check your input."
+msgstr "Prööv Dien Ingaav."
+
+msgid "Check, upgrade or repair"
+msgstr "Pröven, opfrischen oder repareren"
+
+msgid "Checking SSH…"
+msgstr "SSH warrt pröövt…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP-Pröövsumm warrt pröövt…"
+
+msgid "Checking signature and contents…"
+msgstr "Ünnerschrift un Inholt warrt pröövt…"
+
+msgid "Checking system…"
+msgstr "Systeem warrt pröövt…"
+
+msgid "Choose a home file to restore"
+msgstr "Söök en Datei ut den Tohuusorner ut för’t Wedderherstellen"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Söök en niegen Naam in en vörhannen Orner ut."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Söök en Partitschoon ut   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "En Nieginstallatschoon deit all Brukerdaten weg. Op super, userdata un de aktiven Partitschonen dtbo un boot warrt schreven. Prööv Dien Sekerheitkopien un den externen Reddungsweg."
+
+msgid "Clean packages"
+msgstr "Paketen oprümen"
+
+msgid "Cleanup"
+msgstr "Oprümen"
+
+msgid "Cleanup plan"
+msgstr "Oprüümplaan"
+
+msgid "Clear"
+msgstr "Leddigmaken"
+
+msgid "Clear history"
+msgstr "Vörgeschicht wegdoon"
+
+msgid "Clear package cache"
+msgstr "Paket-Twischenspieker leddigmaken"
+
+msgid "Clear sideload files"
+msgstr "Sideload-Dateien wegdoon"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Klock nich verföögbor. Gliek de Tiet in Fedora af."
+
+msgid "Close"
+msgstr "Tomaken"
+
+msgid "Close connections first"
+msgstr "Toeerst Verbinnen tomaken"
+
+msgid "Close terminal"
+msgstr "Konsool tomaken"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Maak de Överdregen to un bruuk en lokaal Systeempleger-Törn."
+
+msgid "Close transfers first."
+msgstr "Maak toeerst de Överdregen to."
+
+msgid "Cold"
+msgstr "Koolt"
+
+msgid "Columns"
+msgstr "Striepen"
+
+msgid "Compare"
+msgstr "Verglieken"
+
+msgid "Compare home files in two archives"
+msgstr "Tohuusdateien in twee Archiven verglieken"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB-Slötel verglieken · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Fingerafdruck vun den PC verglieken"
+
+msgid "Completed"
+msgstr "Fardig"
+
+msgid "Confirm"
+msgstr "Beglöven"
+
+msgid "Confirm action"
+msgstr "Akschoon beglöven"
+
+msgid "Confirm on device"
+msgstr "Op de Reedschap beglöven"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Beglööv dat op den inbuuten Anröögschirm."
+
+msgid "Confirm operation"
+msgstr "Vörgang beglöven"
+
+msgid "Confirmation mismatch"
+msgstr "Beglöven passt nich"
+
+msgid "Confirmed"
+msgstr "Beglöövt"
+
+msgid "Connect"
+msgstr "Tokoppeln"
+
+msgid "Connect a USB data cable"
+msgstr "USB-Datenkavel tokoppeln"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Koppel för MTP en USB-Datenkavel to."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Koppel en USB-Datenkavel an en PC to."
+
+msgid "Connect from PC"
+msgstr "Vun’n PC ut tokoppeln"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Koppel een ext4-USB-Loopwark mit freen Platz to. Bloots de Partitschonentabell warrt ännert. Dateien warrt nich verschaven un keen Bedriefsysteem warrt installeert. Daten köönt wegkamen."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Koppel toeerst Wi-Fi to."
+
+msgid "Connect with password"
+msgstr "Mit Passwoort tokoppeln"
+
+msgid "Connected"
+msgstr "Tokoppelt"
+
+msgid "Connecting"
+msgstr "An’t Tokoppeln"
+
+msgid "Connecting…"
+msgstr "An’t Tokoppeln…"
+
+msgid "Connection details"
+msgstr "Enkelheiten vun de Verbinnen"
+
+msgid "Connection failed"
+msgstr "Tokoppeln fehlslaan"
+
+msgid "Connection failed. Check the password."
+msgstr "Tokoppeln fehlslaan. Prööv dat Passwoort."
+
+msgid "Connections"
+msgstr "Verbinnen"
+
+msgid "Continue"
+msgstr "Wiedermaken"
+
+msgid "Continue to Fedora"
+msgstr "Na Fedora wiedergahn"
+
+msgid "Cool"
+msgstr "Köhl"
+
+msgid "Copied and verified"
+msgstr "Kopeert un pröövt"
+
+msgid "Copy"
+msgstr "Koperen"
+
+msgid "Copy and verify"
+msgstr "Koperen un pröven"
+
+msgid "Copy files to USB"
+msgstr "Dateien na USB koperen"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopeer toeerst, wenn Du Dateien na en anner Plaat verschuffst."
+
+msgid "Copy here"
+msgstr "Hierhen koperen"
+
+msgid "Copy queue"
+msgstr "Kopeertöövreeg"
+
+msgid "Copy to"
+msgstr "Koperen na"
+
+msgid "Copying"
+msgstr "Bi to koperen"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU-Bedriefoort lett sik nich för all Koppeln instellen."
+
+msgid "Could not save. Remove a key."
+msgstr "Sekern fehlslaan. Maak en Slötel weg."
+
+msgid "Create"
+msgstr "Opstellen"
+
+msgid "Create ZIP"
+msgstr "ZIP opstellen"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Snappschoot oder schrievbor Kopie opstellen"
+
+msgid "Create folder"
+msgstr "Orner opstellen"
+
+msgid "Create…"
+msgstr "Opstellen…"
+
+msgid "Critical"
+msgstr "Kritisch"
+
+msgid "Current administrator session"
+msgstr "Lopen Systeempleger-Törn"
+
+msgid "Current boot"
+msgstr "Aktuell Start"
+
+msgid "Current layout"
+msgstr "Opdelen nu"
+
+msgid "Current layout and new plan"
+msgstr "Opdelen nu un nieg Plaan"
+
+msgid "Custom names and order"
+msgstr "Egen Naams un Reeg"
+
+msgid "Cut"
+msgstr "Knippen"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE vörbereiden"
+
+msgid "DNF cache"
+msgstr "DNF-Twischenspieker"
+
+msgid "DNF check"
+msgstr "DNF-Prööv"
+
+msgid "DNF completed."
+msgstr "DNF is fardig."
+
+msgid "DNF job running…"
+msgstr "DNF-Opgaav löppt…"
+
+msgid "DNF packages"
+msgstr "DNF-Paketen"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF installeert bash, coreutils, rpm un dnf5 nieg. Laat den Stroom an, bet de Opgaav fardig is."
+
+msgid "DNF reported an error."
+msgstr "DNF hett en Fehler meldt."
+
+msgid "DNF update"
+msgstr "DNF-Opfrischen"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF frischt den Brukerrebeet vun Fedora op. Kernel-, Recovery- un Startpaketen blievt buten vör. Laat den Stroom an, bet de Opgaav fardig is."
+
+msgid "Dark"
+msgstr "Düüster"
+
+msgid "Data allocation"
+msgstr "Platz för Daten"
+
+msgid "Data loss consent"
+msgstr "Datenverlust tolaten"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Daten köönt wegkamen. Tipp dat för’t Beglöven nau so in."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Daten op de utsöchte Partitschoon köönt wegkamen. Prööv Dien Sekerheitkopie un de Partitschoonsnummer. Dat Schrieven lett sik nich afbreken."
+
+msgid "Data partitions"
+msgstr "Datenpartitschonen"
+
+msgid "Data · "
+msgstr "Daten · "
+
+msgid "Date ↓"
+msgstr "Datum ↓"
+
+msgid "Dead"
+msgstr "Doot"
+
+msgid "December"
+msgstr "Dezember"
+
+msgid "Decrypt"
+msgstr "Opslöteln"
+
+msgid "Decrypt file"
+msgstr "Datei opslöteln"
+
+msgid "Delete"
+msgstr "Wegdoon"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Konten, persöönlich Daten un toföögt Programmen wegdoon?"
+
+msgid "Delete files"
+msgstr "Dateien wegdoon"
+
+msgid "Delete staged files?"
+msgstr "Praatmaakt Dateien wegdoon?"
+
+msgid "Delete…"
+msgstr "Wegdoon…"
+
+msgid "Deny"
+msgstr "Afwiesen"
+
+msgid "Dependencies"
+msgstr "Afhangigkeiten"
+
+msgid "Dependencies and core files"
+msgstr "Afhangigkeiten un Grunddateien"
+
+msgid "Desktop"
+msgstr "Schriefdisch"
+
+msgid "Details"
+msgstr "Enkelheiten"
+
+msgid "Detected"
+msgstr "Funnen"
+
+msgid "Device"
+msgstr "Reedschap"
+
+msgid "Device mode"
+msgstr "Reedschap-Bedriefoort"
+
+msgid "Device status"
+msgstr "Reedschaptostand"
+
+msgid "Device, versions and installation"
+msgstr "Reedschap, Verschonen un Installatschoon"
+
+msgid "Devices"
+msgstr "Reedschappen"
+
+msgid "Diagnose"
+msgstr "Fehlers söken"
+
+msgid "Diagnostics"
+msgstr "Diagnostik"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostik un RPM-Heelheit"
+
+msgid "Disabled"
+msgstr "Utmaakt"
+
+msgid "Discard RAM copy"
+msgstr "RAM-Kopie wegsmieten"
+
+msgid "Discharging"
+msgstr "Bi to entladen"
+
+msgid "Disconnect"
+msgstr "Afkoppeln"
+
+msgid "Disconnected"
+msgstr "Afkoppelt"
+
+msgid "Disk"
+msgstr "Plaat"
+
+msgid "Disk & network"
+msgstr "Plaat un Nettwark"
+
+msgid "Disk check"
+msgstr "Plaatprööv"
+
+msgid "Disk passphrase"
+msgstr "Slötelsatz för de Plaat"
+
+msgid "Disk report"
+msgstr "Plaatbericht"
+
+msgid "Disk response unavailable"
+msgstr "Keen Antwoort vun de Plaat"
+
+msgid "Disk usage"
+msgstr "Plaatbeleggen"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Plaat · UFS + USB   /   Nettwark · Ahn Loopback"
+
+msgid "Display"
+msgstr "Schirm"
+
+msgid "Display and CPU"
+msgstr "Schirm un CPU"
+
+msgid "Display and appearance"
+msgstr "Schirm un Utsehn"
+
+msgid "Display, security and input"
+msgstr "Schirm, Sekerheit un Ingaav"
+
+msgid "Done"
+msgstr "Fardig"
+
+msgid "Download"
+msgstr "Daalladen"
+
+msgid "Download system archive"
+msgstr "Systeemarchiv daalladen"
+
+msgid "Downloading"
+msgstr "Bi to daalladen"
+
+msgid "Downloading system…"
+msgstr "Systeem warrt daallaadt…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Daalladen un ADB-Sideload"
+
+msgid "Dual"
+msgstr "Dubbelt"
+
+msgid "Duplicate files"
+msgstr "Dubbelte Dateien"
+
+msgid "Each account has its own trusted computers."
+msgstr "Elkeen Konto hett sien egen truuten Reekners."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Elkeen Systeemkopie passt to ehr Startsteed."
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Empty folder"
+msgstr "Leddig Orner"
+
+msgid "Enable 5 min"
+msgstr "För 5 min anmaken"
+
+msgid "Enabled"
+msgstr "Anmaakt"
+
+msgid "Encrypt"
+msgstr "Verslöteln"
+
+msgid "Encrypt and back up"
+msgstr "Verslöteln un sekern"
+
+msgid "Encrypt file"
+msgstr "Datei verslöteln"
+
+msgid "Encrypted USB backup"
+msgstr "Verslötelt USB-Sekerheitkopie"
+
+msgid "Encrypted partition backups"
+msgstr "Verslötelt Partitschoonskopien"
+
+msgid "Encrypted remote backup"
+msgstr "Verslötelt Sekerheitkopie op en anner Reekner"
+
+msgid "Encryption"
+msgstr "Verslöteln"
+
+msgid "Enter"
+msgstr "Ingeven"
+
+msgid "Enter the backup passphrase."
+msgstr "Giff den Slötelsatz för de Sekerheitkopie in."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Giff de oorsprüngliche Grött vun userdata för de Vöransicht in."
+
+msgid "Erase"
+msgstr "Wegdoon"
+
+msgid "Erase all data and install"
+msgstr "All Daten wegdoon un installeren"
+
+msgid "Erase and install"
+msgstr "Wegdoon un installeren"
+
+msgid "Error "
+msgstr "Fehler "
+
+msgid "Error help"
+msgstr "Hülp bi Fehlers"
+
+msgid "Errors"
+msgstr "Fehlers"
+
+msgid "Errors corrected."
+msgstr "Fehlers richt."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Fehlers funnen. Maak en Sekerheitkopie, ehr Du dat automaatsche Repareren utprobeerst."
+
+msgid "Estimate"
+msgstr "Afschatten"
+
+msgid "Estimate includes excluded files."
+msgstr "Ok utslaten Dateien warrt mitreekt."
+
+msgid "Estimate unavailable"
+msgstr "Afschatten nich mööglich"
+
+msgid "Estimated full in · "
+msgstr "Na’t Afschatten vull in · "
+
+msgid "Estimated wear · A"
+msgstr "Afschatten Versliet · A"
+
+msgid "Estimated wear · B"
+msgstr "Afschatten Versliet · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Start, Firmware, begäng Slötels un Twischenspiekers blievt buten vör."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Ahn Togaven · 0 – 100%"
+
+msgid "Execute"
+msgstr "Utföhren"
+
+msgid "Existing dual boot"
+msgstr "Vörhannen Dubbelstart"
+
+msgid "Existing files are preserved."
+msgstr "Vörhannen Dateien blievt bestahn."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Vörhannen Partitschonen laat sik nich tweemaal tellen."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "För Uke Fedora warrt manifest.json, SHA256SUMS, boot.img un linux.img oder userdata.img verwacht."
+
+msgid "Expired"
+msgstr "Aflopen"
+
+msgid "Export"
+msgstr "Exporteren"
+
+msgid "Export as a file on USB"
+msgstr "As Datei na USB exporteren"
+
+msgid "Export image"
+msgstr "Afbild exporteren"
+
+msgid "Export to USB"
+msgstr "Na USB exporteren"
+
+msgid "Export unencrypted image to USB"
+msgstr "Nich verslötelt Afbild na USB exporteren"
+
+msgid "External volume"
+msgstr "Extern Loopwark"
+
+msgid "Extract"
+msgstr "Utpacken"
+
+msgid "Extract to folder"
+msgstr "Na Orner utpacken"
+
+msgid "Extraction folder"
+msgstr "Orner för’t Utpacken"
+
+msgid "Extras"
+msgstr "Togaven"
+
+msgid "Failed service start"
+msgstr "Deenststart fehlslaan"
+
+msgid "Failed services"
+msgstr "Fehlslaan Deensten"
+
+msgid "Failed. Check your entries."
+msgstr "Fehlslaan. Prööv Dien Ingaven."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot-Poor praatmaakt"
+
+msgid "February"
+msgstr "Feberwaar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   Schrievbor CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-Dateien un de Tohuusorner vun dit Konto. Start, Firmware, begäng Slötels un Twischenspiekers blievt buten vör. Persöönlich Dateien köönt schuulnsweert Daten bargen."
+
+msgid "Fedora in "
+msgstr "Fedora in "
+
+msgid "Fedora only"
+msgstr "Bloots Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora-Paketen"
+
+msgid "Fedora repair center"
+msgstr "Reparatuursteed för Fedora"
+
+msgid "Fedora root"
+msgstr "Fedora-Wörtel"
+
+msgid "Fedora root verified"
+msgstr "Fedora-Wörtel pröövt"
+
+msgid "Fedora share"
+msgstr "Fedora-Andeel"
+
+msgid "Fedora share (%)"
+msgstr "Fedora-Andeel (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora bruukt all Platz, de na de Togaven över is."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Tominnst 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lesen un schrieven"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, Plaat un Terminal"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub-Verschonen warrt haalt…"
+
+msgid "Fetching releases…"
+msgstr "Verschonen warrt haalt…"
+
+msgid "File changed. Select it again."
+msgstr "Datei ännert. Söök ehr nochmaal ut."
+
+msgid "File copy"
+msgstr "Dateikopie"
+
+msgid "File could not be saved"
+msgstr "Datei lett sik nich sekern"
+
+msgid "File details"
+msgstr "Datei-Enkelheiten"
+
+msgid "File integrity"
+msgstr "Dateiheelheit"
+
+msgid "File name"
+msgstr "Dateinaam"
+
+msgid "File operation in progress."
+msgstr "Dateiakschoon löppt."
+
+msgid "File restored"
+msgstr "Datei wedderherstellt"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Dateideenst anhollen. Dat Nettwark löppt wieder."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "För Dateifreegaav un Konsool bruukst Du en Systeempleger-Passwoort."
+
+msgid "File system"
+msgstr "Dateisysteem"
+
+msgid "File systems"
+msgstr "Dateisystemen"
+
+msgid "File transfer · Back to SSH"
+msgstr "Dateiöverdregen · Torüch na SSH"
+
+msgid "Files"
+msgstr "Dateien"
+
+msgid "Files and shell"
+msgstr "Dateien un Konsool"
+
+msgid "Files extracted"
+msgstr "Dateien utpackt"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "De Dateien kaamt in en niegen Orner Uke-… in Dien Tohuusorner. Vörhannen Dateien blievt bestahn."
+
+msgid "Filesystem"
+msgstr "Dateisysteem"
+
+msgid "Filesystem check"
+msgstr "Dateisysteemprööv"
+
+msgid "Filesystem clean."
+msgstr "Dateisysteem is in de Reeg."
+
+msgid "Filters"
+msgstr "Filtern"
+
+msgid "First install"
+msgstr "Eerstinstallatschoon"
+
+msgid "First only"
+msgstr "Bloots de eerst"
+
+msgid "Flashlight"
+msgstr "Taschlucht"
+
+msgid "Flashlight unavailable."
+msgstr "Taschlucht nich verföögbor."
+
+msgid "Flashlight · 60 s"
+msgstr "Taschlucht · 60 s"
+
+msgid "Folder"
+msgstr "Orner"
+
+msgid "Folders and permissions"
+msgstr "Ornern un Verlöven"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Maak för USB vun Tohuus ut Sekerheitkopie op."
+
+msgid "Forget"
+msgstr "Vergeten"
+
+msgid "Forget saved network?"
+msgstr "Sekert Nettwark vergeten?"
+
+msgid "Forget this computer"
+msgstr "Dissen Reekner vergeten"
+
+msgid "Format status unavailable"
+msgstr "Formateertostand nich verföögbor"
+
+msgid "Format unverified"
+msgstr "Formaat nich pröövt"
+
+msgid "Formatting ext4"
+msgstr "ext4 warrt formateert"
+
+msgid "Free space and cache"
+msgstr "Free Platz un Twischenspieker"
+
+msgid "Friday"
+msgstr "Freedag"
+
+msgid "Full"
+msgstr "Vull opladen"
+
+msgid "Full + reserve"
+msgstr "Heel + Reserve"
+
+msgid "Full backup"
+msgstr "Hele Sekerheitkopie"
+
+msgid "Full file backup"
+msgstr "Hele Sekerheitkopie vun de Dateien"
+
+msgid "Full or incremental"
+msgstr "Heel oder bloots Ännern"
+
+msgid "Full stall"
+msgstr "Allens steiht still"
+
+msgid "GPT and rollback"
+msgstr "GPT un Torüchsetten"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT-Ännern · Gefahr vun Datenverlust"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Wenn Du GPT ännerst, köönt Daten wegkamen. Dateisystemen warrt nich verschaven."
+
+msgid "GPT digest failed"
+msgstr "GPT-Pröövsumm berekenen fehlslaan"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT stellt keen Dateien wedder her. Du bruukst en egen Sekerheitkopie."
+
+msgid "GPT header checksum differs"
+msgstr "Pröövsumm vun den GPT-Kopp passt nich"
+
+msgid "GPT map and USB edits"
+msgstr "GPT-Koort un USB-Ännern"
+
+msgid "GPT name"
+msgstr "GPT-Naam"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT-Born nich heel leest"
+
+msgid "GPT tools"
+msgstr "GPT-Warktüüch"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT pröövt. Installeer de Systeemafbillen, ehr Du startst."
+
+msgid "Gateway"
+msgstr "Döörreekner"
+
+msgid "Generations"
+msgstr "Generatschonen"
+
+msgid "GitHub access or verification failed."
+msgstr "Togriep op GitHub oder Prööv fehlslaan."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, lokaal ZIP un USB"
+
+msgid "Go back"
+msgstr "Torüch gahn"
+
+msgid "Go to path · home / usb"
+msgstr "Na Padd gahn · home / usb"
+
+msgid "Good"
+msgstr "Goot"
+
+msgid "Graphics"
+msgstr "Grafik"
+
+msgid "Grid"
+msgstr "Gadder"
+
+msgid "Group"
+msgstr "Koppel"
+
+msgid "Grow…"
+msgstr "Grötter maken…"
+
+msgid "Help"
+msgstr "Hülp"
+
+msgid "Hidden"
+msgstr "Versteken"
+
+msgid "Hidden SSID"
+msgstr "Versteken SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Versteken Wi-Fi"
+
+msgid "Hide"
+msgstr "Versteken"
+
+msgid "Hide hidden files"
+msgstr "Versteken Dateien utblennen"
+
+msgid "Hide keyboard"
+msgstr "Tastatuur utblennen"
+
+msgid "History"
+msgstr "Vörgeschicht"
+
+msgid "Home"
+msgstr "Tohuus"
+
+msgid "Home files"
+msgstr "Tohuusdateien"
+
+msgid "Home files differing between the selected archives"
+msgstr "Tohuusdateien, de sik in de utsöchten Archiven ünnerscheedt"
+
+msgid "Home folder"
+msgstr "Tohuusorner"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Tohuusorner · Een Datei · Hööchstens 1 GiB"
+
+msgid "Hot"
+msgstr "Hitt"
+
+msgid "I understand. Continue"
+msgstr "Ik heff dat verstahn. Wiedermaken"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ik heff mien Sekerheitkopie un den Reddungsweg pröövt"
+
+msgid "I/O error"
+msgstr "In-/Utgaavfehler"
+
+msgid "Identifiers hidden."
+msgstr "Kenntekens versteken."
+
+msgid "Idle"
+msgstr "Töövt"
+
+msgid "Image"
+msgstr "Afbild"
+
+msgid "Image exported to USB"
+msgstr "Afbild na USB exporteert"
+
+msgid "Image overflow"
+msgstr "Afbild to groot"
+
+msgid "Image verified"
+msgstr "Afbild pröövt"
+
+msgid "Image · Read only"
+msgstr "Afbild · Bloots lesen"
+
+msgid "Incremental"
+msgstr "Bloots Ännern"
+
+msgid "Incremental backup"
+msgstr "Sekerheitkopie vun de Ännern"
+
+msgid "Information"
+msgstr "Informatschonen"
+
+msgid "Initramfs"
+msgstr "Startdateisysteem Initramfs"
+
+msgid "Input"
+msgstr "Ingaav"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "In en schrievbor chroot ünnersöken oder repareren"
+
+msgid "Install age"
+msgstr "Tiet siet de Installatschoon"
+
+msgid "Install stopped · "
+msgstr "Installatschoon anhollen · "
+
+msgid "Installation"
+msgstr "Installatschoon"
+
+msgid "Installation and partitioning"
+msgstr "Installeren un Opdelen"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Installatschoon blokeert. Prööv Törn un Plaat."
+
+msgid "Installed"
+msgstr "Installeert"
+
+msgid "Installed · Four partitions verified"
+msgstr "Installeert · Veer Partitschonen pröövt"
+
+msgid "Insufficient free space."
+msgstr "Nich noog free Platz."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nich noog Platz. Prööv de Grött un de Wahlpartitschonen."
+
+msgid "Interface language"
+msgstr "Spraak vun de Böversiet"
+
+msgid "Interface scale"
+msgstr "Grött vun de Böversiet"
+
+msgid "Internal layout"
+msgstr "Binnenopdelen"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Ünnerbraken Daalladen geiht automaatsch wieder"
+
+msgid "Invalid compressed data"
+msgstr "Komprimeert Daten gellt nich"
+
+msgid "Invalid extent"
+msgstr "Grenzen gellt nich"
+
+msgid "Invalid name"
+msgstr "Naam gellt nich"
+
+msgid "Invalid optional size."
+msgstr "Wahlgrött gellt nich."
+
+msgid "Invalid partition"
+msgstr "Partitschoon gellt nich"
+
+msgid "Invalid signature"
+msgstr "Ünnerschrift gellt nich"
+
+msgid "Invalid value. Check the size."
+msgstr "Weert gellt nich. Prööv de Grött."
+
+msgid "Irreversible · Active slot"
+msgstr "Lett sik nich torüchnehmen · Aktiv Startsteed"
+
+msgid "January"
+msgstr "Jannuaar"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi tokoppeln"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "KDE and GNOME"
+msgstr "KDE un GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Dateien wohren oder nieg anfangen"
+
+msgid "Keep my personal files"
+msgstr "Mien persöönlich Dateien wohren"
+
+msgid "Keep power and USB connected."
+msgstr "Laat Stroom un USB tokoppelt."
+
+msgid "Keep power and storage connected."
+msgstr "Laat Stroom un Spieker tokoppelt."
+
+msgid "Keep power on until completion."
+msgstr "Laat den Stroom an, bet dat fardig is."
+
+msgid "Keep power on until the job completes."
+msgstr "Laat den Stroom an, bet de Opgaav fardig is."
+
+msgid "Keep the system"
+msgstr "Systeem wohren"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Laat dat Tablett an, bet de Vörgang fardig is."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Wohr Dien Slötelsatz goot. He lett sik nich wedderherstellen."
+
+msgid "Kernel"
+msgstr "Kernel"
+
+msgid "Kernel and channel"
+msgstr "Kernel un Kanaal"
+
+msgid "Kernel oops"
+msgstr "Kernel-Fehler (Oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel-Panik"
+
+msgid "Kernel recovery"
+msgstr "Kernel wedderherstellen"
+
+msgid "Kernel · "
+msgstr "Kernel · "
+
+msgid "Key exists. Use session only."
+msgstr "Den Slötel gifft dat al. Bruuk em bloots för dissen Törn."
+
+msgid "Key installation failed."
+msgstr "Slötel-Installatschoon fehlslaan."
+
+msgid "Keyboard"
+msgstr "Tastatuur"
+
+msgid "Keyboard layout"
+msgstr "Tastatuurbeleggen"
+
+msgid "Keyboard layout and devices"
+msgstr "Tastatuurbeleggen un Reedschappen"
+
+msgid "Keys only"
+msgstr "Bloots Slötels"
+
+msgid "Keys only · 15 min"
+msgstr "Bloots Slötels · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Bloots lesen"
+
+msgid "Language"
+msgstr "Spraak"
+
+msgid "Language and input"
+msgstr "Spraak un Ingaav"
+
+msgid "Language name"
+msgstr "Plattdüütsch"
+
+msgid "Last byte"
+msgstr "Lest Byte"
+
+msgid "Latest known local package"
+msgstr "Niegst begäng lokaal Paket"
+
+msgid "Layout"
+msgstr "Opdelen"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Ännern an de Opdelen raakt den helen Datenrebeet."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Laat tominnst 64 GiB för Android över."
+
+msgid "Leaving cancels the download."
+msgstr "Wenn Du rutgeihst, brickt dat Daalladen af."
+
+msgid "Light"
+msgstr "Hell"
+
+msgid "Lines examined · "
+msgstr "Pröövt Regen · "
+
+msgid "Linux space"
+msgstr "Platz för Linux"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly-Kortfaten"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly ahn Togaven bruukt de oorsprüngliche userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Egen Instellen"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Ahn Utwahl"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Wahlpartitschonen"
+
+msgid "List"
+msgstr "List"
+
+msgid "List truncated"
+msgstr "List afkört"
+
+msgid "Local "
+msgstr "Lokaal "
+
+msgid "Local ZIP"
+msgstr "Lokaal ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Lokaal Nettwark   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Afsluten"
+
+msgid "Lock and monitor"
+msgstr "Afsluten un bekieken"
+
+msgid "Lock and session"
+msgstr "Afsluten un Törn"
+
+msgid "Lock private screens"
+msgstr "Privaat Schirmen afsluten"
+
+msgid "Lock rotation"
+msgstr "Dreihen sperren"
+
+msgid "Lock when idle at home"
+msgstr "Bi Nixdoon op de Tohuus-Siet afsluten"
+
+msgid "Locking cancels the paused queue."
+msgstr "Afsluten brickt de anhollen Töövreeg af."
+
+msgid "Locking ends authorization."
+msgstr "Afsluten beennt dat Verlööf."
+
+msgid "Logs"
+msgstr "Logböker"
+
+msgid "Looking for archives…"
+msgstr "Archiven warrt söcht…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Persöönlich Dateien"
+
+msgid "MTP + serial shell"
+msgstr "MTP + seriell Konsool"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lesen un schrieven"
+
+msgid "MTP · Read only"
+msgstr "MTP · Bloots lesen"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Maakt en lokaal Kopie vun dat Wörtel-Ünnerloopwark op dat sülve Loopwark. Ünnerloopwarken dor binnen blievt buten vör."
+
+msgid "Manage keys"
+msgstr "Slötels plegen"
+
+msgid "Manual"
+msgstr "Vun Hand"
+
+msgid "Manual capacity"
+msgstr "Grött vun Hand ingeven"
+
+msgid "March"
+msgstr "März"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "Measured power"
+msgstr "Meten Leisten"
+
+msgid "Memory"
+msgstr "Spieker"
+
+msgid "Memory in use"
+msgstr "Bruukt Spieker"
+
+msgid "Memory pressure · 10 s"
+msgstr "Spiekerdruck · 10 s"
+
+msgid "Memory settings"
+msgstr "Spiekerinstellen"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Dat Överdregen vun verslötelt Android-Daten is nich pröövt."
+
+msgid "Minimums"
+msgstr "Minnstweerten"
+
+msgid "Missing SSH public key."
+msgstr "Apen SSH-Slötel fehlt."
+
+msgid "Missing UFS partition"
+msgstr "UFS-Partitschoon fehlt"
+
+msgid "Missing signature"
+msgstr "Ünnerschrift fehlt"
+
+msgid "Mode"
+msgstr "Bedriefoort"
+
+msgid "Monday"
+msgstr "Maandag"
+
+msgid "More actions  ›"
+msgstr "Mehr Akschonen  ›"
+
+msgid "Mount"
+msgstr "Inhangen"
+
+msgid "Mount failure"
+msgstr "Inhangen fehlslaan"
+
+msgid "Mount read-only"
+msgstr "Bloots för’t Lesen inhangen"
+
+msgid "Mouse"
+msgstr "Muus"
+
+msgid "Move"
+msgstr "Verschuven"
+
+msgid "Move to"
+msgstr "Verschuven na"
+
+msgid "Moving"
+msgstr "Bi to verschuven"
+
+msgid "My files over USB"
+msgstr "Mien Dateien över USB"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Den Naam gifft dat al. Söök en niegen Naam ut."
+
+msgid "Name ↑"
+msgstr "Naam ↑"
+
+msgid "Name…"
+msgstr "Naam…"
+
+msgid "Network"
+msgstr "Nettwark"
+
+msgid "Network active"
+msgstr "Nettwark aktiv"
+
+msgid "Network backup"
+msgstr "Sekerheitkopie över Nettwark"
+
+msgid "Network operation failed"
+msgstr "Nettwarkakschoon fehlslaan"
+
+msgid "Network profiles"
+msgstr "Nettwarkprofilen"
+
+msgid "Network removed"
+msgstr "Nettwark wegmaakt"
+
+msgid "Network session ended."
+msgstr "Nettwarktörn is to Enn."
+
+msgid "Network task"
+msgstr "Nettwarkopgaav"
+
+msgid "Network · RX + TX"
+msgstr "Nettwark · RX + TX"
+
+msgid "New"
+msgstr "Nieg"
+
+msgid "New file path"
+msgstr "Nieg Dateipadd"
+
+msgid "New folder"
+msgstr "Nieg Orner"
+
+msgid "New unencrypted .img file"
+msgstr "Nieg, nich verslötelt .img-Datei"
+
+msgid "Next"
+msgstr "Nakamen"
+
+msgid "Next RAM terminal"
+msgstr "Nakamen RAM-Konsool"
+
+msgid "Next boot target"
+msgstr "Teel för den nakamen Start"
+
+msgid "Next boot · "
+msgstr "Nakamen Start · "
+
+msgid "No Android data or shared boot state."
+msgstr "Keen Android-Daten un keen deelt Starttostand."
+
+msgid "No IPv4"
+msgstr "Keen IPv4"
+
+msgid "No USB data link"
+msgstr "Keen USB-Datenverbinnen"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "För disse Utwahl weer keen USB-Vörgeschicht to finnen. Maak toeerst en hele Sekerheitkopie."
+
+msgid "No adjacent space"
+msgstr "Keen Platz dor blangen"
+
+msgid "No battery"
+msgstr "Keen Batterie"
+
+msgid "No differences in these home files."
+msgstr "Keen Verscheel bi disse Tohuusdateien."
+
+msgid "No disks"
+msgstr "Keen Platen"
+
+msgid "No eligible Fedora administrator."
+msgstr "Keen passen Fedora-Systeempleger."
+
+msgid "No eligible administrator"
+msgstr "Keen passen Systeempleger"
+
+msgid "No eligible archives."
+msgstr "Keen passen Archiven."
+
+msgid "No image"
+msgstr "Keen Afbild"
+
+msgid "No items yet."
+msgstr "Noch keen Indrääg."
+
+msgid "No matches"
+msgstr "Keen Drepers"
+
+msgid "No matching archives."
+msgstr "Keen Archiven passt."
+
+msgid "No networks found. Scan again."
+msgstr "Keen Nettwarken funnen. Söök nochmaal."
+
+msgid "No partitions in this view."
+msgstr "Keen Partitschonen in disse Ansicht."
+
+msgid "No password required"
+msgstr "Keen Passwoort nödig"
+
+msgid "No records"
+msgstr "Keen Indrääg"
+
+msgid "No records available."
+msgstr "Keen Indrääg verföögbor."
+
+msgid "No records to export."
+msgstr "Keen Indrääg för’t Exporteren."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "De Reekner antert nich. Prööv dat USB-Datenkavel un versöök dat nochmaal."
+
+msgid "No saved computers"
+msgstr "Keen sekert Reekners"
+
+msgid "No sideload files."
+msgstr "Keen Sideload-Dateien."
+
+msgid "No signature"
+msgstr "Keen Ünnerschrift"
+
+msgid "No split without extra partitions."
+msgstr "Ahn mehr Partitschonen warrt nix opdeelt."
+
+msgid "No trusted keyring"
+msgstr "Keen truut Slötelbund"
+
+msgid "No verified GPT."
+msgstr "Keen pröövt GPT."
+
+msgid "No verified installation path."
+msgstr "Keen pröövt Installatschoonspadd."
+
+msgid "No verified reset image available."
+msgstr "Keen pröövt Afbild för’t Torüchsetten verföögbor."
+
+msgid "No visible error entries"
+msgstr "Keen Fehlerindrääg to sehn"
+
+msgid "Normal"
+msgstr "Normaal"
+
+msgid "Not charging"
+msgstr "Warrt nich laadt"
+
+msgid "Not mounted"
+msgstr "Nich inhängt"
+
+msgid "November"
+msgstr "November"
+
+msgid "OK"
+msgstr "Goot"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "Off"
+msgstr "Ut"
+
+msgid "Offline"
+msgstr "Afkoppelt"
+
+msgid "Offline check"
+msgstr "Prööv ahn Nettwark"
+
+msgid "On"
+msgstr "An"
+
+msgid "On-screen keyboard"
+msgstr "Schirmtastatuur"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Bloots Kortfaten ahn Kenntekens warrt na USB schreven."
+
+msgid "Only empty folders can be deleted."
+msgstr "Bloots leddig Ornern laat sik wegdoon."
+
+msgid "Only local package information is shown."
+msgstr "Bloots lokale Paketinformatschonen warrt wiest."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Bloots de Kode un en kort Verklaren sünd dor binnen."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Truu bloots Dien egen PC. In dissen Törn kannst Du Wi-Fi, SSH, Dateien, Sekerheitkopien un Opfrischen över ukerec plegen. De Arbeitrebeet vun de Konsool is bloots op Tiet."
+
+msgid "Open"
+msgstr "Opmaken"
+
+msgid "Open MTP read-only"
+msgstr "MTP bloots för’t Lesen opmaken"
+
+msgid "Open USB from Home first."
+msgstr "Maak toeerst USB vun Tohuus ut op."
+
+msgid "Open folder"
+msgstr "Orner opmaken"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP-Ünnerschrift pröövt"
+
+msgid "Operation failed"
+msgstr "Vörgang fehlslaan"
+
+msgid "Operation failed."
+msgstr "Vörgang fehlslaan."
+
+msgid "Operation failed. Try again."
+msgstr "Vörgang fehlslaan. Versöök dat nochmaal."
+
+msgid "Operation stopped. "
+msgstr "Vörgang anhollen. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Vörgang nich mööglich. Prööv de Vörutsetten för’t Starten."
+
+msgid "Optional partitions"
+msgstr "Wahlpartitschonen"
+
+msgid "Original extent"
+msgstr "Oorsprünglich Grenzen"
+
+msgid "Original partition table."
+msgstr "Oorsprünglich Partitschonentabell."
+
+msgid "Original userdata capacity"
+msgstr "Oorsprünglich Grött vun userdata"
+
+msgid "Other"
+msgstr "Anner"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Anner Utlager-Spieker oder nich ünnerstütt Kernel"
+
+msgid "Out of memory"
+msgstr "Keen Spieker mehr"
+
+msgid "Over voltage"
+msgstr "Överspannen"
+
+msgid "Overheat"
+msgstr "To hitt"
+
+msgid "Overview"
+msgstr "Översicht"
+
+msgid "Overwrite data"
+msgstr "Daten överschrieven"
+
+msgid "Owner"
+msgstr "Eegner"
+
+msgid "Owner ID is preserved."
+msgstr "De Eegner-ID blifft bestahn."
+
+msgid "Ownership"
+msgstr "Eegnerschap"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG in Dien Tohuusorner sekert."
+
+msgid "Package history"
+msgstr "Paketvörgeschicht"
+
+msgid "Package installation"
+msgstr "Paketinstallatschoon"
+
+msgid "Partition backup verified"
+msgstr "Sekerheitkopie vun de Partitschoon pröövt"
+
+msgid "Partition details"
+msgstr "Enkelheiten vun de Partitschoon"
+
+msgid "Partition disk"
+msgstr "Plaat opdelen"
+
+msgid "Partition manager"
+msgstr "Partitschoonpleger"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Opdeelplaan · Utrichten op 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Partitschoonsgrötten"
+
+msgid "Partitioning"
+msgstr "Opdelen"
+
+msgid "Partitions"
+msgstr "Partitschonen"
+
+msgid "Passed"
+msgstr "Bestahn"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Slötelsatz · 8–128 Bytes"
+
+msgid "Password"
+msgstr "Passwoort"
+
+msgid "Password and key · 5 min"
+msgstr "Passwoort un Slötel · 5 min"
+
+msgid "Password required"
+msgstr "Passwoort nödig"
+
+msgid "Password · 5 min"
+msgstr "Passwoort · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Passwoort, Afsluten bi Nixdoon un Freegaav"
+
+msgid "Paste"
+msgstr "Infögen"
+
+msgid "Pause"
+msgstr "Anhollen"
+
+msgid "Paused"
+msgstr "Anhollen"
+
+msgid "Pending"
+msgstr "Steiht ut"
+
+msgid "Per action"
+msgstr "Per Akschoon"
+
+msgid "Performance"
+msgstr "Leisten"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Dissen Indrag för jümmers wegdoon? Dat lett sik nich torüchnehmen."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Ahn Verbinnen löppt dat Verlööf na 20 Sekunnen af. Du kannst dat nochmaal versöken."
+
+msgid "Permissions"
+msgstr "Verlöven"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Persöönlich Daten un extra Programmen warrt deelt."
+
+msgid "Physical keyboard"
+msgstr "Anslaten Tastatuur"
+
+msgid "Physical partitions"
+msgstr "Physikaalsch Partitschonen"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Leg dat Stable-ZIP vun’n 24. Dezember oder dat ünnerstütt Xiaomi-Firmware-ZIP in den Wörtelorner vun dat USB-Loopwark oder föhr adb sideload file.zip op den PC ut. Disse Schritt laadt de Datei bloots in den RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Leg den Ruutgever sien passen .zip.asc-Ünnerschrift blangen dat ZIP."
+
+msgid "Plan new layout"
+msgstr "Niege Opdelen planen"
+
+msgid "Planned · information only"
+msgstr "Plaant · Bloots to’n Bescheed"
+
+msgid "Please wait…"
+msgstr "Tööv bitte…"
+
+msgid "Poor"
+msgstr "Leeg"
+
+msgid "Power button · Turn off display"
+msgstr "An-/Utknoop · Schirm utmaken"
+
+msgid "Power or layout changed"
+msgstr "Stroomversörgen oder Opdelen ännert"
+
+msgid "Power source"
+msgstr "Stroomborn"
+
+msgid "Powered"
+msgstr "Mit Stroom"
+
+msgid "Preflight changed"
+msgstr "Vörprööv hett sik ännert"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Maakt bloots Dateien praat. Op Partitschonen warrt nich schreven."
+
+msgid "Preparing encrypted backup"
+msgstr "Verslötelt Sekerheitkopie warrt praatmaakt"
+
+msgid "Preparing installation"
+msgstr "Installatschoon warrt praatmaakt"
+
+msgid "Preparing system files…"
+msgstr "Systeemdateien warrt praatmaakt…"
+
+msgid "Preview"
+msgstr "Ankieken"
+
+msgid "Preview unavailable."
+msgstr "Vöransicht nich verföögbor."
+
+msgid "Previous"
+msgstr "Verleden"
+
+msgid "Previous boot"
+msgstr "Verleden Start"
+
+msgid "Privacy"
+msgstr "Privaatrebeet"
+
+msgid "Processes"
+msgstr "Perzessen"
+
+msgid "Processing"
+msgstr "Bi to verarbeiden"
+
+msgid "Processor"
+msgstr "Perzesser"
+
+msgid "Profile permissions"
+msgstr "Profilverlöven"
+
+msgid "Properties"
+msgstr "Egenschappen"
+
+msgid "Proposed layout"
+msgstr "Vörslaan Opdelen"
+
+msgid "Protected"
+msgstr "Schuult"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Schuult Partitschoon · Bewerken nich mööglich"
+
+msgid "Protective MBR signature differs"
+msgstr "Ünnerschrift vun den Schuul-MBR passt nich"
+
+msgid "Queue"
+msgstr "Töövreeg"
+
+msgid "RAM copy required"
+msgstr "RAM-Kopie nödig"
+
+msgid "RAM only"
+msgstr "Bloots RAM"
+
+msgid "RPM database"
+msgstr "RPM-Datenbank"
+
+msgid "RPM integrity"
+msgstr "RPM-Heelheit"
+
+msgid "Raw disk access"
+msgstr "Direkt Plaattogriep"
+
+msgid "Raw partition"
+msgstr "Rohpartitschoon"
+
+msgid "Read"
+msgstr "Lesen"
+
+msgid "Read USB drive"
+msgstr "USB-Loopwark lesen"
+
+msgid "Read only"
+msgstr "Bloots lesen"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Bloots lesen · Vörhannen Dateien blievt unännert."
+
+msgid "Read only · GPT"
+msgstr "Bloots lesen · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Lees de hele Partitschoon un seker en verslötelt Afbild op USB. Beed Startsteden blievt unännert."
+
+msgid "Read-only MTP"
+msgstr "MTP bloots för’t Lesen"
+
+msgid "Read-only inspection"
+msgstr "Prööv ahn Schrieven"
+
+msgid "Read-only location or access denied."
+msgstr "Bloots Lesen tolaten oder Togriep afwiest."
+
+msgid "Read-only snapshot"
+msgstr "Snappschoot bloots för’t Lesen"
+
+msgid "Read-only snapshot created"
+msgstr "Snappschoot bloots för’t Lesen opstellt"
+
+msgid "Readback mismatch"
+msgstr "Torüchleest Daten passt nich"
+
+msgid "Reading USB…"
+msgstr "USB warrt leest…"
+
+msgid "Reboot system"
+msgstr "Systeem nieg starten"
+
+msgid "Receive ZIP"
+msgstr "ZIP in Empfang nehmen"
+
+msgid "Reclaimable"
+msgstr "Wedder free to maken"
+
+msgid "Recovery"
+msgstr "Wedderherstellen"
+
+msgid "Recovery key saved."
+msgstr "Slötel för’t Wedderherstellen sekert."
+
+msgid "Recovery login only"
+msgstr "Bloots för Recovery anmellen"
+
+msgid "Recovery slots"
+msgstr "Recovery-Startsteden"
+
+msgid "Recovery wizard"
+msgstr "Hölper för’t Wedderherstellen"
+
+msgid "Redact logs"
+msgstr "Persöönlich Daten in Logböker versteken"
+
+msgid "Refresh"
+msgstr "Opfrischen"
+
+msgid "Refresh current sizes."
+msgstr "Frisch de aktuellen Grötten op."
+
+msgid "Regular archive required"
+msgstr "Normaal Archivdatei nödig"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora nieg installeren un Konten un /home wohren?"
+
+msgid "Reject"
+msgstr "Afwiesen"
+
+msgid "Rejected · "
+msgstr "Afwiest · "
+
+msgid "Release"
+msgstr "Verschoon"
+
+msgid "Release to unlock"
+msgstr "För’t Opsluten loslaten"
+
+msgid "Remove"
+msgstr "Wegmaken"
+
+msgid "Removes extra Linux partitions."
+msgstr "Maakt extra Linux-Partitschonen weg."
+
+msgid "Rename"
+msgstr "Ümnömen"
+
+msgid "Repair"
+msgstr "Repareren"
+
+msgid "Repair core packages"
+msgstr "Grundpaketen repareren"
+
+msgid "Repair system"
+msgstr "Systeem repareren"
+
+msgid "Repair with DNF"
+msgstr "Mit DNF repareren"
+
+msgid "Repair…"
+msgstr "Repareren…"
+
+msgid "Report"
+msgstr "Bericht"
+
+msgid "Requires a known host and key."
+msgstr "Du bruukst en begäng Reekner un Slötel."
+
+msgid "Requires signed installation media."
+msgstr "Du bruukst en ünnerschreven Installatschoonsmedium."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Du bruukst de oorsprüngliche GPT-Sekerheitkopie vun disse Reedschap."
+
+msgid "Rescue image size"
+msgstr "Grött vun dat Reddungsafbild"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Holl tominnst 40 GiB för Fedora free."
+
+msgid "Reset"
+msgstr "Torüchsetten"
+
+msgid "Reset Fedora"
+msgstr "Fedora torüchsetten"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP un DNS wedder op automaatsch setten?"
+
+msgid "Reset Linux"
+msgstr "Linux torüchsetten"
+
+msgid "Reset complete"
+msgstr "Torüchsetten fardig"
+
+msgid "Restart"
+msgstr "Nieg opropen"
+
+msgid "Restart confirmation"
+msgstr "Niegstart beglöven"
+
+msgid "Restart now?"
+msgstr "Nu nieg starten?"
+
+msgid "Restore"
+msgstr "Wedderherstellen"
+
+msgid "Restore a file from this archive"
+msgstr "En Datei ut dit Archiv wedderherstellen"
+
+msgid "Restore local kernel"
+msgstr "Lokaal Kernel wedderherstellen"
+
+msgid "Restore one file"
+msgstr "Een Datei wedderherstellen"
+
+msgid "Restore stock"
+msgstr "Levertostand wedderherstellen"
+
+msgid "Restore stock layout"
+msgstr "Oorsprünglich Opdelen wedderherstellen"
+
+msgid "Restore the original swappiness."
+msgstr "Oorsprünglichen Weert för’t Utlagern wedderherstellen."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Stell vmlinuz ut de passen, mit RPM pröövte linux.img wedder her. Wohr dat Orginaal. De Startsteden blievt unännert."
+
+msgid "Restore your primary group"
+msgstr "Dien Hööftkoppel wedderherstellen"
+
+msgid "Restores the Android data partition."
+msgstr "Stellt de Android-Datenpartitschoon wedder her."
+
+msgid "Resume"
+msgstr "Wiedermaken"
+
+msgid "Resume chain"
+msgstr "Keed wiedermaken"
+
+msgid "Retry"
+msgstr "Nochmaal versöken"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Gah torüch na Tohuus, koppel en ext4- oder exFAT-Loopwark to un maak dat över Sekerheitkopie op."
+
+msgid "Review"
+msgstr "Nakieken"
+
+msgid "Review and extract to a folder"
+msgstr "Nakieken un na en Orner utpacken"
+
+msgid "Review errors and export a report"
+msgstr "Fehlers nakieken un en Bericht exporteren"
+
+msgid "Review required"
+msgstr "Nakieken deit noot"
+
+msgid "Review…"
+msgstr "Nakieken…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Gefahr vun Datenverlust. Prööv dat Teel."
+
+msgid "Role and state"
+msgstr "Rull un Tostand"
+
+msgid "Role, speed and power"
+msgstr "Rull, Gauheit un Leisten"
+
+msgid "Root digest mismatch"
+msgstr "Pröövsumm vun de Wörtel passt nich"
+
+msgid "Root only"
+msgstr "Bloots Wörtel"
+
+msgid "Root unverified"
+msgstr "Wörtel nich pröövt"
+
+msgid "Rotation"
+msgstr "Dreihen"
+
+msgid "Running kernel"
+msgstr "Lopen Kernel"
+
+msgid "Rust shell"
+msgstr "Rust-Konsool"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust-Konsool oder Fedora-chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux-Kenntekens"
+
+msgid "SHA finish"
+msgstr "SHA afsluten"
+
+msgid "SHA init"
+msgstr "SHA vörbereiden"
+
+msgid "SHA update"
+msgstr "SHA opfrischen"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 warrt pröövt. Keen Installatschoon."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 passt · Ahn Ünnerschrift"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 passt nich"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 pröövt"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 pröövt · Ünnerschrift pröven"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 pröövt. Op Partitschonen warrt nich schreven."
+
+msgid "SSH destination"
+msgstr "SSH-Teel"
+
+msgid "SSH key only"
+msgstr "Bloots SSH-Slötel"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH över Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH mit Passwoort"
+
+msgid "Safety checks"
+msgstr "Sekerheitpröven"
+
+msgid "Safety timer expire"
+msgstr "Sekerheittiet aflopen"
+
+msgid "Sample text"
+msgstr "Bispilltext"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Bloots Bispilltext. Giff keen Passwoort in."
+
+msgid "Saturday"
+msgstr "Sünnavend"
+
+msgid "Save"
+msgstr "Sekern"
+
+msgid "Save GPT"
+msgstr "GPT sekern"
+
+msgid "Save GPT to RAM"
+msgstr "GPT in’n RAM sekern"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT op USB sekern un pröven"
+
+msgid "Save network   ·   Off"
+msgstr "Nettwark sekern   ·   Ut"
+
+msgid "Save network   ·   On"
+msgstr "Nettwark sekern   ·   An"
+
+msgid "Save permissions"
+msgstr "Verlöven sekern"
+
+msgid "Save · Off"
+msgstr "Sekern · Ut"
+
+msgid "Save · On"
+msgstr "Sekern · An"
+
+msgid "Saved networks"
+msgstr "Sekert Nettwarken"
+
+msgid "Saved password"
+msgstr "Sekert Passwoort"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Sekert · För’t Övernehmen nieg tokoppeln"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Sekert en GPT-Kopie op USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Grött, Helligkeit, Muster un Dreihen"
+
+msgid "Scan"
+msgstr "Dörsöken"
+
+msgid "Scanning"
+msgstr "Bi to söken"
+
+msgid "Scanning…"
+msgstr "Bi to söken…"
+
+msgid "Screen off"
+msgstr "Schirm ut"
+
+msgid "Screenshot"
+msgstr "Schirmafbild"
+
+msgid "Search"
+msgstr "Söken"
+
+msgid "Search folder"
+msgstr "Orner dörsöken"
+
+msgid "Second only"
+msgstr "Bloots de twete"
+
+msgid "Security and privacy"
+msgstr "Sekerheit un Privaatrebeet"
+
+msgid "Select"
+msgstr "Utsöken"
+
+msgid "Select USB data partition"
+msgstr "USB-Datenpartitschoon utsöken"
+
+msgid "Select a layout or stock restore first."
+msgstr "Söök toeerst en Opdelen oder dat Wedderherstellen vun den Levertostand ut."
+
+msgid "Select all"
+msgstr "All utsöken"
+
+msgid "Select files"
+msgstr "Dateien utsöken"
+
+msgid "Select files and verify the copy"
+msgstr "Dateien utsöken un de Kopie pröven"
+
+msgid "Select second archive"
+msgstr "Tweet Archiv utsöken"
+
+msgid "Select the other slot to verify it."
+msgstr "Söök de anner Startsteed ut för’t Pröven."
+
+msgid "Select to preview"
+msgstr "För de Vöransicht utsöken"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Utsöcht Dateien warrt na USB kopeert un pröövt."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Senn en ünnerschreven Afbild oder steek en USB-Loopwark in."
+
+msgid "Send the signature in ADB mode."
+msgstr "Senn de Ünnerschrift in de ADB-Bedriefoort."
+
+msgid "September"
+msgstr "September"
+
+msgid "Serial shell"
+msgstr "Seriell Konsool"
+
+msgid "Serial shell active"
+msgstr "Seriell Konsool aktiv"
+
+msgid "Server active"
+msgstr "Server aktiv"
+
+msgid "Services"
+msgstr "Deensten"
+
+msgid "Session"
+msgstr "Törn"
+
+msgid "Session closed. Sign in again."
+msgstr "Törn afslaten. Mell Di nochmaal an."
+
+msgid "Session key installed."
+msgstr "Törnslötel installeert."
+
+msgid "Session only"
+msgstr "Bloots dissen Törn"
+
+msgid "Set SSH password"
+msgstr "SSH-Passwoort fastleggen"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Leg en Passwoort för’t Wedderherstellen fast. Wenn dat Nettwark anhöllt, kaamt Dateien un Slötels weg."
+
+msgid "Set an SSH password"
+msgstr "En SSH-Passwoort fastleggen"
+
+msgid "Set password and start SSH"
+msgstr "Passwoort fastleggen un SSH starten"
+
+msgid "Set size"
+msgstr "Grött fastleggen"
+
+msgid "Set start"
+msgstr "Anfang fastleggen"
+
+msgid "Settings"
+msgstr "Instellen"
+
+msgid "Settings · Could not save"
+msgstr "Instellen · Sekern fehlslaan"
+
+msgid "Setup"
+msgstr "Inrichten"
+
+msgid "Setup preparation"
+msgstr "Inrichten vörbereiden"
+
+msgid "Share Linux volume"
+msgstr "Linux-Loopwark freegeven"
+
+msgid "Sharing /home over MTP"
+msgstr "/home warrt över MTP freegeven"
+
+msgid "Shell"
+msgstr "Konsool"
+
+msgid "Shell and files"
+msgstr "Konsool un Dateien"
+
+msgid "Short image"
+msgstr "Afbild to kort"
+
+msgid "Show"
+msgstr "Wiesen"
+
+msgid "Show partitions"
+msgstr "Partitschonen wiesen"
+
+msgid "Shrinking disabled"
+msgstr "Lütter maken utmaakt"
+
+msgid "Sign in as an administrator"
+msgstr "As Systeempleger anmellen"
+
+msgid "Sign in to the terminal"
+msgstr "Bi de Konsool anmellen"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Mell Di mit Dien Fedora-Passwoort an oder senn en apen Ed25519-Slötel mit ssh-key över de serielle Verbinnen."
+
+msgid "Signature check"
+msgstr "Ünnerschriftprööv"
+
+msgid "Signature present"
+msgstr "Ünnerschrift vörhannen"
+
+msgid "Signed receipts"
+msgstr "Ünnerschreven Belääg"
+
+msgid "Since install "
+msgstr "Siet de Installatschoon "
+
+msgid "Size"
+msgstr "Grött"
+
+msgid "Size "
+msgstr "Grött "
+
+msgid "Size ↓"
+msgstr "Grött ↓"
+
+msgid "Slot"
+msgstr "Startsteed"
+
+msgid "Slot "
+msgstr "Startsteed "
+
+msgid "Slot change currently locked."
+msgstr "De Startsteed lett sik opstunns nich wesseln."
+
+msgid "Slot unavailable"
+msgstr "Startsteed nich verföögbor"
+
+msgid "Snapshot"
+msgstr "Snappschoot"
+
+msgid "Snapshots"
+msgstr "Snappschöten"
+
+msgid "Sorting"
+msgstr "Sorteren"
+
+msgid "Source"
+msgstr "Born"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Born oder inhängt USB-Loopwark fehlt."
+
+msgid "Space"
+msgstr "Platz"
+
+msgid "Space allocation"
+msgstr "Platz towiesen"
+
+msgid "Space released   ·   "
+msgstr "Free maakt   ·   "
+
+msgid "Space · "
+msgstr "Platz · "
+
+msgid "Speed / maximum"
+msgstr "Gauheit / Hööchstweert"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24. Dezember"
+
+msgid "Staged"
+msgstr "Praatmaakt"
+
+msgid "Standalone Recovery"
+msgstr "Egenstännig Recovery"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Egenstännig Recovery · PID 1"
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Start "
+msgstr "Starten "
+
+msgid "Start ZRAM"
+msgstr "ZRAM starten"
+
+msgid "Start backup"
+msgstr "Sekerheitkopie starten"
+
+msgid "Start repair"
+msgstr "Reparatuur starten"
+
+msgid "Starting"
+msgstr "Bi to starten"
+
+msgid "Starting ADB…"
+msgstr "ADB warrt start…"
+
+msgid "Starting network services…"
+msgstr "Nettwarkdeensten warrt start…"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stock images required"
+msgstr "Orginaalafbillen nödig"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "De Orginaalgrött vun userdata passt nich. Pass de Opdelen to."
+
+msgid "Stop"
+msgstr "Anhollen"
+
+msgid "Stop SSH"
+msgstr "SSH anhollen"
+
+msgid "Stop empty ZRAM"
+msgstr "Leddig ZRAM anhollen"
+
+msgid "Stop network"
+msgstr "Nettwark anhollen"
+
+msgid "Stop networking and serial first."
+msgstr "Holl toeerst Nettwark un seriell Verbinnen an."
+
+msgid "Stop networking before starting ADB."
+msgstr "Holl dat Nettwark an, ehr Du ADB startst."
+
+msgid "Stop networking first."
+msgstr "Holl toeerst dat Nettwark an."
+
+msgid "Stop serial first."
+msgstr "Holl toeerst de serielle Verbinnen an."
+
+msgid "Stop sharing"
+msgstr "Freegaav beennen"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Beenn de Freegaav na’t Överdregen. Prööv dat ünner Fedora / Xiaomi-ZIP. Bi’t Överdregen warrt bloots in’n RAM schreven."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Beenn toeerst den Nettwarktörn op de Wi-Fi-Siet."
+
+msgid "Stopping"
+msgstr "Bi to anhollen"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Höllt bi Fehler an. Fardig Kopien blievt bestahn."
+
+msgid "Storage"
+msgstr "Spieker"
+
+msgid "Storage check"
+msgstr "Spiekerprööv"
+
+msgid "Storage or system change"
+msgstr "Ännern an Spieker oder Systeem"
+
+msgid "Storage usage"
+msgstr "Spiekerbeleggen"
+
+msgid "Storage —"
+msgstr "Spieker —"
+
+msgid "Stylus"
+msgstr "Schriefstift"
+
+msgid "Summary"
+msgstr "Kortfaten"
+
+msgid "Summary exported"
+msgstr "Kortfaten exporteert"
+
+msgid "Sunday"
+msgstr "Sünndag"
+
+msgid "Super digest mismatch"
+msgstr "Pröövsumm vun super passt nich"
+
+msgid "Supported"
+msgstr "Ünnerstütt"
+
+msgid "Suspended"
+msgstr "Ünnerbraken"
+
+msgid "Swap"
+msgstr "Utlager-Spieker"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Utlager-Spieker in Bruuk · Bi Niegstart leddigmaakt"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Utlager-Spieker · Tominnst 1 GiB"
+
+msgid "Swappiness"
+msgstr "Neigen to’n Utlagern"
+
+msgid "Swipe up to unlock"
+msgstr "Na baven wischen för’t Opsluten"
+
+msgid "Sync failed"
+msgstr "Afglieken fehlslaan"
+
+msgid "System and disk"
+msgstr "Systeem un Plaat"
+
+msgid "System archives"
+msgstr "Systeemarchiven"
+
+msgid "System files can be changed or deleted."
+msgstr "Systeemdateien laat sik ännern oder wegdoon."
+
+msgid "System health"
+msgstr "Systeemtostand"
+
+msgid "System repair"
+msgstr "Systeemreparatuur"
+
+msgid "System slot"
+msgstr "Systeem-Startsteed"
+
+msgid "System slots"
+msgstr "Systeem-Startsteden"
+
+msgid "System summary"
+msgstr "Systeemkortfaten"
+
+msgid "System terminal"
+msgstr "Systeemkonsool"
+
+msgid "Tap for SFTP and resume"
+msgstr "För SFTP un Wiedermaken antippen"
+
+msgid "Tap to change a filter"
+msgstr "Antippen för’t Ännern vun en Filter"
+
+msgid "Target"
+msgstr "Teel"
+
+msgid "Target folder already exists."
+msgstr "Den Teelorner gifft dat al."
+
+msgid "Task"
+msgstr "Opgaav"
+
+msgid "Task session"
+msgstr "Opgaavtörn"
+
+msgid "Temperature"
+msgstr "Temperatuur"
+
+msgid "Temporary RAM session"
+msgstr "RAM-Törn op Tiet"
+
+msgid "Temporary files · RAM"
+msgstr "Dateien op Tiet · RAM"
+
+msgid "Terminal"
+msgstr "Konsool"
+
+msgid "Terminal limit"
+msgstr "Konsoolgrenz"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Startafbild un Torüchsettweg leten sik nich pröven. Wohr de aktive Startsteed."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Dat Teel is anners as de Born. Wohr dat Orginaal un versöök en anner Loopwark."
+
+msgid "The original GPT cannot restore files."
+msgstr "De oorsprüngliche GPT kann keen Dateien wedderherstellen."
+
+msgid "Thermals"
+msgstr "Temperaturen"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Disse Rullen laat sik Android + Fedora nich tofögen."
+
+msgid "This backup excludes home files."
+msgstr "Disse Sekerheitkopie lett Tohuusdateien buten vör."
+
+msgid "This control requires an active desktop session."
+msgstr "Dit Stüerelement bruukt en lopen Schriefdischtörn."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "För dissen Vörgang bruukst Du en inricht Fedora-Systeempleger."
+
+msgid "Thursday"
+msgstr "Dunnersdag"
+
+msgid "Timeout"
+msgstr "Töövtiet aflopen"
+
+msgid "Total"
+msgstr "Tosamen"
+
+msgid "Total DNF cache "
+msgstr "Heel DNF-Twischenspieker "
+
+msgid "Touch to apply"
+msgstr "Antippen för’t Övernehmen"
+
+msgid "Trailing image bytes"
+msgstr "Övertallige Bytes achter dat Afbild"
+
+msgid "Transfer cancelled."
+msgstr "Överdregen afbraken."
+
+msgid "Transfer complete"
+msgstr "Överdregen fardig"
+
+msgid "Transfer error"
+msgstr "Fehler bi’t Överdregen"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Bloots Överdregen · Installatschoon bruukt en Ünnerschrift"
+
+msgid "Transfer state unavailable."
+msgstr "Överdregentostand nich verföögbor."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP-Indrag afsneden"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Truut Reekner · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Truut Reekners"
+
+msgid "Tuesday"
+msgstr "Dingsdag"
+
+msgid "Turbo charge"
+msgstr "Turboladen"
+
+msgid "Turbo charging"
+msgstr "Bi to laden mit Turbo"
+
+msgid "Two Fedora copies"
+msgstr "Twee Fedora-Kopien"
+
+msgid "Type WRITE to confirm"
+msgstr "Tipp WRITE in för’t Beglöven"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "För’t Beglöven ingeven · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS un Eegnerschap"
+
+msgid "UFS driver"
+msgstr "UFS-Driever"
+
+msgid "UFS free"
+msgstr "UFS free Platz"
+
+msgid "UFS partitions"
+msgstr "UFS-Partitschonen"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Reserveblöck"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Elkeen Utwahl hett ehr egen Sekerheitkopienkeed"
+
+msgid "USB + network"
+msgstr "USB + Nettwark"
+
+msgid "USB Connection"
+msgstr "USB-Verbinnen"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB-Plaat   /   Hele Linux-Partitschoon"
+
+msgid "USB and downloaded archives"
+msgstr "USB un daallaadt Archiven"
+
+msgid "USB and snapshots"
+msgstr "USB un Snappschöten"
+
+msgid "USB backup"
+msgstr "USB-Sekerheitkopie"
+
+msgid "USB backups"
+msgstr "USB-Sekerheitkopien"
+
+msgid "USB chain verified"
+msgstr "USB-Keed pröövt"
+
+msgid "USB change · Data loss risk"
+msgstr "USB-Ännern · Gefahr vun Datenverlust"
+
+msgid "USB configured"
+msgstr "USB inricht"
+
+msgid "USB connection"
+msgstr "USB-Verbinnen"
+
+msgid "USB devices"
+msgstr "USB-Reedschappen"
+
+msgid "USB drive"
+msgstr "USB-Loopwark"
+
+msgid "USB error"
+msgstr "USB-Fehler"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB-Orner   /uke-linux/"
+
+msgid "USB free"
+msgstr "Free Platz op USB"
+
+msgid "USB image detected"
+msgstr "USB-Afbild funnen"
+
+msgid "USB input is detected automatically."
+msgstr "USB-Ingaav warrt automaatsch kennt."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB oder ADB · Orginaal-ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB-Partitschoon schreven un pröövt"
+
+msgid "USB policy blocks MTP before login."
+msgstr "De USB-Regeln blokeert MTP vör’t Anmellen."
+
+msgid "USB policy blocks data before login."
+msgstr "De USB-Regeln blokeert Daten vör’t Anmellen."
+
+msgid "USB recovery media"
+msgstr "USB-Reddungsmedium"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB-Wörtelorner · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB inrichten"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-Freegaav töövt op de Reedschapprööv."
+
+msgid "USB tools"
+msgstr "USB-Warktüüch"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nich verföögbor. Freegaav is ut."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi un SSH"
+
+msgid "Unallocated"
+msgstr "nich towiest"
+
+msgid "Unavailable"
+msgstr "Nich verföögbor"
+
+msgid "Undo"
+msgstr "Torüchnehmen"
+
+msgid "Undo only the last unused creation"
+msgstr "Bloots dat lest opstellt, noch nich bruukt Element torüchnehmen"
+
+msgid "Undo…"
+msgstr "Torüchnehmen…"
+
+msgid "Unexpected UFS extent"
+msgstr "Unverwacht UFS-Grenzen"
+
+msgid "Unexpected shutdown"
+msgstr "Unvermodens utmaakt"
+
+msgid "Unknown"
+msgstr "Nich begäng"
+
+msgid "Unlock"
+msgstr "Opsluten"
+
+msgid "Unlock encrypted storage"
+msgstr "Verslötelt Spieker opsluten"
+
+msgid "Unlock rotation"
+msgstr "Dreihen wedder tolaten"
+
+msgid "Unlock storage"
+msgstr "Spieker opsluten"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Sluit toeerst de verslötelte Plaat op."
+
+msgid "Unmount"
+msgstr "Afhangen"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Hang Fedora af un föhr en e2fsck-Prööv ahn Schrieven ut."
+
+msgid "Unsafe device or power state"
+msgstr "Reedschap- oder Stroomtostand nich seker"
+
+msgid "Unspecified failure"
+msgstr "Fehler ahn nähere Angaav"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Uke-Firmware-ZIP nich ünnerstütt oder schaadhaftig"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "fastboot-ZIP nich ünnerstütt oder schaadhaftig"
+
+msgid "Unsupported payload"
+msgstr "Bruukdaten nich ünnerstütt"
+
+msgid "Unsupported sparse chunk"
+msgstr "Sparse-Deel nich ünnerstütt"
+
+msgid "Until reboot"
+msgstr "Bet to’n Niegstart"
+
+msgid "Unverified partition geometry"
+msgstr "Partitschoonsgrenzen nich pröövt"
+
+msgid "Update"
+msgstr "Opfrischen"
+
+msgid "Update Fedora"
+msgstr "Fedora opfrischen"
+
+msgid "Update or repair with DNF"
+msgstr "Mit DNF opfrischen oder repareren"
+
+msgid "Updating"
+msgstr "Bi to opfrischen"
+
+msgid "Uptime"
+msgstr "Looptiet"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Bruuk en indragen SSH-Slötel för hööchstens 15 Minuten. Afsluten oder Anhollen vun dat Nettwark beennt den Togriep."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Bruuk bloots USB-Medien, de Du achterna wegdoon kannst. Dat Dateisysteem blifft unännert."
+
+msgid "Use key only"
+msgstr "Bloots Slötel bruken"
+
+msgid "Use the built-in touchscreen."
+msgstr "Bruuk den inbuuten Anröögschirm."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Bruuk den Anröögschirm un giff Dien Passwoort in."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Bruuk bloots truut Wi-Fi. De utsöchte Fedora-Bruker kann sik fief Minuten lang mit Passwoort oder indragen Slötel anmellen. Prööv den Reekner sien Fingerafdruck op den PC."
+
+msgid "User session"
+msgstr "Brukertörn"
+
+msgid "Verified"
+msgstr "Pröövt"
+
+msgid "Verify"
+msgstr "Pröven"
+
+msgid "Verify ZIP"
+msgstr "ZIP pröven"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Keed op dat sülve Teel pröven un verlengen"
+
+msgid "Verify and stage"
+msgstr "Pröven un praatmaken"
+
+msgid "Verify chain"
+msgstr "Keed pröven"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Prööv veer Fedora-Afbillen för de Installatschoon. Bi de Prööv vun de Xiaomi-Firmware warrt nienich op Partitschonen schreven."
+
+msgid "Verify host key · reget / reput"
+msgstr "Reeknerslötel pröven · reget / reput"
+
+msgid "Verify image"
+msgstr "Afbild pröven"
+
+msgid "Verify installer…"
+msgstr "Installatschoonsprogramm pröven…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "De lokale vmlinuz-Datei pröven"
+
+msgid "Verify this host key on your PC."
+msgstr "Prööv dissen Reeknerslötel op Dien PC."
+
+msgid "Verifying"
+msgstr "Bi to pröven"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 warrt pröövt…"
+
+msgid "View contents"
+msgstr "Inholt ankieken"
+
+msgid "View log"
+msgstr "Logbook ankieken"
+
+msgid "View logs"
+msgstr "Logböker ankieken"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "WOHRSCHOEN — VULL TOGRIEP OP DE PLAAT"
+
+msgid "WPA2 password"
+msgstr "WPA2-Passwoort"
+
+msgid "Waiting for PC"
+msgstr "Töövt op PC"
+
+msgid "Waiting for a computer"
+msgstr "Töövt op en Reekner"
+
+msgid "Waiting for host"
+msgstr "Töövt op den Weertreekner"
+
+msgid "Waiting for the computer"
+msgstr "Töövt op den Reekner"
+
+msgid "Warm"
+msgstr "Warm"
+
+msgid "Warning"
+msgstr "Wohrschoen"
+
+msgid "Watchdog"
+msgstr "Wachklock"
+
+msgid "Watchdog timer expire"
+msgstr "Wachklock aflopen"
+
+msgid "Wear warning"
+msgstr "Wohrschoen vör Versliet"
+
+msgid "Wednesday"
+msgstr "Middeweek"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-Reedschap nich verföögbor."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-Reedschap warrt nich pleegt."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi-Koppelsteed fehlt."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-Passwoort"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Ahn Fedora loopt Wi-Fi un SSH in’n RAM."
+
+msgid "Working"
+msgstr "Bi to arbeiden"
+
+msgid "Working…"
+msgstr "Bi to arbeiden…"
+
+msgid "Writable clone"
+msgstr "Schrievbor Kloon"
+
+msgid "Writable clone created"
+msgstr "Schrievbor Kloon opstellt"
+
+msgid "Write"
+msgstr "Schrieven"
+
+msgid "Write and verify"
+msgstr "Schrieven un pröven"
+
+msgid "Write failed"
+msgstr "Schrieven fehlslaan"
+
+msgid "Write image"
+msgstr "Afbild schrieven"
+
+msgid "Write not verified. Check disk. "
+msgstr "Schrieven nich pröövt. Prööv de Plaat. "
+
+msgid "Write to partition…"
+msgstr "Op Partitschoon schrieven…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Schrieven nich pröövt. Wohr Dien USB-Sekerheitkopie."
+
+msgid "Writeback"
+msgstr "Torüchschrieven"
+
+msgid "Write…"
+msgstr "Schrieven…"
+
+msgid "Writing image"
+msgstr "Afbild warrt schreven"
+
+msgid "Wrong UFS LUN"
+msgstr "Verkehrt UFS-LUN"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Du kannst Daten verleren oder dat Starten vun Linux verhinnern."
+
+msgid "Your Fedora password is required."
+msgstr "Du bruukst Dien Fedora-Passwoort."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Dien Tohuusorner is över MTP freegeven"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Dien Tohuusorner · Befehlen bloots för’t Lesen"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP un .sha256 passt nich tosamen. Haal en niege Kopie."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM bruukt tominnst 1.5 GiB freen Platz."
+
+msgid "ext4 error"
+msgstr "ext4-Fehler"
+
+msgid "raw"
+msgstr "roh"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Wedderherstellen · Bloots RAM · 5 Minuten"
+
+msgid "root · Writable"
+msgstr "root · Schrievbor"
+
+msgid "‹  Back"
+msgstr "‹  Torüch"

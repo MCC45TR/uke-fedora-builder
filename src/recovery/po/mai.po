@@ -1,0 +1,3555 @@
+# Uke Recovery, mai. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: mai\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   पूरा बैकअप"
+
+msgid "   Incremental"
+msgstr "   इंक्रीमेंटल बैकअप"
+
+msgid "   Path too long"
+msgstr "   पथ बहुत लंबा हई"
+
+msgid "   ·   Connected"
+msgstr "   ·   कनेक्टेड"
+
+msgid "   ·   First "
+msgstr "   ·   पहिला "
+
+msgid "   ·   Saved"
+msgstr "   ·   संरक्षित"
+
+msgid " GB free"
+msgstr " GB खाली"
+
+msgid " day"
+msgstr " दिन"
+
+msgid " days"
+msgstr " दिन"
+
+msgid " entries   ·   "
+msgstr " प्रविष्टि   ·   "
+
+msgid " free"
+msgstr " मुक्त"
+
+msgid " items"
+msgstr " वस्तु"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " नेटवर्क · एक एक्सेस पॉइंट चुनल जा रहल ह"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " चयनित"
+
+msgid " · Active"
+msgstr " · सक्रिय"
+
+msgid " · External disk"
+msgstr " · बाहरी डिस्क"
+
+msgid " · Fast"
+msgstr " · तेज चार्जिंग"
+
+msgid " · High"
+msgstr " · उच्च"
+
+msgid " · Lowest battery"
+msgstr " · न्यूनतम बैटरी"
+
+msgid " · No battery data"
+msgstr " · कोई बैटरी डेटा ना"
+
+msgid " · Standard"
+msgstr " · मानक"
+
+msgid " · Trickle"
+msgstr " · बैटरी धीमा चार्ज हो रहल ह"
+
+msgid "+ Folder"
+msgstr "+ फ़ोल्डर"
+
+msgid "+ New folder"
+msgstr "+ नया फ़ोल्डर"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". डाउनलोड के हटाबई हई RPM केवल पैकेज. संस्थापित अनुप्रयोग अउर व्यक्तिगत फ़ाइलें अखंड रहई हई."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · कम से कम 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB न्यूनतम रिजर्व"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB पंक्तिबद्धता · super साथ रहई ह Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 जांच · पहिले रिपोर्ट के समीक्षा करई छलई"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · बैक शेल के चलइत रखेला"
+
+msgid "32 days"
+msgstr "32 दिन"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "ए Btrfs root उप-वॉल्यूम आउर स्नैपशॉट समर्थन आवश्यक हई."
+
+msgid "A modified super requires matching stock images."
+msgstr "संशोधित super मेल खाए वाला स्टॉक छवियन के जरूरत हई."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "एगो पिछला कर्नेल लॉग पावल गेल छलई. फेर से शुरू करे से पहिले pstore निर्यात करल जा रहल ह."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "एगो अलग उपभोक्ता बनल हई. चल रहल सिस्टम आउर बूट चयन अपरिवर्तित रहई हई।"
+
+msgid "A single eligible USB drive is required."
+msgstr "एगो एकल योग्य USB ड्राइव आवश्यक हई।"
+
+msgid "A trusted system keyring is required."
+msgstr "एगो भरोसेमंद सिस्टम कीरिंग के जरूरत हई।"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB होम फ़ाइल ट्रांसफर आउर निदान के अनुमति देवो हय. नया कंप्यूटर के कुंजी के अलग से सत्यापित करई हई. विच्छेदन सत्र के समाप्त कर देई हई."
+
+msgid "ADB keys"
+msgstr "ADB कुंजियाँ"
+
+msgid "About"
+msgstr "के बारे में"
+
+msgid "Accent"
+msgstr "उच्चारण"
+
+msgid "Actions"
+msgstr "क्रियासभ"
+
+msgid "Active slot "
+msgstr "सक्रिय स्लट "
+
+msgid "Active slot  "
+msgstr "सक्रिय स्लट  "
+
+msgid "Active · Manage"
+msgstr "सक्रिय · प्रबंधन"
+
+msgid "Add"
+msgstr "जोडू"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "पहिले आपन कुंजी जोड़ें. सभे SSH कनेक्शन बंद हो जाई हई आउर पासवर्ड लॉगइन बंद हो जाइ हई. SSH बंद रहई हई अगर कोनो कुंजी उपलब्ध ना हई।"
+
+msgid "Adjust capacity"
+msgstr "क्षमता समायोजित करी"
+
+msgid "Administrator authentication"
+msgstr "प्रशासक प्रमाणीकरण"
+
+msgid "Administrator session"
+msgstr "प्रशासक सत्र"
+
+msgid "Advanced"
+msgstr "उन्नत"
+
+msgid "Advanced profile required"
+msgstr "उन्नत प्रोफ़ाइल आवश्यक हई"
+
+msgid "Advanced roles"
+msgstr "उन्नत भूमिका"
+
+msgid "After · Android + Fedora"
+msgstr "बाद में · Android + Fedora"
+
+msgid "Alignment"
+msgstr "पंक्तिबद्धता"
+
+msgid "All"
+msgstr "सभ"
+
+msgid "All partitions"
+msgstr "सभे विभाजन"
+
+msgid "Allocate space to both systems."
+msgstr "दुनु प्रणालि में स्थान आवंटित करल जाई हई।"
+
+msgid "Allow ADB access?"
+msgstr "ADB पहुँच के अनुमति देवे के चाही?"
+
+msgid "Allow once"
+msgstr "एक बार अनुमति दें"
+
+msgid "Allow serial shell?"
+msgstr "श्रृंखला शेल के अनुमति देवो?"
+
+msgid "Allow this computer?"
+msgstr "ई कम्प्यूटर के अनुमति देवो?"
+
+msgid "Always allow"
+msgstr "हमेशा अनुमति दें"
+
+msgid "Ambient light sensor unavailable."
+msgstr "वातावरणीय प्रकाश सेंसर उपलब्ध ना हई।"
+
+msgid "An administrator password is required."
+msgstr "एगो प्रशासक पासवर्ड आवश्यक हई।"
+
+msgid "Analyze"
+msgstr "विश्लेषण"
+
+msgid "Android and OTA"
+msgstr "Android आउर ओटीए"
+
+msgid "Android layout"
+msgstr "Android लेआउट"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · न्यूनतम 64 GiB"
+
+msgid "Anonymous"
+msgstr "अज्ञात"
+
+msgid "Any"
+msgstr "कोनो"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ड्राइव पर पहुँच वाला कोनो ई नया फाइल के पढ़ सकई हई. कोनो विभाजन लिखल ना जाई छलई."
+
+msgid "Applied until reboot"
+msgstr "रीबूट तक लागू"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "स्वचालित e2fsck फिक्सेस लागू करल जा रहल ह. पहिले बैकअप करल जाए. जारी रखल जाए?"
+
+msgid "Approval pending"
+msgstr "अनुमोदन लंबित"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "नया कंप्यूटर के अनुमोदित करई हई ADB स्क्रीन."
+
+msgid "April"
+msgstr "सावोन"
+
+msgid "Archive"
+msgstr "अभिलेखागार"
+
+msgid "Archive already exists."
+msgstr "अभिलेखागार पहिले से मौजूद हई।"
+
+msgid "Archive and vault"
+msgstr "अभिलेखागार आऊर भंडार"
+
+msgid "Archive operation"
+msgstr "अभिलेखागार संचालन"
+
+msgid "Archive operation failed. Retry."
+msgstr "अभिलेखागार संचालन विफल. फेर कोशिश करलो."
+
+msgid "Archives"
+msgstr "अभिलेख"
+
+msgid "Assume full ZIP"
+msgstr "पूरा ZIP मानल जावो"
+
+msgid "At least 12 characters"
+msgstr "कम से कम 12 अक्षर"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "कम से कम 12 अक्षर · केवल भरोसेमंद Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "कम से कम 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "कम से कम 50 GiB · खाली जगह"
+
+msgid "At least 64 GiB"
+msgstr "कम से कम 64 GiB"
+
+msgid "August"
+msgstr "अगहन"
+
+msgid "Authenticate at startup"
+msgstr "प्रारंभ में सत्यापित करें"
+
+msgid "Authenticate for repair"
+msgstr "सुधार के लेल सत्यापित करें"
+
+msgid "Authentication"
+msgstr "प्रमाणीकरण"
+
+msgid "Authentication failed"
+msgstr "प्रमाणीकरण असफल"
+
+msgid "Auto"
+msgstr "स्वचालित"
+
+msgid "Auto-rotate"
+msgstr "स्वचालित घुमाओ"
+
+msgid "Automatic brightness"
+msgstr "स्वचालित चमकीलापन"
+
+msgid "Automatic diagnosis"
+msgstr "स्वचालित निदान"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Back"
+msgstr "पाछाँ"
+
+msgid "Back to partitions"
+msgstr "पार्टीशन में वापस जाओ"
+
+msgid "Back to split"
+msgstr "विभाजित करे के लेल वापस जाओ"
+
+msgid "Back up over SSH"
+msgstr "SSH पर बैकअप"
+
+msgid "Backup"
+msgstr "बैकअप"
+
+msgid "Backup acknowledgment"
+msgstr "बैकअप स्वीकृति"
+
+msgid "Backup mismatch"
+msgstr "बैकअप मिसमैच"
+
+msgid "Backup passphrase"
+msgstr "बैकअप पासफ्रेज़"
+
+msgid "Backup tools"
+msgstr "बैकअप औजार"
+
+msgid "Backup verified · Review install"
+msgstr "बैकअप सत्यापित · समीक्षा इंस्टॉल"
+
+msgid "Backups"
+msgstr "बैकअप"
+
+msgid "Bad"
+msgstr "खराब"
+
+msgid "Bad image digest"
+msgstr "गलत छवि चेकसम"
+
+msgid "Bad sparse header"
+msgstr "अवैध sparse छवि हेडर"
+
+msgid "Battery"
+msgstr "बैटरी"
+
+msgid "Battery and temperature"
+msgstr "बैटरी आऊर तापमान"
+
+msgid "Battery health"
+msgstr "बैटरी स्वास्थ्य"
+
+msgid "Battery temperature"
+msgstr "बैटरी तापमान"
+
+msgid "Battery, thermals and storage"
+msgstr "बैटरी, तापमान आ भंडारण"
+
+msgid "Before and after"
+msgstr "पहिले आउर बाद में"
+
+msgid "Before · "
+msgstr "पहिले · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "खाली USB. पूर्ववत ना करल जा सकई हई. प्लग आउट न करल जाए."
+
+msgid "Blocked"
+msgstr "अवरुद्ध"
+
+msgid "Boot"
+msgstr "बूट"
+
+msgid "Boot and error logs"
+msgstr "बूट आ त्रुटिक लॉग"
+
+msgid "Boot and slots"
+msgstr "बूट आऊर स्लॉट"
+
+msgid "Boot chain"
+msgstr "बूट श्रृंखला"
+
+msgid "Boot events"
+msgstr "बूट घटना"
+
+msgid "Boot logs"
+msgstr "बूट लॉग"
+
+msgid "Boot rescue"
+msgstr "बूट रेस्क्यू"
+
+msgid "Boot rescue?"
+msgstr "बूट रेस्क्यू?"
+
+msgid "Boot slot A?"
+msgstr "बूट स्लॉट ए?"
+
+msgid "Boot slot B?"
+msgstr "बूट स्लॉट बी?"
+
+msgid "Boot slots"
+msgstr "बूट स्लॉट"
+
+msgid "Boot state · 4 MiB required"
+msgstr "बूट स्टेट · 4 MiB आवश्यक"
+
+msgid "Boot system A"
+msgstr "बूट सिस्टम ए"
+
+msgid "Boot system B"
+msgstr "बूट सिस्टम बी"
+
+msgid "Boot timeout"
+msgstr "बूट टाइमआउट"
+
+msgid "Brightness"
+msgstr "चमकीलापन"
+
+msgid "Brightness control unavailable."
+msgstr "चमकीलापन नियंत्रण उपलब्ध ना हई."
+
+msgid "Browse archives"
+msgstr "अभिलेखागार ब्राउज़ करें"
+
+msgid "Browse files"
+msgstr "फ़ाइलें ब्राउज़ करें"
+
+msgid "Browse members"
+msgstr "सदस्य के ब्राउज़ करें"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   क्लोन करे के लेल चयन करें"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs स्नैपशॉट"
+
+msgid "Busy or duplicate target"
+msgstr "गंतव्य व्यस्त चाहे डुप्लिकेट हई"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT ·   केवल पढ़ल जा सकई ह"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·  root · writeable"
+
+msgid "CHROOT options"
+msgstr "CHROOT विकल्प"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · प्रशासक · लिखल जा सकई हई"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF पुनर्प्राप्ति"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · सुधार प्रणाली"
+
+msgid "CPU auto"
+msgstr "स्वचालित CPU"
+
+msgid "CPU saver"
+msgstr "CPU सेवर"
+
+msgid "Cache"
+msgstr "कैश"
+
+msgid "Calibration required"
+msgstr "कैलिब्रेशन आवश्यक"
+
+msgid "Cancel"
+msgstr "रद्द करू"
+
+msgid "Cannot find or mount Fedora."
+msgstr "ढूंढ या माउन्ट ना कर सकई Fedora."
+
+msgid "Cannot inspect files."
+msgstr "फ़ाइल के जांच ना कर सकई."
+
+msgid "Cannot open file session."
+msgstr "फ़ाइल सत्र खोलल ना जा सकई."
+
+msgid "Cannot open provisioning input"
+msgstr "प्रोविजनिंग इनपुट खोलल ना जा सकई"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "अभिलेखागार के पढे में अक्षम. लिंक, विशेष फ़ाइलें आउर असुरक्षित पथ के अस्वीकार कर देल जा हई. 10,000 प्रविष्टि आउर 8 GiB के सीमा."
+
+msgid "Cannot read keys"
+msgstr "कुंजियों के पढे में अक्षम"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "ई अभिलेखागार के उपयोग ना करल जा सकई हई. प्रकाशक के हस्ताक्षर जाँच करल जाए."
+
+msgid "Capacity"
+msgstr "क्षमता"
+
+msgid "Capacity unknown"
+msgstr "क्षमता अज्ञात"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "कैप्चर असफल. आपन लॉगइन, बैटरी आउर USB कनेक्शन के जाँच करी."
+
+msgid "Change GPT"
+msgstr "GPT बदलें"
+
+msgid "Changed"
+msgstr "बदलल गेल"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "परिवर्तन के डिस्क पर संरक्षित कैल गेल हई. एगो गलत कमांड रोक सकई हई Fedora प्रारंभ से. निम्नलिखित टाइप करी exit छोड़े के लेल."
+
+msgid "Charging"
+msgstr "बैटरी चार्जिंग"
+
+msgid "Check"
+msgstr "जाँच"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "सत्यापित Fedora उपयोगिता आउ अनुमतियाँ."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB, ZIP आकार आउर मुक्त RAM के जाँच करी."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-Fi आउर आपन SSH कुंजी के जाँच करीं."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "सत्यापित Wi-Fi, द SSH गंतव्य, known_hosts आउर id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ext4 के जाँच आऊर सुधार"
+
+msgid "Check available memory and session."
+msgstr "उपलब्ध मेमोरी आउर सत्र के जाँच करी."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "बैटरी के स्वास्थ्य, चार्ज (कम से कम 40%), Fedora खाली जगह (8 GiB) आउर अभिलेखागार सीमा. छोड़ि 2 GiB गंतव्य पर मुक्त."
+
+msgid "Check battery, packages and storage."
+msgstr "बैटरी, पैकेज आऊर भंडारण के जाँच करीं."
+
+msgid "Check charge and free space."
+msgstr "चार्ज आऊर खाली जगह के जाँच करी।"
+
+msgid "Check failed. GPT unchanged."
+msgstr "जाँच असफल. GPT अपरिवर्तित."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "जाँच असफल. आवाज़ आउर बैटरी के जाँच करीं."
+
+msgid "Check kernel"
+msgstr "कर्नेल जाँच"
+
+msgid "Check password length"
+msgstr "पासवर्ड लंबाई जाँच"
+
+msgid "Check space and battery."
+msgstr "खाली जगह आऊर बैटरी के जाँच करीं."
+
+msgid "Check system"
+msgstr "प्रणाली जाँच"
+
+msgid "Check system health"
+msgstr "सिस्टम के स्वास्थ्य जाँच"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB श्रृंखला, पासफ्रेज़, खाली जगह आउर लक्ष्य नाम के जाँच करई हई. मौजूदा फ़ाइल कहियो मिटावल ना जाई हई।"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "कंप्यूटर पर डाटा केबल अउर USB पोर्ट के जाँच करीं. फेर से जोड़े के कोशिश करीं।"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB ड्राइव आउर पासफ्रेज़ के जाँच करीं. केवल समर्थित, निष्क्रिय विभाजन के पढ़ल जा सकई हई. मौजूदा फाइल के संरक्षित कैल जाई हई।"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "पूरा बैकअप के जाँच करई हई आउर एके गंतव्य पर हर लिंक के. यदि आवश्यक हो त एगो नया पूरा ब्याकअप शुरू करई छई."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "पैकेज डाटाबेस जाँच, अद्यतन Fedora या कोर पैकेज के पुन:संस्थापित करई. नवीनतम देखे के लेल ताजा करल जा रहल हई DNF लॉग."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "टाइमआउट के लेल पिछला बूट लॉग के जाँच करीं. USB डिवाइस के डिस्कनेक्ट कर के फेर कोशिश करल जाई."
+
+msgid "Check your input."
+msgstr "आपन इनपुट जाँच करीं."
+
+msgid "Check, upgrade or repair"
+msgstr "जाँच, उन्नयन या मरम्मत"
+
+msgid "Checking SSH…"
+msgstr "SSH जांच…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP डायजेस्ट जाँच रहल हई…"
+
+msgid "Checking signature and contents…"
+msgstr "हस्ताक्षर आउर सामग्रि के जांच कर रहल हई…"
+
+msgid "Checking system…"
+msgstr "जाँच प्रणाली…"
+
+msgid "Choose a home file to restore"
+msgstr "बहाल करे के लेल एगो होम फ़ाइल चुनें"
+
+msgid "Choose a new name in an existing folder."
+msgstr "मौजूदा फ़ोल्डर में एगो नया नाम चुनल जा सकई हई."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "एगो विभाजन चुनल जा रहल ह   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "साफ स्थापना सभे उपयोगकर्ता डेटा के मिटा देइ छई. लिखत हई super, userdata और सक्रिय dtbo आउर बूट. अपन बैकअप आउर बाहरी रिकवरी पथ के सत्यापित करई हई."
+
+msgid "Clean packages"
+msgstr "साफ पैकेज"
+
+msgid "Cleanup"
+msgstr "सफाई"
+
+msgid "Cleanup plan"
+msgstr "सफाई योजना"
+
+msgid "Clear"
+msgstr "साफ"
+
+msgid "Clear history"
+msgstr "इतिहास साफ करो"
+
+msgid "Clear package cache"
+msgstr "पैकेज कैश साफ करई"
+
+msgid "Clear sideload files"
+msgstr "साइडलोड फ़ाइलें साफ करो"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "घड़ी अनुपलब्ध. समय समक्रमित करें Fedora."
+
+msgid "Close"
+msgstr "बन्न करू"
+
+msgid "Close connections first"
+msgstr "पहले कनेक्शन बंद करें"
+
+msgid "Close terminal"
+msgstr "टर्मिनल बंद करो"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "स्थानांतरण बंद करई हई आउर स्थानीय प्रशासक सत्र के उपयोग करई छई।"
+
+msgid "Close transfers first."
+msgstr "पहिला स्थानांतरण बंद करई छलई।"
+
+msgid "Cold"
+msgstr "ठंडा"
+
+msgid "Columns"
+msgstr "कालम"
+
+msgid "Compare"
+msgstr "तुलना"
+
+msgid "Compare home files in two archives"
+msgstr "दुगो अभिलेखागार में होम फ़ाइल के तुलना करई हई"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "तुलना ADB कुंजी · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "पीसी फिंगरप्रिंट के तुलना करो"
+
+msgid "Completed"
+msgstr "पूरा"
+
+msgid "Confirm"
+msgstr "पुष्टिकरण"
+
+msgid "Confirm action"
+msgstr "क्रिया पुष्टि करल जा रहल ह"
+
+msgid "Confirm on device"
+msgstr "डिवाइस पर पुष्टि करें"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "अंतर्निर्मित टचस्क्रीन पर पुष्टि करई हई."
+
+msgid "Confirm operation"
+msgstr "ऑपरेशन पुष्टि करल जा रहल ह"
+
+msgid "Confirmation mismatch"
+msgstr "पुष्टिकरण मिसमैच"
+
+msgid "Confirmed"
+msgstr "पुष्टिकृत"
+
+msgid "Connect"
+msgstr "कनेक्ट"
+
+msgid "Connect a USB data cable"
+msgstr "USB डेटा केबल के जोड़ि"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP के लेल USB डेटा केबल के जोड़ि."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "एगो USB डेटा केबल के एगो पीसी से जोड़ि देई हई।"
+
+msgid "Connect from PC"
+msgstr "पीसी से जुड़ो"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "एक ext4 USB ड्राइव के खाली जगह के साथ जोड़ि. ई केवल विभाजन तालिका के बदलेला. फाइल के स्थानांतरित ना करल जाई हई आउर कोई ऑपरेटिंग सिस्टम स्थापित ना होई हई. डेटा खो जा सकई हई।"
+
+msgid "Connect to Wi-Fi first."
+msgstr "पहले Wi-Fi से जुड़ें."
+
+msgid "Connect with password"
+msgstr "पासवर्ड के साथ जुड़ें"
+
+msgid "Connected"
+msgstr "कनेक्टेड"
+
+msgid "Connecting"
+msgstr "कनेक्ट कए रहल अछि."
+
+msgid "Connecting…"
+msgstr "कनेक्ट कए रहल अछि…"
+
+msgid "Connection details"
+msgstr "कनेक्शन के विवरण"
+
+msgid "Connection failed"
+msgstr "कनेक्शन असफल"
+
+msgid "Connection failed. Check the password."
+msgstr "कनेक्शन असफल. पासवर्ड जाँच."
+
+msgid "Connections"
+msgstr "कनेक्शन"
+
+msgid "Continue"
+msgstr "जारी राखू"
+
+msgid "Continue to Fedora"
+msgstr "जारी रखल Fedora"
+
+msgid "Cool"
+msgstr "ठंडा"
+
+msgid "Copied and verified"
+msgstr "नक़ल कइल गेल अउर सत्यापित"
+
+msgid "Copy"
+msgstr "कापी करू"
+
+msgid "Copy and verify"
+msgstr "नक़ल आऊर सत्यापित"
+
+msgid "Copy files to USB"
+msgstr "USB पर फाइल के नक़ल करल जा रहल ह"
+
+msgid "Copy first when moving across disks."
+msgstr "डिस्क के पार चलइत समय पहिला नक़ल करल जाई छलई."
+
+msgid "Copy here"
+msgstr "इहां नक़ल करल जा रहल ह"
+
+msgid "Copy queue"
+msgstr "कतार नक़ल करई"
+
+msgid "Copy to"
+msgstr "एकरा में नक़ल करें"
+
+msgid "Copying"
+msgstr "कापी कए रहल अछि"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "सभे क्लस्टर के लेल CPU मोड लागू ना करल जा सकलो."
+
+msgid "Could not save. Remove a key."
+msgstr "संरक्षित ना करल जा सकलो. कुंजी हटा देल जा रहल ह."
+
+msgid "Create"
+msgstr "बनाबू"
+
+msgid "Create ZIP"
+msgstr "ZIP बनाओ"
+
+msgid "Create a snapshot or writable copy"
+msgstr "एगो स्नैपशॉट चाहे लिखल जा सकई वाला प्रतिलिपि बनायें"
+
+msgid "Create folder"
+msgstr "फ़ोल्डर बनाएँ"
+
+msgid "Create…"
+msgstr "बनाओ…"
+
+msgid "Critical"
+msgstr "महत्वपूर्ण"
+
+msgid "Current administrator session"
+msgstr "वर्तमान प्रशासक सत्र"
+
+msgid "Current boot"
+msgstr "वर्तमान बूट"
+
+msgid "Current layout"
+msgstr "वर्तमान खाका"
+
+msgid "Current layout and new plan"
+msgstr "वर्तमान खाका आउर नया योजना"
+
+msgid "Custom names and order"
+msgstr "मनपसंद नाम आउर क्रम"
+
+msgid "Cut"
+msgstr "काटू"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE के प्रारंभ ना कर सकई"
+
+msgid "DNF cache"
+msgstr "DNF कैश"
+
+msgid "DNF check"
+msgstr "DNF जाँच"
+
+msgid "DNF completed."
+msgstr "DNF पूरा हो गेल."
+
+msgid "DNF job running…"
+msgstr "DNF कार्य चल रहल ह…"
+
+msgid "DNF packages"
+msgstr "DNF पैकेज"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF पुनर्स्थापना bash, coreutils, RPM आउर dnf5. जब तक काम पूरा न हो जाए तक पावर चालू रखे के चाही."
+
+msgid "DNF reported an error."
+msgstr "DNF एगो त्रुटि के सूचना देलको."
+
+msgid "DNF update"
+msgstr "DNF अद्यतन"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF अद्यतन Fedora यूजरस्पेस. कर्नेल, रिकवरी आउर बूट पैकेज के बाहर करल गेल हई. जब तक काम पूरा न हो जाए तक पावर चालू रखे के चाही."
+
+msgid "Dark"
+msgstr "गहरा"
+
+msgid "Data allocation"
+msgstr "डेटा आवंटन"
+
+msgid "Data loss consent"
+msgstr "डेटा हानि सहमति"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "डेटा खो जा सकई हई. पुष्टि करे के लेल ठीक टाइप करई ह।"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "चयनित विभाजन पर डेटा खो जा सकई हई. अपन बैकअप आउर विभाजन संख्या के जाँच करल जा सकइ हई। लेखन के रद्द ना करल जाई सकई छलई."
+
+msgid "Data partitions"
+msgstr "डेटा विभाजन"
+
+msgid "Data · "
+msgstr "आंकड़ा · "
+
+msgid "Date ↓"
+msgstr "तारीख़ ↓"
+
+msgid "Dead"
+msgstr "मृत"
+
+msgid "December"
+msgstr "चैति"
+
+msgid "Decrypt"
+msgstr "डिक्रिप्ट"
+
+msgid "Decrypt file"
+msgstr "फ़ाइल डिक्रिप्ट करल जा रहल ह"
+
+msgid "Delete"
+msgstr "मेटाबू"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "खाता, व्यक्तिगत डेटा आउर जोड़ल गेल एप्लीकेशन के मिटा के?"
+
+msgid "Delete files"
+msgstr "फ़ाइलें मिटाओ"
+
+msgid "Delete staged files?"
+msgstr "स्टेज्ड फ़ाइलें मिटावे?"
+
+msgid "Delete…"
+msgstr "मिटाओ…"
+
+msgid "Deny"
+msgstr "अस्वीकार"
+
+msgid "Dependencies"
+msgstr "निर्भरता"
+
+msgid "Dependencies and core files"
+msgstr "निर्भरता अउर कोर फ़ाइलें"
+
+msgid "Desktop"
+msgstr "डेस्कटाप"
+
+msgid "Details"
+msgstr "विवरण"
+
+msgid "Detected"
+msgstr "खोजल गेल"
+
+msgid "Device"
+msgstr "डिवाइस"
+
+msgid "Device mode"
+msgstr "डिवाइस मोड"
+
+msgid "Device status"
+msgstr "डिवाइस स्थिति"
+
+msgid "Device, versions and installation"
+msgstr "डिवाइस, संस्करण आउर इंस्टॉलेशन"
+
+msgid "Devices"
+msgstr "डिवाइस"
+
+msgid "Diagnose"
+msgstr "निदान"
+
+msgid "Diagnostics"
+msgstr "निदान"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "निदान और उपचार RPM अखंडता"
+
+msgid "Disabled"
+msgstr "अक्षम"
+
+msgid "Discard RAM copy"
+msgstr "RAM प्रतिलिपि छोड़ि"
+
+msgid "Discharging"
+msgstr "डिस्चार्ज"
+
+msgid "Disconnect"
+msgstr "डिस्कनेक्ट"
+
+msgid "Disconnected"
+msgstr "डिस्कनेक्टेड"
+
+msgid "Disk"
+msgstr "डिस्क"
+
+msgid "Disk & network"
+msgstr "डिस्क आउर नेटवर्क"
+
+msgid "Disk check"
+msgstr "डिस्क जाँच"
+
+msgid "Disk passphrase"
+msgstr "डिस्क पासफ्रेज़"
+
+msgid "Disk report"
+msgstr "डिस्क रिपोर्ट"
+
+msgid "Disk response unavailable"
+msgstr "डिस्क प्रतिक्रिया अनुपलब्ध"
+
+msgid "Disk usage"
+msgstr "डिस्क उपयोग"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "डिस्क · UFS + USB /  नेटवर्क · लूपबैक के बाहर कर हई"
+
+msgid "Display"
+msgstr "प्रदर्शन"
+
+msgid "Display and CPU"
+msgstr "प्रदर्शन आऊर CPU"
+
+msgid "Display and appearance"
+msgstr "प्रदर्शन आउर उपस्थिति"
+
+msgid "Display, security and input"
+msgstr "स्क्रीन, सुरक्षा आ इनपुट"
+
+msgid "Done"
+msgstr "सम्पन्न"
+
+msgid "Download"
+msgstr "डाउनलोड"
+
+msgid "Download system archive"
+msgstr "प्रणाली अभिलेखागार डाउनलोड करें"
+
+msgid "Downloading"
+msgstr "डाउनलोड कर रहल ह"
+
+msgid "Downloading system…"
+msgstr "डाउनलोड प्रणाली…"
+
+msgid "Downloads and ADB sideload"
+msgstr "डाउनलोड ADB साइडलोड"
+
+msgid "Dual"
+msgstr "दोहरी"
+
+msgid "Duplicate files"
+msgstr "नक़ल फ़ाइलें"
+
+msgid "Each account has its own trusted computers."
+msgstr "प्रत्येक खाता के अपन भरोसेमंद कंप्यूटर होई हई।"
+
+msgid "Each system copy matches its boot slot."
+msgstr "प्रत्येक प्रणाली प्रतिलिपि एकर बूट स्लॉट से मेल खा हय।"
+
+msgid "Edit"
+msgstr "सँपादित करू"
+
+msgid "Empty folder"
+msgstr "खाली फ़ोल्डर"
+
+msgid "Enable 5 min"
+msgstr "सक्षम 5 min"
+
+msgid "Enabled"
+msgstr "सक्षम"
+
+msgid "Encrypt"
+msgstr "एनक्रिप्शन"
+
+msgid "Encrypt and back up"
+msgstr "एनक्रिप्शन आउर बैकअप"
+
+msgid "Encrypt file"
+msgstr "फ़ाइल एनक्रिप्शन"
+
+msgid "Encrypted USB backup"
+msgstr "एनक्रिप्टेड USB बैकअप"
+
+msgid "Encrypted partition backups"
+msgstr "एनक्रिप्टेड विभाजन बैकअप"
+
+msgid "Encrypted remote backup"
+msgstr "गुप्त दूरस्थ बैकअप"
+
+msgid "Encryption"
+msgstr "एनक्रिप्शन"
+
+msgid "Enter"
+msgstr "एंट्री"
+
+msgid "Enter the backup passphrase."
+msgstr "बैकअप पासफ्रेज़ प्रविष्ट करल जा रहल हई।"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "मूल प्रविष्ट करें userdata पूर्वावलोकन के क्षमता."
+
+msgid "Erase"
+msgstr "मिटाओ"
+
+msgid "Erase all data and install"
+msgstr "सभे डेटा मिटा के इंस्टॉल करल जाए"
+
+msgid "Erase and install"
+msgstr "मिटा आऊर संस्थापित कर"
+
+msgid "Error "
+msgstr "त्रुटि "
+
+msgid "Error help"
+msgstr "त्रुटि मदद"
+
+msgid "Errors"
+msgstr "त्रुटि"
+
+msgid "Errors corrected."
+msgstr "त्रुटि सुधारल गेल."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "त्रुटि पता चललई. स्वचालित सुधार के कोशिश करे से पहिले बैकअप करल जा।"
+
+msgid "Estimate"
+msgstr "अनुमान"
+
+msgid "Estimate includes excluded files."
+msgstr "अनुमान में बाहर करल गेल फाइल शामिल हई."
+
+msgid "Estimate unavailable"
+msgstr "अनुमान उपलब्ध ना हई"
+
+msgid "Estimated full in · "
+msgstr "अनुमानित पूर्ण · "
+
+msgid "Estimated wear · A"
+msgstr "अनुमानित उपयोग · ए"
+
+msgid "Estimated wear · B"
+msgstr "अनुमानित उपयोग · बी"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "बूट, फर्मवेयर, ज्ञात कुंजियों आउर कैश के बाहर कर हई।"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "अतिरिक्त के बाहर कर देई हई · 0 – 100%"
+
+msgid "Execute"
+msgstr "चलाओ"
+
+msgid "Existing dual boot"
+msgstr "मौजूदा ड्यूल बूट"
+
+msgid "Existing files are preserved."
+msgstr "मौजूदा फ़ाइलें संरक्षित हो जाई हई।"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "मौजूदा विभाजन के दो बार गिनल ना जा सकई हई।"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "अपेक्षाकृत Fedora manifest.json, SHA256SUMS, boot.img आउर linux.img चाहे userdata.img के उपयोग करल जाई छलई।"
+
+msgid "Expired"
+msgstr "म्याद समाप्त"
+
+msgid "Export"
+msgstr "निर्यात"
+
+msgid "Export as a file on USB"
+msgstr "USB पर फाइल के रूप में निर्यात"
+
+msgid "Export image"
+msgstr "छवि निर्यात"
+
+msgid "Export to USB"
+msgstr "USB में निर्यात"
+
+msgid "Export unencrypted image to USB"
+msgstr "अनएनक्रिप्टेड छवि के USB में निर्यात करें"
+
+msgid "External volume"
+msgstr "बाहरी आयतन"
+
+msgid "Extract"
+msgstr "निकालि"
+
+msgid "Extract to folder"
+msgstr "फ़ोल्डर में निकालि"
+
+msgid "Extraction folder"
+msgstr "निकाले वाला फ़ोल्डर"
+
+msgid "Extras"
+msgstr "अतिरिक्त"
+
+msgid "Failed service start"
+msgstr "सेवा प्रारंभ करे में विफल"
+
+msgid "Failed services"
+msgstr "असफल सेवा"
+
+msgid "Failed. Check your entries."
+msgstr "असफल. आपन प्रविष्टि के जाँच करल जावो."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot जोड़ा तैयार"
+
+msgid "February"
+msgstr "जेठ"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   लिखल जा सकल CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora फाइल आउर ई खाता के घर. बूट, फर्मवेयर, ज्ञात कुंजियों आउर कैश के बाहर कर हई। व्यक्तिगत फाइल में संवेदनशील डेटा हो सकई हई।"
+
+msgid "Fedora in "
+msgstr "Fedora में "
+
+msgid "Fedora only"
+msgstr "Fedora केवल"
+
+msgid "Fedora packages"
+msgstr "Fedora पैकेज"
+
+msgid "Fedora repair center"
+msgstr "Fedora मरम्मत केंद्र"
+
+msgid "Fedora root"
+msgstr "फेडोरा रूट"
+
+msgid "Fedora root verified"
+msgstr "Fedora root सत्यापित"
+
+msgid "Fedora share"
+msgstr "Fedora साझेदारी"
+
+msgid "Fedora share (%)"
+msgstr "Fedora शेयर (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora अतिरिक्त के बाद बचे वाला सभे जगह के उपयोग करई हई."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · कम से कम 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · पढे आउ लिखे"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, डिस्क आ टर्मिनल"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub रिलीज़ प्राप्त कर रहल हई…"
+
+msgid "Fetching releases…"
+msgstr "रिलीज प्राप्त कर रहल ह…"
+
+msgid "File changed. Select it again."
+msgstr "फ़ाइल बदलल गेल हई. एकरा फेर से चुनल जावो."
+
+msgid "File copy"
+msgstr "फ़ाइल नक़ल"
+
+msgid "File could not be saved"
+msgstr "फ़ाइल के संरक्षित ना कैल जा सकलो"
+
+msgid "File details"
+msgstr "फाइल विवरण"
+
+msgid "File integrity"
+msgstr "फाइल अखंडता"
+
+msgid "File name"
+msgstr "फ़ाइल नाम"
+
+msgid "File operation in progress."
+msgstr "फ़ाइल ऑपरेशन प्रगति पर छलई."
+
+msgid "File restored"
+msgstr "फ़ाइल बहाल कैल गेल हई"
+
+msgid "File service stopped. Networking is still active."
+msgstr "फ़ाइल सेवा रोकल गेल हई. नेटवर्किंग अभीयो सक्रिय हई।"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "फ़ाइल साझाकरण आउर टर्मिनल के लेल प्रशासक पासवर्ड के आवश्यकता होई हई।"
+
+msgid "File system"
+msgstr "फाइल सिस्टमः"
+
+msgid "File systems"
+msgstr "फ़ाइल सिस्टम"
+
+msgid "File transfer · Back to SSH"
+msgstr "फाइल स्थानांतरण · पर वापस जाओ SSH"
+
+msgid "Files"
+msgstr "फाइलसभ"
+
+msgid "Files and shell"
+msgstr "फ़ाइलें आउर शेल"
+
+msgid "Files extracted"
+msgstr "फाइल निकालल गेल"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "फ़ाइलें एगो नया में जा रहल हई Uke-… आपन घर में फ़ोल्डर. मौजूदा फ़ाइल के संरक्षित कैल गेल हई."
+
+msgid "Filesystem"
+msgstr "फाइल सिस्टमः"
+
+msgid "Filesystem check"
+msgstr "फ़ाइलसिस्टम जाँच"
+
+msgid "Filesystem clean."
+msgstr "फाइल सिस्टम साफ."
+
+msgid "Filters"
+msgstr "फ़िल्टर"
+
+msgid "First install"
+msgstr "पहिला इंस्टॉल"
+
+msgid "First only"
+msgstr "केवल पहिला"
+
+msgid "Flashlight"
+msgstr "फ्लैश"
+
+msgid "Flashlight unavailable."
+msgstr "फ्लैश उपलब्ध ना हई।"
+
+msgid "Flashlight · 60 s"
+msgstr "फ्लैश · 60 s"
+
+msgid "Folder"
+msgstr "फ़ोल्डर"
+
+msgid "Folders and permissions"
+msgstr "फोल्डर आ अनुमति"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB के लेल, घर से बैकअप प्रविष्ट करल जा सकई हई।"
+
+msgid "Forget"
+msgstr "भूल जाइ"
+
+msgid "Forget saved network?"
+msgstr "संरक्षित नेटवर्क के भूल जाई हई?"
+
+msgid "Forget this computer"
+msgstr "ई कम्प्यूटर के भूल जाइ"
+
+msgid "Format status unavailable"
+msgstr "फॉर्मेट स्थिति अनुपलब्ध"
+
+msgid "Format unverified"
+msgstr "फॉर्मेट अपरिवर्तित"
+
+msgid "Formatting ext4"
+msgstr "ext4 ढाँचाबद्ध कर रहल ह"
+
+msgid "Free space and cache"
+msgstr "खाली जगह आउ कैश"
+
+msgid "Friday"
+msgstr "शुक्रदिन"
+
+msgid "Full"
+msgstr "पूरा चार्ज"
+
+msgid "Full + reserve"
+msgstr "पूरा + आरक्षित"
+
+msgid "Full backup"
+msgstr "पूरा बैकअप"
+
+msgid "Full file backup"
+msgstr "पूरा फाइल बैकअप"
+
+msgid "Full or incremental"
+msgstr "पूर्ण चाहे वृद्धि"
+
+msgid "Full stall"
+msgstr "पूरा मेमोरी स्टॉल"
+
+msgid "GPT and rollback"
+msgstr "GPT आउर रोलबैक"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT परिवर्तन · डेटा हानि जोखिम"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT परिवर्तन डेटा के मिटा सकई हई. फाइल सिस्टम के स्थानांतरित ना कैल जा सकई छई."
+
+msgid "GPT digest failed"
+msgstr "GPT डायजेस्ट विफल"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT फ़ाइल के बहाल ना करई हई. एगो व्यक्तिगत बैकअप आवश्यक हई।"
+
+msgid "GPT header checksum differs"
+msgstr "GPT हेडर चेकसम भिन्न हई"
+
+msgid "GPT map and USB edits"
+msgstr "GPT मानचित्र आउ USB संपादन"
+
+msgid "GPT name"
+msgstr "GPT नाम"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT स्रोत पढ़ल अपूर्ण रहई"
+
+msgid "GPT tools"
+msgstr "GPT औजार"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT सत्यापित. बूट करे से पहिले सिस्टम छवि के संस्थापित करल जा रहल ह."
+
+msgid "Gateway"
+msgstr "गेटवे"
+
+msgid "Generations"
+msgstr "पीढ़ी"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub पहुँच चाहे सत्यापन विफल होलो."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, स्थानीय ZIP अउर USB"
+
+msgid "Go back"
+msgstr "पाछाँ जाउ"
+
+msgid "Go to path · home / usb"
+msgstr "पथ पर जाए · घर / यूएसबी"
+
+msgid "Good"
+msgstr "अच्छा"
+
+msgid "Graphics"
+msgstr "ग्राफिक्स"
+
+msgid "Grid"
+msgstr "ग्रिड"
+
+msgid "Group"
+msgstr "समूह"
+
+msgid "Grow…"
+msgstr "बढ़ो…"
+
+msgid "Help"
+msgstr "मद्दति"
+
+msgid "Hidden"
+msgstr "नुकाएल"
+
+msgid "Hidden SSID"
+msgstr "छुपल SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "छिपा Wi-Fi"
+
+msgid "Hide"
+msgstr "छुपाओ"
+
+msgid "Hide hidden files"
+msgstr "छिपी फाइल छुपाओ"
+
+msgid "Hide keyboard"
+msgstr "कुंजीपटल छुपाओ"
+
+msgid "History"
+msgstr "इतिहास"
+
+msgid "Home"
+msgstr "घर"
+
+msgid "Home files"
+msgstr "होम फ़ाइलें"
+
+msgid "Home files differing between the selected archives"
+msgstr "चयनित अभिलेखागार के बीच होम फ़ाइल भिन्न हई"
+
+msgid "Home folder"
+msgstr "घर फोल्डर"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "होम फ़ोल्डर · एकल फ़ाइल · 1 GiB अधिकतम"
+
+msgid "Hot"
+msgstr "गर्म"
+
+msgid "I understand. Continue"
+msgstr "हम समझल जा रहल छी। जारी रखल जा।"
+
+msgid "I verified my backup and recovery path"
+msgstr "मैंने अपना बैकअप और पुनर्प्राप्ति पथ की जांच की"
+
+msgid "I/O error"
+msgstr "आई/ओ त्रुटि"
+
+msgid "Identifiers hidden."
+msgstr "पहचानकर्ता छुपल हई।"
+
+msgid "Idle"
+msgstr "निष्क्रिय"
+
+msgid "Image"
+msgstr "डिस्क छवि"
+
+msgid "Image exported to USB"
+msgstr "USB में छवि निर्यात कैल गेल हई"
+
+msgid "Image overflow"
+msgstr "छवि क्षमता से अधिक हई"
+
+msgid "Image verified"
+msgstr "छवि सत्यापित"
+
+msgid "Image · Read only"
+msgstr "छवि · केवल पढे के लेल"
+
+msgid "Incremental"
+msgstr "इंक्रीमेंटल बैकअप"
+
+msgid "Incremental backup"
+msgstr "इंक्रीमेंटल बैकअप"
+
+msgid "Information"
+msgstr "सूचना"
+
+msgid "Initramfs"
+msgstr "इनिटराम्फ्स"
+
+msgid "Input"
+msgstr "इनपुट"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "लिखने योग्य chroot में जांच या सुधार"
+
+msgid "Install age"
+msgstr "संस्थापित समय"
+
+msgid "Install stopped · "
+msgstr "इंस्टॉलेशन रोकल गेल · "
+
+msgid "Installation"
+msgstr "संस्थापना"
+
+msgid "Installation and partitioning"
+msgstr "संस्थापन आ विभाजन"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "संस्थापना रोकल गेल. सत्र आउर डिस्क के जाँच करी."
+
+msgid "Installed"
+msgstr "संस्थापित"
+
+msgid "Installed · Four partitions verified"
+msgstr "संस्थापित · चार विभाजन सत्यापित"
+
+msgid "Insufficient free space."
+msgstr "अपर्याप्त खाली जगह."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "अपर्याप्त जगह. क्षमता आउर वैकल्पिक विभाजन के जाँच करी."
+
+msgid "Interface language"
+msgstr "इंटरफेस भाषा"
+
+msgid "Interface scale"
+msgstr "इंटरफेस स्केल"
+
+msgid "Internal layout"
+msgstr "आंतरिक लेआउट"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "अवरुद्ध डाउनलोड स्वचालित रूप से जारी रखल जाई छलई"
+
+msgid "Invalid compressed data"
+msgstr "अवैध संपीड़ित डेटा"
+
+msgid "Invalid extent"
+msgstr "अवैध डिस्क सीमा"
+
+msgid "Invalid name"
+msgstr "अवैध नाम"
+
+msgid "Invalid optional size."
+msgstr "अवैध वैकल्पिक आकार."
+
+msgid "Invalid partition"
+msgstr "अवैध विभाजन"
+
+msgid "Invalid signature"
+msgstr "अवैध हस्ताक्षर"
+
+msgid "Invalid value. Check the size."
+msgstr "अवैध मान. आकार जाँच."
+
+msgid "Irreversible · Active slot"
+msgstr "अपरिवर्तनीय · सक्रिय स्लट"
+
+msgid "January"
+msgstr "बैसाख"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi में शामिल हो जा"
+
+msgid "July"
+msgstr "कातिक"
+
+msgid "June"
+msgstr "आसिन"
+
+msgid "KDE and GNOME"
+msgstr "KDE आउर GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "फ़ाइल के रखे या नया शुरू करे"
+
+msgid "Keep my personal files"
+msgstr "हमर व्यक्तिगत फ़ाइलें रखे लें"
+
+msgid "Keep power and USB connected."
+msgstr "पावर आउर USB कनेक्टेड रखे के चाही."
+
+msgid "Keep power and storage connected."
+msgstr "बिजली आउर भंडारण के जुड़ल रखल।"
+
+msgid "Keep power on until completion."
+msgstr "पूरा होवे तक पावर चालू रखे के चाही."
+
+msgid "Keep power on until the job completes."
+msgstr "जब तक काम पूरा न हो जाए तक बिजली चालू रखे के चाही।"
+
+msgid "Keep the system"
+msgstr "सिस्टम के बनाए रखो"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "ऑपरेशन समाप्त होवे तक टैबलेट के चालू रखे के चाही."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "आपन पासफ्रेज़ रखे के चाही. एकरा पुनर्प्राप्त ना कैल जा सकई हई."
+
+msgid "Kernel"
+msgstr "कर्नेल"
+
+msgid "Kernel and channel"
+msgstr "कर्नेल आउ चैनल"
+
+msgid "Kernel oops"
+msgstr "कर्नेल ओप्स"
+
+msgid "Kernel panic"
+msgstr "कर्नेल पैनिक"
+
+msgid "Kernel recovery"
+msgstr "कर्नेल पुनर्प्राप्ति"
+
+msgid "Kernel · "
+msgstr "कर्नेल · "
+
+msgid "Key exists. Use session only."
+msgstr "कुंजी मौजूद हई. केवल सत्र के उपयोग करल जावो."
+
+msgid "Key installation failed."
+msgstr "कुंजी स्थापना विफल."
+
+msgid "Keyboard"
+msgstr "कुंजीपटल"
+
+msgid "Keyboard layout"
+msgstr "कुंजीपटल विन्यास"
+
+msgid "Keyboard layout and devices"
+msgstr "कुंजीपटल खाका आऊर उपकरण"
+
+msgid "Keys only"
+msgstr "केवल कुंजियाँ"
+
+msgid "Keys only · 15 min"
+msgstr "केवल कुंजियाँ · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · केवल पढ़े के लेल"
+
+msgid "Language"
+msgstr "भाषा"
+
+msgid "Language and input"
+msgstr "भाषा आऊर इनपुट"
+
+msgid "Language name"
+msgstr "मैथिली"
+
+msgid "Last byte"
+msgstr "अंतिम बाइट"
+
+msgid "Latest known local package"
+msgstr "पिछला ज्ञात स्थानीय पैकेज"
+
+msgid "Layout"
+msgstr "लेआउट"
+
+msgid "Layout changes affect the entire data area."
+msgstr "लेआउट परिवर्तन पूरा डेटा क्षेत्र के प्रभावित करई हई।"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "कम से कम छोड़ि 64 GiB के लेल Android."
+
+msgid "Leaving cancels the download."
+msgstr "छोड़े पर डाउनलोड रद्द हो जाई हई।"
+
+msgid "Light"
+msgstr "प्रकाश"
+
+msgid "Lines examined · "
+msgstr "जाँचल गेल पंक्ति · "
+
+msgid "Linux space"
+msgstr "Linux खाली जगह"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly सारांश"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly अतिरिक्त के बिना स्टॉक के उपयोग करई हई userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · कस्टम"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · कोनो चयनकर्ता ना"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · वैकल्पिक विभाजन"
+
+msgid "List"
+msgstr "सूची"
+
+msgid "List truncated"
+msgstr "सूची काट देल गेल हई"
+
+msgid "Local "
+msgstr "स्थानीय "
+
+msgid "Local ZIP"
+msgstr "स्थानीय ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "स्थानीय नेटवर्क · OpenSSH"
+
+msgid "Lock"
+msgstr "लाक करू"
+
+msgid "Lock and monitor"
+msgstr "ताला और मॉनीटर"
+
+msgid "Lock and session"
+msgstr "ताला और सत्र"
+
+msgid "Lock private screens"
+msgstr "निजी स्क्रीन पर ताला लगाओ"
+
+msgid "Lock rotation"
+msgstr "परिक्रमण लॉक करल जा रहल ह"
+
+msgid "Lock when idle at home"
+msgstr "घर पर निष्क्रिय होए पर ताला लगाई"
+
+msgid "Locking cancels the paused queue."
+msgstr "ताला लगाबे से ठहरल कतार रद्द हो जाई हई।"
+
+msgid "Locking ends authorization."
+msgstr "ताला लगाबे से प्राधिकरण समाप्त हो जाई हई।"
+
+msgid "Logs"
+msgstr "लॉग"
+
+msgid "Looking for archives…"
+msgstr "अभिलेखागार के खोज…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / व्यक्तिगत फाइल"
+
+msgid "MTP + serial shell"
+msgstr "MTP + सीरियल शेल"
+
+msgid "MTP · Read and write"
+msgstr "MTP · पढे आउर लिखे"
+
+msgid "MTP · Read only"
+msgstr "MTP · केवल पढ़े के लेल"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "स्थानीय प्रतिलिपि बनाबई हई root एके ड्राइव पर उपभोक्ता. नेस्टेड सब-वोल्यूम के बाहर कर देल गेल हई."
+
+msgid "Manage keys"
+msgstr "कुंजियों का प्रबंधन करें"
+
+msgid "Manual"
+msgstr "मैनुअल"
+
+msgid "Manual capacity"
+msgstr "मैनुअल क्षमता"
+
+msgid "March"
+msgstr "अषाढ़"
+
+msgid "May"
+msgstr "भादो"
+
+msgid "Measured power"
+msgstr "मापल शक्ति"
+
+msgid "Memory"
+msgstr "स्मृति"
+
+msgid "Memory in use"
+msgstr "उपयोग में मेमोरी"
+
+msgid "Memory pressure · 10 s"
+msgstr "मेमोरी दबाव · 10 s"
+
+msgid "Memory settings"
+msgstr "मेमोरी विन्यास"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "एनक्रिप्टेड के माइग्रेशन Android आंकड़ा अप्रमाणित हई."
+
+msgid "Minimums"
+msgstr "न्यूनतम"
+
+msgid "Missing SSH public key."
+msgstr "गुम SSH सार्वजनिक कुंजी."
+
+msgid "Missing UFS partition"
+msgstr "गुम UFS विभाजन"
+
+msgid "Missing signature"
+msgstr "गुम हस्ताक्षर"
+
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Monday"
+msgstr "सोमदिन"
+
+msgid "More actions  ›"
+msgstr "अधिक क्रिया ›"
+
+msgid "Mount"
+msgstr "माउन्ट"
+
+msgid "Mount failure"
+msgstr "माउन्ट असफल"
+
+msgid "Mount read-only"
+msgstr "केवल-पढ़े वाला माउन्ट"
+
+msgid "Mouse"
+msgstr "माउस"
+
+msgid "Move"
+msgstr "घसकाबू"
+
+msgid "Move to"
+msgstr "एकरा में खिसकाओ"
+
+msgid "Moving"
+msgstr "घसकाए रहल अछि"
+
+msgid "My files over USB"
+msgstr "USB पर हमर फाइल"
+
+msgid "Name"
+msgstr "नाम"
+
+msgid "Name already exists. Choose a new name."
+msgstr "नाम पहिले से मौजूद हई. एगो नया नाम चुनल जा सकई हई।"
+
+msgid "Name ↑"
+msgstr "नाम ↑"
+
+msgid "Name…"
+msgstr "फ़ाइल नाम…"
+
+msgid "Network"
+msgstr "नेटवर्क"
+
+msgid "Network active"
+msgstr "नेटवर्क सक्रिय"
+
+msgid "Network backup"
+msgstr "नेटवर्क बैकअप"
+
+msgid "Network operation failed"
+msgstr "नेटवर्क ऑपरेशन विफल"
+
+msgid "Network profiles"
+msgstr "नेटवर्क प्रोफाइल"
+
+msgid "Network removed"
+msgstr "नेटवर्क हटा देल गेल हई"
+
+msgid "Network session ended."
+msgstr "नेटवर्क सत्र समाप्त."
+
+msgid "Network task"
+msgstr "नेटवर्क कार्य"
+
+msgid "Network · RX + TX"
+msgstr "नेटवर्क · आरएक्स + टीएक्स"
+
+msgid "New"
+msgstr "नवीन"
+
+msgid "New file path"
+msgstr "नया फ़ाइल पथ"
+
+msgid "New folder"
+msgstr "नया फ़ोल्डर"
+
+msgid "New unencrypted .img file"
+msgstr "नया अनएनक्रिप्टेड .img फ़ाइल"
+
+msgid "Next"
+msgstr "अगिला"
+
+msgid "Next RAM terminal"
+msgstr "अगला RAM टर्मिनल"
+
+msgid "Next boot target"
+msgstr "अगला बूट लक्ष्य"
+
+msgid "Next boot · "
+msgstr "अगला बूट · "
+
+msgid "No Android data or shared boot state."
+msgstr "नहीं Android डेटा चाहे साझा बूट स्थिति."
+
+msgid "No IPv4"
+msgstr "IPv4 ना"
+
+msgid "No USB data link"
+msgstr "USB डेटा लिंक ना"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "ई चयन के लेल कोनो USB इतिहास ना पावल गेल हई. पहिले एगो पूरा बैकअप बनाइ."
+
+msgid "No adjacent space"
+msgstr "कोई आसन्न जगह ना"
+
+msgid "No battery"
+msgstr "कोई बैटरी ना"
+
+msgid "No differences in these home files."
+msgstr "ई होम फ़ाइल में कोनो अंतर ना हई."
+
+msgid "No disks"
+msgstr "कोई डिस्क ना"
+
+msgid "No eligible Fedora administrator."
+msgstr "योग्य ना Fedora प्रशासक."
+
+msgid "No eligible administrator"
+msgstr "कोई योग्य प्रशासक नईखे"
+
+msgid "No eligible archives."
+msgstr "कोई योग्य अभिलेखागार ना हई."
+
+msgid "No image"
+msgstr "कोई छवि ना"
+
+msgid "No items yet."
+msgstr "अभी तक कोनो वस्तु नईखे."
+
+msgid "No matches"
+msgstr "कोई मेल ना खाईल"
+
+msgid "No matching archives."
+msgstr "कोई मेल खाए वाला अभिलेखागार ना हई."
+
+msgid "No networks found. Scan again."
+msgstr "कोनो नेटवर्क न पावल गेल हई. फेर से स्कैन करलो."
+
+msgid "No partitions in this view."
+msgstr "ई दृश्य में कोनो विभाजन ना हई।"
+
+msgid "No password required"
+msgstr "पासवर्ड आवश्यक ना हई"
+
+msgid "No records"
+msgstr "कोई रिकॉर्ड ना"
+
+msgid "No records available."
+msgstr "कोई रिकॉर्ड उपलब्ध ना हई."
+
+msgid "No records to export."
+msgstr "निर्यात करे के लेल कोनो रिकॉर्ड ना हई."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "कंप्यूटर से कोई प्रतिक्रिया ना. USB डेटा केबल के जाँच कर के फेर से कोशिश करल जा रहल ह."
+
+msgid "No saved computers"
+msgstr "कोई सहेजल कम्प्यूटर ना हई"
+
+msgid "No sideload files."
+msgstr "कोई साइडलोड फाइल ना."
+
+msgid "No signature"
+msgstr "कोई हस्ताक्षर ना"
+
+msgid "No split without extra partitions."
+msgstr "अतिरिक्त विभाजन के बिना कोई विभाजन ना."
+
+msgid "No trusted keyring"
+msgstr "कोई विश्वसनीय किरिङ ना हई"
+
+msgid "No verified GPT."
+msgstr "कोई सत्यापित GPT ना हई।"
+
+msgid "No verified installation path."
+msgstr "कोई सत्यापित संस्थापना पथ ना हई।"
+
+msgid "No verified reset image available."
+msgstr "कोई सत्यापित रीसेट छवि उपलब्ध ना हई।"
+
+msgid "No visible error entries"
+msgstr "कोनो दृश्यमान त्रुटि प्रविष्टि ना हई"
+
+msgid "Normal"
+msgstr "सामान्य"
+
+msgid "Not charging"
+msgstr "चार्ज ना हो रहल ह"
+
+msgid "Not mounted"
+msgstr "माउन्ट ना कैल गेल"
+
+msgid "November"
+msgstr "फागुन"
+
+msgid "OK"
+msgstr "ठीक"
+
+msgid "October"
+msgstr "माघ"
+
+msgid "Off"
+msgstr "बन्न"
+
+msgid "Offline"
+msgstr "आफलाइन"
+
+msgid "Offline check"
+msgstr "ऑफ़लाइन जाँच"
+
+msgid "On"
+msgstr "सक्षम"
+
+msgid "On-screen keyboard"
+msgstr "ऑन-स्क्रीन कुंजीपटल"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "केवल बेनामी सारांश लिखल जाई हई। USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "खाली खाली फोल्डर के मिटा सकेल जा सकई हई."
+
+msgid "Only local package information is shown."
+msgstr "केवल स्थानीय पैकेज जानकारी दिखायल जा हई।"
+
+msgid "Only the code and brief explanation are included."
+msgstr "केवल कोड अउर संक्षिप्त व्याख्या शामिल हई।"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "केवल आपन खुद के पीसी पर भरोसा करीं. ई सत्र ukerec के माध्यम से Wi-Fi, SSH, फाइल, बैकअप आउर अपडेट के प्रबंधन कर सकई हई. शेल कार्यक्षेत्र अस्थायी हई।"
+
+msgid "Open"
+msgstr "खोलू"
+
+msgid "Open MTP read-only"
+msgstr "MTP के खाली-पढ़े वाला खोलि"
+
+msgid "Open USB from Home first."
+msgstr "पहिला घर से USB खोलि."
+
+msgid "Open folder"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP हस्ताक्षर सत्यापित"
+
+msgid "Operation failed"
+msgstr "ऑपरेशन विफल"
+
+msgid "Operation failed."
+msgstr "ऑपरेशन असफल."
+
+msgid "Operation failed. Try again."
+msgstr "ऑपरेशन असफल. फेर कोशिश करलो."
+
+msgid "Operation stopped. "
+msgstr "ऑपरेशन रोकल गेल. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "ऑपरेशन उपलब्ध ना हई. बूट प्राथमिक आवश्यकता के जाँच करई छलई."
+
+msgid "Optional partitions"
+msgstr "वैकल्पिक विभाजन"
+
+msgid "Original extent"
+msgstr "मूल विस्तार"
+
+msgid "Original partition table."
+msgstr "मूल विभाजन तालिका."
+
+msgid "Original userdata capacity"
+msgstr "मूल userdata क्षमता"
+
+msgid "Other"
+msgstr "आन"
+
+msgid "Other swap or unsupported kernel"
+msgstr "दोसर स्वैप चाहे असमर्थित कर्नेल"
+
+msgid "Out of memory"
+msgstr "मेमोरी बाहर"
+
+msgid "Over voltage"
+msgstr "अधिक वोल्टेज"
+
+msgid "Overheat"
+msgstr "ओवरहीट"
+
+msgid "Overview"
+msgstr "ओवरव्यू"
+
+msgid "Overwrite data"
+msgstr "डाटा मिटाकर लिखो"
+
+msgid "Owner"
+msgstr "मालिक"
+
+msgid "Owner ID is preserved."
+msgstr "मालिक आईडी संरक्षित हई।"
+
+msgid "Ownership"
+msgstr "स्वामित्व"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG अपन होम फ़ोल्डर में संरक्षित."
+
+msgid "Package history"
+msgstr "पैकेज इतिहास"
+
+msgid "Package installation"
+msgstr "पैकेज स्थापना"
+
+msgid "Partition backup verified"
+msgstr "विभाजन बैकअप सत्यापित"
+
+msgid "Partition details"
+msgstr "विभाजन विवरण"
+
+msgid "Partition disk"
+msgstr "डिस्क विभाजन"
+
+msgid "Partition manager"
+msgstr "विभाजन प्रबंधक"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "विभाजन योजना · 1 MiB संरेखण"
+
+msgid "Partition sizes"
+msgstr "विभाजन आकार"
+
+msgid "Partitioning"
+msgstr "विभाजन"
+
+msgid "Partitions"
+msgstr "विभाजन"
+
+msgid "Passed"
+msgstr "पारित"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "गुप्त वाक्यांश · 8–128 बाइट्स"
+
+msgid "Password"
+msgstr "कूटशब्द"
+
+msgid "Password and key · 5 min"
+msgstr "पासवर्ड आउर कुंजी · 5 min"
+
+msgid "Password required"
+msgstr "पासवर्ड आवश्यक हई"
+
+msgid "Password · 5 min"
+msgstr "कूटशब्द · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "पासवर्ड, निष्क्रिय ताला और साझाकरण"
+
+msgid "Paste"
+msgstr "साटू"
+
+msgid "Pause"
+msgstr "विराम"
+
+msgid "Paused"
+msgstr "ठहरल"
+
+msgid "Pending"
+msgstr "लंबित"
+
+msgid "Per action"
+msgstr "प्रति क्रिया"
+
+msgid "Performance"
+msgstr "प्रदर्शन"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "ई वस्तु के स्थायी रूप से मिटावे के हई? ई पूर्ववत ना करल जा सकई हई."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "बिना कनेक्शन के अनुमति 20 सेकंड के बाद समाप्त हो जाई हई. आप फेर से कोशिश कर सकई हई।"
+
+msgid "Permissions"
+msgstr "अनुमतिसभ"
+
+msgid "Personal data and extra apps are shared."
+msgstr "व्यक्तिगत डेटा अउर अतिरिक्त एप्लिकेशन साझा कैल जाई हई।"
+
+msgid "Physical keyboard"
+msgstr "भौतिक कुंजीपटल"
+
+msgid "Physical partitions"
+msgstr "भौतिक विभाजन"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "के रखो 24 Dec स्थिर चाहे समर्थित Xiaomi फर्मवेयर ZIP पर USB ड्राइव root या चलाओ adb sideload file.zip पीसी पर. ई चरण में केवल फाइल के लोड करल जाई हई RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIP के बगल में प्रकाशक के मेल खाए वाला .zip.asc हस्ताक्षर रखो।"
+
+msgid "Plan new layout"
+msgstr "नया लेआउट योजना"
+
+msgid "Planned · information only"
+msgstr "योजनाबद्ध · केवल जानकारी"
+
+msgid "Please wait…"
+msgstr "कृपया प्रतीक्षा करें…"
+
+msgid "Poor"
+msgstr "खराब"
+
+msgid "Power button · Turn off display"
+msgstr "पावर बटन · डिस्प्ले बंद कर"
+
+msgid "Power or layout changed"
+msgstr "पावर चाहे लेआउट बदलल गेल ह"
+
+msgid "Power source"
+msgstr "पावर स्रोत"
+
+msgid "Powered"
+msgstr "पावर्ड"
+
+msgid "Preflight changed"
+msgstr "प्रारंभिक जांच बदलल गेल हई"
+
+msgid "Prepares files only. No partition writes."
+msgstr "खाली फ़ाइल तैयार करई हई. कोनो विभाजन लिखत ना हई।"
+
+msgid "Preparing encrypted backup"
+msgstr "एनक्रिप्टेड बैकअप तैयार कर रहल हई"
+
+msgid "Preparing installation"
+msgstr "स्थापना तैयार कर रहल ह"
+
+msgid "Preparing system files…"
+msgstr "सिस्टम फ़ाइल तैयार कर रहल ह…"
+
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+msgid "Preview unavailable."
+msgstr "पूर्वावलोकन उपलब्ध ना हई।"
+
+msgid "Previous"
+msgstr "पछिला"
+
+msgid "Previous boot"
+msgstr "पिछला बूट"
+
+msgid "Privacy"
+msgstr "गोपनीयता"
+
+msgid "Processes"
+msgstr "प्रक्रिया"
+
+msgid "Processing"
+msgstr "प्रोसेसिंग"
+
+msgid "Processor"
+msgstr "प्रोसेसर"
+
+msgid "Profile permissions"
+msgstr "प्रोफाइल अनुमति"
+
+msgid "Properties"
+msgstr "गुण"
+
+msgid "Proposed layout"
+msgstr "प्रस्तावित खाका"
+
+msgid "Protected"
+msgstr "संरक्षित"
+
+msgid "Protected partition · Cannot edit"
+msgstr "संरक्षित विभाजन · संपादित ना कर सकई"
+
+msgid "Protective MBR signature differs"
+msgstr "सुरक्षात्मक MBR हस्ताक्षर भिन्न होई हई"
+
+msgid "Queue"
+msgstr "कतार"
+
+msgid "RAM copy required"
+msgstr "RAM में एगो प्रतिलिपि आवश्यक हई"
+
+msgid "RAM only"
+msgstr "केवल RAM"
+
+msgid "RPM database"
+msgstr "RPM डेटाबेस"
+
+msgid "RPM integrity"
+msgstr "RPM अखंडता"
+
+msgid "Raw disk access"
+msgstr "रॉ डिस्क पहुँच"
+
+msgid "Raw partition"
+msgstr "कच्चा विभाजन"
+
+msgid "Read"
+msgstr "पढ़ल"
+
+msgid "Read USB drive"
+msgstr "USB ड्राइव पढ़ि"
+
+msgid "Read only"
+msgstr "केवल पढ़े के लेल"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "केवल पढ़े के लेल · मौजूदा फ़ाइलें अपरिवर्तित रहत हई."
+
+msgid "Read only · GPT"
+msgstr "केवल पढ़े के लेल · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "पूरा विभाजन पढ़ि अउर USB पर एगो एनक्रिप्टेड छवि संरक्षित कर। दुनु बूट स्लॉट अपरिवर्तित रहई."
+
+msgid "Read-only MTP"
+msgstr "केवल-पढ़े वाला MTP"
+
+msgid "Read-only inspection"
+msgstr "केवल-पढ़े वाला निरीक्षण"
+
+msgid "Read-only location or access denied."
+msgstr "केवल-पढ़े वाला स्थान चाहे पहुँच अस्वीकृत."
+
+msgid "Read-only snapshot"
+msgstr "केवल-पढ़े वाला स्नैपशॉट"
+
+msgid "Read-only snapshot created"
+msgstr "केवल-पढ़े वाला स्नैपशॉट बनल हई"
+
+msgid "Readback mismatch"
+msgstr "लिखे के बाद सत्यापन विफल"
+
+msgid "Reading USB…"
+msgstr "USB पढ़ि रहल छी…"
+
+msgid "Reboot system"
+msgstr "तंत्र फेर से बूट करो"
+
+msgid "Receive ZIP"
+msgstr "ZIP प्राप्त करें"
+
+msgid "Reclaimable"
+msgstr "पुनर्प्राप्ति योग्य स्मृति"
+
+msgid "Recovery"
+msgstr "पुनर्प्राप्ति"
+
+msgid "Recovery key saved."
+msgstr "रिकवरी कुंजी संरक्षित."
+
+msgid "Recovery login only"
+msgstr "केवल रिकवरी लॉगइन"
+
+msgid "Recovery slots"
+msgstr "पुनर्प्राप्ति स्लॉट"
+
+msgid "Recovery wizard"
+msgstr "रिकवरी विजार्ड"
+
+msgid "Redact logs"
+msgstr "लॉग संपादित करें"
+
+msgid "Refresh"
+msgstr "ताजा करू"
+
+msgid "Refresh current sizes."
+msgstr "वर्तमान आकार के ताज़ा करल जा रहल ह।"
+
+msgid "Regular archive required"
+msgstr "नियमित अभिलेखागार आवश्यक हई"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "पुन: संस्थापित Fedora और खाते रखल जा रहल हई। /home?"
+
+msgid "Reject"
+msgstr "अस्वीकार"
+
+msgid "Rejected · "
+msgstr "अस्वीकृत · "
+
+msgid "Release"
+msgstr "रिलीज संस्करण"
+
+msgid "Release to unlock"
+msgstr "ताला खोले के लेल छोड़ि"
+
+msgid "Remove"
+msgstr "हटाबू"
+
+msgid "Removes extra Linux partitions."
+msgstr "अतिरिक्त हटाबई हई Linux विभाजन."
+
+msgid "Rename"
+msgstr "नाम बदलू"
+
+msgid "Repair"
+msgstr "मरम्मति"
+
+msgid "Repair core packages"
+msgstr "कोर पैकेज सुधार"
+
+msgid "Repair system"
+msgstr "सुधार प्रणाली"
+
+msgid "Repair with DNF"
+msgstr "DNF के साथ सुधार"
+
+msgid "Repair…"
+msgstr "सुधार…"
+
+msgid "Report"
+msgstr "रिपोर्ट"
+
+msgid "Requires a known host and key."
+msgstr "एगो ज्ञात होस्ट आउर कुंजी के आवश्यकता होई हई।"
+
+msgid "Requires signed installation media."
+msgstr "हस्ताक्षरित इंस्टॉलेशन मीडिया के आवश्यकता होई हई।"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "इ उपकरण से मूल GPT बैकअप के आवश्यकता हई."
+
+msgid "Rescue image size"
+msgstr "छवि आकार"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "कम से कम रिजर्व 40 GiB के लेल Fedora."
+
+msgid "Reset"
+msgstr "रिसेट करू"
+
+msgid "Reset Fedora"
+msgstr "रिसेट करू Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "स्वचालित रूप से IP आउर DNS के रीसेट करीक?"
+
+msgid "Reset Linux"
+msgstr "रिसेट करू Linux"
+
+msgid "Reset complete"
+msgstr "रीसेट पूरा"
+
+msgid "Restart"
+msgstr "पुनः प्रारंभ करू"
+
+msgid "Restart confirmation"
+msgstr "पुष्टिकरण फिर से प्रारंभ करें"
+
+msgid "Restart now?"
+msgstr "अब फिर से प्रारंभ करी?"
+
+msgid "Restore"
+msgstr "पूर्व अवस्थामे पहुँचाबू"
+
+msgid "Restore a file from this archive"
+msgstr "इ अभिलेखागार से एगो फ़ाइल के बहाल करई हई"
+
+msgid "Restore local kernel"
+msgstr "स्थानीय कर्नेल के बहाल करल जा रहल ह"
+
+msgid "Restore one file"
+msgstr "एक फ़ाइल के बहाल करईहे"
+
+msgid "Restore stock"
+msgstr "स्टॉक के बहाल करईहे"
+
+msgid "Restore stock layout"
+msgstr "स्टॉक खाका बहाल करईहे"
+
+msgid "Restore the original swappiness."
+msgstr "मूल स्वेच्छा के बहाल करई हई।"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "मेल खाए वाला RPM-सत्यापित linux.img से vmlinuz के बहाल करई हई. मूल के रखे के चाही. बूट स्लॉट अपरिवर्तित रहत हई।"
+
+msgid "Restore your primary group"
+msgstr "आपन प्राथमिक समूह के बहाल करईहे"
+
+msgid "Restores the Android data partition."
+msgstr "फ़ाइल के पुनर्स्थापित करई हई Android डेटा विभाजन."
+
+msgid "Resume"
+msgstr "पुनरारंभ"
+
+msgid "Resume chain"
+msgstr "श्रृंखला जारी रखो"
+
+msgid "Retry"
+msgstr "फेर से कोशिश करी"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "घर लौट जाइ, एगो ext4 चाहे exFAT ड्राइव जोड़ि अउर बैकअप के माध्यम से खोलई।"
+
+msgid "Review"
+msgstr "समीक्षा"
+
+msgid "Review and extract to a folder"
+msgstr "फ़ोल्डर में समीक्षा आऊर निकाले"
+
+msgid "Review errors and export a report"
+msgstr "त्रुटि के समीक्षा करें आउर एगो रिपोर्ट निर्यात करें"
+
+msgid "Review required"
+msgstr "समीक्षा आवश्यक हई"
+
+msgid "Review…"
+msgstr "समीक्षा…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "डेटा हानि के जोखिम. लक्ष्य के जाँच करई छई."
+
+msgid "Role and state"
+msgstr "भूमिका आउर स्थिति"
+
+msgid "Role, speed and power"
+msgstr "भूमिका, गति अउर शक्ति"
+
+msgid "Root digest mismatch"
+msgstr "रूट फ़ाइलसिस्टम चेकसम असमाधान"
+
+msgid "Root only"
+msgstr "केवल रूट"
+
+msgid "Root unverified"
+msgstr "रूट अप्रमाणित"
+
+msgid "Rotation"
+msgstr "परिक्रमण"
+
+msgid "Running kernel"
+msgstr "चल रहल कर्नेल"
+
+msgid "Rust shell"
+msgstr "रस्ट शेल"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "रस्ट शेल या Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux लेबल"
+
+msgid "SHA finish"
+msgstr "SHA समाप्त ना कर सकलो"
+
+msgid "SHA init"
+msgstr "SHA प्रारंभ ना कर सकलो"
+
+msgid "SHA update"
+msgstr "SHA अद्यतनीकृत ना करल जा सका"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 जाँचल गेल हई. कोनो संस्थापना ना."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 मेल खाईल · अनचिह्नित"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 मिसमैच"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 सत्यापित"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 सत्यापित · हस्ताक्षर जाँच"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 सत्यापित. कोनो विभाजन लिखत ना हई."
+
+msgid "SSH destination"
+msgstr "SSH गंतव्य"
+
+msgid "SSH key only"
+msgstr "केवल SSH कुंजी"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi पर SSH"
+
+msgid "SSH with password"
+msgstr "पासवर्ड के साथ SSH"
+
+msgid "Safety checks"
+msgstr "सुरक्षा जाँच"
+
+msgid "Safety timer expire"
+msgstr "सुरक्षा टाइमर समाप्त हो गेल हई"
+
+msgid "Sample text"
+msgstr "नमूना पाठ"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "केवल नमूना पाठ. पासवर्ड ना भरे."
+
+msgid "Saturday"
+msgstr "शनीदिन"
+
+msgid "Save"
+msgstr "सहेजू"
+
+msgid "Save GPT"
+msgstr "GPT संरक्षित करल जा रहल ह"
+
+msgid "Save GPT to RAM"
+msgstr "GPT के RAM में संरक्षित करल जावो"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT के USB में संरक्षित करल जा रहल ह आउर जाँच करल जात ह"
+
+msgid "Save network   ·   Off"
+msgstr "नेटवर्क सहेजें · बंद"
+
+msgid "Save network   ·   On"
+msgstr "नेटवर्क सहेजें · चालू"
+
+msgid "Save permissions"
+msgstr "अनुमतियां संरक्षित करें"
+
+msgid "Save · Off"
+msgstr "सहेजें · बंद"
+
+msgid "Save · On"
+msgstr "सहेजें · चालू"
+
+msgid "Saved networks"
+msgstr "संरक्षित नेटवर्क"
+
+msgid "Saved password"
+msgstr "संरक्षित पासवर्ड"
+
+msgid "Saved · Reconnect to apply"
+msgstr "संरक्षित · लागू करे के लेल फेर से जुड़ल"
+
+msgid "Saves a GPT backup on USB."
+msgstr "USB पर एगो GPT बैकअप संरक्षित करई हई."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "स्केल, चमकीलापन, थीम अउरी घुमाव"
+
+msgid "Scan"
+msgstr "स्कैन"
+
+msgid "Scanning"
+msgstr "स्कैनिंग"
+
+msgid "Scanning…"
+msgstr "स्कैनिंग…"
+
+msgid "Screen off"
+msgstr "स्क्रीन बन्द"
+
+msgid "Screenshot"
+msgstr "स्क्रीनशॉट"
+
+msgid "Search"
+msgstr "खोज"
+
+msgid "Search folder"
+msgstr "खोज फ़ोल्डर"
+
+msgid "Second only"
+msgstr "केवल सेकंड"
+
+msgid "Security and privacy"
+msgstr "सुरक्षा आऊर गोपनीयता"
+
+msgid "Select"
+msgstr "चुनू"
+
+msgid "Select USB data partition"
+msgstr "USB डेटा विभाजन चुनल जा रहल ह"
+
+msgid "Select a layout or stock restore first."
+msgstr "पहिलका एगो खाका चाहे स्टॉक बहाल चुनल जाई हई।"
+
+msgid "Select all"
+msgstr "सभटाकेँ चुनू"
+
+msgid "Select files"
+msgstr "फ़ाइल चुनल जा रहल ह"
+
+msgid "Select files and verify the copy"
+msgstr "फ़ाइल चुनल जा रहल ह अउर प्रतिलिपि के सत्यापित करल जा रहले हा"
+
+msgid "Select second archive"
+msgstr "दूसरा अभिलेखागार चुनल जा रहल ह"
+
+msgid "Select the other slot to verify it."
+msgstr "एकरा सत्यापित करे के लेल दोसर स्लॉट चुनें."
+
+msgid "Select to preview"
+msgstr "पूर्वावलोकन के लेल चुनें"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "चयनित फ़ाइल के USB पर नक़ल करल जाई छलई आउर सत्यापित करल जाए के चाहि."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "एगो हस्ताक्षरित छवि भेजें चाहे एगो USB ड्राइव डालो."
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB मोड में हस्ताक्षर भेजें."
+
+msgid "September"
+msgstr "पूस"
+
+msgid "Serial shell"
+msgstr "सीरियल शेल"
+
+msgid "Serial shell active"
+msgstr "सीरियल शेल सक्रिय"
+
+msgid "Server active"
+msgstr "सर्वर सक्रिय"
+
+msgid "Services"
+msgstr "सेवा"
+
+msgid "Session"
+msgstr "सत्र"
+
+msgid "Session closed. Sign in again."
+msgstr "सत्र बंद होलय. फेर से लॉगइन करल जावो."
+
+msgid "Session key installed."
+msgstr "सत्र कुंजी स्थापित."
+
+msgid "Session only"
+msgstr "केवल सत्र"
+
+msgid "Set SSH password"
+msgstr "SSH पासवर्ड सेट करी"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "पुनर्प्राप्ति के लेल पासवर्ड सेट करई हई. जब नेटवर्किंग बंद हो जाई हई त फ़ाइलें अउर कुंजियाँ गायब हो जाई छलई."
+
+msgid "Set an SSH password"
+msgstr "एक SSH पासवर्ड सेट करई हई"
+
+msgid "Set password and start SSH"
+msgstr "पासवर्ड सेट करल जा रहल ह अउर SSH प्रारंभ करल जात ह"
+
+msgid "Set size"
+msgstr "आकार सेट करल जा रहल ह"
+
+msgid "Set start"
+msgstr "प्रारंभ सेट करो"
+
+msgid "Settings"
+msgstr "जमावट"
+
+msgid "Settings · Could not save"
+msgstr "विन्यास · संरक्षित ना करल जा सका"
+
+msgid "Setup"
+msgstr "सेटअप"
+
+msgid "Setup preparation"
+msgstr "सेटअप तैयारी"
+
+msgid "Share Linux volume"
+msgstr "साझा Linux आयतन"
+
+msgid "Sharing /home over MTP"
+msgstr "MTP पर /home साझा कर रहल हई"
+
+msgid "Shell"
+msgstr "शेल"
+
+msgid "Shell and files"
+msgstr "शेल आऊर फाइल"
+
+msgid "Short image"
+msgstr "छवि बहुत छोट"
+
+msgid "Show"
+msgstr "दिखाओ"
+
+msgid "Show partitions"
+msgstr "विभाजन दिखाएँ"
+
+msgid "Shrinking disabled"
+msgstr "संकुचन अक्षम"
+
+msgid "Sign in as an administrator"
+msgstr "प्रशासक के रूप में लगइन"
+
+msgid "Sign in to the terminal"
+msgstr "टर्मिनल में लॉगइन करई हई"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "आपन पासवर्ड से लॉगइन करल जा रहल ह Fedora पासवर्ड या संदेश भेजो Ed25519 सार्वजनिक कुंजी के साथ ssh-key क्रमिक पर."
+
+msgid "Signature check"
+msgstr "हस्ताक्षर जाँच"
+
+msgid "Signature present"
+msgstr "हस्ताक्षर मौजूद हई"
+
+msgid "Signed receipts"
+msgstr "हस्ताक्षरित प्राप्ति"
+
+msgid "Since install "
+msgstr "स्थापना के बाद से "
+
+msgid "Size"
+msgstr "आकार"
+
+msgid "Size "
+msgstr "आकार "
+
+msgid "Size ↓"
+msgstr "आकार ↓"
+
+msgid "Slot"
+msgstr "बूट स्लट"
+
+msgid "Slot "
+msgstr "बूट स्लट "
+
+msgid "Slot change currently locked."
+msgstr "स्लॉट परिवर्तन वर्तमान में तालाबंद हई."
+
+msgid "Slot unavailable"
+msgstr "स्लॉट अनुपलब्ध"
+
+msgid "Snapshot"
+msgstr "स्नैपशॉट"
+
+msgid "Snapshots"
+msgstr "स्नैपशॉट"
+
+msgid "Sorting"
+msgstr "छाँटल जाए रहल अछि"
+
+msgid "Source"
+msgstr "श्रोत"
+
+msgid "Source or mounted USB drive missing."
+msgstr "स्रोत चाहे माउन्ट USB ड्राइव अनुपस्थित हई."
+
+msgid "Space"
+msgstr "खाली जगह"
+
+msgid "Space allocation"
+msgstr "स्थान आवंटन"
+
+msgid "Space released   ·   "
+msgstr "खाली जगह   ·   "
+
+msgid "Space · "
+msgstr "खाली जगह · "
+
+msgid "Speed / maximum"
+msgstr "गति / अधिकतम"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "स्थिर संस्करण · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "स्टेज्ड"
+
+msgid "Standalone Recovery"
+msgstr "स्टैंडअलोन रिकवरी"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "स्टैंडअलोन रिकवरी · PID 1"
+
+msgid "Start"
+msgstr "प्रारंभ"
+
+msgid "Start "
+msgstr "प्रारंभ "
+
+msgid "Start ZRAM"
+msgstr "ZRAM प्रारंभ"
+
+msgid "Start backup"
+msgstr "बैकअप प्रारंभ करें"
+
+msgid "Start repair"
+msgstr "मरम्मत प्रारंभ करो"
+
+msgid "Starting"
+msgstr "प्रारंभ कर रहल ह"
+
+msgid "Starting ADB…"
+msgstr "प्रारंभ कर रहल ह ADB…"
+
+msgid "Starting network services…"
+msgstr "नेटवर्क सेवा के प्रारंभ कर रहल हई…"
+
+msgid "Status"
+msgstr "स्थिति"
+
+msgid "Stock images required"
+msgstr "स्टॉक छवि आवश्यक हई"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "स्टॉक userdata आकार विवाद. विभाजन के समायोजित करी."
+
+msgid "Stop"
+msgstr "रोकू"
+
+msgid "Stop SSH"
+msgstr "SSH बंद कर"
+
+msgid "Stop empty ZRAM"
+msgstr "खाली ZRAM बंद करल जा रहल ह"
+
+msgid "Stop network"
+msgstr "नेटवर्क रोक"
+
+msgid "Stop networking and serial first."
+msgstr "पहिले नेटवर्किंग अउर सीरियलिंग बंद कर देई हई।"
+
+msgid "Stop networking before starting ADB."
+msgstr "प्रारंभ करे से पहिले नेटवर्किंग बंद कर दे ADB."
+
+msgid "Stop networking first."
+msgstr "पहिले नेटवर्किंग बंद कर देई।"
+
+msgid "Stop serial first."
+msgstr "श्रृंखला के पहिले बंद करई।"
+
+msgid "Stop sharing"
+msgstr "साझाकरण बंद करो"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "स्थानांतरण के बाद साझाकरण बंद कर दे. में सत्यापित Fedora / Xiaomi ZIP. स्थानांतरण केवल एकरा में लिखत हई RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "पहले Wi-Fi पेज पर नेटवर्क सत्र बंद कर दे।"
+
+msgid "Stopping"
+msgstr "बंद कर रहल हई"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "त्रुटि पर बंद करई हई. पूर्ण प्रतिलिपि के रखल जाई हई।"
+
+msgid "Storage"
+msgstr "भंडारण स्थान"
+
+msgid "Storage check"
+msgstr "भंडारण जाँच"
+
+msgid "Storage or system change"
+msgstr "भंडारण चाहे प्रणाली परिवर्तन"
+
+msgid "Storage usage"
+msgstr "भंडारण उपयोग"
+
+msgid "Storage —"
+msgstr "भंडारण —"
+
+msgid "Stylus"
+msgstr "स्टाइलस"
+
+msgid "Summary"
+msgstr "सारांश"
+
+msgid "Summary exported"
+msgstr "सारांश निर्यात कैल गेल हई"
+
+msgid "Sunday"
+msgstr "रविदिन"
+
+msgid "Super digest mismatch"
+msgstr "सुपर के लेल गलत चेकसम"
+
+msgid "Supported"
+msgstr "समर्थित"
+
+msgid "Suspended"
+msgstr "निलंबित"
+
+msgid "Swap"
+msgstr "स्वैप मेमोरी"
+
+msgid "Swap in use · clears on reboot"
+msgstr "उपयोग में स्वैप · रीबूट पर साफ करल जा रहल ह"
+
+msgid "Swap · At least 1 GiB"
+msgstr "स्वेप · कम से कम 1 GiB"
+
+msgid "Swappiness"
+msgstr "स्वैप प्रवृत्ति"
+
+msgid "Swipe up to unlock"
+msgstr "ताला खोले के लेल ऊपर स्विच करई"
+
+msgid "Sync failed"
+msgstr "समक्रमण विफल"
+
+msgid "System and disk"
+msgstr "सिस्टम आ डिस्क"
+
+msgid "System archives"
+msgstr "तंत्र अभिलेखागार"
+
+msgid "System files can be changed or deleted."
+msgstr "सिस्टम फ़ाइलें बदलल या मिटावल जा सकई हई।"
+
+msgid "System health"
+msgstr "सिस्टमक स्थिति"
+
+msgid "System repair"
+msgstr "प्रणाली सुधार"
+
+msgid "System slot"
+msgstr "सिस्टम बूट स्लॉट"
+
+msgid "System slots"
+msgstr "तंत्र बूट स्लॉट"
+
+msgid "System summary"
+msgstr "तंत्र सारांश"
+
+msgid "System terminal"
+msgstr "प्रणाली टर्मिनल"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP के लेल टैप करल जा रहल हई आउर जारी रखल जा छलई"
+
+msgid "Tap to change a filter"
+msgstr "एगो फ़िल्टर बदले के लेल क्लिक करईहे"
+
+msgid "Target"
+msgstr "लक्ष्य"
+
+msgid "Target folder already exists."
+msgstr "लक्ष्य फ़ोल्डर पहिले से मौजूद हई."
+
+msgid "Task"
+msgstr "कार्य"
+
+msgid "Task session"
+msgstr "कार्य सत्र"
+
+msgid "Temperature"
+msgstr "तापक्रम"
+
+msgid "Temporary RAM session"
+msgstr "अस्थायी RAM सत्र"
+
+msgid "Temporary files · RAM"
+msgstr "अस्थायी फ़ाइलें · RAM"
+
+msgid "Terminal"
+msgstr "टर्मिनल"
+
+msgid "Terminal limit"
+msgstr "टर्मिनल सीमा"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "बूट इमेज आउर रोलबैक पथ के सत्यापित ना करल जा सकले. सक्रिय स्लॉट के रखे के चाही."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "गंतव्य स्रोत से भिन्न हई. मूल के रखे के चाही आउर दोसर ड्राइव के कोशिश करल चाहि."
+
+msgid "The original GPT cannot restore files."
+msgstr "मूल GPT फ़ाइल के बहाल ना कर सकई हई."
+
+msgid "Thermals"
+msgstr "थर्मल"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "ई भूमिका के जोड़ल ना जा सकई हई Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "ई बैकअप होम फ़ाइल के बाहर कर देई हई."
+
+msgid "This control requires an active desktop session."
+msgstr "ई नियंत्रण के लेल एगो सक्रिय डेस्कटॉप सत्र के आवश्यकता होई हई."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "ई ऑपरेशन के लेल एगो इंस्टॉलेड आवश्यक हई Fedora प्रशासक."
+
+msgid "Thursday"
+msgstr "बृहस्पतीदिन"
+
+msgid "Timeout"
+msgstr "टाइमआउट"
+
+msgid "Total"
+msgstr "कुल"
+
+msgid "Total DNF cache "
+msgstr "कुल DNF कैश "
+
+msgid "Touch to apply"
+msgstr "लागू करे के लेल टच"
+
+msgid "Trailing image bytes"
+msgstr "छवि के बाद अतिरिक्त बाइट्स"
+
+msgid "Transfer cancelled."
+msgstr "स्थानांतरण रद्द."
+
+msgid "Transfer complete"
+msgstr "स्थानांतरण पूरा"
+
+msgid "Transfer error"
+msgstr "स्थानांतरण त्रुटि"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "केवल हस्तांतरण · संस्थापना के हस्ताक्षर के आवश्यकता होई हई"
+
+msgid "Transfer state unavailable."
+msgstr "स्थानांतरण स्थिति उपलब्ध ना हई।"
+
+msgid "Truncated ZIP member"
+msgstr "ZIP में अपूर्ण फाइल"
+
+msgid "Trusted computer · SHA-256"
+msgstr "विश्वसनीय कंप्यूटर · SHA-256"
+
+msgid "Trusted computers"
+msgstr "विश्वसनीय कंप्यूटर"
+
+msgid "Tuesday"
+msgstr "मंगलदिन"
+
+msgid "Turbo charge"
+msgstr "टर्बो चार्ज"
+
+msgid "Turbo charging"
+msgstr "टर्बो चार्जिंग"
+
+msgid "Two Fedora copies"
+msgstr "दो Fedora प्रतिलिपि"
+
+msgid "Type WRITE to confirm"
+msgstr "पुष्टि करे के लेल WRITE टाइप करीं"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "पुष्टि करे के लेल प्रविष्ट करें · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS और स्वामित्व"
+
+msgid "UFS driver"
+msgstr "UFS ड्राइवर त्रुटि"
+
+msgid "UFS free"
+msgstr "UFS मुक्त"
+
+msgid "UFS partitions"
+msgstr "UFS विभाजन"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · अतिरिक्त ब्लॉक"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · प्रत्येक चयन के अपन बैकअप श्रृंखला हई"
+
+msgid "USB + network"
+msgstr "USB + नेटवर्क"
+
+msgid "USB Connection"
+msgstr "USB कनेक्शन"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB डिस्क ड्राइव   /   पूरा बैकअप Linux विभाजन"
+
+msgid "USB and downloaded archives"
+msgstr "USB आउर डाउनलोड कैल गेल अभिलेखागार"
+
+msgid "USB and snapshots"
+msgstr "USB आ स्नैपशॉट"
+
+msgid "USB backup"
+msgstr "USB बैकअप"
+
+msgid "USB backups"
+msgstr "USB बैकअप"
+
+msgid "USB chain verified"
+msgstr "USB चेन सत्यापित"
+
+msgid "USB change · Data loss risk"
+msgstr "USB परिवर्तन · डेटा हानि जोखिम"
+
+msgid "USB configured"
+msgstr "USB कॉन्फ़िगर कैल गेल ह"
+
+msgid "USB connection"
+msgstr "USB कनेक्शन"
+
+msgid "USB devices"
+msgstr "USB उपकरण"
+
+msgid "USB drive"
+msgstr "USB ड्राइव"
+
+msgid "USB error"
+msgstr "USB त्रुटि"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB फ़ोल्डर  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB मुक्त"
+
+msgid "USB image detected"
+msgstr "USB छवि खोजल गेल"
+
+msgid "USB input is detected automatically."
+msgstr "USB इनपुट स्वचालित रूप से पता लगावल जाई हई।"
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB चाहे ADB · मूल ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB विभाजन लिखल आऊर सत्यापित"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB नीति लॉगइन से पहिले MTP के रोकई हई।"
+
+msgid "USB policy blocks data before login."
+msgstr "USB नीति लॉगइन से पहिले डेटा के ब्लॉक करई छई।"
+
+msgid "USB recovery media"
+msgstr "USB रिकवरी मीडिया"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root डिरेक्ट्री · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB सेटअप"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB साझाकरण डिवाइस सत्यापन के प्रतीक्षा कर रहल हई."
+
+msgid "USB tools"
+msgstr "USB औजार"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB उपलब्ध ना हई. साझाकरण बंद हई।"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, वाइ-फाइ आ SSH"
+
+msgid "Unallocated"
+msgstr "असंभाजित"
+
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+msgid "Undo"
+msgstr "पूर्ववत् (_U)"
+
+msgid "Undo only the last unused creation"
+msgstr "केवल अंतिम उपयोग न कैल गेल निर्माण के पूर्वस्थिति में वापस लावे के कोशिश करई हई"
+
+msgid "Undo…"
+msgstr "पूर्ववत् (_U)…"
+
+msgid "Unexpected UFS extent"
+msgstr "अप्रत्याशित UFS सीमा"
+
+msgid "Unexpected shutdown"
+msgstr "अप्रत्याशित बन्द"
+
+msgid "Unknown"
+msgstr "अज्ञात"
+
+msgid "Unlock"
+msgstr "ताला खोलू"
+
+msgid "Unlock encrypted storage"
+msgstr "एनक्रिप्टेड भंडारण के ताला खोलि"
+
+msgid "Unlock rotation"
+msgstr "परिक्रमण अनलॉक"
+
+msgid "Unlock storage"
+msgstr "भंडारण अनलॉक"
+
+msgid "Unlock the encrypted disk first."
+msgstr "एनक्रिप्टेड डिस्क के पहिले अनलॉक करल जाव।"
+
+msgid "Unmount"
+msgstr "अनारोहित करू"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "अनारोहित करू Fedora आउर एगो केवल-पढ़े वाला चलवा e2fsck जाँच."
+
+msgid "Unsafe device or power state"
+msgstr "असुरक्षित डिवाइस चाहे पावर स्थिति"
+
+msgid "Unspecified failure"
+msgstr "अपरिभाषित त्रुटि"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "असमर्थित चाहे भ्रष्ट Uke फर्मवेयर ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "असमर्थित चाहे क्षतिग्रस्त फास्टबूट ZIP"
+
+msgid "Unsupported payload"
+msgstr "असमर्थित पेलोड"
+
+msgid "Unsupported sparse chunk"
+msgstr "असमर्थित sparse छवि ब्लॉक"
+
+msgid "Until reboot"
+msgstr "रीबूट तक"
+
+msgid "Unverified partition geometry"
+msgstr "अप्रमाणित विभाजन ज्यामिति"
+
+msgid "Update"
+msgstr "अद्यतन"
+
+msgid "Update Fedora"
+msgstr "अद्यतन Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "DNF के साथ अद्यतन या मरम्मत"
+
+msgid "Updating"
+msgstr "अद्यतन"
+
+msgid "Uptime"
+msgstr "अपटाइम"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "15 मिनट तक एगो पंजीकृत SSH कुंजी के उपयोग करल जावो. नेटवर्क के ताला लगावे या रोके से पहुँच समाप्त हो जाई हई."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "केवल उपयोगी USB मीडिया के उपयोग करल जावो. फाइल सिस्टम अपरिवर्तित."
+
+msgid "Use key only"
+msgstr "केवल कुंजी के उपयोग करल जावो"
+
+msgid "Use the built-in touchscreen."
+msgstr "अंतर्निर्मित टचस्क्रीन के उपयोग करई छई।"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "टचस्क्रीन के उपयोग कके आपन पासवर्ड प्रविष्ट करल जा सके."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "विश्वसनीय उपयोग Wi-Fi केवल. चयनित Fedora उपयोगकर्ता पांच मिनट के लेल पासवर्ड चाहे पंजीकृत कुंजी के जौरे लॉगइन कर सकई हई. पीसी पर होस्ट फिंगरप्रिंट के सत्यापित करई हई."
+
+msgid "User session"
+msgstr "उपयोगकर्ता सत्र"
+
+msgid "Verified"
+msgstr "सत्यापित"
+
+msgid "Verify"
+msgstr "सत्यापित"
+
+msgid "Verify ZIP"
+msgstr "ZIP सत्यापित करई"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "एक ही गंतव्य पर श्रृंखला के सत्यापित आउर विस्तारित करई हई।"
+
+msgid "Verify and stage"
+msgstr "सत्यापित अउर स्टेज"
+
+msgid "Verify chain"
+msgstr "श्रृंखला सत्यापित करें"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "चार के सत्यापित करी Fedora स्थापना के लेल छवि. Xiaomi फर्मवेयर सत्यापन कहियो विभाजन लिखत ना हई."
+
+msgid "Verify host key · reget / reput"
+msgstr "होस्ट कुंजी सत्यापित करई हई · reget / reput"
+
+msgid "Verify image"
+msgstr "छवि के सत्यापित करई"
+
+msgid "Verify installer…"
+msgstr "इंस्टॉलर के सत्यापित करई…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "स्थानीय vmlinuz फ़ाइल सत्यापित करई हई"
+
+msgid "Verify this host key on your PC."
+msgstr "आपन पीसी पर ई होस्ट कुंजी के सत्यापित करई छलई."
+
+msgid "Verifying"
+msgstr "सत्यापन"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 के सत्यापित कर रहल हई…"
+
+msgid "View contents"
+msgstr "सामग्री देखो"
+
+msgid "View log"
+msgstr "लॉग देखो"
+
+msgid "View logs"
+msgstr "लॉग देखो"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "चेतावनी - पूरा डिस्क पहुँच"
+
+msgid "WPA2 password"
+msgstr "WPA2 पासवर्ड"
+
+msgid "Waiting for PC"
+msgstr "पीसी के लेल प्रतीक्षारत"
+
+msgid "Waiting for a computer"
+msgstr "कंप्यूटर के प्रतीक्षारत"
+
+msgid "Waiting for host"
+msgstr "होस्ट के लेल प्रतीक्षारत"
+
+msgid "Waiting for the computer"
+msgstr "कंप्यूटर के प्रतीक्षारत"
+
+msgid "Warm"
+msgstr "गर्म"
+
+msgid "Warning"
+msgstr "चेतावनी"
+
+msgid "Watchdog"
+msgstr "वॉचडॉग"
+
+msgid "Watchdog timer expire"
+msgstr "वॉचडॉग टाइमर के समय समाप्त"
+
+msgid "Wear warning"
+msgstr "चेतावनी पहनो"
+
+msgid "Wednesday"
+msgstr "बुधदिन"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi डिवाइस उपलब्ध ना हई।"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi डिवाइस के प्रबंधन ना कैल गेल हई।"
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi इंटरफ़ेस अनुपलब्ध."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi पासवर्ड"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "बिना Fedora, Wi-Fi आउर SSH में चलो RAM."
+
+msgid "Working"
+msgstr "कार्यरत"
+
+msgid "Working…"
+msgstr "कार्यरत…"
+
+msgid "Writable clone"
+msgstr "लिखने योग्य क्लोन"
+
+msgid "Writable clone created"
+msgstr "लेखन योग्य क्लोन बनायल गलय"
+
+msgid "Write"
+msgstr "लिखो"
+
+msgid "Write and verify"
+msgstr "लिख अउर सत्यापित कर"
+
+msgid "Write failed"
+msgstr "लिखे में विफल"
+
+msgid "Write image"
+msgstr "छवि लिखो"
+
+msgid "Write not verified. Check disk. "
+msgstr "लेखन सत्यापित ना हई. डिस्क जाँच. "
+
+msgid "Write to partition…"
+msgstr "पार्टीशन में लिखो…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "अनसत्यापित लिखो. अपन USB बैकअप के संरक्षित करल जा सके."
+
+msgid "Writeback"
+msgstr "राइटबैक"
+
+msgid "Write…"
+msgstr "लिखो…"
+
+msgid "Writing image"
+msgstr "छवि लिख रहल ह"
+
+msgid "Wrong UFS LUN"
+msgstr "गलत UFS तार्किक इकाई"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "आप डेटा खो सकई छई या रोक सकई हई Linux बूटिंग से."
+
+msgid "Your Fedora password is required."
+msgstr "आपका Fedora पासवर्ड आवश्यक हई."
+
+msgid "Your home folder is shared over MTP"
+msgstr "आपका होम फ़ोल्डर MTP पर साझा कैल गेल हई"
+
+msgid "Your home folder · Read-only commands"
+msgstr "आपका होम फ़ोल्डर · केवल-पढ़े वाला आदेश"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP आउर .sha256 मेल ना खाईल. एगो ताजा प्रतिलिपि प्राप्त करल जा सके."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM के कम से कम 1.5 GiB उपलब्ध होवे के आवश्यकता होई हई।"
+
+msgid "ext4 error"
+msgstr "ext4 गलती"
+
+msgid "raw"
+msgstr "कच्चा"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "पुनर्प्राप्ति · केवल RAM ·5मिनट"
+
+msgid "root · Writable"
+msgstr "root · लिखने योग्य"
+
+msgid "‹  Back"
+msgstr "‹  पाछाँ"

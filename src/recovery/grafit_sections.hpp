@@ -36,7 +36,7 @@ void sectionDraw() {
             {OpenKernelRestore, artwork::kernelRescue, L("Çekirdeği denetle", "Check kernel"),
              L("Yerel vmlinuz dosyasını doğrula", "Verify the local vmlinuz file")},
             {ChrootPage, artwork::chroot, "Terminal",
-             L("Salt okunur inceleme veya yazılabilir chroot", "Inspect or repair in writable chroot")},
+             L("Rust kabuğu veya Fedora chroot", "Rust shell or Fedora chroot")},
             {OpenDiagnostics, 4, L("Tanılama", "Diagnostics"), L("Açılış kayıtları", "Boot logs")}};
     } else if (section == 6) {
         heading(L("Sistem ve disk", "System and disk"));
@@ -46,7 +46,9 @@ void sectionDraw() {
             {SlotMenu, artwork::channel, L("Açılış ve yuvalar", "Boot and slots"),
              L("Etkin yuva ", "Active slot ") + slotLabel()},
             {OpenPlanner, 6, L("Bölümleme", "Partitioning"),
-             installation.valid ? installation.label(tr) : L("Mevcut düzen ve yeni plan", "Current layout and new plan")},
+             installation.valid ? string(t(installation.label(false))) : L("Mevcut düzen ve yeni plan", "Current layout and new plan")},
+            {3130, artwork::storage, L("Bölüm yöneticisi", "Partition manager"), L("GPT haritası ve USB düzenleme","GPT map and USB edits")},
+            {3110, artwork::inspection,L("Performans","Performance"),"RAM · CPU · ZRAM · I/O"},
             {ResetMenu, artwork::cleanSystem, L("Fedora’yı sıfırla", "Reset Fedora"),
              L("Dosyaları koru veya temiz kur", "Keep files or start fresh")}};
     } else {
@@ -70,7 +72,7 @@ void sectionDraw() {
     area.h = min(area.h, rows * u(vertical ? 155 : 148));
     for (int i = 0; i < int(links.size()); ++i) {
         const auto &link = links[i];
-        card(area.cell(i % columns, i / columns, columns, rows, u(15)), link.id,
+        card(area.cell(readingColumn(i%columns,columns), i / columns, columns, rows, u(15)), link.id,
              link.title, link.detail, link.image);
     }
 }

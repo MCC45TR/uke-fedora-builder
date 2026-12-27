@@ -1,0 +1,3555 @@
+# Uke Recovery, ja. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: ja\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   フルバックアップ"
+
+msgid "   Incremental"
+msgstr "   増分バックアップ"
+
+msgid "   Path too long"
+msgstr "   パスが長すぎます"
+
+msgid "   ·   Connected"
+msgstr "   ·   接続済み"
+
+msgid "   ·   First "
+msgstr "   ·   ファースト "
+
+msgid "   ·   Saved"
+msgstr "   ·   保存"
+
+msgid " GB free"
+msgstr " GB 空き"
+
+msgid " day"
+msgstr " 日"
+
+msgid " days"
+msgstr " 数日"
+
+msgid " entries   ·   "
+msgstr " エントリ   ·   "
+
+msgid " free"
+msgstr " フリースペース"
+
+msgid " items"
+msgstr " アイテム"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " ネットワーク   ·   アクセスポイントを選択"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " 選択"
+
+msgid " · Active"
+msgstr " · アクティブ"
+
+msgid " · External disk"
+msgstr " · 外部ディスク"
+
+msgid " · Fast"
+msgstr " · ファスト"
+
+msgid " · High"
+msgstr " · ハイ"
+
+msgid " · Lowest battery"
+msgstr " · 最低バッテリー"
+
+msgid " · No battery data"
+msgstr " · バッテリデータがありません"
+
+msgid " · Standard"
+msgstr " · 標準"
+
+msgid " · Trickle"
+msgstr " · トリックル"
+
+msgid "+ Folder"
+msgstr "+ フォルダ"
+
+msgid "+ New folder"
+msgstr "+ 新しいフォルダ"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". ダウンロードした RPM パッケージのみを削除します。インストールされたアプリケーションと個人ファイルはそのままにします。"
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · 最小 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB 最小予備"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB アライメント · super あなたと一緒に Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 チェック · まずレポートを確認"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · バックはシェルを動かす"
+
+msgid "32 days"
+msgstr "32日間"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "あなたは私を愛しています Btrfs root サブボリュームとスナップショットのサポートが必要です."
+
+msgid "A modified super requires matching stock images."
+msgstr "修正A super ストックイメージをマッチさせる必要があります."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "以前のカーネルログが見つかりました。再起動前に pstore をエクスポートしてください。"
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "別のサブボリュームを作成します。実行中のシステムとブート選択は変更されません。"
+
+msgid "A single eligible USB drive is required."
+msgstr "単一の資格 USB ドライブが必要です."
+
+msgid "A trusted system keyring is required."
+msgstr "信頼できるシステムキーリングが必要である。"
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB はホームファイル転送と診断を許可します。新しいコンピュータの鍵を別々に確認してください。接続を切るとセッションが終了します。"
+
+msgid "ADB keys"
+msgstr "ADBキー"
+
+msgid "About"
+msgstr "情報"
+
+msgid "Accent"
+msgstr "アクセント"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "Active slot "
+msgstr "アクティブスロット "
+
+msgid "Active slot  "
+msgstr "アクティブスロット  "
+
+msgid "Active · Manage"
+msgstr "アクティブ · 管理"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "まず鍵を追加してください。すべての SSH 接続は終了し、パスワードログインは停止します。鍵がない場合は SSHは無効になります。"
+
+msgid "Adjust capacity"
+msgstr "キャパシティを調整"
+
+msgid "Administrator authentication"
+msgstr "管理者認証"
+
+msgid "Administrator session"
+msgstr "管理者セッション"
+
+msgid "Advanced"
+msgstr "高度な設定"
+
+msgid "Advanced profile required"
+msgstr "高度なプロファイルが必要です"
+
+msgid "Advanced roles"
+msgstr "高度な役割"
+
+msgid "After · Android + Fedora"
+msgstr "アフター · Android + Fedora"
+
+msgid "Alignment"
+msgstr "配置"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "All partitions"
+msgstr "すべてのパーティション"
+
+msgid "Allocate space to both systems."
+msgstr "両システムに空間を割り当てる。"
+
+msgid "Allow ADB access?"
+msgstr "ADB アクセスを許可しますか？"
+
+msgid "Allow once"
+msgstr "一度許可"
+
+msgid "Allow serial shell?"
+msgstr "シリアルシェルを許可しますか？"
+
+msgid "Allow this computer?"
+msgstr "このコンピュータを許可しますか？"
+
+msgid "Always allow"
+msgstr "常に許可"
+
+msgid "Ambient light sensor unavailable."
+msgstr "周囲光センサーが無い"
+
+msgid "An administrator password is required."
+msgstr "管理者パスワードが必要です。"
+
+msgid "Analyze"
+msgstr "分析"
+
+msgid "Android and OTA"
+msgstr "AndroidとOTA"
+
+msgid "Android layout"
+msgstr "Androidレイアウト"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · 少なくとも 64 GiB"
+
+msgid "Anonymous"
+msgstr "匿名"
+
+msgid "Any"
+msgstr "任意"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "ドライブにアクセスできる誰でもこの新しいファイルを読むことができます。パーティションは書き込まれません。"
+
+msgid "Applied until reboot"
+msgstr "リブートまで適用"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "e2fsck の自動修正を適用します。まずバックアップを行います。続けますか？"
+
+msgid "Approval pending"
+msgstr "承認待ち"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "ADB スクリーンで新しいコンピュータを承認します。"
+
+msgid "April"
+msgstr "4月"
+
+msgid "Archive"
+msgstr "アーカイブ"
+
+msgid "Archive already exists."
+msgstr "アーカイブは既に存在します。"
+
+msgid "Archive and vault"
+msgstr "アーカイブ・ヴォールト"
+
+msgid "Archive operation"
+msgstr "アーカイブ操作"
+
+msgid "Archive operation failed. Retry."
+msgstr "アーカイブ操作に失敗しました。やり直してください。"
+
+msgid "Archives"
+msgstr "アーカイブ"
+
+msgid "Assume full ZIP"
+msgstr "ZIP ファイル全体を仮定"
+
+msgid "At least 12 characters"
+msgstr "少なくとも 12 文字"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "12 文字以上 · Trusted Wi-Fi のみ"
+
+msgid "At least 40 GiB"
+msgstr "少なくとも 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "少なくとも 50 GiB · スペースのみ"
+
+msgid "At least 64 GiB"
+msgstr "少なくとも 64 GiB"
+
+msgid "August"
+msgstr "8月"
+
+msgid "Authenticate at startup"
+msgstr "起動時に認証"
+
+msgid "Authenticate for repair"
+msgstr "修復のための認証"
+
+msgid "Authentication"
+msgstr "認証"
+
+msgid "Authentication failed"
+msgstr "認証に失敗しました"
+
+msgid "Auto"
+msgstr "自動車"
+
+msgid "Auto-rotate"
+msgstr "自動回転"
+
+msgid "Automatic brightness"
+msgstr "自動明るさ"
+
+msgid "Automatic diagnosis"
+msgstr "自動診断"
+
+msgid "Available"
+msgstr "利用可能"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Back to partitions"
+msgstr "パーティションに戻る"
+
+msgid "Back to split"
+msgstr "スプリットに戻る"
+
+msgid "Back up over SSH"
+msgstr "SSH 上でバックアップ"
+
+msgid "Backup"
+msgstr "バックアップ"
+
+msgid "Backup acknowledgment"
+msgstr "バックアップ確認"
+
+msgid "Backup mismatch"
+msgstr "バックアップミスマッチ"
+
+msgid "Backup passphrase"
+msgstr "バックアップパスフレーズ"
+
+msgid "Backup tools"
+msgstr "バックアップツール"
+
+msgid "Backup verified · Review install"
+msgstr "バックアップ確認済み · インストールを見直す"
+
+msgid "Backups"
+msgstr "バックアップ"
+
+msgid "Bad"
+msgstr "バッド"
+
+msgid "Bad image digest"
+msgstr "不正な画像チェックサム"
+
+msgid "Bad sparse header"
+msgstr "不正な稀な画像ヘッダ"
+
+msgid "Battery"
+msgstr "バッテリ"
+
+msgid "Battery and temperature"
+msgstr "電池と温度"
+
+msgid "Battery health"
+msgstr "バッテリの充電能力"
+
+msgid "Battery temperature"
+msgstr "電池温度"
+
+msgid "Battery, thermals and storage"
+msgstr "バッテリー、温度、ストレージ"
+
+msgid "Before and after"
+msgstr "前後"
+
+msgid "Before · "
+msgstr "前 · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "空の USB のみ。元に戻すことはできません。プラグを抜くことはしないでください。"
+
+msgid "Blocked"
+msgstr "ブロックされています"
+
+msgid "Boot"
+msgstr "起動"
+
+msgid "Boot and error logs"
+msgstr "起動ログとエラーログ"
+
+msgid "Boot and slots"
+msgstr "起動とスロット"
+
+msgid "Boot chain"
+msgstr "ブートチェーン"
+
+msgid "Boot events"
+msgstr "ブートイベント"
+
+msgid "Boot logs"
+msgstr "起動ログ"
+
+msgid "Boot rescue"
+msgstr "ボート救助"
+
+msgid "Boot rescue?"
+msgstr "ボート救助？"
+
+msgid "Boot slot A?"
+msgstr "ブートスロットA？"
+
+msgid "Boot slot B?"
+msgstr "ブートスロットB？"
+
+msgid "Boot slots"
+msgstr "ブートスロット"
+
+msgid "Boot state · 4 MiB required"
+msgstr "ブート状態 · 4 MiB が必要"
+
+msgid "Boot system A"
+msgstr "ブートシステムA"
+
+msgid "Boot system B"
+msgstr "ブートシステムB"
+
+msgid "Boot timeout"
+msgstr "ブートタイムアウト"
+
+msgid "Brightness"
+msgstr "明るさ"
+
+msgid "Brightness control unavailable."
+msgstr "明るさコントロールが利用できません。"
+
+msgid "Browse archives"
+msgstr "アーカイブをブラウズ"
+
+msgid "Browse files"
+msgstr "ファイルをブラウズ"
+
+msgid "Browse members"
+msgstr "メンバーをブラウズ"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   クローンするものを選択"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs スナップショット"
+
+msgid "Busy or duplicate target"
+msgstr "ターゲットが忙しいか、重複しています"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · 読み取り専用"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT · ’root · 書き込み可能"
+
+msgid "CHROOT options"
+msgstr "CHROOT オプション"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · アドミニストレータ · 書き込み可能"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF復旧"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · システムの復旧"
+
+msgid "CPU auto"
+msgstr "CPU 自動"
+
+msgid "CPU saver"
+msgstr "CPUセーバー"
+
+msgid "Cache"
+msgstr "キャッシュ"
+
+msgid "Calibration required"
+msgstr "キャリブレーションが必要です"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora を見つけたりマウントできません。"
+
+msgid "Cannot inspect files."
+msgstr "ファイルを検査できません。"
+
+msgid "Cannot open file session."
+msgstr "ファイルセッションを開けません。"
+
+msgid "Cannot open provisioning input"
+msgstr "プロビジョニング入力を開けません"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "アーカイブを読み込めません。リンク、特殊ファイル、不安全なパスは拒否されます。エントリ数は 10,000 エントリ、容量は 8 GiB です。"
+
+msgid "Cannot read keys"
+msgstr "鍵を読み込めません"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "このアーカイブを使用できません。出版者の署名を確認してください。"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Capacity unknown"
+msgstr "容量不明"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "キャプチャに失敗しました。ログイン、バッテリー、USB 接続を確認してください。"
+
+msgid "Change GPT"
+msgstr "GPT を変更"
+
+msgid "Changed"
+msgstr "変更"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "変更はディスクに保存されます。不正なコマンドは Fedora の起動を妨げる可能性があります。終了するには exit を入力してください。"
+
+msgid "Charging"
+msgstr "バッテリー充電"
+
+msgid "Check"
+msgstr "チェック"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Fedora ユーティリティと権限をチェックします。"
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "USB、ZIPサイズ、空きRAMをチェックします。"
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Wi-FiとSSHキーをチェックして"
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "検証 Wi-Fiそれは SSH 目的地 known_hosts そして id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "ext4 のチェックと修復"
+
+msgid "Check available memory and session."
+msgstr "利用可能なメモリとセッションをチェックします。"
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "バッテリの健康状態、充電状態 (少なくとも 40%)、Fedora 空間 (8 GiB) とアーカイブの制限をチェックします。目的地に 2 GiB の空き容量を残してください。"
+
+msgid "Check battery, packages and storage."
+msgstr "バッテリー、パッケージ、ストレージをチェックして"
+
+msgid "Check charge and free space."
+msgstr "充電と空き容量を確認します。"
+
+msgid "Check failed. GPT unchanged."
+msgstr "チェックに失敗しました。GPT は変更されていません。"
+
+msgid "Check failed. Verify volume and battery."
+msgstr "チェックに失敗しました。ボリュームとバッテリーを確認してください。"
+
+msgid "Check kernel"
+msgstr "カーネルをチェック"
+
+msgid "Check password length"
+msgstr "パスワードの長さをチェック"
+
+msgid "Check space and battery."
+msgstr "空き容量とバッテリーを確認する。"
+
+msgid "Check system"
+msgstr "チェック方式"
+
+msgid "Check system health"
+msgstr "システムの健康状態をチェック"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "USB チェーン、パスフレーズ、スペース、ターゲット名をチェックします。既存のファイルは上書きされません。"
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "データケーブルとコンピュータの USB ポートを確認して、接続を再度試してください。"
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "ext4 USB ドライブとパスフレーズをチェックします。サポートされている空きパーティションのみ読み込めます。既存のファイルは保存されます。"
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "完全バックアップと同じ場所にあるすべてのリンクをチェックします。必要な場合は新しい完全バックアンプを開始します。"
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "パッケージデータベースをチェックし、Fedora を更新またはコアパッケージャを再インストールします。最新の DNF ログを見るには、更新してください。"
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "以前のブートログでタイムアウトがないか確認してください。USB デバイスを切り離し、やり直してください"
+
+msgid "Check your input."
+msgstr "入力を確認して"
+
+msgid "Check, upgrade or repair"
+msgstr "チェック、アップグレード、修理"
+
+msgid "Checking SSH…"
+msgstr "SSH をチェック中…"
+
+msgid "Checking ZIP digest…"
+msgstr "ZIP ダイジェストをチェック中…"
+
+msgid "Checking signature and contents…"
+msgstr "署名と内容をチェック…"
+
+msgid "Checking system…"
+msgstr "チェックシステム…"
+
+msgid "Choose a home file to restore"
+msgstr "復元するホームファイルを選択"
+
+msgid "Choose a new name in an existing folder."
+msgstr "既存のフォルダに新しい名前を入力してください。"
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "パーティションを選択   ·   ext4 USB ドライブ"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "クリーンインストールはすべてのユーザデータを削除します。super、userdata、active dtbo、boot を書き込みます。バックアップと外部復元パスを確認してください。"
+
+msgid "Clean packages"
+msgstr "クリーンパッケージ"
+
+msgid "Cleanup"
+msgstr "整理"
+
+msgid "Cleanup plan"
+msgstr "清掃計画"
+
+msgid "Clear"
+msgstr "クリア"
+
+msgid "Clear history"
+msgstr "履歴をクリア"
+
+msgid "Clear package cache"
+msgstr "パッケージキャッシュをクリア"
+
+msgid "Clear sideload files"
+msgstr "サイドロードファイルをクリア"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "クロックが利用できません。Fedora で時間を同期してください。"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "Close connections first"
+msgstr "最初に接続を閉じる"
+
+msgid "Close terminal"
+msgstr "ターミナルを閉じる"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "転送を終了し、ローカル管理者セッションを使用します。"
+
+msgid "Close transfers first."
+msgstr "最初に移動を終わらせろ"
+
+msgid "Cold"
+msgstr "コールド"
+
+msgid "Columns"
+msgstr "カラム"
+
+msgid "Compare"
+msgstr "比較"
+
+msgid "Compare home files in two archives"
+msgstr "2 つのアーカイブのホームファイルを比較します"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "ADB キーを比較 · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "PC のフィンガープリントを比較"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "Confirm"
+msgstr "確認"
+
+msgid "Confirm action"
+msgstr "アクションを確認"
+
+msgid "Confirm on device"
+msgstr "デバイスで確認"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "タッチスクリーンで確認して"
+
+msgid "Confirm operation"
+msgstr "操作を確認"
+
+msgid "Confirmation mismatch"
+msgstr "確認ミスマッチ"
+
+msgid "Confirmed"
+msgstr "確認"
+
+msgid "Connect"
+msgstr "接続"
+
+msgid "Connect a USB data cable"
+msgstr "USB データケーブルを接続"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "MTP のための USB データケーブルを接続します。"
+
+msgid "Connect a USB data cable to a PC."
+msgstr "USBデータケーブルをPCに接続します。"
+
+msgid "Connect from PC"
+msgstr "PC から接続"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "空き領域のある ext4 USB ドライブを一つ接続します。パーティションテーブルのみを変更します。ファイルは移動されず、OSもインストールされません。データが失われる可能性があります。"
+
+msgid "Connect to Wi-Fi first."
+msgstr "まずWi-Fiに接続して"
+
+msgid "Connect with password"
+msgstr "パスワードで接続"
+
+msgid "Connected"
+msgstr "接続済み"
+
+msgid "Connecting"
+msgstr "接続中"
+
+msgid "Connecting…"
+msgstr "接続中…"
+
+msgid "Connection details"
+msgstr "接続の詳細"
+
+msgid "Connection failed"
+msgstr "接続に失敗"
+
+msgid "Connection failed. Check the password."
+msgstr "接続に失敗しました。パスワードを確認してください。"
+
+msgid "Connections"
+msgstr "接続"
+
+msgid "Continue"
+msgstr "続行"
+
+msgid "Continue to Fedora"
+msgstr "Fedora に移行"
+
+msgid "Cool"
+msgstr "クール"
+
+msgid "Copied and verified"
+msgstr "複製・検証"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Copy and verify"
+msgstr "コピペして確認"
+
+msgid "Copy files to USB"
+msgstr "USB にファイルをコピー"
+
+msgid "Copy first when moving across disks."
+msgstr "ディスクを移動するときは、まずコピーします。"
+
+msgid "Copy here"
+msgstr "ここにコピー"
+
+msgid "Copy queue"
+msgstr "コピーキュー"
+
+msgid "Copy to"
+msgstr "へコピー"
+
+msgid "Copying"
+msgstr "コピー"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU モードをすべてのクラスタに適用できませんでした。"
+
+msgid "Could not save. Remove a key."
+msgstr "保存できませんでした。鍵を削除します。"
+
+msgid "Create"
+msgstr "作成"
+
+msgid "Create ZIP"
+msgstr "ZIP を作成"
+
+msgid "Create a snapshot or writable copy"
+msgstr "スナップショットまたは書き込み可能なコピーを作成"
+
+msgid "Create folder"
+msgstr "フォルダを作成"
+
+msgid "Create…"
+msgstr "作成…"
+
+msgid "Critical"
+msgstr "クリティカル"
+
+msgid "Current administrator session"
+msgstr "現在の管理者セッション"
+
+msgid "Current boot"
+msgstr "現在のブート"
+
+msgid "Current layout"
+msgstr "現在のレイアウト"
+
+msgid "Current layout and new plan"
+msgstr "現在のレイアウトと新しいプラン"
+
+msgid "Custom names and order"
+msgstr "カスタム名と順序"
+
+msgid "Cut"
+msgstr "切り取り"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE を開始できません"
+
+msgid "DNF cache"
+msgstr "DNF キャッシュ"
+
+msgid "DNF check"
+msgstr "DNFチェック"
+
+msgid "DNF completed."
+msgstr "DNF完了"
+
+msgid "DNF job running…"
+msgstr "DNF ジョブが実行中…"
+
+msgid "DNF packages"
+msgstr "DNFパッケージ"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF は bash、coreutils、RPM、dnf5 を再インストールします。ジョブが完了するまで電源を入れてください。"
+
+msgid "DNF reported an error."
+msgstr "DNF はエラーを報告しました。"
+
+msgid "DNF update"
+msgstr "DNF 更新"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF は Fedora ユーザ空間を更新します。カーネル、回復、ブートパッケージは除外されます。ジョブが完了するまで電源を入れてください。"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Data allocation"
+msgstr "データ割り当て"
+
+msgid "Data loss consent"
+msgstr "データ損失同意"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "データが失われた可能性があります。確認するには正確に入力してください。"
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "選択したパーティションのデータが失われる可能性があります。バックアップとパーティーション番号を確認してください。書き込みはキャンセルできません。"
+
+msgid "Data partitions"
+msgstr "データパーティション"
+
+msgid "Data · "
+msgstr "データ · "
+
+msgid "Date ↓"
+msgstr "日付↓"
+
+msgid "Dead"
+msgstr "デッド"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Decrypt"
+msgstr "復号"
+
+msgid "Decrypt file"
+msgstr "ファイルを復号"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "アカウント、個人データ、追加したアプリケーションを削除しますか？"
+
+msgid "Delete files"
+msgstr "ファイルを削除"
+
+msgid "Delete staged files?"
+msgstr "ステージファイルを削除しますか？"
+
+msgid "Delete…"
+msgstr "削除…"
+
+msgid "Deny"
+msgstr "拒否"
+
+msgid "Dependencies"
+msgstr "依存関係"
+
+msgid "Dependencies and core files"
+msgstr "依存関係とコアファイル"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Details"
+msgstr "詳細"
+
+msgid "Detected"
+msgstr "検出"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Device mode"
+msgstr "デバイスモード"
+
+msgid "Device status"
+msgstr "デバイスの状態"
+
+msgid "Device, versions and installation"
+msgstr "デバイス、バージョン、インストール"
+
+msgid "Devices"
+msgstr "デバイス"
+
+msgid "Diagnose"
+msgstr "診断"
+
+msgid "Diagnostics"
+msgstr "診断"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "診断とRPMインテグリティ"
+
+msgid "Disabled"
+msgstr "無効"
+
+msgid "Discard RAM copy"
+msgstr "RAM のコピーを削除"
+
+msgid "Discharging"
+msgstr "放電"
+
+msgid "Disconnect"
+msgstr "切断"
+
+msgid "Disconnected"
+msgstr "切断済み"
+
+msgid "Disk"
+msgstr "ディスク"
+
+msgid "Disk & network"
+msgstr "ディスク(N)"
+
+msgid "Disk check"
+msgstr "ディスクチェック"
+
+msgid "Disk passphrase"
+msgstr "ディスクパスフレーズ"
+
+msgid "Disk report"
+msgstr "ディスクレポート"
+
+msgid "Disk response unavailable"
+msgstr "ディスク応答が利用できません"
+
+msgid "Disk usage"
+msgstr "ディスク利用率"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "ディスク · UFS + USB / ネットワーク · ループバックを除外"
+
+msgid "Display"
+msgstr "ディスプレイ"
+
+msgid "Display and CPU"
+msgstr "ディスプレイとCPU"
+
+msgid "Display and appearance"
+msgstr "画面と外観"
+
+msgid "Display, security and input"
+msgstr "画面、セキュリティ、入力"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Download"
+msgstr "ダウンロード"
+
+msgid "Download system archive"
+msgstr "システムアーカイブをダウンロード"
+
+msgid "Downloading"
+msgstr "ダウンロード中"
+
+msgid "Downloading system…"
+msgstr "ダウンロードシステム…"
+
+msgid "Downloads and ADB sideload"
+msgstr "ダウンロードとADBサイドロード"
+
+msgid "Dual"
+msgstr "デュアル"
+
+msgid "Duplicate files"
+msgstr "重複ファイル"
+
+msgid "Each account has its own trusted computers."
+msgstr "それぞれのアカウントには、それぞれる信頼できるコンピュータがある。"
+
+msgid "Each system copy matches its boot slot."
+msgstr "それぞれのシステムコピーはブートスロットに一致します。"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Empty folder"
+msgstr "空のフォルダ"
+
+msgid "Enable 5 min"
+msgstr "有効化 5 min"
+
+msgid "Enabled"
+msgstr "有効"
+
+msgid "Encrypt"
+msgstr "暗号化"
+
+msgid "Encrypt and back up"
+msgstr "暗号化とバックアップ"
+
+msgid "Encrypt file"
+msgstr "ファイルを暗号化"
+
+msgid "Encrypted USB backup"
+msgstr "暗号化USBバックアップ"
+
+msgid "Encrypted partition backups"
+msgstr "暗号化されたパーティションのバックアップ"
+
+msgid "Encrypted remote backup"
+msgstr "暗号化リモートバックアップ"
+
+msgid "Encryption"
+msgstr "暗号化"
+
+msgid "Enter"
+msgstr "エンター"
+
+msgid "Enter the backup passphrase."
+msgstr "バックアップパスフレーズを入力してください。"
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "オリジナルを入力 userdata 私たちの知識を."
+
+msgid "Erase"
+msgstr "削除"
+
+msgid "Erase all data and install"
+msgstr "すべてのデータを削除してインストール"
+
+msgid "Erase and install"
+msgstr "削除してインストール"
+
+msgid "Error "
+msgstr "エラー "
+
+msgid "Error help"
+msgstr "エラーヘルプ"
+
+msgid "Errors"
+msgstr "エラー"
+
+msgid "Errors corrected."
+msgstr "エラー修正"
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "エラーが検出されました。自動修復を試みる前にバックアップしてください。"
+
+msgid "Estimate"
+msgstr "推定値"
+
+msgid "Estimate includes excluded files."
+msgstr "推定値は除外ファイルを含みます。"
+
+msgid "Estimate unavailable"
+msgstr "推定値がない"
+
+msgid "Estimated full in · "
+msgstr "推定フルイン · "
+
+msgid "Estimated wear · A"
+msgstr "推定摩耗 · あなたは私を愛しています"
+
+msgid "Estimated wear · B"
+msgstr "推定摩耗 · ああ、そうだ"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "ブート、ファームウェア、既知の鍵、キャッシュを除外します。"
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "エクストラを除く · 0 – 100%"
+
+msgid "Execute"
+msgstr "実行"
+
+msgid "Existing dual boot"
+msgstr "既存のデュアルブート"
+
+msgid "Existing files are preserved."
+msgstr "既存のファイルは保存されます。"
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "既存のパーティションは二度と計算できません。"
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json、SHA256SUMS、boot.img、linux.imgまたはuserdata.imgが期待されます。"
+
+msgid "Expired"
+msgstr "期限切れ"
+
+msgid "Export"
+msgstr "エクスポート"
+
+msgid "Export as a file on USB"
+msgstr "USB にファイルとしてエクスポート"
+
+msgid "Export image"
+msgstr "画像をエクスポート"
+
+msgid "Export to USB"
+msgstr "USB にエクスポート"
+
+msgid "Export unencrypted image to USB"
+msgstr "暗号化されていない画像を USB にエクスポート"
+
+msgid "External volume"
+msgstr "外部ボリューム"
+
+msgid "Extract"
+msgstr "展開"
+
+msgid "Extract to folder"
+msgstr "フォルダに抽出"
+
+msgid "Extraction folder"
+msgstr "抽出フォルダ"
+
+msgid "Extras"
+msgstr "エクストラ"
+
+msgid "Failed service start"
+msgstr "サービスの開始に失敗しました"
+
+msgid "Failed services"
+msgstr "失敗したサービス"
+
+msgid "Failed. Check your entries."
+msgstr "失敗しました。エントリを確認してください。"
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot ペア準備完了"
+
+msgid "February"
+msgstr "2月"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora / 書き込み可能な CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora ファイルとこのアカウントのホーム。ブート、ファームウェア、既知の鍵、キャッシュは除外します。個人ファイルは敏感なデータを含むかもしれません。"
+
+msgid "Fedora in "
+msgstr "Fedora のインストール "
+
+msgid "Fedora only"
+msgstr "Fedora のみ"
+
+msgid "Fedora packages"
+msgstr "Fedora パッケージ"
+
+msgid "Fedora repair center"
+msgstr "Fedora 修復センター"
+
+msgid "Fedora root"
+msgstr "Fedora ルート"
+
+msgid "Fedora root verified"
+msgstr "Fedora root 確認しました"
+
+msgid "Fedora share"
+msgstr "Fedora 共有"
+
+msgid "Fedora share (%)"
+msgstr "Fedora のシェア (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora はエクストラを削除した後のすべてのスペースを使用します。"
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · 少なくとも 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · 読み書き"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora、ディスク、端末"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub リリースを取得…"
+
+msgid "Fetching releases…"
+msgstr "リリースを取得中…"
+
+msgid "File changed. Select it again."
+msgstr "ファイルが変更されました。もう一度選択してください。"
+
+msgid "File copy"
+msgstr "ファイルコピー"
+
+msgid "File could not be saved"
+msgstr "ファイルを保存できませんでした"
+
+msgid "File details"
+msgstr "ファイルの詳細"
+
+msgid "File integrity"
+msgstr "ファイルインテグリティ"
+
+msgid "File name"
+msgstr "ファイル名"
+
+msgid "File operation in progress."
+msgstr "ファイル操作中です。"
+
+msgid "File restored"
+msgstr "ファイルを復元"
+
+msgid "File service stopped. Networking is still active."
+msgstr "ファイルサービスが停止しました。ネットワークはまだアクティブです。"
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "ファイル共有とターミナルには管理者パスワードが必要です。"
+
+msgid "File system"
+msgstr "ファイルシステム"
+
+msgid "File systems"
+msgstr "ファイルシステム"
+
+msgid "File transfer · Back to SSH"
+msgstr "ファイル転送 · SSH に戻る"
+
+msgid "Files"
+msgstr "ファイル"
+
+msgid "Files and shell"
+msgstr "ファイルとシェル"
+
+msgid "Files extracted"
+msgstr "抽出したファイル"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "ファイルは新しいフォルダに移動します Uke-… あなたの家のフォルダに. 既存のファイルを保存します."
+
+msgid "Filesystem"
+msgstr "ファイルシステム"
+
+msgid "Filesystem check"
+msgstr "ファイルシステムチェック"
+
+msgid "Filesystem clean."
+msgstr "ファイルシステムがクリーンです。"
+
+msgid "Filters"
+msgstr "フィルタ"
+
+msgid "First install"
+msgstr "初期インストール"
+
+msgid "First only"
+msgstr "最初のみ"
+
+msgid "Flashlight"
+msgstr "懐中電灯"
+
+msgid "Flashlight unavailable."
+msgstr "懐中電灯は使えない"
+
+msgid "Flashlight · 60 s"
+msgstr "懐中電灯 · 60 s"
+
+msgid "Folder"
+msgstr "フォルダ"
+
+msgid "Folders and permissions"
+msgstr "フォルダーと権限"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USBの場合は、バックアップをホームから入力してください。"
+
+msgid "Forget"
+msgstr "削除"
+
+msgid "Forget saved network?"
+msgstr "保存したネットワークを忘れますか？"
+
+msgid "Forget this computer"
+msgstr "このコンピュータを忘れる"
+
+msgid "Format status unavailable"
+msgstr "フォーマットの状態が利用できません"
+
+msgid "Format unverified"
+msgstr "形式が検証されていません"
+
+msgid "Formatting ext4"
+msgstr "ext4 をフォーマット"
+
+msgid "Free space and cache"
+msgstr "空き領域とキャッシュ"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Full"
+msgstr "充電完了"
+
+msgid "Full + reserve"
+msgstr "フル+リザーブ"
+
+msgid "Full backup"
+msgstr "完全バックアップ"
+
+msgid "Full file backup"
+msgstr "完全なファイルバックアップ"
+
+msgid "Full or incremental"
+msgstr "フルまたはインクリメント"
+
+msgid "Full stall"
+msgstr "メモリが完全に停止"
+
+msgid "GPT and rollback"
+msgstr "GPTとロールバック"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT 変更 · データ損失リスク"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT の変更はデータを削除します。ファイルシステムは移動されません。"
+
+msgid "GPT digest failed"
+msgstr "GPT ダイジェストに失敗しました"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT はファイルを復元できません。個人のバックアップが必要です。"
+
+msgid "GPT header checksum differs"
+msgstr "GPT ヘッダのチェックサムが異なります"
+
+msgid "GPT map and USB edits"
+msgstr "GPTマップとUSBの編集"
+
+msgid "GPT name"
+msgstr "GPT 名前"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT ソースの読み込みが不完全です"
+
+msgid "GPT tools"
+msgstr "GPTツール"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT が検証されました。ブート前にシステムイメージをインストールしてください。"
+
+msgid "Gateway"
+msgstr "ゲートウェイ"
+
+msgid "Generations"
+msgstr "世代"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub アクセスまたは認証に失敗しました。"
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub、ローカルZIP、USB"
+
+msgid "Go back"
+msgstr "戻る"
+
+msgid "Go to path · home / usb"
+msgstr "パスに移動 · 家に帰れ / USB"
+
+msgid "Good"
+msgstr "良好"
+
+msgid "Graphics"
+msgstr "グラフィックス"
+
+msgid "Grid"
+msgstr "グリッド"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Grow…"
+msgstr "グロー…"
+
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "Hidden"
+msgstr "非表示"
+
+msgid "Hidden SSID"
+msgstr "隠しSSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "隠しWi-Fi"
+
+msgid "Hide"
+msgstr "隠す"
+
+msgid "Hide hidden files"
+msgstr "隠しファイルを隠す"
+
+msgid "Hide keyboard"
+msgstr "キーボードを隠す"
+
+msgid "History"
+msgstr "履歴"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Home files"
+msgstr "ホームファイル"
+
+msgid "Home files differing between the selected archives"
+msgstr "選択したアーカイブのホームファイルが異なります"
+
+msgid "Home folder"
+msgstr "ホームフォルダ"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "ホームフォルダ · 単一ファイル · 最大 1 GiB"
+
+msgid "Hot"
+msgstr "ホット"
+
+msgid "I understand. Continue"
+msgstr "分かりました 続けて"
+
+msgid "I verified my backup and recovery path"
+msgstr "バックアップと復元パスを確認しました"
+
+msgid "I/O error"
+msgstr "I/Oエラー"
+
+msgid "Identifiers hidden."
+msgstr "識別情報を隠した"
+
+msgid "Idle"
+msgstr "アイドル"
+
+msgid "Image"
+msgstr "ディスク画像"
+
+msgid "Image exported to USB"
+msgstr "USB に画像をエクスポート"
+
+msgid "Image overflow"
+msgstr "画像容量が超えています"
+
+msgid "Image verified"
+msgstr "画像検証済み"
+
+msgid "Image · Read only"
+msgstr "画像 · 読み取り専用"
+
+msgid "Incremental"
+msgstr "増分バックアップ"
+
+msgid "Incremental backup"
+msgstr "増分バックアップ"
+
+msgid "Information"
+msgstr "情報"
+
+msgid "Initramfs"
+msgstr "インイニトラムス"
+
+msgid "Input"
+msgstr "インプット"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "書き込み可能な chroot で検査または修復"
+
+msgid "Install age"
+msgstr "インストール年齢"
+
+msgid "Install stopped · "
+msgstr "インストール中止 · "
+
+msgid "Installation"
+msgstr "インストール"
+
+msgid "Installation and partitioning"
+msgstr "インストールとパーティション設定"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "インストールがブロックされました。セッションとディスクをチェックしてください。"
+
+msgid "Installed"
+msgstr "インストール済"
+
+msgid "Installed · Four partitions verified"
+msgstr "インストール済み · 4 つのパーティションを確認"
+
+msgid "Insufficient free space."
+msgstr "空き領域が不足しています。"
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "空き容量が不足しています。容量とオプションパーティションを確認してください。"
+
+msgid "Interface language"
+msgstr "表示言語"
+
+msgid "Interface scale"
+msgstr "インターフェーススケール"
+
+msgid "Internal layout"
+msgstr "内部レイアウト"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "中断されたダウンロードを自動的に再開する(I)"
+
+msgid "Invalid compressed data"
+msgstr "不正な圧縮データ"
+
+msgid "Invalid extent"
+msgstr "無効なディスク範囲"
+
+msgid "Invalid name"
+msgstr "無効な名前"
+
+msgid "Invalid optional size."
+msgstr "無効なオプションサイズです。"
+
+msgid "Invalid partition"
+msgstr "無効なパーティション"
+
+msgid "Invalid signature"
+msgstr "無効な署名"
+
+msgid "Invalid value. Check the size."
+msgstr "不正な値です。サイズを確認してください。"
+
+msgid "Irreversible · Active slot"
+msgstr "不可逆 · アクションスロット"
+
+msgid "January"
+msgstr "1月"
+
+msgid "Join Wi-Fi"
+msgstr "Wi-Fi に接続"
+
+msgid "July"
+msgstr "7月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "KDE and GNOME"
+msgstr "KDE と GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "ファイルを保存するか、新しいものを起動するか"
+
+msgid "Keep my personal files"
+msgstr "私の個人ファイルを保存"
+
+msgid "Keep power and USB connected."
+msgstr "電源とUSBを接続しておく。"
+
+msgid "Keep power and storage connected."
+msgstr "電源とストレージを接続しておく。"
+
+msgid "Keep power on until completion."
+msgstr "完了まで電源を切らないで"
+
+msgid "Keep power on until the job completes."
+msgstr "仕事が終わるまで電源を切らないでください。"
+
+msgid "Keep the system"
+msgstr "システムを保持"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "操作が終わるまでタブレットの電源を切らないでください。"
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "パスフレーズを保存してください。復元できません。"
+
+msgid "Kernel"
+msgstr "カーネル"
+
+msgid "Kernel and channel"
+msgstr "カーネルとチャネル"
+
+msgid "Kernel oops"
+msgstr "カーネルオープス"
+
+msgid "Kernel panic"
+msgstr "カーネルパニック"
+
+msgid "Kernel recovery"
+msgstr "カーネル復旧"
+
+msgid "Kernel · "
+msgstr "カーネル · "
+
+msgid "Key exists. Use session only."
+msgstr "鍵は存在します。セッションのみ使用してください。"
+
+msgid "Key installation failed."
+msgstr "鍵のインストールに失敗しました。"
+
+msgid "Keyboard"
+msgstr "キーボード"
+
+msgid "Keyboard layout"
+msgstr "キーボード配列"
+
+msgid "Keyboard layout and devices"
+msgstr "キーボードレイアウトとデバイス"
+
+msgid "Keys only"
+msgstr "キーのみ"
+
+msgid "Keys only · 15 min"
+msgstr "キーのみ · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · 読み取り専用"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Language and input"
+msgstr "言語と入力"
+
+msgid "Language name"
+msgstr "日本語"
+
+msgid "Last byte"
+msgstr "最後のバイト"
+
+msgid "Latest known local package"
+msgstr "最新の既知のローカルパッケージ"
+
+msgid "Layout"
+msgstr "レイアウト"
+
+msgid "Layout changes affect the entire data area."
+msgstr "レイアウト変更はデータ領域全体に影響します。"
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Android 用に少なくとも 64 GiB を残す。"
+
+msgid "Leaving cancels the download."
+msgstr "終了するとダウンロードがキャンセルされます。"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Lines examined · "
+msgstr "検査線 · "
+
+msgid "Linux space"
+msgstr "Linuxスペース"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly 要約"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly エクストラなしで ストックを使う userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · カスタム"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · セレクタなし"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · オプションのパーティション"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "List truncated"
+msgstr "削除されたリスト"
+
+msgid "Local "
+msgstr "ローカル "
+
+msgid "Local ZIP"
+msgstr "ローカル ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "ローカルネットワーク   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "ロック"
+
+msgid "Lock and monitor"
+msgstr "ロック＆モニター"
+
+msgid "Lock and session"
+msgstr "ロックとセッション"
+
+msgid "Lock private screens"
+msgstr "プライベートスクリーンをロック"
+
+msgid "Lock rotation"
+msgstr "ロック回転"
+
+msgid "Lock when idle at home"
+msgstr "自宅で無作為にロック"
+
+msgid "Locking cancels the paused queue."
+msgstr "ロックは一時停止されたキューをキャンセルします。"
+
+msgid "Locking ends authorization."
+msgstr "ロックすると認証が終了します。"
+
+msgid "Logs"
+msgstr "ログ"
+
+msgid "Looking for archives…"
+msgstr "アーカイブを探しています…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / 個人ファイル"
+
+msgid "MTP + serial shell"
+msgstr "MTP + シリアルシェル"
+
+msgid "MTP · Read and write"
+msgstr "MTP · 読み書き"
+
+msgid "MTP · Read only"
+msgstr "MTPプロトコル · 読み取り専用"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "ファイルのローカルコピーを作成 root 同じドライブのサブボリューム. ネストされたサブボリュームは除外されます."
+
+msgid "Manage keys"
+msgstr "鍵の管理"
+
+msgid "Manual"
+msgstr "マニュアル"
+
+msgid "Manual capacity"
+msgstr "手動容量"
+
+msgid "March"
+msgstr "3月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Measured power"
+msgstr "測定電力"
+
+msgid "Memory"
+msgstr "メモリ"
+
+msgid "Memory in use"
+msgstr "使用中のメモリ"
+
+msgid "Memory pressure · 10 s"
+msgstr "メモリ圧力 · 10 s"
+
+msgid "Memory settings"
+msgstr "メモリの設定"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "暗号化されたAndroidデータの移行は検証されていません。"
+
+msgid "Minimums"
+msgstr "最小値"
+
+msgid "Missing SSH public key."
+msgstr "SSH 公開鍵がありません。"
+
+msgid "Missing UFS partition"
+msgstr "欠けているUFSパーティション"
+
+msgid "Missing signature"
+msgstr "欠けた署名"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "More actions  ›"
+msgstr "その他のアクション ›"
+
+msgid "Mount"
+msgstr "マウント"
+
+msgid "Mount failure"
+msgstr "マウント失敗"
+
+msgid "Mount read-only"
+msgstr "読み取り専用マウント"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "Move"
+msgstr "移動"
+
+msgid "Move to"
+msgstr "移動先"
+
+msgid "Moving"
+msgstr "移動"
+
+msgid "My files over USB"
+msgstr "USB 上のファイル"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Name already exists. Choose a new name."
+msgstr "名前は既に存在します。新しい名前を選択してください。"
+
+msgid "Name ↑"
+msgstr "名前↑"
+
+msgid "Name…"
+msgstr "ファイル名…"
+
+msgid "Network"
+msgstr "ネットワーク"
+
+msgid "Network active"
+msgstr "ネットワークアクティブ"
+
+msgid "Network backup"
+msgstr "ネットワークバックアップ"
+
+msgid "Network operation failed"
+msgstr "ネットワーク操作に失敗しました"
+
+msgid "Network profiles"
+msgstr "ネットワークプロファイル"
+
+msgid "Network removed"
+msgstr "ネットワークを削除"
+
+msgid "Network session ended."
+msgstr "ネットワークセッションが終了しました。"
+
+msgid "Network task"
+msgstr "ネットワークタスク"
+
+msgid "Network · RX + TX"
+msgstr "ネットワーク · RX+TX"
+
+msgid "New"
+msgstr "新規"
+
+msgid "New file path"
+msgstr "新しいファイルパス"
+
+msgid "New folder"
+msgstr "新しいフォルダ"
+
+msgid "New unencrypted .img file"
+msgstr "新しい暗号化されていない.imgファイル"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Next RAM terminal"
+msgstr "次の RAM ターミナル"
+
+msgid "Next boot target"
+msgstr "次のブートターゲット"
+
+msgid "Next boot · "
+msgstr "次のブート · "
+
+msgid "No Android data or shared boot state."
+msgstr "Androidデータや共有ブート状態はありません。"
+
+msgid "No IPv4"
+msgstr "IPv4 はありません"
+
+msgid "No USB data link"
+msgstr "USB データリンクなし"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "この選択範囲の USB 履歴が見つかりません。まず完全バックアップを行ってください。"
+
+msgid "No adjacent space"
+msgstr "隣接スペースなし"
+
+msgid "No battery"
+msgstr "バッテリーなし"
+
+msgid "No differences in these home files."
+msgstr "これらのホームファイルの違いはありません。"
+
+msgid "No disks"
+msgstr "ディスクなし"
+
+msgid "No eligible Fedora administrator."
+msgstr "有効な Fedora 管理者がいません。"
+
+msgid "No eligible administrator"
+msgstr "有効な管理者がいません"
+
+msgid "No eligible archives."
+msgstr "適切なアーカイブはありません。"
+
+msgid "No image"
+msgstr "画像なし"
+
+msgid "No items yet."
+msgstr "まだアイテムはありません。"
+
+msgid "No matches"
+msgstr "一致なし"
+
+msgid "No matching archives."
+msgstr "マッチするアーカイブがありません。"
+
+msgid "No networks found. Scan again."
+msgstr "ネットワークが見つかりません。もう一度スキャンしてください。"
+
+msgid "No partitions in this view."
+msgstr "このビューにパーティションはありません。"
+
+msgid "No password required"
+msgstr "パスワードは必要ありません"
+
+msgid "No records"
+msgstr "記録なし"
+
+msgid "No records available."
+msgstr "記録はありません。"
+
+msgid "No records to export."
+msgstr "エクスポートするレコードがありません。"
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "コンピュータから応答がありません。USB データケーブルを確認して、やり直してください。"
+
+msgid "No saved computers"
+msgstr "保存されたコンピュータはありません"
+
+msgid "No sideload files."
+msgstr "サイドロードファイルはありません。"
+
+msgid "No signature"
+msgstr "署名なし"
+
+msgid "No split without extra partitions."
+msgstr "余分なパーティションなしでは分割できません。"
+
+msgid "No trusted keyring"
+msgstr "信頼されるキーリングがありません"
+
+msgid "No verified GPT."
+msgstr "GPT が検証されていません。"
+
+msgid "No verified installation path."
+msgstr "確認されたインストールパスがありません。"
+
+msgid "No verified reset image available."
+msgstr "確認済みのリセットイメージはありません。"
+
+msgid "No visible error entries"
+msgstr "見えるエラーエントリはありません"
+
+msgid "Normal"
+msgstr "通常"
+
+msgid "Not charging"
+msgstr "充電しない"
+
+msgid "Not mounted"
+msgstr "マウントされていません"
+
+msgid "November"
+msgstr "11月"
+
+msgid "OK"
+msgstr "オーケー"
+
+msgid "October"
+msgstr "10月"
+
+msgid "Off"
+msgstr "表示しない"
+
+msgid "Offline"
+msgstr "オフライン"
+
+msgid "Offline check"
+msgstr "オフラインチェック"
+
+msgid "On"
+msgstr "オン"
+
+msgid "On-screen keyboard"
+msgstr "画面キーボード"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "匿名化された概要のみがUSBに書き込まれる。"
+
+msgid "Only empty folders can be deleted."
+msgstr "空のフォルダのみを削除できます。"
+
+msgid "Only local package information is shown."
+msgstr "ローカルパッケージ情報のみを表示します。"
+
+msgid "Only the code and brief explanation are included."
+msgstr "コードと簡単な説明のみを含む。"
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "自分のPCのみを信頼します。このセッションは Wi-Fi、SSH、ファイル、バックアップ、ukerec による更新を管理できます。シェルワークスペースは一時的です。"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Open MTP read-only"
+msgstr "Open MTP 読み取り専用"
+
+msgid "Open USB from Home first."
+msgstr "まずはホームからUSBを開く。"
+
+msgid "Open folder"
+msgstr "フォルダを開く"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP 署名が検証されました"
+
+msgid "Operation failed"
+msgstr "操作に失敗しました"
+
+msgid "Operation failed."
+msgstr "操作に失敗しました"
+
+msgid "Operation failed. Try again."
+msgstr "操作に失敗しました。もう一度試してください。"
+
+msgid "Operation stopped. "
+msgstr "手術を中止しました。 "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "操作が不可能です。ブート前提条件を確認してください。"
+
+msgid "Optional partitions"
+msgstr "オプションパーティション"
+
+msgid "Original extent"
+msgstr "元の範囲"
+
+msgid "Original partition table."
+msgstr "元のパーティションテーブル。"
+
+msgid "Original userdata capacity"
+msgstr "オリジナル userdata 容量"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Other swap or unsupported kernel"
+msgstr "他のスワップまたはサポートされていないカーネル"
+
+msgid "Out of memory"
+msgstr "メモリ不足"
+
+msgid "Over voltage"
+msgstr "過電圧"
+
+msgid "Overheat"
+msgstr "過熱"
+
+msgid "Overview"
+msgstr "オーバービュー"
+
+msgid "Overwrite data"
+msgstr "データを上書き"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Owner ID is preserved."
+msgstr "所有者IDは保存されます。"
+
+msgid "Ownership"
+msgstr "所有者"
+
+msgid "PNG saved to your home folder."
+msgstr "ホームフォルダに保存された PNG。"
+
+msgid "Package history"
+msgstr "パッケージの履歴"
+
+msgid "Package installation"
+msgstr "パッケージインストール"
+
+msgid "Partition backup verified"
+msgstr "パーティションのバックアップが確認されましたName"
+
+msgid "Partition details"
+msgstr "パーティションの詳細"
+
+msgid "Partition disk"
+msgstr "パーティションディスク"
+
+msgid "Partition manager"
+msgstr "パーティションマネージャ"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "パーティションプラン · 1 MiB 配列"
+
+msgid "Partition sizes"
+msgstr "パーティションサイズ"
+
+msgid "Partitioning"
+msgstr "パーティション"
+
+msgid "Partitions"
+msgstr "パーティション"
+
+msgid "Passed"
+msgstr "合格"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "シークレットフレーズ · 8–128 バイト"
+
+msgid "Password"
+msgstr "パスワード"
+
+msgid "Password and key · 5 min"
+msgstr "パスワードと鍵 · 5 min"
+
+msgid "Password required"
+msgstr "パスワードが必要です"
+
+msgid "Password · 5 min"
+msgstr "パスワード · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "パスワード、アイドルロック、共有"
+
+msgid "Paste"
+msgstr "貼り付け"
+
+msgid "Pause"
+msgstr "一時停止"
+
+msgid "Paused"
+msgstr "一時停止"
+
+msgid "Pending"
+msgstr "保留中"
+
+msgid "Per action"
+msgstr "アクションごと"
+
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "このアイテムを永久に削除しますか？これは元に戻せません。"
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "権限は接続しないと 20 秒後に失効します。もう一度試してください。"
+
+msgid "Permissions"
+msgstr "パーミッション"
+
+msgid "Personal data and extra apps are shared."
+msgstr "個人データと追加アプリケーションは共有されます。"
+
+msgid "Physical keyboard"
+msgstr "キーボード"
+
+msgid "Physical partitions"
+msgstr "物理パーティション"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "位置 24 Dec 安定またはサポートされている Xiaomi ファームウェア ZIP ここにいるのは USB ドライブ root もしくは逃げる adb sideload file.zip パソコンで. このステップはファイルをロードするだけです RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "ZIPファイルの隣に出版者のマッチする.zip.asc署名を置く。"
+
+msgid "Plan new layout"
+msgstr "新しいレイアウトを計画"
+
+msgid "Planned · information only"
+msgstr "計画中 · 情報だけだ"
+
+msgid "Please wait…"
+msgstr "待ってください…"
+
+msgid "Poor"
+msgstr "貧しい"
+
+msgid "Power button · Turn off display"
+msgstr "電源ボタン · 画面を消す"
+
+msgid "Power or layout changed"
+msgstr "電源またはレイアウトが変更されました"
+
+msgid "Power source"
+msgstr "電源"
+
+msgid "Powered"
+msgstr "パワー"
+
+msgid "Preflight changed"
+msgstr "予備チェック変更"
+
+msgid "Prepares files only. No partition writes."
+msgstr "ファイルのみを準備します。パーティションに書き込みはしません。"
+
+msgid "Preparing encrypted backup"
+msgstr "暗号化されたバックアップを準備中"
+
+msgid "Preparing installation"
+msgstr "インストールの準備"
+
+msgid "Preparing system files…"
+msgstr "システムファイルの準備…"
+
+msgid "Preview"
+msgstr "プレビュー"
+
+msgid "Preview unavailable."
+msgstr "プレビューは利用できません。"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Previous boot"
+msgstr "前のブート"
+
+msgid "Privacy"
+msgstr "プライバシー"
+
+msgid "Processes"
+msgstr "プロセス"
+
+msgid "Processing"
+msgstr "処理"
+
+msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Profile permissions"
+msgstr "プロファイルの権限"
+
+msgid "Properties"
+msgstr "プロパティ"
+
+msgid "Proposed layout"
+msgstr "提案されたレイアウト"
+
+msgid "Protected"
+msgstr "保護"
+
+msgid "Protected partition · Cannot edit"
+msgstr "保護されたパーティション · 編集できません"
+
+msgid "Protective MBR signature differs"
+msgstr "保護MBR署名が異なります"
+
+msgid "Queue"
+msgstr "キュー"
+
+msgid "RAM copy required"
+msgstr "RAM のコピーが必要です"
+
+msgid "RAM only"
+msgstr "RAM のみ"
+
+msgid "RPM database"
+msgstr "RPMデータベース"
+
+msgid "RPM integrity"
+msgstr "RPMインテグリティ"
+
+msgid "Raw disk access"
+msgstr "Rawディスクアクセス"
+
+msgid "Raw partition"
+msgstr "ファイルシステムのないディスクパーティション"
+
+msgid "Read"
+msgstr "レッド"
+
+msgid "Read USB drive"
+msgstr "USB ドライブを読み込み"
+
+msgid "Read only"
+msgstr "読み取り専用"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "読み取り専用 · 既存のファイルは変更されません。"
+
+msgid "Read only · GPT"
+msgstr "読み取り専用 · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "完全なパーティションを読み込み、暗号化されたイメージを USB に保存します。両ブートスロットは変更されません。"
+
+msgid "Read-only MTP"
+msgstr "読み取り専用MTP"
+
+msgid "Read-only inspection"
+msgstr "読み取り専用検査"
+
+msgid "Read-only location or access denied."
+msgstr "読み取り専用の場所またはアクセス拒否"
+
+msgid "Read-only snapshot"
+msgstr "読み取り専用スナップショット"
+
+msgid "Read-only snapshot created"
+msgstr "読み取り専用のスナップショットを作成しました"
+
+msgid "Readback mismatch"
+msgstr "書き込み後の検証に失敗しました"
+
+msgid "Reading USB…"
+msgstr "USB 読み込み…"
+
+msgid "Reboot system"
+msgstr "リブートシステム"
+
+msgid "Receive ZIP"
+msgstr "ZIP を受信"
+
+msgid "Reclaimable"
+msgstr "再生可能メモリ"
+
+msgid "Recovery"
+msgstr "回復"
+
+msgid "Recovery key saved."
+msgstr "復旧鍵を保存しました。"
+
+msgid "Recovery login only"
+msgstr "復旧ログインのみ"
+
+msgid "Recovery slots"
+msgstr "復旧スロット"
+
+msgid "Recovery wizard"
+msgstr "復旧ウィザード"
+
+msgid "Redact logs"
+msgstr "編集ログ"
+
+msgid "Refresh"
+msgstr "再読み込み"
+
+msgid "Refresh current sizes."
+msgstr "現在のサイズを更新します。"
+
+msgid "Regular archive required"
+msgstr "通常のアーカイブが必要です"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Fedora を再インストールし、アカウントと /home を保持しますか？"
+
+msgid "Reject"
+msgstr "拒否"
+
+msgid "Rejected · "
+msgstr "拒否 · "
+
+msgid "Release"
+msgstr "リリース"
+
+msgid "Release to unlock"
+msgstr "指を離してロック解除"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Removes extra Linux partitions."
+msgstr "余分なLinuxパーティションを削除します。"
+
+msgid "Rename"
+msgstr "名前変更"
+
+msgid "Repair"
+msgstr "修復"
+
+msgid "Repair core packages"
+msgstr "修復コアパッケージ"
+
+msgid "Repair system"
+msgstr "システムの復旧"
+
+msgid "Repair with DNF"
+msgstr "DNF で修復"
+
+msgid "Repair…"
+msgstr "修復…"
+
+msgid "Report"
+msgstr "レポート"
+
+msgid "Requires a known host and key."
+msgstr "既知のホストと鍵が必要です。"
+
+msgid "Requires signed installation media."
+msgstr "署名されたインストールメディアが必要です。"
+
+msgid "Requires the original GPT backup from this device."
+msgstr "このデバイスからオリジナルの GPT バックアップを必要とします。"
+
+msgid "Rescue image size"
+msgstr "救助画像サイズ"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Fedora 用に少なくとも 40 GiB を予約してください。"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Reset Fedora"
+msgstr "Fedora をリセット"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "IP と DNS を自動的にリセットしますか？"
+
+msgid "Reset Linux"
+msgstr "リセットLinux"
+
+msgid "Reset complete"
+msgstr "リセット完了"
+
+msgid "Restart"
+msgstr "再起動"
+
+msgid "Restart confirmation"
+msgstr "再起動確認"
+
+msgid "Restart now?"
+msgstr "今すぐ再起動しますか？"
+
+msgid "Restore"
+msgstr "復元"
+
+msgid "Restore a file from this archive"
+msgstr "このアーカイブからファイルを復元します"
+
+msgid "Restore local kernel"
+msgstr "ローカルカーネルを復元"
+
+msgid "Restore one file"
+msgstr "ファイルを復元"
+
+msgid "Restore stock"
+msgstr "ストックを復元"
+
+msgid "Restore stock layout"
+msgstr "スタックレイアウトを復元"
+
+msgid "Restore the original swappiness."
+msgstr "元のスワップシティに戻す"
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "対応する RPM 検証済み linux.img から vmlinuz を復元します。元のファイルを保存します。ブートスロットは変更しません。"
+
+msgid "Restore your primary group"
+msgstr "プライマリグループを復元"
+
+msgid "Restores the Android data partition."
+msgstr "Android データパーティションを復元します。"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Resume chain"
+msgstr "リセームチェーン"
+
+msgid "Retry"
+msgstr "再試行"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "家に戻って ext4 または exFAT ドライブを接続して バックアップで開く"
+
+msgid "Review"
+msgstr "レビュー"
+
+msgid "Review and extract to a folder"
+msgstr "フォルダに読み込み、抽出"
+
+msgid "Review errors and export a report"
+msgstr "エラーを検証し、レポートをエクスポート"
+
+msgid "Review required"
+msgstr "検証が必要"
+
+msgid "Review…"
+msgstr "レビュー…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "データ損失のリスクがあります ターゲットをチェックしてください"
+
+msgid "Role and state"
+msgstr "役割と状態"
+
+msgid "Role, speed and power"
+msgstr "役割、スピード、パワー"
+
+msgid "Root digest mismatch"
+msgstr "ルートファイルシステムのチェックサム不一致"
+
+msgid "Root only"
+msgstr "ルートのみ"
+
+msgid "Root unverified"
+msgstr "ルートが検証されていません"
+
+msgid "Rotation"
+msgstr "回転"
+
+msgid "Running kernel"
+msgstr "実行中のカーネル"
+
+msgid "Rust shell"
+msgstr "ラストシェル"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust シェルまたは Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinuxのラベル"
+
+msgid "SHA finish"
+msgstr "SHA を終了できませんでした"
+
+msgid "SHA init"
+msgstr "SHA を開始できませんでした"
+
+msgid "SHA update"
+msgstr "SHA を更新できませんでした"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 をチェックしました。インストールしません。"
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 マッチ · 署名なし"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 不一致"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 検証済み"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 検証済み · 署名をチェック"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 が検証されました。パーティションに書き込みはありません。"
+
+msgid "SSH destination"
+msgstr "SSH ターゲット"
+
+msgid "SSH key only"
+msgstr "SSH 鍵のみ"
+
+msgid "SSH over Wi-Fi"
+msgstr "Wi-Fi上のSSH"
+
+msgid "SSH with password"
+msgstr "パスワード付き SSH"
+
+msgid "Safety checks"
+msgstr "セーフティチェック"
+
+msgid "Safety timer expire"
+msgstr "セーフティタイマーが終了します"
+
+msgid "Sample text"
+msgstr "サンプルテキスト"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "サンプルテキストのみです。パスワードは入力しないでください。"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Save GPT"
+msgstr "GPT を保存"
+
+msgid "Save GPT to RAM"
+msgstr "GPT を RAM に保存"
+
+msgid "Save GPT to USB and check"
+msgstr "GPT を USB に保存してチェック"
+
+msgid "Save network   ·   Off"
+msgstr "ネットワークを保存 ·  オフ"
+
+msgid "Save network   ·   On"
+msgstr "ネットワークを保存   ·   オン"
+
+msgid "Save permissions"
+msgstr "権限を保存"
+
+msgid "Save · Off"
+msgstr "保存 · オフ"
+
+msgid "Save · On"
+msgstr "保存 · オン"
+
+msgid "Saved networks"
+msgstr "保存ネットワーク"
+
+msgid "Saved password"
+msgstr "保存されたパスワード"
+
+msgid "Saved · Reconnect to apply"
+msgstr "保存 · 適用するために再接続"
+
+msgid "Saves a GPT backup on USB."
+msgstr "GPT バックアップを USB に保存します。"
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "スケール、輝度、テーマ、回転"
+
+msgid "Scan"
+msgstr "スキャン"
+
+msgid "Scanning"
+msgstr "スキャンしています"
+
+msgid "Scanning…"
+msgstr "スキャンしています…"
+
+msgid "Screen off"
+msgstr "スクリーンオフ"
+
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Search folder"
+msgstr "検索フォルダ"
+
+msgid "Second only"
+msgstr "セカンドのみ"
+
+msgid "Security and privacy"
+msgstr "セキュリティとプライバシー"
+
+msgid "Select"
+msgstr "選択"
+
+msgid "Select USB data partition"
+msgstr "USB データパーティションを選択"
+
+msgid "Select a layout or stock restore first."
+msgstr "まず、レイアウトを選択するか、またはスタックを復元します。"
+
+msgid "Select all"
+msgstr "すべて選択"
+
+msgid "Select files"
+msgstr "ファイルを選択"
+
+msgid "Select files and verify the copy"
+msgstr "ファイルを選択してコピーを確認"
+
+msgid "Select second archive"
+msgstr "2 番目のアーカイブを選択"
+
+msgid "Select the other slot to verify it."
+msgstr "他のスロットを選択して確認してください。"
+
+msgid "Select to preview"
+msgstr "プレビューするファイルを選択"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "選択したファイルをUSBにコピーし、確認します。"
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "署名された画像を送信するか、USB ドライブを挿入してください。"
+
+msgid "Send the signature in ADB mode."
+msgstr "ADB モードで署名を送信します。"
+
+msgid "September"
+msgstr "9月"
+
+msgid "Serial shell"
+msgstr "シリアルシェル"
+
+msgid "Serial shell active"
+msgstr "シリアルシェルがアクティブ"
+
+msgid "Server active"
+msgstr "サーバがアクティブ"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Session"
+msgstr "セッション"
+
+msgid "Session closed. Sign in again."
+msgstr "セッションが終了しました。ログインしてください。"
+
+msgid "Session key installed."
+msgstr "セッションキーをインストールしました。"
+
+msgid "Session only"
+msgstr "セッションのみ"
+
+msgid "Set SSH password"
+msgstr "SSH パスワードを設定"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "復元のためのパスワードを設定します。ネットワークが停止すると、ファイルと鍵は消えます。"
+
+msgid "Set an SSH password"
+msgstr "SSH パスワードを設定"
+
+msgid "Set password and start SSH"
+msgstr "パスワードを設定して SSH を開始します"
+
+msgid "Set size"
+msgstr "サイズを設定"
+
+msgid "Set start"
+msgstr "開始を設定"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings · Could not save"
+msgstr "設定 · 保存できませんでした"
+
+msgid "Setup"
+msgstr "設定"
+
+msgid "Setup preparation"
+msgstr "セッティング準備"
+
+msgid "Share Linux volume"
+msgstr "Linux ボリュームを共有"
+
+msgid "Sharing /home over MTP"
+msgstr "/home を MTP 上で共有"
+
+msgid "Shell"
+msgstr "シェル"
+
+msgid "Shell and files"
+msgstr "シェルとファイル"
+
+msgid "Short image"
+msgstr "画像が短すぎます"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Show partitions"
+msgstr "パーティションを表示"
+
+msgid "Shrinking disabled"
+msgstr "縮小を無効にする"
+
+msgid "Sign in as an administrator"
+msgstr "管理者としてログイン"
+
+msgid "Sign in to the terminal"
+msgstr "ターミナルにログイン"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Fedora パスワードでログインするか、 Ed25519 公開鍵を ssh-key でシリアル通信で送信します。"
+
+msgid "Signature check"
+msgstr "署名チェック"
+
+msgid "Signature present"
+msgstr "シグネチャープレゼント"
+
+msgid "Signed receipts"
+msgstr "署名レシート"
+
+msgid "Since install "
+msgstr "インストールから "
+
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Size "
+msgstr "大きさ "
+
+msgid "Size ↓"
+msgstr "サイズ↓"
+
+msgid "Slot"
+msgstr "スロット"
+
+msgid "Slot "
+msgstr "スロット "
+
+msgid "Slot change currently locked."
+msgstr "スロットの変更は現在ロックされています。"
+
+msgid "Slot unavailable"
+msgstr "スロットがありません"
+
+msgid "Snapshot"
+msgstr "スナップショット"
+
+msgid "Snapshots"
+msgstr "スナップショット"
+
+msgid "Sorting"
+msgstr "ソート"
+
+msgid "Source"
+msgstr "転送元"
+
+msgid "Source or mounted USB drive missing."
+msgstr "ソースまたはマウントされた USB ドライブが欠けています。"
+
+msgid "Space"
+msgstr "スペース"
+
+msgid "Space allocation"
+msgstr "空間割当"
+
+msgid "Space released   ·   "
+msgstr "スペースリリース   ·   "
+
+msgid "Space · "
+msgstr "スペース · "
+
+msgid "Speed / maximum"
+msgstr "速度/最大"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "安定版 · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "ステージド"
+
+msgid "Standalone Recovery"
+msgstr "独立した復旧"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "独立回復 · PID 1"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Start "
+msgstr "スタート "
+
+msgid "Start ZRAM"
+msgstr "ZRAM を起動"
+
+msgid "Start backup"
+msgstr "バックアップを開始"
+
+msgid "Start repair"
+msgstr "修復を開始"
+
+msgid "Starting"
+msgstr "開始中"
+
+msgid "Starting ADB…"
+msgstr "ADB を起動…"
+
+msgid "Starting network services…"
+msgstr "ネットワークサービスを開始…"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Stock images required"
+msgstr "ストック画像が必要"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "ストック userdata 大きさの違い. スプリットを調整."
+
+msgid "Stop"
+msgstr "停止"
+
+msgid "Stop SSH"
+msgstr "SSH を停止"
+
+msgid "Stop empty ZRAM"
+msgstr "空の ZRAM を停止"
+
+msgid "Stop network"
+msgstr "停止ネットワーク"
+
+msgid "Stop networking and serial first."
+msgstr "まずネットワークとシリアルを止めて"
+
+msgid "Stop networking before starting ADB."
+msgstr "ADB を起動する前にネットワークを停止します。"
+
+msgid "Stop networking first."
+msgstr "ネットワークを止めて"
+
+msgid "Stop serial first."
+msgstr "まずは連続停止だ"
+
+msgid "Stop sharing"
+msgstr "共有を停止"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "転送後に共有を停止します。Fedora/Xiaomi ZIP で確認してください。転送は RAM に書き込むだけです。"
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "まず Wi-Fi ページでネットワークセッションを停止します。"
+
+msgid "Stopping"
+msgstr "停止時"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "エラーにより停止します。完了したコピーは保持されます。"
+
+msgid "Storage"
+msgstr "ストレージスペース"
+
+msgid "Storage check"
+msgstr "ストレージチェック"
+
+msgid "Storage or system change"
+msgstr "ストレージやシステムの変更"
+
+msgid "Storage usage"
+msgstr "ストレージ使用量"
+
+msgid "Storage —"
+msgstr "ストレージ —"
+
+msgid "Stylus"
+msgstr "スタイラス"
+
+msgid "Summary"
+msgstr "概要"
+
+msgid "Summary exported"
+msgstr "要約をエクスポート"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "Super digest mismatch"
+msgstr "super の不正なチェックサム"
+
+msgid "Supported"
+msgstr "サポート"
+
+msgid "Suspended"
+msgstr "停止中"
+
+msgid "Swap"
+msgstr "スワップメモリ"
+
+msgid "Swap in use · clears on reboot"
+msgstr "使用中のスワップ · リブート時にクリア"
+
+msgid "Swap · At least 1 GiB"
+msgstr "スワップ · 少なくとも 1 GiB"
+
+msgid "Swappiness"
+msgstr "スワップ傾向"
+
+msgid "Swipe up to unlock"
+msgstr "上にスワイプしてロック解除"
+
+msgid "Sync failed"
+msgstr "同期に失敗しました"
+
+msgid "System and disk"
+msgstr "システムとディスク"
+
+msgid "System archives"
+msgstr "システムアーカイブ"
+
+msgid "System files can be changed or deleted."
+msgstr "システムファイルは変更または削除できる。"
+
+msgid "System health"
+msgstr "システムの状態"
+
+msgid "System repair"
+msgstr "システム修復"
+
+msgid "System slot"
+msgstr "システムスロット"
+
+msgid "System slots"
+msgstr "システムブートスペース"
+
+msgid "System summary"
+msgstr "システム概要"
+
+msgid "System terminal"
+msgstr "システムターミナル"
+
+msgid "Tap for SFTP and resume"
+msgstr "SFTP をタップして再開"
+
+msgid "Tap to change a filter"
+msgstr "タップしてフィルタを変更"
+
+msgid "Target"
+msgstr "ターゲット"
+
+msgid "Target folder already exists."
+msgstr "ターゲットフォルダは既に存在します。"
+
+msgid "Task"
+msgstr "タスク"
+
+msgid "Task session"
+msgstr "タスクセッション"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "Temporary RAM session"
+msgstr "一時的なRAMセッション"
+
+msgid "Temporary files · RAM"
+msgstr "一時ファイル · RAM"
+
+msgid "Terminal"
+msgstr "ターミナル"
+
+msgid "Terminal limit"
+msgstr "端末限界"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "ブートイメージとロールバックパスを検証できませんでした。アクティブなスロットを保持します。"
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "目的地はソースと異なります。オリジナルを保持し、別のドライブを試してください。"
+
+msgid "The original GPT cannot restore files."
+msgstr "元の GPT はファイルを復元できません。"
+
+msgid "Thermals"
+msgstr "サーマル"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "これらの役割は Android + Fedora に追加できません。"
+
+msgid "This backup excludes home files."
+msgstr "このバックアップはホームファイルを除外します。"
+
+msgid "This control requires an active desktop session."
+msgstr "このコントロールにはアクティブなデスクトップセッションが必要です。"
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "この操作には Fedora アドミニストレータがインストールされている必要があります。"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Timeout"
+msgstr "タイムアウト"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Total DNF cache "
+msgstr "総DNFキャッシュ "
+
+msgid "Touch to apply"
+msgstr "タッチで適用"
+
+msgid "Trailing image bytes"
+msgstr "画像後の余分なバイト"
+
+msgid "Transfer cancelled."
+msgstr "転送中止"
+
+msgid "Transfer complete"
+msgstr "転送完了"
+
+msgid "Transfer error"
+msgstr "転送エラー"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "転送のみ · インストールには署名が必要です"
+
+msgid "Transfer state unavailable."
+msgstr "転送状態は利用できません。"
+
+msgid "Truncated ZIP member"
+msgstr "ZIP の不完全なファイル"
+
+msgid "Trusted computer · SHA-256"
+msgstr "信頼できるコンピュータ · SHA-256"
+
+msgid "Trusted computers"
+msgstr "信頼できるコンピュータ"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Turbo charge"
+msgstr "ターボチャージ"
+
+msgid "Turbo charging"
+msgstr "ターボチャージ"
+
+msgid "Two Fedora copies"
+msgstr "ツー Fedora コピペ"
+
+msgid "Type WRITE to confirm"
+msgstr "確認するには WRITE を入力"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "確認するには Enter を入力 · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFSと所有権"
+
+msgid "UFS driver"
+msgstr "UFSドライバエラー"
+
+msgid "UFS free"
+msgstr "UFSフリー"
+
+msgid "UFS partitions"
+msgstr "UFSパーティション"
+
+msgid "UFS · Spare blocks"
+msgstr "UFSファイルシステム · 予備ブロック"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   それぞれの選択は独自のバックアップチェーンを持っています"
+
+msgid "USB + network"
+msgstr "USB + ネットワーク"
+
+msgid "USB Connection"
+msgstr "USB 接続"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB ディスク / 完全な Linux パーティション"
+
+msgid "USB and downloaded archives"
+msgstr "USB とダウンロードしたアーカイブ"
+
+msgid "USB and snapshots"
+msgstr "USB とスナップショット"
+
+msgid "USB backup"
+msgstr "USBバックアップ"
+
+msgid "USB backups"
+msgstr "USBバックアップ"
+
+msgid "USB chain verified"
+msgstr "USBチェーン検証済み"
+
+msgid "USB change · Data loss risk"
+msgstr "USB変換 · データ損失リスク"
+
+msgid "USB configured"
+msgstr "USB 設定済み"
+
+msgid "USB connection"
+msgstr "USB接続"
+
+msgid "USB devices"
+msgstr "USBデバイス"
+
+msgid "USB drive"
+msgstr "USBメモリ"
+
+msgid "USB error"
+msgstr "USBエラー"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB フォルダ  /uke-linux/"
+
+msgid "USB free"
+msgstr "USBフリー"
+
+msgid "USB image detected"
+msgstr "USB イメージを検出"
+
+msgid "USB input is detected automatically."
+msgstr "USB 入力は自動的に検出されます."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB または ADB · オリジナル ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB パーティションを書き込み、検証済みName"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB ポリシーはログイン前に MTP をブロックします。"
+
+msgid "USB policy blocks data before login."
+msgstr "USB ポリシーはログイン前にデータをブロックします。"
+
+msgid "USB recovery media"
+msgstr "USB復旧メディア"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root ディレクトリ · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB 設定"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB共有はデバイスの検証を待っています。"
+
+msgid "USB tools"
+msgstr "USBツール"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB が利用できません。共有は無効です。"
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB、Wi-Fi、SSH"
+
+msgid "Unallocated"
+msgstr "未割り当て"
+
+msgid "Unavailable"
+msgstr "利用できません"
+
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Undo only the last unused creation"
+msgstr "最後に使用しなかった作成のみを無効にします"
+
+msgid "Undo…"
+msgstr "元に戻す…"
+
+msgid "Unexpected UFS extent"
+msgstr "予想外のUFS範囲"
+
+msgid "Unexpected shutdown"
+msgstr "予期しないシャットダウン"
+
+msgid "Unknown"
+msgstr "不明"
+
+msgid "Unlock"
+msgstr "ロック解除"
+
+msgid "Unlock encrypted storage"
+msgstr "暗号化されたストレージのロック解除"
+
+msgid "Unlock rotation"
+msgstr "ロック解除回転"
+
+msgid "Unlock storage"
+msgstr "ストレージのロック解除"
+
+msgid "Unlock the encrypted disk first."
+msgstr "暗号化されたディスクのロックを解除してください。"
+
+msgid "Unmount"
+msgstr "アンマウント"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Fedora をアンマウントし、読み取り専用の e2fsck チェックを実行します。"
+
+msgid "Unsafe device or power state"
+msgstr "不安定なデバイスまたは電源状態"
+
+msgid "Unspecified failure"
+msgstr "不明な故障"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "サポートされていないまたは破損した Uke ファームウェア ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "サポートされていないまたは損傷したファストブート ZIP"
+
+msgid "Unsupported payload"
+msgstr "サポートされていないペイロード"
+
+msgid "Unsupported sparse chunk"
+msgstr "サポートされていない稀少画像ブロック"
+
+msgid "Until reboot"
+msgstr "再起動まで"
+
+msgid "Unverified partition geometry"
+msgstr "未確認分割幾何学"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update Fedora"
+msgstr "Fedora を更新"
+
+msgid "Update or repair with DNF"
+msgstr "DNF で更新または修復"
+
+msgid "Updating"
+msgstr "更新中"
+
+msgid "Uptime"
+msgstr "アップタイム"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "登録された SSH 鍵を最長 15 分間使用します。ネットワークをロックまたは停止するとアクセスが終了します。"
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "USB メディアのみを使用します。ファイルシステムは変更されません。"
+
+msgid "Use key only"
+msgstr "キーのみを使う"
+
+msgid "Use the built-in touchscreen."
+msgstr "内蔵タッチスクリーンを使って"
+
+msgid "Use the touchscreen and enter your password."
+msgstr "タッチスクリーンを使って パスワードを入力"
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "信頼されている Wi-Fi のみを使用します。選択した Fedora ユーザは 5 分間、パスワードまたは登録キーでログインできます。PC のホストフィンガープリントを確認してください。"
+
+msgid "User session"
+msgstr "ユーザセッション"
+
+msgid "Verified"
+msgstr "検証済み"
+
+msgid "Verify"
+msgstr "検証"
+
+msgid "Verify ZIP"
+msgstr "ZIP を検証"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "同じ目的地でチェーンを検証し拡張"
+
+msgid "Verify and stage"
+msgstr "検証とステージ"
+
+msgid "Verify chain"
+msgstr "チェーンを検証"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "インストールのための 4 つの Fedora イメージを検証します。Xiaomi ファームウェア検証はパーティションを書き込みません。"
+
+msgid "Verify host key · reget / reput"
+msgstr "ホスト鍵を検証 · レゲット / 評判"
+
+msgid "Verify image"
+msgstr "画像を検証"
+
+msgid "Verify installer…"
+msgstr "インストーラを確認…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "ローカルの vmlinuz ファイルを確認"
+
+msgid "Verify this host key on your PC."
+msgstr "あなたの PC でこのホストキーを確認してください。"
+
+msgid "Verifying"
+msgstr "検証中"
+
+msgid "Verifying SHA-256…"
+msgstr "SHA-256 の検証…"
+
+msgid "View contents"
+msgstr "コンテンツを表示"
+
+msgid "View log"
+msgstr "ログを表示"
+
+msgid "View logs"
+msgstr "ログを表示"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "警告 - ディスクアクセスが不足しています"
+
+msgid "WPA2 password"
+msgstr "WPA2 パスワード"
+
+msgid "Waiting for PC"
+msgstr "PCを待つ"
+
+msgid "Waiting for a computer"
+msgstr "コンピュータを待つ"
+
+msgid "Waiting for host"
+msgstr "ホストを待っています"
+
+msgid "Waiting for the computer"
+msgstr "コンピュータを待っています"
+
+msgid "Warm"
+msgstr "暖かい"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Watchdog"
+msgstr "ウォッチドッグ"
+
+msgid "Watchdog timer expire"
+msgstr "ウォッチドッグタイマーが終了します"
+
+msgid "Wear warning"
+msgstr "摩耗警告"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi デバイスが利用できません。"
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi デバイスは管理されていません。"
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi インターフェースがありません。"
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi パスワード"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Fedora なしでは、Wi-Fi と SSH は RAM で動作します。"
+
+msgid "Working"
+msgstr "ワーキング"
+
+msgid "Working…"
+msgstr "ワーキング…"
+
+msgid "Writable clone"
+msgstr "書き込み可能クローン"
+
+msgid "Writable clone created"
+msgstr "書き込み可能なクローンを作成"
+
+msgid "Write"
+msgstr "書き込み"
+
+msgid "Write and verify"
+msgstr "書き込みと検証"
+
+msgid "Write failed"
+msgstr "書き込みに失敗しました"
+
+msgid "Write image"
+msgstr "イメージを書き込む"
+
+msgid "Write not verified. Check disk. "
+msgstr "書き込みが検証されませんでした。ディスクをチェックしてください。 "
+
+msgid "Write to partition…"
+msgstr "パーティションに書き込む…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "書き込みは検証されていません。USBバックアップを保存してください。"
+
+msgid "Writeback"
+msgstr "書き戻し"
+
+msgid "Write…"
+msgstr "書き込み…"
+
+msgid "Writing image"
+msgstr "イメージを書き込む"
+
+msgid "Wrong UFS LUN"
+msgstr "不正な UFS 論理ユニット"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "データを失うか Linux のブートを妨げるかもしれません。"
+
+msgid "Your Fedora password is required."
+msgstr "Fedora パスワードが必要です。"
+
+msgid "Your home folder is shared over MTP"
+msgstr "ホームフォルダは MTP で共有されています"
+
+msgid "Your home folder · Read-only commands"
+msgstr "ホームフォルダ · 読み取り専用コマンド"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP と .sha256 は一致しません。新しいコピーを取得してください。"
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAMは少なくとも1.5 GiBの空き容量が必要である。"
+
+msgid "ext4 error"
+msgstr "ext4 エラー"
+
+msgid "raw"
+msgstr "生"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "回復 · RAM のみ · 5分"
+
+msgid "root · Writable"
+msgstr "root · 書き込み可能"
+
+msgid "‹  Back"
+msgstr "‹  戻る"

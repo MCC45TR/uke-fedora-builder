@@ -1,0 +1,3555 @@
+# Uke Recovery, se. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: se\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Ollislaš"
+
+msgid "   Incremental"
+msgstr "   Dušše rievdadusat"
+
+msgid "   Path too long"
+msgstr "   Bálggis lea menddo guhki"
+
+msgid "   ·   Connected"
+msgstr "   ·   Čatnon"
+
+msgid "   ·   First "
+msgstr "   ·   Vuosttaš "
+
+msgid "   ·   Saved"
+msgstr "   ·   Vurkejuvvon"
+
+msgid " GB free"
+msgstr " GB friddja"
+
+msgid " day"
+msgstr " beaivi"
+
+msgid " days"
+msgstr " beaivvi"
+
+msgid " entries   ·   "
+msgstr " merkoša   ·   "
+
+msgid " free"
+msgstr " friddja"
+
+msgid " items"
+msgstr " ávdnasa"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " fierpmi   ·   Vállje oktavuođačuoggá"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " válljejuvvon"
+
+msgid " · Active"
+msgstr " · Aktiiva"
+
+msgid " · External disk"
+msgstr " · Olgguldas skearru"
+
+msgid " · Fast"
+msgstr " · Jođánis"
+
+msgid " · High"
+msgstr " · Alla"
+
+msgid " · Lowest battery"
+msgstr " · Vuolimus báhtterdássi"
+
+msgid " · No battery data"
+msgstr " · Eai leat báhtterdieđut"
+
+msgid " · Standard"
+msgstr " · Dábálaš"
+
+msgid " · Trickle"
+msgstr " · Doalahanláden"
+
+msgid "+ Folder"
+msgstr "+ Máhppa"
+
+msgid "+ New folder"
+msgstr "+ Ođđa máhppa"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Váldá eret dušše viežžon RPM-páhkaid. Sajáiduhtton prográmmat ja persovnnalaš fiillat báhcet nu mo leat."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Unnimusat 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Várre unnimusat 1 GiB"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB heiveheapmi · super báhcá Androidii."
+
+msgid "18 checks · Review the report first"
+msgstr "18 dárkkistusa · Geahča vuos raportta"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Go deattát Maŋos, de gohččolinnjá joatká barggu"
+
+msgid "32 days"
+msgstr "32 beaivvi"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Dárbbašat Btrfs-ruohtaossodaga ja doarjaga dálá dili govaide."
+
+msgid "A modified super requires matching stock images."
+msgstr "Jus super lea rievdaduvvon, de dárbbašat heivvolaš álgovuolggalaš govaid."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Ovddit čoahkkulogga gávdnui. Fie pstore olggos ovdalgo álggahat ođđasit."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Sierra vuolábeale ossodat ráhkaduvvo. Dálá vuogádat ja álggaheapmeválljen eaba rievdda."
+
+msgid "A single eligible USB drive is required."
+msgstr "Dárbbašat juste ovtta heivvolaš USB-ovttadaga."
+
+msgid "A trusted system keyring is required."
+msgstr "Dárbbašat vuogádaga luohtehahtti čoavddačoakkáldaga."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB diktá sirdát ruovttomáhpa fiillaid ja diagnosiseret. Dárkkis ođđa dihtora čoavdaga sierra. Go botket oktavuođa, de bargovuorru loahpahuvvo."
+
+msgid "ADB keys"
+msgstr "ADB-čoavdagat"
+
+msgid "About"
+msgstr "Dieđut"
+
+msgid "Accent"
+msgstr "Deattuhusivdni"
+
+msgid "Actions"
+msgstr "Doaimmat"
+
+msgid "Active slot "
+msgstr "Aktiiva sadji "
+
+msgid "Active slot  "
+msgstr "Aktiiva sadji  "
+
+msgid "Active · Manage"
+msgstr "Aktiiva · Hálddaš"
+
+msgid "Add"
+msgstr "Lasit"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Lasit vuos iežat čoavdaga. Buot SSH-oktavuođat giddejuvvojit ja sisačáliheapmi čoavddasániin loahpahuvvo. Jus čoavdda ii leat olámuttos, de SSH ii boađe atnui."
+
+msgid "Adjust capacity"
+msgstr "Heivet sturrodaga"
+
+msgid "Administrator authentication"
+msgstr "Hálddašeaddji dovddaldaga nannen"
+
+msgid "Administrator session"
+msgstr "Hálddašeaddji bargovuorru"
+
+msgid "Advanced"
+msgstr "Erenoamáš"
+
+msgid "Advanced profile required"
+msgstr "Dárbbašat viiddiduvvon profiilla"
+
+msgid "Advanced roles"
+msgstr "Viiddiduvvon rollat"
+
+msgid "After · Android + Fedora"
+msgstr "Maŋŋá · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Heiveheapmi"
+
+msgid "All"
+msgstr "Buot"
+
+msgid "All partitions"
+msgstr "Buot ossodagat"
+
+msgid "Allocate space to both systems."
+msgstr "Várre saji goappašiid vuogádagaide."
+
+msgid "Allow ADB access?"
+msgstr "Suovatgo ADB-oktavuođa?"
+
+msgid "Allow once"
+msgstr "Suova oktii"
+
+msgid "Allow serial shell?"
+msgstr "Suovatgo gohččolinnjá ráidoverráha bokte?"
+
+msgid "Allow this computer?"
+msgstr "Suovatgo dán dihtora?"
+
+msgid "Always allow"
+msgstr "Suova álo"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Birasčuovgga mihtideaddji ii leat olámuttos."
+
+msgid "An administrator password is required."
+msgstr "Dárbbašat hálddašeaddji čoavddasáni."
+
+msgid "Analyze"
+msgstr "Analysere"
+
+msgid "Android and OTA"
+msgstr "Android ja OTA"
+
+msgid "Android layout"
+msgstr "Android-juohkin"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Unnimusat 64 GiB"
+
+msgid "Anonymous"
+msgstr "Namahis"
+
+msgid "Any"
+msgstr "Vaikko makkár"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Buohkat geain lea beassanvuoigatvuohta ovttadahkii sáhttet lohkat dán ođđa fiilla. Ovttage ossodahkii ii čállojuvvo."
+
+msgid "Applied until reboot"
+msgstr "Fámus čuovvovaš álggaheami rádjái"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Geavat automáhtalaš e2fsck-divvumiid. Ráhkat vuos sihkkarastinmáŋgosa. Joatkitgo?"
+
+msgid "Approval pending"
+msgstr "Vuordá dohkkeheami"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Dohkket ođđa dihtora ADB-šearpmas."
+
+msgid "April"
+msgstr "cuoŋománnu"
+
+msgid "Archive"
+msgstr "Arkiiva"
+
+msgid "Archive already exists."
+msgstr "Arkiiva lea juo gávdnamis."
+
+msgid "Archive and vault"
+msgstr "Arkiiva ja sihkkaris vurkejeaddji"
+
+msgid "Archive operation"
+msgstr "Arkiivadoaibma"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arkiivadoaibma ii lihkostuvvan. Geahččal ođđasit."
+
+msgid "Archives"
+msgstr "Arkiivvat"
+
+msgid "Assume full ZIP"
+msgstr "Navdde ahte ZIP lea ollislaš"
+
+msgid "At least 12 characters"
+msgstr "Unnimusat 12 mearkka"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Unnimusat 12 mearkka · Dušše luohtehahtti Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Unnimusat 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Unnimusat 50 GiB · Dušše sadji"
+
+msgid "At least 64 GiB"
+msgstr "Unnimusat 64 GiB"
+
+msgid "August"
+msgstr "borgemánnu"
+
+msgid "Authenticate at startup"
+msgstr "Nanne dovddaldaga álggahettiin"
+
+msgid "Authenticate for repair"
+msgstr "Nanne dovddaldaga divvuma várás"
+
+msgid "Authentication"
+msgstr "Dovddaldaga nannen"
+
+msgid "Authentication failed"
+msgstr "Dovddaldaga nannen ii lihkostuvvan"
+
+msgid "Auto"
+msgstr "Automáhtalaš"
+
+msgid "Auto-rotate"
+msgstr "Jorat automáhtalaččat"
+
+msgid "Automatic brightness"
+msgstr "Automáhtalaš čuovgafápmu"
+
+msgid "Automatic diagnosis"
+msgstr "Automáhtalaš diagnosa"
+
+msgid "Available"
+msgstr "Olámuttos"
+
+msgid "Back"
+msgstr "Maŋos"
+
+msgid "Back to partitions"
+msgstr "Máhca ossodagaide"
+
+msgid "Back to split"
+msgstr "Máhca juohkimii"
+
+msgid "Back up over SSH"
+msgstr "Sihkkarastte SSH bokte"
+
+msgid "Backup"
+msgstr "Sihkkarastin"
+
+msgid "Backup acknowledgment"
+msgstr "Sihkkarastima nannen"
+
+msgid "Backup mismatch"
+msgstr "Sihkkarastinmáŋggus ii heive"
+
+msgid "Backup passphrase"
+msgstr "Sihkkarastima čoavddacealkka"
+
+msgid "Backup tools"
+msgstr "Sihkkarastinreaiddut"
+
+msgid "Backup verified · Review install"
+msgstr "Sihkkarastinmáŋggus dárkkistuvvon · Geahča sajáiduhtima"
+
+msgid "Backups"
+msgstr "Sihkkarastinmáŋgosat"
+
+msgid "Bad"
+msgstr "Heittot"
+
+msgid "Bad image digest"
+msgstr "Gustohis gova dárkkistansumma"
+
+msgid "Bad sparse header"
+msgstr "Gustohis sparse-oaiveoassi"
+
+msgid "Battery"
+msgstr "Báhtter"
+
+msgid "Battery and temperature"
+msgstr "Báhtter ja temperatuvra"
+
+msgid "Battery health"
+msgstr "Báhttera dilli"
+
+msgid "Battery temperature"
+msgstr "Báhttera temperatuvra"
+
+msgid "Battery, thermals and storage"
+msgstr "Báhtter, temperatuvra ja vurken"
+
+msgid "Before and after"
+msgstr "Ovdal ja maŋŋá"
+
+msgid "Before · "
+msgstr "Ovdal · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Dušše guorus USB-ossodat. Dán ii sáhte gáhtat. Ale čoavdde ovttadaga."
+
+msgid "Blocked"
+msgstr "Hehttejuvvon"
+
+msgid "Boot"
+msgstr "Álggaheapmi"
+
+msgid "Boot and error logs"
+msgstr "Álggahean- ja meattáhusloggat"
+
+msgid "Boot and slots"
+msgstr "Álggaheapmi ja sajit"
+
+msgid "Boot chain"
+msgstr "Álggaheanketju"
+
+msgid "Boot events"
+msgstr "Álggaheandáhpáhusat"
+
+msgid "Boot logs"
+msgstr "Álggaheanloggat"
+
+msgid "Boot rescue"
+msgstr "Álggat gádjunvuogádaga"
+
+msgid "Boot rescue?"
+msgstr "Álggahitgo gádjunvuogádaga?"
+
+msgid "Boot slot A?"
+msgstr "Álggahitgo sajis A?"
+
+msgid "Boot slot B?"
+msgstr "Álggahitgo sajis B?"
+
+msgid "Boot slots"
+msgstr "Álggaheansajit"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Álggaheandilli · Dárbbašuvvo 4 MiB"
+
+msgid "Boot system A"
+msgstr "Álggat vuogádaga A"
+
+msgid "Boot system B"
+msgstr "Álggat vuogádaga B"
+
+msgid "Boot timeout"
+msgstr "Álggaheami áigemearri nohkai"
+
+msgid "Brightness"
+msgstr "Čuovgafápmu"
+
+msgid "Brightness control unavailable."
+msgstr "Čuovgafámu ii sáhte heivehit."
+
+msgid "Browse archives"
+msgstr "Bláđe arkiivvaid"
+
+msgid "Browse files"
+msgstr "Bláđe fiillaid"
+
+msgid "Browse members"
+msgstr "Bláđe sisdoalu"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Vállje klonema várás"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs-dillegovat"
+
+msgid "Busy or duplicate target"
+msgstr "Ulbmil lea anus dahje guovtte geardde mielde"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Dušše lohkamii"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Sáhttá čállit"
+
+msgid "CHROOT options"
+msgstr "CHROOT-válljemat"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Hálddašeaddji · Sáhttá čállit"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF-máhcaheapmi"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Divvo vuogádaga"
+
+msgid "CPU auto"
+msgstr "Automáhtalaš CPU"
+
+msgid "CPU saver"
+msgstr "CPU-seastin"
+
+msgid "Cache"
+msgstr "Gaskavuorká"
+
+msgid "Calibration required"
+msgstr "Dárbbašuvvo kalibreren"
+
+msgid "Cancel"
+msgstr "Gaskkalduhte"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Fedora ii gávdno dahje dan ii sáhte čatnat."
+
+msgid "Cannot inspect files."
+msgstr "Fiillaid ii sáhte dárkkistit."
+
+msgid "Cannot open file session."
+msgstr "Fiilabargovuoru ii sáhte rahpat."
+
+msgid "Cannot open provisioning input"
+msgstr "Sajáiduhttindáhtaid ii sáhte rahpat"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Arkiivva ii sáhte lohkat. Liŋkkat, erenoamáš fiillat ja eahpesihkkaris bálgát hilgojuvvojit. Eanemusat 10,000 merkoša ja 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Čoavdagiid ii sáhte lohkat"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Dán arkiivva ii sáhte geavahit. Dárkkis almmuheaddji vuolláičállaga."
+
+msgid "Capacity"
+msgstr "Sturrodat"
+
+msgid "Capacity unknown"
+msgstr "Sturrodat ii leat dieđus"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Vurken ii lihkostuvvan. Dárkkis sisačáliheami, báhttera ja USB-oktavuođa."
+
+msgid "Change GPT"
+msgstr "Rievdat GPT"
+
+msgid "Changed"
+msgstr "Rievdaduvvon"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Rievdadusat vurkejuvvojit skerrui. Boasttu gohččun sáhttá hehttet Fedora álggaheami. Čále exit go háliidat olggos."
+
+msgid "Charging"
+msgstr "Ládemin"
+
+msgid "Check"
+msgstr "Dárkkis"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Dárkkis Fedora-reaidduid ja vuoigatvuođaid."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Dárkkis USB, ZIP-fiilla sturrodaga ja friddja RAM-muittu."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Dárkkis Wi-Fi ja iežat SSH-čoavdaga."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Dárkkis Wi-Fi, SSH-ulbmila, known_hosts ja id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Dárkkis ja divvo ext4"
+
+msgid "Check available memory and session."
+msgstr "Dárkkis olámuttos leahkki muittu ja bargovuoru."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Dárkkis báhttera dili, ládendási (unnimusat 40%), Fedora saji (8 GiB) ja arkiivva rájáid. Guođe 2 GiB friddja ulbmilovttadahkii."
+
+msgid "Check battery, packages and storage."
+msgstr "Dárkkis báhttera, páhkaid ja vurkenovttadaga."
+
+msgid "Check charge and free space."
+msgstr "Dárkkis ládendási ja friddja saji."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Dárkkisteapmi ii lihkostuvvan. GPT ii rievdan."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Dárkkisteapmi ii lihkostuvvan. Dárkkis ovttadaga ja báhttera."
+
+msgid "Check kernel"
+msgstr "Dárkkis čoahku"
+
+msgid "Check password length"
+msgstr "Dárkkis čoavddasáni guhkkodaga"
+
+msgid "Check space and battery."
+msgstr "Dárkkis saji ja báhttera."
+
+msgid "Check system"
+msgstr "Dárkkis vuogádaga"
+
+msgid "Check system health"
+msgstr "Dárkkis vuogádaga dili"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Dárkkis USB-ketjju, čoavddacealkaga, saji ja ulbmila nama. Boares fiillaid ala ii čállojuvvo goassege."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Dárkkis dátakábela ja dihtora USB-verráha. Geahččal oktavuođa ođđasit."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Dárkkis ext4-USB-ovttadaga ja čoavddacealkaga. Sáhtát lohkat dušše dorjojuvvon ossodagaid mat eai leat anus. Boares fiillat seailluhuvvojit."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Dárkkis ollislaš sihkkarastinmáŋgosa ja juohke lađđasa seamma ulbmilovttadagas. Ráhkat ođđa ollislaš máŋgosa jus dárbbašat."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Dárkkis páhkkadiehtovuođu, ođasmahte Fedora dahje sajáiduhtte vuođđopáhkaid ođđasit. Ođasmahte čájeheami oaidnin dihtii maŋimuš DNF-logga."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Oza áigemeari rasttildemiid ovddit álggaheanloggas. Čoavdde USB-ovttadagaid ja geahččal ođđasit."
+
+msgid "Check your input."
+msgstr "Dárkkis iežat sisačállima."
+
+msgid "Check, upgrade or repair"
+msgstr "Dárkkis, ođasmahte dahje divvo"
+
+msgid "Checking SSH…"
+msgstr "Dárkkisteamen SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Dárkkisteamen ZIP-fiilla dárkkistansumma…"
+
+msgid "Checking signature and contents…"
+msgstr "Dárkkisteamen vuolláičállaga ja sisdoalu…"
+
+msgid "Checking system…"
+msgstr "Dárkkisteamen vuogádaga…"
+
+msgid "Choose a home file to restore"
+msgstr "Vállje ruovttomáhpas fiilla maid máhcahat"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Vállje ođđa nama dálá máhpas."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Vállje ossodaga   ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Buhtes sajáiduhttin sihkká buot geavaheaddjidáhtaid. Dat čállá super- ja userdata-ossodagaide ja aktiiva dtbo- ja boot-ossodagaide. Dárkkis sihkkarastinmáŋgosiid ja olgguldas gádjunbálgá."
+
+msgid "Clean packages"
+msgstr "Buhtis páhkaid"
+
+msgid "Cleanup"
+msgstr "Buhtisteapmi"
+
+msgid "Cleanup plan"
+msgstr "Buhtistanplána"
+
+msgid "Clear"
+msgstr "Gurre"
+
+msgid "Clear history"
+msgstr "Sihko historjjá"
+
+msgid "Clear package cache"
+msgstr "Gurre páhkagaskavuorkká"
+
+msgid "Clear sideload files"
+msgstr "Sihko sideload-fiillaid"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Diibmu ii leat olámuttos. Ovttasta áiggi Fedora vuogádagas."
+
+msgid "Close"
+msgstr "Gidde"
+
+msgid "Close connections first"
+msgstr "Gidde vuos oktavuođaid"
+
+msgid "Close terminal"
+msgstr "Gidde terminála"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Loahpat sirdimiid ja geavat báikkálaš hálddašeaddji bargovuoru."
+
+msgid "Close transfers first."
+msgstr "Loahpat vuos sirdimiid."
+
+msgid "Cold"
+msgstr "Galmmus"
+
+msgid "Columns"
+msgstr "Čuolddat"
+
+msgid "Compare"
+msgstr "Veardit"
+
+msgid "Compare home files in two archives"
+msgstr "Veardit ruovttomáhpa fiillaid guovtti arkiivvas"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Veardit ADB-čoavdaga · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Veardit PC-suorbmaluotta"
+
+msgid "Completed"
+msgstr "Geargan"
+
+msgid "Confirm"
+msgstr "Nanne"
+
+msgid "Confirm action"
+msgstr "Nanne doaimma"
+
+msgid "Confirm on device"
+msgstr "Nanne ovttadagas"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Nanne ovttadaga guoskanšearpmas."
+
+msgid "Confirm operation"
+msgstr "Nanne barggu"
+
+msgid "Confirmation mismatch"
+msgstr "Nannemat eai heive oktii"
+
+msgid "Confirmed"
+msgstr "Nannejuvvon"
+
+msgid "Connect"
+msgstr "Váldde oktavuođa"
+
+msgid "Connect a USB data cable"
+msgstr "Čatna USB-dátakábela"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Čatna USB-dátakábela MTP várás."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Čatna USB-dátakábela PC:ii."
+
+msgid "Connect from PC"
+msgstr "Váldde oktavuođa PC:s"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Čatna ovtta ext4-USB-ovttadaga mas lea friddja sadji. Dušše ossodattabealla rievdá. Fiillat eai sirdojuvvo iige makkárge doaibmavuogádat sajáiduhttojuvvo. Dáhtat sáhttet láhppot."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Čatna vuos Wi-Fi-fierpmádahkii."
+
+msgid "Connect with password"
+msgstr "Váldde oktavuođa čoavddasániin"
+
+msgid "Connected"
+msgstr "Čatnon"
+
+msgid "Connecting"
+msgstr "Váldimin oktavuođa"
+
+msgid "Connecting…"
+msgstr "Váldimin oktavuođa…"
+
+msgid "Connection details"
+msgstr "Oktavuođa dieđut"
+
+msgid "Connection failed"
+msgstr "Oktavuođa váldin ii lihkostuvvan"
+
+msgid "Connection failed. Check the password."
+msgstr "Oktavuođa váldin ii lihkostuvvan. Dárkkis čoavddasáni."
+
+msgid "Connections"
+msgstr "Oktavuođat"
+
+msgid "Continue"
+msgstr "Joatkke"
+
+msgid "Continue to Fedora"
+msgstr "Joatkke Fedora vuogádahkii"
+
+msgid "Cool"
+msgstr "Čoaskkis"
+
+msgid "Copied and verified"
+msgstr "Máŋgejuvvon ja dárkkistuvvon"
+
+msgid "Copy"
+msgstr "Máŋge"
+
+msgid "Copy and verify"
+msgstr "Máŋge ja dárkkis"
+
+msgid "Copy files to USB"
+msgstr "Máŋge fiillaid USB-ovttadahkii"
+
+msgid "Copy first when moving across disks."
+msgstr "Máŋge vuos jus sirdát skearrus nubbái."
+
+msgid "Copy here"
+msgstr "Máŋge deike"
+
+msgid "Copy queue"
+msgstr "Máŋgengárggus"
+
+msgid "Copy to"
+msgstr "Máŋge deike"
+
+msgid "Copying"
+msgstr "Máŋgemin"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "CPU-modusa ii sáhttán heivehit buot joavkkuide."
+
+msgid "Could not save. Remove a key."
+msgstr "Vurken ii lihkostuvvan. Váldde eret ovtta čoavdaga."
+
+msgid "Create"
+msgstr "Ráhkat"
+
+msgid "Create ZIP"
+msgstr "Ráhkat ZIP-fiilla"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Ráhkat dillegova dahje máŋgosa masa sáhttá čállit"
+
+msgid "Create folder"
+msgstr "Ráhkat máhpa"
+
+msgid "Create…"
+msgstr "Ráhkat…"
+
+msgid "Critical"
+msgstr "Kritihkalaš"
+
+msgid "Current administrator session"
+msgstr "Hálddašeaddji dálá bargovuorru"
+
+msgid "Current boot"
+msgstr "Dálá álggaheapmi"
+
+msgid "Current layout"
+msgstr "Dálá juohkin"
+
+msgid "Current layout and new plan"
+msgstr "Dálá juohkin ja ođđa plána"
+
+msgid "Custom names and order"
+msgstr "Iežat namat ja ortnet"
+
+msgid "Cut"
+msgstr "Čuohpa"
+
+msgid "DEFLATE init"
+msgstr "DEFLATE álgguheapmi"
+
+msgid "DNF cache"
+msgstr "DNF-gaskavuorká"
+
+msgid "DNF check"
+msgstr "DNF-dárkkisteapmi"
+
+msgid "DNF completed."
+msgstr "DNF lea geargan."
+
+msgid "DNF job running…"
+msgstr "DNF-bargu lea jođus…"
+
+msgid "DNF packages"
+msgstr "DNF-páhkat"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF sajáiduhttá bash, coreutils, rpm ja dnf5 ođđasit. Ale jáddat ovttadaga ovdalgo bargu lea geargan."
+
+msgid "DNF reported an error."
+msgstr "DNF dieđihii meattáhusa."
+
+msgid "DNF update"
+msgstr "DNF-ođasmahttin"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ođasmahttá Fedora geavaheaddjibirrasa. Čoahkku-, Recovery- ja álggaheanpáhkat eai ođasmahttojuvvo. Ale jáddat ovttadaga ovdalgo bargu lea geargan."
+
+msgid "Dark"
+msgstr "Sevdnjes"
+
+msgid "Data allocation"
+msgstr "Dáhtaid sadji"
+
+msgid "Data loss consent"
+msgstr "Mieđiheapmi dáhtaid massimii"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Dáhtat sáhttet láhppot. Čále juste ná nannen dihtii."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Dáhtat válljejuvvon ossodagas sáhttet láhppot. Dárkkis sihkkarastinmáŋgosa ja ossodaga nummira. Čállima ii sáhte gaskkalduhttit."
+
+msgid "Data partitions"
+msgstr "Dáhtaossodagat"
+
+msgid "Data · "
+msgstr "Dáhtat · "
+
+msgid "Date ↓"
+msgstr "Beaivemearri ↓"
+
+msgid "Dead"
+msgstr "Jápmán"
+
+msgid "December"
+msgstr "juovlamánnu"
+
+msgid "Decrypt"
+msgstr "Čoavdde krypterema"
+
+msgid "Decrypt file"
+msgstr "Čoavdde fiilla krypterema"
+
+msgid "Delete"
+msgstr "Sihko"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Sihkkutgo konttuid, persovnnalaš dáhtaid ja lasihuvvon prográmmaid?"
+
+msgid "Delete files"
+msgstr "Sihko fiillaid"
+
+msgid "Delete staged files?"
+msgstr "Sihkkutgo válmmaštallon fiillaid?"
+
+msgid "Delete…"
+msgstr "Sihko…"
+
+msgid "Deny"
+msgstr "Gieldde"
+
+msgid "Dependencies"
+msgstr "Sorjjasvuođat"
+
+msgid "Dependencies and core files"
+msgstr "Sorjjasvuođat ja vuođđofiillat"
+
+msgid "Desktop"
+msgstr "Čállinbeavdi"
+
+msgid "Details"
+msgstr "Bienat"
+
+msgid "Detected"
+msgstr "Gávdnon"
+
+msgid "Device"
+msgstr "Ovttadat"
+
+msgid "Device mode"
+msgstr "Ovttadatmodus"
+
+msgid "Device status"
+msgstr "Ovttadaga dilli"
+
+msgid "Device, versions and installation"
+msgstr "Ovttadat, veršuvnnat ja sajáiduhttin"
+
+msgid "Devices"
+msgstr "Ovttadagat"
+
+msgid "Diagnose"
+msgstr "Oza meattáhusaid"
+
+msgid "Diagnostics"
+msgstr "Diagnostihkka"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostihkka ja RPM-páhkaid ollislašvuohta"
+
+msgid "Disabled"
+msgstr "Eret"
+
+msgid "Discard RAM copy"
+msgstr "Hilggo RAM-máŋgosa"
+
+msgid "Discharging"
+msgstr "Báhtter guorrana"
+
+msgid "Disconnect"
+msgstr "Botke oktavuođa"
+
+msgid "Disconnected"
+msgstr "Oktavuohta botkejuvvon"
+
+msgid "Disk"
+msgstr "Skearru"
+
+msgid "Disk & network"
+msgstr "Skearru ja fierbmi"
+
+msgid "Disk check"
+msgstr "Skerru dárkkisteapmi"
+
+msgid "Disk passphrase"
+msgstr "Skerru čoavddacealkka"
+
+msgid "Disk report"
+msgstr "Skerru raporta"
+
+msgid "Disk response unavailable"
+msgstr "Skearru ii vástid"
+
+msgid "Disk usage"
+msgstr "Skerru geavaheapmi"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Skearru · UFS + USB   /   Fierbmi · Ii fátmmat siskkáldas máhcaheami"
+
+msgid "Display"
+msgstr "Šearbma"
+
+msgid "Display and CPU"
+msgstr "Šearbma ja CPU"
+
+msgid "Display and appearance"
+msgstr "Šearbma ja olgohápmi"
+
+msgid "Display, security and input"
+msgstr "Šearbma, sihkarvuohta ja sisačállin"
+
+msgid "Done"
+msgstr "Geargan"
+
+msgid "Download"
+msgstr "Viečča"
+
+msgid "Download system archive"
+msgstr "Viečča vuogádatarkiivva"
+
+msgid "Downloading"
+msgstr "Viežžamin"
+
+msgid "Downloading system…"
+msgstr "Viežžamin vuogádaga…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Viežžumat ja ADB sideload"
+
+msgid "Dual"
+msgstr "Guovttegeardán"
+
+msgid "Duplicate files"
+msgstr "Duplikahtafiillat"
+
+msgid "Each account has its own trusted computers."
+msgstr "Juohke konttus leat iežas luohtehahtti dihtorat."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Juohke vuogádatmáŋggus heive iežas álggaheansadjái."
+
+msgid "Edit"
+msgstr "Doaimmat"
+
+msgid "Empty folder"
+msgstr "Guorus máhppa"
+
+msgid "Enable 5 min"
+msgstr "Bija johtui 5 min"
+
+msgid "Enabled"
+msgstr "Alde"
+
+msgid "Encrypt"
+msgstr "Kryptere"
+
+msgid "Encrypt and back up"
+msgstr "Kryptere ja sihkkarastte"
+
+msgid "Encrypt file"
+msgstr "Kryptere fiilla"
+
+msgid "Encrypted USB backup"
+msgstr "Krypterejuvvon USB-sihkkarastinmáŋggus"
+
+msgid "Encrypted partition backups"
+msgstr "Krypterejuvvon ossodatmáŋgosat"
+
+msgid "Encrypted remote backup"
+msgstr "Krypterejuvvon gáiddusmáŋggus"
+
+msgid "Encryption"
+msgstr "Krypteren"
+
+msgid "Enter"
+msgstr "Čále"
+
+msgid "Enter the backup passphrase."
+msgstr "Čále sihkkarastima čoavddacealkaga."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Čále userdata álgovuolggalaš sturrodaga ovdačájeheami várás."
+
+msgid "Erase"
+msgstr "Sihko"
+
+msgid "Erase all data and install"
+msgstr "Sihko buot dáhtaid ja sajáiduhtte"
+
+msgid "Erase and install"
+msgstr "Sihko ja sajáiduhtte"
+
+msgid "Error "
+msgstr "Meattáhus "
+
+msgid "Error help"
+msgstr "Veahkki meattáhusaide"
+
+msgid "Errors"
+msgstr "Meattáhusat"
+
+msgid "Errors corrected."
+msgstr "Meattáhusat divvojuvvon."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Meattáhusat gávdnojedje. Sihkkarastte ovdalgo geahččalat automáhtalaš divvuma."
+
+msgid "Estimate"
+msgstr "Árvvoštallan"
+
+msgid "Estimate includes excluded files."
+msgstr "Árvvoštallan fátmmasta maid guođđojuvvon fiillaid."
+
+msgid "Estimate unavailable"
+msgstr "Árvvoštallan ii leat olámuttos"
+
+msgid "Estimated full in · "
+msgstr "Árvvoštallon áigi dievas ládemii · "
+
+msgid "Estimated wear · A"
+msgstr "Árvvoštallon gollan · A"
+
+msgid "Estimated wear · B"
+msgstr "Árvvoštallon gollan · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Ii fátmmat álggaheami, gárvoprográmma, dovddus čoavdagiid ii ge gaskavuorkkáid."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Lassiosit eai leat mielde · 0 – 100%"
+
+msgid "Execute"
+msgstr "Čađat"
+
+msgid "Existing dual boot"
+msgstr "Dálá guovttevuogádatálggaheapmi"
+
+msgid "Existing files are preserved."
+msgstr "Boares fiillat seailluhuvvojit."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Ossodagaid ii sáhte lohkat guovtte geardde."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Uke Fedora dárbbaša fiillaid manifest.json, SHA256SUMS, boot.img ja linux.img dahje userdata.img."
+
+msgid "Expired"
+msgstr "Áigi nohkán"
+
+msgid "Export"
+msgstr "Fie olggos"
+
+msgid "Export as a file on USB"
+msgstr "Fie fiilan USB-ovttadahkii"
+
+msgid "Export image"
+msgstr "Fie gova olggos"
+
+msgid "Export to USB"
+msgstr "Fie USB-ovttadahkii"
+
+msgid "Export unencrypted image to USB"
+msgstr "Fie gova USB-ovttadahkii almmá krypterema haga"
+
+msgid "External volume"
+msgstr "Olgguldas ovttadat"
+
+msgid "Extract"
+msgstr "Páhke olggos"
+
+msgid "Extract to folder"
+msgstr "Páhke máhppii"
+
+msgid "Extraction folder"
+msgstr "Olggospáhkkenmáhppa"
+
+msgid "Extras"
+msgstr "Lassiosit"
+
+msgid "Failed service start"
+msgstr "Bálvalusa álggaheapmi ii lihkostuvvan"
+
+msgid "Failed services"
+msgstr "Bálvalusat mat eai lihkostuvvan"
+
+msgid "Failed. Check your entries."
+msgstr "Ii lihkostuvvan. Dárkkis iežat dieđuid."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot-párra gárvvis"
+
+msgid "February"
+msgstr "guovvamánnu"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT mas sáhttá čállit"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora-fiillat ja dán konttu ruovttomáhppa. Ii fátmmat álggaheami, gárvoprográmma, dovddus čoavdagiid ii ge gaskavuorkkáid. Persovnnalaš fiillain sáhttet leat hearkkes dieđut."
+
+msgid "Fedora in "
+msgstr "Fedora sajis "
+
+msgid "Fedora only"
+msgstr "Dušše Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora-páhkat"
+
+msgid "Fedora repair center"
+msgstr "Fedora-divvunguovddáš"
+
+msgid "Fedora root"
+msgstr "Fedora-ruohtas"
+
+msgid "Fedora root verified"
+msgstr "Fedora-ruohtas dárkkistuvvon"
+
+msgid "Fedora share"
+msgstr "Fedora oassi"
+
+msgid "Fedora share (%)"
+msgstr "Fedora oassi (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora geavaha buot saji mii báhcá lassiosiid maŋŋá."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Unnimusat 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lohkan ja čállin"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, skearru ja terminála"
+
+msgid "Fetching GitHub releases…"
+msgstr "Viežžamin GitHub-almmuhemiid…"
+
+msgid "Fetching releases…"
+msgstr "Viežžamin almmuhemiid…"
+
+msgid "File changed. Select it again."
+msgstr "Fiila lea rievdan. Vállje dan ođđasit."
+
+msgid "File copy"
+msgstr "Fiilamáŋggus"
+
+msgid "File could not be saved"
+msgstr "Fiilla ii sáhttán vurket"
+
+msgid "File details"
+msgstr "Fiilla dieđut"
+
+msgid "File integrity"
+msgstr "Fiilla ollislašvuohta"
+
+msgid "File name"
+msgstr "Fiilanamma"
+
+msgid "File operation in progress."
+msgstr "Fiiladoaibma lea jođus."
+
+msgid "File restored"
+msgstr "Fiila máhcahuvvon"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Fiilabálvalus lea bisánan. Fierbmi lea ain anus."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Fiilajuohkimii ja terminálii dárbbašat hálddašeaddji čoavddasáni."
+
+msgid "File system"
+msgstr "Fiilavuogádat"
+
+msgid "File systems"
+msgstr "Fiilavuogádagat"
+
+msgid "File transfer · Back to SSH"
+msgstr "Fiilasirdin · Máhca SSH:sii"
+
+msgid "Files"
+msgstr "Fiillat"
+
+msgid "Files and shell"
+msgstr "Fiillat ja gohččolinnjá"
+
+msgid "Files extracted"
+msgstr "Fiillat olggospáhkkon"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Fiillat sirdojuvvojit ođđa Uke-… máhppii du ruovttomáhpas. Boares fiillat seailluhuvvojit."
+
+msgid "Filesystem"
+msgstr "Fiilavuogádat"
+
+msgid "Filesystem check"
+msgstr "Fiilavuogádaga dárkkisteapmi"
+
+msgid "Filesystem clean."
+msgstr "Fiilavuogádat lea buhtis."
+
+msgid "Filters"
+msgstr "Sillit"
+
+msgid "First install"
+msgstr "Vuosttaš sajáiduhttin"
+
+msgid "First only"
+msgstr "Dušše vuosttaš"
+
+msgid "Flashlight"
+msgstr "Lummalámpá"
+
+msgid "Flashlight unavailable."
+msgstr "Lummalámpá ii leat olámuttos."
+
+msgid "Flashlight · 60 s"
+msgstr "Lummalámpá · 60 s"
+
+msgid "Folder"
+msgstr "Máhppa"
+
+msgid "Folders and permissions"
+msgstr "Máhpat ja vuoigatvuođat"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Jus háliidat geavahit USB, raba Sihkkarastima ruovttusiiddus."
+
+msgid "Forget"
+msgstr "Vajálduhte"
+
+msgid "Forget saved network?"
+msgstr "Vajálduhttitgo vurkejuvvon fierpmi?"
+
+msgid "Forget this computer"
+msgstr "Vajálduhte dán dihtora"
+
+msgid "Format status unavailable"
+msgstr "Formaterema dilli ii leat dieđus"
+
+msgid "Format unverified"
+msgstr "Formáhtta ii leat dárkkistuvvon"
+
+msgid "Formatting ext4"
+msgstr "Formateremin ext4"
+
+msgid "Free space and cache"
+msgstr "Friddja sadji ja gaskavuorká"
+
+msgid "Friday"
+msgstr "bearjadat"
+
+msgid "Full"
+msgstr "Dievva"
+
+msgid "Full + reserve"
+msgstr "Ollislaš + várrehus"
+
+msgid "Full backup"
+msgstr "Ollislaš sihkkarastinmáŋggus"
+
+msgid "Full file backup"
+msgstr "Buot fiillaid sihkkarastinmáŋggus"
+
+msgid "Full or incremental"
+msgstr "Ollislaš dahje dušše rievdadusat"
+
+msgid "Full stall"
+msgstr "Ollislaš bisáneapmi"
+
+msgid "GPT and rollback"
+msgstr "GPT ja máhcaheapmi"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT-rievdadus · Dáhtat sáhttet láhppot"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT-rievdadusat sáhttet sihkkut dáhtaid. Fiilavuogádagat eai sirdojuvvo."
+
+msgid "GPT digest failed"
+msgstr "GPT-dárkkistansumma rehkenastin ii lihkostuvvan"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ii máhat fiillaid. Dárbbašat iežat sihkkarastinmáŋgosa."
+
+msgid "GPT header checksum differs"
+msgstr "GPT-oaiveoasi dárkkistansumma ii heive"
+
+msgid "GPT map and USB edits"
+msgstr "GPT-kárta ja USB-rievdadusat"
+
+msgid "GPT name"
+msgstr "GPT-namma"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT-gáldu ii lohkkojuvvon ollásit"
+
+msgid "GPT tools"
+msgstr "GPT-reaiddut"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT dárkkistuvvon. Sajáiduhtte vuogádatgovaid ovdal álggaheami."
+
+msgid "Gateway"
+msgstr "Fierbmepoarta"
+
+msgid "Generations"
+msgstr "Buolvvat"
+
+msgid "GitHub access or verification failed."
+msgstr "Beassan GitHubii dahje dárkkisteapmi ii lihkostuvvan."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, báikkálaš ZIP ja USB"
+
+msgid "Go back"
+msgstr "Máhca"
+
+msgid "Go to path · home / usb"
+msgstr "Mana bálgái · home / usb"
+
+msgid "Good"
+msgstr "Buorre"
+
+msgid "Graphics"
+msgstr "Grafihkka"
+
+msgid "Grid"
+msgstr "Ráiddut ja čuolddat"
+
+msgid "Group"
+msgstr "Joavku"
+
+msgid "Grow…"
+msgstr "Stuorit…"
+
+msgid "Help"
+msgstr "Veahkki"
+
+msgid "Hidden"
+msgstr "Čihkkon"
+
+msgid "Hidden SSID"
+msgstr "Čihkkon SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Čihkkon Wi-Fi"
+
+msgid "Hide"
+msgstr "Čiega"
+
+msgid "Hide hidden files"
+msgstr "Čiega čihkkon fiillaid"
+
+msgid "Hide keyboard"
+msgstr "Čiega boallobeavddi"
+
+msgid "History"
+msgstr "Historjá"
+
+msgid "Home"
+msgstr "Ruoktut"
+
+msgid "Home files"
+msgstr "Ruovttomáhpa fiillat"
+
+msgid "Home files differing between the selected archives"
+msgstr "Ruovttomáhpa fiillat mat leat sierranasat válljejuvvon arkiivvain"
+
+msgid "Home folder"
+msgstr "Ruovttomáhppa"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Ruovttomáhppa · Okta fiila · Eanemusat 1 GiB"
+
+msgid "Hot"
+msgstr "Báhkka"
+
+msgid "I understand. Continue"
+msgstr "Ipmirdan. Joatkke"
+
+msgid "I verified my backup and recovery path"
+msgstr "Lean dárkkistan sihkkarastinmáŋgosa ja gádjunbálgá"
+
+msgid "I/O error"
+msgstr "Lohkan- dahje čállinmeattáhus"
+
+msgid "Identifiers hidden."
+msgstr "Dovddaldagat čihkkon."
+
+msgid "Idle"
+msgstr "Ii leat anus"
+
+msgid "Image"
+msgstr "Govva"
+
+msgid "Image exported to USB"
+msgstr "Govva dolvojuvvon USB-ovttadahkii"
+
+msgid "Image overflow"
+msgstr "Govva lea menddo stuoris"
+
+msgid "Image verified"
+msgstr "Govva dárkkistuvvon"
+
+msgid "Image · Read only"
+msgstr "Govva · Dušše lohkamii"
+
+msgid "Incremental"
+msgstr "Dušše rievdadusat"
+
+msgid "Incremental backup"
+msgstr "Rievdadusaid sihkkarastinmáŋggus"
+
+msgid "Information"
+msgstr "Diehtu"
+
+msgid "Initramfs"
+msgstr "Álggaheanfiilavuogádat Initramfs"
+
+msgid "Input"
+msgstr "Sisačállin"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Dárkkis dahje divvo chroot-birrasis mas sáhttá čállit"
+
+msgid "Install age"
+msgstr "Áigi sajáiduhtima rájes"
+
+msgid "Install stopped · "
+msgstr "Sajáiduhttin bisánan · "
+
+msgid "Installation"
+msgstr "Sajáiduhttin"
+
+msgid "Installation and partitioning"
+msgstr "Sajáiduhttin ja juohkin"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Sajáiduhttin hehttejuvvon. Dárkkis bargovuoru ja skerru."
+
+msgid "Installed"
+msgstr "Sajáiduhtton"
+
+msgid "Installed · Four partitions verified"
+msgstr "Sajáiduhtton · Njeallje ossodaga dárkkistuvvon"
+
+msgid "Insufficient free space."
+msgstr "Ii leat doarvái friddja sadji."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Ii leat doarvái sadji. Dárkkis sturrodaga ja eavttolaš ossodagaid."
+
+msgid "Interface language"
+msgstr "Geavahanlakta giella"
+
+msgid "Interface scale"
+msgstr "Geavahanlakta sturrodat"
+
+msgid "Internal layout"
+msgstr "Siskkáldas juohkin"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Gaskkalduhtton viežžumat jotkojit automáhtalaččat"
+
+msgid "Invalid compressed data"
+msgstr "Gustohis čohkkejuvvon dáhtat"
+
+msgid "Invalid extent"
+msgstr "Gustohis ráját"
+
+msgid "Invalid name"
+msgstr "Gustohis namma"
+
+msgid "Invalid optional size."
+msgstr "Gustohis eavttolaš sturrodat."
+
+msgid "Invalid partition"
+msgstr "Gustohis ossodat"
+
+msgid "Invalid signature"
+msgstr "Gustohis vuolláičála"
+
+msgid "Invalid value. Check the size."
+msgstr "Gustohis árvu. Dárkkis sturrodaga."
+
+msgid "Irreversible · Active slot"
+msgstr "Ii sáhte gáhtat · Aktiiva sadji"
+
+msgid "January"
+msgstr "ođđajagemánnu"
+
+msgid "Join Wi-Fi"
+msgstr "Čatna Wi-Fi-fierpmádahkii"
+
+msgid "July"
+msgstr "suoidnemánnu"
+
+msgid "June"
+msgstr "geassemánnu"
+
+msgid "KDE and GNOME"
+msgstr "KDE ja GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Seaillut fiillaid dahje álggat ođđasit"
+
+msgid "Keep my personal files"
+msgstr "Seaillut mu persovnnalaš fiillaid"
+
+msgid "Keep power and USB connected."
+msgstr "Doala elfámu ja USB čatnon."
+
+msgid "Keep power and storage connected."
+msgstr "Doala elfámu ja vurkenovttadaga čatnon."
+
+msgid "Keep power on until completion."
+msgstr "Ale jáddat ovttadaga ovdalgo buot lea gárvvis."
+
+msgid "Keep power on until the job completes."
+msgstr "Ale jáddat ovttadaga ovdalgo bargu lea geargan."
+
+msgid "Keep the system"
+msgstr "Seaillut vuogádaga"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Ale jáddat dihtordulbbá ovdalgo doaibma lea geargan."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Seaillut čoavddacealkaga. Dan ii sáhte oažžut ruovttoluotta."
+
+msgid "Kernel"
+msgstr "Čoahkku"
+
+msgid "Kernel and channel"
+msgstr "Čoahkku ja kanála"
+
+msgid "Kernel oops"
+msgstr "Čoahkkumeattáhus"
+
+msgid "Kernel panic"
+msgstr "Duođalaš čoahkkumeattáhus"
+
+msgid "Kernel recovery"
+msgstr "Čoahku máhcaheapmi"
+
+msgid "Kernel · "
+msgstr "Čoahkku · "
+
+msgid "Key exists. Use session only."
+msgstr "Čoavdda lea juo gávdnamis. Geavat dušše dán bargovuoru."
+
+msgid "Key installation failed."
+msgstr "Čoavdaga sajáiduhttin ii lihkostuvvan."
+
+msgid "Keyboard"
+msgstr "Boallobeavdi"
+
+msgid "Keyboard layout"
+msgstr "Boallobeavddi ortnet"
+
+msgid "Keyboard layout and devices"
+msgstr "Boallobeavddi ortnet ja ovttadagat"
+
+msgid "Keys only"
+msgstr "Dušše čoavdagat"
+
+msgid "Keys only · 15 min"
+msgstr "Dušše čoavdagat · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Dušše lohkamii"
+
+msgid "Language"
+msgstr "Giella"
+
+msgid "Language and input"
+msgstr "Giella ja sisačállin"
+
+msgid "Language name"
+msgstr "Davvisámegiella"
+
+msgid "Last byte"
+msgstr "Maŋimuš báitta"
+
+msgid "Latest known local package"
+msgstr "Ođđaseamos dovddus báikkálaš páhkka"
+
+msgid "Layout"
+msgstr "Juohkin"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Juohkima rievdadusat váikkuhit olles dáhtaguovllu."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Guođe unnimusat 64 GiB Androidii."
+
+msgid "Leaving cancels the download."
+msgstr "Jus vuolggát, de viežžan gaskkalduvvo."
+
+msgid "Light"
+msgstr "Čuovgat"
+
+msgid "Lines examined · "
+msgstr "Dárkkistuvvon linnját · "
+
+msgid "Linux space"
+msgstr "Linux-sadji"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly-čoahkkáigeassu"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly almmá lassiosiid haga geavaha álgovuolggalaš userdata-ossodaga."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Iežat heivehusat"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Almmá válljejeaddji haga"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Eavttolaš ossodagat"
+
+msgid "List"
+msgstr "Listu"
+
+msgid "List truncated"
+msgstr "Listu oaniduvvon"
+
+msgid "Local "
+msgstr "Báikkálaš "
+
+msgid "Local ZIP"
+msgstr "Báikkálaš ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Báikkálaš fierbmi   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Lohkkadit"
+
+msgid "Lock and monitor"
+msgstr "Lohkkadit ja čuovo mielde"
+
+msgid "Lock and session"
+msgstr "Lohkádeapmi ja bargovuorru"
+
+msgid "Lock private screens"
+msgstr "Lohkkadit priváhta šearpmaid"
+
+msgid "Lock rotation"
+msgstr "Hehtte jorrama"
+
+msgid "Lock when idle at home"
+msgstr "Lohkkadit go ruovttusiiddus ii dáhpáhuva mihkkege"
+
+msgid "Locking cancels the paused queue."
+msgstr "Lohkádeapmi gaskkalduhttá bisánan gárggusa."
+
+msgid "Locking ends authorization."
+msgstr "Lohkádeapmi loahpaha vuoigatvuođa."
+
+msgid "Logs"
+msgstr "Loggat"
+
+msgid "Looking for archives…"
+msgstr "Ohcamin arkiivvaid…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Persovnnalaš fiillat"
+
+msgid "MTP + serial shell"
+msgstr "MTP + ráidogohččolinnjá"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lohkan ja čállin"
+
+msgid "MTP · Read only"
+msgstr "MTP · Dušše lohkamii"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Ráhkada ruohtaossodaga báikkálaš máŋgosa seamma ovttadahkii. Siskkáldas vuolábeale ossodagat eai leat mielde."
+
+msgid "Manage keys"
+msgstr "Hálddaš čoavdagiid"
+
+msgid "Manual"
+msgstr "Gieđain"
+
+msgid "Manual capacity"
+msgstr "Gieđain čállon sturrodat"
+
+msgid "March"
+msgstr "njukčamánnu"
+
+msgid "May"
+msgstr "miessemánnu"
+
+msgid "Measured power"
+msgstr "Mihtiduvvon fápmu"
+
+msgid "Memory"
+msgstr "Muitu"
+
+msgid "Memory in use"
+msgstr "Muitu anus"
+
+msgid "Memory pressure · 10 s"
+msgstr "Muittudeaddu · 10 s"
+
+msgid "Memory settings"
+msgstr "Muittu heivehusat"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Krypterejuvvon Android-dáhtaid sirdin ii leat dárkkistuvvon."
+
+msgid "Minimums"
+msgstr "Unnimus árvvut"
+
+msgid "Missing SSH public key."
+msgstr "Almmolaš SSH-čoavdda váilu."
+
+msgid "Missing UFS partition"
+msgstr "UFS-ossodat váilu"
+
+msgid "Missing signature"
+msgstr "Vuolláičála váilu"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Monday"
+msgstr "vuossárga"
+
+msgid "More actions  ›"
+msgstr "Eanet doaimmat  ›"
+
+msgid "Mount"
+msgstr "Čatna"
+
+msgid "Mount failure"
+msgstr "Čatnan ii lihkostuvvan"
+
+msgid "Mount read-only"
+msgstr "Čatna dušše lohkamii"
+
+msgid "Mouse"
+msgstr "Sáhpán"
+
+msgid "Move"
+msgstr "Sirdde"
+
+msgid "Move to"
+msgstr "Sirdde deike"
+
+msgid "Moving"
+msgstr "Sirdimin"
+
+msgid "My files over USB"
+msgstr "Mu fiillat USB bokte"
+
+msgid "Name"
+msgstr "Namma"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Namma lea juo anus. Vállje ođđa nama."
+
+msgid "Name ↑"
+msgstr "Namma ↑"
+
+msgid "Name…"
+msgstr "Namma…"
+
+msgid "Network"
+msgstr "Fierbmi"
+
+msgid "Network active"
+msgstr "Fierbmi lea anus"
+
+msgid "Network backup"
+msgstr "Sihkkarastin fierpmi bokte"
+
+msgid "Network operation failed"
+msgstr "Fierbmedoaibma ii lihkostuvvan"
+
+msgid "Network profiles"
+msgstr "Fierbmeprofiillat"
+
+msgid "Network removed"
+msgstr "Fierbmi váldojuvvon eret"
+
+msgid "Network session ended."
+msgstr "Fierbmebargovuorru lea nohkkan."
+
+msgid "Network task"
+msgstr "Fierbmebargu"
+
+msgid "Network · RX + TX"
+msgstr "Fierbmi · RX + TX"
+
+msgid "New"
+msgstr "Ođđa"
+
+msgid "New file path"
+msgstr "Ođđa fiilabálggis"
+
+msgid "New folder"
+msgstr "Ođđa máhppa"
+
+msgid "New unencrypted .img file"
+msgstr "Ođđa krypterekeahtes .img-fiila"
+
+msgid "Next"
+msgstr "Čuovvovaš"
+
+msgid "Next RAM terminal"
+msgstr "Čuovvovaš RAM-terminála"
+
+msgid "Next boot target"
+msgstr "Čuovvovaš álggaheami ulbmil"
+
+msgid "Next boot · "
+msgstr "Čuovvovaš álggaheapmi · "
+
+msgid "No Android data or shared boot state."
+msgstr "Eai leat Android-dáhtat eaige oktasaš álggaheandieđut."
+
+msgid "No IPv4"
+msgstr "Ii leat IPv4"
+
+msgid "No USB data link"
+msgstr "Ii leat USB-dáhtaoktavuohta"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Dán válljemii ii gávdnon USB-historjá. Ráhkat vuos ollislaš sihkkarastinmáŋgosa."
+
+msgid "No adjacent space"
+msgstr "Ii leat friddja sadji bálddas"
+
+msgid "No battery"
+msgstr "Báhtter váilu"
+
+msgid "No differences in these home files."
+msgstr "Dáin ruovttomáhpa fiillain ii leat erohus."
+
+msgid "No disks"
+msgstr "Eai leat skearrut"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ii gávdno heivvolaš Fedora-hálddašeaddji."
+
+msgid "No eligible administrator"
+msgstr "Ii leat heivvolaš hálddašeaddji"
+
+msgid "No eligible archives."
+msgstr "Eai leat heivvolaš arkiivvat."
+
+msgid "No image"
+msgstr "Ii leat govva"
+
+msgid "No items yet."
+msgstr "Eai leat vel merkošat."
+
+msgid "No matches"
+msgstr "Ii gávdnon mihkkege"
+
+msgid "No matching archives."
+msgstr "Eai gávdnon heivvolaš arkiivvat."
+
+msgid "No networks found. Scan again."
+msgstr "Fierpmat eai gávdnon. Oza ođđasit."
+
+msgid "No partitions in this view."
+msgstr "Dán čájeheamis eai leat ossodagat."
+
+msgid "No password required"
+msgstr "Ii dárbbaš čoavddasáni"
+
+msgid "No records"
+msgstr "Eai leat merkošat"
+
+msgid "No records available."
+msgstr "Merkošat eai leat olámuttos."
+
+msgid "No records to export."
+msgstr "Eai leat merkošat maid sáhttá fievrredit olggos."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Dihtor ii vástid. Dárkkis USB-dátakábela ja geahččal ođđasit."
+
+msgid "No saved computers"
+msgstr "Eai leat vurkejuvvon dihtorat"
+
+msgid "No sideload files."
+msgstr "Eai leat sideload-fiillat."
+
+msgid "No signature"
+msgstr "Ii leat vuolláičála"
+
+msgid "No split without extra partitions."
+msgstr "Ii juhkkojuvvo almmá lassiossodagaid haga."
+
+msgid "No trusted keyring"
+msgstr "Ii leat luohtehahtti čoavddačoakkáldat"
+
+msgid "No verified GPT."
+msgstr "Ii leat dárkkistuvvon GPT."
+
+msgid "No verified installation path."
+msgstr "Ii leat dárkkistuvvon sajáiduhttinbálggis."
+
+msgid "No verified reset image available."
+msgstr "Dárkkistuvvon máhcaheangovva ii leat olámuttos."
+
+msgid "No visible error entries"
+msgstr "Meattáhusmerkošat eai oidno"
+
+msgid "Normal"
+msgstr "Dábálaš"
+
+msgid "Not charging"
+msgstr "Ii láde"
+
+msgid "Not mounted"
+msgstr "Ii leat čatnon"
+
+msgid "November"
+msgstr "skábmamánnu"
+
+msgid "OK"
+msgstr "Dohkket"
+
+msgid "October"
+msgstr "golggotmánnu"
+
+msgid "Off"
+msgstr "Eret"
+
+msgid "Offline"
+msgstr "Almmá fierpmi haga"
+
+msgid "Offline check"
+msgstr "Dárkkisteapmi almmá fierpmi haga"
+
+msgid "On"
+msgstr "Alde"
+
+msgid "On-screen keyboard"
+msgstr "Šearbmaboallobeavdi"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "USB-ovttadahkii čállojuvvojit dušše čoahkkáigeasut main dovddaldagat leat váldojuvvon eret."
+
+msgid "Only empty folders can be deleted."
+msgstr "Dušše guorus máhpaid sáhttá sihkkut."
+
+msgid "Only local package information is shown."
+msgstr "Dušše báikkálaš páhkkadieđut oidnojit."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Dušše koda ja oanehis čilgehus leat mielde."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Luohte dušše iežat PC:ii. Dán bargovuorus sáhtát hálddašit Wi-Fi, SSH, fiillaid, sihkkarastinmáŋgosiid ja ođasmahttimiid ukerec bokte. Gohččolinnjá bargosadji lea gaskaboddosaš."
+
+msgid "Open"
+msgstr "Raba"
+
+msgid "Open MTP read-only"
+msgstr "Raba MTP dušše lohkamii"
+
+msgid "Open USB from Home first."
+msgstr "Raba vuos USB ruovttusiiddus."
+
+msgid "Open folder"
+msgstr "Raba máhpa"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP-vuolláičála dárkkistuvvon"
+
+msgid "Operation failed"
+msgstr "Doaibma ii lihkostuvvan"
+
+msgid "Operation failed."
+msgstr "Doaibma ii lihkostuvvan."
+
+msgid "Operation failed. Try again."
+msgstr "Doaibma ii lihkostuvvan. Geahččal ođđasit."
+
+msgid "Operation stopped. "
+msgstr "Doaibma lea bisánan. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Doaibma ii leat olámuttos. Dárkkis álggaheami eavttuid."
+
+msgid "Optional partitions"
+msgstr "Eavttolaš ossodagat"
+
+msgid "Original extent"
+msgstr "Álgovuolggalaš ráját"
+
+msgid "Original partition table."
+msgstr "Álgovuolggalaš ossodattabealla."
+
+msgid "Original userdata capacity"
+msgstr "userdata álgovuolggalaš sturrodat"
+
+msgid "Other"
+msgstr "Eará"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Eará lonuhanmuitu dahje čoahkku mas ii leat doarjja"
+
+msgid "Out of memory"
+msgstr "Muitu lea nohkan"
+
+msgid "Over voltage"
+msgstr "Menddo alla gealdda"
+
+msgid "Overheat"
+msgstr "Menddo báhkka"
+
+msgid "Overview"
+msgstr "Oppalašgeahčastat"
+
+msgid "Overwrite data"
+msgstr "Čále dáhtaid ala"
+
+msgid "Owner"
+msgstr "Eaiggát"
+
+msgid "Owner ID is preserved."
+msgstr "Eaiggáda ID seailluhuvvo."
+
+msgid "Ownership"
+msgstr "Eaiggátvuohta"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG vurkejuvvon du ruovttomáhppii."
+
+msgid "Package history"
+msgstr "Páhkkahistorjá"
+
+msgid "Package installation"
+msgstr "Páhkaid sajáiduhttin"
+
+msgid "Partition backup verified"
+msgstr "Ossodaga sihkkarastinmáŋggus dárkkistuvvon"
+
+msgid "Partition details"
+msgstr "Ossodaga dieđut"
+
+msgid "Partition disk"
+msgstr "Juoge skerru"
+
+msgid "Partition manager"
+msgstr "Ossodathálddašeaddji"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Juohkinplána · 1 MiB heiveheapmi"
+
+msgid "Partition sizes"
+msgstr "Ossodagaid sturrodagat"
+
+msgid "Partitioning"
+msgstr "Juohkin"
+
+msgid "Partitions"
+msgstr "Ossodagat"
+
+msgid "Passed"
+msgstr "Dohkkehuvvon"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Čoavddacealkka · 8–128 báitta"
+
+msgid "Password"
+msgstr "Čoavddasátni"
+
+msgid "Password and key · 5 min"
+msgstr "Čoavddasátni ja čoavdda · 5 min"
+
+msgid "Password required"
+msgstr "Čoavddasátni dárbbašuvvo"
+
+msgid "Password · 5 min"
+msgstr "Čoavddasátni · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Čoavddasátni, automáhtalaš lohkádeapmi ja juohkin"
+
+msgid "Paste"
+msgstr "Liibme"
+
+msgid "Pause"
+msgstr "Bisset gaskaboddosaččat"
+
+msgid "Paused"
+msgstr "Boddosii bissehuvvon"
+
+msgid "Pending"
+msgstr "Vuordá"
+
+msgid "Per action"
+msgstr "Juohke doaimma várás"
+
+msgid "Performance"
+msgstr "Bargofápmu"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Sihkkutgo dán álohkii? Dán ii sáhte gáhtat."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Jus oktavuohta ii šatta 20 sekundda siste, de lohpi nohká. Sáhtát geahččalit ođđasit."
+
+msgid "Permissions"
+msgstr "Vuoigatvuođat"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Persovnnalaš dáhtat ja lassiprográmmat juhkkojuvvojit."
+
+msgid "Physical keyboard"
+msgstr "Fysalaš boallobeavdi"
+
+msgid "Physical partitions"
+msgstr "Fysalaš ossodagat"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Bija juovlamánu 24. beaivvi Stable-ZIP dahje dorjojuvvon Xiaomi-gárvoprográmma ZIP-fiilla USB-ovttadaga ruohtamáhppii dahje čađat adb sideload file.zip PC:s. Dán muttus fiila ládejuvvo dušše RAM-muitui."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Bija almmuheaddji heivvolaš .zip.asc-vuolláičállaga ZIP-fiilla báldii."
+
+msgid "Plan new layout"
+msgstr "Pláne ođđa juohkima"
+
+msgid "Planned · information only"
+msgstr "Plánejuvvon · Dušše diehtun"
+
+msgid "Please wait…"
+msgstr "Vuordde…"
+
+msgid "Poor"
+msgstr "Heittot"
+
+msgid "Power button · Turn off display"
+msgstr "Fápmoboallu · Jáddat šearpma"
+
+msgid "Power or layout changed"
+msgstr "Fápmu dahje juohkin rievddai"
+
+msgid "Power source"
+msgstr "Fápmogáldu"
+
+msgid "Powered"
+msgstr "Fápmu alde"
+
+msgid "Preflight changed"
+msgstr "Ovddalgihtii dárkkisteami boađus rievddai"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Válmmaštallá dušše fiillaid. Ossodagaide ii čállojuvvo."
+
+msgid "Preparing encrypted backup"
+msgstr "Válmmaštallamin krypterejuvvon sihkkarastinmáŋgosa"
+
+msgid "Preparing installation"
+msgstr "Válmmaštallamin sajáiduhtima"
+
+msgid "Preparing system files…"
+msgstr "Válmmaštallamin vuogádatfiillaid…"
+
+msgid "Preview"
+msgstr "Ovdačájeheapmi"
+
+msgid "Preview unavailable."
+msgstr "Ovdačájeheapmi ii leat olámuttos."
+
+msgid "Previous"
+msgstr "Ovddit"
+
+msgid "Previous boot"
+msgstr "Ovddit álggaheapmi"
+
+msgid "Privacy"
+msgstr "Priváhtavuohta"
+
+msgid "Processes"
+msgstr "Proseassat"
+
+msgid "Processing"
+msgstr "Gieđahallamin"
+
+msgid "Processor"
+msgstr "Prosessor"
+
+msgid "Profile permissions"
+msgstr "Profiilla vuoigatvuođat"
+
+msgid "Properties"
+msgstr "Iešvuođat"
+
+msgid "Proposed layout"
+msgstr "Evttohuvvon juohkin"
+
+msgid "Protected"
+msgstr "Suodjaluvvon"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Suodjaluvvon ossodat · Ii sáhte rievdadit"
+
+msgid "Protective MBR signature differs"
+msgstr "Suodjalan-MBR vuolláičála ii heive"
+
+msgid "Queue"
+msgstr "Gárggus"
+
+msgid "RAM copy required"
+msgstr "Dárbbašuvvo RAM-máŋggus"
+
+msgid "RAM only"
+msgstr "Dušše RAM"
+
+msgid "RPM database"
+msgstr "RPM-diehtovuođđu"
+
+msgid "RPM integrity"
+msgstr "RPM-páhkaid ollislašvuohta"
+
+msgid "Raw disk access"
+msgstr "Njuolga beassan skerrui"
+
+msgid "Raw partition"
+msgstr "Gieđahallameahttun ossodat"
+
+msgid "Read"
+msgstr "Loga"
+
+msgid "Read USB drive"
+msgstr "Loga USB-ovttadaga"
+
+msgid "Read only"
+msgstr "Dušše lohkamii"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Dušše lohkamii · Boares fiillat eai rievdda."
+
+msgid "Read only · GPT"
+msgstr "Dušše lohkamii · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Loga olles ossodaga ja vurke krypterejuvvon gova USB-ovttadahkii. Goappašat álggaheansajit báhcet nu mo leat."
+
+msgid "Read-only MTP"
+msgstr "MTP dušše lohkamii"
+
+msgid "Read-only inspection"
+msgstr "Dárkkisteapmi dušše logadettiin"
+
+msgid "Read-only location or access denied."
+msgstr "Dušše lohkan lea lobálaš dahje beassan lea gildojuvvon."
+
+msgid "Read-only snapshot"
+msgstr "Dillegovva dušše lohkamii"
+
+msgid "Read-only snapshot created"
+msgstr "Dillegovva ráhkaduvvon dušše lohkamii"
+
+msgid "Readback mismatch"
+msgstr "Ruovttoluotta logahuvvon dáhtat eai heive"
+
+msgid "Reading USB…"
+msgstr "Lohkamin USB-ovttadaga…"
+
+msgid "Reboot system"
+msgstr "Álggat vuogádaga ođđasit"
+
+msgid "Receive ZIP"
+msgstr "Váldde vuostá ZIP-fiilla"
+
+msgid "Reclaimable"
+msgstr "Sáhttá friddjadit"
+
+msgid "Recovery"
+msgstr "Máhcaheapmi"
+
+msgid "Recovery key saved."
+msgstr "Máhcaheančoavdda vurkejuvvon."
+
+msgid "Recovery login only"
+msgstr "Dušše sisačáliheapmi Recoveryii"
+
+msgid "Recovery slots"
+msgstr "Recovery-sajit"
+
+msgid "Recovery wizard"
+msgstr "Máhcaheanveahkki"
+
+msgid "Redact logs"
+msgstr "Čiega hearkkes dieđuid loggain"
+
+msgid "Refresh"
+msgstr "Ođasmahte"
+
+msgid "Refresh current sizes."
+msgstr "Ođasmahte dálá sturrodagaid."
+
+msgid "Regular archive required"
+msgstr "Dárbbašuvvo dábálaš arkiivafiila"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Sajáiduhttitgo Fedora ođđasit ja seailluhit konttuid ja /home?"
+
+msgid "Reject"
+msgstr "Hilggo"
+
+msgid "Rejected · "
+msgstr "Hilgojuvvon · "
+
+msgid "Release"
+msgstr "Veršuvdna"
+
+msgid "Release to unlock"
+msgstr "Luoitte rabadan dihtii"
+
+msgid "Remove"
+msgstr "Váldde eret"
+
+msgid "Removes extra Linux partitions."
+msgstr "Váldá eret Linux-lassiossodagaid."
+
+msgid "Rename"
+msgstr "Molsso nama"
+
+msgid "Repair"
+msgstr "Divvo"
+
+msgid "Repair core packages"
+msgstr "Divvo vuođđopáhkaid"
+
+msgid "Repair system"
+msgstr "Divvo vuogádaga"
+
+msgid "Repair with DNF"
+msgstr "Divvo DNF bokte"
+
+msgid "Repair…"
+msgstr "Divvo…"
+
+msgid "Report"
+msgstr "Raporta"
+
+msgid "Requires a known host and key."
+msgstr "Dárbbašat dovddus isida ja čoavdaga."
+
+msgid "Requires signed installation media."
+msgstr "Dárbbašat vuolláičállon sajáiduhttinmedia."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Dárbbašat dán ovttadaga álgovuolggalaš GPT-sihkkarastinmáŋgosa."
+
+msgid "Rescue image size"
+msgstr "Gádjungova sturrodat"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Várre unnimusat 40 GiB Fedora várás."
+
+msgid "Reset"
+msgstr "Máhat álgoheivehusaid"
+
+msgid "Reset Fedora"
+msgstr "Máhat Fedora álgoheivehusaid"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Máhcahitgo IP ja DNS automáhtalažžan?"
+
+msgid "Reset Linux"
+msgstr "Máhat Linux álgoheivehusaid"
+
+msgid "Reset complete"
+msgstr "Máhcaheapmi lea geargan"
+
+msgid "Restart"
+msgstr "Álggat ođđasit"
+
+msgid "Restart confirmation"
+msgstr "Nanne ođđasit álggaheami"
+
+msgid "Restart now?"
+msgstr "Álggahitgo ođđasit dál?"
+
+msgid "Restore"
+msgstr "Máhat"
+
+msgid "Restore a file from this archive"
+msgstr "Máhat fiilla dán arkiivvas"
+
+msgid "Restore local kernel"
+msgstr "Máhat báikkálaš čoahku"
+
+msgid "Restore one file"
+msgstr "Máhat ovtta fiilla"
+
+msgid "Restore stock"
+msgstr "Máhat álgovuolggalaš dili"
+
+msgid "Restore stock layout"
+msgstr "Máhat álgovuolggalaš juohkima"
+
+msgid "Restore the original swappiness."
+msgstr "Máhat lonuhanmuittu álgovuolggalaš heivehusa."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Máhat vmlinuz heivvolaš linux.img-fiillas maid RPM lea dárkkistan. Seaillut álgovuolggalaš fiilla. Álggaheansajit eai rievdda."
+
+msgid "Restore your primary group"
+msgstr "Máhat iežat váldojoavkku"
+
+msgid "Restores the Android data partition."
+msgstr "Máhcaha Android-dáhtaossodaga."
+
+msgid "Resume"
+msgstr "Joatkke"
+
+msgid "Resume chain"
+msgstr "Joatkke ketjju"
+
+msgid "Retry"
+msgstr "Geahččal ođđasit"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Máhca ruovttusiidui, čatna ext4- dahje exFAT-ovttadaga ja raba dan Sihkkarastima bokte."
+
+msgid "Review"
+msgstr "Geahča čađa"
+
+msgid "Review and extract to a folder"
+msgstr "Geahča čađa ja páhke máhppii"
+
+msgid "Review errors and export a report"
+msgstr "Geahča meattáhusaid ja fie raportta olggos"
+
+msgid "Review required"
+msgstr "Fertet geahččat čađa"
+
+msgid "Review…"
+msgstr "Geahča čađa…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Dáhtat sáhttet láhppot. Dárkkis ulbmila."
+
+msgid "Role and state"
+msgstr "Rolla ja dilli"
+
+msgid "Role, speed and power"
+msgstr "Rolla, leahttu ja fápmu"
+
+msgid "Root digest mismatch"
+msgstr "Ruohtaossodaga dárkkistansumma ii heive"
+
+msgid "Root only"
+msgstr "Dušše ruohtas"
+
+msgid "Root unverified"
+msgstr "Ruohtas ii leat dárkkistuvvon"
+
+msgid "Rotation"
+msgstr "Jorran"
+
+msgid "Running kernel"
+msgstr "Anus leahkki čoahkku"
+
+msgid "Rust shell"
+msgstr "Rust-gohččolinnjá"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust-gohččolinnjá dahje Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux-merkošat"
+
+msgid "SHA finish"
+msgstr "SHA loahpaheapmi"
+
+msgid "SHA init"
+msgstr "SHA álgguheapmi"
+
+msgid "SHA update"
+msgstr "SHA ođasmahttin"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 dárkkistuvvo. Ii sajáiduhttojuvvo."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 heive · Ii leat vuolláičállon"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ii heive"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 dárkkistuvvon"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 dárkkistuvvon · Dárkkis vuolláičállaga"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 dárkkistuvvon. Ossodagaide ii čállojuvvo."
+
+msgid "SSH destination"
+msgstr "SSH-ulbmil"
+
+msgid "SSH key only"
+msgstr "Dušše SSH-čoavdda"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH Wi-Fi bokte"
+
+msgid "SSH with password"
+msgstr "SSH čoavddasániin"
+
+msgid "Safety checks"
+msgstr "Sihkarvuođadárkkistusat"
+
+msgid "Safety timer expire"
+msgstr "Sihkarvuođa áigemearri nohkai"
+
+msgid "Sample text"
+msgstr "Ovdamearkateaksta"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Dušše ovdamearkateaksta. Ale čále čoavddasáni."
+
+msgid "Saturday"
+msgstr "lávvardat"
+
+msgid "Save"
+msgstr "Vurke"
+
+msgid "Save GPT"
+msgstr "Vurke GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Vurke GPT RAM-muitui"
+
+msgid "Save GPT to USB and check"
+msgstr "Vurke GPT USB-ovttadahkii ja dárkkis"
+
+msgid "Save network   ·   Off"
+msgstr "Vurke fierpmi   ·   Eret"
+
+msgid "Save network   ·   On"
+msgstr "Vurke fierpmi   ·   Alde"
+
+msgid "Save permissions"
+msgstr "Vurke vuoigatvuođaid"
+
+msgid "Save · Off"
+msgstr "Vurke · Eret"
+
+msgid "Save · On"
+msgstr "Vurke · Alde"
+
+msgid "Saved networks"
+msgstr "Vurkejuvvon fierpmat"
+
+msgid "Saved password"
+msgstr "Vurkejuvvon čoavddasátni"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Vurkejuvvon · Váldde oktavuođa ođđasit nu ahte rievdadusat bohtet atnui"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Vurke GPT-sihkkarastinmáŋgosa USB-ovttadahkii."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Sturrodat, čuovgafápmu, fáddá ja jorran"
+
+msgid "Scan"
+msgstr "Oza"
+
+msgid "Scanning"
+msgstr "Ohcamin"
+
+msgid "Scanning…"
+msgstr "Ohcamin…"
+
+msgid "Screen off"
+msgstr "Šearbma jáddaduvvon"
+
+msgid "Screenshot"
+msgstr "Šearbmagovva"
+
+msgid "Search"
+msgstr "Oza"
+
+msgid "Search folder"
+msgstr "Oza máhpas"
+
+msgid "Second only"
+msgstr "Dušše nubbi"
+
+msgid "Security and privacy"
+msgstr "Sihkarvuohta ja priváhtavuohta"
+
+msgid "Select"
+msgstr "Vállje"
+
+msgid "Select USB data partition"
+msgstr "Vállje USB-dáhtaossodaga"
+
+msgid "Select a layout or stock restore first."
+msgstr "Vállje vuos juohkima dahje álgovuolggalaš dili máhcaheami."
+
+msgid "Select all"
+msgstr "Vállje visot"
+
+msgid "Select files"
+msgstr "Vállje fiillaid"
+
+msgid "Select files and verify the copy"
+msgstr "Vállje fiillaid ja dárkkis máŋgosa"
+
+msgid "Select second archive"
+msgstr "Vállje nuppi arkiivva"
+
+msgid "Select the other slot to verify it."
+msgstr "Vállje nuppi álggaheansaji dárkkistan dihtii dan."
+
+msgid "Select to preview"
+msgstr "Vállje ovdačájeheami várás"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Válljejuvvon fiillat máŋgejuvvojit USB-ovttadahkii ja dárkkistuvvojit."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Sádde vuolláičállon gova dahje čatna USB-ovttadaga."
+
+msgid "Send the signature in ADB mode."
+msgstr "Sádde vuolláičállaga ADB-modusas."
+
+msgid "September"
+msgstr "čakčamánnu"
+
+msgid "Serial shell"
+msgstr "Ráidogohččolinnjá"
+
+msgid "Serial shell active"
+msgstr "Ráidogohččolinnjá lea anus"
+
+msgid "Server active"
+msgstr "Bálvá lea anus"
+
+msgid "Services"
+msgstr "Bálvalusat"
+
+msgid "Session"
+msgstr "Bargovuorru"
+
+msgid "Session closed. Sign in again."
+msgstr "Bargovuorru giddejuvvon. Čálihit sisa ođđasit."
+
+msgid "Session key installed."
+msgstr "Bargovuoru čoavdda sajáiduhtton."
+
+msgid "Session only"
+msgstr "Dušše dán bargovuoru"
+
+msgid "Set SSH password"
+msgstr "Bija SSH-čoavddasáni"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Bija čoavddasáni máhcaheami várás. Fiillat ja čoavdagat jávket go fierbmi bisána."
+
+msgid "Set an SSH password"
+msgstr "Bija čoavddasáni SSH várás"
+
+msgid "Set password and start SSH"
+msgstr "Bija čoavddasáni ja álggat SSH"
+
+msgid "Set size"
+msgstr "Bija sturrodaga"
+
+msgid "Set start"
+msgstr "Bija álggu"
+
+msgid "Settings"
+msgstr "Heivehusat"
+
+msgid "Settings · Could not save"
+msgstr "Heivehusat · Vurken ii lihkostuvvan"
+
+msgid "Setup"
+msgstr "Heiveheapmi"
+
+msgid "Setup preparation"
+msgstr "Heiveheami válmmaštallan"
+
+msgid "Share Linux volume"
+msgstr "Juoge Linux-ovttadaga"
+
+msgid "Sharing /home over MTP"
+msgstr "Juohkimin /home MTP bokte"
+
+msgid "Shell"
+msgstr "Gohččolinnjá"
+
+msgid "Shell and files"
+msgstr "Gohččolinnjá ja fiillat"
+
+msgid "Short image"
+msgstr "Govva lea menddo oanehis"
+
+msgid "Show"
+msgstr "Čájet"
+
+msgid "Show partitions"
+msgstr "Čájet ossodagaid"
+
+msgid "Shrinking disabled"
+msgstr "Unnideapmi ii leat anus"
+
+msgid "Sign in as an administrator"
+msgstr "Čálihit sisa hálddašeaddjin"
+
+msgid "Sign in to the terminal"
+msgstr "Čálihit sisa terminálii"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Čálihit sisa Fedora-čoavddasániin dahje sádde almmolaš Ed25519-čoavdaga ssh-key-gohččumiin ráidoverráha bokte."
+
+msgid "Signature check"
+msgstr "Vuolláičállaga dárkkisteapmi"
+
+msgid "Signature present"
+msgstr "Vuolláičála gávdno"
+
+msgid "Signed receipts"
+msgstr "Vuolláičállon duođaštusat"
+
+msgid "Since install "
+msgstr "Sajáiduhtima rájes "
+
+msgid "Size"
+msgstr "Sturrodat"
+
+msgid "Size "
+msgstr "Sturrodat "
+
+msgid "Size ↓"
+msgstr "Sturrodat ↓"
+
+msgid "Slot"
+msgstr "Sadji"
+
+msgid "Slot "
+msgstr "Sadji "
+
+msgid "Slot change currently locked."
+msgstr "Saji ii sáhte dál molsut."
+
+msgid "Slot unavailable"
+msgstr "Sadji ii leat olámuttos"
+
+msgid "Snapshot"
+msgstr "Dillegovva"
+
+msgid "Snapshots"
+msgstr "Dillegovat"
+
+msgid "Sorting"
+msgstr "Sorteren"
+
+msgid "Source"
+msgstr "Gáldu"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Gáldu dahje čatnon USB-ovttadat váilu."
+
+msgid "Space"
+msgstr "Sadji"
+
+msgid "Space allocation"
+msgstr "Saji juohkin"
+
+msgid "Space released   ·   "
+msgstr "Friddjaduvvon sadji   ·   "
+
+msgid "Space · "
+msgstr "Sadji · "
+
+msgid "Speed / maximum"
+msgstr "Leahttu / eanemusat"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · juovlamánu 24"
+
+msgid "Staged"
+msgstr "Válmmaštallon"
+
+msgid "Standalone Recovery"
+msgstr "Iešheanalaš Recovery"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Iešheanalaš Recovery · PID 1"
+
+msgid "Start"
+msgstr "Álggat"
+
+msgid "Start "
+msgstr "Álggat "
+
+msgid "Start ZRAM"
+msgstr "Álggat ZRAM"
+
+msgid "Start backup"
+msgstr "Álggat sihkkarastima"
+
+msgid "Start repair"
+msgstr "Álggat divvuma"
+
+msgid "Starting"
+msgstr "Álggaheamen"
+
+msgid "Starting ADB…"
+msgstr "Álggaheamen ADB…"
+
+msgid "Starting network services…"
+msgstr "Álggaheamen fierbmebálvalusaid…"
+
+msgid "Status"
+msgstr "Stáhtus"
+
+msgid "Stock images required"
+msgstr "Dárbbašat álgovuolggalaš govaid"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "userdata álgovuolggalaš sturrodat ii heive. Heivet juohkima."
+
+msgid "Stop"
+msgstr "Bisset"
+
+msgid "Stop SSH"
+msgstr "Bisset SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Bisset guorus ZRAM"
+
+msgid "Stop network"
+msgstr "Bisset fierpmi"
+
+msgid "Stop networking and serial first."
+msgstr "Bisset vuos fierpmi ja ráidooktavuođa."
+
+msgid "Stop networking before starting ADB."
+msgstr "Bisset fierpmi ovdalgo álggahat ADB."
+
+msgid "Stop networking first."
+msgstr "Bisset vuos fierpmi."
+
+msgid "Stop serial first."
+msgstr "Bisset vuos ráidooktavuođa."
+
+msgid "Stop sharing"
+msgstr "Loahpat juohkima"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Loahpat juohkima sirdima maŋŋá. Dárkkis Fedora / Xiaomi ZIP bokte. Sirdin čállá dušše RAM-muitui."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Loahpat vuos fierbmebargovuoru Wi-Fi-siiddus."
+
+msgid "Stopping"
+msgstr "Bisseheamen"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Bisána meattáhusa dihte. Gárvvis máŋgosat seailluhuvvojit."
+
+msgid "Storage"
+msgstr "Vurken"
+
+msgid "Storage check"
+msgstr "Vurkenovttadaga dárkkisteapmi"
+
+msgid "Storage or system change"
+msgstr "Vurkema dahje vuogádaga rievdadus"
+
+msgid "Storage usage"
+msgstr "Vurkensaji geavaheapmi"
+
+msgid "Storage —"
+msgstr "Vurken —"
+
+msgid "Stylus"
+msgstr "Čállinpeanna"
+
+msgid "Summary"
+msgstr "Čoahkkáigeassu"
+
+msgid "Summary exported"
+msgstr "Čoahkkáigeassu dolvojuvvon olggos"
+
+msgid "Sunday"
+msgstr "sotnabeaivi"
+
+msgid "Super digest mismatch"
+msgstr "super-dárkkistansumma ii heive"
+
+msgid "Supported"
+msgstr "Dorjojuvvon"
+
+msgid "Suspended"
+msgstr "Boddosii bissehuvvon"
+
+msgid "Swap"
+msgstr "Lonuhanmuitu"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Lonuhanmuitu anus · Gurrá go álggahat ođđasit"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Lonuhanmuitu · Unnimusat 1 GiB"
+
+msgid "Swappiness"
+msgstr "Lonuhanmuittu geavahandássi"
+
+msgid "Swipe up to unlock"
+msgstr "Sirdde suorpma bajás rabadan dihtii"
+
+msgid "Sync failed"
+msgstr "Ovttastahttin ii lihkostuvvan"
+
+msgid "System and disk"
+msgstr "Vuogádat ja skearru"
+
+msgid "System archives"
+msgstr "Vuogádatarkiivvat"
+
+msgid "System files can be changed or deleted."
+msgstr "Vuogádatfiillaid sáhttá rievdadit dahje sihkkut."
+
+msgid "System health"
+msgstr "Vuogádatdilli"
+
+msgid "System repair"
+msgstr "Vuogádaga divvun"
+
+msgid "System slot"
+msgstr "Vuogádaga álggaheansadji"
+
+msgid "System slots"
+msgstr "Vuogádaga álggaheansajit"
+
+msgid "System summary"
+msgstr "Vuogádaga čoahkkáigeassu"
+
+msgid "System terminal"
+msgstr "Vuogádatterminála"
+
+msgid "Tap for SFTP and resume"
+msgstr "Deaddil go háliidat geavahit SFTP ja joatkit"
+
+msgid "Tap to change a filter"
+msgstr "Deaddil rievdadan dihtii silli"
+
+msgid "Target"
+msgstr "Ulbmil"
+
+msgid "Target folder already exists."
+msgstr "Ulbmilmáhppa lea juo gávdnamis."
+
+msgid "Task"
+msgstr "Bargu"
+
+msgid "Task session"
+msgstr "Bargovuorru"
+
+msgid "Temperature"
+msgstr "Temperatuvra"
+
+msgid "Temporary RAM session"
+msgstr "Gaskaboddosaš RAM-bargovuorru"
+
+msgid "Temporary files · RAM"
+msgstr "Gaskaboddosaš fiillat · RAM"
+
+msgid "Terminal"
+msgstr "Terminála"
+
+msgid "Terminal limit"
+msgstr "Terminála rádji"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Álggaheangova ja máhcaheanbálgá ii sáhttán dárkkistit. Seaillut aktiiva saji."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Ulbmil lea earálágan go gáldu. Seaillut álgovuolggalaš fiilla ja geahččal eará ovttadaga."
+
+msgid "The original GPT cannot restore files."
+msgstr "Álgovuolggalaš GPT ii sáhte máhcahit fiillaid."
+
+msgid "Thermals"
+msgstr "Temperatuvrrat"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Dáid rollaid ii sáhte lasihit Android + Fedora vuogádahkii."
+
+msgid "This backup excludes home files."
+msgstr "Dát sihkkarastinmáŋggus ii fátmmat ruovttomáhpa fiillaid."
+
+msgid "This control requires an active desktop session."
+msgstr "Dát stivren dárbbaša aktiiva čállinbeavdebargovuoru."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Dán doaimma várás dárbbašat Fedora hálddašeaddjikonttu."
+
+msgid "Thursday"
+msgstr "duorasdat"
+
+msgid "Timeout"
+msgstr "Áigemearri nohkán"
+
+msgid "Total"
+msgstr "Oktiibuot"
+
+msgid "Total DNF cache "
+msgstr "DNF-gaskavuorká oktiibuot "
+
+msgid "Touch to apply"
+msgstr "Guoskat váldin dihtii atnui"
+
+msgid "Trailing image bytes"
+msgstr "Liigebáittat gova loahpas"
+
+msgid "Transfer cancelled."
+msgstr "Sirdin gaskkalduhtton."
+
+msgid "Transfer complete"
+msgstr "Sirdin gárvvis"
+
+msgid "Transfer error"
+msgstr "Sirdinmeattáhus"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Dušše sirdin · Sajáiduhttin gáibida vuolláičállaga"
+
+msgid "Transfer state unavailable."
+msgstr "Sirdima dilli ii leat dieđus."
+
+msgid "Truncated ZIP member"
+msgstr "ZIP-fiilla oassi lea oanehuvvon"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Luohtehahtti dihtor · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Luohtehahtti dihtorat"
+
+msgid "Tuesday"
+msgstr "maŋŋebarga"
+
+msgid "Turbo charge"
+msgstr "Jođánisláden"
+
+msgid "Turbo charging"
+msgstr "Ládemin jođánit"
+
+msgid "Two Fedora copies"
+msgstr "Guokte Fedora-máŋgosa"
+
+msgid "Type WRITE to confirm"
+msgstr "Čále WRITE nannen dihtii"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Čále nannen dihtii · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ja eaiggátvuohta"
+
+msgid "UFS driver"
+msgstr "UFS-stivrrán"
+
+msgid "UFS free"
+msgstr "Friddja UFS-sadji"
+
+msgid "UFS partitions"
+msgstr "UFS-ossodagat"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Várreblohkat"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Juohke válljemis lea iežas sihkkarastinketju"
+
+msgid "USB + network"
+msgstr "USB + fierbmi"
+
+msgid "USB Connection"
+msgstr "USB-oktavuohta"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB-skearru   /   Olles Linux-ossodat"
+
+msgid "USB and downloaded archives"
+msgstr "USB ja viežžon arkiivvat"
+
+msgid "USB and snapshots"
+msgstr "USB ja dálá dili govvát"
+
+msgid "USB backup"
+msgstr "USB-sihkkarastin"
+
+msgid "USB backups"
+msgstr "USB-sihkkarastinmáŋgosat"
+
+msgid "USB chain verified"
+msgstr "USB-ketju dárkkistuvvon"
+
+msgid "USB change · Data loss risk"
+msgstr "USB-rievdadus · Dáhtat sáhttet láhppot"
+
+msgid "USB configured"
+msgstr "USB heivehuvvon"
+
+msgid "USB connection"
+msgstr "USB-oktavuohta"
+
+msgid "USB devices"
+msgstr "USB-ovttadagat"
+
+msgid "USB drive"
+msgstr "USB-ovttadat"
+
+msgid "USB error"
+msgstr "USB-meattáhus"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB-máhppa   /uke-linux/"
+
+msgid "USB free"
+msgstr "Friddja USB-sadji"
+
+msgid "USB image detected"
+msgstr "USB-govva gávdnon"
+
+msgid "USB input is detected automatically."
+msgstr "USB-sisačállin dovdojuvvo automáhtalaččat."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB dahje ADB · Álgovuolggalaš ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB-ossodat čállon ja dárkkistuvvon"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB-njuolggadusat hehttejit MTP ovdal sisačáliheami."
+
+msgid "USB policy blocks data before login."
+msgstr "USB-njuolggadusat hehttejit dáhtasirdima ovdal sisačáliheami."
+
+msgid "USB recovery media"
+msgstr "USB-gádjunmedia"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB-ruohtamáhppa · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB-heivehusat"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB-juohkin vuordá ovttadaga dárkkisteami."
+
+msgid "USB tools"
+msgstr "USB-reaiddut"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ii leat olámuttos. Juohkin ii leat anus."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi ja SSH"
+
+msgid "Unallocated"
+msgstr "Ii leat juhkkojuvvon"
+
+msgid "Unavailable"
+msgstr "Ii leat olámuttos"
+
+msgid "Undo"
+msgstr "Gáđa"
+
+msgid "Undo only the last unused creation"
+msgstr "Gáđa dušše maŋimuš geavatkeahtes ráhkadusa"
+
+msgid "Undo…"
+msgstr "Gáđa…"
+
+msgid "Unexpected UFS extent"
+msgstr "Vuordemeahttun UFS-ráját"
+
+msgid "Unexpected shutdown"
+msgstr "Vuordemeahttun jáddan"
+
+msgid "Unknown"
+msgstr "Ii leat dieđus"
+
+msgid "Unlock"
+msgstr "Raba"
+
+msgid "Unlock encrypted storage"
+msgstr "Raba krypterejuvvon vurkenovttadaga"
+
+msgid "Unlock rotation"
+msgstr "Suova jorrama"
+
+msgid "Unlock storage"
+msgstr "Raba vurkenovttadaga"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Raba vuos krypterejuvvon skerru."
+
+msgid "Unmount"
+msgstr "Čoavdde"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Čoavdde Fedora ja čađat e2fsck-dárkkisteami almmá čállima haga."
+
+msgid "Unsafe device or power state"
+msgstr "Ovttadaga dahje elfámu dilli ii leat sihkkar"
+
+msgid "Unspecified failure"
+msgstr "Ii leat dieđus manne ii lihkostuvvan"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Uke-gárvoprográmma ZIP ii dorjojuvvo dahje lea billahuvvan"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "fastboot ZIP ii dorjojuvvo dahje lea billahuvvan"
+
+msgid "Unsupported payload"
+msgstr "Sisdoallu ii dorjojuvvo"
+
+msgid "Unsupported sparse chunk"
+msgstr "sparse-oassi ii dorjojuvvo"
+
+msgid "Until reboot"
+msgstr "Ođđasit álggaheami rádjái"
+
+msgid "Unverified partition geometry"
+msgstr "Ossodaga ráját eai leat dárkkistuvvon"
+
+msgid "Update"
+msgstr "Ođasmahte"
+
+msgid "Update Fedora"
+msgstr "Ođasmahte Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Ođasmahte dahje divvo DNF bokte"
+
+msgid "Updating"
+msgstr "Ođasmahttimin"
+
+msgid "Uptime"
+msgstr "Doaibmaáigi"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Geavat registrerejuvvon SSH-čoavdaga eanemusat 15 minuhta. Lohkádeapmi dahje fierpmi bisseheapmi loahpaha beassanvuoigatvuođa."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Geavat dušše USB-ovttadagaid maid sáhtát bálkestit. Fiilavuogádat ii rievdda."
+
+msgid "Use key only"
+msgstr "Geavat dušše čoavdaga"
+
+msgid "Use the built-in touchscreen."
+msgstr "Geavat ovttadaga guoskanšearpma."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Geavat guoskanšearpma ja čále iežat čoavddasáni."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Geavat dušše luohtehahtti Wi-Fi. Válljejuvvon Fedora-geavaheaddji sáhttá čálihit sisa čoavddasániin dahje registrerejuvvon čoavdagiin viđa minuhta áigge. Dárkkis isida suorbmaluotta PC:s."
+
+msgid "User session"
+msgstr "Geavaheaddji bargovuorru"
+
+msgid "Verified"
+msgstr "Dárkkistuvvon"
+
+msgid "Verify"
+msgstr "Dárkkis"
+
+msgid "Verify ZIP"
+msgstr "Dárkkis ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Dárkkis ja joatkke ketjju seamma ulbmilovttadagas"
+
+msgid "Verify and stage"
+msgstr "Dárkkis ja válmmaštala"
+
+msgid "Verify chain"
+msgstr "Dárkkis ketjju"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Dárkkis njeallje Fedora-gova sajáiduhtima várás. Xiaomi-gárvoprográmma dárkkisteapmi ii čále goassege ossodagaide."
+
+msgid "Verify host key · reget / reput"
+msgstr "Dárkkis isida čoavdaga · reget / reput"
+
+msgid "Verify image"
+msgstr "Dárkkis gova"
+
+msgid "Verify installer…"
+msgstr "Dárkkis sajáiduhttinprográmma…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Dárkkis báikkálaš vmlinuz-fiilla"
+
+msgid "Verify this host key on your PC."
+msgstr "Dárkkis dán isida čoavdaga iežat PC:s."
+
+msgid "Verifying"
+msgstr "Dárkkisteamen"
+
+msgid "Verifying SHA-256…"
+msgstr "Dárkkisteamen SHA-256…"
+
+msgid "View contents"
+msgstr "Čájet sisdoalu"
+
+msgid "View log"
+msgstr "Čájet logga"
+
+msgid "View logs"
+msgstr "Čájet loggaid"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "VÁRUHUS — DIEVAS BEASSANVUOIGATVUOHTA SKERRUI"
+
+msgid "WPA2 password"
+msgstr "WPA2-čoavddasátni"
+
+msgid "Waiting for PC"
+msgstr "Vuordimin PC:a"
+
+msgid "Waiting for a computer"
+msgstr "Vuordimin dihtora"
+
+msgid "Waiting for host"
+msgstr "Vuordimin isida"
+
+msgid "Waiting for the computer"
+msgstr "Vuordimin dihtora"
+
+msgid "Warm"
+msgstr "Liekkas"
+
+msgid "Warning"
+msgstr "Váruhus"
+
+msgid "Watchdog"
+msgstr "Bearráigeahččandiibmu"
+
+msgid "Watchdog timer expire"
+msgstr "Bearráigeahččama áigemearri nohkai"
+
+msgid "Wear warning"
+msgstr "Gollanváruhus"
+
+msgid "Wednesday"
+msgstr "gaskavahkku"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi-ovttadat ii leat olámuttos."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi-ovttadat ii hálddašuvvo."
+
+msgid "Wi-Fi interface missing."
+msgstr "Wi-Fi-lakta váilu."
+
+msgid "Wi-Fi password"
+msgstr "Wi-Fi-čoavddasátni"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Almmá Fedora haga Wi-Fi ja SSH doibmaba RAM-muittus."
+
+msgid "Working"
+msgstr "Bargamin"
+
+msgid "Working…"
+msgstr "Bargamin…"
+
+msgid "Writable clone"
+msgstr "Máŋggus masa sáhttá čállit"
+
+msgid "Writable clone created"
+msgstr "Ráhkaduvvon máŋggus masa sáhttá čállit"
+
+msgid "Write"
+msgstr "Čále"
+
+msgid "Write and verify"
+msgstr "Čále ja dárkkis"
+
+msgid "Write failed"
+msgstr "Čállin ii lihkostuvvan"
+
+msgid "Write image"
+msgstr "Čále gova"
+
+msgid "Write not verified. Check disk. "
+msgstr "Čállin ii leat dárkkistuvvon. Dárkkis skerru. "
+
+msgid "Write to partition…"
+msgstr "Čále ossodahkii…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Čállin ii leat dárkkistuvvon. Seaillut USB-sihkkarastinmáŋgosa."
+
+msgid "Writeback"
+msgstr "Ruovttoluottačállin"
+
+msgid "Write…"
+msgstr "Čále…"
+
+msgid "Writing image"
+msgstr "Čállimin gova"
+
+msgid "Wrong UFS LUN"
+msgstr "Boasttu UFS LUN"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Sáhtát massit dáhtaid dahje hehttet Linux álggaheami."
+
+msgid "Your Fedora password is required."
+msgstr "Dárbbašat Fedora-čoavddasáni."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Du ruovttomáhppa juhkkojuvvo MTP bokte"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Du ruovttomáhppa · Dušše lohkangohččumat"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ja .sha256 eaba heive oktii. Viečča ođđa máŋgosa."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM dárbbaša unnimusat 1.5 GiB friddja saji."
+
+msgid "ext4 error"
+msgstr "ext4-meattáhus"
+
+msgid "raw"
+msgstr "gieđahallameahttun"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "máhcaheapmi · dušše RAM · 5 minuhta"
+
+msgid "root · Writable"
+msgstr "root · Sáhttá čállit"
+
+msgid "‹  Back"
+msgstr "‹  Maŋos"

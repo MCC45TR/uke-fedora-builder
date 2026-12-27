@@ -2,12 +2,154 @@
 // ADB 1.0, one transport and one stream at a time. No TCP listener, PTY, or exec.
 #[cfg(test)]
 mod tests {
+    #[test]
+    #[ignore = "PC test, needs 65 MiB scratch and Recovery memory reserve"]
+    fn sideload_full_and_partial_blocks() {
+        use std::io::{Seek, SeekFrom};
+        use std::os::unix::net::UnixStream;
+        use std::time::Duration;
+        let size = (64 << 20) + 713usize;
+        let path = std::env::temp_dir().join(format!("uke-bulk-{}", std::process::id()));
+        let mut f = File::options()
+            .create_new(true)
+            .write(true)
+            .read(true)
+            .open(&path)
+            .unwrap();
+        std::fs::remove_file(path).unwrap();
+        let (client, mut host) = UnixStream::pair().unwrap();
+        let (ipc, controller) = UnixDatagram::pair().unwrap();
+        for stream in [&client, &host] {
+            stream
+                .set_read_timeout(Some(Duration::from_secs(10)))
+                .unwrap();
+            stream
+                .set_write_timeout(Some(Duration::from_secs(10)))
+                .unwrap();
+        }
+        ipc.set_read_timeout(Some(Duration::from_secs(10))).unwrap();
+        controller
+            .set_read_timeout(Some(Duration::from_secs(10)))
+            .unwrap();
+        let mut link = Link {
+            output: client.try_clone().unwrap(),
+            input: client,
+            local: 1,
+            remote: 2,
+            receive_limit: SIDELOAD_MAX,
+            aligned: false,
+            closed: false,
+            buffer: vec![],
+        };
+        let pattern = |i: usize, n: usize| {
+            let mut v = vec![(i % 251) as u8; n];
+            if i == 0 {
+                v[..4].copy_from_slice(b"PK\x03\x04");
+            }
+            v
+        };
+        let worker = std::thread::spawn(move || {
+            let ok = wire(*b"OKAY", 2, 1, &[]).unwrap();
+            for (i, at) in (0..size).step_by(SIDELOAD_MAX).enumerate() {
+                let request = packet(&mut host).unwrap();
+                assert_eq!(request.data, format!("{i:08}").as_bytes());
+                host.write_all(&ok).unwrap();
+                let v = pattern(i, SIDELOAD_MAX.min(size - at));
+                let mut frame = wire(*b"WRTE", 2, 1, &[]).unwrap();
+                frame[12..16].copy_from_slice(&(v.len() as u32).to_le_bytes());
+                frame[16..20].copy_from_slice(&sum(&v).to_le_bytes());
+                host.write_all(&frame).unwrap();
+                host.write_all(&v).unwrap();
+                assert_eq!(packet(&mut host).unwrap().cmd, *b"OKAY");
+            }
+            let mut progress = 0;
+            loop {
+                let mut buf = [0; 8];
+                let n = controller.recv(&mut buf).unwrap();
+                match &buf[..n] {
+                    [b'%', v] => {
+                        assert!(*v >= progress);
+                        progress = *v;
+                    }
+                    b"P" => {
+                        assert_eq!(progress, 100);
+                        controller.send(b"Y").unwrap();
+                        break;
+                    }
+                    _ => panic!(),
+                }
+            }
+            assert_eq!(packet(&mut host).unwrap().data, b"DONEDONE");
+            host.write_all(&ok).unwrap();
+        });
+        link.stage(&ipc, &mut f, &format!("{size}:{SIDELOAD_MAX}"))
+            .unwrap();
+        worker.join().unwrap();
+        assert_eq!(f.metadata().unwrap().len(), size as u64);
+        f.seek(SeekFrom::Start(0)).unwrap();
+        for (i, at) in (0..size).step_by(SIDELOAD_MAX).enumerate() {
+            let mut b = vec![0; SIDELOAD_MAX.min(size - at)];
+            f.read_exact(&mut b).unwrap();
+            assert!(b == pattern(i, b.len()));
+        }
+    }
+    #[test]
+    fn bulk_packet_boundaries() {
+        use std::collections::VecDeque;
+        struct Usb(VecDeque<Vec<u8>>);
+        impl Read for Usb {
+            fn read(&mut self, b: &mut [u8]) -> io::Result<usize> {
+                let v = self.0.pop_front().ok_or_else(denied)?;
+                assert!(v.len() <= b.len());
+                b[..v.len()].copy_from_slice(&v);
+                Ok(v.len())
+            }
+        }
+        for n in [64usize, 512, 1024, 4096, 65536] {
+            let bytes = vec![0x55; n];
+            let mut frame = wire(*b"WRTE", 1, 2, &[]).unwrap();
+            frame[12..16].copy_from_slice(&(n as u32).to_le_bytes());
+            frame[16..20].copy_from_slice(&sum(&bytes).to_le_bytes());
+            for terminated in [false, true] {
+                let mut pieces = VecDeque::from([frame.clone(), bytes.clone()]);
+                if terminated {
+                    pieces.push_back(Vec::new());
+                }
+                pieces.push_back(wire(*b"CLSE", 1, 2, &[]).unwrap());
+                let mut link = Link {
+                    input: Usb(pieces),
+                    output: Vec::new(),
+                    aligned: false,
+                    receive_limit: SIDELOAD_MAX,
+                    local: 2,
+                    remote: 1,
+                    closed: false,
+                    buffer: Vec::new(),
+                };
+                assert_eq!(link.receive().unwrap().data, bytes);
+                assert_eq!(link.receive().unwrap().cmd, *b"CLSE");
+            }
+            if n > MAX {
+                assert!(receive_packet(&mut frame.as_slice(), false, MAX).is_err());
+            }
+        }
+        let h = wire(*b"CLSE", 1, 2, &[]).unwrap();
+        for (pieces, ok) in [
+            (vec![vec![], h.clone()], false),
+            (vec![vec![], vec![], h.clone()], true),
+            (vec![h[..7].to_vec(), vec![], h[7..].to_vec()], true),
+        ] {
+            assert!(receive_packet(&mut Usb(pieces.into()), ok, MAX).is_err());
+        }
+    }
     use super::*;
     #[test]
     fn descriptors_and_packet_boundaries() {
         let d = descriptors();
-        assert_eq!(d.len(), 66);
-        assert_eq!(&d[25..28], &[255, 66, 1]);
+        assert_eq!(d.len(), 105);
+        assert_eq!(&d[86..92], &[6, 48, 15, 0, 0, 0]);
+        assert_eq!(&d[99..105], &[6, 48, 15, 0, 0, 0]);
+        assert_eq!(&d[29..32], &[255, 66, 1]);
         let data = wire(*b"WRTE", 1, 7, b"help").unwrap();
         let mut expected = data.clone();
         let msg = packet(&mut expected.as_slice()).unwrap();
@@ -55,6 +197,8 @@ mod tests {
             let mut bytes = wire(*b"CNXN", 0x01000000, 4096, b"host::\0").unwrap();
             bytes.extend(response);
             let mut link = Link {
+                aligned: false,
+                receive_limit: MAX,
                 input: bytes.as_slice(),
                 output: Vec::new(),
                 local: 0,
@@ -159,15 +303,18 @@ fn verified(k: &Key, token: &[u8; 20], signature: &[u8]) -> bool {
 
 pub(super) fn descriptors() -> Vec<u8> {
     let mut b = Vec::new();
-    for n in [3u32, 66, 3, 3, 3] {
+    for n in [3u32, 105, 7, 3, 3, 5] {
         b.extend(n.to_le_bytes())
     }
-    for size in [64u16, 512] {
+    for size in [64u16, 512, 1024] {
         b.extend([9, 4, 0, 0, 2, 0xff, 0x42, 1, 1]);
         for ep in [1, 0x82] {
             b.extend([7, 5, ep, 2]);
             b.extend(size.to_le_bytes());
             b.push(0);
+            if size == 1024 {
+                b.extend([6, 48, 15, 0, 0, 0]);
+            }
         }
     }
     b
@@ -193,12 +340,29 @@ fn wire(cmd: [u8; 4], a: u32, b: u32, p: &[u8]) -> io::Result<Vec<u8>> {
     out.extend(p);
     Ok(out)
 }
+#[cfg(test)]
 fn packet(input: &mut impl Read) -> io::Result<Packet> {
+    receive_packet(input, false, MAX)
+}
+const SIDELOAD_MAX: usize = 64 * 1024;
+
+fn receive_packet(input: &mut impl Read, mut aligned: bool, max: usize) -> io::Result<Packet> {
     let mut h = [0u8; 24];
-    input.read_exact(&mut h)?;
+    // A host may terminate a packet-aligned bulk transfer with one zero
+    // packet. Never skip padding inside a header or in the payload.
+    let got = loop {
+        match input.read(&mut h) {
+            Ok(0) if aligned => aligned = false,
+            Ok(0) => return Err(io::ErrorKind::UnexpectedEof.into()),
+            Ok(n) => break n,
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e),
+        }
+    };
+    input.read_exact(&mut h[got..])?;
     let num = |i: usize| u32::from_le_bytes(h[i..i + 4].try_into().unwrap());
     let len = num(12) as usize;
-    check(num(0) == !num(20) && len <= MAX)?;
+    check(num(0) == !num(20) && len <= max)?;
     let mut data = vec![0; len];
     input.read_exact(&mut data)?;
     let cmd = h[..4].try_into().unwrap();
@@ -212,6 +376,8 @@ fn packet(input: &mut impl Read) -> io::Result<Packet> {
     })
 }
 struct Link<R, W> {
+    aligned: bool,
+    receive_limit: usize,
     input: R,
     output: W,
     local: u32,
@@ -220,6 +386,11 @@ struct Link<R, W> {
     closed: bool,
 }
 impl<R: Read, W: Write> Link<R, W> {
+    fn receive(&mut self) -> io::Result<Packet> {
+        let p = receive_packet(&mut self.input, self.aligned, self.receive_limit)?;
+        self.aligned = !p.data.is_empty() && p.data.len() % 64 == 0;
+        Ok(p)
+    }
     fn send(&mut self, op: &[u8; 4], a: u32, b: u32, p: &[u8]) -> io::Result<()> {
         let v = wire(*op, a, b, p)?;
         self.output.write_all(&v[..24])?;
@@ -229,14 +400,14 @@ impl<R: Read, W: Write> Link<R, W> {
         self.send(op, self.local, self.remote, p)
     }
     fn auth(&mut self, ipc: &UnixDatagram, keys: &[Key], sideload: bool) -> io::Result<()> {
-        let hello = packet(&mut self.input)?;
+        let hello = self.receive()?;
         check(hello.cmd == *b"CNXN" && hello.a >= 0x01000000 && hello.b >= MAX as u32)?;
         let mut signatures = vec![];
         let mut token = [0; 20];
         check(unsafe { getrandom(token.as_mut_ptr(), 20, 0) } == 20)?;
         loop {
             self.send(b"AUTH", 1, 0, &token)?;
-            let p = packet(&mut self.input)?;
+            let p = self.receive()?;
             check(p.cmd == *b"AUTH" && p.b == 0)?;
             match p.a {
                 2 if p.data.len() == 256 && signatures.len() < 16 => {
@@ -257,18 +428,21 @@ impl<R: Read, W: Write> Link<R, W> {
             }
         }
         ipc.send(b"A")?;
+        if sideload {
+            self.receive_limit = (hello.b as usize).min(SIDELOAD_MAX);
+        }
         let state = if sideload { "sideload" } else { "recovery" };
         self.send(
             b"CNXN",
             0x01000000,
-            MAX as u32,
+            self.receive_limit as u32,
             format!("{state}::ro.product.name=uke;ro.product.model=Uke;ro.product.device=uke;\0")
                 .as_bytes(),
         )
     }
     fn pump(&mut self, ack: bool) -> io::Result<()> {
         while !self.closed {
-            let p = packet(&mut self.input)?;
+            let p = self.receive()?;
             check(p.a == self.remote && p.b == self.local)?;
             match &p.cmd {
                 b"CLSE" => {
@@ -392,21 +566,28 @@ impl<R: Read, W: Write> Link<R, W> {
         let (size, block) = parameters(p)?;
         // A separate tmpfs holds one pinned fastboot archive. The parent
         // reserved at least 2 GiB of free RAM in addition to this allocation.
-        let ram=super::ram_stage(temp)?;
-        if ram{check(super::accepted_size(size))?;}else{space(temp,size)?;}
+        let ram = super::ram_stage(temp)?;
+        if ram {
+            check(super::accepted_size(size) && super::available() >= size + (2 << 30))?;
+        } else {
+            space(temp, size)?;
+        }
         let mut done = 0u64;
         let mut progress = 0;
         while done < size {
             self.write(format!("{:08}", done / block).as_bytes())?;
             let n = (size - done).min(block);
             let data = self.take_bytes(n as usize)?;
+            check(self.buffer.is_empty())?;
             if done == 0 {
                 check(data.starts_with(b"PK\x03\x04"))?
             }
             temp.write_all(&data)?;
             done += n;
             if done >= progress || done == size {
-                if !ram {space(temp, size - done)?;}
+                if !ram {
+                    space(temp, size - done)?;
+                }
                 ipc.send(&[b'%', (done * 100 / size) as u8])?;
                 progress = done + (16 << 20);
             }
@@ -478,6 +659,8 @@ pub(super) fn run(
     home: File,
 ) -> io::Result<()> {
     let mut link = Link {
+        aligned: false,
+        receive_limit: MAX,
         input,
         output,
         local: 0,
@@ -488,7 +671,7 @@ pub(super) fn run(
     ipc.set_read_timeout(Some(std::time::Duration::from_secs(90)))?;
     link.auth(&ipc, &keys, sideload)?;
     loop {
-        let p = packet(&mut link.input)?;
+        let p = link.receive()?;
         // A host can enqueue sync QUIT before seeing CLSE after a failed
         // transfer. Discard late data only for the already closed stream.
         if p.cmd == *b"CLSE"
@@ -524,7 +707,7 @@ pub(super) fn run(
             success?;
             // Keep the status visible until local dismissal or disconnect.
             loop {
-                let p = packet(&mut link.input)?;
+                let p = link.receive()?;
                 if p.cmd == *b"OPEN" {
                     link.send(b"CLSE", 0, p.a, &[])?
                 }

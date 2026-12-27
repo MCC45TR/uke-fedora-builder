@@ -43,7 +43,9 @@ static string freqBand(const string &mhz) {
 }
 static bool netPage(Page p) { return p == Network || p == WifiKey || p == NetConfirm; }
 bool netMedia = false;
+bool transferInfo=false;
 void netClear() {
+    transferInfo=false;
     vaultClear();
     wizardClear();
     careClear();
@@ -103,7 +105,7 @@ void netSend(int op, string_view arg = {}, bool withKey = false) {
         return;
     }
     // Mirror the broker's session teardown as soon as the operation starts.
-    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50 && op!=65 && op!=72 && op!=13 && op!=14))
+    if (op == 3 || op == 7 || (op > 10 && op!=24 && !(op>=40 && op<=46) && op!=50 && !(op>=53 && op<=59) && !(op>=80 && op<=91) && !(op>=96 && op<=107) && op!=65 && op!=72 && op!=13 && op!=14))
         remoteInfo.clear();
     if (op == 3 || op == 66)
         wifiFailed = false;
@@ -158,6 +160,12 @@ void netRead() {
         auto data = netWire.substr(3, count);
         netWire.erase(0, count + 3);
         dirty = true;
+        if(code==2 && op==24){
+            if(shellOperation==op){lastServiceResult="checking "+data;continue;}
+            if(data.starts_with("1 ")){int count=0;istringstream input(data.substr(2));if(input>>count&&count>0&&count<1024){onlinePackages=count;onlineProgress=1;}}
+            if(data.size()==1&&data[0]>='1'&&data[0]<='5')onlineProgress=data[0]-'0';
+            continue;
+        }
         if (code == 2 && op == 5) {
             istringstream stream(data);
             stream >> downloaded >> downloadSize;
@@ -185,6 +193,7 @@ void netRead() {
             continue;
         }
         if(shellOperation==op){
+            if(checkOp==op)checkReply(code!=0,data);
             if((op>=10 && op<=14) && !(data=="OK"||data.starts_with("OK\n")))code=1;
             shellOperation=0;
             lastServiceResult=string(code?"failed: ":"completed: ")+(op==3||op==19||op==6 ? (code?data:"ok") : data.substr(0,16000));
@@ -601,10 +610,12 @@ void netDraw() {
         const bool password = a[0]=="1";
         summary = password ? L("Parola ve anahtar · 5 dk.", "Password and key · 5 min")
                            : L("Yalnızca anahtar · 15 dk.", "Keys only · 15 min");
-        card(band(24, 20), 0, "ssh -p " + a[3] + " " + a[1] + "@" + a[2],
-             "TCP " + a[3] + "   ·   Ed25519", artwork::ssh, true);
+        bool lan=transferInfo&&!guest();
+        card(band(24,20),guest()?0:3171,(lan?"sftp -P ":"ssh -p ")+a[3]+" "+a[1]+"@"+a[2],
+             guest()?string("TCP 22 · Ed25519"):lan?L("Dosya aktarımı · SSH’a dön","File transfer · Back to SSH"):
+             L("SFTP ve devam ettirme için dokunun","Tap for SFTP and resume"),artwork::ssh,true);
         paragraphs(band(48, 27),
-                   L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.") +
+                   (lan?L("Anahtarı doğrulayın · reget / reput","Verify host key · reget / reput"):L("Sunucu anahtarını PC’de doğrulayın.", "Verify this host key on your PC.")) +
                        "\n" + a[4],
                    17, fg);
         if (password)

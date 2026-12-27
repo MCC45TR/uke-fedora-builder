@@ -5,6 +5,7 @@ int usbSelected = 0;
 bool usbError = false;
 bool zipVerified=false, zipBusy=false;
 string zipStatus;
+string zipProfile;
 void zipProgress(string message) {
     zipStatus=message;
     dirty=true;
@@ -13,6 +14,7 @@ void zipProgress(string message) {
 void zipCheck(bool install){
     using namespace grafit::fastboot;
     zipVerified=false;
+    zipProfile.clear();
     if(install) sessionLive=false;
     zipBusy=true;
     usbTab=4;
@@ -36,12 +38,28 @@ void zipCheck(bool install){
             dirty=true;
             return;
         }
+        if(!install){
+#ifndef GRAFIT_UI_TEST
+            extern int fastboot_profile(int,char *,size_t) asm("fastboot_profile");
+            char summary[768]={};
+            if(!fastboot_profile(file.fd,summary,sizeof(summary)))zipProfile=summary;
+            int compat=grafit::fastboot::compatibility(file.fd);
+            if(compat){
+                zipStatus=compat==1?L("E_OLDER · Eski çekirdek","E_OLDER · Older kernel"):L("E_ZIP_VERSION · Sürüm doğrulanamadı","E_ZIP_VERSION · Unverified version");
+                zipBusy=false;dirty=true;return;
+            }
+#endif
+            if(!zipProfile.empty() && st.st_size!=off_t(grafit::fastboot::size)){
+                zipStatus=L("Profil okundu · Yazma yetkisi yok","Profile only · Write unavailable");
+                zipBusy=false;dirty=true;return;
+            }
+        }
         if(install)grafit::fastboot::install(file.fd,slot,progress);
         else grafit::fastboot::verify(file.fd,progress);
         zipVerified=!install;
         zipStatus=install?L("Kuruldu · Dört bölüm doğrulandı","Installed · Four partitions verified"):L("Stable · Fedora Rawhide · KDE · 24.12.26","Stable · Fedora Rawhide · KDE · 24 Dec");
     }catch(const exception &e){
-        zipStatus=string(install?L("Kurulum durdu · ","Install stopped · "):L("Reddedildi · ","Rejected · "))+e.what();
+        zipStatus=string(install?L("Kurulum durdu · ","Install stopped · "):L("Reddedildi · ","Rejected · "))+string(t(e.what()));
     }
     zipBusy=false;
     dirty=true;
@@ -56,10 +74,15 @@ void zipPanel(){
         return;
     }
     if(!loaded){
-        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload dosya.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
+        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
         chip(band(81,15),737,"ADB sideload",true);
     }else{
+        if(!zipVerified&&!zipProfile.empty()){
+            istringstream s(zipProfile);string line;
+            for(int i=0;i<4&&getline(s,line);i++)label(band(16+i*8,8),line,18,fg,1);
+            label(band(49,10),L("Doğrulanmamış ZIP · Bölümler korunuyor","Untrusted ZIP · Partitions unchanged"),16,amber(),1);
+        }else
         paragraphs(band(18,41),zipVerified?L("Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın.","Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."):L("Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i yalnızca denetlenir. Bölümlere yazılmaz.","Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."),19,zipVerified?red:fg);
         chip(band(61,15),zipVerified?739:738,zipVerified?L("Yedek aldım · Kurulumu incele","Backup verified · Review install"):L("ZIP’i doğrula","Verify ZIP"),true);
         chip(band(81,15),740,L("RAM kopyasını sil","Discard RAM copy"));
@@ -69,7 +92,7 @@ string usbQuery(int op, const string &key = {}) {
 #ifndef GRAFIT_UI_TEST
     extern int usb_command(Backend *, int, const char *, char *, size_t) asm("usb_command");
     if (b) {
-        char out[8192] = {};
+        char out[32769] = {};
         if (usb_command(b, op, key.c_str(), out, sizeof(out)))
             return "!";
         return out;
@@ -160,7 +183,7 @@ void usbDraw() {
         card(tile(2), 620, "ADB", L("Kabuk ve dosya", "Shell and files"), artwork::adb);
         card(tile(3), 621, "ADB sideload", L("ZIP al", "Receive ZIP"),
                         artwork::sideload);
-        card(tile(4), 622, L("Seri kabuk", "Serial shell"), serialLive ? L("Açık · Yönet", "Active · Manage") : "USB · CDC ACM",
+        card(tile(4), 622, L("Seri kabuk", "Serial shell"), serialLive ? (b && status(b,28) ? L("Bağlantı bekleniyor","Waiting for host") : L("Açık · Yönet", "Active · Manage")) : "USB · CDC ACM",
                         artwork::serial);
         card(tile(5), 623, L("MTP + seri kabuk", "MTP + serial shell"), L("Dosya ve kabuk", "Files and shell"),
                         artwork::composite);
@@ -177,6 +200,11 @@ void usbDraw() {
         fields.resize(7, "—");
         auto line = [&](int i) { return band(14, 54).cell(0, i, 1, 5); };
         rowInfo(line(0), L("Rol ve durum", "Role and state"), fields[0] + " · " + fields[1]);
+        for(int i:{2,3}){
+            if(fields[i]=="super-speed-plus")fields[i]="USB 3.2 Gen 2";
+            else if(fields[i]=="super-speed")fields[i]="USB 3.2 Gen 1";
+            else if(fields[i]=="high-speed")fields[i]="USB 2.0 HS";
+        }
         rowInfo(line(1), L("Hız / azami", "Speed / maximum"), fields[2] + " / " + fields[3]);
         rowInfo(line(2), L("Güç kaynağı", "Power source"), fields[4]);
         rowInfo(line(3), L("Ölçülen güç", "Measured power"), fields[5]);
@@ -250,6 +278,15 @@ bool usbSharingDraw() {
             : (request == 81 || request==96) ? "ADB sideload"
             : request == 82 ? "USB Serial"
                             : "MTP + Serial");
+    if ((request==80 || request==82) && b && status(b,28)) {
+        card(band(4,30), 0, L("Bilgisayar bekleniyor", "Waiting for the computer"),
+             L("USB veri kablosunu bağlayın", "Connect a USB data cable"),
+             request==82 ? artwork::serial : artwork::composite, true);
+        paragraphs(band(40,28),L("Bağlantı 20 saniye içinde kurulmazsa izin iptal edilir. Tekrar deneyebilirsiniz.",
+                                  "Permission expires after 20 seconds without a connection. You can try again."),20,fg);
+        chip(band(74,15),Stop,L("İptal","Cancel"));
+        return true;
+    }
     if (request >= 82 && request!=96) {
         card(band(4, 30), 0, L("Seri kabuk açık", "Serial shell active"),
              "/dev/ttyACM*   ·   115200   ·   8N1",
@@ -320,11 +357,11 @@ bool usbPress(int id) {
         usbTab=id==1057?5:0;dirty=true;
         return id==1058?usbPress(622):true;
     }
-    if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipVerified=false;dirty=true;return true;}
+    if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;}
     if (id>=735 && id<=740){
         if(!b || !touchPress || page!=Usb || zipBusy || (id!=735 && usbTab!=4))return true;
         if(id==735){
-            usbTab=4; zipStatus.clear();zipVerified=false;dirty=true;return true;
+            usbTab=4; zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;
         }
         if(netFd>=0||serialLive){notice(L("Önce ağ ve seri kabuğu durdurun.","Stop networking and serial first."),Usb);return true;}
         if(id==737)endSession();
@@ -333,11 +370,11 @@ bool usbPress(int id) {
             zipVerified=false;
             zipProgress(id==736?L("USB okunuyor…","Reading USB…"):L("ADB başlatılıyor…","Starting ADB…"));
             error=action(b,id==736?99:96,nullptr,nullptr);
-            zipStatus.clear();
+            zipStatus.clear();zipProfile.clear();
             if(error){zipStatus=L("USB, ZIP boyutu ve boş RAM’i denetleyin.","Check USB, ZIP size and free RAM.");error=0;}
             else if(id==737){request=96;go(Sharing);}
         }else if(id==740){
-            if(!action(b,101,nullptr,nullptr)){zipVerified=false;zipStatus.clear();}
+            if(!action(b,101,nullptr,nullptr)){zipVerified=false;zipStatus.clear();zipProfile.clear();}
         }else if(id==738)zipCheck(false);
         else if(id==739 && zipVerified){
             if(!guest()&&!authenticated()){begin(FileAuth,Usb);return true;}
@@ -355,6 +392,15 @@ bool usbPress(int id) {
         usbTab = 0;
         if (netFd>=0 && mode!=82) {
             notice(L("ADB için önce ağ oturumunu durdurun.", "Stop networking before starting ADB."),Usb);
+            return true;
+        }
+        // A local tap still authorizes this one mode. Keep the active login.
+        if (netFd<0 && login && authenticated()) {
+            error=action(b,mode==80?105:106,nullptr,nullptr);
+            if(error){returnTo=Usb;go(Notice);return true;}
+            if(mode==82) serialLive=true;
+            else {sessionLive=false;forgetFiles();}
+            go(Sharing);
             return true;
         }
         if(netFd<0) endSession();

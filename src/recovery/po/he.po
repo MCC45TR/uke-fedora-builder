@@ -1,0 +1,3555 @@
+# Uke Recovery, he. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: he\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   גיבוי מלא"
+
+msgid "   Incremental"
+msgstr "   גיבוי מוגבר"
+
+msgid "   Path too long"
+msgstr "   נתיב ארוך מדי"
+
+msgid "   ·   Connected"
+msgstr "   ·   מחובר"
+
+msgid "   ·   First "
+msgstr "   ·   ראשית. "
+
+msgid "   ·   Saved"
+msgstr "   ·   שמור"
+
+msgid " GB free"
+msgstr " ג״ב פנויים"
+
+msgid " day"
+msgstr " יום"
+
+msgid " days"
+msgstr " ימים"
+
+msgid " entries   ·   "
+msgstr " רשימות   ·   "
+
+msgid " free"
+msgstr " חופשי"
+
+msgid " items"
+msgstr " פריטים"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " רשתות · בחר נקודת גישה"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " נבחר"
+
+msgid " · Active"
+msgstr " · פעיל"
+
+msgid " · External disk"
+msgstr " · דיסק חיצוני"
+
+msgid " · Fast"
+msgstr " · מהר."
+
+msgid " · High"
+msgstr " · גבוהה"
+
+msgid " · Lowest battery"
+msgstr " · הסוללה הנמוכה ביותר"
+
+msgid " · No battery data"
+msgstr " · אין נתוני סוללה"
+
+msgid " · Standard"
+msgstr " · ברירת מחדל"
+
+msgid " · Trickle"
+msgstr " · טעינה איטית של הסוללה"
+
+msgid "+ Folder"
+msgstr "+ תיקייה"
+
+msgid "+ New folder"
+msgstr "+ תיקייה חדשה"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". מוריד רק חבילות RPM הורדות. תוכנות מותקנות וקבצים אישיים נשארים ללא שינוי."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · מינימום 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB חסכון מינימלי"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB קידום · super נשאר עם Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 בדיקות · בדוק את הדו’ח קודם"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Back משאיר את הקליפה עובדת"
+
+msgid "32 days"
+msgstr "32 ימים."
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "א-ה Btrfs root דרושה תמיכה בתמיכה בתמונות ותמיכת תת- גודל."
+
+msgid "A modified super requires matching stock images."
+msgstr "שונה super דורש תמונות אחסון מתאימות."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "נמצא יומן ליבה קודם. ייצוא ל- pstore לפני ההתחלה מחדש."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "תת- volume נפרד נוצר. המערכת הרצה והבחירה של ההתחלה נשארים ללא שינוי."
+
+msgid "A single eligible USB drive is required."
+msgstr "נדרש כונן USB בודד."
+
+msgid "A trusted system keyring is required."
+msgstr "דרוש טבעת מפתחות של מערכת אמינה."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB מאפשר העברת קבצים הביתה ואבחון. בדוק את המפתח של המחשב החדש בנפרד. התנתקות מסתיימת את השהייה."
+
+msgid "ADB keys"
+msgstr "מפתחות ADB"
+
+msgid "About"
+msgstr "על אודות"
+
+msgid "Accent"
+msgstr "מבטא"
+
+msgid "Actions"
+msgstr "פעולות"
+
+msgid "Active slot "
+msgstr "תא פעיל "
+
+msgid "Active slot  "
+msgstr "תא פעיל  "
+
+msgid "Active · Manage"
+msgstr "פעיל · ניהול"
+
+msgid "Add"
+msgstr "הוספה"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "הוסף את המפתח שלך קודם. כל החיבורים של SSH ייסגר וסיסמת ההרשמה תיעצר. SSH נשאר כבה אם אין מפתח זמין."
+
+msgid "Adjust capacity"
+msgstr "תיקון קיבולת"
+
+msgid "Administrator authentication"
+msgstr "אימות מנהל מערכת"
+
+msgid "Administrator session"
+msgstr "סשן מנהל"
+
+msgid "Advanced"
+msgstr "מתקדם"
+
+msgid "Advanced profile required"
+msgstr "דרוש פרופיל מתקדם"
+
+msgid "Advanced roles"
+msgstr "תפקידים מתקדמים"
+
+msgid "After · Android + Fedora"
+msgstr "אחרי · Android + Fedora"
+
+msgid "Alignment"
+msgstr "יישור"
+
+msgid "All"
+msgstr "הכול"
+
+msgid "All partitions"
+msgstr "כל המחלקות"
+
+msgid "Allocate space to both systems."
+msgstr "הקצאת מרחב לשני המערכות."
+
+msgid "Allow ADB access?"
+msgstr "האם לתת גישה ל- ADB?"
+
+msgid "Allow once"
+msgstr "תאפשר פעם אחת"
+
+msgid "Allow serial shell?"
+msgstr "האם להרשות שימוש בקלדת סדרתית?"
+
+msgid "Allow this computer?"
+msgstr "להרשות למחשב הזה?"
+
+msgid "Always allow"
+msgstr "תאפשר תמיד"
+
+msgid "Ambient light sensor unavailable."
+msgstr "חיישן אור סביבתי לא זמין."
+
+msgid "An administrator password is required."
+msgstr "דרושה סיסמה של מנהל."
+
+msgid "Analyze"
+msgstr "ניתוח"
+
+msgid "Android and OTA"
+msgstr "Android ו-OTA"
+
+msgid "Android layout"
+msgstr "תצוגת Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · לפחות 64 GiB"
+
+msgid "Anonymous"
+msgstr "אנונימי"
+
+msgid "Any"
+msgstr "כל"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "כל מי שיש לו גישה לכונן יוכל לקרוא את הקובץ החדש הזה. לא תיכתב שום מחיצה."
+
+msgid "Applied until reboot"
+msgstr "יישם עד להפעלה מחדש"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "יישום תיקונים אוטומטיים של e2fsck. גיבוי קודם. להמשיך?"
+
+msgid "Approval pending"
+msgstr "אישור בשלבי אישור"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "אישור מחשב חדש על מסך ADB."
+
+msgid "April"
+msgstr "אפריל"
+
+msgid "Archive"
+msgstr "ארכיון"
+
+msgid "Archive already exists."
+msgstr "הארכיון כבר קיים."
+
+msgid "Archive and vault"
+msgstr "ארכיון וכספת"
+
+msgid "Archive operation"
+msgstr "פעולת ארכיון"
+
+msgid "Archive operation failed. Retry."
+msgstr "פעולת ארכיון נכשלה. נסי שוב."
+
+msgid "Archives"
+msgstr "ארכיונים"
+
+msgid "Assume full ZIP"
+msgstr "נניח ZIP מלא"
+
+msgid "At least 12 characters"
+msgstr "לפחות 12 תווים"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "לפחות 12 תווים · רק Wi-Fi אמינה"
+
+msgid "At least 40 GiB"
+msgstr "לפחות 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "לפחות 50 GiB · רק מקום"
+
+msgid "At least 64 GiB"
+msgstr "לפחות 64 GiB"
+
+msgid "August"
+msgstr "אוגוסט"
+
+msgid "Authenticate at startup"
+msgstr "אימות בעת ההתחלה"
+
+msgid "Authenticate for repair"
+msgstr "אימות לתיקון"
+
+msgid "Authentication"
+msgstr "אימות"
+
+msgid "Authentication failed"
+msgstr "האימות נכשל"
+
+msgid "Auto"
+msgstr "אוטו׳"
+
+msgid "Auto-rotate"
+msgstr "סיבוב אוטומטי"
+
+msgid "Automatic brightness"
+msgstr "בהירות אוטומטית"
+
+msgid "Automatic diagnosis"
+msgstr "אבחון אוטומטי"
+
+msgid "Available"
+msgstr "זמין"
+
+msgid "Back"
+msgstr "חזרה"
+
+msgid "Back to partitions"
+msgstr "בחזרה למחיצות"
+
+msgid "Back to split"
+msgstr "בחזרה לחלק"
+
+msgid "Back up over SSH"
+msgstr "גיבוי דרך SSH"
+
+msgid "Backup"
+msgstr "גיבוי"
+
+msgid "Backup acknowledgment"
+msgstr "אישור גיבוי"
+
+msgid "Backup mismatch"
+msgstr "חוסר התאמה של גיבוי"
+
+msgid "Backup passphrase"
+msgstr "ביטוי סיסמה גיבוי"
+
+msgid "Backup tools"
+msgstr "כלים לגיבוי"
+
+msgid "Backup verified · Review install"
+msgstr "גיבוי אושר · בדיקת התקנה"
+
+msgid "Backups"
+msgstr "גיבוי"
+
+msgid "Bad"
+msgstr "רע."
+
+msgid "Bad image digest"
+msgstr "סכום הבדיקה של התמונה שגוי"
+
+msgid "Bad sparse header"
+msgstr "כותרת תמונה דלילה לא תקינה"
+
+msgid "Battery"
+msgstr "סוללה"
+
+msgid "Battery and temperature"
+msgstr "סוללה וטמפרטורה"
+
+msgid "Battery health"
+msgstr "בריאות הסוללה"
+
+msgid "Battery temperature"
+msgstr "טמפרטורת הסוללה"
+
+msgid "Battery, thermals and storage"
+msgstr "סוללה, טמפרטורה ואחסון"
+
+msgid "Before and after"
+msgstr "לפני ואחרי."
+
+msgid "Before · "
+msgstr "לפני · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "רק USB ריק. לא ניתן לבטל. אל תנתקו."
+
+msgid "Blocked"
+msgstr "חסום"
+
+msgid "Boot"
+msgstr "אתחול"
+
+msgid "Boot and error logs"
+msgstr "יומני אתחול ושגיאות"
+
+msgid "Boot and slots"
+msgstr "אתחול וחריצים"
+
+msgid "Boot chain"
+msgstr "שרשרת הנעילה."
+
+msgid "Boot events"
+msgstr "אירועי הפעלה"
+
+msgid "Boot logs"
+msgstr "יומני אתחול"
+
+msgid "Boot rescue"
+msgstr "הצלת ספינה."
+
+msgid "Boot rescue?"
+msgstr "הצלת סירה?"
+
+msgid "Boot slot A?"
+msgstr "תא המטען A?"
+
+msgid "Boot slot B?"
+msgstr "תא המטען B?"
+
+msgid "Boot slots"
+msgstr "פתחי הפעלה"
+
+msgid "Boot state · 4 MiB required"
+msgstr "מצב ההתחלה · דרושים 4 MiB"
+
+msgid "Boot system A"
+msgstr "מערכת ההפעלה A"
+
+msgid "Boot system B"
+msgstr "מערכת ההפעלה B"
+
+msgid "Boot timeout"
+msgstr "זמן הפעלה נגמר"
+
+msgid "Brightness"
+msgstr "בהירות"
+
+msgid "Brightness control unavailable."
+msgstr "שליטה בהירות לא זמינה."
+
+msgid "Browse archives"
+msgstr "עיין בארכיונים"
+
+msgid "Browse files"
+msgstr "עיון בקבצים"
+
+msgid "Browse members"
+msgstr "חיפוש חברים"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs · בחר לשיבוט"
+
+msgid "Btrfs snapshots"
+msgstr "תמונות Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "היעד עסוק או כפוף"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT · קרא רק"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT ·  root ·  ניתן לכתיבה"
+
+msgid "CHROOT options"
+msgstr "אפשרויות CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · מנהל · ניתן לכתיבה"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF שיקום"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · תיקון המערכת"
+
+msgid "CPU auto"
+msgstr "CPU אוטומטי"
+
+msgid "CPU saver"
+msgstr "CPU שומר"
+
+msgid "Cache"
+msgstr "מטמון"
+
+msgid "Calibration required"
+msgstr "דרוש קידוד"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Cannot find or mount Fedora."
+msgstr "לא ניתן למצוא או לתחבר את Fedora."
+
+msgid "Cannot inspect files."
+msgstr "לא ניתן לבדוק קבצים."
+
+msgid "Cannot open file session."
+msgstr "לא ניתן לפתוח את הישיבה של הקובץ."
+
+msgid "Cannot open provisioning input"
+msgstr "לא ניתן לפתוח את קלט ההקצאה"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "לא ניתן לקרוא את הארכיון. קישורים, קבצים מיוחדים ושדות לא בטוחים נדחו. גבול של 10,000 רשימות ו 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "לא ניתן לקרוא מפתחות"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "לא ניתן להשתמש בארכיון זה. בדוק את חתימתו של המוציא לאור."
+
+msgid "Capacity"
+msgstr "נפח"
+
+msgid "Capacity unknown"
+msgstr "קיבולת לא ידועה"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "הקלטה נכשלה. בדוק את ההרשמה שלך, את הסוללה ואת חיבור ה- USB."
+
+msgid "Change GPT"
+msgstr "שינוי GPT"
+
+msgid "Changed"
+msgstr "שונה"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "שינויים נשמרים בדיסק. פקודה לא נכונה יכולה למנוע Fedora מהתחלה. הזן את המספר הבא: exit לעזוב."
+
+msgid "Charging"
+msgstr "טעינה של הסוללה"
+
+msgid "Check"
+msgstr "בדוק."
+
+msgid "Check Fedora utilities and permissions."
+msgstr "בדוק את כלי השימוש והרשאות של Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "בדוק USB, גודל ZIP ו RAM חופשי."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "בדוק את ה-Wi-Fi ומפתח ה-SSH שלך."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "בדוק Wi-Fi, היעד SSH, known_hosts ו id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "בדוק ותקן את ext4"
+
+msgid "Check available memory and session."
+msgstr "בדוק את הזיכרון והסשן הזמינים."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "בדוק את מצב הסוללה, טעינה (לפחות 40%), שטח של Fedora (8 GiB) ומגבלות ארכיון. השאירו 2 GiB פנויים על היעד."
+
+msgid "Check battery, packages and storage."
+msgstr "בדוק את הסוללה, חבילות ואחסון."
+
+msgid "Check charge and free space."
+msgstr "בדוק את הטעינה והמקום הפנוי."
+
+msgid "Check failed. GPT unchanged."
+msgstr "בדיקה נכשלה. GPT לא השתנה."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "בדיקה נכשלה. בדוק את הקול והסוללה."
+
+msgid "Check kernel"
+msgstr "בדוק את הליבה"
+
+msgid "Check password length"
+msgstr "בדוק את אורך הסיסמה"
+
+msgid "Check space and battery."
+msgstr "בדוק את המרחב ואת הסוללה."
+
+msgid "Check system"
+msgstr "בדוק את המערכת"
+
+msgid "Check system health"
+msgstr "בדוק את בריאות המערכת"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "בדוק את שרשרת ה- USB, הסיסמה, החלל ושם המטרה. קבצים קיימים לעולם לא יכתבו עליהם."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "בדוק את כבל הנתונים ואת נקודת USB במחשב. נסה להתחבר שוב."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "בדוק את כונן ה- USB ext4 ואת הסיסמה. ניתן לקרוא רק מחיצות נתמכות, שאינן בשימוש. הקבצים הקיימים נשמרים."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "בדוק את הגיבוי המלא וכל קישור על אותה יעד. התחל גיבוי מלא חדש אם דרוש."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "בדוק את מסד הנתונים של החבילות, עדכן Fedora או להתקין מחדש חבילות ליבה. רענן כדי לראות את האחרון DNF לוגו."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "בדוק את יומן ההתחלה הקודם לחיפוש אחרי פסקות זמן. ניתוק מכשירי USB ונסי שוב."
+
+msgid "Check your input."
+msgstr "בדוק את הקלט שלך."
+
+msgid "Check, upgrade or repair"
+msgstr "בדוק, שדרוג או תיקון"
+
+msgid "Checking SSH…"
+msgstr "בדיקת SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "בדקתי את סיכום ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "בדיקת חתימה ותוכן…"
+
+msgid "Checking system…"
+msgstr "בדקתי את המערכת…"
+
+msgid "Choose a home file to restore"
+msgstr "בחר קובץ הבית לשחזור"
+
+msgid "Choose a new name in an existing folder."
+msgstr "בחר שם חדש בתיקיה קיימת."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "בחר מחיצה · ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "התקנה נקייה ממחיקה את כל נתוני המשתמש. כותב super, userdata ופעיל dtbo ונעליים. בדוק את הגיבוי שלך ואת נתיב השיקום החיצוני."
+
+msgid "Clean packages"
+msgstr "ניקוי חבילות"
+
+msgid "Cleanup"
+msgstr "ניקיון"
+
+msgid "Cleanup plan"
+msgstr "תוכנית ניקוי."
+
+msgid "Clear"
+msgstr "נקי."
+
+msgid "Clear history"
+msgstr "פינוי ההיסטוריה"
+
+msgid "Clear package cache"
+msgstr "ניקוי המטמון של החבילה"
+
+msgid "Clear sideload files"
+msgstr "ניקוי קובצי הטענה צדית"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "השעון אינו זמין. סנכרון זמן ב Fedora."
+
+msgid "Close"
+msgstr "סגירה"
+
+msgid "Close connections first"
+msgstr "סגור את החיבורים קודם"
+
+msgid "Close terminal"
+msgstr "סגירת מסוף"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "סגור את ההעברות ותשתמש בתצוגת מנהל מקומית."
+
+msgid "Close transfers first."
+msgstr "סגרו את ההעברות קודם."
+
+msgid "Cold"
+msgstr "קר."
+
+msgid "Columns"
+msgstr "עמודות"
+
+msgid "Compare"
+msgstr "השוואה"
+
+msgid "Compare home files in two archives"
+msgstr "השוואת קבצי הבית בשני ארכיונים"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "השווה את המפתח של ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "השווה את טביעת האצבע של המחשב"
+
+msgid "Completed"
+msgstr "הושלמה"
+
+msgid "Confirm"
+msgstr "אישור"
+
+msgid "Confirm action"
+msgstr "אישור פעולה"
+
+msgid "Confirm on device"
+msgstr "אישור במכשיר"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "אישר על מסך המגע הפנימי."
+
+msgid "Confirm operation"
+msgstr "אישר את הפעולה"
+
+msgid "Confirmation mismatch"
+msgstr "אי- התאמה של אישור"
+
+msgid "Confirmed"
+msgstr "מאושר."
+
+msgid "Connect"
+msgstr "התחברות"
+
+msgid "Connect a USB data cable"
+msgstr "תחבר כבל נתונים USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "תחבר כבל נתונים USB ל- MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "לחבר כבל נתונים USB למחשב."
+
+msgid "Connect from PC"
+msgstr "התחבר מהמחשב"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "תחבר כונן USB ext4 אחד עם מקום פנוי. זה ישנה רק את טבלת ההפרדות. הקבצים לא יזוזו ואף מערכת הפעלה לא תותקן. נתונים עלולים לאבד."
+
+msgid "Connect to Wi-Fi first."
+msgstr "תחבר ל-Wi-Fi קודם."
+
+msgid "Connect with password"
+msgstr "התחבר עם סיסמה"
+
+msgid "Connected"
+msgstr "מחובר"
+
+msgid "Connecting"
+msgstr "מתבצעת התחברות"
+
+msgid "Connecting…"
+msgstr "מתבצעת התחברות…"
+
+msgid "Connection details"
+msgstr "פרטי חיבור"
+
+msgid "Connection failed"
+msgstr "החיבור נכשל"
+
+msgid "Connection failed. Check the password."
+msgstr "חיבור נכשל. בדוק את הסיסמה."
+
+msgid "Connections"
+msgstr "חיבורים"
+
+msgid "Continue"
+msgstr "המשך"
+
+msgid "Continue to Fedora"
+msgstr "להמשיך ל Fedora"
+
+msgid "Cool"
+msgstr "מגניב."
+
+msgid "Copied and verified"
+msgstr "העתקה ואימות."
+
+msgid "Copy"
+msgstr "העתקה"
+
+msgid "Copy and verify"
+msgstr "העתק ואימות"
+
+msgid "Copy files to USB"
+msgstr "העתקת קבצים לכונן USB"
+
+msgid "Copy first when moving across disks."
+msgstr "העתק קודם כאשר אתה עובר בין דיסקים."
+
+msgid "Copy here"
+msgstr "העתקה לכאן"
+
+msgid "Copy queue"
+msgstr "העתק את התור"
+
+msgid "Copy to"
+msgstr "העתק ל"
+
+msgid "Copying"
+msgstr "העתקה"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "לא ניתן להגיש בקשה CPU מצב לכל הצבירים."
+
+msgid "Could not save. Remove a key."
+msgstr "לא ניתן לשמור. הוסר מפתח."
+
+msgid "Create"
+msgstr "יצירה"
+
+msgid "Create ZIP"
+msgstr "יצירת ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "יצירת תמונה או עותק כתוב"
+
+msgid "Create folder"
+msgstr "יצירת תיקייה"
+
+msgid "Create…"
+msgstr "יצירה…"
+
+msgid "Critical"
+msgstr "משמעותי"
+
+msgid "Current administrator session"
+msgstr "הפעל את ההפעלה הנוכחית של המנהל"
+
+msgid "Current boot"
+msgstr "ההתחלה הנוכחית"
+
+msgid "Current layout"
+msgstr "תצוגה עכשווית"
+
+msgid "Current layout and new plan"
+msgstr "תכנית חדשה"
+
+msgid "Custom names and order"
+msgstr "שמות וסדר מותאם אישית"
+
+msgid "Cut"
+msgstr "גזירה"
+
+msgid "DEFLATE init"
+msgstr "לא ניתן להתחיל DEFLATE"
+
+msgid "DNF cache"
+msgstr "מאגר DNF"
+
+msgid "DNF check"
+msgstr "בדיקת DNF"
+
+msgid "DNF completed."
+msgstr "DNF הושלם."
+
+msgid "DNF job running…"
+msgstr "עבודת DNF עובדת…"
+
+msgid "DNF packages"
+msgstr "חבילות DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF מתקין מחדש את bash, coreutils, RPM ו- dnf5. השאר את החשמל מחובר עד שהעבודה תסתיים."
+
+msgid "DNF reported an error."
+msgstr "DNF דיווחה על שגיאה."
+
+msgid "DNF update"
+msgstr "עדכון DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF עדכונים Fedora מרחב משתמש. חבילות הליבה, ההחלמה וההתחלה יוצאות מהכלל. תשמור על הכוח עד שהעבודה תסתיים."
+
+msgid "Dark"
+msgstr "כהה"
+
+msgid "Data allocation"
+msgstr "הקצאת נתונים"
+
+msgid "Data loss consent"
+msgstr "הסכמה לאובדן נתונים"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "נתונים עלולים לאבד. הקלידו בדיוק כדי לאשר."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "נתונים על המחלקה הנבחרת עלולים לאבד. בדוק את מספר הגיבוי והמחלקה שלך. לא ניתן לבטל את הכתיבה."
+
+msgid "Data partitions"
+msgstr "חלוקת נתונים"
+
+msgid "Data · "
+msgstr "תאריך · "
+
+msgid "Date ↓"
+msgstr "תאריך ↓"
+
+msgid "Dead"
+msgstr "מת."
+
+msgid "December"
+msgstr "דצמבר"
+
+msgid "Decrypt"
+msgstr "פירוק הצפנה"
+
+msgid "Decrypt file"
+msgstr "פיצוח קובץ"
+
+msgid "Delete"
+msgstr "מחיקה"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "למחוק חשבונות, נתונים אישיים ויישומים נוספים?"
+
+msgid "Delete files"
+msgstr "מחיקת קבצים"
+
+msgid "Delete staged files?"
+msgstr "האם למחוק את הקבצים?"
+
+msgid "Delete…"
+msgstr "מחק…"
+
+msgid "Deny"
+msgstr "לדחות"
+
+msgid "Dependencies"
+msgstr "תלותיות"
+
+msgid "Dependencies and core files"
+msgstr "תלותיות וקבצי ליבה"
+
+msgid "Desktop"
+msgstr "שולחן עבודה"
+
+msgid "Details"
+msgstr "פרטים"
+
+msgid "Detected"
+msgstr "זוהה"
+
+msgid "Device"
+msgstr "התקן"
+
+msgid "Device mode"
+msgstr "מצב התקן"
+
+msgid "Device status"
+msgstr "מצב מכשיר"
+
+msgid "Device, versions and installation"
+msgstr "התקן, גרסאות והתקנה"
+
+msgid "Devices"
+msgstr "התקנים"
+
+msgid "Diagnose"
+msgstr "אבחון"
+
+msgid "Diagnostics"
+msgstr "אבחון"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "אבחון ושלמות RPM"
+
+msgid "Disabled"
+msgstr "מושבת"
+
+msgid "Discard RAM copy"
+msgstr "זרוק עותק RAM"
+
+msgid "Discharging"
+msgstr "מתרוקן."
+
+msgid "Disconnect"
+msgstr "ניתוק"
+
+msgid "Disconnected"
+msgstr "מנותק"
+
+msgid "Disk"
+msgstr "כונן"
+
+msgid "Disk & network"
+msgstr "דיסק & רשת"
+
+msgid "Disk check"
+msgstr "בדיקת דיסק"
+
+msgid "Disk passphrase"
+msgstr "ביטוי הסיסמה של הדיסק"
+
+msgid "Disk report"
+msgstr "דוח דיסק"
+
+msgid "Disk response unavailable"
+msgstr "תגובת הדיסק אינה זמינה"
+
+msgid "Disk usage"
+msgstr "שימוש בדיסק"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "דיסק · UFS + USB  / רשת · חוסם לולאה חוזרת"
+
+msgid "Display"
+msgstr "תצוגה"
+
+msgid "Display and CPU"
+msgstr "תצוגה ותצוגה CPU"
+
+msgid "Display and appearance"
+msgstr "תצוגה ומראה"
+
+msgid "Display, security and input"
+msgstr "תצוגה, אבטחה וקלט"
+
+msgid "Done"
+msgstr "בוצע"
+
+msgid "Download"
+msgstr "הורדה"
+
+msgid "Download system archive"
+msgstr "הורדת ארכיון המערכת"
+
+msgid "Downloading"
+msgstr "יורדת מהאינטרנט"
+
+msgid "Downloading system…"
+msgstr "הורדת מערכת…"
+
+msgid "Downloads and ADB sideload"
+msgstr "הורדות ו- ADB sideload"
+
+msgid "Dual"
+msgstr "שתי מערכות"
+
+msgid "Duplicate files"
+msgstr "קבצים כפולים"
+
+msgid "Each account has its own trusted computers."
+msgstr "לכל חשבון יש מחשבים אמינים משלו."
+
+msgid "Each system copy matches its boot slot."
+msgstr "כל עותק של המערכת תואם למקום ההתחלה שלו."
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Empty folder"
+msgstr "תיקיה ריק"
+
+msgid "Enable 5 min"
+msgstr "הפעל 5 min"
+
+msgid "Enabled"
+msgstr "פעיל"
+
+msgid "Encrypt"
+msgstr "הצפנה"
+
+msgid "Encrypt and back up"
+msgstr "הצפנה וגיבוי"
+
+msgid "Encrypt file"
+msgstr "הצפנת קובץ"
+
+msgid "Encrypted USB backup"
+msgstr "גיבוי USB מוצפן"
+
+msgid "Encrypted partition backups"
+msgstr "גיבוי מחלקות מוצפן"
+
+msgid "Encrypted remote backup"
+msgstr "גיבוי מרוחק מוצפן"
+
+msgid "Encryption"
+msgstr "הצפנה"
+
+msgid "Enter"
+msgstr "כניסה"
+
+msgid "Enter the backup passphrase."
+msgstr "הזן את סיסמת הגיבוי."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "הזן את המקור userdata יכולת להציג תצוגה מקדימה."
+
+msgid "Erase"
+msgstr "מחיקת נתונים"
+
+msgid "Erase all data and install"
+msgstr "למחוק את כל המידע ולתקן"
+
+msgid "Erase and install"
+msgstr "למחוק ולתקן"
+
+msgid "Error "
+msgstr "שגיאה "
+
+msgid "Error help"
+msgstr "שגיאה עזרה"
+
+msgid "Errors"
+msgstr "שגיאות"
+
+msgid "Errors corrected."
+msgstr "שגיאות תוקנו."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "אותרו שגיאות. תבצע גיבוי לפני שתנסה לתקן אוטומטית."
+
+msgid "Estimate"
+msgstr "הערכה"
+
+msgid "Estimate includes excluded files."
+msgstr "ההערכה כוללת קבצים חסרים."
+
+msgid "Estimate unavailable"
+msgstr "הערכה לא זמינה"
+
+msgid "Estimated full in · "
+msgstr "צפוי מלא ב · "
+
+msgid "Estimated wear · A"
+msgstr "שימוש מוערך · A"
+
+msgid "Estimated wear · B"
+msgstr "שימוש מוערך · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "חוץ מהתחלה, תוכנה, מפתחות ידועים ומאגרים."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "חוסמת תכנים נוספים · 0 – 100%"
+
+msgid "Execute"
+msgstr "הוצאה לפועל"
+
+msgid "Existing dual boot"
+msgstr "הפעלה כפולה קיימת"
+
+msgid "Existing files are preserved."
+msgstr "קבצים קיימים נשמרים."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "מחלקות קיימות לא ניתן לספור פעמיים."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "צפוי Uke Fedora manifest.json, SHA256SUMS, boot.img ו-linux.img או userdata.img."
+
+msgid "Expired"
+msgstr "פג תוקף"
+
+msgid "Export"
+msgstr "ייצוא"
+
+msgid "Export as a file on USB"
+msgstr "ייצוא כקובץ על USB"
+
+msgid "Export image"
+msgstr "ייצוא תמונה"
+
+msgid "Export to USB"
+msgstr "ייצוא ל- USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "ייצוא תמונה לא מוצפנת ל- USB"
+
+msgid "External volume"
+msgstr "גודל חיצוני"
+
+msgid "Extract"
+msgstr "חילוץ"
+
+msgid "Extract to folder"
+msgstr "הוצאה לתיקיה"
+
+msgid "Extraction folder"
+msgstr "תיקיית הוצאה"
+
+msgid "Extras"
+msgstr "הוספות"
+
+msgid "Failed service start"
+msgstr "הפעלת השירות נכשלה"
+
+msgid "Failed services"
+msgstr "שירותים כושלים"
+
+msgid "Failed. Check your entries."
+msgstr "כשל, בדוק את הרשומות שלך."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot זוג מוכן"
+
+msgid "February"
+msgstr "פברואר"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ניתן לכתוב CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "קבצי Fedora והבית של החשבון הזה. חוץ מהתחלה, תוכנה מובנית, מפתחות ידועים ומאגרים. קבצים אישיים עשויים להכיל נתונים רגישים."
+
+msgid "Fedora in "
+msgstr "Fedora ב "
+
+msgid "Fedora only"
+msgstr "Fedora רק"
+
+msgid "Fedora packages"
+msgstr "חבילות Fedora"
+
+msgid "Fedora repair center"
+msgstr "Fedora מרכז תיקונים"
+
+msgid "Fedora root"
+msgstr "שורש"
+
+msgid "Fedora root verified"
+msgstr "Fedora root אושר"
+
+msgid "Fedora share"
+msgstr "שיתוף Fedora"
+
+msgid "Fedora share (%)"
+msgstr "שיתוף Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora משתמש בכל החלל שנשאר אחרי הוספות."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · לפחות 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · לקרוא ולכתוב"
+
+msgid "Fedora, disk and terminal"
+msgstr "פדורה, כונן ומסוף"
+
+msgid "Fetching GitHub releases…"
+msgstr "מקבל את השחרורים של GitHub…"
+
+msgid "Fetching releases…"
+msgstr "מקבלים את השחרורים…"
+
+msgid "File changed. Select it again."
+msgstr "הקובץ השתנה. בחר אותו שוב."
+
+msgid "File copy"
+msgstr "העתקה של קובץ"
+
+msgid "File could not be saved"
+msgstr "לא ניתן לשמור את הקובץ"
+
+msgid "File details"
+msgstr "פרטים על הקובץ"
+
+msgid "File integrity"
+msgstr "שלמות הקבצים"
+
+msgid "File name"
+msgstr "שם קובץ"
+
+msgid "File operation in progress."
+msgstr "פעולה של קובץ מתקדמת."
+
+msgid "File restored"
+msgstr "הקובץ שוחזר"
+
+msgid "File service stopped. Networking is still active."
+msgstr "שירות הקבצים נעצר, הרשת עדיין פעילה."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "שיתוף קבצים וטרמינל דורש סיסמה של מנהל."
+
+msgid "File system"
+msgstr "מערכת קבצים"
+
+msgid "File systems"
+msgstr "מערכות קבצים"
+
+msgid "File transfer · Back to SSH"
+msgstr "העברת קבצים · בחזרה ל- SSH"
+
+msgid "Files"
+msgstr "קבצים"
+
+msgid "Files and shell"
+msgstr "קבצים וקליפה"
+
+msgid "Files extracted"
+msgstr "קבצים פורקו"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "הקבצים ייכנסו לתיקיה חדשה Uke-… תיקייה בתיקיית הבית שלך. קבצים קיימים נשמרים."
+
+msgid "Filesystem"
+msgstr "מערכת קבצים"
+
+msgid "Filesystem check"
+msgstr "בדיקת מערכת הקבצים"
+
+msgid "Filesystem clean."
+msgstr "מערכת הקבצים נקייה."
+
+msgid "Filters"
+msgstr "מסננים"
+
+msgid "First install"
+msgstr "להתקין קודם"
+
+msgid "First only"
+msgstr "רק קודם."
+
+msgid "Flashlight"
+msgstr "פנס."
+
+msgid "Flashlight unavailable."
+msgstr "הפנס לא זמין."
+
+msgid "Flashlight · 60 s"
+msgstr "פנס · 60 s"
+
+msgid "Folder"
+msgstr "תיקייה"
+
+msgid "Folders and permissions"
+msgstr "תיקיות והרשאות"
+
+msgid "For USB, enter Backup from Home."
+msgstr "עבור USB, הזן גיבוי מהבית."
+
+msgid "Forget"
+msgstr "לשכוח"
+
+msgid "Forget saved network?"
+msgstr "לשכוח רשת שמור?"
+
+msgid "Forget this computer"
+msgstr "שכח מהמחשב הזה."
+
+msgid "Format status unavailable"
+msgstr "מצב הפורמט אינו זמין"
+
+msgid "Format unverified"
+msgstr "הפורמט לא אושר"
+
+msgid "Formatting ext4"
+msgstr "מפורמט ext4"
+
+msgid "Free space and cache"
+msgstr "חלל פנוי ומטמון"
+
+msgid "Friday"
+msgstr "שישי"
+
+msgid "Full"
+msgstr "טעינה מלאה"
+
+msgid "Full + reserve"
+msgstr "מלא + מזומן"
+
+msgid "Full backup"
+msgstr "גיבוי מלא"
+
+msgid "Full file backup"
+msgstr "גיבוי קבצים מלא"
+
+msgid "Full or incremental"
+msgstr "מלאה או גדלה"
+
+msgid "Full stall"
+msgstr "זיכרון מלא"
+
+msgid "GPT and rollback"
+msgstr "GPT וחזרה אחורה"
+
+msgid "GPT change · Data loss risk"
+msgstr "שינוי GPT · סיכון לאובדן נתונים"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "שינויי GPT יכולים למחוק נתונים. מערכות קבצים לא מועברות."
+
+msgid "GPT digest failed"
+msgstr "הוספת קבצים נכשלה"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT לא משחזר קבצים. דרוש גיבוי אישי."
+
+msgid "GPT header checksum differs"
+msgstr "סכום הבדיקה של הכותרת GPT שונה"
+
+msgid "GPT map and USB edits"
+msgstr "עריכה של מפת GPT ו- USB"
+
+msgid "GPT name"
+msgstr "שם GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "קריאת המקור של GPT לא הושלמה"
+
+msgid "GPT tools"
+msgstr "כלים GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT אושר. התקן את דימוי המערכת לפני ההתחלה."
+
+msgid "Gateway"
+msgstr "שער גישה"
+
+msgid "Generations"
+msgstr "דורות."
+
+msgid "GitHub access or verification failed."
+msgstr "הגישה או האימות של GitHub נכשלו."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP מקומי ו USB"
+
+msgid "Go back"
+msgstr "חזרה"
+
+msgid "Go to path · home / usb"
+msgstr "ללכת לדרך · home / USB"
+
+msgid "Good"
+msgstr "טובה"
+
+msgid "Graphics"
+msgstr "גרפיקה"
+
+msgid "Grid"
+msgstr "רשת"
+
+msgid "Group"
+msgstr "קבוצה"
+
+msgid "Grow…"
+msgstr "גדל…"
+
+msgid "Help"
+msgstr "עזרה"
+
+msgid "Hidden"
+msgstr "מוסתר"
+
+msgid "Hidden SSID"
+msgstr "SSID חבוי"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi חבוי"
+
+msgid "Hide"
+msgstr "הסתרה"
+
+msgid "Hide hidden files"
+msgstr "הסתרת קבצים חבויים"
+
+msgid "Hide keyboard"
+msgstr "הסתרת המקלדת"
+
+msgid "History"
+msgstr "היסטוריה"
+
+msgid "Home"
+msgstr "בית"
+
+msgid "Home files"
+msgstr "קבצי בית"
+
+msgid "Home files differing between the selected archives"
+msgstr "קבצי הבית שונים בין הארכיונים הנבחרים"
+
+msgid "Home folder"
+msgstr "תיקיית הבית"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "תיקיית בית · קובץ יחיד · מקסימום 1 GiB"
+
+msgid "Hot"
+msgstr "חם."
+
+msgid "I understand. Continue"
+msgstr "אני מבין."
+
+msgid "I verified my backup and recovery path"
+msgstr "אני בדקתי את הנתיב שלי לגיבוי ושחזור"
+
+msgid "I/O error"
+msgstr "שגיאת קלט/פלט"
+
+msgid "Identifiers hidden."
+msgstr "זיהוי חבוי."
+
+msgid "Idle"
+msgstr "בהמתנה"
+
+msgid "Image"
+msgstr "תמונת דיסק"
+
+msgid "Image exported to USB"
+msgstr "תמונה יוצאה ל- USB"
+
+msgid "Image overflow"
+msgstr "התמונה עולה על הנפח"
+
+msgid "Image verified"
+msgstr "התמונה אושרה."
+
+msgid "Image · Read only"
+msgstr "תמונה · כתיבה בלבד"
+
+msgid "Incremental"
+msgstr "גיבוי מוגבר"
+
+msgid "Incremental backup"
+msgstr "גיבוי מוגבר"
+
+msgid "Information"
+msgstr "פרטים"
+
+msgid "Initramfs"
+msgstr "איניטרמפס"
+
+msgid "Input"
+msgstr "קלט"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "בדוק או תיקן ב- chroot כתוב"
+
+msgid "Install age"
+msgstr "התקן גיל"
+
+msgid "Install stopped · "
+msgstr "ההתקנה נעצרה · "
+
+msgid "Installation"
+msgstr "התקנה"
+
+msgid "Installation and partitioning"
+msgstr "התקנה וחלוקה למחיצות"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "התקנה חסומה. בדוק את ההפעלה ואת הדיסק."
+
+msgid "Installed"
+msgstr "מותקן"
+
+msgid "Installed · Four partitions verified"
+msgstr "מותקנים · ארבעה מחיצות מאושרות"
+
+msgid "Insufficient free space."
+msgstr "אין מספיק מקום חופשי."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "חלל לא מספיק. בדוק את הנפח והחלוקות האפשריות."
+
+msgid "Interface language"
+msgstr "שפת הממשק"
+
+msgid "Interface scale"
+msgstr "קנה מידה של ממשק משתמש"
+
+msgid "Internal layout"
+msgstr "תכנון פנימי"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "המשך אוטומטי של הורדות שהופסקו"
+
+msgid "Invalid compressed data"
+msgstr "נתונים דחוסים לא תקינים"
+
+msgid "Invalid extent"
+msgstr "טווח דיסק לא תקין"
+
+msgid "Invalid name"
+msgstr "שם לא תקין"
+
+msgid "Invalid optional size."
+msgstr "גודל אפשרי לא תקין."
+
+msgid "Invalid partition"
+msgstr "מחיצה לא תקינה"
+
+msgid "Invalid signature"
+msgstr "חתימה לא תקינה"
+
+msgid "Invalid value. Check the size."
+msgstr "ערך לא תקין. בדוק את הגודל."
+
+msgid "Irreversible · Active slot"
+msgstr "תא פעיל · בלתי הפיך"
+
+msgid "January"
+msgstr "ינואר"
+
+msgid "Join Wi-Fi"
+msgstr "הצטרף ל-Wi-Fi"
+
+msgid "July"
+msgstr "יולי"
+
+msgid "June"
+msgstr "יוני"
+
+msgid "KDE and GNOME"
+msgstr "KDE ו- GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "שמור את הקבצים או התחל מחדש"
+
+msgid "Keep my personal files"
+msgstr "שמור את הקבצים האישיים שלי."
+
+msgid "Keep power and USB connected."
+msgstr "שמור על חשמל ו USB מחוברים."
+
+msgid "Keep power and storage connected."
+msgstr "תשמור על החשמל והאחסון מחוברים."
+
+msgid "Keep power on until completion."
+msgstr "השאר את החשמל פעיל עד לסיום."
+
+msgid "Keep power on until the job completes."
+msgstr "תשמור על החשמל עד שהעבודה תסתיים."
+
+msgid "Keep the system"
+msgstr "תשמור על המערכת."
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "תשאירו את הטלפון חשמלי עד שהניתוח יסתיים."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "שמור את הסיסמה שלך, היא לא ניתנת לשחזור."
+
+msgid "Kernel"
+msgstr "ליבה"
+
+msgid "Kernel and channel"
+msgstr "ליבה ותחנה"
+
+msgid "Kernel oops"
+msgstr "ליבה אופס"
+
+msgid "Kernel panic"
+msgstr "פאניקה בליבה"
+
+msgid "Kernel recovery"
+msgstr "שיקום הליבה"
+
+msgid "Kernel · "
+msgstr "ליבה · "
+
+msgid "Key exists. Use session only."
+msgstr "המפתח קיים. השתמש רק בשיחה."
+
+msgid "Key installation failed."
+msgstr "התקנת המפתח נכשלה."
+
+msgid "Keyboard"
+msgstr "מקלדת"
+
+msgid "Keyboard layout"
+msgstr "פריסת מקלדת"
+
+msgid "Keyboard layout and devices"
+msgstr "תצורת מקלדת ומכשירים"
+
+msgid "Keys only"
+msgstr "רק מפתחות"
+
+msgid "Keys only · 15 min"
+msgstr "רק מפתחות · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2 · קרא רק"
+
+msgid "Language"
+msgstr "שפה"
+
+msgid "Language and input"
+msgstr "שפה וקלט"
+
+msgid "Language name"
+msgstr "עברית"
+
+msgid "Last byte"
+msgstr "ביט האחרון"
+
+msgid "Latest known local package"
+msgstr "חבילה מקומית ידועה אחרונה"
+
+msgid "Layout"
+msgstr "תצוגה מקדימה"
+
+msgid "Layout changes affect the entire data area."
+msgstr "שינויים בתכנון משפיעים על כל אזור הנתונים."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "לעזוב לפחות 64 GiB עבור Android."
+
+msgid "Leaving cancels the download."
+msgstr "היציאה מבטלת את ההורדה."
+
+msgid "Light"
+msgstr "בהיר"
+
+msgid "Lines examined · "
+msgstr "שורות נבדקו · "
+
+msgid "Linux space"
+msgstr "Linux חלל"
+
+msgid "LinuxOnly summary"
+msgstr "סיכום LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly ללא תוספות משתמשים במלאי userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · מותאם אישית"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · אין מסנן"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · מחיצות אפשריות"
+
+msgid "List"
+msgstr "רשימה"
+
+msgid "List truncated"
+msgstr "הרשימה קצרה"
+
+msgid "Local "
+msgstr "מקומי "
+
+msgid "Local ZIP"
+msgstr "ZIP מקומי"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "רשת מקומית · OpenSSH"
+
+msgid "Lock"
+msgstr "נעילה"
+
+msgid "Lock and monitor"
+msgstr "נעול ותצפה."
+
+msgid "Lock and session"
+msgstr "נעילה וסשן"
+
+msgid "Lock private screens"
+msgstr "נעול מסכים פרטיים"
+
+msgid "Lock rotation"
+msgstr "נעילת סיבוב"
+
+msgid "Lock when idle at home"
+msgstr "נעול כאשר אינך פעיל בבית"
+
+msgid "Locking cancels the paused queue."
+msgstr "נעילה מבטלת את התור המושבת."
+
+msgid "Locking ends authorization."
+msgstr "נעילה מסתיימת אישור."
+
+msgid "Logs"
+msgstr "רשומות"
+
+msgid "Looking for archives…"
+msgstr "מחפש ארכיונים…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   קבצים אישיים"
+
+msgid "MTP + serial shell"
+msgstr "MTP + Shell סדרתי"
+
+msgid "MTP · Read and write"
+msgstr "MTP · לקרוא ולכתוב"
+
+msgid "MTP · Read only"
+msgstr "MTP · כתיבה בלבד"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "יוצר עותק מקומי של root תת- volume על אותו הכונן. תת-כוננים מקננים יוצאים מהכלל."
+
+msgid "Manage keys"
+msgstr "ניהול מפתחות"
+
+msgid "Manual"
+msgstr "ידנית"
+
+msgid "Manual capacity"
+msgstr "יכולת ידנית"
+
+msgid "March"
+msgstr "מרץ"
+
+msgid "May"
+msgstr "מאי"
+
+msgid "Measured power"
+msgstr "אנרגיה מדודה"
+
+msgid "Memory"
+msgstr "זיכרון"
+
+msgid "Memory in use"
+msgstr "זיכרון בשימוש"
+
+msgid "Memory pressure · 10 s"
+msgstr "לחץ זיכרון · 10 s"
+
+msgid "Memory settings"
+msgstr "הגדרות זיכרון"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "מעבר של מידע מוצפן Android נתונים לא מאושרים."
+
+msgid "Minimums"
+msgstr "מינימום"
+
+msgid "Missing SSH public key."
+msgstr "מפתח ציבורי SSH חסר."
+
+msgid "Missing UFS partition"
+msgstr "מחיצת UFS חסרה"
+
+msgid "Missing signature"
+msgstr "חסר חתימה"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "Monday"
+msgstr "שני"
+
+msgid "More actions  ›"
+msgstr "פעולות נוספות ›"
+
+msgid "Mount"
+msgstr "עיגון"
+
+msgid "Mount failure"
+msgstr "כישלון הרכבה"
+
+msgid "Mount read-only"
+msgstr "תעלה בקריאה בלבד"
+
+msgid "Mouse"
+msgstr "עכבר"
+
+msgid "Move"
+msgstr "העברה"
+
+msgid "Move to"
+msgstr "הזז ל"
+
+msgid "Moving"
+msgstr "העברה"
+
+msgid "My files over USB"
+msgstr "הקבצים שלי על USB"
+
+msgid "Name"
+msgstr "שם"
+
+msgid "Name already exists. Choose a new name."
+msgstr "השם כבר קיים. בחר שם חדש."
+
+msgid "Name ↑"
+msgstr "שם ↑"
+
+msgid "Name…"
+msgstr "שם הקובץ…"
+
+msgid "Network"
+msgstr "רשת"
+
+msgid "Network active"
+msgstr "רשת פעילה"
+
+msgid "Network backup"
+msgstr "גיבוי רשת"
+
+msgid "Network operation failed"
+msgstr "פעולת רשת נכשלה"
+
+msgid "Network profiles"
+msgstr "פרופילי רשת"
+
+msgid "Network removed"
+msgstr "הרשת הוסרה"
+
+msgid "Network session ended."
+msgstr "הישיבה ברשת הסתיימה."
+
+msgid "Network task"
+msgstr "משימות רשת"
+
+msgid "Network · RX + TX"
+msgstr "רשת · RX + TX"
+
+msgid "New"
+msgstr "חדש"
+
+msgid "New file path"
+msgstr "נתיב קובץ חדש"
+
+msgid "New folder"
+msgstr "תיקייה חדשה"
+
+msgid "New unencrypted .img file"
+msgstr "קובץ .img לא מוצפן חדש"
+
+msgid "Next"
+msgstr "הבא"
+
+msgid "Next RAM terminal"
+msgstr "טרמינל RAM הבא"
+
+msgid "Next boot target"
+msgstr "מטרת ההתחלה הבאה"
+
+msgid "Next boot · "
+msgstr "ההתחלה הבאה · "
+
+msgid "No Android data or shared boot state."
+msgstr "לא, לא Android נתונים או מצב הפעלה משותף."
+
+msgid "No IPv4"
+msgstr "אין IPv4"
+
+msgid "No USB data link"
+msgstr "אין קישור נתונים USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "לא נמצא היסטוריה של USB עבור הבחירה הזו. תחילה תבצע גיבוי מלא."
+
+msgid "No adjacent space"
+msgstr "אין חלל סמוך"
+
+msgid "No battery"
+msgstr "אין סוללה"
+
+msgid "No differences in these home files."
+msgstr "אין הבדלים בקובצי הבית."
+
+msgid "No disks"
+msgstr "אין דיסק"
+
+msgid "No eligible Fedora administrator."
+msgstr "לא מתאים Fedora מנהל."
+
+msgid "No eligible administrator"
+msgstr "אין מנהל ראוי"
+
+msgid "No eligible archives."
+msgstr "אין ארכיונים מתאימים."
+
+msgid "No image"
+msgstr "אין תמונה"
+
+msgid "No items yet."
+msgstr "אין פריטים עדיין."
+
+msgid "No matches"
+msgstr "אין התאמות"
+
+msgid "No matching archives."
+msgstr "אין ארכיונים מתאימים."
+
+msgid "No networks found. Scan again."
+msgstr "לא נמצאו רשתות, סרקו שוב."
+
+msgid "No partitions in this view."
+msgstr "אין מחלקות בתצוגה זו."
+
+msgid "No password required"
+msgstr "אין צורך בסיסמה"
+
+msgid "No records"
+msgstr "אין רשומות"
+
+msgid "No records available."
+msgstr "אין רשומות זמינות."
+
+msgid "No records to export."
+msgstr "אין רשומות לייצוא."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "אין תגובה מהמחשב. בדוק את כבל הנתונים של ה- USB ונסי שוב."
+
+msgid "No saved computers"
+msgstr "אין מחשבים נשמרים"
+
+msgid "No sideload files."
+msgstr "אין קבצים צדדיים."
+
+msgid "No signature"
+msgstr "אין חתימה"
+
+msgid "No split without extra partitions."
+msgstr "אין חלוקה ללא מחלקות נוספות."
+
+msgid "No trusted keyring"
+msgstr "אין טבעת מפתחות אמינה"
+
+msgid "No verified GPT."
+msgstr "אין GPT מאושר."
+
+msgid "No verified installation path."
+msgstr "אין נתיב התקנה מאושר."
+
+msgid "No verified reset image available."
+msgstr "אין תמונה של איפוס מאושרת זמינה."
+
+msgid "No visible error entries"
+msgstr "אין רשימות שגיאות נראות"
+
+msgid "Normal"
+msgstr "רגיל"
+
+msgid "Not charging"
+msgstr "לא מטען"
+
+msgid "Not mounted"
+msgstr "לא הורכב"
+
+msgid "November"
+msgstr "נובמבר"
+
+msgid "OK"
+msgstr "אישור"
+
+msgid "October"
+msgstr "אוקטובר"
+
+msgid "Off"
+msgstr "כבוי"
+
+msgid "Offline"
+msgstr "לא מקוון"
+
+msgid "Offline check"
+msgstr "בדיקה מחוץ לרשת"
+
+msgid "On"
+msgstr "פעיל"
+
+msgid "On-screen keyboard"
+msgstr "מקלדת על המסך"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "רק סיכומים אנונימיים נכתבים ל-USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "רק תיקיות ריקות ניתן למחוק."
+
+msgid "Only local package information is shown."
+msgstr "רק מידע חבילה מקומי מופיע."
+
+msgid "Only the code and brief explanation are included."
+msgstr "רק הקוד וההסבר הקצר כוללים."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "סמוך רק על המחשב שלך. הישיבה הזו יכולה לנהל Wi-Fi, SSH, קבצים, גיבוי ועדכונים דרך ukerec. חלל העבודה של Shell הוא זמני."
+
+msgid "Open"
+msgstr "פתיחה"
+
+msgid "Open MTP read-only"
+msgstr "פתיחת MTP לקריאה בלבד"
+
+msgid "Open USB from Home first."
+msgstr "פתוח USB מהבית קודם."
+
+msgid "Open folder"
+msgstr "פתיחת תיקייה"
+
+msgid "OpenPGP signature verified"
+msgstr "חתימה OpenPGP אושרה"
+
+msgid "Operation failed"
+msgstr "הפעולה נכשלה"
+
+msgid "Operation failed."
+msgstr "המבצע נכשל."
+
+msgid "Operation failed. Try again."
+msgstr "המבצע נכשל, נסה שוב."
+
+msgid "Operation stopped. "
+msgstr "המבצע נעצר. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "הפעולה אינה זמינה. בדוק את התנאים הראשוניים לביצוע."
+
+msgid "Optional partitions"
+msgstr "מחיצות אפשריות"
+
+msgid "Original extent"
+msgstr "היקף מקורי"
+
+msgid "Original partition table."
+msgstr "טבלה המקורית של חלוקה."
+
+msgid "Original userdata capacity"
+msgstr "מקורי userdata קיבולת"
+
+msgid "Other"
+msgstr "אחר"
+
+msgid "Other swap or unsupported kernel"
+msgstr "חלל חלופי אחר או ליבת מחשב לא נתמכת"
+
+msgid "Out of memory"
+msgstr "אין זיכרון."
+
+msgid "Over voltage"
+msgstr "מתח יתר"
+
+msgid "Overheat"
+msgstr "חום יתר"
+
+msgid "Overview"
+msgstr "סקירה"
+
+msgid "Overwrite data"
+msgstr "כתיבה מחדש של נתונים"
+
+msgid "Owner"
+msgstr "בעלים"
+
+msgid "Owner ID is preserved."
+msgstr "זיהוי הבעלים נשמר."
+
+msgid "Ownership"
+msgstr "בעלות"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG נשמר בתיקיית הבית שלך."
+
+msgid "Package history"
+msgstr "היסטוריה של חבילות"
+
+msgid "Package installation"
+msgstr "התקנת חבילה"
+
+msgid "Partition backup verified"
+msgstr "גיבוי המחלקה אושר"
+
+msgid "Partition details"
+msgstr "פרטים על המחלקה"
+
+msgid "Partition disk"
+msgstr "דיסק מחיצה"
+
+msgid "Partition manager"
+msgstr "מנהל מחיצותName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "תכנית מחיצה · 1 MiB התאמה"
+
+msgid "Partition sizes"
+msgstr "גודל המחלקהName"
+
+msgid "Partitioning"
+msgstr "מחיצהComment"
+
+msgid "Partitions"
+msgstr "מחיצות"
+
+msgid "Passed"
+msgstr "עבר."
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "ביטוי סודי · 8–128 בייט"
+
+msgid "Password"
+msgstr "סיסמה"
+
+msgid "Password and key · 5 min"
+msgstr "סיסמה ומפתח · 5 min"
+
+msgid "Password required"
+msgstr "נדרשת סיסמה"
+
+msgid "Password · 5 min"
+msgstr "סיסמה · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "סיסמה, נעילת עייפות ושיתוף"
+
+msgid "Paste"
+msgstr "הדבקה"
+
+msgid "Pause"
+msgstr "השהיה"
+
+msgid "Paused"
+msgstr "בשיחה"
+
+msgid "Pending"
+msgstr "בהמתנה"
+
+msgid "Per action"
+msgstr "לפי פעולה"
+
+msgid "Performance"
+msgstr "ביצועים"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "האם למחוק את הרכיב הזה באופן קבוע? לא ניתן לבטל את הפעולות הללו."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "ההרשאה תיגמר לאחר 20 שניות ללא חיבור. אתה יכול לנסות שוב."
+
+msgid "Permissions"
+msgstr "הרשאות"
+
+msgid "Personal data and extra apps are shared."
+msgstr "נתונים אישיים ויישומים נוספים משותפים."
+
+msgid "Physical keyboard"
+msgstr "מקלדת פיזית"
+
+msgid "Physical partitions"
+msgstr "מחיצות פיזיקליותName"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "שים את זה 24 Dec יציב או נתמך Xiaomi תכנות מובנה ZIP ב.. USB דיסק root או לרוץ adb sideload file.zip על המחשב. הצעד הזה רק מעלה את הקובץ ל RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "מיקום חתימתו של המוציא לאור .zip.asc ליד ZIP."
+
+msgid "Plan new layout"
+msgstr "תכנן תצוגה חדשה"
+
+msgid "Planned · information only"
+msgstr "מתוכנן · מידע בלבד"
+
+msgid "Please wait…"
+msgstr "בבקשה חכו…"
+
+msgid "Poor"
+msgstr "מסכנה."
+
+msgid "Power button · Turn off display"
+msgstr "לחצן הפעלה · כיבוי המסך"
+
+msgid "Power or layout changed"
+msgstr "הכוח או התכנון שונה"
+
+msgid "Power source"
+msgstr "מקור כוח"
+
+msgid "Powered"
+msgstr "מופעל"
+
+msgid "Preflight changed"
+msgstr "הבדיקות הראשוניות השתנו."
+
+msgid "Prepares files only. No partition writes."
+msgstr "מכין קבצים בלבד. אין כתיבה של מחיצות."
+
+msgid "Preparing encrypted backup"
+msgstr "מכין גיבוי מוצפן"
+
+msgid "Preparing installation"
+msgstr "מכין התקנה"
+
+msgid "Preparing system files…"
+msgstr "מכין קבצי מערכת…"
+
+msgid "Preview"
+msgstr "תצוגה מקדימה"
+
+msgid "Preview unavailable."
+msgstr "התצוגה המקדימה אינה זמינה."
+
+msgid "Previous"
+msgstr "הקודם"
+
+msgid "Previous boot"
+msgstr "ההתחלה הקודמת"
+
+msgid "Privacy"
+msgstr "פרטיות"
+
+msgid "Processes"
+msgstr "תהליכים"
+
+msgid "Processing"
+msgstr "עיבוד"
+
+msgid "Processor"
+msgstr "מעבד"
+
+msgid "Profile permissions"
+msgstr "הרשאות פרופיל"
+
+msgid "Properties"
+msgstr "מאפיינים"
+
+msgid "Proposed layout"
+msgstr "תכנון מוצע"
+
+msgid "Protected"
+msgstr "מוגן"
+
+msgid "Protected partition · Cannot edit"
+msgstr "מחלקה מוגנת · לא ניתן לערוך"
+
+msgid "Protective MBR signature differs"
+msgstr "חתימה מגן MBR שונה"
+
+msgid "Queue"
+msgstr "תור"
+
+msgid "RAM copy required"
+msgstr "דרוש עותק ב- RAM"
+
+msgid "RAM only"
+msgstr "זיכרון RAM בלבד"
+
+msgid "RPM database"
+msgstr "מסד נתונים RPM"
+
+msgid "RPM integrity"
+msgstr "שלמות RPM"
+
+msgid "Raw disk access"
+msgstr "גישה ישירה לדיסק"
+
+msgid "Raw partition"
+msgstr "מחיצה גולמית"
+
+msgid "Read"
+msgstr "כתוב"
+
+msgid "Read USB drive"
+msgstr "קורא כונן USBName"
+
+msgid "Read only"
+msgstr "לקריאה בלבד"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "כתיבה בלבד · קבצים קיימים נשארים ללא שינוי."
+
+msgid "Read only · GPT"
+msgstr "קריאה בלבד · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "קורא את כל המחלקה ושומר תמונה מוצפנת על USB. שני פתחי ההתחלה נשארים ללא שינוי."
+
+msgid "Read-only MTP"
+msgstr "MTP לקריאה בלבד"
+
+msgid "Read-only inspection"
+msgstr "בדיקה לקריאה בלבד"
+
+msgid "Read-only location or access denied."
+msgstr "מיקום לקריאה בלבד או גישה נדחתה."
+
+msgid "Read-only snapshot"
+msgstr "תמונה לקריאה בלבד"
+
+msgid "Read-only snapshot created"
+msgstr "צילום מסך בקריאה בלבד נוצר"
+
+msgid "Readback mismatch"
+msgstr "אישור לאחר כתיבה נכשל"
+
+msgid "Reading USB…"
+msgstr "קריאת USB…"
+
+msgid "Reboot system"
+msgstr "הפעל מחדש את המערכת"
+
+msgid "Receive ZIP"
+msgstr "קבלת ZIP"
+
+msgid "Reclaimable"
+msgstr "זיכרון ניתן להחזרה"
+
+msgid "Recovery"
+msgstr "שיקום"
+
+msgid "Recovery key saved."
+msgstr "מפתח השיקום נשמר."
+
+msgid "Recovery login only"
+msgstr "רק הרשמה לשחזור"
+
+msgid "Recovery slots"
+msgstr "פתחי שיקום"
+
+msgid "Recovery wizard"
+msgstr "מארח השחזור"
+
+msgid "Redact logs"
+msgstr "עריכת יומנים"
+
+msgid "Refresh"
+msgstr "ריענון"
+
+msgid "Refresh current sizes."
+msgstr "רענן את הגדלים הנוכחיים."
+
+msgid "Regular archive required"
+msgstr "נדרש ארכיון רגיל"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "התקן מחדש Fedora ולשמור על חשבונות ו /home?"
+
+msgid "Reject"
+msgstr "דחייה"
+
+msgid "Rejected · "
+msgstr "נדחה · "
+
+msgid "Release"
+msgstr "שחרר."
+
+msgid "Release to unlock"
+msgstr "יש לשחרר לפתיחת הנעילה"
+
+msgid "Remove"
+msgstr "הסרה"
+
+msgid "Removes extra Linux partitions."
+msgstr "מסיר את העודף Linux מחיצות."
+
+msgid "Rename"
+msgstr "שינוי שם"
+
+msgid "Repair"
+msgstr "תיקון"
+
+msgid "Repair core packages"
+msgstr "תיקון חבילות ליבה"
+
+msgid "Repair system"
+msgstr "תיקון המערכת"
+
+msgid "Repair with DNF"
+msgstr "תיקון עם DNF"
+
+msgid "Repair…"
+msgstr "תיקון…"
+
+msgid "Report"
+msgstr "דו’ח."
+
+msgid "Requires a known host and key."
+msgstr "דורש מארח ומפתח ידועים."
+
+msgid "Requires signed installation media."
+msgstr "דורש מדיה של התקנה חתומה."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "דורש את הגיבוי המקורי של GPT מהמכשיר הזה."
+
+msgid "Rescue image size"
+msgstr "גודל התמונה"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "שמור לפחות 40 GiB עבור Fedora."
+
+msgid "Reset"
+msgstr "איפוס"
+
+msgid "Reset Fedora"
+msgstr "איפוס Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "לשחזר את ה- IP וה- DNS למצב אוטומטי?"
+
+msgid "Reset Linux"
+msgstr "איפוס Linux"
+
+msgid "Reset complete"
+msgstr "החזרה לשגרה הושלמה"
+
+msgid "Restart"
+msgstr "הפעלה מחדש"
+
+msgid "Restart confirmation"
+msgstr "הפעל מחדש אישור"
+
+msgid "Restart now?"
+msgstr "להפעיל מחדש כעת?"
+
+msgid "Restore"
+msgstr "שחזור"
+
+msgid "Restore a file from this archive"
+msgstr "שחזר קובץ מהארכיון הזה"
+
+msgid "Restore local kernel"
+msgstr "שחזר את הליבה המקומית"
+
+msgid "Restore one file"
+msgstr "שחזר קובץ אחד"
+
+msgid "Restore stock"
+msgstr "שחזר את הסט."
+
+msgid "Restore stock layout"
+msgstr "שחזר את התצוגה המקורית"
+
+msgid "Restore the original swappiness."
+msgstr "לשחזר את האושר המקורי."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "שחזר את vmlinuz מה- linux.img התואם שאושר על ידי RPM. שמור את המקורי. מקומות ההתחלה נשארים ללא שינוי."
+
+msgid "Restore your primary group"
+msgstr "שחזר את הקבוצה העיקרית שלך"
+
+msgid "Restores the Android data partition."
+msgstr "משחזר את Android חלוקת נתונים."
+
+msgid "Resume"
+msgstr "המשך"
+
+msgid "Resume chain"
+msgstr "חזרה לשרשרת"
+
+msgid "Retry"
+msgstr "לנסות שוב"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "לחזור הביתה, לחבר כונן ext4 או exFAT ולפתוח דרך גיבוי."
+
+msgid "Review"
+msgstr "סקירה"
+
+msgid "Review and extract to a folder"
+msgstr "סקירה והפרדה לתיקיה"
+
+msgid "Review errors and export a report"
+msgstr "סקירה של שגיאות וייצוא של דוח"
+
+msgid "Review required"
+msgstr "ביקורת נדרשת"
+
+msgid "Review…"
+msgstr "סקירה…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "סיכון לאובדן נתונים, בדוק את המטרה."
+
+msgid "Role and state"
+msgstr "תפקיד ומצב"
+
+msgid "Role, speed and power"
+msgstr "תפקיד, מהירות וכוח."
+
+msgid "Root digest mismatch"
+msgstr "חוסר התאמה של סכום הבדיקה של מערכת הקבצים השורש"
+
+msgid "Root only"
+msgstr "רק שורש"
+
+msgid "Root unverified"
+msgstr "שורש לא אושר"
+
+msgid "Rotation"
+msgstr "סיבוב"
+
+msgid "Running kernel"
+msgstr "ליבת הפעלה"
+
+msgid "Rust shell"
+msgstr "Shell RustName"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Shell Rust או Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "תוויות SELinux"
+
+msgid "SHA finish"
+msgstr "לא ניתן לסיים את SHA"
+
+msgid "SHA init"
+msgstr "לא ניתן להתחיל את SHA"
+
+msgid "SHA update"
+msgstr "לא ניתן לעדכן את SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 נבדק, אין התקנה."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "התאמות SHA-256 · לא חתומות"
+
+msgid "SHA-256 mismatch"
+msgstr "חוסר התאמה SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "אושר SHA-256"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 אושר · בדוק חתימה"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 אושר, אין כתיבה למחיצות."
+
+msgid "SSH destination"
+msgstr "יעד SSH"
+
+msgid "SSH key only"
+msgstr "רק מפתח SSH"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH דרך Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH עם סיסמה"
+
+msgid "Safety checks"
+msgstr "בדיקות בטיחות."
+
+msgid "Safety timer expire"
+msgstr "זמן הביטחון נגמר"
+
+msgid "Sample text"
+msgstr "טקסט דוגמה"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "רק טקסט דוגמה. אל תכניס סיסמה."
+
+msgid "Saturday"
+msgstr "שבת"
+
+msgid "Save"
+msgstr "שמירה"
+
+msgid "Save GPT"
+msgstr "שמור GPT"
+
+msgid "Save GPT to RAM"
+msgstr "שמירה GPT שני RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "שמור את GPT ל- USB ובדוק"
+
+msgid "Save network   ·   Off"
+msgstr "שמור רשת ·  כבה"
+
+msgid "Save network   ·   On"
+msgstr "שמור רשת ·   ב"
+
+msgid "Save permissions"
+msgstr "שמור רשיונות"
+
+msgid "Save · Off"
+msgstr "שמור · כבוי"
+
+msgid "Save · On"
+msgstr "שמור · הוא."
+
+msgid "Saved networks"
+msgstr "רשתות שמורות"
+
+msgid "Saved password"
+msgstr "סיסמה נשמרה"
+
+msgid "Saved · Reconnect to apply"
+msgstr "שמור · התחבר מחדש כדי ליישם"
+
+msgid "Saves a GPT backup on USB."
+msgstr "שומר גיבוי GPT על USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "קנה מידה, בהירות, נושא וסיבובName"
+
+msgid "Scan"
+msgstr "סריקה"
+
+msgid "Scanning"
+msgstr "מתבצעת סריקה"
+
+msgid "Scanning…"
+msgstr "מתבצעת סריקה…"
+
+msgid "Screen off"
+msgstr "מסך כבוי"
+
+msgid "Screenshot"
+msgstr "צילום מסך"
+
+msgid "Search"
+msgstr "חיפוש"
+
+msgid "Search folder"
+msgstr "תיקיית חיפוש"
+
+msgid "Second only"
+msgstr "רק שנייה."
+
+msgid "Security and privacy"
+msgstr "אבטחה ופרטיות"
+
+msgid "Select"
+msgstr "בחירה"
+
+msgid "Select USB data partition"
+msgstr "בחר חלוקת נתונים USBName"
+
+msgid "Select a layout or stock restore first."
+msgstr "בחר תחילה תסרוקת או שחזור סטנדרטי."
+
+msgid "Select all"
+msgstr "בחירה בהכול"
+
+msgid "Select files"
+msgstr "בחר קבצים"
+
+msgid "Select files and verify the copy"
+msgstr "בחר קבצים ואתחל את ההעתקה"
+
+msgid "Select second archive"
+msgstr "בחר את הארכיון השני"
+
+msgid "Select the other slot to verify it."
+msgstr "בחר את המקום השני כדי לאמת אותו."
+
+msgid "Select to preview"
+msgstr "בחר כדי להציג תצוגה מקדימה"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "הקבצים שנבחרו יועתקו ל-USB ויאושרו."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "שלח תמונה חתומה או הכנס כונן USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "שלח את החתימה במצב ADB."
+
+msgid "September"
+msgstr "ספטמבר"
+
+msgid "Serial shell"
+msgstr "Shell סדרתיName"
+
+msgid "Serial shell active"
+msgstr "Shell סדרתי פעיל"
+
+msgid "Server active"
+msgstr "השרת פעיל"
+
+msgid "Services"
+msgstr "שירותים"
+
+msgid "Session"
+msgstr "הפעלה"
+
+msgid "Session closed. Sign in again."
+msgstr "הישיבה נסגרה, היכנס שוב."
+
+msgid "Session key installed."
+msgstr "מפתח ההפעלה הותקן."
+
+msgid "Session only"
+msgstr "סשן בלבד"
+
+msgid "Set SSH password"
+msgstr "הגדרת סיסמה SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "הגדרת סיסמה לשחזור. קבצים ומפתחות נעלמים כאשר הרשת נעצרת."
+
+msgid "Set an SSH password"
+msgstr "הגדרת סיסמה SSH"
+
+msgid "Set password and start SSH"
+msgstr "הגדרת סיסמה והפעלת SSH"
+
+msgid "Set size"
+msgstr "הגדרת גודל"
+
+msgid "Set start"
+msgstr "הגדרת התחלה"
+
+msgid "Settings"
+msgstr "הגדרות"
+
+msgid "Settings · Could not save"
+msgstr "הגדרות · לא ניתן לשמור"
+
+msgid "Setup"
+msgstr "הגדרות"
+
+msgid "Setup preparation"
+msgstr "הכנת ההתקנה"
+
+msgid "Share Linux volume"
+msgstr "שיתוף Linux נפח"
+
+msgid "Sharing /home over MTP"
+msgstr "שיתוף /home דרך MTP"
+
+msgid "Shell"
+msgstr "ShellName"
+
+msgid "Shell and files"
+msgstr "Shell וקבצים"
+
+msgid "Short image"
+msgstr "תמונה קצרה מדי"
+
+msgid "Show"
+msgstr "הצגה"
+
+msgid "Show partitions"
+msgstr "הראה מחיצות"
+
+msgid "Shrinking disabled"
+msgstr "הצמצום נכבה"
+
+msgid "Sign in as an administrator"
+msgstr "התחברות כמנהל"
+
+msgid "Sign in to the terminal"
+msgstr "התחברות לטרמינל"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "היכנס עם הסיסמה שלך Fedora סיסמה או שלח Ed25519 מפתח ציבורי עם ssh-key על סדרתי."
+
+msgid "Signature check"
+msgstr "בדיקת חתימה"
+
+msgid "Signature present"
+msgstr "חתימה מופיעה"
+
+msgid "Signed receipts"
+msgstr "קבלות חתומות"
+
+msgid "Since install "
+msgstr "מאז ההתקנה "
+
+msgid "Size"
+msgstr "גודל"
+
+msgid "Size "
+msgstr "גודל "
+
+msgid "Size ↓"
+msgstr "גודל ↓"
+
+msgid "Slot"
+msgstr "חריץ"
+
+msgid "Slot "
+msgstr "חריץ "
+
+msgid "Slot change currently locked."
+msgstr "שינוי המקום נעול כעת."
+
+msgid "Slot unavailable"
+msgstr "תא לא זמין"
+
+msgid "Snapshot"
+msgstr "צילום מסך"
+
+msgid "Snapshots"
+msgstr "צילומי מסך"
+
+msgid "Sorting"
+msgstr "מיון"
+
+msgid "Source"
+msgstr "מקור"
+
+msgid "Source or mounted USB drive missing."
+msgstr "כונן USB מקורי או מותקן חסר."
+
+msgid "Space"
+msgstr "חלל"
+
+msgid "Space allocation"
+msgstr "הקצאת שטח"
+
+msgid "Space released   ·   "
+msgstr "חלל משוחרר   ·   "
+
+msgid "Space · "
+msgstr "חלל · "
+
+msgid "Speed / maximum"
+msgstr "מהירות מקסימלית"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "גרסה יציבה · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "במתחם"
+
+msgid "Standalone Recovery"
+msgstr "שיקום עצמאי"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "שיקום עצמאי · PID 1"
+
+msgid "Start"
+msgstr "הפעלה"
+
+msgid "Start "
+msgstr "התחל "
+
+msgid "Start ZRAM"
+msgstr "הפעל את ZRAM"
+
+msgid "Start backup"
+msgstr "התחל גיבוי"
+
+msgid "Start repair"
+msgstr "התחל תיקון"
+
+msgid "Starting"
+msgstr "מתחיל"
+
+msgid "Starting ADB…"
+msgstr "מתחיל את ADB…"
+
+msgid "Starting network services…"
+msgstr "מתחיל שירותי רשת…"
+
+msgid "Status"
+msgstr "מצב"
+
+msgid "Stock images required"
+msgstr "דרושות תמונות אחסון"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "אחסון userdata הגדרות מערכת. התאמה אישית של חלוקה."
+
+msgid "Stop"
+msgstr "עצירה"
+
+msgid "Stop SSH"
+msgstr "עצור את SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "עצור את הריקון של ZRAM"
+
+msgid "Stop network"
+msgstr "עצור את הרשת"
+
+msgid "Stop networking and serial first."
+msgstr "תפסיק עם הרשתות והסדרה קודם."
+
+msgid "Stop networking before starting ADB."
+msgstr "עצור את הרשת לפני שאתה מתחיל את ADB."
+
+msgid "Stop networking first."
+msgstr "תחילה תפסיק עם הרשתות."
+
+msgid "Stop serial first."
+msgstr "תפסיק את הסדרה קודם."
+
+msgid "Stop sharing"
+msgstr "הפסקת שיתוף"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "הפסקת שיתוף לאחר העברת נתונים. בדוק ב- Fedora / Xiaomi ZIP. העברת הנתונים כותבת רק ל- RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "עצור את פעילות הרשת בדף ה-Wi-Fi קודם."
+
+msgid "Stopping"
+msgstr "נעצר"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "עוצר בעת שגיאה. עותקים מושלמים נשמרים."
+
+msgid "Storage"
+msgstr "מקום אחסון"
+
+msgid "Storage check"
+msgstr "בדיקת אחסון"
+
+msgid "Storage or system change"
+msgstr "שינוי אחסון או מערכת"
+
+msgid "Storage usage"
+msgstr "שימוש באחסון"
+
+msgid "Storage —"
+msgstr "אחסון —"
+
+msgid "Stylus"
+msgstr "עט"
+
+msgid "Summary"
+msgstr "תיאור"
+
+msgid "Summary exported"
+msgstr "סיכום ייצא"
+
+msgid "Sunday"
+msgstr "ראשון"
+
+msgid "Super digest mismatch"
+msgstr "סכום ביקורת לא נכון עבור סופר"
+
+msgid "Supported"
+msgstr "תמיכה"
+
+msgid "Suspended"
+msgstr "מושהה"
+
+msgid "Swap"
+msgstr "זיכרון חלופי"
+
+msgid "Swap in use · clears on reboot"
+msgstr "שטח חלופי בשימוש · מנוקה בעת ההתחלה מחדש"
+
+msgid "Swap · At least 1 GiB"
+msgstr "חלופה · לפחות 1 GiB"
+
+msgid "Swappiness"
+msgstr "נטייה להחלפה"
+
+msgid "Swipe up to unlock"
+msgstr "יש להחליק מעלה לפתיחת הנעילה"
+
+msgid "Sync failed"
+msgstr "הסנכרון נכשל"
+
+msgid "System and disk"
+msgstr "מערכת וכונן"
+
+msgid "System archives"
+msgstr "ארכיוני מערכת"
+
+msgid "System files can be changed or deleted."
+msgstr "קבצי המערכת יכולים להשתנות או להימחק."
+
+msgid "System health"
+msgstr "מצב המערכת"
+
+msgid "System repair"
+msgstr "תיקון המערכת"
+
+msgid "System slot"
+msgstr "תא מערכת"
+
+msgid "System slots"
+msgstr "מקומות הפעלת מערכת"
+
+msgid "System summary"
+msgstr "סיכום המערכת"
+
+msgid "System terminal"
+msgstr "טרמינל מערכת"
+
+msgid "Tap for SFTP and resume"
+msgstr "ללחוץ על SFTP ולהמשיך"
+
+msgid "Tap to change a filter"
+msgstr "לחץ כדי לשנות מסנן"
+
+msgid "Target"
+msgstr "מטרה."
+
+msgid "Target folder already exists."
+msgstr "תיקיית היעד כבר קיימת."
+
+msgid "Task"
+msgstr "משימה"
+
+msgid "Task session"
+msgstr "סשן משימות"
+
+msgid "Temperature"
+msgstr "טמפרטורה"
+
+msgid "Temporary RAM session"
+msgstr "סשן RAM זמני"
+
+msgid "Temporary files · RAM"
+msgstr "קבצים זמניים · RAM"
+
+msgid "Terminal"
+msgstr "מסוף"
+
+msgid "Terminal limit"
+msgstr "גבול הטרמינל"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "לא ניתן לאמת את תמונת ההתחלה ואת נתיב ההחזרה. שמור את המקום הפעיל."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "היעד שונה מהמקור. שמור את המקורי ונסה כונן אחר."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT המקורי לא יכול לשחזר קבצים."
+
+msgid "Thermals"
+msgstr "תרמי."
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "לא ניתן להוסיף את התפקידים האלה ל Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "הגיבוי הזה חוסם את קבצי הבית."
+
+msgid "This control requires an active desktop session."
+msgstr "השליטה הזו דורשת מסיבת שולחן עבודה פעילה."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "הפעולה הזו דורשת התקנת מנהל Fedora."
+
+msgid "Thursday"
+msgstr "חמישי"
+
+msgid "Timeout"
+msgstr "זמן סיום"
+
+msgid "Total"
+msgstr "סך הכול"
+
+msgid "Total DNF cache "
+msgstr "סך המטמון של DNF "
+
+msgid "Touch to apply"
+msgstr "נגיעה כדי ליישם"
+
+msgid "Trailing image bytes"
+msgstr "ביטים נוספים אחרי התמונה"
+
+msgid "Transfer cancelled."
+msgstr "העברה בוטלה."
+
+msgid "Transfer complete"
+msgstr "ההעברה הושלמה."
+
+msgid "Transfer error"
+msgstr "שגיאת העברה"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "רק העברה · התקנה דורשת חתימה"
+
+msgid "Transfer state unavailable."
+msgstr "מצב ההעברה אינו זמין."
+
+msgid "Truncated ZIP member"
+msgstr "קובץ לא שלם ב-ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "מחשב אמין · SHA-256"
+
+msgid "Trusted computers"
+msgstr "מחשבים מאומנים"
+
+msgid "Tuesday"
+msgstr "שלישי"
+
+msgid "Turbo charge"
+msgstr "טעינה טורבו."
+
+msgid "Turbo charging"
+msgstr "טעינה טורבו."
+
+msgid "Two Fedora copies"
+msgstr "שני עותקים של Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "הקש WRITE כדי לאשר"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "כנס כדי לאשר · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS ובעלות"
+
+msgid "UFS driver"
+msgstr "שגיאת נהג UFS"
+
+msgid "UFS free"
+msgstr "UFS חופשי"
+
+msgid "UFS partitions"
+msgstr "מחיצות UFSComment"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · בלוקים זמינים"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · לכל בחירה יש שרשרת גיבוי משלה"
+
+msgid "USB + network"
+msgstr "USB ורשת"
+
+msgid "USB Connection"
+msgstr "חיבור USBName"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB כונן   /   גיבוי מלא Linux חלוקה"
+
+msgid "USB and downloaded archives"
+msgstr "USB וארכיונים הורדים"
+
+msgid "USB and snapshots"
+msgstr "USB ותמונות מצב"
+
+msgid "USB backup"
+msgstr "גיבוי USB"
+
+msgid "USB backups"
+msgstr "גיבוי USB"
+
+msgid "USB chain verified"
+msgstr "שרשרת USB אושרה."
+
+msgid "USB change · Data loss risk"
+msgstr "שינוי USB · סיכון לאובדן נתונים"
+
+msgid "USB configured"
+msgstr "USB הוגדרName"
+
+msgid "USB connection"
+msgstr "חיבור USBName"
+
+msgid "USB devices"
+msgstr "התקני USBName"
+
+msgid "USB drive"
+msgstr "כונן USB"
+
+msgid "USB error"
+msgstr "שגיאת USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "תיקיית USB  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB חופשי"
+
+msgid "USB image detected"
+msgstr "זיהה תמונה USBName"
+
+msgid "USB input is detected automatically."
+msgstr "קלט USB זוהה אוטומטית."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB או ADB · ZIP המקורי"
+
+msgid "USB partition written and verified"
+msgstr "החלק USB נכתב ונבדקName"
+
+msgid "USB policy blocks MTP before login."
+msgstr "מדיניות USB חוסמת את MTP לפני ההתחברות."
+
+msgid "USB policy blocks data before login."
+msgstr "מדיניות USB חוסמת נתונים לפני ההתחברות."
+
+msgid "USB recovery media"
+msgstr "מדיה לשחזור USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root תיקיה · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "הגדרות USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "שיתוף USB מחכה לאימות התקן."
+
+msgid "USB tools"
+msgstr "כלים USBName"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB לא זמין. שיתוף נכבה."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, רשת אלחוטית ו־SSH"
+
+msgid "Unallocated"
+msgstr "לא מוקצה"
+
+msgid "Unavailable"
+msgstr "לא זמין"
+
+msgid "Undo"
+msgstr "בטל"
+
+msgid "Undo only the last unused creation"
+msgstr "בטל רק את היצירה האחרונה שאינה בשימוש"
+
+msgid "Undo…"
+msgstr "בטל…"
+
+msgid "Unexpected UFS extent"
+msgstr "טווח UFS בלתי צפוי"
+
+msgid "Unexpected shutdown"
+msgstr "סגירה בלתי צפויה"
+
+msgid "Unknown"
+msgstr "לא ידוע"
+
+msgid "Unlock"
+msgstr "שחרור נעילה"
+
+msgid "Unlock encrypted storage"
+msgstr "פתח את האחסון המוצפן"
+
+msgid "Unlock rotation"
+msgstr "שחרר סיבוב"
+
+msgid "Unlock storage"
+msgstr "פתח את האחסון"
+
+msgid "Unlock the encrypted disk first."
+msgstr "תפתח את הדיסק המוצפן קודם."
+
+msgid "Unmount"
+msgstr "ניתוק"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "ניתוק Fedora והריץ את הקריאה בלבד e2fsck בדוק."
+
+msgid "Unsafe device or power state"
+msgstr "התקן לא בטוח או מצב חשמל"
+
+msgid "Unspecified failure"
+msgstr "כישלון לא מוגדר"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "קבצי ZIP של תוכנת Uke לא נתמכים או פגומים"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Fastboot ZIP לא נתמך או פגום"
+
+msgid "Unsupported payload"
+msgstr "מטען לא נתמך"
+
+msgid "Unsupported sparse chunk"
+msgstr "בלוק תמונה דליל לא נתמך"
+
+msgid "Until reboot"
+msgstr "עד להפעלה מחדש"
+
+msgid "Unverified partition geometry"
+msgstr "גיאומטריה של מחיצה לא אושרה"
+
+msgid "Update"
+msgstr "עדכון"
+
+msgid "Update Fedora"
+msgstr "עדכון Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "עדכון או תיקון עם DNF"
+
+msgid "Updating"
+msgstr "מעדכן"
+
+msgid "Uptime"
+msgstr "זמן פעילות"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "השתמש במפתח SSH רשום למשך עד 15 דקות. נעילה או עצירה של הרשת מונעת גישה."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "השתמש רק במדיה USB חד פעמית. מערכת הקבצים לא השתנתה."
+
+msgid "Use key only"
+msgstr "השתמש רק במפתח"
+
+msgid "Use the built-in touchscreen."
+msgstr "השתמש במסך המגע הפנימי."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "השתמש במסך המגע והכנס את הסיסמה שלך."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "השתמש באמין Wi-Fi רק. הנבחר Fedora המשתמש יכול להתחבר עם סיסמה או מפתח רשום למשך חמש דקות. בדוק את טביעת האצבע של המארחת על המחשב."
+
+msgid "User session"
+msgstr "סשן משתמש"
+
+msgid "Verified"
+msgstr "אושר."
+
+msgid "Verify"
+msgstr "בדוק"
+
+msgid "Verify ZIP"
+msgstr "בדוק ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "בדוק והרחיב את השרשרת על אותה יעד"
+
+msgid "Verify and stage"
+msgstr "בדוק ותכנן."
+
+msgid "Verify chain"
+msgstr "בדוק את השרשרת"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "אישור ארבעה דימויים של Fedora עבור התקנה. אישור התוכנה של Xiaomi לעולם לא כותב מחיצות."
+
+msgid "Verify host key · reget / reput"
+msgstr "אישור מפתח המארחת · reget / reput"
+
+msgid "Verify image"
+msgstr "אישור תמונה"
+
+msgid "Verify installer…"
+msgstr "בדוק את המתקין…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "בדוק את הקובץ vmlinuz המקומי"
+
+msgid "Verify this host key on your PC."
+msgstr "בדוק את מפתח המארחת הזה במחשב שלך."
+
+msgid "Verifying"
+msgstr "אישור"
+
+msgid "Verifying SHA-256…"
+msgstr "אישור SHA-256…"
+
+msgid "View contents"
+msgstr "תצוגת תוכן"
+
+msgid "View log"
+msgstr "הצגת יומן"
+
+msgid "View logs"
+msgstr "הצגת יומנים"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "אזהרה - גישה מלאה לדיסק"
+
+msgid "WPA2 password"
+msgstr "סיסמה WPA2"
+
+msgid "Waiting for PC"
+msgstr "מחכה למחשב"
+
+msgid "Waiting for a computer"
+msgstr "מחכה למחשב"
+
+msgid "Waiting for host"
+msgstr "מחכה למארח"
+
+msgid "Waiting for the computer"
+msgstr "מחכה למחשב"
+
+msgid "Warm"
+msgstr "חם."
+
+msgid "Warning"
+msgstr "אזהרה"
+
+msgid "Watchdog"
+msgstr "כלב שמירה"
+
+msgid "Watchdog timer expire"
+msgstr "זמן השעון של כלב השמירה נגמר"
+
+msgid "Wear warning"
+msgstr "אזהרה ללבוש."
+
+msgid "Wednesday"
+msgstr "רביעי"
+
+msgid "Wi-Fi device unavailable."
+msgstr "התקן Wi-Fi לא זמין."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "התקן Wi-Fi לא מנוהל."
+
+msgid "Wi-Fi interface missing."
+msgstr "ממשק Wi-Fi חסר."
+
+msgid "Wi-Fi password"
+msgstr "סיסמת רשת אלחוטית"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "בלי Fedora, Wi-Fi ו SSH תרוץ פנימה RAM."
+
+msgid "Working"
+msgstr "עובד"
+
+msgid "Working…"
+msgstr "עובד…"
+
+msgid "Writable clone"
+msgstr "שיבוט כתוב"
+
+msgid "Writable clone created"
+msgstr "שיבוט כתוב נוצר"
+
+msgid "Write"
+msgstr "כתוב"
+
+msgid "Write and verify"
+msgstr "לכתוב ולוודא"
+
+msgid "Write failed"
+msgstr "הכתיבה נכשלה"
+
+msgid "Write image"
+msgstr "כתיבה של תמונה"
+
+msgid "Write not verified. Check disk. "
+msgstr "כתיבה לא אושרה, בדוק את הדיסק. "
+
+msgid "Write to partition…"
+msgstr "כתיבה למחיצה…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "כתוב לא מאושר. שמור על גיבוי USB שלך."
+
+msgid "Writeback"
+msgstr "כתיבה חוזרת"
+
+msgid "Write…"
+msgstr "כתוב…"
+
+msgid "Writing image"
+msgstr "כתיבה של תמונה"
+
+msgid "Wrong UFS LUN"
+msgstr "יחידה לוגית UFS שגויה"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "אתה יכול לאבד נתונים או למנוע Linux מהתחלה."
+
+msgid "Your Fedora password is required."
+msgstr "שלך Fedora יש צורך בסיסמה."
+
+msgid "Your home folder is shared over MTP"
+msgstr "תיקיית הבית שלך משותפת באמצעות MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "תיקיית הבית שלך · פקודות לקריאה בלבד"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP ו- .sha256 לא מתאימים. קח עותק חדש."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM צריך לפחות 1.5 GiB זמינים."
+
+msgid "ext4 error"
+msgstr "שגיאת ext4"
+
+msgid "raw"
+msgstr "גולמי"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "שיקום · זיכרון RAM בלבד · 5 דקות"
+
+msgid "root · Writable"
+msgstr "root · ניתן לכתיבה"
+
+msgid "‹  Back"
+msgstr "‹  חזרה"

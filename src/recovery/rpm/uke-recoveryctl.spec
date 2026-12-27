@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.4.0
+Version:        3.15.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -15,6 +15,7 @@ BuildRequires:  rust gcc libdrm-devel freetype-devel libxcrypt-devel google-noto
 # Tools bundled into the kernel-independent Recovery runtime archive.
 # Standalone networking uses stock Fedora tools in a private tmpfs root.
 BuildRequires:  binutils cpio cryptsetup e2fsprogs kmod openssl rsync util-linux zstd
+BuildRequires:  libturbojpeg.so.0()(64bit) libwebp.so.7()(64bit)
 BuildRequires:  NetworkManager NetworkManager-wifi wpa_supplicant dbus-daemon iproute
 BuildRequires:  openssh openssh-server openssh-clients crypto-policies pam
 Requires:       google-noto-sans-fonts
@@ -58,6 +59,9 @@ ln -s ../uke-recovery-firmware.service %{buildroot}%{_prefix}/lib/systemd/system
 ln -s ../libexec/uke-recovery/recovery %{buildroot}%{_bindir}/ukerec
 
 %check
+(cd linux-recovery && g++ -std=c++20 -Wall -Wextra -Werror po/check.cpp -o ../recovery-out/catalog-test)
+recovery-out/catalog-test
+grep -Fxq zram runtime-out/modules
 bash -n linux-recovery/uke-recovery-info
 bash linux-recovery/uke-recovery-info --help | grep -F "display input wifi"
 if bash linux-recovery/uke-recovery-info bad-option; then exit 1; fi
@@ -67,11 +71,15 @@ recovery-out/light-test
 recovery-out/disk-test
 recovery-out/install-test
 recovery-out/ui-test
-recovery-out/tests --test-threads=1
+UKE_REQUIRE_CODECS=1 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.4.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.15.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
-for f in init dev/console bin/kmod bin/e2fsck bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
+for lib in libturbojpeg.so.0 libwebp.so.7; do
+    grep -Fxq "lib64/$lib" runtime-out/files
+    grep -Fxq "guest/usr/lib64/$lib" runtime-out/files
+done
+for f in init dev/console bin/kmod bin/e2fsck bin/mke2fs bin/mkswap etc/mke2fs.conf bin/cryptsetup font.ttf modules network-modules guest/usr/bin/sshd guest/usr/bin/unix_chkpwd guest/usr/lib64/security/pam_unix.so guest/usr/libexec/openssh/sshd-auth guest/usr/bin/NetworkManager guest/usr/bin/uke-guest-shell; do
     grep -Fxq "$f" runtime-out/files
 done
 if grep -q '^lib/modules/' runtime-out/files; then exit 1; fi
@@ -114,11 +122,54 @@ esac
 %{_prefix}/lib/systemd/system/uke-recovery-firmware.service
 %{_prefix}/lib/systemd/system/multi-user.target.wants/uke-recovery-firmware.service
 %license %{control_dir}/LICENSE-APACHE vendor/jsoncpp/LICENSE
-%doc SOURCE-REVISIONS
+%doc SOURCE-REVISIONS linux-recovery/COMMANDS.md linux-recovery/RESCUE.md linux-recovery/SHELL.md linux-recovery/DIAGNOSTICS.md linux-recovery/FILETOOLS.md linux-recovery/DISKS.md linux-recovery/RAW.md linux-recovery/MEMORY.md
 %{_bindir}/uke-recoveryctl
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.15.0-1
+- Support SuperSpeed Plus USB sessions and aligned ADB sideload transfers.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.14.0-1
+- Preview Fastboot layouts in RAM and check online Fedora profiles and repositories.
+- Save display preferences for the authenticated network owner.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.13.0-1
+- Reconnect after login, animate gestures and preview Fastboot profiles.
+- Correct sensor registry paths, charging badges and installation age.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.12.0-1
+- Localize every Grafit screen and share shaped glyphs across languages.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.11.0-1
+- Add memory controls, USB partition tools, raw image backups and more localizations.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.10.1-1
+- Isolate temporary network state while retaining saved Wi-Fi profiles.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.10.0-1
+- Follow lock screen gestures and keep USB host negotiation responsive.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.9.0-1
+- Store UI preferences, add local monitoring, disk and repair views, and expand the file manager, terminal and translations.
+
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.8.0-1
+- Expand the Rust console, system inspection and authenticated file manager.
+- Add local previews, encrypted files, ZIP operations and reviewed USB image writes.
+
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.7.1-1
+- Load Qualcomm SoC identity for SSC and diagnose serial service startup.
+
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.7.0-1
+- Add Rust diagnostics, Fedora repair, file transfer, backup inspection and guarded USB partitioning.
+
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.6.0-1
+- Reuse unlocked local sessions, add serial reboot controls and restore the sensor and torch suppliers.
+
+* Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.5.0-1
+- Default to local login when available and separate screen timeout from session lock.
+- Keep display controls and file access available alongside network services.
+
 * Sat Dec 26 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.4.0-1
 - Verify, audit and stage pinned Uke firmware ZIPs received by USB or ADB.
 

@@ -30,13 +30,14 @@ Indicator powerIndicator() const {
     bool cold = condition == "Cold" || condition == "Cool";
     bool fault = !condition.empty() && condition != "Good" && condition != "Unknown";
     bool low = n >= 0 && n <= 20 && !charging;
-    bool turbo = charging && signals.usbOnline == 1 && usbStatus[4] == "Turbo";
+    bool pc = signals.usbOnline == 1 && usbStatus[0] == "device" && usbStatus[1] == "configured";
+    bool turbo = charging && !pc && signals.usbOnline == 1 && usbStatus[4] == "Turbo";
     G badge = absent                    ? G::Cross
               : hot                     ? G::Hot
               : cold                    ? G::Cold
               : fault                   ? (condition == "Over voltage" ? G::Alert : G::Pulse)
               : turbo                   ? G::Turbo
-              : charging                ? (health.powerPhase == "Fast" ? G::Fast : G::Bolt)
+              : charging                ? G::Bolt
               : state == "Full"         ? G::Check
               : state == "Not charging" ? G::Pause
               : low                     ? G::Alert
@@ -50,6 +51,8 @@ Indicator powerIndicator() const {
     string desc = absent  ? L("Pil yok", "No battery")
                   : turbo ? L("Turbo şarj", "Turbo charging")
                           : health.charge;
+    if (charging && pc && !absent) desc += " · USB";
+    if (charging && signals.usbOnline == 1 && usbStatus[5].ends_with(" W")) desc += " · " + usbStatus[5];
     if (!absent && health.batteryHealth != "—")
         desc += " · " + health.batteryHealth;
     if (!absent && health.batteryTemp != "—")
@@ -451,12 +454,19 @@ void banner() {
                    locked ? G::Fixed : G::Rotate, locked ? sky() : muted, bg);
     hit({end, 0, u(48), bar}, Lock);
     end -= u(50);
-    label({end, 0, u(50), bar}, tr ? "TR" : "EN", 17, fg, 1);
+    string code(localeCode().substr(0,localeCode().find_first_of("_@")));
+    for (auto &ch : code) ch = char(ch - 'a' + 'A');
+    label({end, 0, u(50), bar}, code, 17, fg, 1);
     hit({end, 0, u(50), bar}, Language);
     if (end - start >= u(159))
         label({start, 0, end - start - u(4), bar}, "Uke Recovery", end - start >= u(201) ? 26 : 21,
-              fg);
+              fg,rightToLeft()?2:0);
     p.box(left, bar - 1, W - 2 * left, 1, rule);
+}
+bool canCapture() const {
+    return !toolBusy()&&!serialLive&&netFd<0&&
+        (page==Home||page==Health||page==Monitor||page==SectionMenu||
+         (page==Manager&&overlay==Overlay::None)||(page==Settings&&settingsTab==0));
 }
 void statusDraw() {
     auto items = statusItems();
@@ -497,14 +507,24 @@ void statusDraw() {
     }
     Rect nav{left, bottom, wide, H - bottom};
     auto key = [&](int col, int id, string title) {
-        chip(nav.cell(col, 0, 3, 1, u(10)).pad(0, nav.h / 7), id, title);
+        chip(nav.cell(col, 0, canCapture()?4:3, 1, u(10)).pad(0, nav.h / 7), id, title);
     };
+    if(canCapture())key(3,3170,L("Ekranı kaydet","Screenshot"));
     key(0, statusPage ? StatusPrevious : 0, L("Önceki", "Previous"));
     key(1, Back,
         L("Kapat", "Close") + "   " + to_string(statusPage + 1) + " / " + to_string(statusPages));
     key(2, statusPage + 1 < statusPages ? StatusNext : 0, L("Sonraki", "Next"));
 }
 void statusPress(int id) {
+    if(id==3170&&touchPress&&statusOpen&&canCapture()){
+        statusOpen=false;
+        draw();
+        bool saved=b&&authenticated()&&recovery_capture&&p.pixels.size()==size_t(W)*H&&
+            recovery_capture(b,p.pixels.data(),W,H);
+        notice(saved?L("PNG ev klasörüne kaydedildi.","PNG saved to your home folder."):
+            L("Kayıt başarısız. Oturumu, pili ve USB bağlantısını denetleyin.","Capture failed. Check your login, battery and USB connection."),page);
+        return;
+    }
     if (id == StatusNext)
         statusPage = min(statusPage + 1, statusPages - 1);
     else if (id == StatusPrevious)

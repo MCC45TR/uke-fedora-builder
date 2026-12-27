@@ -1,6 +1,11 @@
 // SPDX-License-Identifier: MIT
 // Runs only in the authenticated Fedora mount namespace. No user-supplied
 // command, device, filesystem path, or passphrase is passed to a shell.
+#[path = "vault_read.rs"]
+mod vault_read;
+#[path = "raw.rs"]
+mod raw;
+pub(crate) use raw::{raw_attach, raw_serve};
 use crate::fedora::{account_at, Identity};
 use std::{
     ffi::{c_char, c_void, CStr, CString},
@@ -186,14 +191,50 @@ fn remote(host: &str) -> io::Result<()> {
             }),
     )
 }
+// Empty selector retains the existing all-files chain. Partial USB backups
+// get separate local heads and incremental inventories per set of roots.
+fn scope_mask(scope: &str) -> io::Result<u8> {
+    if scope.is_empty() {
+        return Ok(15);
+    }
+    let n = scope
+        .strip_prefix('@')
+        .and_then(|s| s.parse::<u8>().ok())
+        .ok_or_else(invalid)?;
+    ensure((1..15).contains(&n) && scope == format!("@{n}"))?;
+    Ok(n)
+}
+fn backup_roots(home: &str, mask: u8, has_opt: bool) -> io::Result<Vec<&str>> {
+    ensure((1..=15).contains(&mask))?;
+    let mut roots = Vec::new();
+    if mask & 2 != 0 {
+        roots.push("etc")
+    }
+    if mask & 4 != 0 {
+        roots.push("usr")
+    }
+    if mask & 8 != 0 {
+        roots.push("var/lib")
+    }
+    if mask & 1 != 0 {
+        roots.push(home)
+    }
+    if mask & 4 != 0 && has_opt {
+        roots.push("opt")
+    }
+    Ok(roots)
+}
+fn validate_key(key: &str) -> io::Result<()> {
+    ensure(key.chars().count() >= 12 && key.len() <= 256 && !key.chars().any(char::is_control))
+}
 fn spec(op: u8, arg: &str) -> io::Result<(&str, &str)> {
     let (host, key) = arg.split_once('|').ok_or_else(invalid)?;
     if matches!(op, 43 | 44) {
         remote(host)?;
     } else {
-        ensure(host.is_empty())?;
+        scope_mask(host)?;
     }
-    ensure(key.chars().count() >= 12 && key.len() <= 256 && !key.chars().any(char::is_control))?;
+    validate_key(key)?;
     Ok((host, key))
 }
 fn ssh(
@@ -352,13 +393,7 @@ fn copy_ciphertext(mut input: impl Read, mut output: &File, mut limit: u64) -> i
     ensure(check.status.success())?;
     Ok(hash_line(std::str::from_utf8(&check.stdout).map_err(|_| invalid())?)?.to_owned())
 }
-fn encrypt(
-    tar: &mut Command,
-    key: &str,
-    output: &File,
-    home: &Path,
-    limit: u64,
-) -> io::Result<String> {
+fn gpg_pipe(key: &str, home: &Path) -> io::Result<(Command, io::PipeReader)> {
     let (rx, mut tx) = io::pipe()?;
     tx.write_all(key.as_bytes())?;
     tx.write_all(b"\n")?;
@@ -378,17 +413,7 @@ fn encrypt(
             "loopback",
             "--passphrase-fd",
         ])
-        .arg(fd.to_string())
-        .args([
-            "--cipher-algo",
-            "AES256",
-            "--compress-algo",
-            "none",
-            "--output",
-            "-",
-            "--symmetric",
-        ])
-        .stdout(Stdio::piped());
+        .arg(fd.to_string());
     unsafe {
         gpg.pre_exec(move || {
             unsafe extern "C" {
@@ -400,6 +425,26 @@ fn encrypt(
             Ok(())
         });
     }
+    Ok((gpg, rx))
+}
+fn encrypt(
+    tar: &mut Command,
+    key: &str,
+    output: &File,
+    home: &Path,
+    limit: u64,
+) -> io::Result<String> {
+    let (mut gpg, rx) = gpg_pipe(key, home)?;
+    gpg.args([
+        "--cipher-algo",
+        "AES256",
+        "--compress-algo",
+        "none",
+        "--output",
+        "-",
+        "--symmetric",
+    ])
+    .stdout(Stdio::piped());
     let mut src = tar.stdout(Stdio::piped()).spawn()?;
     let result = gpg.stdin(src.stdout.take().unwrap()).spawn();
     drop(gpg);
@@ -430,7 +475,12 @@ fn digest(path: &Path) -> io::Result<String> {
     Ok(hash_line(&out(tool("sha256sum").stdin(f))?)?.to_owned())
 }
 fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
-    let (host, key) = spec(op, arg)?;
+    let (selector, key) = spec(op, arg)?;
+    let (host, mask) = if matches!(op, 43 | 44) {
+        (selector, 15)
+    } else {
+        ("", scope_mask(selector)?)
+    };
     crate::maintenance::resources()?;
     let state = store("vault")?;
     let dest = if host.is_empty() { usb()? } else { &state };
@@ -453,7 +503,7 @@ fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
         kb.saturating_mul(1024).saturating_sub(RESERVE)
     };
     let id = uuid()?;
-    let head = state.join(format!("{user}~{host}.head"));
+    let head = state.join(format!("{user}~{selector}.head"));
     let inv = state.join(format!("{id}.snar"));
     let tmp = state.join(format!(".{id}.tmp"));
     create(&tmp)?;
@@ -493,10 +543,7 @@ fn backup(user: &str, who: &Identity, op: u8, arg: &str) -> io::Result<String> {
         fs::copy(state.join(format!("{base}.snar")), &staged.0)?;
     }
     let home = format!("home/{user}");
-    let mut roots = vec!["etc", "usr", "var/lib", &home];
-    if Path::new("/opt").try_exists()? {
-        roots.push("opt");
-    }
+    let roots = backup_roots(&home, mask, Path::new("/opt").try_exists()?)?;
     for root in &roots {
         let path = Path::new("/").join(root);
         ensure(path.canonicalize()? == path && path.is_dir())?;
@@ -665,6 +712,14 @@ impl Drop for Reader {
     }
 }
 fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
+    scan(file.as_raw_fd(), dest, limit, None)
+}
+fn scan(
+    fd: i32,
+    dest: Option<&Path>,
+    limit: u64,
+    mut vault: Option<&mut vault_read::Inventory>,
+) -> io::Result<String> {
     unsafe {
         let handle = dlopen(c"/usr/lib64/libarchive.so.13".as_ptr(), 2);
         ensure(!handle.is_null())?;
@@ -682,15 +737,19 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
         let r = sym!("archive_read_new", unsafe extern "C" fn() -> Ptr)();
         ensure(!r.is_null())?;
         let _guard = Reader(r, release);
-        for enable in [
-            sym!("archive_read_support_filter_gzip", Init),
-            sym!("archive_read_support_filter_xz", Init),
-            sym!("archive_read_support_filter_zstd", Init),
-            sym!("archive_read_support_format_zip", Init),
-            sym!("archive_read_support_format_tar", Init),
-            sym!("archive_read_support_format_7zip", Init),
-        ] {
-            ensure(enable(r) == 0)?;
+        if vault.is_some() {
+            ensure(sym!("archive_read_support_format_tar", Init)(r) == 0)?;
+        } else {
+            for enable in [
+                sym!("archive_read_support_filter_gzip", Init),
+                sym!("archive_read_support_filter_xz", Init),
+                sym!("archive_read_support_filter_zstd", Init),
+                sym!("archive_read_support_format_zip", Init),
+                sym!("archive_read_support_format_tar", Init),
+                sym!("archive_read_support_format_7zip", Init),
+            ] {
+                ensure(enable(r) == 0)?;
+            }
         }
         let open = sym!(
             "archive_read_open_fd",
@@ -709,7 +768,7 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
             "archive_read_data",
             unsafe extern "C" fn(Ptr, *mut c_void, usize) -> isize
         );
-        ensure(open(r, file.as_raw_fd(), 65536) == 0)?;
+        ensure(open(r, fd, 65536) == 0)?;
         let mut e = std::ptr::null_mut();
         let mut count = 0;
         let mut total = 0u64;
@@ -721,8 +780,21 @@ fn unpack(file: &File, dest: Option<&Path>, limit: u64) -> io::Result<String> {
                 break;
             }
             count += 1;
-            ensure(rc == 0 && !e.is_null() && count <= 10000)?;
+            ensure(
+                rc == 0 && !e.is_null() && count <= if vault.is_some() { 1_000_000 } else { 10000 },
+            )?;
             let raw = name(e);
+            if let Some(ref mut inv) = vault {
+                ensure(!raw.is_null())?;
+                if kind(e) == 0o100000 && symlink(e).is_null() && hardlink(e).is_null() {
+                    if let Ok(path) = CStr::from_ptr(raw).to_str() {
+                        inv.visit(path, size(e), |buf| {
+                            read(r, buf.as_mut_ptr().cast(), buf.len())
+                        })?;
+                    }
+                }
+                continue;
+            }
             ensure(!raw.is_null() && symlink(e).is_null() && hardlink(e).is_null())?;
             let path = entry(CStr::from_ptr(raw).to_str().map_err(|_| invalid())?)?;
             let folder = kind(e) == 0o040000;
@@ -877,6 +949,7 @@ pub fn request(op: u8, arg: &str, user: &str) -> io::Result<String> {
         41..=44 => backup(user, &who, op, arg),
         45 if arg.is_empty() => archives(user),
         46 | 47 => archive(user, &who, arg, op == 47),
+        48 => raw::request(arg),
         49 if arg.is_empty() => {
             let before = cache_size()?;
             run(tool("dnf5").args(["--no-plugins", "--cacheonly", "clean", "packages"]))?;
@@ -884,6 +957,7 @@ pub fn request(op: u8, arg: &str, user: &str) -> io::Result<String> {
         }
         50 | 51 if arg.is_empty() => snapshots(op, arg),
         52 if key_id(arg) => snapshots(op, arg),
+        53..=59 => vault_read::request(op, arg, user, &who),
         _ => Err(invalid()),
     }
 }
@@ -904,6 +978,31 @@ mod tests {
         assert!(manifest(&format!("../{base} {a}")).is_err());
         assert!(manifest(&format!("{base} {a} extra")).is_err());
         assert!(manifest(&format!("{base} invalid")).is_err());
+    }
+    #[test]
+    fn scoped_usb_backups_are_canonical_and_separate() {
+        for bad in ["@0", "@15", "@01", "@+1", "@-1", "@../../a", "host", "@1:"] {
+            assert!(scope_mask(bad).is_err());
+        }
+        assert_eq!(scope_mask("").unwrap(), 15);
+        assert!(spec(41, "@1|secret secret").is_ok());
+        assert!(spec(43, "@1|secret secret").is_err());
+        assert_eq!(
+            backup_roots("home/test", 1, true).unwrap(),
+            vec!["home/test"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 4, true).unwrap(),
+            vec!["usr", "opt"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 10, false).unwrap(),
+            vec!["etc", "var/lib"]
+        );
+        assert_eq!(
+            backup_roots("home/test", 15, true).unwrap(),
+            vec!["etc", "usr", "var/lib", "home/test", "opt"]
+        );
     }
     #[test]
     fn destinations_and_secrets() {
@@ -976,7 +1075,7 @@ mod tests {
     }
     #[test]
     fn refuse_unknown_archive_actions() {
-        for op in [40u8, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] {
+        for op in [40u8, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] {
             assert!(request(op, "../../user", "demo").is_err());
         }
         assert!(request(40, "", "../../root").is_err());

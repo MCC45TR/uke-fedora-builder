@@ -1,39 +1,51 @@
 // SPDX-License-Identifier: MIT
 // Persistent preferences contain no session handles or credentials.
 static constexpr const char *prefPath = "/system/var/lib/uke-recovery/grafit.conf";
+static constexpr array<int,6> timeouts={0,15,30,60,120,300};
+static bool validTimeout(int t){return find(timeouts.begin(),timeouts.end(),t)!=timeouts.end();}
+bool brightness(int percent) {
+    if(percent<5||percent>100||backlightOff)return false;
+    lights.automatic(false,false);
+    if(b&&!grafit::setBrightness(percent))return false;
+    manualBrightness=health.brightness=percent;
+    dirty=true;
+    return true;
+}
+// v1/v2 are read only for migration. Never remount the Fedora root to save UI state.
+bool preferenceError=false;
+RecoveryPrefs previousPrefs{};
 void preferences(bool save) {
-#ifdef GRAFIT_UI_TEST
-    return;
-#endif
-    if (!b || getpid() != 1)
+    if(!b || getpid()!=1 || !recovery_preferences) return;
+    RecoveryPrefs pref{};
+    if(save){
+        if(page!=Settings)return;
+        pref={{scale,light,idle,privateIdle,login,hidden,readOnly,tr,turkish,locked,recordMask,
+               screenSeconds,manualBrightness,locked?(pendingRotation>=0?pendingRotation:p.rot):0,
+               accentChoice,0},{}};
+        auto locale=localeCode();
+        if(locale.size()>=sizeof(pref.language)){preferenceError=true;return;}
+        memcpy(pref.language,locale.data(),locale.size());
+        if(!memcmp(&pref,&previousPrefs,sizeof(pref)))return;
+        preferenceError=recovery_preferences(b,&pref,true)!=0;
+        if(!preferenceError) previousPrefs=pref;
         return;
-    if (save && (!authenticated() || page != Settings || action(b, 72, nullptr, nullptr)))
-        return;
-    struct ReturnToReadOnly {
-        Backend *backend;
-        ~ReturnToReadOnly() {
-            if (backend)
-                action(backend, 73, nullptr, nullptr);
-        }
-    } guard{save ? b : nullptr};
+    }
+    int result=recovery_preferences(b,&pref,false);
+    if(result==0){
+        auto v=pref.value;
+        scale=v[0];light=v[1];idle=v[2];privateIdle=v[3];login=v[4];hidden=v[5];
+        readOnly=v[6];tr=v[7];turkish=v[8];locked=v[9];recordMask=v[10];screenSeconds=v[11];
+        if(v[12]>=5&&grafit::setBrightness(v[12]))manualBrightness=v[12];
+        if(locked)pendingRotation=v[13];
+        accentChoice=v[14];
+        setLocale(pref.language);
+        previousPrefs=pref;return;
+    }
+    preferenceError=result<0;
     for (auto path : {"/system/var", "/system/var/lib", "/system/var/lib/uke-recovery"}) {
         struct stat dir{};
         if (lstat(path, &dir) || !S_ISDIR(dir.st_mode) || dir.st_uid != 0 || (dir.st_mode & 0022))
             return;
-    }
-    if (save) {
-        string temp = string(prefPath) + ".new";
-        int fd = open(temp.c_str(), O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
-        if (fd < 0)
-            return;
-        bool ok =
-            dprintf(fd, "1 %d %d %d %d %d %d %d %d %d %d %d\n", scale, light, idle, privateIdle,
-                    login, hidden, readOnly, tr, turkish, locked, recordMask) > 0 &&
-            fsync(fd) == 0;
-        int result = close(fd);
-        if (!ok || result || rename(temp.c_str(), prefPath))
-            unlink(temp.c_str());
-        return;
     }
     int fd = open(prefPath, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
     if (fd < 0)
@@ -45,9 +57,13 @@ void preferences(bool save) {
                 read(fd, data, 128) == st.st_size;
     close(fd);
     int z, d, a, k, l, h, m, tv, kv, o, mask;
-    if (!safe || sscanf(data, "1 %d %d %d %d %d %d %d %d %d %d %d", &z, &d, &a, &k, &l, &h, &m, &tv,
-                        &kv, &o, &mask) != 11)
-        return;
+    int version, timeout=60, bright=-1, rot=0;
+    if(!safe)return;
+    int n=sscanf(data,"%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d",
+        &version,&z,&d,&a,&k,&l,&h,&m,&tv,&kv,&o,&mask,&timeout,&bright,&rot);
+    if(!((n==12 && version==1)||(n==15 && version==2)) ||
+       (l!=0&&l!=1) || !validTimeout(timeout) || rot<0 || rot>3 ||
+       (bright!=-1 && (bright<5 || bright>100)))return;
     if (z < 6 || z > 12 || !(a == 0 || a == 30 || a == 60 || a == 120 || a == 300) ||
         !(k == 60 || k == 90 || k == 180) || mask < 0 || mask > 15)
         return;
@@ -55,7 +71,11 @@ void preferences(bool save) {
     light = d;
     idle = a;
     privateIdle = k;
-    login = l;
+    // v1 stored the old opt-in default even when the user had never changed it.
+    login = version==1 || l;
+    screenSeconds=timeout;
+    if(bright>=5 && grafit::setBrightness(bright))manualBrightness=bright;
+    if(o && version==2)pendingRotation=rot;
     hidden = h;
     readOnly = m;
     tr = tv;
@@ -65,7 +85,14 @@ void preferences(bool save) {
 }
 void refreshHealth() {
     if (b) {
-        auto sample = grafit::health(false, slot, tr);
+        auto sample = grafit::health(false, slot, healthLanguage(),status(b,29)==1);
+        // A private network session owns /system. Keep the last verified
+        // installation data while the UI cannot see the mounted OS.
+        if(netFd>=0 && sample.installDate=="—"){
+            sample.installAge=health.installAge;
+            sample.installDate=health.installDate;
+            sample.os=health.os;
+        }
         auto sensors = grafit::indicators::sample();
         auto ports = usbLines(0);
         if (ports.size() != 7)
@@ -77,7 +104,7 @@ void refreshHealth() {
             sample.cpuHot != health.cpuHot || sample.uptime != health.uptime ||
             sample.cpu != health.cpu || sample.gpu != health.gpu ||
             sample.charge != health.charge || sample.batteryTemp != health.batteryTemp ||
-            sample.brightness != health.brightness;
+            sample.installAge!=health.installAge || sample.brightness != health.brightness;
         if (page == Settings && settingsTab == 5) {
             sample.slotA = health.slotA;
             sample.slotB = health.slotB;
@@ -133,11 +160,47 @@ string settingsName(int i) const {
                              "USB aygıtları", "Açılış ve yuvalar", "Günlükler", "Hakkında"};
     const char *enNames[] = {"Display and CPU",     "Lock and session", "Privacy", "Language and input",
                              "USB devices", "System slots",     "Logs",    "About"};
-    return tr ? trNames[i] : enNames[i];
+    return L(trNames[i], enNames[i]);
 }
 int settingsTab = 0;
+static constexpr int perPage = 12;
+static constexpr int languagePages = (size(i18n::locales) + perPage - 1) / perPage;
+int languagePage = 0;
+bool languageOpen = false;
+void languageGrid(Rect area) {
+    int gap = u(7);
+    int cols = vertical ? 2 : 3;
+    int rows = perPage/cols;
+    Rect nav = area.cell(0, rows, 1, rows+1, gap);
+    for (int n=0; n<perPage; ++n) {
+        int index = languagePage*perPage + n;
+        if (index >= int(size(i18n::locales))) break;
+        auto &l = i18n::locales[index];
+        auto cell = area.cell(n%cols,n/cols,cols,rows+1,gap);
+        chip(cell, LangFirst+n, string(l.lookup("Language name")), l.code == localeCode());
+    }
+    chip(nav.cell(0,0,3,1,gap), LangFirst+perPage, "←");
+    label(nav.cell(1,0,3,1,gap), to_string(languagePage+1)+" / "+to_string(languagePages),18,fg,1);
+    chip(nav.cell(2,0,3,1,gap), LangFirst+perPage+1, "→");
+}
+bool languagePress(int id) {
+    int n = id-LangFirst;
+    if (n<0 || n>perPage+1) return false;
+    if (n>=perPage)
+        languagePage = (languagePage + (n==perPage ? -1 : 1) + languagePages)%languagePages;
+    else {
+        int index = languagePage*perPage+n;
+        if (index >= int(size(i18n::locales))) return true;
+        setLocale(i18n::locales[index].code);
+        languageOpen = false;
+        refreshHealth();
+        if (page == Settings) preferences(true);
+    }
+    dirty = true;
+    return true;
+}
 void settings() {
-    heading(L("Ayarlar", "Settings"));
+    heading(preferenceError?L("Ayarlar · Kaydedilemedi","Settings · Could not save"):L("Ayarlar", "Settings"));
     Rect a = content(), side = a;
     int gap = u(14);
     if (vertical) {
@@ -175,7 +238,8 @@ void settings() {
     };
     if (settingsTab == 0) {
         panel(band(0, 27), cell);
-        label(line(2), L("Arayüz ölçeği", "Interface scale"), 21, fg);
+        label(line(2).cell(0,0,2,1), L("Arayüz ölçeği", "Interface scale"), 21, fg);
+        chip(line(2).cell(1,0,2,1),3101,L("Vurgu","Accent")+" · "+(accentChoice?to_string(accentChoice):L("Oto","Auto")),true);
         choices(line(14), ScaleFirst, {"1.5×", "1.75×", "2×", "2.25×", "2.5×", "2.75×", "3×"},
                 scale - 6);
         panel(band(30, 56), cell);
@@ -213,14 +277,20 @@ void settings() {
                 : idle == 120 ? 3
                               : 4);
         panel(band(32, 43), cell);
-        toggle(line(34), LoginToggle,
+        toggle(line(34), (netFd>=0||guest()) ? 0 : LoginToggle,
                L("Açılışta kullanıcı parolası sor", "Authenticate at startup"), login);
         label(line(46), L("Hassas ekranları kilitle", "Lock private screens"), 18, muted);
         choices(line(59), PrivacyFirst, {"60 s", "90 s", "180 s"},
                 privateIdle == 60   ? 0
                 : privateIdle == 90 ? 1
                                     : 2);
-        chip(line(82), ScreenLock, L("Şimdi kilitle", "Lock now"), true);
+        label(line(72),L("Ekranı kapat", "Screen off"),18,fg);
+        auto row=line(84);
+        row.w=row.w*3/4;
+        choices(row,1060,{L("Yok","Off"),"15s","30s","1m","2m","5m"},
+                int(find(timeouts.begin(),timeouts.end(),screenSeconds)-timeouts.begin()));
+        auto lock=line(84);lock.x+=row.w+u(6);lock.w-=row.w+u(6);
+        chip(lock, ScreenLock, L("Kilitle", "Lock"), true);
     } else if (settingsTab == 2) {
         panel(band(0, 60), cell);
         toggle(line(3), HiddenToggle, L("Gizli dosyaları sakla", "Hide hidden files"), hidden);
@@ -232,12 +302,10 @@ void settings() {
              L("Kilitlenince yetkiler kapanır.", "Locking ends authorization."),
              artwork::sessionLock);
     } else if (settingsTab == 3) {
-        panel(band(0, 68), cell);
-        label(line(3), L("Arayüz dili", "Interface language"), 21, fg);
-        choices(line(16), LangFirst, {"Türkçe", "English"}, !tr);
-        label(line(36), L("Klavye düzeni", "Keyboard layout"), 21, fg);
-        choices(line(49), KbFirst, {"Türkçe Q", "English US"}, !turkish);
-        label(line(75), "Ctrl   Alt   Esc   Tab   Home   End   PgUp   PgDn   ↑ ↓ ← →", 18, muted);
+        label(line(0), L("Dil", "Language"), 21, fg);
+        languageGrid(band(13,55));
+        label(line(69), L("Klavye düzeni", "Keyboard layout"), 21, fg);
+        choices(line(82), KbFirst, {"Türkçe Q", "English US"}, !turkish);
     } else if (settingsTab == 4) {
         panel(band(0, 50), cell);
         rowInfo(line(3), L("Fare", "Mouse"), mouse ? L("Bağlı", "Connected") : "—");
@@ -285,14 +353,14 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.4.0", 23, fg);
+        label(r, "Uke Recovery    3.15.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());
         rowInfo(line(38), L("Sistem yuvası", "System slot"), slotLabel());
         rowInfo(line(49), L("Ekran", "Display"), to_string(p.w) + " × " + to_string(p.h));
         rowInfo(line(60), L("Kurulum", "Installation"),
-                installation.valid ? installation.label(tr) : health.os + " · ARM64");
+                installation.valid ? string(t(installation.label(false))) : health.os + " · ARM64");
         rowInfo(line(71), L("İlk kurulum", "First install"),
                 health.installDate + " · " + health.installAge);
         label(line(87), L("Bağımsız Recovery · PID 1", "Standalone Recovery · PID 1"), 17, muted);

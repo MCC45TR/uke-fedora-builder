@@ -1,4 +1,16 @@
-# Uke Linux Recovery 3.4.0
+# Uke Linux Recovery 3.15.0
+
+See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
+
+The power key locks the screen. Swipe up to reveal sign-in or release a short drag to return.
+Drag the brightness track or a partition size slider, and scroll file lists vertically.
+After the first local sign-in, Recovery tries the last eligible saved Wi-Fi profile.
+The install wizard displays the declared desktop, filesystem, shell, boot layout,
+channel and kernel even for unsigned Fastboot ZIPs. A declared profile does not grant
+write access. Only signed archives can be staged. Archive scripts are never run.
+USB serial and ADB wait up to 20 seconds for the host in the background.
+A setup timeout preserves the local session after revalidating the account.
+
 
 Recovery reads the private clock anchor from the read-only Fedora installation
 and verifies the complete regional ADSP firmware set in RAM before loading it.
@@ -102,7 +114,7 @@ Serial can also use the active network administrator after a fresh tap.
 Back keeps standalone serial and networking running. Reopen the corresponding
 page to stop each service. Locking ends both. USB disconnect ends serial.
 
-Use CDC ACM at 115200 8N1. Standalone serial has a private 32 MiB RAM
+Use CDC ACM at 115200 8N1. Standalone serial has a private dynamically sized RAM
 workspace, cleared on exit. Run `help` for the Rust commands. The interpreter
 supports quoting, escapes, pipelines, redirects and conditional lists. It
 handles UTF-8 text up to 64 KiB per stage and 512 bytes per command line.
@@ -214,7 +226,18 @@ The exchange backend requires a separately provisioned exchangeable root.
 A bare mounted userdata root has no such activation path. The development
 archive omits the signing trust anchor and live activation profile.
 
-Normal reboot is available. In the standalone image A/B and rescue requests require a trusted
+The locally authorized serial shell accepts `reboot`, `reboot targets` and
+`reboot check TARGET`. The USB PC companion uses `ukerec reboot TARGET`.
+Use `ukerec services stop` to close network and file sessions first. SSH
+cannot request a restart. Active transfers, maintenance, locks and interactive
+confirmation screens block the command.
+
+The normal target is `system`. Use `linux` or `fedora` for a verified
+userdata installation. The `fastboot` alias enters the bootloader like
+`bootloader`. It does not start fastbootd. Both bootloader and `recovery`
+require the board's bound reboot-mode driver. Use `poweroff` for shutdown.
+The current slot can be named `A` or `B`. Switching slots, booting Android
+from mixed layouts, and rescue requests require a trusted
 offline adapter for the existing guarded deployment workflow. This image
 does not include one. The ordinary updater checks the running Fedora
 kernel, selected boot slot, installed bundle and approved rollback state.
@@ -267,9 +290,19 @@ pointer. The terminal sends Ctrl, Alt, Esc, Tab and navigation sequences.
 Automatic brightness uses the dual light sensor. Moving the slider disables
 automatic control. The flashlight switches off at lock, exit or after 60 seconds.
 
-Enable startup authentication to reuse a local administrator session until
-lock. Passwords are never saved. Persistent settings require an authenticated
-session and a writable installation. The file manager opens the identified
+Installations with a Fedora administrator ask for a password by default.
+An authenticated administrator can turn this off in Settings. Systems without
+an eligible account keep the guest menus. Screen blanking is independent of
+the session lock. Choose off, 15, 30, 60 (default), 120 or 300 seconds.
+The first tap wakes the display without activating a button. Use
+`ukerec display timeout 60`, `ukerec display brightness 50` (5–100) or
+`ukerec display brightness auto` for session changes. Automatic rotation uses
+the installed sensor services after local login. Check `ukerec diag rotation`
+for sensor availability. Settings remain accessible while Wi-Fi runs.
+Boot slot changes require ending active services first.
+
+An authenticated administrator session lasts until lock. Passwords are never saved. Persistent settings require an authenticated
+session and a healthy persist volume. The file manager opens the identified
 Fedora root for writing only after authentication. The worker drops privileges
 to the selected user. It confines operations to the user's home and one
 eligible USB volume. Backups and copies verify bytes before publication.
@@ -303,7 +336,8 @@ remain unavailable. On the SSH page set a temporary password of at least 12
 characters and connect as recovery. This host has a new key on each network
 session. Compare the full fingerprint before trusting it. The account gets
 the limited Rust shell, without SFTP or access to installed user data.
-The worker uses its own /run and DNS configuration and exits with the session.
+The worker keeps DNS, DHCP leases, connection timestamps, and observed access
+points in session memory. Saved connection profiles in /etc remain available.
 No display manager or regular Fedora service manager starts.
 
 - **Wi-Fi** lists signal strength, security, band and saved profiles.
@@ -410,8 +444,8 @@ Lock rotation to freeze the current angle.
 
 ### Language and encrypted storage
 
-Recovery reads the installed system locale when available. The Turkish and
-English interface settings are independent of the keyboard layout.
+Recovery reads the installed system locale when available. The [catalogs](po/README.md)
+cover all Grafit screens in 99 locales. The keyboard layout is independent.
 
 The independent development initramfs can request a LUKS2 passphrase for
 an identified Linux partition and inspect the unlocked ext4 root read-only.
@@ -458,8 +492,8 @@ partition is left to the installer, which verifies its own readback.
 
 Recovery keeps its own log on the `persist` partition in
 `uke-linux-recovery/logs/recovery.log`. It creates the two directories
-(mode 0700) and the file (mode 0600, exactly 1 MiB) on first use and never
-touches anything else on `persist`. The file holds eight 128 KiB slots, one
+(mode 0700) and the file (mode 0600, exactly 1 MiB) on first use. Only the Recovery directory
+is used on `persist`. The file holds eight 128 KiB slots, one
 per Recovery boot; a new boot replaces only the oldest slot.
 
 Events are kept in memory and written at a few points only: before
@@ -516,3 +550,83 @@ refer to temporary RAM. USB backup needs a supported drive when starting
 the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
+
+
+### Recovery 3.14.0
+
+The Online tab checks the selected Fedora profile, network and repository availability. It compares the newest advertised kernel against the running version. The check never formats a mounted system. The tablet asks for a username only for Plasma Mobile. Password creation, disk activation and the final reboot require a separate installation stage.
+
+The RAM viewer reads manifest and Fastboot targets from local ZIPs up to 3 GiB. This inspection never authorizes writes. Only the independently pinned installation profile can enter the existing write flow.
+
+### Recovery 3.13.0
+
+After local sign-in, Recovery can reconnect to a recent saved network. The display shows installation age using a verified PMIC time anchor and uses the active USB data connection to distinguish PC charging. File lists and size controls follow touch input. The Fastboot preview includes system and desktop selections.
+
+### Recovery 3.12.0
+
+All 99 languages now cover the full screen catalog, including lock-screen
+dates, installation warnings, diagnostic summaries and error help. The
+renderer shares glyphs between labels and keeps shaped words intact when
+wrapping help text. Commands, file names and raw log output keep their
+original spelling.
+
+### Recovery 3.11.0
+
+- [Manage USB partitions](DISKS.md) from the disk map. Review the physical
+  drive and sector range before confirming any write.
+- [Back up an A/B boot image](RAW.md) to encrypted storage, verify the
+  saved data or export a new unencrypted file.
+- [Adjust the RAM terminal and ZRAM](MEMORY.md) for this boot. The
+  performance panel includes memory pressure and swap controls.
+- Localized main tiles include their descriptions. The Arabic, Hebrew,
+  Persian and Uyghur interfaces use right-to-left navigation on the home
+  screen and section cards. Missing messages fall back to English.
+
+### Recovery 3.10.1
+
+- Keep temporary NetworkManager state separate from the installed Fedora system.
+
+### Recovery 3.10.0
+
+The Grafit panel retains its navigation and touch confirmation flow. Open
+System and disk for the new disk map and performance charts. The map separates
+free regions and existing GPT extents. Use the arrows for very small regions.
+The internal layout opens the dedicated provisioning planner. For idle
+removable USB disks, select a free region, set the size in MiB and review
+the exact operation. Only creating a Linux data entry and undoing the most
+recent unused creation can write the table. Check the selected device
+before confirming. A GPT snapshot in RAM is lost when Recovery exits.
+
+The performance view samples the kernel's RAM, swap, ZRAM, processor,
+disk and network counters every one, two or five seconds while visible.
+The first sample establishes the reference. Disk rates cover whole sd
+devices. Network rates combine receive and transmit traffic except loopback.
+
+In Repair, open Check system and Fedora repair center. Select one of
+18 reports. The RPM database, SELinux, fstab, desktop and permissions
+tools offer an additional explicit review before applying a repair.
+Service, network, package and boot chain reports are diagnostic.
+Use Fedora packages for signed DNF transactions. A terminal session,
+including writable chroot access, requires local authorization. See
+[Shell](SHELL.md) for available commands and their execution environments.
+
+On supported pages open the status panel and select Screenshot to save
+a PNG in the authenticated user's home folder. This requires an idle
+session with networking, serial and USB storage disconnected, a healthy
+battery and at least 40 percent charge. Input pages and terminals are
+excluded. Check the screen for personal data before saving.
+
+Display preferences, scale, rotation, theme, accent, language, keyboard
+layout and lock choices use a validated 96-byte record in
+`persist/uke-linux-recovery/settings.bin`. Only the local authenticated
+administrator can save these choices. The Recovery log and preferences
+share an exclusive mount interval and release the filesystem after use.
+Unsafe links, unsupported values, insufficient space and invalid checksums
+are rejected. The legacy Fedora file is read only as a fallback. No
+passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.15.0
+
+On a fresh Plasma Mobile image marked for enrollment, use the tablet touchscreen in Recovery to choose a local name and enter the password twice before the first Fedora login. Start Fedora to finish creating the account. Recovery stores only a salted yescrypt verifier. Existing users, unmarked roots and remote sessions cannot use this flow.
+
+USB sessions now advertise USB 3.2 Gen 2 where supported. The cable, host port and controller determine the negotiated speed. ADB sideload negotiates up to 64 KiB per payload and accepts one optional zero-length packet after a packet-aligned transfer. The host still needs local authorization. Uploading a ZIP does not grant permission to write partitions.

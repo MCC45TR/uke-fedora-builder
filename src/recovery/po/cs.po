@@ -1,0 +1,3555 @@
+# Uke Recovery, cs. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: cs\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Úplné zálohování"
+
+msgid "   Incremental"
+msgstr "   Inkrementální zálohování"
+
+msgid "   Path too long"
+msgstr "   Cesta příliš dlouhá"
+
+msgid "   ·   Connected"
+msgstr "   ·   Připojen"
+
+msgid "   ·   First "
+msgstr "   ·   První "
+
+msgid "   ·   Saved"
+msgstr "   ·   Zachráněno"
+
+msgid " GB free"
+msgstr " GB volného prostoru"
+
+msgid " day"
+msgstr " den"
+
+msgid " days"
+msgstr " dny"
+
+msgid " entries   ·   "
+msgstr " Záznamy   ·   "
+
+msgid " free"
+msgstr " volný"
+
+msgid " items"
+msgstr " Položky"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " Sítě   ·   Vyberte přístupový bod"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " Výběr vybraných položek"
+
+msgid " · Active"
+msgstr " · Aktivní"
+
+msgid " · External disk"
+msgstr " · Externí disk"
+
+msgid " · Fast"
+msgstr " · Rychle"
+
+msgid " · High"
+msgstr " · Vysoká"
+
+msgid " · Lowest battery"
+msgstr " · Nejnižší stav baterie"
+
+msgid " · No battery data"
+msgstr " · Žádné údaje o baterii"
+
+msgid " · Standard"
+msgstr " · Standardní"
+
+msgid " · Trickle"
+msgstr " · Pomalé nabíjení baterie"
+
+msgid "+ Folder"
+msgstr "+ Složka"
+
+msgid "+ New folder"
+msgstr "+ Nová složka"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Odstraní pouze stažené balíčky RPM. Nainstalované aplikace a osobní soubory zůstanou nedotčeny."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Alespoň 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimální rezerva"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB zarovnání · super zůstává s Androidem."
+
+msgid "18 checks · Review the report first"
+msgstr "18 kontrol · Nejprve zkontrolujte hlášení"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Zpět udržuje shell v chodu"
+
+msgid "32 days"
+msgstr "32 dní"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A Btrfs root Podpora subvolume a snapshot jsou vyžadovány."
+
+msgid "A modified super requires matching stock images."
+msgstr "Modifikovaný super vyžaduje odpovídající stock obrázky."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Byl nalezen předchozí protokol jádra. Před restartem exportujte pstore."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Je vytvořen samostatný podsvazek. Běžící systém a výběr spouštění zůstávají beze změny."
+
+msgid "A single eligible USB drive is required."
+msgstr "Je vyžadována jedna způsobilá jednotka USB."
+
+msgid "A trusted system keyring is required."
+msgstr "Je vyžadována důvěryhodná systémová klíčenka."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB umožňuje domácí přenos souborů a diagnostiku. Ověřte klíč nového počítače zvlášť. Odpojení ukončí relaci."
+
+msgid "ADB keys"
+msgstr "ADB klíče"
+
+msgid "About"
+msgstr "O aplikaci"
+
+msgid "Accent"
+msgstr "Akcent"
+
+msgid "Actions"
+msgstr "Činnosti"
+
+msgid "Active slot "
+msgstr "Aktivní slot "
+
+msgid "Active slot  "
+msgstr "Aktivní slot  "
+
+msgid "Active · Manage"
+msgstr "Aktivní · Spravovat"
+
+msgid "Add"
+msgstr "Přidat"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Přidejte nejprve svůj klíč. Všechna SSH spojení budou uzavřena a přihlašování heslem bude zastaveno. SSH zůstane vypnuté, pokud není k dispozici klíče."
+
+msgid "Adjust capacity"
+msgstr "Nastavte kapacitu"
+
+msgid "Administrator authentication"
+msgstr "Ověření správce"
+
+msgid "Administrator session"
+msgstr "Relace správce"
+
+msgid "Advanced"
+msgstr "Pokročilé"
+
+msgid "Advanced profile required"
+msgstr "Požadován pokročilý profil"
+
+msgid "Advanced roles"
+msgstr "Pokročilé role"
+
+msgid "After · Android + Fedora"
+msgstr "Po · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Zarovnání"
+
+msgid "All"
+msgstr "Vše"
+
+msgid "All partitions"
+msgstr "Všechny oddíly"
+
+msgid "Allocate space to both systems."
+msgstr "Přidělte prostor pro oba systémy."
+
+msgid "Allow ADB access?"
+msgstr "Povolit ADB přístup?"
+
+msgid "Allow once"
+msgstr "Povolit jednou"
+
+msgid "Allow serial shell?"
+msgstr "Povolit sériový shell?"
+
+msgid "Allow this computer?"
+msgstr "Povolit tomuto počítači?"
+
+msgid "Always allow"
+msgstr "Vždy povolit"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Senzor okolního světla není k dispozici."
+
+msgid "An administrator password is required."
+msgstr "Je vyžadováno heslo správce."
+
+msgid "Analyze"
+msgstr "Analyzuj"
+
+msgid "Android and OTA"
+msgstr "Android a OTA"
+
+msgid "Android layout"
+msgstr "Android rozložení"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Alespoň 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonym"
+
+msgid "Any"
+msgstr "Jakýkoliv"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Každý, kdo má přístup k jednotce, může tento nový soubor číst. Žádný oddíl nebude zapsán."
+
+msgid "Applied until reboot"
+msgstr "Aplikováno až do restartu"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Použít automatické opravy e2fsck. Nejprve zálohovat. Pokračovat?"
+
+msgid "Approval pending"
+msgstr "Čeká se na schválení"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Schválit nový počítač na obrazovce ADB."
+
+msgid "April"
+msgstr "dubna"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Archive already exists."
+msgstr "Archiv již existuje."
+
+msgid "Archive and vault"
+msgstr "Archiv a trezor"
+
+msgid "Archive operation"
+msgstr "Archivní operace"
+
+msgid "Archive operation failed. Retry."
+msgstr "Operace archivace se nezdařila."
+
+msgid "Archives"
+msgstr "Archivy"
+
+msgid "Assume full ZIP"
+msgstr "Předpokládejte plný ZIP"
+
+msgid "At least 12 characters"
+msgstr "Alespoň 12 znaků"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Alespoň 12 znaků · Pouze důvěryhodná síť Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Alespoň 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Alespoň 50 GiB · Pouze prostor"
+
+msgid "At least 64 GiB"
+msgstr "Alespoň 64 GiB"
+
+msgid "August"
+msgstr "srpna"
+
+msgid "Authenticate at startup"
+msgstr "Ověřit při spuštění"
+
+msgid "Authenticate for repair"
+msgstr "Ověření pro opravu"
+
+msgid "Authentication"
+msgstr "Ověření"
+
+msgid "Authentication failed"
+msgstr "Ověření se nezdařilo"
+
+msgid "Auto"
+msgstr "Automaticky"
+
+msgid "Auto-rotate"
+msgstr "Automatické otáčení"
+
+msgid "Automatic brightness"
+msgstr "Automatická regulace jasu"
+
+msgid "Automatic diagnosis"
+msgstr "Automatická diagnostika"
+
+msgid "Available"
+msgstr "Dostupné"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Back to partitions"
+msgstr "Zpět na příčky"
+
+msgid "Back to split"
+msgstr "Zpět na split"
+
+msgid "Back up over SSH"
+msgstr "Zálohování přes SSH"
+
+msgid "Backup"
+msgstr "Záloha"
+
+msgid "Backup acknowledgment"
+msgstr "Potvrzení o zálohování"
+
+msgid "Backup mismatch"
+msgstr "Neshoda záloh"
+
+msgid "Backup passphrase"
+msgstr "Záložní přístupová fráze"
+
+msgid "Backup tools"
+msgstr "Nástroje pro zálohování"
+
+msgid "Backup verified · Review install"
+msgstr "Záloha ověřena · Zkontrolovat instalaci"
+
+msgid "Backups"
+msgstr "Zálohy"
+
+msgid "Bad"
+msgstr "Špatně"
+
+msgid "Bad image digest"
+msgstr "Špatný kontrolní součet obrázku"
+
+msgid "Bad sparse header"
+msgstr "Neplatná hlavička řídkého obrázku"
+
+msgid "Battery"
+msgstr "Baterie"
+
+msgid "Battery and temperature"
+msgstr "Baterie a teplota"
+
+msgid "Battery health"
+msgstr "Zdraví baterie"
+
+msgid "Battery temperature"
+msgstr "Teplota baterie"
+
+msgid "Battery, thermals and storage"
+msgstr "Baterie, teploty a úložiště"
+
+msgid "Before and after"
+msgstr "Před a po"
+
+msgid "Before · "
+msgstr "Před · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Pouze prázdné USB. Nelze vrátit zpět. Neodpojujte."
+
+msgid "Blocked"
+msgstr "Blokován"
+
+msgid "Boot"
+msgstr "Zavedení systému"
+
+msgid "Boot and error logs"
+msgstr "Záznamy o spuštění a chybách"
+
+msgid "Boot and slots"
+msgstr "Boot a sloty"
+
+msgid "Boot chain"
+msgstr "Řetěz na boty"
+
+msgid "Boot events"
+msgstr "Boot události"
+
+msgid "Boot logs"
+msgstr "Zaváděcí protokoly"
+
+msgid "Boot rescue"
+msgstr "Záchrana lodí"
+
+msgid "Boot rescue?"
+msgstr "Záchrana lodi?"
+
+msgid "Boot slot A?"
+msgstr "Spustit ze slotu A?"
+
+msgid "Boot slot B?"
+msgstr "Spustit ze slotu B?"
+
+msgid "Boot slots"
+msgstr "Boot sloty"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Boot state · Vyžadováno 4 MiB"
+
+msgid "Boot system A"
+msgstr "Spustit systém A"
+
+msgid "Boot system B"
+msgstr "Spustit systém B"
+
+msgid "Boot timeout"
+msgstr "Uplynul časový limit spouštění"
+
+msgid "Brightness"
+msgstr "Jas"
+
+msgid "Brightness control unavailable."
+msgstr "Ovládání jasu není k dispozici."
+
+msgid "Browse archives"
+msgstr "Procházet archivy"
+
+msgid "Browse files"
+msgstr "Procházet soubory"
+
+msgid "Browse members"
+msgstr "Procházet členy"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs ·   Vybrat pro klonování"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs snapshoty"
+
+msgid "Busy or duplicate target"
+msgstr "Cíl je zaneprázdněn nebo duplicitní"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Pouze pro čtení"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   zápis povolen"
+
+msgid "CHROOT options"
+msgstr "Možnosti CHROOTu"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrátor · Zapisovatelný"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Obnovení DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Opravárenský systém"
+
+msgid "CPU auto"
+msgstr "Automatické řízení CPU"
+
+msgid "CPU saver"
+msgstr "Spořič CPU"
+
+msgid "Cache"
+msgstr "Mezipaměť"
+
+msgid "Calibration required"
+msgstr "Je vyžadována kalibrace"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Nelze najít nebo připojit Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Nelze zkontrolovat soubory."
+
+msgid "Cannot open file session."
+msgstr "Nelze otevřít relaci souboru."
+
+msgid "Cannot open provisioning input"
+msgstr "Nelze otevřít položku provisioningu"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Nelze číst archiv. Odkazy, speciální soubory a nebezpečné cesty jsou odmítány. Limit 10,000 Záznamy a záznamy 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nelze číst klíče"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Tento archiv nelze použít. Zkontrolujte podpis vydavatele."
+
+msgid "Capacity"
+msgstr "Kapacita"
+
+msgid "Capacity unknown"
+msgstr "Kapacita neznámá"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Zkontrolujte své přihlašovací údaje, baterii a připojení USB."
+
+msgid "Change GPT"
+msgstr "Změna GPT"
+
+msgid "Changed"
+msgstr "Změněno"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Změny jsou uloženy na disk. Nesprávný příkaz může zabránit Fedora od začátku. Zadejte následující příkaz: exit Chci odejít."
+
+msgid "Charging"
+msgstr "Nabíjení baterie"
+
+msgid "Check"
+msgstr "Verify"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Verify Fedora Nástroje a oprávnění."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Zkontrolujte USB, velikost ZIP a volnou RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Zkontrolujte Wi-Fi a SSH klíč."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Zkontrolujte Wi-Fi, SSH cíl, known_hosts a id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Kontrola a oprava ext4"
+
+msgid "Check available memory and session."
+msgstr "Zkontrolujte dostupnou paměť a relaci."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Zkontrolujte stav baterie, nabití (alespoň 40%), Fedora Kosmický prostor (8 GiB) a limity archivu. Dovolená 2 GiB zdarma na místě určení."
+
+msgid "Check battery, packages and storage."
+msgstr "Zkontrolujte baterii, balení a skladování."
+
+msgid "Check charge and free space."
+msgstr "Zkontrolujte nabíjení a volné místo."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Kontrola se nezdařila. GPT nezměněno."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Kontrola selhala. Zkontrolujte hlasitost a baterii."
+
+msgid "Check kernel"
+msgstr "Kontrola jádra"
+
+msgid "Check password length"
+msgstr "Zkontrolujte délku hesla"
+
+msgid "Check space and battery."
+msgstr "Zkontrolujte místo a baterii."
+
+msgid "Check system"
+msgstr "Kontrolní systém"
+
+msgid "Check system health"
+msgstr "Kontrola stavu systému"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Zkontrolujte USB řetězec, heslo, mezeru a název cíle. Existující soubory nejsou nikdy přepsány."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Zkontrolujte datový kabel a port USB v počítači a zkuste připojení znovu."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Zkontrolujte USB disk ext4 a heslo. Číst lze pouze podporované, nečinné oddíly. Existující soubory jsou zachovány."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Zkontrolujte úplnou zálohu a všechny odkazy na stejném cíli a v případě potřeby spusťte novou úplnou Zálohu."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Zkontrolujte databázi balíčků, aktualizujte Fedora nebo přeinstalovat základní balíčky. Obnovit pro zobrazení nejnovějších DNF log."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Zkontrolujte časové limity v předchozím bootovacím protokolu. Odpojte USB zařízení a zkuste to znovu."
+
+msgid "Check your input."
+msgstr "Zkontrolujte svůj vstup."
+
+msgid "Check, upgrade or repair"
+msgstr "Kontrola, upgrade nebo oprava"
+
+msgid "Checking SSH…"
+msgstr "Kontrola SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Kontrola ZIP digest…"
+
+msgid "Checking signature and contents…"
+msgstr "Kontrola podpisu a obsahu…"
+
+msgid "Checking system…"
+msgstr "Kontrolní systém…"
+
+msgid "Choose a home file to restore"
+msgstr "Vyberte domovský soubor k obnovení"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Zvolte nový název ve stávající složce."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Vyberte oddíl  ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Čistá instalace vymaže všechna uživatelská data, zapíše super, userdata a active dtbo a boot. Ověřte si zálohy a externí cestu obnovy."
+
+msgid "Clean packages"
+msgstr "Čisté balíčky"
+
+msgid "Cleanup"
+msgstr "Vyčistit"
+
+msgid "Cleanup plan"
+msgstr "Plán vyčištění"
+
+msgid "Clear"
+msgstr "Jasný"
+
+msgid "Clear history"
+msgstr "Vyprázdnit historii"
+
+msgid "Clear package cache"
+msgstr "Vymazat cache balíčků"
+
+msgid "Clear sideload files"
+msgstr "Vymazat sideload soubory"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Hodiny nejsou k dispozici. Synchronizace času v Fedora."
+
+msgid "Close"
+msgstr "Zavřít"
+
+msgid "Close connections first"
+msgstr "Nejprve zavřete připojení"
+
+msgid "Close terminal"
+msgstr "Zavřít terminál"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Zavřete přenosy a použijte relaci místního správce."
+
+msgid "Close transfers first."
+msgstr "Nejprve uzavřete převody."
+
+msgid "Cold"
+msgstr "Chlad"
+
+msgid "Columns"
+msgstr "Sloupce"
+
+msgid "Compare"
+msgstr "Porovnat"
+
+msgid "Compare home files in two archives"
+msgstr "Porovnání domovských souborů ve dvou archivech"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Porovnejte klíč ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Porovnání otisku prstu PC"
+
+msgid "Completed"
+msgstr "Dokončeno"
+
+msgid "Confirm"
+msgstr "Potvrdit"
+
+msgid "Confirm action"
+msgstr "Potvrdit akci"
+
+msgid "Confirm on device"
+msgstr "Potvrdit na zařízení"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Potvrďte na vestavěné dotykové obrazovce."
+
+msgid "Confirm operation"
+msgstr "Potvrďte operaci"
+
+msgid "Confirmation mismatch"
+msgstr "Neshoda potvrzení"
+
+msgid "Confirmed"
+msgstr "Potvrzeno"
+
+msgid "Connect"
+msgstr "Připojit se"
+
+msgid "Connect a USB data cable"
+msgstr "Připojení datového kabelu USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Připojte datový kabel USB pro MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Připojte datový kabel USB k počítači."
+
+msgid "Connect from PC"
+msgstr "Připojení z PC"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Připojte jeden ext4 USB disk s volným místem. Tím se změní pouze tabulka oddílů. Soubory se nepřesunují a není nainstalován žádný OS. Data mohou být ztracena."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Nejprve se připojte k síti Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Připojit s heslem"
+
+msgid "Connected"
+msgstr "Připojen"
+
+msgid "Connecting"
+msgstr "Připojuji se"
+
+msgid "Connecting…"
+msgstr "Připojuji se…"
+
+msgid "Connection details"
+msgstr "Podrobnosti připojení"
+
+msgid "Connection failed"
+msgstr "Připojení selhalo"
+
+msgid "Connection failed. Check the password."
+msgstr "Připojení se nezdařilo. Zkontrolujte heslo."
+
+msgid "Connections"
+msgstr "Připojení"
+
+msgid "Continue"
+msgstr "Pokračovat"
+
+msgid "Continue to Fedora"
+msgstr "Pokračovat na Fedora"
+
+msgid "Cool"
+msgstr "- Dobře"
+
+msgid "Copied and verified"
+msgstr "Zkopírováno a ověřeno"
+
+msgid "Copy"
+msgstr "Kopírovat"
+
+msgid "Copy and verify"
+msgstr "Zkopírovat a ověřit"
+
+msgid "Copy files to USB"
+msgstr "Kopírování souborů na USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopírovat nejprve při pohybu mezi disky."
+
+msgid "Copy here"
+msgstr "Kopírovat sem"
+
+msgid "Copy queue"
+msgstr "Fronta kopírování"
+
+msgid "Copy to"
+msgstr "Kopírovat do"
+
+msgid "Copying"
+msgstr "Kopírování"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nelze se přihlásit CPU režimu na všechny clustery."
+
+msgid "Could not save. Remove a key."
+msgstr "Nelze uložit. Odebrat klíč."
+
+msgid "Create"
+msgstr "Vytvořit"
+
+msgid "Create ZIP"
+msgstr "Vytvořit ZIP soubor"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Vytvoření snímku nebo zapisovatelné kopie"
+
+msgid "Create folder"
+msgstr "Vytvořit složku"
+
+msgid "Create…"
+msgstr "Vytvořit…"
+
+msgid "Critical"
+msgstr "Kritický"
+
+msgid "Current administrator session"
+msgstr "Aktuální relace správce"
+
+msgid "Current boot"
+msgstr "Aktuální boot"
+
+msgid "Current layout"
+msgstr "Aktuální layout stránky"
+
+msgid "Current layout and new plan"
+msgstr "Současné uspořádání a nový plán"
+
+msgid "Custom names and order"
+msgstr "Vlastní názvy a pořadí"
+
+msgid "Cut"
+msgstr "Vyjmout"
+
+msgid "DEFLATE init"
+msgstr "Nelze spustit DEFLATE"
+
+msgid "DNF cache"
+msgstr "Mezipaměť DNF"
+
+msgid "DNF check"
+msgstr "Kontrola DNF"
+
+msgid "DNF completed."
+msgstr "DNF dokončeno."
+
+msgid "DNF job running…"
+msgstr "Spuštěná úloha DNF…"
+
+msgid "DNF packages"
+msgstr "Balíčky DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF přeinstaluje bash, coreutils, RPM a dnf5. Nechte napájení zapnuté, dokud úloha neskončí."
+
+msgid "DNF reported an error."
+msgstr "DNF hlásí chybu."
+
+msgid "DNF update"
+msgstr "Aktualizace DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF Aktualizace Fedora userspace. Jádro, Recovery a bootovací balíčky jsou vyloučeny. Udržujte napájení zapnuté, dokud úloha není dokončena."
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "Data allocation"
+msgstr "Alokace dat"
+
+msgid "Data loss consent"
+msgstr "Souhlas se ztrátou dat"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Může dojít ke ztrátě dat. Zadejte přesně pro potvrzení."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Data na vybraném oddílu mohou být ztracena. Zkontrolujte číslo zálohy a oddíl. Zapisování nelze zrušit."
+
+msgid "Data partitions"
+msgstr "Datové oddíly"
+
+msgid "Data · "
+msgstr "Data · "
+
+msgid "Date ↓"
+msgstr "Datum ↓"
+
+msgid "Dead"
+msgstr "Mrtvý"
+
+msgid "December"
+msgstr "prosince"
+
+msgid "Decrypt"
+msgstr "Dešifrování"
+
+msgid "Decrypt file"
+msgstr "Dešifrování souboru"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Smazat účty, osobní data a přidané aplikace?"
+
+msgid "Delete files"
+msgstr "Smazat soubory"
+
+msgid "Delete staged files?"
+msgstr "Smazat připravené soubory?"
+
+msgid "Delete…"
+msgstr "Vymazat…"
+
+msgid "Deny"
+msgstr "Zakázat"
+
+msgid "Dependencies"
+msgstr "Závislosti"
+
+msgid "Dependencies and core files"
+msgstr "Závislosti a soubory jádra"
+
+msgid "Desktop"
+msgstr "Pracovní plocha"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgid "Detected"
+msgstr "Detekováno"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Device mode"
+msgstr "Režim zařízení"
+
+msgid "Device status"
+msgstr "Stav zařízení"
+
+msgid "Device, versions and installation"
+msgstr "Zařízení, verze a instalace"
+
+msgid "Devices"
+msgstr "Zařízení"
+
+msgid "Diagnose"
+msgstr "Diagnóza"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika a integrita RPM"
+
+msgid "Disabled"
+msgstr "Zakázáno"
+
+msgid "Discard RAM copy"
+msgstr "Zahodit kopii RAM"
+
+msgid "Discharging"
+msgstr "Vypouštění"
+
+msgid "Disconnect"
+msgstr "Odpojit se"
+
+msgid "Disconnected"
+msgstr "Odpojeno"
+
+msgid "Disk"
+msgstr "Disk"
+
+msgid "Disk & network"
+msgstr "Disk & síť"
+
+msgid "Disk check"
+msgstr "Kontrola disku"
+
+msgid "Disk passphrase"
+msgstr "Heslo k disku"
+
+msgid "Disk report"
+msgstr "Zpráva o disku"
+
+msgid "Disk response unavailable"
+msgstr "Odpověď disku není k dispozici"
+
+msgid "Disk usage"
+msgstr "Využití disku"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disk · UFS + USB  /  Síť · Vylučuje zpětnou smyčku"
+
+msgid "Display"
+msgstr "Zobrazení"
+
+msgid "Display and CPU"
+msgstr "Displej a CPU"
+
+msgid "Display and appearance"
+msgstr "Displej a vzhled"
+
+msgid "Display, security and input"
+msgstr "Obrazovka, zabezpečení a vstup"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Download"
+msgstr "Stáhnout"
+
+msgid "Download system archive"
+msgstr "Stáhnout systémový archiv"
+
+msgid "Downloading"
+msgstr "Stahuje se"
+
+msgid "Downloading system…"
+msgstr "Stahovací systém…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Stahování a ADB sideload"
+
+msgid "Dual"
+msgstr "Dva systémy"
+
+msgid "Duplicate files"
+msgstr "Duplicitní soubory"
+
+msgid "Each account has its own trusted computers."
+msgstr "Každý účet má své vlastní důvěryhodné počítače."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Každá kopie systému odpovídá svému bootovacímu slotu."
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Empty folder"
+msgstr "Prázdná složka"
+
+msgid "Enable 5 min"
+msgstr "Povolit 5 min"
+
+msgid "Enabled"
+msgstr "Povoleno"
+
+msgid "Encrypt"
+msgstr "Šifrovat"
+
+msgid "Encrypt and back up"
+msgstr "Šifrování a zálohování"
+
+msgid "Encrypt file"
+msgstr "Zašifrovat soubor"
+
+msgid "Encrypted USB backup"
+msgstr "Šifrované USB zálohování"
+
+msgid "Encrypted partition backups"
+msgstr "Šifrované zálohy oddílů"
+
+msgid "Encrypted remote backup"
+msgstr "Šifrované vzdálené zálohování"
+
+msgid "Encryption"
+msgstr "Šifrování"
+
+msgid "Enter"
+msgstr "Pojďte dál"
+
+msgid "Enter the backup passphrase."
+msgstr "Zadejte záložní heslo."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Zadejte originál userdata schopnost zobrazit náhled."
+
+msgid "Erase"
+msgstr "Vymazat"
+
+msgid "Erase all data and install"
+msgstr "Smažte všechna data a nainstalujte"
+
+msgid "Erase and install"
+msgstr "Smazat a nainstalovat"
+
+msgid "Error "
+msgstr "Chyba "
+
+msgid "Error help"
+msgstr "Nápověda k chybě"
+
+msgid "Errors"
+msgstr "Chyby"
+
+msgid "Errors corrected."
+msgstr "Chyby byly opraveny."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Byly zjištěny chyby. Před pokusem o automatickou opravu zálohujte."
+
+msgid "Estimate"
+msgstr "Odhad"
+
+msgid "Estimate includes excluded files."
+msgstr "Odhad obsahuje vyloučené soubory."
+
+msgid "Estimate unavailable"
+msgstr "Odhad není k dispozici"
+
+msgid "Estimated full in · "
+msgstr "Odhadovaná plná kapacita · "
+
+msgid "Estimated wear · A"
+msgstr "Odhadované opotřebení · A"
+
+msgid "Estimated wear · B"
+msgstr "Odhadované opotřebení · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Nezahrnuje boot, firmware, známé klíče a cache."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Bez doplňků · 0 – 100%"
+
+msgid "Execute"
+msgstr "Popravte ho"
+
+msgid "Existing dual boot"
+msgstr "Existující dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Existující soubory jsou zachovány."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Existující oddíly nelze počítat dvakrát."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Očekávané Uke Fedora manifest.json, SHA256SUMS, boot.img a linux.img nebo userdata.img."
+
+msgid "Expired"
+msgstr "Prošlý"
+
+msgid "Export"
+msgstr "Exportovat"
+
+msgid "Export as a file on USB"
+msgstr "Export jako soubor na USB"
+
+msgid "Export image"
+msgstr "Exportovat obrázek"
+
+msgid "Export to USB"
+msgstr "Export na USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Export nešifrovaného obrazu na USB"
+
+msgid "External volume"
+msgstr "Externí svazek"
+
+msgid "Extract"
+msgstr "Rozbalit"
+
+msgid "Extract to folder"
+msgstr "Rozbalit do složky"
+
+msgid "Extraction folder"
+msgstr "Složka pro extrakci"
+
+msgid "Extras"
+msgstr "Extra"
+
+msgid "Failed service start"
+msgstr "Nepodařilo se spustit službu"
+
+msgid "Failed services"
+msgstr "Neúspěšné služby"
+
+msgid "Failed. Check your entries."
+msgstr "Nepodařilo se. Zkontrolujte zadání."
+
+msgid "Fastboot pair prepared"
+msgstr "Fastboot pár připraven"
+
+msgid "February"
+msgstr "února"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT zápis povolen"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora soubory a domov tohoto účtu. Nezahrnuje boot, firmware, známé klíče a cache. Osobní soubory mohou obsahovat citlivá data."
+
+msgid "Fedora in "
+msgstr "Fedora v Česku "
+
+msgid "Fedora only"
+msgstr "Fedora Pouze"
+
+msgid "Fedora packages"
+msgstr "Fedora balíčky"
+
+msgid "Fedora repair center"
+msgstr "Fedora Centrum pro opravy"
+
+msgid "Fedora root"
+msgstr "Kořenový adresář Fedory"
+
+msgid "Fedora root verified"
+msgstr "Fedora root ověřeno"
+
+msgid "Fedora share"
+msgstr "Fedora podíl"
+
+msgid "Fedora share (%)"
+msgstr "Fedora Podíl skladování (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora využívá veškeré místo, které zbývá po extra."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Alespoň 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Čtení a zápis"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disk a terminál"
+
+msgid "Fetching GitHub releases…"
+msgstr "Načítání GitHub releases…"
+
+msgid "Fetching releases…"
+msgstr "Načítání verzí…"
+
+msgid "File changed. Select it again."
+msgstr "Soubor byl změněn. Vyberte jej znovu."
+
+msgid "File copy"
+msgstr "Kopírování souboru"
+
+msgid "File could not be saved"
+msgstr "Soubor nelze uložit"
+
+msgid "File details"
+msgstr "Podrobnosti o souboru"
+
+msgid "File integrity"
+msgstr "Integrita souboru"
+
+msgid "File name"
+msgstr "Název souboru"
+
+msgid "File operation in progress."
+msgstr "Probíhá operace se souborem."
+
+msgid "File restored"
+msgstr "Soubor byl obnoven"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Souborová služba byla zastavena. Síťové připojení je stále aktivní."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Sdílení souborů a terminál vyžadují heslo správce."
+
+msgid "File system"
+msgstr "Souborový systém"
+
+msgid "File systems"
+msgstr "Souborové systémy"
+
+msgid "File transfer · Back to SSH"
+msgstr "Přenos souborů · Zpět na SSH"
+
+msgid "Files"
+msgstr "Soubory"
+
+msgid "Files and shell"
+msgstr "Soubory a shell"
+
+msgid "Files extracted"
+msgstr "Rozbalené soubory"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Soubory budou přesunuty do nové složky Uke-… ve vaší domácnosti. Existující soubory zůstanou zachovány."
+
+msgid "Filesystem"
+msgstr "Souborový systém"
+
+msgid "Filesystem check"
+msgstr "Kontrola souborového systému"
+
+msgid "Filesystem clean."
+msgstr "Souborový systém čistý."
+
+msgid "Filters"
+msgstr "Filtry"
+
+msgid "First install"
+msgstr "První instalace"
+
+msgid "First only"
+msgstr "První pouze"
+
+msgid "Flashlight"
+msgstr "Baterka"
+
+msgid "Flashlight unavailable."
+msgstr "Svítilna není k dispozici."
+
+msgid "Flashlight · 60 s"
+msgstr "Svítilna · 60 s"
+
+msgid "Folder"
+msgstr "Složka"
+
+msgid "Folders and permissions"
+msgstr "Složky a oprávnění"
+
+msgid "For USB, enter Backup from Home."
+msgstr "Pro USB zadejte Zálohování z domova."
+
+msgid "Forget"
+msgstr "Zapomenout"
+
+msgid "Forget saved network?"
+msgstr "Zapomenout uloženou síť?"
+
+msgid "Forget this computer"
+msgstr "Zapomenout na tento počítač"
+
+msgid "Format status unavailable"
+msgstr "Stav formátu nedostupný"
+
+msgid "Format unverified"
+msgstr "Formát není ověřen"
+
+msgid "Formatting ext4"
+msgstr "Formátování systému ext4"
+
+msgid "Free space and cache"
+msgstr "Volný prostor a cache"
+
+msgid "Friday"
+msgstr "pátek"
+
+msgid "Full"
+msgstr "Nabito"
+
+msgid "Full + reserve"
+msgstr "Plná + rezerva"
+
+msgid "Full backup"
+msgstr "Úplné zálohování"
+
+msgid "Full file backup"
+msgstr "Úplné zálohování souborů"
+
+msgid "Full or incremental"
+msgstr "Plné nebo přírůstkové"
+
+msgid "Full stall"
+msgstr "Plná paměť stall"
+
+msgid "GPT and rollback"
+msgstr "GPT a rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "Změna GPT · Riziko ztráty dat"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Změny GPT mohou vymazat data. Souborové systémy nejsou přesunuty."
+
+msgid "GPT digest failed"
+msgstr "GPT digest selhal"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT neobnovuje soubory. Je vyžadována osobní záloha."
+
+msgid "GPT header checksum differs"
+msgstr "Kontrolní součet hlavičky GPT se liší"
+
+msgid "GPT map and USB edits"
+msgstr "Úpravy mapy GPT a USB"
+
+msgid "GPT name"
+msgstr "Název GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Čtení zdroje GPT bylo neúplné"
+
+msgid "GPT tools"
+msgstr "GPT nástroje"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT ověřeno. Před spuštěním nainstalujte systémové obrazy."
+
+msgid "Gateway"
+msgstr "Brána"
+
+msgid "Generations"
+msgstr "Generace"
+
+msgid "GitHub access or verification failed."
+msgstr "Přístup nebo ověření služby GitHub se nezdařilo."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, místní ZIP a USB"
+
+msgid "Go back"
+msgstr "Přejít zpět"
+
+msgid "Go to path · home / usb"
+msgstr "Přejít na cestu · home / USB"
+
+msgid "Good"
+msgstr "dobrý"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Mřížka"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Grow…"
+msgstr "Vyrůst…"
+
+msgid "Help"
+msgstr "Nápověda"
+
+msgid "Hidden"
+msgstr "Skryté"
+
+msgid "Hidden SSID"
+msgstr "Skryté SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Skrytá síť Wi-Fi"
+
+msgid "Hide"
+msgstr "Skrýt"
+
+msgid "Hide hidden files"
+msgstr "Skrýt skryté soubory"
+
+msgid "Hide keyboard"
+msgstr "Skrýt klávesnici"
+
+msgid "History"
+msgstr "Historie"
+
+msgid "Home"
+msgstr "Domů"
+
+msgid "Home files"
+msgstr "Domácí soubory"
+
+msgid "Home files differing between the selected archives"
+msgstr "Domácí soubory se liší mezi vybranými archivy"
+
+msgid "Home folder"
+msgstr "Domovská složka"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Domovská složka · Jeden soubor · Maximálně 1 GiB"
+
+msgid "Hot"
+msgstr "Horké"
+
+msgid "I understand. Continue"
+msgstr "Rozumím. Pokračovat"
+
+msgid "I verified my backup and recovery path"
+msgstr "Ověřil jsem cestu k zálohování a obnovení"
+
+msgid "I/O error"
+msgstr "I/O chyba"
+
+msgid "Identifiers hidden."
+msgstr "Identifikátory jsou skryté."
+
+msgid "Idle"
+msgstr "Nečinný"
+
+msgid "Image"
+msgstr "Disk image"
+
+msgid "Image exported to USB"
+msgstr "Obraz exportován na USB"
+
+msgid "Image overflow"
+msgstr "Obraz překračuje kapacitu"
+
+msgid "Image verified"
+msgstr "Obrázek ověřen"
+
+msgid "Image · Read only"
+msgstr "Obrázek · Pouze pro čtení"
+
+msgid "Incremental"
+msgstr "Inkrementální zálohování"
+
+msgid "Incremental backup"
+msgstr "Inkrementální zálohování"
+
+msgid "Information"
+msgstr "Informace"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Vstup"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Kontrola nebo oprava v zapisovatelném chrootu"
+
+msgid "Install age"
+msgstr "Věk instalace"
+
+msgid "Install stopped · "
+msgstr "Instalace byla zastavena · "
+
+msgid "Installation"
+msgstr "Instalace"
+
+msgid "Installation and partitioning"
+msgstr "Instalace a rozdělení disku"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalace zablokována. Zkontrolujte relaci a disk."
+
+msgid "Installed"
+msgstr "Nainstalováno"
+
+msgid "Installed · Four partitions verified"
+msgstr "Nainstalováno · Čtyři ověřené oddíly"
+
+msgid "Insufficient free space."
+msgstr "Nedostatečný volný prostor."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Zkontrolujte kapacitu a volitelné oddíly."
+
+msgid "Interface language"
+msgstr "Jazyk rozhraní"
+
+msgid "Interface scale"
+msgstr "Měřítko rozhraní"
+
+msgid "Internal layout"
+msgstr "Vnitřní uspořádání"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Automatické obnovení přerušených stahování"
+
+msgid "Invalid compressed data"
+msgstr "Neplatná komprimovaná data"
+
+msgid "Invalid extent"
+msgstr "Neplatný rozsah disků"
+
+msgid "Invalid name"
+msgstr "Neplatné jméno"
+
+msgid "Invalid optional size."
+msgstr "Neplatná volitelná velikost."
+
+msgid "Invalid partition"
+msgstr "Neplatný oddíl"
+
+msgid "Invalid signature"
+msgstr "Neplatný podpis"
+
+msgid "Invalid value. Check the size."
+msgstr "Neplatná hodnota. Zkontrolujte velikost."
+
+msgid "Irreversible · Active slot"
+msgstr "Nevratný · Aktivní slot"
+
+msgid "January"
+msgstr "ledna"
+
+msgid "Join Wi-Fi"
+msgstr "Připojte se k Wi-Fi"
+
+msgid "July"
+msgstr "července"
+
+msgid "June"
+msgstr "června"
+
+msgid "KDE and GNOME"
+msgstr "KDE a GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Ponechání souborů nebo nový začátek"
+
+msgid "Keep my personal files"
+msgstr "Uchovat mé osobní soubory"
+
+msgid "Keep power and USB connected."
+msgstr "Udržujte napájení a USB připojené."
+
+msgid "Keep power and storage connected."
+msgstr "Udržujte napájení a úložiště připojené."
+
+msgid "Keep power on until completion."
+msgstr "Udržujte napájení až do dokončení."
+
+msgid "Keep power on until the job completes."
+msgstr "Udržujte napájení zapnuté, dokud úloha není dokončena."
+
+msgid "Keep the system"
+msgstr "Udržujte systém"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Nechte tablet zapnutý, dokud operace neskončí."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Heslo si uschovejte, nelze jej obnovit."
+
+msgid "Kernel"
+msgstr "Jádro"
+
+msgid "Kernel and channel"
+msgstr "Jádro a kanál"
+
+msgid "Kernel oops"
+msgstr "Jádro · Chyba (oops)"
+
+msgid "Kernel panic"
+msgstr "Kernel panic"
+
+msgid "Kernel recovery"
+msgstr "Obnova jádra"
+
+msgid "Kernel · "
+msgstr "Jádro · "
+
+msgid "Key exists. Use session only."
+msgstr "Klíč existuje. Použít pouze relaci."
+
+msgid "Key installation failed."
+msgstr "Instalace klíče selhala."
+
+msgid "Keyboard"
+msgstr "Klávesnice"
+
+msgid "Keyboard layout"
+msgstr "Rozložení klávesnice"
+
+msgid "Keyboard layout and devices"
+msgstr "Rozložení klávesnice a zařízení"
+
+msgid "Keys only"
+msgstr "Pouze klíče"
+
+msgid "Keys only · 15 min"
+msgstr "Pouze klíče · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Jen pro čtení"
+
+msgid "Language"
+msgstr "Jazyk"
+
+msgid "Language and input"
+msgstr "Jazyk a vstup"
+
+msgid "Language name"
+msgstr "Český"
+
+msgid "Last byte"
+msgstr "Poslední bajt"
+
+msgid "Latest known local package"
+msgstr "Poslední známý lokální balíček"
+
+msgid "Layout"
+msgstr "Rozvržení"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Změny rozložení ovlivňují celou oblast dat."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Nechte alespoň 64 GiB pro Android."
+
+msgid "Leaving cancels the download."
+msgstr "Opuštění zruší stahování."
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Lines examined · "
+msgstr "Zkoumané linky · "
+
+msgid "Linux space"
+msgstr "Linuxový prostor"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly shrnutí"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly bez doplňků používá sklad userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Vlastní"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Žádný selektor"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Volitelné oddíly"
+
+msgid "List"
+msgstr "Seznam"
+
+msgid "List truncated"
+msgstr "Zkrácený seznam"
+
+msgid "Local "
+msgstr "Místní "
+
+msgid "Local ZIP"
+msgstr "Místní ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Místní síť · OpenSSH"
+
+msgid "Lock"
+msgstr "Uzamknout"
+
+msgid "Lock and monitor"
+msgstr "Zamknout a sledovat"
+
+msgid "Lock and session"
+msgstr "Zámek a relace"
+
+msgid "Lock private screens"
+msgstr "Zamknutí soukromých obrazovek"
+
+msgid "Lock rotation"
+msgstr "Zámek rotace"
+
+msgid "Lock when idle at home"
+msgstr "Zamknout při nečinnosti doma"
+
+msgid "Locking cancels the paused queue."
+msgstr "Zamknutí pozastavenou frontu zruší."
+
+msgid "Locking ends authorization."
+msgstr "Zamknutí ukončí autorizaci."
+
+msgid "Logs"
+msgstr "Protokoly"
+
+msgid "Looking for archives…"
+msgstr "Hledání archivů…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP / Osobní soubory"
+
+msgid "MTP + serial shell"
+msgstr "MTP + sériový shell"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Čtení a zápis"
+
+msgid "MTP · Read only"
+msgstr "MTP · Pouze pro čtení"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Vytvoří místní kopii souboru root podsvazek na stejné jednotce. Vnořené podsvazky jsou vyloučeny."
+
+msgid "Manage keys"
+msgstr "Správa klíčů"
+
+msgid "Manual"
+msgstr "Manuál"
+
+msgid "Manual capacity"
+msgstr "Manuální kapacita"
+
+msgid "March"
+msgstr "března"
+
+msgid "May"
+msgstr "května"
+
+msgid "Measured power"
+msgstr "Měřený výkon"
+
+msgid "Memory"
+msgstr "Paměť"
+
+msgid "Memory in use"
+msgstr "Použitá paměť"
+
+msgid "Memory pressure · 10 s"
+msgstr "Tlak paměti · 10 s"
+
+msgid "Memory settings"
+msgstr "Nastavení paměti"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migrace šifrovaných dat Androidu není ověřena."
+
+msgid "Minimums"
+msgstr "Minimum"
+
+msgid "Missing SSH public key."
+msgstr "Chybí veřejný klíč SSH."
+
+msgid "Missing UFS partition"
+msgstr "Chybějící oddíl UFS"
+
+msgid "Missing signature"
+msgstr "Chybějící podpis"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Monday"
+msgstr "pondělí"
+
+msgid "More actions  ›"
+msgstr "Více akcí ›"
+
+msgid "Mount"
+msgstr "Připojit"
+
+msgid "Mount failure"
+msgstr "Selhání připojení"
+
+msgid "Mount read-only"
+msgstr "Mount pouze pro čtení"
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Move"
+msgstr "Přesunout"
+
+msgid "Move to"
+msgstr "Přesunout do"
+
+msgid "Moving"
+msgstr "Přesouvání"
+
+msgid "My files over USB"
+msgstr "Moje soubory přes USB"
+
+msgid "Name"
+msgstr "Název"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Název již existuje. Vyberte nový název."
+
+msgid "Name ↑"
+msgstr "Jméno ↑"
+
+msgid "Name…"
+msgstr "Název souboru…"
+
+msgid "Network"
+msgstr "Síť"
+
+msgid "Network active"
+msgstr "Síť je aktivní"
+
+msgid "Network backup"
+msgstr "Síťové zálohování"
+
+msgid "Network operation failed"
+msgstr "Síťová operace selhala"
+
+msgid "Network profiles"
+msgstr "Síťové profily"
+
+msgid "Network removed"
+msgstr "Síť byla odstraněna"
+
+msgid "Network session ended."
+msgstr "Síťová relace skončila."
+
+msgid "Network task"
+msgstr "Síťový úkol"
+
+msgid "Network · RX + TX"
+msgstr "Síť · RX + TX"
+
+msgid "New"
+msgstr "Nový"
+
+msgid "New file path"
+msgstr "Nová cesta k souboru"
+
+msgid "New folder"
+msgstr "Nová složka"
+
+msgid "New unencrypted .img file"
+msgstr "Nový nešifrovaný soubor .img"
+
+msgid "Next"
+msgstr "Následující"
+
+msgid "Next RAM terminal"
+msgstr "Další RAM terminál"
+
+msgid "Next boot target"
+msgstr "Další boot cíl"
+
+msgid "Next boot · "
+msgstr "Další boot · "
+
+msgid "No Android data or shared boot state."
+msgstr "Žádné Android data nebo sdílený boot stav."
+
+msgid "No IPv4"
+msgstr "Ne IPv4"
+
+msgid "No USB data link"
+msgstr "Žádné datové spojení USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Pro tento výběr nebyla nalezena žádná historie USB. Nejprve proveďte úplnou zálohu."
+
+msgid "No adjacent space"
+msgstr "Žádné sousední mezery"
+
+msgid "No battery"
+msgstr "Není baterie"
+
+msgid "No differences in these home files."
+msgstr "Žádné rozdíly v těchto domácích souborů."
+
+msgid "No disks"
+msgstr "Žádný disk"
+
+msgid "No eligible Fedora administrator."
+msgstr "Není způsobilá Fedora administrátor."
+
+msgid "No eligible administrator"
+msgstr "Žádný způsobilý správce"
+
+msgid "No eligible archives."
+msgstr "Žádné způsobilé archivy."
+
+msgid "No image"
+msgstr "Není žádný obrázek"
+
+msgid "No items yet."
+msgstr "Zatím žádné položky."
+
+msgid "No matches"
+msgstr "Žádné shody"
+
+msgid "No matching archives."
+msgstr "Žádné odpovídající archivy."
+
+msgid "No networks found. Scan again."
+msgstr "Nebyly nalezeny žádné sítě."
+
+msgid "No partitions in this view."
+msgstr "V tomto zobrazení nejsou žádné oddíly."
+
+msgid "No password required"
+msgstr "Není vyžadováno heslo"
+
+msgid "No records"
+msgstr "Žádné záznamy"
+
+msgid "No records available."
+msgstr "Nebyly nalezeny žádné záznamy."
+
+msgid "No records to export."
+msgstr "Žádné záznamy k exportu."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Počítač neodpovídá. Zkontrolujte datový kabel USB a zkuste to znovu."
+
+msgid "No saved computers"
+msgstr "Žádné uložené počítače"
+
+msgid "No sideload files."
+msgstr "Žádné sideload soubory."
+
+msgid "No signature"
+msgstr "Bez podpisu"
+
+msgid "No split without extra partitions."
+msgstr "Žádné rozdělení bez dalších oddílů."
+
+msgid "No trusted keyring"
+msgstr "Žádný důvěryhodný svazek klíčů"
+
+msgid "No verified GPT."
+msgstr "Žádné ověřené GPT."
+
+msgid "No verified installation path."
+msgstr "Žádná ověřená instalační cesta."
+
+msgid "No verified reset image available."
+msgstr "Není k dispozici žádný ověřený resetovací obraz."
+
+msgid "No visible error entries"
+msgstr "Žádné viditelné chybové položky"
+
+msgid "Normal"
+msgstr "Normální"
+
+msgid "Not charging"
+msgstr "Nenabíjí se"
+
+msgid "Not mounted"
+msgstr "Není namontováno"
+
+msgid "November"
+msgstr "listopadu"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "October"
+msgstr "října"
+
+msgid "Off"
+msgstr "Vypnuto"
+
+msgid "Offline"
+msgstr "Odpojen"
+
+msgid "Offline check"
+msgstr "Offline kontrola"
+
+msgid "On"
+msgstr "Zapnuto"
+
+msgid "On-screen keyboard"
+msgstr "Klávesnice na obrazovce"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Na USB jsou zapisovány pouze anonymizované souhrny."
+
+msgid "Only empty folders can be deleted."
+msgstr "Odstranit lze pouze prázdné složky."
+
+msgid "Only local package information is shown."
+msgstr "Zobrazují se pouze informace o místních balíčcích."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Pouze kód a stručné vysvětlení jsou zahrnuty."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Důvěřujte pouze vlastnímu PC. Tato relace může spravovat Wi-Fi, SSH, soubory, zálohy a aktualizace přes ukerec. Shell workspace je dočasný."
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Open MTP read-only"
+msgstr "Otevřít MTP pouze pro čtení"
+
+msgid "Open USB from Home first."
+msgstr "Nejprve otevřete USB z domova."
+
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP podpis ověřen"
+
+msgid "Operation failed"
+msgstr "Operace se nezdařila"
+
+msgid "Operation failed."
+msgstr "Operace se nezdařila."
+
+msgid "Operation failed. Try again."
+msgstr "Operace se nezdařila, zkuste to znovu."
+
+msgid "Operation stopped. "
+msgstr "Operace zastavena. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Operace není k dispozici. Zkontrolujte požadavky na spuštění."
+
+msgid "Optional partitions"
+msgstr "Volitelné oddíly"
+
+msgid "Original extent"
+msgstr "Původní rozsah"
+
+msgid "Original partition table."
+msgstr "Původní tabulka oddílů."
+
+msgid "Original userdata capacity"
+msgstr "Originál userdata kapacita"
+
+msgid "Other"
+msgstr "Jiné"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Jiný swap nebo nepodporované jádro"
+
+msgid "Out of memory"
+msgstr "Z paměti"
+
+msgid "Over voltage"
+msgstr "Přepětí"
+
+msgid "Overheat"
+msgstr "Přehřátí"
+
+msgid "Overview"
+msgstr "Přehled"
+
+msgid "Overwrite data"
+msgstr "Přepsat data"
+
+msgid "Owner"
+msgstr "Vlastník"
+
+msgid "Owner ID is preserved."
+msgstr "ID vlastníka je zachováno."
+
+msgid "Ownership"
+msgstr "Vlastnictví"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG uložený do domovské složky."
+
+msgid "Package history"
+msgstr "Historie balíčků"
+
+msgid "Package installation"
+msgstr "Instalace balíčku"
+
+msgid "Partition backup verified"
+msgstr "Ověření zálohy oddílu"
+
+msgid "Partition details"
+msgstr "Podrobnosti o oddílu"
+
+msgid "Partition disk"
+msgstr "Oddílový disk"
+
+msgid "Partition manager"
+msgstr "Správce oddílů"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Plán oddílu · 1 MiB zarovnání"
+
+msgid "Partition sizes"
+msgstr "Velikosti oddílů"
+
+msgid "Partitioning"
+msgstr "Rozdělení disku"
+
+msgid "Partitions"
+msgstr "Oddíly"
+
+msgid "Passed"
+msgstr "Prošel"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Heslo · 8–128 bajtů"
+
+msgid "Password"
+msgstr "Heslo"
+
+msgid "Password and key · 5 min"
+msgstr "Heslo a klíč · 5 min"
+
+msgid "Password required"
+msgstr "Heslo je vyžadováno"
+
+msgid "Password · 5 min"
+msgstr "Heslo · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Heslo, zámek nečinnosti a sdílení"
+
+msgid "Paste"
+msgstr "Vložit"
+
+msgid "Pause"
+msgstr "Pozastavit"
+
+msgid "Paused"
+msgstr "Pozastaveno"
+
+msgid "Pending"
+msgstr "Čekající"
+
+msgid "Per action"
+msgstr "Cena za akcii"
+
+msgid "Performance"
+msgstr "Výkon"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Chcete tuto položku trvale smazat? To nelze vrátit zpět."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Platnost oprávnění vyprší po 20 sekundách bez připojení. Můžete to zkusit znovu."
+
+msgid "Permissions"
+msgstr "Oprávnění"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Osobní data a další aplikace jsou sdíleny."
+
+msgid "Physical keyboard"
+msgstr "Fyzická klávesnice"
+
+msgid "Physical partitions"
+msgstr "Fyzické oddíly"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Umístěte 24 Dec Stabilní nebo podporované Xiaomi Firmware ZIP na náměstí USB Pohon root nebo běžet adb sideload file.zip na PC. Tento krok pouze načte soubor do RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Vedle souboru ZIP umístěte odpovídající podpis vydavatele .zip.asc."
+
+msgid "Plan new layout"
+msgstr "Naplánujte nové uspořádání"
+
+msgid "Planned · information only"
+msgstr "Plánované · pouze pro informaci"
+
+msgid "Please wait…"
+msgstr "Počkejte prosím…"
+
+msgid "Poor"
+msgstr "Chudák"
+
+msgid "Power button · Turn off display"
+msgstr "Tlačítko napájení · Vypnutí displeje"
+
+msgid "Power or layout changed"
+msgstr "Změna napájení nebo uspořádání"
+
+msgid "Power source"
+msgstr "Zdroj napájení"
+
+msgid "Powered"
+msgstr "Napájení"
+
+msgid "Preflight changed"
+msgstr "Změna předběžných kontrol"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Připravuje pouze soubory. Nezapisuje do oddílu."
+
+msgid "Preparing encrypted backup"
+msgstr "Příprava šifrované zálohy"
+
+msgid "Preparing installation"
+msgstr "Příprava instalace"
+
+msgid "Preparing system files…"
+msgstr "Příprava systémových souborů…"
+
+msgid "Preview"
+msgstr "Náhled"
+
+msgid "Preview unavailable."
+msgstr "Stránka je nedostupná."
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Previous boot"
+msgstr "Předchozí boot"
+
+msgid "Privacy"
+msgstr "Soukromí"
+
+msgid "Processes"
+msgstr "Procesy"
+
+msgid "Processing"
+msgstr "Zpracování"
+
+msgid "Processor"
+msgstr "Procesor"
+
+msgid "Profile permissions"
+msgstr "Oprávnění profilu"
+
+msgid "Properties"
+msgstr "Vlastnosti"
+
+msgid "Proposed layout"
+msgstr "Navrhované uspořádání"
+
+msgid "Protected"
+msgstr "Chráněno"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Chráněný oddíl · Nelze upravit"
+
+msgid "Protective MBR signature differs"
+msgstr "Ochranný podpis MBR se liší"
+
+msgid "Queue"
+msgstr "Fronta"
+
+msgid "RAM copy required"
+msgstr "Je vyžadována kopie v RAM"
+
+msgid "RAM only"
+msgstr "Pouze paměť RAM"
+
+msgid "RPM database"
+msgstr "RPM databáze"
+
+msgid "RPM integrity"
+msgstr "Integrita RPM"
+
+msgid "Raw disk access"
+msgstr "Přímý přístup k disku"
+
+msgid "Raw partition"
+msgstr "Diskový oddíl bez souborového systému"
+
+msgid "Read"
+msgstr "Čtení"
+
+msgid "Read USB drive"
+msgstr "Číst USB disk"
+
+msgid "Read only"
+msgstr "Pouze ke čtení"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Jen pro čtení · Existující soubory zůstanou nezměněny."
+
+msgid "Read only · GPT"
+msgstr "Pouze pro čtení · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Načte celý oddíl a uloží zašifrovaný obraz na USB, oba bootovací sloty zůstanou nezměněny."
+
+msgid "Read-only MTP"
+msgstr "MTP pouze pro čtení"
+
+msgid "Read-only inspection"
+msgstr "Read-only inspekce"
+
+msgid "Read-only location or access denied."
+msgstr "Umístění jen pro čtení nebo přístup odepřen."
+
+msgid "Read-only snapshot"
+msgstr "Snímek jen pro čtení"
+
+msgid "Read-only snapshot created"
+msgstr "Vytvoření snímku jen pro čtení"
+
+msgid "Readback mismatch"
+msgstr "Ověření po zápisu selhalo"
+
+msgid "Reading USB…"
+msgstr "Čtení z USB…"
+
+msgid "Reboot system"
+msgstr "Reboot systému"
+
+msgid "Receive ZIP"
+msgstr "Přijmout ZIP"
+
+msgid "Reclaimable"
+msgstr "Obnovitelná paměť"
+
+msgid "Recovery"
+msgstr "Obnova"
+
+msgid "Recovery key saved."
+msgstr "Obnovení klíče uloženo."
+
+msgid "Recovery login only"
+msgstr "Pouze přihlášení pro obnovení"
+
+msgid "Recovery slots"
+msgstr "Sloty pro obnovení"
+
+msgid "Recovery wizard"
+msgstr "Průvodce obnovením"
+
+msgid "Redact logs"
+msgstr "Upravte protokoly"
+
+msgid "Refresh"
+msgstr "Obnovit"
+
+msgid "Refresh current sizes."
+msgstr "Aktualizovat aktuální velikosti."
+
+msgid "Regular archive required"
+msgstr "Vyžadován pravidelný archiv"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Reinstall Fedora a uchovávat účty a /home?"
+
+msgid "Reject"
+msgstr "Odmítnout"
+
+msgid "Rejected · "
+msgstr "Zamítnuto · "
+
+msgid "Release"
+msgstr "Uvolněte"
+
+msgid "Release to unlock"
+msgstr "Uvolnění pro odemknutí"
+
+msgid "Remove"
+msgstr "Odstranit"
+
+msgid "Removes extra Linux partitions."
+msgstr "Odstraní další Linux oddíly."
+
+msgid "Rename"
+msgstr "Přejmenovat"
+
+msgid "Repair"
+msgstr "Oprava"
+
+msgid "Repair core packages"
+msgstr "Repair core balíčky"
+
+msgid "Repair system"
+msgstr "Opravit systém"
+
+msgid "Repair with DNF"
+msgstr "Oprava s DNF"
+
+msgid "Repair…"
+msgstr "Oprava…"
+
+msgid "Report"
+msgstr "Hlášení"
+
+msgid "Requires a known host and key."
+msgstr "Vyžaduje známého hostitele a klíč."
+
+msgid "Requires signed installation media."
+msgstr "Vyžaduje podepsané instalační médium."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Vyžaduje původní zálohu GPT z tohoto zařízení."
+
+msgid "Rescue image size"
+msgstr "Velikost záchranného obrázku"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervovat alespoň 40 GiB pro Fedora."
+
+msgid "Reset"
+msgstr "Obnovit"
+
+msgid "Reset Fedora"
+msgstr "Obnovit Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Reset IP a DNS na automatické?"
+
+msgid "Reset Linux"
+msgstr "Resetování Linuxu"
+
+msgid "Reset complete"
+msgstr "Resetování dokončeno"
+
+msgid "Restart"
+msgstr "Restartovat"
+
+msgid "Restart confirmation"
+msgstr "Potvrzení restartu"
+
+msgid "Restart now?"
+msgstr "Restartovat teď?"
+
+msgid "Restore"
+msgstr "Obnovit"
+
+msgid "Restore a file from this archive"
+msgstr "Obnovit soubor z tohoto archivu"
+
+msgid "Restore local kernel"
+msgstr "Obnovení místního jádra"
+
+msgid "Restore one file"
+msgstr "Obnovení jednoho souboru"
+
+msgid "Restore stock"
+msgstr "Obnovit skladové zásoby"
+
+msgid "Restore stock layout"
+msgstr "Obnovení stock layoutu"
+
+msgid "Restore the original swappiness."
+msgstr "Obnovit původní swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Obnovte vmlinuz z odpovídajícího RPM-ověřeného linux.img. Zachovejte originál. Bootovací sloty zůstanou nezměněny."
+
+msgid "Restore your primary group"
+msgstr "Obnovení primární skupiny"
+
+msgid "Restores the Android data partition."
+msgstr "Obnoví datový oddíl Android."
+
+msgid "Resume"
+msgstr "Obnovit"
+
+msgid "Resume chain"
+msgstr "Životopisný řetězec"
+
+msgid "Retry"
+msgstr "Zkusit znovu"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Vraťte se domů, připojte ext4 nebo exFAT disk a otevřete pomocí zálohy."
+
+msgid "Review"
+msgstr "Přezkum"
+
+msgid "Review and extract to a folder"
+msgstr "Kontrola a extrahování do složky"
+
+msgid "Review errors and export a report"
+msgstr "Kontrola chyb a export sestavy"
+
+msgid "Review required"
+msgstr "Je vyžadována recenze"
+
+msgid "Review…"
+msgstr "Přezkum…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Riziko ztráty dat. Zkontrolujte cíl."
+
+msgid "Role and state"
+msgstr "Role a stav"
+
+msgid "Role, speed and power"
+msgstr "Role, rychlost a síla"
+
+msgid "Root digest mismatch"
+msgstr "Neshoda kontrolních součtů kořenového souborového systému"
+
+msgid "Root only"
+msgstr "Pouze root"
+
+msgid "Root unverified"
+msgstr "Kořen není ověřen"
+
+msgid "Rotation"
+msgstr "Rotace"
+
+msgid "Running kernel"
+msgstr "Běžící jádro"
+
+msgid "Rust shell"
+msgstr "Příkazový řádek Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust shell nebo Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "Štítky SELinuxu"
+
+msgid "SHA finish"
+msgstr "Nelze dokončit SHA"
+
+msgid "SHA init"
+msgstr "Nelze spustit SHA"
+
+msgid "SHA update"
+msgstr "Nelze aktualizovat SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 je zaškrtnuto. Žádná instalace."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 shody · Nepodepsané"
+
+msgid "SHA-256 mismatch"
+msgstr "Neshoda SHA-256"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 ověřeno"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 ověřeno · Zkontrolujte podpis"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 ověřeno. Žádný oddíl nezapisuje."
+
+msgid "SSH destination"
+msgstr "Cíl SSH"
+
+msgid "SSH key only"
+msgstr "Pouze SSH klíč"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH přes Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH s heslem"
+
+msgid "Safety checks"
+msgstr "Bezpečnostní kontroly"
+
+msgid "Safety timer expire"
+msgstr "Bezpečnostní časovač vyprší"
+
+msgid "Sample text"
+msgstr "Ukázkový text"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Pouze ukázkový text. Nezadávejte heslo."
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Save GPT"
+msgstr "Uložit GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Uložení GPT do RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Uložte GPT na USB a zkontrolujte"
+
+msgid "Save network   ·   Off"
+msgstr "Uložit síť  ·   Vypnuto"
+
+msgid "Save network   ·   On"
+msgstr "Uložení sítě  ·   Zapnuto"
+
+msgid "Save permissions"
+msgstr "Uložit oprávnění"
+
+msgid "Save · Off"
+msgstr "Uložit · Vypnuto"
+
+msgid "Save · On"
+msgstr "Uložit · Zapnuto"
+
+msgid "Saved networks"
+msgstr "Uložené sítě"
+
+msgid "Saved password"
+msgstr "Uložené heslo"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Uloženo · Přihlaste se znovu pro podání žádosti"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Uloží GPT zálohu na USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Měřítko, jas, motiv a otočení"
+
+msgid "Scan"
+msgstr "Skenování"
+
+msgid "Scanning"
+msgstr "Skenování"
+
+msgid "Scanning…"
+msgstr "Skenování…"
+
+msgid "Screen off"
+msgstr "Spusťte obrazovku"
+
+msgid "Screenshot"
+msgstr "Snímek obrazovky"
+
+msgid "Search"
+msgstr "Hledat"
+
+msgid "Search folder"
+msgstr "Vyhledávací složka"
+
+msgid "Second only"
+msgstr "Pouze druhý"
+
+msgid "Security and privacy"
+msgstr "Bezpečnost a soukromí"
+
+msgid "Select"
+msgstr "Vybrat"
+
+msgid "Select USB data partition"
+msgstr "Vyberte datový oddíl USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Nejprve vyberte rozvržení nebo obnovení zásob."
+
+msgid "Select all"
+msgstr "Vybrat vše"
+
+msgid "Select files"
+msgstr "Vyberte soubory"
+
+msgid "Select files and verify the copy"
+msgstr "Vyberte soubory a ověřte kopii"
+
+msgid "Select second archive"
+msgstr "Vybrat druhý archiv"
+
+msgid "Select the other slot to verify it."
+msgstr "Vyberte druhý slot a ověřte jej."
+
+msgid "Select to preview"
+msgstr "Vybrat pro náhled"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Vybrané soubory budou zkopírovány na USB a ověřeny."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Odešlete podepsaný obraz nebo vložte USB disk."
+
+msgid "Send the signature in ADB mode."
+msgstr "Odeslat podpis v režimu ADB."
+
+msgid "September"
+msgstr "září"
+
+msgid "Serial shell"
+msgstr "Sériový shell"
+
+msgid "Serial shell active"
+msgstr "Sériový shell je aktivní"
+
+msgid "Server active"
+msgstr "Server je aktivní"
+
+msgid "Services"
+msgstr "Služby"
+
+msgid "Session"
+msgstr "Sezení"
+
+msgid "Session closed. Sign in again."
+msgstr "Relace byla ukončena. Přihlaste se znovu."
+
+msgid "Session key installed."
+msgstr "Relační klíč nainstalován."
+
+msgid "Session only"
+msgstr "Pouze relace"
+
+msgid "Set SSH password"
+msgstr "Nastavit SSH heslo"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Nastavte heslo pro obnovení. Soubory a klíče zmizí, když se síť zastaví."
+
+msgid "Set an SSH password"
+msgstr "Nastavení SSH hesla"
+
+msgid "Set password and start SSH"
+msgstr "Nastavení hesla a spuštění SSH"
+
+msgid "Set size"
+msgstr "Nastavit velikost"
+
+msgid "Set start"
+msgstr "Nastavit start"
+
+msgid "Settings"
+msgstr "Nastavení"
+
+msgid "Settings · Could not save"
+msgstr "Nastavení · Nelze uložit"
+
+msgid "Setup"
+msgstr "Nastavení"
+
+msgid "Setup preparation"
+msgstr "Příprava na nastavení"
+
+msgid "Share Linux volume"
+msgstr "Sdílení Linuxového svazku"
+
+msgid "Sharing /home over MTP"
+msgstr "Sdílení /home přes MTP"
+
+msgid "Shell"
+msgstr "Shell"
+
+msgid "Shell and files"
+msgstr "Shell a soubory"
+
+msgid "Short image"
+msgstr "Obrázek je příliš krátký"
+
+msgid "Show"
+msgstr "Zobrazit"
+
+msgid "Show partitions"
+msgstr "Zobrazit oddíly"
+
+msgid "Shrinking disabled"
+msgstr "Shrnutí zakázáno"
+
+msgid "Sign in as an administrator"
+msgstr "Přihlášení jako správce"
+
+msgid "Sign in to the terminal"
+msgstr "Přihlaste se do terminálu"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Přihlaste se pomocí svého účtu Fedora Zapomněli jste heslo? Ed25519 veřejný klíč s ssh-key přes sériový port."
+
+msgid "Signature check"
+msgstr "Kontrola podpisu"
+
+msgid "Signature present"
+msgstr "Podpis je přítomen"
+
+msgid "Signed receipts"
+msgstr "Podepsané potvrzení o platbě"
+
+msgid "Since install "
+msgstr "Od instalace "
+
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Size "
+msgstr "Velikost "
+
+msgid "Size ↓"
+msgstr "Velikost ↓"
+
+msgid "Slot"
+msgstr "Boot slot"
+
+msgid "Slot "
+msgstr "Boot slot "
+
+msgid "Slot change currently locked."
+msgstr "Změna slotu je momentálně zamčená."
+
+msgid "Slot unavailable"
+msgstr "Slot není k dispozici"
+
+msgid "Snapshot"
+msgstr "Snímek"
+
+msgid "Snapshots"
+msgstr "Snímky"
+
+msgid "Sorting"
+msgstr "Třídění"
+
+msgid "Source"
+msgstr "Zdroj"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Chybí zdrojová nebo připojená jednotka USB."
+
+msgid "Space"
+msgstr "Vesmír"
+
+msgid "Space allocation"
+msgstr "Přidělení prostoru"
+
+msgid "Space released   ·   "
+msgstr "Space uvolněn   ·   "
+
+msgid "Space · "
+msgstr "Vesmír · "
+
+msgid "Speed / maximum"
+msgstr "Rychlost / maximální"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stáhnout stabilní verzi · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Inscenováno"
+
+msgid "Standalone Recovery"
+msgstr "Samostatné zotavení"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Samostatné zotavení · PID 1"
+
+msgid "Start"
+msgstr "Spustit"
+
+msgid "Start "
+msgstr "Začněte "
+
+msgid "Start ZRAM"
+msgstr "Spusťte ZRAM"
+
+msgid "Start backup"
+msgstr "Spustit zálohování"
+
+msgid "Start repair"
+msgstr "Spusťte opravu"
+
+msgid "Starting"
+msgstr "Spouští se"
+
+msgid "Starting ADB…"
+msgstr "Spuštění ADB…"
+
+msgid "Starting network services…"
+msgstr "Spuštění síťových služeb…"
+
+msgid "Status"
+msgstr "Stav"
+
+msgid "Stock images required"
+msgstr "Požadované stock obrázky"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Zásoba userdata size conflict. Upravte rozdělení."
+
+msgid "Stop"
+msgstr "Zastavit"
+
+msgid "Stop SSH"
+msgstr "Zastavit SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Zastavení prázdné ZRAM"
+
+msgid "Stop network"
+msgstr "Zastavit síť"
+
+msgid "Stop networking and serial first."
+msgstr "Zastavte nejprve síť a sériový port."
+
+msgid "Stop networking before starting ADB."
+msgstr "Před spuštěním ADB zastavte síťování."
+
+msgid "Stop networking first."
+msgstr "Nejdřív přestaňte vytvářet sítě."
+
+msgid "Stop serial first."
+msgstr "Zastavit sériový nejprve."
+
+msgid "Stop sharing"
+msgstr "Zastavit sdílení"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Po přenosu zastavte sdílení. Ověřte ve Fedora / Xiaomi ZIP. Přenos pouze zapisuje do RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Nejprve ukončete síťovou relaci na stránce Wi-Fi."
+
+msgid "Stopping"
+msgstr "Zastavuji"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Zastaví se při chybě. Dokončené kopie jsou zachovány."
+
+msgid "Storage"
+msgstr "Úložný prostor"
+
+msgid "Storage check"
+msgstr "Kontrola skladování"
+
+msgid "Storage or system change"
+msgstr "Změna úložiště nebo systému"
+
+msgid "Storage usage"
+msgstr "Využití úložiště"
+
+msgid "Storage —"
+msgstr "Úložiště —"
+
+msgid "Stylus"
+msgstr "Stylus"
+
+msgid "Summary"
+msgstr "Souhrn"
+
+msgid "Summary exported"
+msgstr "Souhrn exportován"
+
+msgid "Sunday"
+msgstr "neděle"
+
+msgid "Super digest mismatch"
+msgstr "Nesprávný kontrolní součet pro super"
+
+msgid "Supported"
+msgstr "Podporováno"
+
+msgid "Suspended"
+msgstr "Pozastaveno"
+
+msgid "Swap"
+msgstr "Swapová paměť"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap v použití · vymaže se při restartu"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Alespoň 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swapová tendence"
+
+msgid "Swipe up to unlock"
+msgstr "Přejeďte nahoru pro odemknutí"
+
+msgid "Sync failed"
+msgstr "Synchronizace selhala"
+
+msgid "System and disk"
+msgstr "Systém a disk"
+
+msgid "System archives"
+msgstr "Systémové archivy"
+
+msgid "System files can be changed or deleted."
+msgstr "Systémové soubory mohou být změněny nebo odstraněny."
+
+msgid "System health"
+msgstr "Stav systému"
+
+msgid "System repair"
+msgstr "Oprava systému"
+
+msgid "System slot"
+msgstr "Systémový slot"
+
+msgid "System slots"
+msgstr "Bootovací sloty systému"
+
+msgid "System summary"
+msgstr "Shrnutí systému"
+
+msgid "System terminal"
+msgstr "Systémový terminál"
+
+msgid "Tap for SFTP and resume"
+msgstr "Klepněte na SFTP a pokračujte"
+
+msgid "Tap to change a filter"
+msgstr "Klepnutím filtr změníte."
+
+msgid "Target"
+msgstr "Cíl"
+
+msgid "Target folder already exists."
+msgstr "Cílová složka již existuje."
+
+msgid "Task"
+msgstr "Úloha"
+
+msgid "Task session"
+msgstr "Úkolová relace"
+
+msgid "Temperature"
+msgstr "Teplota"
+
+msgid "Temporary RAM session"
+msgstr "Dočasná RAM relace"
+
+msgid "Temporary files · RAM"
+msgstr "Dočasné soubory · RAM"
+
+msgid "Terminal"
+msgstr "Terminál"
+
+msgid "Terminal limit"
+msgstr "Terminálový limit"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Spouštěcí bitovou kopii a cestu k vrácení nelze ověřit. Ponechat aktivní slot."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Cíl se liší od zdroje. Ponechte originál a zkuste jinou jednotku."
+
+msgid "The original GPT cannot restore files."
+msgstr "Původní GPT nelze obnovit soubory."
+
+msgid "Thermals"
+msgstr "Termální"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Tyto role nelze přidat do Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Tato záloha vylučuje domácí soubory."
+
+msgid "This control requires an active desktop session."
+msgstr "Tento ovládací prvek vyžaduje aktivní relaci plochy."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Tato operace vyžaduje nainstalovaný Fedora administrátor."
+
+msgid "Thursday"
+msgstr "čtvrtek"
+
+msgid "Timeout"
+msgstr "Časový limit"
+
+msgid "Total"
+msgstr "Celkem"
+
+msgid "Total DNF cache "
+msgstr "Celková DNF cache "
+
+msgid "Touch to apply"
+msgstr "Dotkněte se pro aplikaci"
+
+msgid "Trailing image bytes"
+msgstr "Extra bajty po obrázku"
+
+msgid "Transfer cancelled."
+msgstr "Převod zrušen."
+
+msgid "Transfer complete"
+msgstr "Převod dokončen"
+
+msgid "Transfer error"
+msgstr "Chyba přenosu"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Pouze přenos · Instalace vyžaduje podpis"
+
+msgid "Transfer state unavailable."
+msgstr "Stav přenosu není k dispozici."
+
+msgid "Truncated ZIP member"
+msgstr "Neúplný soubor v ZIP"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Důvěryhodný počítač · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Seznam důvěryhodných počítačů"
+
+msgid "Tuesday"
+msgstr "úterý"
+
+msgid "Turbo charge"
+msgstr "Turbocharger"
+
+msgid "Turbo charging"
+msgstr "Turbo nabíjení"
+
+msgid "Two Fedora copies"
+msgstr "Dva Fedora kopie"
+
+msgid "Type WRITE to confirm"
+msgstr "Typ WRITE pro potvrzení"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Zadejte pro potvrzení · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS a vlastnictví"
+
+msgid "UFS driver"
+msgstr "Chyba ovladače UFS"
+
+msgid "UFS free"
+msgstr "UFS zdarma"
+
+msgid "UFS partitions"
+msgstr "Oddíly UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Náhradní bloky"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB · Každý výběr má svůj vlastní zálohovací řetězec"
+
+msgid "USB + network"
+msgstr "USB + síť"
+
+msgid "USB Connection"
+msgstr "USB Připojení"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB disk / Plný Linuxový oddíl"
+
+msgid "USB and downloaded archives"
+msgstr "USB a stažené archivy"
+
+msgid "USB and snapshots"
+msgstr "USB a snímky"
+
+msgid "USB backup"
+msgstr "USB zálohování"
+
+msgid "USB backups"
+msgstr "USB zálohování"
+
+msgid "USB chain verified"
+msgstr "USB řetěz ověřený"
+
+msgid "USB change · Data loss risk"
+msgstr "Výměna USB · Riziko ztráty dat"
+
+msgid "USB configured"
+msgstr "USB je nakonfigurováno"
+
+msgid "USB connection"
+msgstr "Připojení přes USB"
+
+msgid "USB devices"
+msgstr "Zařízení USB"
+
+msgid "USB drive"
+msgstr "USB flash disk"
+
+msgid "USB error"
+msgstr "Chyba USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB složka  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB bez kabelů"
+
+msgid "USB image detected"
+msgstr "USB image detekováno"
+
+msgid "USB input is detected automatically."
+msgstr "USB vstup je detekován automaticky."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB nebo ADB · Původní ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB oddíl zapsán a ověřen"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Zásady USB blokují protokol MTP před přihlášením."
+
+msgid "USB policy blocks data before login."
+msgstr "Zásady USB blokují data před přihlášením."
+
+msgid "USB recovery media"
+msgstr "Médium pro obnovení USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root adresář · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Nastavení USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Sdílení USB čeká na ověření zařízení."
+
+msgid "USB tools"
+msgstr "Nástroje USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB není k dispozici. Sdílení je vypnuto."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi a SSH"
+
+msgid "Unallocated"
+msgstr "nealokované"
+
+msgid "Unavailable"
+msgstr "Nedostupné"
+
+msgid "Undo"
+msgstr "Vrátit zpět změny"
+
+msgid "Undo only the last unused creation"
+msgstr "Vrátit zpět pouze poslední nepoužitou tvorbu"
+
+msgid "Undo…"
+msgstr "Vrátit zpět změny…"
+
+msgid "Unexpected UFS extent"
+msgstr "Neočekávaný rozsah UFS"
+
+msgid "Unexpected shutdown"
+msgstr "Neočekávané vypnutí počítače"
+
+msgid "Unknown"
+msgstr "Neznámý"
+
+msgid "Unlock"
+msgstr "Odemknout"
+
+msgid "Unlock encrypted storage"
+msgstr "Odemknutí šifrovaného úložiště"
+
+msgid "Unlock rotation"
+msgstr "Odemknout rotaci"
+
+msgid "Unlock storage"
+msgstr "Odemknout úložiště"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Nejprve odemkněte šifrovaný disk."
+
+msgid "Unmount"
+msgstr "Odpojit"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Odpojit Fedora a spustit read-only e2fsck check."
+
+msgid "Unsafe device or power state"
+msgstr "Nebezpečné zařízení nebo stav napájení"
+
+msgid "Unspecified failure"
+msgstr "Nespecifikované selhání"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Nepodporovaný nebo poškozený Uke firmware ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Nepodporovaný nebo poškozený fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Nepodporované užitečné zatížení"
+
+msgid "Unsupported sparse chunk"
+msgstr "Nepodporovaný blok řídkého obrázku"
+
+msgid "Until reboot"
+msgstr "Až do restartu"
+
+msgid "Unverified partition geometry"
+msgstr "Neověřená geometrie oddílu"
+
+msgid "Update"
+msgstr "Aktualizovat"
+
+msgid "Update Fedora"
+msgstr "Aktualizovat Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Aktualizace nebo oprava pomocí DNF"
+
+msgid "Updating"
+msgstr "Aktualizuje se"
+
+msgid "Uptime"
+msgstr "Čas běhu"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Používejte registrovaný SSH klíč až 15 minut, zamknutím nebo zastavením sítě se přístup ukončí."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Používejte pouze jednorázová USB média. Souborový systém nezměněn."
+
+msgid "Use key only"
+msgstr "Použít pouze klíč"
+
+msgid "Use the built-in touchscreen."
+msgstr "Použijte vestavěnou dotykovou obrazovku."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Použijte dotykovou obrazovku a zadejte heslo."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Použít důvěryhodné Wi-Fi Pouze. Vybrané položky Fedora uživatel se může přihlásit heslem nebo registrovaným klíčem po dobu pěti minut. Ověření otisku prstu hostitele v počítači."
+
+msgid "User session"
+msgstr "Uživatelská relace"
+
+msgid "Verified"
+msgstr "Ověřeno"
+
+msgid "Verify"
+msgstr "Ověřte to"
+
+msgid "Verify ZIP"
+msgstr "Ověřit ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Ověřte a rozšiřte řetězec na stejné cílové adrese"
+
+msgid "Verify and stage"
+msgstr "Ověření a příprava"
+
+msgid "Verify chain"
+msgstr "Ověřit řetězec"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Ověřte čtyři Fedora Obrázky pro instalaci. Xiaomi Ověření firmwaru nikdy nezapisuje oddíly."
+
+msgid "Verify host key · reget / reput"
+msgstr "Ověřit hostitelský klíč · reget / reput"
+
+msgid "Verify image"
+msgstr "Ověřit obrázek"
+
+msgid "Verify installer…"
+msgstr "Ověřit instalační program…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Ověření místního souboru vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Ověřte tento hostitelský klíč v počítači."
+
+msgid "Verifying"
+msgstr "Ověřování"
+
+msgid "Verifying SHA-256…"
+msgstr "Ověřování SHA-256…"
+
+msgid "View contents"
+msgstr "Zobrazit obsah stránky"
+
+msgid "View log"
+msgstr "Zobrazit záznam"
+
+msgid "View logs"
+msgstr "Zobrazit záznam"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "UPOZORNĚNÍ — PŘÍSTUP K CELÉMU DISKU"
+
+msgid "WPA2 password"
+msgstr "Heslo WPA2"
+
+msgid "Waiting for PC"
+msgstr "Čekání na PC"
+
+msgid "Waiting for a computer"
+msgstr "Čekání na počítač"
+
+msgid "Waiting for host"
+msgstr "Čekání na hostitele"
+
+msgid "Waiting for the computer"
+msgstr "Čekání na počítač"
+
+msgid "Warm"
+msgstr "Teplé"
+
+msgid "Warning"
+msgstr "Varování"
+
+msgid "Watchdog"
+msgstr "Strážný pes"
+
+msgid "Watchdog timer expire"
+msgstr "Watchdog časovač vyprší"
+
+msgid "Wear warning"
+msgstr "Varování před opotřebením"
+
+msgid "Wednesday"
+msgstr "středa"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Zařízení Wi-Fi není k dispozici."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Zařízení Wi-Fi je nespravované."
+
+msgid "Wi-Fi interface missing."
+msgstr "Chybí rozhraní Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Heslo WiFi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Bez Fedora, Wi-Fi a SSH Běhání RAM."
+
+msgid "Working"
+msgstr "Práce"
+
+msgid "Working…"
+msgstr "Práce…"
+
+msgid "Writable clone"
+msgstr "Zapisovatelný klon"
+
+msgid "Writable clone created"
+msgstr "Vytvořen zapisovatelný klon"
+
+msgid "Write"
+msgstr "Pište"
+
+msgid "Write and verify"
+msgstr "Psaní a ověřování"
+
+msgid "Write failed"
+msgstr "Zapsat se nepodařilo"
+
+msgid "Write image"
+msgstr "Zapsat obrázek"
+
+msgid "Write not verified. Check disk. "
+msgstr "Zápis nebyl ověřen. Zkontrolujte disk. "
+
+msgid "Write to partition…"
+msgstr "Zapsat do oddílu…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Psaní neověřené. Zachovejte si zálohu USB."
+
+msgid "Writeback"
+msgstr "Zapsat na disk"
+
+msgid "Write…"
+msgstr "Pište…"
+
+msgid "Writing image"
+msgstr "Psaní obrazu"
+
+msgid "Wrong UFS LUN"
+msgstr "Nesprávná logická jednotka UFS"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Mohli byste ztratit data nebo zabránit Linuxu v bootování."
+
+msgid "Your Fedora password is required."
+msgstr "Vaše Fedora heslo je vyžadováno."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Vaše domovská složka je sdílena přes MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Vaše domovská složka · Příkazy jen pro čtení"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP a .sha256 se neshodují. Získejte novou kopii."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM potřebuje alespoň 1.5 GiB volné paměti."
+
+msgid "ext4 error"
+msgstr "Chyba ext4"
+
+msgid "raw"
+msgstr "syrové"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "recovery · Pouze RAM · 5 minut"
+
+msgid "root · Writable"
+msgstr "root · Možnost zápisu"
+
+msgid "‹  Back"
+msgstr "‹  Zpět"

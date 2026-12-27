@@ -324,3 +324,65 @@ fn installed_policy() {
     assert!(login().is_none());
     fs::remove_dir_all(base).unwrap();
 }
+
+// Only a salted verifier crosses the boundary into the installed system.
+pub(super) fn mobile_verifier(key: &CStr, mut write: impl FnMut(&[u8]) -> bool) -> bool {
+    unsafe extern "C" {
+        fn crypt_gensalt_rn(prefix: *const c_char, count: usize,
+            random: *const c_char, len: c_int, buf: *mut c_char, size: c_int) -> *mut c_char;
+    }
+    let bytes = key.to_bytes();
+    if !(12..=256).contains(&bytes.len()) || bytes.iter().any(|b| b.is_ascii_control() || *b==b':') {
+        return false;
+    }
+    let mut salt = [0; 192];
+    let mut buf = std::ptr::null_mut();
+    let mut size = 0;
+    unsafe {
+        if crypt_gensalt_rn(c"$y$".as_ptr(), 0, std::ptr::null(), 0,
+            salt.as_mut_ptr(), salt.len() as c_int).is_null() {return false}
+        let out = crypt_ra(key.as_ptr(), salt.as_ptr(), &mut buf, &mut size);
+        let private = (!out.is_null()).then(||Private(CStr::from_ptr(out).to_bytes().to_vec()));
+        if !buf.is_null() {
+            explicit_bzero(buf, size.max(0) as usize);
+            free(buf);
+        }
+        private.as_ref().and_then(content).is_some_and(|hash|
+            hash.starts_with("$y$") && hash.len() < 192 && verify(key,hash) && write(hash.as_bytes()))
+    }
+}
+
+pub(super) fn fresh_accounts(root: &Path, name: &str) -> Option<()> {
+    let etc = root.join("etc");
+    if !admins(root,None)?.is_empty() {return None}
+    let p = read(&etc,"passwd")?;
+    let g = read(&etc,"group")?;
+    let s = read(&etc,"shadow")?;
+    let mut root_found=false;
+    for line in content(&p)?.lines() {
+        let mut cols=line.split(':');
+        let user=cols.next()?;
+        let uid=cols.nth(1)?.parse::<u32>().ok()?;
+        if user==name || uid>=1000 && !(uid==65534 && user=="nobody") {return None}
+        if uid==0 {
+            if user!="root" || root_found {return None}
+            root_found=true;
+        }
+    }
+    let g=content(&g)?;
+    let s=content(&s)?;
+    let taken=|line: &str|line.split(':').next()==Some(name);
+    (root_found && !g.lines().any(taken) && !s.lines().any(taken)
+        && g.lines().any(|l|l.starts_with("wheel:"))
+        && s.lines().any(|l|l.starts_with("root:!") || l.starts_with("root:*"))).then_some(())
+}
+
+#[test]
+fn mobile_salted_verifier() {
+    for pass in [c"",c"short",c"12345678901:",c"12345678901\n"] {
+        assert!(!mobile_verifier(pass, |_|panic!()));
+    }
+    let mut a=Vec::new();
+    assert!(mobile_verifier(c"test-1234567",|h|{a.extend_from_slice(h);true}));
+    assert!(mobile_verifier(c"test-1234567",|h|h!=a));
+}

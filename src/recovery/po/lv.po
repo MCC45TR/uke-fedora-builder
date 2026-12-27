@@ -1,0 +1,3555 @@
+# Uke Recovery, lv. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: lv\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Pilna rezerves kopija"
+
+msgid "   Incremental"
+msgstr "   Pieaugošā dublēšana"
+
+msgid "   Path too long"
+msgstr "   Ceļš pārāk garš"
+
+msgid "   ·   Connected"
+msgstr "   ·   Savienots"
+
+msgid "   ·   First "
+msgstr "   ·   Pirmais "
+
+msgid "   ·   Saved"
+msgstr "   ·   Saglabāta"
+
+msgid " GB free"
+msgstr " GB brīvs"
+
+msgid " day"
+msgstr " diena"
+
+msgid " days"
+msgstr " dienas"
+
+msgid " entries   ·   "
+msgstr " ieraksti   ·   "
+
+msgid " free"
+msgstr " brīvs"
+
+msgid " items"
+msgstr " vienības"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " tīkli   ·   Piekļuves punkta izvēle"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " atlasīts"
+
+msgid " · Active"
+msgstr " · Aktīvs"
+
+msgid " · External disk"
+msgstr " · Ārējais diskdzinis"
+
+msgid " · Fast"
+msgstr " · • Ātra uzlāde"
+
+msgid " · High"
+msgstr " · Augsta"
+
+msgid " · Lowest battery"
+msgstr " · Zemākais akumulatora līmenis"
+
+msgid " · No battery data"
+msgstr " · Nav akumulatora datu"
+
+msgid " · Standard"
+msgstr " · Standarta"
+
+msgid " · Trickle"
+msgstr " · Lēna akumulatora uzlāde"
+
+msgid "+ Folder"
+msgstr "+ Mape"
+
+msgid "+ New folder"
+msgstr "+ Jauna mape"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Noņem tikai lejupielādētās RPM pakotnes. Instalētās lietotnes un personīgie faili paliek neskarti."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Vismaz 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "1 GiB minimālā rezerve"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "1 MiB izlīdzināšana · super paliek ar Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 pārbaudes · Vispirms pārskatiet ziņojumu"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Atpakaļ uz sākumu"
+
+msgid "32 days"
+msgstr "32 dienas"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "A-M_BAR_Angļu Btrfs root Ir nepieciešams subvolume un snapshot atbalsts."
+
+msgid "A modified super requires matching stock images."
+msgstr "Modificētam super attēlam ir nepieciešami atbilstoši attēli."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Tika atrasts iepriekšējais kodola žurnāls. Eksportēt pstore pirms restartēšanas."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Tiek izveidots atsevišķs apakšsējums. Darbīgā sistēma un sāknēšanas izvēle paliek nemainīga."
+
+msgid "A single eligible USB drive is required."
+msgstr "Ir nepieciešams viens atbilstošs USB diskdzinis."
+
+msgid "A trusted system keyring is required."
+msgstr "Ir nepieciešams uzticams sistēmas atslēgu piekariņš."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB ļauj veikt mājas failu pārsūtīšanu un diagnostiku. Pārbaudiet jauna datora atslēgu atsevišķi. Atvienošanās beidz sesiju."
+
+msgid "ADB keys"
+msgstr "ADB atslēgas"
+
+msgid "About"
+msgstr "Par"
+
+msgid "Accent"
+msgstr "Akcents"
+
+msgid "Actions"
+msgstr "Darbības"
+
+msgid "Active slot "
+msgstr "Aktīvais slots "
+
+msgid "Active slot  "
+msgstr "Aktīvais slots  "
+
+msgid "Active · Manage"
+msgstr "Aktīvs · Pārvaldīt"
+
+msgid "Add"
+msgstr "Pievienot"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Vispirms pievieno savu atslēgu. Visi SSH savienojumi tiks aizvērti un paroles pieteikšanās tiks pārtraukta. SSH paliks izslēgts, ja nav pieejama atslēga."
+
+msgid "Adjust capacity"
+msgstr "Pielāgojiet jaudu"
+
+msgid "Administrator authentication"
+msgstr "Administratora autentifikācija"
+
+msgid "Administrator session"
+msgstr "Administratora sesija"
+
+msgid "Advanced"
+msgstr "Papildu"
+
+msgid "Advanced profile required"
+msgstr "Nepieciešams uzlabots profils"
+
+msgid "Advanced roles"
+msgstr "Papildu lomas"
+
+msgid "After · Android + Fedora"
+msgstr "Pēc · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Līdzinājums"
+
+msgid "All"
+msgstr "Visas"
+
+msgid "All partitions"
+msgstr "Visi nodalījumi"
+
+msgid "Allocate space to both systems."
+msgstr "Piešķirt vietu abām sistēmām."
+
+msgid "Allow ADB access?"
+msgstr "Atļaut ADB piekļuvi?"
+
+msgid "Allow once"
+msgstr "Atļaut vienreiz"
+
+msgid "Allow serial shell?"
+msgstr "Atļaut seriālo čaulu?"
+
+msgid "Allow this computer?"
+msgstr "Atļaut šim datoram?"
+
+msgid "Always allow"
+msgstr "Vienmēr atļaut"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Apkārtējās gaismas sensors nav pieejams."
+
+msgid "An administrator password is required."
+msgstr "Ir nepieciešama administratora parole."
+
+msgid "Analyze"
+msgstr "Analizēt"
+
+msgid "Android and OTA"
+msgstr "Android un OTA"
+
+msgid "Android layout"
+msgstr "Android izkārtojums"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Vismaz 64 GiB"
+
+msgid "Anonymous"
+msgstr "Anonīms"
+
+msgid "Any"
+msgstr "Jebkurš"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Ikviens, kam ir pieeja diskdzinim, var lasīt šo jauno failu. Neviens nodalījums netiks rakstīts."
+
+msgid "Applied until reboot"
+msgstr "Piemērots līdz reboot"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Pielietot automātiskos e2fsck labojumus. Vispirms dublēt. Turpināt?"
+
+msgid "Approval pending"
+msgstr "Apstiprinājums gaidāms"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Apstipriniet jaunu datoru ADB ekrānā."
+
+msgid "April"
+msgstr "aprīlis"
+
+msgid "Archive"
+msgstr "Arhīvs"
+
+msgid "Archive already exists."
+msgstr "Arhīvs jau pastāv."
+
+msgid "Archive and vault"
+msgstr "Arhīvs un glabātava"
+
+msgid "Archive operation"
+msgstr "Arhīva darbība"
+
+msgid "Archive operation failed. Retry."
+msgstr "Arhīva darbība neizdevās. Mēģiniet vēlreiz."
+
+msgid "Archives"
+msgstr "Arhīvi"
+
+msgid "Assume full ZIP"
+msgstr "Pieņemt pilnu ZIP"
+
+msgid "At least 12 characters"
+msgstr "Vismaz 12 rakstzīmes"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Vismaz 12 rakstzīmes · Tikai Trusted Wi-Fi"
+
+msgid "At least 40 GiB"
+msgstr "Vismaz 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Vismaz 50 GiB · Tikai vieta"
+
+msgid "At least 64 GiB"
+msgstr "Vismaz 64 GiB"
+
+msgid "August"
+msgstr "augusts"
+
+msgid "Authenticate at startup"
+msgstr "Autentificēt startēšanas laikā"
+
+msgid "Authenticate for repair"
+msgstr "Autentifikācija remontam"
+
+msgid "Authentication"
+msgstr "Autentifikācija"
+
+msgid "Authentication failed"
+msgstr "Autentifikācija neizdevās"
+
+msgid "Auto"
+msgstr "Automātiski"
+
+msgid "Auto-rotate"
+msgstr "Automātiski pagriezt"
+
+msgid "Automatic brightness"
+msgstr "Automātiskais spilgtums"
+
+msgid "Automatic diagnosis"
+msgstr "Automātiskā diagnostika"
+
+msgid "Available"
+msgstr "Pieejams"
+
+msgid "Back"
+msgstr "Atpakaļ"
+
+msgid "Back to partitions"
+msgstr "Atpakaļ uz starpsienām"
+
+msgid "Back to split"
+msgstr "Atpakaļ uz split"
+
+msgid "Back up over SSH"
+msgstr "Dublēt, izmantojot SSH"
+
+msgid "Backup"
+msgstr "Rezerves kopija"
+
+msgid "Backup acknowledgment"
+msgstr "Rezerves kopijas apstiprinājums"
+
+msgid "Backup mismatch"
+msgstr "Dublēšanas neatbilstība"
+
+msgid "Backup passphrase"
+msgstr "Rezerves paroles frāze"
+
+msgid "Backup tools"
+msgstr "Dublēšanas rīki"
+
+msgid "Backup verified · Review install"
+msgstr "Dublējums pārbaudīts · Pārskatīt instalēšanu"
+
+msgid "Backups"
+msgstr "Rezerves kopijas"
+
+msgid "Bad"
+msgstr "Slikts"
+
+msgid "Bad image digest"
+msgstr "Nepareiza attēla kontrolsumma"
+
+msgid "Bad sparse header"
+msgstr "Nederīga reta attēla galvene"
+
+msgid "Battery"
+msgstr "Baterija"
+
+msgid "Battery and temperature"
+msgstr "Akumulators un temperatūra"
+
+msgid "Battery health"
+msgstr "Baterijas veselība"
+
+msgid "Battery temperature"
+msgstr "Akumulatora temperatūra"
+
+msgid "Battery, thermals and storage"
+msgstr "Akumulators, temperatūra un krātuve"
+
+msgid "Before and after"
+msgstr "Pirms un pēc"
+
+msgid "Before · "
+msgstr "Pirms · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "Tikai tukšs USB. Nevar atsaukt. Neatvienojiet."
+
+msgid "Blocked"
+msgstr "Bloķēta"
+
+msgid "Boot"
+msgstr "Sāknēšana"
+
+msgid "Boot and error logs"
+msgstr "Sāknēšanas un kļūdu žurnāli"
+
+msgid "Boot and slots"
+msgstr "Boot un slots"
+
+msgid "Boot chain"
+msgstr "Zābaku ķēde"
+
+msgid "Boot events"
+msgstr "Sāknēšanas notikumi"
+
+msgid "Boot logs"
+msgstr "Sāknēšanas žurnāli"
+
+msgid "Boot rescue"
+msgstr "Laivu glābšana"
+
+msgid "Boot rescue?"
+msgstr "Laivu glābšana?"
+
+msgid "Boot slot A?"
+msgstr "Boot slots A?"
+
+msgid "Boot slot B?"
+msgstr "Boot slots B?"
+
+msgid "Boot slots"
+msgstr "Bagāžas nodalījumi"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Boot state · Nepieciešami 4 MiB"
+
+msgid "Boot system A"
+msgstr "Boot sistēma A"
+
+msgid "Boot system B"
+msgstr "Boot sistēma B"
+
+msgid "Boot timeout"
+msgstr "Sākšanas laika ierobežojums"
+
+msgid "Brightness"
+msgstr "Gaišums"
+
+msgid "Brightness control unavailable."
+msgstr "Spilgtuma kontrole nav pieejama."
+
+msgid "Browse archives"
+msgstr "Pārlūkot arhīvus"
+
+msgid "Browse files"
+msgstr "Pārlūkot datnes"
+
+msgid "Browse members"
+msgstr "Pārlūkot dalībniekus"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs  ·   Izvēlieties klonējamo"
+
+msgid "Btrfs snapshots"
+msgstr "Btrfs momentuzņēmumi"
+
+msgid "Busy or duplicate target"
+msgstr "Galamērķis aizņemts vai dublēts"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT  ·   Tikai lasīšanai"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Ierakstāms"
+
+msgid "CHROOT options"
+msgstr "CHROOT opcijas"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Administrators · Rakstāms"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · DNF atgūšana"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Remonta sistēma"
+
+msgid "CPU auto"
+msgstr "Automātiska CPU"
+
+msgid "CPU saver"
+msgstr "CPU taupīšana"
+
+msgid "Cache"
+msgstr "Kešatmiņa"
+
+msgid "Calibration required"
+msgstr "Nepieciešama kalibrēšana"
+
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Cannot find or mount Fedora."
+msgstr "Nevar atrast vai piemontēt Fedora."
+
+msgid "Cannot inspect files."
+msgstr "Nevar pārbaudīt failus."
+
+msgid "Cannot open file session."
+msgstr "Neizdevās atvērt faila sesiju."
+
+msgid "Cannot open provisioning input"
+msgstr "Nevar atvērt nodrošināšanas ierakstu"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "Neizdevās nolasīt arhīvu. Saites, īpašie faili un nedrošie ceļi tiek noraidīti. Robežvērtība 10,000 ieraksti un 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "Nevar nolasīt atslēgas"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "Nevar izmantot šo arhīvu. Pārbaudiet izdevēja parakstu."
+
+msgid "Capacity"
+msgstr "Ietilpība"
+
+msgid "Capacity unknown"
+msgstr "Jauda nav zināma"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Pārbaudiet savu lietotājvārdu, akumulatoru un USB savienojumu."
+
+msgid "Change GPT"
+msgstr "Mainīt GPT"
+
+msgid "Changed"
+msgstr "Mainīts"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Izmaiņas tiek saglabātas diskā. Nepareiza komanda var neļaut Fedora startēt. Ierakstiet exit, lai izietu."
+
+msgid "Charging"
+msgstr "Akumulatora uzlāde"
+
+msgid "Check"
+msgstr "Pārbaudīt"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Pārbaudiet Fedora utilītprogrammas un atļaujas."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Pārbaudiet USB, ZIP izmēru un brīvo RAM."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Pārbaudiet Wi-Fi un savu SSH atslēgu."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Pārbaudiet Wi-Fi, SSH mērķi, known_hosts un id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Pārbaudiet un salabojiet ext4"
+
+msgid "Check available memory and session."
+msgstr "Pārbaudiet pieejamo atmiņu un sesiju."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Pārbaudiet akumulatora stāvokli, uzlādes līmeni (vismaz 40%), Fedora vietu (8 GiB) un arhīva ierobežojumus.Atstājiet 2 GiB brīvus galamērķī."
+
+msgid "Check battery, packages and storage."
+msgstr "Pārbaudiet akumulatoru, iepakojumus un uzglabāšanu."
+
+msgid "Check charge and free space."
+msgstr "Pārbaudiet uzlādi un brīvo vietu."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Pārbaude neizdevās. GPT nemainīts."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Pārbaude neizdevās. Pārbaudiet skaļumu un akumulatoru."
+
+msgid "Check kernel"
+msgstr "Pārbaudīt kodolu"
+
+msgid "Check password length"
+msgstr "Pārbaudīt paroles garumu"
+
+msgid "Check space and battery."
+msgstr "Pārbaudiet vietu un akumulatoru."
+
+msgid "Check system"
+msgstr "Pārbaudes sistēma"
+
+msgid "Check system health"
+msgstr "Pārbaudiet sistēmas veselību"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Pārbaudiet USB ķēdi, paroles frāzi, atstarpi un mērķa nosaukumu. Esošie faili nekad netiek pārrakstīti."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Pārbaudiet datora datu kabeli un USB portu. Mēģiniet izveidot savienojumu vēlreiz."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Pārbaudiet ext4 USB disku un ieejas frāzi. Var lasīt tikai atbalstītās, dīkstāves nodalījumus. Esošie faili tiek saglabāti."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Pārbaudiet pilnu dublējumkopiju un katru saiti uz to pašu mērķi.Ja nepieciešams, sāciet jaunu pilnu dublējumu."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Pārbaudiet pakotņu datu bāzi, atjauniniet Fedora vai pārinstalējiet pamata pakotnes. Atsvaidziniet, lai skatītu jaunāko DNF žurnālu."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Pārbaudiet iepriekšējo boot žurnālu, vai nav laika ierobežojumu. Atvienojiet USB ierīces un mēģiniet vēlreiz."
+
+msgid "Check your input."
+msgstr "Pārbaudiet savu ievadi."
+
+msgid "Check, upgrade or repair"
+msgstr "Pārbaudiet, uzlabojiet vai remontējiet"
+
+msgid "Checking SSH…"
+msgstr "Pārbauda SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Pārbauda ZIP saīsni…"
+
+msgid "Checking signature and contents…"
+msgstr "Paraksta un satura pārbaude…"
+
+msgid "Checking system…"
+msgstr "Pārbaudes sistēma…"
+
+msgid "Choose a home file to restore"
+msgstr "Izvēlieties mājas failu, lai atjaunotu"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Izvēlieties jaunu nosaukumu esošā mapē."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Izvēlieties nodalījumu ·   ext4 USB"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Tīra instalācija izdzēš visus lietotāja datus. Raksta super, userdata un aktīvo dtbo un boot. Pārbaudiet jūsu rezerves kopijas un ārējo atkopšanas ceļu."
+
+msgid "Clean packages"
+msgstr "Tīri iepakojumi"
+
+msgid "Cleanup"
+msgstr "Sakopšana"
+
+msgid "Cleanup plan"
+msgstr "Tīrīšanas plāns"
+
+msgid "Clear"
+msgstr "Notīrīt"
+
+msgid "Clear history"
+msgstr "Dzēst vēsturi"
+
+msgid "Clear package cache"
+msgstr "Notīrīt pakešu kešatmiņu"
+
+msgid "Clear sideload files"
+msgstr "Notīrīt sānielādes failus"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Pulkstenis nav pieejams. Sinhronizēt laiku Fedora."
+
+msgid "Close"
+msgstr "Aizvērt"
+
+msgid "Close connections first"
+msgstr "Vispirms aizveriet savienojumus"
+
+msgid "Close terminal"
+msgstr "Aizvērt termināli"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Aizveriet pārsūtījumus un izmantojiet lokālo administratora sesiju."
+
+msgid "Close transfers first."
+msgstr "Aizveriet pārskaitījumus vispirms."
+
+msgid "Cold"
+msgstr "Auksti"
+
+msgid "Columns"
+msgstr "Kolonnas"
+
+msgid "Compare"
+msgstr "Salīdzināt"
+
+msgid "Compare home files in two archives"
+msgstr "Salīdzināt mājas failus divos arhīvos"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Salīdzināt ADB atslēgu · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Datora pirkstu nospiedumu salīdzināšana"
+
+msgid "Completed"
+msgstr "Pabeigts"
+
+msgid "Confirm"
+msgstr "Apstiprināt"
+
+msgid "Confirm action"
+msgstr "Apstiprināt darbību"
+
+msgid "Confirm on device"
+msgstr "Apstiprināt ierīcē"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Apstipriniet iebūvētajā skārienekrānā."
+
+msgid "Confirm operation"
+msgstr "Apstiprināt darbību"
+
+msgid "Confirmation mismatch"
+msgstr "Apstiprinājuma neatbilstība"
+
+msgid "Confirmed"
+msgstr "Apstiprināts"
+
+msgid "Connect"
+msgstr "Savienoties"
+
+msgid "Connect a USB data cable"
+msgstr "USB datu kabeļa pievienošana"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Pievienojiet USB datu kabeli MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Pievienojiet USB datu kabeli datoram."
+
+msgid "Connect from PC"
+msgstr "Savienojums no datora"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Pievienojiet vienu ext4 USB disku ar brīvu vietu. Tas maina tikai partīciju tabulu. Faili netiek pārvietoti un operētājsistēma netiek instalēta. Dati var tikt zaudēti."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Vispirms izveidojiet savienojumu ar Wi-Fi."
+
+msgid "Connect with password"
+msgstr "Pieslēgties ar paroli"
+
+msgid "Connected"
+msgstr "Savienots"
+
+msgid "Connecting"
+msgstr "Pieslēdzas"
+
+msgid "Connecting…"
+msgstr "Pieslēdzas…"
+
+msgid "Connection details"
+msgstr "Savienojuma informācija"
+
+msgid "Connection failed"
+msgstr "Savienojums nav izdevies"
+
+msgid "Connection failed. Check the password."
+msgstr "Savienojums neizdevās, pārbaudiet paroli."
+
+msgid "Connections"
+msgstr "Savienojumi"
+
+msgid "Continue"
+msgstr "Turpināt"
+
+msgid "Continue to Fedora"
+msgstr "Turpināt uz Fedora"
+
+msgid "Cool"
+msgstr "Atdzist"
+
+msgid "Copied and verified"
+msgstr "Kopēts un pārbaudīts"
+
+msgid "Copy"
+msgstr "Kopēt"
+
+msgid "Copy and verify"
+msgstr "Kopēt un pārbaudīt"
+
+msgid "Copy files to USB"
+msgstr "Failu kopēšana uz USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Kopēt vispirms, pārvietojoties pa diskiem."
+
+msgid "Copy here"
+msgstr "Kopēt šeit"
+
+msgid "Copy queue"
+msgstr "Kopēšanas rinda"
+
+msgid "Copy to"
+msgstr "Kopēt uz"
+
+msgid "Copying"
+msgstr "Kopēšana"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "Nevar piemērot CPU režīmu visiem klasteriem."
+
+msgid "Could not save. Remove a key."
+msgstr "Neizdevās saglabāt. Noņemt atslēgu."
+
+msgid "Create"
+msgstr "Izveidot"
+
+msgid "Create ZIP"
+msgstr "Izveidot ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Momentuzņēmuma vai rakstāmas kopijas izveide"
+
+msgid "Create folder"
+msgstr "Izveidot mapi"
+
+msgid "Create…"
+msgstr "Izveidot…"
+
+msgid "Critical"
+msgstr "Kritiski"
+
+msgid "Current administrator session"
+msgstr "Pašreizējā administratora sesija"
+
+msgid "Current boot"
+msgstr "Pašreizējā sāknēšana"
+
+msgid "Current layout"
+msgstr "Pašreizējais izkārtojums"
+
+msgid "Current layout and new plan"
+msgstr "Pašreizējais izkārtojums un jaunais plāns"
+
+msgid "Custom names and order"
+msgstr "Pielāgoti nosaukumi un kārtība"
+
+msgid "Cut"
+msgstr "Izgriezt"
+
+msgid "DEFLATE init"
+msgstr "Nevar sākt DEFLATE"
+
+msgid "DNF cache"
+msgstr "DNF kešatmiņas"
+
+msgid "DNF check"
+msgstr "DNF pārbaude"
+
+msgid "DNF completed."
+msgstr "DNF pabeigts."
+
+msgid "DNF job running…"
+msgstr "Darbojas DNF darbs…"
+
+msgid "DNF packages"
+msgstr "DNF pakotnes"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF pārinstalē bash, coreutils, RPM un dnf5. Turiet strāvu ieslēgtu, līdz darbs ir pabeigts."
+
+msgid "DNF reported an error."
+msgstr "DNF ziņoja par kļūdu."
+
+msgid "DNF update"
+msgstr "DNF atjauninājums"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF atjaunina Fedora lietotāja telpu. Izņemot kodolu, atkopšanas un sāknēšanas pakotnes. Turiet strāvu ieslēgtu līdz darba pabeigšanai."
+
+msgid "Dark"
+msgstr "Tumšais"
+
+msgid "Data allocation"
+msgstr "Datu piešķiršana"
+
+msgid "Data loss consent"
+msgstr "Datu zuduma piekrišana"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Dati var tikt zaudēti. Ierakstiet precīzi, lai apstiprinātu."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Dati uz izvēlētā nodalījuma var tikt pazaudēti. Pārbaudiet rezerves kopiju un nodalījuma numuru. Rakstīšana nevar tikt atcelta."
+
+msgid "Data partitions"
+msgstr "Datu nodalījumi"
+
+msgid "Data · "
+msgstr "Datums · "
+
+msgid "Date ↓"
+msgstr "Datums ↓"
+
+msgid "Dead"
+msgstr "Miris"
+
+msgid "December"
+msgstr "decembris"
+
+msgid "Decrypt"
+msgstr "Atšifrēt"
+
+msgid "Decrypt file"
+msgstr "Atšifrēt failu"
+
+msgid "Delete"
+msgstr "Dzēst"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Dzēst kontus, personas datus un pievienotās lietotnes?"
+
+msgid "Delete files"
+msgstr "Dzēst datnes"
+
+msgid "Delete staged files?"
+msgstr "Dzēst sagatavotus failus?"
+
+msgid "Delete…"
+msgstr "Dzēst…"
+
+msgid "Deny"
+msgstr "Liegt"
+
+msgid "Dependencies"
+msgstr "Atkarības"
+
+msgid "Dependencies and core files"
+msgstr "Atkarības un galvenie faili"
+
+msgid "Desktop"
+msgstr "Darbvirsma"
+
+msgid "Details"
+msgstr "Informācija"
+
+msgid "Detected"
+msgstr "Atklāts"
+
+msgid "Device"
+msgstr "Ierīce"
+
+msgid "Device mode"
+msgstr "Ierīces režīms"
+
+msgid "Device status"
+msgstr "Ierīces statuss"
+
+msgid "Device, versions and installation"
+msgstr "Ierīce, versijas un uzstādīšana"
+
+msgid "Devices"
+msgstr "Ierīces"
+
+msgid "Diagnose"
+msgstr "Diagnoze"
+
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Diagnostika un RPM integritāte"
+
+msgid "Disabled"
+msgstr "Izslēgts"
+
+msgid "Discard RAM copy"
+msgstr "Izmest RAM kopiju"
+
+msgid "Discharging"
+msgstr "Izlāde"
+
+msgid "Disconnect"
+msgstr "Atvienoties"
+
+msgid "Disconnected"
+msgstr "Atvienota"
+
+msgid "Disk"
+msgstr "Disks"
+
+msgid "Disk & network"
+msgstr "Disks un tīkls"
+
+msgid "Disk check"
+msgstr "Diska pārbaude"
+
+msgid "Disk passphrase"
+msgstr "Diska paroles frāze"
+
+msgid "Disk report"
+msgstr "Diska atskaite"
+
+msgid "Disk response unavailable"
+msgstr "Diska atbilde nav pieejama"
+
+msgid "Disk usage"
+msgstr "Diska izmantošana"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Disks · UFS + USB  /   Network · Izslēdz loopback"
+
+msgid "Display"
+msgstr "Izstādīšanai"
+
+msgid "Display and CPU"
+msgstr "Displejs un CPU"
+
+msgid "Display and appearance"
+msgstr "Displejs un izskats"
+
+msgid "Display, security and input"
+msgstr "Ekrāns, drošība un ievade"
+
+msgid "Done"
+msgstr "Gatavs"
+
+msgid "Download"
+msgstr "Lejupielādēt"
+
+msgid "Download system archive"
+msgstr "Lejupielādēt sistēmas arhīvu"
+
+msgid "Downloading"
+msgstr "Lejupielādē"
+
+msgid "Downloading system…"
+msgstr "Lejupielādes sistēma…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Lejupielādes un ADB sideload"
+
+msgid "Dual"
+msgstr "Divas sistēmas"
+
+msgid "Duplicate files"
+msgstr "Dublēt failus"
+
+msgid "Each account has its own trusted computers."
+msgstr "Katram kontam ir savi uzticamie datori."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Katra sistēmas kopija atbilst tās boot slot."
+
+msgid "Edit"
+msgstr "Rediģēt"
+
+msgid "Empty folder"
+msgstr "Tukša mape"
+
+msgid "Enable 5 min"
+msgstr "Iespējot 5 min"
+
+msgid "Enabled"
+msgstr "Ieslēgts"
+
+msgid "Encrypt"
+msgstr "Šifrēt"
+
+msgid "Encrypt and back up"
+msgstr "Šifrēšana un dublēšana"
+
+msgid "Encrypt file"
+msgstr "Šifrēt failu"
+
+msgid "Encrypted USB backup"
+msgstr "Šifrēts USB backup"
+
+msgid "Encrypted partition backups"
+msgstr "Šifrētas nodalījumu rezerves kopijas"
+
+msgid "Encrypted remote backup"
+msgstr "Šifrēta attālā dublēšana"
+
+msgid "Encryption"
+msgstr "Šifrēšana"
+
+msgid "Enter"
+msgstr "Ienākt"
+
+msgid "Enter the backup passphrase."
+msgstr "Ievadiet rezerves ieejas frāzi."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Ievadiet oriģinālu userdata Iespēja priekšskatīt."
+
+msgid "Erase"
+msgstr "Dzēst"
+
+msgid "Erase all data and install"
+msgstr "Dzēst visus datus un instalēt"
+
+msgid "Erase and install"
+msgstr "Dzēst un instalēt"
+
+msgid "Error "
+msgstr "Kļūda "
+
+msgid "Error help"
+msgstr "Kļūdas palīdzība"
+
+msgid "Errors"
+msgstr "Kļūdas"
+
+msgid "Errors corrected."
+msgstr "Kļūdas ir izlabotas."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Pirms automātiskās labošanas mēģinājuma dublējiet failu."
+
+msgid "Estimate"
+msgstr "Aprēķins"
+
+msgid "Estimate includes excluded files."
+msgstr "Aprēķinā ir iekļauti izslēgtie faili."
+
+msgid "Estimate unavailable"
+msgstr "Aprēķins nav pieejams"
+
+msgid "Estimated full in · "
+msgstr "Aplēstais pilns · "
+
+msgid "Estimated wear · A"
+msgstr "Paredzamais nodilums · A"
+
+msgid "Estimated wear · B"
+msgstr "Paredzamais nodilums · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "Izslēdz boot, programmaparatūru, zināmas atslēgas un kešatmiņas."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "Izņemot ekstras · 0 – 100%"
+
+msgid "Execute"
+msgstr "Izpildīt"
+
+msgid "Existing dual boot"
+msgstr "Esošā dual boot"
+
+msgid "Existing files are preserved."
+msgstr "Esošie faili tiek saglabāti."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Esošos nodalījumus nevar uzskaitīt divreiz."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Fedora manifest.json, SHA256SUMS, boot.img un linux.img vai userdata.img."
+
+msgid "Expired"
+msgstr "Izbeidzies"
+
+msgid "Export"
+msgstr "Eksportēt"
+
+msgid "Export as a file on USB"
+msgstr "Eksportēt kā failu uz USB"
+
+msgid "Export image"
+msgstr "Eksportēt attēlu"
+
+msgid "Export to USB"
+msgstr "Eksportēt uz USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Eksportēt nešifrētu attēlu uz USB"
+
+msgid "External volume"
+msgstr "Ārējais tilpums"
+
+msgid "Extract"
+msgstr "Atspiest"
+
+msgid "Extract to folder"
+msgstr "Ekstrakts mapē"
+
+msgid "Extraction folder"
+msgstr "Ekstrakcijas mape"
+
+msgid "Extras"
+msgstr "Papildus"
+
+msgid "Failed service start"
+msgstr "Neizdevās pakalpojuma startēšana"
+
+msgid "Failed services"
+msgstr "Neizdevušies pakalpojumi"
+
+msgid "Failed. Check your entries."
+msgstr "Neizdevās. Pārbaudiet ierakstus."
+
+msgid "Fastboot pair prepared"
+msgstr "Sagatavots Fastboot pāris"
+
+msgid "February"
+msgstr "februāris"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora  /  ·   rakstāms CHROOT"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Fedora faili un šī konta mājas. Izslēdz boot, firmware, zināmos taustiņus un kešatmiņu. Personīgie faili var saturēt sensitīvus datus."
+
+msgid "Fedora in "
+msgstr "Fedora Latvijā "
+
+msgid "Fedora only"
+msgstr "Tikai Fedora"
+
+msgid "Fedora packages"
+msgstr "Fedora pakotnes"
+
+msgid "Fedora repair center"
+msgstr "Fedora remonta centrs"
+
+msgid "Fedora root"
+msgstr "Fedora sakne"
+
+msgid "Fedora root verified"
+msgstr "Fedora root pārbaudīts"
+
+msgid "Fedora share"
+msgstr "Fedora koplietošana"
+
+msgid "Fedora share (%)"
+msgstr "Fedora daļa (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora izmanto visu atlikušo vietu pēc ekstras."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Vismaz 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Lasīt un rakstīt"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, disks un terminālis"
+
+msgid "Fetching GitHub releases…"
+msgstr "GitHub izlaidumu ielāde…"
+
+msgid "Fetching releases…"
+msgstr "Izlaidumu ielāde…"
+
+msgid "File changed. Select it again."
+msgstr "Fails ir mainīts. Atlasiet to vēlreiz."
+
+msgid "File copy"
+msgstr "Faila kopija"
+
+msgid "File could not be saved"
+msgstr "Failu nevar saglabāt"
+
+msgid "File details"
+msgstr "Faila detaļas"
+
+msgid "File integrity"
+msgstr "Failu integritāte"
+
+msgid "File name"
+msgstr "Datnes nosaukums"
+
+msgid "File operation in progress."
+msgstr "Notiek faila darbība."
+
+msgid "File restored"
+msgstr "Fails atjaunots"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Failu pakalpojums ir apturēts. Tīkls joprojām ir aktīvs."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Failu koplietošanai un terminālim nepieciešama administratora parole."
+
+msgid "File system"
+msgstr "Datņu sistēma"
+
+msgid "File systems"
+msgstr "Failu sistēmas — Vikipēdija"
+
+msgid "File transfer · Back to SSH"
+msgstr "Failu pārsūtīšana · Atpakaļ uz SSH"
+
+msgid "Files"
+msgstr "Datnes"
+
+msgid "Files and shell"
+msgstr "Faili un čaula"
+
+msgid "Files extracted"
+msgstr "Izņemtie faili"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Faili tiks ievietoti jaunā Uke-… mapē jūsu mājās. Esošie faili tiek saglabāti."
+
+msgid "Filesystem"
+msgstr "Datņu sistēma"
+
+msgid "Filesystem check"
+msgstr "Failu sistēmas pārbaude"
+
+msgid "Filesystem clean."
+msgstr "Failu sistēma tīra."
+
+msgid "Filters"
+msgstr "Filtri"
+
+msgid "First install"
+msgstr "Pirmā instalēšana"
+
+msgid "First only"
+msgstr "Tikai pirmais"
+
+msgid "Flashlight"
+msgstr "Lukturītis"
+
+msgid "Flashlight unavailable."
+msgstr "Lukturītis nav pieejams."
+
+msgid "Flashlight · 60 s"
+msgstr "Lukturītis · 60 s"
+
+msgid "Folder"
+msgstr "Mape"
+
+msgid "Folders and permissions"
+msgstr "Mapes un atļaujas"
+
+msgid "For USB, enter Backup from Home."
+msgstr "USB gadījumā ievadiet Backup from Home (Dublēšana no sākuma)."
+
+msgid "Forget"
+msgstr "Aizmirst"
+
+msgid "Forget saved network?"
+msgstr "Aizmirst saglabāto tīklu?"
+
+msgid "Forget this computer"
+msgstr "Aizmirst šo datoru"
+
+msgid "Format status unavailable"
+msgstr "Formāta statuss nav pieejams"
+
+msgid "Format unverified"
+msgstr "Nepārbaudīts formāts"
+
+msgid "Formatting ext4"
+msgstr "Formatēšana ext4"
+
+msgid "Free space and cache"
+msgstr "Brīva vieta un cache"
+
+msgid "Friday"
+msgstr "piektdiena"
+
+msgid "Full"
+msgstr "Pilnībā uzlādēts"
+
+msgid "Full + reserve"
+msgstr "Pilna + rezerve"
+
+msgid "Full backup"
+msgstr "Pilna rezerves kopija"
+
+msgid "Full file backup"
+msgstr "Pilna failu dublēšana"
+
+msgid "Full or incremental"
+msgstr "Pilna vai pakāpeniska"
+
+msgid "Full stall"
+msgstr "Pilna atmiņas stall"
+
+msgid "GPT and rollback"
+msgstr "GPT un rollback"
+
+msgid "GPT change · Data loss risk"
+msgstr "GPT maiņa · Datu zuduma risks"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "GPT izmaiņas var izdzēst datus. Failu sistēmas netiek pārvietotas."
+
+msgid "GPT digest failed"
+msgstr "GPT apkopojums neizdevās"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT neatjauno failus. Nepieciešams personīgais dublējums."
+
+msgid "GPT header checksum differs"
+msgstr "GPT galvenes kontrolsumma atšķiras"
+
+msgid "GPT map and USB edits"
+msgstr "GPT kartes un USB rediģēšana"
+
+msgid "GPT name"
+msgstr "GPT nosaukums"
+
+msgid "GPT source read was incomplete"
+msgstr "GPT avota lasīšana bija nepilnīga"
+
+msgid "GPT tools"
+msgstr "GPT rīki"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT pārbaudīts. Instalējiet sistēmas attēlus pirms sāknēšanas."
+
+msgid "Gateway"
+msgstr "Vārteja"
+
+msgid "Generations"
+msgstr "paaudzes"
+
+msgid "GitHub access or verification failed."
+msgstr "GitHub piekļuve vai verifikācija neizdevās."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, lokālais ZIP un USB"
+
+msgid "Go back"
+msgstr "Iet atpakaļ"
+
+msgid "Go to path · home / usb"
+msgstr "Iet uz ceļu · mājas / USB"
+
+msgid "Good"
+msgstr "Laba"
+
+msgid "Graphics"
+msgstr "Grafika"
+
+msgid "Grid"
+msgstr "Režģis"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Grow…"
+msgstr "Augt…"
+
+msgid "Help"
+msgstr "Palīdzība"
+
+msgid "Hidden"
+msgstr "paslēpts"
+
+msgid "Hidden SSID"
+msgstr "Slēpts SSID"
+
+msgid "Hidden Wi-Fi"
+msgstr "Slēptais Wi-Fi tīkls"
+
+msgid "Hide"
+msgstr "Slēpt"
+
+msgid "Hide hidden files"
+msgstr "Slēpt slēptos failus"
+
+msgid "Hide keyboard"
+msgstr "Slēpt tastatūru"
+
+msgid "History"
+msgstr "Vēsture"
+
+msgid "Home"
+msgstr "Mājas"
+
+msgid "Home files"
+msgstr "Mājas faili"
+
+msgid "Home files differing between the selected archives"
+msgstr "Mājas faili atšķiras starp izvēlētajiem arhīviem"
+
+msgid "Home folder"
+msgstr "Mājas mape"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Mājas mape · Viens fails · Maksimāli 1 GiB"
+
+msgid "Hot"
+msgstr "Karsts"
+
+msgid "I understand. Continue"
+msgstr "Es saprotu. Turpināt"
+
+msgid "I verified my backup and recovery path"
+msgstr "Esmu pārbaudījis savu dublēšanas un atkopšanas ceļu"
+
+msgid "I/O error"
+msgstr "I/O kļūda"
+
+msgid "Identifiers hidden."
+msgstr "Identifikatori ir paslēpti."
+
+msgid "Idle"
+msgstr "Dīkstāvē"
+
+msgid "Image"
+msgstr "Diska attēls"
+
+msgid "Image exported to USB"
+msgstr "Attēls eksportēts uz USB"
+
+msgid "Image overflow"
+msgstr "Attēls pārsniedz ietilpību"
+
+msgid "Image verified"
+msgstr "Attēls ir pārbaudīts"
+
+msgid "Image · Read only"
+msgstr "Attēls · Tikai lasīšanai"
+
+msgid "Incremental"
+msgstr "Pieaugošā dublēšana"
+
+msgid "Incremental backup"
+msgstr "Pieaugošā dublēšana"
+
+msgid "Information"
+msgstr "Informācija"
+
+msgid "Initramfs"
+msgstr "Pirmais trieciens"
+
+msgid "Input"
+msgstr "Ievade"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Pārbaudīt vai labot rakstāmā chroot"
+
+msgid "Install age"
+msgstr "Instalēt vecumu"
+
+msgid "Install stopped · "
+msgstr "Instalēšana apturēta · "
+
+msgid "Installation"
+msgstr "Uzstādīšana"
+
+msgid "Installation and partitioning"
+msgstr "Instalēšana un diska dalīšana"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Instalēšana bloķēta. Pārbaudiet sesiju un disku."
+
+msgid "Installed"
+msgstr "Instalēta"
+
+msgid "Installed · Four partitions verified"
+msgstr "Instalēts · Četri nodalījumi pārbaudīti"
+
+msgid "Insufficient free space."
+msgstr "Nepietiekama brīva vieta."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Nepietiekama vieta. Pārbaudiet ietilpību un papildu nodalījumus."
+
+msgid "Interface language"
+msgstr "Interfeisa valoda"
+
+msgid "Interface scale"
+msgstr "Interfeisa mērogs"
+
+msgid "Internal layout"
+msgstr "Iekšējais izkārtojums"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Pārtrauktās lejupielādes atsāk automātiski"
+
+msgid "Invalid compressed data"
+msgstr "Nederīgi saspiesti dati"
+
+msgid "Invalid extent"
+msgstr "Nederīgs diska diapazons"
+
+msgid "Invalid name"
+msgstr "Nederīgs nosaukums"
+
+msgid "Invalid optional size."
+msgstr "Nederīgs izvēles lielums."
+
+msgid "Invalid partition"
+msgstr "Nederīgs nodalījums"
+
+msgid "Invalid signature"
+msgstr "Nederīgs paraksts"
+
+msgid "Invalid value. Check the size."
+msgstr "Nederīga vērtība. Pārbaudiet izmēru."
+
+msgid "Irreversible · Active slot"
+msgstr "Neatgriezenisks · Aktīvs slots"
+
+msgid "January"
+msgstr "janvāris"
+
+msgid "Join Wi-Fi"
+msgstr "Pievienojieties Wi-Fi tīklam"
+
+msgid "July"
+msgstr "jūlijs"
+
+msgid "June"
+msgstr "jūnijs"
+
+msgid "KDE and GNOME"
+msgstr "KDE un GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Failu saglabāšana vai sākšana no jauna"
+
+msgid "Keep my personal files"
+msgstr "Paturēt manus personīgos failus"
+
+msgid "Keep power and USB connected."
+msgstr "Saglabājiet strāvas un USB savienojumu."
+
+msgid "Keep power and storage connected."
+msgstr "Saglabājiet savienojumu starp strāvas padevi un krātuvi."
+
+msgid "Keep power on until completion."
+msgstr "Saglabājiet jaudu līdz pabeigšanai."
+
+msgid "Keep power on until the job completes."
+msgstr "Saglabājiet jaudu, līdz darbs ir pabeigts."
+
+msgid "Keep the system"
+msgstr "Saglabājiet sistēmu"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Turiet planšetdatoru ieslēgtu, līdz darbība ir pabeigta."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Saglabājiet savu ieejas frāzi, jo to nevar atgūt."
+
+msgid "Kernel"
+msgstr "Kodols"
+
+msgid "Kernel and channel"
+msgstr "Kodols un kanāls"
+
+msgid "Kernel oops"
+msgstr "Kodols · Kļūda (oops)"
+
+msgid "Kernel panic"
+msgstr "Kerneļa panika"
+
+msgid "Kernel recovery"
+msgstr "Kernel atgūšana"
+
+msgid "Kernel · "
+msgstr "kodols · "
+
+msgid "Key exists. Use session only."
+msgstr "Atslēga pastāv. Izmantot tikai sesiju."
+
+msgid "Key installation failed."
+msgstr "Atslēgas instalēšana neizdevās."
+
+msgid "Keyboard"
+msgstr "Tastatūra"
+
+msgid "Keyboard layout"
+msgstr "Tastatūras izkārtojums"
+
+msgid "Keyboard layout and devices"
+msgstr "Tastatūras izkārtojums un ierīces"
+
+msgid "Keys only"
+msgstr "Tikai atslēgas"
+
+msgid "Keys only · 15 min"
+msgstr "Tikai atslēgas · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2  ·   Tikai lasīšanai"
+
+msgid "Language"
+msgstr "Valoda"
+
+msgid "Language and input"
+msgstr "Valoda un ievade"
+
+msgid "Language name"
+msgstr "Latviešu"
+
+msgid "Last byte"
+msgstr "Pēdējais baits"
+
+msgid "Latest known local package"
+msgstr "Jaunākā zināmā lokālā pakete"
+
+msgid "Layout"
+msgstr "Izkārtojums"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Izkārtojuma izmaiņas ietekmē visu datu apgabalu."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Atstājiet vismaz 64 GiB Android."
+
+msgid "Leaving cancels the download."
+msgstr "Atstājot atceļ lejupielādi."
+
+msgid "Light"
+msgstr "Gaišais"
+
+msgid "Lines examined · "
+msgstr "Pārbaudītās līnijas · "
+
+msgid "Linux space"
+msgstr "Linux telpa"
+
+msgid "LinuxOnly summary"
+msgstr "LinuxOnly kopsavilkums"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly Bez ekstras izmanto noliktavu userdata."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Pielāgots"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · Nav atlasītāja"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Izvēles nodalījumi"
+
+msgid "List"
+msgstr "Saraksts"
+
+msgid "List truncated"
+msgstr "Saraksts saīsināts"
+
+msgid "Local "
+msgstr "Vietējais "
+
+msgid "Local ZIP"
+msgstr "Vietējais ZIP"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Lokālais tīkls · OpenSSH"
+
+msgid "Lock"
+msgstr "Slēgt"
+
+msgid "Lock and monitor"
+msgstr "Bloķēt un uzraudzīt"
+
+msgid "Lock and session"
+msgstr "Bloķēšana un sesija"
+
+msgid "Lock private screens"
+msgstr "Privātu ekrānu bloķēšana"
+
+msgid "Lock rotation"
+msgstr "Bloķēt rotāciju"
+
+msgid "Lock when idle at home"
+msgstr "Bloķēt, kad dīkstāvē mājās"
+
+msgid "Locking cancels the paused queue."
+msgstr "Bloķēšana atceļ apturēto rindu."
+
+msgid "Locking ends authorization."
+msgstr "Bloķēšana beidz autorizāciju."
+
+msgid "Logs"
+msgstr "Žurnāli"
+
+msgid "Looking for archives…"
+msgstr "Meklē arhīvus…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP  /   Personīgās datnes"
+
+msgid "MTP + serial shell"
+msgstr "MTP + seriālais apvalks"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Lasīt un rakstīt"
+
+msgid "MTP · Read only"
+msgstr "MTP · Tikai lasīšanai"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Izgatavo lokālu kopiju root apakšsējums tajā pašā diskā. Ligzdoti apakšsējumi tiek izslēgti."
+
+msgid "Manage keys"
+msgstr "Pārvaldīt atslēgas"
+
+msgid "Manual"
+msgstr "Manuāla"
+
+msgid "Manual capacity"
+msgstr "Manuālā ietilpība"
+
+msgid "March"
+msgstr "marts"
+
+msgid "May"
+msgstr "maijs"
+
+msgid "Measured power"
+msgstr "Izmērītā jauda"
+
+msgid "Memory"
+msgstr "Atmiņa"
+
+msgid "Memory in use"
+msgstr "Lietotā atmiņa"
+
+msgid "Memory pressure · 10 s"
+msgstr "Atmiņas spiediens · 10 s"
+
+msgid "Memory settings"
+msgstr "Atmiņas iestatījumi"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Migrācija šifrētu Android datiem ir nepārbaudīta."
+
+msgid "Minimums"
+msgstr "Minimālās vērtības"
+
+msgid "Missing SSH public key."
+msgstr "Trūkst SSH publiskās atslēgas."
+
+msgid "Missing UFS partition"
+msgstr "Trūkst UFS nodalījums"
+
+msgid "Missing signature"
+msgstr "Trūkst paraksta"
+
+msgid "Mode"
+msgstr "Režīms"
+
+msgid "Monday"
+msgstr "pirmdiena"
+
+msgid "More actions  ›"
+msgstr "Vairāk darbību ›"
+
+msgid "Mount"
+msgstr "Piemontēt"
+
+msgid "Mount failure"
+msgstr "Montēšanas kļūme"
+
+msgid "Mount read-only"
+msgstr "Montēt tikai lasīšanai"
+
+msgid "Mouse"
+msgstr "Pele"
+
+msgid "Move"
+msgstr "Pārvietot"
+
+msgid "Move to"
+msgstr "Pārvietot uz"
+
+msgid "Moving"
+msgstr "Pārvietošana"
+
+msgid "My files over USB"
+msgstr "Mani faili, izmantojot USB"
+
+msgid "Name"
+msgstr "Nosaukums"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Nosaukums jau pastāv. Izvēlieties jaunu nosaukumu."
+
+msgid "Name ↑"
+msgstr "Nosaukums ↑"
+
+msgid "Name…"
+msgstr "Faila nosaukums…"
+
+msgid "Network"
+msgstr "Tīkls"
+
+msgid "Network active"
+msgstr "Aktīvs tīkls"
+
+msgid "Network backup"
+msgstr "Tīkla dublēšana"
+
+msgid "Network operation failed"
+msgstr "Tīkla darbība neizdevās"
+
+msgid "Network profiles"
+msgstr "Tīkla profili"
+
+msgid "Network removed"
+msgstr "Tīkls noņemts"
+
+msgid "Network session ended."
+msgstr "Tīkla sesija beidzās."
+
+msgid "Network task"
+msgstr "Tīkla uzdevums"
+
+msgid "Network · RX + TX"
+msgstr "Tīkls · RX + TX"
+
+msgid "New"
+msgstr "Jauns"
+
+msgid "New file path"
+msgstr "Jauns faila ceļš"
+
+msgid "New folder"
+msgstr "Jauna mape"
+
+msgid "New unencrypted .img file"
+msgstr "Jauns nešifrēts .img fails"
+
+msgid "Next"
+msgstr "Tālāk"
+
+msgid "Next RAM terminal"
+msgstr "Nākamais RAM termināls"
+
+msgid "Next boot target"
+msgstr "Nākamais sāknēšanas mērķis"
+
+msgid "Next boot · "
+msgstr "Nākamā sāknēšana · "
+
+msgid "No Android data or shared boot state."
+msgstr "Nav Android datu vai koplietojamu boot stāvokli."
+
+msgid "No IPv4"
+msgstr "Nav IPv4"
+
+msgid "No USB data link"
+msgstr "Nav USB datu saites"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Šai izvēlei nav atrasta USB vēsture. Vispirms izveidojiet pilnu rezerves kopiju."
+
+msgid "No adjacent space"
+msgstr "Nav blakus atstarpes"
+
+msgid "No battery"
+msgstr "Nav baterijas"
+
+msgid "No differences in these home files."
+msgstr "Nav atšķirību šajās mājas failus."
+
+msgid "No disks"
+msgstr "Nav diska"
+
+msgid "No eligible Fedora administrator."
+msgstr "Nav atbilstoša Fedora administratora."
+
+msgid "No eligible administrator"
+msgstr "Nav piemērota administratora"
+
+msgid "No eligible archives."
+msgstr "Nav piemērotu arhīvu."
+
+msgid "No image"
+msgstr "Nav attēla"
+
+msgid "No items yet."
+msgstr "Vēl nav ierakstu."
+
+msgid "No matches"
+msgstr "Nav atbilstību"
+
+msgid "No matching archives."
+msgstr "Nav atbilstošu arhīvu."
+
+msgid "No networks found. Scan again."
+msgstr "Tīkli nav atrasti. Skenējiet vēlreiz."
+
+msgid "No partitions in this view."
+msgstr "Šajā skatā nav nodalījumu."
+
+msgid "No password required"
+msgstr "Nav nepieciešama parole"
+
+msgid "No records"
+msgstr "Nav ierakstu"
+
+msgid "No records available."
+msgstr "Nav pieejami ieraksti."
+
+msgid "No records to export."
+msgstr "Nav eksportējamu ierakstu."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Dators neatbild. Pārbaudiet USB datu kabeli un mēģiniet vēlreiz."
+
+msgid "No saved computers"
+msgstr "Nav saglabāto datoru"
+
+msgid "No sideload files."
+msgstr "Nav sideload failus."
+
+msgid "No signature"
+msgstr "Nav paraksta"
+
+msgid "No split without extra partitions."
+msgstr "Nav split bez papildu starpsienām."
+
+msgid "No trusted keyring"
+msgstr "Nav uzticama atslēgu ķēdes"
+
+msgid "No verified GPT."
+msgstr "Nav pārbaudīta GPT."
+
+msgid "No verified installation path."
+msgstr "Nav pārbaudīta instalēšanas ceļa."
+
+msgid "No verified reset image available."
+msgstr "Nav pieejams pārbaudīts atiestatīšanas attēls."
+
+msgid "No visible error entries"
+msgstr "Nav redzamu kļūdu ierakstu"
+
+msgid "Normal"
+msgstr "Normāls"
+
+msgid "Not charging"
+msgstr "Netiek uzlādēts"
+
+msgid "Not mounted"
+msgstr "Nav uzstādīts"
+
+msgid "November"
+msgstr "novembris"
+
+msgid "OK"
+msgstr "Labi"
+
+msgid "October"
+msgstr "oktobris"
+
+msgid "Off"
+msgstr "Izslēgts"
+
+msgid "Offline"
+msgstr "Bezsaistē"
+
+msgid "Offline check"
+msgstr "Pārbaude bezsaistē"
+
+msgid "On"
+msgstr "Ieslēgta"
+
+msgid "On-screen keyboard"
+msgstr "Ekrāna tastatūra"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "Tikai anonimizēti kopsavilkumi tiek rakstīti uz USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "Var izdzēst tikai tukšas mapes."
+
+msgid "Only local package information is shown."
+msgstr "Tiek parādīta tikai lokālā paketes informācija."
+
+msgid "Only the code and brief explanation are included."
+msgstr "Tikai kods un īss paskaidrojums ir iekļauti."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Uzticies tikai savam datoram. Šī sesija var pārvaldīt Wi-Fi, SSH, failus, rezerves kopijas un atjauninājumus, izmantojot ukerec."
+
+msgid "Open"
+msgstr "Atvērt"
+
+msgid "Open MTP read-only"
+msgstr "Atvērt MTP tikai lasīšanai"
+
+msgid "Open USB from Home first."
+msgstr "Atveriet USB no mājas vispirms."
+
+msgid "Open folder"
+msgstr "Atvērt mapi"
+
+msgid "OpenPGP signature verified"
+msgstr "OpenPGP paraksts pārbaudīts"
+
+msgid "Operation failed"
+msgstr "Operācija neizdevās"
+
+msgid "Operation failed."
+msgstr "Operācija neizdevās."
+
+msgid "Operation failed. Try again."
+msgstr "Operācija neizdevās. Mēģiniet vēlreiz."
+
+msgid "Operation stopped. "
+msgstr "Darbība apturēta. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Darbība nav pieejama. Pārbaudiet sāknēšanas priekšnosacījumus."
+
+msgid "Optional partitions"
+msgstr "Izvēles nodalījumi"
+
+msgid "Original extent"
+msgstr "Sākotnējais apjoms"
+
+msgid "Original partition table."
+msgstr "Oriģināls nodalījumu tabula."
+
+msgid "Original userdata capacity"
+msgstr "Oriģināls userdata jauda"
+
+msgid "Other"
+msgstr "Citi"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Cits swap vai neatbalstīts kodols"
+
+msgid "Out of memory"
+msgstr "No atmiņas"
+
+msgid "Over voltage"
+msgstr "Pārspriegums"
+
+msgid "Overheat"
+msgstr "Pārkaršana"
+
+msgid "Overview"
+msgstr "Pārskats"
+
+msgid "Overwrite data"
+msgstr "Pārrakstīt datus"
+
+msgid "Owner"
+msgstr "Īpašnieks"
+
+msgid "Owner ID is preserved."
+msgstr "Īpašnieka ID tiek saglabāts."
+
+msgid "Ownership"
+msgstr "Īpašnieka tiesības"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG saglabāts jūsu mājas mapē."
+
+msgid "Package history"
+msgstr "Pakotņu vēsture"
+
+msgid "Package installation"
+msgstr "Paketes uzstādīšana"
+
+msgid "Partition backup verified"
+msgstr "Nodalījuma dublējumkopija pārbaudīta"
+
+msgid "Partition details"
+msgstr "Nodalījuma detaļas"
+
+msgid "Partition disk"
+msgstr "Partīcijas disks"
+
+msgid "Partition manager"
+msgstr "Nodalījumu pārvaldnieksName"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Nodalījumu plāns · 1 MiB izlīdzināšana"
+
+msgid "Partition sizes"
+msgstr "Nodalījumu izmēri"
+
+msgid "Partitioning"
+msgstr "Sadalījums"
+
+msgid "Partitions"
+msgstr "Nodalījumi"
+
+msgid "Passed"
+msgstr "Nokārtots"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Ieejas frāze · 8–128 baiti"
+
+msgid "Password"
+msgstr "Parole"
+
+msgid "Password and key · 5 min"
+msgstr "Parole un atslēga · 5 min"
+
+msgid "Password required"
+msgstr "Nepieciešama parole"
+
+msgid "Password · 5 min"
+msgstr "Parole · 5 minūtes"
+
+msgid "Password, idle lock and sharing"
+msgstr "Parole, dīkstāves bloķēšana un koplietošana"
+
+msgid "Paste"
+msgstr "Ielīmēt"
+
+msgid "Pause"
+msgstr "Pauze"
+
+msgid "Paused"
+msgstr "Pārtraukts"
+
+msgid "Pending"
+msgstr "Gaida"
+
+msgid "Per action"
+msgstr "Par vienu darbību"
+
+msgid "Performance"
+msgstr "Veiktspēja"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Vai vēlaties neatgriezeniski dzēst šo vienumu? Šo darbību nevar atsaukt."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Atļaujas derīguma termiņš beidzas pēc 20 sekundēm bez savienojuma. Jūs varat mēģināt vēlreiz."
+
+msgid "Permissions"
+msgstr "Atļaujas"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Tiek kopīgoti personas dati un papildu lietotnes."
+
+msgid "Physical keyboard"
+msgstr "Fiziskā tastatūra"
+
+msgid "Physical partitions"
+msgstr "Fiziskie nodalījumi"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Ievietojiet 24 Dec Stabils vai atbalstīts Xiaomi aparātprogrammatūra ZIP pie USB diskdzinis root vai palaist adb sideload file.zip Darbs datorā. Šis solis tikai ielādē failu RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Blakus ZIP failam ievietojiet izdevēja atbilstošo .zip.asc parakstu."
+
+msgid "Plan new layout"
+msgstr "Jauna izkārtojuma plānošana"
+
+msgid "Planned · information only"
+msgstr "Plānots · tikai informācija"
+
+msgid "Please wait…"
+msgstr "Lūdzu, uzgaidiet…"
+
+msgid "Poor"
+msgstr "Slikta"
+
+msgid "Power button · Turn off display"
+msgstr "Ieslēgšanas poga · Izslēgt displeju"
+
+msgid "Power or layout changed"
+msgstr "Jauda vai izkārtojums mainīts"
+
+msgid "Power source"
+msgstr "Barošanas avots"
+
+msgid "Powered"
+msgstr "Darbojas"
+
+msgid "Preflight changed"
+msgstr "Izmaiņas iepriekšējās pārbaudēs"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Sagatavo tikai failus. Neraksta uz nodalījumu."
+
+msgid "Preparing encrypted backup"
+msgstr "Šifrētas dublēšanas sagatavošana"
+
+msgid "Preparing installation"
+msgstr "Uzstādīšanas sagatavošana"
+
+msgid "Preparing system files…"
+msgstr "Sistēmas failu sagatavošana…"
+
+msgid "Preview"
+msgstr "Priekšskatījums"
+
+msgid "Preview unavailable."
+msgstr "Priekšskatījums nav pieejams."
+
+msgid "Previous"
+msgstr "Atpakaļ"
+
+msgid "Previous boot"
+msgstr "Iepriekšējā sāknēšana"
+
+msgid "Privacy"
+msgstr "Privātums"
+
+msgid "Processes"
+msgstr "Procesi"
+
+msgid "Processing"
+msgstr "Apstrāde"
+
+msgid "Processor"
+msgstr "Procesors"
+
+msgid "Profile permissions"
+msgstr "Profila atļaujas"
+
+msgid "Properties"
+msgstr "Īpašības"
+
+msgid "Proposed layout"
+msgstr "Ierosinātais izkārtojums"
+
+msgid "Protected"
+msgstr "Aizsargāts"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Aizsargāts nodalījums · Nevar rediģēt"
+
+msgid "Protective MBR signature differs"
+msgstr "Aizsargājošs MBR paraksts atšķiras"
+
+msgid "Queue"
+msgstr "Rinda"
+
+msgid "RAM copy required"
+msgstr "Nepieciešama RAM kopija"
+
+msgid "RAM only"
+msgstr "Tikai RAM"
+
+msgid "RPM database"
+msgstr "RPM datu bāze"
+
+msgid "RPM integrity"
+msgstr "RPM integritāte"
+
+msgid "Raw disk access"
+msgstr "Raw diska piekļuve"
+
+msgid "Raw partition"
+msgstr "Neapstrādāts nodalījums"
+
+msgid "Read"
+msgstr "Sarkans"
+
+msgid "Read USB drive"
+msgstr "Lasīt USB disku"
+
+msgid "Read only"
+msgstr "Tikai lasāms"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Tikai lasīšanai · Esošie faili paliek nemainīti."
+
+msgid "Read only · GPT"
+msgstr "Tikai lasīšanai · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Nolasīt visu nodalījumu un saglabāt šifrētu attēlu uz USB. Abi boot slots paliek nemainīgs."
+
+msgid "Read-only MTP"
+msgstr "Tikai lasāms MTP"
+
+msgid "Read-only inspection"
+msgstr "Tikai lasīšanas pārbaude"
+
+msgid "Read-only location or access denied."
+msgstr "Tikai lasāma atrašanās vieta vai piekļuve liegta."
+
+msgid "Read-only snapshot"
+msgstr "Tikai lasāms momentuzņēmums"
+
+msgid "Read-only snapshot created"
+msgstr "Tikai lasāms momentuzņēmums izveidots"
+
+msgid "Readback mismatch"
+msgstr "Pārbaude pēc rakstīšanas neizdevās"
+
+msgid "Reading USB…"
+msgstr "Lasīt USB…"
+
+msgid "Reboot system"
+msgstr "Reboot sistēma"
+
+msgid "Receive ZIP"
+msgstr "Saņemt ZIP"
+
+msgid "Reclaimable"
+msgstr "Atjaunojama atmiņa"
+
+msgid "Recovery"
+msgstr "Atgūšana"
+
+msgid "Recovery key saved."
+msgstr "Atkopšanas atslēga saglabāta."
+
+msgid "Recovery login only"
+msgstr "Tikai atkopšanas pieteikšanās"
+
+msgid "Recovery slots"
+msgstr "Atgūšanas slots"
+
+msgid "Recovery wizard"
+msgstr "Atkopšanas vednis"
+
+msgid "Redact logs"
+msgstr "Rediģēt žurnālus"
+
+msgid "Refresh"
+msgstr "Pārlādēt"
+
+msgid "Refresh current sizes."
+msgstr "Atsvaidzināt pašreizējos izmērus."
+
+msgid "Regular archive required"
+msgstr "Nepieciešams regulārs arhīvs"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Pārinstalēt Fedora un saglabāt kontus un /home?"
+
+msgid "Reject"
+msgstr "Noraidīt"
+
+msgid "Rejected · "
+msgstr "Noraidīts · "
+
+msgid "Release"
+msgstr "Atbrīvošana"
+
+msgid "Release to unlock"
+msgstr "Atlaidiet, lai atbloķētu"
+
+msgid "Remove"
+msgstr "Noņemt"
+
+msgid "Removes extra Linux partitions."
+msgstr "Noņem papildu Linux nodalījumus."
+
+msgid "Rename"
+msgstr "Pārdēvēt"
+
+msgid "Repair"
+msgstr "Labot"
+
+msgid "Repair core packages"
+msgstr "Labot galvenās pakotnes"
+
+msgid "Repair system"
+msgstr "Salabot sistēmu"
+
+msgid "Repair with DNF"
+msgstr "Remonts ar DNF"
+
+msgid "Repair…"
+msgstr "Labot…"
+
+msgid "Report"
+msgstr "Ziņojums"
+
+msgid "Requires a known host and key."
+msgstr "Nepieciešams zināms resursdators un atslēga."
+
+msgid "Requires signed installation media."
+msgstr "Nepieciešams parakstīts instalēšanas datu nesējs."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Nepieciešams oriģināls GPT backup no šīs ierīces."
+
+msgid "Rescue image size"
+msgstr "Glābšanas attēla izmērs"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Rezervējiet vismaz 40 GiB Fedora."
+
+msgid "Reset"
+msgstr "Atiestatīt"
+
+msgid "Reset Fedora"
+msgstr "Atiestatīt Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Atiestatīt IP un DNS uz automātisku?"
+
+msgid "Reset Linux"
+msgstr "Atiestatīt Linux"
+
+msgid "Reset complete"
+msgstr "Atiestatīšana pabeigta"
+
+msgid "Restart"
+msgstr "Pārstartēt"
+
+msgid "Restart confirmation"
+msgstr "Restartēšanas apstiprinājums"
+
+msgid "Restart now?"
+msgstr "Restartēt tagad?"
+
+msgid "Restore"
+msgstr "Atjaunot"
+
+msgid "Restore a file from this archive"
+msgstr "Atjaunot failu no šī arhīva"
+
+msgid "Restore local kernel"
+msgstr "Atjaunot lokālo kodolu"
+
+msgid "Restore one file"
+msgstr "Viena faila atjaunošana"
+
+msgid "Restore stock"
+msgstr "Krājumu atjaunošana"
+
+msgid "Restore stock layout"
+msgstr "Atjaunot krājumu izkārtojumu"
+
+msgid "Restore the original swappiness."
+msgstr "Atjaunot sākotnējo swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Atjaunot vmlinuz no atbilstošā RPM-pārbaudīta linux.img. Saglabāt oriģinālu. Boot slots paliek nemainīgs."
+
+msgid "Restore your primary group"
+msgstr "Primārās grupas atjaunošana"
+
+msgid "Restores the Android data partition."
+msgstr "Atjauno Android datu nodalījumu."
+
+msgid "Resume"
+msgstr "Turpināt"
+
+msgid "Resume chain"
+msgstr "Atsākt ķēdi"
+
+msgid "Retry"
+msgstr "Mēģināt vēlreiz"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Atgriezieties mājās, pievienojiet ext4 vai exFAT disku un atveriet ar Backup."
+
+msgid "Review"
+msgstr "Pārskatīšana"
+
+msgid "Review and extract to a folder"
+msgstr "Pārskatīšana un izvilkšana mapē"
+
+msgid "Review errors and export a report"
+msgstr "Kļūdu pārskatīšana un atskaites eksportēšana"
+
+msgid "Review required"
+msgstr "Nepieciešama pārskatīšana"
+
+msgid "Review…"
+msgstr "Pārskatīšana…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Datu zuduma risks. Pārbaudiet mērķi."
+
+msgid "Role and state"
+msgstr "Loma un statuss"
+
+msgid "Role, speed and power"
+msgstr "Loma, ātrums un jauda"
+
+msgid "Root digest mismatch"
+msgstr "Saknes failu sistēmas kontrolsummas neatbilstība"
+
+msgid "Root only"
+msgstr "Tikai sakne"
+
+msgid "Root unverified"
+msgstr "Sakne nav pārbaudīta"
+
+msgid "Rotation"
+msgstr "Rotācija"
+
+msgid "Running kernel"
+msgstr "Darbojas kodols"
+
+msgid "Rust shell"
+msgstr "Rūsas čaula"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Rust čaula vai Fedora chroot"
+
+msgid "SELinux labels"
+msgstr "SELinux etiķetes"
+
+msgid "SHA finish"
+msgstr "Neizdevās pabeigt SHA"
+
+msgid "SHA init"
+msgstr "Neizdevās palaist SHA"
+
+msgid "SHA update"
+msgstr "Neizdevās atjaunināt SHA"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 ir pārbaudīts. Nav instalācijas."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 atbilstības · Neparakstīts"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 neatbilstība"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 pārbaudīts"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 verificēts · Pārbaudīt parakstu"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 pārbaudīts. Neviens nodalījums neraksta."
+
+msgid "SSH destination"
+msgstr "SSH mērķis"
+
+msgid "SSH key only"
+msgstr "Tikai SSH atslēga"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH, izmantojot Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH ar paroli"
+
+msgid "Safety checks"
+msgstr "Drošības pārbaudes"
+
+msgid "Safety timer expire"
+msgstr "Drošības taimeris beidzas"
+
+msgid "Sample text"
+msgstr "Teksta paraugs"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Tikai teksta paraugs. Neievadiet paroli."
+
+msgid "Saturday"
+msgstr "sestdiena"
+
+msgid "Save"
+msgstr "Saglabāt"
+
+msgid "Save GPT"
+msgstr "Saglabāt GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Saglabāt GPT uz RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Saglabājiet GPT uz USB un pārbaudiet"
+
+msgid "Save network   ·   Off"
+msgstr "Saglabāt tīklu  ·   Izslēgts"
+
+msgid "Save network   ·   On"
+msgstr "Saglabāt tīklu  ·   Ieslēgts"
+
+msgid "Save permissions"
+msgstr "Saglabāt atļaujas"
+
+msgid "Save · Off"
+msgstr "Saglabāt · Izslēgts"
+
+msgid "Save · On"
+msgstr "Saglabāt · Ieslēgts"
+
+msgid "Saved networks"
+msgstr "Saglabātie tīkli"
+
+msgid "Saved password"
+msgstr "Saglabāta parole"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Saglabāta · Atkārtoti izveidojiet savienojumu, lai pieteiktos"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Saglabā GPT backup uz USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Mērogs, spilgtums, dizains un pagriešana"
+
+msgid "Scan"
+msgstr "Skenēt"
+
+msgid "Scanning"
+msgstr "Skenē"
+
+msgid "Scanning…"
+msgstr "Skenē…"
+
+msgid "Screen off"
+msgstr "Ekrāna izslēgšana"
+
+msgid "Screenshot"
+msgstr "Ekrānattēls"
+
+msgid "Search"
+msgstr "Meklēt"
+
+msgid "Search folder"
+msgstr "Meklēšanas mape"
+
+msgid "Second only"
+msgstr "Tikai otrais"
+
+msgid "Security and privacy"
+msgstr "Drošība un privātums"
+
+msgid "Select"
+msgstr "Atlasīt"
+
+msgid "Select USB data partition"
+msgstr "Izvēlieties USB datu nodalījumu"
+
+msgid "Select a layout or stock restore first."
+msgstr "Vispirms atlasiet izkārtojumu vai krājumu atjaunošanu."
+
+msgid "Select all"
+msgstr "Atlasīt visu"
+
+msgid "Select files"
+msgstr "Izvēlēties failus"
+
+msgid "Select files and verify the copy"
+msgstr "Atlasiet failus un pārbaudiet kopiju"
+
+msgid "Select second archive"
+msgstr "Izvēlēties otro arhīvu"
+
+msgid "Select the other slot to verify it."
+msgstr "Izvēlieties citu slotu, lai to pārbaudītu."
+
+msgid "Select to preview"
+msgstr "Izvēlieties, lai apskatītu"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Atlasītie faili tiks kopēti uz USB un pārbaudīti."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Nosūtiet parakstītu attēlu vai ievietojiet USB disku."
+
+msgid "Send the signature in ADB mode."
+msgstr "Nosūtīt parakstu ADB režīmā."
+
+msgid "September"
+msgstr "septembris"
+
+msgid "Serial shell"
+msgstr "Seriālā čaula"
+
+msgid "Serial shell active"
+msgstr "Seriālais apvalks ir aktīvs"
+
+msgid "Server active"
+msgstr "Serveris ir aktīvs"
+
+msgid "Services"
+msgstr "Pakalpojumi"
+
+msgid "Session"
+msgstr "Sesija"
+
+msgid "Session closed. Sign in again."
+msgstr "Sesija slēgta. Piesakieties vēlreiz."
+
+msgid "Session key installed."
+msgstr "Sesijas atslēga instalēta."
+
+msgid "Session only"
+msgstr "Tikai sesija"
+
+msgid "Set SSH password"
+msgstr "Uzstādīt SSH paroli"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Iestatiet atkopšanas paroli. Faili un atslēgas pazūd, kad tīkls tiek pārtraukts."
+
+msgid "Set an SSH password"
+msgstr "Iestatīt SSH paroli"
+
+msgid "Set password and start SSH"
+msgstr "Uzstādīt paroli un sākt SSH"
+
+msgid "Set size"
+msgstr "Iestatīt izmēru"
+
+msgid "Set start"
+msgstr "Iestatīt sākumu"
+
+msgid "Settings"
+msgstr "Iestatījumi"
+
+msgid "Settings · Could not save"
+msgstr "Iestatījumi · Neizdevās saglabāt"
+
+msgid "Setup"
+msgstr "Uzstādīšana"
+
+msgid "Setup preparation"
+msgstr "Uzstādīšanas sagatavošana"
+
+msgid "Share Linux volume"
+msgstr "Kopīgot Linux skaļumu"
+
+msgid "Sharing /home over MTP"
+msgstr "/home koplietošana, izmantojot MTP"
+
+msgid "Shell"
+msgstr "Apvalks"
+
+msgid "Shell and files"
+msgstr "Apvalks un faili"
+
+msgid "Short image"
+msgstr "Attēls pārāk īss"
+
+msgid "Show"
+msgstr "Rādīt"
+
+msgid "Show partitions"
+msgstr "Rādīt nodalījumus"
+
+msgid "Shrinking disabled"
+msgstr "Samazināšana atspējota"
+
+msgid "Sign in as an administrator"
+msgstr "Pierakstieties kā administrators"
+
+msgid "Sign in to the terminal"
+msgstr "Pierakstieties terminālī"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Piesakieties ar savu lietotājvārdu Fedora Aizmirsāt paroli? Ed25519 publiskā atslēga ar ssh-key pār sērijveida."
+
+msgid "Signature check"
+msgstr "Paraksta pārbaude"
+
+msgid "Signature present"
+msgstr "Paraksta klātbūtne"
+
+msgid "Signed receipts"
+msgstr "Parakstītas kvīts"
+
+msgid "Since install "
+msgstr "Kopš instalēt "
+
+msgid "Size"
+msgstr "Izmērs"
+
+msgid "Size "
+msgstr "Izmērs "
+
+msgid "Size ↓"
+msgstr "Izmērs ↓"
+
+msgid "Slot"
+msgstr "Boot slots"
+
+msgid "Slot "
+msgstr "Boot slots "
+
+msgid "Slot change currently locked."
+msgstr "Laika nišu maiņa pašlaik ir bloķēta."
+
+msgid "Slot unavailable"
+msgstr "Vieta nav pieejama"
+
+msgid "Snapshot"
+msgstr "Momentuzņēmums"
+
+msgid "Snapshots"
+msgstr "Momentuzņēmumi"
+
+msgid "Sorting"
+msgstr "Kārtošana"
+
+msgid "Source"
+msgstr "Avots"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Trūkst avota vai pievienotā USB diska."
+
+msgid "Space"
+msgstr "Atstarpe"
+
+msgid "Space allocation"
+msgstr "Telpas piešķiršana"
+
+msgid "Space released   ·   "
+msgstr "Atbrīvota vieta   ·   "
+
+msgid "Space · "
+msgstr "Atstarpe · "
+
+msgid "Speed / maximum"
+msgstr "Ātrums / maksimālais"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stabilā versija · Fedora Rawhide · KDE · 24 Dec"
+
+msgid "Staged"
+msgstr "Pakāpeniski"
+
+msgid "Standalone Recovery"
+msgstr "Standalone atgūšana"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Standalone atgūšana · PID 1"
+
+msgid "Start"
+msgstr "Sākt"
+
+msgid "Start "
+msgstr "Sākums "
+
+msgid "Start ZRAM"
+msgstr "Sākt ZRAM"
+
+msgid "Start backup"
+msgstr "Sākt dublēšanu"
+
+msgid "Start repair"
+msgstr "Sākt remontu"
+
+msgid "Starting"
+msgstr "Startējas"
+
+msgid "Starting ADB…"
+msgstr "Startē ADB…"
+
+msgid "Starting network services…"
+msgstr "Tīkla pakalpojumu palaišana…"
+
+msgid "Status"
+msgstr "Statuss"
+
+msgid "Stock images required"
+msgstr "Nepieciešami fonda attēli"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Krājumu userdata lieluma konflikts. Pielāgot sadalījumu."
+
+msgid "Stop"
+msgstr "Apturēt"
+
+msgid "Stop SSH"
+msgstr "Apturēt SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Apturēt tukšu ZRAM"
+
+msgid "Stop network"
+msgstr "Apturēt tīklu"
+
+msgid "Stop networking and serial first."
+msgstr "Vispirms pārtrauciet tīklu un sērijas."
+
+msgid "Stop networking before starting ADB."
+msgstr "Pārtrauciet tīklu pirms ADB sākšanas."
+
+msgid "Stop networking first."
+msgstr "Vispirms pārtrauciet tīklu veidošanu."
+
+msgid "Stop serial first."
+msgstr "Pārtrauciet sērijas vispirms."
+
+msgid "Stop sharing"
+msgstr "Pārtraukt koplietošanu"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Pārtrauciet koplietošanu pēc pārsūtīšanas. Pārbaudiet Fedora / Xiaomi ZIP. Pārsūtīšana tikai raksta uz RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Vispirms pārtrauciet tīkla sesiju Wi-Fi lapā."
+
+msgid "Stopping"
+msgstr "Notiek apturēšana"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Pārtrauc kļūdas gadījumā. Pabeigtās kopijas tiek saglabātas."
+
+msgid "Storage"
+msgstr "Uzglabāšanas telpa"
+
+msgid "Storage check"
+msgstr "Uzglabāšanas pārbaude"
+
+msgid "Storage or system change"
+msgstr "Uzglabāšanas vai sistēmas maiņa"
+
+msgid "Storage usage"
+msgstr "Uzglabāšanas vietas izmantošana"
+
+msgid "Storage —"
+msgstr "Uzglabāšana"
+
+msgid "Stylus"
+msgstr "Irbulis"
+
+msgid "Summary"
+msgstr "Kopsavilkums"
+
+msgid "Summary exported"
+msgstr "Eksportēts kopsavilkums"
+
+msgid "Sunday"
+msgstr "svētdiena"
+
+msgid "Super digest mismatch"
+msgstr "Nepareiza super kontrolsumma"
+
+msgid "Supported"
+msgstr "Atbalstīts"
+
+msgid "Suspended"
+msgstr "Iesnaudināts"
+
+msgid "Swap"
+msgstr "Maiņatmiņa"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Izmantotā maiņvieta · tiek notīrīta pēc pārstartēšanas"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Maiņstrāva · Vismaz 1 GiB"
+
+msgid "Swappiness"
+msgstr "Swap tendence"
+
+msgid "Swipe up to unlock"
+msgstr "Velciet uz augšu, lai atbloķētu"
+
+msgid "Sync failed"
+msgstr "Sinhronizācija neizdevās"
+
+msgid "System and disk"
+msgstr "Sistēma un disks"
+
+msgid "System archives"
+msgstr "Sistēmas arhīvi"
+
+msgid "System files can be changed or deleted."
+msgstr "Sistēmas failus var mainīt vai dzēst."
+
+msgid "System health"
+msgstr "Sistēmas stāvoklis"
+
+msgid "System repair"
+msgstr "Sistēmas remonts"
+
+msgid "System slot"
+msgstr "Sistēmas slots"
+
+msgid "System slots"
+msgstr "Sistēmas boot slots"
+
+msgid "System summary"
+msgstr "Sistēmas kopsavilkums"
+
+msgid "System terminal"
+msgstr "Sistēmas termināls"
+
+msgid "Tap for SFTP and resume"
+msgstr "Pieskarieties SFTP un atsākt"
+
+msgid "Tap to change a filter"
+msgstr "Pieskarieties, lai mainītu filtru"
+
+msgid "Target"
+msgstr "Mērķis"
+
+msgid "Target folder already exists."
+msgstr "Mērķa mape jau pastāv."
+
+msgid "Task"
+msgstr "Uzdevums"
+
+msgid "Task session"
+msgstr "Uzdevumu sesija"
+
+msgid "Temperature"
+msgstr "Temperatūra"
+
+msgid "Temporary RAM session"
+msgstr "Pagaidu RAM sesija"
+
+msgid "Temporary files · RAM"
+msgstr "Pagaidu faili · RAM"
+
+msgid "Terminal"
+msgstr "Terminālis"
+
+msgid "Terminal limit"
+msgstr "Termināla ierobežojums"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Neizdevās pārbaudīt sāknēšanas attēlu un atgriešanas ceļu. Paturēt aktīvo slotu."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Galamērķis atšķiras no avota. Paturiet oriģinālu un mēģiniet citu disku."
+
+msgid "The original GPT cannot restore files."
+msgstr "Sākotnējā GPT nevar atjaunot failus."
+
+msgid "Thermals"
+msgstr "Siltums"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "Šīs lomas nevar pievienot Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Šajā dublējumkopā nav iekļauti mājas faili."
+
+msgid "This control requires an active desktop session."
+msgstr "Šai vadīklai ir nepieciešama aktīva darbvirsmas sesija."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Šai darbībai ir nepieciešams instalēts Fedora administrators."
+
+msgid "Thursday"
+msgstr "ceturtdiena"
+
+msgid "Timeout"
+msgstr "Laika ierobežojums"
+
+msgid "Total"
+msgstr "Kopā"
+
+msgid "Total DNF cache "
+msgstr "Kopējais DNF cache "
+
+msgid "Touch to apply"
+msgstr "Pieskarieties, lai pieteiktos"
+
+msgid "Trailing image bytes"
+msgstr "Papildu baiti pēc attēla"
+
+msgid "Transfer cancelled."
+msgstr "Pārsūtīšana atcelta."
+
+msgid "Transfer complete"
+msgstr "Pārsūtīšana pabeigta"
+
+msgid "Transfer error"
+msgstr "Pārsūtīšanas kļūda"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Tikai pārsūtīšana · Instalēšanai nepieciešams paraksts"
+
+msgid "Transfer state unavailable."
+msgstr "Pārsūtīšanas statuss nav pieejams."
+
+msgid "Truncated ZIP member"
+msgstr "Nepilnīgs fails ZIP formātā"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Uzticams dators · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Uzticamie datori"
+
+msgid "Tuesday"
+msgstr "otrdiena"
+
+msgid "Turbo charge"
+msgstr "Turbo uzlāde"
+
+msgid "Turbo charging"
+msgstr "Turbo uzlādes funkcija"
+
+msgid "Two Fedora copies"
+msgstr "Divas Fedora kopijas"
+
+msgid "Type WRITE to confirm"
+msgstr "Ierakstiet WRITE, lai apstiprinātu"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Ievadiet, lai apstiprinātu · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS un īpašumtiesības"
+
+msgid "UFS driver"
+msgstr "UFS draivera kļūda"
+
+msgid "UFS free"
+msgstr "Bez UFS"
+
+msgid "UFS partitions"
+msgstr "UFS nodalījumi"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Rezerves bloki"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB  ·   Katrai izvēlei ir sava dublēšanas ķēde"
+
+msgid "USB + network"
+msgstr "USB + tīkls"
+
+msgid "USB Connection"
+msgstr "USB savienojums"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "USB disks / Pilns Linux nodalījums"
+
+msgid "USB and downloaded archives"
+msgstr "USB un lejupielādētie arhīvi"
+
+msgid "USB and snapshots"
+msgstr "USB un momentuzņēmumi"
+
+msgid "USB backup"
+msgstr "USB dublēšanas ierīce"
+
+msgid "USB backups"
+msgstr "USB dublējumkopijas"
+
+msgid "USB chain verified"
+msgstr "USB ķēde pārbaudīta"
+
+msgid "USB change · Data loss risk"
+msgstr "USB maiņa · Datu zuduma risks"
+
+msgid "USB configured"
+msgstr "USB konfigurēts"
+
+msgid "USB connection"
+msgstr "USB savienojums ar datoru"
+
+msgid "USB devices"
+msgstr "USB ierīces"
+
+msgid "USB drive"
+msgstr "USB diskdzinis"
+
+msgid "USB error"
+msgstr "USB kļūda"
+
+msgid "USB folder   /uke-linux/"
+msgstr "USB mape  /uke-linux/"
+
+msgid "USB free"
+msgstr "USB bezmaksas"
+
+msgid "USB image detected"
+msgstr "Atklāts USB attēls"
+
+msgid "USB input is detected automatically."
+msgstr "USB ieeja tiek noteikta automātiski."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB vai ADB · Oriģināls ZIP"
+
+msgid "USB partition written and verified"
+msgstr "USB nodalījums rakstīts un pārbaudīts"
+
+msgid "USB policy blocks MTP before login."
+msgstr "USB politika bloķē MTP pirms pieteikšanās."
+
+msgid "USB policy blocks data before login."
+msgstr "USB politika bloķē datus pirms pieteikšanās."
+
+msgid "USB recovery media"
+msgstr "USB atkopšanas datu nesējs"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "USB root direktorijs · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "USB iestatīšana"
+
+msgid "USB sharing awaits device verification."
+msgstr "USB koplietošana gaida ierīces verifikāciju."
+
+msgid "USB tools"
+msgstr "USB rīki"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB nav pieejams. Koplietošana ir izslēgta."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi un SSH"
+
+msgid "Unallocated"
+msgstr "nepiešķirts"
+
+msgid "Unavailable"
+msgstr "Nav pieejams"
+
+msgid "Undo"
+msgstr "Atsaukt"
+
+msgid "Undo only the last unused creation"
+msgstr "Atsaukt tikai pēdējo neizmantoto izveidi"
+
+msgid "Undo…"
+msgstr "Atsaukt…"
+
+msgid "Unexpected UFS extent"
+msgstr "Negaidīts UFS diapazons"
+
+msgid "Unexpected shutdown"
+msgstr "Neparedzēta izslēgšanās"
+
+msgid "Unknown"
+msgstr "Nezināms"
+
+msgid "Unlock"
+msgstr "Atslēgt"
+
+msgid "Unlock encrypted storage"
+msgstr "Atbloķēt šifrētu krātuvi"
+
+msgid "Unlock rotation"
+msgstr "Atbloķēt rotāciju"
+
+msgid "Unlock storage"
+msgstr "Atbloķēt krātuvi"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Vispirms atbloķējiet šifrēto disku."
+
+msgid "Unmount"
+msgstr "Atmontēt"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Atmontējiet Fedora un palaidiet tikai lasāmu e2fsck pārbaudi."
+
+msgid "Unsafe device or power state"
+msgstr "Nedroša ierīce vai barošanas stāvoklis"
+
+msgid "Unspecified failure"
+msgstr "Nenorādīta kļūme"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "Neatbalstīta vai bojāta Uke programmaparatūra ZIP"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "Neatbalstīts vai bojāts fastboot ZIP"
+
+msgid "Unsupported payload"
+msgstr "Neatbalstīta lietderīgā slodze"
+
+msgid "Unsupported sparse chunk"
+msgstr "Neatbalstīts reta attēla bloks"
+
+msgid "Until reboot"
+msgstr "Līdz pārstartēšanai"
+
+msgid "Unverified partition geometry"
+msgstr "Nepārbaudīta nodalījuma ģeometrija"
+
+msgid "Update"
+msgstr "Atjaunināt"
+
+msgid "Update Fedora"
+msgstr "Atjaunināt Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Atjaunināšana vai labošana ar DNF"
+
+msgid "Updating"
+msgstr "Atjaunina"
+
+msgid "Uptime"
+msgstr "Darbības laiks"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Izmantojiet reģistrētu SSH atslēgu līdz 15 minūtēm.Bloķējot vai apturot tīklu, piekļuve tiek pārtraukta."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Izmantojiet tikai vienreizējās lietošanas USB datu nesējus. Failu sistēma nemainīta."
+
+msgid "Use key only"
+msgstr "Lietot tikai atslēgu"
+
+msgid "Use the built-in touchscreen."
+msgstr "Izmantojiet iebūvēto skārienekrānu."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Izmantojiet skārienekrānu un ievadiet savu paroli."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Izmantot tikai uzticamus Wi-Fi tīklus. Izvēlētais Fedora lietotājs var pieteikties ar paroli vai reģistrētu atslēgu piecas minūtes. Pārbaudiet resursdatora pirkstu nospiedumu datorā."
+
+msgid "User session"
+msgstr "Lietotāja sesija"
+
+msgid "Verified"
+msgstr "Pārbaudīt"
+
+msgid "Verify"
+msgstr "Pārbaudīt"
+
+msgid "Verify ZIP"
+msgstr "Pārbaudīt ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Pārbaudīt un paplašināt ķēdi uz to pašu galamērķi"
+
+msgid "Verify and stage"
+msgstr "Pārbaudīt un sagatavot"
+
+msgid "Verify chain"
+msgstr "Pārbaudīt ķēdi"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Pārbaudiet četrus Fedora attēlus instalēšanai. Xiaomi programmaparatūras pārbaude nekad neraksta nodalījumus."
+
+msgid "Verify host key · reget / reput"
+msgstr "Pārbaudīt resursdatora atslēgu · reget / reput"
+
+msgid "Verify image"
+msgstr "Pārbaudīt attēlu"
+
+msgid "Verify installer…"
+msgstr "Pārbaudīt instalētāju…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Pārbaudiet lokālo vmlinuz failu"
+
+msgid "Verify this host key on your PC."
+msgstr "Pārbaudiet šo resursdatora atslēgu savā datorā."
+
+msgid "Verifying"
+msgstr "Pārbauda"
+
+msgid "Verifying SHA-256…"
+msgstr "Pārbauda SHA-256…"
+
+msgid "View contents"
+msgstr "Apskatīt saturu"
+
+msgid "View log"
+msgstr "Skatīt žurnālu"
+
+msgid "View logs"
+msgstr "Skatīt žurnālu"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "BRĪDINĀJUMS — PILNĪGA DISKA PIEKĻUVE"
+
+msgid "WPA2 password"
+msgstr "WPA2 parole"
+
+msgid "Waiting for PC"
+msgstr "Gaida datoru"
+
+msgid "Waiting for a computer"
+msgstr "Gaida datoru"
+
+msgid "Waiting for host"
+msgstr "Gaida uzņēmēju"
+
+msgid "Waiting for the computer"
+msgstr "Gaida datoru"
+
+msgid "Warm"
+msgstr "Silts"
+
+msgid "Warning"
+msgstr "Brīdinājums"
+
+msgid "Watchdog"
+msgstr "Uzraudzības suns"
+
+msgid "Watchdog timer expire"
+msgstr "Uzraudzības suņa taimera darbības beigas"
+
+msgid "Wear warning"
+msgstr "Nodiluma brīdinājums"
+
+msgid "Wednesday"
+msgstr "trešdiena"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Wi-Fi ierīce nav pieejama."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Wi-Fi ierīce nav pārvaldīta."
+
+msgid "Wi-Fi interface missing."
+msgstr "Trūkst Wi-Fi saskarnes."
+
+msgid "Wi-Fi password"
+msgstr "„Wi-Fi“ parole"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "Bez Fedora, Wi-Fi un SSH darbojas RAM."
+
+msgid "Working"
+msgstr "Darba"
+
+msgid "Working…"
+msgstr "Darba…"
+
+msgid "Writable clone"
+msgstr "Rakstāms klons"
+
+msgid "Writable clone created"
+msgstr "Izveidots rakstāms klons"
+
+msgid "Write"
+msgstr "Rakstīt"
+
+msgid "Write and verify"
+msgstr "Rakstīt un pārbaudīt"
+
+msgid "Write failed"
+msgstr "Rakstīšana neizdevās"
+
+msgid "Write image"
+msgstr "Rakstīt attēlu"
+
+msgid "Write not verified. Check disk. "
+msgstr "Rakstīšana nav pārbaudīta. Pārbaudiet disku. "
+
+msgid "Write to partition…"
+msgstr "Rakstīt uz nodalījumu…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Write unverified. Saglabājiet savu USB dublējumkopiju."
+
+msgid "Writeback"
+msgstr "Rakstīt diskā"
+
+msgid "Write…"
+msgstr "Rakstīt…"
+
+msgid "Writing image"
+msgstr "Attēla rakstīšana"
+
+msgid "Wrong UFS LUN"
+msgstr "Nepareiza UFS loģiskā vienība"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Jūs varat zaudēt datus vai novērst Linux sāknēšanu."
+
+msgid "Your Fedora password is required."
+msgstr "Nepieciešama jūsu Fedora parole."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Jūsu mājas mape tiek koplietota, izmantojot MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Jūsu mājas mape · Tikai lasāmas komandas"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP un .sha256 nesakrīt. Iegūt jaunu kopiju."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM ir nepieciešams vismaz 1.5 GiB pieejams."
+
+msgid "ext4 error"
+msgstr "ext4 kļūda"
+
+msgid "raw"
+msgstr "neapstrādāts"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "Atkopšana · Tikai RAM · 5 minūtes"
+
+msgid "root · Writable"
+msgstr "root · Ierakstāms"
+
+msgid "‹  Back"
+msgstr "‹  Atpakaļ"

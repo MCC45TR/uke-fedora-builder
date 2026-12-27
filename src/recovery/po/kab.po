@@ -1,0 +1,3555 @@
+# Uke Recovery, kab. See README.md for credits.
+msgid ""
+msgstr "Project-Id-Version: Uke Recovery\nLanguage: kab\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n"
+
+msgid "   Full"
+msgstr "   Ummid"
+
+msgid "   Incremental"
+msgstr "   S tmerna"
+
+msgid "   Path too long"
+msgstr "   Abrid ɣezzif aṭas"
+
+msgid "   ·   Connected"
+msgstr "   ·   Yeqqen"
+
+msgid "   ·   First "
+msgstr "   ·   Amezwaru "
+
+msgid "   ·   Saved"
+msgstr "   ·   Yettwasekles"
+
+msgid " GB free"
+msgstr " GB ilelliyen"
+
+msgid " day"
+msgstr " ass"
+
+msgid " days"
+msgstr " ussan"
+
+msgid " entries   ·   "
+msgstr " inekcam   ·   "
+
+msgid " free"
+msgstr " ilelli"
+
+msgid " items"
+msgstr " iferdisen"
+
+msgid " min"
+msgstr " min"
+
+msgid " networks   ·   Select an access point"
+msgstr " iẓeḍwan   ·   Fren agaz n unekcum"
+
+msgid " s"
+msgstr " s"
+
+msgid " selected"
+msgstr " yettwafernen"
+
+msgid " · Active"
+msgstr " · Urmid"
+
+msgid " · External disk"
+msgstr " · Aḍebsi azɣaray"
+
+msgid " · Fast"
+msgstr " · Arurad"
+
+msgid " · High"
+msgstr " · Aɛlayan"
+
+msgid " · Lowest battery"
+msgstr " · Abaṭri adday"
+
+msgid " · No battery data"
+msgstr " · Ulac isefka n ubaṭri"
+
+msgid " · Standard"
+msgstr " · Alugen"
+
+msgid " · Trickle"
+msgstr " · S lehna"
+
+msgid "+ Folder"
+msgstr "+ Akaram"
+
+msgid "+ New folder"
+msgstr "+ Akaram amaynut"
+
+msgid "-unstable"
+msgstr "-unstable"
+
+msgid ". Removes downloaded RPM packages only. Installed apps and personal files stay intact."
+msgstr ". Ad yekkes kan ikemmusen RPM i d-yettwazdmen. Isnasan yettwasbedden d yifuyla udmawanen ad qqimen akken llan."
+
+msgid "/boot · At least 512 MB"
+msgstr "/boot · Ma drus 512 MB"
+
+msgid "1 GiB minimum reserve"
+msgstr "Ma drus 1 GiB i uḥraz"
+
+msgid "1 MiB alignment · super stays with Android."
+msgstr "Aseggem n 1 MiB · super ad yeqqim d Android."
+
+msgid "18 checks · Review the report first"
+msgstr "18 n yisenqad · Wali aneqqis uqbel"
+
+msgid "32 MiB RAM · Back keeps the shell running"
+msgstr "32 MiB RAM · Tuɣalin ad teǧǧ tadiwent tettedu"
+
+msgid "32 days"
+msgstr "32 n wussan"
+
+msgid "A Btrfs root subvolume and snapshot support are required."
+msgstr "Yeḥwaǧ adug arnaw n uẓar Btrfs d tallalt n tewlafin."
+
+msgid "A modified super requires matching stock images."
+msgstr "super yettwabeddlen yeḥwaǧ tugniwin tineṣliyin yemṣadan."
+
+msgid "A previous kernel log was found. Export pstore before restarting."
+msgstr "Yettwaf uɣmis n yiɣes yezrin. Sifeḍ pstore uqbel ales n usenker."
+
+msgid "A separate subvolume is created. The running system and boot selection stay unchanged."
+msgstr "Ad d-yenulfu wadug arnaw iman-is. Anagraw iteddun d ufran n usenker ad qqimen akken llan."
+
+msgid "A single eligible USB drive is required."
+msgstr "Yeḥwaǧ yiwen n uḍebsi USB iwulmen."
+
+msgid "A trusted system keyring is required."
+msgstr "Yeḥwaǧ tazrarit n tsura n unagraw i yettwamanen."
+
+msgid "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."
+msgstr "ADB yessirig asiweḍ n yifuyla n ukaram agejdan d tifin n wuguren. Senqed tasarut n uselkim amaynut iman-is. Tuqqna mi teḥbes ad tfak tɣimit."
+
+msgid "ADB keys"
+msgstr "Tisura ADB"
+
+msgid "About"
+msgstr "Ɣef"
+
+msgid "Accent"
+msgstr "Ini agejdan"
+
+msgid "Actions"
+msgstr "Tigawin"
+
+msgid "Active slot "
+msgstr "Taneqqiḍt turmidt "
+
+msgid "Active slot  "
+msgstr "Taneqqiḍt turmidt  "
+
+msgid "Active · Manage"
+msgstr "Urmid · Sefrek"
+
+msgid "Add"
+msgstr "Rnu"
+
+msgid "Add your key first. All SSH connections will close and password login will stop. SSH stays off if no key is available."
+msgstr "Rnu tasarut-ik uqbel. Akk tuqqniwin SSH ad medlent yerna anekcum s wawal uffir ad yeḥbes. SSH ad yeqqim yensa ma ulac tasarut."
+
+msgid "Adjust capacity"
+msgstr "Seggem tazmert"
+
+msgid "Administrator authentication"
+msgstr "Asesteb n unebdal"
+
+msgid "Administrator session"
+msgstr "Tiɣimit n unebdal"
+
+msgid "Advanced"
+msgstr "Anaẓi"
+
+msgid "Advanced profile required"
+msgstr "Yeḥwaǧ amaɣnu anaẓi"
+
+msgid "Advanced roles"
+msgstr "Timlilin tinaẓiyin"
+
+msgid "After · Android + Fedora"
+msgstr "Seld · Android + Fedora"
+
+msgid "Alignment"
+msgstr "Aseggem"
+
+msgid "All"
+msgstr "Akk"
+
+msgid "All partitions"
+msgstr "Akk yiḥricen"
+
+msgid "Allocate space to both systems."
+msgstr "Bḍu tallunt gar sin yinagrawen."
+
+msgid "Allow ADB access?"
+msgstr "Sireg anekcum ADB?"
+
+msgid "Allow once"
+msgstr "Sireg tikkelt"
+
+msgid "Allow serial shell?"
+msgstr "Sireg tadiwent tazrirant?"
+
+msgid "Allow this computer?"
+msgstr "Sireg aselkim-a?"
+
+msgid "Always allow"
+msgstr "Sireg yal tikelt"
+
+msgid "Ambient light sensor unavailable."
+msgstr "Amaṭṭaf n tafat ur yelli ara."
+
+msgid "An administrator password is required."
+msgstr "Awal uffir n unebdal ilaq."
+
+msgid "Analyze"
+msgstr "Sleḍ"
+
+msgid "Android and OTA"
+msgstr "Android d OTA"
+
+msgid "Android layout"
+msgstr "Tuddsa n Android"
+
+msgid "Android · At least 64 GiB"
+msgstr "Android · Ma drus 64 GiB"
+
+msgid "Anonymous"
+msgstr "Udrig"
+
+msgid "Any"
+msgstr "Yal yiwen"
+
+msgid "Anyone with access to the drive can read this new file. No partition will be written."
+msgstr "Yal win izemren ad yekcem ɣer uḍebsi yezmer ad yeɣɣer afaylu-a amaynut. Ulac aḥric ara yettwarun."
+
+msgid "Applied until reboot"
+msgstr "Yettwasnes ar uɛiwed n usenker"
+
+msgid "Apply automatic e2fsck fixes. Back up first. Continue?"
+msgstr "Snes iseɣtiyen iwurmanen n e2fsck. Ḥrez uqbel. Kemmel?"
+
+msgid "Approval pending"
+msgstr "Yettṛaǧu aqbal"
+
+msgid "Approve a new computer on the ADB screen."
+msgstr "Qbel aselkim amaynut deg ugdil ADB."
+
+msgid "April"
+msgstr "Yebrir"
+
+msgid "Archive"
+msgstr "Aɣbar"
+
+msgid "Archive already exists."
+msgstr "Aɣbar yella yakan."
+
+msgid "Archive and vault"
+msgstr "Aɣbar d usenduq"
+
+msgid "Archive operation"
+msgstr "Tamhelt n uɣbar"
+
+msgid "Archive operation failed. Retry."
+msgstr "Tamhelt n uɣbar ur teddi ara. Ɛreḍ tikelt-nniḍen."
+
+msgid "Archives"
+msgstr "Iɣbaren"
+
+msgid "Assume full ZIP"
+msgstr "Ḥseb ZIP d ummid"
+
+msgid "At least 12 characters"
+msgstr "Ma drus 12 n yisekkilen"
+
+msgid "At least 12 characters · Trusted Wi-Fi only"
+msgstr "Ma drus 12 n yisekkilen · Wi-Fi yettwamanen kan"
+
+msgid "At least 40 GiB"
+msgstr "Ma drus 40 GiB"
+
+msgid "At least 50 GiB · Space only"
+msgstr "Ma drus 50 GiB · Tallunt kan"
+
+msgid "At least 64 GiB"
+msgstr "Ma drus 64 GiB"
+
+msgid "August"
+msgstr "ɣuct"
+
+msgid "Authenticate at startup"
+msgstr "Sesteb deg usenker"
+
+msgid "Authenticate for repair"
+msgstr "Sesteb i useggem"
+
+msgid "Authentication"
+msgstr "Asesteb"
+
+msgid "Authentication failed"
+msgstr "Asesteb ur yeddi ara"
+
+msgid "Auto"
+msgstr "Awurman"
+
+msgid "Auto-rotate"
+msgstr "Tuzya tawurmant"
+
+msgid "Automatic brightness"
+msgstr "Tafat tawurmant"
+
+msgid "Automatic diagnosis"
+msgstr "Tifin tawurmant n wuguren"
+
+msgid "Available"
+msgstr "Yella"
+
+msgid "Back"
+msgstr "Ɣer deffir"
+
+msgid "Back to partitions"
+msgstr "Uɣal ɣer yiḥricen"
+
+msgid "Back to split"
+msgstr "Uɣal ɣer beṭṭu"
+
+msgid "Back up over SSH"
+msgstr "Ḥrez s SSH"
+
+msgid "Backup"
+msgstr "Aḥraz"
+
+msgid "Backup acknowledgment"
+msgstr "Asentem n uḥraz"
+
+msgid "Backup mismatch"
+msgstr "Aḥraz ur yemṣada ara"
+
+msgid "Backup passphrase"
+msgstr "Tafyirt tuffirt n uḥraz"
+
+msgid "Backup tools"
+msgstr "Ifecka n uḥraz"
+
+msgid "Backup verified · Review install"
+msgstr "Aḥraz yettwasenqed · Wali asbeddi"
+
+msgid "Backups"
+msgstr "Iḥrazen"
+
+msgid "Bad"
+msgstr "Dir-it"
+
+msgid "Bad image digest"
+msgstr "Adway n tugna d arameɣtu"
+
+msgid "Bad sparse header"
+msgstr "Aqeṛṛu n tugna tarqaqt d arameɣtu"
+
+msgid "Battery"
+msgstr "Abaṭri"
+
+msgid "Battery and temperature"
+msgstr "Abaṭri d tefsesna n useḥmu"
+
+msgid "Battery health"
+msgstr "Tadawsa n ubaṭri"
+
+msgid "Battery temperature"
+msgstr "Tafesna n useḥmu n ubaṭri"
+
+msgid "Battery, thermals and storage"
+msgstr "Abaṭri, tafesna n useḥmu d usekles"
+
+msgid "Before and after"
+msgstr "Uqbel d seld"
+
+msgid "Before · "
+msgstr "Uqbel · "
+
+msgid "Blank USB only. Cannot undo. Do not unplug."
+msgstr "USB ilem kan. Ur tezmireḍ ara ad tesfesxeḍ. Ur t-id-sufuɣ ara."
+
+msgid "Blocked"
+msgstr "Iweḥḥel"
+
+msgid "Boot"
+msgstr "Asenker"
+
+msgid "Boot and error logs"
+msgstr "Iɣmisen n usenker d tuccḍiwin"
+
+msgid "Boot and slots"
+msgstr "Asenker d tneqqiḍin"
+
+msgid "Boot chain"
+msgstr "Tazrarit n usenker"
+
+msgid "Boot events"
+msgstr "Tidyanin n usenker"
+
+msgid "Boot logs"
+msgstr "Iɣmisen n usenker"
+
+msgid "Boot rescue"
+msgstr "Senker asellek"
+
+msgid "Boot rescue?"
+msgstr "Senker asellek?"
+
+msgid "Boot slot A?"
+msgstr "Senker taneqqiḍt A?"
+
+msgid "Boot slot B?"
+msgstr "Senker taneqqiḍt B?"
+
+msgid "Boot slots"
+msgstr "Tineqqiḍin n usenker"
+
+msgid "Boot state · 4 MiB required"
+msgstr "Addad n usenker · Ilaq 4 MiB"
+
+msgid "Boot system A"
+msgstr "Senker anagraw A"
+
+msgid "Boot system B"
+msgstr "Senker anagraw B"
+
+msgid "Boot timeout"
+msgstr "Takkayt n usenker tfukk"
+
+msgid "Brightness"
+msgstr "Tafat"
+
+msgid "Brightness control unavailable."
+msgstr "Asenqed n tafat ur yelli ara."
+
+msgid "Browse archives"
+msgstr "Snirem iɣbaren"
+
+msgid "Browse files"
+msgstr "Snirem ifuyla"
+
+msgid "Browse members"
+msgstr "Snirem iɛeggalen"
+
+msgid "Btrfs   ·   Select to clone"
+msgstr "Btrfs   ·   Fren i usisleg"
+
+msgid "Btrfs snapshots"
+msgstr "Tiwlafin Btrfs"
+
+msgid "Busy or duplicate target"
+msgstr "Anican yettwaseqdec neɣ yella snat n tikkal"
+
+msgid "CHROOT   ·   Read only"
+msgstr "CHROOT   ·   Taɣuri kan"
+
+msgid "CHROOT   ·   root   ·   Writable"
+msgstr "CHROOT   ·   root   ·   Tira tettwasireg"
+
+msgid "CHROOT options"
+msgstr "Tixtiṛiyin CHROOT"
+
+msgid "CHROOT · Administrator · Writable"
+msgstr "CHROOT · Anebdal · Tira tettwasireg"
+
+msgid "CHROOT · DNF recovery"
+msgstr "CHROOT · Tiririt n DNF"
+
+msgid "CHROOT · Repair system"
+msgstr "CHROOT · Seggem anagraw"
+
+msgid "CPU auto"
+msgstr "CPU awurman"
+
+msgid "CPU saver"
+msgstr "Aḥraz n CPU"
+
+msgid "Cache"
+msgstr "Tuffirt"
+
+msgid "Calibration required"
+msgstr "Ilaq aseggem"
+
+msgid "Cancel"
+msgstr "Sefsex"
+
+msgid "Cannot find or mount Fedora."
+msgstr "D awezɣi tifin neɣ aserkeb n Fedora."
+
+msgid "Cannot inspect files."
+msgstr "D awezɣi asenqed n yifuyla."
+
+msgid "Cannot open file session."
+msgstr "D awezɣi alday n tɣimit n yifuyla."
+
+msgid "Cannot open provisioning input"
+msgstr "D awezɣi alday n unekcum n usbeddi"
+
+msgid "Cannot read archive. Links, special files and unsafe paths are rejected. Limit of 10,000 entries and 8 GiB."
+msgstr "D awezɣi taɣuri n uɣbar. Iseɣwan, ifuyla usligen d yiberdan ara nesɛu taɣellist ttwagin. Talast d 10,000 n yineckam d 8 GiB."
+
+msgid "Cannot read keys"
+msgstr "D awezɣi taɣuri n tsura"
+
+msgid "Cannot use this archive. Check the publisher signature."
+msgstr "D awezɣi aseqdec n uɣbar-a. Senqed azmul n umaẓrag."
+
+msgid "Capacity"
+msgstr "Tazmert"
+
+msgid "Capacity unknown"
+msgstr "Tazmert tarussint"
+
+msgid "Capture failed. Check your login, battery and USB connection."
+msgstr "Aṭṭaf ur yeddi ara. Senqed anekcum, abaṭri d tuqqna USB."
+
+msgid "Change GPT"
+msgstr "Beddel GPT"
+
+msgid "Changed"
+msgstr "Yettwabeddel"
+
+msgid "Changes are saved to disk. An incorrect command can prevent Fedora from starting. Type exit to leave."
+msgstr "Ibeddilen ad ttwakelsen deg uḍebsi. Taladna ur nelli d tameɣtut tezmer ad tessewḥel asenker n Fedora. Aru exit i tuffɣa."
+
+msgid "Charging"
+msgstr "Yessalay"
+
+msgid "Check"
+msgstr "Senqed"
+
+msgid "Check Fedora utilities and permissions."
+msgstr "Senqed ifecka d tsirag n Fedora."
+
+msgid "Check USB, ZIP size and free RAM."
+msgstr "Senqed USB, teɣzi n ZIP d RAM ilelli."
+
+msgid "Check Wi-Fi and your SSH key."
+msgstr "Senqed Wi-Fi d tsarut SSH."
+
+msgid "Check Wi-Fi, the SSH destination, known_hosts and id_ed25519."
+msgstr "Senqed Wi-Fi, anican SSH, known_hosts d id_ed25519."
+
+msgid "Check and repair ext4"
+msgstr "Senqed daɣen seggem ext4"
+
+msgid "Check available memory and session."
+msgstr "Senqed takatut yellan d tɣimit."
+
+msgid "Check battery health, charge (at least 40%), Fedora space (8 GiB) and archive limits. Leave 2 GiB free on the destination."
+msgstr "Senqed tadawsa n ubaṭri, taččart (ma drus 40%), tallunt n Fedora (8 GiB) d tlisa n uɣbar. Eǧǧ 2 GiB ilelliyen deg unican."
+
+msgid "Check battery, packages and storage."
+msgstr "Senqed abaṭri, ikemmusen d usekles."
+
+msgid "Check charge and free space."
+msgstr "Senqed taččart d tallunt tilellit."
+
+msgid "Check failed. GPT unchanged."
+msgstr "Asenqed ur yeddi ara. GPT ur ibeddel ara."
+
+msgid "Check failed. Verify volume and battery."
+msgstr "Asenqed ur yeddi ara. Senqed adug d ubaṭri."
+
+msgid "Check kernel"
+msgstr "Senqed iɣes"
+
+msgid "Check password length"
+msgstr "Senqed teɣzi n wawal uffir"
+
+msgid "Check space and battery."
+msgstr "Senqed tallunt d ubaṭri."
+
+msgid "Check system"
+msgstr "Senqed anagraw"
+
+msgid "Check system health"
+msgstr "Senqed tadawsa n unagraw"
+
+msgid "Check the USB chain, passphrase, space and target name. Existing files are never overwritten."
+msgstr "Senqed tazrarit USB, tafyirt tuffirt, tallunt d yisem n unican. Ifuyla yellan ur ttwabeddalen ara."
+
+msgid "Check the data cable and USB port on the computer. Try connecting again."
+msgstr "Senqed agatu n yisefka d tewwurt USB n uselkim. Ɛreḍ tuqqna tikkelt-nniḍen."
+
+msgid "Check the ext4 USB drive and passphrase. Only supported, idle partitions can be read. Existing files are preserved."
+msgstr "Senqed aḍebsi USB ext4 d tefyirt tuffirt. D iḥricen yettwaqeblen ur nettwaseqdec ara kan ara yettwaɣren. Ifuyla yellan ad qqimen."
+
+msgid "Check the full backup and every link on the same destination. Start a new full backup if needed."
+msgstr "Senqed aḥraz ummid d yal aseɣwen deg yiwen n unican. Senker aḥraz ummid amaynut ma yella ilaq."
+
+msgid "Check the package database, update Fedora or reinstall core packages. Refresh to view the latest DNF log."
+msgstr "Senqed taffa n yisefka n yikemmusen, leqqem Fedora neɣ ales asbeddi n yikemmusen igejdanen. Smiren i uwali n uɣmis aneggaru n DNF."
+
+msgid "Check the previous boot log for timeouts. Disconnect USB devices and try again."
+msgstr "Nadi tifukin n wakud deg uɣmis n usenker yezrin. Fsi ibenkan USB tɛerḍeḍ tikelt-nniḍen."
+
+msgid "Check your input."
+msgstr "Senqed ayen i terriḍ."
+
+msgid "Check, upgrade or repair"
+msgstr "Senqed, leqqem neɣ seggem"
+
+msgid "Checking SSH…"
+msgstr "Asenqed n SSH…"
+
+msgid "Checking ZIP digest…"
+msgstr "Asenqed n udway ZIP…"
+
+msgid "Checking signature and contents…"
+msgstr "Asenqed n uzmul d ugbur…"
+
+msgid "Checking system…"
+msgstr "Asenqed n unagraw…"
+
+msgid "Choose a home file to restore"
+msgstr "Fren afaylu n ukaram agejdan ara d-terreḍ"
+
+msgid "Choose a new name in an existing folder."
+msgstr "Fren isem amaynut deg ukaram yellan."
+
+msgid "Choose a partition   ·   ext4 USB"
+msgstr "Fren aḥric   ·   USB ext4"
+
+msgid "Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."
+msgstr "Asbeddi amaynut ad yesfeḍ akk isefka n useqdac. Ad yaru super, userdata d dtbo d boot urmiden. Senqed iḥrazen-ik d ubrid azɣaray n usellek."
+
+msgid "Clean packages"
+msgstr "Sizdeg ikemmusen"
+
+msgid "Cleanup"
+msgstr "Asizdeg"
+
+msgid "Cleanup plan"
+msgstr "Aɣawas n usizdeg"
+
+msgid "Clear"
+msgstr "Sfeḍ"
+
+msgid "Clear history"
+msgstr "Sfeḍ amazray"
+
+msgid "Clear package cache"
+msgstr "Sfeḍ tuffirt n yikemmusen"
+
+msgid "Clear sideload files"
+msgstr "Sfeḍ ifuyla n usali usrid"
+
+msgid "Clock unavailable. Sync time in Fedora."
+msgstr "Tamrilt ur telli ara. Mtawi akud deg Fedora."
+
+msgid "Close"
+msgstr "Mdel"
+
+msgid "Close connections first"
+msgstr "Mdel tuqqniwin uqbel"
+
+msgid "Close terminal"
+msgstr "Mdel tadiwent"
+
+msgid "Close transfers and use a local administrator session."
+msgstr "Mdel isiwaḍ, seqdec tiɣimit tadigant n unebdal."
+
+msgid "Close transfers first."
+msgstr "Mdel isiwaḍ uqbel."
+
+msgid "Cold"
+msgstr "Asemmaḍ"
+
+msgid "Columns"
+msgstr "Tigejda"
+
+msgid "Compare"
+msgstr "Snemhel"
+
+msgid "Compare home files in two archives"
+msgstr "Snemhel ifuyla n ukaram agejdan deg sin yiɣbaren"
+
+msgid "Compare the ADB key · SHA-256"
+msgstr "Snemhel tasarut ADB · SHA-256"
+
+msgid "Compare the PC fingerprint"
+msgstr "Snemhel adsil n uselkim"
+
+msgid "Completed"
+msgstr "Yemmed"
+
+msgid "Confirm"
+msgstr "Sentem"
+
+msgid "Confirm action"
+msgstr "Sentem tigawt"
+
+msgid "Confirm on device"
+msgstr "Sentem deg yibenk"
+
+msgid "Confirm on the built-in touchscreen."
+msgstr "Sentem deg ugdil amaḍu s tuccḍa."
+
+msgid "Confirm operation"
+msgstr "Sentem tamhelt"
+
+msgid "Confirmation mismatch"
+msgstr "Asentem ur yemṣada ara"
+
+msgid "Confirmed"
+msgstr "Yettwasentem"
+
+msgid "Connect"
+msgstr "Qqen"
+
+msgid "Connect a USB data cable"
+msgstr "Qqen agatu n yisefka USB"
+
+msgid "Connect a USB data cable for MTP."
+msgstr "Qqen agatu n yisefka USB i MTP."
+
+msgid "Connect a USB data cable to a PC."
+msgstr "Qqen agatu n yisefka USB ɣer uselkim."
+
+msgid "Connect from PC"
+msgstr "Qqen seg uselkim"
+
+msgid "Connect one ext4 USB drive with free space. This changes the partition table only. Files are not moved and no OS is installed. Data can be lost."
+msgstr "Qqen yiwen n uḍebsi ext4 USB yesɛan tallunt tilellit. Ad ibeddel kan tafelwit n yiḥricen. Ifuyla ur ttwasegelen ara, ulac anagraw ara yettwasbedden. Isefka zemren ad ruḥen."
+
+msgid "Connect to Wi-Fi first."
+msgstr "Qqen ɣer Wi-Fi uqbel."
+
+msgid "Connect with password"
+msgstr "Qqen s wawal uffir"
+
+msgid "Connected"
+msgstr "Yeqqen"
+
+msgid "Connecting"
+msgstr "Tuqqna"
+
+msgid "Connecting…"
+msgstr "Tuqqna…"
+
+msgid "Connection details"
+msgstr "Talqayt n tuqqna"
+
+msgid "Connection failed"
+msgstr "Tuqqna ur teddi ara"
+
+msgid "Connection failed. Check the password."
+msgstr "Tuqqna ur teddi ara. Senqed awal uffir."
+
+msgid "Connections"
+msgstr "Tuqqniwin"
+
+msgid "Continue"
+msgstr "Ddu"
+
+msgid "Continue to Fedora"
+msgstr "Kemmel ɣer Fedora"
+
+msgid "Cool"
+msgstr "Asmiḍan"
+
+msgid "Copied and verified"
+msgstr "Yettwanɣel yettwasenqed"
+
+msgid "Copy"
+msgstr "Nɣel"
+
+msgid "Copy and verify"
+msgstr "Nɣel yerna senqed"
+
+msgid "Copy files to USB"
+msgstr "Nɣel ifuyla ɣer USB"
+
+msgid "Copy first when moving across disks."
+msgstr "Nɣel uqbel asenkez gar yiḍebsiyen."
+
+msgid "Copy here"
+msgstr "Nɣel ɣer da"
+
+msgid "Copy queue"
+msgstr "Adras n unɣal"
+
+msgid "Copy to"
+msgstr "Nɣel ɣer"
+
+msgid "Copying"
+msgstr "Anɣal"
+
+msgid "Could not apply CPU mode to all clusters."
+msgstr "D awezɣi asnas n uskar CPU ɣef akk igrawen."
+
+msgid "Could not save. Remove a key."
+msgstr "D awezɣi asekles. Kkes tasarut."
+
+msgid "Create"
+msgstr "Snulfu"
+
+msgid "Create ZIP"
+msgstr "Snulfu-d ZIP"
+
+msgid "Create a snapshot or writable copy"
+msgstr "Snulfu-d tawlaft neɣ tanɣelt i tira"
+
+msgid "Create folder"
+msgstr "Snulfu-d akaram"
+
+msgid "Create…"
+msgstr "Snulfu…"
+
+msgid "Critical"
+msgstr "D amezɣan"
+
+msgid "Current administrator session"
+msgstr "Tiɣimit n unebdal tamirant"
+
+msgid "Current boot"
+msgstr "Asenker amiran"
+
+msgid "Current layout"
+msgstr "Tuddsa tamirant"
+
+msgid "Current layout and new plan"
+msgstr "Tuddsa tamirant d uɣawas amaynut"
+
+msgid "Custom names and order"
+msgstr "Ismawen d umizzwer udmawanen"
+
+msgid "Cut"
+msgstr "Gzem"
+
+msgid "DEFLATE init"
+msgstr "Asenker n DEFLATE ur yeddi ara"
+
+msgid "DNF cache"
+msgstr "Tuffirt DNF"
+
+msgid "DNF check"
+msgstr "Asenqed DNF"
+
+msgid "DNF completed."
+msgstr "DNF ifuk."
+
+msgid "DNF job running…"
+msgstr "Tamhelt DNF tetteddu…"
+
+msgid "DNF packages"
+msgstr "Ikemmusen DNF"
+
+msgid "DNF reinstalls bash, coreutils, rpm and dnf5. Keep power on until the job completes."
+msgstr "DNF ad yales asbeddi n bash, coreutils, rpm d dnf5. Ur sens ara alamma tfukk temhelt."
+
+msgid "DNF reported an error."
+msgstr "DNF yemmal-d tuccḍa."
+
+msgid "DNF update"
+msgstr "Aleqqem n DNF"
+
+msgid "DNF updates Fedora userspace. Kernel, Recovery and boot packages are excluded. Keep power on until the job completes."
+msgstr "DNF ad ileqqem tallunt n useqdac Fedora. Iɣes, Recovery d yikemmusen n usenker ur ddin ara. Ur sens ara alamma tfukk temhelt."
+
+msgid "Dark"
+msgstr "Aberkan"
+
+msgid "Data allocation"
+msgstr "Beṭṭu n yisefka"
+
+msgid "Data loss consent"
+msgstr "Aqbal n ṛwaḥ n yisefka"
+
+msgid "Data may be lost. Type exactly to confirm."
+msgstr "Isefka zemren ad ruḥen. Aru akken yella i usentem."
+
+msgid "Data on the selected partition may be lost. Check your backup and partition number. Writing cannot be cancelled."
+msgstr "Isefka n uḥric yettwafernen zemren ad ruḥen. Senqed aḥraz d wuṭṭun n uḥric. Ur tezmireḍ ara ad tesfesxeḍ tira."
+
+msgid "Data partitions"
+msgstr "Iḥricen n yisefka"
+
+msgid "Data · "
+msgstr "Isefka · "
+
+msgid "Date ↓"
+msgstr "Azemz ↓"
+
+msgid "Dead"
+msgstr "Yemmut"
+
+msgid "December"
+msgstr "Dujembeṛ"
+
+msgid "Decrypt"
+msgstr "Kkes awgelhen"
+
+msgid "Decrypt file"
+msgstr "Kkes awgelhen n ufaylu"
+
+msgid "Delete"
+msgstr "Kkes"
+
+msgid "Delete accounts, personal data and added apps?"
+msgstr "Kkes imiḍanen, isefka udmawanen d yisnasen yettwarnan?"
+
+msgid "Delete files"
+msgstr "Kkes ifuyla"
+
+msgid "Delete staged files?"
+msgstr "Kkes ifuyla yettwaheggan?"
+
+msgid "Delete…"
+msgstr "Kkes…"
+
+msgid "Deny"
+msgstr "Agi"
+
+msgid "Dependencies"
+msgstr "Tugniwin n tuqqna"
+
+msgid "Dependencies and core files"
+msgstr "Tugniwin d yifuyla igejdanen"
+
+msgid "Desktop"
+msgstr "Tanarit"
+
+msgid "Details"
+msgstr "Talqayt"
+
+msgid "Detected"
+msgstr "Yettwaf"
+
+msgid "Device"
+msgstr "Ibenk"
+
+msgid "Device mode"
+msgstr "Askar n yibenk"
+
+msgid "Device status"
+msgstr "Addad n yibenk"
+
+msgid "Device, versions and installation"
+msgstr "Ibenk, tileqman d usbeddi"
+
+msgid "Devices"
+msgstr "Ibenkan"
+
+msgid "Diagnose"
+msgstr "Nadi uguren"
+
+msgid "Diagnostics"
+msgstr "Tifin n wuguren"
+
+msgid "Diagnostics and RPM integrity"
+msgstr "Tifin n wuguren d timmad n RPM"
+
+msgid "Disabled"
+msgstr "D arurmid"
+
+msgid "Discard RAM copy"
+msgstr "Kkes tanɣelt n RAM"
+
+msgid "Discharging"
+msgstr "Yettader"
+
+msgid "Disconnect"
+msgstr "Fsi tuqqna"
+
+msgid "Disconnected"
+msgstr "Ur yeqqin ara"
+
+msgid "Disk"
+msgstr "Aḍebsi"
+
+msgid "Disk & network"
+msgstr "Aḍebsi d uẓeṭṭa"
+
+msgid "Disk check"
+msgstr "Asenqed n uḍebsi"
+
+msgid "Disk passphrase"
+msgstr "Tafyirt tuffirt n uḍebsi"
+
+msgid "Disk report"
+msgstr "Aneqqis n uḍebsi"
+
+msgid "Disk response unavailable"
+msgstr "Ulac tiririt n uḍebsi"
+
+msgid "Disk usage"
+msgstr "Aseqdec n uḍebsi"
+
+msgid "Disk · UFS + USB   /   Network · Excludes loopback"
+msgstr "Aḍebsi · UFS + USB   /   Aẓeṭṭa · War loopback"
+
+msgid "Display"
+msgstr "Agdil"
+
+msgid "Display and CPU"
+msgstr "Agdil d CPU"
+
+msgid "Display and appearance"
+msgstr "Agdil d tmeẓri"
+
+msgid "Display, security and input"
+msgstr "Agdil, taɣellist d unekcum"
+
+msgid "Done"
+msgstr "Yemmed"
+
+msgid "Download"
+msgstr "Zdem"
+
+msgid "Download system archive"
+msgstr "Zdem aɣbar n unagraw"
+
+msgid "Downloading"
+msgstr "Azdam"
+
+msgid "Downloading system…"
+msgstr "Azdam n unagraw…"
+
+msgid "Downloads and ADB sideload"
+msgstr "Izdamen d usali usrid s ADB"
+
+msgid "Dual"
+msgstr "Uslig"
+
+msgid "Duplicate files"
+msgstr "Ifuyla imsislan"
+
+msgid "Each account has its own trusted computers."
+msgstr "Yal amiḍan yesɛa iselkimen yettwamanen ines."
+
+msgid "Each system copy matches its boot slot."
+msgstr "Yal tanɣelt n unagraw temṣada d tneqqiḍt-is n usenker."
+
+msgid "Edit"
+msgstr "Ẓreg"
+
+msgid "Empty folder"
+msgstr "Akaram ilem"
+
+msgid "Enable 5 min"
+msgstr "Rmed 5 min"
+
+msgid "Enabled"
+msgstr "D urmid"
+
+msgid "Encrypt"
+msgstr "Wgelhen"
+
+msgid "Encrypt and back up"
+msgstr "Wgelhen yerna ḥrez"
+
+msgid "Encrypt file"
+msgstr "Wgelhen afaylu"
+
+msgid "Encrypted USB backup"
+msgstr "Aḥraz USB yettwawgelhen"
+
+msgid "Encrypted partition backups"
+msgstr "Iḥrazen n yiḥricen yettwawgelhen"
+
+msgid "Encrypted remote backup"
+msgstr "Aḥraz anmeggag yettwawgelhen"
+
+msgid "Encryption"
+msgstr "Awgelhen"
+
+msgid "Enter"
+msgstr "Kcem"
+
+msgid "Enter the backup passphrase."
+msgstr "Sekcem tafyirt tuffirt n uḥraz."
+
+msgid "Enter the original userdata capacity to preview."
+msgstr "Sekcem tazmert taneṣlit n userdata i tmuɣli."
+
+msgid "Erase"
+msgstr "Sfeḍ"
+
+msgid "Erase all data and install"
+msgstr "Sfeḍ akk isefka yerna sbedd"
+
+msgid "Erase and install"
+msgstr "Sfeḍ yerna sbedd"
+
+msgid "Error "
+msgstr "Tuccḍa "
+
+msgid "Error help"
+msgstr "Tallalt n tuccḍiwin"
+
+msgid "Errors"
+msgstr "Tuccḍiwin"
+
+msgid "Errors corrected."
+msgstr "Tuccḍiwin ttwaseɣtin."
+
+msgid "Errors detected. Back up before trying automatic repair."
+msgstr "Ttwafent tuccḍiwin. Ḥrez uqbel aseggem awurman."
+
+msgid "Estimate"
+msgstr "Aktazal"
+
+msgid "Estimate includes excluded files."
+msgstr "Aktazal yegber ula d ifuyla yettwakksen."
+
+msgid "Estimate unavailable"
+msgstr "Ulac aktazal"
+
+msgid "Estimated full in · "
+msgstr "Akud i d-yeqqimen i taččart · "
+
+msgid "Estimated wear · A"
+msgstr "Aḥfa yettwaktazlen · A"
+
+msgid "Estimated wear · B"
+msgstr "Aḥfa yettwaktazlen · B"
+
+msgid "Excludes boot, firmware, known keys and caches."
+msgstr "War asenker, afreɣẓan, tisura yettwassnen d tuffirin."
+
+msgid "Excludes extras · 0 – 100%"
+msgstr "War imerniyen · 0 – 100%"
+
+msgid "Execute"
+msgstr "Selkem"
+
+msgid "Existing dual boot"
+msgstr "Asenker uslig yellan"
+
+msgid "Existing files are preserved."
+msgstr "Ifuyla yellan ad qqimen."
+
+msgid "Existing partitions cannot be counted twice."
+msgstr "Iḥricen yellan ur ttwasiḍinen ara snat n tikkal."
+
+msgid "Expected Uke Fedora manifest.json, SHA256SUMS, boot.img and linux.img or userdata.img."
+msgstr "Ilaq manifest.json, SHA256SUMS, boot.img d linux.img neɣ userdata.img n Uke Fedora."
+
+msgid "Expired"
+msgstr "Yemmut"
+
+msgid "Export"
+msgstr "Sifeḍ"
+
+msgid "Export as a file on USB"
+msgstr "Sifeḍ d afaylu ɣef USB"
+
+msgid "Export image"
+msgstr "Sifeḍ tugna"
+
+msgid "Export to USB"
+msgstr "Sifeḍ ɣer USB"
+
+msgid "Export unencrypted image to USB"
+msgstr "Sifeḍ tugna ur nettwawgelhen ara ɣer USB"
+
+msgid "External volume"
+msgstr "Adug azɣaray"
+
+msgid "Extract"
+msgstr "Kkes-d"
+
+msgid "Extract to folder"
+msgstr "Kkes-d ɣer ukaram"
+
+msgid "Extraction folder"
+msgstr "Akaram n tussfa"
+
+msgid "Extras"
+msgstr "Imerniyen"
+
+msgid "Failed service start"
+msgstr "Asenker n umeẓlu ur yeddi ara"
+
+msgid "Failed services"
+msgstr "Imeẓla ur neddin ara"
+
+msgid "Failed. Check your entries."
+msgstr "Ur yeddi ara. Senqed ayen i terriḍ."
+
+msgid "Fastboot pair prepared"
+msgstr "Tayuga Fastboot tettwahegga"
+
+msgid "February"
+msgstr "Fuṛar"
+
+msgid "Fedora   /   ·   Writable CHROOT"
+msgstr "Fedora   /   ·   CHROOT i tira"
+
+msgid "Fedora files and this account’s home. Excludes boot, firmware, known keys and caches. Personal files may contain sensitive data."
+msgstr "Ifuyla n Fedora d ukaram agejdan n umiḍan-a. War asenker, afreɣẓan, tisura yettwassnen d tuffirin. Ifuyla udmawanen zemren ad sɛun isefka uffiren."
+
+msgid "Fedora in "
+msgstr "Fedora deg "
+
+msgid "Fedora only"
+msgstr "Fedora kan"
+
+msgid "Fedora packages"
+msgstr "Ikemmusen n Fedora"
+
+msgid "Fedora repair center"
+msgstr "Ammas n useggem n Fedora"
+
+msgid "Fedora root"
+msgstr "Aẓar n Fedora"
+
+msgid "Fedora root verified"
+msgstr "Aẓar n Fedora yettwasenqed"
+
+msgid "Fedora share"
+msgstr "Amur n Fedora"
+
+msgid "Fedora share (%)"
+msgstr "Amur n Fedora (%)"
+
+msgid "Fedora uses all space left after extras."
+msgstr "Fedora iseqdac akk tallunt i d-yeqqimen seld imerniyen."
+
+msgid "Fedora · At least 40 GiB"
+msgstr "Fedora · Ma drus 40 GiB"
+
+msgid "Fedora · Read and write"
+msgstr "Fedora · Taɣuri d tira"
+
+msgid "Fedora, disk and terminal"
+msgstr "Fedora, aḍebsi d tdiwent"
+
+msgid "Fetching GitHub releases…"
+msgstr "Awway n telqamin GitHub…"
+
+msgid "Fetching releases…"
+msgstr "Awway n telqamin…"
+
+msgid "File changed. Select it again."
+msgstr "Afaylu ibeddel. Fren-it tikelt-nniḍen."
+
+msgid "File copy"
+msgstr "Anɣal n ufaylu"
+
+msgid "File could not be saved"
+msgstr "Afaylu ur yettwasekles ara"
+
+msgid "File details"
+msgstr "Talqayt n ufaylu"
+
+msgid "File integrity"
+msgstr "Timmad n ufaylu"
+
+msgid "File name"
+msgstr "Isem n ufaylu"
+
+msgid "File operation in progress."
+msgstr "Tamhelt n ufaylu tetteddu."
+
+msgid "File restored"
+msgstr "Afaylu yuɣal-d"
+
+msgid "File service stopped. Networking is still active."
+msgstr "Ameẓlu n yifuyla yeḥbes. Aẓeṭṭa mazal-it yermed."
+
+msgid "File sharing and terminal require an administrator password."
+msgstr "Beṭṭu n yifuyla d tdiwent ḥwaǧen awal uffir n unebdal."
+
+msgid "File system"
+msgstr "Anagraw n yifuyla"
+
+msgid "File systems"
+msgstr "Inagrawen n yifuyla"
+
+msgid "File transfer · Back to SSH"
+msgstr "Asiweḍ n yifuyla · Uɣal ɣer SSH"
+
+msgid "Files"
+msgstr "Ifuyla"
+
+msgid "Files and shell"
+msgstr "Ifuyla d tdiwent"
+
+msgid "Files extracted"
+msgstr "Ifuyla ttwakksen-d"
+
+msgid "Files will go into a new Uke-… folder in your home. Existing files are preserved."
+msgstr "Ifuyla ad dduklen deg ukaram amaynut Uke-… deg ukaram-ik agejdan. Ifuyla yellan ad qqimen."
+
+msgid "Filesystem"
+msgstr "Anagraw n yifuyla"
+
+msgid "Filesystem check"
+msgstr "Asenqed n unagraw n yifuyla"
+
+msgid "Filesystem clean."
+msgstr "Anagraw n yifuyla zeddig."
+
+msgid "Filters"
+msgstr "Imzizdigen"
+
+msgid "First install"
+msgstr "Asbeddi amezwaru"
+
+msgid "First only"
+msgstr "Amezwaru kan"
+
+msgid "Flashlight"
+msgstr "Tafat n tmes"
+
+msgid "Flashlight unavailable."
+msgstr "Tafat n tmes ur telli ara."
+
+msgid "Flashlight · 60 s"
+msgstr "Tafat n tmes · 60 s"
+
+msgid "Folder"
+msgstr "Akaram"
+
+msgid "Folders and permissions"
+msgstr "Ikaramen d tsirag"
+
+msgid "For USB, enter Backup from Home."
+msgstr "I USB, kcem ɣer Uḥraz seg usebter agejdan."
+
+msgid "Forget"
+msgstr "Ttu"
+
+msgid "Forget saved network?"
+msgstr "Ttu aẓeṭṭa yettwasekelsen?"
+
+msgid "Forget this computer"
+msgstr "Ttu aselkim-a"
+
+msgid "Format status unavailable"
+msgstr "Ulac addad n umsal"
+
+msgid "Format unverified"
+msgstr "Amsal ur yettwasenqed ara"
+
+msgid "Formatting ext4"
+msgstr "Amsal n ext4"
+
+msgid "Free space and cache"
+msgstr "Tallunt tilellit d tuffirt"
+
+msgid "Friday"
+msgstr "Sem"
+
+msgid "Full"
+msgstr "Yeččur"
+
+msgid "Full + reserve"
+msgstr "Ummid + aḥraz"
+
+msgid "Full backup"
+msgstr "Aḥraz ummid"
+
+msgid "Full file backup"
+msgstr "Aḥraz ummid n yifuyla"
+
+msgid "Full or incremental"
+msgstr "Ummid neɣ s tmerna"
+
+msgid "Full stall"
+msgstr "Awḥal ummid"
+
+msgid "GPT and rollback"
+msgstr "GPT d tuɣalin"
+
+msgid "GPT change · Data loss risk"
+msgstr "Abeddel GPT · Izmer ad ruḥen yisefka"
+
+msgid "GPT changes can erase data. Filesystems are not moved."
+msgstr "Ibeddilen n GPT zemren ad sfuḍen isefka. Inagrawen n yifuyla ur ttwasegelen ara."
+
+msgid "GPT digest failed"
+msgstr "Adway n GPT ur yeddi ara"
+
+msgid "GPT does not restore files. A personal backup is required."
+msgstr "GPT ur d-yettarra ara ifuyla. Ilaq aḥraz udmawan."
+
+msgid "GPT header checksum differs"
+msgstr "Adway n uqeṛṛu GPT yemgarad"
+
+msgid "GPT map and USB edits"
+msgstr "Takarḍa GPT d ubeddel n USB"
+
+msgid "GPT name"
+msgstr "Isem GPT"
+
+msgid "GPT source read was incomplete"
+msgstr "Taɣuri n uɣbalu GPT ur temmid ara"
+
+msgid "GPT tools"
+msgstr "Ifecka GPT"
+
+msgid "GPT verified. Install system images before boot."
+msgstr "GPT yettwasenqed. Sbedd tugniwin n unagraw uqbel asenker."
+
+msgid "Gateway"
+msgstr "Tawwurt"
+
+msgid "Generations"
+msgstr "Tisut"
+
+msgid "GitHub access or verification failed."
+msgstr "Anekcum ɣer GitHub neɣ asenqed ur yeddi ara."
+
+msgid "GitHub, local ZIP and USB"
+msgstr "GitHub, ZIP adigan d USB"
+
+msgid "Go back"
+msgstr "Uɣal ɣer deffir"
+
+msgid "Go to path · home / usb"
+msgstr "Ddu ɣer ubrid · home / usb"
+
+msgid "Good"
+msgstr "Igerrez"
+
+msgid "Graphics"
+msgstr "Tunuɣin"
+
+msgid "Grid"
+msgstr "Aferrug"
+
+msgid "Group"
+msgstr "Agraw"
+
+msgid "Grow…"
+msgstr "Simɣur…"
+
+msgid "Help"
+msgstr "Tallelt"
+
+msgid "Hidden"
+msgstr "Yeffren"
+
+msgid "Hidden SSID"
+msgstr "SSID yeffren"
+
+msgid "Hidden Wi-Fi"
+msgstr "Wi-Fi yeffren"
+
+msgid "Hide"
+msgstr "Seggelmes"
+
+msgid "Hide hidden files"
+msgstr "Ffer ifuyla yeffren"
+
+msgid "Hide keyboard"
+msgstr "Ffer anasiw"
+
+msgid "History"
+msgstr "Amazray"
+
+msgid "Home"
+msgstr "Akaram amatu"
+
+msgid "Home files"
+msgstr "Ifuyla n ukaram agejdan"
+
+msgid "Home files differing between the selected archives"
+msgstr "Ifuyla n ukaram agejdan yemgaraden gar yiɣbaren yettwafernen"
+
+msgid "Home folder"
+msgstr "Akaram agejdan"
+
+msgid "Home folder · Single file · 1 GiB maximum"
+msgstr "Akaram agejdan · Yiwen n ufaylu · 1 GiB ugar"
+
+msgid "Hot"
+msgstr "Aḥmayan"
+
+msgid "I understand. Continue"
+msgstr "Gziɣ. Kemmel"
+
+msgid "I verified my backup and recovery path"
+msgstr "Senqdeɣ aḥraz-iw d ubrid n usellek"
+
+msgid "I/O error"
+msgstr "Tuccḍa n unekcum/tuffɣa"
+
+msgid "Identifiers hidden."
+msgstr "Isulay ufriren."
+
+msgid "Idle"
+msgstr "Yestaɛfu"
+
+msgid "Image"
+msgstr "Tugna"
+
+msgid "Image exported to USB"
+msgstr "Tugna tettwasifeḍ ɣer USB"
+
+msgid "Image overflow"
+msgstr "Tugna tugar tazmert"
+
+msgid "Image verified"
+msgstr "Tugna tettwasenqed"
+
+msgid "Image · Read only"
+msgstr "Tugna · Taɣuri kan"
+
+msgid "Incremental"
+msgstr "S tmerna"
+
+msgid "Incremental backup"
+msgstr "Aḥraz s tmerna"
+
+msgid "Information"
+msgstr "Talɣut"
+
+msgid "Initramfs"
+msgstr "Initramfs"
+
+msgid "Input"
+msgstr "Anekcum"
+
+msgid "Inspect or repair in writable chroot"
+msgstr "Senqed neɣ seggem deg chroot i tira"
+
+msgid "Install age"
+msgstr "Leɛmer n usbeddi"
+
+msgid "Install stopped · "
+msgstr "Asbeddi yeḥbes · "
+
+msgid "Installation"
+msgstr "Asbeddi"
+
+msgid "Installation and partitioning"
+msgstr "Asebded d beṭṭu n uḍebsi"
+
+msgid "Installation blocked. Check session and disk."
+msgstr "Asbeddi iweḥḥel. Senqed tiɣimit d uḍebsi."
+
+msgid "Installed"
+msgstr "Yebded"
+
+msgid "Installed · Four partitions verified"
+msgstr "Yettwasbedd · Kuẓ yiḥricen ttwasenqden"
+
+msgid "Insufficient free space."
+msgstr "Tallunt tilellit ur teqḍiɛ ara."
+
+msgid "Insufficient space. Check capacity and optional partitions."
+msgstr "Tallunt ur teqḍiɛ ara. Senqed tazmert d yiḥricen ifrayanen."
+
+msgid "Interface language"
+msgstr "Tutlayt n ugrudem"
+
+msgid "Interface scale"
+msgstr "Taskala n ugrudem"
+
+msgid "Internal layout"
+msgstr "Tuddsa tagensant"
+
+msgid "Interrupted downloads resume automatically"
+msgstr "Izdamen yeḥebsen ad kemmlen s wudem awurman"
+
+msgid "Invalid compressed data"
+msgstr "Isefka ussiden d irimeɣta"
+
+msgid "Invalid extent"
+msgstr "Taɣzut tarameɣtut"
+
+msgid "Invalid name"
+msgstr "Isem arameɣtu"
+
+msgid "Invalid optional size."
+msgstr "Teɣzi tafrayant d tarameɣtut."
+
+msgid "Invalid partition"
+msgstr "Aḥric arameɣtu"
+
+msgid "Invalid signature"
+msgstr "Azmul arameɣtu"
+
+msgid "Invalid value. Check the size."
+msgstr "Azal arameɣtu. Senqed teɣzi."
+
+msgid "Irreversible · Active slot"
+msgstr "War tuɣalin · Taneqqiḍt turmidt"
+
+msgid "January"
+msgstr "Yennayer"
+
+msgid "Join Wi-Fi"
+msgstr "Qqen ɣer Wi-Fi"
+
+msgid "July"
+msgstr "Yulyu"
+
+msgid "June"
+msgstr "Yunyu"
+
+msgid "KDE and GNOME"
+msgstr "KDE d GNOME"
+
+msgid "Keep files or start fresh"
+msgstr "Ḥrez ifuyla neɣ bdu seg tazwara"
+
+msgid "Keep my personal files"
+msgstr "Ḥrez ifuyla-w udmawanen"
+
+msgid "Keep power and USB connected."
+msgstr "Eǧǧ tafasa d USB qqnen."
+
+msgid "Keep power and storage connected."
+msgstr "Eǧǧ tafasa d yibenk n usekles qqnen."
+
+msgid "Keep power on until completion."
+msgstr "Ur sens ara alamma ifuk."
+
+msgid "Keep power on until the job completes."
+msgstr "Ur sens ara alamma tfukk temhelt."
+
+msgid "Keep the system"
+msgstr "Ḥrez anagraw"
+
+msgid "Keep the tablet powered on until the operation finishes."
+msgstr "Ur sens ara tafelwit alamma tfukk temhelt."
+
+msgid "Keep your passphrase. It cannot be recovered."
+msgstr "Ḥrez tafyirt-ik tuffirt. D awezɣi tiririt-is."
+
+msgid "Kernel"
+msgstr "Iɣes"
+
+msgid "Kernel and channel"
+msgstr "Iɣes d ubadu"
+
+msgid "Kernel oops"
+msgstr "Tuccḍa n yiɣes"
+
+msgid "Kernel panic"
+msgstr "Aɣelluy n yiɣes"
+
+msgid "Kernel recovery"
+msgstr "Tiririt n yiɣes"
+
+msgid "Kernel · "
+msgstr "Iɣes · "
+
+msgid "Key exists. Use session only."
+msgstr "Tasarut tella. Seqdec kan tiɣimit."
+
+msgid "Key installation failed."
+msgstr "Asbeddi n tsarut ur yeddi ara."
+
+msgid "Keyboard"
+msgstr "Anasiw"
+
+msgid "Keyboard layout"
+msgstr "Tuddsa n unasiw"
+
+msgid "Keyboard layout and devices"
+msgstr "Tuddsa n unasiw d yibenkan"
+
+msgid "Keys only"
+msgstr "Tisura kan"
+
+msgid "Keys only · 15 min"
+msgstr "Tisura kan · 15 min"
+
+msgid "LUKS2   ·   Read only"
+msgstr "LUKS2   ·   Taɣuri kan"
+
+msgid "Language"
+msgstr "Tutlayt"
+
+msgid "Language and input"
+msgstr "Tutlayt d unekcum"
+
+msgid "Language name"
+msgstr "Taqbaylit"
+
+msgid "Last byte"
+msgstr "Aṭamḍan aneggaru"
+
+msgid "Latest known local package"
+msgstr "Akemmus adigan aneggaru yettwassnen"
+
+msgid "Layout"
+msgstr "Tuddsa"
+
+msgid "Layout changes affect the entire data area."
+msgstr "Ibeddilen n tuddsa ad ḥazen akk taɣzut n yisefka."
+
+msgid "Leave at least 64 GiB for Android."
+msgstr "Eǧǧ ma drus 64 GiB i Android."
+
+msgid "Leaving cancels the download."
+msgstr "Tuffɣa ad tesefsex azdam."
+
+msgid "Light"
+msgstr "Aceɛlal"
+
+msgid "Lines examined · "
+msgstr "Izirigen yettwasenqden · "
+
+msgid "Linux space"
+msgstr "Tallunt n Linux"
+
+msgid "LinuxOnly summary"
+msgstr "Agzul LinuxOnly"
+
+msgid "LinuxOnly without extras uses stock userdata."
+msgstr "LinuxOnly war imerniyen iseqdac userdata aneṣli."
+
+msgid "LinuxOnly · Custom"
+msgstr "LinuxOnly · Udmawan"
+
+msgid "LinuxOnly · No selector"
+msgstr "LinuxOnly · War amefran"
+
+msgid "LinuxOnly · Optional partitions"
+msgstr "LinuxOnly · Iḥricen ifrayanen"
+
+msgid "List"
+msgstr "Tabdart"
+
+msgid "List truncated"
+msgstr "Tabdart tebgas"
+
+msgid "Local "
+msgstr "Adigan "
+
+msgid "Local ZIP"
+msgstr "ZIP adigan"
+
+msgid "Local network   ·   OpenSSH"
+msgstr "Aẓeṭṭa adigan   ·   OpenSSH"
+
+msgid "Lock"
+msgstr "Sekkeṛ"
+
+msgid "Lock and monitor"
+msgstr "Sekkeṛ yerna ɛass"
+
+msgid "Lock and session"
+msgstr "Asekkeṛ d tɣimit"
+
+msgid "Lock private screens"
+msgstr "Sekkeṛ igdilen usligen"
+
+msgid "Lock rotation"
+msgstr "Sekkeṛ tuzya"
+
+msgid "Lock when idle at home"
+msgstr "Sekkeṛ mi yestaɛfa deg usebter agejdan"
+
+msgid "Locking cancels the paused queue."
+msgstr "Asekkeṛ ad isefsex adras yeḥebsen."
+
+msgid "Locking ends authorization."
+msgstr "Asekkeṛ ad yekfu tasiregt."
+
+msgid "Logs"
+msgstr "Iɣmisen"
+
+msgid "Looking for archives…"
+msgstr "Anadi n yiɣbaren…"
+
+msgid "MTP   /   Personal files"
+msgstr "MTP   /   Ifuyla udmawanen"
+
+msgid "MTP + serial shell"
+msgstr "MTP + tadiwent tazrirant"
+
+msgid "MTP · Read and write"
+msgstr "MTP · Taɣuri d tira"
+
+msgid "MTP · Read only"
+msgstr "MTP · Taɣuri kan"
+
+msgid "Makes a local copy of the root subvolume on the same drive. Nested subvolumes are excluded."
+msgstr "Ad d-yesnulfu tanɣelt tadigant n wadug arnaw n uẓar deg yiwen n uḍebsi. Idugan irnawen yettemyekkcamen ur ddin ara."
+
+msgid "Manage keys"
+msgstr "Sefrek tisura"
+
+msgid "Manual"
+msgstr "S ufus"
+
+msgid "Manual capacity"
+msgstr "Tazmert s ufus"
+
+msgid "March"
+msgstr "Meɣres"
+
+msgid "May"
+msgstr "Mayyu"
+
+msgid "Measured power"
+msgstr "Tazmert yettwaketen"
+
+msgid "Memory"
+msgstr "Takatut"
+
+msgid "Memory in use"
+msgstr "Takatut yettwaseqdacen"
+
+msgid "Memory pressure · 10 s"
+msgstr "Taẓẓayt n tkatut · 10 s"
+
+msgid "Memory settings"
+msgstr "Iɣewwaṛen n tkatut"
+
+msgid "Migration of encrypted Android data is unverified."
+msgstr "Asenkez n yisefka iwgelhanen n Android ur yettwasenqed ara."
+
+msgid "Minimums"
+msgstr "Azalen addayen"
+
+msgid "Missing SSH public key."
+msgstr "Txuṣ tsarut tazayezt SSH."
+
+msgid "Missing UFS partition"
+msgstr "Ixuṣ uḥric UFS"
+
+msgid "Missing signature"
+msgstr "Ixuṣ uzmul"
+
+msgid "Mode"
+msgstr "Askar"
+
+msgid "Monday"
+msgstr "Arim"
+
+msgid "More actions  ›"
+msgstr "Ugar n tigawin  ›"
+
+msgid "Mount"
+msgstr "Serkeb"
+
+msgid "Mount failure"
+msgstr "Aserkeb ur yeddi ara"
+
+msgid "Mount read-only"
+msgstr "Serkeb i tɣuri kan"
+
+msgid "Mouse"
+msgstr "Taɣerdayt"
+
+msgid "Move"
+msgstr "Senkez"
+
+msgid "Move to"
+msgstr "Senkez ɣer"
+
+msgid "Moving"
+msgstr "Asenkez"
+
+msgid "My files over USB"
+msgstr "Ifuyla-w s USB"
+
+msgid "Name"
+msgstr "Isem"
+
+msgid "Name already exists. Choose a new name."
+msgstr "Isem yella yakan. Fren isem amaynut."
+
+msgid "Name ↑"
+msgstr "Isem ↑"
+
+msgid "Name…"
+msgstr "Isem…"
+
+msgid "Network"
+msgstr "Aẓeṭṭa"
+
+msgid "Network active"
+msgstr "Aẓeṭṭa yermed"
+
+msgid "Network backup"
+msgstr "Aḥraz s uẓeṭṭa"
+
+msgid "Network operation failed"
+msgstr "Tamhelt n uẓeṭṭa ur teddi ara"
+
+msgid "Network profiles"
+msgstr "Imaɣnuyen n uẓeṭṭa"
+
+msgid "Network removed"
+msgstr "Aẓeṭṭa yettwakkes"
+
+msgid "Network session ended."
+msgstr "Tiɣimit n uẓeṭṭa tfukk."
+
+msgid "Network task"
+msgstr "Tamhelt n uẓeṭṭa"
+
+msgid "Network · RX + TX"
+msgstr "Aẓeṭṭa · RX + TX"
+
+msgid "New"
+msgstr "Amaynut"
+
+msgid "New file path"
+msgstr "Abrid amaynut n ufaylu"
+
+msgid "New folder"
+msgstr "Akaram amaynut"
+
+msgid "New unencrypted .img file"
+msgstr "Afaylu .img amaynut ur nettwawgelhen ara"
+
+msgid "Next"
+msgstr "Ɣer zdat"
+
+msgid "Next RAM terminal"
+msgstr "Tadiwent RAM i d-iteddun"
+
+msgid "Next boot target"
+msgstr "Anican n usenker i d-iteddun"
+
+msgid "Next boot · "
+msgstr "Asenker i d-iteddun · "
+
+msgid "No Android data or shared boot state."
+msgstr "Ulac isefka Android neɣ addad yebḍan n usenker."
+
+msgid "No IPv4"
+msgstr "Ulac IPv4"
+
+msgid "No USB data link"
+msgstr "Ulac tuqqna n yisefka USB"
+
+msgid "No USB history found for this selection. Make a full backup first."
+msgstr "Ulac amazray USB i ufran-a. Eg aḥraz ummid uqbel."
+
+msgid "No adjacent space"
+msgstr "Ulac tallunt yeqṛeben"
+
+msgid "No battery"
+msgstr "Ulac abaṭri"
+
+msgid "No differences in these home files."
+msgstr "Ulac amgired gar yifuyla-a n ukaram agejdan."
+
+msgid "No disks"
+msgstr "Ulac iḍebsiyen"
+
+msgid "No eligible Fedora administrator."
+msgstr "Ulac anebdal Fedora iwulmen."
+
+msgid "No eligible administrator"
+msgstr "Ulac anebdal iwulmen"
+
+msgid "No eligible archives."
+msgstr "Ulac iɣbaren iwulmen."
+
+msgid "No image"
+msgstr "Ulac tugna"
+
+msgid "No items yet."
+msgstr "Ulac iferdisen yakan."
+
+msgid "No matches"
+msgstr "Ulac ayen yemṣadan"
+
+msgid "No matching archives."
+msgstr "Ulac iɣbaren yemṣadan."
+
+msgid "No networks found. Scan again."
+msgstr "Ulac iẓeḍwan. Ales anadi."
+
+msgid "No partitions in this view."
+msgstr "Ulac iḥricen deg tmuɣli-a."
+
+msgid "No password required"
+msgstr "Awal uffir ur ilaq ara"
+
+msgid "No records"
+msgstr "Ulac ikalasen"
+
+msgid "No records available."
+msgstr "Ulac ikalasen i yellan."
+
+msgid "No records to export."
+msgstr "Ulac ikalasen i usifeḍ."
+
+msgid "No response from the computer. Check the USB data cable and try again."
+msgstr "Ulac tiririt seg uselkim. Senqed agatu n yisefka USB tɛerḍeḍ tikelt-nniḍen."
+
+msgid "No saved computers"
+msgstr "Ulac iselkimen yettwaskelsen"
+
+msgid "No sideload files."
+msgstr "Ulac ifuyla n usali usrid."
+
+msgid "No signature"
+msgstr "Ulac azmul"
+
+msgid "No split without extra partitions."
+msgstr "Ulac beṭṭu war iḥricen imerniyen."
+
+msgid "No trusted keyring"
+msgstr "Ulac tazrarit n tsura yettwamanen"
+
+msgid "No verified GPT."
+msgstr "Ulac GPT yettwasenqden."
+
+msgid "No verified installation path."
+msgstr "Ulac abrid n usbeddi yettwasenqden."
+
+msgid "No verified reset image available."
+msgstr "Ulac tugna yettwasenqden i wallus n uwennez."
+
+msgid "No visible error entries"
+msgstr "Ulac tuccḍiwin yettbanen"
+
+msgid "Normal"
+msgstr "Amagnu"
+
+msgid "Not charging"
+msgstr "Ur yettaččar ara"
+
+msgid "Not mounted"
+msgstr "Ur yettwaserkeb ara"
+
+msgid "November"
+msgstr "Wambeṛ"
+
+msgid "OK"
+msgstr "Ih"
+
+msgid "October"
+msgstr "Tubeṛ"
+
+msgid "Off"
+msgstr "Yensa"
+
+msgid "Offline"
+msgstr "War tuqqna"
+
+msgid "Offline check"
+msgstr "Asenqed war tuqqna"
+
+msgid "On"
+msgstr "Yermed"
+
+msgid "On-screen keyboard"
+msgstr "Anasiw n ugdil"
+
+msgid "Only anonymized summaries are written to USB."
+msgstr "D igzulen udrigen kan ara yettwarun ɣef USB."
+
+msgid "Only empty folders can be deleted."
+msgstr "D ikaramen ilmawen kan ara yettwakksen."
+
+msgid "Only local package information is shown."
+msgstr "D isallen n yikemmusen idiganen kan ara d-yettwaskanen."
+
+msgid "Only the code and brief explanation are included."
+msgstr "D tengalt d usegzi awezlan kan i yellan."
+
+msgid "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary."
+msgstr "Amen kan aselkim-ik. Tiɣimit-a tezmer ad tesferrek Wi-Fi, SSH, ifuyla, iḥrazen d yileqman s ukerec. Tallunt n umahil n tdiwent d taskudant."
+
+msgid "Open"
+msgstr "Ldi"
+
+msgid "Open MTP read-only"
+msgstr "Ldi MTP i tɣuri kan"
+
+msgid "Open USB from Home first."
+msgstr "Ldi USB seg usebter agejdan uqbel."
+
+msgid "Open folder"
+msgstr "Ldi akaram"
+
+msgid "OpenPGP signature verified"
+msgstr "Azmul OpenPGP yettwasenqed"
+
+msgid "Operation failed"
+msgstr "Tamhelt ur teddi ara"
+
+msgid "Operation failed."
+msgstr "Tamhelt ur teddi ara."
+
+msgid "Operation failed. Try again."
+msgstr "Tamhelt ur teddi ara. Ɛreḍ tikelt-nniḍen."
+
+msgid "Operation stopped. "
+msgstr "Tamhelt teḥbes. "
+
+msgid "Operation unavailable. Check boot prerequisites."
+msgstr "Tamhelt ulac-itt. Senqed tiwtilin n usenker."
+
+msgid "Optional partitions"
+msgstr "Iḥricen ifrayanen"
+
+msgid "Original extent"
+msgstr "Teɣzi taneṣlit"
+
+msgid "Original partition table."
+msgstr "Tafelwit taneṣlit n yiḥricen."
+
+msgid "Original userdata capacity"
+msgstr "Tazmert taneṣlit n userdata"
+
+msgid "Other"
+msgstr "Wayeḍ"
+
+msgid "Other swap or unsupported kernel"
+msgstr "Swap nniḍen neɣ iɣes ur nettwaqbal ara"
+
+msgid "Out of memory"
+msgstr "Takatut texuṣ"
+
+msgid "Over voltage"
+msgstr "Tazmert n trisiti ɛlayet aṭas"
+
+msgid "Overheat"
+msgstr "Aḥmu ugar n talast"
+
+msgid "Overview"
+msgstr "Tamuɣli tamatut"
+
+msgid "Overwrite data"
+msgstr "Aru ɣef yisefka"
+
+msgid "Owner"
+msgstr "Bab-is"
+
+msgid "Owner ID is preserved."
+msgstr "Asulay n bab-is ad yeqqim."
+
+msgid "Ownership"
+msgstr "Bab"
+
+msgid "PNG saved to your home folder."
+msgstr "PNG yettwasekles deg ukaram-ik agejdan."
+
+msgid "Package history"
+msgstr "Amazray n yikemmusen"
+
+msgid "Package installation"
+msgstr "Asbeddi n yikemmusen"
+
+msgid "Partition backup verified"
+msgstr "Aḥraz n uḥric yettwasenqed"
+
+msgid "Partition details"
+msgstr "Talqayt n uḥric"
+
+msgid "Partition disk"
+msgstr "Bḍu aḍebsi"
+
+msgid "Partition manager"
+msgstr "Amsefrak n yiḥricen"
+
+msgid "Partition plan · 1 MiB alignment"
+msgstr "Aɣawas n yiḥricen · Aseggem n 1 MiB"
+
+msgid "Partition sizes"
+msgstr "Teɣziwin n yiḥricen"
+
+msgid "Partitioning"
+msgstr "Beṭṭu n uḍebsi"
+
+msgid "Partitions"
+msgstr "Iḥricen"
+
+msgid "Passed"
+msgstr "Yedda"
+
+msgid "Passphrase · 8–128 bytes"
+msgstr "Tafyirt tuffirt · 8–128 n yiṭamḍanen"
+
+msgid "Password"
+msgstr "Awal uffir"
+
+msgid "Password and key · 5 min"
+msgstr "Awal uffir d tsarut · 5 min"
+
+msgid "Password required"
+msgstr "Ilaq wawal uffir"
+
+msgid "Password · 5 min"
+msgstr "Awal uffir · 5 min"
+
+msgid "Password, idle lock and sharing"
+msgstr "Awal uffir, asekkeṛ deg usgunfu d beṭṭu"
+
+msgid "Paste"
+msgstr "Senṭeḍ"
+
+msgid "Pause"
+msgstr "Ḥbes kra"
+
+msgid "Paused"
+msgstr "Yeḥbes kra"
+
+msgid "Pending"
+msgstr "Yettṛaǧu"
+
+msgid "Per action"
+msgstr "I yal tigawt"
+
+msgid "Performance"
+msgstr "Tamellit"
+
+msgid "Permanently delete this item? This cannot be undone."
+msgstr "Kkes aferdis-a i lebda? Ur tezmireḍ ara ad tesfesxeḍ."
+
+msgid "Permission expires after 20 seconds without a connection. You can try again."
+msgstr "Tasiregt ad tfak seld 20 n tsinin war tuqqna. Tzemreḍ ad tɛerḍeḍ tikelt-nniḍen."
+
+msgid "Permissions"
+msgstr "Tisirag"
+
+msgid "Personal data and extra apps are shared."
+msgstr "Isefka udmawanen d yisnasen imerniyen ttwabḍan."
+
+msgid "Physical keyboard"
+msgstr "Anasiw aɣaran"
+
+msgid "Physical partitions"
+msgstr "Iḥricen iɣaranen"
+
+msgid "Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."
+msgstr "Err ZIP n ufreɣẓan Stable n 24 Duj neɣ n Xiaomi yettwaqeblen deg uẓar n uḍebsi USB, neɣ selkem adb sideload file.zip deg uselkim. Taseddart-a tessalay kan afaylu deg RAM."
+
+msgid "Place the publisher’s matching .zip.asc signature beside the ZIP."
+msgstr "Err azmul .zip.asc yemṣadan n umaẓrag ɣer tama n ZIP."
+
+msgid "Plan new layout"
+msgstr "Heggi tuddsa tamaynut"
+
+msgid "Planned · information only"
+msgstr "Yettwahegga · Isallen kan"
+
+msgid "Please wait…"
+msgstr "Ttxil-k ṛǧu…"
+
+msgid "Poor"
+msgstr "Ur yelhi ara"
+
+msgid "Power button · Turn off display"
+msgstr "Taqeffalt n usenker · Sens agdil"
+
+msgid "Power or layout changed"
+msgstr "Tafasa neɣ tuddsa tbeddel"
+
+msgid "Power source"
+msgstr "Aɣbalu n tezmert"
+
+msgid "Powered"
+msgstr "Yeqqen ɣer tafasa"
+
+msgid "Preflight changed"
+msgstr "Asenqed amezwaru ibeddel"
+
+msgid "Prepares files only. No partition writes."
+msgstr "Ihegga kan ifuyla. Ulac tira ɣef yiḥricen."
+
+msgid "Preparing encrypted backup"
+msgstr "Aheggi n uḥraz awgelhan"
+
+msgid "Preparing installation"
+msgstr "Aheggi n usbeddi"
+
+msgid "Preparing system files…"
+msgstr "Aheggi n yifuyla n unagraw…"
+
+msgid "Preview"
+msgstr "Taskant"
+
+msgid "Preview unavailable."
+msgstr "Taskant ur telli ara."
+
+msgid "Previous"
+msgstr "Uzwir"
+
+msgid "Previous boot"
+msgstr "Asenker yezrin"
+
+msgid "Privacy"
+msgstr "Tabaḍnit"
+
+msgid "Processes"
+msgstr "Ikalan"
+
+msgid "Processing"
+msgstr "Asesfer"
+
+msgid "Processor"
+msgstr "Asasker"
+
+msgid "Profile permissions"
+msgstr "Tisirag n umaɣnu"
+
+msgid "Properties"
+msgstr "Ayla"
+
+msgid "Proposed layout"
+msgstr "Tuddsa yettwasumren"
+
+msgid "Protected"
+msgstr "Yemmesten"
+
+msgid "Protected partition · Cannot edit"
+msgstr "Aḥric yemmesten · D awezɣi abeddel"
+
+msgid "Protective MBR signature differs"
+msgstr "Azmul n MBR amesten yemgarad"
+
+msgid "Queue"
+msgstr "Adras"
+
+msgid "RAM copy required"
+msgstr "Ilaq tanɣelt deg RAM"
+
+msgid "RAM only"
+msgstr "RAM kan"
+
+msgid "RPM database"
+msgstr "Taffa n yisefka RPM"
+
+msgid "RPM integrity"
+msgstr "Timmad n RPM"
+
+msgid "Raw disk access"
+msgstr "Anekcum usrid ɣer uḍebsi"
+
+msgid "Raw partition"
+msgstr "Aḥric arewway"
+
+msgid "Read"
+msgstr "Ɣer"
+
+msgid "Read USB drive"
+msgstr "Ɣer aḍebsi USB"
+
+msgid "Read only"
+msgstr "Taɣuri kan"
+
+msgid "Read only · Existing files remain unchanged."
+msgstr "Taɣuri kan · Ifuyla yellan ur ttbeddilen ara."
+
+msgid "Read only · GPT"
+msgstr "Taɣuri kan · GPT"
+
+msgid "Read the complete partition and save an encrypted image on USB. Both boot slots stay unchanged."
+msgstr "Ɣer aḥric ummid yerna sekles tugna tawgelhant ɣef USB. Snat n tneqqiḍin n usenker ur ttbeddilent ara."
+
+msgid "Read-only MTP"
+msgstr "MTP i tɣuri kan"
+
+msgid "Read-only inspection"
+msgstr "Asenqed s tɣuri kan"
+
+msgid "Read-only location or access denied."
+msgstr "Adig i tɣuri kan neɣ anekcum yegdel."
+
+msgid "Read-only snapshot"
+msgstr "Tawlaft i tɣuri kan"
+
+msgid "Read-only snapshot created"
+msgstr "Tawlaft i tɣuri kan tettwarnu"
+
+msgid "Readback mismatch"
+msgstr "Taɣuri seld tira ur temṣada ara"
+
+msgid "Reading USB…"
+msgstr "Taɣuri n USB…"
+
+msgid "Reboot system"
+msgstr "Ales asenker n unagraw"
+
+msgid "Receive ZIP"
+msgstr "Ṭṭef ZIP"
+
+msgid "Reclaimable"
+msgstr "Izmer ad d-yuɣal"
+
+msgid "Recovery"
+msgstr "Asellek"
+
+msgid "Recovery key saved."
+msgstr "Tasarut n usellek tettwasekles."
+
+msgid "Recovery login only"
+msgstr "Anekcum n usellek kan"
+
+msgid "Recovery slots"
+msgstr "Tineqqiḍin n usellek"
+
+msgid "Recovery wizard"
+msgstr "Amallal n usellek"
+
+msgid "Redact logs"
+msgstr "Ffer isefka usligen deg yiɣmisen"
+
+msgid "Refresh"
+msgstr "Smiren"
+
+msgid "Refresh current sizes."
+msgstr "Smiren teɣziwin timiranin."
+
+msgid "Regular archive required"
+msgstr "Ilaq uɣbar amagnu"
+
+msgid "Reinstall Fedora and retain accounts and /home?"
+msgstr "Ales asbeddi n Fedora yerna ḥrez imiḍanen d /home?"
+
+msgid "Reject"
+msgstr "Agi"
+
+msgid "Rejected · "
+msgstr "Yettwagi · "
+
+msgid "Release"
+msgstr "Lqem"
+
+msgid "Release to unlock"
+msgstr "Sers i tulya n usekkeṛ"
+
+msgid "Remove"
+msgstr "Kkes"
+
+msgid "Removes extra Linux partitions."
+msgstr "Ad yekkes iḥricen imerniyen n Linux."
+
+msgid "Rename"
+msgstr "Snifel isem"
+
+msgid "Repair"
+msgstr "Aseggem"
+
+msgid "Repair core packages"
+msgstr "Seggem ikemmusen igejdanen"
+
+msgid "Repair system"
+msgstr "Seggem anagraw"
+
+msgid "Repair with DNF"
+msgstr "Seggem s DNF"
+
+msgid "Repair…"
+msgstr "Seggem…"
+
+msgid "Report"
+msgstr "Aneqqis"
+
+msgid "Requires a known host and key."
+msgstr "Ilaq asenneftaɣ yettwassnen d tsarut."
+
+msgid "Requires signed installation media."
+msgstr "Ilaq amidya n usbeddi yettwazemlen."
+
+msgid "Requires the original GPT backup from this device."
+msgstr "Ilaq aḥraz aneṣli n GPT n yibenk-a."
+
+msgid "Rescue image size"
+msgstr "Teɣzi n tugna n usellek"
+
+msgid "Reserve at least 40 GiB for Fedora."
+msgstr "Eǧǧ ma drus 40 GiB i Fedora."
+
+msgid "Reset"
+msgstr "Ales"
+
+msgid "Reset Fedora"
+msgstr "Ales awennez n Fedora"
+
+msgid "Reset IP and DNS to automatic?"
+msgstr "Err IP d DNS ɣer uwurman?"
+
+msgid "Reset Linux"
+msgstr "Ales awennez n Linux"
+
+msgid "Reset complete"
+msgstr "Awennes yemmed"
+
+msgid "Restart"
+msgstr "Allus n usekker"
+
+msgid "Restart confirmation"
+msgstr "Asentem n wallus n usenker"
+
+msgid "Restart now?"
+msgstr "Ales asenker tura?"
+
+msgid "Restore"
+msgstr "Err-d"
+
+msgid "Restore a file from this archive"
+msgstr "Err-d afaylu seg uɣbar-a"
+
+msgid "Restore local kernel"
+msgstr "Err-d iɣes adigan"
+
+msgid "Restore one file"
+msgstr "Err-d yiwen n ufaylu"
+
+msgid "Restore stock"
+msgstr "Err-d aneṣli"
+
+msgid "Restore stock layout"
+msgstr "Err-d tuddsa taneṣlit"
+
+msgid "Restore the original swappiness."
+msgstr "Err-d azal aneṣli n swappiness."
+
+msgid "Restore vmlinuz from the matching RPM-verified linux.img. Retain the original. Boot slots stay unchanged."
+msgstr "Err-d vmlinuz seg linux.img yemṣadan yettwasenqden s RPM. Ḥrez aneṣli. Tineqqiḍin n usenker ur ttbeddilent ara."
+
+msgid "Restore your primary group"
+msgstr "Err-d agraw-ik agejdan"
+
+msgid "Restores the Android data partition."
+msgstr "Ad d-yerr aḥric n yisefka n Android."
+
+msgid "Resume"
+msgstr "Agzul"
+
+msgid "Resume chain"
+msgstr "Kemmel tazrarit"
+
+msgid "Retry"
+msgstr "Ales aneεruḍ"
+
+msgid "Return home, attach an ext4 or exFAT drive and open through Backup."
+msgstr "Uɣal ɣer usebter agejdan, qqen aḍebsi ext4 neɣ exFAT yerna ldi-t s Uḥraz."
+
+msgid "Review"
+msgstr "Wali"
+
+msgid "Review and extract to a folder"
+msgstr "Wali yerna kkes-d ɣer ukaram"
+
+msgid "Review errors and export a report"
+msgstr "Wali tuccḍiwin yerna sifeḍ aneqqis"
+
+msgid "Review required"
+msgstr "Ilaq asenqed"
+
+msgid "Review…"
+msgstr "Wali…"
+
+msgid "Risk of data loss. Check the target."
+msgstr "Isefka zemren ad ruḥen. Senqed anican."
+
+msgid "Role and state"
+msgstr "Tamlilt d waddad"
+
+msgid "Role, speed and power"
+msgstr "Tamlilt, arured d tezmert"
+
+msgid "Root digest mismatch"
+msgstr "Adway n uẓar ur yemṣada ara"
+
+msgid "Root only"
+msgstr "Aẓar kan"
+
+msgid "Root unverified"
+msgstr "Aẓar ur yettwasenqed ara"
+
+msgid "Rotation"
+msgstr "Tuzya"
+
+msgid "Running kernel"
+msgstr "Iɣes iteddun"
+
+msgid "Rust shell"
+msgstr "Tadiwent Rust"
+
+msgid "Rust shell or Fedora chroot"
+msgstr "Tadiwent Rust neɣ chroot n Fedora"
+
+msgid "SELinux labels"
+msgstr "Tibzimin SELinux"
+
+msgid "SHA finish"
+msgstr "Taggara n SHA ur teddi ara"
+
+msgid "SHA init"
+msgstr "Asenker n SHA ur yeddi ara"
+
+msgid "SHA update"
+msgstr "Aleqqem n SHA ur yeddi ara"
+
+msgid "SHA-256 is checked. No installation."
+msgstr "SHA-256 ad yettwasenqed. Ulac asbeddi."
+
+msgid "SHA-256 matches · Unsigned"
+msgstr "SHA-256 yemṣada · War azmul"
+
+msgid "SHA-256 mismatch"
+msgstr "SHA-256 ur yemṣada ara"
+
+msgid "SHA-256 verified"
+msgstr "SHA-256 yettwasenqed"
+
+msgid "SHA-256 verified · Check signature"
+msgstr "SHA-256 yettwasenqed · Senqed azmul"
+
+msgid "SHA-256 verified. No partition writes."
+msgstr "SHA-256 yettwasenqed. Ulac tira ɣef yiḥricen."
+
+msgid "SSH destination"
+msgstr "Anican SSH"
+
+msgid "SSH key only"
+msgstr "Tasarut SSH kan"
+
+msgid "SSH over Wi-Fi"
+msgstr "SSH s Wi-Fi"
+
+msgid "SSH with password"
+msgstr "SSH s wawal uffir"
+
+msgid "Safety checks"
+msgstr "Isenqad n tɣellist"
+
+msgid "Safety timer expire"
+msgstr "Akud n tɣellist ifuk"
+
+msgid "Sample text"
+msgstr "Aḍris amedya"
+
+msgid "Sample text only. Do not enter a password."
+msgstr "Aḍris amedya kan. Ur sekcam ara awal uffir."
+
+msgid "Saturday"
+msgstr "Sed"
+
+msgid "Save"
+msgstr "Sekles"
+
+msgid "Save GPT"
+msgstr "Sekles GPT"
+
+msgid "Save GPT to RAM"
+msgstr "Sekles GPT deg RAM"
+
+msgid "Save GPT to USB and check"
+msgstr "Sekles GPT ɣef USB yerna senqed"
+
+msgid "Save network   ·   Off"
+msgstr "Sekles aẓeṭṭa   ·   Yensa"
+
+msgid "Save network   ·   On"
+msgstr "Sekles aẓeṭṭa   ·   Yermed"
+
+msgid "Save permissions"
+msgstr "Sekles tisirag"
+
+msgid "Save · Off"
+msgstr "Sekles · Yensa"
+
+msgid "Save · On"
+msgstr "Sekles · Yermed"
+
+msgid "Saved networks"
+msgstr "Iẓeḍwan yettwaskelsen"
+
+msgid "Saved password"
+msgstr "Awal uffir yettwaskelsen"
+
+msgid "Saved · Reconnect to apply"
+msgstr "Yettwasekles · Ales tuqqna i usnas"
+
+msgid "Saves a GPT backup on USB."
+msgstr "Ad isekles aḥraz GPT ɣef USB."
+
+msgid "Scale, brightness, theme and rotation"
+msgstr "Taskala, tafat, asentel d tuzya"
+
+msgid "Scan"
+msgstr "Nadi"
+
+msgid "Scanning"
+msgstr "Anadi"
+
+msgid "Scanning…"
+msgstr "Anadi…"
+
+msgid "Screen off"
+msgstr "Agdil yensa"
+
+msgid "Screenshot"
+msgstr "Tuṭṭfa n ugdil"
+
+msgid "Search"
+msgstr "Anadi"
+
+msgid "Search folder"
+msgstr "Nadi akaram"
+
+msgid "Second only"
+msgstr "Wis sin kan"
+
+msgid "Security and privacy"
+msgstr "Taɣellist d tbaḍnit"
+
+msgid "Select"
+msgstr "Fren"
+
+msgid "Select USB data partition"
+msgstr "Fren aḥric n yisefka USB"
+
+msgid "Select a layout or stock restore first."
+msgstr "Fren tuddsa neɣ tiririt ɣer wadad aneṣli uqbel."
+
+msgid "Select all"
+msgstr "Fren akk"
+
+msgid "Select files"
+msgstr "Fren ifuyla"
+
+msgid "Select files and verify the copy"
+msgstr "Fren ifuyla yerna senqed tanɣelt"
+
+msgid "Select second archive"
+msgstr "Fren aɣbar wis sin"
+
+msgid "Select the other slot to verify it."
+msgstr "Fren taneqqiḍt-nniḍen i usenqed-is."
+
+msgid "Select to preview"
+msgstr "Fren i teskant"
+
+msgid "Selected files will be copied to USB and verified."
+msgstr "Ifuyla yettwafernen ad ttwanɣlen ɣer USB yerna ad ttwasenqden."
+
+msgid "Send a signed image or insert a USB drive."
+msgstr "Azen tugna yettwazemlen neɣ err aḍebsi USB."
+
+msgid "Send the signature in ADB mode."
+msgstr "Azen azmul deg uskar ADB."
+
+msgid "September"
+msgstr "Ctembeṛ"
+
+msgid "Serial shell"
+msgstr "Tadiwent tazrirant"
+
+msgid "Serial shell active"
+msgstr "Tadiwent tazrirant termed"
+
+msgid "Server active"
+msgstr "Aqeddac yermed"
+
+msgid "Services"
+msgstr "Imeẓla"
+
+msgid "Session"
+msgstr "Tiɣimit"
+
+msgid "Session closed. Sign in again."
+msgstr "Tiɣimit temdel. Ales anekcum."
+
+msgid "Session key installed."
+msgstr "Tasarut n tɣimit tettwasbedd."
+
+msgid "Session only"
+msgstr "Tiɣimit kan"
+
+msgid "Set SSH password"
+msgstr "Sbadu awal uffir SSH"
+
+msgid "Set a password for recovery. Files and keys disappear when networking stops."
+msgstr "Sbadu awal uffir i usellek. Ifuyla d tsura ad ruḥen mi yeḥbes uẓeṭṭa."
+
+msgid "Set an SSH password"
+msgstr "Sbadu awal uffir n SSH"
+
+msgid "Set password and start SSH"
+msgstr "Sbadu awal uffir yerna senker SSH"
+
+msgid "Set size"
+msgstr "Sbadu teɣzi"
+
+msgid "Set start"
+msgstr "Sbadu tazwara"
+
+msgid "Settings"
+msgstr "Iɣewwaṛen"
+
+msgid "Settings · Could not save"
+msgstr "Iɣewwaṛen · D awezɣi asekles"
+
+msgid "Setup"
+msgstr "Asewjed"
+
+msgid "Setup preparation"
+msgstr "Aheggi n usewjed"
+
+msgid "Share Linux volume"
+msgstr "Bḍu adug n Linux"
+
+msgid "Sharing /home over MTP"
+msgstr "Beṭṭu n /home s MTP"
+
+msgid "Shell"
+msgstr "Tadiwent"
+
+msgid "Shell and files"
+msgstr "Tadiwent d yifuyla"
+
+msgid "Short image"
+msgstr "Tugna wezzilet aṭas"
+
+msgid "Show"
+msgstr "Sken"
+
+msgid "Show partitions"
+msgstr "Sken iḥricen"
+
+msgid "Shrinking disabled"
+msgstr "Asimẓi yensa"
+
+msgid "Sign in as an administrator"
+msgstr "Kcem d anebdal"
+
+msgid "Sign in to the terminal"
+msgstr "Kcem ɣer tdiwent"
+
+msgid "Sign in with your Fedora password or send an Ed25519 public key with ssh-key over serial."
+msgstr "Kcem s wawal uffir n Fedora neɣ azen tasarut tazayezt Ed25519 s ssh-key s tuqqna tazrirant."
+
+msgid "Signature check"
+msgstr "Asenqed n uzmul"
+
+msgid "Signature present"
+msgstr "Azmul yella"
+
+msgid "Signed receipts"
+msgstr "Tirecwa yettwazemlen"
+
+msgid "Since install "
+msgstr "Seg usbeddi "
+
+msgid "Size"
+msgstr "Tiddi"
+
+msgid "Size "
+msgstr "Teɣzi "
+
+msgid "Size ↓"
+msgstr "Teɣzi ↓"
+
+msgid "Slot"
+msgstr "Taneqqiḍt"
+
+msgid "Slot "
+msgstr "Taneqqiḍt "
+
+msgid "Slot change currently locked."
+msgstr "Abeddel n tneqqiḍt yewḥel tura."
+
+msgid "Slot unavailable"
+msgstr "Taneqqiḍt ur telli ara"
+
+msgid "Snapshot"
+msgstr "Tawlaft"
+
+msgid "Snapshots"
+msgstr "Tiwlafin"
+
+msgid "Sorting"
+msgstr "Asmizwer"
+
+msgid "Source"
+msgstr "Aɣbalu"
+
+msgid "Source or mounted USB drive missing."
+msgstr "Ixuṣ uɣbalu neɣ uḍebsi USB yettwaserkben."
+
+msgid "Space"
+msgstr "Tallunt"
+
+msgid "Space allocation"
+msgstr "Beṭṭu n tallunt"
+
+msgid "Space released   ·   "
+msgstr "Tallunt yettwakksen   ·   "
+
+msgid "Space · "
+msgstr "Tallunt · "
+
+msgid "Speed / maximum"
+msgstr "Arured / afellay"
+
+msgid "Stable · Fedora Rawhide · KDE · 24 Dec"
+msgstr "Stable · Fedora Rawhide · KDE · 24 Duj"
+
+msgid "Staged"
+msgstr "Yettwahegga"
+
+msgid "Standalone Recovery"
+msgstr "Asellek iman-is"
+
+msgid "Standalone Recovery · PID 1"
+msgstr "Asellek iman-is · PID 1"
+
+msgid "Start"
+msgstr "Senker"
+
+msgid "Start "
+msgstr "Tazwara "
+
+msgid "Start ZRAM"
+msgstr "Senker ZRAM"
+
+msgid "Start backup"
+msgstr "Senker aḥraz"
+
+msgid "Start repair"
+msgstr "Senker aseggem"
+
+msgid "Starting"
+msgstr "Asekker"
+
+msgid "Starting ADB…"
+msgstr "Asenker n ADB…"
+
+msgid "Starting network services…"
+msgstr "Asenker n yimeẓla n uẓeṭṭa…"
+
+msgid "Status"
+msgstr "Addad"
+
+msgid "Stock images required"
+msgstr "Llaqent tugniwin tineṣliyin"
+
+msgid "Stock userdata size conflict. Adjust the split."
+msgstr "Teɣzi n userdata aneṣli ur temṣada ara. Seggem beṭṭu."
+
+msgid "Stop"
+msgstr "Seḥbes"
+
+msgid "Stop SSH"
+msgstr "Ḥbes SSH"
+
+msgid "Stop empty ZRAM"
+msgstr "Ḥbes ZRAM ilem"
+
+msgid "Stop network"
+msgstr "Ḥbes aẓeṭṭa"
+
+msgid "Stop networking and serial first."
+msgstr "Ḥbes aẓeṭṭa d tuqqna tazrirant uqbel."
+
+msgid "Stop networking before starting ADB."
+msgstr "Ḥbes aẓeṭṭa uqbel asenker n ADB."
+
+msgid "Stop networking first."
+msgstr "Ḥbes aẓeṭṭa uqbel."
+
+msgid "Stop serial first."
+msgstr "Ḥbes tuqqna tazrirant uqbel."
+
+msgid "Stop sharing"
+msgstr "Ḥbes beṭṭu"
+
+msgid "Stop sharing after transfer. Verify in Fedora / Xiaomi ZIP. The transfer only writes to RAM."
+msgstr "Ḥbes beṭṭu seld usiweḍ. Senqed deg Fedora / Xiaomi ZIP. Asiweḍ yettaru kan deg RAM."
+
+msgid "Stop the network session on the Wi-Fi page first."
+msgstr "Ḥbes tiɣimit n uẓeṭṭa deg usebter Wi-Fi uqbel."
+
+msgid "Stopping"
+msgstr "Aḥbas"
+
+msgid "Stops on error. Completed copies are retained."
+msgstr "Ad yeḥbes ɣef tuccḍa. Tinɣalin yemmden ad qqiment."
+
+msgid "Storage"
+msgstr "Asekles"
+
+msgid "Storage check"
+msgstr "Asenqed n usekles"
+
+msgid "Storage or system change"
+msgstr "Abeddel n usekles neɣ n unagraw"
+
+msgid "Storage usage"
+msgstr "Aseqdec n tallunt"
+
+msgid "Storage —"
+msgstr "Asekles —"
+
+msgid "Stylus"
+msgstr "Amru"
+
+msgid "Summary"
+msgstr "Agzul"
+
+msgid "Summary exported"
+msgstr "Agzul yettwasifeḍ"
+
+msgid "Sunday"
+msgstr "Acer"
+
+msgid "Super digest mismatch"
+msgstr "Adway n super ur yemṣada ara"
+
+msgid "Supported"
+msgstr "Yettwaqbel"
+
+msgid "Suspended"
+msgstr "Yettwaḥbes"
+
+msgid "Swap"
+msgstr "Takatut n ubeddel"
+
+msgid "Swap in use · clears on reboot"
+msgstr "Swap iteddun · Ad yettwasfeḍ mi d-yules usenker"
+
+msgid "Swap · At least 1 GiB"
+msgstr "Swap · Ma drus 1 GiB"
+
+msgid "Swappiness"
+msgstr "Asmenyaf n Swap"
+
+msgid "Swipe up to unlock"
+msgstr "Zuɣer d asawen i tulya n usekkeṛ"
+
+msgid "Sync failed"
+msgstr "Amtawi ur yeddi ara"
+
+msgid "System and disk"
+msgstr "Anagraw d uḍebsi"
+
+msgid "System archives"
+msgstr "Iɣbaren n unagraw"
+
+msgid "System files can be changed or deleted."
+msgstr "Ifuyla n unagraw zemren ad ttwabeddlen neɣ ad ttwakksen."
+
+msgid "System health"
+msgstr "Addad n unagraw"
+
+msgid "System repair"
+msgstr "Aseggem n unagraw"
+
+msgid "System slot"
+msgstr "Taneqqiḍt n unagraw"
+
+msgid "System slots"
+msgstr "Tineqqiḍin n unagraw"
+
+msgid "System summary"
+msgstr "Agzul n unagraw"
+
+msgid "System terminal"
+msgstr "Tadiwent n unagraw"
+
+msgid "Tap for SFTP and resume"
+msgstr "Senned i SFTP d ukemmel"
+
+msgid "Tap to change a filter"
+msgstr "Senned i ubeddel n umzizdeg"
+
+msgid "Target"
+msgstr "Anican"
+
+msgid "Target folder already exists."
+msgstr "Akaram anican yella yakan."
+
+msgid "Task"
+msgstr "Tamhelt"
+
+msgid "Task session"
+msgstr "Tiɣimit n temhelt"
+
+msgid "Temperature"
+msgstr "Tafesna n useḥmu"
+
+msgid "Temporary RAM session"
+msgstr "Tiɣimit taskudant RAM"
+
+msgid "Temporary files · RAM"
+msgstr "Ifuyla iskudanen · RAM"
+
+msgid "Terminal"
+msgstr "Terminal"
+
+msgid "Terminal limit"
+msgstr "Talast n tdiwent"
+
+msgid "The boot image and rollback path could not be verified. Keep the active slot."
+msgstr "Tugna n usenker d ubrid n tuɣalin ur ttwasenqden ara. Ḥrez taneqqiḍt turmidt."
+
+msgid "The destination differs from the source. Keep the original and try another drive."
+msgstr "Anican yemgarad ɣef uɣbalu. Ḥrez aneṣli yerna ɛreḍ aḍebsi-nniḍen."
+
+msgid "The original GPT cannot restore files."
+msgstr "GPT aneṣli ur yezmir ara ad d-yerr ifuyla."
+
+msgid "Thermals"
+msgstr "Tifesniwin n useḥmu"
+
+msgid "These roles cannot be added to Android + Fedora."
+msgstr "D awezɣi timerna n temlilin-a ɣer Android + Fedora."
+
+msgid "This backup excludes home files."
+msgstr "Aḥraz-a ur yegbir ara ifuyla n ukaram agejdan."
+
+msgid "This control requires an active desktop session."
+msgstr "Asenqed-a yeḥwaǧ tiɣimit turmidt n tnarit."
+
+msgid "This operation requires an installed Fedora administrator."
+msgstr "Tamhelt-a teḥwaǧ anebdal Fedora yettwasbedden."
+
+msgid "Thursday"
+msgstr "Amhad"
+
+msgid "Timeout"
+msgstr "Takkayt"
+
+msgid "Total"
+msgstr "Asemday"
+
+msgid "Total DNF cache "
+msgstr "Tuffirt DNF meṛṛa "
+
+msgid "Touch to apply"
+msgstr "Nnal i usnas"
+
+msgid "Trailing image bytes"
+msgstr "Iṭamḍanen imerniyen seld tugna"
+
+msgid "Transfer cancelled."
+msgstr "Asiweḍ yettwasefsex."
+
+msgid "Transfer complete"
+msgstr "Asiweḍ yemmed"
+
+msgid "Transfer error"
+msgstr "Tuccḍa n usiweḍ"
+
+msgid "Transfer only · Installation requires signature"
+msgstr "Asiweḍ kan · Asbeddi yeḥwaǧ azmul"
+
+msgid "Transfer state unavailable."
+msgstr "Addad n usiweḍ ur yelli ara."
+
+msgid "Truncated ZIP member"
+msgstr "Afaylu n ZIP ur yemmid ara"
+
+msgid "Trusted computer · SHA-256"
+msgstr "Aselkim yettwamanen · SHA-256"
+
+msgid "Trusted computers"
+msgstr "Iselkimen yettwamanen"
+
+msgid "Tuesday"
+msgstr "Aram"
+
+msgid "Turbo charge"
+msgstr "Aččar arurad"
+
+msgid "Turbo charging"
+msgstr "Aččar arurad iteddun"
+
+msgid "Two Fedora copies"
+msgstr "Snat n tenɣalin n Fedora"
+
+msgid "Type WRITE to confirm"
+msgstr "Aru WRITE i usentem"
+
+msgid "Type to confirm · ERASE USERDATA"
+msgstr "Aru i usentem · ERASE USERDATA"
+
+msgid "UFS and ownership"
+msgstr "UFS d wayla"
+
+msgid "UFS driver"
+msgstr "Anuḍaf UFS"
+
+msgid "UFS free"
+msgstr "UFS ilelli"
+
+msgid "UFS partitions"
+msgstr "Iḥricen UFS"
+
+msgid "UFS · Spare blocks"
+msgstr "UFS · Iḥder n ubeddel"
+
+msgid "USB   ·   Each selection has its own backup chain"
+msgstr "USB   ·   Yal afran yesɛa tazrarit-is n uḥraz"
+
+msgid "USB + network"
+msgstr "USB + aẓeṭṭa"
+
+msgid "USB Connection"
+msgstr "Tuqqna USB"
+
+msgid "USB Disk   /   Full Linux partition"
+msgstr "Aḍebsi USB   /   Aḥric ummid n Linux"
+
+msgid "USB and downloaded archives"
+msgstr "USB d yiɣbaren i d-yettwazdmen"
+
+msgid "USB and snapshots"
+msgstr "USB d tewlafin n waddad"
+
+msgid "USB backup"
+msgstr "Aḥraz USB"
+
+msgid "USB backups"
+msgstr "Iḥrazen USB"
+
+msgid "USB chain verified"
+msgstr "Tazrarit USB tettwasenqed"
+
+msgid "USB change · Data loss risk"
+msgstr "Abeddel USB · Isefka zemren ad ruḥen"
+
+msgid "USB configured"
+msgstr "USB yettwaswel"
+
+msgid "USB connection"
+msgstr "Tuqqna USB"
+
+msgid "USB devices"
+msgstr "Ibenkan USB"
+
+msgid "USB drive"
+msgstr "Aḍebsi USB"
+
+msgid "USB error"
+msgstr "Tuccḍa n USB"
+
+msgid "USB folder   /uke-linux/"
+msgstr "Akaram USB   /uke-linux/"
+
+msgid "USB free"
+msgstr "USB ilelli"
+
+msgid "USB image detected"
+msgstr "Tettwaf tugna USB"
+
+msgid "USB input is detected automatically."
+msgstr "Anekcum USB ad yettwaf s wudem awurman."
+
+msgid "USB or ADB · Original ZIP"
+msgstr "USB neɣ ADB · ZIP aneṣli"
+
+msgid "USB partition written and verified"
+msgstr "Aḥric USB yettwaru yettwasenqed"
+
+msgid "USB policy blocks MTP before login."
+msgstr "Tasertit USB tegdel MTP uqbel anekcum."
+
+msgid "USB policy blocks data before login."
+msgstr "Tasertit USB tegdel isefka uqbel anekcum."
+
+msgid "USB recovery media"
+msgstr "Amidya n usellek USB"
+
+msgid "USB root directory · ZIP + .asc"
+msgstr "Akaram aẓar USB · ZIP + .asc"
+
+msgid "USB setup"
+msgstr "Aswel n USB"
+
+msgid "USB sharing awaits device verification."
+msgstr "Beṭṭu USB yettṛaǧu asenqed n yibenk."
+
+msgid "USB tools"
+msgstr "Ifecka USB"
+
+msgid "USB unavailable. Sharing is off."
+msgstr "USB ur yelli ara. Beṭṭu yensa."
+
+msgid "USB, Wi-Fi and SSH"
+msgstr "USB, Wi-Fi d SSH"
+
+msgid "Unallocated"
+msgstr "Ur yettwabḍa ara"
+
+msgid "Unavailable"
+msgstr "Ulac"
+
+msgid "Undo"
+msgstr "Sefsex"
+
+msgid "Undo only the last unused creation"
+msgstr "Sefsex kan timerna taneggarut ur nettwaseqdec ara"
+
+msgid "Undo…"
+msgstr "Sefsex…"
+
+msgid "Unexpected UFS extent"
+msgstr "Taɣzut UFS ur nettwarǧa ara"
+
+msgid "Unexpected shutdown"
+msgstr "Asensi ur nettwarǧa ara"
+
+msgid "Unknown"
+msgstr "D arussin"
+
+msgid "Unlock"
+msgstr "Kkes asekkeṛ"
+
+msgid "Unlock encrypted storage"
+msgstr "Ldi asekles awgelhan"
+
+msgid "Unlock rotation"
+msgstr "Ldi tuzya"
+
+msgid "Unlock storage"
+msgstr "Ldi asekles"
+
+msgid "Unlock the encrypted disk first."
+msgstr "Ldi aḍebsi awgelhan uqbel."
+
+msgid "Unmount"
+msgstr "Kkes aserkeb"
+
+msgid "Unmount Fedora and run a read-only e2fsck check."
+msgstr "Kkes aserkeb n Fedora yerna selkem asenqed e2fsck i tɣuri kan."
+
+msgid "Unsafe device or power state"
+msgstr "Ibenk neɣ tafasa ur sɛin ara taɣellist"
+
+msgid "Unspecified failure"
+msgstr "Tuccḍa tarussint"
+
+msgid "Unsupported or corrupt Uke firmware ZIP"
+msgstr "ZIP n ufreɣẓan Uke ur yettwaqbal ara neɣ yerẓa"
+
+msgid "Unsupported or damaged fastboot ZIP"
+msgstr "ZIP fastboot ur yettwaqbal ara neɣ yerẓa"
+
+msgid "Unsupported payload"
+msgstr "Agbur ur nettwaqbal ara"
+
+msgid "Unsupported sparse chunk"
+msgstr "Iḥder n tugna tarqaqt ur yettwaqbal ara"
+
+msgid "Until reboot"
+msgstr "Ar uɛiwed n usenker"
+
+msgid "Unverified partition geometry"
+msgstr "Tanzeggit n uḥric ur tettwasenqed ara"
+
+msgid "Update"
+msgstr "Leqqem"
+
+msgid "Update Fedora"
+msgstr "Leqqem Fedora"
+
+msgid "Update or repair with DNF"
+msgstr "Leqqem neɣ seggem s DNF"
+
+msgid "Updating"
+msgstr "Aleqqem"
+
+msgid "Uptime"
+msgstr "Akud n umahil"
+
+msgid "Use a registered SSH key for up to 15 minutes. Locking or stopping the network ends access."
+msgstr "Seqdec tasarut SSH yettwaskelsen ar 15 n tesdatin. Asekkeṛ neɣ aḥbas n uẓeṭṭa ad yekfu anekcum."
+
+msgid "Use disposable USB media only. Filesystem unchanged."
+msgstr "Seqdec kan amidya USB i tikkelt. Anagraw n yifuyla ur ibeddel ara."
+
+msgid "Use key only"
+msgstr "Seqdec tasarut kan"
+
+msgid "Use the built-in touchscreen."
+msgstr "Seqdec agdil amaḍu s unnal."
+
+msgid "Use the touchscreen and enter your password."
+msgstr "Seqdec agdil s unnal yerna sekcem awal uffir."
+
+msgid "Use trusted Wi-Fi only. The selected Fedora user can sign in with a password or registered key for five minutes. Verify the host fingerprint on the PC."
+msgstr "Seqdec kan Wi-Fi yettwamanen. Aseqdac Fedora yettwafernen yezmer ad yekcem s wawal uffir neɣ tsarut yettwaskelsen i semmus n tesdatin. Senqed adsil n usenneftaɣ ɣef uselkim."
+
+msgid "User session"
+msgstr "Tiɣimit n useqdac"
+
+msgid "Verified"
+msgstr "Yettwasenqed"
+
+msgid "Verify"
+msgstr "Senqed"
+
+msgid "Verify ZIP"
+msgstr "Senqed ZIP"
+
+msgid "Verify and extend the chain on the same destination"
+msgstr "Senqed yerna siɣzef tazrarit deg yiwen n unican"
+
+msgid "Verify and stage"
+msgstr "Senqed yerna heggi"
+
+msgid "Verify chain"
+msgstr "Senqed tazrarit"
+
+msgid "Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."
+msgstr "Senqed kuẓ n tugniwin Fedora i usbeddi. Asenqed n ufreɣẓan Xiaomi ur yettaru ara ɣef yiḥricen."
+
+msgid "Verify host key · reget / reput"
+msgstr "Senqed tasarut n usenneftaɣ · reget / reput"
+
+msgid "Verify image"
+msgstr "Senqed tugna"
+
+msgid "Verify installer…"
+msgstr "Senqed asebdad…"
+
+msgid "Verify the local vmlinuz file"
+msgstr "Senqed afaylu adigan vmlinuz"
+
+msgid "Verify this host key on your PC."
+msgstr "Senqed tasarut-a n usenneftaɣ ɣef uselkim-ik."
+
+msgid "Verifying"
+msgstr "Asenqed"
+
+msgid "Verifying SHA-256…"
+msgstr "Asenqed n SHA-256…"
+
+msgid "View contents"
+msgstr "Wali agbur"
+
+msgid "View log"
+msgstr "Wali aɣmis"
+
+msgid "View logs"
+msgstr "Wali iɣmisen"
+
+msgid "WARNING — FULL DISK ACCESS"
+msgstr "ƔUR-K — ANEKCUM UMMID ƔER UḌEBSI"
+
+msgid "WPA2 password"
+msgstr "Awal uffir WPA2"
+
+msgid "Waiting for PC"
+msgstr "Araǧu n uselkim"
+
+msgid "Waiting for a computer"
+msgstr "Yettṛaǧu aselkim"
+
+msgid "Waiting for host"
+msgstr "Yettṛaǧu asenneftaɣ"
+
+msgid "Waiting for the computer"
+msgstr "Yettṛaǧu aselkim"
+
+msgid "Warm"
+msgstr "D azɣal"
+
+msgid "Warning"
+msgstr "Ḥader"
+
+msgid "Watchdog"
+msgstr "Amaɛass"
+
+msgid "Watchdog timer expire"
+msgstr "Akud n umaɛass ifuk"
+
+msgid "Wear warning"
+msgstr "Alɣu n uḥfa"
+
+msgid "Wednesday"
+msgstr "Ahad"
+
+msgid "Wi-Fi device unavailable."
+msgstr "Ibenk Wi-Fi ur yelli ara."
+
+msgid "Wi-Fi device unmanaged."
+msgstr "Ibenk Wi-Fi ur yettwasefrak ara."
+
+msgid "Wi-Fi interface missing."
+msgstr "Ixuṣ ugrudem Wi-Fi."
+
+msgid "Wi-Fi password"
+msgstr "Awal uffir Wi-Fi"
+
+msgid "Without Fedora, Wi-Fi and SSH run in RAM."
+msgstr "War Fedora, Wi-Fi d SSH teddun deg RAM."
+
+msgid "Working"
+msgstr "Iteddu"
+
+msgid "Working…"
+msgstr "Iteddu…"
+
+msgid "Writable clone"
+msgstr "Tanɣelt i tira"
+
+msgid "Writable clone created"
+msgstr "Tanɣelt i tira tettwarnu"
+
+msgid "Write"
+msgstr "Aru"
+
+msgid "Write and verify"
+msgstr "Aru yerna senqed"
+
+msgid "Write failed"
+msgstr "Tira ur teddi ara"
+
+msgid "Write image"
+msgstr "Aru tugna"
+
+msgid "Write not verified. Check disk. "
+msgstr "Tira ur tettwasenqed ara. Senqed aḍebsi. "
+
+msgid "Write to partition…"
+msgstr "Aru deg uḥric…"
+
+msgid "Write unverified. Preserve your USB backup."
+msgstr "Tira ur tettwasenqed ara. Ḥrez aḥraz USB."
+
+msgid "Writeback"
+msgstr "Tira s uɛeṭṭel"
+
+msgid "Write…"
+msgstr "Aru…"
+
+msgid "Writing image"
+msgstr "Tira n tugna"
+
+msgid "Wrong UFS LUN"
+msgstr "LUN n UFS d arameɣtu"
+
+msgid "You could lose data or prevent Linux from booting."
+msgstr "Tzemreḍ ad tesruḥeḍ isefka neɣ ad tessewḥleḍ asenker n Linux."
+
+msgid "Your Fedora password is required."
+msgstr "Ilaq wawal uffir n Fedora."
+
+msgid "Your home folder is shared over MTP"
+msgstr "Akaram-ik agejdan yettwabḍa s MTP"
+
+msgid "Your home folder · Read-only commands"
+msgstr "Akaram-ik agejdan · Tiludna n tɣuri kan"
+
+msgid "ZIP and .sha256 do not match. Get a fresh copy."
+msgstr "ZIP d .sha256 ur mṣadan ara. Awi-d tanɣelt tamaynut."
+
+msgid "ZRAM needs at least 1.5 GiB available."
+msgstr "ZRAM yeḥwaǧ ma drus 1.5 GiB ilelliyen."
+
+msgid "ext4 error"
+msgstr "Tuccḍa ext4"
+
+msgid "raw"
+msgstr "arewway"
+
+msgid "recovery · RAM only · 5 minutes"
+msgstr "asellek · RAM kan · 5 n tesdatin"
+
+msgid "root · Writable"
+msgstr "root · Tira tettwasireg"
+
+msgid "‹  Back"
+msgstr "‹  Ɣer deffir"
