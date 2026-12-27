@@ -210,6 +210,9 @@ pub(super) fn offline_broker(dev: &str) -> io::Result<()> {
     run(unsafe { UnixStream::from_raw_fd(0) }, Some(dev))
 }
 pub(super) fn correct_root(device: &str) -> bool {
+    checked_root(device,false)
+}
+pub(super) fn checked_root(device:&str,write:bool)->bool{
     let Ok(block) = fs::symlink_metadata(device) else {
         return false;
     };
@@ -232,7 +235,7 @@ pub(super) fn correct_root(device: &str) -> bool {
     matched.next().is_none()
         && ((line.contains(" - ext4 ") && root.dev() == block.rdev())
             || crate::volume::btrfs(device))
-        && ["ro", "nodev", "nosuid", "noexec"]
+        && [if write {"rw"} else {"ro"}, "nodev", "nosuid", "noexec"]
             .iter()
             .all(|f| flags.split(',').any(|s| s == *f))
 }

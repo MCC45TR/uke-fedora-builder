@@ -32,7 +32,8 @@ extern "C" int status(Backend *b, int i) {
     if(i==21)return b->guest;
     return i == 8 && b->fd >= 0 ? b->fd : i == 12 ? b->auth : 0;
 }
-extern "C" int action(Backend *b, int i, const char *, const char *pass) {
+extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
+    if(i==107){assert(b->touched && string_view(name)=="ada" && string_view(pass)=="test-1234567"); b->op=107;return 0;}
     if(i==103 || i==104){assert(!pass);b->op=i;return b->auth?0:13;}
     if(i==105 || i==106) {
         assert(b->auth && b->touched && !pass);
@@ -258,6 +259,18 @@ int main() {
         fprintf(stderr, "No target %d in %d\n", id, ui.page);
         abort();
     };
+    {
+        ui.request=UI::FirstUser;ui.go(Auth);
+        ui.append("ada");click(Unlock);assert(ui.request==UI::FirstPass);
+        ui.append("test-1234567");click(Unlock);assert(ui.request==UI::FirstRepeat);
+        ui.append("wrong");click(Unlock);assert(ui.request==UI::FirstPass && ui.firstSecret[0]==0);
+        ui.append("test-1234567");click(Unlock);ui.append("test-1234567");
+        click(Unlock,false);assert(b.op!=107);click(Unlock);
+        assert(b.op==107 && ui.firstName.empty() && !ui.len && ui.firstSecret[0]==0);
+        ui.request=UI::FirstPass;ui.go(Auth);ui.append("test-1234567");click(Unlock);
+        ui.screenLock();assert(!ui.firstSecret[0] && !ui.len);
+        b=Backend{};ui.go(Home);
+    }
     {
         int pair[2];
         assert(socketpair(AF_UNIX,SOCK_STREAM,0,pair)==0);

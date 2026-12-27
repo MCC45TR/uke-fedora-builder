@@ -237,6 +237,10 @@ struct UI {
     bool media = false, tr = false, turkish = false, shift = false, caps = false, symbol = false,
          locked = false, dirty = true, touched = false;
     array<char, 257> pass{};
+    array<char,257> firstSecret{};
+    string firstName;
+    bool enrolling() const { return request>=FirstUser && request<=FirstRepeat; }
+    void clearEnrollment(){explicit_bzero(firstSecret.data(),firstSecret.size());firstName.clear();}
     size_t len = 0;
     Clock::time_point reveal{}, repeat{};
     vector<Button> buttons;
@@ -282,6 +286,7 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        if(next!=Auth){clearEnrollment();if(enrolling())request=0;}
         if(page==Monitor){memoryPending=0;memoryStatus.clear();}
         if(page==PartitionMap) clearDisk();
         keyboardCollapsed=false;
@@ -703,6 +708,31 @@ struct UI {
         }
     }
     void unlock() {
+        if(page==Auth && enrolling()){
+            if(!touchPress){dirty=true;return;}
+            auto value=string_view(pass.data(),len);
+            if(request==FirstUser){
+                if(!validAccount(value)){error=1;dirty=true;return;}
+                firstName.assign(value);request=FirstPass;
+            }else if(request==FirstPass){
+                if(len<12 || value.find(':')!=string_view::npos){error=1;dirty=true;return;}
+                firstSecret=pass;request=FirstRepeat;
+            }else{
+                if(value!=string_view(firstSecret.data())){
+                    explicit_bzero(firstSecret.data(),firstSecret.size());
+                    request=FirstPass;wipe();error=2;dirty=true;return;
+                }
+                action(b,50,nullptr,nullptr);
+                int result=action(b,107,firstName.c_str(),pass.data());
+                clearEnrollment();request=0;wipe();
+                if(result){
+                    if(status(b,31)){request=FirstUser;go(Auth);error=3;}
+                    else notice(L("Hesap kaydedilemedi. Disk durumunu denetleyin.","Could not save account. Check the disk."),Home);
+                }else notice(L("Hesabı oluşturmak için Fedora’yı başlatın.","Start Fedora to create the account."),Home);
+                return;
+            }
+            wipe();error=0;dirty=true;return;
+        }
         if(page==Auth&&request==OnlineUser){
             if(!touchPress||!validAccount(string_view(pass.data(),len))||onlineStep!=3||!mobileInstall()){error=1;dirty=true;return;}
             onlineUser.assign(pass.data(),len);request=0;go(Network);return;
@@ -1430,6 +1460,7 @@ static int run(UI &ui) {
     ui.installation = grafit::installation(false);
     if (ui.guest() || !admin(ui.b,0)) ui.login=false;
     if (ui.login) ui.screenLock();
+    else if(status(ui.b,31)){ ui.request=UI::FirstUser;ui.go(Auth); }
     int oldY = -1;
     auto jobTick = Clock::now();
     auto tick = Clock::now(), refresh = tick;

@@ -200,6 +200,11 @@ void usbDraw() {
         fields.resize(7, "—");
         auto line = [&](int i) { return band(14, 54).cell(0, i, 1, 5); };
         rowInfo(line(0), L("Rol ve durum", "Role and state"), fields[0] + " · " + fields[1]);
+        for(int i:{2,3}){
+            if(fields[i]=="super-speed-plus")fields[i]="USB 3.2 Gen 2";
+            else if(fields[i]=="super-speed")fields[i]="USB 3.2 Gen 1";
+            else if(fields[i]=="high-speed")fields[i]="USB 2.0 HS";
+        }
         rowInfo(line(1), L("Hız / azami", "Speed / maximum"), fields[2] + " / " + fields[3]);
         rowInfo(line(2), L("Güç kaynağı", "Power source"), fields[4]);
         rowInfo(line(3), L("Ölçülen güç", "Measured power"), fields[5]);

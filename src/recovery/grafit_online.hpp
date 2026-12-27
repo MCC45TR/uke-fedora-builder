@@ -5,6 +5,7 @@ int onlineStep=-1, onlineProgress=0, onlinePackages=0;
 array<int,12> onlineChoice{};
 string onlineResult, onlineUser;
 static constexpr int OnlineUser=3210;
+static constexpr int FirstUser=3211, FirstPass=3212, FirstRepeat=3213;
 static constexpr const char *onlineValues[12][14]={
     {"Rawhide","45"},
     {"Stable","Dev"},

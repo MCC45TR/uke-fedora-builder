@@ -152,6 +152,11 @@ string dispatchService(const vector<string>& v){
         }
         return toolReply(frame);
     }
+    if(group=="usb"&&sub=="speed"&&v.size()==2){
+        auto fields=usbLines(0);
+        if(fields.size()<4)return "error: UDC unavailable";
+        return "state="+fields[1]+" current="+fields[2]+" maximum="+fields[3];
+    }
     if(group=="jobs")return serviceStatus()+"\nWait IDs: files, network, firmware, tools\ntools: "+(usbQuery(17,"job\ttools")=="running"?"running":"idle");
     if(group=="ps"||group=="status")return serviceStatus();
     if(group=="firmware" && sub!="stage"){

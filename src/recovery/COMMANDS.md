@@ -1,4 +1,4 @@
-# Recovery 3.14.0 command guide
+# Recovery 3.15.0 command guide
 
 The local display also provides [USB partition editing](DISKS.md), [encrypted raw backups](RAW.md) and [memory controls](MEMORY.md). These controls do not add remote commands.
 
@@ -192,3 +192,5 @@ unmount use the PC's installed GIO backends for SMB, DAV over TLS and NFS.
 Passwords are entered into the system client. No web control is provided.
 
 Run `ukerec install check dev gnome bash` and then `ukerec result` with a connected Wi-Fi session. Accepted options are `stable|dev`, `plasma|gnome|mobile` and `bash|fish|zsh`. This checks availability for the default Rawhide profile without mounting, formatting, or installing. No password is accepted. `E_OLDER` shows the repository and running versions. `E_ROOT_ACTIVE` prevents replacing the root used by the current session.
+
+`ukerec usb speed` reports the current USB device state and negotiated and maximum speeds separately. Only the current speed represents the active link. Check the PC's USB topology for its bit rate. ADB sideload and MTP can fall back to high or full speed.

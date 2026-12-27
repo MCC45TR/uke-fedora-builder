@@ -9,6 +9,22 @@ use std::{
     process::{Child, Command},
 };
 const BASE: &str = "/sys/kernel/config/usb_gadget/uke";
+// Match the qualified Uke Control USB gadget. USB speed is a ceiling,
+// never a claim about the connected cable, PHY or negotiated data rate.
+fn configure_usb(g: &Path) -> io::Result<()> {
+    for (key, value) in [
+        ("idVendor", "0x1d6b"),
+        ("idProduct", "0x0104"),
+        ("bcdUSB", "0x0320"),
+        ("bDeviceClass", "0xEF"),
+        ("bDeviceSubClass", "2"),
+        ("bDeviceProtocol", "1"),
+        ("max_speed", "super-speed-plus"),
+    ] {
+        fs::write(g.join(key), value)?;
+    }
+    Ok(())
+}
 const QUALIFICATION: &str = "/etc/uke-recovery/usb-acceptance";
 pub fn qualified() -> bool {
     // Only an immutable release initramfs can carry measured acceptance.
@@ -122,7 +138,7 @@ fn space(f: &File, needed: u64) -> io::Result<()> {
             && (v[5] == 0 || v[7] > 1024),
     )
 }
-fn temporary(folder: &Path) -> io::Result<File> {
+pub(super) fn temporary(folder: &Path) -> io::Result<File> {
     #[cfg(target_arch = "aarch64")]
     const DIRECTORY: i32 = 1 << 14;
     #[cfg(not(target_arch = "aarch64"))]
@@ -134,7 +150,7 @@ fn temporary(folder: &Path) -> io::Result<File> {
         .custom_flags(0o20000000 | DIRECTORY)
         .open(folder)
 }
-fn publish(file: &File, dir: &File, name: &str) -> io::Result<()> {
+pub(super) fn publish(file: &File, dir: &File, name: &str) -> io::Result<()> {
     unsafe extern "C" {
         fn linkat(from: i32, old: *const c_char, to: i32, new: *const c_char, flags: i32) -> i32;
     }
@@ -417,8 +433,7 @@ impl Session {
             ffs: None,
             channel: None,
         };
-        fs::write(g.join("idVendor"), "0x1d6b")?;
-        fs::write(g.join("idProduct"), "0x0104")?;
+        configure_usb(g)?;
         fs::create_dir(g.join("strings/0x409"))?;
         fs::write(g.join("strings/0x409/product"), super::preferences::model())?;
         fs::write(g.join("strings/0x409/manufacturer"), "Xiaomi")?;
@@ -1062,8 +1077,7 @@ impl Receiver {
         let g = Path::new(BASE);
         fs::create_dir(g)?;
         let guard = Self;
-        fs::write(g.join("idVendor"), "0x1d6b")?;
-        fs::write(g.join("idProduct"), "0x0104")?;
+        configure_usb(g)?;
         fs::create_dir(g.join("strings/0x409"))?;
         fs::write(g.join("strings/0x409/product"), super::preferences::model())?;
         fs::write(g.join("strings/0x409/manufacturer"), "Xiaomi")?;

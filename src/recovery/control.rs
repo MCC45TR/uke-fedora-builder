@@ -14,6 +14,7 @@ use std::{
 pub const HELP:&str = "ukerec status | ps | jobs | result | version
 ukerec reboot [check] [system|linux|android|A|B|recovery|fastboot|bootloader|rescue|poweroff]
 Serial only. Use reboot targets and reboot check TARGET before switching.
+ukerec usb speed (UDC state, current and maximum link speeds)
 ukerec wifi on | off | scan | list | status | connect INDEX [PSK] | save INDEX PSK
 ukerec ssh status | password [guest-passphrase] | keys | off
 ukerec display status | rotate auto|0|90|180|270 | scale 1.5|1.75|2|2.25|2.5|2.75|3

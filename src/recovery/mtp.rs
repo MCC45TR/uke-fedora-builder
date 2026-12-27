@@ -71,19 +71,35 @@ fn header(len: u32, kind: u16, op: u16, tx: u32) -> Vec<u8> {
 }
 fn descriptors() -> Vec<u8> {
     let mut d = vec![];
-    for n in [3, 80, 3, 4, 4] {
+    for n in [3, 132, 7, 4, 4, 7] {
         dword(&mut d, n)
     }
-    for size in [64, 512] {
+    for size in [64, 512, 1024] {
         d.extend([9, 4, 0, 0, 3, 6, 1, 1, 1]);
         for addr in [0x81, 0x02] {
             d.extend([7, 5, addr, 2]);
             word(&mut d, size);
-            d.push(0)
+            d.push(0);
+            if size == 1024 {
+                d.extend([6, 48, 15, 0, 0, 0]);
+            }
         }
         d.extend([7, 5, 0x83, 3, 28, 0, 6]);
+        if size == 1024 {
+            d.extend([6, 48, 0, 0, 28, 0]);
+        }
     }
     d
+}
+const FORMATS: &[u16] = &[0x3000, 0x3001, 0x3800, 0x3801, 0x380b, 0xb982];
+fn media_format(path: &Path) -> Option<u16> {
+    match path.extension()?.to_str()?.to_ascii_lowercase().as_str() {
+        "jpg" | "jpeg" => Some(0x3801),
+        "png" => Some(0x380b),
+        "mp4" => Some(0xb982),
+        "webp" | "heic" => Some(0x3800),
+        _ => None,
+    }
 }
 struct Tree {
     root: PathBuf,
@@ -193,7 +209,7 @@ fn serve(
     let mut session = false;
     let mut pending = None;
     loop {
-        let mut command = [0u8; 512];
+        let mut command = [0u8; 1024];
         let n = input.read(&mut command)?;
         let c = &command[..n];
         if !(12..=32).contains(&n) || n % 4 != 0 || le(c, 0)? != n as u32 || c[4..6] != [1, 0] {
@@ -221,11 +237,12 @@ fn serve(
                     for &i in ops {
                         word(&mut data, i)
                     }
-                    for n in [0, 0, 0, 2] {
+                    for n in [0, 0, 0, FORMATS.len() as u32] {
                         dword(&mut data, n)
                     }
-                    word(&mut data, 0x3000);
-                    word(&mut data, 0x3001);
+                    for &code in FORMATS {
+                        word(&mut data, code);
+                    }
                     for s in ["Xiaomi", model, super::VERSION, "00000001"] {
                         string(&mut data, s)
                     }
@@ -270,7 +287,14 @@ fn serve(
                     let (parent, p) = tree.object(param(0)?)?;
                     let dir = p.is_dir();
                     dword(&mut data, STORE);
-                    word(&mut data, if dir { 0x3001 } else { 0x3000 });
+                    word(
+                        &mut data,
+                        if dir {
+                            0x3001
+                        } else {
+                            media_format(&p).unwrap_or(0x3000)
+                        },
+                    );
                     word(&mut data, 0);
                     dword(
                         &mut data,
@@ -491,7 +515,11 @@ mod tests {
     }
     #[test]
     fn frames() {
-        assert_eq!(descriptors().len(), 80);
+        assert_eq!(media_format(Path::new("photo.JPEG")), Some(0x3801));
+        assert_eq!(media_format(Path::new("photo.png")), Some(0x380b));
+        assert_eq!(media_format(Path::new("photo.jpg.zip")), None);
+        assert_eq!(descriptors().len(), 132);
+        assert_eq!(&descriptors()[126..], &[6, 48, 0, 0, 28, 0]);
         for s in ["../etc", "..", "a/b", "a\\b", "/", ""] {
             let mut v = vec![];
             string(&mut v, s);

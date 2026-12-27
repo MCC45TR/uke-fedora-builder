@@ -137,7 +137,9 @@ void inputDraw() {
     heading(page == WifiKey     ? L("Wi-Fi bağlantısı", "Join Wi-Fi")
             : term              ? string(t("System terminal"))
             : edit              ? editTitle()
-            : request==OnlineUser ? L("Kullanıcı adı","Username")
+            : request==OnlineUser || request==FirstUser ? L("Kullanıcı adı","Username")
+            : request==FirstPass ? L("Hesap parolası","Account password")
+            : request==FirstRepeat ? L("Parolayı tekrarlayın","Confirm password")
             : request==100 ? L("Tüm verileri sil ve kur","Erase all data and install")
             : request==98 ? L("SSH için parola ata","Set an SSH password")
             : request == Repair ? L("Onarım için kimliğinizi doğrulayın", "Authenticate for repair")
@@ -154,6 +156,8 @@ void inputDraw() {
             return;
         auto &ap = aps[netSelected];
         label(part(0), ap[1] + "   ·   " + freqBand(ap[2]) + "   ·   " + ap[4], 20, fg, 1);
+    } else if (!edit && enrolling()){
+        label(part(0),string("Plasma Mobile · ")+(request==FirstUser?"1/3":request==FirstPass?"2/3 · ":"3/3 · ")+firstName,19,fg,1);
     } else if (!edit && request==OnlineUser)
         label(part(0),"Plasma Mobile",19,fg,1);
     else if (!edit && request==100)
@@ -173,7 +177,7 @@ void inputDraw() {
             mask += "•";
     Rect r = part(1);
     panel(r, alt);
-    if (!edit) {
+    if (!edit && !enrolling()) {
         int w = r.w / 5;
         chip({r.x + r.w - w, r.y, w, r.h}, Show, Clock::now() < reveal ? t("Hide") : t("Show"));
         r.w -= w;
@@ -185,9 +189,10 @@ void inputDraw() {
                  : aps[netSelected][4] == "OPEN" || aps[netSelected][4] == "OWE"
                      ? L("Parola gerekmiyor", "No password required")
                      : L("Wi-Fi parolası", "Wi-Fi password"))
+          : !len && (request==FirstUser || request==OnlineUser) ? L("Kullanıcı adı","Username")
           : !len                          ? (edit ? operation==23?L("Onay için WRITE yaz","Type WRITE to confirm"):filePassword()?L("Parola · 8–128 bayt","Passphrase · 8–128 bytes"):operation==16?L("Dosya adı","File name"):L("Ad", "Name")
                                                   : string(request == Decrypt ? t("Disk passphrase") : t("Password")))
-          : request==OnlineUser || (edit&&!filePassword()) || Clock::now() < reveal ? string_view(pass.data(), len)
+          : request==OnlineUser || request==FirstUser || (edit&&!filePassword()) || (!enrolling() && Clock::now() < reveal) ? string_view(pass.data(), len)
                                           : string_view(mask),
           20, len ? fg : muted);
     if (page == WifiKey) {
@@ -197,6 +202,14 @@ void inputDraw() {
                      : L("Ağı kaydet   ·   Kapalı", "Save network   ·   Off"),
              netSave);
         chip(part(3), Unlock, L("Bağlan", "Connect"), true);
+        return;
+    }
+    if(!edit && enrolling()){
+        chip(part(2),Unlock,request==FirstRepeat?L("Hesabı kaydet","Save account"):L("Devam","Continue"),true);
+        label(part(3),error==3?L("Hesap kaydedilemedi. Başka bir ad deneyin.","Could not save account. Try another name.")
+              :error==2?L("Parolalar farklı. Tekrar deneyin.","Passwords differ. Try again.")
+              :request==FirstUser?"a–z · 0–9 · _ · -"
+              :L("En az 12 bayt · İki nokta kullanmayın","At least 12 bytes · Avoid colons"),16,error?red:muted,1);
         return;
     }
     if(!edit && request==OnlineUser){

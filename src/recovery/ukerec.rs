@@ -174,9 +174,10 @@ fn run() -> io::Result<()> {
             | "3.12.0"
             | "3.13.0"
             | "3.14.0"
+            | "3.15.0"
     ) {
         return Err(err(
-            "Recovery 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.6.0, 3.7.0, 3.7.1, 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0, 3.12.0, 3.13.0 veya 3.14.0 bekleniyor.",
+            "Recovery 3.2.1, 3.3.0, 3.4.0, 3.5.0, 3.6.0, 3.7.0, 3.7.1, 3.8.0, 3.9.0, 3.10.0, 3.10.1, 3.11.0, 3.12.0, 3.13.0, 3.14.0 veya 3.15.0 bekleniyor.",
         ));
     }
     if pc_transfer::run(&mut tty, &args)? {
@@ -258,7 +259,7 @@ fn archive_data(text: &str) -> io::Result<Vec<u8>> {
 #[test]
 fn private_report_member() {
     assert!(archive_data("failed").is_err());
-    let bytes = archive_data("recovery=3.14.0\nslot=A").unwrap();
+    let bytes = archive_data("recovery=3.15.0\nslot=A").unwrap();
     let mut child = Command::new("/usr/bin/tar")
         .args(["-xOf", "-", "summary.txt"])
         .stdin(Stdio::piped())
@@ -268,5 +269,5 @@ fn private_report_member() {
     child.stdin.take().unwrap().write_all(&bytes).unwrap();
     let result = child.wait_with_output().unwrap();
     assert!(result.status.success());
-    assert_eq!(result.stdout, b"recovery=3.14.0\nslot=A\n");
+    assert_eq!(result.stdout, b"recovery=3.15.0\nslot=A\n");
 }

@@ -3,6 +3,7 @@ mod adsp;
 mod sensors;
 mod restart;
 mod auth;
+mod mobile_account;
 mod counter;
 mod governor;
 mod care;
@@ -136,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.14.0";
+const VERSION: &str = "3.15.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -690,6 +691,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         }
         24 => control::fd(b),
         29 => i32::from(b.counter_restored && date_ready()),
+        31 => i32::from(mobile_account::pending(b)),
         30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
         28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
             || b.session.as_ref().is_some_and(usb::Session::pending)),
@@ -719,6 +721,11 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
 }
 #[no_mangle]
 extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const c_char) -> i32 {
+    if id==107 {
+        if !b.touched || user.is_null() || pass.is_null() {return 13}
+        let Ok(name) = unsafe { CStr::from_ptr(user) }.to_str() else {return 13};
+        return mobile_account::enroll(b,name,unsafe { CStr::from_ptr(pass) });
+    }
     if matches!(id,103|104) {
         if std::process::id()!=1 || b.sharing || b.network_active || b.repair_active || b.fs_job.is_some() || b.provision_media || b.layout_frozen {return 9}
         let Some(uid)=usb::owner(b) else{return 13};

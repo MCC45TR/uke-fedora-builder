@@ -32,6 +32,7 @@ const GROUPS: &[&str] = &[
     "report",
     "services",
     "wifi",
+    "usb",
     "ssh",
     "cpu",
     "display",
@@ -154,6 +155,7 @@ pub fn complete(prefix: &str) -> Vec<&'static str> {
         ],
         "regulators" | "clocks" => &["list"],
         "thermal" => &["zones"],
+        "usb" => &["speed"],
         "wifi" => &[
             "on",
             "off",

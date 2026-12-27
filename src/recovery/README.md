@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.14.0
+# Uke Linux Recovery 3.15.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -624,3 +624,9 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.15.0
+
+On a fresh Plasma Mobile image marked for enrollment, use the tablet touchscreen in Recovery to choose a local name and enter the password twice before the first Fedora login. Start Fedora to finish creating the account. Recovery stores only a salted yescrypt verifier. Existing users, unmarked roots and remote sessions cannot use this flow.
+
+USB sessions now advertise USB 3.2 Gen 2 where supported. The cable, host port and controller determine the negotiated speed. ADB sideload negotiates up to 64 KiB per payload and accepts one optional zero-length packet after a packet-aligned transfer. The host still needs local authorization. Uploading a ZIP does not grant permission to write partitions.
