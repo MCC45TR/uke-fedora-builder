@@ -92,6 +92,32 @@ public_desktop_setup() {
                 chroot "$root" /usr/bin/kwriteconfig6 --file /etc/xdg/kdeglobals --group KDE --key LookAndFeelPackage org.fedoraproject.fedora.mobile
                 chroot "$root" /usr/bin/kwriteconfig6 --file /etc/plasmalogin.conf --group Greeter --key PreselectedSession /usr/share/wayland-sessions/plasma-mobile.desktop
                 [[ ! -e $root/usr/lib/systemd/system/plasma-setup.service ]] || return 1
+                install -d "$root/etc/systemd/system"
+                [[ ! -e $root/etc/uke-mobile-enrollment && ! -L $root/etc/uke-mobile-enrollment ]] || return 1
+                install -d -m0700 "$root/etc/uke-mobile-enrollment"
+                printf 'uke-mobile-v1\n' > "$root/etc/uke-mobile-enrollment/pending"
+                chmod 0600 "$root/etc/uke-mobile-enrollment/pending"
+                install -Dm0755 /builder/src/public/mobile-account.sh "$root/usr/libexec/uke-mobile-account"
+                cat >"$root/etc/systemd/system/uke-mobile-account.service" <<'UNIT'
+[Unit]
+Description=Create the first Plasma Mobile account from Recovery
+ConditionPathExists=/etc/uke-mobile-enrollment/pending
+ConditionPathExists=/etc/uke-mobile-enrollment/request
+After=local-fs.target systemd-sysusers.service uke-root-capacity.service uke-swap-ready.service
+Before=systemd-user-sessions.service display-manager.service plasmalogin.service
+RequiresMountsFor=/home
+
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/libexec/uke-mobile-account
+PrivateTmp=yes
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+                systemctl --root="$root" enable uke-mobile-account.service || return 1
                 printf '{"account_setup":"recovery","credentials_included":false,"autologin_enabled":false}\n' > "$receipt"
             fi
             if [[ $desktop == nextkde ]]; then
