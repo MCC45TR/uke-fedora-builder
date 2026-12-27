@@ -3,10 +3,34 @@
 static constexpr const char *prefPath = "/system/var/lib/uke-recovery/grafit.conf";
 static constexpr array<int,6> timeouts={0,15,30,60,120,300};
 static bool validTimeout(int t){return find(timeouts.begin(),timeouts.end(),t)!=timeouts.end();}
+// The preference survives a blanked panel, an SSC restart or late enumeration.
+// Only run a stream after local sign-in has started the sensor supervisor.
+bool followLight = false;
+Clock::time_point lightCheck{};
+void checkLight(Clock::time_point now) {
+    if (!followLight || !b || backlightOff || jobLocked || page == LockedScreen ||
+        !status(b,32)) {
+        if (lights.automatic()) lights.automatic(false,false);
+        lightCheck = {};
+        return;
+    }
+    if (now < lightCheck) return;
+    if (lights.upgradeAvailable()) lights.automatic(false,false);
+    if (!lights.automatic() && lights.automatic(true,false)) dirty = true;
+    lightCheck = now + seconds(lights.automatic() ? 15 : 3);
+}
+void autoBrightness(bool enable) {
+    followLight = enable;
+    manualBrightness = -1;
+    lightCheck = {};
+    checkLight(Clock::now());
+    dirty = true;
+}
 bool brightness(int percent) {
     if(percent<5||percent>100||backlightOff)return false;
     lights.automatic(false,false);
     if(b&&!grafit::setBrightness(percent))return false;
+    followLight=false;
     manualBrightness=health.brightness=percent;
     dirty=true;
     return true;
@@ -21,7 +45,7 @@ void preferences(bool save) {
         if(page!=Settings)return;
         pref={{scale,light,idle,privateIdle,login,hidden,readOnly,tr,turkish,locked,recordMask,
                screenSeconds,manualBrightness,locked?(pendingRotation>=0?pendingRotation:p.rot):0,
-               accentChoice,0},{}};
+               accentChoice,followLight},{}};
         auto locale=localeCode();
         if(locale.size()>=sizeof(pref.language)){preferenceError=true;return;}
         memcpy(pref.language,locale.data(),locale.size());
@@ -35,6 +59,7 @@ void preferences(bool save) {
         auto v=pref.value;
         scale=v[0];light=v[1];idle=v[2];privateIdle=v[3];login=v[4];hidden=v[5];
         readOnly=v[6];tr=v[7];turkish=v[8];locked=v[9];recordMask=v[10];screenSeconds=v[11];
+        followLight=v[15] && v[12]==-1;
         if(v[12]>=5&&grafit::setBrightness(v[12]))manualBrightness=v[12];
         if(locked)pendingRotation=v[13];
         accentChoice=v[14];
@@ -256,8 +281,9 @@ void settings() {
             p.rounded({track.x + x - u(10), y - u(7), u(20), u(20)}, u(10), blue);
             hit(track, Brightness);
         }
-        toggle(line(49), ToggleAuto, L("Otomatik parlaklık", "Automatic brightness"),
-               lights.automatic());
+        toggle(line(49), ToggleAuto, followLight && !lights.automatic()
+               ? L("Parlaklık · sensör bekleniyor", "Brightness · waiting for sensor")
+               : L("Otomatik parlaklık", "Automatic brightness"), followLight);
         toggle(line(60), ToggleTorch, L("El feneri · 60 sn", "Flashlight · 60 s"), lights.torch());
         auto rotation=line(71);
         label(rotation.cell(0,0,3,1,u(5)),L("Döndürme","Rotation"),18,fg);
@@ -353,7 +379,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.15.2", 23, fg);
+        label(r, "Uke Recovery    3.16.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

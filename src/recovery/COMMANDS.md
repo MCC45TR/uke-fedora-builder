@@ -1,4 +1,10 @@
-# Recovery 3.15.2 command guide
+# Recovery 3.16.0 command guide
+
+After local login, use `ukerec display rotate auto` and
+`ukerec display brightness auto`. Check `ukerec display status` for
+`ambient=dual|front|rear|waiting|off` and the latest reading in whole lux.
+`lux=unknown` means no valid reading yet. Use `ukerec diag rotation`
+for orientation diagnostics. A numeric brightness sets manual mode.
 
 The local display also provides [USB partition editing](DISKS.md), [encrypted raw backups](RAW.md) and [memory controls](MEMORY.md). These controls do not add remote commands.
 

@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.15.2
+# Uke Linux Recovery 3.16.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -287,7 +287,10 @@ the project's signed deployment and physical acceptance workflow.
 Choose a scale from 1.5× to 3×, a theme, language and keyboard layout.
 A physical keyboard hides the on-screen keyboard and a mouse enables the
 pointer. The terminal sends Ctrl, Alt, Esc, Tab and navigation sequences.
-Automatic brightness uses the dual light sensor. Moving the slider disables
+Under Settings → Display, enable automatic brightness and choose Auto for rotation.
+After local sign-in, brightness uses the dual light sensor when available,
+then the front or rear sensor if the dual device is absent. The switch
+stays on while waiting for sensors. Moving the slider disables
 automatic control. The flashlight switches off at lock, exit or after 60 seconds.
 
 Installations with a Fedora administrator ask for a password by default.
@@ -297,7 +300,9 @@ the session lock. Choose off, 15, 30, 60 (default), 120 or 300 seconds.
 The first tap wakes the display without activating a button. Use
 `ukerec display timeout 60`, `ukerec display brightness 50` (5–100) or
 `ukerec display brightness auto` for session changes. Automatic rotation uses
-the installed sensor services after local login. Check `ukerec diag rotation`
+the installed sensor services after local login. A nearly flat tablet holds
+the last rotation. Check `ukerec display status` for the active light source
+and whole lux, and `ukerec diag rotation`
 for sensor availability. Settings remain accessible while Wi-Fi runs.
 Boot slot changes require ending active services first.
 
@@ -624,6 +629,12 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.16.0
+
+Automatic brightness can use a single available light sensor, remembers the
+switch and resumes on wake. Automatic rotation also works on tilted stands
+and waits for touch release before changing orientation.
 
 ### Recovery 3.15.2
 

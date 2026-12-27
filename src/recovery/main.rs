@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.15.2";
+const VERSION: &str = "3.16.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -223,7 +223,11 @@ fn battery() -> i32 {
 }
 static LAST_ANGLE:std::sync::atomic::AtomicI32=std::sync::atomic::AtomicI32::new(-2);
 fn sample(path: &Path) -> Option<i32> {
-    let kind=if read(path.join("name"))=="uke-ssc-gravity" {"gravity"} else {"accel"};
+    let kind = match read(path.join("name")).as_str() {
+        "uke-ssc-gravity" => "gravity",
+        "uke-ssc-accel" => "accel",
+        _ => return None,
+    };
     let get = |name: &str| read(path.join(name.replace("accel",kind))).parse::<f64>().ok();
     let scale = get("in_accel_scale")?;
     let raw = [
@@ -236,12 +240,18 @@ fn sample(path: &Path) -> Option<i32> {
         .map(|s| s.trim().parse::<f64>())
         .collect::<Result<Vec<_>, _>>()
         .ok()?;
-    if matrix.len() != 9 {
+    if matrix.len() != 9 || !scale.is_finite() || scale <= 0.
+        || !matrix.iter().chain(raw.iter()).all(|n| n.is_finite()) {
         return None;
     }
     let axis = |i| (0..3).map(|j| raw[j] * matrix[i + j] * scale).sum::<f64>();
     let (x, y, z) = (axis(0usize), axis(3), axis(6));
-    if !(7.5..=12.).contains(&x.hypot(y).hypot(z)) || z.abs() > 6. || (x.abs() - y.abs()).abs() < 2.
+    // Reject flat and diagonal poses. Compare the in-plane component with
+    // total acceleration so a tilted stand still gives a stable direction.
+    let planar = x.hypot(y);
+    let magnitude = planar.hypot(z);
+    if !(7.5..=12.).contains(&magnitude) || planar < 0.55 * magnitude
+        || (x.abs() - y.abs()).abs() < 2.
     {
         return Some(-1);
     }
@@ -260,9 +270,15 @@ fn sample(path: &Path) -> Option<i32> {
 #[derive(Default)]
 struct Orientation {
     pending: Option<std::thread::JoinHandle<Option<i32>>>,
+    discard: bool,
     candidate: Option<(i32, Instant)>,
 }
 impl Orientation {
+    fn reset(&mut self) {
+        self.candidate = None;
+        self.discard = self.pending.is_some();
+        LAST_ANGLE.store(-2, std::sync::atomic::Ordering::Relaxed);
+    }
     fn observe(&mut self, r: i32, now: Instant) -> i32 {
         if r < 0 {
             self.candidate = None;
@@ -283,7 +299,9 @@ impl Orientation {
     fn update(&mut self) -> i32 {
         // Direct IIO samples can block while SSC starts. Never stall PID 1.
         if self.pending.as_ref().is_some_and(|w| !w.is_finished()){return -1;}
-        let previous=self.pending.take().and_then(|w|w.join().ok()).flatten();
+        let previous=self.pending.take().and_then(|w|w.join().ok()).flatten()
+            .filter(|_| !self.discard);
+        self.discard = false;
         self.pending=std::thread::Builder::new().name("uke-rotation".into()).spawn(||{
             let mut paths=Vec::new();
             for entry in fs::read_dir("/sys/bus/iio/devices").ok()?.flatten(){
@@ -296,7 +314,7 @@ impl Orientation {
             }
             paths.iter().find_map(|p|sample(p))
         }).ok();
-        let r=previous.unwrap_or(-1);
+        let r=previous.unwrap_or(-2);
         LAST_ANGLE.store(previous.unwrap_or(-2),std::sync::atomic::Ordering::Relaxed);
         self.observe(r,Instant::now())
     }
@@ -692,6 +710,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         24 => control::fd(b),
         29 => i32::from(b.counter_restored && date_ready()),
         31 => i32::from(mobile_account::pending(b)),
+        32 => i32::from(b.sensor_child.is_some()),
         30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
         28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
             || b.session.as_ref().is_some_and(usb::Session::pending)),
@@ -961,7 +980,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         return 0;
     }
     if id == 51 {
-        b.orientation.candidate = None;
+        b.orientation.reset();
         return 0;
     }
     if id == 50 {
@@ -1568,10 +1587,14 @@ fn recovery_rotation_from_mounted_iio_axes() {
         let field=|k:&str|root.join(format!("in_{kind}_{k}"));
         fs::write(field("scale"),"0.000001\n").unwrap();
         fs::write(field("mount_matrix"),"0, 1, 0; -1, 0, 0; 0, 0, 1\n").unwrap();
-        for (x,y,z,r) in [(-9800000,0,0,0),(0,9800000,0,1),(9800000,0,0,2),(0,-9800000,0,3),(0,0,9800000,-1)]{
+        for (x,y,z,r) in [(-9800000,0,0,0),(0,9800000,0,1),(9800000,0,0,2),(0,-9800000,0,3),
+            (0,0,9800000,-1), (7500000,-100000,6300000,2), (0,-7500000,6300000,3),
+            (3100000,0,9200000,-1), (6800000,6800000,0,-1), (14000000,0,0,-1)]{
             for (key,val) in [("x_raw",x),("y_raw",y),("z_raw",z)]{fs::write(field(key),val.to_string()).unwrap();}
             assert_eq!(sample(&root),Some(r));
         }
+        fs::write(field("x_raw"),"NaN").unwrap();
+        assert_eq!(sample(&root),None);
     }
     fs::remove_dir_all(root).unwrap();
 }

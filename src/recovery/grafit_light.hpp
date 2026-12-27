@@ -236,6 +236,9 @@ class Lights {
     int sensor = -1, buffer = -1, scan = -1, lamp = -1, control = -1;
     pid_t monitor = -1, watcher = -1;
     bool proxy = false;
+    enum Source { Dual, Front, Rear, NoneAvailable };
+    Source source = NoneAvailable;
+    int64_t microLux = -1;
     int previous = -1;
     Time first = Time::max(), cutoff = Time::max();
 
@@ -263,6 +266,8 @@ class Lights {
         drop(scan);
         drop(sensor);
         proxy = false;
+        source = NoneAvailable;
+        microLux = -1;
         previous = -1;
         partial.clear();
         first = Time::max();
@@ -305,13 +310,16 @@ class Lights {
 
     // In standalone recovery PID 1 is the only permitted buffer owner.
     // Never disable an inherited stream or change the shared timestamp layout.
-    bool startBuffer() {
+    Source preferred(std::string &id) const {
         using namespace light_detail;
         const auto base = root + "/sys/bus/iio/devices/";
         DIR *dir = opendir(base.c_str());
         if (!dir)
-            return false;
-        string id;
+            return NoneAvailable;
+        const std::array<string_view,3> names{
+            "uke-ssc-dual-light","uke-ssc-front-light","uke-ssc-rear-light"};
+        Source best = NoneAvailable;
+        bool duplicate = false;
         bool complete = false;
         for (unsigned count = 0; count < 256; ++count) {
             errno = 0;
@@ -324,14 +332,26 @@ class Lights {
             if (!name.starts_with("iio:device") ||
                 !health_detail::number<unsigned>(name.substr(10)))
                 continue;
-            if (readFile(base + entry->d_name + "/name") != "uke-ssc-dual-light")
-                continue;
-            if (!id.empty())
-                break;
-            id = name;
+            auto label = readFile(base + entry->d_name + "/name");
+            auto match = std::find(names.begin(),names.end(),label);
+            if (match == names.end()) continue;
+            auto kind = static_cast<Source>(match - names.begin());
+            if (kind == best) duplicate = true;
+            if (kind < best) {
+                best = kind;
+                duplicate = false;
+                id = name;
+            }
         }
         closedir(dir);
-        if (!complete || id.empty())
+        return complete && !duplicate ? best : NoneAvailable;
+    }
+    bool startBuffer() {
+        using namespace light_detail;
+        const auto base = root + "/sys/bus/iio/devices/";
+        string id;
+        source = preferred(id);
+        if (source == NoneAvailable)
             return false;
         const string path = canonical(base + id);
         const string elements = path + "/scan_elements/";
@@ -423,6 +443,7 @@ class Lights {
                 next = light_detail::level(double(raw) / 1000000.0);
                 if (next < 0)
                     return false;
+                microLux = raw;
             }
         }
         return true;
@@ -446,6 +467,17 @@ class Lights {
         stopSensor();
     }
     bool automatic() const { return sensor >= 0; }
+    const char *ambient() const {
+        return source == Dual ? "dual" : source == Front ? "front" :
+               source == Rear ? "rear" : proxy ? "proxy" : "off";
+    }
+    std::string lux() const {
+        return microLux < 0 ? "unknown" : std::to_string(microLux / 1000000);
+    }
+    bool upgradeAvailable() const {
+        std::string id;
+        return (source == Front || source == Rear) && preferred(id) < source;
+    }
     bool torch() const { return control >= 0; }
     int fd() const { return sensor; }
     Time deadline() const { return std::min(first, cutoff); }

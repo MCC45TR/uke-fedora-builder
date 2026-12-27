@@ -189,15 +189,16 @@ string dispatchService(const vector<string>& v){
     }
     if(group=="display"){
         if(sub=="status"||sub.empty())return string(locked?"manual ":"auto ")+to_string(p.rot*90)+" scale="+to_string(scale*0.25)+
-            " brightness="+to_string(health.brightness)+" timeout="+to_string(screenSeconds)+" panel="+(backlightOff?"off":"on");
+            " brightness="+to_string(health.brightness)+" timeout="+to_string(screenSeconds)+" panel="+(backlightOff?"off":"on")+
+            " ambient="+(followLight && !lights.automatic() ? "waiting" : lights.ambient())+" lux="+lights.lux();
         if(sub=="timeout" && v.size()==3){
             for(int t:timeouts)if(at(2)==to_string(t)){screenSeconds=t;dirty=true;return "ok";}
             return "error: timeout 0|15|30|60|120|300";
         }
         if(sub=="brightness" && v.size()==3){
             if(at(2)=="auto"){
-                if(!lights.automatic(true,false))return "error: ambient sensor unavailable";
-                manualBrightness=-1;dirty=true;return "ok";
+                autoBrightness(true);
+                return lights.automatic() ? "ok" : "ok: waiting for ambient sensor";
             }
             for(int i=5;i<=100;i++)if(at(2)==to_string(i))return brightness(i)?"ok":"error: backlight unavailable";
             return "error: brightness 5..100|auto";

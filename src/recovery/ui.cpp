@@ -467,9 +467,11 @@ struct UI {
         if (off && grafit::health_detail::readFile(path) != "0")
             return;
         int fd = grafit::light_detail::attribute(path);
-        if (grafit::light_detail::set(fd, off ? "4" : "0"))
+        if (grafit::light_detail::set(fd, off ? "4" : "0")) {
             backlightOff = off;
-        else if (off)
+            if (off) lights.automatic(false,false);
+            lightCheck = {};
+        } else if (off)
             grafit::light_detail::set(fd, "0");
         grafit::light_detail::drop(fd);
         dirty = true;
@@ -1066,11 +1068,8 @@ struct UI {
                 settingsOpen(0);
                 return;
             case ToggleAuto:
-                if (b && !lights.automatic(!lights.automatic(), false))
-                    notice(L("Ortam ışığı sensörüne erişilemedi.",
-                             "Ambient light sensor unavailable."),
-                           Settings);
-                else if(lights.automatic()){manualBrightness=-1;preferences(true);}
+                autoBrightness(!followLight);
+                preferences(true);
                 return;
             case CpuFirst:
             case CpuLast:
@@ -1471,7 +1470,9 @@ static int run(UI &ui) {
     bool wasLocked = false;
     for (;;) {
         auto now = Clock::now();
+        ui.checkLight(now);
         if (ui.lights.update()) {
+            if (!ui.lights.automatic()) ui.lightCheck = now + seconds(3);
             ui.refreshHealth();
             ui.dirty = true;
         }
@@ -1565,12 +1566,17 @@ static int run(UI &ui) {
             ui.checkSharing();
             refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
         }
-        if (wasLocked != ui.locked) {
-            wasLocked = ui.locked;
-            tick = ui.locked ? Clock::time_point::max() : now;
+        bool suspendRotation = ui.locked || ui.backlightOff || ui.jobLocked ||
+                               ui.page == LockedScreen || !status(ui.b,32);
+        if (wasLocked != suspendRotation) {
+            wasLocked = suspendRotation;
+            action(ui.b,51,nullptr,nullptr);
+            tick = suspendRotation ? Clock::time_point::max() : now;
         }
         if (now >= tick || ui.pendingRotation>=0) {
-            int r = ui.pendingRotation>=0 ? ui.pendingRotation : ui.locked ? -1 : status(ui.b,5);
+            bool touching = any_of(devs.begin(),devs.end(),[](auto &d){ return d.down; });
+            int r = ui.pendingRotation>=0 ? ui.pendingRotation :
+                    suspendRotation || touching ? -1 : status(ui.b,5);
             ui.pendingRotation=-1;
             if (r >= 0 && r != p.rot) {
                 p.rotate(r);
@@ -1579,7 +1585,7 @@ static int run(UI &ui) {
                 ui.cancelSlide();
                 ui.dirty = true;
             }
-            tick = now + milliseconds(r == -2 || ui.locked ? 3000 : 300);
+            tick = suspendRotation ? Clock::time_point::max() : now + milliseconds(r == -2 ? 3000 : 300);
         }
         if (ui.reveal != Clock::time_point{} && now >= ui.reveal) {
             ui.reveal = {};
@@ -1629,6 +1635,7 @@ static int run(UI &ui) {
         fds[66] = {ui.lights.fd(), POLLIN, 0};
         fds.back() = {notify, POLLIN, 0};
         auto due = min(min(refresh, tick), ui.lights.deadline());
+        if (ui.lightCheck != Clock::time_point{}) due = min(due,ui.lightCheck);
         if (status(ui.b,28)) {
             refresh = min(refresh, now + milliseconds(250));
             due = min(due,refresh);
@@ -1867,6 +1874,13 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         assert(ui.locked);
         ui.press(Lock);
         assert(!ui.locked);
+        ui.go(Settings);
+        ui.press(ToggleAuto);
+        assert(ui.followLight && !ui.lights.automatic());
+        assert(ui.brightness(35) && !ui.followLight && ui.manualBrightness==35);
+        ui.press(ToggleAuto);
+        ui.press(ToggleAuto);
+        assert(!ui.followLight);
         ui.go(Terminal);
         ui.output("a\nb");
         assert(ui.lines.back() == "b");
