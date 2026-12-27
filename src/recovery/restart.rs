@@ -57,9 +57,9 @@ fn admit(b: &Backend, t: Target) -> Result<(), &'static str> {
         || b.fs_job.is_some()
         || b.session.is_some()
         || b.file_usb
-        || b.sharing
-        || b.network_active
-        || b.repair_active
+        || b.adb.is_some()
+        || ((b.sharing || b.repair_active) && !b.network_active)
+        || (b.network_active && !b.network_owner.is_some_and(|(uid,_)|Some(uid)==crate::usb::owner(b)))
     {
         return Err("close other services first");
     }

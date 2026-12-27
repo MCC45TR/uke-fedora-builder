@@ -225,16 +225,16 @@ extern "C" fn recovery_ram_apply(b: &mut Backend, op: u32, a: u32, c: u32) -> i3
     if std::process::id() != 1
         || !b.touched
         || b.layout_frozen
-        || b.sharing
-        || b.network_active
+        || ((b.sharing || b.repair_active) && !b.network_active)
         || b.fs_job.is_some()
         || b.serial.is_some()
-        || b.offline_child.is_some()
-        || b.repair_active
+        || b.terminal.is_some()
+        || b.adb.is_some()
+        || (!b.network_active && b.offline_child.is_some())
         || b.session.is_some()
-        || b.file_user.is_none()
+        || (!b.network_active && b.file_user.is_none())
         || !crate::repair::local_allowed()
-        || !b.authenticated()
+        || !b.preferences_session()
     {
         return 9;
     }

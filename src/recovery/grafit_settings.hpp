@@ -305,7 +305,7 @@ void settings() {
                 : idle == 120 ? 3
                               : 4);
         panel(band(32, 43), cell);
-        toggle(line(34), (netFd>=0||guest()) ? 0 : LoginToggle,
+        toggle(line(34), (guest() || (netFd>=0 && (!b || !status(b,23)))) ? 0 : LoginToggle,
                L("Açılışta kullanıcı parolası sor", "Authenticate at startup"), login);
         label(line(46), L("Hassas ekranları kilitle", "Lock private screens"), 18, muted);
         choices(line(59), PrivacyFirst, {"60 s", "90 s", "180 s"},
@@ -381,7 +381,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.20.0", 23, fg);
+        label(r, "Uke Recovery    3.21.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

@@ -229,7 +229,7 @@ void diskDraw(){
 }
 bool diskPress(int id){
     if(id==3130&&page==SectionMenu){
-        if(!toolBusy()&&netFd<0&&!serialLive)begin(FileAuth,PartitionMap);
+        if(!toolBusy()&&!serialLive)begin(FileAuth,PartitionMap);
         else notice(L("Önce bağlantıları kapatın","Close connections first"),Home);
         return true;
     }

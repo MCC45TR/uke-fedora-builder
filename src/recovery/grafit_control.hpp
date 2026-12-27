@@ -85,6 +85,7 @@ string serviceStatus(){
         "safety        critical  running\n"
         "display       high      "+to_string(p.rot*90)+" degrees\n"
         "serial        high      "+(serialLive?string("running"):string("off"))+
+        "\nadb           normal    "+(adbStarting?"starting":adbLive?"running":page==Sharing&&request==96?"sideload":"off")+
         "\nterminal      normal    "+(ramLive?"running":"off")+
         "\nwifi          normal    "+(netFd<0||offlineFiles?"off":netBusy==-1?"starting":"running")+
         "\nssh           normal    "+(remoteInfo.empty()?"off":remoteInfo[0]=="1"?"password + keys":"keys")+
@@ -100,6 +101,7 @@ string dispatchService(const vector<string>& v){
         return "error: pending local confirmation";
     if(group=="status" && v.size()==2 && sub=="--json"){
         return string("{\"serial\":")+(serialLive?"true":"false")+
+            ",\"adb\":"+(adbLive || (page==Sharing&&request==96)?"true":"false")+
             ",\"wifi\":"+(netFd>=0&&!offlineFiles?"true":"false")+
             ",\"terminal\":"+(ramLive?"true":"false")+
             ",\"fedora_user\":"+(netFd>=0&&!guest()&&b&&status(b,23)?"true":"false")+
@@ -143,7 +145,8 @@ string dispatchService(const vector<string>& v){
         string frame;
         for(auto &x:v){if(x.empty())return "error: invalid arguments";if(!frame.empty())frame+='\t';frame+=x;}
         if(frame=="partition\tinternal"){
-            if(netFd>=0||!serialLive||guest())return "error: local serial login required; stop network services first";
+            if(!serialLive||guest())return "error: local serial login required";
+            if(netFd>=0 && !exclusiveVolume())return "error: volume busy";
             if(!authenticated())return "error: authenticate on the tablet first";
             begin(FileAuth,Planner);
             return "review the data partition layout on the tablet; no remote apply";
@@ -418,8 +421,8 @@ void pollService(){
         const auto target=v.size()==i?string("system"):v[i];
         if(!serialLive||page==LockedScreen||jobLocked||page==Auth||page==Confirm||
            page==Planner||page==Transfer||page==Terminal||jobRunning()||checkingFirmware()||
-           zipBusy||netBusy||serviceFiles||fsState==2||netFd>=0){
-            usbQuery(13,"error: unlock and stop active jobs and network services first");return;
+           zipBusy||netBusy||serviceFiles||fsState==2){
+            usbQuery(13,"error: unlock and finish active jobs first");return;
         }
         auto result=usbQuery(15,target);
         if(result=="!")result="error: reboot check failed";

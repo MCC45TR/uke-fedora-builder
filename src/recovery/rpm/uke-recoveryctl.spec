@@ -2,7 +2,7 @@
 %global control_dir %{device_dir}/recoveryctl
 
 Name:           uke-recoveryctl
-Version:        3.20.0
+Version:        3.21.0
 Release:        1%{?dist}
 Summary:        Uke Linux Recovery, storage inspection and backup tools
 License:        Apache-2.0 AND MIT
@@ -73,7 +73,7 @@ recovery-out/install-test
 recovery-out/ui-test
 UKE_REQUIRE_CODECS=1 recovery-out/tests --test-threads=1
 recovery-out/recovery --preview 99 /usr/share/fonts/google-noto/NotoSans-Regular.ttf
-test "$(recovery-out/recovery --version)" = "Uke Recovery 3.20.0"
+test "$(recovery-out/recovery --version)" = "Uke Recovery 3.21.0"
 zstd -dc runtime-out/runtime.cpio.zst | cpio -it --quiet > runtime-out/files
 for lib in libturbojpeg.so.0 libwebp.so.7; do
     grep -Fxq "lib64/$lib" runtime-out/files
@@ -127,6 +127,9 @@ esac
 %{_bindir}/uke-recovery-info
 
 %changelog
+* Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.21.0-1
+- Keep Wi-Fi active for ADB, file sharing and sideload.
+
 * Sun Dec 27 2026 MCC45TR <MCC45TR@users.noreply.github.com> - 3.20.0-1
 - Separate the RAM terminal from background services and support swipe-up dismissal of Quick settings.
 

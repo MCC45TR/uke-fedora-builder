@@ -99,10 +99,12 @@ pub(crate) fn stage_local(mut input: File)->io::Result<()> {
     publish(&tmp,&File::open(RAM)?,"payload.zip")
 }
 pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
-    check(local_transport()&&b.touched && b.serial.is_none() && b.session.is_none() && !b.sharing && !b.provision_media && !b.layout_frozen && !b.file_usb)?;
+    check(local_transport() && b.touched && b.serial.is_none() && b.session.is_none()
+        && b.adb.is_none() && (!b.sharing || b.network_active) && !b.provision_media
+        && !b.layout_frozen && (adb || !b.file_usb))?;
     ram_dir()?;
     if adb {
-        b.session=Some(Session::start("",96,"1000:1000",true)?);
+        b.adb=Some(Session::start("",96,"1000:1000",true)?);
         return Ok(())
     }
     let dev=crate::reset::media().ok_or_else(denied)?;
@@ -124,7 +126,7 @@ pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
     result
 }
 pub fn clear_upload(b:&Backend)->io::Result<()>{
-    check(local_transport()&&b.touched&&b.session.is_none())?;
+    check(local_transport()&&b.touched&&b.session.is_none()&&b.adb.is_none())?;
     fs::remove_file(PAYLOAD)
 }
 fn space(f: &File, needed: u64) -> io::Result<()> {
@@ -230,13 +232,26 @@ fn remember(uid: u32, k: &adb::Key) -> io::Result<()> {
 // Standalone ACM never holds an installed filesystem open. The shell uses
 // a bounded, per-user RAM workspace. Backing out of a view is not a logout.
 pub fn background(b:&mut Backend,uid:u32,gid:u32)->i32 {
-    if !b.touched || b.session.is_some() || b.serial.is_some() || b.layout_frozen
+    if !b.touched || b.session.is_some() || b.adb.is_some() || b.serial.is_some() || b.layout_frozen
         || b.provision_media || !(1000..65534).contains(&uid) || gid==0 {return 9;}
     let dev=b.device.as_deref().unwrap_or("");
     match Session::start(dev,82,&format!("{uid}:{gid}"),true) {
         Ok(s)=>{b.serial=Some(s);crate::recovery_log::note("USB mode=82 awaiting host");0}
         Err(e)=>{crate::recovery_log::note(&format!("USB mode=82 failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));
           if e.kind()==io::ErrorKind::NotConnected {7}else{8}}
+    }
+}
+pub fn parallel_usb(b:&mut Backend,mode:i32)->i32 {
+    if !b.network_active || !b.sharing || !b.preferences_session() || b.serial.is_some()
+        || b.adb.is_some() || b.session.is_some() || b.provision_media
+        || !matches!(mode,12|59|80|81|83|84) || std::process::id()!=1 {return 9;}
+    let Some((name,uid,gid))=b.resume_user.as_ref() else{return 9};
+    let Some(dev)=b.device.as_deref() else{return 9};
+    // Mount the same verified writable superblock with noexec in PID 1.
+    // Never borrow a path from a network client or reuse its control socket.
+    match Session::start_checked(dev,mode,name,true,Some((*uid,*gid))) {
+        Ok(s)=>{b.adb=Some(s);crate::recovery_log::note(&format!("USB mode={mode} alongside file service"));0}
+        Err(e)=>{crate::recovery_log::note(&format!("USB mode={mode} failed kind={:?} errno={:?}",e.kind(),e.raw_os_error()));8}
     }
 }
 pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
@@ -246,6 +261,7 @@ pub fn open(b: &mut Backend, id: i32, name: &str) -> i32 {
         || (interactive && !approved)
         || (!interactive && !qualified())
         || b.session.is_some()
+        || b.adb.is_some()
         || b.layout_frozen
         || b.provision_media
         || b.file_user.as_deref().is_some_and(|x| x != name)
@@ -409,6 +425,9 @@ impl Session {
         self.channel.as_ref().filter(|c| !c.serial && !c.sideload).map(|c|c.uid)
     }
     fn start(device: &str, id: i32, name: &str, approved: bool) -> io::Result<Self> {
+        Self::start_checked(device,id,name,approved,None)
+    }
+    fn start_checked(device:&str,id:i32,name:&str,approved:bool,owner:Option<(u32,u32)>)->io::Result<Self>{
         let trusted = if matches!(id, 80 | 82 | 96) {approved && local_transport()} else {qualified()};
         check(
             trusted
@@ -428,7 +447,7 @@ impl Session {
         let monitor = File::open(format!("/sys/class/udc/{controller}/state"))?;
         fs::create_dir(g)?;
         let mut session = Self {
-            waiting: matches!(id,80|82).then(|| Instant::now()+Duration::from_secs(20)),
+            waiting: matches!(id,80|82|96).then(|| Instant::now()+Duration::from_secs(20)),
             bind_adb: None,
             workers: vec![],
             monitor,
@@ -454,9 +473,19 @@ impl Session {
                 let ro = matches!(id, 12 | 83);
                 let ram=id==96;
                 let uid=if ram {0} else {
-                    check(crate::volume::mount(device, if ro { 15 } else { 14 }))?;
+                    check(crate::volume::mount(device, if ro && owner.is_none() { 15 } else { 14 }))?;
                     session.mounted=true;
-                    fedora::account_at(name,Path::new(ROOT))?.uid
+                    if ro && owner.is_some(){
+                        // Apply read-only to this mount, never to the network superblock.
+                        check(mount_fs("",ROOT,"",4096|32|15,""))?;
+                    }
+                    let who=fedora::account_at(name,Path::new(ROOT))?;
+                    if let Some(expected)=owner {
+                        check(expected==(who.uid,who.gid) &&
+                            crate::repair::checked_root(device,!ro) &&
+                            crate::auth::admins(Path::new(ROOT),None).is_some_and(|a|a.iter().any(|n|n==name)))?;
+                    }
+                    who.uid
                 };
                 let adb=matches!(id,80|81|96);
                 let function = if adb { "adb" } else { "mtp" };
@@ -496,7 +525,7 @@ impl Session {
                     cmd.args(["--mtp", name, if ro { "ro" } else { "rw" }]);
                 }
                 session.workers.push(cmd.spawn()?);
-                if id == 80 {
+                if matches!(id,80|96) {
                     session.bind_adb = Some(controller);
                     return Ok(session);
                 }
@@ -921,7 +950,7 @@ fn command(b: &mut Backend, op: i32, expected: &str) -> io::Result<String> {
         let (line,_,_)=ch.pair.take().ok_or_else(denied)?;
         return Ok(if op==10 {line}else{String::new()});
     }
-    if let Some(ch) = b.session.as_mut().and_then(|s| s.channel.as_mut()) {
+    if let Some(ch) = b.adb.as_mut().or(b.session.as_mut()).and_then(|s| s.channel.as_mut()) {
         ch.update()?;
         match op {
             1 => {

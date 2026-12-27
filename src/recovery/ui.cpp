@@ -409,6 +409,7 @@ struct UI {
     bool reconnectTried=false;
     bool sessionLive = false;
     void endSession() {
+        adbLive=adbStarting=sharedUsb=false;
         netClear();
         slotReady = false;
         if (b)
@@ -420,18 +421,67 @@ struct UI {
     }
     bool guest() const {return b && status(b,21)==1;}
     bool serialLive = false, adbLive=false, adbAfterLogin=false, sideloadLogin=false;
+    bool adbStarting=false, resumeWifi=false, sharedUsb=false;
+    void releaseUdc(){
+        if(serialLive && b)action(b,95,nullptr,nullptr);
+        if((adbLive || adbStarting || sharedUsb) && b)action(b,111,nullptr,nullptr);
+        serialLive=adbLive=adbStarting=sharedUsb=false;
+        usbPending.clear();adbState.clear();
+    }
+    void startUsbAdb(bool reconnect=false){
+        if(!b || !touchPress || guest())return;
+        releaseUdc();
+        request=80;
+        if(netFd<0){
+            error=action(b,reconnect?Online:110,nullptr,nullptr);
+            if(!error){
+                forgetFiles();sessionLive=false;netClear();
+                netFd=status(b,8);offlineFiles=!reconnect;
+                if(netFd<0){screenLock();return;}
+                netBusy=-1;netTab=0;
+            }
+        }else error=0;
+        if(!error && netBusy==-1)adbStarting=true;
+        else if(!error)error=action(b,110,nullptr,nullptr);
+        if(error){returnTo=Usb;go(Notice);return;}
+        adbLive=true;
+        go(Sharing);
+    }
     void closeAdb(){
-        adbLive=false;usbPending.clear();adbState.clear();
-        if(b && !action(b,77,nullptr,nullptr)){
-            sessionLive=true;go(Home);
-        }else screenLock();
+        releaseUdc();
+        if(page==Sharing)go(Home);
+        dirty=true;
     }
     void stopNetwork() {
+        if(adbLive)closeAdb();
         if(login && b && !action(b,77,nullptr,nullptr)) {
             netClear();
             forgetFiles();
             sessionLive=true;
         } else endSession();
+    }
+    // A different mount or a detached disk requires exclusive ownership.
+    // Never interrupt SSH, writes, downloads or a pending network request.
+    bool exclusiveVolume(bool restore=true){
+        if(netFd<0)return true;
+        if(!b || jobRunning() || checkingFirmware() || netBusy || !remoteInfo.empty() || adbLive || ramLive){
+            notice(L("Bölüm kullanımda. Etkin işlemleri Hizmetler’den inceleyin.",
+                     "Volume busy. Review active tasks in Services."),Home);
+            return false;
+        }
+        bool resume=restore && !offlineFiles && login;
+        stopNetwork();
+        action(b,50,nullptr,nullptr);
+        resumeWifi=resume && sessionLive;
+        return netFd<0;
+    }
+    void restoreWifi(){
+        if(!resumeWifi || page!=Home || !b || jobRunning() || netFd>=0 || adbLive)return;
+        resumeWifi=false;
+        if(login && authenticated() && !action(b,Online,nullptr,nullptr)){
+            sessionLive=false;forgetFiles();netClear();netFd=status(b,8);
+            if(netFd>=0)netBusy=-1;else screenLock();
+        }
     }
     string usbWaitFailed() const {
         return L("Bilgisayar yanıt vermedi. USB veri kablosunu kontrol edip yeniden deneyin.",
@@ -450,22 +500,26 @@ struct UI {
         } else if (waiting && !status(b,28)) dirty=true;
     }
     void checkSharing() {
+        if(adbStarting)return;
         if(b && adbLive){
             if(!status(b,6)){
                 closeAdb();
                 toast(L("ADB bağlantısı kapandı.","ADB disconnected."));
-            }else if(page!=Sharing && usbQuery(1).size()==64){
+            }else if(page==Home && usbQuery(1).size()==64){
                 request=80;go(Sharing);
             }
             return;
         }
         if (!b || page!=Sharing || serialLive) return;
-        bool waiting = request==80 && status(b,28);
+        bool waiting = (request==80 || request==96) && status(b,28);
         if (status(b,6)) {
             if (waiting && !status(b,28)) dirty=true;
             return;
         }
-        if (waiting && login && !action(b,77,nullptr,nullptr)) {
+        if(request==96 || sharedUsb){
+            leave();
+            if(waiting)toast(usbWaitFailed());
+        }else if (waiting && login && !action(b,77,nullptr,nullptr)) {
             forgetFiles();
             sessionLive=true;
             notice(usbWaitFailed(),Usb);
@@ -477,13 +531,11 @@ struct UI {
             go(Home);
             return;
         }
-        if(adbLive){request=80;go(Home);return;}
+        if(adbLive && page==Sharing){go(Home);return;}
+        if(sharedUsb && page==Sharing){releaseUdc();go(Usb);return;}
         if(page==Sharing && request==96){
-            endSession();
-            if(b && touchPress && status(b,33)){
-                action(b,50,nullptr,nullptr);
-                sessionLive=!action(b,108,nullptr,nullptr);
-            }
+            if(b)action(b,111,nullptr,nullptr);
+            usbPending.clear();adbState.clear();
             usbTab=4;
             zipVerified=false;
             zipStatus.clear();
@@ -539,7 +591,8 @@ struct UI {
     }
     void screenLock() {
         closeRam();
-        adbLive=sideloadLogin=false;
+        releaseUdc();resumeWifi=sideloadLogin=false;
+        if(b && page==Sharing && request==96)action(b,111,nullptr,nullptr);
         resetShade();quickOpen=false;toastUntil={};unlockStart=entered=animationFrame={};
         clearKeyPreview();
         if(fileQueue&&paused)filePress(CancelCopy);
@@ -617,7 +670,6 @@ struct UI {
                 return;
             }
         }
-        if(adbLive){request=80;go(Sharing);toast(L("Önce ADB paylaşımını durdurun.","Stop ADB sharing first."));return;}
         if (guest() && op!=Online && op!=Decrypt){
             notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
             return;
@@ -631,14 +683,20 @@ struct UI {
             enter(next);
             return;
         }
-        if(netFd>=0 && op==FileAuth && next==Settings && status(b,23)) {
+        if(netFd>=0 && op==FileAuth && next==Settings && settingsTab!=5 && status(b,23)) {
             // The network worker already owns the authenticated session.
-            go(Settings);return;
+            enter(Settings);return;
         }
-        if (netFd>=0 && op!=Online) {
-            notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
-            return;
+        if(netFd>=0 && next==Sharing && (op==Mtp||op==WriteMtp||op==81||op==83||op==84)){
+            if(!b || !touchPress || serialLive || adbLive || netBusy==-1 || !status(b,23)){
+                notice(L("USB bağlantısını ve oturumu denetleyin.","Check the USB connection and login."),Usb);
+                return;
+            }
+            error=action(b,op,nullptr,nullptr);
+            if(error){returnTo=Usb;go(Notice);return;}
+            sharedUsb=true;request=op;go(Sharing);return;
         }
+        if (netFd>=0 && op!=Online && !exclusiveVolume())return;
         if (op == FileAuth && authenticated()) {
             enter(next);
             return;
@@ -841,6 +899,8 @@ struct UI {
             if(!touchPress||!zipVerified||(olderZip&&!reviewedOlder)||string_view(pass.data(),len)!="ERASE USERDATA"){
                 wipe();error=1;dirty=true;return;
             }
+            if(!exclusiveVolume(false)){wipe();return;}
+            if(serialLive)releaseUdc();
             error=action(b,100,nullptr,pass.data());
             wipe();
             if(error){notice(L("Kurulum engellendi. Oturum ve diski denetleyin.","Installation blocked. Check session and disk."),Usb);return;}
@@ -883,17 +943,9 @@ struct UI {
             sessionLive = true;
             enter(destination);
             if(page==Home && login && touchPress && !serialLive && netFd<0 && b){
-                if(sideloadLogin){
+                if(adbAfterLogin && !sideloadLogin && !reconnectTried){
                     reconnectTried=true;
-                    go(Usb);usbTab=4;usbPress(737);return;
-                }
-                if(adbAfterLogin && !reconnectTried){
-                    reconnectTried=true;
-                    if(!action(b,105,nullptr,nullptr)){
-                        sessionLive=false;forgetFiles();adbLive=true;
-                        request=80;go(Sharing);return;
-                    }
-                    toast(L("ADB başlatılamadı.","Could not start ADB."));
+                    startUsbAdb(status(b,30)==1);return;
                 }
             }
             if(page==Home && login && getpid()==1){
@@ -913,6 +965,7 @@ struct UI {
                     }else if(!authenticated())screenLock();
                 }
             }
+            if(sideloadLogin && page==Home){go(Usb);usbTab=4;usbPress(737);}
         } else {
             if(request==82) serialLive=true;
             go(Sharing);
@@ -927,7 +980,7 @@ struct UI {
             }
             return;
         }
-        if(adbLive && id==ShowAdb){request=80;go(Sharing);return;}
+        if(adbLive && id==ShowAdb && page!=Auth && page!=Confirm && !jobRunning() && !ramLive){request=80;go(Sharing);return;}
         if(adbLive && id==Stop && page==Sharing && touchPress){closeAdb();return;}
         if(adbLive && page==Sharing && (id==Back || id==ToHome)){leave();return;}
         if(page==Confirm && request==ToolReview){
@@ -1068,6 +1121,10 @@ struct UI {
             return;
         }
         if (id==637 && !serviceFiles && page==Network && touchPress && !netBusy) {
+            if(adbLive){
+                if(!offlineFiles)netSend(71);
+                go(Usb);return;
+            }
             stopNetwork();
             go(Usb);
             return;
@@ -1215,7 +1272,7 @@ struct UI {
                 break;
             case AdbAfterLogin:
                 if(!touchPress || page!=Settings || settingsTab!=2)return;
-                if(adbLive){closeAdb();if(!sessionLive)return;go(Settings);}
+                if(adbLive){closeAdb();go(Settings);}
                 if(!login || (!authenticated() && !(netFd>=0 && b && status(b,23)))){toast(L("Önce yerel giriş yapın.","Sign in locally first."));return;}
                 adbAfterLogin=!adbAfterLogin;
                 preferences(true);
@@ -1296,11 +1353,7 @@ struct UI {
                     begin(Shell,Terminal);
                     return;
                 }
-                if(netFd>=0 || adbLive){
-                    notice(L("Fedora bölümü kullanılıyor. RAM kabuğunu açabilir veya paylaşımı durdurabilirsiniz.",
-                             "Fedora volume in use. Use the RAM shell or stop sharing."),Chroot);
-                    return;
-                }
+                if(!exclusiveVolume())return;
                 if (!login || !authenticated())
                     endSession();
                 if (b)
@@ -1730,6 +1783,7 @@ static int run(UI &ui) {
                     ui.dirty = true;
                 }
             }
+            ui.restoreWifi();
             ui.checkSharing();
             refresh = now + seconds(ui.page == Sharing || ui.wait ? 1 : 5);
         }
@@ -1793,7 +1847,9 @@ static int run(UI &ui) {
                 }
             oldY = y;
         }
-        array<pollfd, 72> fds{};
+        array<pollfd, 74> fds{};
+        fds[71]={status(ui.b,36),POLLPRI,0};
+        fds[72]={status(ui.b,37),POLLIN,0};
         fds[70]={ui.terminalFd,POLLIN,0};
         fds[69]={status(ui.b,24),POLLIN,0};
         fds[67] = {status(ui.b,17), POLLPRI, 0};
@@ -1830,6 +1886,10 @@ static int run(UI &ui) {
             ui.checkSerial();
         if (fds[64].revents && ui.netFd>=0)
             ui.netRead();
+        if(fds[71].revents || fds[72].revents){
+            ui.checkSharing();
+            if(ui.page==Sharing)ui.dirty=true;
+        }
         if(fds[70].revents)ui.terminalRead(fds[70].fd);
         if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;

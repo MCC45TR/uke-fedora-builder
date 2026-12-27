@@ -1,4 +1,4 @@
-# Recovery 3.20.0 command guide
+# Recovery 3.21.0 command guide
 
 Use `ukerec display hz` for the panel's current rate and available modes.
 Choose a listed mode with e.g. `ukerec display hz 90`. Changes last until

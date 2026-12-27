@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.20.0";
+const VERSION: &str = "3.21.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -384,6 +384,9 @@ struct Backend {
     touched: bool,
     disk_confirmed: bool,
     session: Option<usb::Session>,
+    // FunctionFS has its own lifetime and event descriptors. The network
+    // broker keeps both its control socket and its authenticated file link.
+    adb: Option<usb::Session>,
     slot: i32,
 }
 impl Backend {
@@ -502,6 +505,7 @@ impl Backend {
         0
     }
     fn logout(&mut self) {
+        self.adb = None;
         self.usb_intent = None;
         self.resume_user = None;
         self.repair_ready = false;
@@ -739,6 +743,8 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         32 => i32::from(b.sensor_child.is_some()),
         33 => i32::from(b.local_login.is_some() && !b.layout_frozen),
         35 => b.terminal.as_ref().map_or(-1,|t| t.link.fd()),
+        36 => b.adb.as_ref().map_or(-1,usb::Session::fd),
+        37 => b.adb.as_ref().map_or(-1,usb::Session::ipc),
         34 => {
             if b.network_active && !b.guest_active && !b.layout_frozen {
                 if let Some(space)=b.network_files.as_mut().and_then(files::volume_space) {
@@ -749,6 +755,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         }
         30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
         28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
+            || b.adb.as_ref().is_some_and(usb::Session::pending)
             || b.session.as_ref().is_some_and(usb::Session::pending)),
         20 => i32::from(b.network_active),
         23 => i32::from(b.network_active && b.network_files.is_some() && !b.guest_active),
@@ -761,7 +768,7 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
         },
         4 => b.limit.wait(Instant::now()) as i32,
         5 => b.orientation.update(),
-        6 => i32::from(b.session.as_mut().is_some_and(|s| s.connected())),
+        6 => i32::from(b.adb.as_mut().or(b.session.as_mut()).is_some_and(|s| s.connected())),
         7 => i32::from(!b.provision_media && !b.repair_active && reset::scan()),
         11 => i32::from(b.encrypted.is_some()),
         8 if b.sharing => b.link.as_ref().map_or(-1, fedora::Link::fd),
@@ -823,6 +830,7 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         return 4
     }
     if id==95 { b.serial=None; return 0; }
+    if id==111 { b.adb=None; return 0; }
     if b.fs_job.is_some() {
         return 4;
     }
@@ -840,11 +848,28 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
         recovery_log::note(&format!("Wi-Fi scan={result}"));
         return 0;
     }
+    if b.network_active && matches!(id,12|59|81|83|84) && user.is_null() && pass.is_null() {
+        return usb::parallel_usb(b,id);
+    }
+    if id==110 {
+        // Use the existing files-only broker when Wi-Fi is off. A subsequent
+        // Wi-Fi request promotes that broker without remounting the volume.
+        if !b.touched || std::process::id()!=1 || b.serial.is_some() || b.adb.is_some()
+            || b.session.is_some() || b.provision_media || b.guest_active {return 9;}
+        if b.network_active {return usb::parallel_usb(b,80)}
+        if !b.authenticated() || b.file_usb || files::mode(b,false)!=0 {return 9;}
+        let Some(name)=b.file_user.clone() else{return 9};
+        let Ok(who)=fedora::account_at(&name,Path::new(ROOT)) else{return 9};
+        let rc=repair::start_mode(b,Some(&name),true);
+        if rc==0 {b.resume_user=Some((name,who.uid,who.gid));}
+        return rc;
+    }
     if matches!(id,96|99|100|101){
-        if !b.touched||std::process::id()!=1||!repair::local_allowed()||b.serial.is_some()||b.terminal.is_some()||
-            b.session.is_some()||b.sharing||b.provision_media||b.repair_active||b.file_rw||b.file_usb{return 9;}
+        if !b.touched||std::process::id()!=1||!repair::local_allowed()||b.adb.is_some()||
+            b.session.is_some()||b.provision_media||((b.sharing||b.repair_active)&&!b.network_active){return 9;}
         if id==101{return if usb::clear_upload(b).is_ok(){0}else{4}}
         if id!=100{return if usb::receive(b,id==96).is_ok(){0}else{4}}
+        if b.serial.is_some()||b.terminal.is_some()||b.sharing||b.repair_active||b.network_active||b.file_rw||b.file_usb{return 9;}
         if pass.is_null()||unsafe{CStr::from_ptr(pass)}.to_bytes()!=b"ERASE USERDATA"||b.encrypted.is_some()||!matches!(b.slot,1|2){return 9;}
         // A malformed policy, missing clock or disabled login is never an
         // account-free installation. Never unlock or mount encrypted storage.
@@ -1081,7 +1106,13 @@ extern "C" fn action(b: &mut Backend, id: i32, user: *const c_char, pass: *const
             b.disk_confirmed = false;
             if matches!(id, 66 | 70) {
                 b.repair_ready = false;
-                return repair::start(b, (id == 70).then_some(name));
+                let rc=repair::start(b, (id == 70).then_some(name));
+                if id==70 && rc==0 {
+                    if let Some((uid,gid))=b.network_owner {
+                        b.resume_user=Some((login,uid,gid));
+                    }
+                }
+                return rc;
             }
             if id == 56 {
                 if b.device!=partition() {return 9;}

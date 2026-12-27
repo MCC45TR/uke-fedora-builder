@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.20.0
+# Uke Linux Recovery 3.21.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -652,6 +652,14 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.21.0
+
+ADB, the file service, the RAM terminal and Wi-Fi can run together. Opening
+ADB first starts the file service with Wi-Fi off unless reconnect is enabled.
+The same USB controller switches from serial to ADB on local approval.
+Sideload uses RAM and keeps Wi-Fi connected during transfer and verification.
+Only a confirmed clean installation takes the installed volume offline.
 
 ### Recovery 3.20.0
 

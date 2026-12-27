@@ -89,7 +89,7 @@ void zipPanel(){
     if(!loaded){
         paragraphs(band(19,40),L("Fedora Stable 24.12 veya Dev Plasma 27.12 01.42 ZIP’ini USB belleğe koyun ya da PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or 27 Dec 01:42 Dev Plasma ZIP on a USB drive or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
-        chip(band(81,15),737,"ADB sideload",true);
+        chip(band(81,15),737,serialLive?"USB Serial → ADB sideload":adbLive?"ADB → ADB sideload":"ADB sideload",true);
     }else{
         if(zipVerified && dualZip){
             paragraphs(band(18,41),L("Temiz kurulum tüm verileri siler. super, userdata, dtbo A+B ve boot A+B değişir. Her iki yuva -20 ile başlar. Mevcut Fedora’ya dönüş ve SSH erişimi kaybolur. Recovery bölümleri korunur.","Erases all data. Replaces super, userdata and both dtbo and boot slots with the -20 system. No Fedora rollback or SSH. Recovery partitions stay intact."),19,red);
@@ -150,8 +150,8 @@ void usbDraw() {
     if(usbTab==5){
         heading(L("Hizmetler","Services"));
         auto state=fields(serviceStatus(),'\n');
-        for(unsigned i=1;i<state.size();++i)label(band(1+9*(i-1),8),state[i],18,fg);
-        auto row=band(60,16);
+        for(unsigned i=1;i<state.size();++i)label(band(1+7*(i-1),7),state[i],18,fg);
+        auto row=band(66,13);
         chip(row.cell(0,0,2,1,u(8)),1058,L("Seri kabuk","Serial shell"));
         chip(row.cell(1,0,2,1,u(8)),OpenSsh,"SSH");
         chip(band(80,16).cell(0,0,2,1,u(8)),OpenNetwork,"Wi-Fi");
@@ -170,7 +170,7 @@ void usbDraw() {
                 "Only trust your own PC. This session can manage Wi-Fi, SSH, files, backups and updates via ukerec. Shell workspace is temporary.")
             : L("ADB, ev klasöründe dosya aktarımına ve tanılara erişir. Yeni bilgisayarın anahtarını ayrıca doğrulayın. Bağlantı kesilince oturum biter.",
                 "ADB allows home file transfers and diagnostics. Verify the key of a new computer separately. Disconnecting ends the session."), 20, fg);
-        label(band(68, 10), guest() && serial ? L("Geçici RAM oturumu","Temporary RAM session") : netFd>=0 && serial ? L("Mevcut yönetici oturumu", "Current administrator session") : L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
+        label(band(68, 10), serialLive?"USB Serial → ADB":guest() && serial ? L("Geçici RAM oturumu","Temporary RAM session") : (netFd>=0 || sessionLive) ? L("Mevcut yönetici oturumu", "Current administrator session") : L("Devam etmek için Fedora parolanız gerekir.", "Your Fedora password is required."), 18, muted, 1);
         auto row = band(82, 15);
         chip(row.cell(0,0,2,1,u(10)), UsbTab, L("Vazgeç","Cancel"));
         chip(row.cell(1,0,2,1,u(10)), 636, L("Bir kez izin ver","Allow once"), true);
@@ -295,7 +295,7 @@ bool usbSharingDraw() {
             : (request == 81 || request==96) ? "ADB sideload"
             : request == 82 ? "USB Serial"
                             : "MTP + Serial");
-    if ((request==80 || request==82) && b && status(b,28)) {
+    if (adbStarting || ((request==80 || request==82 || request==96) && b && status(b,28))) {
         card(band(4,30), 0, L("Bilgisayar bekleniyor", "Waiting for the computer"),
              L("USB veri kablosunu bağlayın", "Connect a USB data cable"),
              request==82 ? artwork::serial : artwork::composite, true);
@@ -380,8 +380,7 @@ bool usbPress(int id) {
         if(id==735){
             usbTab=4; zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;
         }
-        if(netFd>=0||serialLive){notice(L("Önce ağ ve seri kabuğu durdurun.","Stop networking and serial first."),Usb);return true;}
-        if(id==737)endSession();
+        if(id==737)releaseUdc();
         action(b,50,nullptr,nullptr);
         if(id==736||id==737){
             zipVerified=false;
@@ -398,7 +397,7 @@ bool usbPress(int id) {
             zipStatus=L("İki yuva da -20’ye dönecek · Devam için ayrıca onaylayın","Both slots will revert to -20 · Confirm separately to continue");
         }
         else if(id==739 && zipVerified && (!olderZip || reviewedOlder)){
-            if(!guest()&&!authenticated()){begin(FileAuth,Usb);return true;}
+            if(!guest() && !(netFd>=0 && status(b,23)) && !authenticated()){begin(FileAuth,Usb);return true;}
             request=100;error=0;go(Auth);
         }
         dirty=true;return true;
@@ -411,16 +410,14 @@ bool usbPress(int id) {
     if (page == Usb && usbTab == 3 && id == 636 && (request == 80 || request == 82)) {
         const int mode = request;
         usbTab = 0;
-        if (netFd>=0 && mode!=82) {
-            notice(L("ADB için önce ağ oturumunu durdurun.", "Stop networking before starting ADB."),Usb);
-            return true;
-        }
+        if(mode==80 && guest()){notice(L("ADB için kurulu bir Fedora yönetici hesabı gerekir.","ADB requires an installed Fedora administrator."),Usb);return true;}
+        if(mode==80 && (netFd>=0 || (login && authenticated()))){startUsbAdb();return true;}
+        if(mode==80 && serialLive)releaseUdc();
         // A local tap still authorizes this one mode. Keep the active login.
-        if (netFd<0 && login && authenticated()) {
-            error=action(b,mode==80?105:106,nullptr,nullptr);
+        if (mode==82 && netFd<0 && login && authenticated()) {
+            error=action(b,106,nullptr,nullptr);
             if(error){returnTo=Usb;go(Notice);return true;}
-            if(mode==82) serialLive=true;
-            else {sessionLive=false;forgetFiles();adbLive=adbAfterLogin;}
+            serialLive=true;
             go(Sharing);
             return true;
         }
@@ -441,8 +438,7 @@ bool usbPress(int id) {
         }else begin(mode, Sharing);
     } else if (page == Usb && usbTab == 0 && (id == 620 || id == 622)) {
         if(adbLive){request=80;go(Sharing);return true;}
-        if(serialLive){
-            if(id!=622){notice(L("Önce seri kabuğu durdurun.","Stop serial first."),Usb);return true;}
+        if(serialLive && id==622){
             request=82;
             go(Sharing);
             return true;

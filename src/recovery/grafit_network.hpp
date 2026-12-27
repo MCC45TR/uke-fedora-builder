@@ -131,6 +131,13 @@ void netRead() {
         }
         netBusy = 0;
         if (b && status(b,23)) action(b,102,nullptr,nullptr);
+        if(adbStarting){
+            adbStarting=false;
+            if(!b || action(b,110,nullptr,nullptr)){
+                closeAdb();
+                toast(L("ADB açılamadı. USB kablosunu ve oturumu denetleyin.","Check the USB cable and login for ADB."));
+            }
+        }
         dirty = true;
         if(lastServiceResult=="starting")lastServiceResult="completed: ready";
         if (!netTab && !offlineFiles)

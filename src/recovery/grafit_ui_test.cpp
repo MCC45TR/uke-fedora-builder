@@ -50,7 +50,16 @@ extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
         if(i==105)b->auth=false;
         return 0;
     }
-    if(i==96){assert(!b->auth && b->touched);b->op=i;return 0;}
+    if(i==96){assert(b->touched);b->op=i;return 0;}
+    if(i==110){
+        assert(b->touched && (b->auth||b->parallel));
+        if(!b->parallel){b->parallel=true;b->auth=false;b->op=110;}
+        else b->op=80;
+        return 0;
+    }
+    if(i==102){assert(b->parallel);return 0;}
+    if(i==111){b->op=111;return 0;}
+    if(b->parallel && !pass && (i==12||i==59||i==81||i==83||i==84)){b->op=i;return 0;}
     if(i==97){assert(b->guest && b->touched);return 0;}
     if (i == 95) { b->op=i; return 0; }
     if (i == 50)
@@ -154,6 +163,8 @@ int main() {
     }
     {
         Backend local;
+        int sockets[2];
+        assert(!socketpair(AF_UNIX,SOCK_STREAM,0,sockets));local.fd=sockets[0];
         local.touched=true;
         UI listener(p,&local);
         listener.go(Auth);listener.request=FileAuth;listener.destination=Home;
@@ -162,10 +173,36 @@ int main() {
         assert(local.op==-1 && listener.page==Auth);
         listener.touchPress=true;
         listener.append("demo");listener.press(Unlock);
+        assert(listener.adbStarting && listener.netFd==sockets[0] && listener.offlineFiles);
+        assert(write(sockets[1],"\0",1)==1);listener.netRead();
         assert(listener.adbLive && listener.page==Sharing && local.op==80);
         listener.press(Back);assert(listener.page==Home && listener.adbLive);
         listener.press(ShowAdb);listener.press(Stop);
-        assert(!listener.adbLive && listener.page==Home && local.auth);
+        assert(!listener.adbLive && listener.page==Home && listener.netFd==sockets[0]);
+        listener.serialLive=true;listener.offlineFiles=false;listener.go(Usb);
+        listener.usbTab=0;listener.press(620);listener.press(636);
+        assert(listener.adbLive && !listener.serialLive && listener.netFd==sockets[0] && local.op==80);
+        listener.press(Back);listener.go(Usb);listener.usbTab=4;listener.press(737);
+        assert(!listener.adbLive && listener.request==96 && listener.page==Sharing && local.op==96);
+        listener.press(Stop);
+        assert(listener.page==Usb && listener.netFd==sockets[0] && local.op==111);
+        listener.serialLive=true;listener.press(737);
+        assert(!listener.serialLive && listener.netFd==sockets[0] && local.op==96);
+        listener.checkSharing();
+        assert(listener.page==Usb && listener.netFd==sockets[0] && local.op==111);
+        for(int mode:{12,59,81,83,84}){
+            listener.begin(mode,Sharing);
+            assert(listener.sharedUsb && local.op==mode && listener.netFd==sockets[0]);
+            listener.press(Stop);
+            assert(!listener.sharedUsb && listener.page==Usb && local.op==111 && listener.netFd==sockets[0]);
+        }
+        listener.usbTab=4;
+        listener.zipVerified=true;listener.press(739);
+        assert(listener.page==Auth && listener.request==100);
+        listener.append("WRONG");listener.press(Unlock);
+        assert(listener.netFd==sockets[0] && listener.page==Auth && local.op==111);
+        listener.press(Back);
+        close(sockets[0]);close(sockets[1]);local.parallel=false;local.fd=-1;
         listener.screenLock();listener.wake(true);
         listener.append("demo");listener.press(UnlockSideload);
         assert(listener.page==Auth && !listener.adbLive);
@@ -873,6 +910,8 @@ int main() {
     click(Back);
     assert(!ui.plan.backup);
     ui.login = true;
+    int startup[2];
+    assert(!socketpair(AF_UNIX,SOCK_STREAM,0,startup));b.fd=startup[0];
     for (int k = 0; k < 4; k++) {
         ui.go(Usb);
         ui.usbTab = 0;
@@ -889,6 +928,10 @@ int main() {
             assert(ui.page == Sharing && ui.request == 80+k);
             if(k==2)assert(b.auth && ui.sessionLive && ui.serialLive);
         }
+        if(k==0){
+            assert(ui.adbStarting && ui.offlineFiles);
+            assert(write(startup[1],"\0",1)==1);ui.netRead();
+        }
         assert(ui.page == Sharing && b.op == 80 + k && !ui.len);
         if (k==2) {
             click(Back);
@@ -901,6 +944,11 @@ int main() {
             continue;
         }
         click(Stop);
+        if(k==0){
+            assert(!ui.adbLive && ui.netFd==startup[0]);
+            ui.stopNetwork();b.parallel=false;
+            close(startup[0]);close(startup[1]);b.fd=-1;
+        }
         assert(ui.sessionLive && ui.page == Home && b.auth);
     }
     ui.screenLock();

@@ -64,8 +64,8 @@ bool memoryPress(int id){
     }
     if(!touchPress||!b||!recovery_ram_apply)return true;
     bool limit=id<=3240 && !memoryPending;
-    if(!limit && (serialLive||netFd>=0||toolBusy())){memoryStatus=L("Önce aktarımları kapatın.","Close transfers first.");memoryPending=0;return true;}
-    if(!(limit&&netFd>=0&&status(b,23))&&!authenticated()){memoryPending=0;begin(FileAuth,Monitor);return true;}
+    if(!limit && (serialLive||adbLive||ramLive||toolBusy())){memoryStatus=L("Önce aktarımları kapatın.","Close transfers first.");memoryPending=0;return true;}
+    if(!(netFd>=0&&status(b,23))&&!authenticated()){memoryPending=0;begin(FileAuth,Monitor);return true;}
     if(memoryPending){
         if(id!=3252)return true;
         if(Clock::now()>memoryAt+seconds(30)){memoryPending=0;return true;}
