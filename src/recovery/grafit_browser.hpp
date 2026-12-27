@@ -140,10 +140,12 @@ void previewDraw(Rect area){
     }
 }
 void browserDraw(){
-    heading(L("Dosyalar","Files"));
+    int toolsWidth = (W - 2*left) * 2/3;
+    heading(L("Dosyalar","Files"),toolsWidth + u(8));
     Rect a=content();
     int h=min(u(52),a.h/9),gap=u(8);
-    auto tool=[&](int i){return Rect{a.x+a.w/3,a.y-h-gap,a.w*2/3,h}.cell(i,0,5,1,gap);};
+    Rect tools{rightToLeft() ? a.x : a.x+a.w-toolsWidth, a.y-h-gap, toolsWidth, h};
+    auto tool=[&](int i){return tools.cell(readingColumn(i,5),0,5,1,gap);};
     for(int i=0;i<3;i++)chip(tool(i),ViewList+i,
         i==0?L("Liste","List"):i==1?L("Izgara","Grid"):L("Sütun","Columns"),viewMode==i);
     chip(tool(3),DualPane,L("Çift","Dual"),viewMode==3);

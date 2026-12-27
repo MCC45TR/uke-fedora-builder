@@ -146,6 +146,28 @@ int main() {
             for (auto &entry : UI::qrData)
                 for (int col : {1,2}) assert(demo.t(entry[col]).data()!=entry[col]);
         }
+        for (int rotation : {0,1}) {
+            p.rotate(rotation);
+            UI files(p,nullptr);
+            files.scale=12;
+            files.go(Manager);
+            for (auto code : {"ar","fa","he","ug","en"}) {
+                assert(files.setLocale(code));
+                files.draw();
+                auto findButton = [&](int id) {
+                    auto it = find_if(files.buttons.begin(),files.buttons.end(),
+                                      [id](auto &btn) { return btn.id==id; });
+                    assert(it!=files.buttons.end());
+                    return *it;
+                };
+                auto back = findButton(Back);
+                for (auto id : {UI::ViewList,UI::ViewGrid,UI::ViewColumns,UI::DualPane,UI::FindFile}) {
+                    auto btn = findButton(id);
+                    assert(files.rightToLeft() ? btn.x+btn.w<=back.x : back.x+back.w<=btn.x);
+                }
+            }
+        }
+        p.rotate(0);
         for (auto &m : i18n::masks) {
             assert(i18n::mask(m.text) == &m);
             assert(p.shapedLabel(m.text, 20, 50, 32, 0xffffff, 400, 0));

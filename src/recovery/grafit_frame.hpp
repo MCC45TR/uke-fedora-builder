@@ -121,13 +121,14 @@ void rowInfo(Rect r, string_view key, string_view value) {
     label(r.cell(readingColumn(1,2), 0, 2, 1), value, 19, fg, 2);
     p.box(r.x, r.y + r.h - 1, r.w, 1, rule);
 }
-void heading(string_view title) {
+void heading(string_view title, int trailing = 0) {
     int h = min(u(82), H / 10);
     Rect back{rightToLeft()?W-left-u(52):left, bar, u(52), h};
     if(rightToLeft())p.text("›",back.x,bar+h/2,u(34),blue,back.w,1);
     else p.icon(left + u(16), bar + h / 2, u(12), 8, blue);
     hit(back, Back);
-    label({rightToLeft()?left:left + back.w, bar, W - left * 2 - back.w, h}, title, 34, fg);
+    label({left + (rightToLeft() ? trailing : back.w), bar,
+           W - left * 2 - back.w - trailing, h}, title, 34, fg);
     pageArea = {left, bar + h, W - left * 2, bottom - bar - h - u(16)};
 }
 Rect content() const { return pageArea; }
