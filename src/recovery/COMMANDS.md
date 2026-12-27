@@ -1,4 +1,4 @@
-# Recovery 3.15.1 command guide
+# Recovery 3.15.2 command guide
 
 The local display also provides [USB partition editing](DISKS.md), [encrypted raw backups](RAW.md) and [memory controls](MEMORY.md). These controls do not add remote commands.
 

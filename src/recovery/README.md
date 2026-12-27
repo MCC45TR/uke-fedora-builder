@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.15.1
+# Uke Linux Recovery 3.15.2
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -624,6 +624,10 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.15.2
+
+If the first frame stalls, Recovery gives display diagnostics two seconds before continuing its restart checks. An early startup error stays on the local console for eight seconds when the console is available. A frame that arrives during diagnostics cancels the pending restart.
 
 ### Recovery 3.15.1
 

@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.15.1";
+const VERSION: &str = "3.15.2";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -1128,17 +1128,30 @@ fn boot_summary(get: impl Fn(&str) -> String) -> String {
 fn handoff_summary() -> String {
     boot_summary(|k| read(Path::new("/sys/firmware/uke").join(k)))
 }
-fn abort_start(reason: &str) -> ! {
+fn report_boot_failure(reason: &'static str) -> bool {
     use std::io::Write;
     // PMSG is volatile and optional. Never print boot arguments or read
     // identifiers, and never create a file when a device node is absent.
     let message = format!("Uke Recovery {VERSION} {reason} {}\n", handoff_summary());
-    for path in ["/dev/kmsg", "/dev/pmsg0", "/dev/console"] {
+    let mut visible = false;
+    for path in ["/dev/kmsg", "/dev/pmsg0", "/dev/tty0", "/dev/console"] {
         if fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_char_device()) {
             if let Ok(mut f) = fs::OpenOptions::new().write(true).open(path) {
-                let _ = f.write_all(message.as_bytes());
+                if f.write_all(message.as_bytes()).is_ok() && path == "/dev/tty0" {
+                    visible = true;
+                }
             }
         }
+    }
+    visible
+}
+fn abort_start(reason: &'static str) -> ! {
+    if recovery_log::bounded_diagnostic(Duration::from_secs(2), move || {
+        report_boot_failure(reason)
+    }) == Some(true) {
+        // Give the operator time to read the reason. A cold reset may
+        // discard both the pmsg record and the console ring.
+        std::thread::sleep(Duration::from_secs(8));
     }
     loop {
         unsafe { reboot(0x01234567); }
@@ -1191,6 +1204,11 @@ fn boot() {
         }
         return;
     }
+    // Arm before configfs, pstore and the first battery or boot-id read.
+    if !recovery_log::watchdog(Duration::from_secs(WATCHDOG_SECONDS)) {
+        abort_start("E_BOOT_WATCHDOG");
+    }
+    recovery_log::stage("initializing recovery log");
     mount_fs("configfs", "/sys/kernel/config", "configfs", 14, "");
     mount_fs("pstore", "/sys/fs/pstore", "pstore", 15, "");
     let boot_id = read("/proc/sys/kernel/random/boot_id");
@@ -1205,10 +1223,6 @@ fn boot() {
         boot_id.get(..8).unwrap_or("unknown"),
         battery()
     ));
-    // A hang before the first frame restarts to Fedora with a record.
-    if !recovery_log::watchdog(Duration::from_secs(WATCHDOG_SECONDS)) {
-        abort_start("E_BOOT_WATCHDOG");
-    }
     boot_note(&format!("handoff: {}", handoff_summary()));
     let modules_started = Instant::now();
     let (mut loaded, mut failed, mut early) = (0, 0, false);

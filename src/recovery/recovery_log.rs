@@ -246,6 +246,27 @@ pub(crate) fn flush(reason: &str) -> bool {
     }
 }
 
+// DRM attributes can wait for the same driver that stalled the first frame.
+// Only disposable diagnostics belong here. A timed-out worker may still
+// finish later. Never run a log flush or a mount of user storage this way.
+pub(crate) fn bounded_diagnostic<T: Send + 'static>(
+    limit: Duration,
+    collect: impl FnOnce() -> T + Send + 'static,
+) -> Option<T> {
+    let (tx, rx) = std::sync::mpsc::sync_channel(1);
+    std::thread::Builder::new().name("boot-diagnostic".into()).spawn(move || {
+        let _ = tx.send(collect());
+    }).ok()?;
+    rx.recv_timeout(limit).ok()
+}
+
+fn bounded_display_lines(reason: String) -> Vec<String> {
+    bounded_diagnostic(Duration::from_secs(2), move || {
+        kmsg(&reason);
+        display_lines()
+    }).unwrap_or_else(|| vec!["E_BOOT_DISPLAY_PROBE: display diagnostics unavailable".into()])
+}
+
 /// Restart to Fedora if the interface has not drawn within `limit`, so a
 /// hang before the first frame neither needs a forced restart nor loses
 /// the record of where Recovery stopped.
@@ -256,14 +277,16 @@ pub(crate) fn watchdog(limit: Duration) -> bool {
         if READY.load(Ordering::SeqCst) {
             return;
         }
-        let stage = STAGE.lock().map(|s| s.clone()).unwrap_or_default();
+        let stage = STAGE.try_lock().map(|s| s.clone()).unwrap_or_default();
         let head = format!(
             "watchdog: no interface after {} s, stage: {}",
             started.elapsed().as_secs(),
             if stage.is_empty() { "unknown" } else { &stage }
         );
-        kmsg(&head);
-        let lines = display_lines();
+        let lines = bounded_display_lines(head.clone());
+        if READY.load(Ordering::SeqCst) {
+            return;
+        }
         // The main thread may be stuck while holding the log lock.
         let until = Instant::now() + Duration::from_secs(10);
         loop {
@@ -278,14 +301,15 @@ pub(crate) fn watchdog(limit: Duration) -> bool {
                 break;
             }
             if Instant::now() >= until {
-                kmsg("watchdog: log busy, restarting without a final write");
                 break;
             }
             std::thread::sleep(Duration::from_millis(200));
         }
-        unsafe {
-            crate::sync();
-            crate::reboot(0x01234567);
+        if !READY.load(Ordering::SeqCst) {
+            unsafe {
+                crate::sync();
+                crate::reboot(0x01234567);
+            }
         }
     }).is_ok()
 }
@@ -684,7 +708,7 @@ fn display_lines() -> Vec<String> {
 
 /// What the kernel saw when the panel did not come up, as log events.
 pub(crate) fn display_failure() {
-    for line in display_lines() {
+    for line in bounded_display_lines("E_BOOT_PANEL: panel initialization failed".into()) {
         note(&line);
     }
 }
@@ -707,6 +731,21 @@ extern "C" fn recovery_log_flush(reason: *const std::ffi::c_char) {
 mod tests {
     use super::*;
     use std::os::unix::fs::{symlink, PermissionsExt};
+
+    #[test]
+    fn boot_diagnostics_return_results_and_abandon_stalled_reads() {
+        use std::sync::mpsc;
+        assert_eq!(bounded_diagnostic(Duration::from_secs(3), || 17), Some(17));
+        let (release, blocked) = mpsc::channel::<()>();
+        let (done, finished) = mpsc::channel();
+        let result = bounded_diagnostic(Duration::from_millis(50), move || {
+            let _ = blocked.recv_timeout(Duration::from_secs(5));
+            let _ = done.send(());
+        });
+        assert!(result.is_none());
+        release.send(()).unwrap();
+        finished.recv_timeout(Duration::from_secs(3)).unwrap();
+    }
 
     fn scratch(tag: &str) -> PathBuf {
         let root = std::env::temp_dir().join(format!("uke-rlog-{tag}-{}", std::process::id()));
