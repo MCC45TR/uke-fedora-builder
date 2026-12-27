@@ -5,8 +5,8 @@
 #include <sys/sysmacros.h>
 #include <functional>
 
-// The unmodified 24 December Stable fastboot update. The release digest is
-// from the independent Uke build receipt. Never accept hashes from the USB
+// Exact, unmodified archives. Release digests come from independent
+// Uke build receipts. Never accept hashes from the USB
 // volume, run ZIP scripts, or derive a target path from an archive member.
 namespace grafit::fastboot {
 using namespace uke::provision;
@@ -21,7 +21,7 @@ struct Member {
     const char* hash;
 };
 // Offsets describe raw DEFLATE payloads inside this exact SHA-256 pinned ZIP.
-// Only the four writes in fastboot-info.txt are implemented, in that order.
+// The legacy release names only one slot.
 constexpr Member plan[]={
     {"super",124240032,141219049,297932264,4294967296,
     "4f43521adda73dd0b1f5e029ede1a77bea7dede9449d264767c42e400a39e8a1"},
@@ -32,6 +32,33 @@ constexpr Member plan[]={
     {"boot",9809,62068127,100663296,100663296,
     "0d09f5a0261fc78016fd8fdee6ec21711f5dbc60d7c5bd8d34efbe52539db1e8"}
 };
+constexpr Member devPlan[]={
+    {"super",125349023,143564316,301213160,4294967296,
+    "44b89e320d0071a83ffab0de9f4236440e780ef5d12e77a0094a7607ea2d0831"},
+    {"userdata",268913429,2089168064,4905928840,8589934592,
+    "6efd797150aaf0c428aa166d0b208af4583c9b3c28661555c66daa3f992077a3"},
+    {"dtbo_a",62632560,93806,591761,591761,
+    "74958f51ed384f86e542fefe42c2252c4f309339df5c0850287e983db89fcfda"},
+    {"dtbo_b",62632560,93806,591761,591761,
+    "74958f51ed384f86e542fefe42c2252c4f309339df5c0850287e983db89fcfda"},
+    {"boot_a",2358081561,62622568,100663296,100663296,
+    "19253dc2350bbca41b37e2c89e5bef72fd77058ae5beee6ca0a3437f2c86a1dd"},
+    {"boot_b",2420704197,62622568,100663296,100663296,
+    "5e48c2bf8ced5c24b9a8d052e3549679cf46a5c2653da2615146c1cad671eedc"}
+};
+struct Archive {
+    U64 bytes;
+    const char *sha;
+    const Member *members;
+    unsigned count;
+    const char *superHash,*rootHash;
+};
+constexpr Archive stable{size,digest,plan,std::size(plan),
+    "e6935c0319532895b4825e71095ff21e6cf8b05326806542ecbd57423f043fcb",
+    "6febbd062001a83aa98a73a70fcc3970517f0d4a32c8dddc8a8f29c7bec418f9"};
+constexpr Archive plasma{2483344730,"560edafe0b6c8ff6c508726a9e14ae3cfbdb68701022fc1ecd1254072351e295",
+    devPlan,std::size(devPlan),"4a3ed6fc7165c7cedf3b8aec08b5b563c88e353a8a55520830df55dec1c57fbb",
+    "e9f44a8c7a2e2f281b33207a1272a4b3bdfaf0e0a36d6711d8cd59bd4cbf5db4"};
 struct Hash {
     std::unique_ptr<EVP_MD_CTX,decltype(&EVP_MD_CTX_free)> ctx{EVP_MD_CTX_new(),EVP_MD_CTX_free};
     Hash(){require(ctx && EVP_DigestInit_ex(ctx.get(),EVP_sha256(),nullptr)==1,"SHA init");}
@@ -53,10 +80,12 @@ inline std::string hashFile(int fd,U64 bytes){
     }
     return h.finish();
 }
-inline void authenticate(int fd){
+inline const Archive &authenticate(int fd){
     struct stat st{};
-    require(!fstat(fd,&st)&& S_ISREG(st.st_mode)&&st.st_size==off_t(size)&&hashFile(fd,size)==digest,
-            "Unsupported or damaged fastboot ZIP");
+    require(!fstat(fd,&st)&&S_ISREG(st.st_mode),"E_ZIP_FILE");
+    const auto &pkg=st.st_size==off_t(plasma.bytes)?plasma:stable;
+    require(st.st_size==off_t(pkg.bytes)&&hashFile(fd,pkg.bytes)==pkg.sha,"E_ZIP_DIGEST");
+    return pkg;
 }
 struct Stream {
     z_stream z{};
@@ -95,9 +124,9 @@ struct Stream {
         require(decoded==image.stored&&consumed==image.compressed&&!z.avail_in&&hash.finish()==image.hash,"Bad image digest");
     }
 };
-inline std::string transfer(int source,unsigned index,int dest,const Progress& progress){
-    require(index<4,"Invalid partition");
-    auto m=plan[index];
+inline std::string transfer(int source,unsigned index,int dest,const Progress& progress,const Archive &pkg=stable){
+    require(index<pkg.count,"Invalid partition");
+    auto m=pkg.members[index];
     Stream in(source,m);
     Hash expanded;
     Bytes data(1<<20);
@@ -139,8 +168,8 @@ inline std::string transfer(int source,unsigned index,int dest,const Progress& p
     in.finish();
     require(written==m.expanded,"Short image");
     auto sum=expanded.finish();
-    if(index==0)require(sum=="e6935c0319532895b4825e71095ff21e6cf8b05326806542ecbd57423f043fcb","Super digest mismatch");
-    if(index==1)require(sum=="6febbd062001a83aa98a73a70fcc3970517f0d4a32c8dddc8a8f29c7bec418f9","Root digest mismatch");
+    if(index==0)require(sum==pkg.superHash,"Super digest mismatch");
+    if(index==1)require(sum==pkg.rootHash,"Root digest mismatch");
     if(dest>=0){
         require(fsync(dest)==0,"Sync failed");
         require(hashFile(dest,written)==sum,"Readback mismatch");
@@ -158,9 +187,10 @@ inline int compatibility(int fd){
     (void)fd;return 2;
 #endif
 }
-inline void verify(int fd,const Progress &progress){
-    authenticate(fd);
-    for(unsigned i=0;i<4;++i)transfer(fd,i,-1,progress);
+inline const Archive &verify(int fd,const Progress &progress){
+    const auto &pkg=authenticate(fd);
+    for(unsigned i=0;i<pkg.count;++i)transfer(fd,i,-1,progress,pkg);
+    return pkg;
 }
 inline fs::path target(const std::string& label){
     const auto ufs=fs::canonical("/sys/devices/platform/soc/1d84000.ufshc");
@@ -177,13 +207,17 @@ inline fs::path target(const std::string& label){
     require(!found.empty(),"Missing UFS partition");
     return found;
 }
-inline void install(int source,int active,const Progress& progress){
+inline bool canInstall(const Archive &pkg,int revision,bool reviewed){
+    return revision==0 || (revision==1 && &pkg==&plasma && reviewed);
+}
+inline void install(int source,int active,const Progress& progress,bool reviewed=false){
     using namespace grafit::disk;
-    require(localProfile(false)&&power()&&(active==1||active==2),"Unsafe device or power state");
+    require(power()&&(active==1||active==2),"E_POWER_SLOT");
     struct statfs ram{};
     require(!fstatfs(source,&ram)&&ram.f_type==TMPFS_MAGIC,"RAM copy required");
-    authenticate(source);
-    require(compatibility(source)==0,"E_ZIP_VERSION");
+    const auto &pkg=authenticate(source);
+    require(canInstall(pkg,compatibility(source),reviewed),"E_ZIP_VERSION");
+    require(localProfile(false,&pkg==&plasma),"E_BOOT_PROFILE");
     const auto parent=userdata_lun();
     File disk(fs::path("/dev")/parent.filename());
     const auto geom=verify_lun(disk.fd,parent);
@@ -192,11 +226,13 @@ inline void install(int source,int active,const Progress& progress){
     Packet packet{geom,GptAction::linuxOnly,ufs_unit(parent),live,live,live};
     localIdle(disk.fd,packet);
     const std::string suffix=active==1?"_a":"_b";
-    const U64 capacities[]={11274289152ULL,area.size,25165824,100663296};
-    std::array<std::unique_ptr<File>,4> devices;
-    std::array<fs::path,4> nodes;
-    for(unsigned i=0;i<4;++i){
-        const auto label=std::string(plan[i].name)+(i<2?"":suffix);
+    std::array<std::unique_ptr<File>,6> devices;
+    std::array<fs::path,6> nodes;
+    for(unsigned i=0;i<pkg.count;++i){
+        const auto &member=pkg.members[i];
+        const auto label=std::string(member.name)+(i<2||&pkg==&plasma?"":suffix);
+        const U64 capacity=i==0?11274289152ULL:i==1?area.size:
+            label.starts_with("dtbo_")?25165824ULL:100663296ULL;
         const auto node=target(label);
         nodes[i]=node;
         require(i<2?node.parent_path()==parent:node.parent_path()==nodes[2].parent_path()&&node.parent_path()!=parent,"Wrong UFS LUN");
@@ -206,17 +242,17 @@ inline void install(int source,int active,const Progress& progress){
         require(!fstat(handle->fd,&st)&&S_ISBLK(st.st_mode)&&
             uke::offline::trim(uke::offline::read(node/"dev",64))==std::to_string(major(st.st_rdev))+":"+std::to_string(minor(st.st_rdev))&&
             !ioctl(handle->fd,BLKROGET,&ro)&&!ro&&!ioctl(handle->fd,BLKGETSIZE64,&bytes)&&
-            bytes==capacities[i]&&bytes>=plan[i].expanded,"Unverified partition geometry");
+            bytes==capacity&&bytes>=member.expanded,"Unverified partition geometry");
         if(i<2){
             auto e=android_extent(packet,label,bytes);
             require(number(uke::offline::trim(uke::offline::read(node/"start",64)))*512ULL==e.offset,"Unexpected UFS extent");
         }
         devices[i]=std::move(handle);
     }
-    require(power()&&localProfile(false)&&matches_snapshot(disk.fd,live),"Preflight changed");
-    for(unsigned i=0;i<4;++i){
+    require(power()&&localProfile(false,&pkg==&plasma)&&matches_snapshot(disk.fd,live),"Preflight changed");
+    for(unsigned i=0;i<pkg.count;++i){
         require(power()&&matches_snapshot(disk.fd,live),"Power or layout changed");
-        transfer(source,i,devices[i]->fd,progress);
+        transfer(source,i,devices[i]->fd,progress,pkg);
     }
     sync();
 }

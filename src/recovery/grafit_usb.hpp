@@ -4,6 +4,7 @@ string usbPending, usbCleanup, adbState;
 int usbSelected = 0;
 bool usbError = false;
 bool zipVerified=false, zipBusy=false;
+bool dualZip=false, olderZip=false, reviewedOlder=false;
 string zipStatus;
 string zipProfile;
 void zipProgress(string message) {
@@ -14,6 +15,7 @@ void zipProgress(string message) {
 void zipCheck(bool install){
     using namespace grafit::fastboot;
     zipVerified=false;
+    if(!install)olderZip=reviewedOlder=false;
     zipProfile.clear();
     if(install) sessionLive=false;
     zipBusy=true;
@@ -23,14 +25,18 @@ void zipCheck(bool install){
     int last=-1;
     auto progress=[&](unsigned i,unsigned percent){
         int pos=int(i*101+percent);
-        if(pos==last)return;
+        if(pos==last || (percent!=100 && last>=0 && pos-last<3))return;
         last=pos;
         zipProgress(string(install?L("Yazma ve doğrulama","Write and verify"):L("Denetleme","Verifying"))+" · "+planName(i)+" · "+to_string(percent)+"%");
     };
     try{
         uke::provision::File file(grafit::fastboot::path);
         struct stat st{};
-        if(!install && !fstat(file.fd,&st) && grafit::oem::byLength(st.st_size)){
+        require(!fstat(file.fd,&st),"E_ZIP_FILE");
+        bool dual=st.st_size==off_t(grafit::fastboot::plasma.bytes);
+        if(install)require(dual==dualZip,"E_ZIP_CHANGED");
+        dualZip=dual;
+        if(!install && grafit::oem::byLength(st.st_size)){
             auto &pkg=grafit::oem::identify(file.fd);
             grafit::oem::verify(file.fd,pkg);
             zipStatus=string(pkg.release)+" · 22/22";
@@ -44,27 +50,34 @@ void zipCheck(bool install){
             char summary[768]={};
             if(!fastboot_profile(file.fd,summary,sizeof(summary)))zipProfile=summary;
             int compat=grafit::fastboot::compatibility(file.fd);
-            if(compat){
+            olderZip=dual && compat==1;
+            if(compat && !olderZip){
                 zipStatus=compat==1?L("E_OLDER · Eski çekirdek","E_OLDER · Older kernel"):L("E_ZIP_VERSION · Sürüm doğrulanamadı","E_ZIP_VERSION · Unverified version");
                 zipBusy=false;dirty=true;return;
             }
 #endif
-            if(!zipProfile.empty() && st.st_size!=off_t(grafit::fastboot::size)){
+            if(!dual && !zipProfile.empty() && st.st_size!=off_t(grafit::fastboot::size)){
                 zipStatus=L("Profil okundu · Yazma yetkisi yok","Profile only · Write unavailable");
                 zipBusy=false;dirty=true;return;
             }
         }
-        if(install)grafit::fastboot::install(file.fd,slot,progress);
+        if(install)grafit::fastboot::install(file.fd,slot,progress,olderZip&&reviewedOlder);
         else grafit::fastboot::verify(file.fd,progress);
         zipVerified=!install;
-        zipStatus=install?L("Kuruldu · Dört bölüm doğrulandı","Installed · Four partitions verified"):L("Stable · Fedora Rawhide · KDE · 24.12.26","Stable · Fedora Rawhide · KDE · 24 Dec");
+        zipStatus=dual?(install?L("Kuruldu · Altı bölüm doğrulandı","Installed · Six partitions verified"):
+            "Dev · Rawhide · KDE Plasma · Bash · ext4 · 7.4.0-20"):
+            install?L("Kuruldu · Dört bölüm doğrulandı","Installed · Four partitions verified"):
+            L("Stable · Fedora Rawhide · KDE · 24.12.26","Stable · Fedora Rawhide · KDE · 24 Dec");
     }catch(const exception &e){
         zipStatus=string(install?L("Kurulum durdu · ","Install stopped · "):L("Reddedildi · ","Rejected · "))+string(t(e.what()));
     }
     zipBusy=false;
     dirty=true;
 }
-string planName(unsigned i){return grafit::fastboot::plan[i].name;}
+string planName(unsigned i){
+    const auto &pkg=dualZip?grafit::fastboot::plasma:grafit::fastboot::stable;
+    return to_string(i+1)+"/"+to_string(pkg.count)+" "+pkg.members[i].name;
+}
 void zipPanel(){
     heading("Fedora / Xiaomi ZIP");
     const bool loaded=access(grafit::fastboot::path,F_OK)==0;
@@ -74,17 +87,21 @@ void zipPanel(){
         return;
     }
     if(!loaded){
-        paragraphs(band(19,40),L("Fedora Stable 24.12.26 veya desteklenen Xiaomi firmware ZIP’ini USB belleğin kök dizinine koyun veya PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or supported Xiaomi firmware ZIP at the USB drive root or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
+        paragraphs(band(19,40),L("Fedora Stable 24.12 veya Dev Plasma 27.12 01.42 ZIP’ini USB belleğe koyun ya da PC’de adb sideload file.zip çalıştırın. İlk adım yalnızca RAM’e kopyalar.","Place the 24 Dec Stable or 27 Dec 01:42 Dev Plasma ZIP on a USB drive or run adb sideload file.zip on the PC. This step only loads the file into RAM."),19,fg);
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
         chip(band(81,15),737,"ADB sideload",true);
     }else{
-        if(!zipVerified&&!zipProfile.empty()){
+        if(zipVerified && dualZip){
+            paragraphs(band(18,41),L("Temiz kurulum tüm verileri siler. super, userdata, dtbo A+B ve boot A+B değişir. Her iki yuva -20 ile başlar. Mevcut Fedora’ya dönüş ve SSH erişimi kaybolur. Recovery bölümleri korunur.","Erases all data. Replaces super, userdata and both dtbo and boot slots with the -20 system. No Fedora rollback or SSH. Recovery partitions stay intact."),19,red);
+        }else if(!zipVerified&&!zipProfile.empty()){
             istringstream s(zipProfile);string line;
             for(int i=0;i<4&&getline(s,line);i++)label(band(16+i*8,8),line,18,fg,1);
             label(band(49,10),L("Doğrulanmamış ZIP · Bölümler korunuyor","Untrusted ZIP · Partitions unchanged"),16,amber(),1);
         }else
         paragraphs(band(18,41),zipVerified?L("Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın.","Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."):L("Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i yalnızca denetlenir. Bölümlere yazılmaz.","Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."),19,zipVerified?red:fg);
-        chip(band(61,15),zipVerified?739:738,zipVerified?L("Yedek aldım · Kurulumu incele","Backup verified · Review install"):L("ZIP’i doğrula","Verify ZIP"),true);
+        if(zipVerified && olderZip && !reviewedOlder)
+            chip(band(61,15),741,L("Eski çekirdeği incele · A+B → -20","Review older kernel · A+B → -20"),true);
+        else chip(band(61,15),zipVerified?739:738,zipVerified?(dualZip?L("Silme ve iki yuvayı değiştirme onayı","Review erasure of both slots"):L("Yedek aldım · Kurulumu incele","Backup verified · Review install")):L("ZIP’i doğrula","Verify ZIP"),true);
         chip(band(81,15),740,L("RAM kopyasını sil","Discard RAM copy"));
     }
 }
@@ -358,7 +375,7 @@ bool usbPress(int id) {
         return id==1058?usbPress(622):true;
     }
     if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;}
-    if (id>=735 && id<=740){
+    if (id>=735 && id<=741){
         if(!b || !touchPress || page!=Usb || zipBusy || (id!=735 && usbTab!=4))return true;
         if(id==735){
             usbTab=4; zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;
@@ -376,7 +393,11 @@ bool usbPress(int id) {
         }else if(id==740){
             if(!action(b,101,nullptr,nullptr)){zipVerified=false;zipStatus.clear();zipProfile.clear();}
         }else if(id==738)zipCheck(false);
-        else if(id==739 && zipVerified){
+        else if(id==741 && zipVerified && dualZip && olderZip){
+            reviewedOlder=true;
+            zipStatus=L("İki yuva da -20’ye dönecek · Devam için ayrıca onaylayın","Both slots will revert to -20 · Confirm separately to continue");
+        }
+        else if(id==739 && zipVerified && (!olderZip || reviewedOlder)){
             if(!guest()&&!authenticated()){begin(FileAuth,Usb);return true;}
             request=100;error=0;go(Auth);
         }
@@ -399,7 +420,7 @@ bool usbPress(int id) {
             error=action(b,mode==80?105:106,nullptr,nullptr);
             if(error){returnTo=Usb;go(Notice);return true;}
             if(mode==82) serialLive=true;
-            else {sessionLive=false;forgetFiles();}
+            else {sessionLive=false;forgetFiles();adbLive=adbAfterLogin;}
             go(Sharing);
             return true;
         }
@@ -419,6 +440,7 @@ bool usbPress(int id) {
             go(Sharing);
         }else begin(mode, Sharing);
     } else if (page == Usb && usbTab == 0 && (id == 620 || id == 622)) {
+        if(adbLive){request=80;go(Sharing);return true;}
         if(serialLive){
             if(id!=622){notice(L("Önce seri kabuğu durdurun.","Stop serial first."),Usb);return true;}
             request=82;

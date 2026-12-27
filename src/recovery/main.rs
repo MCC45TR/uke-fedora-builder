@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.18.0";
+const VERSION: &str = "3.19.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]

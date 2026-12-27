@@ -166,7 +166,7 @@ inline Packet restoreLocal(const Snapshot &stock, const Snapshot &live, Geometry
     matchPlan(p, Mode::Stock, sizes);
     return p;
 }
-inline bool localProfile(bool trial) {
+inline bool localProfile(bool trial,bool factoryZip=false) {
     if (trial || getpid() != 1 || geteuid() != 0)
         return false;
     try {
@@ -177,7 +177,7 @@ inline bool localProfile(bool trial) {
                         "ID=uke-recovery" &&
                     !fs::exists("/etc/uke-provision.pem"),
                 "A standalone RAM recovery is required");
-        verify_profile("", true, true);
+        verify_profile("", true, true, factoryZip);
         return true;
     } catch (...) {
         return false;

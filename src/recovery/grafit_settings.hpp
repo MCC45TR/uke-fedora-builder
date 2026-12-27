@@ -43,7 +43,7 @@ void preferences(bool save) {
     RecoveryPrefs pref{};
     if(save){
         if(page!=Settings)return;
-        pref={{scale,light,idle,privateIdle,login,hidden,readOnly,tr,turkish,locked,recordMask,
+        pref={{scale,light,idle,privateIdle,login,hidden,int(readOnly)|(adbAfterLogin?2:0),tr,turkish,locked,recordMask,
                screenSeconds,manualBrightness,locked?(pendingRotation>=0?pendingRotation:p.rot):0,
                accentChoice,followLight},{}};
         auto locale=localeCode();
@@ -58,7 +58,7 @@ void preferences(bool save) {
     if(result==0){
         auto v=pref.value;
         scale=v[0];light=v[1];idle=v[2];privateIdle=v[3];login=v[4];hidden=v[5];
-        readOnly=v[6];tr=v[7];turkish=v[8];locked=v[9];recordMask=v[10];screenSeconds=v[11];
+        readOnly=v[6]&1;adbAfterLogin=v[6]&2;tr=v[7];turkish=v[8];locked=v[9];recordMask=v[10];screenSeconds=v[11];
         followLight=v[15] && v[12]==-1;
         if(v[12]>=5&&grafit::setBrightness(v[12]))manualBrightness=v[12];
         if(locked)pendingRotation=v[13];
@@ -323,7 +323,7 @@ void settings() {
         panel(band(0, 60), cell);
         toggle(line(3), HiddenToggle, L("Gizli dosyaları sakla", "Hide hidden files"), hidden);
         toggle(line(16), ReadToggle, L("MTP’yi salt okunur aç", "Open MTP read-only"), readOnly);
-        toggle(line(29), 0, L("Günlüklerde kimlikleri gizle", "Redact logs"), true);
+        toggle(line(29),AdbAfterLogin,L("İlk girişten sonra ADB’yi açık tut","Keep ADB on after first sign-in"),adbAfterLogin);
         rowInfo(line(43), L("Doğrulama", "Authentication"),
                 login ? L("Oturum başına", "Session") : L("İşlem başına", "Per action"));
         card(band(66, 22), SettingsFirst + 1, settingsName(1),
@@ -381,7 +381,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.18.0", 23, fg);
+        label(r, "Uke Recovery    3.19.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

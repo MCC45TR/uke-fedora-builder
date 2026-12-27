@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.18.0
+# Uke Linux Recovery 3.19.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -176,26 +176,43 @@ active firmware profile and slot selection unchanged.
 
 ### Clean installation from a fastboot ZIP
 
-**A clean install erases user data and replaces super, userdata and the active
-dtbo and boot partitions.** Back up personal files and verify that an independent
+**A clean install erases user data.** Back up personal files and verify that an independent
 recovery path works first. The other boot slot shares the erased filesystem.
 This release recognizes the original 24 December Stable Rawhide KDE Plasma
 Bash ext4 single-boot archive (241226-2139). Its trusted SHA-256 is
 `bcf6b73e32db3ec831e4def995f527a871c6861005cb35a96d3b5540a9edecd3`.
+
+The Dev Plasma single-boot package dated 271226-0142 has SHA-256
+`560edafe0b6c8ff6c508726a9e14ae3cfbdb68701022fc1ecd1254072351e295`.
+It replaces super, userdata, dtbo_a, dtbo_b, boot_a and boot_b. Both
+slots receive 7.4.0-20. Neither can restore the old Fedora installation.
+The two Recovery partitions, partition table and firmware stay unchanged.
+This exact archive requires a separate review when its kernel is older.
+Other older archives remain blocked. The two release digests and all
+image hashes are compiled in. Each target is read back after syncing.
+
+At startup enter the local password and choose **ADB sideload** instead
+of the usual unlock button to receive a ZIP in RAM. This skips automatic
+Wi-Fi for this session. Compare the host fingerprint on the tablet.
+Stop sharing after the transfer, verify the archive and review the local
+erase confirmation. ADB cannot confirm a write. For regular ADB access,
+enable **Keep ADB on after first sign-in** in Settings → Privacy. This
+opens the listener after a successful local login. Return home with the
+back arrow and use the ADB badge to stop it. Locking ends access.
 
 1. Stop network and USB sharing. Open **Connections → Fedora / Xiaomi ZIP**.
 2. Place a single matching .zip at the root of an ext4, FAT32 or exFAT USB
    partition and select Read USB drive, or choose ADB sideload and run
    `adb sideload fedora-rawhide-kde-plasma-bash-ext4-singb-241226-2139.zip`.
    Compare the ADB fingerprint and approve once. Stop sharing after transfer.
-3. Verify ZIP. Recovery checks the entire file in RAM, decompresses the four
+3. Verify ZIP. Recovery checks the entire file in RAM, decompresses the
    pinned members and verifies their hashes. Scripts inside the ZIP never run.
    Discard the RAM copy to leave the installation unchanged.
 4. To proceed, acknowledge your backup, authenticate where applicable and
    type the exact erase phrase shown on the tablet. Installation requires
    an unlocked Uke, stock GPT geometry, idle Android OTA state, adequate
    charge and exclusive access. Each write is synced and read back.
-   Keep power connected. Only reboot into Fedora after all four checks pass.
+   Keep power connected. Only reboot into Fedora after all partition checks pass.
 
 Connect a single ext4 or exFAT USB partition before opening
 **USB → Connection → USB tools** or **USB setup**. The mount is private
@@ -635,6 +652,10 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.19.0
+
+Touchscreen motion is grouped by frame and the lock screen and shade reuse rendered layers. The login screen offers direct ADB sideload. Privacy settings offer ADB after login, disabled by default. USB host approval is still required. The exact December 27 Dev Plasma archive has a six-partition verification and clean install path.
 
 ### Recovery 3.18.0
 

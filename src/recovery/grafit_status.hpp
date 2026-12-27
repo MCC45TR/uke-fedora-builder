@@ -414,6 +414,10 @@ void banner() {
     int start = left + logo + u(10), end = W - left, gap = max(2, side * 2 / 5);
     auto items = statusItems();
     bool capture=canCapture();
+    if(adbLive){
+        end-=u(70);
+        chip({end,u(5),u(68),bar-u(10)},ShowAdb,"ADB",true);
+    }
     int controls = u(98)+(capture?u(48):0);
     bool display = !vertical && W >= u(1040) && (page == Home || page == Settings);
     if (display)
@@ -577,11 +581,14 @@ bool quickOpen=false;
 int shadeStart=-1, shadeX=0, shadePull=0;
 Clock::time_point entered{}, animationFrame{}, unlockStart{};
 double titleProgress=1., unlockProgress=1.;
-void resetShade(){shadeStart=-1;shadePull=0;}
+void resetShade(){
+    if(layer==Layer::Shade)dropLayer();
+    shadeStart=-1;shadePull=0;
+}
 void slideShade(int y) {
     if(shadeStart<0)return;
     int delta=clamp(y-shadeStart,0,H);
-    if(delta>u(5)||shadePull){shadePull=delta;dirty=true;}
+    if(delta!=shadePull && (delta>u(3)||shadePull)){shadePull=delta;dirty=true;}
 }
 void finishShade(int y) {
     slideShade(y);
@@ -638,6 +645,7 @@ void quickDraw(){
     if(fileQueue||serviceFiles)jobs.emplace_back(L("Dosya aktarımı","File transfer"),
         paused?L("Duraklatıldı","Paused"):quantity(doneBytes)+" / "+quantity(allBytes));
     if(serialLive)jobs.emplace_back(L("Seri kabuk","Serial shell"),"USB ACM");
+    if(adbLive)jobs.emplace_back("ADB",L("Etkin","Active"));
     if(netFd>=0)jobs.emplace_back(offlineFiles?L("Dosya hizmeti","File service"):"Wi-Fi",
         netBusy?taskName():L("Etkin","Active"));
     if(!remoteInfo.empty())jobs.emplace_back("SSH",L("Etkin","Active"));

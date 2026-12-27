@@ -23,7 +23,10 @@ impl Prefs {
             && matches!(v[12], -1 | 5..=100)
             && (0..=3).contains(&v[13])
             && (0..=8).contains(&v[14])
-            && [1, 4, 5, 6, 7, 8, 9, 15]
+            // Bit 0 remains read-only MTP. Bit 1 requests an ADB listener
+            // only after touchscreen login. It grants no host access.
+            && (0..=3).contains(&v[6])
+            && [1, 4, 5, 7, 8, 9, 15]
                 .iter()
                 .all(|&i| matches!(v[i], 0 | 1))
             && self.lang.iter().position(|&b| b == 0).is_some_and(|n| {
@@ -167,6 +170,11 @@ fn preferences_restart_and_corruption() {
     let mut q = Prefs::default();
     exchange(&dir, uid, &mut q, false).unwrap();
     assert_eq!(p, q);
+    q.v[6]=3;
+    assert_eq!(Prefs::decode(&q.encode()).unwrap(),q);
+    q.v[6]=4;
+    assert!(!q.valid());
+    q.v[6]=0;
     let path = dir.join("settings.bin");
     q.v[0] = 13;
     assert!(exchange(&dir, uid, &mut q, true).is_err());

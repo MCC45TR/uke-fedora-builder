@@ -250,13 +250,15 @@ void inputDraw() {
             mask += "•";
     Rect r = part(1);
     panel(r, alt);
-    if (!edit && !enrolling()) {
+    bool erasePhrase=page==Auth && request==100;
+    if (!edit && !enrolling() && !erasePhrase) {
         int w = r.w / 5;
         chip({r.x + r.w - w, r.y, w, r.h}, Show, Clock::now() < reveal ? t("Hide") : t("Show"));
         r.w -= w;
     }
     label(r.pad(u(15), 0),
-          !len && page == WifiKey
+          erasePhrase ? (len?string(pass.data(),len):L("Silme onayı · ERASE USERDATA","Erase confirmation · ERASE USERDATA"))
+          : !len && page == WifiKey
               ? (error                        ? L("Parola gerekli", "Password required")
                  : aps[netSelected][6] == "1" ? L("Kayıtlı parola", "Saved password")
                  : aps[netSelected][4] == "OPEN" || aps[netSelected][4] == "OWE"
@@ -291,7 +293,7 @@ void inputDraw() {
     }
     if(!edit && request==100){
         chip(part(2),Unlock,L("Sil ve kur","Erase and install"),true);
-        label(part(3),error?L("Onay eşleşmedi","Confirmation mismatch"):L("Geri alınamaz · Etkin yuva","Irreversible · Active slot"),18,red,1);
+        label(part(3),error?L("Onay eşleşmedi","Confirmation mismatch"):L("Geri alınamaz · Tüm kullanıcı verileri","Irreversible · All user data"),18,red,1);
         return;
     }
     if(!edit && request==98){
@@ -299,7 +301,10 @@ void inputDraw() {
         label(part(3),L("En az 12 karakter · Yalnızca güvenilir ağda kullanın","At least 12 characters · Trusted Wi-Fi only"),16,error?red:muted,1);
         return;
     }
-    chip(part(2), Unlock,
+    if(page==Auth && request==FileAuth && destination==Home && login && !wait){
+        chip(part(2).cell(0,0,2,1,u(8)),Unlock,string(t("Unlock")),true);
+        chip(part(2).cell(1,0,2,1,u(8)),UnlockSideload,"ADB sideload");
+    }else chip(part(2), Unlock,
          edit   ? operation==23?L("Verileri sil ve yaz","Overwrite data"):operation==16?L("Ara","Search"):L("Kaydet", "Save")
          : wait ? to_string(wait) + " s"
                 : string(t("Unlock")),

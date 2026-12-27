@@ -771,8 +771,20 @@ inline Geometry verify_lun(int fd, const fs::path &parent) {
     return geometry(bytes, sector);
 }
 
+// On this Uke ABL the bootloader publishes the AVB orange state, without
+// the optional fastboot/AVB lock strings. Only a pinned factory ZIP may
+// use this form. Require the native kernel's checked ABL handoff as well.
+inline bool reportedUnlocked(const std::string &root="/sys/firmware/uke/") {
+    auto field=[&](const char *key, std::string_view expected){
+        return offline::trim(offline::read(root+key,128))==expected;
+    };
+    return field("identity_source","bootconfig") && field("bootconfig_footer","checksum_ok") &&
+        field("bootconfig_error_offset","-1") && field("avb_status","reported") &&
+        field("verified_boot_state","orange") && field("flash_locked","unknown") &&
+        field("vbmeta_device_state","unknown");
+}
 inline void verify_profile(std::string_view expected, bool writer = false,
-                           bool standalone = false) {
+                           bool standalone = false, bool factoryZip=false) {
     require(geteuid() == 0 &&
                 offline::compatible(offline::read("/sys/firmware/devicetree/base/compatible")) &&
                 offline::boot_mode() == offline::BootMode::normal &&
@@ -848,7 +860,9 @@ inline void verify_profile(std::string_view expected, bool writer = false,
     require((standalone || (target == 1 && admitted == 1)) &&
                 (cmd_state[2] || bootconfig_state[2] || abl_state[2]) &&
                 (cmd_state[0] || cmd_state[1] || bootconfig_state[0] || bootconfig_state[1] ||
-                 abl_state[0] || abl_state[1]),
+                 abl_state[0] || abl_state[1] ||
+                 (factoryZip && standalone && expected.empty() && bootconfig_state[2]==1 &&
+                  reportedUnlocked())),
             "The dedicated GPT target and a verified unlocked bootloader are required");
 }
 

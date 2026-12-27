@@ -422,7 +422,7 @@ void scrollTick(Clock::time_point now){
     if(scrollFrame==Clock::time_point{}||now<scrollFrame)return;
     double k=clamp(1.-duration_cast<milliseconds>(now-settleStart).count()/140.,0.,1.);
     scrollShift=int(settleFrom*k*k);
-    if(scrollShift)scrollFrame=now+milliseconds(16);
+    if(scrollShift)scrollFrame=now+milliseconds(1000/max(60,int(p.mode.vrefresh)));
     else scrollFrame={};
     dirty=true;
 }
@@ -446,7 +446,7 @@ void fileHeld(Clock::time_point now){
 void fileMotion(int x,int y){
     if(scrolling){scrollTo(y,false);return;}
     if(heldId<0)return;
-    if(!dragging&&abs(y-holdY)>u(8)&&abs(y-holdY)>abs(x-holdX)){
+    if(!dragging&&abs(y-holdY)>u(4)&&abs(y-holdY)>abs(x-holdX)){
         heldUntil={};heldId=-1;scrollOrigin=fileOffset/fileCols;
         scrollTo(y,false);return;
     }

@@ -264,7 +264,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.18.0",
+                      : "Uke Recovery   ·   3.19.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -286,9 +286,10 @@ void foot() {
 void blankLogin(){
     auto old=page;
     int saved=request, savedUser=user, savedError=error;
-    page=Auth;request=FileAuth;user=error=0;
+    auto oldDestination=destination;
+    page=Auth;request=FileAuth;destination=Home;user=error=0;
     banner();inputDraw();foot();keyboardPopup();
-    page=old;request=saved;user=savedUser;error=savedError;
+    page=old;request=saved;destination=oldDestination;user=savedUser;error=savedError;
     buttons.clear();
 }
 void motionTick(Clock::time_point now){
@@ -304,6 +305,68 @@ void motionTick(Clock::time_point now){
     };
     advance(entered,titleProgress,210);
     advance(unlockStart,unlockProgress,315);
+}
+// The scanout buffer can receive rows directly from two static canvases.
+// One extra canvas exists only during a gesture. The login canvas is
+// always rebuilt empty, never copied from a password entry screen.
+enum class Layer { None, Shade, Lock, Open };
+Layer layer=Layer::None;
+vector<Color> plane;
+int layerRotation=-1,layerScale=0,edge=0;
+bool layerReady=false;
+void dropLayer(){
+    layer=Layer::None;
+    edge=0;
+    vector<Color>().swap(plane);
+}
+Layer wantedLayer()const{
+    if(!p.scan || jobLocked || backlightOff || statusOpen || mouse || len || colorTest>=0)
+        return Layer::None;
+    if(page==LockedScreen && lockLift>0)return Layer::Lock;
+    if(page==Home && unlockStart!=Clock::time_point{})return Layer::Open;
+    if(shadeStart>=0 && shadePull>0 && !entryPage())return Layer::Shade;
+    return Layer::None;
+}
+bool presentLayer(bool make){
+    auto next=wantedLayer();
+    if(layer!=next || layerRotation!=p.rot || layerScale!=scale){
+        if(layer!=Layer::None)dropLayer();
+    }
+    if(next==Layer::None || (!make && layer==Layer::None))return false;
+    if(layer==Layer::None){
+        layer=next;layerRotation=p.rot;layerScale=scale;
+        layerReady=lockLift>H/9;
+        auto keys=std::move(buttons);
+        plane.assign(p.pixels.size(),bg);
+        plane.swap(p.pixels);
+        if(layer==Layer::Shade)quickDraw();
+        else if(layer==Layer::Open || (login && (!b || !status(b,33))))blankLogin();
+        else{page=Home;banner();home();foot();page=LockedScreen;}
+        plane.swap(p.pixels);
+        buttons=std::move(keys);
+    }
+    if(layer==Layer::Shade){
+        int extent=clamp(shadePull,0,H);
+        if(extent>edge)p.blit(plane.data()+size_t(edge)*W,edge,extent);
+        else if(extent<edge)p.flush(extent,edge);
+        edge=extent;
+    }else if(layer==Layer::Lock){
+        if(layerReady!=(lockLift>H/9)){
+            layerReady=!layerReady;
+            fill(p.pixels.begin(),p.pixels.end(),bg);
+            lockFace(true);
+        }
+        int lift=clamp(lockLift,0,H);
+        p.blit(p.pixels.data()+size_t(lift)*W,0,H-lift);
+        p.blit(plane.data(),H-lift,H);
+    }else{
+        int split=clamp(keyboardTop()-u(5),0,H);
+        int up=int(split*unlockProgress),down=int((H-split)*unlockProgress);
+        p.blit(plane.data()+size_t(up)*W,0,split-up);
+        p.flush(split-up,split+down);
+        p.blit(plane.data()+size_t(split)*W,split+down,H);
+    }
+    return true;
 }
 void composeMotion(){
     if(jobLocked || backlightOff || page==LockedScreen || statusOpen)return;
@@ -349,7 +412,7 @@ void slideTo(int y) {
 }
 void slideFrame(Clock::time_point now) {
     if (lockFrame == Clock::time_point{} || now < lockFrame) return;
-    nextPaint = now + milliseconds(16);
+    nextPaint = now + milliseconds(1000/max(60,int(p.mode.vrefresh)));
     lockFrame = {};
     if (returnLift) {
         auto elapsed = duration_cast<milliseconds>(now-returnStart).count();
@@ -358,13 +421,13 @@ void slideFrame(Clock::time_point now) {
             if(!k){bool touch=liftTouch;cancelSlide();wake(touch);return;}
             lockLift=H-int((H-returnLift)*k*k);
         }else lockLift = int(returnLift*k*k);
-        if (lockLift) lockFrame = now + milliseconds(16);
+        if (lockLift) lockFrame = nextPaint;
         else cancelSlide();
     }
     dirty = true;
 }
-void lockFace() {
-    const int offset = jobLocked ? 0 : lockLift;
+void lockFace(bool staticLayer=false) {
+    const int offset = jobLocked || staticLayer ? 0 : lockLift;
     if(offset){
         if(login && (!b || !status(b,33))) blankLogin();
         else{
@@ -437,8 +500,8 @@ void lockFace() {
               L("Güç tuşu · Ekranı kapat", "Power button · Turn off display"), 19, muted, 1);
         return;
     }
-    bool ready = offset > H / 9;
-    int progress = min(u(122), int(int64_t(offset) * u(122) / max(1,H/9+1)));
+    bool ready = lockLift > H / 9;
+    int progress = min(u(122), int(int64_t(lockLift) * u(122) / max(1,H/9+1)));
     label({left, H * 83 / 100 - offset, W - 2 * left, H / 18}, "⌃", 25, ready ? mint : fg, 1);
     label({left, H * 88 / 100 - offset, W - 2 * left, H / 18},
           ready ? L("Açmak için bırak", "Release to unlock") :

@@ -43,6 +43,7 @@ extern "C" int action(Backend *b, int i, const char *name, const char *pass) {
         if(i==105)b->auth=false;
         return 0;
     }
+    if(i==96){assert(!b->auth && b->touched);b->op=i;return 0;}
     if(i==97){assert(b->guest && b->touched);return 0;}
     if (i == 95) { b->op=i; return 0; }
     if (i == 50)
@@ -102,6 +103,94 @@ int main() {
     Backend b;
     UI ui(p, &b);
     assert(ui.login && ui.screenSeconds==60);
+    {
+        Backend local;
+        local.touched=true;
+        UI listener(p,&local);
+        listener.go(Auth);listener.request=FileAuth;listener.destination=Home;
+        listener.adbAfterLogin=true;
+        listener.press(UnlockSideload);
+        assert(local.op==-1 && listener.page==Auth);
+        listener.touchPress=true;
+        listener.append("demo");listener.press(Unlock);
+        assert(listener.adbLive && listener.page==Sharing && local.op==80);
+        listener.press(Back);assert(listener.page==Home && listener.adbLive);
+        listener.press(ShowAdb);listener.press(Stop);
+        assert(!listener.adbLive && listener.page==Home && local.auth);
+        listener.screenLock();listener.wake(true);
+        listener.append("demo");listener.press(UnlockSideload);
+        assert(listener.page==Auth && !listener.adbLive);
+        listener.touchPress=true;listener.press(UnlockSideload);
+        assert(listener.page==Sharing && listener.request==96 && !listener.adbLive && local.op==96);
+        listener.press(Stop);
+        assert(listener.page==Usb && listener.usbTab==4 && !listener.zipVerified);
+        listener.zipVerified=listener.olderZip=listener.dualZip=true;
+        listener.press(739);
+        assert(listener.page==Usb && !listener.reviewedOlder);
+        listener.press(741);
+        assert(listener.reviewedOlder && listener.page==Usb);
+    }
+    {
+        using namespace grafit::fastboot;
+        assert(!canInstall(stable,1,true) && !canInstall(plasma,1,false));
+        assert(!canInstall(plasma,2,true) && canInstall(plasma,1,true));
+        assert(plasma.count==6 && string(plasma.members[5].name)=="boot_b");
+        assert(!ui.adbAfterLogin);
+        Panel surface;
+        surface.w=85;surface.h=53;surface.stride=96;
+        vector<Color> fb(surface.h*surface.stride);
+        surface.scan=fb.data();
+        surface.pixels.resize(surface.w*surface.h);
+        for(unsigned i=0;i<surface.pixels.size();i++)surface.pixels[i]=i+1;
+        for(int angle=0;angle<4;angle++){
+            surface.rotate(angle);
+            fill(fb.begin(),fb.end(),0);
+            surface.blit(surface.pixels.data()+3*surface.logicalW,7,surface.logicalH-5);
+            for(int y=0;y<surface.h;y++)for(int x=0;x<int(surface.stride);x++){
+                auto [u,v]=surface.logical(x,y);
+                bool changed=x<surface.w && v>=7 && v<surface.logicalH-5;
+                assert(fb[y*surface.stride+x]==(changed?surface.pixels[(v-4)*surface.logicalW+u]:0));
+            }
+        }
+        surface.scan=nullptr;
+    }
+    {
+        UI sample(p,nullptr);
+        p.rotate(0);
+        sample.go(Home);sample.draw();
+        Device touch;touch.mt=true;touch.down=true;
+        touch.ax.maximum=p.w-1;touch.ay.maximum=p.h-1;touch.x=p.w/2;touch.y=1;
+        assert(touch.report(sample,p));
+        for(int i=2;i<sample.H/2;i++){
+            touch.y=i;
+            assert(touch.report(sample,p));
+        }
+        assert(sample.shadePull==0);
+        int last=touch.y;
+        touch.y=2;
+        touch.motion(sample);
+        assert(sample.shadePull==last-1);
+        touch.y=last;touch.down=false;
+        assert(touch.report(sample,p) && sample.quickOpen);
+        sample.press(Back);
+        vector<Color> fb(p.pixels.size());
+        p.scan=fb.data();auto stride=p.stride;p.stride=p.w;
+        sample.screenLock();sample.draw();
+        touch.y=sample.H-1;touch.down=true;
+        touch.report(sample,p);
+        touch.y=100;touch.report(sample,p);touch.motion(sample);sample.draw();
+        assert(sample.layer==UI::Layer::Lock && sample.lockLift==sample.H-101);
+        sample.cancelSlide();sample.draw();
+        assert(sample.plane.empty());
+        sample.go(Home);sample.draw();
+        sample.tap(30,2,true,true);sample.slideShade(200);sample.draw();
+        assert(sample.layer==UI::Layer::Shade);
+        sample.slideShade(50);sample.draw();
+        assert(equal(fb.begin()+48*p.w,fb.end(),p.pixels.begin()+48*p.w));
+        sample.tap(30,2,false,true);sample.draw();
+        assert(sample.plane.empty());
+        p.scan=nullptr;p.stride=stride;
+    }
     {
         Backend boot;
         UI q(p,&boot);

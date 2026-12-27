@@ -252,33 +252,49 @@ struct Panel {
             return {x, y};
         }
     }
-    void flush(int top = 0, int bottom = -1) {
-        if (bottom < 0)
-            bottom = logicalH;
-        if (!scan)
-            return;
-        for (int y = (rot == 0   ? top
-                      : rot == 2 ? h - bottom
-                                 : 0);
-             y < (rot == 0   ? bottom
-                  : rot == 2 ? h - top
-                             : h);
-             y++) {
-            if (!rot) {
-                memcpy(scan + stride * y, pixels.data() + y * w, w * 4);
-                continue;
+    // Source starts at the first visible logical row. Stream writes along
+    // the physical scanlines, even for a quarter-turn on a tall display.
+    void blit(const Color *source, int top, int bottom) {
+        if(!scan || top<0 || bottom>logicalH || bottom<=top)return;
+        if(rot==0){
+            if(stride==uint32_t(w)){
+                memcpy(scan+size_t(top)*w,source,size_t(bottom-top)*w*sizeof(Color));
+                return;
             }
-            for (int x = (rot == 1   ? w - bottom
-                          : rot == 3 ? top
-                                     : 0);
-                 x < (rot == 1   ? w - top
-                      : rot == 3 ? bottom
-                                 : w);
-                 x++) {
-                auto [u, v] = logical(x, y);
-                scan[y * stride + x] = pixels[v * logicalW + u];
+            for(int y=top;y<bottom;y++)
+                memcpy(scan+y*stride,source+(y-top)*w,w*sizeof(Color));
+        }else if(rot==2){
+            for(int y=top;y<bottom;y++){
+                const Color *line=source+(y-top)*w;
+                reverse_copy(line,line+w,scan+(h-1-y)*stride);
+            }
+        }else{
+            // Small tiles reuse source cache lines and avoid walking the
+            // full 3200-row source column for every pixel of the next row.
+            constexpr int tile=32;
+            for(int col=0;col<h;col+=tile){
+                const int count=min(tile,h-col);
+                for(int start=top;start<bottom;start+=tile){
+                    const int end=min(bottom,start+tile);
+                    for(int j=0;j<count;j++){
+                        const Color *src=source+col+j;
+                        if(rot==1){
+                            auto dst=scan+(col+j)*stride+w-end;
+                            for(int v=end-1;v>=start;--v)*dst++=src[(v-top)*h];
+                        }else{
+                            auto dst=scan+(h-1-col-j)*stride+start;
+                            for(int v=start;v<end;++v)*dst++=src[(v-top)*h];
+                        }
+                    }
+                }
             }
         }
+    }
+    void flush(int top=0,int bottom=-1) {
+        top=clamp(top,0,logicalH);
+        bottom=bottom<0?logicalH:min(bottom,logicalH);
+        if(!scan || top>=bottom)return;
+        blit(pixels.data()+size_t(top)*logicalW,top,bottom);
     }
     void box(int x, int y, int width, int height, Color color) {
         for (int j = max(y, 0); j < min(logicalH, y + height); j++) {

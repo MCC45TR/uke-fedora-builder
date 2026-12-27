@@ -167,6 +167,9 @@ enum Id {
     LoginToggle,
     HiddenToggle,
     ReadToggle,
+    AdbAfterLogin,
+    UnlockSideload,
+    ShowAdb,
     SettingsFirst = 250,
     ScaleFirst = 260,
     ThemeFirst = 270,
@@ -287,6 +290,7 @@ struct UI {
         return where == Terminal || where == Chroot || where == RepairWarning;
     }
     void go(Page next) {
+        if(layer!=Layer::None)dropLayer();
         resetShade();quickOpen=false;unlockStart=entered=animationFrame={};
         toastUntil={};titleProgress=unlockProgress=1;
         if(next==Manager && page!=Manager && getpid()==1){
@@ -389,7 +393,13 @@ struct UI {
         planReset();
     }
     bool guest() const {return b && status(b,21)==1;}
-    bool serialLive = false;
+    bool serialLive = false, adbLive=false, adbAfterLogin=false, sideloadLogin=false;
+    void closeAdb(){
+        adbLive=false;usbPending.clear();adbState.clear();
+        if(b && !action(b,77,nullptr,nullptr)){
+            sessionLive=true;go(Home);
+        }else screenLock();
+    }
     void stopNetwork() {
         if(login && b && !action(b,77,nullptr,nullptr)) {
             netClear();
@@ -414,6 +424,15 @@ struct UI {
         } else if (waiting && !status(b,28)) dirty=true;
     }
     void checkSharing() {
+        if(b && adbLive){
+            if(!status(b,6)){
+                closeAdb();
+                toast(L("ADB bağlantısı kapandı.","ADB disconnected."));
+            }else if(page!=Sharing && usbQuery(1).size()==64){
+                request=80;go(Sharing);
+            }
+            return;
+        }
         if (!b || page!=Sharing || serialLive) return;
         bool waiting = request==80 && status(b,28);
         if (status(b,6)) {
@@ -427,8 +446,13 @@ struct UI {
         } else screenLock();
     }
     void leave() {
+        if(adbLive){request=80;go(Home);return;}
         if(page==Sharing && request==96){
             endSession();
+            if(b && touchPress && status(b,33)){
+                action(b,50,nullptr,nullptr);
+                sessionLive=!action(b,108,nullptr,nullptr);
+            }
             usbTab=4;
             zipVerified=false;
             zipStatus.clear();
@@ -483,6 +507,7 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        adbLive=sideloadLogin=false;
         resetShade();quickOpen=false;toastUntil={};unlockStart=entered=animationFrame={};
         clearKeyPreview();
         if(fileQueue&&paused)filePress(CancelCopy);
@@ -546,6 +571,7 @@ struct UI {
         }
     }
     void begin(int op, Page next) {
+        if(adbLive){request=80;go(Sharing);toast(L("Önce ADB paylaşımını durdurun.","Stop ADB sharing first."));return;}
         if (guest() && op!=Online && op!=Decrypt){
             notice(L("Bu işlem için kurulu bir Fedora yönetici hesabı gerekiyor.","This operation requires an installed Fedora administrator."),Home);
             return;
@@ -639,7 +665,7 @@ struct UI {
         settingsTab = tab;
         // Local controls never need a second mount. Slot changes still require
         // fresh authentication and exclusive access to the installation.
-        if(netFd>=0 && tab!=5) {go(Settings);return;}
+        if((netFd>=0 || adbLive) && tab!=5) {go(Settings);return;}
         if (tab == 5 || (tab == 6 && !guest()) || (b && getpid() == 1 && admin(b, 0)))
             begin(FileAuth, Settings);
         else
@@ -771,7 +797,7 @@ struct UI {
             return;
         }
         if(page==Auth && request==100){
-            if(!touchPress||!zipVerified||string_view(pass.data(),len)!="ERASE USERDATA"){
+            if(!touchPress||!zipVerified||(olderZip&&!reviewedOlder)||string_view(pass.data(),len)!="ERASE USERDATA"){
                 wipe();error=1;dirty=true;return;
             }
             error=action(b,100,nullptr,pass.data());
@@ -816,6 +842,20 @@ struct UI {
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
+            if(page==Home && login && touchPress && !serialLive && netFd<0 && b){
+                if(sideloadLogin){
+                    reconnectTried=true;
+                    go(Usb);usbTab=4;usbPress(737);return;
+                }
+                if(adbAfterLogin && !reconnectTried){
+                    reconnectTried=true;
+                    if(!action(b,105,nullptr,nullptr)){
+                        sessionLive=false;forgetFiles();adbLive=true;
+                        request=80;go(Sharing);return;
+                    }
+                    toast(L("ADB başlatılamadı.","Could not start ADB."));
+                }
+            }
             if(page==Home && login && getpid()==1){
                 unlockStart=animationFrame=Clock::now();unlockProgress=0;
             }
@@ -841,6 +881,15 @@ struct UI {
     void press(int id, string_view put = {}) {
         if (jobLocked)
             return;
+        if(id==UnlockSideload){
+            if(page==Auth && request==FileAuth && destination==Home && login && touchPress && !wait){
+                sideloadLogin=true;unlock();sideloadLogin=false;
+            }
+            return;
+        }
+        if(adbLive && id==ShowAdb){request=80;go(Sharing);return;}
+        if(adbLive && id==Stop && page==Sharing && touchPress){closeAdb();return;}
+        if(adbLive && page==Sharing && (id==Back || id==ToHome)){leave();return;}
         if(page==Confirm && request==ToolReview){
             if(id==ScreenLock){screenLock();return;}
             if(id==Back){bool local=checkReview;checkReview=false;go(local?Network:Home);return;}
@@ -1124,6 +1173,14 @@ struct UI {
             case ReadToggle:
                 readOnly = !readOnly;
                 break;
+            case AdbAfterLogin:
+                if(!touchPress || page!=Settings || settingsTab!=2)return;
+                if(adbLive){closeAdb();if(!sessionLive)return;go(Settings);}
+                if(!login || (!authenticated() && !(netFd>=0 && b && status(b,23)))){toast(L("Önce yerel giriş yapın.","Sign in locally first."));return;}
+                adbAfterLogin=!adbAfterLogin;
+                preferences(true);
+                if(preferenceError)toast(L("Ayar kaydedilemedi.","Could not save settings."));
+                return;
             case LoginToggle:
                 showingAuth = true;
                 begin(FileAuth, Settings);
@@ -1310,6 +1367,7 @@ struct UI {
     void draw() {
         if (!entryPage() || !keyboardVisible() || jobLocked || statusOpen) clearKeyPreview();
         dirty = false;
+        if(layer!=Layer::None && presentLayer(false))return;
         buttons.clear();
         W = p.logicalW;
         H = p.logicalH;
@@ -1331,7 +1389,7 @@ struct UI {
         else
             adbState.clear();
         if (page == LockedScreen || jobLocked)
-            lockFace();
+            lockFace(wantedLayer()==Layer::Lock);
         else if (page == Home && languageOpen) {
             heading(L("Dil", "Language"));
             languageGrid(content());
@@ -1413,6 +1471,7 @@ struct UI {
             keyboardPopup();
             menuDraw();
         }
+        if(presentLayer(true))return;
         composeMotion();
         if(toastUntil!=Clock::time_point{} && page!=LockedScreen && !jobLocked){
             Rect box{left,bottom-u(70),W-left*2,u(58)};
@@ -1428,6 +1487,35 @@ struct Device {
     int slot = 0, x = -1, y = -1;
     bool digitizer = false, externalPen = false, inRange = false;
     bool keyboard = false, mouse = false, mt = false, down = false, was = false, dropped = false;
+    int pendingX=-1, pendingY=-1;
+    void motion(UI &ui) {
+        if(pendingX<0)return;
+        int u=pendingX,v=pendingY;
+        pendingX=pendingY=-1;
+        if(ui.shadeStart>=0)ui.slideShade(v);
+        else if(ui.page==LockedScreen)ui.slideTo(v);
+        else {ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
+    }
+    // Only completed contact reports may move the pointer. Keep the last
+    // position between edges, even if the read ends partway through a report.
+    bool report(UI &ui, const Panel &p) {
+        if(!mt || x<0 || y<0)return false;
+        auto scale=[](int value,const input_absinfo &a,int n){
+            return int((int64_t(clamp(value,a.minimum,a.maximum))-a.minimum)*(n-1)/
+                       (int64_t(a.maximum)-a.minimum));
+        };
+        auto [u,v]=p.logical(scale(x,ax,p.w),scale(y,ay,p.h));
+        if(down!=was){
+            motion(ui);
+            ui.tap(u,v,down,true);
+            was=down;
+            return true;
+        }
+        if(!down || !(ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling ||
+                       ui.termDragging || ui.gesture>=0 || ui.shadeStart>=0))return false;
+        pendingX=u;pendingY=v;
+        return true;
+    }
 };
 static void discover(vector<Device> &devs) {
     for (int i = 0; i < 64; i++) {
@@ -1525,7 +1613,7 @@ static int run(UI &ui) {
             activity = now;
             interacted = false;
         }
-        int limit = ui.serialLive || (ui.netFd >= 0 && (ui.page == Home || ui.page == Usb || ui.page == Network)) ? 540
+        int limit = ui.serialLive || ui.adbLive || (ui.netFd >= 0 && (ui.page == Home || ui.page == Usb || ui.page == Network)) ? 540
                     : ui.page == Home && !ui.sessionLive ? ui.idle
                     : ui.page == Sharing               ? 540
                                                        : ui.privateIdle;
@@ -1701,7 +1789,7 @@ static int run(UI &ui) {
         }
         if (fds[64].revents && ui.page == Sharing && ui.netFd<0 && !ui.serialLive) {
             ui.statusOpen = false;
-            if (ui.request==80) ui.checkSharing();
+            if (ui.request==80 || ui.request==96) ui.checkSharing();
             else ui.press(Back);
             continue;
         }
@@ -1716,16 +1804,24 @@ static int run(UI &ui) {
             auto &d = devs[i];
             if (!fds[i].revents)
                 continue;
-            input_event e{};
-            if (read(d.fd, &e, sizeof(e)) != sizeof(e)) {
+            // One bounded batch per ready touchscreen per turn. Other inputs
+            // keep their original order with respect to page/keyboard redraws.
+            input_event events[192];
+            const auto bytes=read(d.fd,events,d.mt?sizeof events:sizeof events[0]);
+            if(bytes<0 && (errno==EINTR || errno==EAGAIN))continue;
+            if (bytes<=0 || size_t(bytes)%sizeof(input_event)) {
                 close(d.fd);
                 d.fd = -1;
                 d.down = d.was = false;
+                d.pendingX=d.pendingY=-1;
+                if(d.mt){ui.resetShade();ui.cancelSlide();ui.resetScroll();ui.dragControl=-1;}
                 ui.resetChord();
                 ui.clearKeyPreview();
                 ui.repeat = {};
                 continue;
             }
+            for(size_t index=0;index<size_t(bytes)/sizeof(input_event);++index){
+            const auto &e=events[index];
 #ifndef GRAFIT_UI_TEST
             if(ui.page!=Auth && ui.page!=LockedScreen && ui.page!=WifiKey && !ui.jobLocked && ui.page!=Terminal){
                 extern void recovery_sample(int,int,int) asm("recovery_sample");
@@ -1739,6 +1835,8 @@ static int run(UI &ui) {
                 ui.cancelSlide();
                 ui.dragControl=-1;ui.resetScroll();
                 d.dropped = true;
+                d.pendingX=d.pendingY=-1;
+                d.slot=0;
                 d.inRange = false;
                 d.x = d.y = -1;
                 d.was = d.down = false;
@@ -1792,18 +1890,10 @@ static int run(UI &ui) {
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling || ui.termDragging || ui.gesture>=0 || ui.shadeStart>=0))) && d.x >= 0 && d.y >= 0) {
-                    auto scale = [](int v, input_absinfo a, int n) {
-                        return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
-                    };
-                    auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
-                    if(d.down==d.was && ui.shadeStart>=0) ui.slideShade(v);
-                    else if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
-                    else if(d.down==d.was){ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
-                    else ui.tap(u, v, d.down, true);
-                    d.was = d.down;
-                }
+                if(d.report(ui,p))interacted=true;
             }
+            }
+            d.motion(ui);
         }
     }
 }
