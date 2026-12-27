@@ -113,6 +113,28 @@ fn elf(name: &str) -> io::Result<()> {
     fs::write(&dst, bytes)?;
     fs::set_permissions(dst, Permissions::from_mode(0o500))
 }
+// Both paths used by the sensor DSP must resolve to our private RAM copy.
+fn sensor_aliases(base: &Path) -> io::Result<()> {
+    use std::os::unix::fs::symlink;
+    for dir in ["mnt/vendor", "var", "usr/bin"] {
+        fs::create_dir_all(base.join(dir))?;
+    }
+    symlink("../../persist", base.join("mnt/vendor/persist"))?;
+    symlink("../tmp", base.join("var/tmp"))?;
+    symlink("usr/bin", base.join("bin"))
+}
+fn check_registry(base: &Path) -> io::Result<()> {
+    let direct = base.join("persist/sensors/registry");
+    require(
+        direct.is_dir()
+            && direct.canonicalize()? == direct
+            && base
+                .join("mnt/vendor/persist/sensors/registry")
+                .canonicalize()?
+                == direct
+            && fs::read_dir(&direct)?.next().transpose()?.is_some(),
+    )
+}
 fn prepare(stage: &mut i32) -> io::Result<()> {
     mount(
         "tmpfs",
@@ -136,6 +158,7 @@ fn prepare(stage: &mut i32) -> io::Result<()> {
     ] {
         fs::create_dir_all(base.join(d))?;
     }
+    sensor_aliases(base)?;
     for d in ["lib", "lib64"] {
         std::os::unix::fs::symlink(format!("usr/{d}"), base.join(d))?;
     }
@@ -218,6 +241,7 @@ fn prepare(stage: &mut i32) -> io::Result<()> {
     require(fs::read_dir(reg)?.next().is_some())?;
     *stage = 14;
     detach("/run/source")?;
+    check_registry(base)?;
     *stage = 15;
     for name in ["null", "zero", "urandom", "dma_heap/system", "fastrpc-adsp"] {
         *stage += 1;
@@ -466,6 +490,16 @@ mod tests {
         assert!(data_copy(&p.join("input"), &p.join("dest"), 0).is_err());
         std::os::unix::fs::symlink("input", p.join("link")).unwrap();
         assert!(data_copy(&p.join("link"), &p.join("out"), 0).is_err());
+        sensor_aliases(&p).unwrap();
+        let reg = p.join("persist/sensors/registry");
+        fs::create_dir_all(&reg).unwrap();
+        assert!(check_registry(&p).is_err());
+        fs::write(reg.join("data"), "fixture").unwrap();
+        check_registry(&p).unwrap();
+        assert!(sensor_aliases(&p).is_err());
+        fs::remove_file(p.join("mnt/vendor/persist")).unwrap();
+        std::os::unix::fs::symlink("../..", p.join("mnt/vendor/persist")).unwrap();
+        assert!(check_registry(&p).is_err());
         fs::remove_dir_all(p).unwrap();
     }
 }

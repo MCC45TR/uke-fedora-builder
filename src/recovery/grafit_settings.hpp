@@ -85,7 +85,14 @@ void preferences(bool save) {
 }
 void refreshHealth() {
     if (b) {
-        auto sample = grafit::health(false, slot, healthLanguage());
+        auto sample = grafit::health(false, slot, healthLanguage(),status(b,29)==1);
+        // A private network session owns /system. Keep the last verified
+        // installation data while the UI cannot see the mounted OS.
+        if(netFd>=0 && sample.installDate=="—"){
+            sample.installAge=health.installAge;
+            sample.installDate=health.installDate;
+            sample.os=health.os;
+        }
         auto sensors = grafit::indicators::sample();
         auto ports = usbLines(0);
         if (ports.size() != 7)
@@ -97,7 +104,7 @@ void refreshHealth() {
             sample.cpuHot != health.cpuHot || sample.uptime != health.uptime ||
             sample.cpu != health.cpu || sample.gpu != health.gpu ||
             sample.charge != health.charge || sample.batteryTemp != health.batteryTemp ||
-            sample.brightness != health.brightness;
+            sample.installAge!=health.installAge || sample.brightness != health.brightness;
         if (page == Settings && settingsTab == 5) {
             sample.slotA = health.slotA;
             sample.slotB = health.slotB;
@@ -346,7 +353,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.12.0", 23, fg);
+        label(r, "Uke Recovery    3.13.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

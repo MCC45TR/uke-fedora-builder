@@ -299,6 +299,8 @@ fn passive_media_samples_are_bounded() {
         m.execute(16, "home/test", "").unwrap()
     };
     let webp=unpack_hex("52 49 46 46 1e 00 00 00 57 45 42 50 56 50 38 4c 11 00 00 00 2f 00 00 00 00 07 50 91 46 74 a6 ff 81 88 e8 7f 00 00");
+    assert!(preview(b"\x89PNG\r\n\x1a\nbroken").contains("E_IMG_DECODE"));
+    assert!(preview(b"GIF89a").contains("E_IMG_CODEC"));
     let image = preview(&webp);
     // QEMU user mode may see the host x86 library through stat but cannot
     // load it. The native package checks require both actual decoders.

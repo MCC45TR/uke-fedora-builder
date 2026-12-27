@@ -1,8 +1,13 @@
-# Uke Linux Recovery 3.12.0
+# Uke Linux Recovery 3.13.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
-The lock screen follows the swipe and slides back on a short drag.
+The power key locks the screen. Swipe up to reveal sign-in or release a short drag to return.
+Drag the brightness track or a partition size slider, and scroll file lists vertically.
+After the first local sign-in, Recovery tries the last eligible saved Wi-Fi profile.
+The install wizard displays the declared desktop, filesystem, shell, boot layout,
+channel and kernel even for unsigned Fastboot ZIPs. A declared profile does not grant
+write access. Only signed archives can be staged. Archive scripts are never run.
 USB serial and ADB wait up to 20 seconds for the host in the background.
 A setup timeout preserves the local session after revalidating the account.
 
@@ -546,6 +551,10 @@ the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
 
+
+### Recovery 3.13.0
+
+After local sign-in, Recovery can reconnect to a recent saved network. The display shows installation age using a verified PMIC time anchor and uses the active USB data connection to distinguish PC charging. File lists and size controls follow touch input. The Fastboot preview includes system and desktop selections.
 
 ### Recovery 3.12.0
 

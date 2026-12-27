@@ -285,6 +285,7 @@ struct UI {
         if(page==Monitor){memoryPending=0;memoryStatus.clear();}
         if(page==PartitionMap) clearDisk();
         keyboardCollapsed=false;
+        dragControl=-1;resetScroll();
         cancelSlide();
         closeMenu();
         colorTest=-1;
@@ -364,6 +365,7 @@ struct UI {
     bool authenticated() {
         return b && ((page == Planner && status(b, 13) == 1) || status(b, 12) == 1);
     }
+    bool reconnectTried=false;
     bool sessionLive = false;
     void endSession() {
         netClear();
@@ -541,6 +543,10 @@ struct UI {
             b && status(b,23) && netBusy!=-1) {
             enter(next);
             return;
+        }
+        if(netFd>=0 && op==FileAuth && next==Settings && status(b,23)) {
+            // The network worker already owns the authenticated session.
+            go(Settings);return;
         }
         if (netFd>=0 && op!=Online) {
             notice(L("Önce Wi-Fi sayfasından ağ oturumunu durdurun.", "Stop the network session on the Wi-Fi page first."),Home);
@@ -759,6 +765,20 @@ struct UI {
         } else if (request == FileAuth) {
             sessionLive = true;
             enter(destination);
+            // Only after the first successful local sign-in. Explicit Wi-Fi
+            // off, lock/unlock and failed scans do not start a retry loop.
+            if(destination==Home && login && !reconnectTried && !serialLive && netFd<0){
+                reconnectTried=true;
+                if(status(b,30)==1){
+                    refreshHealth();
+                    if(!action(b,Online,nullptr,nullptr)){
+                        netClear();sessionLive=false;
+                        netFd=status(b,8);
+                        if(netFd>=0)netBusy=-1;
+                        else screenLock();
+                    }else if(!authenticated())screenLock();
+                }
+            }
         } else {
             if(request==82) serialLive=true;
             go(Sharing);
@@ -1178,6 +1198,7 @@ struct UI {
                     begin(Raw, Sharing);
                 } else if (page == Confirm && b &&
                            (request == Reboot || (touchPress && authenticated()))) {
+                    if(request==Reboot)restarting();
                     endSession();
                     error = action(b, request, nullptr, nullptr);
                     returnTo = Home;
@@ -1220,6 +1241,19 @@ struct UI {
                 return;
             }
         preferences(true);
+    }
+    void restarting(){
+        buttons.clear();wipe();lights.stop();
+        fill(p.pixels.begin(),p.pixels.end(),bg);
+        label({left,H*4/10,W-2*left,H/10},L("Yeniden başlatılıyor…","Restarting…"),32,fg,1);
+        label({left,H*5/10,W-2*left,H/12},L("Oturumlar kapatılıyor ve disk eşitleniyor.","Closing sessions and syncing storage."),19,muted,1);
+        p.rounded({W/4,H*64/100,W/2,u(8)},u(4),rule);
+        p.flush();
+        for(int i=1;i<=8;i++){
+            p.rounded({W/4,H*64/100,W*i/24,u(8)},u(4),mint);
+            p.flush(H*64/100,H*64/100+u(8));
+            usleep(16000);
+        }
     }
     void draw() {
         dirty = false;
@@ -1519,6 +1553,7 @@ static int run(UI &ui) {
             ui.erase();
             ui.repeat = now + milliseconds(80);
         }
+        ui.scrollTick(now);
         ui.fileHeld(now);
         ui.slideFrame(now);
         if (ui.dirty && !ui.backlightOff) {
@@ -1568,7 +1603,7 @@ static int run(UI &ui) {
             due = min(due, activity + seconds(limit));
         if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
             due=min(due,activity+seconds(ui.screenSeconds));
-        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame})
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1620,6 +1655,7 @@ static int run(UI &ui) {
 #endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
                 ui.cancelSlide();
+                ui.dragControl=-1;ui.resetScroll();
                 d.dropped = true;
                 d.inRange = false;
                 d.x = d.y = -1;
@@ -1662,7 +1698,7 @@ static int run(UI &ui) {
                     my = clamp(my + e.value, 0, p.logicalH - 1);
                     ui.slideTo(my);
                 }
-                ui.termMotion(mx,my);
+                ui.moveControl(mx,false);ui.fileMotion(mx,my);ui.termMotion(mx,my);
 
             } else if(e.type==EV_KEY && e.code==BTN_RIGHT && e.value==1 && ui.page==Manager &&
                      !ui.backlightOff&&!ui.jobLocked&&!ui.statusOpen&&ui.overlay==UI::Overlay::None){
@@ -1674,13 +1710,13 @@ static int run(UI &ui) {
             } else if (e.type == EV_KEY)
                 ui.key(e.code, e.value);
             else if (e.type == EV_SYN && e.code == SYN_REPORT) {
-                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.termDragging || ui.gesture>=0))) && d.x >= 0 && d.y >= 0) {
+                if (d.mt && (d.down != d.was || (d.down && (ui.heldId>=0 || ui.dragControl>=0 || ui.scrolling || ui.termDragging || ui.gesture>=0))) && d.x >= 0 && d.y >= 0) {
                     auto scale = [](int v, input_absinfo a, int n) {
                         return int(int64_t(v - a.minimum) * (n - 1) / (a.maximum - a.minimum));
                     };
                     auto [u, v] = p.logical(scale(d.x, d.ax, p.w), scale(d.y, d.ay, p.h));
                     if(d.down==d.was && ui.page==LockedScreen) ui.slideTo(v);
-                    else if(d.down==d.was){ui.fileMotion(u,v);ui.termMotion(u,v);}
+                    else if(d.down==d.was){ui.moveControl(u,false);ui.fileMotion(u,v);ui.termMotion(u,v);}
                     else ui.tap(u, v, d.down, true);
                     d.was = d.down;
                 }
@@ -1787,6 +1823,8 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         assert(ui.page == LockedScreen);
         ui.tap(15, 710, true, true);
         ui.tap(15, 110, false, true);
+        assert(ui.page==LockedScreen && ui.openingLock);
+        ui.slideFrame(Clock::now()+milliseconds(210));
         assert(ui.page == Home);
         ui.planTest();
         ui.press(Lock);

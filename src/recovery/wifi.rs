@@ -298,9 +298,64 @@ fn wait_for_real_wifi_device(){
     assert!(radio_ready("wifi:disconnected").is_ok());
     assert!(radio_ready("wifi:connected").is_ok());
 }
+// Fedora keeps its timestamps outside the profiles. Only import bounded
+// UUID/time pairs into the new namespace, never leases or machine secrets.
+pub(super) fn history() -> Option<String> {
+    use std::os::unix::fs::MetadataExt;
+    let path=std::path::Path::new("/system/var/lib/NetworkManager/timestamps");
+    if path.canonicalize().ok()?!=path{return None;}
+    let m=path.symlink_metadata().ok()?;
+    if !m.is_file() || m.uid()!=0 || m.mode()&0o022!=0 || m.len()>65536 {return None;}
+    let raw=std::fs::read_to_string(path).ok()?;
+    let now=std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).ok()?.as_secs();
+    timestamps(&raw,now)
+}
+fn timestamps(raw:&str,now:u64)->Option<String>{
+    let mut section=false;
+    let mut out=String::new();
+    for row in raw.lines(){
+        if row.starts_with('['){section=row=="[timestamps]";continue;}
+        if !section{continue;}
+        let Some((id,t))=row.split_once('=') else {continue};
+        if uuid(id) && t.parse::<u64>().is_ok_and(|n|n>0&&n<=now){
+            out.push_str(&format!("{id}={t}\n"));
+        }
+    }
+    (!out.is_empty()).then(||format!("[timestamps]\n{out}"))
+}
+fn last_profile(data:&str)->Option<&str>{
+    data.lines().filter_map(|row|{
+        let mut fields=row.split(':');
+        let (id,time,auto)=(fields.next()?,fields.next()?.parse::<u64>().ok()?,fields.next()?);
+        (uuid(id)&&time>0&&auto=="yes"&&fields.next().is_none()).then_some((time,id))
+    }).max().map(|v|v.1)
+}
 pub fn first_scan() -> io::Result<String> {
     let rows=initial_scan(true)?;
-    Ok(scan_rows(&rows,&profiles().unwrap_or_default()))
+    let saved=profiles().unwrap_or_default();
+    if !rows.lines().filter_map(Ap::parse).any(|a|a.active) {
+        let recent=nm(&["-f","UUID,TIMESTAMP,AUTOCONNECT","connection","show"],None).unwrap_or_default();
+        let known=parse_profiles(&saved);
+        let eligible=recent.lines().filter(|row|known.iter().any(|p|row.split(':').next()==Some(p.id)
+            &&matches!(p.key,"sae"|"wpa-psk"))).collect::<Vec<_>>().join("\n");
+        if let Some(id)=last_profile(&eligible){
+            let target:Vec<_>=known.into_iter().filter(|p|p.id==id).collect();
+            if let Some(ap)=rows.lines().filter_map(Ap::parse).filter(|a|a.saved(&target)==Some(id)).max_by_key(|a|a.signal){
+                if activate(&ap,Some(id),"",false,nm).is_ok(){
+                    if let Ok(fresh)=networks(false){return Ok(scan_rows(&fresh,&saved));}
+                }
+            }
+        }
+    }
+    Ok(scan_rows(&rows,&saved))
+}
+#[test]
+fn only_timestamped_enabled_profiles(){
+    let id="12345678-1234-1234-1234-123456789abc";
+    let raw=format!("[timestamps]\n{id}=70\nBAD=9\n{id}=101\n[other]\n{id}=1\n");
+    assert_eq!(timestamps(&raw,100),Some(format!("[timestamps]\n{id}=70\n")));
+    assert_eq!(last_profile(&format!("{id}:9:no\nBAD:42:yes")),None);
+    assert_eq!(last_profile(&format!("{id}:9:yes")),Some(id));
 }
 pub fn scan(rescan: bool) -> io::Result<String> {
     let data = if rescan {initial_scan(false)?} else {networks(false)?};

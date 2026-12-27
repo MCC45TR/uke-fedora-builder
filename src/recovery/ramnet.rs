@@ -141,6 +141,7 @@ fn view() -> io::Result<()> {
     }
     devices()?;
     mount("tmpfs", "/system/run", "tmpfs", SAFE, "size=64m,mode=0755")?;
+    let history=crate::wifi::history();
     // --state-file only redirects the radio settings. Leases, timestamps,
     // observed access points and the machine secret use a separate directory.
     // Keep them in this namespace without hiding the saved profiles in /etc.
@@ -151,6 +152,9 @@ fn view() -> io::Result<()> {
         SAFE,
         "size=4m,nr_inodes=1024,mode=0700",
     )?;
+    if let Some(data)=history {
+        fs::write("/system/var/lib/NetworkManager/timestamps",data)?;
+    }
     // Pin this session's RAM upload read-only. Never expose the upload directory.
     let zip = "/run/uke-upload/payload.zip";
     if let Ok(meta) = fs::symlink_metadata(zip) {

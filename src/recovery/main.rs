@@ -134,7 +134,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.12.0";
+const VERSION: &str = "3.13.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -325,6 +325,7 @@ fn fs_findings(mut stream: impl std::io::Read) -> bool {
 struct Backend {
     control: control::Port,
     startup_attempted: bool,
+    counter_restored: bool,
     sensor_child: Option<sensors::Supervisor>,
     sensor_attempted: bool,
     usb_intent: Option<(i32, Instant)>,
@@ -607,6 +608,7 @@ impl Backend {
             adsp::start(Path::new(ROOT));
             if !date_ready() {
                 let ok = counter::restore(Path::new(ROOT)).is_some();
+                self.counter_restored = ok;
                 recovery_log::note(&format!("PMIC counter time restored={ok}"));
             }
         }
@@ -679,6 +681,8 @@ extern "C" fn status(b: &mut Backend, i: i32) -> i32 {
             i32::from(b.serial.is_some())
         }
         24 => control::fd(b),
+        29 => i32::from(b.counter_restored && date_ready()),
+        30 => i32::from(b.device.is_some() && !b.network_active && wifi::history().is_some()),
         28 => i32::from(b.serial.as_ref().is_some_and(usb::Session::pending)
             || b.session.as_ref().is_some_and(usb::Session::pending)),
         20 => i32::from(b.network_active),

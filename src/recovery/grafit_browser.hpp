@@ -225,9 +225,16 @@ void browserDraw(){
         listing=col(1);
     }
     capacity=cols*rows;
-    for(int i=0;i<capacity&&fileOffset+i<int(items.size());i++){
+    rowPixels=max(1,listing.h/rows);fileCols=cols;
+    for(int i=scrollShift>0?-cols:0;i<capacity+(scrollShift<0?cols:0)&&fileOffset+i<int(items.size());i++){
+        if(fileOffset+i<0)continue;
         auto &it=items[fileOffset+i];
-        auto r=listing.cell(i%cols,i/cols,cols,rows);
+        auto r=listing.cell((i+cols)%cols,0,cols,rows);
+        r.y+=((i+cols)/cols-1)*rowPixels+scrollShift;
+        int end=min(listing.y+listing.h,r.y+rowPixels);
+        r.y=max(r.y,listing.y);r.h=end-r.y;
+        if(r.h<u(24))continue;
+        bool interactive=!scrollShift&&!scrolling;
         bool selected=(selecting?marked.count(it.name)!=0:it.name==chosen.name)||heldId==EntryFirst+i;
         if(selected)panel(r,mix(cell,blue,45));
         if(viewMode==1){
@@ -235,7 +242,7 @@ void browserDraw(){
             glyph({r.x,r.y,r.w,r.h-line*2},it);
             label({r.x,r.y+r.h-line*2,r.w,line},it.name,18,fg,1);
             label({r.x,r.y+r.h-line,r.w,line},itemMeta(it),15,muted,1);
-            hit(r,EntryFirst+i);
+            if(interactive)hit(r,EntryFirst+i);
         }else{
             int side=min(r.h,u(48)),right=r.x+r.w;
             glyph({r.x,r.y,side,r.h},it);
@@ -249,9 +256,9 @@ void browserDraw(){
             Rect dots{right-side,r.y,side,r.h};
             if(!fileQueue){
                 label(dots,selecting?(selected?"✓":"□"):it.dir&&viewMode==2?"›":"•••",17,muted,1);
-                if(!selecting)hit(dots,FirstMenu+i);
+                if(interactive&&!selecting)hit(dots,FirstMenu+i);
             }
-            hit({r.x,r.y,r.w-(selecting||fileQueue?0:side),r.h},EntryFirst+i);
+            if(interactive)hit({r.x,r.y,r.w-(selecting||fileQueue?0:side),r.h},EntryFirst+i);
             if(i+1<rows)p.box(r.x+side,r.y+r.h-1,r.w-side,1,rule);
         }
     }
@@ -380,6 +387,12 @@ void showFile(){
     }
     clearPreview();
     if(!fileOp(16,pathName(),"",&previewData))return;
+    if(previewData.starts_with("E_IMG_CODEC"))
+        previewData=L("Bu biçim desteklenmiyor. PNG, JPEG veya WebP seçin.","Unsupported image. Choose PNG, JPEG or WebP.");
+    else if(previewData.find(" · E_IMG_SIZE")!=string::npos)
+        previewData=L("Görsel 24 MiB sınırını aşıyor.","Image exceeds 24 MiB.");
+    else if(previewData=="PNG · E_IMG_DECODE")
+        previewData=L("PNG eksik, bozuk veya çok büyük.","PNG incomplete, corrupt or too large.");
     overlay=viewMode==2?Overlay::None:Overlay::Preview;
     dirty=true;
 }
@@ -390,6 +403,31 @@ void contextAt(int index,int x,int y){
     overlay=Overlay::Context;
     anchorX=x;anchorY=y;focus=false;selection=0;dirty=true;
 }
+int rowPixels=1,fileCols=1,scrollShift=0,scrollOrigin=0,settleFrom=0;
+bool scrolling=false;
+Clock::time_point scrollFrame{},settleStart{};
+void resetScroll(){
+    scrollFrame={};scrollShift=0;scrolling=false;heldId=-1;heldUntil={};dragging=false;
+}
+void scrollTick(Clock::time_point now){
+    if(scrollFrame==Clock::time_point{}||now<scrollFrame)return;
+    double k=clamp(1.-duration_cast<milliseconds>(now-settleStart).count()/140.,0.,1.);
+    scrollShift=int(settleFrom*k*k);
+    if(scrollShift)scrollFrame=now+milliseconds(16);
+    else scrollFrame={};
+    dirty=true;
+}
+void scrollTo(int y,bool end){
+    int limit=max(0,(int(items.size())-capacity+fileCols-1)/fileCols);
+    int pixels=clamp(scrollOrigin*rowPixels+holdY-y,0,limit*rowPixels);
+    int row=(pixels+rowPixels/2)/rowPixels;
+    fileOffset=row*fileCols;scrollShift=row*rowPixels-pixels;
+    scrolling=!end;dirty=true;
+    if(end&&scrollShift){
+        settleFrom=scrollShift;
+        settleStart=scrollFrame=Clock::now();
+    }
+}
 void fileHeld(Clock::time_point now){
     if(heldId<0||dragging||now<heldUntil)return;
     if(page==Manager&&!jobLocked&&!backlightOff&&!statusOpen)
@@ -397,13 +435,17 @@ void fileHeld(Clock::time_point now){
     heldId=-1;heldUntil={};
 }
 void fileMotion(int x,int y){
+    if(scrolling){scrollTo(y,false);return;}
     if(heldId<0)return;
+    if(!dragging&&abs(y-holdY)>u(8)&&abs(y-holdY)>abs(x-holdX)){
+        heldUntil={};heldId=-1;scrollOrigin=fileOffset/fileCols;
+        scrollTo(y,false);return;
+    }
     if(viewMode==3&&!fileQueue&&netFd<0&&(dragging||abs(x-holdX)>u(18))){
         dragging=true;heldUntil={};dirty=true;return;
     }
     if(abs(y-holdY)>u(18)||abs(x-holdX)>u(18)){
         heldUntil={};heldId=-1;
-        if(abs(y-holdY)>abs(x-holdX))filePress(y<holdY?FileNext:FilePrev);
         dirty=true;
     }
 }

@@ -212,7 +212,9 @@ if length==1 then .[0] else empty end
     and (.kernel_release|strings|test("\\A[0-9][0-9a-zA-Z.+_-]{2,79}\\z"))
     and (.root_raw_bytes|type=="number") and (.boot_bytes|type=="number"))
 |[.fedora_release,.desktop,.default_shell,.filesystem,.kernel_release,.partition,.root_raw_bytes,
-    .boot_bytes,.root_sparse_sha256,.boot_sha256,.root_raw_sha256] | @tsv
+    .boot_bytes,.root_sparse_sha256,.boot_sha256,.root_raw_sha256,.mode,
+    (if .channel=="dev" then "Dev" elif .channel=="stable" then "Stable" else "—" end),
+    (if .boot_profile=="userdata-super" then "super" else "—" end)] | @tsv
 "#;
 fn plan(manifest: &Path) -> io::Result<Plan> {
     let mut out = Vec::new();
@@ -221,9 +223,12 @@ fn plan(manifest: &Path) -> io::Result<Plan> {
         512,
         &mut out,
     )?;
-    let text = std::str::from_utf8(&out).map_err(io::Error::other)?;
+    parse_profile(&out)
+}
+fn parse_profile(out: &[u8]) -> io::Result<Plan> {
+    let text = std::str::from_utf8(out).map_err(io::Error::other)?;
     let fields: Vec<_> = text.trim_end().split('\t').collect();
-    let [release, desktop, shell, fs, kernel, partition, raw, boot, root_sha, boot_sha, raw_sha] =
+    let [release, desktop, shell, fs, kernel, partition, raw, boot, root_sha, boot_sha, raw_sha, mode, channel, layout] =
         fields[..]
     else {
         return Err(io::ErrorKind::InvalidData.into());
@@ -238,8 +243,17 @@ fn plan(manifest: &Path) -> io::Result<Plan> {
             && sha(root_sha)
             && sha(boot_sha),
     )?;
+    let desktop = match desktop {
+        "kde" => "KDE Plasma",
+        "gnome" => "GNOME",
+        "plasma-mobile" => "Plasma Mobile",
+        _ => return Err(io::ErrorKind::InvalidData.into()),
+    };
+    let layout = if layout == "super" { " + super" } else { "" };
     Ok(Plan {
-        profile: format!("Fedora {release} · {desktop} · {shell} · {fs} · {kernel}"),
+        profile: format!(
+            "Fedora {release} · {channel} · {desktop} · {shell} · {fs} · {mode}{layout} · {kernel}"
+        ),
         partition: partition.into(),
         raw_bytes,
         boot_bytes,
@@ -249,11 +263,39 @@ fn plan(manifest: &Path) -> io::Result<Plan> {
     })
 }
 
+// Untrusted metadata is for display only. Use the open descriptor, never
+// extract a path or execute an archive member. jq rejects multiple documents.
+fn preview(file: &File) -> io::Result<Plan> {
+    let mut manifest = Vec::new();
+    bounded(
+        tool("/usr/bin/unzip")
+            .args(["-p", "/proc/self/fd/0", "manifest.json"])
+            .stdin(file.try_clone()?),
+        2 << 20,
+        &mut manifest,
+    )?;
+    let mut jq = tool("/usr/bin/jq")
+        .args(["-ser", PROFILE])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()?;
+    let sent = jq.stdin.take().unwrap().write_all(&manifest);
+    let output = jq.wait_with_output()?;
+    sent?;
+    require(output.status.success() && output.stdout.len() <= 512)?;
+    parse_profile(&output.stdout)
+}
+fn summary(status: &str, sum: &str, plan: &Plan) -> String {
+    format!(
+        "{status}\t{sum}\t{}\t{}\t{}\t{}",
+        plan.profile, plan.partition, plan.raw_bytes, plan.boot_bytes
+    )
+}
 fn inspect(archive: &Path, stage: &Path) -> io::Result<Plan> {
     let mut names = Vec::new();
     bounded(
         tool("/usr/bin/unzip").arg("-Z1").arg(archive),
-        128,
+        1024,
         &mut names,
     )?;
     let mut names = std::str::from_utf8(&names)
@@ -261,18 +303,40 @@ fn inspect(archive: &Path, stage: &Path) -> io::Result<Plan> {
         .lines()
         .collect::<Vec<_>>();
     names.sort();
-    require(matches!(
-        names.as_slice(),
-        ["SHA256SUMS", "boot.img", "linux.img", "manifest.json"]
-            | ["SHA256SUMS", "boot.img", "manifest.json", "userdata.img"]
-    ))?;
+    let mut pair = vec!["SHA256SUMS", "boot.img", "manifest.json", "userdata.img"];
+    let mut multi = pair.clone();
+    multi[3] = "linux.img";
+    multi.sort();
+    let minimal = names == pair || names == multi;
+    if !minimal {
+        // A signed full Fastboot bundle is also an input for staging
+        // the boot + root pair. Never run scripts or apply extra images.
+        pair.extend([
+            "android-info.txt",
+            "fastboot-info.txt",
+            "README.txt",
+            "super_empty.img",
+            "dtbo.img",
+            "rescue-boot.img",
+            "super.img",
+            "esp.img",
+            "install.sh",
+            "install.ps1",
+            "android-backup-manifest.sh",
+        ]);
+        if names.contains(&"boot-a.img") {
+            pair.extend(["boot-a.img", "boot-b.img"]);
+        }
+        pair.sort();
+        require(names == pair)?;
+    }
     let manifest = stage.join("manifest.json");
     let mut info = member(archive, "manifest.json", 2 << 20, &manifest)?;
     let plan = plan(&manifest)?;
     let root = format!("{}.img", plan.partition);
     require(names.contains(&root.as_str()))?;
     let sums = stage.join("SHA256SUMS");
-    member(archive, "SHA256SUMS", 1024, &sums)?;
+    member(archive, "SHA256SUMS", 4096, &sums)?;
     let hashes = fs::read_to_string(sums)?;
     let mut actual = hashes.lines().collect::<Vec<_>>();
     actual.sort();
@@ -282,6 +346,18 @@ fn inspect(archive: &Path, stage: &Path) -> io::Result<Plan> {
         format!("{}  {root}", plan.root_sha),
     ];
     expected.sort();
+    if !minimal {
+        let mut entries = Vec::new();
+        for row in &actual {
+            let (hash, name) = row.split_once("  ").ok_or(io::ErrorKind::InvalidData)?;
+            require(sha(hash) && name != "SHA256SUMS")?;
+            entries.push(name);
+        }
+        entries.push("SHA256SUMS");
+        entries.sort();
+        require(entries == names)?;
+        actual.retain(|row| expected.iter().any(|e| e == row));
+    }
     require(actual == expected)?;
     Ok(plan)
 }
@@ -440,6 +516,11 @@ fn prepare(
         } else {
             "unsigned"
         };
+        if status != "checksum" {
+            if let Ok(p) = preview(&file) {
+                return Ok(summary(status, &sum, &p));
+            }
+        }
         return Ok(format!("{status}\t{sum}"));
     }
     let sig = regular(&detached, MAX_SIGNATURE)?;
@@ -483,6 +564,20 @@ fn prepare(
     ))
 }
 
+#[test]
+#[ignore = "local builder ZIP with expected desktop"]
+fn local_fastboot_profile() {
+    let input = PathBuf::from(std::env::var_os("UKE_TEST_FASTBOOT").unwrap());
+    let dir = std::env::temp_dir().join(format!("uke-manifest-{}", std::process::id()));
+    folder(&dir).unwrap();
+    let scratch = Scratch(dir);
+    let p = preview(&regular(&input, MAX_ARCHIVE).unwrap()).unwrap();
+    assert!(p
+        .profile
+        .contains(&std::env::var("UKE_TEST_DESKTOP").unwrap()));
+    assert_eq!(p.profile, inspect(&input, &scratch.0).unwrap().profile);
+    println!("{}", p.profile);
+}
 #[cfg(test)]
 mod tests {
     use super::*;

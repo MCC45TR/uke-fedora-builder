@@ -229,14 +229,14 @@ fn missing_modules() -> String {
     if list.is_empty() {
         return "module manifest unavailable".into();
     }
-    let absent: Vec<_> = list
-        .lines()
+    let startup: Vec<_> = list.lines().filter(|s| !s.is_empty() && *s != "zram").collect();
+    let absent: Vec<_> = startup.iter().copied()
         .filter(|s| !s.is_empty() && !Path::new("/sys/module").join(s.replace('-', "_")).exists())
         .collect();
     format!(
         "{} of {} absent from sysfs: {}\n{}",
         absent.len(),
-        list.lines().count(),
+        startup.len(),
         absent.join(" "),
         crate::recovery_log::failed_modules()
     )

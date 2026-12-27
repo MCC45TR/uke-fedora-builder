@@ -175,7 +175,7 @@ void home() {
              : L("Depolama —", "Storage —"),
          "");
     stat(3, "CPU " + health.cpu + "   GPU " + health.gpu,
-         L("İlk kurulumdan beri ", "Since install ") + health.installAge);
+         health.installAge + L(" · Kurulumdan beri", " · Since install"));
     string titles[] = {L("Dosyalar", "Files"), L("Bağlantılar", "Connections"),
         L("Yedekleme", "Backup"), L("Sistem sağlığı", "System health"),
         L("Tanılama", "Diagnostics"), L("Onarım", "Repair"),
@@ -263,7 +263,7 @@ void foot() {
                         (netFd>=0 ? (offlineFiles?L("Çevrimdışı","Offline"):L("Ağ açık","Network active")) : "") + (remoteInfo.empty() ? "" : " · SSH")
                   : (netPage(page) || authenticated() || page == Terminal || page == Sharing)
                       ? L("Yönetici oturumu", "Administrator session")
-                      : "Uke Recovery   ·   3.12.0",
+                      : "Uke Recovery   ·   3.13.0",
                   17, muted);
         if (page == Terminal)
             button(Back, L("Oturumu kapat", "Close terminal"));
@@ -283,7 +283,9 @@ void foot() {
 // Only the locked view moves. Never draw the previous page under it.
 int lockLift = 0, returnLift = 0;
 Clock::time_point returnStart{}, lockFrame{}, nextPaint{};
+bool openingLock=false, liftTouch=false;
 void cancelSlide() {
+    openingLock=liftTouch=false;
     if (lockLift) dirty = true;
     gesture = -1;
     lockLift = returnLift = 0;
@@ -291,7 +293,7 @@ void cancelSlide() {
 }
 void slideTo(int y) {
     if (gesture < 0 || page != LockedScreen || jobLocked || backlightOff) return;
-    int lift = clamp(gesture-y, 0, H/4);
+    int lift = clamp(gesture-y, 0, H);
     if (lockLift == lift) return;
     lockLift = lift;
     if (lockFrame == Clock::time_point{}) lockFrame = max(Clock::now(), nextPaint);
@@ -303,7 +305,10 @@ void slideFrame(Clock::time_point now) {
     if (returnLift) {
         auto elapsed = duration_cast<milliseconds>(now-returnStart).count();
         double k = clamp(1.0 - double(elapsed)/155., 0., 1.);
-        lockLift = int(returnLift*k*k);
+        if(openingLock){
+            if(!k){bool touch=liftTouch;cancelSlide();wake(touch);return;}
+            lockLift=H-int((H-returnLift)*k*k);
+        }else lockLift = int(returnLift*k*k);
         if (lockLift) lockFrame = now + milliseconds(16);
         else cancelSlide();
     }
@@ -311,9 +316,14 @@ void slideFrame(Clock::time_point now) {
 }
 void lockFace() {
     const int offset = jobLocked ? 0 : lockLift;
+    if(offset){
+        p.box(0,H-offset,W,offset,cell);
+        p.box(0,H-offset,W,u(2),rule);
+        label({left,H-offset+H/15,W-2*left,H/13},login ? L("Oturum aç","Sign in") : "Uke Recovery",24,fg,1);
+    }
     int c = W / 2;
-    p.picture(8, {c - u(120), H / 15 - min(offset/4, H/18), u(49), u(49)});
-    label({c - u(58), H / 15 - min(offset/4, H/18), u(180), u(49)}, "Uke Recovery", 24, fg);
+    p.picture(8, {c - u(120), H / 15 - offset, u(49), u(49)});
+    label({c - u(58), H / 15 - offset, u(180), u(49)}, "Uke Recovery", 24, fg);
     time_t now = time(nullptr);
     tm current{};
     char buffer[96]{};

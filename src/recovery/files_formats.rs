@@ -108,6 +108,12 @@ fn jpeg(bytes: &[u8]) -> Option<String> {
         {
             return None;
         }
+        if !(1..=16384).contains(&w) || !(1..=16384).contains(&h) || w*h > 64_000_000 {
+            return None;
+        }
+        // libjpeg-turbo performs the inverse DCT at reduced resolution.
+        let scale = [8,4,2,1].into_iter().find(|&d|w.max(h)>=192*d).unwrap_or(1);
+        let (w,h) = ((w+scale-1)/scale,(h+scale-1)/scale);
         let mut rgba = pixels(w, h)?;
         // TJPF_RGBA with TJFLAG_STOPONWARNING and TJFLAG_LIMITSCANS.
         if unsafe {

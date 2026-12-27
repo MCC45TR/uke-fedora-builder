@@ -284,8 +284,6 @@ inline void battery(Health &h, const string &root, const HealthLanguage &tr) {
     if (status == "Charging") {
         h.charge = tr("Şarj oluyor", "Charging");
         // charge_type is a battery phase, never evidence of an adapter tier.
-        if (stage == "Fast")
-            h.charge += tr(" · Hızlı", " · Fast");
         if (stage == "Trickle")
             h.charge += tr(" · Düşük akım", " · Trickle");
         if (stage == "Standard")
@@ -764,11 +762,11 @@ inline Diagnostics summarize(const string &root, const Health &h, int slot, cons
 }
 } // namespace health_detail
 
-inline Health health(bool trial, int slot, const HealthLanguage &tr) {
+inline Health health(bool trial, int slot, const HealthLanguage &tr, bool counterRestored=false) {
     timex state{};
     const int rc = adjtimex(&state);
     const auto now =
-        rc < 0 || rc == TIME_ERROR || (state.status & STA_UNSYNC) ? 0 : std::time(nullptr);
+        (!counterRestored && (rc < 0 || rc == TIME_ERROR || (state.status & STA_UNSYNC))) ? 0 : std::time(nullptr);
     return health_detail::snapshot("", trial, slot, tr, now, 0);
 }
 inline bool setBrightness(int percent) { return health_detail::setPanel("", percent); }

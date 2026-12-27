@@ -30,13 +30,14 @@ Indicator powerIndicator() const {
     bool cold = condition == "Cold" || condition == "Cool";
     bool fault = !condition.empty() && condition != "Good" && condition != "Unknown";
     bool low = n >= 0 && n <= 20 && !charging;
-    bool turbo = charging && signals.usbOnline == 1 && usbStatus[4] == "Turbo";
+    bool pc = signals.usbOnline == 1 && usbStatus[0] == "device" && usbStatus[1] == "configured";
+    bool turbo = charging && !pc && signals.usbOnline == 1 && usbStatus[4] == "Turbo";
     G badge = absent                    ? G::Cross
               : hot                     ? G::Hot
               : cold                    ? G::Cold
               : fault                   ? (condition == "Over voltage" ? G::Alert : G::Pulse)
               : turbo                   ? G::Turbo
-              : charging                ? (health.powerPhase == "Fast" ? G::Fast : G::Bolt)
+              : charging                ? G::Bolt
               : state == "Full"         ? G::Check
               : state == "Not charging" ? G::Pause
               : low                     ? G::Alert
@@ -50,6 +51,8 @@ Indicator powerIndicator() const {
     string desc = absent  ? L("Pil yok", "No battery")
                   : turbo ? L("Turbo şarj", "Turbo charging")
                           : health.charge;
+    if (charging && pc && !absent) desc += " · USB";
+    if (charging && signals.usbOnline == 1 && usbStatus[5].ends_with(" W")) desc += " · " + usbStatus[5];
     if (!absent && health.batteryHealth != "—")
         desc += " · " + health.batteryHealth;
     if (!absent && health.batteryTemp != "—")

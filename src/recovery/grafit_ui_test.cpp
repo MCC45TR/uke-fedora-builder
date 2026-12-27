@@ -102,6 +102,17 @@ int main() {
     ui.login=false; // Also exercise the explicitly opted-out and guest flows.
     ui.tr = true;
     {
+        UI drag(p,nullptr);
+        drag.W=1200;drag.H=800;
+        drag.go(Settings);drag.buttons={{100,100,400,50,Brightness,{}}};
+        drag.tap(180,120,true,true);
+        assert(drag.manualBrightness==20);
+        drag.moveControl(400,false);
+        assert(drag.manualBrightness==75);
+        drag.tap(900,120,false,true);
+        assert(drag.dragControl==-1 && drag.manualBrightness==100);
+        drag.key(KEY_POWER,1);drag.key(KEY_POWER,0);
+        assert(drag.page==LockedScreen&&!drag.backlightOff);
         UI demo(p, nullptr);
         assert(i18n::installed("tr_TR.UTF-8")->code == "tr");
         assert(i18n::installed("sr_RS.UTF-8@latin")->code == "sr@latin");
@@ -206,7 +217,10 @@ int main() {
         demo.health.powerHealth = "Good";
         demo.health.powerState = "Charging";
         demo.health.powerPhase = "Fast";
-        assert(demo.powerIndicator().badge == G::Fast);
+        demo.signals.usbOnline=1;
+        demo.usbStatus={"device","configured","high-speed","super-speed","PD","5.0 V · 0.42 A · 2.1 W","—"};
+        assert(demo.powerIndicator().badge == G::Bolt);
+        assert(demo.powerIndicator().description.find("2.1 W")!=string::npos);
         demo.signals.bluetooth = demo.signals.pairedLink = true;
         for (int n = 0; n <= 100; ++n) {
             demo.signals.accessory = n;
@@ -306,6 +320,20 @@ int main() {
     assert(ui.page == Auth && !ui.len && !ui.pass[0] && !b.auth);
     signin();
     assert(ui.page == Manager && ui.items.size() == 2);
+    {
+        auto save=ui.items;
+        for(int k=0;k<28;k++)ui.items.push_back(save.back());
+        ui.draw();
+        const auto key=*find_if(ui.buttons.begin(),ui.buttons.end(),[](auto &v){return v.id==EntryFirst;});
+        int x=key.x+key.w/2,y=key.y+key.h/2;
+        ui.tap(x,y,true,true);
+        ui.fileMotion(x,y-ui.rowPixels*2-10);
+        assert(ui.scrolling&&ui.fileOffset==2&&ui.scrollShift==-10);
+        ui.draw();ui.tap(x,y-ui.rowPixels*2-10,false,true);
+        ui.scrollTick(Clock::now()+milliseconds(160));
+        assert(!ui.scrolling&&!ui.scrollShift&&ui.overlay==UI::Overlay::None);
+        ui.items=save;ui.fileOffset=0;
+    }
     click(UI::FirstMenu+1);click(UI::Properties);
     assert(ui.overlay==UI::Overlay::Report&&ui.previewData.find("UID  1000")!=string::npos);
     click(UI::Checksum);assert(b.op==27&&b.a=="home/Not.txt");
@@ -420,6 +448,10 @@ int main() {
     ui.slideTo(200);
     assert(ui.lockLift>ui.H/9 && ui.page==LockedScreen);
     ui.tap(100,200,false,true);
+    assert(ui.openingLock&&ui.page==LockedScreen);
+    ui.slideFrame(Clock::now()+milliseconds(75));
+    assert(ui.page==LockedScreen&&ui.lockLift>500);
+    ui.slideFrame(Clock::now()+milliseconds(210));
     assert(!ui.lockLift && ui.lockFrame==Clock::time_point{});
     {
         Backend test;
@@ -656,9 +688,14 @@ int main() {
         assert(probe.dispatchService({"wifi","on"}).find("serial owner")!=string::npos);
         b.auth=true;
         probe.go(Manager);
-        assert(probe.dispatchService({"wifi","on"}).find("file manager")!=string::npos);
-        probe.go(Home);
+        probe.fileQueue=true;
+        assert(probe.dispatchService({"wifi","on"}).starts_with("error:"));
+        probe.fileQueue=false;
+        probe.clip="home/file";
+        assert(probe.dispatchService({"wifi","on"}).starts_with("error:"));
+        probe.clip.clear();
         assert(probe.dispatchService({"wifi","on"}).starts_with("starting"));
+        assert(probe.page==Home);
         assert(b.op==103 && probe.serialLive && probe.netFd==server[0]);
         probe.netFd=-1;
         b.auth=false;

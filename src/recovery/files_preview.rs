@@ -42,7 +42,7 @@ fn thumbnail(bytes: &[u8]) -> io::Result<String> {
         return Err(error(74));
     }
     let (w, h) = (image.width as usize, image.height as usize);
-    if w == 0 || h == 0 || w > 16384 || h > 16384 || w * h > 8_388_608 {
+    if w == 0 || h == 0 || w > 16384 || h > 16384 || w * h > 16_777_216 {
         return Err(error(27));
     }
     image.format = 3; // PNG_FORMAT_RGBA, 8 bits per component
@@ -136,21 +136,32 @@ pub(super) fn show(m: &Manager, src: &str, dst: &str) -> io::Result<String> {
     let mut bytes = vec![0; stamp.size.min(24 * 1024) as usize];
     f.read_exact(&mut bytes)?;
     let kind = formats::image(&bytes);
-    let result =
-        if (bytes.starts_with(b"\x89PNG\r\n\x1a\n") || kind.is_some()) && stamp.size <= 12 << 20 {
-            let start = bytes.len();
-            bytes.resize(stamp.size as usize, 0);
-            f.read_exact(&mut bytes[start..])?;
-            if let Some(kind) = kind {
-                formats::decode(kind, &bytes)
-                    .or_else(|| formats::describe(&bytes[..start], stamp.size))
-                    .unwrap_or_else(|| sample(&bytes[..start], stamp.size))
-            } else {
-                thumbnail(&bytes).unwrap_or_else(|_| sample(&bytes[..start], stamp.size))
-            }
+    let png = bytes.starts_with(b"\x89PNG\r\n\x1a\n");
+    let result = if (png || kind.is_some()) && stamp.size <= 24 << 20 {
+        let start = bytes.len();
+        bytes.resize(stamp.size as usize, 0);
+        f.read_exact(&mut bytes[start..])?;
+        if let Some(kind) = kind {
+            formats::decode(kind, &bytes)
+                .or_else(|| formats::describe(&bytes[..start], stamp.size))
+                .unwrap_or_else(|| sample(&bytes[..start], stamp.size))
         } else {
-            formats::describe(&bytes, stamp.size).unwrap_or_else(|| sample(&bytes, stamp.size))
-        };
+            thumbnail(&bytes).unwrap_or_else(|_| "PNG · E_IMG_DECODE".into())
+        }
+    } else if png || kind.is_some() {
+        format!("{} · E_IMG_SIZE · 24 MiB", kind.unwrap_or("PNG"))
+    } else if bytes.starts_with(b"GIF8")
+        || bytes.starts_with(b"BM")
+        || bytes.get(4..8) == Some(b"ftyp")
+            && matches!(
+                bytes.get(8..12),
+                Some(b"avif" | b"heic" | b"heix" | b"mif1")
+            )
+    {
+        "E_IMG_CODEC · PNG / JPEG / WebP".into()
+    } else {
+        formats::describe(&bytes, stamp.size).unwrap_or_else(|| sample(&bytes, stamp.size))
+    };
     stamp.verify(&f)?;
     Ok(result)
 }

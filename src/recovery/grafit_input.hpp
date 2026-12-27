@@ -215,7 +215,29 @@ void inputDraw() {
         label(part(3), edit ? operation==23?L("Onay eşleşmedi","Confirmation mismatch"):filePassword()?L("Parola uzunluğunu kontrol et","Check password length"):L("Geçersiz ad", "Invalid name") : string(t("Authentication failed")),
               18, red, 1);
 }
+int dragControl=-1;
+void moveControl(int x,bool release){
+    int id=dragControl;
+    if(id<0)return;
+    if(release)dragControl=-1;
+    if(jobLocked||backlightOff||statusOpen)return;
+    for(const auto &key:buttons)if(key.id==id && key.w>0){
+        tapX=clamp(x,key.x,key.x+key.w);
+        if(id==Brightness){
+            int percent=clamp((tapX-key.x)*100/key.w,5,100);
+            if(percent!=manualBrightness && !brightness(percent)){
+                dragControl=-1;
+                notice(L("Parlaklık denetimine erişilemiyor.","Brightness control unavailable."),Settings);
+            }else if(release)preferences(true);
+        }else press(id);
+        tapX=-1;
+        return;
+    }
+    dragControl=-1;
+}
 void tap(int x, int y, bool down, bool touch) {
+    if(!down && dragControl>=0){moveControl(x,true);return;}
+    if(down)dragControl=-1;
     if(colorTest>=0 && page==Home && !jobLocked && !backlightOff){
         if(touch && down){if(++colorTest>=5)colorTest=-1;dirty=true;}
         return;
@@ -225,16 +247,16 @@ void tap(int x, int y, bool down, bool touch) {
         return;
     }
     if (page == LockedScreen) {
+        if(openingLock)return;
         if (down) {
             cancelSlide();
             gesture = y;
         } else if (gesture >= 0) {
             slideTo(y);
             gesture = -1;
-            if (lockLift > H / 9) {
-                cancelSlide();
-                wake(touch);
-            } else if (lockLift) {
+            if (lockLift) {
+                openingLock=lockLift>H/9;
+                liftTouch=touch;
                 returnLift = lockLift;
                 returnStart = lockFrame = Clock::now();
             }
@@ -246,8 +268,10 @@ void tap(int x, int y, bool down, bool touch) {
         closeMenu();return;
     }
     if (termTouch(x,y,down)) return;
-    if(!down&&heldId>=0){
+    if(down && scrollFrame!=Clock::time_point{}){resetScroll();dirty=true;return;}
+    if(!down&&(heldId>=0||scrolling)){
         fileMotion(x,y);
+        if(scrolling){scrollTo(y,true);return;}
         if(dragging){releaseDrag(x,y);return;}
         int id=heldId;
         heldUntil={};heldId=-1;
@@ -274,6 +298,9 @@ void tap(int x, int y, bool down, bool touch) {
                     heldId=btn.id;heldUntil=Clock::now()+milliseconds(480);dirty=true;return;
                 }
             }
+            if(btn.id==Brightness||btn.id==PSlider||btn.id==3145){
+                dragControl=btn.id;moveControl(x,false);return;
+            }
             if (btn.id == Erase)
                 repeat = Clock::now() + milliseconds(480);
             touchPress = touch;
@@ -287,18 +314,15 @@ void tap(int x, int y, bool down, bool touch) {
 }
 bool physicalShift = false;
 void key(int code, int value) {
-    static Clock::time_point power{};
-    if (jobLocked || backlightOff || (jobRunning() && code == KEY_POWER)) {
-        if (code == KEY_POWER && value == 1) {
-            if (jobRunning())
-                screenLock();
-            sleepPanel(!backlightOff);
-        }
+    if(code==KEY_POWER){
+        if(value!=1)return;
+        if(backlightOff)sleepPanel(false);
+        else if(page==LockedScreen||jobLocked)sleepPanel(true);
+        else screenLock();
         return;
     }
-
+    if(jobLocked||backlightOff)return;
     if (statusOpen) {
-        power = {};
         if (value == 1) {
             if (code == KEY_ESC || code == KEY_BACK || code == KEY_ENTER || code == KEY_POWER)
                 press(Back);
@@ -337,27 +361,6 @@ void key(int code, int value) {
     if (code == KEY_LEFTCTRL || code == KEY_RIGHTCTRL) {
         ctrl = value;
         return;
-    }
-    if (code == KEY_POWER) {
-        if (value == 1)
-            power = Clock::now();
-        if (value || power == Clock::time_point{})
-            return;
-        code = Clock::now() - power >= milliseconds(750) ? KEY_ESC : KEY_ENTER;
-        power = {};
-        value = 1;
-        if (page == LockedScreen) {
-            wake(false);
-            return;
-        }
-        if ((page == Auth || page == WifiKey || page == EditName || page == Terminal) &&
-            code == KEY_ENTER) {
-            if (selection < int(buttons.size())) {
-                auto current = buttons[selection];
-                press(current.id, current.put);
-            }
-            return;
-        }
     }
     if (code == KEY_LEFTSHIFT || code == KEY_RIGHTSHIFT) {
         physicalShift = value;

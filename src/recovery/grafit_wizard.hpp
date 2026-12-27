@@ -180,9 +180,16 @@ void wizardPreview() {
     label(band(32, 7), done ? "/var/lib/uke-recovery/downloads/" : "SHA-256", 16, muted, 1);
     for (int i = 0; i < 2; i++)
         label(band(39 + i * 6, 6), wizardPlan[1].substr(i * 32, 32), 16, fg, 1);
+    bool details=wizardPlan.size()==6;
+    if(details){
+        const auto &profile=wizardPlan[2];
+        auto split=profile.rfind(" · ");
+        label(band(51,7),profile.substr(0,split),17,ready?mint:fg,1);
+        if(split!=string::npos)
+            label(band(58,6),profile.substr(split+4)+" · "+wizardPlan[3],16,muted,1);
+    }
     if (ready) {
-        label(band(52, 8), wizardPlan[2], 18, mint, 1);
-        label(band(60, 8),
+        label(band(64, 6),
               wizardPlan[3] + " · " + readableSize(strtoull(wizardPlan[4].c_str(), nullptr, 10)) +
                   "    boot · " + readableSize(strtoull(wizardPlan[5].c_str(), nullptr, 10)),
               17, fg, 1);
@@ -209,7 +216,9 @@ void wizardPreview() {
                                     "linux.img or userdata.img.")
                                 : L("Bu arşiv kullanılamaz. Yayıncı imzasını kontrol edin.",
                                     "Cannot use this archive. Check the publisher signature.");
-        paragraphs(band(55, 25), help, 17, red);
+        if(details)
+            label(band(64,6),L("Beyan edilen profil · Doğrulanmadı","Declared profile · Unverified"),16,amber(),1);
+        paragraphs(details?band(70,14):band(55,25),help,details?15:17,red);
     }
     int count = ready && !done ? 2 : 1;
     chip(band(83, 14).cell(0, 0, count, 1, u(9)), 571, L("Arşivler", "Archives"));

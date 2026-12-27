@@ -101,7 +101,8 @@ string dispatchService(const vector<string>& v){
         return string("{\"serial\":")+(serialLive?"true":"false")+
             ",\"wifi\":"+(netFd>=0&&!offlineFiles?"true":"false")+
             ",\"fedora_user\":"+(netFd>=0&&!guest()&&b&&status(b,23)?"true":"false")+
-            ",\"files_busy\":"+(serviceFiles?"true":"false")+
+            ",\"files_busy\":"+((serviceFiles||fileQueue||page==Transfer)?"true":"false")+
+            ",\"view\":\""+(page==Home?"home":page==Settings?"settings":page==Manager?"files":page==Network?"network":page==Usb?"usb":"other")+"\""+
             ",\"firmware_busy\":"+(checkingFirmware()?"true":"false")+
             ",\"battery\":"+to_string(health.capacity)+",\"slot\":"+to_string(slot)+
             ",\"task\":\""+taskName()+"\"}";
@@ -220,14 +221,20 @@ string dispatchService(const vector<string>& v){
     if(filesOnly && guest())return "error: Fedora account required";
     if(filesOnly && netFd>=0)return status(b,23)?"already running":"error: files unavailable";
     if(netFd<0 && (filesOnly || (group=="wifi"&&sub=="on"))){
-        if(jobRunning()||page==Manager||page==Details||page==Target||page==Backup)
-            return "error: finish the active job or leave the file manager";
+        if(jobRunning()||zipBusy||checkingFirmware()||page==Details||page==Target||
+            ((page==Manager||page==Backup) && (overlay!=Overlay::None || !clip.empty() ||
+              !marked.empty() || !picked.empty() || heldId>=0 || dragging || imageMount)))
+            return "error: finish the active job or pending file selection";
         switch(action(b,filesOnly?104:103,nullptr,nullptr)){
         case 0: break;
         case 9: return "error: another service owns the volume or layout is locked";
         case 13: return "error: serial owner is not a current Fedora administrator";
         case 16: return "error: release USB storage or finish file writes";
         default: return "error: service startup failed; check ukerec diag log";
+        }
+        if(page==Manager||page==Backup){
+            // A different worker has its own open handles and directory stamps.
+            forgetFiles();go(Home);
         }
         netClear();netFd=status(b,8);
         if(netFd<0)return "error: startup failed";
@@ -389,6 +396,7 @@ void pollService(){
         if(check||!result.starts_with("ready: ")){usbQuery(13,result);return;}
         lights.stop();
         if(usbQuery(13,"restarting: "+target)=="ok"){
+            restarting();
             usbQuery(16,target);
             screenLock();
         }
