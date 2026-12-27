@@ -207,6 +207,15 @@ debugfs -R 'cat /etc/systemd/system/uke-root-capacity.service' "$work/userdata.r
 debugfs -R 'cat /etc/senemos/kernel-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 debugfs -R 'cat /etc/senemos/userdata-update.conf' "$work/userdata.raw" | grep -Fx 'automatic=1'
 encryption=null
+if [[ $desktop_profile == plasma-mobile ]];then
+    # shellcheck source=../public/desktop-isolation.sh
+    # shellcheck disable=SC1091
+    source "$repo/src/public/desktop-isolation.sh"
+    public_mobile_readback "$work/userdata.raw" "$repo/src/public/mobile-account.sh" || {
+        echo "Mobile account enrollment or desktop isolation check failed" >&2
+        exit 1
+    }
+fi
 both_slots=${UKE_FASTBOOT_BOTH_SLOTS:-false}
 [[ $both_slots == true || $both_slots == false ]]
 if [[ $both_slots == true ]]; then
@@ -234,10 +243,6 @@ if [[ $channel == dev || $release =~ ^7[.]3[.]9-72-(unstable|senemos)$ ]]; then
         done
     else
         if [[ $desktop_profile == plasma-mobile ]];then
-            for path in /usr/lib/systemd/system/plasma-setup.service /usr/libexec/plasma-setup /etc/uke-first-encryption;do
-                info=$(LC_ALL=C debugfs -R "stat $path" "$work/userdata.raw" 2>&1) || exit 1
-                grep -Fq "File not found" <<<"$info" || exit 1
-            done
             support+=(/usr/bin/uke-control-qt /usr/share/applications/org.uke.ControlQt.desktop
                 /usr/libexec/uke-control-qt/root-encryption /usr/lib/pam.d/uke-root-encryption
                 /usr/share/polkit-1/actions/org.senemos.uke.root-encryption.policy)
@@ -483,7 +488,7 @@ TEXT
     if [[ $enrollment == true ]]; then
         echo 'Choose encryption in Plasma Setup or open Storage in Uke Control (Qt) later.' >> "$work/README.txt"
     elif [[ $desktop_profile == plasma-mobile ]];then
-        echo "Create the first account in compatible Recovery before login. Choose Storage in Uke Control (Qt) for encryption after login." >> "$work/README.txt"
+        echo "Open Uke Recovery 3.15.0 or later. Enter a username and confirm your password on the tablet, then boot Fedora. Choose Storage in Uke Control (Qt) for encryption after login." >> "$work/README.txt"
     else
         echo 'In Uke Control (GTK), select Status > Encrypt Linux disk and confirm with your account password.' >> "$work/README.txt"
     fi

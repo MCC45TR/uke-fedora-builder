@@ -2,14 +2,11 @@
 # No real users or privileged mounts. Build a fixture inside a throwaway user namespace.
 set -euo pipefail
 if [[ ${1:-} != inside ]];then
-    work=$(mktemp -d /tmp/tmp.XXXXXXXXXX)
-    trap 'chmod -R u+rwX "$work" 2>/dev/null || true; find "$work" -depth -delete' EXIT
-    unshare --map-auto --map-root-user --mount --pid --fork --net /usr/bin/bash "$0" inside "$work"
-    exit
+    exec unshare --map-auto --map-root-user --mount --pid --fork --net /usr/bin/bash "$0" inside
 fi
-[[ $(id -u) == 0 && $2 == /tmp/tmp.* && -d $2 && ! -L $2 ]]
-root=$2
-trap 'if [[ -d $root/home/ada ]];then rmdir "$root/home/ada";fi' EXIT
+[[ $(id -u) == 0 ]]
+root=$(mktemp -d)
+trap 'find "$root" -depth -delete' EXIT
 dir=$root/etc/uke-mobile-enrollment
 mkdir -p "$root"/{dev,home,usr/bin,lib64} "$dir"
 touch "$root/dev/null"

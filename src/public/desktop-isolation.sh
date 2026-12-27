@@ -53,3 +53,25 @@ public_desktop_isolation() {
     done
     printf 'Desktop isolation verified: %s; shared libraries permitted; installed transitive closure checked.\n' "$desktop"
 }
+
+# The serialized Mobile image must be usable before any account exists.
+public_mobile_readback() {
+    local image=$1 helper=$2 info path unit=uke-mobile-account.service
+    local marker=/etc/uke-mobile-enrollment
+    local LC_ALL=C
+    for path in /usr/lib/systemd/system/plasma-setup.service /usr/libexec/plasma-setup /etc/uke-first-encryption \
+                "$marker"/{request,creating,complete};do
+        info=$(LC_ALL=C debugfs -R "stat $path" "$image" 2>&1) || return 1
+        grep -Fq "File not found" <<<"$info" || return 1
+    done
+    LC_ALL=C debugfs -R "stat $marker" "$image" 2>/dev/null |
+        grep -E 'Type: directory[[:space:]]+Mode:[[:space:]]+0700' >/dev/null || return 1
+    LC_ALL=C debugfs -R "stat $marker/pending" "$image" 2>/dev/null |
+        grep -E 'Type: regular[[:space:]]+Mode:[[:space:]]+0600' >/dev/null || return 1
+    debugfs -R "cat $marker/pending" "$image" 2>/dev/null | cmp - <(printf 'uke-mobile-v1\n') || return 1
+    debugfs -R "cat /usr/libexec/uke-mobile-account" "$image" 2>/dev/null | cmp - "$helper" || return 1
+    debugfs -R "cat /etc/systemd/system/$unit" "$image" 2>/dev/null |
+        grep -Fx 'ExecStart=/usr/libexec/uke-mobile-account' >/dev/null || return 1
+    LC_ALL=C debugfs -R "stat /etc/systemd/system/multi-user.target.wants/$unit" "$image" 2>/dev/null |
+        grep -E 'Fast link dest: "(\.\.|/etc/systemd/system)/uke-mobile-account[.]service"' >/dev/null
+}

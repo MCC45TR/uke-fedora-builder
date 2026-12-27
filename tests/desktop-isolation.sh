@@ -45,3 +45,25 @@ for leak in uke-control-gui-qt uke-control-gui-gtk gdm gnome-shell gnome-session
     if public_desktop_isolation "$work/leak" cutefish >/dev/null 2>&1; then exit 1; fi
 done
 echo 'GNOME cannot inherit Plasma, KDE cannot inherit GNOME, and every selected session is required; Cutefish rejects every foreign desktop dependency.'
+
+# Exercise the archive guard on a serialized filesystem, without a loop device.
+root=$work/mobile
+dir=$root/etc/uke-mobile-enrollment
+units=$root/etc/systemd/system
+helper=$builder/src/public/mobile-account.sh
+mkdir -p "$units/multi-user.target.wants" "$root/usr/libexec"
+install -d -m0700 "$dir"
+printf 'uke-mobile-v1\n' >"$dir/pending"
+chmod 0600 "$dir/pending"
+install -m0755 "$helper" "$root/usr/libexec/uke-mobile-account"
+sed -n '/^\[Unit\]$/,/^UNIT$/ { /^UNIT$/!p; }' "$builder/src/public/desktop-setup.sh" >"$units/uke-mobile-account.service"
+ln -s ../uke-mobile-account.service "$units/multi-user.target.wants/"
+mkfs.ext4 -q -d "$root" -F "$work/fresh.ext4" 16M
+public_mobile_readback "$work/fresh.ext4" "$helper"
+debugfs -w -R 'write /dev/null /etc/uke-mobile-enrollment/request' "$work/fresh.ext4" >/dev/null 2>&1
+if public_mobile_readback "$work/fresh.ext4" "$helper";then exit 1;fi
+debugfs -w -R 'rm /etc/uke-mobile-enrollment/request' "$work/fresh.ext4" >/dev/null 2>&1
+public_mobile_readback "$work/fresh.ext4" "$helper"
+debugfs -w -R 'write /dev/null /usr/libexec/plasma-setup' "$work/fresh.ext4" >/dev/null 2>&1
+if public_mobile_readback "$work/fresh.ext4" "$helper";then exit 1;fi
+echo 'PASS Mobile profile serialized account and desktop isolation'
