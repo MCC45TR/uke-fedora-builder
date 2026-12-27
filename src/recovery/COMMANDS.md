@@ -1,4 +1,4 @@
-# Recovery 3.22.0 command guide
+# Recovery 3.22.1 command guide
 
 On the installed tablet, use `sudo uke-recoveryctl recovery-plan` to inspect
 both Recovery partitions without writing. Updating the signed

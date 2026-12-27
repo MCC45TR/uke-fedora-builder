@@ -56,7 +56,7 @@ bundle(){
 }
 bundle init "$app"
 # Contract with the versioned runtime loader in the pinned first stage.
-printf "%s\n" "UKE-RUNTIME-V1 3.22.0" >root/.uke-runtime-base
+printf "%s\n" "UKE-RUNTIME-V1 3.22.1" >root/.uke-runtime-base
 test -x "$sdk/guest/usr/bin/uke-guest-shell"
 cp -a "$sdk/guest" root/guest
 # Move the signed preview codecs into the file worker's runtime, without

@@ -320,8 +320,7 @@ pub(super) fn update(op: &str, slot: i32) -> io::Result<()> {
             && Path::new(LOCK).canonicalize()? == Path::new(LOCK),
         "Untrusted kernel lock",
     )?;
-    lock.try_lock()
-        .map_err(|_| io::Error::other("Boot update in progress"))?;
+    protect_slots(&lock)?;
     let parts = [probes::block(LABELS[0])?, probes::block(LABELS[1])?];
     need(
         parts[0].metadata()?.rdev() != parts[1].metadata()?.rdev(),
@@ -464,4 +463,29 @@ mod tests {
             .map(|v| runtime_rpm::version(&v).unwrap());
         assert_eq!(base(&b, &r).unwrap(), expected);
     }
+}
+
+// deploy::command holds the exclusive Recovery directory lock. Kernel
+// staging needs LOCK_EX on the kernel lock, while ukectl status, including
+// the transaction guard, opens its own descriptor and needs LOCK_SH.
+fn protect_slots(lock: &File) -> io::Result<()> {
+    lock.try_lock_shared()
+        .map_err(|_| io::Error::other("Boot update in progress"))
+}
+
+#[test]
+fn allows_slot_inspection_and_excludes_staging() {
+    let dir = std::env::temp_dir().join(format!("uke-slot-lock-{}", std::process::id()));
+    fs::create_dir(&dir).unwrap();
+    let open = || File::open(&dir).unwrap();
+    let (sync, status, stage) = (open(), open(), open());
+    protect_slots(&sync).unwrap();
+    status.try_lock_shared().unwrap();
+    assert!(stage.try_lock().is_err());
+    drop(status);
+    assert!(stage.try_lock().is_err());
+    drop(sync);
+    stage.try_lock().unwrap();
+    assert!(protect_slots(&open()).is_err());
+    fs::remove_dir(dir).unwrap();
 }

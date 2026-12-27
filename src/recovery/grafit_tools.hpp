@@ -386,7 +386,7 @@ void legacyDraw() {
         auto r = band(1, 74);
         int side = min(r.w, r.h);
         p.picture(8, {r.x + (r.w - side) / 2, r.y, side, side});
-        label(band(79, 14), "Uke Recovery    3.22.0", 24, fg, 1);
+        label(band(79, 14), "Uke Recovery    3.22.1", 24, fg, 1);
         return;
     }
     heading("Uke Recovery");

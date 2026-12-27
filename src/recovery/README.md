@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.22.0
+# Uke Linux Recovery 3.22.1
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -652,6 +652,11 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.22.1
+
+Recovery can read the current A/B status while holding off kernel writes.
+The two runtime updates still run under a single exclusive Recovery transaction.
 
 ### Recovery 3.22.0
 
