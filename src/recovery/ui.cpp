@@ -278,6 +278,7 @@ struct UI {
             press(Back);
     }
     void wipe() {
+        clearKeyPreview();
         explicit_bzero(pass.data(), pass.size());
         len = 0;
         reveal = {};
@@ -460,7 +461,7 @@ struct UI {
         return fileQueue || serviceFiles || page == Transfer || fsState == 2 || netBusy == 5 || netBusy >= 10;
     }
     void sleepPanel(bool off) {
-        if (off) cancelSlide();
+        if (off) { cancelSlide(); clearKeyPreview(); }
         if (off == backlightOff || getpid() != 1)
             return;
         auto path = string(grafit::health_detail::panel) + "bl_power";
@@ -477,6 +478,7 @@ struct UI {
         dirty = true;
     }
     void screenLock() {
+        clearKeyPreview();
         if(fileQueue&&paused)filePress(CancelCopy);
         if (serialLive && b) action(b,95,nullptr,nullptr);
         serialLive = false;
@@ -1290,6 +1292,7 @@ struct UI {
         }
     }
     void draw() {
+        if (!entryPage() || !keyboardVisible() || jobLocked || statusOpen) clearKeyPreview();
         dirty = false;
         buttons.clear();
         W = p.logicalW;
@@ -1579,6 +1582,7 @@ static int run(UI &ui) {
                     suspendRotation || touching ? -1 : status(ui.b,5);
             ui.pendingRotation=-1;
             if (r >= 0 && r != p.rot) {
+                ui.clearKeyPreview();
                 p.rotate(r);
                 mx = p.logicalW / 2;
                 my = p.logicalH / 2;
@@ -1595,6 +1599,7 @@ static int run(UI &ui) {
             ui.erase();
             ui.repeat = now + milliseconds(80);
         }
+        if (ui.previewKey.id >= 0 && now >= ui.previewKey.expiry) ui.clearKeyPreview();
         ui.scrollTick(now);
         ui.fileHeld(now);
         ui.slideFrame(now);
@@ -1646,7 +1651,7 @@ static int run(UI &ui) {
             due = min(due, activity + seconds(limit));
         if(ui.screenSeconds && !ui.backlightOff && activity+seconds(ui.screenSeconds)>now)
             due=min(due,activity+seconds(ui.screenSeconds));
-        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame})
+        for (auto t : {ui.reveal, ui.repeat, ui.heldUntil, ui.lockFrame,ui.scrollFrame, ui.previewKey.expiry})
             if (t != Clock::time_point{})
                 due = min(due, t);
         int timeout = max(1, int(duration_cast<milliseconds>(due - Clock::now()).count()));
@@ -1687,6 +1692,8 @@ static int run(UI &ui) {
             if (read(d.fd, &e, sizeof(e)) != sizeof(e)) {
                 close(d.fd);
                 d.fd = -1;
+                d.down = d.was = false;
+                ui.clearKeyPreview();
                 ui.repeat = {};
                 continue;
             }
@@ -1697,6 +1704,7 @@ static int run(UI &ui) {
             }
 #endif
             if (e.type == EV_SYN && e.code == SYN_DROPPED) {
+                ui.clearKeyPreview();
                 ui.cancelSlide();
                 ui.dragControl=-1;ui.resetScroll();
                 d.dropped = true;
@@ -1851,9 +1859,21 @@ extern "C" int display(Backend *b, const char *font, int preview) {
             return false;
         };
         assert(hit("ğ"));
+        assert(string_view(ui.previewKey.glyph)=="ğ");
+        ui.draw();
+        auto key = ui.previewKey.rect;
+        auto pop = ui.previewBounds();
+        assert(pop.x>=0 && pop.x+pop.w<=ui.W && pop.y>=0 && pop.y+pop.h<=key.y);
+        assert(p.pixels[(key.y+key.h/2)*ui.W+key.x+ui.u(4)]==ui.blue);
+        ui.previewRelease(ui.previewKey.minimum-milliseconds(1));
+        assert(ui.previewKey.expiry==ui.previewKey.minimum);
+        ui.previewRelease(ui.previewKey.minimum);
+        assert(ui.previewKey.id==-1 && !ui.previewKey.glyph[0]);
         ui.press(Shift);
         ui.draw();
         assert(hit("İ"));
+        ui.draw();
+        assert(string_view(ui.previewKey.glyph)=="İ" && !ui.shift);
         assert(string_view(ui.pass.data(), ui.len) == "ğİ" && ui.touched);
         ui.erase();
         assert(ui.len == 2);
@@ -1861,6 +1881,7 @@ extern "C" int display(Backend *b, const char *font, int preview) {
         assert(ui.reveal > Clock::now());
         ui.screenLock();
         assert(!ui.len && !ui.pass[0]);
+        assert(ui.previewKey.id==-1 && !ui.previewKey.glyph[0]);
         ui.tap(15, 710, true, true);
         ui.tap(15, 690, false, true);
         assert(ui.page == LockedScreen);

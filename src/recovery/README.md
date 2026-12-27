@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.16.0
+# Uke Linux Recovery 3.17.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -629,6 +629,13 @@ share an exclusive mount interval and release the filesystem after use.
 Unsafe links, unsupported values, insufficient space and invalid checksums
 are rejected. The legacy Fedora file is read only as a fallback. No
 passwords, server addresses, selected files or live grants are saved.
+
+### Recovery 3.17.0
+
+Automatic rotation now matches the native panel orientation in all four
+positions. The touch keyboard highlights the pressed key and shows a brief
+preview above it, including when typing passwords. Locking, blanking or
+leaving the keyboard clears the preview.
 
 ### Recovery 3.16.0
 

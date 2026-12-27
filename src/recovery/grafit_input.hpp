@@ -1,6 +1,80 @@
 // SPDX-License-Identifier: MIT
 static constexpr const char *seq[] = {"\033",    "\t",      "",       "",       "\033[H", "\033[F",
                                       "\033[5~", "\033[6~", "\033[A", "\033[B", "\033[D", "\033[C"};
+// Keep only the pressed key's geometry and a single printable glyph. Never
+// copy the input field, terminal sequences or a history into the overlay.
+struct KeyPreview {
+    int id = -1;
+    Rect rect{};
+    char glyph[5]{};
+    Clock::time_point minimum{}, expiry{};
+} previewKey;
+void clearKeyPreview() {
+    if (previewKey.id < 0) return;
+    explicit_bzero(previewKey.glyph,sizeof(previewKey.glyph));
+    previewKey = {};
+    dirty = true;
+}
+void previewDown(const Button &key, Clock::time_point now) {
+    clearKeyPreview();
+    if (!entryPage() || !keyboardVisible() || statusOpen || key.y < keyboardTop()) return;
+    if (key.id >= FirstKey && key.id < CtrlKey && !key.put.empty() &&
+        key.put.size() < sizeof(previewKey.glyph))
+        memcpy(previewKey.glyph,key.put.data(),key.put.size());
+    previewKey.id = key.id;
+    previewKey.rect = {key.x,key.y,key.w,key.h};
+    previewKey.minimum = now + milliseconds(115);
+    previewKey.expiry = now + milliseconds(900);
+    dirty = true;
+}
+void previewRelease(Clock::time_point now) {
+    if (previewKey.id < 0) return;
+    if (now >= previewKey.minimum) clearKeyPreview();
+    else previewKey.expiry = previewKey.minimum;
+}
+Rect previewBounds() const {
+    auto r = previewKey.rect;
+    int w = min(W, u(previewKey.glyph[0] ? 66 : 104)), h = u(63);
+    return {clamp(r.x+(r.w-w)/2,0,W-w),max(0,r.y-h-u(7)),w,h};
+}
+void drawPreview() {
+    if (previewKey.id < 0) return;
+    Rect key = previewKey.rect;
+    auto matches = [&](const Button &b) {
+        return b.id==previewKey.id && b.x==key.x && b.y==key.y && b.w==key.w && b.h==key.h;
+    };
+    auto pressed = find_if(buttons.begin(), buttons.end(), matches);
+    if (pressed == buttons.end()) { clearKeyPreview(); return; }
+    string_view title = previewKey.glyph;
+    if (title.empty()) {
+        switch (previewKey.id) {
+        case Shift: title="Shift";break;
+        case Erase: title="DEL";break;
+        case Space: title=t("Space");break;
+        case Caps: title="Caps";break;
+        case Symbols: title=symbol?"?123":"ABC";break;
+        case Layout: title=turkish?"TR":"EN";break;
+        case Unlock: title=t("Enter");break;
+        case CtrlKey: title="Ctrl";break;
+        case AltKey: title="Alt";break;
+        case SeqKey:
+            for(int i=0;i<12;++i) if(seq[i]==pressed->put)
+                title=terminalTitles[i];
+            break;
+        default: clearKeyPreview();return;
+        }
+    }
+    // Draw last so the preview floats over the preceding row. No hit target.
+    Rect pop = previewBounds();
+    Color accent = previewKey.id==Unlock ? mint : blue;
+    p.rounded(key,u(7),accent);
+    label(key,title,19,ink,1);
+    p.rounded(pop,u(15),bg);
+    p.rounded(pop.pad(u(2),u(2)),u(13),accent);
+    label(pop.pad(u(5),u(3)),title,previewKey.glyph[0]?38:21,ink,1);
+}
+static constexpr const char *terminalTitles[] = {"Esc","Tab","Ctrl","Alt","Home","End",
+                                                 "PgUp","PgDn","↑","↓","←","→"};
 void button(int id, string_view title, int x, int y, int w, int h, Color c, bool,
             string value = "") {
     Rect r = Rect{x + left, y, w, h}.pad(u(3), u(3));
@@ -23,6 +97,7 @@ void keyboardPopup(){
         int y=keyboardTop();
         p.rounded({left-u(5),y-u(5),W-2*left+u(10),bottom-y+u(1)},u(11),rule);
         keyboard(y);
+        drawPreview();
     }
 }
 void keyboard(int start) {
@@ -32,11 +107,9 @@ void keyboard(int start) {
         for (int i = 0; i < 12; i++) {
             Rect r = Rect{left, start, W, height}.cell(i, 0, 12, 1).pad(u(3), u(3));
             int id = i == 2 ? CtrlKey : i == 3 ? AltKey : SeqKey;
-            const char *titles[] = {"Esc",  "Tab",  "Ctrl", "Alt", "Home", "End",
-                                    "PgUp", "PgDn", "↑",    "↓",   "←",    "→"};
             bool active = i == 2 ? ctrlLatch : i == 3 ? altLatch : false;
             p.rounded(r, u(7), active ? blue : cell);
-            label(r, titles[i], 17, active ? ink : blue, 1);
+            label(r, terminalTitles[i], 17, active ? ink : blue, 1);
             hit(r, id, seq[i]);
         }
         start += height;
@@ -256,6 +329,8 @@ void moveControl(int x,bool release){
     dragControl=-1;
 }
 void tap(int x, int y, bool down, bool touch) {
+    if (down) clearKeyPreview();
+    else previewRelease(Clock::now());
     if(!down && dragControl>=0){moveControl(x,true);return;}
     if(down)dragControl=-1;
     if(colorTest>=0 && page==Home && !jobLocked && !backlightOff){
@@ -326,6 +401,7 @@ void tap(int x, int y, bool down, bool touch) {
             touchPress = touch;
             tapX = x;
             focus = false;
+            previewDown(chosenButton,Clock::now());
             press(chosenButton.id, chosenButton.put);
             touchPress = false;
             tapX = -1;

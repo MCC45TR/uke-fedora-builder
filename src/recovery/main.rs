@@ -137,7 +137,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.16.0";
+const VERSION: &str = "3.17.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -255,16 +255,15 @@ fn sample(path: &Path) -> Option<i32> {
     {
         return Some(-1);
     }
+    // SSC publishes mounted chassis axes. The native landscape scanout
+    // on Uke has its top edge on the negative Y side. Only auto uses this
+    // conversion; explicit panel rotations are already in scanout space.
     Some(if x.abs() > y.abs() {
-        if x > 0. {
-            1
-        } else {
-            3
-        }
+        if x > 0. { 3 } else { 1 }
     } else if y > 0. {
-        0
-    } else {
         2
+    } else {
+        0
     })
 }
 #[derive(Default)]
@@ -1587,8 +1586,8 @@ fn recovery_rotation_from_mounted_iio_axes() {
         let field=|k:&str|root.join(format!("in_{kind}_{k}"));
         fs::write(field("scale"),"0.000001\n").unwrap();
         fs::write(field("mount_matrix"),"0, 1, 0; -1, 0, 0; 0, 0, 1\n").unwrap();
-        for (x,y,z,r) in [(-9800000,0,0,0),(0,9800000,0,1),(9800000,0,0,2),(0,-9800000,0,3),
-            (0,0,9800000,-1), (7500000,-100000,6300000,2), (0,-7500000,6300000,3),
+        for (x,y,z,r) in [(-9800000,0,0,2),(0,9800000,0,3),(9800000,0,0,0),(0,-9800000,0,1),
+            (0,0,9800000,-1), (7500000,-100000,6300000,0), (0,-7500000,6300000,1),
             (3100000,0,9200000,-1), (6800000,6800000,0,-1), (14000000,0,0,-1)]{
             for (key,val) in [("x_raw",x),("y_raw",y),("z_raw",z)]{fs::write(field(key),val.to_string()).unwrap();}
             assert_eq!(sample(&root),Some(r));

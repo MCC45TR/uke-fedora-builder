@@ -1,4 +1,4 @@
-# Recovery 3.16.0 command guide
+# Recovery 3.17.0 command guide
 
 After local login, use `ukerec display rotate auto` and
 `ukerec display brightness auto`. Check `ukerec display status` for
