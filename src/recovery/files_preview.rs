@@ -144,7 +144,7 @@ pub(super) fn show(m: &Manager, src: &str, dst: &str) -> io::Result<String> {
         if let Some(kind) = kind {
             formats::decode(kind, &bytes)
                 .or_else(|| formats::describe(&bytes[..start], stamp.size))
-                .unwrap_or_else(|| sample(&bytes[..start], stamp.size))
+                .unwrap_or_else(|| format!("{kind} · E_IMG_DECODE"))
         } else {
             thumbnail(&bytes).unwrap_or_else(|_| "PNG · E_IMG_DECODE".into())
         }

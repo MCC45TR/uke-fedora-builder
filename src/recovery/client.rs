@@ -37,6 +37,7 @@ const GROUPS: &[&str] = &[
     "display",
     "update",
     "images",
+    "install",
     "check",
     "diag",
     "reboot",

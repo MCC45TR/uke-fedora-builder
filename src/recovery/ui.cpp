@@ -689,6 +689,7 @@ struct UI {
                 go(qrBack);
             break;
         case Auth:
+            if(request==OnlineUser){request=0;go(Network);break;}
             if(request==100){go(Usb);break;}
             if(request==98 && netFd>=0){go(Network);break;}
             [[fallthrough]];
@@ -702,6 +703,10 @@ struct UI {
         }
     }
     void unlock() {
+        if(page==Auth&&request==OnlineUser){
+            if(!touchPress||!validAccount(string_view(pass.data(),len))||onlineStep!=3||!mobileInstall()){error=1;dirty=true;return;}
+            onlineUser.assign(pass.data(),len);request=0;go(Network);return;
+        }
         if (page == WifiKey) {
             if (netTab == 4)
                 vaultSubmit();

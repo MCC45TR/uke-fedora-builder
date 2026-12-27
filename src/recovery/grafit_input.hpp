@@ -137,6 +137,7 @@ void inputDraw() {
     heading(page == WifiKey     ? L("Wi-Fi bağlantısı", "Join Wi-Fi")
             : term              ? string(t("System terminal"))
             : edit              ? editTitle()
+            : request==OnlineUser ? L("Kullanıcı adı","Username")
             : request==100 ? L("Tüm verileri sil ve kur","Erase all data and install")
             : request==98 ? L("SSH için parola ata","Set an SSH password")
             : request == Repair ? L("Onarım için kimliğinizi doğrulayın", "Authenticate for repair")
@@ -153,7 +154,9 @@ void inputDraw() {
             return;
         auto &ap = aps[netSelected];
         label(part(0), ap[1] + "   ·   " + freqBand(ap[2]) + "   ·   " + ap[4], 20, fg, 1);
-    } else if (!edit && request==100)
+    } else if (!edit && request==OnlineUser)
+        label(part(0),"Plasma Mobile",19,fg,1);
+    else if (!edit && request==100)
         label(part(0),L("Onay için yazın · ERASE USERDATA","Type to confirm · ERASE USERDATA"),19,red,1);
     else if (!edit && request==98)
         label(part(0), L("recovery · Yalnızca RAM · 5 dakika","recovery · RAM only · 5 minutes"),18,mint,1);
@@ -184,7 +187,7 @@ void inputDraw() {
                      : L("Wi-Fi parolası", "Wi-Fi password"))
           : !len                          ? (edit ? operation==23?L("Onay için WRITE yaz","Type WRITE to confirm"):filePassword()?L("Parola · 8–128 bayt","Passphrase · 8–128 bytes"):operation==16?L("Dosya adı","File name"):L("Ad", "Name")
                                                   : string(request == Decrypt ? t("Disk passphrase") : t("Password")))
-          : (edit&&!filePassword()) || Clock::now() < reveal ? string_view(pass.data(), len)
+          : request==OnlineUser || (edit&&!filePassword()) || Clock::now() < reveal ? string_view(pass.data(), len)
                                           : string_view(mask),
           20, len ? fg : muted);
     if (page == WifiKey) {
@@ -195,6 +198,10 @@ void inputDraw() {
              netSave);
         chip(part(3), Unlock, L("Bağlan", "Connect"), true);
         return;
+    }
+    if(!edit && request==OnlineUser){
+        chip(part(2),Unlock,L("Kaydet","Save"),true);
+        label(part(3),"a–z · 0–9 · _ · -",16,error?red:muted,1);return;
     }
     if(!edit && request==100){
         chip(part(2),Unlock,L("Sil ve kur","Erase and install"),true);

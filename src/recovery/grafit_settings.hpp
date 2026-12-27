@@ -26,7 +26,7 @@ void preferences(bool save) {
         if(locale.size()>=sizeof(pref.language)){preferenceError=true;return;}
         memcpy(pref.language,locale.data(),locale.size());
         if(!memcmp(&pref,&previousPrefs,sizeof(pref)))return;
-        preferenceError=!authenticated()||recovery_preferences(b,&pref,true)!=0;
+        preferenceError=recovery_preferences(b,&pref,true)!=0;
         if(!preferenceError) previousPrefs=pref;
         return;
     }
@@ -353,7 +353,7 @@ void settings() {
         p.picture(8, {r.x, r.y, r.h, r.h});
         r.x += r.h + u(12);
         r.w -= r.h + u(12);
-        label(r, "Uke Recovery    3.13.0", 23, fg);
+        label(r, "Uke Recovery    3.14.0", 23, fg);
         hit(line(3), AboutIcon);
         rowInfo(line(16), L("Cihaz", "Device"), b ? product_name() : "POCO Pad X1");
         rowInfo(line(27), L("Çekirdek", "Kernel"), versionText());

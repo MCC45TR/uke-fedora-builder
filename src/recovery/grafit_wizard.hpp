@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Part of UI. Network's authenticated socket is the only archive broker.
+#include "grafit_online.hpp"
 int wizardSource = 0;
 NetworkRows wizardFiles;
 string wizardKey, wizardPath;
@@ -12,6 +13,7 @@ static constexpr const char *wizardValues[][7] = {{"", "fedora45", "fedora-rawhi
                                                   {"", "ext4", "btrfs", "f2fs", "xfs", "zfs"},
                                                   {"", "singb", "multib", "sbab"}};
 void wizardClear() {
+    onlineReset();
     wizardSource = 0;
     wizardFiles.clear();
     wizardProfile = {};
@@ -21,6 +23,7 @@ void wizardClear() {
     wizardKey.clear();
 }
 bool wizardBack() {
+    if(onlineBack())return true;
     if (netBusy)
         return netBusy >= 20;
     if (!wizardFilter && wizardPlan.empty())
@@ -52,6 +55,14 @@ vector<int> wizardMatches() {
     return matches;
 }
 void wizardReply(int op, int code, const string &data) {
+    if(op==24){
+        onlineResult=code?"E_IPC":data;
+        if(!code&&onlineResult=="E_ROOT_ACTIVE"){
+            auto block=onlineStorage();
+            if(!block.empty())onlineResult=block;else onlineProgress=6;
+        }
+        return;
+    }
     netFailed = code;
     if (code) {
         netMessage =
@@ -81,6 +92,7 @@ void wizardReply(int op, int code, const string &data) {
         wizardPath = data;
 }
 void wizardAction(int id) {
+    if(onlineStep>=0||id==579){onlineAction(id);return;}
     if (netBusy)
         return;
     if (id == 571) {
@@ -227,6 +239,7 @@ void wizardPreview() {
              true);
 }
 void wizardDraw() {
+    if(onlineStep>=0){onlineDraw();return;}
     if (netBusy) {
         label(band(29, 15),
               netBusy == 22 ? L("İmza ve içerik denetleniyor…", "Checking signature and contents…")
@@ -248,10 +261,10 @@ void wizardDraw() {
         wizardPreview();
         return;
     }
-    string titles[] = {"GitHub", L("Yerel ZIP", "Local ZIP"), "USB", L("Filtre", "Filters")};
+    string titles[] = {"GitHub", L("Yerel ZIP", "Local ZIP"), "USB", L("Filtre", "Filters"), L("Çevrimiçi","Online")};
     int gap = u(8);
-    for (int i = 0; i < 4; i++)
-        chip(band(13, 11).cell(i, 0, 4, 1, gap), 560 + i, titles[i],
+    for (int i = 0; i < 5; i++)
+        chip(band(13, 11).cell(i, 0, 5, 1, gap), i==4?579:560 + i, titles[i],
              i == wizardSource || (i == 3 && wizardProfile != array<int, 5>{}));
     auto matches = wizardMatches();
     auto &rows = wizardSource ? wizardFiles : assets;

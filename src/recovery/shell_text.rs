@@ -3,7 +3,7 @@ use super::{pattern::Pattern, *};
 #[path = "shell_awk.rs"]
 mod awk;
 #[path = "shell_json.rs"]
-mod json;
+pub(crate) mod json;
 fn take<'a>(args: &mut &[&'a str]) -> Result<&'a str> {
     let (&value, rest) = args.split_first().ok_or_else(bad)?;
     *args = rest;

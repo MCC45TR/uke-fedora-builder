@@ -2,6 +2,7 @@
 // Offline PC fixture. No physical device or real account can enter this worker.
 use std::{ffi::CString, os::unix::net::UnixStream, path::Path};
 const ROOT: &str = "/system";
+mod online { pub fn check(_: &str, _: impl FnMut(&str) -> std::io::Result<()>) -> std::io::Result<String> { Err(std::io::ErrorKind::PermissionDenied.into()) } }
 mod rescue { pub fn worker(_: u8) -> std::io::Result<String> { Err(std::io::ErrorKind::PermissionDenied.into()) } }
 fn partition() -> Option<String> {
     None

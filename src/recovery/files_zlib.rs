@@ -48,6 +48,9 @@ fn update(crc: usize, data: &[u8]) -> usize {
 // The shell accepts a single bounded gzip member. Reject trailing members,
 // truncated streams and outputs that would exceed its response budget.
 pub(crate) fn gzip(input: &[u8], limit: usize, encode: bool) -> io::Result<Vec<u8>> {
+    codec(input, limit, encode, 31)
+}
+fn codec(input: &[u8], limit: usize, encode: bool, window: i32) -> io::Result<Vec<u8>> {
     if limit > 16 << 20 || input.len() > 16 << 20 {
         return Err(error(27));
     }
@@ -64,7 +67,7 @@ pub(crate) fn gzip(input: &[u8], limit: usize, encode: bool) -> io::Result<Vec<u
         if encode {
             deflateInit2_(&mut z, 6, 8, 31, 8, 0, zlibVersion(), size)
         } else {
-            inflateInit2_(&mut z, 31, zlibVersion(), size)
+            inflateInit2_(&mut z, window, zlibVersion(), size)
         }
     };
     if rc != 0 {
@@ -181,4 +184,16 @@ pub(super) fn stream(
         }
     }
     result
+}
+
+pub(super) fn metadata(data: &[u8], length: usize, method: u16, crc: u32) -> io::Result<Vec<u8>> {
+    let bytes = match method {
+        0 => data.to_vec(),
+        8 => codec(data, length, false, -15)?,
+        _ => return Err(error(74)),
+    };
+    if bytes.len() != length || update(0, &bytes) as u32 != crc {
+        return Err(error(74));
+    }
+    Ok(bytes)
 }

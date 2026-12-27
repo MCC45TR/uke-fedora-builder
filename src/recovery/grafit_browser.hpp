@@ -387,12 +387,12 @@ void showFile(){
     }
     clearPreview();
     if(!fileOp(16,pathName(),"",&previewData))return;
-    if(previewData.starts_with("E_IMG_CODEC"))
+    if(previewData.starts_with("E_IMG_CODEC")||previewData=="SVG · E_IMG_CODEC")
         previewData=L("Bu biçim desteklenmiyor. PNG, JPEG veya WebP seçin.","Unsupported image. Choose PNG, JPEG or WebP.");
     else if(previewData.find(" · E_IMG_SIZE")!=string::npos)
         previewData=L("Görsel 24 MiB sınırını aşıyor.","Image exceeds 24 MiB.");
-    else if(previewData=="PNG · E_IMG_DECODE")
-        previewData=L("PNG eksik, bozuk veya çok büyük.","PNG incomplete, corrupt or too large.");
+    else if(previewData.ends_with(" · E_IMG_DECODE"))
+        previewData=previewData.substr(0,previewData.find(" ·"))+L(" · Görsel çözülemedi. Boyutu ve biçimi kontrol edin."," · Cannot decode. Check dimensions and format.");
     overlay=viewMode==2?Overlay::None:Overlay::Preview;
     dirty=true;
 }

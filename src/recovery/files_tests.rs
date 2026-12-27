@@ -316,7 +316,9 @@ fn passive_media_samples_are_bounded() {
     }
     assert!(preview(&unpack_hex("ff d8 ff c0 00 08 08 00 10 00 20 00")).contains("32 × 16"));
     assert!(preview(b"%PDF-1.4\n/Title (Example)\n(abc) Tj").contains("Example"));
-    assert!(preview(b"<svg><script>alert(1)</script></svg>").starts_with("SVG"));
+    assert_eq!(preview(b"<svg><script>alert(1)</script></svg>"),"SVG · E_IMG_CODEC");
+    assert_eq!(preview(b"\xff\xd8\xffinvalid code"),"JPEG · E_IMG_DECODE");
+    assert_eq!(preview(b"RIFF0000WEBPcode"),"WebP · E_IMG_DECODE");
     assert!(preview(b"\0\0\0\x18ftypisomavc1").contains("avc1"));
     let mut wav=unpack_hex("52 49 46 46 84 00 00 00 57 41 56 45 66 6d 74 20 10 00 00 00 01 00 01 00 40 1f 00 00 80 3e 00 00 02 00 10 00 64 61 74 61 60 00 00 00");
     wav.resize(140, 0x55);

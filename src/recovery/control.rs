@@ -26,6 +26,7 @@ ukerec files cp|mv home/source home/destination | files status|cancel
 ukerec firmware list|verify|audit|status | firmware stage RELEASE CONFIRM (offline import only)
 ukerec backup status|list|snapshots | backup usb|full|incremental PASSPHRASE | backup remote USER@HOST PASSPHRASE
 ukerec update status|check|apply CONFIRM|repair CONFIRM | images list|download ID
+ukerec install check stable|dev plasma|gnome|mobile bash|fish|zsh (read-only)
 ukerec diag [wifi|power|cpu|usb|log|rotation|network|memory|mounts|thermal|storage|services]
 ukerec backup snapshot CONFIRM | backup clone ID CONFIRM | check packages|system
 ukerec log | ukerec mfetch | ukerec power | ukerec rotation | ukerec thermal

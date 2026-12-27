@@ -59,17 +59,17 @@ const RAM:&str="/run/uke-upload";
 const PAYLOAD:&str="/run/uke-upload/payload.zip";
 fn accepted_size(len:u64)->bool {
     unsafe extern "C" { fn oem_size(n:u64)->i32; }
-    len==LENGTH || unsafe { oem_size(len) == 1 }
+    (64 << 20..=MAX_RAM_ZIP).contains(&len) || unsafe { oem_size(len) == 1 }
 }
-const LENGTH:u64=2293004063;
+const MAX_RAM_ZIP:u64=3072<<20;
 fn available()->u64{
     crate::read("/proc/meminfo").lines().find_map(|s|s.strip_prefix("MemAvailable:")?.split_whitespace().next()?.parse::<u64>().ok()).unwrap_or(0)*1024
 }
 fn ram_dir()->io::Result<()>{
-    check(available()>=LENGTH+(2<<30))?;
+    check(available()>=(64<<20)+(2<<30))?;
     if !Path::new(RAM).exists(){fs::DirBuilder::new().mode(0o700).create(RAM)?;}
     if !crate::read("/proc/self/mountinfo").lines().any(|s|s.split_whitespace().nth(4)==Some(RAM)&&s.contains(" - tmpfs ")){
-        check(mount_fs("tmpfs",RAM,"tmpfs",14,"mode=0700,size=2300m,nr_inodes=16"))?;
+        check(mount_fs("tmpfs",RAM,"tmpfs",14,"mode=0700,size=3072m,nr_inodes=16,noswap"))?;
     }
     check(!Path::new(PAYLOAD).try_exists()?)
 }
@@ -98,7 +98,7 @@ pub fn receive(b:&mut Backend,adb:bool)->io::Result<()> {
         check(files.next().is_none())?;
         let source=File::options().read(true).custom_flags(0x20000).open(path)?;
         let length=source.metadata()?.len();
-        check(accepted_size(length))?;
+        check(accepted_size(length) && available()>=length+(2<<30))?;
         let mut source=source.take(length);
         let mut target=temporary(Path::new(RAM))?;
         check(io::copy(&mut source,&mut target)?==length)?;

@@ -242,8 +242,7 @@ pub(super) fn describe(b: &[u8], size: u64) -> Option<String> {
             .map(|(w, h)| format!("  ·  {w} × {h}"))
             .unwrap_or_default();
         return Some(format!(
-            "{kind}{d}  ·  {size} B\n{}",
-            preview::sample(&b[..b.len().min(4096)], size)
+            "{kind}{d} · E_IMG_DECODE"
         ));
     }
     if let Some(w) = wave(b) {
@@ -298,10 +297,7 @@ pub(super) fn describe(b: &[u8], size: u64) -> Option<String> {
     if after(&b[..b.len().min(1024)], b"<svg").is_some() {
         let text = std::str::from_utf8(b).ok()?;
         if text.trim_start().starts_with('<') {
-            return Some(format!(
-                "SVG   ·   XML   ·   {size} B\n{}",
-                preview::sample(b, size).replace("><", ">\n<")
-            ));
+            return Some("SVG · E_IMG_CODEC".into());
         }
     }
     None

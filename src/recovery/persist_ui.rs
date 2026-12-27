@@ -121,7 +121,7 @@ extern "C" fn recovery_preferences(b: &mut crate::Backend, p: &mut Prefs, save: 
         || save
             && (!b.touched
                 || b.guest_active
-                || !b.authenticated()
+                || !b.preferences_session()
                 || b.layout_frozen
                 || b.provision_media)
     {

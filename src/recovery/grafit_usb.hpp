@@ -5,6 +5,7 @@ int usbSelected = 0;
 bool usbError = false;
 bool zipVerified=false, zipBusy=false;
 string zipStatus;
+string zipProfile;
 void zipProgress(string message) {
     zipStatus=message;
     dirty=true;
@@ -13,6 +14,7 @@ void zipProgress(string message) {
 void zipCheck(bool install){
     using namespace grafit::fastboot;
     zipVerified=false;
+    zipProfile.clear();
     if(install) sessionLive=false;
     zipBusy=true;
     usbTab=4;
@@ -35,6 +37,22 @@ void zipCheck(bool install){
             zipBusy=false;
             dirty=true;
             return;
+        }
+        if(!install){
+#ifndef GRAFIT_UI_TEST
+            extern int fastboot_profile(int,char *,size_t) asm("fastboot_profile");
+            char summary[768]={};
+            if(!fastboot_profile(file.fd,summary,sizeof(summary)))zipProfile=summary;
+            int compat=grafit::fastboot::compatibility(file.fd);
+            if(compat){
+                zipStatus=compat==1?L("E_OLDER · Eski çekirdek","E_OLDER · Older kernel"):L("E_ZIP_VERSION · Sürüm doğrulanamadı","E_ZIP_VERSION · Unverified version");
+                zipBusy=false;dirty=true;return;
+            }
+#endif
+            if(!zipProfile.empty() && st.st_size!=off_t(grafit::fastboot::size)){
+                zipStatus=L("Profil okundu · Yazma yetkisi yok","Profile only · Write unavailable");
+                zipBusy=false;dirty=true;return;
+            }
         }
         if(install)grafit::fastboot::install(file.fd,slot,progress);
         else grafit::fastboot::verify(file.fd,progress);
@@ -60,6 +78,11 @@ void zipPanel(){
         chip(band(62,15),736,L("USB bellekten oku","Read USB drive"));
         chip(band(81,15),737,"ADB sideload",true);
     }else{
+        if(!zipVerified&&!zipProfile.empty()){
+            istringstream s(zipProfile);string line;
+            for(int i=0;i<4&&getline(s,line);i++)label(band(16+i*8,8),line,18,fg,1);
+            label(band(49,10),L("Doğrulanmamış ZIP · Bölümler korunuyor","Untrusted ZIP · Partitions unchanged"),16,amber(),1);
+        }else
         paragraphs(band(18,41),zipVerified?L("Temiz kurulum tüm kullanıcı verilerini siler. super, userdata ve etkin dtbo ile boot değişir. Yedeğinizi ve harici kurtarma yolunuzu doğrulayın.","Clean installation erases all user data. Writes super, userdata and active dtbo and boot. Verify your backups and external recovery path."):L("Fedora kurulumu için dört imaj doğrulanır. Xiaomi firmware ZIP’i yalnızca denetlenir. Bölümlere yazılmaz.","Verify four Fedora images for installation. Xiaomi firmware verification never writes partitions."),19,zipVerified?red:fg);
         chip(band(61,15),zipVerified?739:738,zipVerified?L("Yedek aldım · Kurulumu incele","Backup verified · Review install"):L("ZIP’i doğrula","Verify ZIP"),true);
         chip(band(81,15),740,L("RAM kopyasını sil","Discard RAM copy"));
@@ -329,11 +352,11 @@ bool usbPress(int id) {
         usbTab=id==1057?5:0;dirty=true;
         return id==1058?usbPress(622):true;
     }
-    if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipVerified=false;dirty=true;return true;}
+    if(id==621 && page==Usb && usbTab==0 && b && touchPress && status(b,22)==1){usbTab=4;zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;}
     if (id>=735 && id<=740){
         if(!b || !touchPress || page!=Usb || zipBusy || (id!=735 && usbTab!=4))return true;
         if(id==735){
-            usbTab=4; zipStatus.clear();zipVerified=false;dirty=true;return true;
+            usbTab=4; zipStatus.clear();zipProfile.clear();zipVerified=false;dirty=true;return true;
         }
         if(netFd>=0||serialLive){notice(L("Önce ağ ve seri kabuğu durdurun.","Stop networking and serial first."),Usb);return true;}
         if(id==737)endSession();
@@ -342,11 +365,11 @@ bool usbPress(int id) {
             zipVerified=false;
             zipProgress(id==736?L("USB okunuyor…","Reading USB…"):L("ADB başlatılıyor…","Starting ADB…"));
             error=action(b,id==736?99:96,nullptr,nullptr);
-            zipStatus.clear();
+            zipStatus.clear();zipProfile.clear();
             if(error){zipStatus=L("USB, ZIP boyutu ve boş RAM’i denetleyin.","Check USB, ZIP size and free RAM.");error=0;}
             else if(id==737){request=96;go(Sharing);}
         }else if(id==740){
-            if(!action(b,101,nullptr,nullptr)){zipVerified=false;zipStatus.clear();}
+            if(!action(b,101,nullptr,nullptr)){zipVerified=false;zipStatus.clear();zipProfile.clear();}
         }else if(id==738)zipCheck(false);
         else if(id==739 && zipVerified){
             if(!guest()&&!authenticated()){begin(FileAuth,Usb);return true;}

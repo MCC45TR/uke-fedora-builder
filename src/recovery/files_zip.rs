@@ -55,6 +55,9 @@ struct Archive {
     bytes: u64,
 }
 fn central(f: &File, size: u64) -> io::Result<(u64, usize, Vec<u8>)> {
+    directory(f,size,false)
+}
+fn directory(f:&File,size:u64,metadata_only:bool)->io::Result<(u64,usize,Vec<u8>)>{
     cap(size <= MAX_ZIP)?;
     check_zip(size >= 22)?;
     let mut tail = vec![0; size.min(65535 + 22) as usize];
@@ -68,8 +71,17 @@ fn central(f: &File, size: u64) -> io::Result<(u64, usize, Vec<u8>)> {
     let count = word(end, 10) as usize;
     let len = dword(end, 12) as u64;
     let offset = dword(end, 16) as u64;
+    let mut pos=start+i as u64;
+    if metadata_only && i>=76 && pos==offset+len+76 {
+        let r=&tail[i-76..i];
+        let long=|n:usize|u64::from_le_bytes(r[n..n+8].try_into().unwrap());
+        check_zip(&r[..4]==b"PK\x06\x06" && long(4)==44 && long(16)==0 &&
+            long(24)==count as u64 && long(32)==count as u64 && long(40)==len && long(48)==offset &&
+            &r[56..60]==b"PK\x06\x07" && dword(r,60)==0 && long(64)==offset+len && dword(r,72)==1)?;
+        pos-=76;
+    }
     check_zip(
-        dword(end, 4) == 0 && word(end, 8) as usize == count && offset + len == start + i as u64,
+        dword(end, 4) == 0 && word(end, 8) as usize == count && offset + len == pos,
     )?;
     cap(count <= MAX_ITEMS && len <= MAX_CENTRAL)?;
     let mut bytes = vec![0; len as usize];
@@ -358,4 +370,44 @@ pub(super) fn create(
         }
         Ok(())
     })
+}
+
+// Metadata-only reader for mixed ZIP32/ZIP64 fastboot bundles. No image
+// extraction here. The manifest and flash plan themselves must be ZIP32.
+pub(crate) fn fastboot_fields(f:&File)->io::Result<(String,String)> {
+    let (end,count,data)=directory(f,f.metadata()?.len(),true)?;
+    cap(count<=128)?;
+    let mut tail=&data[..];
+    let mut result=[None,None];
+    let mut names=BTreeSet::new();
+    for _ in 0..count {
+        let row=tail;
+        check_zip(row.len()>=46 && &row[..4]==CENTRAL && word(row,34)==0)?;
+        let n=word(row,28) as usize;
+        let next=46+n+word(row,30) as usize+word(row,32) as usize;
+        check_zip(next<=row.len() && n>0 && n<=128)?;
+        let name=&row[46..46+n];
+        check_zip(names.insert(name) && name.iter().all(|v|v.is_ascii_alphanumeric() || b"._-".contains(v)))?;
+        tail=&row[next..];
+        let idx=match name { b"manifest.json"=>0,b"fastboot-info.txt"=>1,_=>continue };
+        let (packed,size)=(dword(row,20) as usize,dword(row,24) as usize);
+        let start=dword(row,42) as u64;
+        cap(packed<=256*1024 && size<=256*1024)?;
+        let mut header=[0u8;30];
+        f.read_exact_at(&mut header,start)?;
+        check_zip(&header[..4]==b"PK\x03\x04" && word(row,8)&!0x806==0 &&
+            header[6..10]==row[8..12] && word(&header,26) as usize==n &&
+            header[14..18]==row[16..20])?;
+        let mut actual=vec![0;n];
+        f.read_exact_at(&mut actual,start+30)?;
+        let pos=start+30+n as u64+word(&header,28) as u64;
+        check_zip(actual==name && pos+packed as u64<=end)?;
+        let mut compressed=vec![0;packed];
+        f.read_exact_at(&mut compressed,pos)?;
+        let bytes=zlib::metadata(&compressed,size,word(row,10),dword(row,16))?;
+        result[idx]=Some(String::from_utf8(bytes).map_err(|_|error(74))?);
+    }
+    check_zip(tail.is_empty())?;
+    let [manifest,plan]=result;
+    Ok((manifest.ok_or_else(||error(74))?,plan.ok_or_else(||error(74))?))
 }

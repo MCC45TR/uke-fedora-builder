@@ -16,7 +16,7 @@ mod tools;
 #[path = "files_zip.rs"]
 mod zip;
 pub(crate) use source::image_source;
-pub(crate) use zip::gzip;
+pub(crate) use zip::{gzip,fastboot_fields};
 // A short-lived file broker. All filesystem requests run with the authenticated
 // user's credentials and no supplementary groups. Neither root is a UI path.
 use std::{

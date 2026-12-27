@@ -105,7 +105,7 @@ void netSend(int op, string_view arg = {}, bool withKey = false) {
         return;
     }
     // Mirror the broker's session teardown as soon as the operation starts.
-    if (op == 3 || op == 7 || (op > 10 && !(op>=40 && op<=46) && op!=50 && !(op>=53 && op<=59) && !(op>=80 && op<=91) && !(op>=96 && op<=107) && op!=65 && op!=72 && op!=13 && op!=14))
+    if (op == 3 || op == 7 || (op > 10 && op!=24 && !(op>=40 && op<=46) && op!=50 && !(op>=53 && op<=59) && !(op>=80 && op<=91) && !(op>=96 && op<=107) && op!=65 && op!=72 && op!=13 && op!=14))
         remoteInfo.clear();
     if (op == 3 || op == 66)
         wifiFailed = false;
@@ -160,6 +160,12 @@ void netRead() {
         auto data = netWire.substr(3, count);
         netWire.erase(0, count + 3);
         dirty = true;
+        if(code==2 && op==24){
+            if(shellOperation==op){lastServiceResult="checking "+data;continue;}
+            if(data.starts_with("1 ")){int count=0;istringstream input(data.substr(2));if(input>>count&&count>0&&count<1024){onlinePackages=count;onlineProgress=1;}}
+            if(data.size()==1&&data[0]>='1'&&data[0]<='5')onlineProgress=data[0]-'0';
+            continue;
+        }
         if (code == 2 && op == 5) {
             istringstream stream(data);
             stream >> downloaded >> downloadSize;

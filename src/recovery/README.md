@@ -1,4 +1,4 @@
-# Uke Linux Recovery 3.13.0
+# Uke Linux Recovery 3.14.0
 
 See the [file manager](FILETOOLS.md), [Rust shell](SHELL.md), [system diagnostics](DIAGNOSTICS.md) and [command reference](COMMANDS.md).
 
@@ -551,6 +551,12 @@ the network session. Full and incremental backups require a passphrase.
 Signed system package maintenance excludes the kernel, boot and Recovery.
 Disk layout changes, erasure and USB authorization still use the panel.
 
+
+### Recovery 3.14.0
+
+The Online tab checks the selected Fedora profile, network and repository availability. It compares the newest advertised kernel against the running version. The check never formats a mounted system. The tablet asks for a username only for Plasma Mobile. Password creation, disk activation and the final reboot require a separate installation stage.
+
+The RAM viewer reads manifest and Fastboot targets from local ZIPs up to 3 GiB. This inspection never authorizes writes. Only the independently pinned installation profile can enter the existing write flow.
 
 ### Recovery 3.13.0
 

@@ -12,11 +12,13 @@ mod deploy;
 mod encrypted;
 mod fedora;
 mod files;
+mod fastboot_profile;
 mod firmware;
 mod images;
 mod maintenance;
 mod mtp;
 mod network;
+mod online;
 mod recovery_log;
 mod preferences;
 mod ramnet;
@@ -134,7 +136,7 @@ fn choose_partition(mut devices: Vec<(String, String, String)>) -> Option<String
         _ => None,
     }
 }
-const VERSION: &str = "3.13.0";
+const VERSION: &str = "3.14.0";
 unsafe extern "C" {
     fn getppid() -> i32;
     #[cfg(not(test))]
@@ -483,6 +485,12 @@ impl Backend {
         }
         self.file_user = None;
         files::release(self);
+    }
+    fn preferences_session(&mut self)->bool {
+        if !self.network_active{return self.authenticated();}
+        !self.guest_active && self.touched && self.resume_user.as_ref().is_some_and(|(_,uid,gid)|
+            self.network_owner==Some((*uid,*gid))) &&
+            self.network_files.as_ref().is_some_and(|link|files::alive(&link.0))
     }
     fn authenticated(&mut self) -> bool {
         // A status query during a fresh repair login must not discard its challenge.
@@ -1489,4 +1497,22 @@ fn recovery_rotation_from_mounted_iio_axes() {
         }
     }
     fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn settings_require_same_unlocked_network_owner(){
+    use std::os::unix::net::UnixStream;
+    let (channel,peer)=UnixStream::pair().unwrap();
+    let mut b=Backend{touched:true,network_active:true,network_owner:Some((1000,1000)),
+        network_files:Some(fedora::Link(channel)),..Default::default()};
+    assert!(!b.preferences_session());
+    b.resume_user=Some(("local".into(),1001,1000));
+    assert!(!b.preferences_session());
+    b.resume_user=Some(("local".into(),1000,1000));
+    assert!(b.preferences_session());
+    b.guest_active=true;
+    assert!(!b.preferences_session());
+    b.guest_active=false;
+    drop(peer);
+    assert!(!b.preferences_session());
 }

@@ -15,7 +15,7 @@ mod pattern;
 #[path = "shell_session.rs"]
 mod session;
 #[path = "shell_text.rs"]
-mod text;
+pub(crate) mod text;
 pub(super) use session::Session;
 use std::{
     fs::{self, File, OpenOptions},

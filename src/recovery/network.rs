@@ -118,6 +118,7 @@ pub fn serve(mut socket: UnixStream, user: &str) -> io::Result<()> {
                     crate::care::request(op)
                 }
                 17 | 18 => {ssh=None;remote::pairing::install(if guest{"recovery"}else{user},arg,op==18)}
+                24=>crate::online::check(arg,|s|reply(&mut socket,2,s)),
                 20..=39 => {
                     ssh = None;
                     images::request(op, arg)

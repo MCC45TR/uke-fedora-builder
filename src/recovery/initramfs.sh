@@ -178,7 +178,16 @@ find . -exec touch -h -d "@${SOURCE_DATE_EPOCH:-0}" {} +
     printf "%s\n" "dir /dev 0755 0 0" "nod /dev/console 0600 0 0 c 5 1" > "$work/console.list"
     "$gen" -t 0 "$work/console.list"
   fi
-  find . -print0 | LC_ALL=C sort -z | cpio --reproducible --null -o -H newc --owner=0:0
-} | zstd -T1 -19 --zstd=wlog=21 -q -o "$work/output"
+  # Put the two signed images in one compression window. Keep separate
+  # inodes, ownership and modes for PID 1 and the unprivileged guest.
+  test -f init && test ! -L init && test ! -L guest/usr/bin/uke-guest-shell
+  cmp init guest/usr/bin/uke-guest-shell
+  [[ $(stat -c %a init) == 700 && $(stat -c %a guest/usr/bin/uke-guest-shell) == 755 ]]
+  [[ ! init -ef guest/usr/bin/uke-guest-shell ]]
+  {
+    find . ! -path ./init ! -path ./guest/usr/bin/uke-guest-shell -print0 | LC_ALL=C sort -z
+    printf '%s\0' ./init ./guest/usr/bin/uke-guest-shell
+  } | cpio --reproducible --null -o -H newc --owner=0:0
+} | zstd -T1 -19 --long=25 -q -o "$work/output"
 mv -n "$work/output" "$out"
 sha256sum "$out"

@@ -150,6 +150,14 @@ inline std::string transfer(int source,unsigned index,int dest,const Progress& p
 } // namespace grafit::fastboot
 
 namespace grafit::fastboot {
+inline int compatibility(int fd){
+#ifndef GRAFIT_UI_TEST
+    extern int checkRevision(int) asm("fastboot_compatibility");
+    return checkRevision(fd);
+#else
+    (void)fd;return 2;
+#endif
+}
 inline void verify(int fd,const Progress &progress){
     authenticate(fd);
     for(unsigned i=0;i<4;++i)transfer(fd,i,-1,progress);
@@ -175,6 +183,7 @@ inline void install(int source,int active,const Progress& progress){
     struct statfs ram{};
     require(!fstatfs(source,&ram)&&ram.f_type==TMPFS_MAGIC,"RAM copy required");
     authenticate(source);
+    require(compatibility(source)==0,"E_ZIP_VERSION");
     const auto parent=userdata_lun();
     File disk(fs::path("/dev")/parent.filename());
     const auto geom=verify_lun(disk.fd,parent);

@@ -228,3 +228,19 @@ pub(super) fn run(expr: &str, raw: bool, data: &str) -> Result<String> {
     }
     Ok(out)
 }
+
+pub(crate) fn manifest(data: &str) -> Result<std::collections::BTreeMap<String, String>> {
+    let mut input = Reader {
+        s: data,
+        remaining: 8192,
+    };
+    let root = input.node(0)?;
+    input.skip();
+    check(input.s.is_empty() && root.raw.starts_with('{'))?;
+    let mut map = std::collections::BTreeMap::new();
+    for (k, v) in root.items {
+        check(!map.contains_key(&k))?;
+        map.insert(k, v.text.unwrap_or_default());
+    }
+    Ok(map)
+}

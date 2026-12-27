@@ -302,6 +302,14 @@ string dispatchService(const vector<string>& v){
         if(netBusy!=op)return "error: unavailable";
         shellOperation=op;lastServiceResult="running";return "queued; use ukerec result";
     };
+    if(group=="install"&&sub=="check"){
+        if(v.size()!=5||offlineFiles)return "error: wifi required, install check stable|dev plasma|gnome|mobile bash|fish|zsh";
+        int lane=v[2]=="dev"?1:v[2]=="stable"?0:-1;
+        int desktop=v[3]=="mobile"?2:v[3]=="gnome"?1:v[3]=="plasma"?0:-1;
+        int sh=v[4]=="zsh"?2:v[4]=="fish"?1:v[4]=="bash"?0:-1;
+        if(lane<0||desktop<0||sh<0)return "error: E_PROFILE";
+        return queue(24,"v1 0 "+to_string(lane)+" "+to_string(desktop)+" "+to_string(sh)+" 0 0 0 0 0 0 0 0");
+    }
     if(group=="network"&&sub=="reset"&&v.size()==3&&at(2)=="CONFIRM"&&serialLive&&!offlineFiles&&remoteInfo.empty())return queue(109);
     if(group=="wifi"){
         if(sub=="on")return offlineFiles?queue(70):"already running";

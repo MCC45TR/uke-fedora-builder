@@ -838,6 +838,16 @@ int main() {
     assert(ui.page==Network && ui.netTab==0 && !ui.netBusy);
     {
         click(NetTab + 1);
+        click(579);assert(ui.onlineStep==0);
+        click(586);click(589);assert(ui.choiceLabel(2)=="GNOME");click(586);click(590);assert(ui.mobileInstall());
+        click(583);click(584);click(583);click(588);assert(ui.onlineChoice[4]);click(584);click(581);assert(!ui.onlineChoice[4]);click(583);click(583);assert(ui.onlineStep==3);
+        assert(!ui.validAccount("root") && !ui.validAccount("../test"));
+        click(582);ui.append("demo");click(Unlock);assert(ui.onlineUser=="demo");
+        click(583);assert(ui.onlineStep==4);
+        for(int j=0;j<4;++j)click(580);
+        click(581);assert(!ui.mobileInstall() && ui.onlineUser.empty());
+        click(583);click(583);click(583);assert(ui.onlineStep==4);
+        for(int j=0;j<4;++j){click(580);}assert(ui.onlineStep==-1);
         click(563);
         click(573);
         assert(ui.wizardMatches().size() == 1);
