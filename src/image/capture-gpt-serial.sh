@@ -20,8 +20,12 @@ capture=$work/capture.bin
 IFS= read -r -u 3 -t 6 -n 32 version
 [[ $version == 'UKE-GPT-CAPTURE 1' ]]
 IFS= read -r -u 3 -t 6 -n 129 geometry
-read -r sector capacity unit extra <<< "$geometry"
-[[ $sector == 512 || $sector == 4096 ]] && [[ -z $extra ]]
+# Apply the importer's geometry bounds before computing the read size.
+invalid_geometry() { printf 'Invalid GPT capture geometry.\n' >&2; exit 1; }
+[[ $geometry =~ ^(512|4096)\ ([1-9][0-9]{4,11})\ (-|[a-f0-9]{64})$ ]] || invalid_geometry
+sector=${BASH_REMATCH[1]} capacity=${BASH_REMATCH[2]}
+(( capacity <= 549755813888 && capacity % sector == 0 && capacity / sector >= 128 )) ||
+    invalid_geometry
 printf '%s\n' "$version" "$geometry" > "$capture"
 for ((i=0; i<5; ++i)); do
     IFS= read -r -u 3 -t 6 -n 129 header

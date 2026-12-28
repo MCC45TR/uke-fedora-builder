@@ -180,8 +180,9 @@ verify_capture() {
 verify_partition_size() {
     local label=$1 bytes=$2 actual
     actual=$(getvar "partition-size:$label") || fail "Fastboot did not report the reviewed $label partition."
-    [[ $actual =~ ^0[xX]0*([0-9a-fA-F]{1,12})$ ]] && (( 16#${BASH_REMATCH[1]} == bytes )) ||
+    if [[ ! $actual =~ ^0[xX]0*([0-9a-fA-F]{1,12})$ ]] || (( 16#${BASH_REMATCH[1]} != bytes )); then
         fail "Fastboot reported a different capacity for $label."
+    fi
 }
 
 check_shared_boot_inputs() {

@@ -7,7 +7,8 @@ capture_tool=$(realpath -e -- "$1")
 gpt_tool=$(realpath -e -- "$2")
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 work=$(mktemp -d "$repo/.gpt-capture-test.XXXXXXXX")
-socat_pid= responder_pid=
+socat_pid=''
+responder_pid=''
 cleanup() {
     if [[ -n $responder_pid ]]; then kill "$responder_pid" 2>/dev/null || :; fi
     if [[ -n $socat_pid ]]; then kill "$socat_pid" 2>/dev/null || :; fi

@@ -441,8 +441,8 @@ if command -v socat >/dev/null; then
             printf 'END BOOTCHAIN1\n'
         } >&9
     }
-    verify_bootchain() {
-        local client=$1 journal=$2 output=$3 fault=$4 responder i
+    start_serial_peer() {
+        local i
         stop_bootchain_peer
         socat PTY,raw,echo=0,link="$work/bootchain-pc" PTY,raw,echo=0,link="$work/bootchain-tablet" > "$work/bootchain-peer.log" 2>&1 &
         bootchain_peer=$!
@@ -450,6 +450,46 @@ if command -v socat >/dev/null; then
             if [[ -c $work/bootchain-pc && -c $work/bootchain-tablet ]]; then break; fi
             sleep .1
         done
+        [[ -c $work/bootchain-pc && -c $work/bootchain-tablet ]]
+    }
+    # Refuse a malformed geometry before waiting for metadata or reading the body.
+    # Valid headers receive a deliberately invalid body so the importer's
+    # rejection confirms that both supported sector sizes reached that step.
+    check_geometry() {
+        local geometry=$1 request receiver rc=0
+        local reason='Invalid GPT capture geometry.'
+        start_serial_peer
+        exec 9<> "$work/bootchain-tablet"
+        UKE_GPT_WORK_DIRECTORY="$work/gpt-cache" timeout 4 bash "$repo/src/image/capture-gpt-serial.sh" "$work/bootchain-pc" /bin/false "$work/refused-gpt" \
+            > "$work/refused-geometry.log" 2>&1 &
+        receiver=$!
+        IFS= read -r -u 9 -t 3 request
+        [[ $request == 'GET GPT1' ]]
+        printf 'UKE-GPT-CAPTURE 1\n%s\n' "$geometry" >&9
+        if [[ $# == 2 ]]; then
+            reason='GPT capture refused. Unexpected GPT region.'
+            printf 'invalid\n%.0s' {1..5} >&9
+            timeout 3 head -c "$((3 * $2 + 32768))" /dev/zero >&9
+        fi
+        wait "$receiver" || rc=$?
+        exec 9>&-
+        stop_bootchain_peer
+        [[ $rc == 1 && ! -e $work/refused-gpt ]]
+        grep -Fxq "$reason" "$work/refused-geometry.log"
+    }
+    check_geometry '1024 67108864 -'
+    check_geometry '4096 67108865 -'
+    check_geometry '512 65024 -'
+    check_geometry '4096 549755817984 -'
+    check_geometry '512 067108864 -'
+    check_geometry '4096 67108864 invalid'
+    check_geometry '4096 67108864 - extra'
+    check_geometry '512 65536 -' 512
+    check_geometry "4096 549755813888 $unit" 4096
+    printf 'Accepted both sector sizes and rejected seven malformed GPT headers before reading serial data.\n'
+    verify_bootchain() {
+        local client=$1 journal=$2 output=$3 fault=$4 responder
+        start_serial_peer
         if [[ $fault != journal ]]; then
             bootchain_fixture "$journal" "$fault" &
             responder=$!
