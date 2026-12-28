@@ -52,9 +52,11 @@ cmp -n 4 original/identity.bin data/identity.bin || fail 'identity table version
 
 mke2fs -q -F -t ext4 -b 4096 -d data result/board.ext4 2048
 for file in identity.bin configfs.img; do
-    debugfs -w -R "ea_set -f $file.context /$file security.selinux" result/board.ext4 >> capsule.log 2>&1
-    debugfs -R "ea_get -f $file.readback /$file security.selinux" result/board.ext4 >> capsule.log 2>&1
-    debugfs -R "dump /$file $file.readback.data" result/board.ext4 >> capsule.log 2>&1
+    {
+        debugfs -w -R "ea_set -f $file.context /$file security.selinux" result/board.ext4
+        debugfs -R "ea_get -f $file.readback /$file security.selinux" result/board.ext4
+        debugfs -R "dump /$file $file.readback.data" result/board.ext4
+    } >> capsule.log 2>&1
     cmp "$file.context" "$file.readback"
     cmp "data/$file" "$file.readback.data"
 done

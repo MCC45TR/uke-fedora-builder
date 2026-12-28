@@ -72,11 +72,11 @@ inspect_roles() {
     ' "$work/slot.json" >/dev/null
 }
 inspect_extent() {
-    grep -Fxq 'Metadata slot count: 3' "$work/slot.txt" &&
-        grep -Fxq 'Metadata max size: 65536 bytes' "$work/slot.txt" &&
-        grep -Fxq 'Header flags: virtual_ab_device' "$work/slot.txt" &&
-        grep -Fxq '  First sector: 2048' "$work/slot.txt" ||
-        fail 'unexpected AxionOS metadata format'
+    local expected
+    for expected in 'Metadata slot count: 3' 'Metadata max size: 65536 bytes' \
+            'Header flags: virtual_ab_device' '  First sector: 2048'; do
+        grep -Fxq "$expected" "$work/slot.txt" || fail 'unexpected AxionOS metadata format'
+    done
     awk -v count="$sectors" -v limit="$physical_limit" '
         function number(s) { return s ~ /^(0|[1-9][0-9]{0,12})$/ }
         /^Partition table:$/ { active = 1; next }
@@ -120,8 +120,9 @@ for slot in 0 1 2; do
             :
         else
             status=$?
-            [[ $status == 66 ]] && grep -Fxq 'Failed to read metadata.' "$work/diagnostic" ||
+            if [[ $status != 66 ]] || ! grep -Fxq 'Failed to read metadata.' "$work/diagnostic"; then
                 fail "metadata inspection did not complete for $copy slot $slot"
+            fi
             continue
         fi
         dump --slot="$slot" --json "$view" > "$work/slot.json" 2> "$work/diagnostic" ||

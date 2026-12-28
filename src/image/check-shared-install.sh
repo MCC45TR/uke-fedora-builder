@@ -40,7 +40,8 @@ if [[ $capture != - ]]; then
         regular "$plan" 32768 && [[ $(digest "$plan") == "$(jq -er .payload_plan_sha256 "$bundle")" ]] ||
             fail 'The saved Fedora and Android payload plan differs from the reviewed GPT.'
         if exists "$backup"; then
-            [[ -d $backup && ! -L $backup ]] && regular "$backup/receipt.json" 32768 &&
+            [[ -d $backup && ! -L $backup ]] || fail 'Invalid Android backup directory.'
+            regular "$backup/receipt.json" 32768 || fail 'Missing or invalid Android backup receipt.'
             jq -es --arg slot "$slot" --arg capture "$capture_sha" --slurpfile plan "$plan" '
                 length==1 and (.[0] | .schema==1 and .format=="uke-installed-android-slot" and .slot==$slot and
                     .gpt_capture_sha256==$capture and .cohort_sha256==$plan[0].shared_boot.receipt_sha256 and
@@ -49,7 +50,8 @@ if [[ $capture != - ]]; then
             backup_done=true
         fi
         if exists "$fedora"; then
-            [[ $backup_done == true ]] && regular "$fedora" 32768 &&
+            [[ $backup_done == true ]] || fail 'The Fedora transfer requires a verified Android backup.'
+            regular "$fedora" 32768 || fail 'Invalid Fedora transfer receipt.'
             jq -es --arg slot "$slot" --arg capture "$capture_sha" --arg reviewed "$reviewed" \
                 --slurpfile bundle "$bundle" --slurpfile plan "$plan" '
                 $plan[0] as $p | ($p.fedora + [$p.boot_state]) as $images | . as $events |
@@ -67,7 +69,8 @@ if [[ $capture != - ]]; then
         fail 'A stock restore cannot contain shared installation transfer receipts.'
     fi
     if exists "$erase"; then
-        [[ $action == restore-default || $fedora_done == true ]] && regular "$erase" 8192 &&
+        [[ $action == restore-default || $fedora_done == true ]] || fail 'Missing Fedora transfer before the userdata erase.'
+        regular "$erase" 8192 || fail 'Invalid userdata erase receipt.'
         jq -es --arg slot "$slot" --arg capture "$capture_sha" --arg reviewed "$reviewed" --slurpfile bundle "$bundle" '
             length==2 and
             .[0]=={schema:1,event:"erase_started",format:"uke-android-userdata-erase",reviewed_bundle_sha256:$reviewed,
@@ -78,7 +81,8 @@ if [[ $capture != - ]]; then
         erase_done=true
     fi
     if exists "$boot"; then
-        [[ $backup_done == true && $erase_done == true ]] && regular "$boot" 8192 &&
+        [[ $backup_done == true && $erase_done == true ]] || fail 'The boot transfer requires the backup and erase receipts.'
+        regular "$boot" 8192 || fail 'Invalid boot transfer receipt.'
         jq -es --arg slot "$slot" --arg capture "$capture_sha" --arg reviewed "$reviewed" \
                --arg backup "$(digest "$backup/receipt.json")" --slurpfile plan "$plan" --slurpfile saved "$backup/receipt.json" '
             ($plan[0].shared_boot.images | map(select(.partition=="boot" or .partition=="vbmeta") |

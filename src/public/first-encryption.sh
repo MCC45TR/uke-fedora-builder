@@ -3,9 +3,11 @@
 first_encryption_version() {
     local installed
     installed=$(rpm --root "$1" -q --qf '%{VERSION}-%{RELEASE}' "$2") || return 1
-    [[ $installed =~ ^[0-9]+([.][0-9]+)*-[0-9]+([.]fc[0-9]+)?$ ]] &&
-        printf '%s\n' "$3" "$installed" | LC_ALL=C sort -V -C ||
-        { echo "Disk encryption requires $2 >= $3, found $installed" >&2; return 1; }
+    if [[ ! $installed =~ ^[0-9]+([.][0-9]+)*-[0-9]+([.]fc[0-9]+)?$ ]] ||
+        ! printf '%s\n' "$3" "$installed" | LC_ALL=C sort -V -C; then
+        echo "Disk encryption requires $2 >= $3, found $installed" >&2
+        return 1
+    fi
 }
 
 # Install only on a newly composed, compatible first-run root.
@@ -108,9 +110,11 @@ public_encryption_readback() {
                 /usr/lib64/qt6/qml/org/uke/FirstSetup/{qmldir,libuke_first_setup.so} \
                 /usr/libexec/uke-control-qt/{first-setup-ready,root-encryption}; do
         info=$(LC_ALL=C debugfs -R "stat $path" "$image" 2>/dev/null) || return 1
-        grep -Eq '^Inode: +[0-9]+ +Type: regular ' <<<"$info" &&
-            grep -Eq '^User: +0 +Group: +0 .*Size: +[1-9][0-9]*$' <<<"$info" ||
-            { echo "Invalid serialized encryption file: $path" >&2; return 1; }
+        if ! grep -Eq '^Inode: +[0-9]+ +Type: regular ' <<<"$info" ||
+            ! grep -Eq '^User: +0 +Group: +0 .*Size: +[1-9][0-9]*$' <<<"$info"; then
+            echo "Invalid serialized encryption file: $path" >&2
+            return 1
+        fi
         if [[ $path == /usr/libexec/* ]]; then
             grep -Eq 'Mode: +0755 ' <<<"$info" || return 1
         fi

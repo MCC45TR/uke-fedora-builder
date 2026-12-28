@@ -155,8 +155,9 @@ if [[ -n $swap_row ]]; then
     [[ $# == 7 && ${7##*/} == linux_swap.img && ! -e $7 && ! -L $7 ]] ||
         fail 'A new swap header destination is required for the selected linux_swap partition.'
     IFS=$'\t' read -r capacity swap_uuid <<< "$swap_row"
-    [[ $capacity =~ ^[1-9][0-9]{9,11}$ && $swap_uuid =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] &&
-        (( capacity >= 1073741824 && capacity % 4096 == 0 )) || fail 'Invalid linux_swap geometry.'
+    [[ $capacity =~ ^[1-9][0-9]{9,11}$ && $swap_uuid =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]] ||
+        fail 'Invalid linux_swap capacity or UUID.'
+    (( capacity >= 1073741824 && capacity % 4096 == 0 )) || fail 'Invalid linux_swap geometry.'
 
     # The temporary regular file is sparse. The 4 KiB Senemos page holds the
     # swap header for the whole allocation. Fastboot transfers just that page.

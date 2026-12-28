@@ -43,7 +43,7 @@ printf 'wheel:x:10:ada\n' >"$root/etc/group"
 printf 'root:!:::::::\n' >"$root/etc/shadow"
 chmod 700 "$dir"
 printf 'uke-mobile-v1\n' >"$dir/pending"
-printf 'ada\n$y$j9T$abcdefghijklmnopqrstuv$%043d\n' 0 >"$dir/request"
+printf "ada\n\$y\$j9T\$abcdefghijklmnopqrstuv\$%043d\n" 0 >"$dir/request"
 chmod 600 "$dir/"{pending,request}
 run(){ PATH=/usr/bin chroot "$root" /usr/bin/bash /enroll; }
 deny(){ if run;then echo "unexpected success" >&2;exit 1;fi; }

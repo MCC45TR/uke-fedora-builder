@@ -133,3 +133,4 @@ for pair in 3.116.0/1.104.2 3.117.0/1.104.2 3.116.0/1.105.0; do
 done
 fixture_dnf=(false)
 if public_plasma_control_pair packages fixture_dnf; then exit 1; fi
+[[ ${#fixture_dnf[@]} == 1 && ${fixture_dnf[0]} == false ]]

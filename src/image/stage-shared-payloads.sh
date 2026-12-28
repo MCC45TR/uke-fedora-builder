@@ -88,12 +88,13 @@ zip_size() {
 }
 receipt=shared-android-cohort.json
 receipt_size=$(zip_size "$receipt") || fail 'Expected one regular Android cohort receipt in the ZIP.'
-[[ $receipt_size =~ ^[1-9][0-9]{0,4}$ ]] && (( receipt_size <= 32768 )) || fail 'Unexpected Android cohort receipt size.'
+[[ $receipt_size =~ ^[1-9][0-9]{0,4}$ && $receipt_size -le 32768 ]] || fail 'Unexpected Android cohort receipt size.'
 needed=$(jq -er '[.files[].stored_bytes] | add' "$work/selection.json")
 available=$(df -Pk -- "$parent" | awk 'NR==2 {print $4}')
 read -r inode_total inodes < <(df -Pi -- "$parent" | awk 'NR==2 {print $2, $4}')
 min_inodes=$(jq -er '.files | length + 16' "$work/selection.json")
-[[ $available =~ ^[0-9]{1,15}$ ]] && (( available >= (needed+receipt_size+1073741824+65535)/1024 )) ||
+[[ $available =~ ^[0-9]{1,15}$ ]] || fail 'Cannot determine the available storage.'
+(( available >= (needed+receipt_size+1073741824+65535)/1024 )) ||
     fail 'Insufficient space for selected images and the local reserve.'
 [[ $inode_total == 0 || $inodes =~ ^[0-9]{1,15}$ && $inodes -ge $min_inodes ]] ||
     fail 'Insufficient file entries for payload staging.'

@@ -18,7 +18,9 @@ expected=$(jq -er .stock_system.init_sha256 "$lock")
 debugfs -R 'dump /system/bin/init original' "$stock" 2>readback.log
 bash "$here/check-uke-system-init-abi.sh" "$stock" original "$expected"
 if bash "$here/check-uke-system-init-abi.sh" "$stock" /bin/sh "$expected" >/dev/null 2>&1; then exit 1; fi
+# shellcheck source=src/device/axionos/replace-uke-system-init.sh
 source "$here/replace-uke-system-init.sh"
+# shellcheck source=src/device/axionos/refresh-uke-axion-verity.sh
 source "$here/refresh-uke-axion-verity.sh"
 for run in first second; do
     mkdir "$run"

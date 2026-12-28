@@ -4,6 +4,7 @@ set -Eeuo pipefail
 export LC_ALL=C
 umask 077
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=src/image/googlebookos-logical-images.sh
 source "$root/googlebookos-logical-images.sh"
 
 fail() { printf 'GooglebookOS vendor image: %s\n' "$*" >&2; exit 1; }

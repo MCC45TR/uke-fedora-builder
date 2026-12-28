@@ -13,7 +13,7 @@ here=$(cd -- "$(dirname -- "$0")" && pwd)
 if [[ $profile == usb-console ]]; then
     [[ $# == 3 && $(realpath -e -- "$3") == "$3" && -f $3 && ! -L $3 &&
        $(stat -c '%u:%g:%a:%h' -- "$3") =~ ^0:0:[46]00:1$ ]]
-    # shellcheck source=rescue-admin-policy.sh
+    # shellcheck source=src/image/rescue-admin-policy.sh
     source "$here/rescue-admin-policy.sh"
     operator_hash=$(uke_rescue_usb_operator_hash "$3")
 else

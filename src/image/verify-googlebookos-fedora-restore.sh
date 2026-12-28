@@ -15,7 +15,9 @@ digest=$(sha256sum -- "$archive")
 [[ ${digest%% *} == "$2" ]] || fail 'the ZIP digest differs from the saved receipt'
 geometry=$3
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=src/image/fastboot-requirements.sh
 source "$root/fastboot-requirements.sh"
+# shellcheck source=src/device/googlebookos-fastboot-partitions.sh
 source "$root/../device/googlebookos-fastboot-partitions.sh"
 destinations=("${googlebookos_boot_destinations[@]}" "${googlebookos_data_destinations[@]}")
 names=$(printf '%s\n' "${destinations[@]}" | jq -R . | jq -s .)

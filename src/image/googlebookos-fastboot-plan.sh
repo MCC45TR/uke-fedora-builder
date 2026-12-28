@@ -16,7 +16,9 @@ fi
 geometry=$(realpath -e -- "$1")
 output=$(realpath -m -- "$2")
 root=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
+# shellcheck source=src/image/fastboot-requirements.sh
 source "$root/fastboot-requirements.sh"
+# shellcheck source=src/device/googlebookos-fastboot-partitions.sh
 source "$root/../device/googlebookos-fastboot-partitions.sh"
 
 destinations=("${googlebookos_boot_destinations[@]}")

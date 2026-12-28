@@ -49,8 +49,9 @@ trap cleanup EXIT
 
 if [[ ${1:-} == --usb-console ]]; then
     [[ -c /dev/tty1 && -f $profile && ! -L $profile &&
-       $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:12 ]] &&
-        cmp -s "$profile" <(printf 'usb-console\n') || fail 'invalid removable Fedora console profile'
+       $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:12 ]] ||
+        fail 'invalid removable Fedora console profile'
+    cmp -s "$profile" <(printf 'usb-console\n') || fail 'invalid removable Fedora console profile'
     input=/usr/lib/uke-rescue/operator-password-hash
     [[ -f $input && ! -L $input && $(stat -c '%u:%g:%a:%h' "$input") == 0:0:400:1 ]] ||
         fail 'private removable rescue verifier is required'
@@ -66,8 +67,9 @@ else
     uke_userdata_devno=''
     role=userdata
     if [[ -e $profile || -L $profile ]]; then
-        [[ -f $profile && ! -L $profile && $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:6 ]] &&
-            cmp -s "$profile" <(printf 'linux\n') || fail 'invalid Fedora rescue credential source'
+        [[ -f $profile && ! -L $profile && $(stat -c '%u:%g:%a:%h:%s' "$profile") == 0:0:444:1:6 ]] ||
+            fail 'invalid Fedora rescue credential source'
+        cmp -s "$profile" <(printf 'linux\n') || fail 'invalid Fedora rescue credential source'
         role=linux
     fi
     uke_open_physical_fedora_partition "$role"
