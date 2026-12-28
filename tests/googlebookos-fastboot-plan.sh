@@ -21,6 +21,17 @@ cat > "$work/geometry.json" <<'JSON'
   "init_boot_a":8388608,"init_boot_b":8388608,"vendor_boot_a":100663296,"vendor_boot_b":100663296,
   "dtbo_a":25165824,"dtbo_b":25165824,"vbmeta_a":131072,"vbmeta_b":131072}}
 JSON
+# Reject the whole plan before the first requirement is published.
+for invalid in '.product = "other"' 'del(.partitions.boot_b)' '.partitions.extra = 4096' \
+        '.partitions.boot_a = 0' '.partitions.boot_a = 0.5' '.partitions.boot_a = "4096"' \
+        '.partitions.boot_a = 2199023255553' '., .'; do
+    jq "$invalid" "$work/geometry.json" > "$work/invalid.json"
+    if bash "$root/src/image/googlebookos-fastboot-plan.sh" "$work/invalid.json" "$work/refused"; then
+        echo "Invalid geometry was accepted ($invalid)" >&2
+        exit 1
+    fi
+    [[ ! -e $work/refused ]]
+done
 bash "$root/src/image/googlebookos-fastboot-plan.sh" "$work/geometry.json" "$work/plan"
 jq -e '.shared_super_replacement and (.archive_created|not)' "$work/plan/fastboot-plan.json" >/dev/null
 jq '.ordered_flash_destinations' "$work/plan/fastboot-plan.json" > "$work/allowed.json"
@@ -82,7 +93,7 @@ run_case() {
     else
         [[ $status != 0 && $status != 124 && $status != 137 ]]
         grep -q 'requirements not met' "$case_dir/client.log"
-        ! grep -qv '^getvar:' "$case_dir/commands.txt"
+        awk '!/^getvar:/ {exit 1} END {if (!NR) exit 1}' "$case_dir/commands.txt"
     fi
 }
 run_case success < "$work/vars.json"
@@ -128,7 +139,7 @@ measure_case() {
     bash "$root/src/device/measure-googlebookos-fastboot.sh" "tcp:127.0.0.1:$port" \
         > "$case_dir/geometry.json" 2> "$case_dir/client.log" || status=$?
     stop_peer
-    ! grep -qv '^getvar:' "$case_dir/commands.txt"
+    awk '!/^getvar:/ {exit 1} END {if (!NR) exit 1}' "$case_dir/commands.txt"
     if [[ $expected == success ]]; then
         [[ $status == 0 ]]
         jq -e --slurpfile expected "$work/replacement-geometry.json" '

@@ -123,6 +123,7 @@ jobs:
           bash -n src/image/install-shared-fastboot.sh
           bash tests/android-slot-capture.sh
           PATH="$tools:$PATH" bash tests/gpt-readback.sh
+          PATH="$tools:$PATH" bash tests/googlebookos-fastboot-plan.sh
           shellcheck tests/distribution-routing.sh
           bash tests/distribution-routing.sh
           shellcheck src/ubuntu/configure-root.sh tests/ubuntu-root-contract.sh

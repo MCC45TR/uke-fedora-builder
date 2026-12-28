@@ -139,7 +139,7 @@ for partition in "${destinations[@]}"; do
         *) cmp "$work/raw/$partition.raw" "$work/captured/$partition-"*.img ;;
     esac
 done
-! grep -qE '^reboot$|^set_active:a$' "$work/commands.txt"
+awk '/^reboot$|^set_active:a$/ {exit 1} END {if (!NR) exit 1}' "$work/commands.txt"
 timeout 5s fastboot -s "$device" set_active a >> "$work/client.log" 2>&1
 [[ $(tail -n1 "$work/commands.txt") == set_active:a ]]
 jq '."partition-size:init_boot_b"="0x2000"' "$work/vars.json" > "$work/next.json"
@@ -147,5 +147,5 @@ mv -- "$work/next.json" "$work/vars.json"
 : > "$work/commands.txt"
 if timeout --kill-after=2s 20s fastboot -s "$device" --skip-reboot update "$work/restore.zip" > "$work/client.log" 2>&1; then exit 1; fi
 grep -q 'requirements not met' "$work/client.log"
-! grep -qv '^getvar:' "$work/commands.txt"
+awk '!/^getvar:/ {exit 1} END {if (!NR) exit 1}' "$work/commands.txt"
 printf 'Fedora restore bytes, ext4 data and all 13 Fastboot wire destinations passed.\n'
